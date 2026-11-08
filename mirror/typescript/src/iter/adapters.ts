@@ -47,8 +47,14 @@ export function enumerateWide<T>(self: Iter<T>): EnumerateIter<T, bigint> {
 }
 
 /** `zip`; a collection `other` is iterated as its Rust type is, which `reading` says how the standard library may read by position. */
-export function zip<T, U>(self: Iter<T>, other: Iterable<U>, dropOther?: (value: U) => void, reading?: Access): ZipIter<T, U> {
-  return new ZipIter(self, from(other, dropOther, reading));
+export function zip<T, U>(
+  self: Iter<T>,
+  other: Iterable<U>,
+  dropOther?: (value: U) => void,
+  reading?: Access,
+  dropItem?: (value: T) => void,
+): ZipIter<T, U> {
+  return new ZipIter(self, from(other, dropOther, reading), dropItem);
 }
 
 export function chain<T>(self: Iter<T>, other: Iterable<T>, dropOther?: (value: T) => void, reading?: Access): ChainIter<T> {
@@ -137,8 +143,13 @@ export function flatMapInto<T, V, U>(
   return new FlatMapIter(map(self, mapper), end, into, undefined, holds);
 }
 
-export function scan<T, S, U>(self: Iter<T>, state: S, mapper: (state: Ref<S>, value: T) => Option<U>): ScanIter<T, S, U> {
-  return new ScanIter(self, state, mapper);
+export function scan<T, S, U>(self: Iter<T>, state: S, mapper: (state: S, value: T) => Option<U>, dropState?: (state: S) => void): ScanIter<T, S, U, S> {
+  return new ScanIter(self, state, mapper, (borrowed) => borrowed.v, dropState);
+}
+
+/** `scan` whose value-like state is borrowed through a runtime reference. */
+export function scanRef<T, S, U>(self: Iter<T>, state: S, mapper: (state: Ref<S>, value: T) => Option<U>, dropState?: (state: S) => void): ScanIter<T, S, U, Ref<S>> {
+  return new ScanIter(self, state, mapper, (borrowed) => borrowed, dropState);
 }
 
 export function inspect<T>(self: Iter<T>, inspector: (value: T) => void): InspectIter<T> {

@@ -44,13 +44,13 @@ function placeholder(overrides: Partial<PlaceholderSpec> = {}): PlaceholderSpec 
 
 describe("trait objects", () => {
 	it("tells a dyn Any's value apart by the identity of its type", () => {
-		const object = { data: 41, vtable: { typeId: "u32" } };
+		const object = { data: 41, layout: undefined, vtable: { typeId: "u32" } };
 		expect(Dyn.holds<number>(object.data, object.vtable, "u32")).toBe(true);
 		expect(Dyn.holds<string>(object.data, object.vtable, "String")).toBe(false);
 	});
 
 	it("borrows a dyn Any's value-like value mutably, writing into the object", () => {
-		const object = { data: 41, vtable: { typeId: "u32" } };
+		const object = { data: 41, layout: undefined, vtable: { typeId: "u32" } };
 		const borrowed = Dyn.downcastMut<number>(object, "u32");
 		expect(borrowed).not.toBeNull();
 		if (borrowed !== null) borrowed.v += 1;
@@ -60,14 +60,14 @@ describe("trait objects", () => {
 
 	it("drops the value a trait object owns through its vtable, once per call", () => {
 		const dropped: unknown[] = [];
-		const owning = { data: "owned", vtable: { [Dyn.DROP_GLUE]: (data: unknown) => dropped.push(data) } };
+		const owning = { data: "owned", layout: undefined, vtable: { [Dyn.DROP_GLUE]: (data: unknown) => dropped.push(data) } };
 		Dyn.drop(owning);
 		expect(dropped).toEqual(["owned"]);
 	});
 
 	it("drops nothing for a trait object made from a reference, or for another value", () => {
-		expect(Dyn.drop({ data: 1, vtable: {} })).toBeUndefined();
-		expect(Dyn.drop({ data: 1, vtable: { [Dyn.DROP_GLUE]: 3 } })).toBeUndefined();
+		expect(Dyn.drop({ data: 1, layout: undefined, vtable: {} })).toBeUndefined();
+		expect(Dyn.drop({ data: 1, layout: undefined, vtable: { [Dyn.DROP_GLUE]: 3 } })).toBeUndefined();
 		expect(Dyn.drop(null)).toBeUndefined();
 		expect(Dyn.drop("text")).toBeUndefined();
 	});
@@ -76,6 +76,7 @@ describe("trait objects", () => {
 		const dropped: unknown[] = [];
 		const owning = {
 			data: newRc("shared"),
+			layout: undefined,
 			vtable: { [Dyn.DROP_GLUE]: (data: unknown) => dropped.push(data) },
 		};
 		expect(Dyn.isWrappedRc(owning)).toBe(true);

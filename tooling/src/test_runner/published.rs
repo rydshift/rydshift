@@ -32,7 +32,10 @@ const DEPENDENCY_BASE: Published = Published {
 };
 
 /// The dependencies of each suite that it is built against a second time, published.
-const PUBLISHED: &[(&str, &[Published])] = &[("fixtures_dependent", &[DEPENDENCY_BASE])];
+const PUBLISHED: &[(&str, &[Published])] = &[
+    ("testground_dependent", &[DEPENDENCY_BASE]),
+    ("fixtures_dependent", &[DEPENDENCY_BASE]),
+];
 
 /// How a reject package of `fixtures/fail/` is compiled, when it is not built as it is.
 pub(super) enum Rejected {

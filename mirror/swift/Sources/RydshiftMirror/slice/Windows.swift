@@ -18,18 +18,18 @@ public final class Windows<T>: Iter<ArraySlice<T>> {
         size > slice.count ? 0 : Swift.UInt(slice.count - size + 1)
     }
 
-    override public func next() throws(Panic) -> ArraySlice<T>? {
+    override func nextImpl() throws(Panic) -> ArraySlice<T>? {
         guard size <= slice.count else { return nil }
         let window = part(0, size)
         slice = slice.dropFirst()
         return window
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint { (left, left) }
-    override public func len() throws(Panic) -> Swift.UInt { left }
-    override public func count() throws(Panic) -> Swift.UInt { left }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { (left, left) }
+    override func lenImpl() throws(Panic) -> Swift.UInt { left }
+    override func countImpl() throws(Panic) -> Swift.UInt { left }
 
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> ArraySlice<T>? {
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> ArraySlice<T>? {
         guard index <= Swift.UInt(slice.count), size <= slice.count - Swift.Int(index) else {
             slice = slice.prefix(0)
             return nil
@@ -40,16 +40,16 @@ public final class Windows<T>: Iter<ArraySlice<T>> {
         return window
     }
 
-    override public func last() throws(Panic) -> ArraySlice<T>? {
+    override func lastImpl() throws(Panic) -> ArraySlice<T>? {
         guard size <= slice.count else { return nil }
         return part(slice.count - size, slice.count)
     }
 
-    override public func nextBack() throws(Panic) -> ArraySlice<T>? {
+    override func nextBackImpl() throws(Panic) -> ArraySlice<T>? {
         try nthBack(0)
     }
 
-    override public func nthBack(_ index: Swift.UInt) throws(Panic) -> ArraySlice<T>? {
+    override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> ArraySlice<T>? {
         guard index <= Swift.UInt(slice.count), size <= slice.count - Swift.Int(index) else {
             slice = slice.prefix(0)
             return nil
@@ -60,11 +60,11 @@ public final class Windows<T>: Iter<ArraySlice<T>> {
         return window
     }
 
-    override public var trustedLen: Swift.Bool { true }
-    override public var access: Access { .coercible }
-    override public var sideEffects: Swift.Bool { false }
+    override var trustedLenImpl: Swift.Bool { true }
+    override var accessImpl: Access { .coercible }
+    override var sideEffectsImpl: Swift.Bool { false }
 
-    override public func item(at index: Swift.UInt) throws(Panic) -> ArraySlice<T> {
+    override func itemImpl(at index: Swift.UInt) throws(Panic) -> ArraySlice<T> {
         let start = Swift.Int(index)
         return part(start, start + size)
     }

@@ -145,22 +145,24 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
         self.iterator = iterator
     }
 
+    override var programIterator: Any? { iterator }
+
     var place: MutRef<Witness.Value> {
         MutRef(get: { self.iterator }, set: { written in self.iterator = written })
     }
 
-    override public func next() -> Witness.Item? { Witness.next(place) }
-    override public func sizeHint() -> SizeHint { Witness.sizeHint(iterator) }
-    override public func nth(_ index: Swift.UInt) -> Witness.Item? { Witness.nth(place, index) }
-    override public func count() -> Swift.UInt { Witness.count(iterator) }
-    override public func last() -> Witness.Item? { Witness.last(iterator) }
-    override public func count(at location: Location) -> Swift.UInt {
+    override func nextImpl() -> Witness.Item? { Witness.next(place) }
+    override func sizeHintImpl() -> SizeHint { Witness.sizeHint(iterator) }
+    override func nthImpl(_ index: Swift.UInt) -> Witness.Item? { Witness.nth(place, index) }
+    override func countImpl() -> Swift.UInt { Witness.count(iterator) }
+    override func lastImpl() -> Witness.Item? { Witness.last(iterator) }
+    override func countImpl(at location: Location) -> Swift.UInt {
         Witness.count(iterator, at: location)
     }
-    override public func last(at location: Location) -> Witness.Item? {
+    override func lastImpl(at location: Location) -> Witness.Item? {
         Witness.last(iterator, at: location)
     }
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) -> Accumulated
     ) -> Accumulated {
         withoutActuallyEscaping(folder) {
@@ -168,12 +170,12 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
             Witness.fold(iterator, initial, Owning(escaped, drop: nil))
         }
     }
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         Witness.tryFold(place, initial, folder)
     }
-    override public func forEach(_ visitor: (Witness.Item) -> Void) {
+    override func forEachImpl(_ visitor: (Witness.Item) -> Void) {
         withoutActuallyEscaping(visitor) {
             (escaped: @escaping (Witness.Item) -> Void) -> Void in
             Witness.forEach(iterator, Owning(escaped, drop: nil))
@@ -191,10 +193,12 @@ public final class Borrowed<Witness: IteratorWitness>: Iter<Witness.Item> {
         self.place = place
     }
 
-    override public func next() -> Witness.Item? { Witness.next(place) }
-    override public func sizeHint() -> SizeHint { Witness.sizeHint(place.value) }
-    override public func nth(_ index: Swift.UInt) -> Witness.Item? { Witness.nth(place, index) }
-    override public func fold<Accumulated>(
+    override var programIterator: Any? { place }
+
+    override func nextImpl() -> Witness.Item? { Witness.next(place) }
+    override func sizeHintImpl() -> SizeHint { Witness.sizeHint(place.value) }
+    override func nthImpl(_ index: Swift.UInt) -> Witness.Item? { Witness.nth(place, index) }
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) -> Accumulated
     ) -> Accumulated {
         folded(Witness.tryFold(place, initial) {
@@ -202,7 +206,7 @@ public final class Borrowed<Witness: IteratorWitness>: Iter<Witness.Item> {
             .proceed(folder(accumulated, item))
         })
     }
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         Witness.tryFold(place, initial, folder)

@@ -13,24 +13,24 @@ public final class TreeIntoIter<Item>: Iter<Item> {
         back = items.count
     }
 
-    override public func next() -> Item? {
+    override func nextImpl() -> Item? {
         guard front < back else { return nil }
         defer { front += 1 }
         return items[front]
     }
 
-    override public func nextBack() -> Item? {
+    override func nextBackImpl() -> Item? {
         guard front < back else { return nil }
         back -= 1
         return items[back]
     }
 
-    override public func sizeHint() -> SizeHint {
+    override func sizeHintImpl() -> SizeHint {
         let left = Swift.UInt(back - front)
         return (left, left)
     }
 
-    override public func drop() {
+    override func dropImpl() {
         let left = Array(items[front..<back])
         front = back
         guard let dropItem else { return }

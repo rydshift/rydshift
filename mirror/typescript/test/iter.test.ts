@@ -7,12 +7,13 @@ import { I8, F64 } from "../src/index.ts";
 import { cloneFromFn } from "../src/iter/clone.ts";
 import type { ArrayIter } from "../src/iter/iter.ts";
 import { cloneRemade, remade, type Remade } from "../src/lang/closure.ts";
-import { byRef, chain, cycle, filter, flatMap, flatten, inspect, map, mapWhile, peekable, rev, scan, skip, take, zip } from "../src/iter/adapters.ts";
+import { byRef, chain, cycle, filter, flatMap, flatten, inspect, map, mapWhile, peekable, rev, scan, scanRef, skip, take, zip } from "../src/iter/adapters.ts";
 import { collectBTreeSet, collectOption, collectResult, collectVec } from "../src/iter/collect.ts";
 import { isSorted, partialLt } from "../src/iter/compare.ts";
 import {
   any,
   count,
+  extendTuple,
   fold,
   last,
   max,
@@ -32,7 +33,8 @@ import {
   tryFoldOption,
   tryFoldResult,
 } from "../src/iter/consumers.ts";
-import { empty, fromFn, fromRecord, of, repeat, repeatN } from "../src/iter/sources.ts";
+import type { Ref } from "../src/lang/ref.ts";
+import { defaultRecord, empty, fromFn, fromRecord, of, repeat, repeatN } from "../src/iter/sources.ts";
 import { UNREAD_IDENTITY } from "./layouts.ts";
 
 const NumberOrd: Ord<number> & PartialEq<number> & PartialOrd<number> = {
@@ -44,6 +46,20 @@ const NumberOrd: Ord<number> & PartialEq<number> & PartialOrd<number> = {
 };
 
 describe("Iter ownership", () => {
+  it("extends every field of a tuple", () => {
+    const target: unknown[] = [[], ""];
+    const records = [
+      { extend: (value: unknown, items: unknown[]) => { (value as Ref<number[]>).v.push(items[0] as number); return undefined; } },
+      { extend: (value: unknown, items: unknown[]) => { (value as Ref<string>).v += items[0] as string; return undefined; } },
+    ];
+    extendTuple(of([[1, "a"], [2, "b"]]), target, records);
+    expect(target).toEqual([[1, 2], "ab"]);
+  });
+  it("defaults to an empty iterator", () => {
+    const iterator = defaultRecord<number>().default();
+    expect(iterator.next()).toBeNull();
+    expect(iterator.sizeHint()).toEqual([0, some(0)]);
+  });
   it("drops what an adapter still holds without running its closures", () => {
     const dropped: number[] = [];
     const mapped: number[] = [];
@@ -213,7 +229,7 @@ describe("Iter adapters", () => {
     expect(collectVec(rev(map(of([1, 2, 3]), (value) => value * 2))))
       .toEqual([6, 4, 2]);
     expect(
-      collectVec(scan(of([1, 2, 3]), 0, (state, value) => {
+      collectVec(scanRef(of([1, 2, 3]), 0, (state, value) => {
         state.v += value;
         return some(state.v);
       })),
@@ -274,13 +290,31 @@ describe("Iter adapters", () => {
     expect(mapping.next()).toBeNull();
     expect(mapping.next()).toBe(3);
 
-    const scanning = scan(of([1, 2, 3]), 0, (state, value) => {
+    const scanning = scanRef(of([1, 2, 3]), 0, (state, value) => {
       state.v += value;
       return value === 2 ? null : some(state.v);
     });
     expect(scanning.next()).toBe(1);
     expect(scanning.next()).toBeNull();
     expect(scanning.next()).toBe(6);
+
+    const dropped: string[] = [];
+    const owning = scan(
+      of(["item"], (item) => dropped.push(item)),
+      ["state"],
+      (state, value) => some(`${state[0]} ${value}`),
+      (state) => dropped.push(...state),
+    );
+    owning.drop();
+    expect(dropped).toEqual(["item", "state"]);
+
+    const orphans: number[] = [];
+    let counter = 0;
+    const counted = fromFn(() => (counter < 3 ? some((counter += 1)) : null));
+    const zipped = zip(counted, [10], undefined, undefined, (value) => orphans.push(value));
+    expect(zipped.next()).toEqual([1, 10]);
+    expect(zipped.next()).toBeNull();
+    expect(orphans).toEqual([2]);
     expect(
       collectVec(rev(flatten<number[], number>(of([[1, 2], [3, 4]]), "keeps"))),
     ).toEqual([4, 3, 2, 1]);

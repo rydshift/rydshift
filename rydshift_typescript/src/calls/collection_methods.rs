@@ -10,8 +10,8 @@ use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperati
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
-use rydshift_ir::std_item::unwind::UnwindFunction;
 use rydshift_ir::std_item::traits::ViewTrait;
+use rydshift_ir::std_item::unwind::UnwindFunction;
 use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -19,6 +19,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::collection_method::{EntryGlue, ValueMember, collection_member};
+use super::super::runtime::ordering::TraitRecordMember;
 use super::super::types::boxed_mutable_reference;
 use super::iterator_functions::hands_item_glue;
 use super::vec::hands_element_glue;
@@ -179,14 +180,30 @@ impl<'a> TsCodegen<'_, 'a> {
         // A range of a tree compares its bounds by the records of what they are of: their order,
         // then their equality.
         if ordered && operation == CollectionOperation::Range {
-            let (Some(order), Some(equal)) = (
+            let object_text_range = self.holds_string_objects()
+                && matches!(first, Some(Type::Std(StdType::String, _)))
+                && arguments.get(1).is_some_and(|range| {
+                    matches!(
+                        range.ty.peel_references(),
+                        Type::Std(_, range_parts) if range_parts.first() == Some(&Type::Str)
+                    )
+                });
+            let records = if object_text_range {
+                first.and_then(|key| {
+                    self.fixed_trait_record(TraitRecordMember::PartialOrd, key)
+                        .zip(self.fixed_trait_record(TraitRecordMember::PartialEq, key))
+                })
+            } else {
                 impls
                     .first()
-                    .and_then(|proof| self.trait_record(proof, span)),
-                impls
-                    .get(1)
-                    .and_then(|proof| self.trait_record(proof, span)),
-            ) else {
+                    .and_then(|proof| self.trait_record(proof, span))
+                    .zip(
+                        impls
+                            .get(1)
+                            .and_then(|proof| self.trait_record(proof, span)),
+                    )
+            };
+            let Some((order, equal)) = records else {
                 return self.rejected(span, "rydshift: a range of a tree without its record");
             };
             values.push(order);
@@ -274,7 +291,24 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             CollectionKind::HashSet | CollectionKind::BTreeSet => {
-                if removes_entries
+                // A tree set's `get_or_insert_with` compares the value made with the one
+                // sought, and drops it where they differ.
+                if call.kind == CollectionKind::BTreeSet
+                    && operation == CollectionOperation::GetOrInsertWith
+                {
+                    let Some(equal) = impls
+                        .iter()
+                        .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq))
+                        .and_then(|proof| self.trait_record(proof, span))
+                    else {
+                        return self.rejected(
+                            span,
+                            "rydshift: a borrowed collection query without its trait record",
+                        );
+                    };
+                    values.push(equal);
+                    values.extend(glue(first));
+                } else if removes_entries
                     || matches!(
                         operation,
                         CollectionOperation::Insert

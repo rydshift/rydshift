@@ -30,9 +30,14 @@ impl<'tcx> Resolver<'tcx> {
             TyKind::Bool | TyKind::Float(_) | TyKind::Str => Conversion::Same,
             TyKind::Int(IntTy::I64) => Conversion::Wide { signed: true },
             TyKind::Uint(UintTy::U64) => Conversion::Wide { signed: false },
-            TyKind::Int(IntTy::I128) | TyKind::Uint(UintTy::U128) => {
-                return self.crosses_not(ty, span);
-            }
+            TyKind::Int(IntTy::I128) => Conversion::Bigint { signed: true },
+            TyKind::Uint(UintTy::U128) => Conversion::Bigint { signed: false },
+            TyKind::Tuple(fields) => Conversion::Tuple(
+                fields
+                    .iter()
+                    .map(|field| self.converted(field, span, within))
+                    .collect::<Option<_>>()?,
+            ),
             TyKind::Char => Conversion::Char,
             TyKind::Int(_) | TyKind::Uint(_) => Conversion::Same,
             TyKind::Ref(_, pointee, ty::Mutability::Not) => {
@@ -59,20 +64,25 @@ impl<'tcx> Resolver<'tcx> {
         within: &mut Vec<DefId>,
     ) -> Option<Conversion> {
         if within.contains(&did) {
-            self.error(
-                span,
-                format!(
-                    "rydshift: `{}` holds itself, and no value of the platform is converted to it",
-                    self.tcx.def_path_str(did)
-                ),
-            );
-            return None;
+            return Some(Conversion::Recurse(self.symbol_of(did)?));
         }
         if let Some(item) = self.host_item(did) {
             within.push(did);
             let converted = self.host_adt_conversion(item, did, args, ty, span, within);
             let _done = within.pop();
-            return converted;
+            let converted = converted?;
+            if matches!(converted, Conversion::Same) {
+                return Some(converted);
+            }
+            let adt = self.symbol_of(did)?;
+            return Some(if conversion_recurses(&converted, adt) {
+                Conversion::Recursive {
+                    adt,
+                    value: Box::new(converted),
+                }
+            } else {
+                converted
+            });
         }
         if self.is_user(did) {
             return self.crosses_not(ty, span);
@@ -165,15 +175,6 @@ impl<'tcx> Resolver<'tcx> {
         let mut arguments = Vec::new();
         for input in *inputs {
             let argument = self.converted(input, span, within)?;
-            // What the platform hands a callback is typed only by the closure: a dictionary
-            // it hands over is an object of no declared shape.
-            if takes_dictionary(&argument) {
-                self.error(
-                    span,
-                    format!("rydshift: a closure the platform calls cannot take `{input}`, which holds a dictionary"),
-                );
-                return None;
-            }
             if let Some(fault) = unreceivable(&argument) {
                 self.error(span, fault.message(input));
                 return None;
@@ -248,56 +249,61 @@ impl<'tcx> Resolver<'tcx> {
     }
 }
 
-/// Whether a value converted by `conversion` is, or holds, a dictionary.
-fn takes_dictionary(conversion: &Conversion) -> bool {
+/// What a value the platform gives cannot hold.
+pub(super) enum Unreceivable {
+    /// A union with members WebIDL calls indistinguishable: nothing in a value tells which it
+    /// is.
+    Indistinguishable,
+}
+
+/// Whether `conversion` refers back to `target`.
+fn conversion_recurses(conversion: &Conversion, target: rydshift_ir::symbol::SymbolId) -> bool {
     match conversion {
-        Conversion::Dictionary { .. } => true,
-        Conversion::Optional(inner) | Conversion::Sequence(inner) | Conversion::Record(inner) => {
-            takes_dictionary(inner)
-        }
+        Conversion::Recurse(adt) => *adt == target,
+        Conversion::Recursive { value, .. }
+        | Conversion::Optional(value)
+        | Conversion::Sequence(value)
+        | Conversion::Record(value)
+        | Conversion::Attempt { value, .. }
+        | Conversion::Promise { value, .. }
+        | Conversion::Detected { value, .. } => conversion_recurses(value, target),
+        Conversion::Dictionary { members, .. } => members
+            .iter()
+            .any(|member| conversion_recurses(&member.conversion, target)),
         Conversion::Union { variants, .. } => variants
             .iter()
-            .any(|variant| takes_dictionary(&variant.conversion)),
-        Conversion::Detected { value, .. } => takes_dictionary(value),
-        Conversion::Arguments { fields, .. } => fields.iter().any(takes_dictionary),
+            .any(|variant| conversion_recurses(&variant.conversion, target)),
+        Conversion::Arguments { fields, .. } | Conversion::Tuple(fields) => fields
+            .iter()
+            .any(|field| conversion_recurses(field, target)),
+        Conversion::Callback {
+            arguments, output, ..
+        } => {
+            arguments
+                .iter()
+                .any(|argument| conversion_recurses(argument, target))
+                || conversion_recurses(output, target)
+        }
         Conversion::Same
         | Conversion::Char
         | Conversion::Unit
         | Conversion::Wide { .. }
+        | Conversion::Bigint { .. }
         | Conversion::Bytes
         | Conversion::Enumeration { .. }
-        | Conversion::Callback { .. }
-        | Conversion::Attempt { .. }
-        | Conversion::Promise { .. }
         | Conversion::Present { .. }
+        | Conversion::Token(_)
         | Conversion::Future
-        | Conversion::Token
         | Conversion::Entry(_) => false,
     }
-}
-
-/// What a value the platform gives cannot hold.
-pub(super) enum Unreceivable {
-    /// A union with a variant that cannot be told apart: one only handed to the platform.
-    Untold,
-    /// A closure: a function of the platform's is a host function value.
-    Closure,
-    /// A feature's token, which detection makes.
-    Token,
 }
 
 impl Unreceivable {
     /// What the platform gives a value of `ty` with this in it.
     pub(super) fn message(&self, ty: impl std::fmt::Display) -> String {
         match self {
-            Unreceivable::Untold => format!(
-                "rydshift: the platform gives `{ty}`, which holds a union with a variant that cannot be told apart"
-            ),
-            Unreceivable::Closure => format!(
-                "rydshift: the platform gives `{ty}`, which holds a closure: a function of the platform's is a host function"
-            ),
-            Unreceivable::Token => format!(
-                "rydshift: the platform gives `{ty}`, which holds a feature's token: only detection makes one"
+            Unreceivable::Indistinguishable => format!(
+                "rydshift: the platform gives `{ty}`, which holds a union with members WebIDL calls indistinguishable, and nothing in its value tells which it is"
             ),
         }
     }
@@ -307,63 +313,44 @@ impl Unreceivable {
 pub(super) fn unreceivable(conversion: &Conversion) -> Option<Unreceivable> {
     match conversion {
         Conversion::Union { variants, .. } => {
-            variants.iter().find_map(|variant| match variant.test {
-                None => Some(Unreceivable::Untold),
-                Some(_) => unreceivable(&variant.conversion),
-            })
+            for (index, variant) in variants.iter().enumerate() {
+                if variants.iter().skip(index.saturating_add(1)).any(|other| {
+                    variant
+                        .tests
+                        .iter()
+                        .any(|test| other.tests.iter().any(|then| test.overlaps(then)))
+                }) {
+                    return Some(Unreceivable::Indistinguishable);
+                }
+            }
+            variants
+                .iter()
+                .find_map(|variant| unreceivable(&variant.conversion))
         }
         Conversion::Optional(inner) | Conversion::Sequence(inner) | Conversion::Record(inner) => {
             unreceivable(inner)
         }
+        Conversion::Recursive { value, .. } => unreceivable(value),
         Conversion::Dictionary { members, .. } => members
             .iter()
             .find_map(|member| unreceivable(&member.conversion)),
-        Conversion::Arguments { fields, .. } => fields.iter().find_map(unreceivable),
+        Conversion::Arguments { fields, .. } | Conversion::Tuple(fields) => {
+            fields.iter().find_map(unreceivable)
+        }
         Conversion::Attempt { value, .. }
         | Conversion::Promise { value, .. }
         | Conversion::Detected { value, .. } => unreceivable(value),
-        Conversion::Callback { .. } => Some(Unreceivable::Closure),
-        Conversion::Token => Some(Unreceivable::Token),
-        Conversion::Entry(_) => Some(Unreceivable::Closure),
+        Conversion::Callback { .. } | Conversion::Entry(_) | Conversion::Recurse(_) => None,
         Conversion::Same
         | Conversion::Char
         | Conversion::Unit
         | Conversion::Wide { .. }
+        | Conversion::Bigint { .. }
         | Conversion::Bytes
         | Conversion::Enumeration { .. }
         | Conversion::Present { .. }
+        | Conversion::Token(_)
         | Conversion::Future => None,
-    }
-}
-
-/// Whether a value handed to the platform, converted by `conversion`, holds a feature's token
-/// inside it: a token a binding takes is checked by rustc and never handed over.
-pub(super) fn holds_token(conversion: &Conversion) -> bool {
-    match conversion {
-        Conversion::Token => true,
-        Conversion::Entry(_) => false,
-        Conversion::Optional(inner) | Conversion::Sequence(inner) | Conversion::Record(inner) => {
-            holds_token(inner)
-        }
-        Conversion::Dictionary { members, .. } => {
-            members.iter().any(|member| holds_token(&member.conversion))
-        }
-        Conversion::Union { variants, .. } => variants
-            .iter()
-            .any(|variant| holds_token(&variant.conversion)),
-        Conversion::Detected { value, .. } => holds_token(value),
-        Conversion::Arguments { fields, .. } => fields.iter().any(holds_token),
-        Conversion::Same
-        | Conversion::Char
-        | Conversion::Unit
-        | Conversion::Wide { .. }
-        | Conversion::Bytes
-        | Conversion::Enumeration { .. }
-        | Conversion::Callback { .. }
-        | Conversion::Attempt { .. }
-        | Conversion::Promise { .. }
-        | Conversion::Present { .. }
-        | Conversion::Future => false,
     }
 }
 
@@ -374,6 +361,7 @@ pub(super) fn holds_arguments(conversion: &Conversion) -> bool {
         Conversion::Optional(inner) | Conversion::Sequence(inner) | Conversion::Record(inner) => {
             holds_arguments(inner)
         }
+        Conversion::Recursive { value, .. } => holds_arguments(value),
         Conversion::Dictionary { members, .. } => members
             .iter()
             .any(|member| holds_arguments(&member.conversion)),
@@ -386,15 +374,29 @@ pub(super) fn holds_arguments(conversion: &Conversion) -> bool {
         Conversion::Callback {
             arguments, output, ..
         } => arguments.iter().any(holds_arguments) || holds_arguments(output),
+        Conversion::Tuple(parts) => parts.iter().any(holds_arguments),
         Conversion::Same
         | Conversion::Char
         | Conversion::Unit
         | Conversion::Wide { .. }
+        | Conversion::Bigint { .. }
         | Conversion::Bytes
         | Conversion::Enumeration { .. }
         | Conversion::Present { .. }
         | Conversion::Future
-        | Conversion::Token
-        | Conversion::Entry(_) => false,
+        | Conversion::Token(_)
+        | Conversion::Entry(_)
+        | Conversion::Recurse(_) => false,
     }
+}
+
+/// Whether an arguments struct can be flattened recursively into one operation call.
+pub(super) fn flattenable_arguments(conversion: &Conversion) -> bool {
+    let Conversion::Arguments { fields, .. } = conversion else {
+        return false;
+    };
+    fields.iter().all(|field| match field {
+        Conversion::Arguments { .. } => flattenable_arguments(field),
+        other => !holds_arguments(other),
+    })
 }

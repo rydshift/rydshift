@@ -237,6 +237,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StringFunction::AsBytes
                 | StringFunction::ToAsciiUppercase
                 | StringFunction::ToAsciiLowercase
+                | StringFunction::MakeAsciiUppercase
+                | StringFunction::MakeAsciiLowercase
                 | StringFunction::EqIgnoreAsciiCase
                 | StringFunction::Index
                 | StringFunction::Truncate
@@ -272,6 +274,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | VecFunction::First
                 | VecFunction::IsEmpty
                 | VecFunction::AsSlice
+                | VecFunction::IntoBoxedSlice
                 | VecFunction::IntoVec
                 | VecFunction::Capacity
                 | VecFunction::Reserve
@@ -343,8 +346,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | MemFunction::Drop
                 | MemFunction::Forget
                 | MemFunction::ManuallyDrop
+                | MemFunction::UnsafeCell
                 | MemFunction::MaybeUninitNew
-                | MemFunction::Discriminant,
+                | MemFunction::Discriminant
+                | MemFunction::FunctionAddressEq,
             ) => Vec::new(),
             StdItem::Range(
                 RangeFunction::Inclusive

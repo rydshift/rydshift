@@ -1,0 +1,33 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./process_abort.std-locations.ts";
+import { Fmt, print, eprint, Io, Process, unwinding } from "@rydshift/mirror";
+import { drop } from "../kit.ts";
+import type { Loud } from "../kit.ts";
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function main(): undefined {
+	const _guard: Loud = { 0: "guard" } satisfies Loud;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["a whole line\n"], [], []));
+			eprint(Fmt.compose(["to stderr\n"], [], []));
+			print(Fmt.compose(["a line never ended"], [], []));
+			Io.abort();
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(_guard);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(_guard);
+			}
+		}
+	}
+}
+Process.run(main);

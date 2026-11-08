@@ -3,6 +3,10 @@
 /// What the exports stand on.
 pub const SUPPORT: &str = include_str!("support.rs");
 
+/// The atomics of 128 bits an island compiled for WebAssembly declares, a module of the support
+/// written for that family alone.
+pub const WIDE_ATOMICS: &str = include_str!("wide_atomics.rs");
+
 /// The island's half of the byte codec, a module tree: each file by its path in the tree.
 pub const WIRE: [(&str, &str); 4] = [
     ("mod.rs", include_str!("wire/mod.rs")),

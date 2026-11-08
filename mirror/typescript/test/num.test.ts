@@ -75,6 +75,12 @@ describe("integer namespaces", () => {
     expect(Usize.toString(Usize.MAX)).toBe("18446744073709551615");
     expect(Isize.toString(Isize.wrappingAdd(Isize.MAX, 1))).toBe("-9223372036854775808");
     expect(Isize.overflowingAdd(Isize.MAX, 1)).toEqual([Isize.MIN, true]);
+    expect(Usize.toString(Usize.sub(9_007_199_254_740_993n, 1))).toBe("9007199254740992");
+    expect(Isize.toString(Isize.add(-9_007_199_254_740_993n, 1))).toBe("-9007199254740992");
+    expect(Isize.toString(Isize.neg(9_007_199_254_740_993n))).toBe("-9007199254740993");
+    expect(Isize.toString(Isize.saturatingAdd(Isize.MAX, 1))).toBe("9223372036854775807");
+    expect(Isize.toString(Isize.saturatingMul(Isize.MAX, Isize.MAX))).toBe("9223372036854775807");
+    expect(Usize.toString(Usize.saturatingSub(Usize.MAX, 1))).toBe("18446744073709551614");
     expect(U32.bitAnd(0xffff_0000, 0x0f0f_0f0f)).toBe(0x0f0f_0000);
     expect(U32.not(0)).toBe(0xffff_ffff);
     expect(I8.absDiff(-128, 127)).toBe(255);

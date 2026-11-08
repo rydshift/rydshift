@@ -206,7 +206,7 @@ public final class LocalKey<Value>: @unchecked Sendable {
 }
 
 /// `thread::AccessError`: a key read as its thread destroys its values.
-public struct AccessError: Sendable {
+public struct AccessError: Sendable, Equatable {
     /// Rust's `panic_access_error`: `with` of a key its thread has destroyed.
     static func raised() throws(Panic) -> Never {
         try Panics.raise(
@@ -231,6 +231,11 @@ public struct AccessError: Sendable {
             try formatter.pad(Str("already destroyed"))
         }
     }
+
+    /// Derived, of a value with no fields.
+    public typealias Clone = Copied<AccessError>
+    public typealias Copy = Copied<AccessError>
+    public typealias PartialEq = Primitive<AccessError>
 }
 
 // What a key of a `Cell` gives and takes, as Rust's `LocalKey<Cell<T>>` does.

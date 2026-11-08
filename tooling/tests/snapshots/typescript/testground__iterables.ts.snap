@@ -1,0 +1,2180 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, ok, err, unwrapSome, panicArguments, unwinding, Option, Result, Tuple, Range, ref, deref, Discriminant, HashMap, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter, ChainIter } from "@rydshift/mirror";
+import { drop_4 } from "./kit.ts";
+import type { Tick } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/iterables.rs", 63, 18);
+const panicSite1 = Location.at("tooling/testground/src/iterables.rs", 63, 9);
+const panicSite2 = Location.at("tooling/testground/src/iterables.rs", 69, 36);
+const panicSite3 = Location.at("tooling/testground/src/iterables.rs", 91, 9);
+const panicSite4 = Location.at("tooling/testground/src/iterables.rs", 173, 9);
+const panicSite5 = Location.at("tooling/testground/src/iterables.rs", 177, 9);
+const panicSite6 = Location.at("tooling/testground/src/iterables.rs", 181, 9);
+const panicSite7 = Location.at("tooling/testground/src/iterables.rs", 218, 9);
+function dropGlue0(value: Tick): void {
+	drop_4(value);
+}
+function dropGlue1(value: Option<Tick>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue2(value: Tick[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue3(value: Tick[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue4(value: Books): void {
+	drop(value);
+}
+function dropGlue5(value: Failing): void {
+	drop_2(value);
+}
+type Shelf = {
+	books: number[];
+};
+type Books = {
+	books: number[];
+};
+export function next(self: Books): Option<number> {
+	return Vec.pop(self.books);
+}
+export function drop(self: Books): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(self.books))] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop books with ", " left\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function intoIter(self: Shelf): Books {
+	return { books: self.books } satisfies Books;
+}
+type Countdown = {
+	0: number;
+};
+export function next2(self: Countdown): Option<number> {
+	const try_: Option<number> = U32.checkedSub(self[0], 1);
+	if (try_ === null) {
+		return null;
+	}
+	const value: number = unwrapSome<number>(try_);
+	self[0] = value;
+	return some(self[0]);
+}
+function shelf(books: number[] | SliceMut<number>): Shelf {
+	return { books: Vec.made(Vec.toVec(books, U32.Clone), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf;
+}
+function looped<
+	J,
+	Associated0
+>(values: J, dictionary1: {
+	readonly intoIter: (value: J) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: J) => void): number {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let total: number = 0;
+			live = false;
+			const iterator: Associated0 = dictionary1.intoIter(values);
+			{
+				let unwound = false;
+				try {
+					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0)) {
+						const value: number = item;
+						total = U32.add(total, U32.Mul.mul(value, 10, panicSite0), panicSite1);
+					}
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(iterator);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(iterator);
+						}
+					}
+				}
+			}
+			return total;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			}
+		}
+	}
+}
+function gathered<
+	J,
+	Associated0
+>(values: J, dictionary1: {
+	readonly intoIter: (value: J) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: J) => void): number[] {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held: Associated0 = dictionary1.intoIter(values);
+			let s!: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = (value: number): number => {
+						return U32.Add.add(value, 1, panicSite2);
+					};
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (dictionary1.IntoIter_drop !== void 0) {
+								dictionary1.IntoIter_drop(held);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (dictionary1.IntoIter_drop !== void 0) {
+								dictionary1.IntoIter_drop(held);
+							}
+						}
+					}
+				}
+			}
+			return Iter.collectVec(Iter.map(Iter.fromRecordHybrid(held, dictionary1.intoIter_0, dictionary1.IntoIter_drop), s), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			}
+		}
+	}
+}
+function appended<
+	J,
+	Associated0
+>(values: J, dictionary1: {
+	readonly intoIter: (value: J) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: J) => void): number[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: ArrayIter<number> = Vec.intoIter<number>([0] satisfies number[], void 0, "positional");
+			live = false;
+			const iterable = dictionary1;
+			return Iter.collectVec(Iter.chain(s, Iter.fromRecordHybrid(iterable.intoIter(values), iterable.intoIter_0, iterable.IntoIter_drop)), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			}
+		}
+	}
+}
+function firstOf<
+	J,
+	Associated0,
+	Associated1
+>(values: J, dictionary1: {
+	readonly intoIter: (value: J) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Associated1>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Associated1>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: J) => void): Option<Associated1> {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let tmp!: Associated0 | undefined;
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const t: Associated0 = dictionary1.intoIter(values);
+					tmp = t;
+					return Iter.next(Iter.fromRecordHybrid(t, dictionary1.intoIter_0));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							if (dictionary1.IntoIter_drop !== void 0) {
+								dictionary1.IntoIter_drop(tmp);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							if (dictionary1.IntoIter_drop !== void 0) {
+								dictionary1.IntoIter_drop(tmp);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			}
+		}
+	}
+}
+function nextProjected<
+	J,
+	Associated0,
+	Associated1
+>(iterator: Associated0, dictionary1: {
+	readonly intoIter: (value: J) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Associated1>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Associated1>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: J) => void): Option<Associated1> {
+	return Iter.next(Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0));
+}
+function firstTick<
+	J,
+	Associated0
+>(values: J, dictionary1: {
+	readonly intoIter: (value: J) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Tick>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Tick>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Tick>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Tick) => Folded): Folded;
+		readonly Item_drop?: ((value: Tick) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: Tick) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: Tick) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: J) => void): number {
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			live = false;
+			let iterator: Associated0 = dictionary1.intoIter(values);
+			{
+				let unwound3 = false;
+				try {
+					const held: Option<Tick> = Iter.next(Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0));
+					let s!: {
+						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+					let live2 = true;
+					{
+						let unwound2 = false;
+						try {
+							s = (tick: Tick): number => {
+								{
+									let unwound = false;
+									try {
+										return tick[0];
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											dropGlue0(tick);
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											dropGlue0(tick);
+										}
+									}
+								}
+							};
+							live2 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live2) {
+									dropGlue1(held);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live2) {
+									dropGlue1(held);
+								}
+							}
+						}
+					}
+					return Option.mapOr(held, 0, s);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(iterator);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(iterator);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			}
+		}
+	}
+}
+function addMut<
+	Iterable,
+	Associated0
+>(values: Iterable, dictionary1: {
+	readonly intoIter: (value: Iterable) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Ref<number>>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Ref<number>>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Ref<number>>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Ref<number>) => Folded): Folded;
+		readonly Item_drop?: ((value: Ref<number>) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: Ref<number>) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: Ref<number>) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: Iterable) => void): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const iterator: Associated0 = dictionary1.intoIter(values);
+			{
+				let unwound = false;
+				try {
+					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0)) {
+						const value: Ref<number> = item;
+						value.v = I32.add(value.v, 10, panicSite3);
+					}
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(iterator);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(iterator);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			}
+		}
+	}
+}
+function sumShared<
+	Iterable,
+	Associated0
+>(values: Iterable, dictionary1: {
+	readonly intoIter: (value: Iterable) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: Iterable) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.sum(Iter.copied(Iter.fromRecordHybrid(dictionary1.intoIter(values), dictionary1.intoIter_0, dictionary1.IntoIter_drop)), I32);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			}
+		}
+	}
+}
+function sumOwned<
+	Iterable,
+	Associated0
+>(values: Iterable, dictionary1: {
+	readonly intoIter: (value: Iterable) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: Iterable) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.sum(Iter.fromRecordHybrid(dictionary1.intoIter(values), dictionary1.intoIter_0, dictionary1.IntoIter_drop), I32);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(values);
+					}
+				}
+			}
+		}
+	}
+}
+function programsOwn(): undefined {
+	let values: number[] = Vec.made([0] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const s: number[] = values;
+	const iterable = impl2;
+	Vec.extend(s, Iter.fromRecordHybrid(iterable.intoIter(shelf([1, 2] satisfies number[])), iterable.intoIter_0, iterable.IntoIter_drop));
+	const s2: number[] = values;
+	const iterable2 = {
+		intoIter: (value: Countdown) => {
+			return value;
+		},
+		intoIter_0: { next: (iterator: Countdown) => {
+			return next2(iterator);
+		} }
+	};
+	Vec.extend(s2, Iter.fromRecordHybrid(iterable2.intoIter({ 0: 2 } satisfies Countdown), iterable2.intoIter_0));
+	let set: BTreeSet<number> = BTreeSet.new(U32.Ord) satisfies BTreeSet<number>;
+	const s3: BTreeSet<number> = set;
+	const iterable3 = impl2;
+	BTreeSet.extend(s3, Iter.fromRecordHybrid(iterable3.intoIter(shelf([5, 3] satisfies number[])), iterable3.intoIter_0, iterable3.IntoIter_drop));
+	let deque: VecDeque<number> = VecDeque.new({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies VecDeque<number>;
+	const s4: VecDeque<number> = deque;
+	const iterable4 = {
+		intoIter: (value: Countdown) => {
+			return value;
+		},
+		intoIter_0: { next: (iterator: Countdown) => {
+			return next2(iterator);
+		} }
+	};
+	VecDeque.extend(s4, Iter.fromRecordHybrid(iterable4.intoIter({ 0: 2 } satisfies Countdown), iterable4.intoIter_0));
+	const iterable5 = impl2;
+	const collected: number[] = Iter.collectVec(Iter.fromRecordHybrid(iterable5.intoIter(shelf([7, 8] satisfies number[])), iterable5.intoIter_0, iterable5.IntoIter_drop), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const map: HashMap<number, number, RandomState> = Iter.collectHashMap(Iter.map(Iter.fromRecordHybrid({ 0: 2 } satisfies Countdown, { next: (iterator: Countdown) => {
+		return next2(iterator);
+	} }), (value: number): [number, number] => {
+		return [value, value] satisfies [number, number];
+	}), U32.Hash, {
+		...U32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v!: Arguments;
+	const args: [number | bigint, number[], BTreeSet<number>, VecDeque<number>, number[]] = [
+		IntegerCrossing.wideHybrid(HashMap.len(map)),
+		values,
+		set,
+		deque,
+		collected
+	] satisfies [number | bigint, number[], BTreeSet<number>, VecDeque<number>, number[]];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args[2], BTreeSet.Debug(U32.Debug).fmt),
+		Fmt.arg(args[3], VecDeque.Debug(U32.Debug).fmt),
+		Fmt.arg(args[4], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args[0], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, number, number, number, number, number] = [
+		looped(shelf([1, 2] satisfies number[]), impl2),
+		looped(Vec.made([3, 4] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), {
+			intoIter: (value: number[]) => {
+				return Vec.intoIter<number>(value, void 0, "positional");
+			},
+			intoIter_0: {
+				next: (iterator: ArrayIter<number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					});
+				}
+			}
+		}),
+		looped([5, 6] satisfies number[], {
+			intoIter: (value: number[]) => {
+				return Vec.intoIter<number>(value, void 0, "positional");
+			},
+			intoIter_0: {
+				next: (iterator: ArrayIter<number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+						return IntegerCrossing.wideHybrid(crossed4);
+					}, (crossed5) => {
+						return Option.map(crossed5, (crossed6) => {
+							return IntegerCrossing.wideHybrid(crossed6);
+						});
+					});
+				}
+			}
+		}),
+		looped(some(7), {
+			intoIter: (value: Option<number>) => {
+				return Option.intoIter<number>(value);
+			},
+			intoIter_0: {
+				next: (iterator: ArrayIter<number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+						return IntegerCrossing.wideHybrid(crossed7);
+					}, (crossed8) => {
+						return Option.map(crossed8, (crossed9) => {
+							return IntegerCrossing.wideHybrid(crossed9);
+						});
+					});
+				}
+			}
+		}),
+		looped({ 0: 3 } satisfies Countdown, {
+			intoIter: (value: Countdown) => {
+				return value;
+			},
+			intoIter_0: { next: (iterator: Countdown) => {
+				return next2(iterator);
+			} }
+		}),
+		looped(Range.new<number>(1, 4), {
+			intoIter: (value: Range<number>) => {
+				return value;
+			},
+			intoIter_0: {
+				next: (iterator: Range<number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: Range<number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+						return IntegerCrossing.wideHybrid(crossed10);
+					}, (crossed11) => {
+						return Option.map(crossed11, (crossed12) => {
+							return IntegerCrossing.wideHybrid(crossed12);
+						});
+					});
+				}
+			}
+		})
+	] satisfies [number, number, number, number, number, number];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], U32.Display.fmt),
+		Fmt.arg(args3[1], U32.Display.fmt),
+		Fmt.arg(args3[2], U32.Display.fmt),
+		Fmt.arg(args3[3], U32.Display.fmt),
+		Fmt.arg(args3[4], U32.Display.fmt),
+		Fmt.arg(args3[5], U32.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const tree: BTreeMap<number, number> = Iter.collectBTreeMap(Vec.intoIter<[number, number]>([[1, 10] satisfies [number, number], [2, 20] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), U32.Ord, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [number[], number[], number[], number[]] = [
+		gathered(shelf([
+			1,
+			2,
+			3
+		] satisfies number[]), impl2),
+		gathered(Vec.made([4, 5] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), {
+			intoIter: (value: number[]) => {
+				return Vec.intoIter<number>(value, void 0, "positional");
+			},
+			intoIter_0: {
+				next: (iterator: ArrayIter<number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+						return IntegerCrossing.wideHybrid(crossed13);
+					}, (crossed14) => {
+						return Option.map(crossed14, (crossed15) => {
+							return IntegerCrossing.wideHybrid(crossed15);
+						});
+					});
+				}
+			}
+		}),
+		gathered({ 0: 2 } satisfies Countdown, {
+			intoIter: (value: Countdown) => {
+				return value;
+			},
+			intoIter_0: { next: (iterator: Countdown) => {
+				return next2(iterator);
+			} }
+		}),
+		gathered(Iter.copied(BTreeMap.values(tree)), {
+			intoIter: (value: MapIter<number, number>) => {
+				return value;
+			},
+			intoIter_0: {
+				next: (iterator: MapIter<number, number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: MapIter<number, number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+						return IntegerCrossing.wideHybrid(crossed16);
+					}, (crossed17) => {
+						return Option.map(crossed17, (crossed18) => {
+							return IntegerCrossing.wideHybrid(crossed18);
+						});
+					});
+				}
+			}
+		})
+	] satisfies [number[], number[], number[], number[]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args5[1], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args5[2], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args5[3], Vec.Debug(U32.Debug).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number[], number[], Option<number>, Option<string>] = [
+		appended(shelf([7, 8] satisfies number[]), impl2),
+		appended(null, {
+			intoIter: (value: Option<number>) => {
+				return Option.intoIter<number>(value);
+			},
+			intoIter_0: {
+				next: (iterator: ArrayIter<number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+						return IntegerCrossing.wideHybrid(crossed19);
+					}, (crossed20) => {
+						return Option.map(crossed20, (crossed21) => {
+							return IntegerCrossing.wideHybrid(crossed21);
+						});
+					});
+				}
+			}
+		}),
+		firstOf(shelf([9] satisfies number[]), impl2),
+		firstOf(Vec.made(["a", "b"] satisfies string[], {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), {
+			intoIter: (value: string[]) => {
+				return Vec.intoIter<string>(value, void 0, "positional");
+			},
+			intoIter_0: {
+				next: (iterator: ArrayIter<string>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<string>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed22) => {
+						return IntegerCrossing.wideHybrid(crossed22);
+					}, (crossed23) => {
+						return Option.map(crossed23, (crossed24) => {
+							return IntegerCrossing.wideHybrid(crossed24);
+						});
+					});
+				}
+			}
+		})
+	] satisfies [number[], number[], Option<number>, Option<string>];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args7[1], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args7[2], Option.Debug(U32.Debug).fmt),
+		Fmt.arg(args7[3], Option.Debug(Str.Debug).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let projected: Books = intoIter(shelf([10] satisfies number[]));
+	{
+		let unwound7 = false;
+		try {
+			let v5!: Arguments;
+			const args9: [Option<number>] = [nextProjected<Shelf, Books, number>(projected, impl2)] satisfies [Option<number>];
+			const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			let v6!: Arguments;
+			const s5: Range<number> = Range.new<number>(0, 2);
+			const iterable6 = impl2;
+			const s7: number[] = Iter.collectVec(Iter.chain(s5, Iter.fromRecordHybrid(iterable6.intoIter(shelf([5] satisfies number[])), iterable6.intoIter_0, iterable6.IntoIter_drop)), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			const s6: Range<number> = Range.new<number>(0, 9);
+			const iterable7 = impl2;
+			const args11: [number[], [number, number][]] = [s7, Iter.collectVec(Iter.zip(s6, Iter.fromRecordHybrid(iterable7.intoIter(shelf([5, 6] satisfies number[])), iterable7.intoIter_0, iterable7.IntoIter_drop)), void 0, {
+				size: 8,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "(i32, u32)",
+				identity: "a720790d53fc65bc6a257c1fd1f7636a",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			})] satisfies [number[], [number, number][]];
+			const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args11[1], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, U32.Debug])).fmt)] satisfies Argument[];
+			v6 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+			const iterable8 = impl2;
+			const shelves: number[] = Iter.collectVec(Iter.flatMapInto<number, Shelf, number>(Range.new<number>(1, 3), (count: number): Shelf => {
+				return { books: Iter.collectVec(Range.new<number>(0, count), void 0, {
+					size: 4,
+					align: 4,
+					copy: true,
+					freeze: true,
+					name: "u32",
+					identity: "79f19461b401588885a89e43144b08f1",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}) } satisfies Shelf;
+			}, "keeps", (value: Shelf) => {
+				return Iter.fromRecordHybrid(iterable8.intoIter(value), iterable8.intoIter_0, iterable8.IntoIter_drop);
+			}), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			const iterable9 = impl2;
+			const nested: number[] = Iter.collectVec(Iter.flattenInto<Shelf, number>(Vec.intoIter<Shelf>(Vec.made([shelf([1] satisfies number[]), shelf([2, 3] satisfies number[])] satisfies Shelf[], {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "testground::iterables::Shelf",
+				identity: "f1beceab412cee308318a255e6aab091",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			})), "keeps", (value: Shelf) => {
+				return Iter.fromRecordHybrid(iterable9.intoIter(value), iterable9.intoIter_0, iterable9.IntoIter_drop);
+			}), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let v7!: Arguments;
+			const args13: [number[], number[]] = [shelves, nested] satisfies [number[], number[]];
+			const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args13[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v7 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v7);
+			const s8: Range<number> = Range.new<number>(1, 3);
+			const iterable10 = impl2;
+			let partly: ChainIter<number> = Iter.chain(s8, Iter.fromRecordHybrid(iterable10.intoIter(shelf([
+				4,
+				5,
+				6
+			] satisfies number[])), iterable10.intoIter_0, iterable10.IntoIter_drop));
+			let live = true;
+			{
+				let unwound6 = false;
+				try {
+					let v8!: Arguments;
+					const args15: [Option<number>] = [Iter.nth(partly, IntegerCrossing.narrowHybrid(3))] satisfies [Option<number>];
+					const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v8 = Fmt.compose(["", "\n"], args16, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v8);
+					live = false;
+					Iter.drop(partly);
+					let v9!: Arguments;
+					const s12: unknown = Vec.new() satisfies unknown;
+					const held2: Tick = { 0: 1 } satisfies Tick;
+					let s10!: Tick;
+					let s11!: Tick;
+					let live3 = true;
+					{
+						let unwound2 = false;
+						try {
+							const held: Tick = { 0: 2 } satisfies Tick;
+							let s9!: Tick;
+							let live2 = true;
+							{
+								let unwound = false;
+								try {
+									s9 = { 0: 3 } satisfies Tick;
+									live2 = false;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live2) {
+											dropGlue0(held);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live2) {
+											dropGlue0(held);
+										}
+									}
+								}
+							}
+							s10 = held;
+							s11 = s9;
+							live3 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live3) {
+									dropGlue0(held2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live3) {
+									dropGlue0(held2);
+								}
+							}
+						}
+					}
+					const s16: number = firstTick(Vec.made([
+						held2,
+						s10,
+						s11
+					] satisfies Tick[], {
+						size: 1,
+						align: 1,
+						copy: false,
+						freeze: true,
+						name: "testground::kit::Tick",
+						identity: "0bfd127cc32dd230684238183f76b188",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), {
+						intoIter: (value: Tick[]) => {
+							return Vec.intoIter<Tick>(value, dropGlue0);
+						},
+						intoIter_0: {
+							next: (iterator: ArrayIter<Tick>) => {
+								return Iter.next(iterator);
+							},
+							sizeHint: (iterator: ArrayIter<Tick>) => {
+								return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed25) => {
+									return IntegerCrossing.wideHybrid(crossed25);
+								}, (crossed26) => {
+									return Option.map(crossed26, (crossed27) => {
+										return IntegerCrossing.wideHybrid(crossed27);
+									});
+								});
+							},
+							Item_drop: dropGlue0
+						},
+						IntoIter_drop: (value: ArrayIter<Tick>): void => {
+							Iter.drop(value);
+						},
+						Item_drop: dropGlue0
+					}, dropGlue2);
+					const held4: Tick = { 0: 4 } satisfies Tick;
+					let s14!: Tick;
+					let s15!: Tick;
+					let live5 = true;
+					{
+						let unwound4 = false;
+						try {
+							const held3: Tick = { 0: 5 } satisfies Tick;
+							let s13!: Tick;
+							let live4 = true;
+							{
+								let unwound3 = false;
+								try {
+									s13 = { 0: 6 } satisfies Tick;
+									live4 = false;
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (live4) {
+											dropGlue0(held3);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (live4) {
+											dropGlue0(held3);
+										}
+									}
+								}
+							}
+							s14 = held3;
+							s15 = s13;
+							live5 = false;
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (live5) {
+									dropGlue0(held4);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (live5) {
+									dropGlue0(held4);
+								}
+							}
+						}
+					}
+					const args17: [number, number] = [s16, firstTick([
+						held4,
+						s14,
+						s15
+					] satisfies Tick[], {
+						intoIter: (value: Tick[]) => {
+							return Vec.intoIter<Tick>(value, dropGlue0);
+						},
+						intoIter_0: {
+							next: (iterator: ArrayIter<Tick>) => {
+								return Iter.next(iterator);
+							},
+							sizeHint: (iterator: ArrayIter<Tick>) => {
+								return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed28) => {
+									return IntegerCrossing.wideHybrid(crossed28);
+								}, (crossed29) => {
+									return Option.map(crossed29, (crossed30) => {
+										return IntegerCrossing.wideHybrid(crossed30);
+									});
+								});
+							},
+							Item_drop: dropGlue0
+						},
+						IntoIter_drop: (value: ArrayIter<Tick>): void => {
+							Iter.drop(value);
+						},
+						Item_drop: dropGlue0
+					}, dropGlue3)] satisfies [number, number];
+					const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt), Fmt.arg(args17[1], U8.Display.fmt)] satisfies Argument[];
+					v9 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args18, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v9);
+					let v10!: Arguments;
+					const held5: Books = intoIter(shelf([1, 2] satisfies number[]));
+					let s17!: number[];
+					let live6 = true;
+					{
+						let unwound5 = false;
+						try {
+							s17 = [2, 1] satisfies number[];
+							live6 = false;
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (live6) {
+									dropGlue4(held5);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								if (live6) {
+									dropGlue4(held5);
+								}
+							}
+						}
+					}
+					const args19: [boolean] = [Iter.eq(Iter.fromRecordHybrid(held5, { next: (iterator: Books) => {
+						return next(iterator);
+					} }, dropGlue4), s17, {
+						...U32.PartialEq,
+						isEq: true
+					})] satisfies [boolean];
+					const args20: Argument[] = [Fmt.arg(args19[0], Bool.Debug.fmt)] satisfies Argument[];
+					v10 = Fmt.compose(["", "\n"], args20, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v10);
+					return;
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (live) {
+							Iter.drop(partly);
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (live) {
+							Iter.drop(partly);
+						}
+					}
+				}
+			}
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				dropGlue4(projected);
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				dropGlue4(projected);
+			}
+		}
+	}
+}
+function kinds(): undefined {
+	let vector: number[] = Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	addMut(vector, {
+		intoIter: (value: number[]) => {
+			return Vec.iterMut<number>(value);
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<Ref<number>>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<Ref<number>>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		}
+	});
+	let deque: VecDeque<number> = VecDeque.from([3, 4] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	addMut(deque, {
+		intoIter: (value: VecDeque<number>) => {
+			return VecDeque.iterMut(value);
+		},
+		intoIter_0: {
+			next: (iterator: Iter<Ref<number>>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: Iter<Ref<number>>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				}, (crossed5) => {
+					return Option.map(crossed5, (crossed6) => {
+						return IntegerCrossing.wideHybrid(crossed6);
+					});
+				});
+			}
+		}
+	});
+	loop: for (const item of VecDeque.iterMut(deque)) {
+		const value: Ref<number> = item;
+		value.v = I32.add(value.v, 1, panicSite4);
+	}
+	let tree: BTreeMap<number, number> = BTreeMap.from([[1, 5] satisfies [number, number], [2, 6] satisfies [number, number]] satisfies [number, number][], I32.Ord, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	loop2: for (const item2 of BTreeMap.iterMut(tree)) {
+		const item3: [number, Ref<number>] = item2;
+		let value2!: Ref<number>;
+		const patternValue = item3;
+		true && true && (value2 = patternValue[1], true);
+		value2.v = I32.add(value2.v, 10, panicSite5);
+	}
+	let table: HashMap<number, number, RandomState> = HashMap.from([[1, 7] satisfies [number, number], [2, 8] satisfies [number, number]] satisfies [number, number][], I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	loop3: for (const item4 of HashMap.iterMut(table)) {
+		const item5: [number, Ref<number>] = item4;
+		let value3!: Ref<number>;
+		const patternValue2 = item5;
+		true && true && (value3 = patternValue2[1], true);
+		value3.v = I32.add(value3.v, 10, panicSite6);
+	}
+	let v!: Arguments;
+	const args: [number, number[], VecDeque<number>, BTreeMap<number, number>] = [
+		Iter.sum(HashMap.values(table), I32),
+		vector,
+		deque,
+		tree
+	] satisfies [number, number[], VecDeque<number>, BTreeMap<number, number>];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args[2], VecDeque.Debug(I32.Debug).fmt),
+		Fmt.arg(args[3], BTreeMap.Debug(I32.Debug, I32.Debug).fmt),
+		Fmt.arg(args[0], I32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, number] = [sumOwned(ok(13), {
+		intoIter: (value: Result<number, number>) => {
+			return Result.intoIter<number, number>(value);
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+					return IntegerCrossing.wideHybrid(crossed7);
+				}, (crossed8) => {
+					return Option.map(crossed8, (crossed9) => {
+						return IntegerCrossing.wideHybrid(crossed9);
+					});
+				});
+			}
+		}
+	}), sumOwned(err(99), {
+		intoIter: (value: Result<number, number>) => {
+			return Result.intoIter<number, number>(value);
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+					return IntegerCrossing.wideHybrid(crossed10);
+				}, (crossed11) => {
+					return Option.map(crossed11, (crossed12) => {
+						return IntegerCrossing.wideHybrid(crossed12);
+					});
+				});
+			}
+		}
+	})] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number] = [sumShared(ok(14), {
+		intoIter: (value: Result<number, number>) => {
+			return Result.iter(value);
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+					return IntegerCrossing.wideHybrid(crossed13);
+				}, (crossed14) => {
+					return Option.map(crossed14, (crossed15) => {
+						return IntegerCrossing.wideHybrid(crossed15);
+					});
+				});
+			}
+		}
+	}), sumShared(err(98), {
+		intoIter: (value: Result<number, number>) => {
+			return Result.iter(value);
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+					return IntegerCrossing.wideHybrid(crossed16);
+				}, (crossed17) => {
+					return Option.map(crossed17, (crossed18) => {
+						return IntegerCrossing.wideHybrid(crossed18);
+					});
+				});
+			}
+		}
+	})] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let ok2: Result<number, number> = ok(15);
+	addMut(ref(() => {
+		return ok2;
+	}, (value4: Result<number, number>) => {
+		ok2 = value4;
+	}), {
+		intoIter: (value: Ref<Result<number, number>>) => {
+			return Result.iterMut(value, true);
+		},
+		intoIter_0: {
+			next: (iterator: Iter<Ref<number>>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: Iter<Ref<number>>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+					return IntegerCrossing.wideHybrid(crossed19);
+				}, (crossed20) => {
+					return Option.map(crossed20, (crossed21) => {
+						return IntegerCrossing.wideHybrid(crossed21);
+					});
+				});
+			}
+		}
+	});
+	const boxed: number[] = Vec.made([16, 17] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const shared: number[] = Vec.made([18, 19] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [number, number, Result<number, number>] = [
+		sumOwned(boxed, {
+			intoIter: (value: number[]) => {
+				return Vec.intoIter(value);
+			},
+			intoIter_0: {
+				next: (iterator: ArrayIter<number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed22) => {
+						return IntegerCrossing.wideHybrid(crossed22);
+					}, (crossed23) => {
+						return Option.map(crossed23, (crossed24) => {
+							return IntegerCrossing.wideHybrid(crossed24);
+						});
+					});
+				}
+			}
+		}),
+		sumShared(shared, {
+			intoIter: (value: number[]) => {
+				return Vec.iter(value);
+			},
+			intoIter_0: {
+				next: (iterator: ArrayIter<number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed25) => {
+						return IntegerCrossing.wideHybrid(crossed25);
+					}, (crossed26) => {
+						return Option.map(crossed26, (crossed27) => {
+							return IntegerCrossing.wideHybrid(crossed27);
+						});
+					});
+				}
+			}
+		}),
+		ok2
+	] satisfies [number, number, Result<number, number>];
+	const args8: Argument[] = [
+		Fmt.arg(args7[2], Result.Debug(I32.Debug, I32.Debug).fmt),
+		Fmt.arg(args7[0], I32.Display.fmt),
+		Fmt.arg(args7[1], I32.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	return;
+}
+export function main(): undefined {
+	programsOwn();
+	kinds();
+	return;
+}
+type Failing = {
+	given: boolean;
+};
+export function next3(self: Failing): Option<number> {
+	if (!!self.given) {
+		panicArguments(Fmt.compose(["no second value"], [], []), panicSite7);
+	}
+	self.given = true;
+	return some(1);
+}
+export function drop_2(self: Failing): undefined {
+	print(Fmt.compose(["drop failing\n"], [], []));
+	return;
+}
+export function panicCaseExtendNext(): undefined {
+	let values: number[] = Vec.made([0] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const s: number[] = values;
+	const iterable = {
+		intoIter: (value: Failing) => {
+			return value;
+		},
+		intoIter_0: { next: (iterator: Failing) => {
+			return next3(iterator);
+		} },
+		IntoIter_drop: dropGlue5
+	};
+	Vec.extend(s, Iter.fromRecordHybrid(iterable.intoIter({ given: false } satisfies Failing), iterable.intoIter_0, dropGlue5));
+	return;
+}
+export const impl0 = { next: (arg0: Books | Ref<Books>) => {
+	return next(deref(arg0));
+} };
+export const impl2 = {
+	intoIter: (arg0: Shelf) => {
+		return intoIter(arg0);
+	},
+	IntoIter_drop: dropGlue4,
+	intoIter_0: impl0
+};
+export const impl3 = { next: (arg0: Countdown | Ref<Countdown>) => {
+	return next2(deref(arg0));
+} };
+export const impl4 = { next: (arg0: Failing | Ref<Failing>) => {
+	return next3(deref(arg0));
+} };

@@ -10,6 +10,7 @@ use crate::runtime::panics;
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
+use crate::types::holds_remade;
 
 impl<'ir> Lowering<'ir, '_> {
     pub(super) fn repeat(
@@ -39,6 +40,14 @@ impl<'ir> Lowering<'ir, '_> {
             RepeatedValue::Copied => {
                 let repeated = self.value(value, out)?;
                 let repeated = self.spill_typed(repeated, &value.ty, span, out)?;
+                // A closure a copy makes again is made again for each element, which Swift's
+                // repeat would share.
+                if holds_remade(&value.ty) {
+                    let mut body = Vec::new();
+                    let copy = self.copy_of(repeated, &value.ty, &[], span, &mut body)?;
+                    body.push(Statement::Return(Some(copy)));
+                    return Some(each_position(count, int, element, body));
+                }
                 Some(SwiftExpression::Call {
                     callee: Box::new(SwiftExpression::TypeName(SwiftType::Named {
                         path: vec!["Swift".to_owned(), "Array".to_owned()],
@@ -60,30 +69,37 @@ impl<'ir> Lowering<'ir, '_> {
                 let mut body = Vec::new();
                 let made = self.value(value, &mut body)?;
                 body.push(Statement::Return(Some(made)));
-                let position = self.fresh("position");
-                let positions = SwiftExpression::Binary {
-                    operator: "..<",
-                    lhs: Box::new(SwiftExpression::Typed {
-                        literal: Literal::Integer {
-                            magnitude: 0,
-                            negative: false,
-                        },
-                        ty: int.clone(),
-                    }),
-                    rhs: Box::new(count),
-                };
-                Some(
-                    positions
-                        .member("map")
-                        .call(vec![SwiftExpression::Closure {
-                            params: vec![(position, int)],
-                            throws: Some(panics()),
-                            output: element,
-                            body,
-                        }])
-                        .tried(),
-                )
+                Some(each_position(count, int, element, body))
             }
         }
     }
+}
+
+/// The elements `body` makes, once for each position below `count`.
+fn each_position(
+    count: SwiftExpression,
+    int: SwiftType,
+    element: SwiftType,
+    body: Vec<Statement>,
+) -> SwiftExpression {
+    let positions = SwiftExpression::Binary {
+        operator: "..<",
+        lhs: Box::new(SwiftExpression::Typed {
+            literal: Literal::Integer {
+                magnitude: 0,
+                negative: false,
+            },
+            ty: int.clone(),
+        }),
+        rhs: Box::new(count),
+    };
+    positions
+        .member("map")
+        .call(vec![SwiftExpression::Closure {
+            params: vec![("_".to_owned(), int)],
+            throws: Some(panics()),
+            output: element,
+            body,
+        }])
+        .tried()
 }

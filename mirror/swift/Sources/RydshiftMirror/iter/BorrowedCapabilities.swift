@@ -8,6 +8,8 @@ public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
         self.place = place
     }
 
+    override var programIterator: Any? { place }
+
     override func nextImpl() throws(Panic) -> Witness.Item? { try Witness.next(place) }
     override func sizeHintImpl() throws(Panic) -> SizeHint { try Witness.sizeHint(place.value) }
     override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Item? {

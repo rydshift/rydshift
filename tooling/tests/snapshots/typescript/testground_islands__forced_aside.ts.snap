@@ -1,0 +1,234 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { U8, U32, U64, F64, Fmt, print, Island, Vec, assignInPlace, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import { dot, scale } from "./forced_aside/kernels.ts";
+import { at } from "./forced_aside/kernels/checked.ts";
+import { island } from "./testground_islands.island.ts";
+export function checksum(bytes: number[] | SliceMut<number>): number {
+	const call = Island.begin();
+	Island.vec(Island.u8).encode(call, bytes);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:258", call);
+	const value = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export type Accumulator = {
+	total: bigint;
+	count: number;
+};
+export const Accumulator = {
+	empty: function(): Accumulator {
+		return {
+			total: 0n,
+			count: 0
+		} satisfies Accumulator;
+	},
+	add: function(self: Accumulator, value: number): bigint {
+		const call = Island.begin();
+		Island.of<Accumulator>({
+			encode: (writer2, value3) => {
+				Island.u64.encode(writer2, value3.total);
+				Island.u32.encode(writer2, value3.count);
+			},
+			decode: (reader2) => {
+				return {
+					total: Island.u64.decode(reader2),
+					count: Island.u32.decode(reader2)
+				};
+			}
+		}).encode(call, self);
+		Island.u32.encode(call, value);
+		const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:262", call, (changed) => {
+			assignInPlace(self, Island.of<Accumulator>({
+				encode: (writer, value2) => {
+					Island.u64.encode(writer, value2.total);
+					Island.u32.encode(writer, value2.count);
+				},
+				decode: (reader) => {
+					return {
+						total: Island.u64.decode(reader),
+						count: Island.u32.decode(reader)
+					};
+				}
+			}).decode(changed));
+		});
+		const value4 = Island.u64.decode(answer);
+		Island.finish(answer);
+		return value4;
+	},
+	mean: function(self: Accumulator): number {
+		return F64.fromBigInt(self.total) / self.count;
+	}
+};
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number, number, number] = [
+		checksum([
+			114,
+			121,
+			100,
+			115,
+			104,
+			105,
+			102,
+			116
+		]),
+		checksum([] satisfies number[]),
+		dot([
+			1.5,
+			2,
+			-3
+		] satisfies number[], [
+			2,
+			.25,
+			1
+		] satisfies number[])
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], U32.Display.fmt),
+		Fmt.arg(args[2], F64.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let values: number[] = Vec.made([
+		1,
+		-2.5,
+		4
+	] satisfies number[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	scale(values, 1.5);
+	let accumulator: Accumulator = Accumulator.empty();
+	const totals: bigint[] = Vec.map([
+		3,
+		4,
+		5
+	] satisfies number[], (value: number): bigint => {
+		return Accumulator.add(accumulator, value);
+	});
+	let v2!: Arguments;
+	const args3: [number, number, number[], bigint[]] = [
+		at([
+			7,
+			8,
+			9
+		] satisfies number[], 2),
+		Accumulator.mean(accumulator),
+		values,
+		totals
+	] satisfies [number, number, number[], bigint[]];
+	const args4: Argument[] = [
+		Fmt.arg(args3[2], Vec.Debug(F64.Debug).fmt),
+		Fmt.arg(args3[0], U32.Display.fmt),
+		Fmt.arg(args3[3], Vec.Debug(U64.Debug).fmt),
+		Fmt.arg(args3[1], F64.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	return;
+}
+export function panicCasePastTheEndInAModuleSetAside(): undefined {
+	print(Fmt.compose(["before\n"], [], []));
+	at([1, 2] satisfies number[], 5);
+	return;
+}

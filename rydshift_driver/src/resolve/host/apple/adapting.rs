@@ -203,32 +203,4 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         );
         None
     }
-
-    /// Whether a call of `def_id`, a method of a trait, may be made: a requirement of a protocol
-    /// of Swift's is called only on a type whose impl writes it, since one an impl leaves out is
-    /// the platform's alone. Reported at `span` where it may not.
-    pub(in crate::resolve) fn requirement_reached(
-        &self,
-        def_id: DefId,
-        target: Option<DefId>,
-        span: Span,
-    ) -> bool {
-        let tcx = self.resolver.tcx;
-        let Some(trait_def) = tcx.trait_of_assoc(def_id) else {
-            return true;
-        };
-        if self.resolver.conformance_of(trait_def).is_none()
-            || target.is_some_and(|target| tcx.impl_of_assoc(target).is_some())
-        {
-            return true;
-        }
-        self.resolver.error(
-            span,
-            format!(
-                "rydshift: `{}` is a requirement of a protocol of Swift's, called where no impl that writes it is known: one an impl leaves out is the platform's alone",
-                tcx.def_path_str(def_id)
-            ),
-        );
-        false
-    }
 }

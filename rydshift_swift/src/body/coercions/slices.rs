@@ -9,6 +9,7 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::mutable_reference_is_object;
 
 impl Lowering<'_, '_> {
     /// `value`, of `source`, which holds an array where `target` holds a slice, as `target`.
@@ -30,9 +31,9 @@ impl Lowering<'_, '_> {
             Type::Reference { pointee: made, .. },
         ) = (source, target)
         {
-            // A shared borrow is the value it borrows; a `&mut` of a cell reads the cell made of
-            // the one it reaches.
-            if !*mutable {
+            // A shared borrow is the value it borrows, and a `&mut` of an object of the runtime's,
+            // a cell's, the object; any other `&mut` reads the place made of the one it reaches.
+            if !*mutable || mutable_reference_is_object(held) {
                 return self.slice_unsized(value, held, made, span);
             }
             let making = self.slice_making(held, made, false, span)?;

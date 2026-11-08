@@ -14,7 +14,7 @@ function debug<T>(value: T, record: Debug<T>): string {
 
 describe("range values", () => {
   it("iterates mutable exclusive ranges from both ends", () => {
-    const range = Range.new(1, 5);
+    const range = Range.new<number>(1, 5);
     expect(range.next()).toBe(1);
     expect(range.start).toBe(2);
     expect(range.nextBack()).toBe(4);

@@ -8,7 +8,7 @@ use std::process::Command;
 
 use serde_json::Value;
 
-/// The crates of the workspace the probe runs: the fixture packages it depends on, and every
+/// The crates of the workspace the probe runs: the fixture and testground packages it depends on, and every
 /// crate of the workspace they depend on by path, but a proc macro, which runs in the compiler.
 fn probed(metadata: &Value) -> BTreeSet<String> {
     let field = |value: &Value, name: &str| value.get(name).cloned().unwrap_or(Value::Null);
@@ -50,7 +50,7 @@ fn probed(metadata: &Value) -> BTreeSet<String> {
     let mut found = BTreeSet::new();
     let mut waiting: VecDeque<String> = dependencies_of("tooling")
         .into_iter()
-        .filter(|name| name.starts_with("fixtures"))
+        .filter(|name| name.starts_with("fixtures") || name.starts_with("testground"))
         .collect();
     while let Some(name) = waiting.pop_front() {
         if !is_proc_macro(&name) && found.insert(name.clone()) {

@@ -1,0 +1,17 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_decided.std-locations.ts";
+import { measureInUtf16 } from "@rydshift/mirror";
+import { run } from "./decided_formats/single.ts";
+import { run as run2, message } from "./decided_formats/template.ts";
+measureInUtf16();
+export function main(): undefined {
+	run();
+	run2();
+	return;
+}
+export function panicCaseMessage(): undefined {
+	message();
+	return;
+}

@@ -23,7 +23,11 @@ const EXPORTS_MODULE: &str = "__rydshift_exports";
 
 /// What the exports stand on, as a module of the crate.
 pub fn support_module() -> String {
-    format!("mod {SUPPORT_MODULE} {{\n{}}}", source::SUPPORT)
+    format!(
+        "mod {SUPPORT_MODULE} {{\n{}\n#[cfg(target_family = \"wasm\")]\nmod wide_atomics {{\n{}}}\n}}",
+        source::SUPPORT,
+        source::WIDE_ATOMICS
+    )
 }
 
 /// The island's half of the byte codec, as a module of the crate whose files are not on disk.

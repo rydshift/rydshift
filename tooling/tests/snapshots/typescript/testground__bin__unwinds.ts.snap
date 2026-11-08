@@ -1,0 +1,98 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./unwinds.std-locations.ts";
+import { I32, Fmt, print, Process, Cmp, panicArguments, unwinding, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { drop } from "../kit.ts";
+import type { Loud } from "../kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/bin/unwinds.rs", 10, 9);
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function check(value: number): number {
+	const _guard: Loud = { 0: "check" } satisfies Loud;
+	{
+		let unwound = false;
+		try {
+			if (Cmp.gt(I32.PartialOrd, value, 5)) {
+				let v!: Arguments;
+				const args: [number] = [value] satisfies [number];
+				const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+				v = Fmt.compose(["bad value ", ""], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				panicArguments(v, panicSite0);
+			}
+			return value;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(_guard);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(_guard);
+			}
+		}
+	}
+}
+function main(): undefined {
+	const _outer: Loud = { 0: "outer" } satisfies Loud;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [number] = [check(3)] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["checked ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let v2!: Arguments;
+			const args3: [number] = [check(7)] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["checked ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(_outer);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(_outer);
+			}
+		}
+	}
+}
+Process.run(main);

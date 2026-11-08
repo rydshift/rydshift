@@ -74,19 +74,11 @@ extension Box {
 }
 
 extension MutRef {
-    /// `Deref` of a mutable reference Swift holds as a place: what that place holds.
-    public enum Deref: DerefWitness {
-        public typealias Value = MutRef<T>
-        public typealias Target = T
-
-        public static func deref(_ value: MutRef<T>) throws(Panic) -> T { value.value }
-    }
-
     /// `DerefMut` of a mutable reference Swift holds as a place: the place itself.
     public enum DerefMut: DerefMutWitness {
         public typealias Value = MutRef<T>
         public typealias Lent = MutRef<T>
-        public typealias Bound0 = Deref
+        public typealias Bound0 = BorrowedThrough<T>
 
         public static func derefMut(_ value: MutRef<MutRef<T>>) throws(Panic) -> MutRef<T> {
             value.value

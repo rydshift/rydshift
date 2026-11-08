@@ -24,7 +24,10 @@ use rydshift_ir::island::home::{IslandHome, has_island_functions, reaches_island
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::island::select::select;
-use rydshift_ir::link::{Failure, ItemKey, ItemPath, Library, LibraryRef, PackageId, PortableNeed};
+use rydshift_ir::layout::IdentityEntry;
+use rydshift_ir::link::{
+    Failure, ItemKey, ItemPath, Library, LibraryRef, PackageId, PortableNeed, PortableTemplate,
+};
 use rydshift_ir::reach::{UnitIndex, reach_from};
 use rydshift_ir::references::item_symbols;
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId};
@@ -208,6 +211,8 @@ impl<'tcx> Selected<'tcx> {
             absent: resolution.absent,
             needs: resolution.needs,
             requirements: resolution.requirements,
+            identity_templates: resolution.identity_templates,
+            composed_identities: resolution.composed_identities,
         }
     }
 }
@@ -228,6 +233,10 @@ pub struct Resolved<'tcx> {
     needs: Vec<(SymbolId, Vec<PortableNeed>)>,
     /// The types each call of each of its traits' methods hands the layouts of.
     requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
+    /// The composed types of its items' generics whose identities generic code reads.
+    identity_templates: Vec<PortableTemplate>,
+    /// rustc's identity of each instance of a composed type its own code instantiates.
+    composed_identities: Vec<IdentityEntry>,
 }
 
 impl Resolved<'_> {
@@ -264,6 +273,8 @@ impl Resolved<'_> {
             layouts: &self.krate.layouts,
             needs: &self.needs,
             requirements: &self.requirements,
+            identity_templates: &self.identity_templates,
+            composed_identities: &self.composed_identities,
         }
     }
 

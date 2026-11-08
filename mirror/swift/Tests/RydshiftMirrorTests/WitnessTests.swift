@@ -9,6 +9,79 @@ func debugged<Witness: DebugWitness>(_ value: Witness.Value, _ witness: Witness.
     return Swift.String(decoding: sink.bytes, as: UTF8.self)
 }
 
+/// What a formatting witness writes.
+func formatted(_ write: (Formatter) throws -> FmtResult) throws -> Swift.String {
+    let sink = ByteSink()
+    _ = try write(Formatter(sink))
+    return Swift.String(decoding: sink.bytes, as: UTF8.self)
+}
+
+@Test func standardRuntimeValuesCarryTheirWitnesses() throws {
+    let arguments = Arguments(text: Str("fixed"))
+    #expect(try debugged(arguments, Arguments.Debug.self) == "fixed")
+    let displayed = try formatted { try Arguments.Display.fmt(arguments, $0) }
+    #expect(displayed == "fixed")
+
+    let location = Location(file: "source.rs", line: 4, column: 9)
+    #expect(try debugged(location, Location.Debug.self) == "Location { file: \"source.rs\", line: 4, column: 9 }")
+    let shown = try formatted { try Location.Display.fmt(location, $0) }
+    #expect(shown == "source.rs:4:9")
+
+    // A clone of the no-op waker has no data, and the library's own vtable, another allocation
+    // than `Waker::noop`'s in a program cargo builds.
+    let cloned = try Waker.Clone.clone(Waker.noop, at: location)
+    #expect(cloned !== Waker.noop)
+    #expect(try debugged(cloned, Waker.Debug.self) != debugged(Waker.noop, Waker.Debug.self))
+}
+
+@Test func pointersAreWrittenAsRustWritesThem() throws {
+    let null = try formatted { try $0.pointer(0) }
+    #expect(null == "0x0")
+    let plain = try formatted { try $0.pointer(0xbeef) }
+    #expect(plain == "0xbeef")
+    let padded = try formatted { formatter in
+        formatter.alternate = true
+        return try formatter.pointer(0xbeef)
+    }
+    #expect(padded == "0x000000000000beef")
+    let wide = try formatted { formatter in
+        formatter.width = 8
+        return try formatter.pointer(0xbeef)
+    }
+    #expect(wide == "  0xbeef")
+}
+
+@Test func aWakersDebugWritesItsAddresses() throws {
+    let written = try debugged(Waker.noop, Waker.Debug.self)
+    #expect(written.hasPrefix("Waker { data: 0x0, vtable: 0x"))
+    #expect(try debugged(Waker.noop, Waker.Debug.self) == written)
+    #expect(try debugged(Context(fromWaker: Waker.noop), Context.Debug.self) == "Context { waker: \(written) }")
+}
+
+@Test func aMutableReferencesFormattingIsItsValues() throws {
+    var integer = Int32(255)
+    let integerReference = MutRef(get: { integer }, set: { integer = $0 })
+    let octal = try formatted { try MutRef<Int32>.Octal<Integer<Int32>.Octal>.fmt(integerReference, $0) }
+    #expect(octal == "377")
+    let lowerHex = try formatted { try MutRef<Int32>.LowerHex<Integer<Int32>.LowerHex>.fmt(integerReference, $0) }
+    #expect(lowerHex == "ff")
+    let upperHex = try formatted { try MutRef<Int32>.UpperHex<Integer<Int32>.UpperHex>.fmt(integerReference, $0) }
+    #expect(upperHex == "FF")
+    let binary = try formatted { try MutRef<Int32>.Binary<Integer<Int32>.Binary>.fmt(integerReference, $0) }
+    #expect(binary == "11111111")
+
+    var floating = 12.5
+    let floatingReference = MutRef(get: { floating }, set: { floating = $0 })
+    let lowerExp = try formatted {
+        try MutRef<Swift.Double>.LowerExp<Floating<Swift.Double>.LowerExp>.fmt(floatingReference, $0)
+    }
+    #expect(lowerExp == "1.25e1")
+    let upperExp = try formatted {
+        try MutRef<Swift.Double>.UpperExp<Floating<Swift.Double>.UpperExp>.fmt(floatingReference, $0)
+    }
+    #expect(upperExp == "1.25E1")
+}
+
 /// The calls each comparison of an `Int32` makes, in order.
 nonisolated(unsafe) var comparisons: [Swift.String] = []
 
@@ -81,6 +154,17 @@ extension Comparisons {
     #expect(try Partial.partialCmp(.ok(1), .ok(2), at: testPanicLocation) == .Less)
     #expect(try Partial.partialCmp(.ok(3), .err(0), at: testPanicLocation) == .Less)
     #expect(try Total.cmp(.err(4), .err(3)) == .Greater)
+}
+
+@Test(.stdLocations) func pinnedPointersCompareTheirTargets() throws {
+    typealias View = Box<Int32>.Contents
+    typealias Equality = PinnedPartialEq<View, View, Integer<Int32>.PartialEq>
+    typealias Ordering = PinnedOrd<View, Integer<Int32>.Ord>
+    let low = Box(Int32(2))
+    let high = Box(Int32(5))
+    #expect(!(try Equality.eq(low, high, at: testPanicLocation)))
+    #expect(try Ordering.cmp(low, high) == .Less)
+    #expect(try Ordering.Comparing.lt(low, high, at: testPanicLocation))
 }
 
 @Test(.stdLocations) func noneIsBeforeEverySome() throws {

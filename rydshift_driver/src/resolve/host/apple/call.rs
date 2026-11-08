@@ -7,8 +7,8 @@ use rustc_span::Span;
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::swift::{
-    Access, Completion, Conversion, Delivery, Detection, Isolation, Operand, SwiftCall,
-    SwiftHostType, SwiftOperation,
+    Access, Completion, Conversion, Delivery, Isolation, Operand, SwiftCall, SwiftHostType,
+    SwiftOperation,
 };
 use rydshift_ir::host::{HostCall, HostPlatform};
 use rydshift_ir::item::Param;
@@ -17,6 +17,7 @@ use super::conversion::Gives;
 use crate::resolve::body::BodyResolver;
 use crate::resolve::calls::{CallOperands, CallSite};
 use crate::resolve::host::attribute::{AppleBinding, AppleOperation};
+use crate::resolve::selection::{SelectedImpl, select_impl};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The body of the Apple binding `def_id`: its operation over `params`, for where the
@@ -89,6 +90,32 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         ) else {
             return self.unsupported_value(site);
         };
+        let direct: Vec<_> = call
+            .operands
+            .iter()
+            .filter_map(|operand| match operand {
+                Operand::Receiver(Conversion::Conformer { trait_id })
+                | Operand::Argument {
+                    conversion: Conversion::Conformer { trait_id },
+                    ..
+                } => Some(*trait_id),
+                Operand::Token
+                | Operand::Conformer
+                | Operand::Receiver(_)
+                | Operand::Argument { .. } => None,
+            })
+            .collect();
+        let direct_proofs = self
+            .resolver
+            .elaborated_trait_refs(def_id, generic_args, span)
+            .into_iter()
+            .filter(|trait_ref| {
+                self.resolver
+                    .symbol_of(trait_ref.def_id)
+                    .is_some_and(|symbol| direct.contains(&symbol))
+            })
+            .map(|trait_ref| self.selected_proof(trait_ref, span))
+            .collect();
         Expression {
             kind: ExpressionKind::Call {
                 call: Call {
@@ -96,7 +123,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
                     selected_self_ty: None,
                     const_arguments: Vec::new(),
-                    proofs: Vec::new(),
+                    proofs: direct_proofs,
                     layouts: None,
                     // A value the platform cannot hold panics where the binding is called.
                     caller: Some(self.caller(site.fn_span)),
@@ -237,9 +264,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             receiver_class = self.apple_type(receiver_ty);
             // A binding on any value that conforms to a protocol of Swift's itself, a SwiftUI
             // view's modifier, is on what conforms, which crosses as Swift's own value.
-            if resolver.conforms_directly(def_id, index) {
+            if let Some((trait_def, trait_id)) = resolver.conforms_directly(def_id, index) {
                 if let Some(slot) = operands.get_mut(index) {
-                    *slot = Operand::Receiver(Conversion::Same);
+                    *slot =
+                        Operand::Receiver(self.conformer_conversion(*input, trait_def, trait_id));
                 }
             } else {
                 let receives_value = matches!(
@@ -270,6 +298,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let mut delivered = None;
         for (index, label) in arguments.iter().zip(labels) {
             let input = inputs.get(*index).copied()?;
+            if let Some((trait_def, trait_id)) = resolver.conforms_directly(def_id, *index) {
+                if let Some(slot) = operands.get_mut(*index) {
+                    *slot = Operand::Argument {
+                        label,
+                        conversion: self.conformer_conversion(input, trait_def, trait_id),
+                    };
+                }
+                continue;
+            }
             // Content a result builder takes is handed as a closure of it, once Rust made it.
             if let Some(label) = label
                 .as_ref()
@@ -352,57 +389,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             );
             return None;
         }
-        let owner = || self.owner(def_id, span);
-        let operation = match binding.operation.clone() {
-            AppleOperation::Initializer(_) => SwiftOperation::Initializer(owner()?.0),
-            AppleOperation::Method(spelled) => SwiftOperation::Method(spelled.name),
-            // A static method of a protocol a type conforms to itself is of the conformer.
-            AppleOperation::StaticMethod(spelled) if self.of_conformer(def_id) => {
-                SwiftOperation::ConformerStatic(spelled.name)
-            }
-            AppleOperation::StaticMethod(spelled) => SwiftOperation::StaticMethod {
-                owner: owner()?.0,
-                name: spelled.name,
-            },
-            AppleOperation::Function { module, spelled } => SwiftOperation::Function {
-                module,
-                name: spelled.name,
-            },
-            AppleOperation::Property { name, access } => SwiftOperation::Property { name, access },
-            AppleOperation::StaticProperty { name, access } => SwiftOperation::StaticProperty {
-                owner: owner()?.0,
-                name,
-                access,
-            },
-            AppleOperation::Subscript { access, .. } => SwiftOperation::Subscript(access),
-            AppleOperation::Upcast => SwiftOperation::Upcast(self.class_of(output, span)?),
-            AppleOperation::Downcast => {
-                let Some(held) = self.option_of(output) else {
-                    resolver.error(span, "rydshift: a downcast gives `Option` of the class");
-                    return None;
-                };
-                SwiftOperation::Downcast(self.class_of(held, span)?)
-            }
-            AppleOperation::Identical => SwiftOperation::Identical,
-            AppleOperation::Identity => SwiftOperation::Identity,
-            AppleOperation::Detect(detection) => SwiftOperation::Detect(detection),
-            AppleOperation::DetectAvailable => {
-                let proved =
-                    self.option_of(output)
-                        .and_then(|token| match self.apple_type(token) {
-                            Some(SwiftHostType::Available(proved)) => Some(proved),
-                            _ => None,
-                        });
-                let Some(proved) = proved else {
-                    resolver.error(
-                        span,
-                        "rydshift: a detection gives `Option` of the token it detects",
-                    );
-                    return None;
-                };
-                SwiftOperation::Detect(Detection::Available(proved))
-            }
-        };
+        let operation = self.swift_operation(binding.operation.clone(), def_id, output, span)?;
         // What is newer than the oldest versions the runtime supports is reached only with a
         // proof that the platform the program runs on has it.
         if binding.availability.needs_proof()
@@ -428,7 +415,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | SwiftOperation::StaticMethod { .. }
                 | SwiftOperation::StaticProperty { .. },
                 None,
-            ) => owner()?.1,
+            ) => self.owner(def_id, span)?.1,
             (_, None) => match receiver_class {
                 Some(SwiftHostType::Class { isolation, .. }) => isolation,
                 Some(_) | None => Isolation::Nonisolated,
@@ -472,6 +459,26 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             module: binding.module,
             completion: binding.completion,
         })
+    }
+
+    fn conformer_conversion(
+        &self,
+        ty: Ty<'tcx>,
+        trait_def: DefId,
+        trait_id: rydshift_ir::symbol::SymbolId,
+    ) -> Conversion {
+        let ty = self.resolver.normalized(ty.peel_refs());
+        let trait_ref = rustc_middle::ty::TraitRef::new(self.resolver.tcx, trait_def, [ty]);
+        let boxed = matches!(
+            select_impl(self.resolver.tcx, self.typing_env, trait_ref),
+            Some(SelectedImpl::Impl { impl_id, .. })
+                if impl_id.as_local().is_some_and(|local| self.resolver.boxed_conformer(local))
+        );
+        if boxed {
+            Conversion::Conformer { trait_id }
+        } else {
+            Conversion::Same
+        }
     }
 
     fn unfitting<T>(&self, span: Span) -> Option<T> {

@@ -3,12 +3,15 @@
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
+use rustc_middle::ty::{GenericArgsRef, Instance, TypingEnv};
 use rydshift_ir::item::{CallerKind, RequirementCaller};
+use rydshift_ir::located::bound_hands_location;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::CallerTracking;
 
 use super::Resolver;
 
-impl Resolver<'_> {
+impl<'tcx> Resolver<'tcx> {
     /// Whether `def_id` is `#[track_caller]`, by its own attribute or its trait method's.
     pub(in crate::resolve) fn tracks(&self, def_id: DefId) -> bool {
         self.tcx
@@ -27,6 +30,40 @@ impl Resolver<'_> {
         } else {
             CallerKind::Own
         }
+    }
+
+    /// Whether a call of `def_id` at `generic_args` hands it the caller's location: what the
+    /// function Rust resolves it to takes, and through a bound, what any impl of the trait's
+    /// crate may take.
+    pub(in crate::resolve) fn requires_caller(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        typing_env: TypingEnv<'tcx>,
+    ) -> bool {
+        let tcx = self.tcx;
+        let generic_args = tcx.erase_and_anonymize_regions(generic_args);
+        match Instance::try_resolve(tcx, typing_env, def_id, generic_args)
+            .ok()
+            .flatten()
+        {
+            Some(instance) => instance.def.requires_caller_location(tcx),
+            None => match tcx.trait_of_assoc(def_id) {
+                Some(trait_id) => {
+                    self.requirement_caller(def_id).handed() || self.user_implemented(trait_id)
+                }
+                None => self.tracks(def_id),
+            },
+        }
+    }
+
+    /// Whether `trait_id` is one of the standard library's whose calls through a bound hand the
+    /// program's impl they reach its caller's location, which that impl may track though the
+    /// trait's method does not (`rydshift_ir::located::bound_hands_location`).
+    fn user_implemented(&self, trait_id: DefId) -> bool {
+        !self.is_user(trait_id)
+            && StdTrait::parse(&super::paths::std_path(self.tcx, trait_id))
+                .is_some_and(bound_hands_location)
     }
 
     /// Whether a call of the closure, or a resumption of the async body, `def_id` hands it the
@@ -50,6 +87,14 @@ impl Resolver<'_> {
         let standard = !self.is_user(trait_id);
         if self.tracks(method) {
             return RequirementCaller::Tracked;
+        }
+        // Another crate may implement a public user trait and add `#[track_caller]` to its
+        // method. Every crate must therefore make calls through its bounds carry the site.
+        let externally_implementable = trait_id
+            .as_local()
+            .is_none_or(|local| tcx.effective_visibilities(()).is_reachable(local));
+        if self.is_user(trait_id) && externally_implementable {
+            return RequirementCaller::ImplTracked;
         }
         let impl_tracks = tcx
             .all_impls(trait_id)

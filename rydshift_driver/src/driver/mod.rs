@@ -99,6 +99,8 @@ pub enum Command {
         name: String,
         specifier: Option<String>,
     },
+    /// What a back end's islands are compiled with, written as JSON to `out`.
+    IslandToolchain { back_end: String, out: PathBuf },
 }
 
 impl Command {
@@ -175,6 +177,10 @@ impl Command {
                 name: name.ok_or("--name is required")?,
                 specifier,
             }),
+            "island-toolchain" => Ok(Command::IslandToolchain {
+                back_end: back_end.ok_or("--backend is required")?,
+                out,
+            }),
             other => Err(format!("unknown command `{other}`")),
         }
     }
@@ -230,6 +236,9 @@ impl Command {
                 &out,
                 &build::Purpose::Package { name, specifier },
             )),
+            Command::IslandToolchain { back_end, out } => {
+                reported(island::toolchain::provided::provide(&back_end, &out))
+            }
         }
     }
 }

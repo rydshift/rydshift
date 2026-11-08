@@ -2,8 +2,6 @@
 
 use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::collection::CollectionKind;
-use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -47,17 +45,8 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        // `Extend::extend` of a collection is the collection's.
-        if function == VecFunction::Extend
-            && let Some(kind) = arguments
-                .first()
-                .and_then(|receiver| CollectionKind::of(&receiver.ty))
-        {
-            let method = CollectionCall {
-                kind,
-                operation: CollectionOperation::Extend,
-            };
-            return self.collection_method(method, call, arguments, ty, span, out);
+        if function == VecFunction::Extend {
+            return self.extend_call(call, arguments, ty, span, out);
         }
         let made = |lowering: &mut Self| -> Option<SwiftExpression> {
             Some(SwiftExpression::TypeName(lowering.ty(ty, span)?))
@@ -83,8 +72,18 @@ impl<'ir> Lowering<'ir, '_> {
             Some(_) | None => None,
         };
         let mut values = self.operands(arguments.iter(), out)?;
-        let owned =
-            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
+        let owned = if matches!(
+            function,
+            VecFunction::DedupByKey
+                | VecFunction::Retain
+                | VecFunction::RetainMut
+                | VecFunction::DedupBy
+                | VecFunction::ResizeWith
+        ) {
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?
+        } else {
+            Vec::new()
+        };
         let mut values = values.into_iter();
         let mut receiver = || {
             let receiver = values.next();
@@ -119,7 +118,12 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: a box written with nothing");
                     return None;
                 };
-                array
+                if matches!(ty, Type::Std(StdType::Box, held) if matches!(held.first(), Some(Type::Std(StdType::MaybeUninit, _))))
+                {
+                    array
+                } else {
+                    made(self)?.call(vec![array])
+                }
             }
             VecFunction::BoxIntoVec => {
                 let array = receiver()?;
@@ -281,6 +285,10 @@ impl<'ir> Lowering<'ir, '_> {
             VecFunction::AsSlice => {
                 SwiftExpression::Whole(Box::new(receiver()?.member("elements")))
             }
+            // A boxed slice owns the vector's elements at their current length.
+            VecFunction::IntoBoxedSlice => made(self)?.call(vec![SwiftExpression::Whole(
+                Box::new(receiver()?.member("elements")),
+            )]),
             // An element an object of the runtime's is what a `&mut` of it is.
             VecFunction::RetainMut => {
                 let changed = arguments.first().is_some_and(|vector| {
@@ -345,7 +353,6 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(values.chain(element_drop).collect())
                     .tried()
             }
-            // A vector extended by what it is handed, made an iterator, which it drops once done.
             VecFunction::Extend => {
                 let is_vector = arguments.first().is_some_and(|receiver| {
                     matches!(receiver.ty.peel_references(), Type::Std(StdType::Vec, _))

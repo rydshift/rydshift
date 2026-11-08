@@ -1,14 +1,37 @@
 //! Whether code can throw, where a `do` whose body cannot has a `catch` Swift warns of.
 
-use super::{Expression, Statement};
+use super::{Expression, Statement, Thrown};
+
+/// Which throws code is asked about: every one, or all but a panic's, which a program that
+/// aborts on a panic never throws.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Counted {
+    Every,
+    ButPanics,
+}
 
 /// Whether running `statements` can throw out of them. A closure's body throws only when it is
 /// called, which is a `try` of its own.
 pub fn may_throw(statements: &[Statement]) -> bool {
-    statements.iter().any(statement_throws)
+    throws_counted(statements, Counted::Every)
 }
 
-fn statement_throws(statement: &Statement) -> bool {
+/// Whether running `statements` can throw what `counted` counts out of them.
+pub fn throws_counted(statements: &[Statement], counted: Counted) -> bool {
+    statements
+        .iter()
+        .any(|statement| statement_throws(statement, counted))
+}
+
+/// Whether evaluating `expression` can throw.
+pub fn expression_throws(expression: &Expression) -> bool {
+    expression_throws_counted(expression, Counted::Every)
+}
+
+fn statement_throws(statement: &Statement, counted: Counted) -> bool {
+    let may_throw = |statements: &[Statement]| throws_counted(statements, counted);
+    let expression_throws =
+        |expression: &Expression| expression_throws_counted(expression, counted);
     match statement {
         Statement::Let { value, .. } | Statement::Var { value, .. } => {
             value.as_ref().is_some_and(expression_throws)
@@ -50,18 +73,26 @@ fn statement_throws(statement: &Statement) -> bool {
         Statement::IfAvailable {
             then, otherwise, ..
         } => may_throw(then) || may_throw(otherwise),
-        // What the `catch` runs throws out of the `do`; what the body throws is caught.
+        // What the `catch` runs throws out of the `do`; what the body throws is caught. A catch
+        // runs only where the body throws what is counted.
         Statement::Do { body, catch, .. } => match catch {
-            Some(catch) => may_throw(&catch.body),
+            Some(catch) => may_throw(body) && may_throw(&catch.body),
             None => may_throw(body),
         },
     }
 }
 
-/// Whether evaluating `expression` can throw.
-pub fn expression_throws(expression: &Expression) -> bool {
+/// Whether evaluating `expression` can throw what `counted` counts.
+pub fn expression_throws_counted(expression: &Expression, counted: Counted) -> bool {
+    let expression_throws =
+        |expression: &Expression| expression_throws_counted(expression, counted);
     match expression {
-        Expression::Try { .. } => true,
+        Expression::Try { thrown, value } => match (counted, thrown) {
+            (Counted::Every, _) | (Counted::ButPanics, Thrown::Cancellation | Thrown::Platform) => {
+                true
+            }
+            (Counted::ButPanics, Thrown::Panic) => expression_throws(value),
+        },
         Expression::Member(base, _)
         | Expression::Forced(base)
         | Expression::Whole(base)
@@ -81,7 +112,7 @@ pub fn expression_throws(expression: &Expression) -> bool {
         }
         Expression::Binary { lhs, rhs, .. } => expression_throws(lhs) || expression_throws(rhs),
         Expression::Prefix { operand, .. } => expression_throws(operand),
-        Expression::Tuple(parts) | Expression::Array(parts) => parts.iter().any(expression_throws),
+        Expression::Tuple(parts) | Expression::Array(parts) => parts.iter().any(&expression_throws),
         Expression::Subscript { base, index } => {
             expression_throws(base) || expression_throws(index)
         }

@@ -74,7 +74,6 @@ fn method(member: &mut Declaration) -> Option<&mut Function> {
         | Declaration::OverridingInitializer { .. }
         | Declaration::Static { .. }
         | Declaration::Protocol { .. }
-        | Declaration::Mutating(_)
         | Declaration::AssociatedType { .. }
         | Declaration::TypeAlias { .. }
         | Declaration::Class { .. }

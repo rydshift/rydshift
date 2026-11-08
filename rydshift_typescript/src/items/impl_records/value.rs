@@ -2,9 +2,8 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::TraitId;
-use std::collections::HashSet;
 
-use rydshift_ir::generics::{GenericParamKind, Generics, TraitRef};
+use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::{Impl, RequirementCaller, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -14,13 +13,15 @@ use crate::TsCodegen;
 use crate::calls::records::members::runtime_bound;
 use crate::drops::carries_associated_glue;
 use crate::index::CrateIndex;
-use crate::items::substitutions::substitute_trait_ref;
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
 use crate::runtime::ordering::TraitMethod;
 use crate::runtime::records::RecordParameter;
 use crate::runtime::{RuntimeType, RuntimeValue};
-use crate::types::boxed_mutable_reference;
+use crate::types::{boxed_mutable_reference, held_as_runtime_hasher};
+
+use super::member_bounds::std_member_contract;
+use crate::items::substitutions::substitute_trait_ref;
 
 /// Whether `concrete`, a parameter of an impl's function, is a mutable reference that the impl
 /// keeps as the object itself, where the trait declares `declared`, a mutable reference to a
@@ -46,62 +47,6 @@ fn held_object(concrete: &Type, index: &CrateIndex<'_>) -> bool {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    fn method_bound_record(
-        &self,
-        declared: &Generics,
-        bound: &TraitRef,
-        first_dictionary: usize,
-        span: SpanId,
-    ) -> Option<JsExpression<'a>> {
-        for (index, candidate) in declared.bounds.iter().enumerate() {
-            let Some(parameter) =
-                self.bound_dictionary(first_dictionary.saturating_add(index), candidate)
-            else {
-                continue;
-            };
-            let record = self.js.ident(&parameter.name);
-            if candidate == bound {
-                return Some(record);
-            }
-            if let Some(path) = self.method_supertrait_path(candidate, bound, &mut HashSet::new()) {
-                let mut record = record;
-                for step in path {
-                    record = self
-                        .js
-                        .member(record, &self.trait_record_member(step, span)?);
-                }
-                return Some(record);
-            }
-        }
-        None
-    }
-
-    fn method_supertrait_path(
-        &self,
-        from: &TraitRef,
-        to: &TraitRef,
-        visiting: &mut HashSet<TraitRef>,
-    ) -> Option<Vec<TraitId>> {
-        if !visiting.insert(from.clone()) {
-            return None;
-        }
-        let TraitId::User(symbol) = from.trait_id else {
-            return None;
-        };
-        let declaration = self.index.user_trait(TraitId::User(symbol))?;
-        for supertrait in &declaration.supertraits {
-            let selected = substitute_trait_ref(supertrait, declaration, from);
-            if &selected == to {
-                return Some(vec![selected.trait_id]);
-            }
-            if let Some(mut rest) = self.method_supertrait_path(&selected, to, visiting) {
-                rest.insert(0, selected.trait_id);
-                return Some(rest);
-            }
-        }
-        None
-    }
-
     pub(super) fn impl_record_value(
         &self,
         implementation: &Impl,
@@ -114,6 +59,8 @@ impl<'a> TsCodegen<'_, 'a> {
         let trait_ref = implementation.trait_ref.as_ref()?;
         let mut properties = Vec::new();
         for function in &implementation.functions {
+            // An impl's own `try_fold` member is written as its function is.
+            let _try_fold = self.try_fold_scope(function);
             let symbol = self.krate.symbols.get(function.symbol)?;
             // What the trait declares for each parameter of this function.
             let declared = trait_item.and_then(|trait_item| {
@@ -161,8 +108,10 @@ impl<'a> TsCodegen<'_, 'a> {
             // What the function takes for the generics it declares itself. A caller follows the
             // trait's declaration, so the two have to ask for the same things.
             let impl_glue = Self::glue_parameter_count(&implementation.generics);
+            let contract = std_member_contract(trait_ref, &symbol.name, function);
             let member_generics = declared
                 .map(|method| &method.generics)
+                .or(contract.as_ref())
                 .unwrap_or(&function.generics);
             let own = self
                 .member_generics(
@@ -233,6 +182,26 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .collect();
             params.extend(own.into_params());
+            // A method of a trait whose calls hand a location takes one, which a method that
+            // tracks no caller ignores.
+            if !own_caller
+                && matches!(
+                    trait_ref.trait_id,
+                    TraitId::Std(
+                        StdTrait::Clone
+                            | StdTrait::PartialEq
+                            | StdTrait::PartialOrd
+                            | StdTrait::From
+                            | StdTrait::Into
+                            | StdTrait::TryFrom
+                            | StdTrait::TryInto
+                    )
+                )
+            {
+                let mut location = self.location_param();
+                location.name.insert(0, '_');
+                params.push(location);
+            }
             arguments.extend(
                 implementation
                     .generics
@@ -268,6 +237,34 @@ impl<'a> TsCodegen<'_, 'a> {
                     member_generics,
                     &selected_bound,
                     implementation.generics.bounds.len(),
+                    &|candidate| {
+                        let substituted = match trait_item {
+                            Some(declaration) => {
+                                substitute_trait_ref(candidate, declaration, trait_ref)
+                            }
+                            None => candidate.clone(),
+                        };
+                        // `Self`'s associated types are what the impl gives them.
+                        substituted.map_types(|ty| {
+                            ty.replaced(&|part| {
+                                let Type::Projection {
+                                    trait_ref: projected,
+                                    associated,
+                                } = part
+                                else {
+                                    return None;
+                                };
+                                if **projected != *trait_ref {
+                                    return None;
+                                }
+                                implementation
+                                    .associated_types
+                                    .iter()
+                                    .find(|value| value.id == *associated)
+                                    .map(|value| value.ty.clone())
+                            })
+                        })
+                    },
                     span,
                 ) else {
                     self.error(
@@ -409,9 +406,19 @@ impl<'a> TsCodegen<'_, 'a> {
             properties.push((value_case(&symbol.name), self.symbol(constant.symbol, span)));
         }
         for associated in &implementation.associated_types {
-            if carries_associated_glue(trait_ref.trait_id)
+            if !associated.has_own_generics
+                && carries_associated_glue(trait_ref.trait_id)
                 && let Some(glue) = self.drop_function(&associated.ty)
             {
+                let projection = Type::Projection {
+                    trait_ref: Box::new(trait_ref.clone()),
+                    associated: associated.id.clone(),
+                };
+                let glue = if held_as_runtime_hasher(&projection) {
+                    self.hasher_glue(glue, &associated.ty)
+                } else {
+                    glue
+                };
                 properties.push((self.associated_drop_member_name(&associated.id)?, glue));
             }
             for (bound_index, proof) in associated.proofs.iter().enumerate() {
@@ -422,9 +429,24 @@ impl<'a> TsCodegen<'_, 'a> {
                 {
                     continue;
                 }
+                let mut record = self.trait_record(proof, span)?;
+                let supertraits = proof
+                    .supertraits
+                    .iter()
+                    .filter(|nested| runtime_bound(nested.trait_ref.trait_id))
+                    .map(|nested| {
+                        Some((
+                            self.trait_record_member(nested.trait_ref.trait_id, span)?,
+                            self.trait_record(nested, span)?,
+                        ))
+                    })
+                    .collect::<Option<Vec<_>>>()?;
+                if !supertraits.is_empty() {
+                    record = self.js.object_with_spread(record, supertraits);
+                }
                 properties.push((
                     self.associated_bound_member_name(&associated.id, bound_index)?,
-                    self.trait_record(proof, span)?,
+                    record,
                 ));
             }
         }

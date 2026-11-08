@@ -1,0 +1,13 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_browser.std-locations.ts";
+import { Browser } from "@rydshift/mirror";
+import type { Host } from "@rydshift/mirror";
+function logChar(scope: Host.Global, value: string): undefined {
+	return Browser.gated(scope, "console").log(value), void 0;
+}
+export function chars(scope: Host.Global): undefined {
+	Browser.gated(scope, "console").log("😀"), void 0;
+	return;
+}

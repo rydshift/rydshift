@@ -8,7 +8,7 @@
 mod destructor;
 
 use rydshift_ir::adt::{Adt, AdtKind, Opaque, Representation};
-use rydshift_ir::call::{ConstArgument, TraitId};
+use rydshift_ir::call::ConstArgument;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind};
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -367,6 +367,7 @@ impl SwiftCodegen<'_> {
         requirements.extend(const_requirements);
         for param in const_params {
             params.push(Param {
+                escaping: true,
                 label: None,
                 name: crate::types::parameter(&param.id),
                 ty: SwiftType::Metatype(Box::new(crate::items::consts::const_kind(&param.id))),

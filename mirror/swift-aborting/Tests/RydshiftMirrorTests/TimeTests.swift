@@ -5,12 +5,12 @@ import Testing
 
 /// What `{:?}` of `duration` writes, with the options of `placeholder`.
 func debugged(_ duration: RustDuration, _ piece: Piece = placeholder(0)) throws -> Swift.String {
-    let argument = Argument { formatter in try RustDuration.Debug.fmt(duration, formatter) }
+    let argument = Argument { formatter in RustDuration.Debug.fmt(duration, formatter) }
     return try text(Arguments([piece], [argument]))
 }
 
 func duration(_ secs: UInt64, _ nanos: UInt32) throws -> RustDuration {
-    try RustDuration.new(secs, nanos)
+    RustDuration.new(secs, nanos)
 }
 
 @Test(.stdLocations) func durationsAreWrittenInTheirLargestWholeUnit() throws {

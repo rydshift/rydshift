@@ -6,18 +6,18 @@ use fixtures_islands::island_program::{next_ticket, tickets_handed_out};
 
 /// Takes a ticket in the island, through the library's function, as Rust calls it.
 fn take_ticket() -> u32 {
-    let _ = std::mem::size_of::<u8>();
+    let _ = std::ptr::null::<u8>();
     next_ticket()
 }
 
 /// Takes two tickets in the island.
 fn two_tickets() -> (u32, u32) {
-    let _ = std::mem::size_of::<u8>();
+    let _ = std::ptr::null::<u8>();
     (next_ticket(), next_ticket())
 }
 
 fn handed_out() -> u32 {
-    let _ = std::mem::size_of::<u8>();
+    let _ = std::ptr::null::<u8>();
     tickets_handed_out()
 }
 

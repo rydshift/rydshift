@@ -95,7 +95,7 @@ public final class ReceiverIter<T>: Iter<T> {
         self.receiver = receiver
     }
 
-    override public func next() -> T? {
+    override func nextImpl() -> T? {
         if case .ok(let message) = receiver.recv() { return message }
         return nil
     }
@@ -109,7 +109,7 @@ public final class ReceiverTryIter<T>: Iter<T> {
         self.receiver = receiver
     }
 
-    override public func next() -> T? {
+    override func nextImpl() -> T? {
         if case .ok(let message) = receiver.tryRecv() { return message }
         return nil
     }
@@ -123,12 +123,12 @@ public final class ReceiverIntoIter<T>: Iter<T> {
         self.receiver = receiver
     }
 
-    override public func next() -> T? {
+    override func nextImpl() -> T? {
         if case .ok(let message) = receiver.recv() { return message }
         return nil
     }
 
-    override public func drop() {
+    override func dropImpl() {
         receiver.drop()
     }
 }

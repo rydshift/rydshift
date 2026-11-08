@@ -1,0 +1,1198 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, Isize, U8, U64, U128, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, Option, Result, RefRecord, Discriminant, HashMap, BTreeMap, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/programs_records.rs", 19, 15);
+const panicSite1 = Location.at("tooling/testground/src/programs_records.rs", 185, 33);
+const panicSite2 = Location.at("tooling/testground/src/programs_records.rs", 185, 10);
+type UserId = bigint;
+type Cents = {
+	0: bigint;
+};
+export function clone(self: Cents): Cents {
+	const copy: Cents = self;
+	return { 0: copy[0] } satisfies Cents;
+}
+export function fmt(self: Cents, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Cents", [self[0]], [U64.Debug]);
+}
+export function default_(): Cents {
+	return { 0: U64.Default.default() } satisfies Cents;
+}
+export function eq(self: Cents, other: Cents): boolean {
+	return {
+		...U64.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
+}
+export function add(self: Cents, other: Cents): Cents {
+	return { 0: U64.Add.add(self[0], other[0], panicSite0) } satisfies Cents;
+}
+type Tier = "Free" | "Premium" | "Business" | "Admin";
+export function clone2(self: Tier): Tier {
+	return self;
+}
+export function fmt2(self: Tier, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Free") {
+		matched = true;
+		v = "Free";
+	}
+	if (!matched && self === "Premium") {
+		matched = true;
+		v = "Premium";
+	}
+	if (!matched && self === "Business") {
+		matched = true;
+		v = "Business";
+	}
+	if (!matched && self === "Admin") {
+		matched = true;
+		v = "Admin";
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+type Preferences = {
+	email: boolean;
+	marketing: boolean;
+	digest: boolean;
+};
+const Preferences = {
+	make: function(): Preferences {
+		return {
+			email: true,
+			marketing: false,
+			digest: true
+		} satisfies Preferences;
+	},
+	enableAll: function(self: Preferences): undefined {
+		self.email = true;
+		self.marketing = true;
+		self.digest = true;
+		return;
+	},
+	disableMarketing: function(self: Preferences): undefined {
+		self.marketing = false;
+		self.digest = false;
+		return;
+	}
+};
+export function fmt3(self: Preferences, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Preferences", [
+		"email",
+		"marketing",
+		"digest"
+	], [
+		self.email,
+		self.marketing,
+		self.digest
+	], [
+		Bool.Debug,
+		Bool.Debug,
+		Bool.Debug
+	]);
+}
+type Account = {
+	id: bigint;
+	name: RustString;
+	phone: Option<RustString>;
+	tier: Tier;
+	balance: Cents;
+	preferences: Preferences;
+	settings: BTreeMap<RustString, RustString>;
+};
+const Account = {
+	register: function(id: bigint, name: string, email: string): Result<Account, AppError> {
+		if (!(Str.contains(email, "@") && Str.contains(email, ".com"))) {
+			return err(({
+				tag: "Invalid",
+				0: RustString.from(email)
+			} satisfies AppError) as AppError);
+		}
+		if (Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(name)), 3)) {
+			return err(({
+				tag: "Io",
+				code: 3,
+				reason: RustString.from("name too short")
+			} satisfies AppError) as AppError);
+		}
+		return ok({
+			id,
+			name: RustString.from(name),
+			phone: null,
+			tier: ("Free" satisfies Tier) as Tier,
+			balance: impl4.default(),
+			preferences: Preferences.make(),
+			settings: BTreeMap.from([[RustString.from("theme"), RustString.from("dark")] satisfies [RustString, RustString]] satisfies [RustString, RustString][], RustString.Ord, {
+				...RustString.PartialEq,
+				isEq: true
+			}, {
+				size: 48,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "(alloc::string::String, alloc::string::String)",
+				identity: "84efcd552259036f5fe7dd6adaf73d6e",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			})
+		} satisfies Account);
+	},
+	upgrade: function(self: Account, tier: Tier): boolean {
+		let patternValue: [Tier, Tier] = [self.tier, tier] satisfies [Tier, Tier];
+		let matched: boolean = false;
+		if (!matched && (false || true && patternValue[0] === "Free" && (false || patternValue[1] === "Premium" || patternValue[1] === "Business") || true && patternValue[0] === "Premium" && patternValue[1] === "Business")) {
+			matched = true;
+			self.tier = tier;
+			return true;
+		}
+		if (!matched && true) {
+			matched = true;
+			return false;
+		}
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	},
+	points: function(self: Account, purchase: number): number {
+		const base: number = I32.cast(purchase / 10, "f64");
+		let v!: number;
+		let patternValue: Account = self;
+		let matched: boolean = false;
+		if (!matched && patternValue.tier === "Free") {
+			matched = true;
+			v = 1;
+		}
+		if (!matched && patternValue.tier === "Premium") {
+			matched = true;
+			v = 1.5;
+		}
+		if (!matched && patternValue.tier === "Business") {
+			matched = true;
+			v = 2;
+		}
+		if (!matched && patternValue.tier === "Admin") {
+			matched = true;
+			v = 3;
+		}
+		if (!matched) {
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		const multiplier: number = v;
+		return I32.cast(F64.Mul.mul(base, multiplier), "f64");
+	},
+	update: function(self: Account, name: Option<RustString>, phone: Option<RustString>): undefined {
+		let name2!: RustString;
+		if (true && name !== null && (name2 = name, true)) {
+			self.name = name2;
+		}
+		let phone2!: RustString;
+		if (true && phone !== null && (phone2 = phone, true)) {
+			const value: Option<RustString> = some(phone2);
+			self.phone = value;
+			return;
+		}
+	}
+};
+export function fmt4(self: Account, f: Formatter): Result<undefined, FmtError> {
+	const names: string[] = [
+		"id",
+		"name",
+		"phone",
+		"tier",
+		"balance",
+		"preferences",
+		"settings"
+	] satisfies string[];
+	const vt = U128.Debug;
+	const s: unknown = {
+		data: self.id,
+		layout: {
+			size: 16,
+			align: 16,
+			copy: true,
+			freeze: true,
+			name: "u128",
+			identity: "b77aaa8011a442b3178f36c20c32e030",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Debug: vt
+		}
+	};
+	const vt2 = RustString.Debug;
+	const s2: unknown = s;
+	const s3: unknown = {
+		data: self.name,
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Debug: vt2
+		}
+	};
+	const vt3 = Option.Debug(RustString.Debug);
+	const s4: unknown = s2;
+	const s5: unknown = s3;
+	const s6: unknown = {
+		data: self.phone,
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 18446744073709551615n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "core::option::Option<alloc::string::String>",
+			identity: "78ef3f6b39dcf181309310cee8cad0ef",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		},
+		vtable: {
+			...vt3,
+			Debug: vt3
+		}
+	};
+	const vt4 = impl11;
+	const s7: unknown = s4;
+	const s8: unknown = s5;
+	const s9: unknown = s6;
+	const s10: unknown = {
+		data: self.tier,
+		layout: {
+			size: 1,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 3n
+			},
+			copy: true,
+			freeze: true,
+			name: "testground::programs_records::Tier",
+			identity: "4ddef34fbb050e614bd6511d6a1620a2",
+			discriminant: Discriminant.reader([
+				{
+					name: "Free",
+					value: 0
+				},
+				{
+					name: "Premium",
+					value: 1
+				},
+				{
+					name: "Business",
+					value: 2
+				},
+				{
+					name: "Admin",
+					value: 3
+				}
+			], Isize.Debug, Isize.Hash)
+		},
+		vtable: {
+			...vt4,
+			Debug: vt4
+		}
+	};
+	const vt5 = impl3;
+	const s11: unknown = s7;
+	const s12: unknown = s8;
+	const s13: unknown = s9;
+	const s14: unknown = s10;
+	const s15: unknown = {
+		data: self.balance,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "testground::programs_records::Cents",
+			identity: "38dbba097b167a43dbce9aa9a031844d",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt5,
+			Debug: vt5
+		}
+	};
+	const vt6 = impl12;
+	const s16: unknown = s11;
+	const s17: unknown = s12;
+	const s18: unknown = s13;
+	const s19: unknown = s14;
+	const s20: unknown = s15;
+	const s21: unknown = {
+		data: self.preferences,
+		layout: {
+			size: 3,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: false,
+			freeze: true,
+			name: "testground::programs_records::Preferences",
+			identity: "1ee014f385770012302ae3f0416e635c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt6,
+			Debug: vt6
+		}
+	};
+	const vt7 = BTreeMap.Debug(RustString.Debug, RustString.Debug);
+	const values: unknown[] | SliceMut<unknown> = [
+		s16,
+		s17,
+		s18,
+		s19,
+		s20,
+		s21,
+		{
+			data: self.settings,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>",
+				identity: "7e6264a93214b27ae38607ca6516270f",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt7,
+				Debug: vt7
+			}
+		}
+	] satisfies unknown[];
+	return Formatter.debugStructFieldsFinish(f, "Account", names, values);
+}
+type AppError = {
+	readonly tag: "NotFound";
+} | {
+	readonly tag: "Invalid";
+	0: RustString;
+} | {
+	readonly tag: "Io";
+	code: number;
+	reason: RustString;
+};
+export function fmt5(self: AppError, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "NotFound") {
+		matched = true;
+		return Formatter.writeStr(f, "NotFound");
+	}
+	let __self0!: RustString;
+	if (!matched && true && self.tag === "Invalid" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Invalid", [__self0], [RustString.Debug]);
+	}
+	let __self0_2!: number;
+	let __self1!: RustString;
+	if (!matched && true && self.tag === "Io" && (__self0_2 = self.code, true) && (__self1 = self.reason, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Io", ["code", "reason"], [__self0_2, __self1], [I32.Debug, RustString.Debug]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function eq2(self: AppError, other: AppError): boolean {
+	const enum_: AppError = self;
+	const s: number | bigint = enum_.tag === "NotFound" ? 0 : enum_.tag === "Invalid" ? 1 : 2;
+	const enum_2: AppError = other;
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "NotFound" ? 0 : enum_2.tag === "Invalid" ? 1 : 2);
+	let v!: boolean;
+	let __self0!: RustString;
+	let __arg10!: RustString;
+	let __self0_2!: number;
+	let __self1!: RustString;
+	let __arg10_2!: number;
+	let __arg11!: RustString;
+	if (b) {
+		let patternValue: [AppError, AppError] = [self, other] satisfies [AppError, AppError];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Invalid" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Invalid" && (__arg10 = patternValue[1][0], true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Io" && (__self0_2 = patternValue[0].code, true) && (__self1 = patternValue[0].reason, true) && true && patternValue[1].tag === "Io" && (__arg10_2 = patternValue[1].code, true) && (__arg11 = patternValue[1].reason, true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...I32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_2, __arg10_2) && {
+				...RefRecord.sharedPartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self1, __arg11);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+export function fmt6(self: AppError, formatter: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "NotFound") {
+		matched = true;
+		return Formatter.writeFmt(formatter, Fmt.compose(["NotFound"], [], []));
+	}
+	let text!: RustString;
+	if (!matched && true && self.tag === "Invalid" && (text = self[0], true)) {
+		matched = true;
+		const s: Formatter = formatter;
+		let v!: Arguments;
+		const args: [RustString] = [text] satisfies [RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
+		v = Fmt.compose(["Invalid(", ")"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s, v);
+	}
+	let code!: number;
+	let reason!: RustString;
+	if (!matched && true && self.tag === "Io" && (code = self.code, true) && (reason = self.reason, true)) {
+		matched = true;
+		const s2: Formatter = formatter;
+		let v2!: Arguments;
+		const args3: [number, RustString] = [code, reason] satisfies [number, RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I32.Display).fmt), Fmt.arg(args3[1], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"Io(",
+			", ",
+			")"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s2, v2);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+type Method = {
+	readonly tag: "Card";
+	number_: RustString;
+	holder: RustString;
+} | {
+	readonly tag: "Wallet";
+	0: RustString;
+};
+type Event = {
+	readonly tag: "Registered";
+	account: Account;
+} | {
+	readonly tag: "Upgraded";
+	id: bigint;
+	tier: Tier;
+} | {
+	readonly tag: "Paid";
+	amount: Cents;
+	method: Method;
+} | {
+	readonly tag: "Alert";
+	id: bigint;
+	message: RustString;
+};
+function describe(event: Event): RustString {
+	let matched: boolean = false;
+	let account!: Account;
+	if (!matched && true && event.tag === "Registered" && (account = event.account, true)) {
+		matched = true;
+		let v!: RustString;
+		let v2!: Arguments;
+		const args: [RustString] = [account.name] satisfies [RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["registered ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = RustString.format(v2);
+		return v;
+	}
+	let id!: bigint;
+	let tier!: Tier;
+	if (!matched && true && event.tag === "Upgraded" && (id = event.id, true) && (tier = event.tier, true)) {
+		matched = true;
+		let v3!: string;
+		let matched2: boolean = false;
+		if (!matched2 && tier === "Free") {
+			matched2 = true;
+			v3 = "free";
+		}
+		if (!matched2 && tier === "Premium") {
+			matched2 = true;
+			v3 = "premium";
+		}
+		if (!matched2 && tier === "Business") {
+			matched2 = true;
+			v3 = "business";
+		}
+		if (!matched2 && tier === "Admin") {
+			matched2 = true;
+			v3 = "admin";
+		}
+		if (!matched2) {
+			v3 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		const kind: string = v3;
+		let v4!: RustString;
+		let v5!: Arguments;
+		const args3: [bigint, string] = [id, kind] satisfies [bigint, string];
+		const args4: Argument[] = [Fmt.arg(args3[0], U128.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose([
+			"upgraded ",
+			" ",
+			""
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v4 = RustString.format(v5);
+		return v4;
+	}
+	let amount!: Cents;
+	let number_!: RustString;
+	let holder!: RustString;
+	if (!matched && true && event.tag === "Paid" && (amount = function(): Cents {
+		const copy2: Cents = event.amount;
+		return { 0: copy2[0] } satisfies Cents;
+	}(), true) && true && event.method.tag === "Card" && (number_ = event.method.number_, true) && (holder = event.method.holder, true)) {
+		matched = true;
+		let v6!: RustString;
+		let v7!: Arguments;
+		const args5: [bigint, RustString, RustString] = [
+			amount[0],
+			number_,
+			holder
+		] satisfies [bigint, RustString, RustString];
+		const args6: Argument[] = [
+			Fmt.arg(args5[0], U64.Display.fmt),
+			Fmt.arg(args5[1], RustString.Display.fmt),
+			Fmt.arg(args5[2], RustString.Display.fmt)
+		] satisfies Argument[];
+		v7 = Fmt.compose([
+			"card ",
+			" ",
+			" ",
+			""
+		], args6, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		v6 = RustString.format(v7);
+		return v6;
+	}
+	let amount2!: Cents;
+	let wallet!: RustString;
+	if (!matched && true && event.tag === "Paid" && (amount2 = function(): Cents {
+		const copy4: Cents = event.amount;
+		return { 0: copy4[0] } satisfies Cents;
+	}(), true) && true && event.method.tag === "Wallet" && (wallet = event.method[0], true)) {
+		matched = true;
+		let v8!: RustString;
+		let v9!: Arguments;
+		const args7: [bigint, RustString] = [amount2[0], wallet] satisfies [bigint, RustString];
+		const args8: Argument[] = [Fmt.arg(args7[0], U64.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
+		v9 = Fmt.compose([
+			"wallet ",
+			" ",
+			""
+		], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v8 = RustString.format(v9);
+		return v8;
+	}
+	let id2!: bigint;
+	let message!: RustString;
+	if (!matched && true && event.tag === "Alert" && (id2 = event.id, true) && (message = event.message, true)) {
+		if (RustString.isEmpty(message)) {
+			matched = true;
+			let v10!: RustString;
+			let v11!: Arguments;
+			const args9: [bigint] = [id2] satisfies [bigint];
+			const args10: Argument[] = [Fmt.arg(args9[0], U128.Display.fmt)] satisfies Argument[];
+			v11 = Fmt.compose(["alert ", ""], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v10 = RustString.format(v11);
+			return v10;
+		}
+	}
+	let id3!: bigint;
+	let message2!: RustString;
+	if (!matched && true && event.tag === "Alert" && (id3 = event.id, true) && (message2 = event.message, true)) {
+		matched = true;
+		let v12!: RustString;
+		let v13!: Arguments;
+		const args11: [bigint, RustString] = [id3, message2] satisfies [bigint, RustString];
+		const args12: Argument[] = [Fmt.arg(args11[0], U128.Display.fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
+		v13 = Fmt.compose([
+			"alert ",
+			": ",
+			""
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v12 = RustString.format(v13);
+		return v12;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function lookup(accounts: HashMap<bigint, Account, RandomState>, id: bigint): Result<Account, AppError> {
+	return Option.okOr(HashMap.getBorrowed(accounts, id, { borrow: (value: bigint) => {
+		return value;
+	} }, U128.Hash, {
+		...U128.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher), ({ tag: "NotFound" } satisfies AppError) as AppError);
+}
+function records(): undefined {
+	let account: Account = Result.unwrapOrElse(Account.register(7n, "john_doe", "john@example.com"), (error: AppError): never => {
+		let v!: Arguments;
+		const args: [AppError] = [error] satisfies [AppError];
+		const args2: Argument[] = [Fmt.arg(args[0], impl18.fmt)] satisfies Argument[];
+		v = Fmt.compose(["", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v, panicSite1);
+	}, panicSite2);
+	const copy: Cents = account.balance;
+	const value: Cents = add({ 0: copy[0] } satisfies Cents, { 0: 2500n } satisfies Cents);
+	account.balance = value;
+	let v2!: Arguments;
+	const args3: [number, Option<AppError>, Result<RustString, AppError>] = [
+		Account.points(account, 199.99),
+		Result.err(Account.register(1n, "ab", "a@b.com")),
+		Result.map(Account.register(1n, "abc", "invalid"), (account2: Account): RustString => {
+			return account2.name;
+		})
+	] satisfies [number, Option<AppError>, Result<RustString, AppError>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], I32.Display.fmt),
+		Fmt.arg(args3[1], Option.Debug(impl15).fmt),
+		Fmt.arg(args3[2], Result.Debug(RustString.Debug, impl15).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	Preferences.enableAll(account.preferences);
+	Preferences.disableMarketing(account.preferences);
+	Account.update(account, some(RustString.from("Augusta")), null);
+	Account.update(account, null, some(RustString.from("555-0100")));
+	let v3!: Arguments;
+	const args5: [boolean, boolean, Tier, Preferences] = [
+		Account.upgrade(account, ("Premium" satisfies Tier) as Tier),
+		Account.upgrade(account, ("Admin" satisfies Tier) as Tier),
+		account.tier,
+		account.preferences
+	] satisfies [boolean, boolean, Tier, Preferences];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt),
+		Fmt.arg(args5[2], impl11.fmt),
+		Fmt.arg(args5[3], impl12.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	loop: for (const item of [
+		("Free" satisfies Tier) as Tier,
+		("Premium" satisfies Tier) as Tier,
+		("Business" satisfies Tier) as Tier,
+		("Admin" satisfies Tier) as Tier
+	] satisfies Tier[]) {
+		const tier: Tier = item;
+		account.tier = tier;
+		let v4!: Arguments;
+		const args7: [number] = [Account.points(account, 100)] satisfies [number];
+		const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["", " "], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+	}
+	let v5!: Arguments;
+	const args9: [Option<RustString>, Account] = [BTreeMap.getBorrowed(account.settings, "theme", { borrow: (value: RustString) => {
+		return value.text;
+	} }, Str.Ord), account] satisfies [Option<RustString>, Account];
+	const args10: Argument[] = [Fmt.arg(args9[1], impl14.fmt), Fmt.arg(args9[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const events: Event[] = [
+		({
+			tag: "Upgraded",
+			id: 2n,
+			tier: ("Business" satisfies Tier) as Tier
+		} satisfies Event) as Event,
+		({
+			tag: "Paid",
+			amount: { 0: 100n } satisfies Cents,
+			method: ({
+				tag: "Card",
+				number_: RustString.from("1111"),
+				holder: RustString.from("Ada")
+			} satisfies Method) as Method
+		} satisfies Event) as Event,
+		({
+			tag: "Paid",
+			amount: { 0: 5n } satisfies Cents,
+			method: ({
+				tag: "Wallet",
+				0: RustString.from("wallet")
+			} satisfies Method) as Method
+		} satisfies Event) as Event,
+		({
+			tag: "Alert",
+			id: 3n,
+			message: RustString.new()
+		} satisfies Event) as Event,
+		({
+			tag: "Alert",
+			id: 3n,
+			message: RustString.from("new device")
+		} satisfies Event) as Event,
+		({
+			tag: "Registered",
+			account
+		} satisfies Event) as Event
+	] satisfies Event[];
+	let v6!: Arguments;
+	const args11: [RustString[]] = [Vec.map(events, describe)] satisfies [RustString[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let accounts: HashMap<bigint, Account, RandomState> = HashMap.new(U128.Hash, {
+		...U128.PartialEq,
+		isEq: true
+	}, {
+		size: 128,
+		align: 16,
+		niche: {
+			offset: 32,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(u128, testground::programs_records::Account)",
+		identity: "f58e50ceac24770948a79fc474d785b8",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<bigint, Account, RandomState>;
+	let registered!: Account;
+	let patternValue: Result<Account, AppError> = Account.register(9n, "grace", "grace@example.com");
+	if (true && patternValue.ok && (registered = patternValue.value, true)) {
+		HashMap.insert(accounts, registered.id, registered);
+	}
+	let v7!: Arguments;
+	const args13: [Result<RustString, AppError>, Result<RustString, AppError>] = [Result.map(lookup(accounts, 9n), (account3: Account): RustString => {
+		return account3.name;
+	}), Result.map(lookup(accounts, 8n), (account4: Account): RustString => {
+		return account4.name;
+	})] satisfies [Result<RustString, AppError>, Result<RustString, AppError>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(RustString.Debug, impl15).fmt), Fmt.arg(args13[1], Result.Debug(RustString.Debug, impl15).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+export function main(): undefined {
+	records();
+	return;
+}
+export const impl1 = { clone: (arg0: Cents, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Cents): Cents => {
+	const copy: Cents = value;
+	return { 0: copy[0] } satisfies Cents;
+} };
+export const impl3 = { fmt: (arg0: Cents, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl4 = { default: () => {
+	return default_();
+} };
+export const impl6 = { eq: (arg0: Cents, arg1: Cents, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl7 = { add: (arg0: Cents, arg1: Cents) => {
+	return add(arg0, arg1);
+} };
+export const impl9 = { clone: (arg0: Tier, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl10 = { clone: (value: Tier): Tier => {
+	return value;
+} };
+export const impl11 = { fmt: (arg0: Tier, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl12 = { fmt: (arg0: Preferences, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl14 = { fmt: (arg0: Account, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl15 = { fmt: (arg0: AppError, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export const impl17 = { eq: (arg0: AppError, arg1: AppError, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl18 = { fmt: (arg0: AppError, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };
+export const impl19 = { source: (value: AppError) => {
+	return null;
+} };

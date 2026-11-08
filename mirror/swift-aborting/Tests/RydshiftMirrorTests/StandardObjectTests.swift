@@ -6,15 +6,15 @@ import Testing
 /// What the `Display` of `Witness` writes of `value`.
 func displayed<Witness: DisplayWitness>(_ value: Witness.Value, _ witness: Witness.Type) throws -> Swift.String {
     let sink = ByteSink()
-    _ = try Witness.fmt(value, Formatter(sink))
+    _ = Witness.fmt(value, Formatter(sink))
     return Swift.String(decoding: sink.bytes, as: UTF8.self)
 }
 
 /// A `dyn Error` that writes `name`, whose source is `cause`, and that notes its drop in `dropped`.
 func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.String]>) -> DynError {
     DynError(
-        { (formatter: Formatter) -> FmtResult in try formatter.writeStr(Str(bytes: Array(name.utf8)[...])) },
-        { (formatter: Formatter) -> FmtResult in try formatter.writeStr(Str(bytes: Array("Failure".utf8)[...])) },
+        { (formatter: Formatter) -> FmtResult in formatter.writeStr(Str(bytes: Array(name.utf8)[...])) },
+        { (formatter: Formatter) -> FmtResult in formatter.writeStr(Str(bytes: Array("Failure".utf8)[...])) },
         { () -> DynError? in cause },
         { () -> Void in dropped.value.append(name) }
     )
@@ -23,12 +23,12 @@ func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.Str
 @Test(.stdLocations) func aDisplayObjectWritesAndDropsWhatItWasMadeOf() throws {
     let dropped = Box<[Swift.String]>([])
     let object = DynDisplay(
-        { (formatter: Formatter) -> FmtResult in try Integer<Int32>.Display.fmt(-7, formatter) },
+        { (formatter: Formatter) -> FmtResult in Integer<Int32>.Display.fmt(-7, formatter) },
         { () -> Void in dropped.value.append("seven") }
     )
     #expect(try displayed(object, DynDisplay.Display.self) == "-7")
     #expect(dropped.value.isEmpty)
-    try object.drop()
+    object.drop()
     #expect(dropped.value == ["seven"])
 }
 
@@ -38,10 +38,10 @@ func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.Str
     let outer = failure("outer", inner, dropped)
     #expect(try displayed(outer, DynError.Display.self) == "outer")
     #expect(try debugged(outer, DynError.Debug.self) == "Failure")
-    let source = try #require(try outer.source())
+    let source = try #require(outer.source())
     #expect(try displayed(source, DynError.Display.self) == "inner")
-    #expect(try source.source() == nil)
-    try outer.drop()
+    #expect(source.source() == nil)
+    outer.drop()
     #expect(dropped.value == ["outer"])
 }
 
@@ -49,14 +49,14 @@ func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.Str
     let error = DynError.text(RustString(Str("zero is \"not\" allowed")))
     #expect(try displayed(error, DynError.Display.self) == "zero is \"not\" allowed")
     #expect(try debugged(error, DynError.Debug.self) == "\"zero is \\\"not\\\" allowed\"")
-    #expect(try error.source() == nil)
-    try error.drop()
+    #expect(error.source() == nil)
+    error.drop()
 }
 
 @Test(.stdLocations) func anObjectOfAutoTraitsOnlyDropsWhatItWasMadeOf() throws {
     let dropped = Box<[Swift.String]>([])
     let object = DynAuto { () -> Void in dropped.value.append("kept") }
     #expect(dropped.value.isEmpty)
-    try object.drop()
+    object.drop()
     #expect(dropped.value == ["kept"])
 }

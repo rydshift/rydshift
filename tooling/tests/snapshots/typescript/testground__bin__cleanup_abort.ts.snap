@@ -1,0 +1,62 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./cleanup_abort.std-locations.ts";
+import { Fmt, Process, panicArguments, unwinding, Location } from "@rydshift/mirror";
+import { Brittle, drop_2 } from "../kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/bin/cleanup_abort.rs", 11, 5);
+function dropGlue0(value: Brittle): void {
+	drop_2(value);
+}
+function main(): undefined {
+	const _first: Brittle = Brittle.quiet("first");
+	{
+		let unwound3 = false;
+		try {
+			const _second: Brittle = Brittle.panicking("second");
+			{
+				let unwound2 = false;
+				try {
+					const _third: Brittle = Brittle.quiet("third");
+					{
+						let unwound = false;
+						try {
+							panicArguments(Fmt.compose(["first panic"], [], []), panicSite0);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue0(_third);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue0(_third);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue0(_second);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue0(_second);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(_first);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(_first);
+			}
+		}
+	}
+}
+Process.run(main);

@@ -105,4 +105,16 @@ extension Boundary {
             entered(body)
         }
     }
+
+    /// Runs a callback synchronously on the main thread and returns what it gives.
+    public static func hopReturning<Output>(
+        _ body: @escaping @Sendable () throws(Panic) -> Output
+    ) -> Output {
+        if Thread.isMainThread {
+            return entered(body)
+        }
+        return DispatchQueue.main.sync {
+            entered(body)
+        }
+    }
 }

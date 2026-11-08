@@ -1,4 +1,5 @@
 import { bigI128, bigI64, bigU128, bigU64, rounded } from "../num/integer/crossing.ts";
+import { hybrid, type Integer } from "../num/integer/spec.ts";
 import type { Scalar } from "./island.ts";
 import {
 	readF32, readF64, readI16, readI32, readI64, readI8, readU16, readU32, readU64, readU8,
@@ -132,6 +133,22 @@ function numberedWire(wire: Wire<bigint>, big: (value: number) => bigint): Wire<
 	};
 }
 
+/**
+ * The codec of `codec`'s integers as a program holds a pointer-sized one: an island's pointers
+ * are 64 bits, as they are where its crate was analysed, so the value crosses as the 64-bit
+ * integer it is, and comes back a number while it is safe.
+ */
+function pointerSized(codec: Codec<bigint>): Codec<Integer> {
+	return {
+		lower: (value) => codec.lower(BigInt(value)),
+		lift: (raw) => hybrid(codec.lift(raw)),
+		encode: (writer, value) => codec.encode(writer, BigInt(value)),
+		decode: (reader) => hybrid(codec.decode(reader)),
+	};
+}
+
+export const usize: Codec<Integer> = pointerSized(u64);
+export const isize: Codec<Integer> = pointerSized(i64);
 export const i64Number: Codec<number> = numbered(i64, bigI64);
 export const u64Number: Codec<number> = numbered(u64, bigU64);
 export const i128Number: Wire<number> = numberedWire(i128, bigI128);

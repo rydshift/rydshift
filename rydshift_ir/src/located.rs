@@ -3,10 +3,10 @@
 
 use crate::call::{Call, CallItem, StdTraitMethodName, TraitMethodId};
 use crate::operator::{BinaryOp, UnaryOp};
-use crate::std_item::StdItem;
 use crate::std_item::clone::CloneFunction;
 use crate::std_item::cmp::CmpFunction;
 use crate::std_item::ops::OpsFunction;
+use crate::std_item::{StdItem, StdTrait};
 use crate::symbol::CallerLocation;
 
 /// What a call reaches in the runtime.
@@ -47,12 +47,14 @@ pub fn reached(item: &CallItem) -> Reached {
             ..
         } => match method.method {
             StdTraitMethodName::Index | StdTraitMethodName::IndexMut => Reached::Located,
+            // A conversion through a bound hands the impl it reaches its caller's location, which
+            // the runtime takes beside the conversion without one.
             StdTraitMethodName::From
             | StdTraitMethodName::Into
-            | StdTraitMethodName::Deref
-            | StdTraitMethodName::DerefMut
             | StdTraitMethodName::TryFrom
-            | StdTraitMethodName::TryInto
+            | StdTraitMethodName::TryInto => Reached::Function,
+            StdTraitMethodName::Deref
+            | StdTraitMethodName::DerefMut
             | StdTraitMethodName::IntoIterator
             | StdTraitMethodName::FromIterator
             | StdTraitMethodName::Hash
@@ -178,5 +180,74 @@ fn cmp_reached(function: CmpFunction) -> Reached {
         | CmpFunction::OrderingIsEq
         | CmpFunction::OrderingIsNe
         | CmpFunction::DiscriminantValue => Reached::Function,
+    }
+}
+
+/// Whether a call through a bound of a method of `trait_id` hands its caller's location to the
+/// program's impl it reaches, which may track its caller though the trait's method does not, as
+/// Rust's call of that impl after monomorphization does: the runtimes take the location beside
+/// each of these traits' methods without one.
+pub fn bound_hands_location(trait_id: StdTrait) -> bool {
+    match trait_id {
+        StdTrait::From | StdTrait::Into | StdTrait::TryFrom | StdTrait::TryInto => true,
+        StdTrait::Fmt(_)
+        | StdTrait::Clone
+        | StdTrait::Copy
+        | StdTrait::PartialEq
+        | StdTrait::Eq
+        | StdTrait::PartialOrd
+        | StdTrait::Ord
+        | StdTrait::Hash
+        | StdTrait::Hasher
+        | StdTrait::FmtWrite
+        | StdTrait::IoWrite
+        | StdTrait::BuildHasher
+        | StdTrait::Default
+        | StdTrait::StructuralPartialEq
+        | StdTrait::TrivialClone
+        | StdTrait::Iterator
+        | StdTrait::Freeze
+        | StdTrait::Tuple
+        | StdTrait::FusedIterator
+        | StdTrait::TrustedLen
+        | StdTrait::Sized
+        | StdTrait::MetaSized
+        | StdTrait::Binary(_)
+        | StdTrait::Assign(_)
+        | StdTrait::Unary(_)
+        | StdTrait::Deref
+        | StdTrait::DerefMut
+        | StdTrait::Index
+        | StdTrait::IndexMut
+        | StdTrait::FromStr
+        | StdTrait::IntoIterator
+        | StdTrait::FromIterator
+        | StdTrait::Drop
+        | StdTrait::Future
+        | StdTrait::Try
+        | StdTrait::FromResidual
+        | StdTrait::Fn
+        | StdTrait::FnMut
+        | StdTrait::FnOnce
+        | StdTrait::Error
+        | StdTrait::Destruct
+        | StdTrait::Send
+        | StdTrait::Sync
+        | StdTrait::UnwindSafe
+        | StdTrait::RefUnwindSafe
+        | StdTrait::Unpin
+        | StdTrait::Any
+        | StdTrait::ConstParamTy
+        | StdTrait::DerefPure
+        | StdTrait::View(_)
+        | StdTrait::ToString
+        | StdTrait::ToOwned
+        | StdTrait::DoubleEndedIterator
+        | StdTrait::ExactSizeIterator
+        | StdTrait::Sum
+        | StdTrait::Product
+        | StdTrait::Extend
+        | StdTrait::RangeBounds
+        | StdTrait::AtomicPrimitive => false,
     }
 }

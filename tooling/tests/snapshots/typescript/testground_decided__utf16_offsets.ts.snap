@@ -1,0 +1,424 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_decided.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, measureInUtf16, Option, Tuple, Range, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+measureInUtf16();
+const panicSite0 = Location.at("tooling/testground/decided/src/utf16_offsets.rs", 12, 14);
+const panicSite1 = Location.at("tooling/testground/decided/src/utf16_offsets.rs", 30, 11);
+const panicSite2 = Location.at("tooling/testground/decided/src/utf16_offsets.rs", 31, 11);
+const panicSite3 = Location.at("tooling/testground/decided/src/utf16_offsets.rs", 32, 25);
+const panicSite4 = Location.at("tooling/testground/decided/src/utf16_offsets.rs", 34, 11);
+const panicSite5 = Location.at("tooling/testground/decided/src/utf16_offsets.rs", 35, 33);
+const panicSite6 = Location.at("tooling/testground/decided/src/utf16_offsets.rs", 38, 15);
+const panicSite7 = Location.at("tooling/testground/decided/src/utf16_offsets.rs", 45, 28);
+export function main(): undefined {
+	const text: string = "the quick brown fox";
+	let v!: Arguments;
+	const args: [number | bigint, Option<number | bigint>, Option<number | bigint>, string, Option<string>] = [
+		IntegerCrossing.wideHybrid(Str.len(text)),
+		Option.map(Str.find(text, "quick"), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}),
+		Option.map(Str.rfind(text, "o"), (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}),
+		Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(4, 9)), panicSite0),
+		Str.getRange(text, IntegerCrossing.range(Range.new<number | bigint>(10, 15), (crossed3) => {
+			return IntegerCrossing.narrowHybrid(crossed3);
+		}))
+	] satisfies [number | bigint, Option<number | bigint>, Option<number | bigint>, string, Option<string>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args[2], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args[3], Str.Debug.fmt),
+		Fmt.arg(args[4], Option.Debug(Str.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean, boolean, [number | bigint, string][]] = [
+		Str.isCharBoundary(text, IntegerCrossing.narrowHybrid(3)),
+		Str.isCharBoundary(text, IntegerCrossing.narrowHybrid(40)),
+		Iter.collectVec(Iter.filter(IntegerCrossing.iterator(Str.charIndices(text), (crossed4) => {
+			return IntegerCrossing.pair(crossed4, (crossed5) => {
+				return IntegerCrossing.wideHybrid(crossed5);
+			}, IntegerCrossing.same);
+		}), (parameter: [number | bigint, string]): boolean => {
+			let character!: string;
+			const patternValue = parameter;
+			true && true && (character = patternValue[1], true);
+			return {
+				...Char.PartialEq,
+				isEq: true
+			}.eq(character, "o");
+		}), void 0, {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 8,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
+			copy: true,
+			freeze: true,
+			name: "(usize, char)",
+			identity: "2bc8edfae49e534b248c2b283918dd7c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies [boolean, boolean, [number | bigint, string][]];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Bool.Display.fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[2], Vec.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Char.Debug])).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [[number | bigint, string][], [string, string], Option<[string, string]>] = [
+		Iter.collectVec(IntegerCrossing.iterator(Str.matchIndices(text, "o"), (crossed6) => {
+			return IntegerCrossing.pair(crossed6, (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, IntegerCrossing.same);
+		}), void 0, {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 8,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "(usize, &str)",
+			identity: "099fea17d9290e468395a673e2400f27",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Str.splitAt(text, IntegerCrossing.narrowHybrid(9)),
+		Str.splitOnce(text, " ")
+	] satisfies [[number | bigint, string][], [string, string], Option<[string, string]>];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Str.Debug])).fmt),
+		Fmt.arg(args5[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt),
+		Fmt.arg(args5[2], Option.Debug(Tuple.Debug<[string, string]>([Str.Debug, Str.Debug])).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let owned: string = text;
+	const string_: Ref<string> = ref(() => {
+		return owned;
+	}, (value: string) => {
+		owned = value;
+	});
+	string_.v = Str.insert(string_.v, IntegerCrossing.narrowHybrid(3), ",", panicSite1);
+	const string_2: Ref<string> = ref(() => {
+		return owned;
+	}, (value2: string) => {
+		owned = value2;
+	});
+	string_2.v = Str.insertStr(string_2.v, IntegerCrossing.narrowHybrid(0), ">> ", panicSite2);
+	const string_3: Ref<string> = ref(() => {
+		return owned;
+	}, (value3: string) => {
+		owned = value3;
+	});
+	const stringMutation: [string, string] = Str.remove(string_3.v, IntegerCrossing.narrowHybrid(5), panicSite3);
+	string_3.v = stringMutation[0];
+	const removed: string = stringMutation[1];
+	let v4!: Arguments;
+	const args7: [string, string] = [owned, removed] satisfies [string, string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], Char.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const string_4: Ref<string> = ref(() => {
+		return owned;
+	}, (value4: string) => {
+		owned = value4;
+	});
+	string_4.v = Str.truncate(string_4.v, IntegerCrossing.narrowCountHybrid(10), panicSite4);
+	const string_5: Ref<string> = ref(() => {
+		return owned;
+	}, (value5: string) => {
+		owned = value5;
+	});
+	const stringMutation2: [string, Iter<string>] = Str.drainIterRange(string_5.v, IntegerCrossing.range(Range.new<number | bigint>(3, 6), (crossed8) => {
+		return IntegerCrossing.narrowHybrid(crossed8);
+	}), panicSite5);
+	string_5.v = stringMutation2[0];
+	const drained: string = Iter.collectString(stringMutation2[1]);
+	let v5!: Arguments;
+	const string_6: Ref<string> = ref(() => {
+		return owned;
+	}, (value6: string) => {
+		owned = value6;
+	});
+	const stringMutation3: [string, string] = Str.splitOff(string_6.v, IntegerCrossing.narrowHybrid(4), panicSite6);
+	string_6.v = stringMutation3[0];
+	const args9: [string, number | bigint, number | bigint, string, string] = [
+		stringMutation3[1],
+		IntegerCrossing.wideHybrid(Str.floorCharBoundary(text, IntegerCrossing.narrowHybrid(30))),
+		IntegerCrossing.wideHybrid(Str.ceilCharBoundary(text, IntegerCrossing.narrowHybrid(2))),
+		owned,
+		drained
+	] satisfies [string, number | bigint, number | bigint, string, string];
+	const args10: Argument[] = [
+		Fmt.arg(args9[3], Str.Debug.fmt),
+		Fmt.arg(args9[4], Str.Debug.fmt),
+		Fmt.arg(args9[0], Str.Debug.fmt),
+		Fmt.arg(args9[1], Usize.Display.fmt),
+		Fmt.arg(args9[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	return;
+}
+export function panicCasePastTheEnd(): undefined {
+	let v!: Arguments;
+	const args: [string] = [Str.sliceRange("short", IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(2, 9)), panicSite7)] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

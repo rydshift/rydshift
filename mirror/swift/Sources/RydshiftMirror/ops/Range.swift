@@ -8,19 +8,19 @@ public final class RustRange<T: RustStep>: Iter<T> {
         self.end = end
     }
 
-    override public func next() throws(Panic) -> T? {
+    override func nextImpl() throws(Panic) -> T? {
         guard start < end else { return nil }
         defer { start = T.successor(start) }
         return start
     }
 
-    override public func nextBack() throws(Panic) -> T? {
+    override func nextBackImpl() throws(Panic) -> T? {
         guard start < end else { return nil }
         end = T.predecessor(end)
         return end
     }
 
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> T? {
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> T? {
         if let reached = T.forwardChecked(start, index), reached < end {
             start = T.successor(reached)
             return reached
@@ -29,7 +29,7 @@ public final class RustRange<T: RustStep>: Iter<T> {
         return nil
     }
 
-    override public func nthBack(_ index: Swift.UInt) throws(Panic) -> T? {
+    override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> T? {
         if let reached = T.backwardChecked(end, index), reached > start {
             end = T.predecessor(reached)
             return end
@@ -38,22 +38,22 @@ public final class RustRange<T: RustStep>: Iter<T> {
         return nil
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         guard start < end else { return (0, 0) }
         guard let steps = T.stepsBetween(start, end) else { return (Swift.UInt.max, nil) }
         return (steps, steps)
     }
 
-    override public var trustedLen: Swift.Bool { true }
-    override public var access: Access { T.rangeAccess }
-    override public var sideEffects: Swift.Bool { false }
+    override var trustedLenImpl: Swift.Bool { true }
+    override var accessImpl: Access { T.rangeAccess }
+    override var sideEffectsImpl: Swift.Bool { false }
 
-    override public func item(at index: Swift.UInt) throws(Panic) -> T {
+    override func itemImpl(at index: Swift.UInt) throws(Panic) -> T {
         T.offset(start, index)
     }
 
     /// What is left of `count` once it has stepped as far as it holds.
-    override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    override func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         guard start < end else { return count }
         let available = T.stepsBetween(start, end) ?? Swift.UInt.max
         let taken = Swift.min(available, count)
@@ -61,7 +61,7 @@ public final class RustRange<T: RustStep>: Iter<T> {
         return count - taken
     }
 
-    override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         guard start < end else { return count }
         let available = T.stepsBetween(start, end) ?? Swift.UInt.max
         let taken = Swift.min(available, count)
@@ -69,7 +69,7 @@ public final class RustRange<T: RustStep>: Iter<T> {
         return count - taken
     }
 
-    override public func count() throws(Panic) -> Swift.UInt {
+    override func countImpl() throws(Panic) -> Swift.UInt {
         guard start < end else { return 0 }
         guard let steps = T.stepsBetween(start, end) else {
             try Panics.raise("count overflowed usize", at: StdLocations.current.iterators.rangeCountOverflow)
@@ -77,7 +77,7 @@ public final class RustRange<T: RustStep>: Iter<T> {
         return steps
     }
 
-    override public func last() throws(Panic) -> T? { try nextBack() }
+    override func lastImpl() throws(Panic) -> T? { try nextBack() }
 
     public func contains(_ value: T) -> Swift.Bool {
         start <= value && value < end
@@ -149,21 +149,21 @@ public final class RustRangeInclusive<T: RustStep>: Iter<T> {
         self.end = end
     }
 
-    override public func next() throws(Panic) -> T? {
+    override func nextImpl() throws(Panic) -> T? {
         guard !isEmpty else { return nil }
         let given = start
         (start, exhausted) = T.forwardOverflowing(start, 1)
         return given
     }
 
-    override public func nextBack() throws(Panic) -> T? {
+    override func nextBackImpl() throws(Panic) -> T? {
         guard !isEmpty else { return nil }
         let given = end
         (end, exhausted) = T.backwardOverflowing(end, 1)
         return given
     }
 
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> T? {
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> T? {
         guard !isEmpty else { return nil }
         let (reached, overflowed) = T.forwardOverflowing(start, index)
         let (after, passed) = T.forwardOverflowing(reached, 1)
@@ -172,7 +172,7 @@ public final class RustRangeInclusive<T: RustStep>: Iter<T> {
         return !overflowed && reached <= end ? reached : nil
     }
 
-    override public func nthBack(_ index: Swift.UInt) throws(Panic) -> T? {
+    override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> T? {
         guard !isEmpty else { return nil }
         let (reached, overflowed) = T.backwardOverflowing(end, index)
         let (before, passed) = T.backwardOverflowing(reached, 1)
@@ -181,15 +181,15 @@ public final class RustRangeInclusive<T: RustStep>: Iter<T> {
         return !overflowed && reached >= start ? reached : nil
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         guard !isEmpty else { return (0, 0) }
         guard let steps = T.stepsBetween(start, end) else { return (Swift.UInt.max, nil) }
         return (saturatingAdd(steps, 1), checkedAdd(steps, 1))
     }
 
-    override public var trustedLen: Swift.Bool { true }
+    override var trustedLenImpl: Swift.Bool { true }
 
-    override public func count() throws(Panic) -> Swift.UInt {
+    override func countImpl() throws(Panic) -> Swift.UInt {
         guard !isEmpty else { return 0 }
         guard let steps = T.stepsBetween(start, end), let counted = checkedAdd(steps, 1) else {
             try Panics.raise("count overflowed usize", at: StdLocations.current.iterators.rangeCountOverflow)
@@ -197,10 +197,10 @@ public final class RustRangeInclusive<T: RustStep>: Iter<T> {
         return counted
     }
 
-    override public func last() throws(Panic) -> T? { try nextBack() }
+    override func lastImpl() throws(Panic) -> T? { try nextBack() }
 
     /// As Rust's: each item but the last steps its start, and the last exhausts it.
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, T) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         guard !isEmpty else { return .proceed(initial) }
@@ -218,7 +218,7 @@ public final class RustRangeInclusive<T: RustStep>: Iter<T> {
         return .proceed(accumulated)
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, T) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         guard !isEmpty else { return .proceed(initial) }
@@ -236,7 +236,7 @@ public final class RustRangeInclusive<T: RustStep>: Iter<T> {
         return .proceed(accumulated)
     }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, T) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         folded(try tryFold(initial) { (accumulated: Accumulated, item: T) throws(Panic) -> Flow<Accumulated, Never> in
@@ -244,7 +244,7 @@ public final class RustRangeInclusive<T: RustStep>: Iter<T> {
         })
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, T) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         folded(try tryRfold(initial) { (accumulated: Accumulated, item: T) throws(Panic) -> Flow<Accumulated, Never> in

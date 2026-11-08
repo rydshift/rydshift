@@ -66,7 +66,6 @@ pub mod ui {
 
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "padding(_:)"))]
     pub fn padded<V: View>(view: V, main: MainThread, length: f64) -> impl View + Shown {
-    //~^ ERROR rydshift: an opaque type bounded by a protocol of Swift's is bounded by such protocols and markers alone
         let _ = (view, length);
         unmade::<SomeView>(&main.absent)
     }
@@ -81,7 +80,6 @@ pub mod ui {
 }
 
 impl View for u32 {
-//~^ ERROR rydshift: an impl of `ui::View`, which stands for a protocol of Swift's, is of a type of the crate's
     fn body(&self, main: MainThread) -> impl View {
         Text::verbatim(main, "number")
     }

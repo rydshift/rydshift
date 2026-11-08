@@ -368,11 +368,13 @@ one that keeps exact parity.
   them for the generics it declares itself. `impl Trait` is its hidden type.
   A pointer to a trait object is a fat pointer, `{ data, vtable }`, as in Rust:
   for `&dyn Trait` and `Box<dyn Trait>` the data is the concrete value, and for a
-  trait object behind `Rc`, `RefCell` or a guard it is those wrappers, so
+  trait object behind `Rc`, a cell, a lock or a guard it is those wrappers, so
   `Rc<RefCell<T>>` coerces to `Rc<RefCell<dyn Trait>>` and keeps sharing its
-  allocation. A struct of the crate whose last field is the trait object is such a
+  allocation, and what a lock's method gives, inside a result or a lock's error, is paired
+  with the vtable again. A struct of the crate whose last field is the trait object is such a
   wrapper: the struct is the data, its other fields are read out of it, and its
-  last field is a pair of that field and the vtable. A generic function that
+  last field is a pair of that field and the vtable. Its destructor receives the rebuilt
+  unsized struct before that object's field is dropped. A generic function that
   holds a type parameter in a struct reads the struct as its own, so a trait
   object as that parameter is rejected; one that takes `&T` is handed the object,
   and a record of `T`'s bound that calls through the object's vtable. A trait
@@ -564,8 +566,9 @@ one that keeps exact parity.
   cross the boundary, is compiled by rustc and called through a generated
   TypeScript function of the same name and signature. The rest of the crate is
   translated as usual. The whole crate is compiled a second time for
-  `wasm32-wasip1`, or `wasm32-wasip1-threads` when anything set aside runs
-  threads, with one export written into it for each island function, so
+  `wasm64-wasip1`, or `wasm64-wasip1-threads` when anything set aside runs
+  threads, WASI with 64-bit memory, so a pointer is as wide as where the crate
+  is analysed, with one export written into it for each island function, so
   an island function calls whatever else the crate has as Rust does, and what
   only island code calls needs no export and may take anything.
 - **What crosses:** by value. A number, a `bool` or a `char` is one value of the

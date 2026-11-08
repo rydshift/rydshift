@@ -78,6 +78,7 @@ pub(crate) fn native_target() -> Result<IslandTarget, String> {
     Ok(IslandTarget {
         triple: triple.to_owned(),
         pointer_width: 64,
+        widens: None,
         build_std: false,
         library: archive.clone(),
         binary: archive,

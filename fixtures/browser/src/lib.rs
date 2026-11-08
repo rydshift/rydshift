@@ -2,11 +2,17 @@
 //! runner compiles each module and type-checks what it generates against the platform's
 //! declarations, since what the modules call is only there in a browser.
 
+pub mod callback_dictionaries;
 pub mod canvas;
 pub mod chars;
 pub mod dom;
 pub mod events;
 pub mod features;
 pub mod fetching;
+pub mod nested_arguments;
+pub mod recursive_values;
 pub mod scheduling;
+pub mod token_codecs;
+pub mod tuples_and_bigints;
+pub mod union_fallback;
 pub mod workers;

@@ -10,10 +10,11 @@ use serde::{Deserialize, Serialize};
 
 use crate::Program;
 use crate::call::PayloadIdentities;
+use crate::call::TypeIdentity;
 use crate::crossing::{IntegerSites, StdCallee};
 use crate::decisions::Decisions;
 use crate::island::manifest::IslandBuild;
-use crate::layout::Layouts;
+use crate::layout::{IdentityEntry, Layouts};
 use crate::symbol::{CrateKey, Location, Symbol, SymbolId};
 use crate::types::{FloatType, IntType};
 use crate::{Linked, Module, Origin, TableGroup, TargetFamily};
@@ -171,6 +172,20 @@ pub enum PortableTerm {
     Const(PortableConst),
 }
 
+/// A composed type of an item's generics whose identity generic code reads: what its identity
+/// is looked up by (`ComposedIdentity`), the type and the atoms that key it, which each crate
+/// whose code instantiates the item tabulates.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct PortableTemplate {
+    /// The item whose generics the type is written in: a function, or an impl.
+    pub owner: SymbolId,
+    pub template: TypeIdentity,
+    pub ty: PortableType,
+    pub atoms: Vec<PortableType>,
+    /// Whether generic code is handed its layout from the table, beside its identity.
+    pub laid_out: bool,
+}
+
 /// A type an item needs the layout of, and how its callers hand it.
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct PortableNeed {
@@ -185,8 +200,9 @@ pub enum NeedKind {
     Soft,
     /// Handed, as what it is built of where the back end composes layouts.
     Hard,
-    /// Handed as the whole type, never composed: its identity, rustc's hash of it, is no
-    /// function of its parts'.
+    /// Its identity, rustc's hash of it, which is no function of its parts': handed as the whole
+    /// type where the back end hands whole layouts. A back end that composes layouts composes
+    /// this one too, and looks its identity up in the program's table (`IdentityEntry`).
     Whole,
 }
 
@@ -272,6 +288,10 @@ pub struct Library {
     /// The types each call of each of its traits' methods hands the layouts of, in the method's
     /// generics.
     pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
+    /// The composed types of its items' generics whose identities generic code reads.
+    pub identity_templates: Vec<PortableTemplate>,
+    /// rustc's identity of each instance of a composed type its own code instantiates.
+    pub composed_identities: Vec<IdentityEntry>,
 }
 
 impl Library {
@@ -291,6 +311,8 @@ impl Library {
             failures: self.failures,
             needs: self.needs,
             requirements: self.requirements,
+            identity_templates: self.identity_templates,
+            composed_identities: self.composed_identities,
         }
     }
 }
@@ -303,6 +325,8 @@ pub struct LinkedParts {
     pub failures: Vec<Failure>,
     pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
     pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
+    pub identity_templates: Vec<PortableTemplate>,
+    pub composed_identities: Vec<IdentityEntry>,
 }
 
 /// `Library`, written from the session that holds the crate's IR.
@@ -329,6 +353,8 @@ pub struct LibraryRef<'ir> {
     pub layouts: &'ir Layouts,
     pub needs: &'ir [(SymbolId, Vec<PortableNeed>)],
     pub requirements: &'ir [(SymbolId, Vec<PortableNeed>)],
+    pub identity_templates: &'ir [PortableTemplate],
+    pub composed_identities: &'ir [IdentityEntry],
 }
 
 /// The file the crate `key` is kept in: two crates of one name, of two versions, never share

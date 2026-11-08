@@ -38,7 +38,7 @@ fn description() -> Description {
         strategies: ["ios", "maccatalyst"]
             .into_iter()
             .map(|platform| Strategy {
-                package: "fixtures_apple".to_owned(),
+                packages: vec!["fixtures_apple".to_owned()],
                 suffix: platform.to_owned(),
                 // The package, for another platform.
                 settings: format!("[translation]\nplatform = \"{platform}\"\n"),
@@ -48,7 +48,7 @@ fn description() -> Description {
             })
             // What is new in a version of the platform, called where the build runs on it.
             .chain([Strategy {
-                package: "fixtures_apple".to_owned(),
+                packages: vec!["fixtures_apple".to_owned()],
                 suffix: "deployment".to_owned(),
                 settings: "[translation]\ndeployment = \"26.0\"\n".to_owned(),
                 options: vec![format!("{}26.0", platform::DEPLOYMENT)],
@@ -59,7 +59,7 @@ fn description() -> Description {
             // written for one, which throws none. Its entries panic and catch on purpose, so it is
             // only checked: `fixtures_abort`'s binaries run.
             .chain([Strategy {
-                package: "fixtures".to_owned(),
+                packages: vec!["testground".to_owned(), "fixtures".to_owned()],
                 suffix: "abort".to_owned(),
                 settings: "[translation]\npanics = \"abort\"\n".to_owned(),
                 options: Vec::new(),

@@ -106,17 +106,29 @@ conformance description lists (`rydshift_typescript/src/conformance/mod.rs`).
 With the opt-in, a library with functions set aside is compiled a second time, by rustc for
 the target its back end describes (`IslandHost`), or its threaded one when anything set aside
 runs threads (an island that holds several crates' is compiled for threads when any of theirs
-is). For TypeScript that is `wasm32-wasip1`, or `wasm32-wasip1-threads`, into
-`<dir>/<crate>.wasm`; the generated `<dir>/<crate>.island.ts` loads it and every module with a
-binding imports that. Its second run is `cargo rustc --lib --crate-type cdylib
--Zbuild-std=std,panic_unwind` with `-C panic=unwind`, through the same wrapper: the first
-build of a target directory compiles the standard library and needs the network for its
-dependencies. For Swift it is the host's own target, a static library whose standard library is
+is). For TypeScript that is `wasm64-wasip1`, or `wasm64-wasip1-threads`, into
+`<dir>/<crate>.wasm`: WASI with a memory addressed by 64 bits, so a pointer is as wide in the
+island as where the crate is analysed and a `usize` is one value on both sides. The generated
+`<dir>/<crate>.island.ts` loads it and every module with a binding imports that. Rustc has no such
+target, so the back end names the 32-bit one it widens (`IslandTarget::widens`) and the driver
+makes the rest (`driver/island/toolchain/`): the target's specification, wasi-libc built for it
+from a fork that supports 64-bit memory with what that fork lacks for threads applied, LLVM's
+WebAssembly unwinder, and the standard library, its bindings of WASI made as wide as a pointer,
+compiled once for each way a program panics into a sysroot of its own. The first island build
+of each rustc makes them, which needs the network, `git`, `cmake`, a clang that targets
+WebAssembly and LLVM's archiver (`RYDSHIFT_CLANG`, `RYDSHIFT_LLVM_AR` and `RYDSHIFT_LLVM_RANLIB`
+name others), and keeps them under the launcher's home, or in `RYDSHIFT_ISLAND_TOOLCHAIN`. Each
+is made in a directory of its own and put in place whole. `rydshift island-toolchain --backend
+<name> --out <file>` makes them and writes where they are. The island's second run is `cargo
+rustc --lib --crate-type cdylib` against that sysroot with the flags of the build's panic
+strategy, through the same wrapper. For Swift it is the host's own target, a static library whose standard library is
 the toolchain's, built only where a profile aborts immediately, as every crate linked with one
 must be. An island is always optimized (`opt-level = 3`), the standard
 library compiled for it too, with the overflow checks and debug assertions of the profile the
-crate was analysed with: run time is worth more than build time. The flag joins `CARGO_ENCODED_RUSTFLAGS` or `RUSTFLAGS` when
-the build has one, and is a `build.rustflags` configuration otherwise. The result is
+crate was analysed with: run time is worth more than build time. The panic strategy's flags, and
+the sysroot of a target rustc lacks, join `CARGO_ENCODED_RUSTFLAGS` when the build has flags
+there or in `RUSTFLAGS`, whose flags are encoded as cargo splits them, so a path with a space in
+it stays one flag; they are a `build.rustflags` configuration otherwise. The result is
 refused unless it exports every island function, takes nothing its host does not provide
 and can unwind, which the back end checks. It links with `--allow-undefined`, so a function the crate declares in an
 `extern` block and nothing defines becomes an import, and an import its host does not provide

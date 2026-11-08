@@ -165,6 +165,9 @@ pub struct IslandTarget {
     pub triple: String,
     /// How many bits a pointer is on it, which the driver holds to what rustc says.
     pub pointer_width: u32,
+    /// The target rustc knows that this one is with pointers `pointer_width` bits wide, where
+    /// rustc has no target by `triple` of its own: the driver makes it of that one.
+    pub widens: Option<String>,
     /// Whether the standard library is compiled for the island, with the runtime of the build's
     /// panic strategy: one whose own standard library aborts on a panic cannot unwind otherwise.
     pub build_std: bool,

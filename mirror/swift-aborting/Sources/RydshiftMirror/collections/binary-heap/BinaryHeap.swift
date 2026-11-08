@@ -6,9 +6,9 @@
 /// construction is handed their impl.
 public final class BinaryHeap<T> {
     var data: Vec<T>
-    let le: (T, T, Location) -> Swift.Bool
-    let ge: (T, T, Location) -> Swift.Bool
-    let lt: (T, T, Location) -> Swift.Bool
+    var le: (T, T, Location) -> Swift.Bool
+    var ge: (T, T, Location) -> Swift.Bool
+    var lt: (T, T, Location) -> Swift.Bool
 
     /// The vector's elements, changed in place.
     public var values: [T] {
@@ -27,11 +27,33 @@ public final class BinaryHeap<T> {
         self.lt = lt
     }
 
+    public func replace(with other: BinaryHeap<T>) -> BinaryHeap<T> {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: BinaryHeap<T>) {
+        if self === other { return }
+        Swift.swap(&data, &other.data)
+        Swift.swap(&le, &other.le)
+        Swift.swap(&ge, &other.ge)
+        Swift.swap(&lt, &other.lt)
+    }
+
     /// `BinaryHeap::new`: an empty vector that grows by `growth`.
     public static func new<Ordered: PartialOrdWitness>(_ ordered: Ordered.Type, _ growth: VecGrowth)
         -> BinaryHeap<T>
     where Ordered.Value == T, Ordered.Other == T {
         made(Vec(growth: growth), ordered)
+    }
+
+    public enum Default<Ordered: PartialOrdWitness, Items: TableItemsKind>: DefaultWitness
+    where Ordered.Value == T, Ordered.Other == T {
+        public typealias Value = BinaryHeap<T>
+
+        public static func `default`() -> BinaryHeap<T> {
+            BinaryHeap.new(Ordered.self, VecGrowth(Items.self))
+        }
     }
 
     /// `BinaryHeap::with_capacity`.
@@ -188,7 +210,7 @@ public final class BinaryHeap<T> {
     public func pop(_ dropElement: ((T) -> Void)? = nil) -> T? {
         guard var item = values.popLast() else { return nil }
         if !values.isEmpty {
-            swap(&item, &values[0])
+            Swift.swap(&item, &values[0])
             do {
                 siftDownToBottom(0)
             }
@@ -262,7 +284,7 @@ public final class BinaryHeap<T> {
 
     /// `append`: the shorter heap's values added to the longer one's, which the result keeps.
     public func append(_ other: BinaryHeap<T>) {
-        if values.count < other.values.count { swap(&data, &other.data) }
+        if values.count < other.values.count { Swift.swap(&data, &other.data) }
         let start = values.count
         data.append(other.data)
         rebuildTail(start)
@@ -297,16 +319,14 @@ extension BinaryHeap {
     }
 
     /// The vector cloned as it is, in the heap's order, as a vector's clone is.
-    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
+    public enum Clone<Element: CloneWitness, Glue: DropGlue>: CloneWitness
+    where Element.Value == T, Glue.Value == T {
         public typealias Value = BinaryHeap<T>
 
         public static func clone(_ value: BinaryHeap<T>, at location: Location) -> BinaryHeap<T> {
-            var cloned: [T] = []
-            cloned.reserveCapacity(value.values.count)
-            for element in value.values {
-                cloned.append(Element.clone(element, at: StdLocations.current.collections.vecCloneElement))
-            }
-            return BinaryHeap(Vec(elements: cloned, growth: value.data.growth), value.le, value.ge, value.lt)
+            let cloned = Vec.cloned(
+                value.values, Element.self, value.data.growth, Glue.drop)
+            return BinaryHeap(cloned, value.le, value.ge, value.lt)
         }
 
         public static func cloneFrom(
@@ -318,7 +338,9 @@ extension BinaryHeap {
                     &value.data.elements[index], source.data.elements[index], at: location)
             }
             if value.data.elements.count > common {
+                let removed = Array(value.data.elements[common...])
                 value.data.elements.removeLast(value.data.elements.count - common)
+                Panics.dropAll(removed, Glue.drop)
             }
             for index in common..<source.data.elements.count {
                 value.data.push(Element.clone(

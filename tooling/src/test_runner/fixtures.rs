@@ -167,7 +167,7 @@ pub(super) fn check_requests(
 pub(super) fn select_modules(config: &Config, suite: &Suite, entries: &Entries) -> Vec<String> {
     let Some(modules) = entries
         .get(suite.package)
-        .filter(|_| config.names_suite(suite.package))
+        .filter(|_| config.names_suite(suite))
     else {
         return Vec::new();
     };

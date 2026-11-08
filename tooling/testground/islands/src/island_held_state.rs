@@ -1,0 +1,145 @@
+//! Covers: fixtures_islands::island_statics, fixtures_islands::island_thread_locals,
+//! fixtures_islands::island_capacities.
+//! State an island holds: a static named by island code and translated code alike, which the
+//! island holds once, so whatever names it runs there, a destructor naming it included;
+//! `thread_local!` values with destructors made by island code and translated code in turn,
+//! which the thread drops in one list, the last made first; and the capacities of vectors and
+//! strings given, returned and lent mutably across the boundary.
+
+use crate::aside::set_aside;
+use std::sync::Mutex;
+
+static LOG: Mutex<Vec<String>> = Mutex::new(Vec::new());
+
+fn log_in_the_island(entry: &str) {
+    set_aside!();
+    if let Ok(mut log) = LOG.lock() {
+        log.push(entry.to_owned());
+    }
+}
+
+fn logged() -> (u32, String) {
+    LOG.lock().map_or((0, String::new()), |log| {
+        (
+            u32::try_from(log.len()).unwrap_or(u32::MAX),
+            log.last().cloned().unwrap_or_default(),
+        )
+    })
+}
+
+/// Logs that it is dropped: only island code makes one.
+struct Entry(&'static str);
+
+impl Drop for Entry {
+    fn drop(&mut self) {
+        if let Ok(mut log) = LOG.lock() {
+            log.push(format!("dropped {}", self.0));
+        }
+    }
+}
+
+fn hold_in_the_island() {
+    set_aside!();
+    let _entry = Entry("held");
+}
+
+/// A value that says when it is dropped.
+struct Noisy(&'static str);
+
+impl Drop for Noisy {
+    fn drop(&mut self) {
+        println!("drop {}", self.0);
+    }
+}
+
+thread_local! {
+    #[expect(clippy::missing_const_for_thread_local, reason = "the value is made the first time the thread reads it")]
+    static FIRST: Noisy = Noisy("first");
+    #[expect(clippy::missing_const_for_thread_local, reason = "the value is made the first time the thread reads it")]
+    static SECOND: Noisy = Noisy("second");
+    #[expect(clippy::missing_const_for_thread_local, reason = "the value is made the first time the thread reads it")]
+    static THIRD: Noisy = Noisy("third");
+}
+
+fn made_in_the_island() {
+    set_aside!();
+    SECOND.with(|second| println!("made {}", second.0));
+}
+
+fn roomy() -> (Vec<u32>, Vec<u8>, Vec<()>, String) {
+    set_aside!();
+    let mut words = Vec::with_capacity(10);
+    words.extend([4, 8]);
+    let mut bytes = Vec::with_capacity(12);
+    bytes.push(3);
+    let mut units = Vec::with_capacity(7);
+    units.push(());
+    let mut text = String::with_capacity(11);
+    text.push_str("hi");
+    (words, bytes, units, text)
+}
+
+fn capacities(words: Vec<u32>, text: String) -> (u64, u64) {
+    set_aside!();
+    (
+        u64::try_from(words.capacity()).unwrap_or(u64::MAX),
+        u64::try_from(text.capacity()).unwrap_or(u64::MAX),
+    )
+}
+
+fn grown(words: &mut Vec<u32>, text: &mut String) -> (u64, u64) {
+    set_aside!();
+    let before = (
+        u64::try_from(words.capacity()).unwrap_or(u64::MAX),
+        u64::try_from(text.capacity()).unwrap_or(u64::MAX),
+    );
+    words.extend([5, 6, 7]);
+    text.push_str(" and more");
+    before
+}
+
+pub fn main() {
+    println!("{:?}", logged());
+    log_in_the_island("first");
+    log_in_the_island("second");
+    println!("{:?}", logged());
+    hold_in_the_island();
+    println!("{:?}", logged());
+    let (mut words, mut bytes, mut units, mut text) = roomy();
+    println!(
+        "{} {} {} {}",
+        words.capacity(),
+        bytes.capacity(),
+        units.capacity(),
+        text.capacity()
+    );
+    words.push(12);
+    bytes.push(6);
+    units.push(());
+    text.push('!');
+    println!(
+        "{} {} {} {}",
+        words.capacity(),
+        bytes.capacity(),
+        units.capacity(),
+        text.capacity()
+    );
+    let mut given_words = Vec::with_capacity(17);
+    given_words.push(1);
+    let mut given_text = String::with_capacity(19);
+    given_text.push_str("sent");
+    let mut lent_words = Vec::with_capacity(3);
+    lent_words.push(1);
+    let mut lent_text = String::with_capacity(5);
+    lent_text.push_str("lent");
+    let before = grown(&mut lent_words, &mut lent_text);
+    println!(
+        "{:?} {before:?} {} {} {lent_words:?} {lent_text:?}",
+        capacities(given_words, given_text),
+        lent_words.capacity(),
+        lent_text.capacity()
+    );
+    FIRST.with(|first| println!("made {}", first.0));
+    made_in_the_island();
+    THIRD.with(|third| println!("made {}", third.0));
+}

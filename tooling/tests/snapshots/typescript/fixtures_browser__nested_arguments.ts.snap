@@ -1,0 +1,35 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_browser.std-locations.ts";
+import type { Host } from "@rydshift/mirror";
+export type Absent = never;
+export type Size = {
+	width: number;
+	height: number;
+};
+export type Rectangle = {
+	x: number;
+	y: number;
+	size: Size;
+};
+export function fillRect(self: Host.CanvasRenderingContext2D, rectangle: Rectangle): undefined {
+	const operand: Host.CanvasRenderingContext2D = self;
+	const operand2: Rectangle = rectangle;
+	const arguments_: Size = operand2.size;
+	return operand.fillRect(operand2.x, operand2.y, arguments_.width, arguments_.height), void 0;
+}
+export function fill(context: Host.CanvasRenderingContext2D, x: number, y: number): undefined {
+	const operand: Host.CanvasRenderingContext2D = context;
+	const operand2: Rectangle = {
+		x,
+		y,
+		size: {
+			width: 10,
+			height: 20
+		} satisfies Size
+	} satisfies Rectangle;
+	const arguments_: Size = operand2.size;
+	operand.fillRect(operand2.x, operand2.y, arguments_.width, arguments_.height), void 0;
+	return;
+}

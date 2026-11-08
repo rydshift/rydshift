@@ -16,7 +16,7 @@ use crate::calls::instantiate::instantiate_type;
 /// How a pointer or wrapper holds what it points to.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Wrapping {
-    /// A reference, a box or a pin, which is the value itself at runtime.
+    /// A reference, a box, a pin or a `ManuallyDrop`, which is the value itself at runtime.
     Transparent,
     /// A shared pointer, a cell, a lock, a guard or a struct of the crate: a runtime object
     /// that holds the value.
@@ -37,11 +37,15 @@ impl TsCodegen<'_, '_> {
         let Type::Std(std_type, arguments) = ty else {
             return None;
         };
-        let wrapping = if matches!(std_type, StdType::Box | StdType::Pin) {
+        let wrapping = if matches!(
+            std_type,
+            StdType::Box | StdType::Pin | StdType::ManuallyDrop | StdType::UnsafeCell
+        ) {
             Wrapping::Transparent
         } else if matches!(
             std_type,
             StdType::Rc
+                | StdType::Weak
                 | StdType::Cell
                 | StdType::RefCell
                 | StdType::Ref
@@ -73,7 +77,7 @@ impl TsCodegen<'_, '_> {
             return None;
         }
         let last = fields.variants.first()?.fields.last()?;
-        let field = instantiate_type(&last.ty, arguments);
+        let field = instantiate_type(&last.ty, &adt.generics, arguments);
         (matches!(field, Type::TraitObject(_)) || self.unsized_field(&field).is_some())
             .then_some(field)
     }

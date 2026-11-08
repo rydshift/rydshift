@@ -131,7 +131,11 @@ impl<'ir> Lowering<'ir, '_> {
             );
         if !self.module.clones_from_by_default(proof) || object_uses_witness {
             let witness = self.witness(proof, span)?;
-            let values = self.operands([target, source].into_iter(), out)?;
+            let mut values = self.operands([target, source].into_iter(), out)?;
+            if object_uses_witness {
+                let place = values.first_mut()?;
+                *place = self.object_reference(place.clone(), pointee, span)?;
+            }
             let called = witness.member("cloneFrom").call(values).tried();
             let called = match caller {
                 Some(caller) => self.hand_runtime_caller(called, caller, span)?,

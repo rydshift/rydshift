@@ -3,10 +3,10 @@
 
 use std::sync::atomic::{AtomicU32, Ordering};
 
-/// Asks for a layout, which is what sets the function around it aside.
+/// Makes a raw pointer, which is what sets the function around it aside.
 macro_rules! set_aside {
     () => {
-        let _ = std::mem::size_of::<u8>();
+        let _ = std::ptr::null::<u8>();
     };
 }
 

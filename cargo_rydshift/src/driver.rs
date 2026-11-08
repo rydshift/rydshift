@@ -5,7 +5,7 @@ use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
-use rydshift_ir::plugin::HOME_ENV;
+use rydshift_ir::plugin::{HOME_ENV, home};
 
 use crate::toolchain::CHANNEL;
 
@@ -22,20 +22,6 @@ const LIBRARY_PATH: &str = "DYLD_FALLBACK_LIBRARY_PATH";
 const LIBRARY_PATH: &str = "PATH";
 #[cfg(not(any(target_os = "macos", target_os = "windows")))]
 const LIBRARY_PATH: &str = "LD_LIBRARY_PATH";
-
-/// Where the launcher keeps what it installs, by default `rydshift` in cargo's home.
-pub(crate) fn home() -> Result<PathBuf, String> {
-    if let Some(home) = std::env::var_os(HOME_ENV) {
-        return Ok(PathBuf::from(home));
-    }
-    let cargo = match std::env::var_os("CARGO_HOME") {
-        Some(cargo) => PathBuf::from(cargo),
-        None => std::env::home_dir()
-            .ok_or("rydshift: there is no home directory to keep the driver in: set RYDSHIFT_HOME")?
-            .join(".cargo"),
-    };
-    Ok(cargo.join("rydshift"))
-}
 
 /// The driver to run: the one `RYDSHIFT_DRIVER` names, or the one installed for this launcher,
 /// which is installed first where it is not.

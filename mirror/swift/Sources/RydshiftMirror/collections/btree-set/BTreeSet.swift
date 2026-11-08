@@ -46,6 +46,33 @@ public final class BTreeSet<T> {
     where Borrowing.Value == T, Borrowing.Borrowed == Q, Ordered.Value == Q {
         try map.getKeyValueBorrowed(value, borrowing, ordered).map { (pair: (T, ())) in pair.0 }
     }
+
+    /// The stored element equal to `value`, or one made from `value` and inserted at its edge. One
+    /// made that is not equal to `value` panics, and is dropped, as one whose comparison panics is.
+    public func getOrInsertWith<Equal: PartialEqWitness>(
+        _ value: T, _ make: (T) throws(Panic) -> T, _ equal: Equal.Type
+    ) throws(Panic) -> T where Equal.Value == T, Equal.Other == T {
+        let found = try map.search(value)
+        let edge: TreeHandle<T, ()>?
+        switch found {
+        case .kv(let stored): return stored.key
+        case .edge(let foundEdge): edge = foundEdge
+        case nil: edge = nil
+        }
+        let made = try make(value)
+        do {
+            let location = StdLocations.current.collections.btreeSetGetOrInsertWithEq
+            if try !Equal.eq(made, value, at: location) {
+                try Panics.raise(Str("new value is not equal"), at: .libraryCall)
+            }
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try map.drops.dropKey(made) }
+            throw panic
+        }
+        map.insert(at: edge, made, ())
+        return made
+    }
+
     /// Removes the element equal to `value`, and drops it.
     public func remove(_ value: T) throws(Panic) -> Swift.Bool { try map.remove(value) != nil }
     public func removeBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(

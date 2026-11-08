@@ -2,6 +2,27 @@ import Testing
 
 @testable import RydshiftMirror
 
+nonisolated(unsafe) private var gatheredStateDrops = 0
+
+private enum GatheredStateGlue: DropGlue {
+    typealias Value = RandomState
+
+    static func drop(_ value: RandomState) throws(Panic) { gatheredStateDrops += 1 }
+}
+
+private enum PanickingIntoIterator: IntoIteratorWitness {
+    typealias Value = [UInt8]
+    typealias Item = UInt8
+    typealias IntoIter = Elements<UInt8>
+    typealias IntoIterBound0 = IteratingAs<UInt8, Elements<UInt8>>
+
+    static func intoIter(_ value: [UInt8]) throws(Panic) -> Elements<UInt8> {
+        try Panics.raise("iterator failed", at: testPanicLocation)
+    }
+
+    static func _dropValue(_ iterable: [UInt8]) throws(Panic) {}
+}
+
 /// `U::from(value)` as generic code over `U: From<T>` makes it: by the witness it is handed.
 func converted<Witness: FromWitness>(_ value: Witness.Source, _ witness: Witness.Type)
     throws(Panic) -> Witness.Value
@@ -68,7 +89,8 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     lent.elements.append(2)
     #expect(vector.elements == [1, 2])
     var number: Int32 = 5
-    let borrowed = try LentPlace<Int32>.borrowMut(MutRef(get: { number }, set: { (written: Int32) in number = written }))
+    let numberPlace = MutRef(get: { number }, set: { (written: Int32) in number = written })
+    let borrowed = try LentPlace<Int32>.borrowMut(numberPlace)
     borrowed.value *= 2
     #expect(number == 10)
     let boxed = Box<Int32>(4)
@@ -76,6 +98,18 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     let boxedPlace = MutRef(get: { boxed }, set: { (_: Box<Int32>) in })
     try Box<Int32>.Contents.asMut(boxedPlace).value += 3
     #expect(boxed.value == 9)
+
+    try LentPlace<Int32>.asMut(numberPlace).value += 1
+    #expect(number == 11)
+
+    var elements: [Int32] = [3, 4]
+    let elementsPlace = MutRef(
+        get: { elements }, set: { (written: [Int32]) in elements = written })
+    var slice = MutSlice(array: elementsPlace)
+    let slicePlace = MutRef(
+        get: { slice }, set: { (written: MutSlice<Int32>) in slice = written })
+    try MutSlice<Int32>.GenericLent.asMut(slicePlace).value[0] = 30
+    #expect(elements == [30, 4])
 }
 
 @Test(.stdLocations) func anIterableGivesItsItemsByTheIteratorItMakes() throws {
@@ -94,6 +128,18 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(broken == nil)
     let text = try RustString.FromChars.fromIter(["a", "b"], Arrays<Unicode.Scalar>.IntoIterator.self)
     #expect(text.str == Str("ab"))
+}
+
+@Test(.stdLocations) func aHashCollectionWitnessDropsItsStateIfMakingTheIteratorPanics() throws {
+    typealias Gathering = HashSet<UInt8, RandomState>.FromIterator<
+        Integer<UInt8>.Hash, Primitive<UInt8>, RandomState.Default,
+        RandomState.BuildHasher, GatheredStateGlue, TableGroup.Wide,
+        TableItems.Missing>
+    gatheredStateDrops = 0
+    #expect(panicMessage { () throws(Panic) in
+        _ = try Gathering.fromIter([1], PanickingIntoIterator.self)
+    } == "iterator failed")
+    #expect(gatheredStateDrops == 1)
 }
 
 @Test(.stdLocations) func aSumOrAProductChecksForOverflowAsItsOperatorDoes() throws {

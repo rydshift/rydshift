@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures_browser.std-locations.ts";
 import { F64, Str, Fmt, ok, err, Browser } from "@rydshift/mirror";
 import type { Option, Result, Host } from "@rydshift/mirror";
-import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
-import { from150, impl11398 } from "./deps/rydshift-0.1.0/web/sys.ts";
-import type { Error_ } from "./deps/rydshift-0.1.0/web.ts";
-import type { CanvasRenderingContext2DDrawImageArguments, RenderingContext, StringOrCanvasGradientOrCanvasPattern, InvalidStateError } from "./deps/rydshift-0.1.0/web/sys.ts";
+import { impl0 } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web.ts";
+import { from150, impl11398 } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/sys.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web.ts";
+import type { CanvasRenderingContext2DDrawImageArguments, RenderingContext, StringOrCanvasGradientOrCanvasPattern, InvalidStateError } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/sys.ts";
 export function square(canvas: Host.HTMLCanvasElement, size: number): Result<boolean, Error_> {
 	let context!: Host.CanvasRenderingContext2D;
 	const try_: Result<Option<RenderingContext>, unknown> = Browser.attempt(() => {
@@ -16,17 +16,17 @@ export function square(canvas: Host.HTMLCanvasElement, size: number): Result<boo
 				return Browser.isInstance(union, "CanvasRenderingContext2D") ? {
 					tag: "CanvasRenderingContext2D",
 					0: union
+				} : Browser.isInstance(union, "GPUCanvasContext") ? {
+					tag: "GpuCanvasContext",
+					0: union
 				} : Browser.isInstance(union, "ImageBitmapRenderingContext") ? {
 					tag: "ImageBitmapRenderingContext",
-					0: union
-				} : Browser.isInstance(union, "WebGLRenderingContext") ? {
-					tag: "WebGlRenderingContext",
 					0: union
 				} : Browser.isInstance(union, "WebGL2RenderingContext") ? {
 					tag: "WebGl2RenderingContext",
 					0: union
-				} : Browser.isInstance(union, "GPUCanvasContext") ? {
-					tag: "GpuCanvasContext",
+				} : Browser.isInstance(union, "WebGLRenderingContext") ? {
+					tag: "WebGlRenderingContext",
 					0: union
 				} : Browser.unmatched(union, "RenderingContext");
 			});

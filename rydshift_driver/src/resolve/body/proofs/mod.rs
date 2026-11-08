@@ -3,6 +3,7 @@
 pub(in crate::resolve) mod bounds;
 mod collections;
 mod copy_parts;
+mod entry;
 mod specialized;
 mod standard;
 
@@ -25,7 +26,6 @@ use super::super::paths::{is_erased_runtime_type, std_path};
 use super::super::selection::{
     SelectedImpl, obligation_arguments, revealed_obligation, select_impl, std_trait_def,
 };
-use super::BodyResolver;
 use crate::resolve::layouts::DemandKind;
 
 struct ProofCx<'r, 'tcx> {
@@ -76,6 +76,10 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         let mut nested = Vec::new();
         let mut supertraits = Vec::new();
         let mut layouts = None;
+        let overflow = self
+            .owner
+            .as_local()
+            .map(|owner| self.resolver.decided_for(owner).overflow);
         let source = match select_impl(tcx, self.typing_env, selected) {
             Some(SelectedImpl::Impl { impl_id, .. }) if self.resolver.is_pending_impl(impl_id) => {
                 ProofSource::Builtin
@@ -115,6 +119,10 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 if let Some((building, sorted)) = self.collected(selected, span) {
                     nested = building;
                     layouts = sorted;
+                }
+                if let Some((building, built)) = self.set_operation(selected, span) {
+                    nested.extend(building);
+                    layouts = built;
                 }
                 let made = self.made_iterator_proof(selected, &nested, span);
                 nested.extend(made);
@@ -207,11 +215,13 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         let eq = self.eq_capability(selected, trait_ref.trait_id);
         Proof {
             trait_ref,
+            declared_trait_ref: None,
             source,
             type_arguments,
             const_arguments,
-            nested,
+            nested: nested.into_boxed_slice(),
             supertraits,
+            overflow,
             layouts,
             eq,
             trusted,
@@ -383,11 +393,16 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                         .map(|argument| self.ty(argument, span))
                         .collect(),
                 },
+                declared_trait_ref: None,
                 source: ProofSource::Standard,
                 type_arguments: Vec::new(),
                 const_arguments: Vec::new(),
-                nested: Vec::new(),
+                nested: Box::new([]),
                 supertraits: Vec::new(),
+                overflow: self
+                    .owner
+                    .as_local()
+                    .map(|owner| self.resolver.decided_for(owner).overflow),
                 layouts: None,
                 eq: EqCapability::No,
                 trusted: TrustedCapability::No,
@@ -418,59 +433,6 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         );
         select_impl(self.resolver.tcx, self.typing_env, selected)?;
         Some(self.selected_proof(selected, span))
-    }
-}
-
-impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
-    pub(in crate::resolve) fn selected_proof(
-        &self,
-        selected: RustTraitRef<'tcx>,
-        span: Span,
-    ) -> Proof {
-        ProofCx::of(self.resolver, self.typing_env, self.owner).selected_proof(selected, span)
-    }
-
-    pub(in crate::resolve) fn prove(
-        &self,
-        trait_id: StdTrait,
-        self_ty: Ty<'tcx>,
-        arguments: &[Ty<'tcx>],
-        span: Span,
-    ) -> Proof {
-        ProofCx::of(self.resolver, self.typing_env, self.owner)
-            .prove(trait_id, self_ty, arguments, span)
-    }
-
-    pub(in crate::resolve) fn try_prove(
-        &self,
-        trait_id: StdTrait,
-        self_ty: Ty<'tcx>,
-        arguments: &[Ty<'tcx>],
-        span: Span,
-    ) -> Option<Proof> {
-        ProofCx::of(self.resolver, self.typing_env, self.owner)
-            .try_prove(trait_id, self_ty, arguments, span)
-    }
-
-    pub(in crate::resolve) fn copy_bound_parts(&self, ty: Ty<'tcx>, span: Span) -> Vec<Proof> {
-        ProofCx::of(self.resolver, self.typing_env, self.owner).copy_bound_parts(ty, span)
-    }
-
-    pub(in crate::resolve) fn extend_copy_bound_parts(
-        &self,
-        ty: Ty<'tcx>,
-        span: Span,
-        parts: &mut Vec<Proof>,
-    ) {
-        for proof in self.copy_bound_parts(ty, span) {
-            copy_parts::insert_bound_part(parts, proof);
-        }
-    }
-
-    pub(in crate::resolve) fn type_is_copy(&self, ty: Ty<'tcx>) -> bool {
-        self.resolver
-            .tcx
-            .type_is_copy_modulo_regions(self.typing_env, ty)
     }
 }
 

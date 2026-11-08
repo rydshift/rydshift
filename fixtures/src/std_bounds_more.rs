@@ -104,10 +104,7 @@ fn touch_text_middle<C: ?Sized + IndexMut<Range<usize>, Output = str>>(value: &m
     let _: &mut str = &mut value[1..3];
 }
 
-fn map_value<'a, C: Index<&'static str, Output = u8>>(
-    values: &'a C,
-    key: &'static str,
-) -> &'a u8 {
+fn map_value<'a, C: Index<&'static str, Output = u8>>(values: &'a C, key: &'static str) -> &'a u8 {
     &values[key]
 }
 

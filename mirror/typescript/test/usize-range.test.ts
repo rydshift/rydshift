@@ -29,7 +29,7 @@ describe("a usize past the exact range of a number", () => {
   });
 
   it("crosses the safe boundary in ranges and atomics", () => {
-    expect([...Range.new(SAFE, 9_007_199_254_740_994n)]).toEqual([
+    expect([...Range.new<number | bigint>(SAFE, 9_007_199_254_740_994n)]).toEqual([
       SAFE,
       9_007_199_254_740_992n,
       9_007_199_254_740_993n,

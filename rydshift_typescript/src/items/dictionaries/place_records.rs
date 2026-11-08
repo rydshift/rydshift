@@ -98,12 +98,12 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> TSType<'a> {
         // What an equality binds the projection to decides how it is borrowed.
         let bound = self.projections.borrow().get(borrowed).cloned();
-        let output = if mutable {
+        let output = if mutable || matches!(borrowed, Type::Slice(_)) {
             self.mutable_target(bound.as_ref().unwrap_or(borrowed))
         } else {
             self.compile_type(&Type::Reference {
                 mutable,
-                pointee: Box::new(borrowed.clone()),
+                pointee: Box::new(bound.unwrap_or_else(|| borrowed.clone())),
             })
         };
         self.js.ty_literal(vec![self.js.method_signature(

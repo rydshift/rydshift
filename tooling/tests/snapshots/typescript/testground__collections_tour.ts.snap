@@ -1,0 +1,2946 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RefRecord, Rc, Ordering, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, Location, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Hasher } from "@rydshift/mirror";
+import { impl33, drop_4 } from "./kit.ts";
+import type { Tick } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/collections_tour.rs", 58, 10);
+const panicSite1 = Location.at("tooling/testground/src/collections_tour.rs", 62, 56);
+const panicSite2 = Location.at("tooling/testground/src/collections_tour.rs", 70, 5);
+const panicSite3 = Location.at("tooling/testground/src/collections_tour.rs", 76, 12);
+const panicSite4 = Location.at("tooling/testground/src/collections_tour.rs", 77, 12);
+const panicSite5 = Location.at("tooling/testground/src/collections_tour.rs", 88, 21);
+const panicSite6 = Location.at("tooling/testground/src/collections_tour.rs", 105, 18);
+const panicSite7 = Location.at("tooling/testground/src/collections_tour.rs", 106, 18);
+const panicSite8 = Location.at("tooling/testground/src/collections_tour.rs", 107, 18);
+const panicSite9 = Location.at("tooling/testground/src/collections_tour.rs", 123, 38);
+const panicSite10 = Location.at("tooling/testground/src/collections_tour.rs", 140, 18);
+const panicSite11 = Location.at("tooling/testground/src/collections_tour.rs", 145, 22);
+const panicSite12 = Location.at("tooling/testground/src/collections_tour.rs", 146, 9);
+const panicSite13 = Location.at("tooling/testground/src/collections_tour.rs", 152, 26);
+const panicSite14 = Location.at("tooling/testground/src/collections_tour.rs", 162, 24);
+const panicSite15 = Location.at("tooling/testground/src/collections_tour.rs", 170, 16);
+const panicSite16 = Location.at("tooling/testground/src/collections_tour.rs", 202, 9);
+const panicSite17 = Location.at("tooling/testground/src/collections_tour.rs", 206, 29);
+const panicSite18 = Location.at("tooling/testground/src/collections_tour.rs", 219, 5);
+const panicSite19 = Location.at("tooling/testground/src/collections_tour.rs", 297, 20);
+const panicSite20 = Location.at("tooling/testground/src/collections_tour.rs", 305, 28);
+const panicSite21 = Location.at("tooling/testground/src/collections_tour.rs", 309, 14);
+const panicSite22 = Location.at("tooling/testground/src/collections_tour.rs", 313, 14);
+const panicSite23 = Location.at("tooling/testground/src/collections_tour.rs", 321, 26);
+const panicSite24 = Location.at("tooling/testground/src/collections_tour.rs", 330, 29);
+const panicSite25 = Location.at("tooling/testground/src/collections_tour.rs", 335, 25);
+const panicSite26 = Location.at("tooling/testground/src/collections_tour.rs", 340, 23);
+const panicSite27 = Location.at("tooling/testground/src/collections_tour.rs", 345, 23);
+const panicSite28 = Location.at("tooling/testground/src/collections_tour.rs", 349, 27);
+function dropGlue0(value: Tick): void {
+	drop_4(value);
+}
+function dropGlue1(value: Option<Tick>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue2(value: BTreeSet<Tick>): void {
+	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue3(value: BTreeMap<Tick, Tick>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		let failure!: unknown;
+		try {
+			dropGlue0(entry[0]);
+		} catch (error) {
+			failure = continued(failure, error);
+		}
+		try {
+			dropGlue0(entry[1]);
+		} catch (error2) {
+			failure = continued(failure, error2);
+		}
+		if (failure !== void 0) {
+			throw continueUnwinding(failure);
+		}
+	});
+}
+function dropGlue4(value: Rc<Greeter>): void {
+	Rc.drop(value);
+}
+type BorrowedPart = {
+	0: number[];
+};
+export function borrow(self: BorrowedPart): number[] | SliceMut<number> {
+	return self[0];
+}
+type Key = {
+	group: number;
+	item: number;
+};
+export function clone(self: Key): Key {
+	return {
+		group: I32.Clone.clone(self.group),
+		item: I32.Clone.clone(self.item)
+	} satisfies Key;
+}
+export function fmt(self: Key, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Key", ["group", "item"], [self.group, self.item], [I32.Debug, I32.Debug]);
+}
+export function assertFieldsAreEq(self: Key): undefined {
+	return;
+}
+export function hash<__H>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	I32.Hash.hash(self.group, state);
+	return I32.Hash.hash(self.item, state);
+}
+export function cmp(self: Key, other: Key): OrderingType {
+	let patternValue: OrderingType = I32.Ord.cmp(self.group, other.group);
+	let matched: boolean = false;
+	if (!matched && true && patternValue === Ordering.Equal) {
+		matched = true;
+		return I32.Ord.cmp(self.item, other.item);
+	}
+	let cmp2!: OrderingType;
+	if (!matched && (cmp2 = patternValue, true)) {
+		matched = true;
+		return cmp2;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function eq(self: Key, other: Key): boolean {
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.group, other.group) && {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.item, other.item);
+}
+export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+type Separator = {
+	0: RustString;
+};
+export function deref(self: Separator): string {
+	return self[0].text;
+}
+type Greeter = {
+	prefix: RustString;
+};
+const Greeter = { greet: function(self: Greeter, name: string): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [RustString, string] = [self.prefix, name] satisfies [RustString, string];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+} };
+export function fmt2(self: Greeter, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Greeter", ["prefix"], [self.prefix], [RustString.Debug]);
+}
+function ordered<T>(left: T, right: T, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: T) => void): OrderingType {
+	return dictionary1.cmp(left, right);
+}
+function partiallyOrdered<T>(left: T, right: T, dictionary1: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary2: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: T) => void): Option<OrderingType> {
+	return dictionary1.partialCmp(left, right, panicSite0);
+}
+function joined<T>(parts: T[] | SliceMut<T>, dictionary1: {
+	"borrow"(value: T): number[] | SliceMut<number>;
+}, drop0?: (value: T) => void): [number[], number[], number[]] {
+	return [
+		Vec.made(Vec.concatBorrowed(parts, dictionary1, I32.Clone), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made(Vec.joinBorrowed(parts, 0, dictionary1, I32.Clone), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made(Vec.joinBorrowedSlice(parts, Vec.indexRange([7, 8] satisfies number[], RangeFull.new(), panicSite1), dictionary1, I32.Clone), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies [number[], number[], number[]];
+}
+function textJoined<T>(parts: T[] | SliceMut<T>, dictionary1: {
+	"borrow"(value: T): string;
+}, drop0?: (value: T) => void): [RustString, RustString] {
+	return [RustString.concatBorrowed(parts, dictionary1), RustString.joinBorrowed(parts, "/", dictionary1)] satisfies [RustString, RustString];
+}
+function incrementFirst(values: number[] | SliceMut<number>): undefined {
+	const index = Vec.indexMut(values, IntegerCrossing.narrowHybrid(0), panicSite2);
+	index.v = I32.add(index.v, 1, panicSite2);
+	return;
+}
+function vectors(): undefined {
+	let values: number[] = Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(values, 3);
+	Vec.insert(values, IntegerCrossing.narrowHybrid(1), 9, panicSite3);
+	Vec.remove(values, IntegerCrossing.narrowHybrid(0), panicSite4);
+	Vec.swapRemove(values, IntegerCrossing.narrowHybrid(1));
+	Vec.extend(values, [9, 9] satisfies number[]);
+	Vec.dedup(values, {
+		...I32.PartialEq,
+		isEq: true
+	});
+	Vec.retain(values, (value: number): boolean => {
+		return Cmp.gt(I32.PartialOrd, value, 2);
+	});
+	let more: number[] = Vec.made([
+		5,
+		1,
+		4,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [Option<number>, number[]] = [Vec.pop(more), values] satisfies [Option<number>, number[]];
+	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	Vec.push(more, 6);
+	Vec.truncate(more, IntegerCrossing.narrowCountHybrid(4));
+	const drained: number[] = Iter.collectVec(Vec.drain(more, IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	})), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.extend(more, [8, 7] satisfies number[]);
+	const tail: number[] = Vec.splitOff(more, IntegerCrossing.narrowHybrid(2), panicSite5);
+	let v2!: Arguments;
+	const args3: [number[], number[], number[]] = [
+		drained,
+		more,
+		tail
+	] satisfies [number[], number[], number[]];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args3[1], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args3[2], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let sorted: number[] = Vec.made([
+		3,
+		1,
+		2,
+		1
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sort(sorted, I32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortBy(sorted, (left: number, right: number): OrderingType => {
+		return I32.Ord.cmp(right, left);
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let keyed: string[] = Vec.made([
+		"bbb",
+		"a",
+		"cc"
+	] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortByKey(keyed, (text2: string): number | bigint => {
+		return IntegerCrossing.wideHybrid(Str.len(text2));
+	}, Usize.PartialOrd, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let unstable: number[] = Vec.made([
+		4,
+		2,
+		3,
+		1
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortUnstable(unstable, I32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [Result<number | bigint, number | bigint>, Result<number | bigint, number | bigint>, boolean, number[], string[], number[]] = [
+		Result.mapErr(Result.map(Vec.binarySearch(unstable, 3, I32.Ord), (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}), (crossed3) => {
+			return IntegerCrossing.wideHybrid(crossed3);
+		}),
+		Result.mapErr(Result.map(Vec.binarySearch(unstable, 9, I32.Ord), (crossed4) => {
+			return IntegerCrossing.wideHybrid(crossed4);
+		}), (crossed5) => {
+			return IntegerCrossing.wideHybrid(crossed5);
+		}),
+		Vec.contains(unstable, 2, {
+			...I32.PartialEq,
+			isEq: true
+		}),
+		sorted,
+		keyed,
+		unstable
+	] satisfies [Result<number | bigint, number | bigint>, Result<number | bigint, number | bigint>, boolean, number[], string[], number[]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[3], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args5[4], Vec.Debug(Str.Debug).fmt),
+		Fmt.arg(args5[5], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args5[0], Result.Debug(Usize.Debug, Usize.Debug).fmt),
+		Fmt.arg(args5[1], Result.Debug(Usize.Debug, Usize.Debug).fmt),
+		Fmt.arg(args5[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [(number[] | SliceMut<number>)[], (number[] | SliceMut<number>)[], [number[] | SliceMut<number>, number[] | SliceMut<number>]] = [
+		Iter.collectVec(Vec.windows(unstable, IntegerCrossing.narrowHybrid(2), panicSite6), void 0, {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&[i32]",
+			identity: "a9b565aeb8b50632686f6efad1f46042",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Iter.collectVec(Vec.chunks(unstable, IntegerCrossing.narrowHybrid(3), panicSite7), void 0, {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&[i32]",
+			identity: "a9b565aeb8b50632686f6efad1f46042",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.splitAt(unstable, IntegerCrossing.narrowHybrid(2), panicSite8)
+	] satisfies [(number[] | SliceMut<number>)[], (number[] | SliceMut<number>)[], [number[] | SliceMut<number>, number[] | SliceMut<number>]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt),
+		Fmt.arg(args7[1], Vec.Debug(Vec.Debug(I32.Debug)).fmt),
+		Fmt.arg(args7[2], Tuple.Debug<[number[] | SliceMut<number>, number[] | SliceMut<number>]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number[], number[]] = [Vec.made(Vec.concat([Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([3] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][], I32.Clone), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made(Vec.join([Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([3] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][], 0, I32.Clone), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[], number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args9[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [[number[], number[], number[]], [number[], number[], number[]]] = [joined<number[]>([Vec.made([4, 5] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([6] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][], { borrow: (value: number[]) => {
+		return value;
+	} }), joined<BorrowedPart>([{ 0: [1, 2] satisfies number[] } satisfies BorrowedPart, { 0: [3, 4] satisfies number[] } satisfies BorrowedPart] satisfies BorrowedPart[], impl0)] satisfies [[number[], number[], number[]], [number[], number[], number[]]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number[], number[], number[]]>([
+		Vec.Debug(I32.Debug),
+		Vec.Debug(I32.Debug),
+		Vec.Debug(I32.Debug)
+	]).fmt), Fmt.arg(args11[1], Tuple.Debug<[number[], number[], number[]]>([
+		Vec.Debug(I32.Debug),
+		Vec.Debug(I32.Debug),
+		Vec.Debug(I32.Debug)
+	]).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [[RustString, RustString], number[], number[]] = [
+		textJoined<RustString>([RustString.from("left"), RustString.from("right")] satisfies RustString[], { borrow: (value: RustString) => {
+			return value.text;
+		} }),
+		Vec.made(Vec.join([[1, 2] satisfies number[], [3, 4] satisfies number[]] satisfies number[][], 0, I32.Clone), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made(Vec.joinSlice([[1, 2] satisfies number[], [3, 4] satisfies number[]] satisfies number[][], Vec.indexRange([8, 9] satisfies number[], RangeFull.new(), panicSite9), I32.Clone), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies [[RustString, RustString], number[], number[]];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug]).fmt),
+		Fmt.arg(args13[1], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args13[2], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [RustString] = [RustString.joinBorrowed([
+		"ant",
+		"bee",
+		"cat"
+	] satisfies string[], deref({ 0: RustString.from("-") } satisfies Separator), { borrow: (value: string) => {
+		return value;
+	} })] satisfies [RustString];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	Vec.reverse(unstable);
+	let v9!: Arguments;
+	const args17: [Option<number>, Option<number>, Option<number>, number[]] = [
+		Vec.first(unstable),
+		Vec.last(unstable),
+		Vec.get(unstable, IntegerCrossing.narrowHybrid(2)),
+		Iter.collectVec(Iter.copied(Iter.rev(Vec.iter(unstable))), void 0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies [Option<number>, Option<number>, Option<number>, number[]];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args17[1], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args17[2], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args17[3], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [number[], number[][]] = [Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(5), U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(3), I32.Clone), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<i32>",
+		identity: "ca650de849f027f2ad95d75d5febea64",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[], number[][]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args19[1], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const sliceSource: number[] = Vec.made([
+		0,
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let mutableSlice: number[] = Vec.made([
+		3,
+		2,
+		1
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sort(Vec.indexMutRange(mutableSlice, IntegerCrossing.narrowRangeHybrid(RangeTo.new(2)), panicSite10), I32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let boxedSlice: number[] = Vec.made([
+		5,
+		4,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	incrementFirst(boxedSlice);
+	let v11!: Arguments;
+	const args21: [number[] | SliceMut<number>, number, number[], number[]] = [
+		Vec.indexRange(sliceSource, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, 3)), panicSite11),
+		Vec.index(sliceSource, IntegerCrossing.narrowHybrid(0), panicSite12),
+		mutableSlice,
+		boxedSlice
+	] satisfies [number[] | SliceMut<number>, number, number[], number[]];
+	const args22: Argument[] = [
+		Fmt.arg(args21[0], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args21[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args21[3], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args21[1], I32.Debug.fmt)
+	] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args22, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [number[], number | bigint] = [Iter.collectVec(Iter.map(Vec.iter(sliceSource), (value3: number): number => {
+		return I32.mul(value3, 2, panicSite13);
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), IntegerCrossing.wideHybrid(Vec.len(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement).clone(sliceSource)))] satisfies [number[], number | bigint];
+	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args23[1], Usize.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	return;
+}
+function text(): undefined {
+	const source: string = "a🦀é";
+	let v!: Arguments;
+	const args: [number | bigint, RustString, [number | bigint, string][]] = [
+		IntegerCrossing.wideHybrid(Iter.count(Str.chars(source), void 0, panicSite14)),
+		RustString.collectChars(Iter.rev(Str.chars(source))),
+		Iter.collectVec(IntegerCrossing.iterator(Str.charIndices(source), (crossed) => {
+			return IntegerCrossing.pair(crossed, (crossed2) => {
+				return IntegerCrossing.wideHybrid(crossed2);
+			}, IntegerCrossing.same);
+		}), void 0, {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 8,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
+			copy: true,
+			freeze: true,
+			name: "(usize, char)",
+			identity: "2bc8edfae49e534b248c2b283918dd7c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies [number | bigint, RustString, [number | bigint, string][]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], RustString.Debug.fmt),
+		Fmt.arg(args[2], Vec.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Char.Debug])).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[], number | bigint, string] = [
+		Iter.collectVec(Str.bytes(source), void 0, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		IntegerCrossing.wideHybrid(Str.len(source)),
+		Str.sliceRange(source, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, 5)), panicSite15)
+	] satisfies [number[], number | bigint, string];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args3[1], Usize.Display.fmt),
+		Fmt.arg(args3[2], Str.Debug.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const text2: RustString = RustString.from("  red  blue\nred ");
+	let v3!: Arguments;
+	const args5: [string, string[], boolean] = [
+		Str.trim(text2.text),
+		Iter.collectVec(Str.splitWhitespace(text2.text), void 0, {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Str.startsWith(text2.text, "  red")
+	] satisfies [string, string[], boolean];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Str.Debug.fmt),
+		Fmt.arg(args5[1], Vec.Debug(Str.Debug).fmt),
+		Fmt.arg(args5[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<number | bigint>, RustString, OrderingType] = [
+		Option.map(Str.find(text2.text, "blue"), (crossed3) => {
+			return IntegerCrossing.wideHybrid(crossed3);
+		}),
+		RustString.replace(text2.text, "red", "green"),
+		Str.Ord.cmp("é", "z")
+	] satisfies [Option<number | bigint>, RustString, OrderingType];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args7[1], RustString.Debug.fmt),
+		Fmt.arg(args7[2], Ordering.Debug.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	return;
+}
+function mapsAndSets(): undefined {
+	let v!: Arguments;
+	const args: [RandomState, BuildHasherDefault] = [RandomState.new(), BuildHasherDefault.Default.default() satisfies BuildHasherDefault] satisfies [RandomState, BuildHasherDefault];
+	const args2: Argument[] = [Fmt.arg(args[0], RandomState.Debug.fmt), Fmt.arg(args[1], BuildHasherDefault.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let map: BTreeMap<Tick, Tick> = BTreeMap.Default<Tick, Tick>(impl33).default() satisfies BTreeMap<Tick, Tick>;
+	{
+		let unwound4 = false;
+		try {
+			let tmp!: Option<Tick> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const s: BTreeMap<Tick, Tick> = map;
+					const held: Tick = { 0: 1 } satisfies Tick;
+					let s2!: Tick;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							s2 = { 0: 10 } satisfies Tick;
+							live = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					const t: Option<Tick> = BTreeMap.insert(s, held, s2, {
+						key: dropGlue0,
+						value: dropGlue0
+					});
+					tmp = t;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							dropGlue1(tmp);
+						}
+					}
+				}
+			}
+			let set: BTreeSet<Tick> = BTreeSet.Default<Tick>(impl33).default() satisfies BTreeSet<Tick>;
+			{
+				let unwound3 = false;
+				try {
+					BTreeSet.insert(set, { 0: 2 } satisfies Tick, dropGlue0);
+					let v2!: Arguments;
+					const args3: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(BTreeMap.len(map)), IntegerCrossing.wideHybrid(BTreeSet.len(set))] satisfies [number | bigint, number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"defaults ",
+						" ",
+						"\n"
+					], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue2(set);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue2(set);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue3(map);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue3(map);
+			}
+		}
+	}
+	let counts: HashMap<RustString, number, RandomState> = HashMap.new(RustString.Hash, {
+		...RustString.PartialEq,
+		isEq: true
+	}, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, i32)",
+		identity: "357aba87ccf40fd77864bef27d0ea6ed",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<RustString, number, RandomState>;
+	loop: for (const item of Str.splitWhitespace("red blue red")) {
+		const word: string = item;
+		const place: Ref<number> = HashMap.orInsert(HashMap.entry(counts, RustString.from(word)), 0);
+		place.v = I32.add(place.v, 1, panicSite16);
+	}
+	HashMap.orInsert(HashMap.andModify(HashMap.entry(counts, RustString.from("missing")), (count: Ref<number>): undefined => {
+		count.v = I32.add(count.v, 1, panicSite17);
+		return;
+	}), 0);
+	let pairs: [RustString, number][] = Iter.collectVec(HashMap.intoIter(counts), void 0, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, i32)",
+		identity: "357aba87ccf40fd77864bef27d0ea6ed",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sort(pairs, Tuple.PartialOrd<[RustString, number]>([RustString.PartialOrd, I32.PartialOrd]), {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, i32)",
+		identity: "357aba87ccf40fd77864bef27d0ea6ed",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [[RustString, number][]] = [pairs] satisfies [[RustString, number][]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[RustString, number]>([RustString.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["word counts ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let map2: HashMap<string, number, RandomState> = HashMap.from([["a", 1] satisfies [string, number], ["b", 2] satisfies [string, number]] satisfies [string, number][], Str.Hash, {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v4!: Arguments;
+	const args7: [Option<number>, boolean, number | bigint] = [
+		HashMap.getBorrowed(map2, "a", { borrow: (value: string) => {
+			return value;
+		} }, Str.Hash, {
+			...Str.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher),
+		HashMap.containsKeyBorrowed(map2, "b", { borrow: (value: string) => {
+			return value;
+		} }, Str.Hash, {
+			...Str.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher),
+		IntegerCrossing.wideHybrid(HashMap.len(map2))
+	] satisfies [Option<number>, boolean, number | bigint];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args7[1], Bool.Display.fmt),
+		Fmt.arg(args7[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Option<number>] = [HashMap.removeBorrowed(map2, "a", { borrow: (value: string) => {
+		return value;
+	} }, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [Option<number>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let vectors2: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
+		size: 40,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(&str, alloc::vec::Vec<i32>)",
+		identity: "e2ccf6f0e2cf7b064e9ff73a2f781c62",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<string, number[], RandomState>;
+	Vec.push(HashMap.orDefaultValue(HashMap.entry(vectors2, "x"), Vec.Default<number>({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), 3);
+	let strings: HashMap<string, RustString, RandomState> = HashMap.new(Str.Hash, {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
+		size: 40,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(&str, alloc::string::String)",
+		identity: "e0f0da280f807981fe56ecc912a3ace6",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<string, RustString, RandomState>;
+	const string_: Ref<RustString> = HashMap.orDefault(HashMap.entry(strings, "text"), RustString.Default);
+	string_.v = RustString.pushStr(string_.v, "hello");
+	let numbers: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
+	const place2: Ref<number> = HashMap.orDefault(HashMap.entry(numbers, "count"), I32.Default);
+	place2.v = I32.add(place2.v, 2, panicSite18);
+	let v6!: Arguments;
+	const args11: [Option<number[]>, Option<RustString>, Option<number>] = [
+		HashMap.getBorrowed(vectors2, "x", { borrow: (value: string) => {
+			return value;
+		} }, Str.Hash, {
+			...Str.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher),
+		HashMap.getBorrowed(strings, "text", { borrow: (value: string) => {
+			return value;
+		} }, Str.Hash, {
+			...Str.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher),
+		HashMap.getBorrowed(numbers, "count", { borrow: (value: string) => {
+			return value;
+		} }, Str.Hash, {
+			...Str.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher)
+	] satisfies [Option<number[]>, Option<RustString>, Option<number>];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Option.Debug(Vec.Debug(I32.Debug)).fmt),
+		Fmt.arg(args11[1], Option.Debug(RustString.Debug).fmt),
+		Fmt.arg(args11[2], Option.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	const tupleMap: HashMap<[number, number], string, RandomState> = HashMap.from([[[1, 2] satisfies [number, number], "point"] satisfies [[number, number], string]] satisfies [[number, number], string][], Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), {
+		...Tuple.PartialEq<[number, number]>([{
+			...I32.PartialEq,
+			isEq: true
+		}, {
+			...I32.PartialEq,
+			isEq: true
+		}]),
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "((i32, i32), &str)",
+		identity: "5ff40e4bbac52971acc5e0632c8d8a82",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	const structMap: HashMap<Key, string, RandomState> = HashMap.from([[{
+		group: 1,
+		item: 2
+	} satisfies Key, "value"] satisfies [Key, string]] satisfies [Key, string][], impl4, {
+		...impl7,
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "(testground::collections_tour::Key, &str)",
+		identity: "185cc89ff5d3278c3069f83f37696703",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v7!: Arguments;
+	const args13: [Option<string>, Option<string>] = [HashMap.getBorrowed(tupleMap, [1, 2] satisfies [number, number], { borrow: (value: [number, number]) => {
+		return value;
+	} }, Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), {
+		...Tuple.PartialEq<[number, number]>([{
+			...I32.PartialEq,
+			isEq: true
+		}, {
+			...I32.PartialEq,
+			isEq: true
+		}]),
+		isEq: true
+	}, RandomState.BuildHasher), HashMap.getBorrowed(structMap, {
+		group: 1,
+		item: 2
+	} satisfies Key, { borrow: (value: Key) => {
+		return value;
+	} }, impl4, {
+		...impl7,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [Option<string>, Option<string>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args13[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const sorted: BTreeMap<string, number> = Iter.collectBTreeMap(HashMap.intoIter(HashMap.from([
+		["b", 2] satisfies [string, number],
+		["a", 1] satisfies [string, number],
+		["c", 3] satisfies [string, number]
+	] satisfies [string, number][], Str.Hash, {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE)), Str.Ord, {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v8!: Arguments;
+	const args15: [BTreeMap<string, number>] = [sorted] satisfies [BTreeMap<string, number>];
+	const args16: Argument[] = [Fmt.arg(args15[0], BTreeMap.Debug(Str.Debug, I32.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const left: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([
+		1,
+		2,
+		3
+	] satisfies number[], void 0, "positional"), I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	const right: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([3, 4] satisfies number[], void 0, "positional"), I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	const sortedOf: {
+		"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number[];
+	}["call"] = (values: number[]): number[] => {
+		let values2: number[] = values;
+		Vec.sort(values2, I32.PartialOrd, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		return values2;
+	};
+	const intersection: number[] = sortedOf(Iter.collectVec(Iter.copied(HashSet.intersection(left, right)), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let v9!: Arguments;
+	const args17: [number[], number[], number[]] = [
+		sortedOf(Iter.collectVec(Iter.copied(HashSet.union(left, right)), void 0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		sortedOf(Iter.collectVec(Iter.copied(HashSet.difference(left, right)), void 0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		intersection
+	] satisfies [number[], number[], number[]];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args17[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args17[1], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [boolean, boolean] = [Iter.all(Vec.iter(intersection), (value4: number): boolean => {
+		return HashSet.containsBorrowed(left, value4, { borrow: (value: number) => {
+			return value;
+		} }, I32.Hash, {
+			...I32.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher);
+	}), HashSet.isDisjoint(left, HashSet.from([8, 9] satisfies number[], I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE))] satisfies [boolean, boolean];
+	const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt), Fmt.arg(args19[1], Bool.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const treeMap: BTreeMap<number, string> = BTreeMap.from([
+		[3, "c"] satisfies [number, string],
+		[1, "a"] satisfies [number, string],
+		[2, "b"] satisfies [number, string]
+	] satisfies [number, string][], I32.Ord, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(i32, &str)",
+		identity: "906ed1eb61838cf8d1bb87a141addd68",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v11!: Arguments;
+	const args21: [[number, string][], Option<[number, string]>, Option<[number, string]>, BTreeMap<number, string>] = [
+		Iter.collectVec(BTreeMap.range(treeMap, RangeInclusive.new<number>(2, 3, I32), I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		}), void 0, {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "(&i32, &&str)",
+			identity: "07406328d9946ee4215e8f599ed56cce",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		BTreeMap.firstKeyValue(treeMap),
+		BTreeMap.lastKeyValue(treeMap),
+		treeMap
+	] satisfies [[number, string][], Option<[number, string]>, Option<[number, string]>, BTreeMap<number, string>];
+	const args22: Argument[] = [
+		Fmt.arg(args21[3], BTreeMap.Debug(I32.Debug, Str.Debug).fmt),
+		Fmt.arg(args21[0], Vec.Debug(Tuple.Debug<[number, string]>([I32.Debug, Str.Debug])).fmt),
+		Fmt.arg(args21[1], Option.Debug(Tuple.Debug<[number, string]>([I32.Debug, Str.Debug])).fmt),
+		Fmt.arg(args21[2], Option.Debug(Tuple.Debug<[number, string]>([I32.Debug, Str.Debug])).fmt)
+	] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args22, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v11);
+	const treeSet: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter<number>([
+		3,
+		1,
+		2
+	] satisfies number[], void 0, "positional"), I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v12!: Arguments;
+	const args23: [Option<number>, Option<number>, BTreeSet<number>] = [
+		BTreeSet.first(treeSet),
+		BTreeSet.last(treeSet),
+		treeSet
+	] satisfies [Option<number>, Option<number>, BTreeSet<number>];
+	const args24: Argument[] = [
+		Fmt.arg(args23[2], BTreeSet.Debug(I32.Debug).fmt),
+		Fmt.arg(args23[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args23[1], Option.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args24, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v12);
+	let deque: VecDeque<number> = VecDeque.from([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	VecDeque.pushFront(deque, 0);
+	VecDeque.rotateLeft(deque, IntegerCrossing.narrowHybrid(1));
+	let v13!: Arguments;
+	const args25: [Option<number>, VecDeque<number>] = [VecDeque.popBack(deque), deque] satisfies [Option<number>, VecDeque<number>];
+	const args26: Argument[] = [Fmt.arg(args25[1], VecDeque.Debug(I32.Debug).fmt), Fmt.arg(args25[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v13 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	Vec.reverse(VecDeque.makeContiguous(deque));
+	const later: VecDeque<number> = VecDeque.from([1, 3] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v14!: Arguments;
+	const args27: [Option<OrderingType>, OrderingType, VecDeque<number>] = [
+		partiallyOrdered<VecDeque<number>>(VecDeque.from([1, 2] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), later, VecDeque.PartialOrd(I32.PartialOrd), {
+			...VecDeque.PartialEq({
+				...I32.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}),
+		ordered<VecDeque<number>>(later, VecDeque.from([1, 2] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), VecDeque.Ord(I32.Ord), VecDeque.PartialOrd(I32.PartialOrd), {
+			...VecDeque.PartialEq({
+				...I32.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}),
+		deque
+	] satisfies [Option<OrderingType>, OrderingType, VecDeque<number>];
+	const args28: Argument[] = [
+		Fmt.arg(args27[2], VecDeque.Debug(I32.Debug).fmt),
+		Fmt.arg(args27[0], Option.Debug(Ordering.Debug).fmt),
+		Fmt.arg(args27[1], Ordering.Debug.fmt)
+	] satisfies Argument[];
+	v14 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args28, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v14);
+	let heap: BinaryHeap<number> = BinaryHeap.new(I32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies BinaryHeap<number>;
+	BinaryHeap.extend(heap, [
+		3,
+		1,
+		4
+	] satisfies number[]);
+	let reversed: BinaryHeap<Reverse<number>> = BinaryHeap.from([
+		Reverse.new(3),
+		Reverse.new(1),
+		Reverse.new(4)
+	] satisfies Reverse<number>[], Reverse.PartialOrd(I32.PartialOrd), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "core::cmp::Reverse<i32>",
+		identity: "e6d057877828f5ed2e30172e19dd26b4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v15!: Arguments;
+	const args29: [Option<number>, Option<number>, Option<Reverse<number>>] = [
+		BinaryHeap.pop(heap),
+		BinaryHeap.pop(heap),
+		BinaryHeap.pop(reversed)
+	] satisfies [Option<number>, Option<number>, Option<Reverse<number>>];
+	const args30: Argument[] = [
+		Fmt.arg(args29[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args29[1], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args29[2], Option.Debug(Reverse.Debug(I32.Debug)).fmt)
+	] satisfies Argument[];
+	v15 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args30, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v15);
+	let v16!: Arguments;
+	const args31: [HashSet<number, RandomState>, HashMap<string, number, RandomState>, BTreeMap<number, string>, VecDeque<number>] = [
+		HashSet.from([3] satisfies number[], I32.Hash, {
+			...I32.PartialEq,
+			isEq: true
+		}, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, HashMap.WIDE),
+		map2,
+		treeMap,
+		deque
+	] satisfies [HashSet<number, RandomState>, HashMap<string, number, RandomState>, BTreeMap<number, string>, VecDeque<number>];
+	const args32: Argument[] = [
+		Fmt.arg(args31[1], HashMap.Debug(Str.Debug, I32.Debug).fmt),
+		Fmt.arg(args31[0], HashSet.Debug(I32.Debug).fmt),
+		Fmt.arg(args31[2], BTreeMap.Debug(I32.Debug, Str.Debug).fmt),
+		Fmt.arg(args31[3], VecDeque.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v16 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args32, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v16);
+	const boxed: Greeter = { prefix: RustString.from("boxed") } satisfies Greeter;
+	const shared: Rc<Greeter> = Rc.new({ prefix: RustString.from("shared") } satisfies Greeter);
+	{
+		let unwound5 = false;
+		try {
+			let v17!: Arguments;
+			const args33: [RustString, RustString] = [Greeter.greet(boxed, "Ada"), Greeter.greet(shared.value, "Lin")] satisfies [RustString, RustString];
+			const args34: Argument[] = [Fmt.arg(args33[0], RustString.Debug.fmt), Fmt.arg(args33[1], RustString.Debug.fmt)] satisfies Argument[];
+			v17 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args34, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v17);
+			return;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue4(shared);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue4(shared);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	vectors();
+	text();
+	mapsAndSets();
+	return;
+}
+export function panicCaseIndexOutOfBounds(): undefined {
+	const values: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	let v!: Arguments;
+	const args: [number] = [Vec.index(values, IntegerCrossing.narrowHybrid(5), panicSite19)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function sized(length: number | bigint): number[] {
+	return Iter.collectVec(Iter.map(Range.new<number | bigint>(0, length), (index: number | bigint): number => {
+		return U32.cast(index, "usize");
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function panicCaseVecIndex(): undefined {
+	let v!: Arguments;
+	const args: [number] = [Vec.index(sized(3), IntegerCrossing.wideHybrid(Vec.len(sized(5))), panicSite20)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseRemove(): undefined {
+	Vec.remove(sized(2), IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(sized(4)))), panicSite21);
+	return;
+}
+export function panicCaseInsert(): undefined {
+	Vec.insert(sized(2), IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(sized(3)))), 9, panicSite22);
+	return;
+}
+export function panicCaseSwapRemove(): undefined {
+	Vec.swapRemove(sized(2), IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(sized(2)))));
+	return;
+}
+export function panicCaseSplitOff(): undefined {
+	const _rest: number[] = Vec.splitOff(sized(2), IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(sized(3)))), panicSite23);
+	return;
+}
+export function panicCaseDrain(): undefined {
+	Vec.drain(sized(3), IntegerCrossing.range(Range.new<number | bigint>(1, IntegerCrossing.wideHybrid(Vec.len(sized(5)))), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}));
+	return;
+}
+export function panicCaseSliceRange(): undefined {
+	const values: number[] = sized(4);
+	let v!: Arguments;
+	const args: [number[] | SliceMut<number>] = [Vec.indexRange(values, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(3, IntegerCrossing.wideHybrid(Vec.len(sized(2))))), panicSite24)] satisfies [number[] | SliceMut<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseDequeIndex(): undefined {
+	const queue: VecDeque<number> = Iter.collectVecDeque(Vec.intoIter<number>(sized(2), void 0, "positional"), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [number] = [VecDeque.index(queue, IntegerCrossing.wideHybrid(Vec.len(sized(2))), panicSite25)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseMapIndex(): undefined {
+	const map: HashMap<RustString, number, RandomState> = HashMap.from([[RustString.from("present"), 1] satisfies [RustString, number]] satisfies [RustString, number][], RustString.Hash, {
+		...RustString.PartialEq,
+		isEq: true
+	}, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, i32)",
+		identity: "357aba87ccf40fd77864bef27d0ea6ed",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v!: Arguments;
+	const args: [number] = [HashMap.index(map, RustString.from("absent"), panicSite26)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseBtreeIndex(): undefined {
+	const map: BTreeMap<number, number> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number>(sized(2), void 0, "positional"), (key: number): [number, number] => {
+		return [key, key] satisfies [number, number];
+	}), U32.Ord, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [number] = [BTreeMap.index(map, 7, panicSite27)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseChunksZero(): undefined {
+	loop: for (const item of Vec.chunks(sized(4), IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(sized(0)))), panicSite28)) {
+		const chunk: number[] | SliceMut<number> = item;
+		let v!: Arguments;
+		const args: [number[] | SliceMut<number>] = [chunk] satisfies [number[] | SliceMut<number>];
+		const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+		v = Fmt.compose(["", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	return;
+}
+export const impl0 = { borrow: (arg0: BorrowedPart) => {
+	return borrow(arg0);
+} };
+export const impl1 = { clone: (arg0: Key, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { fmt: (arg0: Key, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl7 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = { hash: <__H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export const impl8 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl5 = { cmp: (arg0: Key, arg1: Key) => {
+	return cmp(arg0, arg1);
+} };
+export const impl9 = { deref: (arg0: Separator) => {
+	return deref(arg0);
+} };
+export const impl10 = { fmt: (arg0: Greeter, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };

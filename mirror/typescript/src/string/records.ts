@@ -6,6 +6,15 @@ import type { Result } from "../result/index.ts";
 import { ok } from "../result/result.ts";
 import { from, newString } from "./basics.ts";
 import { RustString } from "./rust-string.ts";
+import type { Location } from "../lang/location.ts";
+import type { Integer } from "../num/integer/spec.ts";
+import type { RangeBounds } from "../ops/range.ts";
+import { sliceRange } from "../str/str.ts";
+
+export const IndexRustString = {
+	index: (left: RustString, right: RangeBounds<Integer>, at?: Location) =>
+		sliceRange(left.text, right, at),
+};
 
 export const PartialEqRustString = { eq: (left: RustString, right: RustString) => left.text === right.text } satisfies PartialEq<RustString>;
 /** `String == str` and `str == String`: by their text. */
@@ -23,4 +32,7 @@ export const DisplayRustString = {
 export const DebugRustString = { fmt: (value: RustString, formatter: Parameters<Debug<string>["fmt"]>[1]) => DebugStr.fmt(value.text, formatter) } satisfies Debug<RustString>;
 export function fromStr(value: string): Result<RustString, never> { return ok(from(value)); }
 export const FromStrRustString = { fromStr } satisfies FromStr<RustString, never>;
-export const ToOwnedStr = { toOwned: from, borrow: (owned: RustString) => owned.text } satisfies ToOwned<string, RustString>;
+export const ToOwnedStr = {
+	toOwned: from,
+	owned_0: { borrow: (owned: RustString) => owned.text },
+} satisfies ToOwned<string, RustString>;

@@ -58,7 +58,9 @@ export {
 	splitOnce,
 	rsplitOnce,
 	concat,
+	concatBorrowed,
 	join,
+	joinBorrowed,
 	pushStr,
 	push,
 	insert,
@@ -89,6 +91,7 @@ export {
 	fromStr,
 	DisplayStr as Display,
 	DebugStr as Debug,
+	IndexStr as Index,
 } from "../records.ts";
 export {
 	textLength as len,

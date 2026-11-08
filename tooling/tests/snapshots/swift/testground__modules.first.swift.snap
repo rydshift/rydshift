@@ -1,0 +1,38 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.modules {
+    public enum first {
+        nonisolated(unsafe) public static var BASE: Swift.UInt32 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+            return (7 as Swift.UInt32)
+        })
+
+        nonisolated(unsafe) public static var DOUBLED: Swift.UInt32 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+            return try RydshiftMirror.Integer<Swift.UInt32>.mul(crate.modules.second.OFFSET, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (246 as Swift.UInt32), column: (30 as Swift.UInt32)))
+        })
+
+        public static func describe() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            var value: RydshiftMirror.RustString
+            var value_1: RydshiftMirror.Arguments
+            let temporary: RydshiftMirror.RustString = try crate.modules.second.describe()
+            let args: (RydshiftMirror.RustString, Swift.UInt32, Swift.UInt32) = (temporary, crate.modules.first.BASE, crate.modules.first.DOUBLED)
+            let value_2: Swift.UInt32 = args.1
+            let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter)
+            })
+            let value_3: Swift.UInt32 = args.2
+            let value_6: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_3, formatter_1)
+            })
+            let value_5: RydshiftMirror.RustString = args.0
+            let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, value_6, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.RustString.Display.fmt(value_5, formatter_2)
+            })]
+            value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("first "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+            value = try RydshiftMirror.RustString.format(value_1)
+            return value
+        }
+    }
+}

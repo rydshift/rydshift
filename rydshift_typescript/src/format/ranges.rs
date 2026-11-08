@@ -9,8 +9,9 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::integer::IntField;
-use super::super::runtime::{RangeMethod, RuntimeValue};
+use super::super::runtime::scalars::RangeMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn inclusive_range(
@@ -49,8 +50,16 @@ impl<'a> TsCodegen<'_, 'a> {
             )
             | None => RangeMethod::Bounds,
         };
-        self.js.call(
+        let type_arguments = if method == RangeMethod::Chars {
+            Vec::new()
+        } else {
+            element
+                .map(|element| vec![self.compile_type(element)])
+                .unwrap_or_default()
+        };
+        self.js.call_typed(
             self.runtime_member(RuntimeValue::RangeInclusive, method.as_str()),
+            type_arguments,
             range_arguments,
         )
     }
@@ -72,8 +81,9 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Int(int) => {
                 let namespace = self.runtime(RuntimeValue::of_int(*int, self.program.integers));
                 let maximum = js.member(namespace, IntField::Maximum.as_str());
-                js.call(
+                js.call_typed(
                     self.runtime_member(RuntimeValue::RangeFrom, RangeMethod::New.as_str()),
+                    vec![self.compile_type(&argument.ty)],
                     [start, maximum],
                 )
             }
@@ -96,8 +106,9 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Adt(..)
             | Type::Parameter(_)
             | Type::Projection { .. }
-            | Type::Std(_, _) => js.call(
+            | Type::Std(_, _) => js.call_typed(
                 self.runtime_member(RuntimeValue::RangeFrom, RangeMethod::Bounds.as_str()),
+                vec![self.compile_type(&argument.ty)],
                 [start],
             ),
         }

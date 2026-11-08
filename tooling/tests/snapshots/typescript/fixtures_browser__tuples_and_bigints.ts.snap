@@ -1,0 +1,80 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_browser.std-locations.ts";
+import { Closure, unwinding, Browser } from "@rydshift/mirror";
+import type { Host, HostFunction, Location } from "@rydshift/mirror";
+export type Absent = never;
+function logPair(scope: Host.Global, pair: [number, string], nested: [[bigint, string], boolean]): undefined {
+	return Browser.gated(scope, "console").log(pair, Browser.mapped(nested, (tuple) => {
+		return [Browser.mapped(tuple[0], (tuple2) => {
+			return [Browser.toNumber(tuple2[0]), tuple2[1]];
+		}), tuple[1]];
+	})), void 0;
+}
+function logWide(scope: Host.Global, signed: bigint, unsigned: bigint): undefined {
+	return Browser.gated(scope, "console").log(signed, unsigned), void 0;
+}
+function callbackOfPair(scope: Host.Global, closure: {
+	"call"(arg0: [bigint, string], arg1: bigint, caller0?: Location, traitCaller?: Location): undefined;
+}["call"]): HostFunction {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Host.Global = scope;
+			live = false;
+			return Browser.callback(closure, (closure2: {
+				"call"(arg0: [bigint, string], arg1: bigint, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]) => {
+				return (argument: [number, string], argument_2: bigint) => {
+					return closure2(Browser.mapped(argument, (tuple) => {
+						return [Browser.toBigint(tuple[0]), tuple[1]];
+					}), Browser.fromBigint(argument_2, false));
+				};
+			}, "exclusive");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Closure.drop(closure);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Closure.drop(closure);
+				}
+			}
+		}
+	}
+}
+export function tuplesAndBigints(scope: Host.Global): HostFunction {
+	Browser.gated(scope, "console").log([7, "seven"] satisfies [number, string], Browser.mapped([[-1n, "😀"] satisfies [bigint, string], true] satisfies [[bigint, string], boolean], (tuple) => {
+		return [Browser.mapped(tuple[0], (tuple2) => {
+			return [Browser.toNumber(tuple2[0]), tuple2[1]];
+		}), tuple[1]];
+	})), void 0;
+	Browser.gated(scope, "console").log(-170141183460469231731687303715884105728n, 340282366920938463463374607431768211455n), void 0;
+	return Browser.callback((parameter: [bigint, string], wide: bigint): undefined => {
+		let number_!: bigint;
+		let text!: string;
+		const patternValue = parameter;
+		true && (number_ = patternValue[0], true) && (text = patternValue[1], true);
+		[
+			number_,
+			text,
+			wide
+		] satisfies [bigint, string, bigint];
+		return;
+	}, (closure: {
+		"call"(arg0: [bigint, string], arg1: bigint, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]) => {
+		return (argument: [number, string], argument_2: bigint) => {
+			return closure(Browser.mapped(argument, (tuple3) => {
+				return [Browser.toBigint(tuple3[0]), tuple3[1]];
+			}), Browser.fromBigint(argument_2, false));
+		};
+	}, "exclusive");
+}

@@ -9,7 +9,18 @@ public protocol TryFromWitness {
     associatedtype Source
     associatedtype Error
     static func tryFrom(_ value: Source) -> RustResult<Value, Error>
+    /// The same through a bound, which hands its location to an impl that tracks its caller.
+    static func tryFrom(_ value: Source, at location: Location) -> RustResult<Value, Error>
     static func _dropError(_ error: Error)
+}
+
+extension TryFromWitness {
+    @inlinable
+    public static func tryFrom(
+        _ value: Source, at location: Location
+    ) -> RustResult<Value, Error> {
+        tryFrom(value)
+    }
 }
 
 /// `TryInto<Target>` of `Value`, whose `Error` generic code drops through `_dropError`.
@@ -18,7 +29,18 @@ public protocol TryIntoWitness {
     associatedtype Target
     associatedtype Error
     static func tryInto(_ value: Value) -> RustResult<Target, Error>
+    /// The same through a bound, which hands its location to an impl that tracks its caller.
+    static func tryInto(_ value: Value, at location: Location) -> RustResult<Target, Error>
     static func _dropError(_ error: Error)
+}
+
+extension TryIntoWitness {
+    @inlinable
+    public static func tryInto(
+        _ value: Value, at location: Location
+    ) -> RustResult<Target, Error> {
+        tryInto(value)
+    }
 }
 
 /// `impl<T, U: Into<T>> TryFrom<U> for T`: what `U`'s `Into` makes, which never fails.
@@ -27,8 +49,9 @@ public enum TryFromByInto<Converting: IntoWitness>: TryFromWitness {
     public typealias Source = Converting.Value
     public typealias Error = Swift.Never
 
+    /// Its `into` tracks its caller, so the `from` it calls reports the library's line.
     public static func tryFrom(_ value: Converting.Value) -> RustResult<Converting.Target, Swift.Never> {
-        let made = Converting.into(value)
+        let made = Converting.into(value, at: StdLocations.current.library.tryFromInto)
         return .ok(made)
     }
 
@@ -42,8 +65,9 @@ public enum TryIntoByTryFrom<Made: TryFromWitness>: TryIntoWitness {
     public typealias Target = Made.Value
     public typealias Error = Made.Error
 
+    /// Rust's `try_into` tracks no caller: the `try_from` it calls reports the library's line.
     public static func tryInto(_ value: Made.Source) -> RustResult<Made.Value, Made.Error> {
-        Made.tryFrom(value)
+        Made.tryFrom(value, at: StdLocations.current.library.tryIntoTryFrom)
     }
 
     /// Its error is the `TryFrom`'s, which drops it.
@@ -88,7 +112,7 @@ public enum IntegerTryFromChar<Target: FixedWidthInteger>: TryFromWitness {
     public static func tryFrom(_ value: Unicode.Scalar)
         -> RustResult<Target, TryFromCharError>
     {
-        Char.tryIntoInteger(value)
+        Integer<Target>.tryFrom(value)
     }
 
     public static func _dropError(_ error: TryFromCharError) {}

@@ -60,6 +60,14 @@ public final class Cell<T> {
 
     public func intoInner() -> T { value }
 
+    /// `Cell::get_mut`: the place of its value.
+    public func getMut() -> MutRef<T> {
+        MutRef(get: { self.value }, set: { self.value = $0 })
+    }
+
+    /// `get_mut` of a value an object of the runtime's, which its `&mut` is.
+    public func getMutObject() -> T { value }
+
     /// `Cell::swap`, which does nothing of a cell with itself.
     public func swap(_ other: Cell<T>) {
         if self === other { return }
@@ -118,6 +126,16 @@ public final class Cell<T> {
 
         public static func ge(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try Held.ge(value.get(), other.get(), at: StdLocations.current.library.cellGeValue)
+        }
+    }
+
+    /// `Ord`: `cmp` of the two copied values, and Rust's defaults for the other methods.
+    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == T {
+        public typealias Value = Cell<T>
+        public typealias Comparing = PartialOrd<Held.Comparing>
+
+        public static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering {
+            try Held.cmp(value.get(), other.get())
         }
     }
 
@@ -377,6 +395,20 @@ public final class RefCell<T> {
         }
     }
 
+    /// `Ord`: both values borrowed for `cmp`, the left first.
+    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == T {
+        public typealias Value = RefCell<T>
+        public typealias Comparing = PartialOrd<Held.Comparing>
+
+        public static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering {
+            let left = try value.borrow(at: StdLocations.current.library.partialOrdChainingLessPartialCmp)
+            defer { left.release() }
+            let right = try other.borrow(at: StdLocations.current.library.partialOrdChainingLessPartialCmp)
+            defer { right.release() }
+            return try Held.cmp(left.value, right.value)
+        }
+    }
+
     public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
         public typealias Value = RefCell<T>
 
@@ -407,6 +439,7 @@ extension RefCell {
 
     /// `mem::swap` of two cells, neither borrowed.
     public func swap(with other: RefCell<T>) {
+        if self === other { return }
         Swift.swap(&value, &other.value)
     }
 }

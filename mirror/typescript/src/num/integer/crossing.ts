@@ -4,7 +4,7 @@
 // and an integer of 64 or 128 bits the program holds as a number, which the runtime takes and
 // gives as a bigint.
 import { panic } from "../../lang/panic.ts";
-import { MapIter, type Iter } from "../../iter/iter.ts";
+import { CrossedIter, type Iter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";
 
 const USIZE_MAX = (1n << 64n) - 1n;
@@ -16,10 +16,20 @@ export function wide(value: number): bigint {
 	return value === 2 ** 64 ? USIZE_MAX : BigInt(value);
 }
 
+/** A `usize` the runtime gave, as the exact program holds it: a number while safe. */
+export function wideHybrid(value: number): number | bigint {
+	return Number.isSafeInteger(value) ? value : wide(value);
+}
+
 /** An `isize` the runtime gave, as the crate holds it. */
 export function wideSigned(value: number): bigint {
 	if (value === 2 ** 63) return ISIZE_MAX;
 	return value === -(2 ** 63) ? ISIZE_MIN : BigInt(value);
+}
+
+/** An `isize` the runtime gave, as the exact program holds it: a number while safe. */
+export function wideSignedHybrid(value: number): number | bigint {
+	return Number.isSafeInteger(value) ? value : wideSigned(value);
 }
 
 /** A `usize` the crate holds, as the runtime takes it. */
@@ -28,11 +38,34 @@ export function narrow(value: bigint): number {
 	return counted(value);
 }
 
+/** A hybrid `usize` as the number-counted standard library takes it. */
+export function narrowHybrid(value: number | bigint): number {
+	return typeof value === "bigint" ? narrow(value) : value;
+}
+
+/**
+ * A `usize` count the crate holds, as the runtime takes it where only whether it reaches a length
+ * matters, as `truncate` does: no length reaches 2^53, so one past it is the greatest number.
+ */
+export function narrowCount(value: bigint): number {
+	return value > BigInt(Number.MAX_SAFE_INTEGER) ? Number.MAX_SAFE_INTEGER : Number(value);
+}
+
+/** A hybrid `usize` count, as `narrowCount` takes it. */
+export function narrowCountHybrid(value: number | bigint): number {
+	return typeof value === "bigint" ? narrowCount(value) : value;
+}
+
 /** An `isize` the crate holds, as the runtime takes it. */
 export function narrowSigned(value: bigint): number {
 	if (value === ISIZE_MAX) return 2 ** 63;
 	if (value === ISIZE_MIN) return -(2 ** 63);
 	return counted(value);
+}
+
+/** A hybrid `isize` as the number-counted standard library takes it. */
+export function narrowSignedHybrid(value: number | bigint): number {
+	return typeof value === "bigint" ? narrowSigned(value) : value;
 }
 
 /** `value` as a number, which the standard library counts with: past 2^53 it holds no count. */
@@ -135,11 +168,16 @@ export function range<T, U>(bounds: RangeBounds<T>, convert: (value: T) => U): R
 }
 
 /** An iterator, with each item made by `convert`. */
-export function iterator<T, U>(value: Iter<T>, convert: (item: T) => U): MapIter<T, U> {
-	return new MapIter(value, convert);
+export function iterator<T, U>(value: Iter<T>, convert: (item: T) => U): CrossedIter<T, U> {
+	return new CrossedIter(value, convert);
 }
 
 /** A range of `usize`s the crate holds, whose bounds the runtime reads, as it reads them. */
 export function narrowRange(bounds: RangeBounds<bigint>): RangeBounds<number> {
 	return range(bounds, narrow);
+}
+
+/** A range of hybrid `usize`s as the number-counted standard library reads it. */
+export function narrowRangeHybrid(bounds: RangeBounds<number | bigint>): RangeBounds<number> {
+	return range(bounds, narrowHybrid);
 }

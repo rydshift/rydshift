@@ -88,9 +88,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         generic_args: GenericArgsRef<'tcx>,
         span: rustc_span::Span,
     ) -> Vec<Proof> {
+        let identity = GenericArgs::identity_for_item(self.resolver.tcx, def_id);
         self.proofs_of(
             self.resolver
                 .own_elaborated_trait_refs(def_id, generic_args, span),
+            self.resolver
+                .own_elaborated_trait_refs(def_id, identity, span),
             span,
         )
     }
@@ -141,37 +144,52 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         generic_args: GenericArgsRef<'tcx>,
         span: rustc_span::Span,
     ) -> Vec<Proof> {
+        let identity = GenericArgs::identity_for_item(self.resolver.tcx, def_id);
         self.proofs_of(
             self.resolver
                 .elaborated_trait_refs(def_id, generic_args, span),
+            self.resolver.elaborated_trait_refs(def_id, identity, span),
             span,
         )
     }
 
     /// The proof of each of `trait_refs` that an item is handed a record or a marker for.
-    fn proofs_of(&self, trait_refs: Vec<RustTraitRef<'tcx>>, span: rustc_span::Span) -> Vec<Proof> {
+    fn proofs_of(
+        &self,
+        trait_refs: Vec<RustTraitRef<'tcx>>,
+        declared: Vec<RustTraitRef<'tcx>>,
+        span: rustc_span::Span,
+    ) -> Vec<Proof> {
         let tcx = self.resolver.tcx;
         trait_refs
             .into_iter()
-            .filter(|trait_ref| {
+            .zip(declared)
+            .filter(|(trait_ref, _)| {
                 self.resolver.is_user(trait_ref.def_id)
                     || StdTrait::parse(&std_path(tcx, trait_ref.def_id)).is_some()
             })
             // A bound by a protocol Swift's own types conform to bounds Swift's generic code as
             // itself, and nothing is handed for it.
-            .filter(|trait_ref| {
+            .filter(|(trait_ref, _)| {
                 !matches!(
                     self.resolver.conformance_of(trait_ref.def_id),
                     Some((_, ConformanceKind::Direct))
                 )
             })
-            .filter(|trait_ref| {
+            .filter(|(trait_ref, _)| {
                 let Some(trait_ref) = self.resolver.resolve_trait_ref(*trait_ref, span) else {
                     return false;
                 };
                 !matches!(trait_ref.trait_id, TraitId::Std(trait_id) if trait_id.is_marker())
             })
-            .map(|trait_ref| self.selected_proof(trait_ref, span))
+            .map(|(trait_ref, declared)| {
+                let mut proof = self.selected_proof(trait_ref, span);
+                proof.declared_trait_ref = self
+                    .resolver
+                    .resolve_trait_ref(declared, span)
+                    .map(Box::new);
+                proof
+            })
             .collect()
     }
 }

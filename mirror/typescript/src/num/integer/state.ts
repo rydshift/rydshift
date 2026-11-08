@@ -1,5 +1,5 @@
 import type { IntKindName } from "./types.ts";
-import type { Integer, IntegerSpec } from "./spec.ts";
+import { hybrid, type Integer, type IntegerSpec } from "./spec.ts";
 
 /** What every function of one integer type reads: its description and the bounds derived from it. */
 export interface IntegerState<T extends Integer> extends IntegerSpec<T> {
@@ -85,10 +85,7 @@ export function hybridState(kind: IntKindName, bits: number, signed: boolean): I
     maximum,
     exposedMinimum: signed ? minimum : 0,
     exposedMaximum: maximum,
-    convert: (value) => {
-      const numeric = Number(value);
-      return Number.isSafeInteger(numeric) ? numeric : value;
-    },
+    convert: hybrid,
     convertNumber: Number,
   });
 }

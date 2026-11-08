@@ -1,0 +1,12 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.modules {
+    public enum utilities {
+        nonisolated(unsafe) public static var VERSION: RydshiftMirror.Str = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+            return RydshiftMirror.Str("1.0")
+        })
+    }
+}

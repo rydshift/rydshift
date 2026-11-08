@@ -1,0 +1,2598 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, ToLowercase, Vec, Cmp, some, ok, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, RefRecord, deref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Peekable, SortLayout, ArrayIter, UncountedIter, TextIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, ChainIter, TakeIter, SkipIter, SkipWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, FuseIter, CycleIter, Remade } from "@rydshift/mirror";
+import { impl28, drop_3 } from "./kit.ts";
+import type { Cloned } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/cloned_iterators.rs", 39, 25);
+const panicSite1 = Location.at("tooling/testground/src/cloned_iterators.rs", 48, 13);
+const panicSite2 = Location.at("tooling/testground/src/cloned_iterators.rs", 56, 13);
+const panicSite3 = Location.at("tooling/testground/src/cloned_iterators.rs", 57, 13);
+const panicSite4 = Location.at("tooling/testground/src/cloned_iterators.rs", 91, 10);
+const panicSite5 = Location.at("tooling/testground/src/cloned_iterators.rs", 115, 22);
+const panicSite6 = Location.at("tooling/testground/src/cloned_iterators.rs", 116, 25);
+const panicSite7 = Location.at("tooling/testground/src/cloned_iterators.rs", 123, 48);
+const panicSite8 = Location.at("tooling/testground/src/cloned_iterators.rs", 127, 56);
+const panicSite9 = Location.at("tooling/testground/src/cloned_iterators.rs", 166, 89);
+const panicSite10 = Location.at("tooling/testground/src/cloned_iterators.rs", 185, 38);
+const panicSite11 = Location.at("tooling/testground/src/cloned_iterators.rs", 199, 33);
+const panicSite12 = Location.at("tooling/testground/src/cloned_iterators.rs", 204, 10);
+const panicSite13 = Location.at("tooling/testground/src/cloned_iterators.rs", 221, 29);
+const panicSite14 = Location.at("tooling/testground/src/cloned_iterators.rs", 260, 11);
+const panicSite15 = Location.at("tooling/testground/src/cloned_iterators.rs", 288, 81);
+function dropGlue0<
+	I,
+	Associated0
+>(value: Associated0[], drop0?: (value: Associated0) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1(value: Countdown): void {
+	drop(value);
+}
+function dropGlue2(value: Cloned): void {
+	drop_3(value);
+}
+function dropGlue3(value: Option<Cloned>): void {
+	if (value !== null) {
+		dropGlue2(value);
+	}
+}
+type Point = {
+	x: number;
+};
+export function clone(self: Point): Point {
+	const copy: Point = self;
+	return { x: copy.x } satisfies Point;
+}
+export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x"], [self.x], [I32.Debug]);
+}
+type Countdown = {
+	left: number;
+	name: string;
+};
+export function clone2(self: Countdown): Countdown {
+	return {
+		left: U32.Clone.clone(self.left),
+		name: RefRecord.cloneShared<string>().clone(self.name)
+	} satisfies Countdown;
+}
+export function next(self: Countdown): Option<number> {
+	const try_: Option<number> = U32.checkedSub(self.left, 1);
+	if (try_ === null) {
+		return null;
+	}
+	const value: number = unwrapSome<number>(try_);
+	self.left = value;
+	return some(self.left);
+}
+export function drop(self: Countdown): undefined {
+	let v!: Arguments;
+	const args: [string, number] = [self.name, self.left] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"drop countdown ",
+		" at ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function halves<
+	I,
+	Associated0
+>(iterator: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	readonly clone: (value: I, at?: Location) => I;
+} & {
+	"cloneFrom"?(target: I | Ref<I>, source: I, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: I) => void): [Associated0[], Associated0[]] {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			const copy: I = dictionary2.clone(iterator, panicSite0);
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const held: Associated0[] = Iter.collectVec(Iter.fromRecordHybrid(iterator, dictionary1, drop0), dictionary1.Item_drop, layout0);
+					let s!: Associated0[];
+					let live3 = true;
+					{
+						let unwound = false;
+						try {
+							live2 = false;
+							s = Iter.collectVec(Iter.fromRecordHybrid(copy, dictionary1, drop0), dictionary1.Item_drop, layout0);
+							live3 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live3) {
+									dropGlue0(held, dictionary1.Item_drop);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live3) {
+									dropGlue0(held, dictionary1.Item_drop);
+								}
+							}
+						}
+					}
+					return [held, s] satisfies [Associated0[], Associated0[]];
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(copy);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(copy);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iterator);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iterator);
+					}
+				}
+			}
+		}
+	}
+}
+function cycles(): undefined {
+	const doubled: number[] = Iter.collectVec(Iter.take(Iter.cycle(Iter.map(Vec.iter([
+		1,
+		2,
+		3
+	] satisfies number[]), (value: number): number => {
+		let v!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
+		v = Fmt.compose(["map ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return I32.mul(value, 2, panicSite1);
+	}), Iter.cloneMap<number, number>(Iter.cloneArray<number>(), Closure.cloneShared<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>())), IntegerCrossing.narrowHybrid(5)), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let count: number = 0;
+	const s: Range<number> = Range.new<number>(0, 2);
+	const make = (count2: number): Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]> => {
+		return Closure.remade((value2: number): number => {
+			count2 = I32.add(count2, 1, panicSite2);
+			return I32.Add.add(I32.Mul.mul(value2, 10, panicSite3), count2, panicSite3);
+		}, (): Remade<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]> => {
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count2]);
+			return make(made[0]);
+		});
+	};
+	const counted: number[] = Iter.collectVec(Iter.take(Iter.cycle(Iter.map(s, make(count)), Iter.cloneMap<number, number>(Range.Clone(I32.Clone), Closure.cloneRemade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>())), IntegerCrossing.narrowHybrid(5)), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const held: CycleIter<number> = Iter.cycle(Iter.fromRecordHybrid({
+		left: 2,
+		name: "own"
+	} satisfies Countdown, { next: (iterator: Countdown) => {
+		return next(iterator);
+	} }, dropGlue1), Iter.cloneRecord(impl4));
+	let s2!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s2 = IntegerCrossing.narrowHybrid(5);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const own: number[] = Iter.collectVec(Iter.take(held, s2), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const s4: unknown = Vec.new() satisfies unknown;
+	const held2: Cloned = { 0: 1 } satisfies Cloned;
+	let s3!: Cloned;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			s3 = { 0: 2 } satisfies Cloned;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue2(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue2(held2);
+				}
+			}
+		}
+	}
+	const held3: CycleIter<Cloned> = Iter.cycle(Vec.intoIter<Cloned>(Vec.made([held2, s3] satisfies Cloned[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Cloned",
+		identity: "bc70eba3c4ae86489cecaf71eca67b00",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), dropGlue2), Iter.cloneVecArray<Cloned>(impl28));
+	let s5!: number;
+	let live3 = true;
+	{
+		let unwound3 = false;
+		try {
+			s5 = IntegerCrossing.narrowHybrid(3);
+			live3 = false;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live3) {
+					Iter.drop(held3);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live3) {
+					Iter.drop(held3);
+				}
+			}
+		}
+	}
+	const held4: TakeIter<Cloned> = Iter.take(held3, s5);
+	let s6!: {
+		"call"(arg0: Cloned, caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	let live4 = true;
+	{
+		let unwound5 = false;
+		try {
+			s6 = (item: Cloned): number => {
+				{
+					let unwound4 = false;
+					try {
+						return item[0];
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							dropGlue2(item);
+						});
+						throw thrown4;
+					} finally {
+						if (!unwound4) {
+							dropGlue2(item);
+						}
+					}
+				}
+			};
+			live4 = false;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live4) {
+					Iter.drop(held4);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live4) {
+					Iter.drop(held4);
+				}
+			}
+		}
+	}
+	const owned: number[] = Iter.collectVec(Iter.map(held4, s6), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [Option<number>, number[], number[], number[], number[]] = [
+		Iter.next(Iter.cycle(Iter.empty<number>() satisfies ArrayIter<number>, Iter.cloneArray<number>())),
+		doubled,
+		counted,
+		own,
+		owned
+	] satisfies [Option<number>, number[], number[], number[], number[]];
+	const args4: Argument[] = [
+		Fmt.arg(args3[1], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args3[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args3[3], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args3[4], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const names: RustString[] = [RustString.from("ann"), RustString.from("bo")] satisfies RustString[];
+	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustString>()), IntegerCrossing.narrowHybrid(5)), (argument0_: RustString): string => {
+		return argument0_.text;
+	}), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const repeated: RustString[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter<RustString>(Vec.made([RustString.from("x"), RustString.from("y")] satisfies RustString[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), Iter.cloneVecArray<RustString>(RustString.Clone)), IntegerCrossing.narrowHybrid(5)), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let moved: Point[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter<Point>(Vec.made([{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::cloned_iterators::Point",
+		identity: "bc780da17747ea81f591d2f6a08cb3a4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), Iter.cloneVecArray<Point>(impl1)), IntegerCrossing.narrowHybrid(3)), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::cloned_iterators::Point",
+		identity: "bc780da17747ea81f591d2f6a08cb3a4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.index(moved, 0, panicSite4).x = 9;
+	const letters: RustString = RustString.collectChars(Iter.take(Iter.cycle(Str.chars("ab"), Iter.cloneText<string>()), IntegerCrossing.narrowHybrid(5)));
+	const paired: [number, string][] = Iter.collectVec(Iter.take(Iter.cycle(Iter.zip(Range.new<number>(1, 3), Str.chars("xyz")), Iter.cloneZip<number, string>(Range.Clone(I32.Clone), Iter.cloneText<string>())), IntegerCrossing.narrowHybrid(5)), void 0, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(i32, char)",
+		identity: "b9aa413f4eadb673b378f46a6f1334a5",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const chained: number[] = Iter.collectVec(Iter.take(Iter.stepBy(Iter.skip(Iter.cycle(Iter.chain(Range.new<number>(0, 2), Range.new<number>(5, 6)), Iter.cloneChain<number>(Range.Clone(I32.Clone), Range.Clone(I32.Clone))), IntegerCrossing.narrowHybrid(1)), IntegerCrossing.narrowHybrid(2)), IntegerCrossing.narrowHybrid(4)), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let empty: CycleIter<number> = Iter.cycle(Vec.intoIter<number>(Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[], void 0, "positional"), Iter.cloneVecArray<number>(I32.Clone));
+	let v3!: Arguments;
+	const args5: [string[], RustString[], Point[], RustString, [number, string][], number[]] = [
+		turns,
+		repeated,
+		moved,
+		letters,
+		paired,
+		chained
+	] satisfies [string[], RustString[], Point[], RustString, [number, string][], number[]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Vec.Debug(Str.Debug).fmt),
+		Fmt.arg(args5[1], Vec.Debug(RustString.Debug).fmt),
+		Fmt.arg(args5[2], Vec.Debug(impl3).fmt),
+		Fmt.arg(args5[3], RustString.Display.fmt),
+		Fmt.arg(args5[4], Vec.Debug(Tuple.Debug<[number, string]>([I32.Debug, Char.Debug])).fmt),
+		Fmt.arg(args5[5], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<number>, [number | bigint, Option<number | bigint>], [number | bigint, Option<number | bigint>]] = [
+		Iter.next(empty),
+		IntegerCrossing.pair(Iter.sizeHint(empty), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}, (crossed2) => {
+			return Option.map(crossed2, (crossed3) => {
+				return IntegerCrossing.wideHybrid(crossed3);
+			});
+		}),
+		IntegerCrossing.pair(Iter.sizeHint(Iter.cycle(Range.new<number>(0, 3), Range.Clone(I32.Clone))), (crossed4) => {
+			return IntegerCrossing.wideHybrid(crossed4);
+		}, (crossed5) => {
+			return Option.map(crossed5, (crossed6) => {
+				return IntegerCrossing.wideHybrid(crossed6);
+			});
+		})
+	] satisfies [Option<number>, [number | bigint, Option<number | bigint>], [number | bigint, Option<number | bigint>]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args7[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt),
+		Fmt.arg(args7[2], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	return;
+}
+function adapters(): undefined {
+	const values: (number | bigint)[] = [
+		1,
+		2,
+		3,
+		4,
+		5,
+		6
+	] satisfies (number | bigint)[];
+	let filtered: FilterIter<number | bigint> = Iter.filter(Iter.map(Vec.iter(values), (value: number | bigint): number | bigint => {
+		return Usize.mul(value, 3, panicSite5);
+	}), (value2: number | bigint): boolean => {
+		return {
+			...Usize.PartialEq,
+			isEq: true
+		}.eq(Usize.rem(value2, 2, panicSite6), 0);
+	});
+	Iter.next(filtered);
+	let v!: Arguments;
+	const args: [[(number | bigint)[], (number | bigint)[]]] = [halves<FilterIter<number | bigint>, number | bigint>(filtered, {
+		next: (iterator: FilterIter<number | bigint>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FilterIter<number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}, Iter.cloneFilter<number | bigint>(Iter.cloneMap<number | bigint, number | bigint>(Iter.cloneArray<number | bigint>(), Closure.cloneShared<{
+		"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): number | bigint;
+	}["call"]>()), Closure.cloneShared<{
+		"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]>()), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let enumerated: StepByIter<[number | bigint, number | bigint]> = Iter.stepBy(Iter.skip(IntegerCrossing.iterator(Iter.enumerate(Vec.iter(values)), (crossed4) => {
+		return IntegerCrossing.pair(crossed4, (crossed5) => {
+			return IntegerCrossing.wideHybrid(crossed5);
+		}, IntegerCrossing.same);
+	}), IntegerCrossing.narrowHybrid(1)), IntegerCrossing.narrowHybrid(2));
+	Iter.next(enumerated);
+	let v2!: Arguments;
+	const args3: [[(number | bigint)[], (number | bigint)[]]] = [halves<MapIter<[number | bigint, number | bigint], number | bigint>, number | bigint>(Iter.map(enumerated, (parameter: [number | bigint, number | bigint]): number | bigint => {
+		let index!: number | bigint;
+		let value3!: number | bigint;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (value3 = patternValue[1], true);
+		return Usize.add(Usize.Mul.mul(index, 100, panicSite7), value3, panicSite7);
+	}), {
+		next: (iterator: MapIter<[number | bigint, number | bigint], number | bigint>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number | bigint, number | bigint], number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed6) => {
+				return IntegerCrossing.wideHybrid(crossed6);
+			}, (crossed7) => {
+				return Option.map(crossed7, (crossed8) => {
+					return IntegerCrossing.wideHybrid(crossed8);
+				});
+			});
+		}
+	}, Iter.cloneMap<[number | bigint, number | bigint], number | bigint>(Iter.cloneStepBy<[number | bigint, number | bigint]>(Iter.cloneSkip<[number | bigint, number | bigint]>(Iter.cloneCrossedEnumerate<number | bigint, [number | bigint, number | bigint]>(Iter.cloneArray<number | bigint>()))), Closure.cloneShared<{
+		"call"(arg0: [number | bigint, number | bigint], caller0?: Location, traitCaller?: Location): number | bigint;
+	}["call"]>()), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let zipped: TakeIter<[number | bigint, number | bigint]> = Iter.take(Iter.zip(Vec.iter(values), Iter.rev(Vec.iter(values))), IntegerCrossing.narrowHybrid(4));
+	Iter.next(zipped);
+	let v3!: Arguments;
+	const args5: [[(number | bigint)[], (number | bigint)[]]] = [halves<MapIter<[number | bigint, number | bigint], number | bigint>, number | bigint>(Iter.map(zipped, (parameter2: [number | bigint, number | bigint]): number | bigint => {
+		let left!: number | bigint;
+		let right!: number | bigint;
+		const patternValue2 = parameter2;
+		true && (left = patternValue2[0], true) && (right = patternValue2[1], true);
+		return Usize.mul(left, right, panicSite8);
+	}), {
+		next: (iterator: MapIter<[number | bigint, number | bigint], number | bigint>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number | bigint, number | bigint], number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed9) => {
+				return IntegerCrossing.wideHybrid(crossed9);
+			}, (crossed10) => {
+				return Option.map(crossed10, (crossed11) => {
+					return IntegerCrossing.wideHybrid(crossed11);
+				});
+			});
+		}
+	}, Iter.cloneMap<[number | bigint, number | bigint], number | bigint>(Iter.cloneTake<[number | bigint, number | bigint]>(Iter.cloneZip<number | bigint, number | bigint>(Iter.cloneArray<number | bigint>(), Iter.cloneRev<number | bigint>(Iter.cloneArray<number | bigint>()))), Closure.cloneShared<{
+		"call"(arg0: [number | bigint, number | bigint], caller0?: Location, traitCaller?: Location): number | bigint;
+	}["call"]>()), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let chained: ChainIter<number> = Iter.chain(Range.new<number>(0, 2), Range.new<number>(7, 9));
+	Iter.next(chained);
+	Iter.next(chained);
+	Iter.next(chained);
+	let v4!: Arguments;
+	const args7: [[number[], number[]]] = [halves<ChainIter<number>, number>(chained, {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed12) => {
+				return IntegerCrossing.wideHybrid(crossed12);
+			}, (crossed13) => {
+				return Option.map(crossed13, (crossed14) => {
+					return IntegerCrossing.wideHybrid(crossed14);
+				});
+			});
+		}
+	}, Iter.cloneChain<number>(Range.Clone(I32.Clone), Range.Clone(I32.Clone)), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number[], number[]]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let peekable: Peekable<number | bigint> = Iter.peekable(Iter.copied(Vec.iter(values)));
+	Iter.peek(peekable);
+	let v5!: Arguments;
+	const args9: [[(number | bigint)[], (number | bigint)[]]] = [halves<Peekable<number | bigint>, number | bigint>(peekable, {
+		next: (iterator: Peekable<number | bigint>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Peekable<number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed15) => {
+				return IntegerCrossing.wideHybrid(crossed15);
+			}, (crossed16) => {
+				return Option.map(crossed16, (crossed17) => {
+					return IntegerCrossing.wideHybrid(crossed17);
+				});
+			});
+		}
+	}, Iter.clonePeekable<number | bigint>(Iter.cloneCopied<number | bigint>(Iter.cloneArray<number | bigint>()), Usize.Clone), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let flat: FlattenIter<number[], number> = Iter.flatten<number[], number>(Vec.intoIter<number[]>(Vec.made([
+		Vec.made([
+			1,
+			2,
+			3
+		] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made([4] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made([5, 6] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies number[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<i32>",
+		identity: "ca650de849f027f2ad95d75d5febea64",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), "keeps");
+	Iter.next(flat);
+	let v6!: Arguments;
+	const args11: [[number[], number[]]] = [halves<FlattenIter<number[], number>, number>(flat, {
+		next: (iterator: FlattenIter<number[], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlattenIter<number[], number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed18) => {
+				return IntegerCrossing.wideHybrid(crossed18);
+			}, (crossed19) => {
+				return Option.map(crossed19, (crossed20) => {
+					return IntegerCrossing.wideHybrid(crossed20);
+				});
+			});
+		}
+	}, Iter.cloneFlatten<number[], number>(Iter.cloneVecArray<number[]>(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)), Iter.cloneVecArray<number>(I32.Clone)), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number[], number[]]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let flatMapped: FlatMapIter<number | bigint, RepeatNIter<number | bigint>, number | bigint> = Iter.flatMap<number | bigint, RepeatNIter<number | bigint>, number | bigint>(Range.new<number | bigint>(1, 4), (count: number | bigint): RepeatNIter<number | bigint> => {
+		return Iter.repeatN(count, IntegerCrossing.narrowHybrid(count), Usize.Clone);
+	}, "keeps");
+	Iter.next(flatMapped);
+	Iter.next(flatMapped);
+	let v7!: Arguments;
+	const args13: [[(number | bigint)[], (number | bigint)[]]] = [halves<FlatMapIter<number | bigint, RepeatNIter<number | bigint>, number | bigint>, number | bigint>(flatMapped, {
+		next: (iterator: FlatMapIter<number | bigint, RepeatNIter<number | bigint>, number | bigint>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlatMapIter<number | bigint, RepeatNIter<number | bigint>, number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed21) => {
+				return IntegerCrossing.wideHybrid(crossed21);
+			}, (crossed22) => {
+				return Option.map(crossed22, (crossed23) => {
+					return IntegerCrossing.wideHybrid(crossed23);
+				});
+			});
+		}
+	}, Iter.cloneFlatMap<number | bigint, RepeatNIter<number | bigint>, number | bigint>(Range.Clone(Usize.Clone), Closure.cloneShared<{
+		"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): RepeatNIter<number | bigint>;
+	}["call"]>(), Iter.cloneRepeatN<number | bigint>(Usize.Clone)), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let scanned: ScanIter<number | bigint, number | bigint, number | bigint, Ref<number | bigint>> = Iter.scanRef<number | bigint, number | bigint, number | bigint>(Vec.iter(values), 0, (total: Ref<number | bigint>, value5: number | bigint): Option<number | bigint> => {
+		const target: Ref<number | bigint> = total;
+		target.v = Usize.add(target.v, value5);
+		return some(total.v);
+	});
+	Iter.next(scanned);
+	Iter.next(scanned);
+	let v8!: Arguments;
+	const args15: [[(number | bigint)[], (number | bigint)[]]] = [halves<ScanIter<number | bigint, number | bigint, number | bigint, Ref<number | bigint>>, number | bigint>(scanned, {
+		next: (iterator: ScanIter<number | bigint, number | bigint, number | bigint, Ref<number | bigint>>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ScanIter<number | bigint, number | bigint, number | bigint, Ref<number | bigint>>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed24) => {
+				return IntegerCrossing.wideHybrid(crossed24);
+			}, (crossed25) => {
+				return Option.map(crossed25, (crossed26) => {
+					return IntegerCrossing.wideHybrid(crossed26);
+				});
+			});
+		}
+	}, Iter.cloneScan<number | bigint, number | bigint, number | bigint, Ref<number | bigint>>(Iter.cloneArray<number | bigint>(), Usize.Clone, Closure.cloneShared<{
+		"call"(arg0: Ref<number | bigint>, arg1: number | bigint, caller0?: Location, traitCaller?: Location): Option<number | bigint>;
+	}["call"]>()), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let taken: SkipWhileIter<number | bigint> = Iter.skipWhile(Iter.takeWhile(Iter.copied(Vec.iter(values)), (value7: number | bigint): boolean => {
+		return Cmp.lt(Usize.PartialOrd, value7, 5);
+	}), (value8: number | bigint): boolean => {
+		return Cmp.lt(Usize.PartialOrd, value8, 2);
+	});
+	Iter.next(taken);
+	let v9!: Arguments;
+	const args17: [[(number | bigint)[], (number | bigint)[]]] = [halves<SkipWhileIter<number | bigint>, number | bigint>(taken, {
+		next: (iterator: SkipWhileIter<number | bigint>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: SkipWhileIter<number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed27) => {
+				return IntegerCrossing.wideHybrid(crossed27);
+			}, (crossed28) => {
+				return Option.map(crossed28, (crossed29) => {
+					return IntegerCrossing.wideHybrid(crossed29);
+				});
+			});
+		}
+	}, Iter.cloneSkipWhile<number | bigint>(Iter.cloneTakeWhile<number | bigint>(Iter.cloneCopied<number | bigint>(Iter.cloneArray<number | bigint>()), Closure.cloneShared<{
+		"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]>()), Closure.cloneShared<{
+		"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]>()), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let inspected: RevIter<number | bigint> = Iter.rev(Iter.inspect(Iter.copied(Vec.iter(values)), (value10: number | bigint): undefined => {
+		let v10!: Arguments;
+		const args19: [number | bigint] = [value10] satisfies [number | bigint];
+		const args20: Argument[] = [Fmt.arg(args19[0], RustString.unspecialized(Usize.Display).fmt)] satisfies Argument[];
+		v10 = Fmt.compose(["saw ", "\n"], args20, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v10);
+		return;
+	}));
+	Iter.next(inspected);
+	let v11!: Arguments;
+	const args21: [[(number | bigint)[], (number | bigint)[]]] = [halves<RevIter<number | bigint>, number | bigint>(inspected, {
+		next: (iterator: RevIter<number | bigint>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RevIter<number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed30) => {
+				return IntegerCrossing.wideHybrid(crossed30);
+			}, (crossed31) => {
+				return Option.map(crossed31, (crossed32) => {
+					return IntegerCrossing.wideHybrid(crossed32);
+				});
+			});
+		}
+	}, Iter.cloneRev<number | bigint>(Iter.cloneInspect<number | bigint>(Iter.cloneCopied<number | bigint>(Iter.cloneArray<number | bigint>()), Closure.cloneShared<{
+		"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]>())), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[(number | bigint)[], (number | bigint)[]]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[(number | bigint)[], (number | bigint)[]]>([Vec.Debug(Usize.Debug), Vec.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let successors: SuccessorsIter<number> = Iter.successors(some(1), (value11: number): Option<number> => {
+		return Cmp.lt(I32.PartialOrd, value11, 50) ? some(I32.mul(value11, 3, panicSite9)) : null;
+	});
+	Iter.next(successors);
+	let repeated: RepeatNIter<number> = Iter.repeatN(7, IntegerCrossing.narrowHybrid(3), I32.Clone);
+	Iter.next(repeated);
+	let v12!: Arguments;
+	const args23: [[number[], number[]], [number[], number[]]] = [halves<SuccessorsIter<number>, number>(successors, {
+		next: (iterator: SuccessorsIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: SuccessorsIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed33) => {
+				return IntegerCrossing.wideHybrid(crossed33);
+			}, (crossed34) => {
+				return Option.map(crossed34, (crossed35) => {
+					return IntegerCrossing.wideHybrid(crossed35);
+				});
+			});
+		}
+	}, Iter.cloneSuccessors<number>(I32.Clone, Closure.cloneShared<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+	}["call"]>()), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), halves<RepeatNIter<number>, number>(repeated, {
+		next: (iterator: RepeatNIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RepeatNIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed36) => {
+				return IntegerCrossing.wideHybrid(crossed36);
+			}, (crossed37) => {
+				return Option.map(crossed37, (crossed38) => {
+					return IntegerCrossing.wideHybrid(crossed38);
+				});
+			});
+		}
+	}, Iter.cloneRepeatN<number>(I32.Clone), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number[], number[]], [number[], number[]]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt), Fmt.arg(args23[1], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [[number[], number[]]] = [halves<ChainIter<number>, number>(Iter.chain(Iter.once(4), Option.intoIter(some(5))), {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed39) => {
+				return IntegerCrossing.wideHybrid(crossed39);
+			}, (crossed40) => {
+				return Option.map(crossed40, (crossed41) => {
+					return IntegerCrossing.wideHybrid(crossed41);
+				});
+			});
+		}
+	}, Iter.cloneChain<number>(Iter.cloneOptionArray<number>(I32.Clone), Iter.cloneOptionArray<number>(I32.Clone)), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number[], number[]]];
+	const args26: Argument[] = [Fmt.arg(args25[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	return;
+}
+function sources(): undefined {
+	const text: string = "héllo wörld";
+	let characters: TextIter<string> = Str.chars(text);
+	Iter.next(characters);
+	let v!: Arguments;
+	const args: [[string[], string[]]] = [halves<TextIter<string>, string>(characters, {
+		next: (iterator: TextIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TextIter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}, Iter.cloneText<string>(), {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[string[], string[]]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[string[], string[]]>([Vec.Debug(Char.Debug), Vec.Debug(Char.Debug)]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let indices: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.charIndices(text), (crossed4) => {
+		return IntegerCrossing.pair(crossed4, (crossed5) => {
+			return IntegerCrossing.wideHybrid(crossed5);
+		}, IntegerCrossing.same);
+	});
+	Iter.nextBack(indices);
+	let v2!: Arguments;
+	const args3: [Option<[number | bigint, string]>] = [Iter.last(Iter.cloneCrossedText<[number, string], [number | bigint, string]>().clone(indices), void 0, panicSite10)] satisfies [Option<[number | bigint, string]>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let words: UncountedIter<string> = Str.split(text, " ");
+	Iter.next(words);
+	let v3!: Arguments;
+	const args5: [[string[], string[]], [string[], string[]]] = [halves<UncountedIter<string>, string>(words, {
+		next: (iterator: UncountedIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed6) => {
+				return IntegerCrossing.wideHybrid(crossed6);
+			}, (crossed7) => {
+				return Option.map(crossed7, (crossed8) => {
+					return IntegerCrossing.wideHybrid(crossed8);
+				});
+			});
+		}
+	}, Iter.cloneUncounted<string>(), {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), halves<ToLowercase, string>(Char.toLowercase("İ"), {
+		next: (iterator: ToLowercase) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ToLowercase) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed9) => {
+				return IntegerCrossing.wideHybrid(crossed9);
+			}, (crossed10) => {
+				return Option.map(crossed10, (crossed11) => {
+					return IntegerCrossing.wideHybrid(crossed11);
+				});
+			});
+		}
+	}, ToLowercase.Clone, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[string[], string[]], [string[], string[]]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[string[], string[]]>([Vec.Debug(Str.Debug), Vec.Debug(Str.Debug)]).fmt), Fmt.arg(args5[1], Tuple.Debug<[string[], string[]]>([Vec.Debug(Char.Debug), Vec.Debug(Char.Debug)]).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const map: BTreeMap<number, string> = Iter.collectBTreeMap(Vec.intoIter<[number, string]>([
+		[1, "a"] satisfies [number, string],
+		[2, "b"] satisfies [number, string],
+		[3, "c"] satisfies [number, string]
+	] satisfies [number, string][], void 0, "positional"), U32.Ord, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(u32, &str)",
+		identity: "1c73d9b6082ef1da2486731788e6f7a8",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let range: UncountedIter<[number, string]> = BTreeMap.range(map, RangeFrom.new<number>(1, U32.MAX), U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	});
+	Iter.next(range);
+	let v4!: Arguments;
+	const args7: [[[number, string][], [number, string][]]] = [halves<UncountedIter<[number, string]>, [number, string]>(range, {
+		next: (iterator: UncountedIter<[number, string]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<[number, string]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed12) => {
+				return IntegerCrossing.wideHybrid(crossed12);
+			}, (crossed13) => {
+				return Option.map(crossed13, (crossed14) => {
+					return IntegerCrossing.wideHybrid(crossed14);
+				});
+			});
+		}
+	}, Iter.cloneUncounted<[number, string]>(), {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&u32, &&str)",
+		identity: "cc5c7e79225f041d0e14e56aa052af95",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[[number, string][], [number, string][]]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[[number, string][], [number, string][]]>([Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Str.Debug])), Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Str.Debug]))]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const hashed: HashMap<number, number, RandomState> = Iter.collectHashMap(Vec.intoIter<[number, number]>([[1, 10] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), U32.Hash, {
+		...U32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v5!: Arguments;
+	const args9: [number] = [Iter.sum(Iter.map(Iter.cloneArray<[number, number]>().clone(HashMap.iter(hashed)), (parameter: [number, number]): number => {
+		let key!: number;
+		let value!: number;
+		const patternValue = parameter;
+		true && (key = patternValue[0], true) && (value = patternValue[1], true);
+		return U32.add(key, value, panicSite11);
+	}), U32)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const points: VecDeque<Point> = VecDeque.from([{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::cloned_iterators::Point",
+		identity: "bc780da17747ea81f591d2f6a08cb3a4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let first!: Point[];
+	let second!: Point[];
+	const patternValue2 = halves<ArrayIter<Point>, Point>(VecDeque.intoIter(points), {
+		next: (iterator: ArrayIter<Point>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Point>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed15) => {
+				return IntegerCrossing.wideHybrid(crossed15);
+			}, (crossed16) => {
+				return Option.map(crossed16, (crossed17) => {
+					return IntegerCrossing.wideHybrid(crossed17);
+				});
+			});
+		}
+	}, Iter.cloneVecDequeArray<Point>(impl1), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::cloned_iterators::Point",
+		identity: "bc780da17747ea81f591d2f6a08cb3a4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	true && (first = patternValue2[0], true) && (second = patternValue2[1], true);
+	Vec.index(first, 0, panicSite12).x = 9;
+	let v6!: Arguments;
+	const args11: [Point[], Point[]] = [first, second] satisfies [Point[], Point[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(impl3).fmt), Fmt.arg(args11[1], Vec.Debug(impl3).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const owned: ArrayIter<Cloned> = Vec.intoIter<Cloned>(Vec.made([{ 0: 7 } satisfies Cloned] satisfies Cloned[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Cloned",
+		identity: "bc70eba3c4ae86489cecaf71eca67b00",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), dropGlue2);
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const copy: ArrayIter<Cloned> = Iter.cloneVecArray<Cloned>(impl28).clone(owned);
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					print(Fmt.compose(["cloned owned\n"], [], []));
+					live = false;
+					Iter.drop(owned);
+					print(Fmt.compose(["dropped original\n"], [], []));
+					live2 = false;
+					Iter.drop(copy);
+					let ownedResult: ArrayIter<number> = Result.intoIter<number, undefined>(ok(3));
+					Iter.next(ownedResult);
+					const result: Result<number, undefined> = ok(4);
+					let v7!: Arguments;
+					const args13: [number[], Option<number>] = [Iter.collectVec(Iter.cloneOptionArray<number>(U8.Clone).clone(ownedResult), void 0, {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "u8",
+						identity: "cfb1622e7734f8af272d8d182905dc25",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), Iter.next(Iter.cloneArray<number>().clone(Result.iter(result)))] satisfies [number[], Option<number>];
+					const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args13[1], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+					v7 = Fmt.compose([
+						"results ",
+						" ",
+						"\n"
+					], args14, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					const values: number[] = [
+						1,
+						2,
+						3,
+						4,
+						5
+					] satisfies number[];
+					let chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExact(values, IntegerCrossing.narrowHybrid(2), panicSite13);
+					Iter.next(chunks);
+					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", (argument0_: string): boolean => {
+						return Char.isNumeric(argument0_);
+					}), (crossed18) => {
+						return IntegerCrossing.pair(crossed18, (crossed19) => {
+							return IntegerCrossing.wideHybrid(crossed19);
+						}, IntegerCrossing.same);
+					});
+					Iter.next(pieces);
+					let v8!: Arguments;
+					const args15: [(number[] | SliceMut<number>)[], [number | bigint, string][]] = [Iter.collectVec(Iter.cloneArray<number[] | SliceMut<number>>().clone(chunks), void 0, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						name: "&[i32]",
+						identity: "a9b565aeb8b50632686f6efad1f46042",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), Iter.collectVec(Iter.cloneCrossedUncounted<[number, string], [number | bigint, string]>().clone(pieces), void 0, {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 8,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						name: "(usize, &str)",
+						identity: "099fea17d9290e468395a673e2400f27",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					})] satisfies [(number[] | SliceMut<number>)[], [number | bigint, string][]];
+					const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args15[1], Vec.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Str.Debug])).fmt)] satisfies Argument[];
+					v8 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args16, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v8);
+					const left: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([
+						1,
+						2,
+						3
+					] satisfies number[], void 0, "positional"), U8.Hash, {
+						...U8.PartialEq,
+						isEq: true
+					}, RandomState.Default, RandomState.BuildHasher, {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "u8",
+						identity: "cfb1622e7734f8af272d8d182905dc25",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, HashMap.WIDE);
+					const right: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([
+						2,
+						3,
+						4
+					] satisfies number[], void 0, "positional"), U8.Hash, {
+						...U8.PartialEq,
+						isEq: true
+					}, RandomState.Default, RandomState.BuildHasher, {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "u8",
+						identity: "cfb1622e7734f8af272d8d182905dc25",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, HashMap.WIDE);
+					const sorted: {
+						"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number[];
+					}["call"] = (values2: number[]): number[] => {
+						let values3: number[] = values2;
+						Vec.sortUnstable(values3, U8.PartialOrd, {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "cfb1622e7734f8af272d8d182905dc25",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						});
+						return values3;
+					};
+					let v9!: Arguments;
+					const args17: [number[], number[], number[], number[]] = [
+						sorted(Iter.collectVec(Iter.copied(HashSet.cloneDifference<number>().clone(HashSet.difference(left, right))), void 0, {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "cfb1622e7734f8af272d8d182905dc25",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						})),
+						sorted(Iter.collectVec(Iter.copied(HashSet.cloneDifference<number>().clone(HashSet.intersection(left, right))), void 0, {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "cfb1622e7734f8af272d8d182905dc25",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						})),
+						sorted(Iter.collectVec(Iter.copied(HashSet.cloneUnion<number>().clone(HashSet.union(left, right))), void 0, {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "cfb1622e7734f8af272d8d182905dc25",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						})),
+						sorted(Iter.collectVec(Iter.copied(HashSet.cloneSymmetricDifference<number>().clone(HashSet.symmetricDifference(left, right))), void 0, {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "cfb1622e7734f8af272d8d182905dc25",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}))
+					] satisfies [number[], number[], number[], number[]];
+					const args18: Argument[] = [
+						Fmt.arg(args17[0], Vec.Debug(U8.Debug).fmt),
+						Fmt.arg(args17[1], Vec.Debug(U8.Debug).fmt),
+						Fmt.arg(args17[2], Vec.Debug(U8.Debug).fmt),
+						Fmt.arg(args17[3], Vec.Debug(U8.Debug).fmt)
+					] satisfies Argument[];
+					v9 = Fmt.compose([
+						"hash ",
+						" ",
+						" ",
+						" ",
+						"\n"
+					], args18, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v9);
+					const left2: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter<number>([
+						1,
+						2,
+						3
+					] satisfies number[], void 0, "positional"), U8.Ord, U8.PartialOrd, {
+						...U8.PartialEq,
+						isEq: true
+					}, {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "u8",
+						identity: "cfb1622e7734f8af272d8d182905dc25",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					const right2: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter<number>([
+						2,
+						3,
+						4
+					] satisfies number[], void 0, "positional"), U8.Ord, U8.PartialOrd, {
+						...U8.PartialEq,
+						isEq: true
+					}, {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "u8",
+						identity: "cfb1622e7734f8af272d8d182905dc25",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					let v10!: Arguments;
+					const args19: [number[], number[], number[], number[]] = [
+						Iter.collectVec(BTreeSet.cloneDifference<number>().clone(BTreeSet.difference(left2, right2)), void 0, {
+							size: 8,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							name: "&u8",
+							identity: "a865e2ba391359b1fad3c3dfc785e56b",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}),
+						Iter.collectVec(BTreeSet.cloneIntersection<number>().clone(BTreeSet.intersection(left2, right2)), void 0, {
+							size: 8,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							name: "&u8",
+							identity: "a865e2ba391359b1fad3c3dfc785e56b",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}),
+						Iter.collectVec(BTreeSet.cloneUnion<number>().clone(BTreeSet.union(left2, right2)), void 0, {
+							size: 8,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							name: "&u8",
+							identity: "a865e2ba391359b1fad3c3dfc785e56b",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}),
+						Iter.collectVec(BTreeSet.cloneSymmetricDifference<number>().clone(BTreeSet.symmetricDifference(left2, right2)), void 0, {
+							size: 8,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							name: "&u8",
+							identity: "a865e2ba391359b1fad3c3dfc785e56b",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						})
+					] satisfies [number[], number[], number[], number[]];
+					const args20: Argument[] = [
+						Fmt.arg(args19[0], Vec.Debug(U8.Debug).fmt),
+						Fmt.arg(args19[1], Vec.Debug(U8.Debug).fmt),
+						Fmt.arg(args19[2], Vec.Debug(U8.Debug).fmt),
+						Fmt.arg(args19[3], Vec.Debug(U8.Debug).fmt)
+					] satisfies Argument[];
+					v10 = Fmt.compose([
+						"tree ",
+						" ",
+						" ",
+						" ",
+						"\n"
+					], args20, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v10);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							Iter.drop(copy);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							Iter.drop(copy);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Iter.drop(owned);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Iter.drop(owned);
+				}
+			}
+		}
+	}
+}
+function ends(): undefined {
+	const points: Point[] = Vec.made([{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::cloned_iterators::Point",
+		identity: "bc780da17747ea81f591d2f6a08cb3a4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let copied: Point[] = Iter.collectVec(Iter.take(Iter.copied(Vec.iter(points), (value: Point): Point => {
+		const copy: Point = value;
+		return { x: copy.x } satisfies Point;
+	}), IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(points)))), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::cloned_iterators::Point",
+		identity: "bc780da17747ea81f591d2f6a08cb3a4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.index(copied, 0, panicSite14).x = 9;
+	let v!: Arguments;
+	const args: [Point[], Point[]] = [points, copied] satisfies [Point[], Point[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(impl3).fmt), Fmt.arg(args[1], Vec.Debug(impl3).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let fused: FuseIter<number> = Iter.fuse(Iter.fromRecordHybrid({
+		left: 1,
+		name: "fused"
+	} satisfies Countdown, { next: (iterator: Countdown) => {
+		return next(iterator);
+	} }, dropGlue1));
+	let live = true;
+	{
+		let unwound7 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [Option<number>, Option<number>] = [Iter.next(fused), Iter.next(fused)] satisfies [Option<number>, Option<number>];
+			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args3[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			let v3!: Arguments;
+			const args5: [Option<number>] = [Iter.next(fused)] satisfies [Option<number>];
+			const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["after the end ", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			live = false;
+			Iter.drop(fused);
+			const held: Countdown = {
+				left: 1,
+				name: "first"
+			} satisfies Countdown;
+			let s!: Iter<number>;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					const iterable = {
+						intoIter: (value: Countdown) => {
+							return value;
+						},
+						intoIter_0: { next: (iterator: Countdown) => {
+							return next(iterator);
+						} },
+						IntoIter_drop: dropGlue1
+					};
+					s = Iter.fromRecordHybrid(iterable.intoIter({
+						left: 1,
+						name: "second"
+					} satisfies Countdown), iterable.intoIter_0, dropGlue1);
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							dropGlue1(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							dropGlue1(held);
+						}
+					}
+				}
+			}
+			let chained: ChainIter<number> = Iter.chain(Iter.fromRecordHybrid(held, { next: (iterator: Countdown) => {
+				return next(iterator);
+			} }, dropGlue1), s);
+			let live3 = true;
+			{
+				let unwound6 = false;
+				try {
+					let v4!: Arguments;
+					const args7: [Option<number>, Option<number>] = [Iter.next(chained), Iter.next(chained)] satisfies [Option<number>, Option<number>];
+					const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args7[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v4 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					let v5!: Arguments;
+					const args9: [Option<number>] = [Iter.next(chained)] satisfies [Option<number>];
+					const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["past the first ", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					live3 = false;
+					Iter.drop(chained);
+					let skipped: SkipIter<number> = Iter.skip(Vec.iter([
+						1,
+						2,
+						3,
+						4
+					] satisfies number[]), IntegerCrossing.narrowHybrid(1));
+					Iter.next(skipped);
+					let v6!: Arguments;
+					const args11: [Option<number>, Option<number>] = [Iter.nextBack(skipped), Iter.nextBack(skipped)] satisfies [Option<number>, Option<number>];
+					const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args11[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+					v6 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args12, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+					let peeked: Peekable<number> = Iter.peekable(Vec.iter([1] satisfies number[]));
+					Iter.next(peeked);
+					Iter.peek(peeked);
+					let v7!: Arguments;
+					const args13: [Option<number>, [number | bigint, Option<number | bigint>]] = [Iter.nextBack(peeked), IntegerCrossing.pair(Iter.sizeHint(peeked), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					})] satisfies [Option<number>, [number | bigint, Option<number | bigint>]];
+					const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args13[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+					v7 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args14, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					const held2: Option<Cloned> = some({ 0: 1 } satisfies Cloned);
+					let s2!: {
+						"call"(arg0: Cloned, caller0?: Location, traitCaller?: Location): Option<Cloned>;
+					}["call"];
+					let live4 = true;
+					{
+						let unwound2 = false;
+						try {
+							s2 = (item: Cloned): Option<Cloned> => {
+								return some({ 0: U32.Add.add(item[0], 1, panicSite15) } satisfies Cloned);
+							};
+							live4 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live4) {
+									dropGlue3(held2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live4) {
+									dropGlue3(held2);
+								}
+							}
+						}
+					}
+					let pending: SuccessorsIter<Cloned> = Iter.successors(held2, s2, dropGlue2);
+					let live5 = true;
+					{
+						let unwound5 = false;
+						try {
+							let v8!: Arguments;
+							const held3: Option<Cloned> = Iter.next(pending);
+							let s3!: {
+								"call"(arg0: Cloned, caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+							let live6 = true;
+							{
+								let unwound4 = false;
+								try {
+									s3 = (item2: Cloned): number => {
+										{
+											let unwound3 = false;
+											try {
+												return item2[0];
+											} catch (thrown3) {
+												unwound3 = true;
+												unwinding(thrown3, () => {
+													dropGlue2(item2);
+												});
+												throw thrown3;
+											} finally {
+												if (!unwound3) {
+													dropGlue2(item2);
+												}
+											}
+										}
+									};
+									live6 = false;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live6) {
+											dropGlue3(held3);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live6) {
+											dropGlue3(held3);
+										}
+									}
+								}
+							}
+							const args15: [Option<number>] = [Option.map(held3, s3)] satisfies [Option<number>];
+							const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+							v8 = Fmt.compose(["", "\n"], args16, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+							live5 = false;
+							Iter.drop(pending);
+							return;
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (live5) {
+									Iter.drop(pending);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								if (live5) {
+									Iter.drop(pending);
+								}
+							}
+						}
+					}
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (live3) {
+							Iter.drop(chained);
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (live3) {
+							Iter.drop(chained);
+						}
+					}
+				}
+			}
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (live) {
+					Iter.drop(fused);
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (live) {
+					Iter.drop(fused);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	cycles();
+	adapters();
+	sources();
+	ends();
+	return;
+}
+export const impl1 = { clone: (arg0: Point, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Point): Point => {
+	const copy: Point = value;
+	return { x: copy.x } satisfies Point;
+} };
+export const impl3 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl4 = { clone: (arg0: Countdown, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl5 = { next: (arg0: Countdown | Ref<Countdown>) => {
+	return next(deref(arg0));
+} };

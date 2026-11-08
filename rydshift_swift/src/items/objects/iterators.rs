@@ -12,7 +12,8 @@ use super::made::{Pointer, pointer_of};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::{changed_in_place, yielded};
+use crate::types::iterators::Asked;
+use crate::types::{mutable_reference_is_object, yielded};
 
 impl<'ir> Lowering<'ir, '_> {
     /// `operand`, an iterator whose impl of an iterator trait `proof` selects, as a `dyn Iterator`
@@ -45,7 +46,13 @@ impl<'ir> Lowering<'ir, '_> {
         match pointer {
             Pointer::Boxed => {
                 let value = self.value(operand, out)?;
-                let iterator = self.iterator_of(value.member("value"), concrete, &proofs, span)?;
+                let iterator = self.iterator_asked(
+                    value.member("value"),
+                    concrete,
+                    &proofs,
+                    Asked::ByObject,
+                    span,
+                )?;
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![iterator]))
             }
             Pointer::Shared | Pointer::Mutable => {
@@ -53,7 +60,7 @@ impl<'ir> Lowering<'ir, '_> {
                 let iterator = if yielded(concrete).is_some() {
                     value
                 } else {
-                    self.iterator_of(value, &operand.ty, &proofs, span)?
+                    self.iterator_asked(value, &operand.ty, &proofs, Asked::ByObject, span)?
                 };
                 if matches!(pointer, Pointer::Mutable) {
                     self.unwritten_reference(iterator, ty, span, out)
@@ -64,8 +71,9 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// An `Rc` of an iterator, alone or in a `RefCell`, as an `Rc` of its iterator object. The
-    /// new view shares the source allocation and, for a cell, its borrow flag.
+    /// An `Rc` of an iterator, alone or in a cell or a lock, or a box of a cell or a lock of one,
+    /// as the same pointer of its iterator object. The new view shares the source allocation and,
+    /// for a cell or a lock, its borrows or its lock state.
     fn counted_iterator_object(
         &mut self,
         source: SwiftExpression,
@@ -85,10 +93,10 @@ impl<'ir> Lowering<'ir, '_> {
             mutable: true,
             pointee: Box::new(concrete.clone()),
         };
-        let iterator = if changed_in_place(concrete) {
+        let iterator = if mutable_reference_is_object(concrete) {
             place_value.member("value")
         } else {
-            self.iterator_of(place_value, &borrowed, proofs, span)?
+            self.iterator_asked(place_value, &borrowed, proofs, Asked::ByObject, span)?
         };
         let making = SwiftExpression::Closure {
             params: vec![(place, Runtime::MutRef.ty(vec![self.ty(concrete, span)?]))],
@@ -96,26 +104,6 @@ impl<'ir> Lowering<'ir, '_> {
             output: self.module.trait_object_type(object, Some(span))?,
             body: vec![Statement::Return(Some(iterator))],
         };
-        match counted {
-            Counted::Value { .. } => Some(source.member("unsized").call(vec![making])),
-            Counted::Cell {
-                source: cell,
-                target,
-                ..
-            } => {
-                let held_cell = self.fresh("cell");
-                let unsized_cell = SwiftExpression::Name(held_cell.clone())
-                    .member("value")
-                    .member("unsized")
-                    .call(vec![making]);
-                let cell_making = SwiftExpression::Closure {
-                    params: vec![(held_cell, Runtime::MutRef.ty(vec![self.ty(cell, span)?]))],
-                    throws: None,
-                    output: self.ty(target, span)?,
-                    body: vec![Statement::Return(Some(unsized_cell))],
-                };
-                Some(source.member("unsized").call(vec![cell_making]))
-            }
-        }
+        self.counted_view(source, counted, making, span)
     }
 }

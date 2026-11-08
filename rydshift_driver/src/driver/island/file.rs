@@ -129,6 +129,7 @@ impl FileCrate {
         std::fs::write(&cargo_toml, self.cargo_manifest()?)
             .map_err(|error| format!("cannot write {}: {error}", cargo_toml.display()))?;
         let target_dir = self.shared.join("target");
+        let targets = self.shared.join("targets");
         let common = vec![
             "-p".to_string(),
             self.crate_name.clone(),
@@ -151,6 +152,7 @@ impl FileCrate {
             platforms: &platforms,
             package: &self.crate_name,
             target_dir: &target_dir,
+            targets: &targets,
             binaries: &binaries,
             dependencies: &[],
         };

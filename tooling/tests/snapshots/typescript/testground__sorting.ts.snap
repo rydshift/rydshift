@@ -1,0 +1,3216 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, Destructor, print, Vec, Cmp, some, unwrapSome, panicArguments, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, RefRecord, deref, Cell, Ordering, Discriminant, BTreeSet, Reverse, RangeTo, Iter, Layouts, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
+import { drop_4 } from "./kit.ts";
+import type { Tick } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/sorting.rs", 82, 22);
+const panicSite1 = Location.at("tooling/testground/src/sorting.rs", 97, 17);
+const panicSite2 = Location.at("tooling/testground/src/sorting.rs", 98, 48);
+const panicSite3 = Location.at("tooling/testground/src/sorting.rs", 98, 28);
+const panicSite4 = Location.at("tooling/testground/src/sorting.rs", 121, 9);
+const panicSite5 = Location.at("tooling/testground/src/sorting.rs", 124, 58);
+const panicSite6 = Location.at("tooling/testground/src/sorting.rs", 128, 9);
+const panicSite7 = Location.at("tooling/testground/src/sorting.rs", 131, 60);
+const panicSite8 = Location.at("tooling/testground/src/sorting.rs", 138, 9);
+const panicSite9 = Location.at("tooling/testground/src/sorting.rs", 139, 9);
+const panicSite10 = Location.at("tooling/testground/src/sorting.rs", 139, 22);
+const panicSite11 = Location.at("tooling/testground/src/sorting.rs", 144, 9);
+const panicSite12 = Location.at("tooling/testground/src/sorting.rs", 147, 63);
+const panicSite13 = Location.at("tooling/testground/src/sorting.rs", 163, 31);
+const panicSite14 = Location.at("tooling/testground/src/sorting.rs", 251, 22);
+const panicSite15 = Location.at("tooling/testground/src/sorting.rs", 252, 27);
+const panicSite16 = Location.at("tooling/testground/src/sorting.rs", 252, 39);
+const panicSite17 = Location.at("tooling/testground/src/sorting.rs", 308, 13);
+const panicSite18 = Location.at("tooling/testground/src/sorting.rs", 309, 32);
+const panicSite19 = Location.at("tooling/testground/src/sorting.rs", 309, 13);
+const panicSite20 = Location.at("tooling/testground/src/sorting.rs", 315, 9);
+const panicSite21 = Location.at("tooling/testground/src/sorting.rs", 316, 9);
+const panicSite22 = Location.at("tooling/testground/src/sorting.rs", 316, 22);
+const panicSite23 = Location.at("tooling/testground/src/sorting.rs", 321, 33);
+const panicSite24 = Location.at("tooling/testground/src/sorting.rs", 350, 40);
+const panicSite25 = Location.at("tooling/testground/src/sorting.rs", 365, 36);
+const panicSite26 = Location.at("tooling/testground/src/sorting.rs", 409, 9);
+const panicSite27 = Location.at("tooling/testground/src/sorting.rs", 411, 13);
+const panicSite28 = Location.at("tooling/testground/src/sorting.rs", 424, 9);
+const panicSite29 = Location.at("tooling/testground/src/sorting.rs", 426, 13);
+const panicSite30 = Location.at("tooling/testground/src/sorting.rs", 457, 13);
+function dropGlue0(value: Key): void {
+	drop(value);
+}
+function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue2<T>(value: [T, number], drop0?: (value: T) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[0]);
+	}
+}
+function dropGlue3<T>(value: [T, number][], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue2(element, drop0);
+	});
+}
+function dropGlue4<T>(value: [T, number | bigint], drop0?: (value: T) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[0]);
+	}
+}
+function dropGlue6<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as T);
+		}
+	}
+}
+function dropGlue5<T>(value: Option<T>[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue6(element, drop0);
+	});
+}
+function dropGlue7<Self>(value: Self[], drop0?: (value: Self) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue8<R>(value: R[], drop0?: (value: R) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue9(value: Sorted<number>): void {
+	drop_2(value, value[Destructor.RECORDS][0], value[Destructor.RECORDS][1], value[Destructor.RECORDS][2], value[Destructor.RECORDS][3], value[Destructor.LAYOUTS][0]);
+}
+function dropGlue10(value: Dyn<{
+	"arrange"(arg0: unknown): undefined;
+} & {
+	readonly Arrange: {
+		"arrange"(arg0: unknown): undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+function dropGlue11(value: Tick): void {
+	drop_4(value);
+}
+function dropGlue12(value: Tick[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue11(element);
+	});
+}
+type Compared = {
+	0: number;
+};
+export function fmt(self: Compared, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Compared", [self[0]], [U32.Debug]);
+}
+export function assertFieldsAreEq(self: Compared): undefined {
+	return;
+}
+export function eq(self: Compared, other: Compared): boolean {
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
+}
+export function partialCmp(self: Compared, other: Compared): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export function lt(self: Compared, other: Compared): boolean {
+	let v!: Arguments;
+	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"lt ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return Cmp.lt(U32.PartialOrd, self[0], other[0]);
+}
+export function le(self: Compared, other: Compared): boolean {
+	let v!: Arguments;
+	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"le ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return Cmp.le(U32.PartialOrd, self[0], other[0]);
+}
+export function cmp(self: Compared, other: Compared): OrderingType {
+	let v!: Arguments;
+	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"cmp ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return U32.Ord.cmp(self[0], other[0]);
+}
+type Key = {
+	0: number;
+};
+export function assertFieldsAreEq2(self: Key): undefined {
+	return;
+}
+export function cmp2(self: Key, other: Key): OrderingType {
+	return U32.Ord.cmp(self[0], other[0]);
+}
+export function eq2(self: Key, other: Key): boolean {
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
+}
+export function partialCmp2(self: Key, other: Key): Option<OrderingType> {
+	return some(cmp2(self, other));
+}
+export function drop(self: Key): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop key ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Nothing = {};
+export function eq3(self: Nothing, other: Nothing): boolean {
+	return true;
+}
+export function partialCmp3(self: Nothing, other: Nothing): Option<OrderingType> {
+	return some(cmp3(self, other));
+}
+export function cmp3(self: Nothing, _other: Nothing): OrderingType {
+	print(Fmt.compose(["compared nothing\n"], [], []));
+	return Ordering.Equal;
+}
+type Sorted<T> = {
+	0: T[];
+	readonly [Destructor.RECORDS]: [{
+		"fmt"(value: T, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, {
+		readonly cmp: (left: T, right: T) => OrderingType;
+	}, {
+		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	}, {
+		readonly eq: (left: T, right: T, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}];
+	readonly [Destructor.LAYOUTS]: [SortLayout];
+};
+export function drop_2<T>(self: Sorted<T>, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary3: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary4: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): undefined {
+	Vec.sort(self[0], dictionary3, layout0);
+	let v!: Arguments;
+	const args: [T[]] = [self[0]] satisfies [T[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(dictionary1).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function scrambled(count: number, modulus: number): number[] {
+	return Iter.collectVec(Iter.map(Range.new<number>(0, count), (index: number): number => {
+		return U32.rem(U32.wrappingMul(index, 2654435761), modulus, panicSite0);
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+function compared(count: number, modulus: number): Compared[] {
+	return Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(count, modulus), void 0, "positional"), (argument0) => {
+		return { 0: argument0 };
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+function pairs(): [number, string][] {
+	return Iter.collectVec(Iter.map(Range.new<number>(0, 40), (index: number): [number, string] => {
+		return [U32.rem(index, 3, panicSite1), Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(U32.rem(index, 26, panicSite2), "u32"), 0), panicSite3))] satisfies [number, string];
+	}), void 0, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(u32, char)",
+		identity: "9066146f83a22ac66ffc2f6071eff148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+function orders(): undefined {
+	let values: Compared[] = compared(6, 97);
+	Vec.sort(values, impl4, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [Compared[]] = [values] satisfies [Compared[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let values2: Compared[] = compared(24, 97);
+	Vec.sortUnstable(values2, impl4, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [Compared[]] = [values2] satisfies [Compared[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let byKey2: [number, string][] = pairs();
+	Vec.sortUnstableByKey(byKey2, (pair: [number, string]): number => {
+		return pair[0];
+	}, U32.PartialOrd, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(u32, char)",
+		identity: "9066146f83a22ac66ffc2f6071eff148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let by: [number, string][] = pairs();
+	Vec.sortUnstableBy(by, (left: [number, string], right: [number, string]): OrderingType => {
+		return Ordering.then_(U32.Ord.cmp(right[0], left[0]), Char.Ord.cmp(left[1], right[1]));
+	}, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(u32, char)",
+		identity: "9066146f83a22ac66ffc2f6071eff148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let stable: [number, string][] = pairs();
+	Vec.sortByKey(stable, (pair2: [number, string]): number => {
+		return pair2[0];
+	}, U32.PartialOrd, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(u32, char)",
+		identity: "9066146f83a22ac66ffc2f6071eff148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [[number, string][], [number, string][], [number, string][]] = [
+		byKey2,
+		by,
+		stable
+	] satisfies [[number, string][], [number, string][], [number, string][]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt),
+		Fmt.arg(args5[1], Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt),
+		Fmt.arg(args5[2], Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let calls: number = 0;
+	let counted: number[] = scrambled(300, 97);
+	Vec.sortBy(counted, (left2: number, right2: number): OrderingType => {
+		calls = I32.add(calls, 1, panicSite4);
+		return U32.Ord.cmp(left2, right2);
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [number[] | SliceMut<number>, number] = [Vec.indexRange(counted, IntegerCrossing.narrowRangeHybrid(RangeTo.new(10)), panicSite5), calls] satisfies [number[] | SliceMut<number>, number];
+	const args8: Argument[] = [Fmt.arg(args7[1], I32.Display.fmt), Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"stable ",
+		" comparisons, ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	calls = 0;
+	let counted2: number[] = scrambled(300, 97);
+	Vec.sortUnstableBy(counted2, (left3: number, right3: number): OrderingType => {
+		calls = I32.add(calls, 1, panicSite6);
+		return U32.Ord.cmp(left3, right3);
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v5!: Arguments;
+	const args9: [number[] | SliceMut<number>, number] = [Vec.indexRange(counted2, IntegerCrossing.narrowRangeHybrid(RangeTo.new(10)), panicSite7), calls] satisfies [number[] | SliceMut<number>, number];
+	const args10: Argument[] = [Fmt.arg(args9[1], I32.Display.fmt), Fmt.arg(args9[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"unstable ",
+		" comparisons, ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let wide: bigint[][] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(50, 97), void 0, "positional"), (value: number): bigint[] => {
+		const repeat: bigint = U64.cast(value, "u32");
+		return Array.from({ length: 13 }, () => {
+			return repeat;
+		});
+	}), void 0, {
+		size: 104,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "[u64; 13]",
+		identity: "84c870bcf69b814282c93ae1482de7aa",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	calls = 0;
+	Vec.sortUnstableBy(wide, (left4: bigint[], right4: bigint[]): OrderingType => {
+		calls = I32.add(calls, 1, panicSite8);
+		return U64.Ord.cmp(Vec.index(left4, IntegerCrossing.narrowHybrid(0), panicSite9), Vec.index(right4, IntegerCrossing.narrowHybrid(0), panicSite10));
+	}, {
+		size: 104,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "[u64; 13]",
+		identity: "84c870bcf69b814282c93ae1482de7aa",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let cells: Cell<number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(30, 97), void 0, "positional"), (argument0_: number): Cell<number> => {
+		return Cell.new(argument0_);
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: false,
+		name: "core::cell::Cell<u32>",
+		identity: "685744f88e5d05ecfa8a7f639dae635a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let cellCalls: number = 0;
+	Vec.sortBy(cells, (left5: Cell<number>, right5: Cell<number>): OrderingType => {
+		cellCalls = I32.add(cellCalls, 1, panicSite11);
+		return U32.Ord.cmp(Cell.get(left5), Cell.get(right5));
+	}, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: false,
+		name: "core::cell::Cell<u32>",
+		identity: "685744f88e5d05ecfa8a7f639dae635a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v6!: Arguments;
+	const args11: [number, number, number] = [
+		Cell.get(Vec.index(cells, 0, panicSite12)),
+		calls,
+		cellCalls
+	] satisfies [number, number, number];
+	const args12: Argument[] = [
+		Fmt.arg(args11[1], I32.Display.fmt),
+		Fmt.arg(args11[2], I32.Display.fmt),
+		Fmt.arg(args11[0], U32.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"wide ",
+		" cells ",
+		" first ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let nothing: Nothing[] = [
+		{} satisfies Nothing,
+		{} satisfies Nothing,
+		{} satisfies Nothing
+	] satisfies Nothing[];
+	const slice: Nothing[] = nothing;
+	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), impl15, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Nothing",
+		identity: "19c283b493261d0c2ce9258232759b50",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const slice2: Nothing[] = nothing;
+	Vec.sortUnstable(Vec.sliceMut(slice2, 0, Vec.len(slice2)), impl15, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Nothing",
+		identity: "19c283b493261d0c2ce9258232759b50",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let keyed: number[] = Vec.made([
+		3,
+		1,
+		2
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortByKey(keyed, (value2: number): Key => {
+		return { 0: value2 } satisfies Key;
+	}, impl10, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue0);
+	let cached2: number[] = Vec.made([
+		3,
+		1,
+		2,
+		1
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortByCachedKey(cached2, (value3: number): Key => {
+		return { 0: value3 } satisfies Key;
+	}, impl10, {
+		size: 8,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "(testground::sorting::Key, u32)",
+		identity: "6bdbf51576146acf767512edb3a8c5fe",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 16,
+		align: 8,
+		copy: false,
+		freeze: true,
+		name: "(testground::sorting::Key, usize)",
+		identity: "9a720f946687778e076f0e3d93b96869",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue0);
+	let v7!: Arguments;
+	const args13: [number[], number[]] = [keyed, cached2] satisfies [number[], number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args13[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let selected: number[] = scrambled(30, 97);
+	let before!: number[] | SliceMut<number>;
+	let nth!: Ref<number>;
+	let after!: number[] | SliceMut<number>;
+	const patternValue = Vec.selectNthUnstable(selected, IntegerCrossing.narrowHybrid(12), U32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	true && (before = patternValue[0], true) && (nth = patternValue[1], true) && (after = patternValue[2], true);
+	let v8!: Arguments;
+	const args15: [number | bigint, number | bigint, Ref<number>] = [
+		IntegerCrossing.wideHybrid(Vec.len(before)),
+		IntegerCrossing.wideHybrid(Vec.len(after)),
+		nth
+	] satisfies [number | bigint, number | bigint, Ref<number>];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Usize.Display.fmt),
+		Fmt.arg(args15[2], RustString.unspecialized(RefRecord.fmt(U32.Display)).fmt),
+		Fmt.arg(args15[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let selected2: [number, string][] = pairs();
+	let nth2!: Ref<[number, string]>;
+	const patternValue2 = Vec.selectNthUnstableByKey(selected2, IntegerCrossing.narrowHybrid(20), (pair3: [number, string]): number => {
+		return pair3[0];
+	}, U32.PartialOrd, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(u32, char)",
+		identity: "9066146f83a22ac66ffc2f6071eff148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	true && true && (nth2 = patternValue2[1], true) && true;
+	let v9!: Arguments;
+	const args17: [Ref<[number, string]>] = [nth2] satisfies [Ref<[number, string]>];
+	const args18: Argument[] = [Fmt.arg(args17[0], RefRecord.fmt(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const value4: [number, string] = [9, "z"] satisfies [number, string];
+	nth2.v = value4;
+	let v10!: Arguments;
+	const args19: [[number, string][] | SliceMut<[number, string]>] = [Vec.indexRange(selected2, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(18, 23)), panicSite13)] satisfies [[number, string][] | SliceMut<[number, string]>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let values3: Compared[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), (argument0) => {
+		return { 0: argument0 };
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.selectNthUnstableByObjects(values3, IntegerCrossing.narrowHybrid(1), (left6: Compared, right6: Compared): OrderingType => {
+		return U32.Ord.cmp(right6[0], left6[0]);
+	}, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v11!: Arguments;
+	const args21: [Compared[]] = [values3] satisfies [Compared[]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const checked: Compared[] = Iter.collectVec(Iter.map(Range.new<number>(0, 40), (index: number): Compared => {
+		const c: boolean = {
+			...U32.PartialEq,
+			isEq: true
+		}.eq(index, 3);
+		let v14!: number;
+		if (c) {
+			v14 = 0;
+		} else {
+			v14 = index;
+		}
+		return { 0: v14 } satisfies Compared;
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v15!: Arguments;
+	const args23: [boolean, boolean] = [Vec.isSorted(checked, impl4), Iter.isSorted(Vec.iter(checked), RefRecord.sharedPartialOrd(impl4))] satisfies [boolean, boolean];
+	const args24: Argument[] = [Fmt.arg(args23[0], Bool.Display.fmt), Fmt.arg(args23[1], Bool.Display.fmt)] satisfies Argument[];
+	v15 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let v16!: Arguments;
+	const args25: [boolean, boolean] = [Vec.isSortedBy([
+		1,
+		2,
+		2,
+		5
+	] satisfies number[], (left7: number, right7: number): boolean => {
+		return Cmp.lt(RefRecord.sharedPartialOrd(I32.PartialOrd), left7, right7);
+	}), Iter.isSortedBy(Vec.iter([
+		4,
+		2,
+		1
+	] satisfies number[]), (left8: number, right8: number): boolean => {
+		return Cmp.ge(RefRecord.sharedPartialOrd(RefRecord.sharedPartialOrd(I32.PartialOrd)), left8, right8);
+	})] satisfies [boolean, boolean];
+	const args26: Argument[] = [Fmt.arg(args25[0], Bool.Display.fmt), Fmt.arg(args25[1], Bool.Display.fmt)] satisfies Argument[];
+	v16 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args27: [boolean, boolean] = [Vec.isSortedByKey([
+		"a",
+		"bb",
+		"ccc"
+	] satisfies string[], (text: string): number | bigint => {
+		return IntegerCrossing.wideHybrid(Str.len(text));
+	}, Usize.PartialOrd), Iter.isSortedByKey(Vec.iter([
+		3,
+		1,
+		2
+	] satisfies number[]), (value5: number): Key => {
+		return { 0: value5 } satisfies Key;
+	}, impl10, dropGlue0)] satisfies [boolean, boolean];
+	const args28: Argument[] = [Fmt.arg(args27[0], Bool.Display.fmt), Fmt.arg(args27[1], Bool.Display.fmt)] satisfies Argument[];
+	v17 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	return;
+}
+function sorted<T>(values: T[], dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): T[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			Vec.sort(values, dictionary2, layout0);
+			live = false;
+			return values;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(values, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(values, drop0);
+				}
+			}
+		}
+	}
+}
+function forwarded<T>(values: T[], dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): T[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return sorted<T>(values, dictionary1, dictionary2, {
+				...dictionary3,
+				isEq: true
+			}, layout0, drop0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(values, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(values, drop0);
+				}
+			}
+		}
+	}
+}
+function unstable<T>(values: T[] | SliceMut<T>, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): undefined {
+	Vec.sortUnstable(values, dictionary2, layout0);
+	return;
+}
+function byKey<
+	T,
+	K,
+	Parameter2 extends {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): K;
+	}["call"]
+>(values: T[] | SliceMut<T>, key: Parameter2, dictionary3: {
+	readonly cmp: (left: K, right: K) => OrderingType;
+}, dictionary4: {
+	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
+}, dictionary5: {
+	readonly eq: (left: K, right: K, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void, drop1?: (value: K) => void, drop2?: (value: Parameter2) => void): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const s: T[] | SliceMut<T> = values;
+			live = false;
+			const closure: Parameter2 = key;
+			let v!: undefined;
+			{
+				let unwound = false;
+				try {
+					v = Vec.sortUnstableByKey(s, closure, dictionary4, layout0, drop1);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop2 !== void 0) {
+							drop2(closure);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop2 !== void 0) {
+							drop2(closure);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop2 !== void 0) {
+						drop2(key);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop2 !== void 0) {
+						drop2(key);
+					}
+				}
+			}
+		}
+	}
+}
+function throughClosure<T>(values: T[] | SliceMut<T>, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, dictionary4: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): T[] {
+	const sort: {
+		"call"(arg0: T[], caller0?: Location, traitCaller?: Location): T[];
+	}["call"] = (copy: T[]): T[] => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				Vec.sortUnstable(copy, dictionary2, layout0);
+				live = false;
+				return copy;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue1(copy, drop0);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue1(copy, drop0);
+					}
+				}
+			}
+		}
+	};
+	return sort(Vec.made(Vec.toVec(values, dictionary4, drop0), layout0));
+}
+type Stack<T> = {
+	items: T[];
+};
+const Stack = { arrange: function<T>(self: Stack<T>, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): undefined {
+	Vec.sortUnstable(self.items, dictionary2, layout0);
+	return;
+} };
+function sortedPairs<T>(values: T[], dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): T[] {
+	let live = true;
+	{
+		let unwound6 = false;
+		try {
+			live = false;
+			const held: ArrayIter<T> = Vec.intoIter<T>(values, drop0);
+			let s!: RangeFrom<number>;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = RangeFrom.new<number>(0, U32.MAX);
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							Iter.drop(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							Iter.drop(held);
+						}
+					}
+				}
+			}
+			let pairs2: [T, number][] = Iter.collectVec(Iter.zip(held, s, void 0, void 0, drop0), (value: [T, number]): void => {
+				dropGlue2(value, drop0);
+			}, Layouts.tuple([layout0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}]));
+			let live3 = true;
+			{
+				let unwound5 = false;
+				try {
+					Vec.sortUnstable(pairs2, Tuple.PartialOrd<[T, number]>([dictionary2, U32.PartialOrd]), Layouts.tuple([layout0, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}]));
+					live3 = false;
+					const held2: ArrayIter<[T, number]> = Vec.intoIter<[T, number]>(pairs2, (value: [T, number]): void => {
+						dropGlue2(value, drop0);
+					});
+					let s2!: {
+						"call"(arg0: [T, number], caller0?: Location, traitCaller?: Location): T;
+					}["call"];
+					let live5 = true;
+					{
+						let unwound4 = false;
+						try {
+							s2 = (parameter: [T, number]): T => {
+								let moved = false;
+								moved = true;
+								let value!: T;
+								let live4 = false;
+								const patternValue = parameter;
+								true && (value = patternValue[0], live4 = true, true) && true;
+								{
+									let unwound3 = false;
+									try {
+										{
+											let unwound2 = false;
+											try {
+												live4 = false;
+												return value;
+											} catch (thrown2) {
+												unwound2 = true;
+												unwinding(thrown2, () => {
+													if (live4) {
+														if (drop0 !== void 0) {
+															drop0(value);
+														}
+													}
+												});
+												throw thrown2;
+											} finally {
+												if (!unwound2) {
+													if (live4) {
+														if (drop0 !== void 0) {
+															drop0(value);
+														}
+													}
+												}
+											}
+										}
+									} catch (thrown3) {
+										unwound3 = true;
+										unwinding(thrown3, () => {
+											if (!moved) {
+												if (drop0 !== void 0) {
+													drop0(parameter[0]);
+												}
+											}
+										});
+										throw thrown3;
+									} finally {
+										if (!unwound3) {
+											if (!moved) {
+												if (drop0 !== void 0) {
+													drop0(parameter[0]);
+												}
+											}
+										}
+									}
+								}
+							};
+							live5 = false;
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (live5) {
+									Iter.drop(held2);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (live5) {
+									Iter.drop(held2);
+								}
+							}
+						}
+					}
+					return Iter.collectVec(Iter.map(held2, s2), drop0, layout0);
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live3) {
+							dropGlue3(pairs2, drop0);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live3) {
+							dropGlue3(pairs2, drop0);
+						}
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (live) {
+					dropGlue1(values, drop0);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (live) {
+					dropGlue1(values, drop0);
+				}
+			}
+		}
+	}
+}
+function sortedThrough<T>(values: T[], dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): [T, number | bigint][] {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held: ArrayIter<T> = Vec.intoIter<T>(values, drop0);
+			let s!: RangeFrom<number | bigint>;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = RangeFrom.new<number | bigint>(0, Usize.MAX);
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							Iter.drop(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							Iter.drop(held);
+						}
+					}
+				}
+			}
+			return sorted<[T, number | bigint]>(Iter.collectVec(Iter.zip(held, s, void 0, void 0, drop0), (value: [T, number | bigint]): void => {
+				dropGlue4(value, drop0);
+			}, Layouts.tuple([layout0, {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}])), Tuple.Ord<[T, number | bigint]>([dictionary1, Usize.Ord]), Tuple.PartialOrd<[T, number | bigint]>([dictionary2, Usize.PartialOrd]), {
+				...Tuple.PartialEq<[T, number | bigint]>([{
+					...dictionary3,
+					isEq: true
+				}, {
+					...Usize.PartialEq,
+					isEq: true
+				}]),
+				isEq: true
+			}, Layouts.tuple([layout0, {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}]), (value: [T, number | bigint]): void => {
+				dropGlue4(value, drop0);
+			});
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue1(values, drop0);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue1(values, drop0);
+				}
+			}
+		}
+	}
+}
+function sortedOptions<T>(values: Option<T>[], dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): Option<T>[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			Vec.selectNthUnstable(values, IntegerCrossing.narrowHybrid(0), Option.PartialOrd(dictionary2), Layouts.enumeration([[], [layout0]], [0n, 1n], {
+				repr: {},
+				hidesNiche: false,
+				copy: [layout0],
+				freeze: [layout0],
+				name: [
+					"core::option::Option<",
+					layout0,
+					">"
+				]
+			}));
+			Vec.sort(values, Option.PartialOrd(dictionary2), Layouts.enumeration([[], [layout0]], [0n, 1n], {
+				repr: {},
+				hidesNiche: false,
+				copy: [layout0],
+				freeze: [layout0],
+				name: [
+					"core::option::Option<",
+					layout0,
+					">"
+				]
+			}));
+			live = false;
+			return values;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue5(values, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue5(values, drop0);
+				}
+			}
+		}
+	}
+}
+function sortedReferences<T>(values: T[] | SliceMut<T>, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): T[] {
+	let references: T[] = Iter.collectVec(Vec.iter(values), void 0, Layouts.laid({
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		}
+	}, true, true, ["&", layout0]));
+	Vec.sortUnstableByKey(references, (value: T): Reverse<T> => {
+		return Reverse.new(value);
+	}, Reverse.PartialOrd(RefRecord.sharedPartialOrd(dictionary2)), Layouts.laid({
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		}
+	}, true, true, ["&", layout0]));
+	return references;
+}
+function cached<
+	T,
+	K,
+	Parameter2 extends {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): K;
+	}["call"]
+>(values: T[] | SliceMut<T>, key: Parameter2, dictionary3: {
+	readonly cmp: (left: K, right: K) => OrderingType;
+}, dictionary4: {
+	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
+}, dictionary5: {
+	readonly eq: (left: K, right: K, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void, drop1?: (value: K) => void, drop2?: (value: Parameter2) => void): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const s: T[] | SliceMut<T> = values;
+			live = false;
+			const closure: Parameter2 = key;
+			let v!: undefined;
+			{
+				let unwound = false;
+				try {
+					v = Vec.sortByCachedKey(s, closure, dictionary4, Layouts.tuple([layout0, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}]), Layouts.tuple([layout0, {
+						size: 8,
+						align: 8,
+						copy: true,
+						freeze: true,
+						name: "usize",
+						identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}]), drop1);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop2 !== void 0) {
+							drop2(closure);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop2 !== void 0) {
+							drop2(closure);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop2 !== void 0) {
+						drop2(key);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop2 !== void 0) {
+						drop2(key);
+					}
+				}
+			}
+		}
+	}
+}
+function tree<T>(values: T[], dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): BTreeSet<T> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.collectBTreeSet(Vec.intoIter<T>(values, drop0), dictionary1, dictionary2, {
+				...dictionary3,
+				isEq: true
+			}, layout0, drop0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(values, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(values, drop0);
+				}
+			}
+		}
+	}
+}
+function halves<T>(values: T[] | SliceMut<T>, depth: number, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): undefined {
+	Vec.sortUnstable(values, dictionary2, layout0);
+	if (Cmp.gt(U32.PartialOrd, depth, 0)) {
+		const middle: number | bigint = Usize.div(IntegerCrossing.wideHybrid(Vec.len(values)), 2, panicSite14);
+		halves<T>(Vec.indexMutRange(values, IntegerCrossing.narrowRangeHybrid(RangeTo.new(middle)), panicSite15), U32.sub(depth, 1, panicSite16), dictionary1, dictionary2, {
+			...dictionary3,
+			isEq: true
+		}, layout0, drop0);
+		return;
+	}
+}
+export function arrange<T>(self: T[], dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): undefined {
+	Vec.sortUnstable(self, dictionary2, layout0);
+	return;
+}
+export function arrange2<
+	T,
+	U
+>(self: Ref<[T[], [U, T][]]>, dictionary2: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary3: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary4: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, dictionary5: {
+	readonly cmp: (left: U, right: U) => OrderingType;
+}, dictionary6: {
+	readonly partialCmp: (left: U, right: U, at?: Location) => Option<OrderingType>;
+}, dictionary7: {
+	readonly eq: (left: U, right: U, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): undefined {
+	Vec.sort(self.v[0], dictionary3, layout0);
+	Vec.sortUnstable(self.v[1], Tuple.PartialOrd<[U, T]>([dictionary6, dictionary3]), Layouts.tuple([layout1, layout0]));
+	return;
+}
+function arrangeTwice<A>(arranged: A | Ref<A>, dictionary1: {
+	"arrange"(arg0: A | Ref<A>): undefined;
+}, drop0?: (value: A) => void): undefined {
+	dictionary1.arrange(arranged);
+	dictionary1.arrange(arranged);
+	return;
+}
+export function ranked<Self>(items: Self[], dictionary1: {
+	readonly cmp: (left: Self, right: Self) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: Self, right: Self, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: Self, right: Self, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, dictionary4: {
+	"ranked"(arg0: Self[]): Self[];
+	readonly Ord: {
+		readonly cmp: (left: Self, right: Self) => OrderingType;
+	};
+}, layout0: SortLayout, drop0?: (value: Self) => void): Self[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			Vec.sortUnstable(items, dictionary2, layout0);
+			live = false;
+			return items;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue7(items, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue7(items, drop0);
+				}
+			}
+		}
+	}
+}
+function rank<R>(items: R[], dictionary1: {
+	"ranked"(arg0: R[]): R[];
+	readonly Ord: {
+		readonly cmp: (left: R, right: R) => OrderingType;
+	};
+}, drop0?: (value: R) => void): R[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary1.ranked(items);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue8(items, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue8(items, drop0);
+				}
+			}
+		}
+	}
+}
+type ComparedPairs = [Compared, number][];
+function generic(): undefined {
+	let v!: Arguments;
+	const args: [number[], Compared[]] = [sorted<number>(scrambled(30, 37), U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), forwarded<Compared>(compared(5, 37), impl5, impl4, {
+		...impl3,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[], Compared[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let keyed: [number, string][] = pairs();
+	byKey<[number, string], number, {
+		"call"(arg0: [number, string], caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(keyed, (pair: [number, string]): number => {
+		return pair[0];
+	}, U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(u32, char)",
+		identity: "9066146f83a22ac66ffc2f6071eff148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [[number, string][]] = [keyed] satisfies [[number, string][]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let wide: bigint[][] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(30, 37), void 0, "positional"), (value: number): bigint[] => {
+		const repeat: bigint = 0n;
+		let row: bigint[] = Array.from({ length: 13 }, () => {
+			return repeat;
+		});
+		const value2: bigint = U64.cast(value, "u32");
+		Vec.indexMut(row, IntegerCrossing.narrowHybrid(0), panicSite17).v = value2;
+		const value3: bigint = U64.cast(U32.rem(value, 4, panicSite18), "u32");
+		Vec.indexMut(row, IntegerCrossing.narrowHybrid(1), panicSite19).v = value3;
+		return row.slice();
+	}), void 0, {
+		size: 104,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "[u64; 13]",
+		identity: "84c870bcf69b814282c93ae1482de7aa",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let calls: number = 0;
+	Vec.sortUnstableBy(wide, (left: bigint[], right: bigint[]): OrderingType => {
+		calls = I32.add(calls, 1, panicSite20);
+		return U64.Ord.cmp(Vec.index(left, IntegerCrossing.narrowHybrid(1), panicSite21), Vec.index(right, IntegerCrossing.narrowHybrid(1), panicSite22));
+	}, {
+		size: 104,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "[u64; 13]",
+		identity: "84c870bcf69b814282c93ae1482de7aa",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	unstable<bigint[]>(wide, Vec.Ord(U64.Ord), Vec.PartialOrd(U64.PartialOrd), {
+		...Vec.PartialEq({
+			...U64.PartialEq,
+			isEq: true
+		}, Location.std().slices.sliceNeElement),
+		isEq: true
+	}, {
+		size: 104,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "[u64; 13]",
+		identity: "84c870bcf69b814282c93ae1482de7aa",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [bigint[], number] = [Iter.collectVec(Iter.map(Vec.iter(wide), (value4: bigint[]): bigint => {
+		return Vec.index(value4, IntegerCrossing.narrowHybrid(0), panicSite23);
+	}), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), calls] satisfies [bigint[], number];
+	const args6: Argument[] = [Fmt.arg(args5[1], I32.Display.fmt), Fmt.arg(args5[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let stack: Stack<Compared> = { items: compared(24, 37) } satisfies Stack<Compared>;
+	Stack.arrange<Compared>(stack, impl5, impl4, {
+		...impl3,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [number[], Option<Compared>] = [throughClosure<number>(scrambled(25, 37), U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, U32.Clone, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.first(stack.items)] satisfies [number[], Option<Compared>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args7[1], Option.Debug(impl0).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Compared[], [Compared, number | bigint][]] = [sortedPairs<Compared>(compared(6, 37), impl5, impl4, {
+		...impl3,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), sortedThrough<Compared>(compared(5, 37), impl5, impl4, {
+		...impl3,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [Compared[], [Compared, number | bigint][]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(impl0).fmt), Fmt.arg(args9[1], Vec.Debug(Tuple.Debug<[Compared, number | bigint]>([impl0, Usize.Debug])).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Option<Compared>[]] = [sortedOptions<Compared>(Iter.collectVec(Iter.chain(Iter.map(Vec.intoIter<Compared>(compared(5, 37)), (value5: Compared): Option<Compared> => {
+		return some(value5);
+	}), [null] satisfies Option<Compared>[]), void 0, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "core::option::Option<testground::sorting::Compared>",
+		identity: "bf888599d3d7a1f0df4649181a2e3eac",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	}), impl5, impl4, {
+		...impl3,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [Option<Compared>[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Option.Debug(impl0)).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const referenced: Compared[] = compared(6, 37);
+	let v7!: Arguments;
+	const args13: [Compared[]] = [sortedReferences<Compared>(referenced, impl5, impl4, {
+		...impl3,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [Compared[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let keyed2: Compared[] = compared(30, 37);
+	cached<Compared, Reverse<number>, {
+		"call"(arg0: Compared, caller0?: Location, traitCaller?: Location): Reverse<number>;
+	}["call"]>(keyed2, (value6: Compared): Reverse<number> => {
+		return Reverse.new(U32.rem(value6[0], 7, panicSite24));
+	}, Reverse.Ord(U32.Ord), Reverse.PartialOrd(U32.PartialOrd), {
+		...Reverse.PartialEq({
+			...U32.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "core::cmp::Reverse<u32>",
+		identity: "d7b5be1eb993546ddcc2343c1fc79520",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v8!: Arguments;
+	const args15: [number[], BTreeSet<Compared>] = [Iter.collectVec(Iter.map(Vec.iter(keyed2), (value7: Compared): number => {
+		return value7[0];
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), tree<Compared>(compared(5, 37), impl5, impl4, {
+		...impl3,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[], BTreeSet<Compared>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args15[1], BTreeSet.Debug(impl0).fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let halved: number[] = scrambled(40, 37);
+	halves<number>(halved, 3, U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let arranged: Compared[] = compared(5, 37);
+	arrangeTwice<Compared[]>(arranged, impl19<Compared>(impl5, impl4, {
+		...impl3,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let v9!: Arguments;
+	const args17: [number[], Compared[]] = [halved, arranged] satisfies [number[], Compared[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args17[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let both: [number[], [Compared, number][]] = [scrambled(20, 37), Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(9, 37), void 0, "positional"), (value8: number): [Compared, number] => {
+		return [{ 0: U32.rem(value8, 3, panicSite25) } satisfies Compared, value8] satisfies [Compared, number];
+	}), void 0, {
+		size: 8,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "(testground::sorting::Compared, u32)",
+		identity: "6f7b8ba035ffbecc817600e565a4f897",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[], [Compared, number][]];
+	arrangeTwice<[number[], [Compared, number][]]>(ref(() => {
+		return both;
+	}, (value9: [number[], [Compared, number][]]) => {
+		both = value9;
+	}), impl20<number, Compared>(U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, impl5, impl4, {
+		...impl3,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let v10!: Arguments;
+	const args19: [number[], [Compared, number][]] = [both[0], both[1]] satisfies [number[], [Compared, number][]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args19[1], Vec.Debug(Tuple.Debug<[Compared, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const s2: unknown = Vec.new() satisfies unknown;
+	const vt = impl19<Compared>(impl5, impl4, {
+		...impl3,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::sorting::Compared",
+		identity: "0de7e7cb3cff99ed8a93df94256e444a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const held: Dyn<{
+		"arrange"(arg0: unknown): undefined;
+	} & {
+		readonly Arrange: {
+			"arrange"(arg0: unknown): undefined;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}> = {
+		data: compared(4, 37),
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::vec::Vec<testground::sorting::Compared>",
+			identity: "2d1e15a4c903f7517944beea10e8a6bc",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Arrange: vt
+		}
+	};
+	let s!: Dyn<{
+		"arrange"(arg0: unknown): undefined;
+	} & {
+		readonly Arrange: {
+			"arrange"(arg0: unknown): undefined;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const vt2 = impl19<number>(U32.Ord, U32.PartialOrd, {
+				...U32.PartialEq,
+				isEq: true
+			}, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			s = {
+				data: scrambled(12, 37),
+				layout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::vec::Vec<u32>",
+					identity: "83e79a45cd0fadff37636fa4bd7c3f9b",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					Arrange: vt2
+				}
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Dyn.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Dyn.drop(held);
+				}
+			}
+		}
+	}
+	let objects: Dyn<{
+		"arrange"(arg0: unknown): undefined;
+	} & {
+		readonly Arrange: {
+			"arrange"(arg0: unknown): undefined;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}>[] = Vec.made([held, s] satisfies Dyn<{
+		"arrange"(arg0: unknown): undefined;
+	} & {
+		readonly Arrange: {
+			"arrange"(arg0: unknown): undefined;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::boxed::Box<dyn testground::sorting::Arrange>",
+		identity: "63226e2d206b541425bb884a5f84ab48",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound3 = false;
+		try {
+			loop: for (const item of objects) {
+				const object_: Dyn<{
+					"arrange"(arg0: unknown): undefined;
+				} & {
+					readonly Arrange: {
+						"arrange"(arg0: unknown): undefined;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+				}> = item;
+				const dyn: Dyn<{
+					"arrange"(arg0: unknown): undefined;
+				} & {
+					readonly Arrange: {
+						"arrange"(arg0: unknown): undefined;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+				}> = deref(object_);
+				dyn.vtable.arrange(dyn.data);
+			}
+			let v11!: Arguments;
+			const args21: [Compared[], Option<number>[]] = [rank<Compared>(compared(5, 37), impl21(impl5)), rank<Option<number>>(Vec.made([
+				some(3),
+				null,
+				some(1)
+			] satisfies Option<number>[], {
+				size: 8,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1n
+				},
+				copy: true,
+				freeze: true,
+				name: "core::option::Option<i32>",
+				identity: "58007e93074af5c9c2186a3e395e9fab",
+				discriminant: Discriminant.reader([{
+					name: "None",
+					value: 0
+				}, {
+					name: "Some",
+					value: 1
+				}], Isize.Debug, Isize.Hash)
+			}), impl22<number>(I32.Ord, I32.PartialOrd, {
+				...I32.PartialEq,
+				isEq: true
+			}, Option.Ord(I32.Ord), {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}))] satisfies [Compared[], Option<number>[]];
+			const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(impl0).fmt), Fmt.arg(args21[1], Vec.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
+			v11 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args22, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v11);
+			const sort: {
+				"call"(arg0: [Compared, number][], caller0?: Location, traitCaller?: Location): [Compared, number][];
+			}["call"] = (argument0: [Compared, number][]): [Compared, number][] => {
+				return sorted<[Compared, number]>(argument0, Tuple.Ord<[Compared, number]>([impl5, U8.Ord]), Tuple.PartialOrd<[Compared, number]>([impl4, U8.PartialOrd]), {
+					...Tuple.PartialEq<[Compared, number]>([{
+						...impl3,
+						isEq: true
+					}, {
+						...U8.PartialEq,
+						isEq: true
+					}]),
+					isEq: true
+				}, {
+					size: 8,
+					align: 4,
+					copy: false,
+					freeze: true,
+					name: "(testground::sorting::Compared, u8)",
+					identity: "cc20058271d9ac3a08d77a13a1359e00",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				});
+			};
+			let v12!: Arguments;
+			const args23: [[Compared, number][]] = [sort(Vec.made([
+				[{ 0: 2 } satisfies Compared, 1] satisfies [Compared, number],
+				[{ 0: 1 } satisfies Compared, 2] satisfies [Compared, number],
+				[{ 0: 2 } satisfies Compared, 0] satisfies [Compared, number]
+			] satisfies [Compared, number][], {
+				size: 8,
+				align: 4,
+				copy: false,
+				freeze: true,
+				name: "(testground::sorting::Compared, u8)",
+				identity: "cc20058271d9ac3a08d77a13a1359e00",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}))] satisfies [[Compared, number][]];
+			const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Tuple.Debug<[Compared, number]>([impl0, U8.Debug])).fmt)] satisfies Argument[];
+			v12 = Fmt.compose(["", "\n"], args24, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v12);
+			let v13!: Arguments;
+			const args25: [number[][]] = [Iter.collectVec(Iter.map(Vec.intoIter<number[]>([scrambled(4, 37), scrambled(6, 37)] satisfies number[][]), (argument0: number[]): number[] => {
+				return sorted<number>(argument0, U32.Ord, U32.PartialOrd, {
+					...U32.PartialEq,
+					isEq: true
+				}, {
+					size: 4,
+					align: 4,
+					copy: true,
+					freeze: true,
+					name: "u32",
+					identity: "79f19461b401588885a89e43144b08f1",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				});
+			}), void 0, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::vec::Vec<u32>",
+				identity: "83e79a45cd0fadff37636fa4bd7c3f9b",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			})] satisfies [number[][]];
+			const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
+			v13 = Fmt.compose(["", "\n"], args26, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v13);
+			const _sorted: Sorted<number> = {
+				0: Vec.made([
+					3,
+					1,
+					2
+				] satisfies number[], {
+					size: 1,
+					align: 1,
+					copy: true,
+					freeze: true,
+					name: "u8",
+					identity: "cfb1622e7734f8af272d8d182905dc25",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}),
+				[Destructor.RECORDS]: [
+					U8.Debug,
+					U8.Ord,
+					U8.PartialOrd,
+					{
+						...U8.PartialEq,
+						isEq: true
+					}
+				],
+				[Destructor.LAYOUTS]: [{
+					size: 1,
+					align: 1,
+					copy: true,
+					freeze: true,
+					name: "u8",
+					identity: "cfb1622e7734f8af272d8d182905dc25",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}]
+			} satisfies Sorted<number>;
+			{
+				let unwound2 = false;
+				try {
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue9(_sorted);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue9(_sorted);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue10(objects);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue10(objects);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	orders();
+	generic();
+	return;
+}
+export function panicCaseStableComparison(): undefined {
+	let values: Tick[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40, 97), void 0, "positional"), (value: number): Tick => {
+		return { 0: Result.unwrapOr(U8.tryCast(value, "u32"), 0) } satisfies Tick;
+	}), dropGlue11, {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Tick",
+		identity: "0bfd127cc32dd230684238183f76b188",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound = false;
+		try {
+			let calls: number = 0;
+			Vec.sortBy(values, (left: Tick, right: Tick): OrderingType => {
+				calls = I32.add(calls, 1, panicSite26);
+				if ({
+					...I32.PartialEq,
+					isEq: true
+				}.eq(calls, 70)) {
+					let v!: Arguments;
+					const args: [number] = [calls] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["comparison ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panicArguments(v, panicSite27);
+				}
+				return U8.Ord.cmp(left[0], right[0]);
+			}, {
+				size: 1,
+				align: 1,
+				copy: false,
+				freeze: true,
+				name: "testground::kit::Tick",
+				identity: "0bfd127cc32dd230684238183f76b188",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue12(values);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue12(values);
+			}
+		}
+	}
+}
+export function panicCaseUnstableComparison(): undefined {
+	let values: Tick[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40, 97), void 0, "positional"), (value: number): Tick => {
+		return { 0: Result.unwrapOr(U8.tryCast(value, "u32"), 0) } satisfies Tick;
+	}), dropGlue11, {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Tick",
+		identity: "0bfd127cc32dd230684238183f76b188",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound = false;
+		try {
+			let calls: number = 0;
+			Vec.sortUnstableBy(values, (left: Tick, right: Tick): OrderingType => {
+				calls = I32.add(calls, 1, panicSite28);
+				if ({
+					...I32.PartialEq,
+					isEq: true
+				}.eq(calls, 90)) {
+					let v!: Arguments;
+					const args: [number] = [calls] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["comparison ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panicArguments(v, panicSite29);
+				}
+				return U8.Ord.cmp(left[0], right[0]);
+			}, {
+				size: 1,
+				align: 1,
+				copy: false,
+				freeze: true,
+				name: "testground::kit::Tick",
+				identity: "0bfd127cc32dd230684238183f76b188",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue12(values);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue12(values);
+			}
+		}
+	}
+}
+export function panicCaseNoTotalOrder(): undefined {
+	let values: number[] = scrambled(40, 97);
+	let flip: boolean = false;
+	Vec.sortBy(values, (_: number, _2: number): OrderingType => {
+		flip = !flip;
+		if (flip) {
+			return Ordering.Less;
+		} else {
+			return Ordering.Greater;
+		}
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [number[]] = [values] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseSelectPastTheEnd(): undefined {
+	let values: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	const slice: number[] = values;
+	Vec.selectNthUnstable(Vec.sliceMut(slice, 0, Vec.len(slice)), IntegerCrossing.narrowHybrid(5), I32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	return;
+}
+export function panicCaseCachedKey(): undefined {
+	let values: number[] = Vec.made([
+		4,
+		2,
+		9,
+		1
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortByCachedKey(values, (value: number): Key => {
+		if ({
+			...U32.PartialEq,
+			isEq: true
+		}.eq(value, 9)) {
+			panicArguments(Fmt.compose(["no key for 9"], [], []), panicSite30);
+		}
+		return { 0: value } satisfies Key;
+	}, impl10, {
+		size: 8,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "(testground::sorting::Key, u32)",
+		identity: "6bdbf51576146acf767512edb3a8c5fe",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 16,
+		align: 8,
+		copy: false,
+		freeze: true,
+		name: "(testground::sorting::Key, usize)",
+		identity: "9a720f946687778e076f0e3d93b96869",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue0);
+	return;
+}
+export const impl0 = { fmt: (arg0: Compared, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl3 = { eq: (arg0: Compared, arg1: Compared, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = {
+	partialCmp: (arg0: Compared, arg1: Compared, _at?: Location) => {
+		return partialCmp(arg0, arg1);
+	},
+	lt: (arg0: Compared, arg1: Compared, _at?: Location) => {
+		return lt(arg0, arg1);
+	},
+	le: (arg0: Compared, arg1: Compared, _at?: Location) => {
+		return le(arg0, arg1);
+	}
+};
+export const impl5 = { cmp: (arg0: Compared, arg1: Compared) => {
+	return cmp(arg0, arg1);
+} };
+export const impl9 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl10 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+	return partialCmp2(arg0, arg1);
+} };
+export const impl7 = { cmp: (arg0: Key, arg1: Key) => {
+	return cmp2(arg0, arg1);
+} };
+export const impl14 = { eq: (arg0: Nothing, arg1: Nothing, _at?: Location) => {
+	return eq3(arg0, arg1);
+} };
+export const impl15 = { partialCmp: (arg0: Nothing, arg1: Nothing, _at?: Location) => {
+	return partialCmp3(arg0, arg1);
+} };
+export const impl16 = { cmp: (arg0: Nothing, arg1: Nothing) => {
+	return cmp3(arg0, arg1);
+} };
+export function impl19<T>(dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): {
+	"arrange"(arg0: T[] | Ref<T[]>): undefined;
+} {
+	const record = { arrange: (arg0: T[] | Ref<T[]>) => {
+		return arrange<T>(deref(arg0), dictionary1, dictionary2, dictionary3, layout0, drop0);
+	} };
+	return record;
+}
+export function impl20<
+	T,
+	U
+>(dictionary2: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary3: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary4: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, dictionary5: {
+	readonly cmp: (left: U, right: U) => OrderingType;
+}, dictionary6: {
+	readonly partialCmp: (left: U, right: U, at?: Location) => Option<OrderingType>;
+}, dictionary7: {
+	readonly eq: (left: U, right: U, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): {
+	"arrange"(arg0: [T[], [U, T][]] | Ref<[T[], [U, T][]]>): undefined;
+} {
+	const record2 = { arrange: (arg0: Ref<[T[], [U, T][]]>) => {
+		return arrange2<T, U>(arg0, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, layout0, layout1, drop0, drop1);
+	} };
+	return record2;
+}
+export function impl21(supertrait0: {
+	readonly cmp: (left: Compared, right: Compared) => OrderingType;
+}): {
+	"ranked"(arg0: Compared[]): Compared[];
+	readonly Ord: {
+		readonly cmp: (left: Compared, right: Compared) => OrderingType;
+	};
+} {
+	const record3 = {
+		ranked: (arg0: Compared[]) => {
+			return ranked<Compared>(arg0, supertrait0, impl4, {
+				...impl3,
+				isEq: true
+			}, record3, {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				name: "testground::sorting::Compared",
+				identity: "0de7e7cb3cff99ed8a93df94256e444a",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		},
+		Ord: supertrait0
+	};
+	return record3;
+}
+export function impl22<T>(dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, supertrait0: {
+	readonly cmp: (left: Option<T>, right: Option<T>) => OrderingType;
+}, layout0: SortLayout, drop0?: (value: T) => void): {
+	"ranked"(arg0: Option<T>[]): Option<T>[];
+	readonly Ord: {
+		readonly cmp: (left: Option<T>, right: Option<T>) => OrderingType;
+	};
+} {
+	const record4 = {
+		ranked: (arg0: Option<T>[]) => {
+			return ranked<Option<T>>(arg0, supertrait0, Option.PartialOrd(dictionary2), {
+				...Option.PartialEq({
+					...dictionary3,
+					isEq: true
+				}),
+				isEq: true
+			}, record4, Layouts.enumeration([[], [layout0]], [0n, 1n], {
+				repr: {},
+				hidesNiche: false,
+				copy: [layout0],
+				freeze: [layout0],
+				name: [
+					"core::option::Option<",
+					layout0,
+					">"
+				]
+			}), (value: Option<T>): void => {
+				dropGlue6(value, drop0);
+			});
+		},
+		Ord: supertrait0
+	};
+	return record4;
+}

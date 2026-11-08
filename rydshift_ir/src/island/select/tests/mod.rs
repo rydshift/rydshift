@@ -119,6 +119,7 @@ fn target(triple: &str) -> IslandTarget {
     IslandTarget {
         triple: triple.to_owned(),
         pointer_width: 32,
+        widens: None,
         build_std: true,
         library: artifact(Some(CrateType::Cdylib)),
         binary: artifact(None),

@@ -4,8 +4,11 @@
 private struct AddressedFunction<each Argument, Output> {
     let function: (repeat each Argument) -> Output
 
+    /// The closure's context, which its copies share, or the code of a function that captures
+    /// nothing and has none, which is never zero, as a Rust function pointer is not.
     var address: Swift.UInt {
-        Swift.unsafeBitCast(self, to: (Swift.UInt, Swift.UInt).self).1
+        let (code, context) = Swift.unsafeBitCast(self, to: (Swift.UInt, Swift.UInt).self)
+        return context == 0 ? code : context
     }
 }
 

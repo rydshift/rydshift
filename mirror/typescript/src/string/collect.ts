@@ -15,8 +15,15 @@ export function extendChars(value: RustString, items: Iterable<string>): RustStr
 	const reserved = reserve(value, iterator.sizeHint()[0]);
 	return fold(iterator, reserved, (result, character) => push(result, character));
 }
-export function extendStrs(value: RustString, items: Iterable<string>): RustString {
-	return fold(from(items), value, (result, text) => pushStr(result, text));
+type StrView = string | { tag: "Borrowed"; 0: string } | { tag: "Owned"; 0: RustString };
+
+function viewedText(value: StrView): string {
+	if (typeof value === "string") return value;
+	return value.tag === "Borrowed" ? value[0] : value[0].text;
+}
+
+export function extendStrs(value: RustString, items: Iterable<StrView>): RustString {
+	return fold(from(items), value, (result, text) => pushStr(result, viewedText(text)));
 }
 /** `Extend<&str>` of an array of them, which reserves for all of them at once. */
 export function extendStrArray(value: RustString, items: readonly string[]): RustString {

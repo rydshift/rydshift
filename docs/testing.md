@@ -141,9 +141,34 @@ pixi run npm run test       # translate, then unit tests
 pixi run npm run test:e2e   # build, then the browser spec
 ```
 
+## `tooling/testground/`
+
+The parity suite: every behavior the fixture packages check, each written once in the smallest
+code that shows it, in as few packages as the settings allow, since each package is a build of
+its own. A run that names no suite, module or `--failed` runs these and nothing else
+(`Config::names_suite`); the fixture packages run when `--suite`, a module name or `--failed`
+names them, for a targeted look at one behavior. The first doc line of each source names the
+fixture modules and binaries it covers (`//! Covers: fixtures::drop_scopes, fixtures::bin::binary_unit.`,
+up to the first name ended by a full stop), and `tooling/tests/coverage.rs` holds every module and
+binary of every fixture package to exactly one such line, platform packages apart. A testground
+module takes no name of a fixture module, as the runner finds modules by name alone.
+
+`testground` holds what needs no settings of its own, with the runner's strategies (the bigint
+holding, `.js` imports, an abort for Swift) built over it; its `kit` module is what the cases
+share: values that say when they are made, cloned, compared and dropped, and closures that own one.
+Beside it, a package per setting that cannot be scoped to a module, each holding every case of
+that setting: `islands/` (islands, threads in the island's memory, and the translation decisions set by
+table, attribute and item), `wide_atomics/` (atomics of 128 bits, apart since the island is
+compiled for a target without them), `dependent/` (crates from paths,
+crates.io and two sources of one name, also built against a published dependency), `decided/`
+(UTF-16 strings, and TypeScript's `formatting` and `f32` set by module), `numbers/` (the number
+holding with unchecked integers), `wrapping/` (edition 2021 without overflow checks),
+`capacity_binary/` (a capacity only the binary reads) and `abort/` (a workspace whose profile
+aborts on a panic).
+
 ## `fixtures/`
 
-The parity fixtures crate. Each `pub mod` in `src/lib.rs` is a
+The fixture packages: each behavior on its own, run when named. The parity fixtures crate. Each `pub mod` in `src/lib.rs` is a
 module whose `pub fn main()` and `pub fn panic_case_*()` are test entries. An entry may be
 an `async fn`: the fixture probe polls its future with a waker that does nothing until it is
 ready, and the TypeScript back end's fixture driver (`rydshift_typescript/conformance/driver.ts`)
@@ -157,9 +182,9 @@ back end does not run, missing from its list or of a suite it does not build, is
 `--backend` names that back end, and a note in a run of every back end), and its suites are built from a
 package of only the modules listed, whose sources are the suite's own, since one module a
 back end cannot translate leaves its whole crate unwritten: its private modules, which the
-fixture modules share, the fixture modules they reach through `crate::` paths
-(`test_runner/reached.rs`), built and checked beside them, and its `rydshift.toml` come with
-them, its dependencies at a path
+fixture modules share, the fixture modules they reach through `crate::` paths and those its
+`rydshift.toml` names (`test_runner/reached.rs`), built and checked beside them, and its
+`rydshift.toml` come with them, its dependencies at a path
 are named from where the suite is, and the workspace's profiles are its own.
 `apple/` (`fixtures_apple`) calls Apple's bindings, over what Foundation does on every platform,
 whose code that calls a binding of the main actor's runs there: those

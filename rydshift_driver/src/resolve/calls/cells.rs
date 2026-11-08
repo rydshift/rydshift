@@ -51,7 +51,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | CellFunction::RcIntoInner
             | CellFunction::RefCellReplaceWith
             | CellFunction::RefMutMap
+            | CellFunction::CellGetMut
             | CellFunction::MutexGetMut
+            | CellFunction::RwLockGetMut
             | CellFunction::RefDeref
             | CellFunction::RefMutDeref => Vec::new(),
         }

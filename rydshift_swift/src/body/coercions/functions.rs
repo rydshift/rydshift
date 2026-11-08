@@ -23,14 +23,17 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let mut value = self.value(operand, out)?;
-        if matches!(&operand.ty, Type::Function { caller, .. } if caller.tracks()) {
-            value = self.trait_object_callable(value, &operand.ty, trait_id, span)?;
-        }
-        if let Type::Std(StdType::Box, held) = &operand.ty
-            && let Some(Type::Parameter(param)) = held.first()
-            && self.module.is_erased(param)
-        {
-            value = self.trait_object_callable(value, held.first()?, trait_id, span)?;
+        let located = self.module.takes_locations(&operand.ty);
+        // A `&mut` of a function is its place, which the object reads the function from.
+        let place = matches!(
+            (&operand.ty, ty),
+            (
+                Type::Reference { mutable: true, .. },
+                Type::Reference { mutable: true, .. }
+            )
+        );
+        if located && !place {
+            value = self.trait_object_callable(value, &operand.ty, trait_id, span, out)?;
         }
         let (held, function) = match (&operand.ty, ty) {
             // A box of a function is its `Owning` already, and so is a `dyn Fn…` a reference
@@ -63,19 +66,26 @@ impl<'ir> Lowering<'ir, '_> {
                 },
             ) => {
                 if self.module.is_owning(pointee) {
+                    if located {
+                        return self.trait_object_callable(value, &operand.ty, trait_id, span, out);
+                    }
                     return Some(value);
                 }
                 let held = self.fresh("function");
                 let source = self.ty(pointee, span)?;
+                let mut body = Vec::new();
+                let mut read = SwiftExpression::Name(held.clone());
+                if located {
+                    read = self.trait_object_callable(read, pointee, trait_id, span, &mut body)?;
+                }
+                body.push(Statement::Return(Some(crate::runtime::owning_of(read))));
                 return Some(Runtime::MutRef.value().member("unsized").call(vec![
                     value,
                     SwiftExpression::Closure {
-                        params: vec![(held.clone(), source)],
+                        params: vec![(held, source)],
                         throws: None,
                         output: self.ty(target, span)?,
-                        body: vec![Statement::Return(Some(crate::runtime::owning_of(
-                            SwiftExpression::Name(held),
-                        )))],
+                        body,
                     },
                 ]));
             }
@@ -87,14 +97,19 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 // An `Rc` of a `RefCell` keeps the cell's borrows as well as the allocation's counts.
                 if *kind == StdType::Rc
-                    && let (Type::Std(StdType::RefCell, cells), Type::Std(StdType::RefCell, objects)) =
-                    (source, target)
+                    && let (
+                        Type::Std(StdType::RefCell, cells),
+                        Type::Std(StdType::RefCell, objects),
+                    ) = (source, target)
                     && let (Some(concrete), Some(object)) = (cells.first(), objects.first())
                 {
                     let making = self.function_object_making(concrete, object, trait_id, span)?;
                     let cell = self.fresh("cell");
                     let cell_making = SwiftExpression::Closure {
-                        params: vec![(cell.clone(), Runtime::MutRef.ty(vec![self.ty(source, span)?]))],
+                        params: vec![(
+                            cell.clone(),
+                            Runtime::MutRef.ty(vec![self.ty(source, span)?]),
+                        )],
                         throws: None,
                         output: self.ty(target, span)?,
                         body: vec![Statement::Return(Some(
@@ -137,8 +152,14 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let place = self.fresh("place");
         let held = SwiftExpression::Name(place.clone()).member("value");
-        let callable = if matches!(source, Type::Function { caller, .. } if caller.tracks()) {
-            self.trait_object_callable(held, source, trait_id, span)?
+        let mut body = Vec::new();
+        let callable = if self.module.takes_locations(source) {
+            // Through the `&mut`, which drops nothing of the function it reaches.
+            let borrowed = Type::Reference {
+                mutable: true,
+                pointee: Box::new(source.clone()),
+            };
+            self.trait_object_callable(held, &borrowed, trait_id, span, &mut body)?
         } else {
             held
         };
@@ -147,11 +168,12 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             crate::runtime::owning_of(callable)
         };
+        body.push(Statement::Return(Some(object)));
         Some(SwiftExpression::Closure {
             params: vec![(place, Runtime::MutRef.ty(vec![self.ty(source, span)?]))],
             throws: None,
             output: self.ty(target, span)?,
-            body: vec![Statement::Return(Some(object))],
+            body,
         })
     }
 }

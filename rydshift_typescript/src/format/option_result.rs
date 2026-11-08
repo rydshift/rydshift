@@ -1,7 +1,5 @@
 //! Option and Result calls dispatched from the standard-call entry point.
 
-mod deref;
-
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
@@ -249,6 +247,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 values,
             ),
             OptionResultFunction::OptionAsDeref => self.option_as_deref(impls, held, values, span),
+            // A standard pointer is what it dereferences to; any other goes through its
+            // selected `DerefMut`.
+            OptionResultFunction::OptionAsDerefMut if !impls.is_empty() => {
+                self.option_as_deref_mut(impls, values, span)
+            }
             OptionResultFunction::OptionIter => self.js.call_typed(
                 self.runtime_member(RuntimeValue::Option, OptionResultMethod::Iter.as_str()),
                 held.iter().map(|part| self.compile_type(part)).collect(),

@@ -14,7 +14,6 @@ use super::conversions::Library;
 use super::places::LENT;
 use crate::SwiftCodegen;
 use crate::swift::{Relation, Requirement, Type as SwiftType};
-use crate::types::parameter;
 
 impl SwiftCodegen<'_> {
     /// What a `where` clause requires of `witness`, the witness of `bound`: that its `Value` is
@@ -84,7 +83,10 @@ impl SwiftCodegen<'_> {
                     !param.id.is_self && matches!(param.kind, GenericParamKind::Type)
                 });
             for (param, argument) in params.zip(&bound.arguments) {
-                requirements.push(same(&parameter(&param.id), argument)?);
+                requirements.push(same(
+                    &self.trait_parameter_name(trait_item, &param.id),
+                    argument,
+                )?);
             }
         }
         for equality in projections {

@@ -8,4 +8,5 @@ export {
 	mapObject,
 	mapObjectToRef,
 	mapRefToObject,
+	derefMutBorrowRefMut as derefMut,
 } from "../cell.ts";

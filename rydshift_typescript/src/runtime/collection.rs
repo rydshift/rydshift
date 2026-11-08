@@ -27,11 +27,16 @@ pub enum CollectionMethod {
     OccupiedRemoveEntry,
     VacantIntoKey,
     Iter,
+    IterMut,
     /// A hash map or set turned into an iterator, which drops the state that made its hashers.
     IntoIter,
     DropVacant,
     /// A B-tree's entries in the order dropping it drops them: node by node, not by key.
     DropOrder,
+    Difference,
+    Intersection,
+    Union,
+    SymmetricDifference,
 }
 
 impl CollectionMethod {
@@ -62,9 +67,14 @@ impl CollectionMethod {
             Self::OccupiedRemoveEntry => "occupiedRemoveEntry",
             Self::VacantIntoKey => "vacantIntoKey",
             Self::Iter => "iter",
+            Self::IterMut => "iterMut",
             Self::IntoIter => "intoIter",
             Self::DropVacant => "dropVacant",
             Self::DropOrder => "dropOrder",
+            Self::Difference => "difference",
+            Self::Intersection => "intersection",
+            Self::Union => "union",
+            Self::SymmetricDifference => "symmetricDifference",
         }
     }
 }

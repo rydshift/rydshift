@@ -119,7 +119,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) {
         let direct = |ty: &Type| {
             match Scalar::of(ty) {
-            Some(scalar) => self.scalar_wire(scalar, span),
+            Some(scalar) => self.scalar_wire(scalar),
             None => self.rejected(
                 span,
                 "rydshift: a value that is not one value of the machine was selected to cross to an island as one",

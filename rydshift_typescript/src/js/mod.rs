@@ -15,6 +15,14 @@ mod statements;
 mod templates;
 mod types;
 
+/// A property of an object literal that reads and writes elsewhere: what its getter gives, and
+/// the parameter of its setter and what the setter does with it, where it has one.
+pub struct Accessor<'a> {
+    pub key: String,
+    pub read: oxc_ast::ast::Expression<'a>,
+    pub write: Option<(Param<'a>, oxc_ast::ast::Expression<'a>)>,
+}
+
 /// A function's TypeScript shape: type parameters, parameters, return type and body.
 pub struct Function<'a> {
     pub type_params: Vec<TypeParam<'a>>,

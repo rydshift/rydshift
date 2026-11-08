@@ -1,5 +1,8 @@
 //! The record type of a bound on a standard trait.
 
+mod iterables;
+mod parts;
+
 use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
@@ -40,9 +43,7 @@ impl<'a> TsCodegen<'_, 'a> {
             )])
         };
         match bound.trait_id {
-            TraitId::Std(StdTrait::Clone | StdTrait::Copy) => {
-                self.unary_record(TraitMethod::Clone, self_ty, self_ty, true)
-            }
+            TraitId::Std(StdTrait::Clone | StdTrait::Copy) => self.clone_record_type(self_ty),
             TraitId::Std(StdTrait::PartialEq) => {
                 let compared = binary(TraitMethod::Eq, Type::Bool, true);
                 let capability = self.js.ty_literal(vec![
@@ -66,17 +67,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.ty_function(Vec::new(), self.compile_type(self_ty)),
                 true,
             )]),
+            // A conversion through a bound hands its location to an impl that tracks its caller
+            // (`rydshift_ir::located::bound_hands_location`).
             TraitId::Std(StdTrait::From) => self.unary_record(
                 TraitMethod::From,
                 bound.arguments.first().unwrap_or(self_ty),
                 self_ty,
-                false,
+                true,
             ),
             TraitId::Std(StdTrait::Into) => self.unary_record(
                 TraitMethod::Into,
                 self_ty,
                 bound.arguments.first().unwrap_or(self_ty),
-                false,
+                true,
             ),
             // The conversion gives a `Result` of the converted value or the impl's `Error`.
             TraitId::Std(StdTrait::TryFrom) => {
@@ -88,7 +91,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     TraitMethod::TryFrom,
                     bound.arguments.first().unwrap_or(self_ty),
                     &Type::Std(StdType::Result, vec![self_ty.clone(), error]),
-                    false,
+                    true,
                 )
             }
             TraitId::Std(StdTrait::TryInto) => {
@@ -101,7 +104,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     TraitMethod::TryInto,
                     self_ty,
                     &Type::Std(StdType::Result, vec![target, error]),
-                    false,
+                    true,
                 )
             }
             TraitId::Std(StdTrait::FromStr) => {
@@ -159,41 +162,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 binary(TraitMethod::Index, self.projection_output(bound), true)
             }
             TraitId::Std(StdTrait::IndexMut) => self.index_mut_record_type(bound),
-            TraitId::Std(StdTrait::Fmt(
-                FmtTrait::Display
-                | FmtTrait::Debug
-                | FmtTrait::Octal
-                | FmtTrait::LowerHex
-                | FmtTrait::UpperHex
-                | FmtTrait::Binary
-                | FmtTrait::LowerExp
-                | FmtTrait::UpperExp
-                | FmtTrait::Pointer,
-            )) => {
+            TraitId::Std(StdTrait::Fmt(format)) => {
+                // A method, which checks its value bivariantly: a vtable that erases the
+                // object's type holds the record of whatever type it was made of.
                 let formatter = self.runtime_type(RuntimeType::Formatter);
-                self.js.ty_object(vec![(
-                    TraitMethod::Fmt.as_str().to_string(),
-                    self.js.ty_function(
-                        vec![
-                            JsParam {
-                                name: RecordParameter::Value.as_str().to_string(),
-                                ty: Some(self.compile_type(self_ty)),
-                                optional: false,
-                            },
-                            JsParam {
-                                name: RecordParameter::Formatter.as_str().to_string(),
-                                ty: Some(formatter),
-                                optional: false,
-                            },
-                        ],
-                        self.js.ty_unknown(),
-                    ),
-                    true,
-                )])
-            }
-            TraitId::Std(StdTrait::Hash) => self.js.ty_object(vec![(
-                TraitMethod::Hash.as_str().to_string(),
-                self.js.ty_function(
+                let formatted = self.js.ty_literal(vec![self.js.method_signature(
+                    TraitMethod::Fmt.as_str(),
+                    Vec::new(),
                     vec![
                         JsParam {
                             name: RecordParameter::Value.as_str().to_string(),
@@ -201,14 +176,50 @@ impl<'a> TsCodegen<'_, 'a> {
                             optional: false,
                         },
                         JsParam {
-                            name: RecordParameter::Right.as_str().to_string(),
-                            ty: Some(self.runtime_type(RuntimeType::Hasher)),
+                            name: RecordParameter::Formatter.as_str().to_string(),
+                            ty: Some(formatter),
                             optional: false,
                         },
                     ],
-                    self.js.ty_undefined(),
-                ),
-                true,
+                    self.js.ty_unknown(),
+                )]);
+                if format == FmtTrait::Debug {
+                    self.js.ty_intersection(vec![
+                        formatted,
+                        self.js.ty_literal(vec![self.js.optional_property_signature(
+                            "trustedRandomAccess",
+                            self.js.ty_boolean(),
+                        )]),
+                    ])
+                } else {
+                    formatted
+                }
+            }
+            // A method, which checks its value bivariantly: a slice is handed in either form the
+            // program holds one, which the record of its elements' sequence takes.
+            TraitId::Std(StdTrait::Hash) => self.js.ty_literal(vec![self.js.method_signature(
+                TraitMethod::Hash.as_str(),
+                Vec::new(),
+                vec![
+                    JsParam {
+                        name: RecordParameter::Value.as_str().to_string(),
+                        ty: Some(if matches!(self_ty, Type::Slice(_)) {
+                            self.compile_type(&Type::Reference {
+                                mutable: false,
+                                pointee: Box::new(self_ty.clone()),
+                            })
+                        } else {
+                            self.compile_type(self_ty)
+                        }),
+                        optional: false,
+                    },
+                    JsParam {
+                        name: RecordParameter::Right.as_str().to_string(),
+                        ty: Some(self.runtime_type(RuntimeType::Hasher)),
+                        optional: false,
+                    },
+                ],
+                self.js.ty_undefined(),
             )]),
             // The ends of the range.
             TraitId::Std(StdTrait::RangeBounds) => self.runtime_type_with_arguments(
@@ -250,57 +261,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 },
             )),
             // `into_iter`, and the record of `Iterator` of what it makes, which yields `Item`.
-            TraitId::Std(StdTrait::IntoIterator) => {
-                let projection = |associated: StdAssociatedType| Type::Projection {
-                    trait_ref: Box::new(bound.clone()),
-                    associated: AssociatedTypeId::Std(associated),
-                };
-                let made = projection(StdAssociatedType::IntoIter);
-                let into_iter = self.js.property_signature(
-                    TraitMethod::IntoIter.as_str(),
-                    self.js.ty_function(
-                        vec![JsParam {
-                            name: RecordParameter::Value.as_str().to_string(),
-                            ty: Some(self.compile_type(self_ty)),
-                            optional: false,
-                        }],
-                        self.compile_type(&made),
-                    ),
-                    true,
-                );
-                let stepped = self
-                    .associated_bound_member_name(
-                        &AssociatedTypeId::Std(StdAssociatedType::IntoIter),
-                        0,
-                    )
-                    .map(|member| {
-                        let item = projection(StdAssociatedType::Item);
-                        // The record carries the glue of the items, as an `Iterator` bound's does.
-                        let mut members = self.iterator_record_members(&made, item.clone());
-                        members.extend(
-                            self.associated_drop_member_name(&AssociatedTypeId::Std(
-                                StdAssociatedType::Item,
-                            ))
-                            .map(|glue| {
-                                self.js.optional_property_signature(
-                                    &glue,
-                                    self.js.ty_function(
-                                        vec![JsParam {
-                                            name: RecordParameter::Value.as_str().to_string(),
-                                            ty: Some(self.compile_type(&item)),
-                                            optional: false,
-                                        }],
-                                        self.js.ty_void(),
-                                    ),
-                                )
-                            }),
-                        );
-                        self.js
-                            .property_signature(&member, self.js.ty_literal(members), true)
-                    });
-                self.js
-                    .ty_literal(std::iter::once(into_iter).chain(stepped).collect())
-            }
+            TraitId::Std(StdTrait::IntoIterator) => self.iterable_record_type(bound),
             TraitId::Std(StdTrait::Future) => {
                 let output = Type::Projection {
                     trait_ref: Box::new(bound.clone()),
@@ -412,6 +373,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self_ty: owned.clone(),
                     arguments: vec![self_ty.clone()],
                 };
+                // The borrow of what it owns is the record of `Owned`'s `Borrow`, at its member.
                 self.js.ty_intersection(vec![
                     self.unary_record(TraitMethod::ToOwned, self_ty, &owned, false),
                     self.js.ty_literal(vec![self.js.property_signature(
@@ -427,10 +389,14 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Deref | StdTrait::DerefMut) => self.deref_record_type(bound),
             TraitId::Std(StdTrait::View(view)) => {
                 let borrow = |pointee: &Type| {
-                    self.compile_type(&Type::Reference {
-                        mutable: view.mutable(),
-                        pointee: Box::new(pointee.clone()),
-                    })
+                    if !view.mutable() && matches!(pointee, Type::Slice(_)) {
+                        self.mutable_target(pointee)
+                    } else {
+                        self.compile_type(&Type::Reference {
+                            mutable: view.mutable(),
+                            pointee: Box::new(pointee.clone()),
+                        })
+                    }
                 };
                 self.js.ty_literal(vec![self.js.method_signature(
                     TraitMethod::of_view(view).as_str(),
@@ -472,35 +438,6 @@ impl<'a> TsCodegen<'_, 'a> {
             ) => self.js.ty_never(),
             // This function only types standard dictionaries.
             TraitId::User(_) => self.js.ty_never(),
-        }
-    }
-
-    /// The record type of a one-operand method; one an impl may track its caller by takes where
-    /// it is called last.
-    fn unary_record(
-        &self,
-        method: TraitMethod,
-        input: &Type,
-        output: &Type,
-        located: bool,
-    ) -> TSType<'a> {
-        let mut params = vec![JsParam {
-            name: RecordParameter::Value.as_str().to_string(),
-            ty: Some(self.compile_type(input)),
-            optional: false,
-        }];
-        params.extend(located.then(|| self.location_param()));
-        self.js.ty_object(vec![(
-            method.as_str().to_string(),
-            self.js.ty_function(params, self.compile_type(output)),
-            true,
-        )])
-    }
-
-    pub(super) fn projection_output(&self, bound: &TraitRef) -> Type {
-        Type::Projection {
-            trait_ref: Box::new(bound.clone()),
-            associated: AssociatedTypeId::Std(StdAssociatedType::Output),
         }
     }
 }

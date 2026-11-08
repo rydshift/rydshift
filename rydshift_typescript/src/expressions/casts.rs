@@ -14,8 +14,9 @@ use super::super::runtime::integer::IntMethod;
 use super::super::runtime::javascript::{
     AdtField, CastSource, JavaScriptGlobal, MathMethod, ReferenceField,
 };
+use super::super::runtime::scalars::CharMethod;
 use super::super::runtime::vec::VecMethod;
-use super::super::runtime::{CharMethod, FloatMethod, RuntimeValue};
+use super::super::runtime::{FloatMethod, RuntimeValue};
 use super::super::types::{is_bigint, is_hybrid};
 use crate::decisions::IntegerHolding;
 use crate::decisions::Single;
@@ -92,18 +93,6 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
         match to {
-            Type::Int(IntType::U8) if source == CastSource::Char => self.js.call(
-                self.runtime_member(RuntimeValue::Char, CharMethod::TryIntoU8.as_str()),
-                [value],
-            ),
-            Type::Int(IntType::U16) if source == CastSource::Char => self.js.call(
-                self.runtime_member(RuntimeValue::Char, CharMethod::TryIntoU16.as_str()),
-                [value],
-            ),
-            Type::Int(IntType::Usize) if source == CastSource::Char => self.js.call(
-                self.runtime_member(RuntimeValue::Char, CharMethod::TryIntoUsize.as_str()),
-                [value],
-            ),
             Type::Int(int) => self.js.call(
                 self.int_method(*int, IntMethod::TryCast),
                 [value, self.js.string(source.as_str())],
@@ -172,6 +161,13 @@ impl<'a> TsCodegen<'_, 'a> {
         let value = match self.owned_conversion(value, from, to, impls, layouts, span) {
             Ok(converted) => return converted,
             Err(value) => value,
+        };
+        let value = if matches!(from, Type::Reference { pointee, .. } if matches!(**pointee, Type::Std(StdType::String, _)))
+            && matches!(target, Type::Std(StdType::String, _))
+        {
+            self.js.call(self.runtime(RuntimeValue::Deref), [value])
+        } else {
+            value
         };
         // Every type is made from itself, and text from text.
         if target == source || matches!(target, Type::Std(StdType::String, _)) {

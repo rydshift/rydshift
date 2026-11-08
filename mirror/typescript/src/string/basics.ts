@@ -14,12 +14,13 @@ import {
 	splitOff as splitOffPrimitive,
 	truncate as truncatePrimitive,
 } from "../str/str.ts";
-import { ref, type Ref } from "../lang/ref.ts";
+import { assignInPlace, deref, isRef, ref, type Ref } from "../lang/ref.ts";
 import { textLength } from "../str/utf8.ts";
 import type { Count } from "../vec/capacity.ts";
 import type { Integer } from "../num/integer/spec.ts";
 import { exactReservedCapacity, reservedCapacity, withCapacityValue } from "./capacity.ts";
 import { RustString } from "./rust-string.ts";
+import { sliceRangeMut as sliceStrRangeMut } from "../str/range-mut.ts";
 
 export function newString(): RustString { return new RustString("", 0, 0); }
 export function withCapacity(capacityValue: Count): RustString { return new RustString("", 0, withCapacityValue(capacityValue)); }
@@ -29,6 +30,9 @@ export function len(value: RustString): number { return value.len; }
 export function isEmpty(value: RustString): boolean { return value.len === 0; }
 export function capacity(value: RustString): number { return value.cap; }
 export function asStr(value: RustString): string { return value.text; }
+export function sliceRangeMut(value: Ref<RustString>, range: RangeBounds<number>, at?: Location): Ref<string> {
+	return sliceStrRangeMut(lentStr(value), range, at);
+}
 export function reserve(value: RustString, additional: Count): RustString { return new RustString(value.text, value.len, reservedCapacity(value, additional)); }
 export function reserveExact(value: RustString, additional: Count): RustString { return new RustString(value.text, value.len, exactReservedCapacity(value, additional)); }
 export function shrinkToFit(value: RustString): RustString { return new RustString(value.text, value.len, value.len); }
@@ -92,9 +96,14 @@ export function drainIterRange(value: RustString, range: RangeBounds<Integer>, a
 	return [new RustString(text, textLength(text), value.cap), drained];
 }
 
-export function lentStr(target: Ref<RustString>): Ref<string> {
+export function lentStr(target: RustString | Ref<RustString>): Ref<string> {
 	return ref(
-		() => target.v.text,
-		(text) => { target.v = new RustString(text, textLength(text), target.v.cap); },
+		() => deref(target).text,
+		(text) => {
+			const current = deref(target);
+			const replacement = new RustString(text, textLength(text), current.cap);
+			if (isRef(target)) target.v = replacement;
+			else assignInPlace(target, replacement);
+		},
 	);
 }

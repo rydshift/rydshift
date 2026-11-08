@@ -29,7 +29,7 @@ export interface Shared {
 /** What the spawner is asked: to start, to start a thread, or that a thread ended or aborted. */
 export type Request =
 	| { kind: "start"; shared: Shared; persistent: boolean }
-	| { kind: "spawn"; id: number; argument: number }
+	| { kind: "spawn"; id: number; argument: bigint }
 	| { kind: "ended" }
 	| { kind: "aborted" };
 
@@ -53,7 +53,7 @@ export function request(data: unknown): Request {
 		if (data.kind === "start" && isShared(data.shared) && typeof data.persistent === "boolean") {
 			return { kind: "start", shared: data.shared, persistent: data.persistent };
 		}
-		if (data.kind === "spawn" && typeof data.id === "number" && typeof data.argument === "number") {
+		if (data.kind === "spawn" && typeof data.id === "number" && typeof data.argument === "bigint") {
 			return { kind: "spawn", id: data.id, argument: data.argument };
 		}
 		if (data.kind === "ended" || data.kind === "aborted") return { kind: data.kind };
@@ -71,14 +71,15 @@ export function report(data: unknown): Report {
 export interface Start {
 	shared: Shared;
 	id: number;
-	argument: number;
+	/** Where in the memory the thread's start is, which `thread-spawn` was given. */
+	argument: bigint;
 	/** Where the thread asks the spawner for threads of its own, and says it ended. */
 	port: MessagePort;
 }
 
 /** The start a message to a thread's worker carries. */
 export function start(data: unknown): Start {
-	if (isRecord(data) && isShared(data.shared) && typeof data.id === "number" && typeof data.argument === "number" && data.port instanceof MessagePort) {
+	if (isRecord(data) && isShared(data.shared) && typeof data.id === "number" && typeof data.argument === "bigint" && data.port instanceof MessagePort) {
 		return { shared: data.shared, id: data.id, argument: data.argument, port: data.port };
 	}
 	throw new Error("a thread's worker was sent something other than the thread to run");
@@ -110,7 +111,7 @@ export function aborted(): undefined {
  * Starts a thread at `argument` for a thread the island spawned, and gives its id. The thread
  * that asks runs, so the spawner does too.
  */
-export function spawnFromThread(shared: Shared, port: MessagePort, argument: number): number {
+export function spawnFromThread(shared: Shared, port: MessagePort, argument: bigint): number {
 	const id = nextId(shared.control);
 	if (id === undefined) return -AGAIN;
 	Atomics.add(shared.control, LIVE, 1);

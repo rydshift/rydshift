@@ -153,6 +153,10 @@ pub struct Crate {
     /// The identities of the types a panic's payload is made of, which the crate that builds the
     /// program hands the runtime with its panic locations.
     pub payload_identities: Option<call::PayloadIdentities>,
+    /// rustc's identity of each instance of a composed type the program's code reads the
+    /// identity of, of every crate of the program, which the crate that builds the program hands
+    /// the runtime with its panic locations: none in a dependency.
+    pub composed_identities: Vec<layout::IdentityEntry>,
     /// Where the crate's generated code goes.
     pub origin: Origin,
     /// Where the island its generated code calls into is.

@@ -15,9 +15,10 @@ use self::pieces::{Split, Trimmed};
 use super::strings::searched::Searched;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
+mod arrays;
 pub(super) mod called;
 mod choices;
 mod owned;
@@ -150,48 +151,11 @@ impl<'ir> Lowering<'ir, '_> {
             LibraryFunction::CharEscapeDebug => {
                 (Called::Made(Runtime::Char, "escapeDebug"), Panics::Never)
             }
+            // Rust's `map` of an array drops what it has made and what is left as a panic
+            // unwinds through it, which the runtime's is handed the glue of.
             LibraryFunction::ArrayMap => {
-                let (
-                    Some(Type::Array { element, .. }),
-                    Type::Array {
-                        element: mapped, ..
-                    },
-                ) = (arguments.first().map(|array| &array.ty), output)
-                else {
-                    return self
-                        .module
-                        .unsupported(Some(span), "`map` of an array of this type");
-                };
-                let input_drops = self.module.has_glue(element, span)?;
-                let output_drops = self.module.has_glue(mapped, span)?;
-                if input_drops || output_drops {
-                    let mut values = self.operands(arguments.iter(), out)?;
-                    let owned = self.owned_closures(
-                        &mut values,
-                        arguments,
-                        None,
-                        crate::calls::iterators::owning::Called::ByReference,
-                        span,
-                        out,
-                    )?;
-                    if input_drops {
-                        values.push(self.module.dropping_closure(element, span)?);
-                    } else if output_drops {
-                        values.push(SwiftExpression::Literal(Literal::Nil));
-                    }
-                    if output_drops {
-                        values.push(self.module.dropping_closure(mapped, span)?);
-                    }
-                    let made = SwiftExpression::TypeName(
-                        Runtime::Arrays.ty(vec![self.ty(element, span)?]),
-                    )
-                    .member("map")
-                    .call(values)
-                    .tried();
-                    if owned.is_empty() {
-                        return Some(made);
-                    }
-                    return self.dropping_after_made(made, owned, output, span);
+                if self.array_map_drops(arguments, output, span)? {
+                    return self.dropping_array_map(arguments, output, span, out);
                 }
                 (Called::Method("map"), Panics::May)
             }
@@ -337,15 +301,24 @@ impl<'ir> Lowering<'ir, '_> {
             }
             LibraryFunction::MutexLock => (Called::Method("lock"), Panics::May),
             LibraryFunction::MutexTryLock => (Called::Method("tryLock"), Panics::Never),
-            LibraryFunction::MutexIsPoisoned => {
+            LibraryFunction::MutexIsPoisoned | LibraryFunction::RwLockIsPoisoned => {
                 return Some(self.one(arguments, span, out)?.member("isPoisoned"));
+            }
+            LibraryFunction::MutexClearPoison | LibraryFunction::RwLockClearPoison => {
+                (Called::Method("clearPoison"), Panics::Never)
+            }
+            LibraryFunction::RwLockTryRead => (Called::Method("tryRead"), Panics::Never),
+            LibraryFunction::RwLockTryWrite => (Called::Method("tryWrite"), Panics::Never),
+            LibraryFunction::PoisonErrorNew => {
+                let values = self.operands(arguments.iter(), out)?;
+                return Some(SwiftExpression::TypeName(self.ty(output, span)?).call(values));
             }
             // A size of zero panics.
             LibraryFunction::SliceChunksExactMut => (Called::Method("chunksExactMut"), Panics::May),
             LibraryFunction::SliceChunksMut => (Called::Method("chunksMut"), Panics::May),
-            LibraryFunction::MutexIntoInner | LibraryFunction::PoisonErrorIntoInner => {
-                (Called::Method("intoInner"), Panics::Never)
-            }
+            LibraryFunction::MutexIntoInner
+            | LibraryFunction::RwLockIntoInner
+            | LibraryFunction::PoisonErrorIntoInner => (Called::Method("intoInner"), Panics::Never),
             LibraryFunction::RwLockRead => (Called::Method("read"), Panics::May),
             LibraryFunction::RwLockWrite => (Called::Method("write"), Panics::May),
             LibraryFunction::PoisonErrorGetRef => (Called::Method("getRef"), Panics::Never),

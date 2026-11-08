@@ -1,0 +1,146 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./in_library.std-locations.ts";
+import { U8, U32, IntegerCrossing, Str, Fmt, print, Process, Vec, unwinding, abortOnPanic, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+abortOnPanic();
+const panicSite0 = Location.at("src/bin/in_library.rs", 21, 13);
+const panicSite1 = Location.at("src/bin/in_library.rs", 29, 13);
+function dropGlue0(value: Guard): void {
+	drop(value);
+}
+type Guard = {
+	0: string;
+};
+export function drop(self: Guard): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function main(): undefined {
+	const _guard: Guard = { 0: "the program's guard" } satisfies Guard;
+	{
+		let unwound3 = false;
+		try {
+			const values: number[] = [
+				10,
+				20,
+				30
+			] satisfies number[];
+			const doubled: number[] = Iter.collectVec(Iter.map(Vec.iter(values), (value: number): number => {
+				const _held: Guard = { 0: "a guard of the closure" } satisfies Guard;
+				{
+					let unwound = false;
+					try {
+						return U32.mul(value, 2, panicSite0);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue0(_held);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue0(_held);
+						}
+					}
+				}
+			}), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let v!: Arguments;
+			const args: [number[]] = [doubled] satisfies [number[]];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const picked: number[] = Iter.collectVec(Iter.map(Vec.iter([
+				1,
+				2,
+				3
+			] satisfies (number | bigint)[]), (index: number | bigint): number => {
+				const _held2: Guard = { 0: "a guard of the closure" } satisfies Guard;
+				{
+					let unwound2 = false;
+					try {
+						return Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite1);
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							dropGlue0(_held2);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							dropGlue0(_held2);
+						}
+					}
+				}
+			}), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let v2!: Arguments;
+			const args3: [number[]] = [picked] satisfies [number[]];
+			const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["never printed: ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(_guard);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(_guard);
+			}
+		}
+	}
+}
+Process.run(main);

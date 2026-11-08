@@ -1,11 +1,12 @@
 //! JavaScript function and arrow expression constructors.
 
 use oxc_ast::ast::{
-    ArrowFunctionBody, Expression, FunctionBody, FunctionType, Statement, TSType, TSTypeAnnotation,
+    ArrowFunctionBody, Expression, FunctionBody, FunctionType, ObjectPropertyKind, PropertyKind,
+    Statement, TSType, TSTypeAnnotation,
 };
 use oxc_span::SPAN;
 
-use super::{Function, Js, Param, TypeParam};
+use super::{Accessor, Function, Js, Param, TypeParam};
 
 impl<'a> Js<'a> {
     pub fn arrow(
@@ -130,6 +131,61 @@ impl<'a> Js<'a> {
             None,
             self.formal_parameters(params),
             return_type.map(|ty| TSTypeAnnotation::boxed(SPAN, ty, self)),
+            Some(FunctionBody::boxed(SPAN, [], self.vec(body), self)),
+            self,
+        )
+    }
+
+    /// An object literal whose every property reads and writes elsewhere: a getter giving each
+    /// accessor's `read`, and, for one that has it, a setter that hands `write` the value
+    /// written as its parameter.
+    pub fn accessor_object(&self, accessors: Vec<Accessor<'a>>) -> Expression<'a> {
+        let mut properties = Vec::new();
+        for accessor in accessors {
+            let getter = self.accessor_function(Vec::new(), vec![self.ret(Some(accessor.read))]);
+            properties.push(ObjectPropertyKind::new_object_property(
+                SPAN,
+                PropertyKind::Get,
+                self.property_key(&accessor.key),
+                getter,
+                false,
+                false,
+                false,
+                self,
+            ));
+            if let Some((written, write)) = accessor.write {
+                let setter = self.accessor_function(vec![written], vec![self.expr_stmt(write)]);
+                properties.push(ObjectPropertyKind::new_object_property(
+                    SPAN,
+                    PropertyKind::Set,
+                    self.property_key(&accessor.key),
+                    setter,
+                    false,
+                    false,
+                    false,
+                    self,
+                ));
+            }
+        }
+        Expression::new_object_expression(SPAN, self.vec(properties), self)
+    }
+
+    fn accessor_function(
+        &self,
+        params: Vec<Param<'a>>,
+        body: Vec<Statement<'a>>,
+    ) -> Expression<'a> {
+        Expression::new_function_expression(
+            SPAN,
+            FunctionType::FunctionExpression,
+            None,
+            false,
+            false,
+            false,
+            None,
+            None,
+            self.formal_parameters(params),
+            None,
             Some(FunctionBody::boxed(SPAN, [], self.vec(body), self)),
             self,
         )

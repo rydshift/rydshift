@@ -4,7 +4,7 @@ import type { Bound } from "../src/ops/bound.ts";
 import { numericInclusive } from "../src/ops/range.ts";
 import { indexedRange, sliceRange, tryIndexedRange } from "../src/slice/range.ts";
 import { RustPanic } from "../src/lang/panic.ts";
-import type { PartialOrd } from "../src/lang/traits.ts";
+import type { PartialEq, PartialOrd } from "../src/lang/traits.ts";
 
 /** A `PartialOrd` of numbers that records each comparison it is asked, by its method. */
 function recording(): { calls: string[]; order: PartialOrd<number> } {
@@ -29,6 +29,8 @@ function panicMessage(run: () => unknown): string {
 	return "no panic";
 }
 
+const equal: PartialEq<number> = { eq: (left, right) => left === right };
+
 const included = (value: number): Bound<number> => ({ tag: "Included", 0: value });
 const excluded = (value: number): Bound<number> => ({ tag: "Excluded", 0: value });
 const unbounded: Bound<number> = { tag: "Unbounded" };
@@ -37,8 +39,8 @@ describe("RangeBounds::contains", () => {
 	it("compares the start, then the end, by le and lt, and stops at the start", () => {
 		const { calls, order } = recording();
 		const pair: readonly [Bound<number>, Bound<number>] = [excluded(1), included(4)];
-		expect(contains(pair, PairRangeBounds<number>(), 4, order, order)).toBe(true);
-		expect(contains(pair, PairRangeBounds<number>(), 1, order, order)).toBe(false);
+		expect(contains(pair, PairRangeBounds<number>(), 4, order, order, equal, equal)).toBe(true);
+		expect(contains(pair, PairRangeBounds<number>(), 1, order, order, equal, equal)).toBe(false);
 		expect(calls).toEqual(["lt 1 4", "le 4 4", "lt 1 1"]);
 	});
 
@@ -46,8 +48,30 @@ describe("RangeBounds::contains", () => {
 		const { calls, order } = recording();
 		const spent = numericInclusive(2, 2);
 		spent.next();
-		expect(contains(spent, RangeRangeBounds<number>(), 2, order, order)).toBe(false);
+		expect(contains(spent, RangeRangeBounds<number>(), 2, order, order, equal, equal)).toBe(false);
 		expect(calls).toEqual(["le 3 2"]);
+	});
+
+	it("hands an impl's own contains every record the trait's declares, in its order", () => {
+		const start = recording().order;
+		const end = recording().order;
+		const pair: readonly [Bound<number>, Bound<number>] = [unbounded, unbounded];
+		const handed: unknown[] = [];
+		const record = {
+			...PairRangeBounds<number>(),
+			contains: (_value: unknown, item: number, ...records: [PartialOrd<number>, PartialOrd<number>, PartialEq<number>, PartialEq<number>]) => {
+				handed.push(item, ...records);
+				return false;
+			},
+		};
+		const otherEqual: PartialEq<number> = { eq: (left, right) => left === right };
+		expect(contains(pair, record, 3, start, end, equal, otherEqual)).toBe(false);
+		expect(handed).toHaveLength(5);
+		expect(handed[0]).toBe(3);
+		expect(handed[1]).toBe(start);
+		expect(handed[2]).toBe(end);
+		expect(handed[3]).toBe(equal);
+		expect(handed[4]).toBe(otherEqual);
 	});
 });
 

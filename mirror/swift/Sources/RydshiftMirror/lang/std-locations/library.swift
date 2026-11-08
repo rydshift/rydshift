@@ -45,6 +45,8 @@ public struct LibraryLocations: Sendable {
     public let ordClampDefault: Location
     public let futurePollAfterEnd: Location
     public let futurePinPoll: Location
+    public let tryIntoTryFrom: Location
+    public let tryFromInto: Location
     public let atomicReleaseLoad: Location
     public let atomicAcqRelLoad: Location
     public let atomicAcquireStore: Location
@@ -240,6 +242,8 @@ public struct LibraryLocations: Sendable {
         ordClampDefault: Location,
         futurePollAfterEnd: Location,
         futurePinPoll: Location,
+        tryIntoTryFrom: Location,
+        tryFromInto: Location,
         atomicReleaseLoad: Location,
         atomicAcqRelLoad: Location,
         atomicAcquireStore: Location,
@@ -434,6 +438,8 @@ public struct LibraryLocations: Sendable {
         self.ordClampDefault = ordClampDefault
         self.futurePollAfterEnd = futurePollAfterEnd
         self.futurePinPoll = futurePinPoll
+        self.tryIntoTryFrom = tryIntoTryFrom
+        self.tryFromInto = tryFromInto
         self.atomicReleaseLoad = atomicReleaseLoad
         self.atomicAcqRelLoad = atomicAcqRelLoad
         self.atomicAcquireStore = atomicAcquireStore

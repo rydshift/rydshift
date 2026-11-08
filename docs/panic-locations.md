@@ -35,8 +35,9 @@ conformance runner holds each panic's header to Rust's.
 - **A trait's method that an impl tracks.** `TraitMethod::caller` (`RequirementCaller`) says
   whether a call of it hands the location: `Tracked` where the trait declares it
   `#[track_caller]`, `ImplTracked` where only an impl in the trait's own crate does (for a
-  trait of the standard library's, in any of its crates), so every crate that sees the trait
-  agrees. A call through a bound hands the location of the call; an
+  trait of the standard library's, in any of its crates), or where a public user trait may gain
+  a tracked impl in another crate, so every crate that sees the trait agrees. A call through a
+  bound hands the location of the call; an
   impl that does not track ignores it. Through a trait object Rust hands nothing for
   `ImplTracked`: the vtable holds a shim that calls a tracked impl with its own definition
   (`CallerKind::Tracked`'s `definition`). The same definition-location overload meets a standard
@@ -51,8 +52,12 @@ conformance runner holds each panic's header to Rust's.
   that code's own call; made a trait object, its shim hands the function trait method's line.
   Iterator `map` hands the closure the core source line recorded as `mapClosureCall` by the
   location oracle, matching the call Rust performs inside the adapter.
-  Swift represents a tracked callable with a trailing location while it is stored, and adapts it
-  at generic and existential boundaries. A function-pointer coercion remains refused because
+  The driver gives a call of what may be tracked, a type parameter or a `dyn`, its locations
+  whatever it holds. TypeScript hands them to anything it calls through generic code or a `dyn`,
+  whose types take them as optional trailing parameters (a method signature, so a tracked
+  closure's required ones fit), and a closure that tracks nothing ignores them. Swift represents a
+  tracked callable with a trailing location while it is stored, and adapts it at generic and
+  existential boundaries, a box or a borrow of one included. A function-pointer coercion remains refused because
   rustc itself crashes while compiling it.
 - **A `#[track_caller]` async body.** It reports, at each step, the location the poll that
   resumed it was handed (`ClosureKind::Coroutine`'s `caller`). Every call of `Future::poll`,

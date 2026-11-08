@@ -1,0 +1,2373 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRefMut, Discriminant, HashMap, Reverse, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+import { drop_4 } from "./kit.ts";
+import type { Tick } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/assignments.rs", 63, 13);
+const panicSite1 = Location.at("tooling/testground/src/assignments.rs", 86, 9);
+const panicSite2 = Location.at("tooling/testground/src/assignments.rs", 104, 5);
+const panicSite3 = Location.at("tooling/testground/src/assignments.rs", 108, 5);
+const panicSite4 = Location.at("tooling/testground/src/assignments.rs", 109, 5);
+const panicSite5 = Location.at("tooling/testground/src/assignments.rs", 109, 18);
+const panicSite6 = Location.at("tooling/testground/src/assignments.rs", 115, 11);
+const panicSite7 = Location.at("tooling/testground/src/assignments.rs", 116, 31);
+const panicSite8 = Location.at("tooling/testground/src/assignments.rs", 117, 36);
+const panicSite9 = Location.at("tooling/testground/src/assignments.rs", 117, 49);
+const panicSite10 = Location.at("tooling/testground/src/assignments.rs", 117, 62);
+const panicSite11 = Location.at("tooling/testground/src/assignments.rs", 120, 9);
+const panicSite12 = Location.at("tooling/testground/src/assignments.rs", 120, 16);
+const panicSite13 = Location.at("tooling/testground/src/assignments.rs", 125, 10);
+const panicSite14 = Location.at("tooling/testground/src/assignments.rs", 126, 31);
+const panicSite15 = Location.at("tooling/testground/src/assignments.rs", 129, 5);
+const panicSite16 = Location.at("tooling/testground/src/assignments.rs", 147, 11);
+const panicSite17 = Location.at("tooling/testground/src/assignments.rs", 190, 5);
+const panicSite18 = Location.at("tooling/testground/src/assignments.rs", 191, 32);
+const panicSite19 = Location.at("tooling/testground/src/assignments.rs", 196, 11);
+const panicSite20 = Location.at("tooling/testground/src/assignments.rs", 197, 38);
+const panicSite21 = Location.at("tooling/testground/src/assignments.rs", 202, 12);
+const panicSite22 = Location.at("tooling/testground/src/assignments.rs", 203, 39);
+const panicSite23 = Location.at("tooling/testground/src/assignments.rs", 208, 5);
+const panicSite24 = Location.at("tooling/testground/src/assignments.rs", 209, 32);
+const panicSite25 = Location.at("tooling/testground/src/assignments.rs", 221, 11);
+const panicSite26 = Location.at("tooling/testground/src/assignments.rs", 222, 38);
+const panicSite27 = Location.at("tooling/testground/src/assignments.rs", 34, 5);
+const panicSite28 = Location.at("tooling/testground/src/assignments.rs", 40, 5);
+function dropGlue0(value: Tick): void {
+	drop_4(value);
+}
+function dropGlue1(value: Fragile): void {
+	drop(value);
+}
+function dropGlue2(value: Tick[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue3(value: Tick[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue4(value: Tick[][]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue3(element);
+	});
+}
+function dropGlue5(value: Shelf): void {
+	dropGlue3(value.slots);
+}
+function dropGlue6(value: Holder): void {
+	dropGlue0(value.inner);
+}
+function dropGlue7(value: Holder[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue6(element);
+	});
+}
+function dropGlue8(value: Option<Tick>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue9(value: RefCell<Tick>): void {
+	dropGlue0(RefCell.intoInner(value));
+}
+function dropGlue10(value: HashMap<number, Tick, RandomState>): void {
+	for (const entry of value) {
+		dropGlue0(entry[1]);
+	}
+}
+function dropGlue11(value: [Tick, Tick]): void {
+	let failure!: unknown;
+	try {
+		dropGlue0(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value[1]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue12(value: Holder[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue6(element);
+	});
+}
+function dropGlue13(value: Fragile[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+function dropGlue14(value: FragileHolder): void {
+	dropGlue1(value.inner);
+}
+function make(value: number): Tick {
+	let v!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["make ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: value } satisfies Tick;
+}
+function at(index2: number | bigint): number | bigint {
+	let v!: Arguments;
+	const args: [number | bigint] = [index2] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["index ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return index2;
+}
+type Shelf = {
+	slots: Tick[];
+};
+export function index(self: Shelf, index2: number | bigint, caller0: Location): Tick {
+	return Vec.index(self.slots, index2, caller0);
+}
+export function indexMut(self: Shelf, index2: number | bigint, caller0: Location): Tick {
+	let v!: Tick;
+	let v2!: Arguments;
+	const args: [number | bigint] = [index2] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["index_mut ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	v = Vec.index(self.slots, index2, caller0);
+	return v;
+}
+type Holder = {
+	inner: Tick;
+};
+const Holder = { set: function(self: Holder, value: Tick): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const old: Tick = self.inner;
+			self.inner = value;
+			dropGlue0(old);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(value);
+				}
+			}
+		}
+	}
+} };
+type Fragile = {
+	0: number;
+};
+export function drop(self: Fragile): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop fragile ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if ({
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self[0], 0)) {
+		let v2!: Arguments;
+		const args3: [number] = [self[0]] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["fragile ", " dropped"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2, panicSite0);
+	}
+}
+type FragileHolder = {
+	inner: Fragile;
+};
+function overwrite<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const old: T = Mem.replaceThrough(slot, value);
+			if (drop0 !== void 0) {
+				drop0(old);
+			}
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function overwriteTick(slot: Tick, value: Tick): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			{
+				let unwound = false;
+				try {
+					dropGlue0(slot);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Mem.replaceObject(slot, value);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Mem.replaceObject(slot, value);
+					}
+				}
+			}
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(value);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(value);
+				}
+			}
+		}
+	}
+}
+function overwriteFragile(slot: Fragile, value: Fragile): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			{
+				let unwound = false;
+				try {
+					dropGlue1(slot);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Mem.replaceObject(slot, value);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Mem.replaceObject(slot, value);
+					}
+				}
+			}
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue1(value);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue1(value);
+				}
+			}
+		}
+	}
+}
+function refused(value: number): Tick {
+	if (Cmp.gt(U8.PartialOrd, value, 200)) {
+		let v!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["refused ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v, panicSite1);
+	}
+	return { 0: value } satisfies Tick;
+}
+function late(assigned: boolean): undefined {
+	let slot!: Tick;
+	let live = false;
+	{
+		let unwound = false;
+		try {
+			if (assigned) {
+				const old: Tick = slot;
+				const was = live;
+				slot = make(190);
+				live = true;
+				if (was) {
+					dropGlue0(old);
+				}
+				let v!: Arguments;
+				const args: [number] = [slot[0]] satisfies [number];
+				const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+				v = Fmt.compose(["assigned ", "\n"], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v);
+			}
+			const old2: Tick = slot;
+			const was2 = live;
+			slot = make(191);
+			live = true;
+			if (was2) {
+				dropGlue0(old2);
+			}
+			let v2!: Arguments;
+			const args3: [number] = [slot[0]] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["late ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(slot);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(slot);
+				}
+			}
+		}
+	}
+}
+var SLOTCell: {
+	v: Option<Tick>;
+} | undefined;
+function SLOT(): {
+	v: Option<Tick>;
+} {
+	if (SLOTCell === void 0) {
+		SLOTCell = { v: null };
+	}
+	return SLOTCell;
+}
+function storeInSlice(values: Tick[] | SliceMut<Tick>, index2: number | bigint, value: Tick): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					const index3 = Vec.indexMut(values, IntegerCrossing.narrowHybrid(index2), panicSite2);
+					live2 = false;
+					const old: Tick = index3.v;
+					index3.v = value;
+					dropGlue0(old);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							dropGlue0(value);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							dropGlue0(value);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(value);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(value);
+				}
+			}
+		}
+	}
+}
+function replaced(array: Tick[]): number {
+	{
+		let unwound2 = false;
+		try {
+			const value: Tick = { 0: 9 } satisfies Tick;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					const index2 = Vec.indexMut(array, IntegerCrossing.narrowHybrid(0), panicSite3);
+					live = false;
+					const old: Tick = index2.v;
+					index2.v = value;
+					dropGlue0(old);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(value);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(value);
+						}
+					}
+				}
+			}
+			return U8.Add.add(Vec.index(array, IntegerCrossing.narrowHybrid(0), panicSite4)[0], Vec.index(array, IntegerCrossing.narrowHybrid(1), panicSite5)[0], panicSite4);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue2(array);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue2(array);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const held: Tick = { 0: 1 } satisfies Tick;
+	let s!: Tick;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = { 0: 2 } satisfies Tick;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const args: [number] = [replaced([held, s] satisfies Tick[])] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["array ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const s5: unknown = Vec.new() satisfies unknown;
+	const held3: Tick = { 0: 10 } satisfies Tick;
+	let s3!: Tick;
+	let s4!: Tick;
+	let live3 = true;
+	{
+		let unwound3 = false;
+		try {
+			const held2: Tick = { 0: 11 } satisfies Tick;
+			let s2!: Tick;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = { 0: 12 } satisfies Tick;
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			s3 = held2;
+			s4 = s2;
+			live3 = false;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live3) {
+					dropGlue0(held3);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live3) {
+					dropGlue0(held3);
+				}
+			}
+		}
+	}
+	let values: Tick[] = Vec.made([
+		held3,
+		s3,
+		s4
+	] satisfies Tick[], {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Tick",
+		identity: "0bfd127cc32dd230684238183f76b188",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let live4 = true;
+	{
+		let unwound40 = false;
+		try {
+			const value: Tick = make(21);
+			let live5 = true;
+			{
+				let unwound5 = false;
+				try {
+					const place: Tick = Vec.index(values, at(1), panicSite6);
+					live5 = false;
+					{
+						let unwound4 = false;
+						try {
+							dropGlue0(place);
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								Mem.replaceObject(place, value);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								Mem.replaceObject(place, value);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live5) {
+							dropGlue0(value);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live5) {
+							dropGlue0(value);
+						}
+					}
+				}
+			}
+			storeInSlice(Vec.indexMutRange(values, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite7), 1, make(32));
+			let v2!: Arguments;
+			const args3: [number, number, number] = [
+				Vec.index(values, 0, panicSite8)[0],
+				Vec.index(values, 1, panicSite9)[0],
+				Vec.index(values, 2, panicSite10)[0]
+			] satisfies [number, number, number];
+			const args4: Argument[] = [
+				Fmt.arg(args3[0], U8.Display.fmt),
+				Fmt.arg(args3[1], U8.Display.fmt),
+				Fmt.arg(args3[2], U8.Display.fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"vec ",
+				" ",
+				" ",
+				"\n"
+			], args4, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v2);
+			live4 = false;
+			dropGlue3(values);
+			const s9: unknown = Vec.new() satisfies unknown;
+			const s7: unknown = Vec.new() satisfies unknown;
+			const held4: Tick = { 0: 40 } satisfies Tick;
+			let s6!: Tick;
+			let live6 = true;
+			{
+				let unwound6 = false;
+				try {
+					s6 = { 0: 41 } satisfies Tick;
+					live6 = false;
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (live6) {
+							dropGlue0(held4);
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (live6) {
+							dropGlue0(held4);
+						}
+					}
+				}
+			}
+			const held5: Tick[] = Vec.made([held4, s6] satisfies Tick[], {
+				size: 1,
+				align: 1,
+				copy: false,
+				freeze: true,
+				name: "testground::kit::Tick",
+				identity: "0bfd127cc32dd230684238183f76b188",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let s8!: Tick[];
+			let live7 = true;
+			{
+				let unwound7 = false;
+				try {
+					s8 = Vec.made([{ 0: 42 } satisfies Tick] satisfies Tick[], {
+						size: 1,
+						align: 1,
+						copy: false,
+						freeze: true,
+						name: "testground::kit::Tick",
+						identity: "0bfd127cc32dd230684238183f76b188",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					live7 = false;
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live7) {
+							dropGlue3(held5);
+						}
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						if (live7) {
+							dropGlue3(held5);
+						}
+					}
+				}
+			}
+			let grid: Tick[][] = Vec.made([held5, s8] satisfies Tick[][], {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::vec::Vec<testground::kit::Tick>",
+				identity: "ea3e63c7bab7d26572ab97f610c5a4c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let live8 = true;
+			{
+				let unwound39 = false;
+				try {
+					const value2: Tick = make(51);
+					let live9 = true;
+					{
+						let unwound9 = false;
+						try {
+							const place2: Tick = Vec.index(Vec.index(grid, at(0), panicSite11), at(1), panicSite12);
+							live9 = false;
+							{
+								let unwound8 = false;
+								try {
+									dropGlue0(place2);
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										Mem.replaceObject(place2, value2);
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										Mem.replaceObject(place2, value2);
+									}
+								}
+							}
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								if (live9) {
+									dropGlue0(value2);
+								}
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								if (live9) {
+									dropGlue0(value2);
+								}
+							}
+						}
+					}
+					live8 = false;
+					dropGlue4(grid);
+					const s11: unknown = Vec.new() satisfies unknown;
+					const held6: Tick = { 0: 60 } satisfies Tick;
+					let s10!: Tick;
+					let live10 = true;
+					{
+						let unwound10 = false;
+						try {
+							s10 = { 0: 61 } satisfies Tick;
+							live10 = false;
+						} catch (thrown10) {
+							unwound10 = true;
+							unwinding(thrown10, () => {
+								if (live10) {
+									dropGlue0(held6);
+								}
+							});
+							throw thrown10;
+						} finally {
+							if (!unwound10) {
+								if (live10) {
+									dropGlue0(held6);
+								}
+							}
+						}
+					}
+					let shelf: Shelf = { slots: Vec.made([held6, s10] satisfies Tick[], {
+						size: 1,
+						align: 1,
+						copy: false,
+						freeze: true,
+						name: "testground::kit::Tick",
+						identity: "0bfd127cc32dd230684238183f76b188",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}) } satisfies Shelf;
+					let live11 = true;
+					{
+						let unwound38 = false;
+						try {
+							const value3: Tick = make(71);
+							let live12 = true;
+							{
+								let unwound12 = false;
+								try {
+									const place3: Tick = indexMut(shelf, at(1), panicSite13);
+									live12 = false;
+									{
+										let unwound11 = false;
+										try {
+											dropGlue0(place3);
+										} catch (thrown11) {
+											unwound11 = true;
+											unwinding(thrown11, () => {
+												Mem.replaceObject(place3, value3);
+											});
+											throw thrown11;
+										} finally {
+											if (!unwound11) {
+												Mem.replaceObject(place3, value3);
+											}
+										}
+									}
+								} catch (thrown12) {
+									unwound12 = true;
+									unwinding(thrown12, () => {
+										if (live12) {
+											dropGlue0(value3);
+										}
+									});
+									throw thrown12;
+								} finally {
+									if (!unwound12) {
+										if (live12) {
+											dropGlue0(value3);
+										}
+									}
+								}
+							}
+							let v3!: Arguments;
+							const args5: [number] = [index(shelf, 1, panicSite14)[0]] satisfies [number];
+							const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["shelf ", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							live11 = false;
+							dropGlue5(shelf);
+							const held7: Holder = { inner: { 0: 80 } satisfies Tick } satisfies Holder;
+							let s12!: Holder;
+							let live13 = true;
+							{
+								let unwound13 = false;
+								try {
+									s12 = { inner: { 0: 81 } satisfies Tick } satisfies Holder;
+									live13 = false;
+								} catch (thrown13) {
+									unwound13 = true;
+									unwinding(thrown13, () => {
+										if (live13) {
+											dropGlue6(held7);
+										}
+									});
+									throw thrown13;
+								} finally {
+									if (!unwound13) {
+										if (live13) {
+											dropGlue6(held7);
+										}
+									}
+								}
+							}
+							let holders: Holder[] = [held7, s12] satisfies Holder[];
+							let live14 = true;
+							{
+								let unwound37 = false;
+								try {
+									const value4: Tick = make(90);
+									let live15 = true;
+									{
+										let unwound14 = false;
+										try {
+											const place4: Holder = Vec.indexMut(holders, IntegerCrossing.narrowHybrid(at(0)), panicSite15).v;
+											live15 = false;
+											const old: Tick = place4.inner;
+											place4.inner = value4;
+											dropGlue0(old);
+										} catch (thrown14) {
+											unwound14 = true;
+											unwinding(thrown14, () => {
+												if (live15) {
+													dropGlue0(value4);
+												}
+											});
+											throw thrown14;
+										} finally {
+											if (!unwound14) {
+												if (live15) {
+													dropGlue0(value4);
+												}
+											}
+										}
+									}
+									live14 = false;
+									dropGlue7(holders);
+									let wrapped: Reverse<Tick> = Reverse.new({ 0: 100 } satisfies Tick);
+									let live16 = true;
+									{
+										let unwound36 = false;
+										try {
+											const value5: Tick = make(101);
+											const old2: Tick = wrapped[0];
+											wrapped[0] = value5;
+											dropGlue0(old2);
+											live16 = false;
+											dropGlue0(wrapped[0]);
+											const value6: Option<Tick> = some(make(110));
+											const old3: Option<Tick> = SLOT().v;
+											SLOT().v = value6;
+											dropGlue8(old3);
+											const value7: Option<Tick> = some(make(111));
+											const old4: Option<Tick> = SLOT().v;
+											SLOT().v = value7;
+											dropGlue8(old4);
+											const old5: Option<Tick> = SLOT().v;
+											SLOT().v = null;
+											dropGlue8(old5);
+											let slot: Tick = { 0: 120 } satisfies Tick;
+											let live17 = true;
+											{
+												let unwound35 = false;
+												try {
+													overwriteTick(slot, make(121));
+													overwrite<Tick>(slot, make(122), dropGlue0);
+													live17 = false;
+													dropGlue0(slot);
+													let boxed: Tick = { 0: 130 } satisfies Tick;
+													let live18 = true;
+													{
+														let unwound34 = false;
+														try {
+															const value8: Tick = make(131);
+															const old6: Tick = boxed;
+															boxed = value8;
+															dropGlue0(old6);
+															live18 = false;
+															dropGlue0(boxed);
+															const cell: RefCell<Tick> = RefCell.new({ 0: 140 } satisfies Tick);
+															let live19 = true;
+															{
+																let unwound33 = false;
+																try {
+																	let tmp!: BorrowRefMut<Tick> | undefined;
+																	{
+																		let unwound17 = false;
+																		try {
+																			const value9: Tick = make(141);
+																			let live20 = true;
+																			{
+																				let unwound16 = false;
+																				try {
+																					const t: BorrowRefMut<Tick> = RefCell.borrowMut(cell, panicSite16);
+																					tmp = t;
+																					const place5: Tick = t.v;
+																					live20 = false;
+																					{
+																						let unwound15 = false;
+																						try {
+																							dropGlue0(place5);
+																						} catch (thrown15) {
+																							unwound15 = true;
+																							unwinding(thrown15, () => {
+																								Mem.replaceObject(place5, value9);
+																							});
+																							throw thrown15;
+																						} finally {
+																							if (!unwound15) {
+																								Mem.replaceObject(place5, value9);
+																							}
+																						}
+																					}
+																				} catch (thrown16) {
+																					unwound16 = true;
+																					unwinding(thrown16, () => {
+																						if (live20) {
+																							dropGlue0(value9);
+																						}
+																					});
+																					throw thrown16;
+																				} finally {
+																					if (!unwound16) {
+																						if (live20) {
+																							dropGlue0(value9);
+																						}
+																					}
+																				}
+																			}
+																		} catch (thrown17) {
+																			unwound17 = true;
+																			unwinding(thrown17, () => {
+																				if (tmp !== void 0) {
+																					BorrowRefMut.drop(tmp);
+																				}
+																			});
+																			throw thrown17;
+																		} finally {
+																			if (!unwound17) {
+																				if (tmp !== void 0) {
+																					BorrowRefMut.drop(tmp);
+																				}
+																			}
+																		}
+																	}
+																	live19 = false;
+																	dropGlue9(cell);
+																	const s14: unknown = Vec.new() satisfies unknown;
+																	const held8: Tick = { 0: 150 } satisfies Tick;
+																	let s13!: Tick;
+																	let live21 = true;
+																	{
+																		let unwound18 = false;
+																		try {
+																			s13 = { 0: 151 } satisfies Tick;
+																			live21 = false;
+																		} catch (thrown18) {
+																			unwound18 = true;
+																			unwinding(thrown18, () => {
+																				if (live21) {
+																					dropGlue0(held8);
+																				}
+																			});
+																			throw thrown18;
+																		} finally {
+																			if (!unwound18) {
+																				if (live21) {
+																					dropGlue0(held8);
+																				}
+																			}
+																		}
+																	}
+																	let values2: Tick[] = Vec.made([held8, s13] satisfies Tick[], {
+																		size: 1,
+																		align: 1,
+																		copy: false,
+																		freeze: true,
+																		name: "testground::kit::Tick",
+																		identity: "0bfd127cc32dd230684238183f76b188",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	});
+																	let live22 = true;
+																	{
+																		let unwound32 = false;
+																		try {
+																			let second!: Tick;
+																			let patternValue: Option<Tick> = Vec.get(values2, IntegerCrossing.narrowHybrid(at(1)));
+																			if (true && patternValue !== null && (second = patternValue, true)) {
+																				const value10: Tick = make(152);
+																				{
+																					let unwound19 = false;
+																					try {
+																						dropGlue0(second);
+																					} catch (thrown19) {
+																						unwound19 = true;
+																						unwinding(thrown19, () => {
+																							Mem.replaceObject(second, value10);
+																						});
+																						throw thrown19;
+																					} finally {
+																						if (!unwound19) {
+																							Mem.replaceObject(second, value10);
+																						}
+																					}
+																				}
+																			}
+																			let first!: Tick;
+																			let patternValue2: Option<Tick> = Vec.first(values2);
+																			if (true && patternValue2 !== null && (first = patternValue2, true)) {
+																				const value11: Tick = make(153);
+																				{
+																					let unwound20 = false;
+																					try {
+																						dropGlue0(first);
+																					} catch (thrown20) {
+																						unwound20 = true;
+																						unwinding(thrown20, () => {
+																							Mem.replaceObject(first, value11);
+																						});
+																						throw thrown20;
+																					} finally {
+																						if (!unwound20) {
+																							Mem.replaceObject(first, value11);
+																						}
+																					}
+																				}
+																			}
+																			live22 = false;
+																			dropGlue3(values2);
+																			let map: HashMap<number, Tick, RandomState> = HashMap.from([[1, { 0: 160 } satisfies Tick] satisfies [number, Tick]] satisfies [number, Tick][], I32.Hash, {
+																				...I32.PartialEq,
+																				isEq: true
+																			}, {
+																				size: 8,
+																				align: 4,
+																				copy: false,
+																				freeze: true,
+																				name: "(i32, testground::kit::Tick)",
+																				identity: "c8b4c01aebe8b2ca0d06c638869c6b03",
+																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																			}, HashMap.WIDE, { value: dropGlue0 });
+																			let live23 = true;
+																			{
+																				let unwound31 = false;
+																				try {
+																					let value12!: Tick;
+																					let patternValue3: Option<Tick> = HashMap.getBorrowed(map, 1, { borrow: (value: number) => {
+																						return value;
+																					} }, I32.Hash, {
+																						...I32.PartialEq,
+																						isEq: true
+																					}, RandomState.BuildHasher);
+																					if (true && patternValue3 !== null && (value12 = patternValue3, true)) {
+																						const value13: Tick = make(161);
+																						{
+																							let unwound21 = false;
+																							try {
+																								dropGlue0(value12);
+																							} catch (thrown21) {
+																								unwound21 = true;
+																								unwinding(thrown21, () => {
+																									Mem.replaceObject(value12, value13);
+																								});
+																								throw thrown21;
+																							} finally {
+																								if (!unwound21) {
+																									Mem.replaceObject(value12, value13);
+																								}
+																							}
+																						}
+																					}
+																					live23 = false;
+																					dropGlue10(map);
+																					let optional: Option<Tick> = some({ 0: 165 } satisfies Tick);
+																					let live24 = true;
+																					{
+																						let unwound30 = false;
+																						try {
+																							let inner!: Tick;
+																							let patternValue4: Option<Tick> = Option.asMut(ref(() => {
+																								return optional;
+																							}, (value14: Option<Tick>) => {
+																								optional = value14;
+																							}), false);
+																							if (true && patternValue4 !== null && (inner = patternValue4, true)) {
+																								const value15: Tick = make(166);
+																								{
+																									let unwound22 = false;
+																									try {
+																										dropGlue0(inner);
+																									} catch (thrown22) {
+																										unwound22 = true;
+																										unwinding(thrown22, () => {
+																											Mem.replaceObject(inner, value15);
+																										});
+																										throw thrown22;
+																									} finally {
+																										if (!unwound22) {
+																											Mem.replaceObject(inner, value15);
+																										}
+																									}
+																								}
+																							}
+																							live24 = false;
+																							dropGlue8(optional);
+																							let held9: Tick = { 0: 170 } satisfies Tick;
+																							let live25 = true;
+																							{
+																								let unwound29 = false;
+																								try {
+																									let set: {
+																										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): undefined;
+																									}["call"] = (value16: Tick): undefined => {
+																										let live26 = true;
+																										{
+																											let unwound23 = false;
+																											try {
+																												live26 = false;
+																												const old7: Tick = held9;
+																												const was = live25;
+																												held9 = value16;
+																												live25 = true;
+																												if (was) {
+																													dropGlue0(old7);
+																												}
+																												return;
+																											} catch (thrown23) {
+																												unwound23 = true;
+																												unwinding(thrown23, () => {
+																													if (live26) {
+																														dropGlue0(value16);
+																													}
+																												});
+																												throw thrown23;
+																											} finally {
+																												if (!unwound23) {
+																													if (live26) {
+																														dropGlue0(value16);
+																													}
+																												}
+																											}
+																										}
+																									};
+																									ref(() => {
+																										return set;
+																									}, (value17: {
+																										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): undefined;
+																									}["call"]) => {
+																										set = value17;
+																									}).v(make(171));
+																									ref(() => {
+																										return set;
+																									}, (value18: {
+																										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): undefined;
+																									}["call"]) => {
+																										set = value18;
+																									}).v(make(172));
+																									let v4!: Arguments;
+																									const args7: [number] = [held9[0]] satisfies [number];
+																									const args8: Argument[] = [Fmt.arg(args7[0], U8.Display.fmt)] satisfies Argument[];
+																									v4 = Fmt.compose(["held ", "\n"], args8, [{
+																										arg: 0,
+																										fill: " ",
+																										align: null,
+																										sign: null,
+																										alternate: false,
+																										zeroPad: false,
+																										width: null,
+																										precision: null,
+																										debugHex: null
+																									}]);
+																									print(v4);
+																									live25 = false;
+																									dropGlue0(held9);
+																									let holder: Holder = { inner: { 0: 175 } satisfies Tick } satisfies Holder;
+																									let live27 = true;
+																									{
+																										let unwound28 = false;
+																										try {
+																											Holder.set(holder, make(176));
+																											live27 = false;
+																											dropGlue6(holder);
+																											const held10: Tick = { 0: 180 } satisfies Tick;
+																											let s15!: Tick;
+																											let live28 = true;
+																											{
+																												let unwound24 = false;
+																												try {
+																													s15 = { 0: 181 } satisfies Tick;
+																													live28 = false;
+																												} catch (thrown24) {
+																													unwound24 = true;
+																													unwinding(thrown24, () => {
+																														if (live28) {
+																															dropGlue0(held10);
+																														}
+																													});
+																													throw thrown24;
+																												} finally {
+																													if (!unwound24) {
+																														if (live28) {
+																															dropGlue0(held10);
+																														}
+																													}
+																												}
+																											}
+																											let tuple: [Tick, Tick] = [held10, s15] satisfies [Tick, Tick];
+																											let live29 = true;
+																											let moved = false;
+																											{
+																												let unwound27 = false;
+																												try {
+																													moved = true;
+																													const taken: Tick = tuple[0];
+																													let live30 = true;
+																													{
+																														let unwound26 = false;
+																														try {
+																															const value19: Tick = make(182);
+																															const old8: Tick = tuple[0];
+																															tuple[0] = value19;
+																															{
+																																let unwound25 = false;
+																																try {
+																																	if (!moved) {
+																																		dropGlue0(old8);
+																																	}
+																																} catch (thrown25) {
+																																	unwound25 = true;
+																																	unwinding(thrown25, () => {
+																																		moved = false;
+																																	});
+																																	throw thrown25;
+																																} finally {
+																																	if (!unwound25) {
+																																		moved = false;
+																																	}
+																																}
+																															}
+																															const value20: Tick = make(183);
+																															const old9: Tick = tuple[1];
+																															tuple[1] = value20;
+																															dropGlue0(old9);
+																															let v5!: Arguments;
+																															const args9: [number, number, number] = [
+																																taken[0],
+																																tuple[0][0],
+																																tuple[1][0]
+																															] satisfies [number, number, number];
+																															const args10: Argument[] = [
+																																Fmt.arg(args9[0], U8.Display.fmt),
+																																Fmt.arg(args9[1], U8.Display.fmt),
+																																Fmt.arg(args9[2], U8.Display.fmt)
+																															] satisfies Argument[];
+																															v5 = Fmt.compose([
+																																"taken ",
+																																" tuple ",
+																																" ",
+																																"\n"
+																															], args10, [
+																																{
+																																	arg: 0,
+																																	fill: " ",
+																																	align: null,
+																																	sign: null,
+																																	alternate: false,
+																																	zeroPad: false,
+																																	width: null,
+																																	precision: null,
+																																	debugHex: null
+																																},
+																																{
+																																	arg: 1,
+																																	fill: " ",
+																																	align: null,
+																																	sign: null,
+																																	alternate: false,
+																																	zeroPad: false,
+																																	width: null,
+																																	precision: null,
+																																	debugHex: null
+																																},
+																																{
+																																	arg: 2,
+																																	fill: " ",
+																																	align: null,
+																																	sign: null,
+																																	alternate: false,
+																																	zeroPad: false,
+																																	width: null,
+																																	precision: null,
+																																	debugHex: null
+																																}
+																															]);
+																															print(v5);
+																															live30 = false;
+																															dropGlue0(taken);
+																															live29 = false;
+																															dropGlue11(tuple);
+																															late(true);
+																															late(false);
+																															print(Fmt.compose(["end\n"], [], []));
+																															return;
+																														} catch (thrown26) {
+																															unwound26 = true;
+																															unwinding(thrown26, () => {
+																																if (live30) {
+																																	dropGlue0(taken);
+																																}
+																															});
+																															throw thrown26;
+																														} finally {
+																															if (!unwound26) {
+																																if (live30) {
+																																	dropGlue0(taken);
+																																}
+																															}
+																														}
+																													}
+																												} catch (thrown27) {
+																													unwound27 = true;
+																													unwinding(thrown27, () => {
+																														if (live29) {
+																															if (!moved) {
+																																dropGlue0(tuple[0]);
+																															}
+																															dropGlue0(tuple[1]);
+																														}
+																													});
+																													throw thrown27;
+																												} finally {
+																													if (!unwound27) {
+																														if (live29) {
+																															if (!moved) {
+																																dropGlue0(tuple[0]);
+																															}
+																															dropGlue0(tuple[1]);
+																														}
+																													}
+																												}
+																											}
+																										} catch (thrown28) {
+																											unwound28 = true;
+																											unwinding(thrown28, () => {
+																												if (live27) {
+																													dropGlue6(holder);
+																												}
+																											});
+																											throw thrown28;
+																										} finally {
+																											if (!unwound28) {
+																												if (live27) {
+																													dropGlue6(holder);
+																												}
+																											}
+																										}
+																									}
+																								} catch (thrown29) {
+																									unwound29 = true;
+																									unwinding(thrown29, () => {
+																										if (live25) {
+																											dropGlue0(held9);
+																										}
+																									});
+																									throw thrown29;
+																								} finally {
+																									if (!unwound29) {
+																										if (live25) {
+																											dropGlue0(held9);
+																										}
+																									}
+																								}
+																							}
+																						} catch (thrown30) {
+																							unwound30 = true;
+																							unwinding(thrown30, () => {
+																								if (live24) {
+																									dropGlue8(optional);
+																								}
+																							});
+																							throw thrown30;
+																						} finally {
+																							if (!unwound30) {
+																								if (live24) {
+																									dropGlue8(optional);
+																								}
+																							}
+																						}
+																					}
+																				} catch (thrown31) {
+																					unwound31 = true;
+																					unwinding(thrown31, () => {
+																						if (live23) {
+																							dropGlue10(map);
+																						}
+																					});
+																					throw thrown31;
+																				} finally {
+																					if (!unwound31) {
+																						if (live23) {
+																							dropGlue10(map);
+																						}
+																					}
+																				}
+																			}
+																		} catch (thrown32) {
+																			unwound32 = true;
+																			unwinding(thrown32, () => {
+																				if (live22) {
+																					dropGlue3(values2);
+																				}
+																			});
+																			throw thrown32;
+																		} finally {
+																			if (!unwound32) {
+																				if (live22) {
+																					dropGlue3(values2);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown33) {
+																	unwound33 = true;
+																	unwinding(thrown33, () => {
+																		if (live19) {
+																			dropGlue9(cell);
+																		}
+																	});
+																	throw thrown33;
+																} finally {
+																	if (!unwound33) {
+																		if (live19) {
+																			dropGlue9(cell);
+																		}
+																	}
+																}
+															}
+														} catch (thrown34) {
+															unwound34 = true;
+															unwinding(thrown34, () => {
+																if (live18) {
+																	dropGlue0(boxed);
+																}
+															});
+															throw thrown34;
+														} finally {
+															if (!unwound34) {
+																if (live18) {
+																	dropGlue0(boxed);
+																}
+															}
+														}
+													}
+												} catch (thrown35) {
+													unwound35 = true;
+													unwinding(thrown35, () => {
+														if (live17) {
+															dropGlue0(slot);
+														}
+													});
+													throw thrown35;
+												} finally {
+													if (!unwound35) {
+														if (live17) {
+															dropGlue0(slot);
+														}
+													}
+												}
+											}
+										} catch (thrown36) {
+											unwound36 = true;
+											unwinding(thrown36, () => {
+												if (live16) {
+													dropGlue0(wrapped[0]);
+												}
+											});
+											throw thrown36;
+										} finally {
+											if (!unwound36) {
+												if (live16) {
+													dropGlue0(wrapped[0]);
+												}
+											}
+										}
+									}
+								} catch (thrown37) {
+									unwound37 = true;
+									unwinding(thrown37, () => {
+										if (live14) {
+											dropGlue7(holders);
+										}
+									});
+									throw thrown37;
+								} finally {
+									if (!unwound37) {
+										if (live14) {
+											dropGlue7(holders);
+										}
+									}
+								}
+							}
+						} catch (thrown38) {
+							unwound38 = true;
+							unwinding(thrown38, () => {
+								if (live11) {
+									dropGlue5(shelf);
+								}
+							});
+							throw thrown38;
+						} finally {
+							if (!unwound38) {
+								if (live11) {
+									dropGlue5(shelf);
+								}
+							}
+						}
+					}
+				} catch (thrown39) {
+					unwound39 = true;
+					unwinding(thrown39, () => {
+						if (live8) {
+							dropGlue4(grid);
+						}
+					});
+					throw thrown39;
+				} finally {
+					if (!unwound39) {
+						if (live8) {
+							dropGlue4(grid);
+						}
+					}
+				}
+			}
+		} catch (thrown40) {
+			unwound40 = true;
+			unwinding(thrown40, () => {
+				if (live4) {
+					dropGlue3(values);
+				}
+			});
+			throw thrown40;
+		} finally {
+			if (!unwound40) {
+				if (live4) {
+					dropGlue3(values);
+				}
+			}
+		}
+	}
+}
+export function panicCaseArrayIndex(): undefined {
+	const held: Tick = { 0: 1 } satisfies Tick;
+	let s!: Tick;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = { 0: 2 } satisfies Tick;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	let values: Tick[] = [held, s] satisfies Tick[];
+	{
+		let unwound3 = false;
+		try {
+			const value: Tick = make(3);
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					const index2 = Vec.indexMut(values, IntegerCrossing.narrowHybrid(at(5)), panicSite17);
+					live2 = false;
+					const old: Tick = index2.v;
+					index2.v = value;
+					dropGlue0(old);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(value);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(value);
+						}
+					}
+				}
+			}
+			let v!: Arguments;
+			const args: [number] = [Vec.index(values, IntegerCrossing.narrowHybrid(0), panicSite18)[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["unreachable ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue2(values);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue2(values);
+			}
+		}
+	}
+}
+export function panicCaseVecIndex(): undefined {
+	let values: Tick[] = Vec.made(Vec.from([{ 0: 1 } satisfies Tick] satisfies Tick[]), {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Tick",
+		identity: "0bfd127cc32dd230684238183f76b188",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound3 = false;
+		try {
+			const value: Tick = make(4);
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const place: Tick = Vec.index(values, at(1), panicSite19);
+					live = false;
+					{
+						let unwound = false;
+						try {
+							dropGlue0(place);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Mem.replaceObject(place, value);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Mem.replaceObject(place, value);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(value);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(value);
+						}
+					}
+				}
+			}
+			let v!: Arguments;
+			const args: [number] = [Vec.index(values, 0, panicSite20)[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["unreachable ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue3(values);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue3(values);
+			}
+		}
+	}
+}
+export function panicCaseFieldBehindIndex(): undefined {
+	let holders: Holder[] = Vec.made(Vec.from([{ inner: { 0: 5 } satisfies Tick } satisfies Holder] satisfies Holder[]), {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::assignments::Holder",
+		identity: "683839248bcb55645262879adb3ac60e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound2 = false;
+		try {
+			const value: Tick = make(6);
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					const place: Holder = Vec.index(holders, at(3), panicSite21);
+					live = false;
+					const old: Tick = place.inner;
+					place.inner = value;
+					dropGlue0(old);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(value);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(value);
+						}
+					}
+				}
+			}
+			let v!: Arguments;
+			const args: [number] = [Vec.index(holders, 0, panicSite22).inner[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["unreachable ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue12(holders);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue12(holders);
+			}
+		}
+	}
+}
+export function panicCaseValuePanics(): undefined {
+	const held: Tick = { 0: 1 } satisfies Tick;
+	let s!: Tick;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = { 0: 2 } satisfies Tick;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	let values: Tick[] = [held, s] satisfies Tick[];
+	{
+		let unwound3 = false;
+		try {
+			const value: Tick = refused(201);
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					const index2 = Vec.indexMut(values, IntegerCrossing.narrowHybrid(at(0)), panicSite23);
+					live2 = false;
+					const old: Tick = index2.v;
+					index2.v = value;
+					dropGlue0(old);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(value);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(value);
+						}
+					}
+				}
+			}
+			let v!: Arguments;
+			const args: [number] = [Vec.index(values, IntegerCrossing.narrowHybrid(0), panicSite24)[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["unreachable ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue2(values);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue2(values);
+			}
+		}
+	}
+}
+export function panicCaseDestructorInLocal(): undefined {
+	let slot: Fragile = { 0: 0 } satisfies Fragile;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [number] = [slot[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["slot ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const old: Fragile = slot;
+			slot = { 0: 1 } satisfies Fragile;
+			dropGlue1(old);
+			let v2!: Arguments;
+			const args3: [number] = [slot[0]] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(slot);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(slot);
+			}
+		}
+	}
+}
+export function panicCaseDestructorInElement(): undefined {
+	const held: Fragile = { 0: 0 } satisfies Fragile;
+	let s!: Fragile;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = { 0: 2 } satisfies Fragile;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(held);
+				}
+			}
+		}
+	}
+	let values: Fragile[] = Vec.made(Vec.from([held, s] satisfies Fragile[]), {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::assignments::Fragile",
+		identity: "b7f92c8ecfcdd4e3faa1a4c43bf7bf59",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound4 = false;
+		try {
+			const value: Fragile = { 0: 3 } satisfies Fragile;
+			let live2 = true;
+			{
+				let unwound3 = false;
+				try {
+					const place: Fragile = Vec.index(values, at(0), panicSite25);
+					live2 = false;
+					{
+						let unwound2 = false;
+						try {
+							dropGlue1(place);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								Mem.replaceObject(place, value);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								Mem.replaceObject(place, value);
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							dropGlue1(value);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live2) {
+							dropGlue1(value);
+						}
+					}
+				}
+			}
+			let v!: Arguments;
+			const args: [number] = [Vec.index(values, 0, panicSite26)[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["unreachable ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue13(values);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue13(values);
+			}
+		}
+	}
+}
+export function panicCaseDestructorThroughReference(): undefined {
+	let slot: Fragile = { 0: 0 } satisfies Fragile;
+	{
+		let unwound = false;
+		try {
+			overwriteFragile(slot, { 0: 4 } satisfies Fragile);
+			let v!: Arguments;
+			const args: [number] = [slot[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["unreachable ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(slot);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(slot);
+			}
+		}
+	}
+}
+export function panicCaseDestructorThroughGenericReference(): undefined {
+	let slot: Fragile = { 0: 0 } satisfies Fragile;
+	{
+		let unwound = false;
+		try {
+			overwrite<Fragile>(slot, { 0: 5 } satisfies Fragile, dropGlue1);
+			let v!: Arguments;
+			const args: [number] = [slot[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["unreachable ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(slot);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(slot);
+			}
+		}
+	}
+}
+export function panicCaseDestructorInField(): undefined {
+	let holder: FragileHolder = { inner: { 0: 0 } satisfies Fragile } satisfies FragileHolder;
+	{
+		let unwound = false;
+		try {
+			const value: Fragile = { 0: 6 } satisfies Fragile;
+			const old: Fragile = holder.inner;
+			holder.inner = value;
+			dropGlue1(old);
+			let v!: Arguments;
+			const args: [number] = [holder.inner[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["unreachable ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue14(holder);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue14(holder);
+			}
+		}
+	}
+}
+export function panicCaseDestructorInBox(): undefined {
+	let boxed: Fragile = { 0: 0 } satisfies Fragile;
+	{
+		let unwound = false;
+		try {
+			const value: Fragile = { 0: 7 } satisfies Fragile;
+			const old: Fragile = boxed;
+			boxed = value;
+			dropGlue1(old);
+			let v!: Arguments;
+			const args: [number] = [boxed[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["unreachable ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(boxed);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(boxed);
+			}
+		}
+	}
+}
+export const impl0 = {
+	index: (arg0: Shelf, arg1: number | bigint, caller0?: Location) => {
+		return index(arg0, arg1, caller0 ?? panicSite27);
+	},
+	Output_drop: dropGlue0
+};
+export const impl1 = { indexMut: (arg0: Shelf | Ref<Shelf>, arg1: number | bigint, caller0?: Location) => {
+	return indexMut(deref(arg0), arg1, caller0 ?? panicSite28);
+} };

@@ -9,7 +9,9 @@ use crate::SwiftCodegen;
 use crate::body::locations::location_literal;
 use crate::paths;
 use crate::runtime::{Runtime, panics};
-use crate::swift::{Argument, Declaration, Expression, Function, Statement, Type as SwiftType};
+use crate::swift::{
+    Argument, Declaration, Expression, Function, Literal, Statement, Type as SwiftType,
+};
 use crate::witnesses::names::type_id_value;
 
 /// The static of a crate's root module that holds its table of the standard library's panic
@@ -155,6 +157,66 @@ impl SwiftCodegen<'_> {
             fields.push(Argument {
                 label: Some("payloads".to_owned()),
                 value: payloads,
+            });
+        }
+        // rustc's identity of each instance of a composed type generic code reads the identity
+        // of, flattened as the runtime's `ComposedIdentities` reads it.
+        if !self.context.krate.composed_identities.is_empty() {
+            let mut words = Vec::new();
+            for entry in &self.context.krate.composed_identities {
+                words.extend([entry.template.low(), entry.template.high()]);
+                words.push(u64::try_from(entry.atoms.len()).unwrap_or(u64::MAX));
+                for atom in &entry.atoms {
+                    words.extend([atom.low(), atom.high()]);
+                }
+                words.extend([entry.identity.low(), entry.identity.high()]);
+            }
+            let words = words
+                .into_iter()
+                .map(|word| {
+                    Expression::Literal(Literal::Integer {
+                        magnitude: u128::from(word),
+                        negative: false,
+                    })
+                })
+                .collect();
+            fields.push(Argument {
+                label: Some("identities".to_owned()),
+                value: Expression::TypeName(Runtime::ComposedIdentities.ty(Vec::new()))
+                    .call(vec![Expression::Array(words)]),
+            });
+        }
+        // The layout of each instance generic code is handed from the table, of the module's enum
+        // of each.
+        let tabled: Vec<Expression> = self
+            .context
+            .krate
+            .composed_identities
+            .iter()
+            .filter_map(|entry| {
+                let layout = entry.layout.as_ref()?;
+                let atoms = entry
+                    .atoms
+                    .iter()
+                    .map(|atom| type_id_value(*atom))
+                    .collect();
+                Some(Expression::Tuple(vec![
+                    type_id_value(entry.template),
+                    Expression::Array(atoms),
+                    Expression::TypeName(Runtime::TabledLayout.ty(Vec::new())).call_with(vec![
+                        Argument {
+                            label: Some("of".to_owned()),
+                            value: Expression::Metatype(self.known_layout_kind(layout)),
+                        },
+                    ]),
+                ]))
+            })
+            .collect();
+        if !tabled.is_empty() {
+            fields.push(Argument {
+                label: Some("layouts".to_owned()),
+                value: Expression::TypeName(Runtime::TabledLayouts.ty(Vec::new()))
+                    .call(vec![Expression::Array(tabled)]),
             });
         }
         let ty = Runtime::StdLocations.ty(Vec::new());

@@ -16,6 +16,7 @@ mod layout;
 mod made;
 mod shape;
 mod standard;
+mod upcast;
 
 pub(crate) use made::ObjectMetadata;
 
@@ -266,14 +267,24 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 }
 
-/// The trait object behind the boxes, pins, counted pointers, cells and references of `ty`.
+/// The trait object behind the boxes, pins, `ManuallyDrop`s, counted pointers, cells, locks and
+/// references of `ty`.
 pub(crate) fn object_behind(ty: &Type) -> Option<&TraitObject> {
     match ty {
         Type::TraitObject(object) => Some(object),
         Type::Reference { pointee, .. } => object_behind(pointee),
-        Type::Std(StdType::Box | StdType::Pin | StdType::Rc | StdType::RefCell, held) => {
-            held.first().and_then(object_behind)
-        }
+        Type::Std(
+            StdType::Box
+            | StdType::Pin
+            | StdType::ManuallyDrop
+            | StdType::UnsafeCell
+            | StdType::Rc
+            | StdType::Weak
+            | StdType::RefCell
+            | StdType::Mutex
+            | StdType::RwLock,
+            held,
+        ) => held.first().and_then(object_behind),
         Type::Unit
         | Type::Never
         | Type::Bool

@@ -45,7 +45,8 @@ fn default_glue_name(protocol: &str) -> String {
     format!("{protocol}_Glue")
 }
 
-fn default_parameter_glue_name(protocol: &str, member: &str) -> String {
+/// The enum beside `protocol` that drops values of its associated type or parameter `member`.
+pub(super) fn member_glue_name(protocol: &str, member: &str) -> String {
     format!("{protocol}_{member}_Glue")
 }
 
@@ -84,7 +85,7 @@ impl SwiftCodegen<'_> {
         let name = if param.is_self {
             default_glue_name(&last)
         } else {
-            default_parameter_glue_name(&last, &self.parameter_name(param))
+            member_glue_name(&last, &self.parameter_name(param))
         };
         path.push(name);
         Some(SwiftType::Named {
@@ -98,13 +99,10 @@ impl SwiftCodegen<'_> {
         Self::default_member_glue_declaration(protocol, VALUE, default_glue_name(protocol))
     }
 
-    /// The enum beside `protocol` that drops its associated type `member` through a witness.
-    pub(crate) fn default_parameter_glue_declaration(protocol: &str, member: &str) -> Declaration {
-        Self::default_member_glue_declaration(
-            protocol,
-            member,
-            default_parameter_glue_name(protocol, member),
-        )
+    /// The enum beside `protocol` that drops its associated type or parameter `member` through
+    /// a witness.
+    pub(crate) fn member_glue_declaration(protocol: &str, member: &str) -> Declaration {
+        Self::default_member_glue_declaration(protocol, member, member_glue_name(protocol, member))
     }
 
     fn default_member_glue_declaration(protocol: &str, member: &str, name: String) -> Declaration {
@@ -128,6 +126,7 @@ impl SwiftCodegen<'_> {
                     is_static: true,
                     generics: Vec::new(),
                     params: vec![Param {
+                        escaping: true,
                         label: None,
                         name: "value".to_owned(),
                         ty: value,

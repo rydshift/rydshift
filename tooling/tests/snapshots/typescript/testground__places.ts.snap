@@ -1,0 +1,1712 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U32, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, Closure, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, ref, RefRecord, Rc, Cell, RefCell, Mutex, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Location, Future } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Context, AtomicType, Remade } from "@rydshift/mirror";
+import { drop } from "./kit.ts";
+import type { Loud } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/places.rs", 30, 5);
+const panicSite1 = Location.at("tooling/testground/src/places.rs", 43, 21);
+const panicSite2 = Location.at("tooling/testground/src/places.rs", 48, 5);
+const panicSite3 = Location.at("tooling/testground/src/places.rs", 71, 10);
+const panicSite4 = Location.at("tooling/testground/src/places.rs", 98, 45);
+const panicSite5 = Location.at("tooling/testground/src/places.rs", 101, 31);
+const panicSite6 = Location.at("tooling/testground/src/places.rs", 102, 20);
+const panicSite7 = Location.at("tooling/testground/src/places.rs", 102, 34);
+const panicSite8 = Location.at("tooling/testground/src/places.rs", 103, 39);
+const panicSite9 = Location.at("tooling/testground/src/places.rs", 214, 9);
+const panicSite10 = Location.at("tooling/testground/src/places.rs", 217, 11);
+const panicSite11 = Location.at("tooling/testground/src/places.rs", 217, 14);
+const panicSite12 = Location.at("tooling/testground/src/places.rs", 218, 11);
+const panicSite13 = Location.at("tooling/testground/src/places.rs", 227, 9);
+const panicSite14 = Location.at("tooling/testground/src/places.rs", 235, 10);
+const panicSite15 = Location.at("tooling/testground/src/places.rs", 236, 10);
+const panicSite16 = Location.at("tooling/testground/src/places.rs", 242, 19);
+const panicSite17 = Location.at("tooling/testground/src/places.rs", 246, 25);
+function dropGlue0(value: Rc<RustString>): void {
+	Rc.drop(value);
+}
+function dropGlue1(value: PoisonError<RwLockReadGuard<RustString>>): void {
+	RwLockReadGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue2(value: Option<PeekMut<number>>): void {
+	if (value !== null) {
+		PeekMut.drop(value);
+	}
+}
+function dropGlue3(value: Loud): void {
+	drop(value);
+}
+type Record = {
+	name: RustString;
+	score: number;
+};
+export function clone(self: Record): Record {
+	return {
+		name: RustString.Clone.clone(self.name),
+		score: I32.Clone.clone(self.score)
+	} satisfies Record;
+}
+export function fmt(self: Record, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Record", ["name", "score"], [self.name, self.score], [RustString.Debug, I32.Debug]);
+}
+export function default_(): Record {
+	return {
+		name: RustString.Default.default(),
+		score: I32.Default.default()
+	} satisfies Record;
+}
+export function eq(self: Record, other: Record): boolean {
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.score, other.score) && {
+		...RustString.PartialEq,
+		isEq: true
+	}.eq(self.name, other.name);
+}
+type Point = {
+	horizontal: number;
+	vertical: number;
+};
+export function clone2(self: Point): Point {
+	const copy: Point = self;
+	return {
+		horizontal: copy.horizontal,
+		vertical: copy.vertical
+	} satisfies Point;
+}
+export function fmt2(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["horizontal", "vertical"], [self.horizontal, self.vertical], [I32.Debug, I32.Debug]);
+}
+export function default_2(): Point {
+	return {
+		horizontal: I32.Default.default(),
+		vertical: I32.Default.default()
+	} satisfies Point;
+}
+function bump(value: Ref<number>): undefined {
+	value.v = I32.add(value.v, 1, panicSite0);
+	return;
+}
+function bumped(): [number, Point, number[]] {
+	let local: number = 1;
+	let point: Point = {
+		horizontal: 2,
+		vertical: 3
+	} satisfies Point;
+	let values2: number[] = Vec.made([
+		4,
+		5,
+		6
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	bump(ref(() => {
+		return local;
+	}, (value: number) => {
+		local = value;
+	}));
+	const place: Point = point;
+	bump(ref(() => {
+		return place.horizontal;
+	}, (value2: number) => {
+		place.horizontal = value2;
+	}));
+	bump(Vec.indexMut(values2, 1, panicSite1));
+	const s: number = local;
+	const copy: Point = point;
+	return [
+		s,
+		{
+			horizontal: copy.horizontal,
+			vertical: copy.vertical
+		} satisfies Point,
+		values2
+	] satisfies [number, Point, number[]];
+}
+function consume(record: Record): Record {
+	record.score = I32.add(record.score, 1, panicSite2);
+	return record;
+}
+function assign(target: Record, text: Ref<RustString>, values2: number[], boxed: Ref<number>, replacement: number): undefined {
+	const value: Record = {
+		name: RustString.from("new"),
+		score: 9
+	} satisfies Record;
+	Mem.replaceObject(target, value);
+	const value2: RustString = RustString.from("set");
+	text.v = value2;
+	const value3: number[] = Vec.made([4, 5] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Mem.replaceArray(values2, value3);
+	boxed.v = replacement;
+	return;
+}
+function append(text: Ref<RustString>, suffix: string): undefined {
+	const string_: Ref<RustString> = text;
+	string_.v = RustString.pushStr(string_.v, suffix);
+	const string_2: Ref<RustString> = text;
+	string_2.v = RustString.push(string_2.v, "!");
+	const string_3: Ref<RustString> = text;
+	string_3.v = RustString.insert(string_3.v, IntegerCrossing.narrowHybrid(0), "[", panicSite3);
+	const target: Ref<RustString> = text;
+	target.v = RustString.pushStr(target.v, "]");
+	return;
+}
+function swaps(): undefined {
+	let count: number = 7;
+	let v!: Arguments;
+	const args: [number, number] = [Mem.replace(ref(() => {
+		return count;
+	}, (value: number) => {
+		count = value;
+	}), 0), count] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"replace ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let point: Point = {
+		horizontal: 1,
+		vertical: 2
+	} satisfies Point;
+	const place: Point = point;
+	const s: Ref<number> = ref(() => {
+		return place.horizontal;
+	}, (value2: number) => {
+		place.horizontal = value2;
+	});
+	const place2: Point = point;
+	Mem.swap(s, ref(() => {
+		return place2.vertical;
+	}, (value3: number) => {
+		place2.vertical = value3;
+	}));
+	const place3: Point = point;
+	const old: number = Mem.replace(ref(() => {
+		return place3.horizontal;
+	}, (value4: number) => {
+		place3.horizontal = value4;
+	}), 8);
+	let first: Record = {
+		name: RustString.from("first"),
+		score: 3
+	} satisfies Record;
+	let second: Record = impl2.default();
+	Mem.swapObjects(first, second);
+	const taken: Record = Mem.replaceObject(second, impl2.default());
+	let v2!: Arguments;
+	const args3: [Point, number, Record, Record, Record] = [
+		point,
+		old,
+		first,
+		second,
+		taken
+	] satisfies [Point, number, Record, Record, Record];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], impl8.fmt),
+		Fmt.arg(args3[1], I32.Display.fmt),
+		Fmt.arg(args3[2], impl1.fmt),
+		Fmt.arg(args3[3], impl1.fmt),
+		Fmt.arg(args3[4], impl1.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"structs ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let values2: number[] = Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const previous: number[] = Mem.replaceArray(values2, Vec.made([9] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	Vec.push(values2, 10);
+	let more: number[] = Vec.made([6, 7] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Mem.swapObjects(values2, more);
+	const emptied: number[] = Mem.replaceArray(values2, []);
+	const oldElement: number = Mem.replace(Vec.indexMut(more, 1, panicSite4), 11);
+	let v3!: Arguments;
+	const args5: [number[], number[], number[], number[], number] = [
+		previous,
+		emptied,
+		values2,
+		more,
+		oldElement
+	] satisfies [number[], number[], number[], number[], number];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args5[1], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args5[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args5[3], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args5[4], I32.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"vectors ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let texts: RustString[] = Vec.made([RustString.from("left"), RustString.from("right")] satisfies RustString[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let left!: RustString[] | SliceMut<RustString>;
+	let right!: RustString[] | SliceMut<RustString>;
+	const patternValue = Vec.splitAtMut(texts, IntegerCrossing.narrowHybrid(1), panicSite5);
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	Mem.swap(Vec.indexMut(left, IntegerCrossing.narrowHybrid(0), panicSite6), Vec.indexMut(right, IntegerCrossing.narrowHybrid(0), panicSite7));
+	const element: RustString = Mem.replace(Vec.indexMut(texts, 1, panicSite8), RustString.new());
+	Vec.push(texts, element);
+	let text: RustString = RustString.from("before");
+	const was: RustString = Mem.replace(ref(() => {
+		return text;
+	}, (value5: RustString) => {
+		text = value5;
+	}), RustString.from("after"));
+	const suffix: RustString = RustString.from("…");
+	const target: Ref<RustString> = ref(() => {
+		return text;
+	}, (value6: RustString) => {
+		text = value6;
+	});
+	target.v = RustString.pushStr(target.v, suffix.text);
+	let locals: [RustString, RustString] = [RustString.from("l"), RustString.from("r")] satisfies [RustString, RustString];
+	const place4: [RustString, RustString] = locals;
+	const s2: Ref<RustString> = ref(() => {
+		return place4[0];
+	}, (value7: RustString) => {
+		place4[0] = value7;
+	});
+	const place5: [RustString, RustString] = locals;
+	Mem.swap(s2, ref(() => {
+		return place5[1];
+	}, (value8: RustString) => {
+		place5[1] = value8;
+	}));
+	const place6: [RustString, RustString] = locals;
+	const takenText: RustString = Mem.replace(ref(() => {
+		return place6[0];
+	}, (value9: RustString) => {
+		place6[0] = value9;
+	}), RustString.new());
+	let v4!: Arguments;
+	const args7: [RustString[], RustString, RustString, [RustString, RustString], RustString] = [
+		texts,
+		was,
+		text,
+		locals,
+		takenText
+	] satisfies [RustString[], RustString, RustString, [RustString, RustString], RustString];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt),
+		Fmt.arg(args7[1], RustString.Display.fmt),
+		Fmt.arg(args7[2], RustString.Display.fmt),
+		Fmt.arg(args7[3], Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug]).fmt),
+		Fmt.arg(args7[4], RustString.Debug.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"strings ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let boxed: number = 1;
+	const unboxed: number = Mem.replace(ref(() => {
+		return boxed;
+	}, (value10: number) => {
+		boxed = value10;
+	}), 2);
+	let v5!: Arguments;
+	const args9: [number, number] = [unboxed, boxed] satisfies [number, number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt), Fmt.arg(args9[1], I32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"boxes ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+function throughReferences(): undefined {
+	let record: Record = {
+		name: RustString.from("old"),
+		score: 1
+	} satisfies Record;
+	let text: RustString = RustString.from("unset");
+	let values2: number[] = Vec.made([1] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let boxed: number = 0;
+	assign(record, ref(() => {
+		return text;
+	}, (value: RustString) => {
+		text = value;
+	}), values2, ref(() => {
+		return boxed;
+	}, (value2: number) => {
+		boxed = value2;
+	}), 6);
+	let v!: Arguments;
+	const args: [Record, RustString, number[], number] = [
+		record,
+		text,
+		values2,
+		boxed
+	] satisfies [Record, RustString, number[], number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], impl1.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args[3], I32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"assigned ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	loop: for (const item of ["", "é"] satisfies string[]) {
+		const seed: string = item;
+		let built: RustString = RustString.from(seed);
+		append(ref(() => {
+			return built;
+		}, (value3: RustString) => {
+			built = value3;
+		}), " plus");
+		let v2!: Arguments;
+		const args3: [RustString] = [built] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Debug.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["built ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let cell: Cell<RustString> = Cell.new(RustString.from("old cell"));
+	const cellRef: Ref<Cell<RustString>> = ref(() => {
+		return cell;
+	}, (value4: Cell<RustString>) => {
+		cell = value4;
+	});
+	const value5: Cell<RustString> = Cell.new(RustString.from("new cell"));
+	cellRef.v = value5;
+	let refCell: RefCell<RustString> = RefCell.new(RustString.from("old ref cell"));
+	const refCellRef: RefCell<RustString> = refCell;
+	const value6: RefCell<RustString> = RefCell.new(RustString.from("new ref cell"));
+	Mem.replaceObject(refCellRef, value6);
+	let v3!: Arguments;
+	const args5: [RustString, RustString] = [Cell.intoInner(cell), RefCell.intoInner(refCell)] satisfies [RustString, RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const oldRc: Rc<RustString> = Rc.new(RustString.from("old rc"));
+	let live = true;
+	{
+		let unwound10 = false;
+		try {
+			const retained: Rc<RustString> = Rc.Clone<RustString>().clone(oldRc);
+			{
+				let unwound9 = false;
+				try {
+					live = false;
+					let rc: Rc<RustString> = oldRc;
+					{
+						let unwound8 = false;
+						try {
+							const rcRef: Rc<RustString> = rc;
+							const value7: Rc<RustString> = Rc.new(RustString.from("new rc"));
+							{
+								let unwound = false;
+								try {
+									dropGlue0(rcRef);
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										Mem.replaceObject(rcRef, value7);
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										Mem.replaceObject(rcRef, value7);
+									}
+								}
+							}
+							let v4!: Arguments;
+							const args7: [Rc<RustString>, Rc<RustString>] = [retained, rc] satisfies [Rc<RustString>, Rc<RustString>];
+							const args8: Argument[] = [Fmt.arg(args7[0], Rc.Display(RustString.Display).fmt), Fmt.arg(args7[1], Rc.Display(RustString.Display).fmt)] satisfies Argument[];
+							v4 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+							let mutex: Mutex<RustString> = Mutex.new(RustString.from("old mutex"));
+							const mutexRef: Mutex<RustString> = mutex;
+							const value8: Mutex<RustString> = Mutex.new(RustString.from("new mutex"));
+							Mem.replaceObject(mutexRef, value8);
+							let patternValue: Result<RustString, PoisonError<RustString>> = Mutex.intoInner(mutex);
+							let matched: boolean = false;
+							let value9!: RustString;
+							if (!matched && true && patternValue.ok && (value9 = patternValue.value, true)) {
+								matched = true;
+								let v5!: Arguments;
+								const args9: [RustString] = [value9] satisfies [RustString];
+								const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+								v5 = Fmt.compose(["", "\n"], args10, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v5);
+							}
+							let poisoned!: PoisonError<RustString>;
+							if (!matched && true && !patternValue.ok && (poisoned = patternValue.error, true)) {
+								matched = true;
+								let v6!: Arguments;
+								const args11: [RustString] = [PoisonError.intoInner(poisoned)] satisfies [RustString];
+								const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
+								v6 = Fmt.compose(["", "\n"], args12, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v6);
+							}
+							if (!matched) {
+								panicLiteral("internal error: entered unreachable code: no match arm matched");
+							}
+							let lock: RwLock<RustString> = RwLock.new(RustString.from("old lock"));
+							const lockRef: RwLock<RustString> = lock;
+							const value10: RwLock<RustString> = RwLock.new(RustString.from("new lock"));
+							Mem.replaceObject(lockRef, value10);
+							let patternValue2: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>> = RwLock.read(lock);
+							let matched2: boolean = false;
+							let value11!: RwLockReadGuard<RustString>;
+							if (!matched2 && true && patternValue2.ok && (value11 = patternValue2.value, true)) {
+								{
+									let unwound2 = false;
+									try {
+										matched2 = true;
+										let v7!: Arguments;
+										const args13: [RustString] = [value11.v] satisfies [RustString];
+										const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
+										v7 = Fmt.compose(["", "\n"], args14, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v7);
+									} catch (thrown2) {
+										unwound2 = true;
+										unwinding(thrown2, () => {
+											RwLockReadGuard.drop(value11);
+										});
+										throw thrown2;
+									} finally {
+										if (!unwound2) {
+											RwLockReadGuard.drop(value11);
+										}
+									}
+								}
+							}
+							let poisoned2!: PoisonError<RwLockReadGuard<RustString>>;
+							let live2 = false;
+							if (!matched2 && true && !patternValue2.ok && (poisoned2 = patternValue2.error, live2 = true, true)) {
+								{
+									let unwound4 = false;
+									try {
+										matched2 = true;
+										let tmp!: RwLockReadGuard<RustString> | undefined;
+										{
+											let unwound3 = false;
+											try {
+												let v8!: Arguments;
+												live2 = false;
+												const t: RwLockReadGuard<RustString> = PoisonError.intoInner(poisoned2);
+												tmp = t;
+												const args15: [RustString] = [t.v] satisfies [RustString];
+												const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
+												v8 = Fmt.compose(["", "\n"], args16, [{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}]);
+												print(v8);
+											} catch (thrown3) {
+												unwound3 = true;
+												unwinding(thrown3, () => {
+													if (tmp !== void 0) {
+														RwLockReadGuard.drop(tmp);
+													}
+												});
+												throw thrown3;
+											} finally {
+												if (!unwound3) {
+													if (tmp !== void 0) {
+														RwLockReadGuard.drop(tmp);
+													}
+												}
+											}
+										}
+									} catch (thrown4) {
+										unwound4 = true;
+										unwinding(thrown4, () => {
+											if (live2) {
+												dropGlue1(poisoned2);
+											}
+										});
+										throw thrown4;
+									} finally {
+										if (!unwound4) {
+											if (live2) {
+												dropGlue1(poisoned2);
+											}
+										}
+									}
+								}
+							}
+							if (!matched2) {
+								panicLiteral("internal error: entered unreachable code: no match arm matched");
+							}
+							let atomic: AtomicType<number> = Atomic.new(1, U32);
+							const atomicRef: AtomicType<number> = atomic;
+							const value12: AtomicType<number> = Atomic.new(2, U32);
+							Mem.replaceObject(atomicRef, value12);
+							let v9!: Arguments;
+							const args17: [number] = [Atomic.load(atomic, AtomicOrdering.Relaxed)] satisfies [number];
+							const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
+							v9 = Fmt.compose(["", "\n"], args18, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v9);
+							let firstHeap: BinaryHeap<number> = BinaryHeap.from([1, 3] satisfies number[], I32.PartialOrd, {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								name: "i32",
+								identity: "a77070c6165673104bf2e9da707ee6e0",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							let secondHeap: BinaryHeap<number> = BinaryHeap.from([2, 4] satisfies number[], I32.PartialOrd, {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								name: "i32",
+								identity: "a77070c6165673104bf2e9da707ee6e0",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							let first!: PeekMut<number>;
+							let second!: PeekMut<number>;
+							let live3 = false;
+							const held: Option<PeekMut<number>> = BinaryHeap.peekMut(firstHeap);
+							let s!: Option<PeekMut<number>>;
+							let live4 = true;
+							{
+								let unwound5 = false;
+								try {
+									s = BinaryHeap.peekMut(secondHeap);
+									live4 = false;
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live4) {
+											dropGlue2(held);
+										}
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										if (live4) {
+											dropGlue2(held);
+										}
+									}
+								}
+							}
+							let patternValue3: [Option<PeekMut<number>>, Option<PeekMut<number>>] = [held, s] satisfies [Option<PeekMut<number>>, Option<PeekMut<number>>];
+							if (true && true && patternValue3[0] !== null && (first = unwrapSome<PeekMut<number>>(patternValue3[0]), true) && true && patternValue3[1] !== null && (second = unwrapSome<PeekMut<number>>(patternValue3[1]), live3 = true, true)) {
+								{
+									let unwound7 = false;
+									try {
+										const firstRef: PeekMut<number> = first;
+										live3 = false;
+										{
+											let unwound6 = false;
+											try {
+												PeekMut.drop(firstRef);
+											} catch (thrown6) {
+												unwound6 = true;
+												unwinding(thrown6, () => {
+													Mem.replaceObject(firstRef, second);
+												});
+												throw thrown6;
+											} finally {
+												if (!unwound6) {
+													Mem.replaceObject(firstRef, second);
+												}
+											}
+										}
+										PeekMut.place(first).v = 9;
+									} catch (thrown7) {
+										unwound7 = true;
+										unwinding(thrown7, () => {
+											let failure!: unknown;
+											try {
+												if (live3) {
+													PeekMut.drop(second);
+												}
+											} catch (error) {
+												failure = continued(failure, error);
+											}
+											try {
+												PeekMut.drop(first);
+											} catch (error2) {
+												failure = continued(failure, error2);
+											}
+											if (failure !== void 0) {
+												throw continueUnwinding(failure);
+											}
+										});
+										throw thrown7;
+									} finally {
+										if (!unwound7) {
+											let failure!: unknown;
+											try {
+												if (live3) {
+													PeekMut.drop(second);
+												}
+											} catch (error) {
+												failure = continued(failure, error);
+											}
+											try {
+												PeekMut.drop(first);
+											} catch (error2) {
+												failure = continued(failure, error2);
+											}
+											if (failure !== void 0) {
+												throw continueUnwinding(failure);
+											}
+										}
+									}
+								}
+							}
+							let v10!: Arguments;
+							const args19: [number[], number[]] = [BinaryHeap.intoSortedVec(firstHeap), BinaryHeap.intoSortedVec(secondHeap)] satisfies [number[], number[]];
+							const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args19[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+							v10 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args20, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v10);
+							let future: Future<number> = numbered(1);
+							const futureRef: Ref<Future<number>> = ref(() => {
+								return future;
+							}, (value13: Future<number>) => {
+								future = value13;
+							});
+							const value14: Future<number> = numbered(2);
+							futureRef.v = value14;
+							const _future: Future<number> = future;
+							return;
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
+								dropGlue0(rc);
+							});
+							throw thrown8;
+						} finally {
+							if (!unwound8) {
+								dropGlue0(rc);
+							}
+						}
+					}
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
+						dropGlue0(retained);
+					});
+					throw thrown9;
+				} finally {
+					if (!unwound9) {
+						dropGlue0(retained);
+					}
+				}
+			}
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
+				if (live) {
+					dropGlue0(oldRc);
+				}
+			});
+			throw thrown10;
+		} finally {
+			if (!unwound10) {
+				if (live) {
+					dropGlue0(oldRc);
+				}
+			}
+		}
+	}
+}
+function numbered(value: number): Future<number> {
+	const value2: number = value;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+		const value3: number = value2;
+		return value3;
+	});
+}
+function values(): undefined {
+	loop: for (const item of Range.new<number>(0, 2)) {
+		const _: number = item;
+		let v!: Arguments;
+		const args: [[number, Point, number[]]] = [bumped()] satisfies [[number, Point, number[]]];
+		const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, Point, number[]]>([
+			I32.Debug,
+			impl8,
+			Vec.Debug(I32.Debug)
+		]).fmt)] satisfies Argument[];
+		v = Fmt.compose(["bumped ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	const original: Point = {
+		horizontal: 1,
+		vertical: 2
+	} satisfies Point;
+	const copy: Point = original;
+	let changed: Point = {
+		horizontal: copy.horizontal,
+		vertical: copy.vertical
+	} satisfies Point;
+	changed.horizontal = 9;
+	const field: number = 5;
+	const copy2: Point = original;
+	const base: Point = {
+		horizontal: copy2.horizontal,
+		vertical: copy2.vertical
+	} satisfies Point;
+	const updated: Point = {
+		horizontal: field,
+		vertical: base.vertical
+	} satisfies Point;
+	let v2!: Arguments;
+	const args3: [Point, Point, Point] = [
+		original,
+		changed,
+		updated
+	] satisfies [Point, Point, Point];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], impl8.fmt),
+		Fmt.arg(args3[1], impl8.fmt),
+		Fmt.arg(args3[2], impl8.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"copied ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const record: Record = {
+		name: RustString.from("item"),
+		score: 4
+	} satisfies Record;
+	let v3!: Arguments;
+	const args5: [Record] = [consume(impl0.clone(record))] satisfies [Record];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl1.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["consume ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [boolean, boolean] = [eq(record, impl0.clone(record)), eq(record, impl2.default())] satisfies [boolean, boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"equal ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [boolean] = [{
+		...Tuple.PartialEq<[number, string]>([{
+			...I32.PartialEq,
+			isEq: true
+		}, {
+			...RefRecord.sharedPartialEq({
+				...Str.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}]),
+		isEq: true
+	}.eq([1, "a"] satisfies [number, string], [1, "a"] satisfies [number, string])] satisfies [boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["tuple equal ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let all: number[] = Vec.made([0, 1] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	loop2: for (const item2 of Vec.iterMut(all)) {
+		const value: Ref<number> = item2;
+		value.v = I32.add(value.v, 1, panicSite9);
+	}
+	let nested: number[][] = Vec.made([Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([3] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<i32>",
+		identity: "ca650de849f027f2ad95d75d5febea64",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.indexMut(Vec.index(nested, 0, panicSite10), 1, panicSite11).v = 9;
+	Vec.push(Vec.index(nested, 1, panicSite12), 4);
+	let points: Point[] = Vec.made([impl9.default(), {
+		horizontal: 2,
+		vertical: 2
+	} satisfies Point] satisfies Point[], {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::places::Point",
+		identity: "e8a108adf5746b84981770b6f3a9db89",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	loop3: for (const item3 of points) {
+		const point: Point = item3;
+		point.horizontal = I32.add(point.horizontal, 10, panicSite13);
+	}
+	let scalar: number = 5;
+	const taken: number = Mem.replace(ref(() => {
+		return scalar;
+	}, (value2: number) => {
+		scalar = value2;
+	}), 0);
+	let v6!: Arguments;
+	const args11: [number[], number[][], Point[], number, number] = [
+		all,
+		nested,
+		points,
+		taken,
+		scalar
+	] satisfies [number[], number[][], Point[], number, number];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args11[1], Vec.Debug(Vec.Debug(I32.Debug)).fmt),
+		Fmt.arg(args11[2], Vec.Debug(impl8).fmt),
+		Fmt.arg(args11[3], I32.Display.fmt),
+		Fmt.arg(args11[4], I32.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"mutated ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let text: RustString = RustString.new();
+	const string_: Ref<RustString> = ref(() => {
+		return text;
+	}, (value3: RustString) => {
+		text = value3;
+	});
+	string_.v = RustString.push(string_.v, "a");
+	const string_2: Ref<RustString> = ref(() => {
+		return text;
+	}, (value4: RustString) => {
+		text = value4;
+	});
+	string_2.v = RustString.pushStr(string_2.v, "bc");
+	const string_3: Ref<RustString> = ref(() => {
+		return text;
+	}, (value5: RustString) => {
+		text = value5;
+	});
+	string_3.v = RustString.insert(string_3.v, IntegerCrossing.narrowHybrid(1), "-", panicSite14);
+	const string_4: Ref<RustString> = ref(() => {
+		return text;
+	}, (value6: RustString) => {
+		text = value6;
+	});
+	string_4.v = RustString.truncate(string_4.v, IntegerCrossing.narrowCountHybrid(3), panicSite15);
+	const target: Ref<RustString> = ref(() => {
+		return text;
+	}, (value7: RustString) => {
+		text = value7;
+	});
+	target.v = RustString.pushStr(target.v, "!");
+	let v7!: Arguments;
+	const args13: [RustString] = [text] satisfies [RustString];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["text ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const string_5: Ref<RustString> = ref(() => {
+		return text;
+	}, (value8: RustString) => {
+		text = value8;
+	});
+	string_5.v = RustString.clear(string_5.v);
+	let v8!: Arguments;
+	const args15: [RustString] = [text] satisfies [RustString];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["cleared ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let referenced: number = 2;
+	const make = (): Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> => {
+		return Closure.remade((): number => {
+			return I32.Mul.mul(referenced, 2, panicSite16);
+		}, (): Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]> => {
+			const made: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+			return make();
+		});
+	};
+	const read: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = make();
+	const first: number = read();
+	referenced = 4;
+	const copied: number = referenced;
+	const copied2: number = copied;
+	const moved: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"] = (): number => {
+		return I32.Add.add(copied2, 1, panicSite17);
+	};
+	referenced = 8;
+	let v9!: Arguments;
+	const args17: [number, number, number] = [
+		moved(),
+		first,
+		referenced
+	] satisfies [number, number, number];
+	const args18: Argument[] = [
+		Fmt.arg(args17[1], I32.Display.fmt),
+		Fmt.arg(args17[0], I32.Display.fmt),
+		Fmt.arg(args17[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"captures ",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	return;
+}
+export function main(): undefined {
+	values();
+	swaps();
+	throughReferences();
+	({ 0: "forgotten" }) satisfies Loud;
+	const dropped: Loud = { 0: "dropped" } satisfies Loud;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["before drop\n"], [], []));
+			live = false;
+			dropGlue3(dropped);
+			print(Fmt.compose(["after drop\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue3(dropped);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue3(dropped);
+				}
+			}
+		}
+	}
+}
+export const impl0 = { clone: (arg0: Record, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl1 = { fmt: (arg0: Record, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { default: () => {
+	return default_();
+} };
+export const impl4 = { eq: (arg0: Record, arg1: Record, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl6 = { clone: (arg0: Point, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl7 = { clone: (value: Point): Point => {
+	const copy: Point = value;
+	return {
+		horizontal: copy.horizontal,
+		vertical: copy.vertical
+	} satisfies Point;
+} };
+export const impl8 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl9 = { default: () => {
+	return default_2();
+} };

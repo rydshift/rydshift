@@ -19,4 +19,9 @@ pub fn main() {
     );
     println!("{}", "ꞵ".to_uppercase());
     println!("{} {}", 'ﬀ'.is_lowercase(), 'Ⅻ'.is_uppercase());
+    let mut changed = String::from("Rust Àb");
+    changed.as_mut_str().make_ascii_uppercase();
+    println!("{changed}");
+    changed.as_mut_str().make_ascii_lowercase();
+    println!("{changed}");
 }

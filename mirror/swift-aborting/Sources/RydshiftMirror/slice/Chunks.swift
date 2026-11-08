@@ -21,18 +21,18 @@ public final class Chunks<T>: Iter<ArraySlice<T>> {
         return Swift.UInt(rest == 0 ? whole : whole + 1)
     }
 
-    override public func next() -> ArraySlice<T>? {
+    override func nextImpl() -> ArraySlice<T>? {
         guard !slice.isEmpty else { return nil }
         let chunk = part(0, Swift.min(slice.count, size))
         slice = slice.dropFirst(chunk.count)
         return chunk
     }
 
-    override public func sizeHint() -> SizeHint { (left, left) }
-    override public func len() -> Swift.UInt { left }
-    override public func count() -> Swift.UInt { left }
+    override func sizeHintImpl() -> SizeHint { (left, left) }
+    override func lenImpl() -> Swift.UInt { left }
+    override func countImpl() -> Swift.UInt { left }
 
-    override public func nth(_ index: Swift.UInt) -> ArraySlice<T>? {
+    override func nthImpl(_ index: Swift.UInt) -> ArraySlice<T>? {
         let (start, overflowed) = index.multipliedReportingOverflow(by: Swift.UInt(size))
         guard !overflowed, start < Swift.UInt(slice.count) else {
             slice = slice.prefix(0)
@@ -44,13 +44,13 @@ public final class Chunks<T>: Iter<ArraySlice<T>> {
         return chunk
     }
 
-    override public func last() -> ArraySlice<T>? {
+    override func lastImpl() -> ArraySlice<T>? {
         guard !slice.isEmpty else { return nil }
         let start = (slice.count - 1) / size * size
         return part(start, slice.count)
     }
 
-    override public func nextBack() -> ArraySlice<T>? {
+    override func nextBackImpl() -> ArraySlice<T>? {
         guard !slice.isEmpty else { return nil }
         let remainder = slice.count % size
         let length = remainder != 0 ? remainder : size
@@ -59,7 +59,7 @@ public final class Chunks<T>: Iter<ArraySlice<T>> {
         return chunk
     }
 
-    override public func nthBack(_ index: Swift.UInt) -> ArraySlice<T>? {
+    override func nthBackImpl(_ index: Swift.UInt) -> ArraySlice<T>? {
         let length = left
         guard index < length else {
             slice = slice.prefix(0)
@@ -71,11 +71,11 @@ public final class Chunks<T>: Iter<ArraySlice<T>> {
         return chunk
     }
 
-    override public var trustedLen: Swift.Bool { true }
-    override public var access: Access { .coercible }
-    override public var sideEffects: Swift.Bool { false }
+    override var trustedLenImpl: Swift.Bool { true }
+    override var accessImpl: Access { .coercible }
+    override var sideEffectsImpl: Swift.Bool { false }
 
-    override public func item(at index: Swift.UInt) -> ArraySlice<T> {
+    override func itemImpl(at index: Swift.UInt) -> ArraySlice<T> {
         let start = Swift.Int(index) * size
         return part(start, start + Swift.min(slice.count - start, size))
     }

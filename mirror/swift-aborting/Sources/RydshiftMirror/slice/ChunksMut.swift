@@ -16,7 +16,7 @@ public final class ChunksMut<T>: Iter<MutSlice<T>> {
         return Swift.UInt(remainder == 0 ? whole : whole + 1)
     }
 
-    override public func next() -> MutSlice<T>? {
+    override func nextImpl() -> MutSlice<T>? {
         guard rest.count > 0 else { return nil }
         let taken = Swift.min(rest.count, size)
         let chunk = rest.rest(0, rest.count - taken)
@@ -24,7 +24,7 @@ public final class ChunksMut<T>: Iter<MutSlice<T>> {
         return chunk
     }
 
-    override public func nextBack() -> MutSlice<T>? {
+    override func nextBackImpl() -> MutSlice<T>? {
         guard rest.count > 0 else { return nil }
         let remainder = rest.count % size
         let taken = remainder == 0 ? size : remainder
@@ -33,9 +33,9 @@ public final class ChunksMut<T>: Iter<MutSlice<T>> {
         return chunk
     }
 
-    override public func sizeHint() -> SizeHint { (left, left) }
-    override public func len() -> Swift.UInt { left }
-    override public func count() -> Swift.UInt { left }
+    override func sizeHintImpl() -> SizeHint { (left, left) }
+    override func lenImpl() -> Swift.UInt { left }
+    override func countImpl() -> Swift.UInt { left }
 }
 
 extension MutSlice {

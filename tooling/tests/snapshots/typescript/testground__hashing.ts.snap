@@ -1,0 +1,973 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I8, Isize, U8, U16, U32, U64, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, ok, panicLiteral, unwinding, Option, Result, Tuple, deref, Ordering, RangeFull, Discriminant, BTreeMap, BTreeSet, VecDeque, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, SliceMut, BuildHasher } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/hashing.rs", 125, 31);
+function dropGlue0(value: LoudHasher): void {
+	drop(value);
+}
+type Recorder = {
+	0: RustString[];
+};
+export function default_(): Recorder {
+	return { 0: Vec.Default<RustString>({
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).default() satisfies RustString[] } satisfies Recorder;
+}
+export function finish(self: Recorder): bigint {
+	return U64.cast(IntegerCrossing.wideHybrid(Vec.len(self[0])), "usize");
+}
+export function write(self: Recorder, bytes: number[] | SliceMut<number>): undefined {
+	const s: RustString[] = self[0];
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number[] | SliceMut<number>] = [bytes] satisfies [number[] | SliceMut<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	Vec.push(s, v);
+	return;
+}
+export function writeU32(self: Recorder, value: number): undefined {
+	const s: RustString[] = self[0];
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["u32 ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	Vec.push(s, v);
+	return;
+}
+type Point = {
+	x: number;
+	y: number;
+	label: string;
+};
+export function hash<__H>(self: Point, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	U32.Hash.hash(self.x, state);
+	I8.Hash.hash(self.y, state);
+	return Str.Hash.hash(self.label, state);
+}
+type Shape = {
+	readonly tag: "Dot";
+} | {
+	readonly tag: "Line";
+	0: number;
+	1: number;
+} | {
+	readonly tag: "Named";
+	name: RustString;
+};
+export function hash2<__H>(self: Shape, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	const enum_: Shape = self;
+	Isize.Hash.hash(enum_.tag === "Dot" ? 0 : enum_.tag === "Line" ? 1 : 2, state);
+	let matched: boolean = false;
+	let __self0!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Line" && (__self0 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		U8.Hash.hash(__self0, state);
+		return U8.Hash.hash(__self1, state);
+	}
+	let __self0_2!: RustString;
+	if (!matched && true && self.tag === "Named" && (__self0_2 = self.name, true)) {
+		matched = true;
+		return RustString.Hash.hash(__self0_2, state);
+	}
+	if (!matched && true) {
+		matched = true;
+		return;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function recorded<T>(value: T, dictionary1: {
+	"hash"(value: T, right: Hasher): undefined;
+}, drop0?: (value: T) => void): [bigint, RustString[]] {
+	let recorder: Recorder = impl0.default();
+	dictionary1.hash(value, Hasher.ofHybrid(recorder, impl1));
+	return [finish(recorder), recorder[0]] satisfies [bigint, RustString[]];
+}
+function fed<H>(hasher: Hasher, drop0?: (value: Hasher) => void): bigint {
+	Hasher.writeU8(hasher, 1);
+	Hasher.writeUsize(hasher, IntegerCrossing.narrowHybrid(2));
+	Hasher.writeI32(hasher, -3);
+	U16.Hash.hash(5, hasher);
+	return Hasher.finish(hasher);
+}
+function sipped<T>(value: T, dictionary1: {
+	"hash"(value: T, right: Hasher): undefined;
+}, drop0?: (value: T) => void): bigint {
+	let hasher: DefaultHasher = DefaultHasher.new();
+	dictionary1.hash(value, hasher);
+	return Hasher.finish(hasher);
+}
+type LoudHasher = {
+	0: string;
+};
+export function finish2(self: LoudHasher): bigint {
+	return 0n;
+}
+export function write2(self: LoudHasher, _bytes: number[] | SliceMut<number>): undefined {
+	return;
+}
+export function drop(self: LoudHasher): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Maker = {};
+export function buildHasher(self: Maker): LoudHasher {
+	return { 0: "custom hasher" } satisfies LoudHasher;
+}
+function fixed<State>(_state: State, dictionary1: BuildHasher<State> & {
+	readonly Hasher_drop?: ((value: DefaultHasher) => void) | undefined;
+}, drop0?: (value: State) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["fixed hasher\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(_state);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(_state);
+				}
+			}
+		}
+	}
+}
+function same<State>(hasher: Hasher, dictionary1: BuildHasher<State> & {
+	readonly Hasher_drop?: ((value: Hasher) => void) | undefined;
+}, drop0?: (value: State) => void): Hasher {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return hasher;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (dictionary1.Hasher_drop !== void 0) {
+						dictionary1.Hasher_drop(hasher);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (dictionary1.Hasher_drop !== void 0) {
+						dictionary1.Hasher_drop(hasher);
+					}
+				}
+			}
+		}
+	}
+}
+function consume<State>(_hasher: Hasher, dictionary1: BuildHasher<State> & {
+	readonly Hasher_drop?: ((value: Hasher) => void) | undefined;
+}, drop0?: (value: State) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["consume hasher\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (dictionary1.Hasher_drop !== void 0) {
+					dictionary1.Hasher_drop(_hasher);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (dictionary1.Hasher_drop !== void 0) {
+					dictionary1.Hasher_drop(_hasher);
+				}
+			}
+		}
+	}
+}
+function finish3<State>(hasher: Hasher, dictionary1: BuildHasher<State> & {
+	readonly Hasher_drop?: ((value: Hasher) => void) | undefined;
+}, drop0?: (value: State) => void): bigint {
+	{
+		let unwound = false;
+		try {
+			return Hasher.finish(hasher);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (dictionary1.Hasher_drop !== void 0) {
+					dictionary1.Hasher_drop(hasher);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (dictionary1.Hasher_drop !== void 0) {
+					dictionary1.Hasher_drop(hasher);
+				}
+			}
+		}
+	}
+}
+function records(): undefined {
+	const point: Point = {
+		x: 3,
+		y: -1,
+		label: "here"
+	} satisfies Point;
+	let v!: Arguments;
+	const args: [[bigint, RustString[]], [bigint, RustString[]], [bigint, RustString[]]] = [
+		recorded<Point>(point, impl2),
+		recorded<Option<number>>(some(5), Option.Hash(U8.Hash)),
+		recorded<Option<number>>(null, Option.Hash(U8.Hash))
+	] satisfies [[bigint, RustString[]], [bigint, RustString[]], [bigint, RustString[]]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt),
+		Fmt.arg(args[1], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt),
+		Fmt.arg(args[2], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[bigint, RustString[]], [bigint, RustString[]]] = [recorded<Result<number, string>>(ok(2), Result.Hash(U8.Hash, Char.Hash)), recorded<[number, string, boolean]>([
+		1,
+		"x",
+		true
+	] satisfies [number, string, boolean], Tuple.Hash<[number, string, boolean]>([
+		U32.Hash,
+		Char.Hash,
+		Bool.Hash
+	]))] satisfies [[bigint, RustString[]], [bigint, RustString[]]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt), Fmt.arg(args3[1], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [[bigint, RustString[]], [bigint, RustString[]], [bigint, RustString[]]] = [
+		recorded<number[] | SliceMut<number>>(Vec.indexRange([
+			1,
+			2,
+			3
+		] satisfies number[], RangeFull.new(), panicSite0), Vec.Hash(U16.Hash)),
+		recorded<number[]>(Vec.made([7, 8] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), Vec.Hash(U8.Hash)),
+		recorded<number[][]>([[1, 2] satisfies number[], [3, 4] satisfies number[]] satisfies number[][], Vec.Hash(Vec.Hash(U8.Hash)))
+	] satisfies [[bigint, RustString[]], [bigint, RustString[]], [bigint, RustString[]]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt),
+		Fmt.arg(args5[1], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt),
+		Fmt.arg(args5[2], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [[bigint, RustString[]], [bigint, RustString[]], [bigint, RustString[]]] = [
+		recorded<OrderingType>(Ordering.Less, Ordering.Hash),
+		recorded<string>("text", Str.Hash),
+		recorded<RustString>(RustString.from("owned"), RustString.Hash)
+	] satisfies [[bigint, RustString[]], [bigint, RustString[]], [bigint, RustString[]]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt),
+		Fmt.arg(args7[1], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt),
+		Fmt.arg(args7[2], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [[bigint, RustString[]], [bigint, RustString[]], [bigint, RustString[]]] = [
+		recorded<Shape>(({ tag: "Dot" } satisfies Shape) as Shape, impl3),
+		recorded<Shape>(({
+			tag: "Line",
+			0: 1,
+			1: 2
+		} satisfies Shape) as Shape, impl3),
+		recorded<Shape>(({
+			tag: "Named",
+			name: RustString.from("n")
+		} satisfies Shape) as Shape, impl3)
+	] satisfies [[bigint, RustString[]], [bigint, RustString[]], [bigint, RustString[]]];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt),
+		Fmt.arg(args9[1], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt),
+		Fmt.arg(args9[2], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [[bigint, RustString[]], [bigint, RustString[]]] = [recorded<string[]>(Vec.made(["a", "b"] satisfies string[], {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.Hash(Char.Hash)), recorded<VecDeque<number>>(VecDeque.from([1, 2] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), VecDeque.Hash(U8.Hash))] satisfies [[bigint, RustString[]], [bigint, RustString[]]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt), Fmt.arg(args11[1], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [[bigint, RustString[]], [bigint, RustString[]]] = [recorded<BTreeSet<number>>(BTreeSet.from([2, 1] satisfies number[], U8.Ord, U8.PartialOrd, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), BTreeSet.Hash(U8.Hash)), recorded<BTreeMap<number, string>>(BTreeMap.from([[1, "a"] satisfies [number, string]] satisfies [number, string][], U8.Ord, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(u8, char)",
+		identity: "0e8103475a21d0a976e6b4c677a259f8",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), BTreeMap.Hash(U8.Hash, Char.Hash))] satisfies [[bigint, RustString[]], [bigint, RustString[]]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt), Fmt.arg(args13[1], Tuple.Debug<[bigint, RustString[]]>([U64.Debug, Vec.Debug(RustString.Debug)]).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let recorder: Recorder = impl0.default();
+	let v8!: Arguments;
+	const args15: [bigint, RustString[]] = [fed<Recorder>(Hasher.ofHybrid(recorder, impl1)), recorder[0]] satisfies [bigint, RustString[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], U64.Display.fmt), Fmt.arg(args15[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let direct: Recorder = impl0.default();
+	Hasher.writeU8(Hasher.ofHybrid(direct, impl1), 9);
+	Hasher.writeI64(Hasher.ofHybrid(direct, impl1), -2n);
+	impl2.hash({
+		x: 1,
+		y: 2,
+		label: "p"
+	} satisfies Point, Hasher.ofHybrid(direct, impl1));
+	let v9!: Arguments;
+	const args17: [RustString[]] = [direct[0]] satisfies [RustString[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}
+function siphash(): undefined {
+	let v!: Arguments;
+	const args: [bigint] = [fed<DefaultHasher>(DefaultHasher.new())] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [bigint, bigint, bigint] = [
+		sipped<number>(0, U8.Hash),
+		sipped<bigint>(1n, U64.Hash),
+		sipped<string>("hello", Str.Hash)
+	] satisfies [bigint, bigint, bigint];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], U64.Display.fmt),
+		Fmt.arg(args3[1], U64.Display.fmt),
+		Fmt.arg(args3[2], U64.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [bigint, bigint] = [sipped<Point>({
+		x: 3,
+		y: -1,
+		label: "here"
+	} satisfies Point, impl2), sipped<number[]>(Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.Hash(U32.Hash))] satisfies [bigint, bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], U64.Display.fmt), Fmt.arg(args5[1], U64.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [bigint, bigint] = [sipped<Option<string>>(some("c"), Option.Hash(Char.Hash)), Hasher.finish(DefaultHasher.new())] satisfies [bigint, bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], U64.Display.fmt), Fmt.arg(args7[1], U64.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let long: DefaultHasher = DefaultHasher.Default.default();
+	Hasher.write(long, [
+		97,
+		32,
+		108,
+		111,
+		110,
+		103,
+		101,
+		114,
+		32,
+		109,
+		101,
+		115,
+		115,
+		97,
+		103,
+		101,
+		32,
+		116,
+		104,
+		97,
+		116,
+		32,
+		115,
+		112,
+		97,
+		110,
+		115,
+		32,
+		115,
+		101,
+		118,
+		101,
+		114,
+		97,
+		108,
+		32,
+		119,
+		111,
+		114,
+		100,
+		115
+	]);
+	Hasher.write(long, [
+		1,
+		2,
+		3
+	] satisfies number[]);
+	let v5!: Arguments;
+	const args9: [bigint] = [Hasher.finish(long)] satisfies [bigint];
+	const args10: Argument[] = [Fmt.arg(args9[0], U64.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export function main(): undefined {
+	records();
+	siphash();
+	fixed<RandomState>(RandomState.new(), RandomState.BuildHasher);
+	same<RandomState>(DefaultHasher.new(), RandomState.BuildHasher);
+	consume<Maker>(Hasher.ofHybrid(buildHasher({} satisfies Maker), impl4), impl6);
+	let v!: Arguments;
+	const args: [bigint] = [finish3<Maker>(Hasher.ofHybrid(buildHasher({} satisfies Maker), impl4), impl6)] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["finish ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export const impl0 = { default: () => {
+	return default_();
+} };
+export const impl1 = {
+	finish: (arg0: Recorder) => {
+		return finish(arg0);
+	},
+	write: (arg0: Recorder | Ref<Recorder>, arg1: number[] | SliceMut<number>) => {
+		return write(deref(arg0), arg1);
+	},
+	writeU32: (arg0: Recorder | Ref<Recorder>, arg1: number) => {
+		return writeU32(deref(arg0), arg1);
+	}
+};
+export const impl2 = { hash: <__H>(arg0: Point, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export const impl3 = { hash: <__H>(arg0: Shape, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash2(arg0, arg1, drop0);
+} };
+export const impl4 = {
+	finish: (arg0: LoudHasher) => {
+		return finish2(arg0);
+	},
+	write: (arg0: LoudHasher | Ref<LoudHasher>, arg1: number[] | SliceMut<number>) => {
+		return write2(deref(arg0), arg1);
+	}
+};
+export const impl6 = {
+	buildHasher: (arg0: Maker) => {
+		return Hasher.ofHybrid(buildHasher(arg0), impl4);
+	},
+	Hasher_drop: (value: Hasher) => {
+		return dropGlue0(Hasher.original<LoudHasher>(value));
+	}
+};

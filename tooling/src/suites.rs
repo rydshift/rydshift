@@ -40,6 +40,89 @@ pub enum Run {
 }
 
 pub const SUITES: &[Suite] = &[
+    // The parity suite: every behavior the fixture packages check, in its smallest program.
+    Suite {
+        package: "testground",
+        directory: "tooling/testground",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+    },
+    // What only a binary reads of the strings its library made.
+    Suite {
+        package: "testground_capacity_binary",
+        directory: "tooling/testground/capacity_binary",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+    },
+    // Text measured in UTF-16 code units, and the back end's own decisions set by module and item.
+    Suite {
+        package: "testground_decided",
+        directory: "tooling/testground/decided",
+        run: Run::Compared,
+        platform: None,
+        decides: &["strings", "formatting", "f32"],
+        needs: &[],
+    },
+    // Crates the package depends on, from paths, crates.io and two sources of one name.
+    Suite {
+        package: "testground_dependent",
+        directory: "tooling/testground/dependent",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+    },
+    // Islands, threads sharing the island's memory, and the translation decisions a build
+    // configures.
+    Suite {
+        package: "testground_islands",
+        directory: "tooling/testground/islands",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+    },
+    // Atomics of 128 bits, whose crate's island is compiled for a target without them.
+    Suite {
+        package: "testground_wide_atomics",
+        directory: "tooling/testground/wide_atomics",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+    },
+    // Every integer a number, its operators JavaScript's own.
+    Suite {
+        package: "testground_numbers",
+        directory: "tooling/testground/numbers",
+        run: Run::Compared,
+        platform: None,
+        decides: &["holding"],
+        needs: &[],
+    },
+    // Edition 2021, compiled without overflow checks.
+    Suite {
+        package: "testground_wrapping",
+        directory: "tooling/testground/wrapping",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+    },
+    // A profile that aborts on a panic. The package is a workspace of its own.
+    Suite {
+        package: "testground_abort",
+        directory: "tooling/testground/abort",
+        run: Run::Binaries,
+        platform: None,
+        decides: &[],
+        needs: &[],
+    },
+    // The fixture packages: each behavior on its own, for a targeted run.
     Suite {
         package: "fixtures",
         directory: "fixtures",

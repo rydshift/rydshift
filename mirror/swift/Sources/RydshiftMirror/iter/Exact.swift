@@ -36,6 +36,8 @@ public final class SteppedExact<Witness: ExactSizeIteratorWitness>: Iter<Witness
     /// Whether `count` or `last` took the iterator.
     var taken = false
 
+    override var programIterator: Any? { iterator }
+
     public init(_ iterator: Witness.Value) {
         self.iterator = iterator
         self.dropIterator = nil

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { Char, Str, ToLowercase } from "../src/index.ts";
+import { Char, Str, ToLowercase, ToUppercase } from "../src/index.ts";
 import { Formatter, toString } from "../src/fmt/fmt.ts";
+import { shown } from "../src/fmt/text.ts";
 
 function displayed(value: ReturnType<typeof Char.toLowercase>): string {
   const formatter = new Formatter();
@@ -21,6 +22,11 @@ describe("a character's case mapping", () => {
     expect(mapping.nextBack()).toBe("I");
     expect(displayed(mapping)).toBe("F");
     expect(mapping.len()).toBe(1);
+  });
+
+  it("debugs the remaining iterator state as Rust does", () => {
+    expect(shown(Char.toUppercase("ß"), ToUppercase.Debug.fmt)).toBe("ToUppercase(CaseMappingIter(IntoIter(['S', 'S'])))");
+    expect(shown(Char.toLowercase("İ"), ToLowercase.Debug.fmt)).toBe("ToLowercase(CaseMappingIter(IntoIter(['i', '\\u{307}'])))");
   });
 });
 

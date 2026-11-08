@@ -9,6 +9,7 @@ import { calledOnce } from "./called-once.ts";
 import type { Location } from "./location.ts";
 import { panic, type PanicHookInfo, type PanicPayload, RustPanic } from "./panic.ts";
 import type { Option } from "../option/index.ts";
+import type { SortLayout } from "../slice/sort/layout.ts";
 import { some } from "../option/option.ts";
 import type { Debug, Default } from "./traits.ts";
 
@@ -20,6 +21,7 @@ export interface PayloadIdentities {
 
 /** A `Box<dyn Any + Send>`: the value, and the identity of its type with the glue that drops it. */
 export interface PayloadObject {
+	readonly layout?: SortLayout | undefined;
 	readonly data: unknown;
 	readonly vtable: { readonly typeId: string; readonly Any: { readonly typeId: string }; readonly [DROP_GLUE]?: (data: never) => unknown };
 }

@@ -137,6 +137,8 @@ export const DisplayAccessError: Display<AccessError> = {
 	fmt: (_value, formatter) => padFormatter(formatter, "already destroyed"),
 };
 
+export const ErrorAccessError = { source: (_value: AccessError): null => null };
+
 /** `try_with`: `Err`, with `body` never called, once the key is destroyed. */
 export function tryWith<T, R>(key: LocalKey<T>, body: (value: T) => R): Result<R, AccessError> {
 	const reached = accessed(key);

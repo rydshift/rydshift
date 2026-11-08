@@ -5,6 +5,7 @@ export {
 	cloned,
 	range,
 	contains,
+	consuming,
 	PairRangeBounds,
 	RefRangeBounds,
 	RangeRangeBounds,

@@ -19,6 +19,7 @@ pub enum VecFunction {
     IsEmpty,
     ToVec,
     AsSlice,
+    IntoBoxedSlice,
     Insert,
     Remove,
     SwapRemove,
@@ -54,9 +55,7 @@ impl VecFunction {
             "alloc::vec::Vec::push" => Self::Push,
             "core::intrinsics::write_box_via_move"
             | "alloc::intrinsics::write_box_via_move"
-            | "alloc::boxed::Box::write" => {
-                Self::WriteBoxViaMove
-            }
+            | "alloc::boxed::Box::write" => Self::WriteBoxViaMove,
             "alloc::boxed::Box::new_uninit" => Self::BoxNewUninit,
             "alloc::boxed::Box::new" => Self::BoxNew,
             "alloc::vec::Vec::len" => Self::Len,
@@ -66,11 +65,11 @@ impl VecFunction {
             "core::slice::slice::first" => Self::First,
             "core::slice::slice::is_empty" | "alloc::vec::Vec::is_empty" => Self::IsEmpty,
             "core::slice::slice::to_vec" | "alloc::slice::slice::to_vec" => Self::ToVec,
-            // A vector, a boxed slice and a slice of all of one are the same value.
+            // A vector and a slice of all of one expose the same elements.
             "alloc::vec::Vec::as_slice"
             | "alloc::vec::Vec::as_mut_slice"
-            | "alloc::vec::Vec::into_boxed_slice"
             | "core::array::array::as_slice" => Self::AsSlice,
+            "alloc::vec::Vec::into_boxed_slice" => Self::IntoBoxedSlice,
             // A boxed slice is its elements: the vector made of them holds no more.
             "alloc::slice::slice::into_vec" | "core::slice::slice::into_vec" => Self::IntoVec,
             "alloc::vec::Vec::insert" => Self::Insert,

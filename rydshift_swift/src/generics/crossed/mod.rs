@@ -72,7 +72,7 @@ pub(super) fn owns_owning(ty: &Type, owning: &[GenericParamId]) -> bool {
         | Type::Reference { .. }
         | Type::Slice(_) => false,
         Type::Array { element, .. } => owns_owning(element, owning),
-        Type::Tuple(parts) | Type::Adt(_, parts) | Type::Std(_, parts) => {
+        Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
             parts.iter().any(|part| owns_owning(part, owning))
         }
         Type::Unit
@@ -125,7 +125,7 @@ impl<'ir> Lowering<'ir, '_> {
                     && !self.module.is_owning(&instantiated) =>
             {
                 let owned = self.owning_moved_in(value, &instantiated, span, out)?;
-                if tracks(&instantiated) {
+                if self.module.takes_locations(&instantiated) {
                     Some(owned)
                 } else {
                     self.located_callable(owned, &instantiated, span, out)
@@ -151,14 +151,9 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 Some(value.member("function"))
             }
-            Type::Function { .. } => self.crossed_function(
-                value,
-                declared,
-                instantiation,
-                toward,
-                span,
-                out,
-            ),
+            Type::Function { .. } => {
+                self.crossed_function(value, declared, instantiation, toward, span, out)
+            }
             Type::Tuple(parts) => {
                 let tuple = self.settle(value, out);
                 let single = parts.len() == 1;
@@ -216,9 +211,7 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 self.crossed_object_place(value, pointee, instantiation, span, out)
             }
-            Type::Adt(..) => {
-                self.crossed_struct(value, declared, instantiation, toward, span, out)
-            }
+            Type::Adt(..) => self.crossed_struct(value, declared, instantiation, toward, span, out),
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -295,7 +288,6 @@ impl<'ir> Lowering<'ir, '_> {
             Toward::Caller => (callee, caller),
         })
     }
-
 
     /// What a call of a function the crate gives back, as its caller holds it.
     pub(crate) fn given_back(

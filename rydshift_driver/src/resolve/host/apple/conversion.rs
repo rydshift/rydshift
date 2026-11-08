@@ -2,7 +2,7 @@
 //! binding is called.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{self, GenericArgsRef, IntTy, Ty, TyKind, UintTy};
+use rustc_middle::ty::{self, GenericArgsRef, Ty, TyKind, UintTy};
 use rustc_span::Span;
 use rydshift_ir::host::CallbackKind;
 use rydshift_ir::host::swift::{Conversion, Delivery, RecordMember, SwiftHostType};
@@ -21,8 +21,6 @@ impl<'tcx> Resolver<'tcx> {
         }
         Some(match ty.kind() {
             TyKind::Tuple(fields) if fields.is_empty() => Conversion::Unit,
-            // Swift has no tuple of one part.
-            TyKind::Tuple(fields) if fields.len() == 1 => return self.crosses_not(ty, span),
             TyKind::Tuple(fields) => Conversion::Tuple(
                 fields
                     .iter()
@@ -31,9 +29,6 @@ impl<'tcx> Resolver<'tcx> {
             ),
             TyKind::Bool | TyKind::Float(_) => Conversion::Same,
             TyKind::Uint(UintTy::Usize) => Conversion::Count,
-            TyKind::Int(IntTy::I128) | TyKind::Uint(UintTy::U128) => {
-                return self.crosses_not(ty, span);
-            }
             TyKind::Char => Conversion::Char,
             TyKind::Int(_) | TyKind::Uint(_) => Conversion::Same,
             TyKind::Str => Conversion::Text,
@@ -255,31 +250,16 @@ impl<'tcx> Resolver<'tcx> {
         };
         let mut arguments = Vec::new();
         for input in *inputs {
-            // What the platform hands a closure becomes Rust's: it is taken by value.
-            if input.is_ref() {
-                self.error(
-                    span,
-                    format!("rydshift: a closure the platform calls takes what it is handed by value, and not `{input}`"),
-                );
-                return None;
-            }
-            if delivery == Delivery::Hopped && self.is_apple_class(input) {
-                self.error(
-                    span,
-                    format!("rydshift: a closure the platform calls on another thread takes only what Swift can send there, and not `{input}`, a class's"),
-                );
-                return None;
-            }
-            arguments.push(self.swift_conversion(input, span)?);
+            let conversion = self.swift_conversion(input, span)?;
+            arguments.push(
+                if delivery == Delivery::Hopped && self.is_apple_class(input) {
+                    Conversion::MainBound(Box::new(conversion))
+                } else {
+                    conversion
+                },
+            );
         }
         let output = self.normalized(output);
-        if delivery == Delivery::Hopped && !output.is_unit() {
-            self.error(
-                span,
-                format!("rydshift: a closure the platform calls on another thread gives nothing back, and not `{output}`"),
-            );
-            return None;
-        }
         let output = match gives {
             Gives::Converted => self.swift_conversion(output, span)?,
             Gives::Future => Conversion::Future,

@@ -19,19 +19,19 @@ import Testing
 
 @Test(.stdLocations) func aRangeOfValuesComparesItsEndsByTheirImpls() throws {
     let words = ValueRange(Str("b"), Str("k"))
-    #expect(try ValueRange<Str>.RangeBounds.contains(words, Str("c"), Str.PartialOrd.self, Str.PartialOrd.self))
-    #expect(!(try ValueRange<Str>.RangeBounds.contains(words, Str("k"), Str.PartialOrd.self, Str.PartialOrd.self)))
-    #expect(!(try words.isEmpty(Str.PartialOrd.self)))
-    #expect(try ValueRange(Str("k"), Str("b")).isEmpty(Str.PartialOrd.self))
-    #expect(!(try ValueRangeInclusive(Str("b"), Str("b")).isEmpty(Str.PartialOrd.self)))
+    #expect(ValueRange<Str>.RangeBounds.contains(words, Str("c"), Str.PartialOrd.self, Primitive<Str>.self, Str.PartialOrd.self, Primitive<Str>.self))
+    #expect(!(ValueRange<Str>.RangeBounds.contains(words, Str("k"), Str.PartialOrd.self, Primitive<Str>.self, Str.PartialOrd.self, Primitive<Str>.self)))
+    #expect(!(words.isEmpty(Str.PartialOrd.self)))
+    #expect(ValueRange(Str("k"), Str("b")).isEmpty(Str.PartialOrd.self))
+    #expect(!(ValueRangeInclusive(Str("b"), Str("b")).isEmpty(Str.PartialOrd.self)))
     let through = ValueRangeInclusive(Str("b"), Str("k"))
-    #expect(try ValueRangeInclusive<Str>.RangeBounds.contains(through, Str("k"), Str.PartialOrd.self, Str.PartialOrd.self))
+    #expect(ValueRangeInclusive<Str>.RangeBounds.contains(through, Str("k"), Str.PartialOrd.self, Primitive<Str>.self, Str.PartialOrd.self, Primitive<Str>.self))
 }
 
 @Test(.stdLocations) func aRangeIsEqualAndHashedAsItsDerivesAre() throws {
     typealias Inclusive = RustRangeInclusive<UInt8>
-    #expect(try Inclusive.PartialEq.eq(Inclusive(1, 3), Inclusive(1, 3), at: testPanicLocation))
-    #expect(!(try Inclusive.PartialEq.eq(Inclusive(1, 3), Inclusive(1, 4), at: testPanicLocation)))
+    #expect(Inclusive.PartialEq.eq(Inclusive(1, 3), Inclusive(1, 3), at: testPanicLocation))
+    #expect(!(Inclusive.PartialEq.eq(Inclusive(1, 3), Inclusive(1, 4), at: testPanicLocation)))
     #expect(try recorded(Inclusive(1, 2), Inclusive.Hash<Integer<UInt8>.Hash>.self) == ["[1]", "[2]", "[0]"])
     #expect(try recorded(RustRange<UInt8>(3, 4), RustRange<UInt8>.Hash<Integer<UInt8>.Hash>.self) == ["[3]", "[4]"])
     typealias Values = ValueRangeInclusive<UInt8>
@@ -39,20 +39,20 @@ import Testing
     #expect(try recorded(RustRangeTo<UInt8>(7), RustRangeTo<UInt8>.Hash<Integer<UInt8>.Hash>.self) == ["[7]"])
     #expect(try recorded(RustRangeFull(), RustRangeFull.Hash.self) == [])
     typealias Equal = ValueRange<Int32>.PartialEq<Integer<Int32>.PartialEq>
-    #expect(try Equal.eq(ValueRange(1, 3), ValueRange(1, 3), at: testPanicLocation))
-    #expect(!(try Equal.eq(ValueRange(1, 3), ValueRange(2, 3), at: testPanicLocation)))
-    let cloned = try ValueRangeFrom<Int32>.Clone<Integer<Int32>.Clone>.clone(ValueRangeFrom(5), at: testPanicLocation)
+    #expect(Equal.eq(ValueRange(1, 3), ValueRange(1, 3), at: testPanicLocation))
+    #expect(!(Equal.eq(ValueRange(1, 3), ValueRange(2, 3), at: testPanicLocation)))
+    let cloned = ValueRangeFrom<Int32>.Clone<Integer<Int32>.Clone>.clone(ValueRangeFrom(5), at: testPanicLocation)
     #expect(cloned.start == 5)
 }
 
 @Test(.stdLocations) func aRangeWithNoStartGivesItsEnds() throws {
     typealias Through = RustRangeToInclusive<UInt8>.RangeBounds
-    if case .Unbounded = try Through.startBound(RustRangeToInclusive(7)) {} else { Issue.record("a start") }
-    if case .Included(let end) = try Through.endBound(RustRangeToInclusive(7)) {
+    if case .Unbounded = Through.startBound(RustRangeToInclusive(7)) {} else { Issue.record("a start") }
+    if case .Included(let end) = Through.endBound(RustRangeToInclusive(7)) {
         #expect(end == 7)
     } else {
         Issue.record("no end of its own")
     }
-    #expect(try RustRangeTo<UInt8>.RangeBounds.contains(RustRangeTo(3), 2, Integer<UInt8>.PartialOrd.self, Integer<UInt8>.PartialOrd.self))
-    #expect(!(try RustRangeFull.RangeBounds<UInt8>.startBound(RustRangeFull()).isIncluded))
+    #expect(RustRangeTo<UInt8>.RangeBounds.contains(RustRangeTo(3), 2, Integer<UInt8>.PartialOrd.self, Integer<UInt8>.PartialEq.self, Integer<UInt8>.PartialOrd.self, Integer<UInt8>.PartialEq.self))
+    #expect(!(RustRangeFull.RangeBounds<UInt8>.startBound(RustRangeFull()).isIncluded))
 }

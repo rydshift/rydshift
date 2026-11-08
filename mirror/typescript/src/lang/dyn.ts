@@ -1,12 +1,38 @@
 import type { Formatter } from "../fmt/fmt.ts";
+import type { Location } from "./location.ts";
+import type { Clone } from "./traits.ts";
 import type { Dyn } from "./index.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import { type Ref, ref } from "./ref.ts";
 import { dropRc, Rc } from "../rc/rc.ts";
+import type { SortLayout } from "../slice/sort/layout.ts";
 
 interface FormatRecord {
   fmt(value: unknown, formatter: Formatter): unknown;
+}
+
+function isFormatRecord(value: unknown): value is FormatRecord {
+  return typeof value === "object" && value !== null && "fmt" in value &&
+    typeof value.fmt === "function";
+}
+
+function hasKey<Key extends PropertyKey>(value: object, key: Key): value is Record<Key, unknown> {
+  return key in value;
+}
+
+/** The concrete layout of a sized trait object. */
+export function layout(value: Dyn<unknown>): SortLayout {
+  if (value.layout === undefined) throw new Error("rydshift: a sized trait object has no layout");
+  return value.layout;
+}
+
+function formatRecord(vtable: unknown, trait: FormatTrait): FormatRecord {
+  if (typeof vtable === "object" && vtable !== null && hasKey(vtable, trait)) {
+    const record = vtable[trait];
+    if (isFormatRecord(record)) return record;
+  }
+  throw new TypeError(`trait object has no ${trait} formatting record`);
 }
 
 type FormatTrait =
@@ -42,11 +68,11 @@ export function wrapped<Trait extends FormatTrait, Data>(
   build: (
     inner: FormatRecord,
   ) => { fmt(value: Data, formatter: Formatter): unknown },
-): { fmt(value: Dyn<DynVtable<Trait>, Data>, formatter: Formatter): unknown } {
+): { fmt(value: Dyn<unknown, Data>, formatter: Formatter): unknown } {
   return {
     fmt: (value, formatter) =>
       build({
-        fmt: (concrete, inner) => value.vtable[trait].fmt(concrete, inner),
+        fmt: (concrete, inner) => formatRecord(value.vtable, trait).fmt(concrete, inner),
       }).fmt(value.data, formatter),
   };
 }
@@ -104,8 +130,13 @@ export function isWrappedRc(
 /** Drops a trait object behind an `Rc`, including its erased value when the last owner leaves. */
 export function dropWrappedRc(value: Dyn<unknown, Rc<unknown>>): undefined {
   if (dropRc(value.data)) {
-    drop({ data: value.data.value, vtable: value.vtable });
+    drop({ data: value.data.value, layout: value.layout, vtable: value.vtable });
   }
+}
+
+/** Borrows the trait object held by a shared pointer without changing its ownership. */
+export function unwrapRc<Vtable, Data>(value: Dyn<Vtable, Rc<Data>>): Dyn<Vtable, Data> {
+  return { data: value.data.value, layout: value.layout, vtable: value.vtable };
 }
 
 /** The vtable of `dyn Any`: the identity of the type of the value beside it. */
@@ -157,3 +188,17 @@ export const Binary = through("Binary");
 export const LowerExp = through("LowerExp");
 
 export const UpperExp = through("UpperExp");
+
+/**
+ * The `Clone` of a wrapper of the runtime's that holds a trait object, which is the pair of the wrapper and the
+ * vtable: the wrapper's clone, beside the same layout and vtable.
+ */
+export function ClonePair<Vtable, Data>(data: Clone<Data>): Clone<Dyn<Vtable, Data>> {
+	return {
+		clone: (pair: Dyn<Vtable, Data>, at?: Location) => ({
+			data: data.clone(pair.data, at),
+			layout: pair.layout,
+			vtable: pair.vtable,
+		}),
+	};
+}

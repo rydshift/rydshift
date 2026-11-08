@@ -1,7 +1,9 @@
 import { narrow } from "../num/integer/crossing.ts";
-import type { Clone } from "../lang/traits.ts";
+import type { Clone, Default } from "../lang/traits.ts";
+import type { Dyn } from "../lang/index.ts";
 import type { Option } from "../option/index.ts";
-import { ArrayIter, BoxedIter, FromFnIter, UncountedIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type Access, type IteratorRecord } from "./iter.ts";
+import { some, unwrapSome } from "../option/option.ts";
+import { ArrayIter, BoxedIter, isPresent, proceed, type ControlFlow, type ErasedIteratorRecord, FromFnIter, UncountedIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type Access, type IteratorRecord } from "./iter.ts";
 
 /**
  * `iterable` as an iterator. A collection handed over by value is owned by the iterator, which
@@ -39,6 +41,11 @@ export function empty<T>(): ArrayIter<T> {
   return new ArrayIter<T>([]);
 }
 
+/** The empty state shared by the standard iterator types that implement `Default`. */
+export function defaultRecord<T>(): Default<ArrayIter<T>> {
+  return { default: empty<T> };
+}
+
 export function successors<T>(first: Option<T>, successor: (value: T) => Option<T>, dropValue?: (value: T) => void): SuccessorsIter<T> {
   return new SuccessorsIter(first, successor, dropValue);
 }
@@ -69,15 +76,157 @@ export function boxedRecord<I, T, P extends number | bigint>(record: IteratorRec
   };
 }
 
+/**
+ * The record of `impl Iterator for &mut I`, of `record`, `I`'s: Rust's forwards `next`, `size_hint`, `nth` and
+ * `try_fold`, which its `fold` runs through, and its double-ended and exact-size impls forward `next_back` and `len`;
+ * Rust's defaults stand for the rest, which never reach an override of `count`, `last` or `fold` of `I`'s.
+ */
+export function mutRefRecord<I, T, P extends number | bigint>(record: IteratorRecord<I, T, P>): IteratorRecord<I, T, P> {
+  const { tryFold } = record;
+  return {
+    next: (iterator) => record.next(iterator),
+    sizeHint: record.sizeHint,
+    nextBack: record.nextBack,
+    len: record.len,
+    nth: record.nth,
+    tryFold,
+    ...(tryFold === undefined
+      ? {}
+      : {
+        fold: <A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A): A =>
+          tryFold<A, never>(iterator, initial, (accumulated, value) => proceed(folder(accumulated, value)))["0"],
+      }),
+    Item_drop: record.Item_drop,
+  };
+}
+
+/** A `dyn Iterator`: the value it was made of, and the record of that value's impl its vtable holds. */
+export type IteratorObject<T, P extends number | bigint> = Dyn<{ readonly Iterator: ErasedIteratorRecord<T, P> }>;
+
+/**
+ * The record of `dyn Iterator`: each method of the value the object holds, through the record its vtable holds, as
+ * Rust's calls of an object reach each through its vtable, an override among them, and Rust's default over `next`
+ * where the value's impl writes none. `widen` and `narrow` cross a count out of the runtime and into it, as the
+ * program holds a `usize`; `dropItem` is the glue of an item it passes over.
+ */
+export function objectRecord<O extends IteratorObject<T, P>, T, P extends number | bigint>(
+  widen: (count: number) => P,
+  narrow: (count: P) => number,
+  dropItem?: (value: T) => void,
+): IteratorRecord<O, T, P> {
+  const stepped = (object: O) => fromRecordHybrid(object.data, object.vtable.Iterator);
+  return {
+    next: (object) => object.vtable.Iterator.next(object.data),
+    sizeHint: (object) => {
+      const [lower, upper] = stepped(object).sizeHint();
+      return [widen(lower), isPresent(upper) ? some(widen(unwrapSome(upper))) : null];
+    },
+    nextBack: (object) => stepped(object).nextBack(),
+    len: (object) => widen(stepped(object).len()),
+    last: (object) => stepped(object).last(dropItem),
+    nth: (object, index) => stepped(object).nth(narrow(index), dropItem),
+    Item_drop: dropItem,
+  };
+}
+
+/** A shared or mutable cell guard, both of which expose what they guard as `v`. */
+export interface BorrowGuard<I> {
+  readonly v: I;
+}
+
+/** An iterator record called with the mutable guard that guards its iterator. */
+export function borrowedRecord<I, T, P extends number | bigint>(
+  record: IteratorRecord<I, T, P>,
+): IteratorRecord<BorrowGuard<I>, T, P> {
+  const { sizeHint, nextBack, len, count, last, nth, fold, tryFold } = record;
+  return {
+    next: (guard) => record.next(guard.v),
+    sizeHint: sizeHint === undefined ? undefined : (guard) => sizeHint(guard.v),
+    nextBack: nextBack === undefined ? undefined : (guard) => nextBack(guard.v),
+    len: len === undefined ? undefined : (guard) => len(guard.v),
+    count: count === undefined ? undefined : (guard) => count(guard.v),
+    last: last === undefined ? undefined : (guard) => last(guard.v),
+    nth: nth === undefined ? undefined : (guard, index) => nth(guard.v, index),
+    ...(fold === undefined
+      ? {}
+      : {
+        fold: <A>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => A): A =>
+          fold(guard.v, initial, folder),
+      }),
+    tryFold: tryFold === undefined
+      ? undefined
+      : <A, B>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> =>
+        tryFold(guard.v, initial, folder),
+    Item_drop: record.Item_drop,
+  };
+}
+
+export interface DoubleEndedRecord<I, T> {
+  readonly nextBack?: ((iterator: I) => Option<T>) | undefined;
+}
+
+/** A double-ended iterator extension called with its iterator's mutable guard. */
+export function borrowedDoubleEndedRecord<I, T>(
+  record: DoubleEndedRecord<I, T>,
+): DoubleEndedRecord<BorrowGuard<I>, T> {
+  const { nextBack } = record;
+  return { nextBack: nextBack === undefined ? undefined : (guard) => nextBack(guard.v) };
+}
+
+export interface ExactSizeRecord<I, P extends number | bigint> {
+  readonly len?: ((iterator: I) => P) | undefined;
+}
+
+/** An exact-size iterator extension called with its iterator's mutable guard. */
+export function borrowedExactSizeRecord<I, P extends number | bigint>(
+  record: ExactSizeRecord<I, P>,
+): ExactSizeRecord<BorrowGuard<I>, P> {
+  const { len } = record;
+  return { len: len === undefined ? undefined : (guard) => len(guard.v) };
+}
+
 export function fromRecord<I, T>(iterator: I, record: IteratorRecord<I, T>, dropIterator?: (iterator: I) => void): RecordIter<I, T> {
   return new RecordIter(iterator, record, dropIterator);
+}
+
+/** `fromRecord`, for the exact number-or-bigint representation of `usize`. */
+export function fromRecordHybrid<I, T>(
+  iterator: I,
+  record: ErasedIteratorRecord<T, number | bigint>,
+  dropIterator?: (iterator: I) => void,
+): RecordIter<I, T> {
+  const { sizeHint, len, count, last, nth, tryFold } = record;
+  const own = record.fold?.bind(record);
+  const counted: IteratorRecord<I, T> = {
+    next: (target) => record.next(target),
+    nextBack: record.nextBack,
+    count: count === undefined ? undefined : (target) => hybridCount(count(target)),
+    last,
+    nth: nth === undefined ? undefined : (target, index) => nth(target, index),
+    tryFold,
+    ...(own === undefined
+      ? {}
+      : { fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A): A => own(target, initial, folder) }),
+    sizeHint: sizeHint === undefined
+      ? undefined
+      : (target) => {
+        const [lower, upper] = sizeHint(target);
+        return [hybridCount(lower), upper === null ? null : hybridCount(upper)];
+      },
+    len: len === undefined ? undefined : (target) => hybridCount(len(target)),
+  };
+  return new RecordIter(iterator, counted, dropIterator);
+}
+
+function hybridCount(value: number | bigint): number {
+  return typeof value === "bigint" ? narrow(value) : value;
 }
 
 /**
  * `fromRecord`, for a program whose `usize` is a bigint: what its record's `size_hint` and
  * `len` give is counted in numbers here.
  */
-export function fromRecordWide<I, T>(iterator: I, record: IteratorRecord<I, T, bigint>, dropIterator?: (iterator: I) => void): RecordIter<I, T> {
+export function fromRecordWide<I, T>(iterator: I, record: ErasedIteratorRecord<T, bigint>, dropIterator?: (iterator: I) => void): RecordIter<I, T> {
   const { sizeHint, len, count, last, nth, tryFold } = record;
   const own = record.fold?.bind(record);
   const counted: IteratorRecord<I, T> = {

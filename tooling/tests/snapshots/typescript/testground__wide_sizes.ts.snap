@@ -1,0 +1,738 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { Isize, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, Fmt, print, Vec, Option, Result, Tuple, Range, RefRecord, TryFromIntError, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/wide_sizes.rs", 31, 32);
+const panicSite1 = Location.at("tooling/testground/src/wide_sizes.rs", 34, 27);
+const panicSite2 = Location.at("tooling/testground/src/wide_sizes.rs", 45, 9);
+const panicSite3 = Location.at("tooling/testground/src/wide_sizes.rs", 47, 27);
+const panicSite4 = Location.at("tooling/testground/src/wide_sizes.rs", 47, 16);
+const panicSite5 = Location.at("tooling/testground/src/wide_sizes.rs", 51, 73);
+const panicSite6 = Location.at("tooling/testground/src/wide_sizes.rs", 54, 62);
+const panicSite7 = Location.at("tooling/testground/src/wide_sizes.rs", 63, 47);
+const panicSite8 = Location.at("tooling/testground/src/wide_sizes.rs", 81, 20);
+const panicSite9 = Location.at("tooling/testground/src/wide_sizes.rs", 90, 18);
+const panicSite10 = Location.at("tooling/testground/src/wide_sizes.rs", 94, 56);
+function summed(values: (number | bigint)[] | SliceMut<number | bigint>): number | bigint {
+	return Iter.sum(Vec.iter(values), Usize);
+}
+function hashed(value: number | bigint): bigint {
+	let hasher: DefaultHasher = DefaultHasher.new();
+	Usize.Hash.hash(value, hasher);
+	return Hasher.finish(hasher);
+}
+export function main(): undefined {
+	const value: number | bigint = 9007199254740993n;
+	let v!: Arguments;
+	const args: [[number | bigint, number | bigint], number | bigint, number | bigint] = [
+		[Usize.wrappingSub(value, 1), Usize.wrappingAdd(value, 1)] satisfies [number | bigint, number | bigint],
+		Usize.wrappingAdd(18446744073709551615n, 1),
+		value
+	] satisfies [[number | bigint, number | bigint], number | bigint, number | bigint];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], Usize.Display.fmt),
+		Fmt.arg(args[2], Usize.LowerHex.fmt),
+		Fmt.arg(args[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt),
+		Fmt.arg(args[1], Usize.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 0,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 24,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number | bigint, number, Option<number | bigint>, Option<number | bigint>] = [
+		summed([
+			value,
+			value,
+			Usize.shl(1, 60, panicSite0)
+		] satisfies (number | bigint)[]),
+		Usize.countOnes(value),
+		Usize.checkedMul(value, 4096),
+		Usize.checkedMul(value, Usize.shl(1, 20, panicSite1))
+	] satisfies [number | bigint, number, Option<number | bigint>, Option<number | bigint>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Usize.Display.fmt),
+		Fmt.arg(args3[1], U32.Display.fmt),
+		Fmt.arg(args3[2], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args3[3], Option.Debug(Usize.Debug).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, bigint] = [{
+		...U64.PartialEq,
+		isEq: true
+	}.eq(hashed(value), hashed(9007199254740992)), hashed(value)] satisfies [boolean, bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], U64.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const parsed: number | bigint = Result.unwrapOr(Usize.fromStr("18446744073709551614"), 0);
+	const signed: number | bigint = -9007199254740993n;
+	let v4!: Arguments;
+	const args7: [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint] = [
+		Usize.div(parsed, 3, panicSite2),
+		Isize.abs(signed),
+		Isize.remEuclid(signed, Isize.shl(1, 40, panicSite3), panicSite4),
+		-9223372036854775808n,
+		9223372036854775807n,
+		parsed,
+		signed
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint];
+	const args8: Argument[] = [
+		Fmt.arg(args7[5], Usize.Display.fmt),
+		Fmt.arg(args7[0], Usize.Display.fmt),
+		Fmt.arg(args7[6], Isize.Display.fmt),
+		Fmt.arg(args7[1], Isize.Display.fmt),
+		Fmt.arg(args7[2], Isize.Display.fmt),
+		Fmt.arg(args7[3], Isize.Display.fmt),
+		Fmt.arg(args7[4], Isize.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	const counts: HashMap<number | bigint, string, RandomState> = HashMap.from([[value, "past"] satisfies [number | bigint, string], [Usize.sub(value, 1, panicSite5), "at"] satisfies [number | bigint, string]] satisfies [number | bigint, string][], Usize.Hash, {
+		...Usize.PartialEq,
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(usize, &str)",
+		identity: "099fea17d9290e468395a673e2400f27",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let keys: (number | bigint)[] = Iter.collectVec(Iter.copied(HashMap.keys(counts)), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortUnstable(keys, Usize.PartialOrd, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const ordered: BTreeMap<number | bigint, number | bigint> = Iter.collectBTreeMap(Iter.map(Range.new<number | bigint>(0, 4), (step: number | bigint): [number | bigint, number | bigint] => {
+		return [Usize.Mul.mul(value, step, panicSite6), step] satisfies [number | bigint, number | bigint];
+	}), Usize.Ord, {
+		...Usize.PartialEq,
+		isEq: true
+	}, {
+		size: 16,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "(usize, usize)",
+		identity: "ce3c4d08e54167fc7110ce89ed266335",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v5!: Arguments;
+	const args9: [Option<string>, (number | bigint)[], BTreeMap<number | bigint, number | bigint>] = [
+		HashMap.getBorrowed(counts, value, { borrow: (value: number | bigint) => {
+			return value;
+		} }, Usize.Hash, {
+			...Usize.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher),
+		keys,
+		ordered
+	] satisfies [Option<string>, (number | bigint)[], BTreeMap<number | bigint, number | bigint>];
+	const args10: Argument[] = [
+		Fmt.arg(args9[1], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args9[0], Option.Debug(Str.Debug).fmt),
+		Fmt.arg(args9[2], BTreeMap.Debug(Usize.Debug, Usize.Debug).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let values: (number | bigint)[] = Vec.made([value, 18446744073709551615n] satisfies (number | bigint)[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(values, 0);
+	let v6!: Arguments;
+	const args11: [number | bigint, Option<number | bigint>, number, bigint, Result<number, TryFromIntError>] = [
+		IntegerCrossing.wideHybrid(Vec.len(values)),
+		Iter.max(Vec.iter(values), Usize.Ord, RefRecord.sharedPartialOrd(Usize.PartialOrd)),
+		Number(value),
+		Result.mapOr(U64.tryCast(value, "usize"), 0n, (wide: bigint): bigint => {
+			return U64.Add.add(wide, 1n, panicSite7);
+		}),
+		U32.tryCast(value, "usize")
+	] satisfies [number | bigint, Option<number | bigint>, number, bigint, Result<number, TryFromIntError>];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Usize.Display.fmt),
+		Fmt.arg(args11[1], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args11[2], F64.Display.fmt),
+		Fmt.arg(args11[3], U64.Display.fmt),
+		Fmt.arg(args11[4], Result.Debug(U32.Debug, TryFromIntError.Debug).fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let keyed: string[] = Vec.made([
+		"bbb",
+		"a",
+		"cc"
+	] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortByKey(keyed, (text: string): number | bigint => {
+		return IntegerCrossing.wideHybrid(Str.len(text));
+	}, Usize.PartialOrd, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v7!: Arguments;
+	const args13: [(number | bigint)[], [number | bigint, string][], string[]] = [
+		Iter.collectVec(Iter.stepBy(Range.new<number | bigint>(0, 10), IntegerCrossing.narrowHybrid(3)), void 0, {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Iter.collectVec(IntegerCrossing.iterator(Str.charIndices("aé€"), (crossed) => {
+			return IntegerCrossing.pair(crossed, (crossed2) => {
+				return IntegerCrossing.wideHybrid(crossed2);
+			}, IntegerCrossing.same);
+		}), void 0, {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 8,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
+			copy: true,
+			freeze: true,
+			name: "(usize, char)",
+			identity: "2bc8edfae49e534b248c2b283918dd7c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		keyed
+	] satisfies [(number | bigint)[], [number | bigint, string][], string[]];
+	const args14: Argument[] = [
+		Fmt.arg(args13[2], Vec.Debug(Str.Debug).fmt),
+		Fmt.arg(args13[0], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args13[1], Vec.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Char.Debug])).fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.capacity(Vec.withCapacity(4, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})))] satisfies [number | bigint];
+	const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}
+export function panicCaseOverflow(): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [summed([18446744073709551615n, 1] satisfies (number | bigint)[])] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseNegation(): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [Isize.neg(-9223372036854775808n, panicSite8)] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Isize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseVectorReserveByBytes(): undefined {
+	let huge: bigint[] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies bigint[];
+	Vec.reserve(huge, Usize.div(18446744073709551615n, 4, panicSite9), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	return;
+}
+export function panicCaseDequeWithCapacityByBytes(): undefined {
+	const deque: VecDeque<bigint> = VecDeque.withCapacity(Usize.div(18446744073709551615n, 4, panicSite10), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(VecDeque.capacity(deque))] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

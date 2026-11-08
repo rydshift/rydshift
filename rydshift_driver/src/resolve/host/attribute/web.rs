@@ -2,7 +2,7 @@
 
 use rustc_span::Span;
 use rydshift_ir::host::web::{
-    ArgumentProbe, Detection, ExceptionTest, RuntimeOperation, UnionTest, WebClass, WebOperation,
+    ArgumentProbe, Detection, ExceptionTest, RuntimeOperation, WebClass, WebOperation,
 };
 
 use super::{Entry, Place, Value};
@@ -23,8 +23,6 @@ pub(in crate::resolve) enum WebItem {
     Value(String),
     /// An enum whose variants hold the types a platform value may be.
     Union,
-    /// A variant of a union: how a value is told to be of it.
-    Test(UnionTest),
     /// An enum of the exceptions a binding throws, a variant holding each.
     Exceptions,
     /// A struct holding one exception, or a variant of an enum of them: how it is told.
@@ -124,10 +122,6 @@ impl<'tcx> Resolver<'tcx> {
         let entry = self.single(entries, span)?;
         Some(match (entry.key.as_str(), &entry.value) {
             ("value", Value::Text(text)) => WebItem::Value(text.clone()),
-            ("instance_of", Value::Text(name)) => {
-                WebItem::Test(UnionTest::InstanceOf(name.clone()))
-            }
-            ("type_of", Value::Text(name)) => WebItem::Test(UnionTest::TypeOf(name.clone())),
             ("dom_exception", Value::Text(name)) => {
                 WebItem::Exception(ExceptionTest::DomException(name.clone()))
             }

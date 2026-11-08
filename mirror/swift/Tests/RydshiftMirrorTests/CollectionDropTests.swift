@@ -19,6 +19,23 @@ private final class Dropped {
     }
 }
 
+nonisolated(unsafe) private var heapCloneDrops: [Int32] = []
+
+private enum HeapClone: CloneWitness {
+    typealias Value = Int32
+
+    static func clone(_ value: Int32, at location: Location) throws(Panic) -> Int32 {
+        if value == 2 { try Panics.raise("clone of 2", at: testPanicLocation) }
+        return -value
+    }
+}
+
+private enum HeapGlue: DropGlue {
+    typealias Value = Int32
+
+    static func drop(_ value: Int32) throws(Panic) { heapCloneDrops.append(value) }
+}
+
 private func tree(_ dropped: Dropped, _ keys: ClosedRange<Int32>) throws(Panic) -> BTreeMap<Int32, Int32> {
     let map = BTreeMap<Int32, Int32>.new(Ordered<Int32>.self, dropped.entries)
     for key in keys { _ = try map.insert(key, key * 100) }
@@ -82,6 +99,32 @@ private func tree(_ dropped: Dropped, _ keys: ClosedRange<Int32>) throws(Panic) 
     #expect(try heap.pop(drop) == 5)
     try heap.clear(drop)
     #expect(dropped.log == [1, 1, 4, 3])
+}
+
+@Test(.stdLocations) func aHeapClonePanicDropsTheClonesAlreadyMade() throws {
+    let heap = try BinaryHeap<Int32>.from(
+        Elements([1, 2, 3], .sequential), Ordered<Int32>.self,
+        VecGrowth(size: 4, align: 4))
+    heapCloneDrops = []
+    #expect(
+        panicked {
+            () throws(Panic) in
+            _ = try BinaryHeap<Int32>.Clone<HeapClone, HeapGlue>.clone(
+                heap, at: testPanicLocation)
+        } == "clone of 2")
+    #expect(heapCloneDrops == [-3])
+}
+
+@Test(.stdLocations) func aTupleWitnessClonePanicDropsTheClonesAlreadyMade() throws {
+    typealias Cloning = TupleClone3<
+        HeapClone, HeapClone, HeapClone, HeapGlue, HeapGlue>
+    heapCloneDrops = []
+    #expect(
+        panicked {
+            () throws(Panic) in
+            _ = try Cloning.clone((1, 3, 2), at: testPanicLocation)
+        } == "clone of 2")
+    #expect(heapCloneDrops == [-3, -1])
 }
 
 @Test(.stdLocations) func aDrainChecksItsRangeAsSliceRangeDoes() throws {

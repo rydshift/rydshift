@@ -7,21 +7,10 @@
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum OffscreenRenderingContext {
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::web(instance_of = "OffscreenCanvasRenderingContext2D")
-    )]
     OffscreenCanvasRenderingContext2D(OffscreenCanvasRenderingContext2D),
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::web(instance_of = "ImageBitmapRenderingContext")
-    )]
     ImageBitmapRenderingContext(ImageBitmapRenderingContext),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "WebGLRenderingContext"))]
     WebGlRenderingContext(WebGlRenderingContext),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "WebGL2RenderingContext"))]
     WebGl2RenderingContext(WebGl2RenderingContext),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "GPUCanvasContext"))]
     GpuCanvasContext(GpuCanvasContext),
 }
 
@@ -59,11 +48,8 @@ impl From<GpuCanvasContext> for OffscreenRenderingContext {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum FileOrStringOrFormData {
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "File"))]
     File(File),
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "FormData"))]
     FormData(FormData),
 }
 
@@ -95,10 +81,8 @@ impl From<FormData> for FileOrStringOrFormData {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum TimerHandler {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
     Function(JsFunction),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "TrustedScript"))]
     TrustedScript(TrustedScript),
 }
 
@@ -130,23 +114,14 @@ impl From<TrustedScript> for TimerHandler {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum ImageBitmapSource {
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "HTMLImageElement"))]
     HtmlImageElement(HtmlImageElement),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "SVGImageElement"))]
     SvgImageElement(SvgImageElement),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "HTMLVideoElement"))]
     HtmlVideoElement(HtmlVideoElement),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "HTMLCanvasElement"))]
     HtmlCanvasElement(HtmlCanvasElement),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "ImageBitmap"))]
     ImageBitmap(ImageBitmap),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "OffscreenCanvas"))]
     OffscreenCanvas(OffscreenCanvas),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "VideoFrame"))]
     VideoFrame(VideoFrame),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "Blob"))]
     Blob(Blob),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "ImageData"))]
     ImageData(ImageData),
 }
 

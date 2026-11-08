@@ -120,6 +120,32 @@ pub(super) fn from_iterator_item(ty: &Type) -> Option<StdItem> {
         }
         Type::Std(StdType::String, _) => IterFunction::CollectString,
         Type::Std(StdType::Vec, _) => IterFunction::CollectVec,
+        Type::Std(StdType::Box, parts) => match parts.first() {
+            Some(Type::Str) => IterFunction::CollectString,
+            Some(Type::Slice(_)) => IterFunction::CollectVec,
+            Some(
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Host(_)
+                | Type::Adt(..)
+                | Type::Std(_, _)
+                | Type::Parameter(_)
+                | Type::Projection { .. },
+            )
+            | None => return None,
+        },
+        Type::Std(StdType::Cow, parts) if matches!(parts.first(), Some(Type::Slice(_))) => {
+            IterFunction::CollectVec
+        }
         Type::Unit => IterFunction::CollectUnit,
         Type::Never
         | Type::Bool

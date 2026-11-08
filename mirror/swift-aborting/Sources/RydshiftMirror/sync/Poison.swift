@@ -13,7 +13,8 @@ struct PoisonFlag {
 public struct PoisonError<T> {
     let guarded: T
 
-    init(_ guarded: T) {
+    /// `PoisonError::new`.
+    public init(_ guarded: T) {
         self.guarded = guarded
     }
 

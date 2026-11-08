@@ -1,0 +1,64 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./exit.std-locations.ts";
+import { I32, Fmt, print, Io, Process, unwinding, Result } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { drop } from "../kit.ts";
+import type { Loud } from "../kit.ts";
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function leave(code: number): never {
+	let v!: Arguments;
+	const args: [number] = [code] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["leaving with ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return Io.exit(code);
+}
+function main(): undefined {
+	const _outer: Loud = { 0: "outer" } satisfies Loud;
+	{
+		let unwound2 = false;
+		try {
+			const _inner: Loud = { 0: "inner" } satisfies Loud;
+			{
+				let unwound = false;
+				try {} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(_inner);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(_inner);
+					}
+				}
+			}
+			leave(Result.unwrapOr(I32.fromStr("258"), 0));
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_outer);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_outer);
+			}
+		}
+	}
+}
+Process.run(main);

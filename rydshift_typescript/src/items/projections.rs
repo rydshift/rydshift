@@ -13,6 +13,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use super::super::TsCodegen;
 use super::super::calls::records::members::runtime_bound;
 use super::super::names::Positional;
+use super::super::types::held_as_runtime_hasher;
 use super::substitutions::{substitute_trait_ref, substitute_trait_type};
 
 /// How far a dictionary's type is followed through the bounds a trait declares on its
@@ -101,6 +102,7 @@ impl TsCodegen<'_, '_> {
             let mut mentioned = Vec::new();
             projection.collect_parameters(&mut mentioned);
             !self.projections.borrow().contains_key(projection)
+                && !held_as_runtime_hasher(projection)
                 && mentioned
                     .iter()
                     .any(|parameter| own.params.iter().any(|param| param.id == *parameter))
@@ -182,7 +184,7 @@ impl TsCodegen<'_, '_> {
 
     /// The associated types a function's signature names that no equality of its generics or
     /// of those around it binds, in the order the function declares a type parameter for each.
-    pub(super) fn unresolved_projections<'t>(
+    pub(crate) fn unresolved_projections<'t>(
         &self,
         parent: Option<&Generics>,
         own: &Generics,
@@ -206,7 +208,9 @@ impl TsCodegen<'_, '_> {
             collect_projections(ty, &mut unresolved);
         }
         unresolved.extend(self.bound_projections(parent, own));
-        unresolved.retain(|projection| !bound.contains(&projection));
+        unresolved.retain(|projection| {
+            !bound.contains(&projection) && !held_as_runtime_hasher(projection)
+        });
         unresolved.sort_by_key(|projection| format!("{projection:?}"));
         unresolved.dedup();
         unresolved
@@ -251,6 +255,8 @@ impl TsCodegen<'_, '_> {
             returned(StdAssociatedType::Err)
         } else if bound.trait_id == TraitId::Std(StdTrait::ToOwned) {
             returned(StdAssociatedType::Owned)
+        } else if bound.trait_id == TraitId::Std(StdTrait::BuildHasher) {
+            returned(StdAssociatedType::Hasher)
         } else if matches!(
             bound.trait_id,
             TraitId::Std(StdTrait::TryFrom | StdTrait::TryInto)
@@ -287,7 +293,8 @@ impl TsCodegen<'_, '_> {
     }
 
     /// The associated types the dictionary of `bound` is written with, and those of the
-    /// records it keeps for the bounds its trait declares on its associated types.
+    /// records it keeps for its trait's supertraits and for the bounds its trait declares on its
+    /// associated types.
     fn collect_dictionary_projections(
         &self,
         bound: &TraitRef,
@@ -304,6 +311,12 @@ impl TsCodegen<'_, '_> {
         else {
             return;
         };
+        for supertrait in &declaration.supertraits {
+            if runtime_bound(supertrait.trait_id) {
+                let selected = substitute_trait_ref(supertrait, declaration, bound);
+                self.collect_dictionary_projections(&selected, found, deeper);
+            }
+        }
         for associated in &declaration.associated_types {
             for associated_bound in &associated.bounds {
                 if runtime_bound(associated_bound.trait_id) {

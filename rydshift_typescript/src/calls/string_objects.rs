@@ -18,6 +18,8 @@ use super::super::runtime::ordering::TraitRecordMember;
 use super::super::runtime::{RuntimeValue, StrMethod};
 use crate::decisions::StringHolding;
 
+mod borrowed;
+
 /// The member of a `RustString` that holds its text.
 pub(crate) const STRING_TEXT: &str = "text";
 
@@ -47,6 +49,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn object_string_collect(
         &self,
         function: IterFunction,
+        output: &Type,
         impls: &[Proof],
         source_arguments: &[&Expression],
     ) -> Option<Option<String>> {
@@ -59,6 +62,17 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             return None;
         };
+        // What is collected is a `String`, or an option or a result of one.
+        let collected = if residual.is_empty() {
+            Some(output)
+        } else if let Type::Std(StdType::Option | StdType::Result, parts) = output {
+            parts.first()
+        } else {
+            None
+        };
+        if !matches!(collected, Some(Type::Std(StdType::String, _))) {
+            return None;
+        }
         if !self.holds_string_objects() {
             return None;
         }
@@ -103,6 +117,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 span,
                 "rydshift: an extension of a string without its operands",
             );
+        };
+        // An option or a result is iterated for what it holds.
+        let items = match arguments.get(1) {
+            Some(iterable) => self.other_iterator(items, &iterable.ty),
+            None => items,
         };
         let text = self.spill("extended", receiver, &target.ty);
         let current = js.member(js.ident(&text), ReferenceField::Value.as_str());
@@ -177,6 +196,16 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let value = if member == StrMethod::IntoBytes {
             value
+        } else if matches!(from, Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str))
+        {
+            // A `Cow<str>` gives the text it owns or borrows.
+            self.js
+                .call(self.runtime_member(RuntimeValue::Cow, "intoText"), [value])
+        } else if matches!(from, Type::Reference { mutable: true, pointee } if **pointee == Type::Str)
+            && self.reference_is_boxed(&Type::Str)
+        {
+            // A `&mut str` a string lends is read for the text it lends.
+            self.js.member(value, ReferenceField::Value.as_str())
         } else {
             self.text_of(value, from)
         };
@@ -224,46 +253,6 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// The operands of a call on a map or set of `String` keys held as objects, each `&str`
-    /// key looked up by as a `String`: it hashes and compares as the `str` its key borrows.
-    pub(crate) fn borrowed_keys(
-        &self,
-        values: Vec<JsExpression<'a>>,
-        arguments: &[&Expression],
-    ) -> Vec<JsExpression<'a>> {
-        let string_keys = self.holds_string_objects()
-            && arguments.first().is_some_and(|table| {
-                matches!(
-                    table.ty.peel_references(),
-                    Type::Std(
-                        StdType::HashMap | StdType::HashSet | StdType::BTreeMap | StdType::BTreeSet,
-                        parts,
-                    ) if matches!(parts.first(), Some(Type::Std(StdType::String, _)))
-                )
-            });
-        if !string_keys {
-            return values;
-        }
-        values
-            .into_iter()
-            .enumerate()
-            .map(|(position, value)| {
-                let borrowed = position > 0
-                    && arguments
-                        .get(position)
-                        .is_some_and(|argument| *argument.ty.peel_references() == Type::Str);
-                if borrowed {
-                    self.js.call(
-                        self.runtime_member(RuntimeValue::RustString, StrMethod::From.as_str()),
-                        [value],
-                    )
-                } else {
-                    value
-                }
-            })
-            .collect()
-    }
-
     /// The record of `String == str` or `str == String` where a `String` is held as an object,
     /// which compares its text.
     pub(crate) fn mixed_text_equality(
@@ -303,6 +292,11 @@ fn text_item(item: &Type) -> Option<&'static str> {
         Type::Str => Some("Strs"),
         Type::Std(StdType::String, _) => Some("Strings"),
         Type::Std(StdType::Box, parts) if parts.first() == Some(&Type::Str) => Some("Strs"),
+        Type::Std(StdType::Cow, parts)
+            if matches!(parts.as_slice(), [Type::Str, Type::Std(StdType::String, _)]) =>
+        {
+            Some("Strs")
+        }
         Type::Unit
         | Type::Never
         | Type::Bool
@@ -323,7 +317,8 @@ fn text_item(item: &Type) -> Option<&'static str> {
 }
 
 /// What an iterator of type `ty` yields, where its type says: an adapter's item, a range's
-/// element, a slice iterator's borrowed element, and a char iterator's or a text splitter's.
+/// element, a slice iterator's borrowed element, a char iterator's or a text splitter's, and
+/// what an option or a result holds.
 fn yielded(ty: &Type) -> Option<Type> {
     if let Some(item) = ty.iterator_item() {
         return Some(item.clone());
@@ -339,6 +334,10 @@ fn yielded(ty: &Type) -> Option<Type> {
     }
     if let Some(element) = element_held(ty) {
         return Some(element.clone());
+    }
+    // An option and a result are iterated by value for what they hold.
+    if let Type::Std(StdType::Option | StdType::Result, parts) = ty {
+        return parts.first().cloned();
     }
     let Type::Std(std_type, parts) = ty.peel_references() else {
         return None;

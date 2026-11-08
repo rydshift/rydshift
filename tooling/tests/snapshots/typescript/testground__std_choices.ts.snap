@@ -1,0 +1,2826 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, Str, Fmt, Closure, print, Vec, Mem, Cmp, some, panicArguments, unwinding, Tuple, ref, Cell, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Remade } from "@rydshift/mirror";
+import { impl0 as impl0_2, drop, Brittle, impl10, clone2, drop_2 } from "./kit.ts";
+import type { Loud } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/std_choices.rs", 51, 13);
+const panicSite1 = Location.at("tooling/testground/src/std_choices.rs", 167, 15);
+const panicSite2 = Location.at("tooling/testground/src/std_choices.rs", 168, 51);
+const panicSite3 = Location.at("tooling/testground/src/std_choices.rs", 171, 15);
+const panicSite4 = Location.at("tooling/testground/src/std_choices.rs", 230, 53);
+const panicSite5 = Location.at("tooling/testground/src/std_choices.rs", 242, 17);
+const panicSite6 = Location.at("tooling/testground/src/std_choices.rs", 264, 86);
+const panicSite7 = Location.at("tooling/testground/src/std_choices.rs", 264, 27);
+const panicSite8 = Location.at("tooling/testground/src/std_choices.rs", 272, 15);
+const panicSite9 = Location.at("tooling/testground/src/std_choices.rs", 273, 54);
+function dropGlue1(value: Brittle): void {
+	drop_2(value);
+}
+function dropGlue0(value: Ranked): void {
+	dropGlue1(value.held);
+}
+function dropGlue2(value: Loud): void {
+	drop(value);
+}
+function dropGlue3(value: Ranked[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue4(value: Holder): void {
+	dropGlue1(value[0]);
+}
+function dropGlue5(value: Cell<Brittle>): void {
+	dropGlue1(Cell.intoInner(value));
+}
+type Ranked = {
+	held: Brittle;
+	rank: number;
+};
+export function fmt(self: Ranked, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Ranked", ["held", "rank"], [self.held, self.rank], [impl10, U8.Debug]);
+}
+function quiet(name: string, rank: number): Ranked {
+	return {
+		held: Brittle.quiet(name),
+		rank
+	} satisfies Ranked;
+}
+function panicking(name: string, rank: number): Ranked {
+	return {
+		held: Brittle.panicking(name),
+		rank
+	} satisfies Ranked;
+}
+export function eq(self: Ranked, other: Ranked): boolean {
+	return {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self.rank, other.rank);
+}
+export function partialCmp(self: Ranked, other: Ranked): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export function cmp(self: Ranked, other: Ranked): OrderingType {
+	let v!: Arguments;
+	const args: [string, string] = [self.held.name, other.held.name] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"compare ",
+		" with ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if ({
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self.rank, 99) || {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(other.rank, 99)) {
+		let v2!: Arguments;
+		const args3: [string, string] = [self.held.name, other.held.name] satisfies [string, string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"comparing ",
+			" with ",
+			" panics"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2, panicSite0);
+	}
+	return U8.Ord.cmp(self.rank, other.rank);
+}
+type Holder = {
+	0: Brittle;
+};
+export function clone(self: Holder): Holder {
+	return { 0: clone2(self[0]) } satisfies Holder;
+}
+function choices(): undefined {
+	let tmp!: Ranked | undefined;
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const held: Ranked = quiet("max low", 1);
+			let s!: Ranked;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = quiet("max high", 2);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			const t: Ranked = Cmp.max(held, s, impl4, impl3, dropGlue0);
+			tmp = t;
+			const args: [string] = [t.held.name] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["max gave ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+	let tmp2!: Ranked | undefined;
+	{
+		let unwound4 = false;
+		try {
+			let v2!: Arguments;
+			const held2: Ranked = quiet("max first", 1);
+			let s2!: Ranked;
+			let live2 = true;
+			{
+				let unwound3 = false;
+				try {
+					s2 = quiet("max second", 1);
+					live2 = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			const t2: Ranked = Cmp.max(held2, s2, impl4, impl3, dropGlue0);
+			tmp2 = t2;
+			const args3: [string] = [t2.held.name] satisfies [string];
+			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["max of equals gave ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			}
+		}
+	}
+	let tmp3!: Ranked | undefined;
+	{
+		let unwound6 = false;
+		try {
+			let v3!: Arguments;
+			const held3: Ranked = quiet("min low", 1);
+			let s3!: Ranked;
+			let live3 = true;
+			{
+				let unwound5 = false;
+				try {
+					s3 = quiet("min high", 2);
+					live3 = false;
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live3) {
+							dropGlue0(held3);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live3) {
+							dropGlue0(held3);
+						}
+					}
+				}
+			}
+			const t3: Ranked = Cmp.min(held3, s3, impl4, impl3, dropGlue0);
+			tmp3 = t3;
+			const args5: [string] = [t3.held.name] satisfies [string];
+			const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["min gave ", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (tmp3 !== void 0) {
+					dropGlue0(tmp3);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (tmp3 !== void 0) {
+					dropGlue0(tmp3);
+				}
+			}
+		}
+	}
+	let tmp4!: Ranked | undefined;
+	{
+		let unwound8 = false;
+		try {
+			let v4!: Arguments;
+			const held4: Ranked = quiet("min first", 1);
+			let s4!: Ranked;
+			let live4 = true;
+			{
+				let unwound7 = false;
+				try {
+					s4 = quiet("min second", 1);
+					live4 = false;
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live4) {
+							dropGlue0(held4);
+						}
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						if (live4) {
+							dropGlue0(held4);
+						}
+					}
+				}
+			}
+			const t4: Ranked = Cmp.min(held4, s4, impl4, impl3, dropGlue0);
+			tmp4 = t4;
+			const args7: [string] = [t4.held.name] satisfies [string];
+			const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["min of equals gave ", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (tmp4 !== void 0) {
+					dropGlue0(tmp4);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (tmp4 !== void 0) {
+					dropGlue0(tmp4);
+				}
+			}
+		}
+	}
+	let tmp5!: Ranked | undefined;
+	{
+		let unwound10 = false;
+		try {
+			let v5!: Arguments;
+			const held5: Ranked = quiet("method max low", 1);
+			let s5!: Ranked;
+			let live5 = true;
+			{
+				let unwound9 = false;
+				try {
+					s5 = quiet("method max high", 2);
+					live5 = false;
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
+						if (live5) {
+							dropGlue0(held5);
+						}
+					});
+					throw thrown9;
+				} finally {
+					if (!unwound9) {
+						if (live5) {
+							dropGlue0(held5);
+						}
+					}
+				}
+			}
+			const t5: Ranked = Cmp.max(held5, s5, impl4, impl3, dropGlue0);
+			tmp5 = t5;
+			const args9: [string] = [t5.held.name] satisfies [string];
+			const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["method max gave ", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
+				if (tmp5 !== void 0) {
+					dropGlue0(tmp5);
+				}
+			});
+			throw thrown10;
+		} finally {
+			if (!unwound10) {
+				if (tmp5 !== void 0) {
+					dropGlue0(tmp5);
+				}
+			}
+		}
+	}
+	let tmp6!: Ranked | undefined;
+	{
+		let unwound12 = false;
+		try {
+			let v6!: Arguments;
+			const held6: Ranked = quiet("method min high", 2);
+			let s6!: Ranked;
+			let live6 = true;
+			{
+				let unwound11 = false;
+				try {
+					s6 = quiet("method min low", 1);
+					live6 = false;
+				} catch (thrown11) {
+					unwound11 = true;
+					unwinding(thrown11, () => {
+						if (live6) {
+							dropGlue0(held6);
+						}
+					});
+					throw thrown11;
+				} finally {
+					if (!unwound11) {
+						if (live6) {
+							dropGlue0(held6);
+						}
+					}
+				}
+			}
+			const t6: Ranked = Cmp.min(held6, s6, impl4, impl3, dropGlue0);
+			tmp6 = t6;
+			const args11: [string] = [t6.held.name] satisfies [string];
+			const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["method min gave ", "\n"], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+		} catch (thrown12) {
+			unwound12 = true;
+			unwinding(thrown12, () => {
+				if (tmp6 !== void 0) {
+					dropGlue0(tmp6);
+				}
+			});
+			throw thrown12;
+		} finally {
+			if (!unwound12) {
+				if (tmp6 !== void 0) {
+					dropGlue0(tmp6);
+				}
+			}
+		}
+	}
+	const held8: Ranked = quiet("clamp inside", 2);
+	let s8!: Ranked;
+	let s9!: Ranked;
+	let live8 = true;
+	{
+		let unwound14 = false;
+		try {
+			const held7: Ranked = quiet("clamp low bound", 1);
+			let s7!: Ranked;
+			let live7 = true;
+			{
+				let unwound13 = false;
+				try {
+					s7 = quiet("clamp high bound", 3);
+					live7 = false;
+				} catch (thrown13) {
+					unwound13 = true;
+					unwinding(thrown13, () => {
+						if (live7) {
+							dropGlue0(held7);
+						}
+					});
+					throw thrown13;
+				} finally {
+					if (!unwound13) {
+						if (live7) {
+							dropGlue0(held7);
+						}
+					}
+				}
+			}
+			s8 = held7;
+			s9 = s7;
+			live8 = false;
+		} catch (thrown14) {
+			unwound14 = true;
+			unwinding(thrown14, () => {
+				if (live8) {
+					dropGlue0(held8);
+				}
+			});
+			throw thrown14;
+		} finally {
+			if (!unwound14) {
+				if (live8) {
+					dropGlue0(held8);
+				}
+			}
+		}
+	}
+	const held14: Ranked = Cmp.clamp(held8, s8, s9, impl4, impl3, dropGlue0);
+	let s17!: Ranked;
+	let s18!: Ranked;
+	let live14 = true;
+	{
+		let unwound20 = false;
+		try {
+			const held10: Ranked = quiet("clamp under", 0);
+			let s11!: Ranked;
+			let s12!: Ranked;
+			let live10 = true;
+			{
+				let unwound16 = false;
+				try {
+					const held9: Ranked = quiet("clamp raising bound", 1);
+					let s10!: Ranked;
+					let live9 = true;
+					{
+						let unwound15 = false;
+						try {
+							s10 = quiet("clamp unused high", 3);
+							live9 = false;
+						} catch (thrown15) {
+							unwound15 = true;
+							unwinding(thrown15, () => {
+								if (live9) {
+									dropGlue0(held9);
+								}
+							});
+							throw thrown15;
+						} finally {
+							if (!unwound15) {
+								if (live9) {
+									dropGlue0(held9);
+								}
+							}
+						}
+					}
+					s11 = held9;
+					s12 = s10;
+					live10 = false;
+				} catch (thrown16) {
+					unwound16 = true;
+					unwinding(thrown16, () => {
+						if (live10) {
+							dropGlue0(held10);
+						}
+					});
+					throw thrown16;
+				} finally {
+					if (!unwound16) {
+						if (live10) {
+							dropGlue0(held10);
+						}
+					}
+				}
+			}
+			const held13: Ranked = Cmp.clamp(held10, s11, s12, impl4, impl3, dropGlue0);
+			let s16!: Ranked;
+			let live13 = true;
+			{
+				let unwound19 = false;
+				try {
+					const held12: Ranked = quiet("clamp over", 5);
+					let s14!: Ranked;
+					let s15!: Ranked;
+					let live12 = true;
+					{
+						let unwound18 = false;
+						try {
+							const held11: Ranked = quiet("clamp unused low", 1);
+							let s13!: Ranked;
+							let live11 = true;
+							{
+								let unwound17 = false;
+								try {
+									s13 = quiet("clamp lowering bound", 3);
+									live11 = false;
+								} catch (thrown17) {
+									unwound17 = true;
+									unwinding(thrown17, () => {
+										if (live11) {
+											dropGlue0(held11);
+										}
+									});
+									throw thrown17;
+								} finally {
+									if (!unwound17) {
+										if (live11) {
+											dropGlue0(held11);
+										}
+									}
+								}
+							}
+							s14 = held11;
+							s15 = s13;
+							live12 = false;
+						} catch (thrown18) {
+							unwound18 = true;
+							unwinding(thrown18, () => {
+								if (live12) {
+									dropGlue0(held12);
+								}
+							});
+							throw thrown18;
+						} finally {
+							if (!unwound18) {
+								if (live12) {
+									dropGlue0(held12);
+								}
+							}
+						}
+					}
+					s16 = Cmp.clamp(held12, s14, s15, impl4, impl3, dropGlue0);
+					live13 = false;
+				} catch (thrown19) {
+					unwound19 = true;
+					unwinding(thrown19, () => {
+						if (live13) {
+							dropGlue0(held13);
+						}
+					});
+					throw thrown19;
+				} finally {
+					if (!unwound19) {
+						if (live13) {
+							dropGlue0(held13);
+						}
+					}
+				}
+			}
+			s17 = held13;
+			s18 = s16;
+			live14 = false;
+		} catch (thrown20) {
+			unwound20 = true;
+			unwinding(thrown20, () => {
+				if (live14) {
+					dropGlue0(held14);
+				}
+			});
+			throw thrown20;
+		} finally {
+			if (!unwound20) {
+				if (live14) {
+					dropGlue0(held14);
+				}
+			}
+		}
+	}
+	const clamped: Ranked[] = [
+		held14,
+		s17,
+		s18
+	] satisfies Ranked[];
+	{
+		let unwound44 = false;
+		try {
+			let v7!: Arguments;
+			const args13: [string[]] = [Iter.collectVec(Iter.map(Vec.iter(clamped), (value: Ranked): string => {
+				return value.held.name;
+			}), void 0, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			})] satisfies [string[]];
+			const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+			v7 = Fmt.compose(["clamps gave ", "\n"], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v7);
+			const held16: Ranked = quiet("max_by low", 1);
+			let s20!: Ranked;
+			let s21!: Remade<{
+				"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+			}["call"]>;
+			let live17 = true;
+			{
+				let unwound23 = false;
+				try {
+					const held15: Ranked = quiet("max_by high", 2);
+					let s19!: Remade<{
+						"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+					}["call"]>;
+					let live16 = true;
+					{
+						let unwound22 = false;
+						try {
+							let v8!: Remade<{
+								"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+							}["call"]>;
+							const capture: Loud = { 0: "max_by" } satisfies Loud;
+							let live15 = true;
+							{
+								let unwound21 = false;
+								try {
+									live15 = false;
+									const make = (capture2: Loud): Remade<{
+										"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+									}["call"]> => {
+										let owned = true;
+										return Closure.remade(Closure.owning((left: Ranked, right: Ranked): OrderingType => {
+											return U8.Ord.cmp(left.rank, right.rank);
+										}, (): void => {
+											if (owned) {
+												dropGlue2(capture2);
+											}
+										}), (): Remade<{
+											"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+										}["call"]> => {
+											const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+											return make(made[0]);
+										});
+									};
+									v8 = make(capture);
+								} catch (thrown21) {
+									unwound21 = true;
+									unwinding(thrown21, () => {
+										if (live15) {
+											dropGlue2(capture);
+										}
+									});
+									throw thrown21;
+								} finally {
+									if (!unwound21) {
+										if (live15) {
+											dropGlue2(capture);
+										}
+									}
+								}
+							}
+							s19 = v8;
+							live16 = false;
+						} catch (thrown22) {
+							unwound22 = true;
+							unwinding(thrown22, () => {
+								if (live16) {
+									dropGlue0(held15);
+								}
+							});
+							throw thrown22;
+						} finally {
+							if (!unwound22) {
+								if (live16) {
+									dropGlue0(held15);
+								}
+							}
+						}
+					}
+					s20 = held15;
+					s21 = s19;
+					live17 = false;
+				} catch (thrown23) {
+					unwound23 = true;
+					unwinding(thrown23, () => {
+						if (live17) {
+							dropGlue0(held16);
+						}
+					});
+					throw thrown23;
+				} finally {
+					if (!unwound23) {
+						if (live17) {
+							dropGlue0(held16);
+						}
+					}
+				}
+			}
+			const closure: Remade<{
+				"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+			}["call"]> = s21;
+			let v9!: Ranked;
+			{
+				let unwound24 = false;
+				try {
+					v9 = Cmp.maxBy(held16, s20, closure, dropGlue0);
+				} catch (thrown24) {
+					unwound24 = true;
+					unwinding(thrown24, () => {
+						Closure.drop(closure);
+					});
+					throw thrown24;
+				} finally {
+					if (!unwound24) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			const by: Ranked = v9;
+			{
+				let unwound43 = false;
+				try {
+					let v10!: Arguments;
+					const args15: [string] = [by.held.name] satisfies [string];
+					const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+					v10 = Fmt.compose(["max_by gave ", "\n"], args16, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v10);
+					const held18: Ranked = quiet("min_by low", 1);
+					let s23!: Ranked;
+					let s24!: Remade<{
+						"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+					}["call"]>;
+					let live20 = true;
+					{
+						let unwound27 = false;
+						try {
+							const held17: Ranked = quiet("min_by high", 2);
+							let s22!: Remade<{
+								"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+							}["call"]>;
+							let live19 = true;
+							{
+								let unwound26 = false;
+								try {
+									let v11!: Remade<{
+										"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+									}["call"]>;
+									const capture3: Loud = { 0: "min_by" } satisfies Loud;
+									let live18 = true;
+									{
+										let unwound25 = false;
+										try {
+											live18 = false;
+											const make2 = (capture4: Loud): Remade<{
+												"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+											}["call"]> => {
+												let owned2 = true;
+												return Closure.remade(Closure.owning((left2: Ranked, right2: Ranked): OrderingType => {
+													return U8.Ord.cmp(left2.rank, right2.rank);
+												}, (): void => {
+													if (owned2) {
+														dropGlue2(capture4);
+													}
+												}), (): Remade<{
+													"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+												}["call"]> => {
+													const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture4]);
+													return make2(made2[0]);
+												});
+											};
+											v11 = make2(capture3);
+										} catch (thrown25) {
+											unwound25 = true;
+											unwinding(thrown25, () => {
+												if (live18) {
+													dropGlue2(capture3);
+												}
+											});
+											throw thrown25;
+										} finally {
+											if (!unwound25) {
+												if (live18) {
+													dropGlue2(capture3);
+												}
+											}
+										}
+									}
+									s22 = v11;
+									live19 = false;
+								} catch (thrown26) {
+									unwound26 = true;
+									unwinding(thrown26, () => {
+										if (live19) {
+											dropGlue0(held17);
+										}
+									});
+									throw thrown26;
+								} finally {
+									if (!unwound26) {
+										if (live19) {
+											dropGlue0(held17);
+										}
+									}
+								}
+							}
+							s23 = held17;
+							s24 = s22;
+							live20 = false;
+						} catch (thrown27) {
+							unwound27 = true;
+							unwinding(thrown27, () => {
+								if (live20) {
+									dropGlue0(held18);
+								}
+							});
+							throw thrown27;
+						} finally {
+							if (!unwound27) {
+								if (live20) {
+									dropGlue0(held18);
+								}
+							}
+						}
+					}
+					const closure2: Remade<{
+						"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+					}["call"]> = s24;
+					let v12!: Ranked;
+					{
+						let unwound28 = false;
+						try {
+							v12 = Cmp.minBy(held18, s23, closure2, dropGlue0);
+						} catch (thrown28) {
+							unwound28 = true;
+							unwinding(thrown28, () => {
+								Closure.drop(closure2);
+							});
+							throw thrown28;
+						} finally {
+							if (!unwound28) {
+								Closure.drop(closure2);
+							}
+						}
+					}
+					const by2: Ranked = v12;
+					{
+						let unwound42 = false;
+						try {
+							let v13!: Arguments;
+							const args17: [string] = [by2.held.name] satisfies [string];
+							const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+							v13 = Fmt.compose(["min_by gave ", "\n"], args18, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v13);
+							const held20: Ranked = quiet("max_by_key low", 1);
+							let s26!: Ranked;
+							let s27!: Remade<{
+								"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>;
+							let live23 = true;
+							{
+								let unwound31 = false;
+								try {
+									const held19: Ranked = quiet("max_by_key high", 2);
+									let s25!: Remade<{
+										"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+									let live22 = true;
+									{
+										let unwound30 = false;
+										try {
+											let v14!: Remade<{
+												"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+											}["call"]>;
+											const capture5: Loud = { 0: "max_by_key" } satisfies Loud;
+											let live21 = true;
+											{
+												let unwound29 = false;
+												try {
+													live21 = false;
+													const make3 = (capture6: Loud): Remade<{
+														"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+													}["call"]> => {
+														let owned3 = true;
+														return Closure.remade(Closure.owning((value2: Ranked): number => {
+															return value2.rank;
+														}, (): void => {
+															if (owned3) {
+																dropGlue2(capture6);
+															}
+														}), (): Remade<{
+															"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+														}["call"]> => {
+															const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture6]);
+															return make3(made3[0]);
+														});
+													};
+													v14 = make3(capture5);
+												} catch (thrown29) {
+													unwound29 = true;
+													unwinding(thrown29, () => {
+														if (live21) {
+															dropGlue2(capture5);
+														}
+													});
+													throw thrown29;
+												} finally {
+													if (!unwound29) {
+														if (live21) {
+															dropGlue2(capture5);
+														}
+													}
+												}
+											}
+											s25 = v14;
+											live22 = false;
+										} catch (thrown30) {
+											unwound30 = true;
+											unwinding(thrown30, () => {
+												if (live22) {
+													dropGlue0(held19);
+												}
+											});
+											throw thrown30;
+										} finally {
+											if (!unwound30) {
+												if (live22) {
+													dropGlue0(held19);
+												}
+											}
+										}
+									}
+									s26 = held19;
+									s27 = s25;
+									live23 = false;
+								} catch (thrown31) {
+									unwound31 = true;
+									unwinding(thrown31, () => {
+										if (live23) {
+											dropGlue0(held20);
+										}
+									});
+									throw thrown31;
+								} finally {
+									if (!unwound31) {
+										if (live23) {
+											dropGlue0(held20);
+										}
+									}
+								}
+							}
+							const closure3: Remade<{
+								"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+							}["call"]> = s27;
+							let v15!: Ranked;
+							{
+								let unwound32 = false;
+								try {
+									v15 = Cmp.maxByKey(held20, s26, closure3, U8.PartialOrd, dropGlue0);
+								} catch (thrown32) {
+									unwound32 = true;
+									unwinding(thrown32, () => {
+										Closure.drop(closure3);
+									});
+									throw thrown32;
+								} finally {
+									if (!unwound32) {
+										Closure.drop(closure3);
+									}
+								}
+							}
+							const keyed: Ranked = v15;
+							{
+								let unwound41 = false;
+								try {
+									let v16!: Arguments;
+									const args19: [string] = [keyed.held.name] satisfies [string];
+									const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt)] satisfies Argument[];
+									v16 = Fmt.compose(["max_by_key gave ", "\n"], args20, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v16);
+									const held22: Ranked = quiet("min_by_key low", 1);
+									let s29!: Ranked;
+									let s30!: Remade<{
+										"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+									let live26 = true;
+									{
+										let unwound35 = false;
+										try {
+											const held21: Ranked = quiet("min_by_key high", 2);
+											let s28!: Remade<{
+												"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+											}["call"]>;
+											let live25 = true;
+											{
+												let unwound34 = false;
+												try {
+													let v17!: Remade<{
+														"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+													}["call"]>;
+													const capture7: Loud = { 0: "min_by_key" } satisfies Loud;
+													let live24 = true;
+													{
+														let unwound33 = false;
+														try {
+															live24 = false;
+															const make4 = (capture8: Loud): Remade<{
+																"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+															}["call"]> => {
+																let owned4 = true;
+																return Closure.remade(Closure.owning((value3: Ranked): number => {
+																	return value3.rank;
+																}, (): void => {
+																	if (owned4) {
+																		dropGlue2(capture8);
+																	}
+																}), (): Remade<{
+																	"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+																}["call"]> => {
+																	const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture8]);
+																	return make4(made4[0]);
+																});
+															};
+															v17 = make4(capture7);
+														} catch (thrown33) {
+															unwound33 = true;
+															unwinding(thrown33, () => {
+																if (live24) {
+																	dropGlue2(capture7);
+																}
+															});
+															throw thrown33;
+														} finally {
+															if (!unwound33) {
+																if (live24) {
+																	dropGlue2(capture7);
+																}
+															}
+														}
+													}
+													s28 = v17;
+													live25 = false;
+												} catch (thrown34) {
+													unwound34 = true;
+													unwinding(thrown34, () => {
+														if (live25) {
+															dropGlue0(held21);
+														}
+													});
+													throw thrown34;
+												} finally {
+													if (!unwound34) {
+														if (live25) {
+															dropGlue0(held21);
+														}
+													}
+												}
+											}
+											s29 = held21;
+											s30 = s28;
+											live26 = false;
+										} catch (thrown35) {
+											unwound35 = true;
+											unwinding(thrown35, () => {
+												if (live26) {
+													dropGlue0(held22);
+												}
+											});
+											throw thrown35;
+										} finally {
+											if (!unwound35) {
+												if (live26) {
+													dropGlue0(held22);
+												}
+											}
+										}
+									}
+									const closure4: Remade<{
+										"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+									}["call"]> = s30;
+									let v18!: Ranked;
+									{
+										let unwound36 = false;
+										try {
+											v18 = Cmp.minByKey(held22, s29, closure4, U8.PartialOrd, dropGlue0);
+										} catch (thrown36) {
+											unwound36 = true;
+											unwinding(thrown36, () => {
+												Closure.drop(closure4);
+											});
+											throw thrown36;
+										} finally {
+											if (!unwound36) {
+												Closure.drop(closure4);
+											}
+										}
+									}
+									const keyed2: Ranked = v18;
+									{
+										let unwound40 = false;
+										try {
+											let v19!: Arguments;
+											const args21: [string] = [keyed2.held.name] satisfies [string];
+											const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt)] satisfies Argument[];
+											v19 = Fmt.compose(["min_by_key gave ", "\n"], args22, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v19);
+											const held24: Ranked = quiet("keyed by value low", 1);
+											let s32!: Ranked;
+											let s33!: {
+												"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): Ranked;
+											}["call"];
+											let live28 = true;
+											{
+												let unwound38 = false;
+												try {
+													const held23: Ranked = quiet("keyed by value high", 2);
+													let s31!: {
+														"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): Ranked;
+													}["call"];
+													let live27 = true;
+													{
+														let unwound37 = false;
+														try {
+															s31 = (value4: Ranked): Ranked => {
+																const c: boolean = {
+																	...U8.PartialEq,
+																	isEq: true
+																}.eq(value4.rank, 1);
+																let v22!: string;
+																if (c) {
+																	v22 = "key one";
+																} else {
+																	v22 = "key two";
+																}
+																return quiet(v22, value4.rank);
+															};
+															live27 = false;
+														} catch (thrown37) {
+															unwound37 = true;
+															unwinding(thrown37, () => {
+																if (live27) {
+																	dropGlue0(held23);
+																}
+															});
+															throw thrown37;
+														} finally {
+															if (!unwound37) {
+																if (live27) {
+																	dropGlue0(held23);
+																}
+															}
+														}
+													}
+													s32 = held23;
+													s33 = s31;
+													live28 = false;
+												} catch (thrown38) {
+													unwound38 = true;
+													unwinding(thrown38, () => {
+														if (live28) {
+															dropGlue0(held24);
+														}
+													});
+													throw thrown38;
+												} finally {
+													if (!unwound38) {
+														if (live28) {
+															dropGlue0(held24);
+														}
+													}
+												}
+											}
+											const keyed3: Ranked = Cmp.maxByKey(held24, s32, s33, impl3, dropGlue0, dropGlue0);
+											{
+												let unwound39 = false;
+												try {
+													let v23!: Arguments;
+													const args23: [string] = [keyed3.held.name] satisfies [string];
+													const args24: Argument[] = [Fmt.arg(args23[0], Str.Display.fmt)] satisfies Argument[];
+													v23 = Fmt.compose(["max_by_key by value gave ", "\n"], args24, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v23);
+													return;
+												} catch (thrown39) {
+													unwound39 = true;
+													unwinding(thrown39, () => {
+														dropGlue0(keyed3);
+													});
+													throw thrown39;
+												} finally {
+													if (!unwound39) {
+														dropGlue0(keyed3);
+													}
+												}
+											}
+										} catch (thrown40) {
+											unwound40 = true;
+											unwinding(thrown40, () => {
+												dropGlue0(keyed2);
+											});
+											throw thrown40;
+										} finally {
+											if (!unwound40) {
+												dropGlue0(keyed2);
+											}
+										}
+									}
+								} catch (thrown41) {
+									unwound41 = true;
+									unwinding(thrown41, () => {
+										dropGlue0(keyed);
+									});
+									throw thrown41;
+								} finally {
+									if (!unwound41) {
+										dropGlue0(keyed);
+									}
+								}
+							}
+						} catch (thrown42) {
+							unwound42 = true;
+							unwinding(thrown42, () => {
+								dropGlue0(by2);
+							});
+							throw thrown42;
+						} finally {
+							if (!unwound42) {
+								dropGlue0(by2);
+							}
+						}
+					}
+				} catch (thrown43) {
+					unwound43 = true;
+					unwinding(thrown43, () => {
+						dropGlue0(by);
+					});
+					throw thrown43;
+				} finally {
+					if (!unwound43) {
+						dropGlue0(by);
+					}
+				}
+			}
+		} catch (thrown44) {
+			unwound44 = true;
+			unwinding(thrown44, () => {
+				dropGlue3(clamped);
+			});
+			throw thrown44;
+		} finally {
+			if (!unwound44) {
+				dropGlue3(clamped);
+			}
+		}
+	}
+}
+function replacements(): undefined {
+	const value: Cell<Brittle> = Cell.new(Brittle.quiet("old"));
+	{
+		let unwound10 = false;
+		try {
+			Cell.set(value, Brittle.quiet("new"), dropGlue1);
+			print(Fmt.compose(["set done\n"], [], []));
+			const value2: RefCell<number> = RefCell.new(3);
+			const s: RefCell<number> = value2;
+			let v!: Remade<{
+				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			const capture: Loud = { 0: "replace_with closure" } satisfies Loud;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const make = (capture2: Loud): Remade<{
+						"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+					}["call"]> => {
+						let owned = true;
+						return Closure.remade(Closure.owning((held: Ref<number>): number => {
+							return U8.saturatingAdd(held.v, 1);
+						}, (): void => {
+							if (owned) {
+								dropGlue2(capture2);
+							}
+						}), (): Remade<{
+							"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+						}["call"]> => {
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+							return make(made[0]);
+						});
+					};
+					v = make(capture);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue2(capture);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue2(capture);
+						}
+					}
+				}
+			}
+			const closure: Remade<{
+				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = v;
+			let v2!: number;
+			{
+				let unwound2 = false;
+				try {
+					v2 = RefCell.replaceWithRef(s, closure, panicSite1);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						Closure.drop(closure);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			const previous: number = v2;
+			let tmp!: BorrowRef<number> | undefined;
+			{
+				let unwound3 = false;
+				try {
+					let v3!: Arguments;
+					const t: BorrowRef<number> = RefCell.borrow(value2, panicSite2);
+					tmp = t;
+					const args: [BorrowRef<number>, number] = [t, previous] satisfies [BorrowRef<number>, number];
+					const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], BorrowRef.Display(U8.Display).fmt)] satisfies Argument[];
+					v3 = Fmt.compose([
+						"replaced ",
+						" with ",
+						"\n"
+					], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp !== void 0) {
+							BorrowRef.drop(tmp);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp !== void 0) {
+							BorrowRef.drop(tmp);
+						}
+					}
+				}
+			}
+			const value3: RefCell<[number, number]> = RefCell.new([5, 6] satisfies [number, number]);
+			const held3: BorrowRefMut<[number, number]> = RefCell.borrowMut(value3, panicSite3);
+			let s2!: Remade<{
+				"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+			}["call"]>;
+			let live3 = true;
+			{
+				let unwound5 = false;
+				try {
+					let v4!: Remade<{
+						"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+					}["call"]>;
+					const capture3: Loud = { 0: "ref mut map closure" } satisfies Loud;
+					let live2 = true;
+					{
+						let unwound4 = false;
+						try {
+							live2 = false;
+							const make2 = (capture4: Loud): Remade<{
+								"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+							}["call"]> => {
+								let owned2 = true;
+								return Closure.remade(Closure.owning((held2: Ref<[number, number]>): Ref<number> => {
+									let v5!: Ref<number>;
+									const place: [number, number] = held2.v;
+									v5 = ref(() => {
+										return place[1];
+									}, (value4: number) => {
+										place[1] = value4;
+									});
+									return v5;
+								}, (): void => {
+									if (owned2) {
+										dropGlue2(capture4);
+									}
+								}), (): Remade<{
+									"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+								}["call"]> => {
+									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture4]);
+									return make2(made2[0]);
+								});
+							};
+							v4 = make2(capture3);
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (live2) {
+									dropGlue2(capture3);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (live2) {
+									dropGlue2(capture3);
+								}
+							}
+						}
+					}
+					s2 = v4;
+					live3 = false;
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live3) {
+							BorrowRefMut.drop(held3);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live3) {
+							BorrowRefMut.drop(held3);
+						}
+					}
+				}
+			}
+			const closure2: Remade<{
+				"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+			}["call"]> = s2;
+			let v6!: BorrowRefMut<number>;
+			{
+				let unwound6 = false;
+				try {
+					v6 = BorrowRefMut.mapRef(held3, closure2);
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						Closure.drop(closure2);
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						Closure.drop(closure2);
+					}
+				}
+			}
+			const mapped: BorrowRefMut<number> = v6;
+			let live4 = true;
+			{
+				let unwound9 = false;
+				try {
+					let v7!: Arguments;
+					const args3: [BorrowRefMut<number>] = [mapped] satisfies [BorrowRefMut<number>];
+					const args4: Argument[] = [Fmt.arg(args3[0], BorrowRefMut.Display(U8.Display).fmt)] satisfies Argument[];
+					v7 = Fmt.compose(["mapped ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					live4 = false;
+					BorrowRefMut.drop(mapped);
+					const source: Holder = { 0: Brittle.quiet("source") } satisfies Holder;
+					{
+						let unwound8 = false;
+						try {
+							let target: Holder = { 0: Brittle.quiet("target old") } satisfies Holder;
+							{
+								let unwound7 = false;
+								try {
+									const cloneTarget = target;
+									const cloneSource = source;
+									const cloneRecord = impl5;
+									dropGlue4(Mem.replaceObject(cloneTarget, cloneRecord.clone(cloneSource)));
+									let v8!: Arguments;
+									const args5: [string] = [target[0].name] satisfies [string];
+									const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+									v8 = Fmt.compose(["clone_from done ", "\n"], args6, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v8);
+									return;
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										dropGlue4(target);
+									});
+									throw thrown7;
+								} finally {
+									if (!unwound7) {
+										dropGlue4(target);
+									}
+								}
+							}
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
+								dropGlue4(source);
+							});
+							throw thrown8;
+						} finally {
+							if (!unwound8) {
+								dropGlue4(source);
+							}
+						}
+					}
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
+						if (live4) {
+							BorrowRefMut.drop(mapped);
+						}
+					});
+					throw thrown9;
+				} finally {
+					if (!unwound9) {
+						if (live4) {
+							BorrowRefMut.drop(mapped);
+						}
+					}
+				}
+			}
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
+				dropGlue5(value);
+			});
+			throw thrown10;
+		} finally {
+			if (!unwound10) {
+				dropGlue5(value);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	choices();
+	replacements();
+	return;
+}
+export function panicCaseMaxUnreturnedDrop(): undefined {
+	const held: Ranked = panicking("max low panics", 1);
+	let s!: Ranked;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = quiet("max high returned", 2);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const _larger: Ranked = Cmp.max(held, s, impl4, impl3, dropGlue0);
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_larger);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_larger);
+			}
+		}
+	}
+}
+export function panicCaseMinUnreturnedDrop(): undefined {
+	const held: Ranked = quiet("min low returned", 1);
+	let s!: Ranked;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = panicking("min high panics", 2);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const _smaller: Ranked = Cmp.min(held, s, impl4, impl3, dropGlue0);
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_smaller);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_smaller);
+			}
+		}
+	}
+}
+export function panicCaseMaxComparison(): undefined {
+	const held: Ranked = quiet("max left", 1);
+	let s!: Ranked;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = quiet("max right", 99);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const _larger: Ranked = Cmp.max(held, s, impl4, impl3, dropGlue0);
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_larger);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_larger);
+			}
+		}
+	}
+}
+export function panicCaseMethodMinComparison(): undefined {
+	const held: Ranked = quiet("method min left", 99);
+	let s!: Ranked;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = quiet("method min right", 1);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const _smaller: Ranked = Cmp.min(held, s, impl4, impl3, dropGlue0);
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_smaller);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_smaller);
+			}
+		}
+	}
+}
+export function panicCaseClampBoundsOutOfOrder(): undefined {
+	const held2: Ranked = quiet("clamp value", 2);
+	let s2!: Ranked;
+	let s3!: Ranked;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Ranked = quiet("clamp high first", 3);
+			let s!: Ranked;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = quiet("clamp low second", 1);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const _kept: Ranked = Cmp.clamp(held2, s2, s3, impl4, impl3, dropGlue0);
+	{
+		let unwound3 = false;
+		try {
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(_kept);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(_kept);
+			}
+		}
+	}
+}
+export function panicCaseClampUnreturnedDrop(): undefined {
+	const held2: Ranked = quiet("clamp value kept", 2);
+	let s2!: Ranked;
+	let s3!: Ranked;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Ranked = panicking("clamp low panics", 1);
+			let s!: Ranked;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = quiet("clamp high dropped", 3);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const _kept: Ranked = Cmp.clamp(held2, s2, s3, impl4, impl3, dropGlue0);
+	{
+		let unwound3 = false;
+		try {
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(_kept);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(_kept);
+			}
+		}
+	}
+}
+export function panicCaseClampComparison(): undefined {
+	const held2: Ranked = quiet("clamp compared", 99);
+	let s2!: Ranked;
+	let s3!: Ranked;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Ranked = quiet("clamp low held", 1);
+			let s!: Ranked;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = quiet("clamp high held", 3);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const _kept: Ranked = Cmp.clamp(held2, s2, s3, impl4, impl3, dropGlue0);
+	{
+		let unwound3 = false;
+		try {
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(_kept);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(_kept);
+			}
+		}
+	}
+}
+export function panicCaseMaxByClosure(): undefined {
+	const held2: Ranked = quiet("max_by left", 1);
+	let s2!: Ranked;
+	let s3!: Remade<{
+		"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+	}["call"]>;
+	let live3 = true;
+	{
+		let unwound3 = false;
+		try {
+			const held: Ranked = quiet("max_by right", 2);
+			let s!: Remade<{
+				"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+			}["call"]>;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					let v!: Remade<{
+						"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+					}["call"]>;
+					const capture: Loud = { 0: "max_by panicking" } satisfies Loud;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							live = false;
+							const make = (capture2: Loud): Remade<{
+								"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+							}["call"]> => {
+								let owned = true;
+								return Closure.remade(Closure.owning((_left: Ranked, _right: Ranked): OrderingType => {
+									panicArguments(Fmt.compose(["max_by compare panics"], [], []), panicSite4);
+								}, (): void => {
+									if (owned) {
+										dropGlue2(capture2);
+									}
+								}), (): Remade<{
+									"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+								}["call"]> => {
+									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+									return make(made[0]);
+								});
+							};
+							v = make(capture);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue2(capture);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue2(capture);
+								}
+							}
+						}
+					}
+					s = v;
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live3 = false;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live3) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live3) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const closure: Remade<{
+		"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+	}["call"]> = s3;
+	let v2!: Ranked;
+	{
+		let unwound4 = false;
+		try {
+			v2 = Cmp.maxBy(held2, s2, closure, dropGlue0);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				Closure.drop(closure);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				Closure.drop(closure);
+			}
+		}
+	}
+	const _larger: Ranked = v2;
+	{
+		let unwound5 = false;
+		try {
+			return;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue0(_larger);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue0(_larger);
+			}
+		}
+	}
+}
+export function panicCaseMinByKeyKey(): undefined {
+	const held2: Ranked = quiet("min_by_key left", 1);
+	let s2!: Ranked;
+	let s3!: Remade<{
+		"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let live3 = true;
+	{
+		let unwound3 = false;
+		try {
+			const held: Ranked = quiet("min_by_key right", 2);
+			let s!: Remade<{
+				"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					let v!: Remade<{
+						"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>;
+					const capture: Loud = { 0: "min_by_key panicking" } satisfies Loud;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							live = false;
+							const make = (capture2: Loud): Remade<{
+								"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+							}["call"]> => {
+								let owned = true;
+								return Closure.remade(Closure.owning((value: Ranked): number => {
+									if ({
+										...U8.PartialEq,
+										isEq: true
+									}.eq(value.rank, 2)) {
+										panicArguments(Fmt.compose(["min_by_key key panics"], [], []), panicSite5);
+									}
+									return value.rank;
+								}, (): void => {
+									if (owned) {
+										dropGlue2(capture2);
+									}
+								}), (): Remade<{
+									"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+								}["call"]> => {
+									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+									return make(made[0]);
+								});
+							};
+							v = make(capture);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue2(capture);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue2(capture);
+								}
+							}
+						}
+					}
+					s = v;
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live3 = false;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live3) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live3) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const closure: Remade<{
+		"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = s3;
+	let v2!: Ranked;
+	{
+		let unwound4 = false;
+		try {
+			v2 = Cmp.minByKey(held2, s2, closure, U8.PartialOrd, dropGlue0);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				Closure.drop(closure);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				Closure.drop(closure);
+			}
+		}
+	}
+	const _smaller: Ranked = v2;
+	{
+		let unwound5 = false;
+		try {
+			return;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue0(_smaller);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue0(_smaller);
+			}
+		}
+	}
+}
+export function panicCaseMaxByUnreturnedDrop(): undefined {
+	const held2: Ranked = panicking("max_by low panics", 1);
+	let s2!: Ranked;
+	let s3!: Remade<{
+		"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+	}["call"]>;
+	let live3 = true;
+	{
+		let unwound3 = false;
+		try {
+			const held: Ranked = quiet("max_by high returned", 2);
+			let s!: Remade<{
+				"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+			}["call"]>;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					let v!: Remade<{
+						"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+					}["call"]>;
+					const capture: Loud = { 0: "max_by dropping" } satisfies Loud;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							live = false;
+							const make = (capture2: Loud): Remade<{
+								"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+							}["call"]> => {
+								let owned = true;
+								return Closure.remade(Closure.owning((left: Ranked, right: Ranked): OrderingType => {
+									return U8.Ord.cmp(left.rank, right.rank);
+								}, (): void => {
+									if (owned) {
+										dropGlue2(capture2);
+									}
+								}), (): Remade<{
+									"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+								}["call"]> => {
+									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+									return make(made[0]);
+								});
+							};
+							v = make(capture);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue2(capture);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue2(capture);
+								}
+							}
+						}
+					}
+					s = v;
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live3 = false;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live3) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live3) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const closure: Remade<{
+		"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+	}["call"]> = s3;
+	let v2!: Ranked;
+	{
+		let unwound4 = false;
+		try {
+			v2 = Cmp.maxBy(held2, s2, closure, dropGlue0);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				Closure.drop(closure);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				Closure.drop(closure);
+			}
+		}
+	}
+	const _larger: Ranked = v2;
+	{
+		let unwound5 = false;
+		try {
+			return;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue0(_larger);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue0(_larger);
+			}
+		}
+	}
+}
+export function panicCaseCellSetAsOldUnwinds(): undefined {
+	const value: Cell<Brittle> = Cell.new(Brittle.panicking("old panic"));
+	{
+		let unwound = false;
+		try {
+			Cell.set(value, Brittle.quiet("new unwind"), dropGlue1);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue5(value);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue5(value);
+			}
+		}
+	}
+}
+export function panicCaseReplaceWithClosure(): undefined {
+	const value: RefCell<number> = RefCell.new(7);
+	const s: RefCell<number> = value;
+	let v!: Remade<{
+		"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	const capture: Loud = { 0: "replace_with panic closure" } satisfies Loud;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const make = (capture2: Loud): Remade<{
+				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((_held: Ref<number>): number => {
+					panicArguments(Fmt.compose(["replace_with closure panics"], [], []), panicSite6);
+				}, (): void => {
+					if (owned) {
+						dropGlue2(capture2);
+					}
+				}), (): Remade<{
+					"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+				}["call"]> => {
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+					return make(made[0]);
+				});
+			};
+			v = make(capture);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue2(capture);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue2(capture);
+				}
+			}
+		}
+	}
+	const closure: Remade<{
+		"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = v;
+	let v2!: number;
+	{
+		let unwound2 = false;
+		try {
+			v2 = RefCell.replaceWithRef(s, closure, panicSite7);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Closure.drop(closure);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Closure.drop(closure);
+			}
+		}
+	}
+	const _previous: number = v2;
+	return;
+}
+export function panicCaseRefMutMapClosure(): undefined {
+	const value: RefCell<[number, number]> = RefCell.new([8, 9] satisfies [number, number]);
+	const held: BorrowRefMut<[number, number]> = RefCell.borrowMut(value, panicSite8);
+	let s!: Remade<{
+		"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+	}["call"]>;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			let v!: Remade<{
+				"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+			}["call"]>;
+			const capture: Loud = { 0: "ref mut map panic closure" } satisfies Loud;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const make = (capture2: Loud): Remade<{
+						"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+					}["call"]> => {
+						let owned = true;
+						return Closure.remade(Closure.owning((_held: Ref<[number, number]>): Ref<number> => {
+							let v2!: Ref<number>;
+							panicArguments(Fmt.compose(["ref mut map closure panics"], [], []), panicSite9);
+							return v2;
+						}, (): void => {
+							if (owned) {
+								dropGlue2(capture2);
+							}
+						}), (): Remade<{
+							"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+						}["call"]> => {
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.std().library.closureCloneCapture).clone([capture2]);
+							return make(made[0]);
+						});
+					};
+					v = make(capture);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue2(capture);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue2(capture);
+						}
+					}
+				}
+			}
+			s = v;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					BorrowRefMut.drop(held);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					BorrowRefMut.drop(held);
+				}
+			}
+		}
+	}
+	const closure: Remade<{
+		"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+	}["call"]> = s;
+	let v3!: BorrowRefMut<number>;
+	{
+		let unwound3 = false;
+		try {
+			v3 = BorrowRefMut.mapRef(held, closure);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Closure.drop(closure);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Closure.drop(closure);
+			}
+		}
+	}
+	const _mapped: BorrowRefMut<number> = v3;
+	{
+		let unwound4 = false;
+		try {
+			return;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				BorrowRefMut.drop(_mapped);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				BorrowRefMut.drop(_mapped);
+			}
+		}
+	}
+}
+export function panicCaseCloneFromAsOldUnwinds(): undefined {
+	const source: Holder = { 0: Brittle.quiet("source unwind") } satisfies Holder;
+	{
+		let unwound2 = false;
+		try {
+			let target: Holder = { 0: Brittle.panicking("old panic") } satisfies Holder;
+			{
+				let unwound = false;
+				try {
+					const cloneTarget = target;
+					const cloneSource = source;
+					const cloneRecord = impl5;
+					dropGlue4(Mem.replaceObject(cloneTarget, cloneRecord.clone(cloneSource)));
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue4(target);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue4(target);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue4(source);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue4(source);
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Ranked, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { eq: (arg0: Ranked, arg1: Ranked, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl3 = { partialCmp: (arg0: Ranked, arg1: Ranked, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl4 = { cmp: (arg0: Ranked, arg1: Ranked) => {
+	return cmp(arg0, arg1);
+} };
+export const impl5 = { clone: (arg0: Holder, _at?: Location) => {
+	return clone(arg0);
+} };

@@ -9,6 +9,8 @@ use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::generics::GenericParamId;
 
 use crate::resolve::Resolver;
+use crate::resolve::body::BodyResolver;
+use crate::resolve::expr::helpers::binary_op;
 use crate::resolve::literals::scalar_literal;
 
 impl<'tcx> Resolver<'tcx> {
@@ -44,6 +46,7 @@ impl<'tcx> Resolver<'tcx> {
                 _ => constant
                     .try_to_value()
                     .and_then(|value| self.const_value(value, span))
+                    .or_else(|| self.const_expression(constant, span))
                     .map(|built| match built {
                         Expression {
                             kind: ExpressionKind::Literal(value),
@@ -66,6 +69,93 @@ impl<'tcx> Resolver<'tcx> {
                     }),
             })
             .collect()
+    }
+
+    /// An abstract const argument as the operation over its const parameters rustc retained.
+    fn const_expression(&self, constant: ty::Const<'tcx>, span: Span) -> Option<Expression> {
+        if let ty::ConstKind::Alias(_, alias) = constant.kind() {
+            let ty::AliasConstKind::Anon { def_id } = alias.kind else {
+                return None;
+            };
+            let local = def_id.as_local()?;
+            let (thir, root) = self.tcx.thir_body(local).ok()?;
+            let thir = thir.borrow();
+            let _owner = self.enter(def_id);
+            let mut body = BodyResolver::new(self, &thir, def_id);
+            return Some(body.expr(root));
+        }
+        let ty::ConstKind::Expr(expression) = constant.kind() else {
+            return match constant.kind() {
+                ty::ConstKind::Param(parameter) => Some(Expression {
+                    kind: ExpressionKind::Literal(Literal::ConstParameter(GenericParamId {
+                        index: parameter.index,
+                        name: parameter.name.to_string(),
+                        is_self: false,
+                    })),
+                    ty: self.const_parameter_type(parameter.index, span)?,
+                    span: self.span(span),
+                }),
+                _ => constant
+                    .try_to_value()
+                    .and_then(|value| self.const_value(value, span)),
+            };
+        };
+        let ty::Expr { kind, .. } = expression;
+        let operands: Vec<Expression> = expression
+            .args()
+            .iter()
+            .filter_map(|argument| argument.as_const())
+            .map(|operand| self.const_expression(operand, span))
+            .collect::<Option<_>>()?;
+        let result_ty = expression
+            .args()
+            .iter()
+            .filter_map(|argument| argument.as_type())
+            .next_back()
+            .map(|ty| self.resolve_type(ty, span))
+            .or_else(|| operands.first().map(|operand| operand.ty.clone()))?;
+        let kind = match (kind, operands.as_slice()) {
+            (ty::ExprKind::Binop(operator), [lhs, rhs]) => ExpressionKind::Binary {
+                op: binary_op(operator)?,
+                lhs: Box::new(lhs.clone()),
+                rhs: Box::new(rhs.clone()),
+                proof: None,
+                caller: None,
+            },
+            (ty::ExprKind::UnOp(operator), [operand]) => ExpressionKind::Unary {
+                op: match operator {
+                    rustc_middle::mir::UnOp::Not => rydshift_ir::operator::UnaryOp::Not,
+                    rustc_middle::mir::UnOp::Neg => rydshift_ir::operator::UnaryOp::Neg,
+                    rustc_middle::mir::UnOp::PtrMetadata => return None,
+                },
+                operand: Box::new(operand.clone()),
+                caller: None,
+            },
+            (ty::ExprKind::Cast(_), [operand]) => ExpressionKind::Cast(Box::new(operand.clone())),
+            (ty::ExprKind::FunctionCall, _) => return None,
+            (ty::ExprKind::Binop(_) | ty::ExprKind::UnOp(_) | ty::ExprKind::Cast(_), _) => {
+                return None;
+            }
+        };
+        Some(Expression {
+            kind,
+            ty: result_ty,
+            span: self.span(span),
+        })
+    }
+
+    fn const_parameter_type(&self, index: u32, span: Span) -> Option<rydshift_ir::types::Type> {
+        let owner = self.owner.get()?;
+        let parameter = self
+            .tcx
+            .generics_of(owner)
+            .param_at(usize::try_from(index).ok()?, self.tcx);
+        let ty = self
+            .tcx
+            .type_of(parameter.def_id)
+            .instantiate_identity()
+            .skip_normalization();
+        Some(self.resolve_type(ty, span))
     }
 
     /// A const value as the expression that makes it: a scalar or a string as its literal, a
@@ -123,10 +213,9 @@ impl<'tcx> Resolver<'tcx> {
             }
             TyKind::Adt(adt, _)
                 if (self.is_user(adt.did())
-                    || rydshift_ir::std_item::StdType::parse(&crate::resolve::paths::std_path(
-                        self.tcx,
-                        adt.did(),
-                    )) == Some(rydshift_ir::std_item::StdType::Assume))
+                    || rydshift_ir::std_item::StdType::parse(
+                        &crate::resolve::paths::std_path(self.tcx, adt.did()),
+                    ) == Some(rydshift_ir::std_item::StdType::Assume))
                     && !adt.has_dtor(self.tcx) =>
             {
                 let destructured = value.destructure_adt_const();

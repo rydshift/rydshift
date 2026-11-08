@@ -109,6 +109,8 @@ export {
 	concatBorrowed,
 	join,
 	joinBorrowed,
+	joinBorrowedSlice,
+	joinSlice,
 	startsWith,
 	endsWith,
 } from "../algorithms.ts";
@@ -121,6 +123,7 @@ export {
 	Clone,
 	Debug,
 	Default,
+	ArrayDefault,
 } from "../records.ts";
 export { dropEach } from "../element.ts";
 export { reserve, reserveExact, shrinkTo, shrinkToFit, withCapacity } from "../room.ts";

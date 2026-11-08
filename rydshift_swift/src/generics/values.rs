@@ -7,7 +7,7 @@ use std::borrow::Cow;
 
 use rydshift_ir::call::{Call, MethodArguments, Proof, ProofSource, TraitId};
 use rydshift_ir::generics::GenericParam;
-use rydshift_ir::item::CallerKind;
+use rydshift_ir::item::{CallerKind, RequirementCaller};
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -17,6 +17,7 @@ use super::type_params;
 use crate::body::Lowering;
 use crate::index::Owner;
 use crate::items::inout::handed;
+use crate::items::names::shim_name;
 use crate::runtime::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{mutable_reference_is_object, substituted};
@@ -264,8 +265,18 @@ impl<'ir> Lowering<'ir, '_> {
             | ProofSource::OpaqueZip
             | ProofSource::HandedTypeIdentity(_) => None,
         };
-        let member =
-            SwiftExpression::TypeName(self.module.witness_type(proof, span)?).member(&name);
+        let witness = SwiftExpression::TypeName(self.module.witness_type(proof, span)?);
+        // A requirement that takes the caller's location is handed it where the impl is not
+        // known; where nothing says where the value is called, the shim of a method only some
+        // impl tracks hands each impl its own definition, as Rust's shim does.
+        let unlocated = definition.is_none()
+            && caller.is_none()
+            && declared.caller == RequirementCaller::ImplTracked;
+        let member = if unlocated {
+            witness.member(&shim_name(&name))
+        } else {
+            witness.member(&name)
+        };
         let mut taken = Vec::new();
         for param in params {
             taken.push((self.fresh("argument"), self.ty(param, span)?));
@@ -333,6 +344,14 @@ impl<'ir> Lowering<'ir, '_> {
             own.type_arguments.get(held..).unwrap_or_default(),
             span,
         )?);
+        // A value whose type takes the locations a call hands is handed on the caller's, as a
+        // function's is, where the library fixes the site it reports.
+        let caller = match caller {
+            Some(CallerLocation::Std(_)) if self.module.takes_locations(ty) => {
+                Some(CallerLocation::Handed)
+            }
+            other => other,
+        };
         // An impl that tracks its caller is handed where the value's use says it reports a
         // panic, and its definition, as Rust's shim reports it, where nothing says.
         if let Some(definition) = definition {
@@ -351,9 +370,39 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(caller) => self.caller_location(caller, span)?,
                 None => self.panic_location(definition, span)?,
             });
+        } else if matches!(
+            declared.caller,
+            RequirementCaller::Tracked | RequirementCaller::ImplTracked
+        ) && !unlocated
+        {
+            arguments.push(match caller {
+                Some(CallerLocation::Handed) => {
+                    taken.push((
+                        self.fresh("call_site"),
+                        crate::runtime::Runtime::Location.ty(Vec::new()),
+                    ));
+                    taken.push((
+                        self.caller.clone(),
+                        crate::runtime::Runtime::Location.ty(Vec::new()),
+                    ));
+                    SwiftExpression::Name(self.caller.clone())
+                }
+                Some(caller) => self.caller_location(caller, span)?,
+                None => {
+                    self.module.error(
+                        span,
+                        "rydshift: a method every impl tracks, as a value without where it is called",
+                    );
+                    return None;
+                }
+            });
         }
-        let called =
-            self.given_back(member.call(arguments).tried(), handed.given, span, &mut body)?;
+        let called = self.given_back(
+            member.call(arguments).tried(),
+            handed.given,
+            span,
+            &mut body,
+        )?;
         let called = self.finish_passed(handed.deferred, called, output, span, &mut body)?;
         body.push(Statement::Return(Some(called)));
         Some(SwiftExpression::Closure {

@@ -53,7 +53,7 @@ pub(crate) struct Erased {
 
 /// Whether `param` is taken as a function by the item `bounds` are of: a bound of it by a trait a
 /// closure meets erases it, as `erased` reads them.
-pub(super) fn erased_by<'bound>(
+pub(crate) fn erased_by<'bound>(
     param: &GenericParam,
     mut bounds: impl Iterator<Item = &'bound TraitRef>,
 ) -> bool {
@@ -99,24 +99,19 @@ pub(crate) fn erased(generics: &Generics, of: ErasedOf) -> Vec<Erased> {
             params,
             output,
             held,
-            located: matches!(of, ErasedOf::Function),
+            // Every erased callable accepts the two locations a function-trait call reports.
+            // This includes a callable stored in a generic type: methods of that type call the
+            // same stored value at their own sites.
+            located: matches!(of, ErasedOf::Function | ErasedOf::Parent),
         });
     }
     erased
 }
 
-/// The type parameters of a function's own `generics` it takes as the runtime's `Owning`.
+/// The type parameters of `generics`, a function's, an impl's or a trait's, it takes as the
+/// runtime's `Owning`.
 pub(crate) fn owning_params(generics: &Generics) -> Vec<GenericParamId> {
-    owning_params_of(generics, ErasedOf::Function)
-}
-
-/// The type parameters of an impl's or trait's `generics` it takes as `Owning`.
-pub(crate) fn parent_owning_params(generics: &Generics) -> Vec<GenericParamId> {
-    owning_params_of(generics, ErasedOf::Parent)
-}
-
-fn owning_params_of(generics: &Generics, of: ErasedOf) -> Vec<GenericParamId> {
-    erased(generics, of)
+    erased(generics, ErasedOf::Function)
         .into_iter()
         .filter(|erased| erased.held == ErasedAs::Owning)
         .map(|erased| erased.param)
@@ -131,12 +126,37 @@ impl SwiftCodegen<'_> {
         ty: &Type,
         span: Option<SpanId>,
     ) -> Option<SwiftType> {
+        self.callable_wrapper_type_with_locations(wrapper, ty, self.takes_locations(ty), span)
+    }
+
+    /// The runtime `wrapper` of callable `ty`, with the locations a generic function-trait
+    /// bound requires even where the concrete callable itself does not track them.
+    pub(crate) fn located_callable_wrapper_type(
+        &self,
+        wrapper: Runtime,
+        ty: &Type,
+        span: Option<SpanId>,
+    ) -> Option<SwiftType> {
+        self.callable_wrapper_type_with_locations(wrapper, ty, true, span)
+    }
+
+    fn callable_wrapper_type_with_locations(
+        &self,
+        wrapper: Runtime,
+        ty: &Type,
+        located: bool,
+        span: Option<SpanId>,
+    ) -> Option<SwiftType> {
         let Some((params, output)) = self.callable_signature(ty) else {
             return self.unsupported(span, "a callable wrapper without a callable signature");
         };
         let mut parts = Vec::new();
         for param in &params {
             parts.push(self.swift_type(param, span)?);
+        }
+        if located {
+            parts.push(Runtime::Location.ty(Vec::new()));
+            parts.push(Runtime::Location.ty(Vec::new()));
         }
         parts.push(self.swift_type(&output, span)?);
         Some(wrapper.ty(parts))
@@ -212,6 +232,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::AssertUnwindSafe, arguments) => arguments
                 .first()
                 .and_then(|held| self.callable_signature(held)),
+            // Rust represents a borrow of a callable as another callable. Swift likewise passes
+            // the closure value, so library adapters need the pointee's signature.
+            Type::Reference { pointee, .. } => self.callable_signature(pointee),
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -220,7 +243,6 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Projection { .. }
-            | Type::Reference { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)
@@ -232,12 +254,16 @@ impl SwiftCodegen<'_> {
     }
 
     /// Whether a call of a function value of `ty` hands it the locations it reports, after what it
-    /// takes: a `#[track_caller]` closure or function, and a type parameter the item being
-    /// generated takes as a function.
+    /// takes: a `#[track_caller]` closure or function, or a type parameter the item being
+    /// generated takes as a located function, in a box or behind a borrow.
     pub(crate) fn takes_locations(&self, ty: &Type) -> bool {
         match ty {
             Type::Function { caller, .. } => caller.tracks(),
-            Type::Parameter(param) => self.is_erased(param),
+            Type::Parameter(param) => self.located_erased(param),
+            Type::Reference { pointee, .. } => self.takes_locations(pointee),
+            Type::Std(StdType::Box, held) => {
+                held.first().is_some_and(|held| self.takes_locations(held))
+            }
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -246,7 +272,6 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Projection { .. }
-            | Type::Reference { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)
@@ -255,13 +280,6 @@ impl SwiftCodegen<'_> {
             | Type::TraitObject(_)
             | Type::Host(_) => false,
         }
-    /// Whether a type parameter erased as a function takes caller locations.
-    pub(crate) fn erased_is_located(&self, param: &GenericParamId) -> bool {
-        self.erased
-            .borrow()
-            .iter()
-            .find(|erased| erased.param == *param)
-            .is_some_and(|erased| erased.located)
     }
 
     /// Whether a value of `ty` is the runtime's `Owning`: a closure that owns a value with glue,

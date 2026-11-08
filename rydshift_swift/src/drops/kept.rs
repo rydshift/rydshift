@@ -4,7 +4,7 @@
 //! a closure made there, which calls the impl's `drop` at them, and its `_drop` calls that.
 
 use rydshift_ir::adt::Adt;
-use rydshift_ir::call::{ConstArgument, Proof};
+use rydshift_ir::call::ConstArgument;
 use rydshift_ir::expression::Destructor;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind};
 use rydshift_ir::item::Impl;
@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 
 use super::KEPT_DESTRUCTOR;
 use crate::SwiftCodegen;
-use crate::generics::callables::callable;
+use crate::generics::callables::{callable, erased_by};
 use crate::generics::type_params;
 use crate::items::inout::member_place;
 use crate::runtime::{Runtime, panic_type, panics};
@@ -173,7 +173,10 @@ impl SwiftCodegen<'_> {
             ))
         };
         let mut witness_arguments = Vec::new();
-        for param in type_params(&implementation.generics).filter(|param| !param.id.is_self) {
+        for param in type_params(&implementation.generics)
+            .filter(|param| !param.id.is_self)
+            .filter(|param| !erased_by(param, implementation.generics.bounds.iter()))
+        {
             witness_arguments.push(self.swift_type(&at_value(&param.id)?, Some(span))?);
         }
         let witnessed = implementation
@@ -226,7 +229,6 @@ impl SwiftCodegen<'_> {
         }
         witness_arguments.extend(self.called_witness_layouts(
             implementation.symbol,
-            adt.destructor?,
             Some(destructor.layouts),
             span,
         )?);

@@ -12,24 +12,24 @@ public final class TreeIntoIter<Item>: Iter<Item> {
         back = items.count
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         guard front < back else { return nil }
         defer { front += 1 }
         return items[front]
     }
 
-    override public func nextBack() throws(Panic) -> Item? {
+    override func nextBackImpl() throws(Panic) -> Item? {
         guard front < back else { return nil }
         back -= 1
         return items[back]
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         let left = Swift.UInt(back - front)
         return (left, left)
     }
 
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         let left = Array(items[front..<back])
         front = back
         guard let dropItem else { return }

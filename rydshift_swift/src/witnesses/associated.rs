@@ -4,6 +4,8 @@
 //! marker, which each impl's witness names: a bound's supertrait is reached through the witness
 //! of the bound, as `Witness0.Bound2`.
 
+mod projections;
+
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::{AssociatedTypeDeclaration, Trait};
@@ -16,10 +18,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use crate::SwiftCodegen;
 use crate::generics::witness_parameter;
 use crate::runtime::Runtime;
-use crate::swift::{Expression, Statement, Type as SwiftType};
-use crate::types::substituted;
-
-use super::places::LENT;
+use crate::swift::{Expression, Type as SwiftType};
 
 /// The associated type of a trait's protocol that is the witness of its bound at `index`.
 pub(crate) fn bound_member(index: usize) -> String {
@@ -327,172 +326,6 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(witness)
     }
 
-    /// The Swift type of the associated type `associated` of `trait_ref`: its witness's.
-    pub(crate) fn projection_type(
-        &self,
-        trait_ref: &TraitRef,
-        associated: &AssociatedTypeId,
-        span: Option<SpanId>,
-    ) -> Option<SwiftType> {
-        if trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher)
-            && *associated == AssociatedTypeId::Std(StdAssociatedType::Hasher)
-        {
-            return Some(
-                self.projected_witness(trait_ref, span)?
-                    .member("Hashing", Vec::new())
-                    .member("Value", Vec::new()),
-            );
-        }
-        let Some(name) = self.associated_name(associated) else {
-            self.error_at(
-                span,
-                "rydshift: a projection names no associated type of its trait",
-            );
-            return None;
-        };
-        Some(
-            self.projected_witness(trait_ref, span)?
-                .member(&name, Vec::new()),
-        )
-    }
-
-    /// The representation a `DerefMut` or `IndexMut` witness lends for a mutable borrow of its
-    /// supertrait's associated target. This remains known through `Lent` when no equality fixes
-    /// the target to a concrete Rust type.
-    pub(crate) fn lent_projection_type(&self, pointee: &Type) -> Option<SwiftType> {
-        let Type::Projection {
-            trait_ref,
-            associated,
-        } = pointee
-        else {
-            return None;
-        };
-        let mutable_trait = match (trait_ref.trait_id, associated) {
-            (TraitId::Std(StdTrait::Deref), AssociatedTypeId::Std(StdAssociatedType::Target)) => {
-                StdTrait::DerefMut
-            }
-            (TraitId::Std(StdTrait::Index), AssociatedTypeId::Std(StdAssociatedType::Output)) => {
-                StdTrait::IndexMut
-            }
-            _ => return None,
-        };
-        let index = self.bounds.borrow().iter().find_map(|(index, bound)| {
-            (bound.trait_id == TraitId::Std(mutable_trait)
-                && bound.self_ty == trait_ref.self_ty
-                && bound.arguments == trait_ref.arguments)
-                .then_some(*index)
-        })?;
-        Some(self.bound_witness(index).member(LENT, Vec::new()))
-    }
-
-    /// The witness of the impl that proves `trait_ref`: a bound in scope, or one an associated
-    /// type of the trait of a bound in scope is declared with.
-    pub(super) fn projected_witness(
-        &self,
-        trait_ref: &TraitRef,
-        span: Option<SpanId>,
-    ) -> Option<SwiftType> {
-        match self.bound_projected_witness(trait_ref) {
-            Some(witness) => Some(witness),
-            None => {
-                self.error_at(
-                    span,
-                    "rydshift: a projection has no proof among the item's bounds",
-                );
-                None
-            }
-        }
-    }
-
-    /// The witness in scope that proves `trait_ref`, for a generated associated-type glue.
-    pub(crate) fn projection_witness_type(
-        &self,
-        trait_ref: &TraitRef,
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        self.projected_witness(trait_ref, Some(span))
-    }
-
-    /// The associated type `projection` names, where a bound in scope proves its trait: none
-    /// where none does.
-    pub(crate) fn proven_projection_type(&self, projection: &Type) -> Option<SwiftType> {
-        let Type::Projection {
-            trait_ref,
-            associated,
-        } = projection
-        else {
-            return None;
-        };
-        let name = self.associated_name(associated)?;
-        Some(
-            self.bound_projected_witness(trait_ref)?
-                .member(&name, Vec::new()),
-        )
-    }
-
-    /// The same, where a bound in scope proves `trait_ref`.
-    fn bound_projected_witness(&self, trait_ref: &TraitRef) -> Option<SwiftType> {
-        let index = self
-            .bounds
-            .borrow()
-            .iter()
-            .find_map(|(index, bound)| (bound == trait_ref).then_some(*index));
-        if let Some(index) = index {
-            return Some(self.bound_witness(index));
-        }
-        // A bound by `DoubleEndedIterator` proves its type an iterator through a bound of its own.
-        let refined = self.bounds.borrow().iter().find_map(|(index, bound)| {
-            let position = supertrait_position(bound.trait_id, trait_ref.trait_id)?;
-            (bound.self_ty == trait_ref.self_ty).then_some((*index, position))
-        });
-        if let Some((index, position)) = refined {
-            return Some(
-                self.bound_witness(index)
-                    .member(&bound_member(position), Vec::new()),
-            );
-        }
-        // A user trait's protocol names the witness of each witnessed supertrait as a bound.
-        for (index, bound) in self.bounds.borrow().iter() {
-            if let Some(witness) = self.user_supertrait_witness(
-                bound,
-                trait_ref,
-                self.bound_witness(*index),
-                &mut Vec::new(),
-            ) {
-                return Some(witness);
-            }
-        }
-        // What `into_iter` makes is an iterator by the impl the `IntoIterator` witness names.
-        if trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
-            && let Type::Projection {
-                trait_ref: made,
-                associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
-            } = &trait_ref.self_ty
-            && made.trait_id == TraitId::Std(StdTrait::IntoIterator)
-        {
-            return Some(self.bound_projected_witness(made)?.member(
-                &associated_bound_member(StdAssociatedType::IntoIter.as_str(), 0),
-                Vec::new(),
-            ));
-        }
-        if let Type::Projection {
-            trait_ref: inner,
-            associated,
-        } = &trait_ref.self_ty
-            && let Some(declaration) = self.associated_declaration(inner.trait_id, associated)
-            && let Some(position) = declaration.bounds.iter().position(|bound| {
-                bound.trait_id == trait_ref.trait_id && bound.arguments == trait_ref.arguments
-            })
-            && let Some(name) = self.associated_name(associated)
-        {
-            return Some(
-                self.bound_projected_witness(inner)?
-                    .member(&associated_bound_member(&name, position), Vec::new()),
-            );
-        }
-        None
-    }
-
     fn user_supertrait_witness(
         &self,
         bound: &TraitRef,
@@ -531,31 +364,6 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         visiting.pop();
         None
-    }
-
-    /// The drop of `value`, of the associated type `associated` of `trait_ref`, by the impl that
-    /// proves it.
-    pub(crate) fn projection_drop(
-        &self,
-        trait_ref: &TraitRef,
-        associated: &AssociatedTypeId,
-        value: Expression,
-        span: SpanId,
-    ) -> Option<Vec<Statement>> {
-        let Some(name) = self.associated_name(associated) else {
-            self.error(
-                span,
-                "rydshift: a witness was asked to drop a standard associated type it does not declare drop glue for",
-            );
-            return None;
-        };
-        let witness = self.projected_witness(trait_ref, Some(span))?;
-        Some(vec![Statement::Expression(
-            Expression::TypeName(witness)
-                .member(&associated_drop(&name))
-                .call(vec![value])
-                .tried(),
-        )])
     }
 
     /// The associated constant `symbol` of the impl `proof` selects, evaluated where it is read

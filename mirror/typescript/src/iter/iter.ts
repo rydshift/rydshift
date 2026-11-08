@@ -1,4 +1,4 @@
-import { FORMATTED, LITERAL, unwinding } from "../lang/panic.ts";
+import { FORMATTED, LITERAL, unwinding, withCleanup } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import type { Buffer } from "../vec/capacity.ts";
 import { stdLocations } from "../lang/std-locations.ts";
@@ -9,6 +9,7 @@ import type { Ref } from "../lang/ref.ts";
 import { cell } from "../lang/ref.ts";
 import { panic } from "../lang/panic.ts";
 import { from } from "./sources.ts";
+import { drop as dropClosure } from "../lang/closure.ts";
 
 export interface DoubleEndedIter<T> {
   nextBack(): Option<T>;
@@ -52,6 +53,36 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
     folder: (accumulated: A, value: T) => ControlFlow<B, A>,
   ) => ControlFlow<B, A>) | undefined;
   /** The glue of its items, where they have some, which generic code drops them with. */
+  readonly Item_drop?: ((value: T) => void) | undefined;
+}
+
+/** An iterator record called across an erased trait-object boundary. */
+type ErasedCall<Args extends unknown[], Output> = {
+  call(...args: Args): Output;
+}["call"];
+
+type ErasedFold<T> = {
+  call<A>(iterator: unknown, initial: A, folder: (accumulated: A, value: T) => A): A;
+}["call"];
+
+type ErasedTryFold<T> = {
+  call<A, B>(
+    iterator: unknown,
+    initial: A,
+    folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+  ): ControlFlow<B, A>;
+}["call"];
+
+export interface ErasedIteratorRecord<T, P extends number | bigint = number> {
+  next(iterator: unknown): Option<T>;
+  readonly sizeHint?: ErasedCall<[unknown], [P, Option<P>]> | undefined;
+  readonly nextBack?: ErasedCall<[unknown], Option<T>> | undefined;
+  readonly len?: ErasedCall<[unknown], P> | undefined;
+  readonly count?: ErasedCall<[unknown], P> | undefined;
+  readonly last?: ErasedCall<[unknown], Option<T>> | undefined;
+  readonly nth?: ErasedCall<[unknown, P], Option<T>> | undefined;
+  readonly fold?: ErasedFold<T> | undefined;
+  readonly tryFold?: ErasedTryFold<T> | undefined;
   readonly Item_drop?: ((value: T) => void) | undefined;
 }
 
@@ -170,6 +201,15 @@ export function owning<T, R>(self: Iter<T>, call: () => R, held?: () => void): R
   }
 }
 
+
+/**
+ * Drops `source`, then `closure`, as an adapter's fields drop in the order Rust declares them: a panic of the first
+ * still drops the second. A closure that owns nothing has nothing to drop, and one already dropped is not again.
+ */
+function droppedWith(source: { drop(): undefined }, closure: unknown): undefined {
+  return withCleanup(() => source.drop(), () => dropClosure(closure));
+}
+
 /**
  * An iterator of the standard library's: each adapter and source is a subclass, which overrides
  * the methods of `Iterator` its Rust type overrides, as it does; every other method is Rust's
@@ -177,6 +217,10 @@ export function owning<T, R>(self: Iter<T>, call: () => R, held?: () => void): R
  * still holds once it is done, and as a panic unwinds out of it.
  */
 export abstract class Iter<T> implements Iterable<T> {
+  /** The program's value the iterator steps, which its `Debug` writes: the iterator itself, or what a record steps. */
+  get programIterator(): unknown {
+    return this;
+  }
   abstract next(): Option<T>;
 
   /** Drops an item this iterator yielded that nothing took. */
@@ -471,8 +515,26 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
   }
 }
 
-/** An iterator that, as a search's or a tree range's does in Rust, does not say how many it holds. */
+/**
+ * An iterator that, as a search's or a tree range's does in Rust, does not say how many it holds.
+ * A search by a closure owns it, which it drops with what it has left.
+ */
 export class UncountedIter<T> extends ArrayIter<T> {
+  constructor(
+    values: readonly T[],
+    dropValue?: (value: T) => void,
+    readonly pattern?: object,
+  ) {
+    super(values, dropValue);
+  }
+  override drop(): undefined {
+    try {
+      super.drop();
+    } finally {
+      dropClosure(this.pattern);
+    }
+    return undefined;
+  }
   override sizeHint(): [number, Option<number>] {
     return [0, null];
   }
@@ -670,6 +732,9 @@ export class RecordIter<I, T> extends Iter<T> {
   ) {
     super();
   }
+  override get programIterator(): unknown {
+    return this.iterator;
+  }
   /** What the iterator's own `size_hint` says, or Rust's default. */
   override sizeHint(): [number, Option<number>] {
     return this.record.sizeHint?.(this.iterator) ?? [0, null];
@@ -750,6 +815,9 @@ export class FromFnIter<T> extends Iter<T> {
   }
   next(): Option<T> {
     return this.producer();
+  }
+  override drop(): undefined {
+    return dropClosure(this.producer);
   }
 }
 
@@ -910,7 +978,13 @@ export class SuccessorsIter<T> extends Iter<T> {
   override drop(): undefined {
     const pending = this.pending;
     this.pending = null;
-    if (isPresent(pending)) this.dropValue?.(unwrapSome(pending));
+    // The value it gives next, then the closure that gives the one after, in Rust's order.
+    withCleanup(
+      () => {
+        if (isPresent(pending)) this.dropValue?.(unwrapSome(pending));
+      },
+      () => dropClosure(this.successor),
+    );
     return undefined;
   }
 }
@@ -932,11 +1006,11 @@ export class MapIter<T, U> extends Iter<U> {
   }
   next(): Option<U> {
     const value = this.source.next();
-    return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdLocations().iterators.clonedOptionClone)) : null;
+    return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdLocations().iterators.mapClosureCall)) : null;
   }
   override nextBack(): Option<U> {
     const value = pullBack(this.source);
-    return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdLocations().iterators.clonedOptionClone)) : null;
+    return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdLocations().iterators.mapClosureCall)) : null;
   }
   override sizeHint(): [number, Option<number>] {
     return this.source.sizeHint();
@@ -954,10 +1028,20 @@ export class MapIter<T, U> extends Iter<U> {
     return this.mapped(this.source.itemAt(index), () => stdLocations().iterators.clonedItemClone);
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
-    return this.source.fold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdLocations().iterators.clonedFoldClone)));
+    // Rust moves the closure into the fold, which drops it once the fold returns.
+    return withCleanup(
+      () =>
+        this.source.fold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdLocations().iterators.clonedFoldClone))),
+      () => dropClosure(this.mapper),
+    );
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
-    return this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdLocations().iterators.clonedRfoldClone)));
+    // Rust moves the closure into the fold, which drops it once the fold returns.
+    return withCleanup(
+      () =>
+        this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdLocations().iterators.clonedRfoldClone))),
+      () => dropClosure(this.mapper),
+    );
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>): ControlFlow<B, A> {
     return this.source.tryFold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdLocations().iterators.clonedTryFoldClone)));
@@ -966,7 +1050,38 @@ export class MapIter<T, U> extends Iter<U> {
     return this.source.tryRfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdLocations().iterators.clonedTryFoldClone)));
   }
   override drop(): undefined {
-    return this.source.drop();
+    return droppedWith(this.source, this.mapper);
+  }
+}
+
+/**
+ * An iterator whose items cross as `convert` makes them. Rust has no adapter there, so every method the iterator meets
+ * as its own is its own, of the items it gives converted: it counts, takes the last and the `n`th, and skips as itself.
+ */
+export class CrossedIter<T, U> extends MapIter<T, U> {
+  private dropping(dropItem?: (value: U) => void): ((value: T) => void) | undefined {
+    return dropItem === undefined ? undefined : (value) => dropItem(this.mapper(value));
+  }
+  private converted(value: Option<T>): Option<U> {
+    return isPresent(value) ? some(this.mapper(unwrapSome(value))) : null;
+  }
+  override count(dropItem?: (value: U) => void, at?: Location): number {
+    return this.source.count(this.dropping(dropItem), at);
+  }
+  override last(dropItem?: (value: U) => void, at?: Location): Option<U> {
+    return this.converted(this.source.last(this.dropping(dropItem), at));
+  }
+  override nth(index: number, dropItem?: (value: U) => void): Option<U> {
+    return this.converted(this.source.nth(index, this.dropping(dropItem)));
+  }
+  override nthBack(index: number, dropItem?: (value: U) => void): Option<U> {
+    return this.converted(this.source.nthBack(index, this.dropping(dropItem)));
+  }
+  override advanceBy(count: number, dropItem?: (value: U) => void): number {
+    return this.source.advanceBy(count, this.dropping(dropItem));
+  }
+  override advanceBackBy(count: number, dropItem?: (value: U) => void): number {
+    return this.source.advanceBackBy(count, this.dropping(dropItem));
   }
 }
 
@@ -1031,18 +1146,28 @@ export class FilterIter<T> extends Iter<T> {
     });
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
-    return this.source.fold(initial, (accumulated, value) => {
+    // Rust moves the closure into the fold, which drops it once the fold returns.
+    return withCleanup(
+      () =>
+        this.source.fold(initial, (accumulated, value) => {
       if (this.passes(value)) return folder(accumulated, value);
       this.discard(value);
       return accumulated;
-    });
+    }),
+      () => dropClosure(this.predicate),
+    );
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
-    return this.source.rfold(initial, (accumulated, value) => {
+    // Rust moves the closure into the fold, which drops it once the fold returns.
+    return withCleanup(
+      () =>
+        this.source.rfold(initial, (accumulated, value) => {
       if (this.passes(value)) return folder(accumulated, value);
       this.discard(value);
       return accumulated;
-    });
+    }),
+      () => dropClosure(this.predicate),
+    );
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
     return this.source.tryFold(initial, (accumulated, value) => {
@@ -1064,7 +1189,7 @@ export class FilterIter<T> extends Iter<T> {
     return undefined;
   }
   override drop(): undefined {
-    return this.source.drop();
+    return droppedWith(this.source, this.predicate);
   }
 }
 
@@ -1101,16 +1226,26 @@ export class FilterMapIter<T, U> extends Iter<U> {
     }));
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
-    return this.source.fold(initial, (accumulated, value) => {
+    // Rust moves the closure into the fold, which drops it once the fold returns.
+    return withCleanup(
+      () =>
+        this.source.fold(initial, (accumulated, value) => {
       const mapped = this.mapper(value);
       return isPresent(mapped) ? folder(accumulated, unwrapSome(mapped)) : accumulated;
-    });
+    }),
+      () => dropClosure(this.mapper),
+    );
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
-    return this.source.rfold(initial, (accumulated, value) => {
+    // Rust moves the closure into the fold, which drops it once the fold returns.
+    return withCleanup(
+      () =>
+        this.source.rfold(initial, (accumulated, value) => {
       const mapped = this.mapper(value);
       return isPresent(mapped) ? folder(accumulated, unwrapSome(mapped)) : accumulated;
-    });
+    }),
+      () => dropClosure(this.mapper),
+    );
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>): ControlFlow<B, A> {
     return this.source.tryFold(initial, (accumulated, value) => {
@@ -1125,7 +1260,7 @@ export class FilterMapIter<T, U> extends Iter<U> {
     });
   }
   override drop(): undefined {
-    return this.source.drop();
+    return droppedWith(this.source, this.mapper);
   }
 }
 
@@ -1249,7 +1384,15 @@ export class ZipIter<T, U> extends Iter<[T, U]> {
   index = 0;
   length = 0;
   readonly positional: boolean;
-  constructor(readonly left: Iter<T>, readonly right: Iter<U>) {
+  constructor(
+    readonly left: Iter<T>,
+    readonly right: Iter<U>,
+    /**
+     * The glue of an item of its own side, which it drops when that item's partner ran out. A method's type, so a zip
+     * of narrower items is one of wider.
+     */
+    readonly dropLeft?: { drop(value: T): void }["drop"],
+  ) {
     super();
     this.positional = left.access === "coercible" && right.access === "coercible";
     if (this.positional) this.length = Math.min(left.sizeHint()[0], right.sizeHint()[0]);
@@ -1290,7 +1433,7 @@ export class ZipIter<T, U> extends Iter<[T, U]> {
     const right = this.right.next();
     if (isPresent(right)) return some([unwrapSome(left), unwrapSome(right)]);
     // The item whose partner ran out is dropped.
-    this.left.discard(unwrapSome(left));
+    this.left.release(unwrapSome(left), this.dropLeft);
     return null;
   }
   /** Rust's `super_nth`: its own `next`, until the item wanted, each before it dropped. */
@@ -1311,7 +1454,7 @@ export class ZipIter<T, U> extends Iter<[T, U]> {
     while (this.index < end) {
       const read = this.index;
       this.index += 1;
-      if (this.left.sideEffects) this.left.discard(this.left.itemAt(read));
+      if (this.left.sideEffects) this.left.release(this.left.itemAt(read), this.dropLeft);
       if (this.right.sideEffects) this.right.discard(this.right.itemAt(read));
     }
     return this.steppedNth(index - skipped, dropItem);
@@ -1329,7 +1472,7 @@ export class ZipIter<T, U> extends Iter<[T, U]> {
           if (this.left.sideEffects) {
             for (let extra = leftSize; extra > previous; extra -= 1) {
               const value = pullBack(this.left);
-              if (isPresent(value)) this.left.discard(unwrapSome(value));
+              if (isPresent(value)) this.left.release(unwrapSome(value), this.dropLeft);
             }
           }
           if (this.right.sideEffects) {
@@ -1347,7 +1490,7 @@ export class ZipIter<T, U> extends Iter<[T, U]> {
     let rightLength = this.right.len();
     while (leftLength > rightLength) {
       const extra = pullBack(this.left);
-      if (isPresent(extra)) this.left.discard(unwrapSome(extra));
+      if (isPresent(extra)) this.left.release(unwrapSome(extra), this.dropLeft);
       leftLength -= 1;
     }
     while (rightLength > leftLength) {
@@ -1912,7 +2055,7 @@ export class TakeWhileIter<T> extends Iter<T> {
     return undefined;
   }
   override drop(): undefined {
-    return this.source.drop();
+    return droppedWith(this.source, this.predicate);
   }
 }
 
@@ -1954,7 +2097,12 @@ export class SkipWhileIter<T> extends Iter<T> {
       const item = unwrapSome(first);
       accumulated = owning(this, () => folder(accumulated, item));
     }
-    return this.source.fold(accumulated, folder);
+    // The predicate is dropped as the fold of what it adapts returns, as Rust's goes with it.
+    const resumed = accumulated;
+    return withCleanup(
+      () => this.source.fold(resumed, folder),
+      () => dropClosure(this.predicate),
+    );
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
     let accumulated = initial;
@@ -1973,7 +2121,7 @@ export class SkipWhileIter<T> extends Iter<T> {
     return undefined;
   }
   override drop(): undefined {
-    return this.source.drop();
+    return droppedWith(this.source, this.predicate);
   }
 }
 
@@ -2006,7 +2154,7 @@ export class MapWhileIter<T, U> extends Iter<U> {
     return flow.tag === "Break" ? flow[0] : proceed(flow[0]);
   }
   override drop(): undefined {
-    return this.source.drop();
+    return droppedWith(this.source, this.mapper);
   }
 }
 
@@ -2214,7 +2362,8 @@ export class Flattening<S, T> extends Iter<T> {
     if (isPresent(value) || this.end === "keeps") return value;
     const ended = this.source;
     this.source = null;
-    ended.drop();
+    // The fuse drops what it holds, the closure each item is made iterable by with it.
+    droppedWith(ended, this.into);
     return value;
   }
   /** The next item of the inner iterator at the front or the back, from its front or its back; it is dropped once it ends. */
@@ -2359,7 +2508,15 @@ export class Flattening<S, T> extends Iter<T> {
     if (front !== null) accumulated = owning(this, () => step(accumulated, front));
     const source = this.source;
     this.source = null;
-    if (source !== null) accumulated = owning(this, () => source.fold(accumulated, (folding, value) => step(folding, this.inner(value))));
+    // The closure each item is made iterable by goes with the fold of what it adapts.
+    if (source !== null) {
+      const before = accumulated;
+      accumulated = owning(this, () =>
+        withCleanup(
+          () => source.fold(before, (folding, value) => step(folding, this.inner(value))),
+          () => dropClosure(this.into),
+        ));
+    }
     const back = this.back;
     this.back = null;
     if (back !== null) accumulated = step(accumulated, back);
@@ -2372,7 +2529,14 @@ export class Flattening<S, T> extends Iter<T> {
     if (back !== null) accumulated = owning(this, () => step(accumulated, back));
     const source = this.source;
     this.source = null;
-    if (source !== null) accumulated = owning(this, () => source.rfold(accumulated, (folding, value) => step(folding, this.inner(value))));
+    if (source !== null) {
+      const before = accumulated;
+      accumulated = owning(this, () =>
+        withCleanup(
+          () => source.rfold(before, (folding, value) => step(folding, this.inner(value))),
+          () => dropClosure(this.into),
+        ));
+    }
     const front = this.front;
     this.front = null;
     if (front !== null) accumulated = step(accumulated, front);
@@ -2403,10 +2567,14 @@ export class Flattening<S, T> extends Iter<T> {
       const source = this.source;
       this.source = null;
       if (source === null) return initial;
-      return source.fold(initial, (accumulated, value) => {
-        const item = this.only(value);
-        return isPresent(item) ? folder(accumulated, unwrapSome(item)) : accumulated;
-      });
+      return withCleanup(
+        () =>
+          source.fold(initial, (accumulated, value) => {
+            const item = this.only(value);
+            return isPresent(item) ? folder(accumulated, unwrapSome(item)) : accumulated;
+          }),
+        () => dropClosure(this.into),
+      );
     }
     return this.innerFold(initial, (accumulated, iterator) => iterator.fold(accumulated, folder));
   }
@@ -2415,10 +2583,14 @@ export class Flattening<S, T> extends Iter<T> {
       const source = this.source;
       this.source = null;
       if (source === null) return initial;
-      return source.rfold(initial, (accumulated, value) => {
-        const item = this.only(value);
-        return isPresent(item) ? folder(accumulated, unwrapSome(item)) : accumulated;
-      });
+      return withCleanup(
+        () =>
+          source.rfold(initial, (accumulated, value) => {
+            const item = this.only(value);
+            return isPresent(item) ? folder(accumulated, unwrapSome(item)) : accumulated;
+          }),
+        () => dropClosure(this.into),
+      );
     }
     return this.innerRfold(initial, (accumulated, iterator) => iterator.rfold(accumulated, folder));
   }
@@ -2485,9 +2657,11 @@ export class Flattening<S, T> extends Iter<T> {
     return this.innerFold<Option<T>>(null, (previous, iterator) => keep(previous, iterator.last(dropItem, stdLocations().iterators.flattenLastInner)));
   }
   override drop(): undefined {
-    this.source?.drop();
-    this.front?.drop();
-    this.back?.drop();
+    const outer = this.source;
+    withCleanup(
+      () => (outer === null ? dropClosure(this.into) : droppedWith(outer, this.into)),
+      () => withCleanup(() => this.front?.drop(), () => this.back?.drop()),
+    );
     return undefined;
   }
 }
@@ -2513,7 +2687,7 @@ export class FlatMapIter<T, V, U> extends Flattening<V, U> {
 }
 
 /** `scan`: the source's items mapped by a closure that holds the state, until it gives `None`. */
-export class ScanIter<T, S, U> extends Iter<U> {
+export class ScanIter<T, S, U, B> extends Iter<U> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
   override get inPlace(): Buffer | undefined {
     return this.source.inPlace;
@@ -2522,7 +2696,10 @@ export class ScanIter<T, S, U> extends Iter<U> {
   constructor(
     readonly source: Iter<T>,
     state: S,
-    readonly mapper: (state: Ref<S>, value: T) => Option<U>,
+    readonly mapper: (state: B, value: T) => Option<U>,
+    readonly borrow: (state: Ref<S>) => B,
+    /** The glue of the state, which the adapter owns and drops after what it adapts. */
+    readonly dropState?: (state: S) => void,
   ) {
     super();
     this.state = cell(state);
@@ -2533,11 +2710,11 @@ export class ScanIter<T, S, U> extends Iter<U> {
   next(): Option<U> {
     const value = this.source.next();
     if (!isPresent(value)) return null;
-    return this.mapper(this.state, unwrapSome(value));
+    return this.mapper(this.borrow(this.state), unwrapSome(value));
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>): ControlFlow<B, A> {
     const flow = this.source.tryFold<A, ControlFlow<B, A>>(initial, (accumulated, value) => {
-      const mapped = this.mapper(this.state, value);
+      const mapped = this.mapper(this.borrow(this.state), value);
       if (!isPresent(mapped)) return stop(proceed(accumulated));
       const result = folder(accumulated, unwrapSome(mapped));
       return result.tag === "Break" ? stop(result) : proceed(result[0]);
@@ -2545,7 +2722,10 @@ export class ScanIter<T, S, U> extends Iter<U> {
     return flow.tag === "Break" ? flow[0] : proceed(flow[0]);
   }
   override drop(): undefined {
-    return this.source.drop();
+    return withCleanup(
+      () => droppedWith(this.source, this.mapper),
+      () => this.dropState?.(this.state.v),
+    );
   }
 }
 
@@ -2582,10 +2762,20 @@ export class InspectIter<T> extends Iter<T> {
     return this.source.len();
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
-    return this.source.fold(initial, (accumulated, value) => folder(accumulated, this.inspected(value)));
+    // Rust moves the closure into the fold, which drops it once the fold returns.
+    return withCleanup(
+      () =>
+        this.source.fold(initial, (accumulated, value) => folder(accumulated, this.inspected(value))),
+      () => dropClosure(this.inspector),
+    );
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
-    return this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.inspected(value)));
+    // Rust moves the closure into the fold, which drops it once the fold returns.
+    return withCleanup(
+      () =>
+        this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.inspected(value))),
+      () => dropClosure(this.inspector),
+    );
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
     return this.source.tryFold(initial, (accumulated, value) => folder(accumulated, this.inspected(value)));
@@ -2597,7 +2787,7 @@ export class InspectIter<T> extends Iter<T> {
     return this.source.discard(value);
   }
   override drop(): undefined {
-    return this.source.drop();
+    return droppedWith(this.source, this.inspector);
   }
 }
 

@@ -17,7 +17,7 @@ private func channelError<T, E>(_ result: RustResult<T, E>) -> E? {
 
 /// What `write` writes, as text.
 private func channelText(_ write: @escaping (Formatter) -> FmtResult) throws -> Swift.String {
-    try text(Arguments([placeholder(0)], [Argument { formatter in try write(formatter) }]))
+    try text(Arguments([placeholder(0)], [Argument { formatter in write(formatter) }]))
 }
 
 /// The messages a channel's drop dropped, in order.
@@ -30,37 +30,37 @@ private final class ChannelDropLog {
     #expect(channelError(receiver.tryRecv()) == .Empty)
     #expect(sender.send(5).isOk)
     let other = sender.cloned()
-    try sender.drop()
+    sender.drop()
     #expect(other.send(6).isOk)
-    try other.drop()
+    other.drop()
     let ready = receiver.tryIter()
-    #expect(try ready.next() == 5)
-    #expect(try ready.next() == 6)
-    #expect(try ready.next() == nil)
+    #expect(ready.next() == 5)
+    #expect(ready.next() == 6)
+    #expect(ready.next() == nil)
     #expect(channelError(receiver.tryRecv()) == .Disconnected)
-    #expect(try channelText { formatter in try TryRecvError.Debug.fmt(.Empty, formatter) } == "Empty")
+    #expect(try channelText { formatter in TryRecvError.Debug.fmt(.Empty, formatter) } == "Empty")
     #expect(
-        try channelText { formatter in try TryRecvError.Display.fmt(.Disconnected, formatter) }
+        try channelText { formatter in TryRecvError.Display.fmt(.Disconnected, formatter) }
             == "receiving on a closed channel")
-    #expect(try channelText { formatter in try RecvError.Debug.fmt(RecvError(), formatter) } == "RecvError")
-    try receiver.drop()
+    #expect(try channelText { formatter in RecvError.Debug.fmt(RecvError(), formatter) } == "RecvError")
+    receiver.drop()
 }
 
 @Test(.stdLocations) func aSendToAChannelWithoutItsReceiverGivesTheMessageBack() throws {
     let (sender, receiver) = Receiver<Int32>.channel()
-    try receiver.drop()
+    receiver.drop()
     guard let error = channelError(sender.send(9)) else {
         Issue.record("a send without a receiver was sent")
         return
     }
     #expect(error._0 == 9)
     #expect(
-        try channelText { formatter in try SendError<Int32>.Debug.fmt(error, formatter) }
+        try channelText { formatter in SendError<Int32>.Debug.fmt(error, formatter) }
             == "SendError { .. }")
     #expect(
-        try channelText { formatter in try SendError<Int32>.Display.fmt(error, formatter) }
+        try channelText { formatter in SendError<Int32>.Display.fmt(error, formatter) }
             == "sending on a closed channel")
-    try sender.drop()
+    sender.drop()
 }
 
 @Test(.stdLocations) func aBoundedChannelRefusesATrySendOnceItIsFull() throws {
@@ -72,16 +72,16 @@ private final class ChannelDropLog {
     }
     #expect(refused == 2)
     #expect(channelValue(receiver.recv()) == 1)
-    try receiver.drop()
+    receiver.drop()
     guard case .err(let error) = sender.trySend(3), case .Disconnected(let lost) = error else {
         Issue.record("a channel without its receiver took a message")
         return
     }
     #expect(lost == 3)
     #expect(
-        try channelText { formatter in try TrySendError<Int32>.Debug.fmt(error, formatter) }
+        try channelText { formatter in TrySendError<Int32>.Debug.fmt(error, formatter) }
             == "TrySendError::Disconnected(..)")
-    try sender.drop()
+    sender.drop()
 }
 
 @Test(.stdLocations) func theReceiversDropDropsWhatTheChannelHoldsOldestFirst() throws {
@@ -89,24 +89,24 @@ private final class ChannelDropLog {
     let (sender, receiver) = Receiver<Int32>.channel { (message: Int32) in log.dropped.append(message) }
     for message in Int32(1)...3 { _ = sender.send(message) }
     #expect(channelValue(receiver.recv()) == 1)
-    try sender.drop()
+    sender.drop()
     #expect(log.dropped.isEmpty)
-    try receiver.drop()
+    receiver.drop()
     #expect(log.dropped == [2, 3])
 }
 
 @Test(.stdLocations) func aTimedReceiveGivesUpOnceItsTimeHasPassed() throws {
     let (sender, receiver) = Receiver<Int32>.channel()
-    #expect(channelError(try receiver.recvTimeout(RustDuration.fromMillis(5))) == .Timeout)
+    #expect(channelError(receiver.recvTimeout(RustDuration.fromMillis(5))) == .Timeout)
     #expect(sender.send(8).isOk)
-    #expect(channelValue(try receiver.recvTimeout(RustDuration.ZERO)) == 8)
-    try sender.drop()
-    #expect(channelError(try receiver.recvTimeout(RustDuration.MAX)) == .Disconnected)
+    #expect(channelValue(receiver.recvTimeout(RustDuration.ZERO)) == 8)
+    sender.drop()
+    #expect(channelError(receiver.recvTimeout(RustDuration.MAX)) == .Disconnected)
     #expect(
-        try channelText { formatter in try RecvTimeoutError.Display.fmt(.Timeout, formatter) }
+        try channelText { formatter in RecvTimeoutError.Display.fmt(.Timeout, formatter) }
             == "timed out waiting on channel")
     #expect(
-        try channelText { formatter in try RecvTimeoutError.Display.fmt(.Disconnected, formatter) }
+        try channelText { formatter in RecvTimeoutError.Display.fmt(.Disconnected, formatter) }
             == "channel is empty and sending half is closed")
-    try receiver.drop()
+    receiver.drop()
 }

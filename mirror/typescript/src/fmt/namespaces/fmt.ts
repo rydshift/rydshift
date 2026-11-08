@@ -8,6 +8,10 @@ export {
 	count,
 	compose,
 	asStr,
+	CloneArguments as Clone,
+	CopyArguments as Copy,
+	DebugArguments as Debug,
+	DisplayArguments as Display,
 } from "../arguments.ts";
 export {
 	debugStructFieldsFinish,

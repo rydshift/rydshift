@@ -1,18 +1,20 @@
 //! The crate's resolution: every module it translates, in the IR, with what the crates that
 //! link it need of it.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use rustc_hir::def_id::{CRATE_DEF_ID, LOCAL_CRATE, LocalDefId};
 use rustc_span::ErrorGuaranteed;
 use rydshift_ir::decisions::Decisions;
 use rydshift_ir::island::home::IslandHome;
-use rydshift_ir::link::{Failure, ItemKey, ItemPath, PortableNeed};
+use rydshift_ir::layout::IdentityEntry;
+use rydshift_ir::link::{Failure, ItemKey, ItemPath, PortableNeed, PortableTemplate};
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::{Crate, CrateKind, Entry, Module, Origin, TargetFamily};
 
 use super::body::proofs::bounds::termination;
 use super::deferred::Errors;
+use super::layouts::add_entry;
 use super::spans::SpanTable;
 use super::{Resolver, item_key, item_path, items, local_crate_key, module_path, target};
 
@@ -33,6 +35,10 @@ pub struct Resolution {
     pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
     /// The types each call of each of the crate's traits' methods hands the layouts of.
     pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
+    /// The composed types of the crate's items' generics whose identities generic code reads.
+    pub identity_templates: Vec<PortableTemplate>,
+    /// rustc's identity of each instance of a composed type the crate's own code instantiates.
+    pub composed_identities: Vec<IdentityEntry>,
 }
 
 /// Resolves the items the crate translates.
@@ -89,6 +95,16 @@ pub fn resolve_crate<'tcx>(
         None => CrateKind::Library,
     };
     let settled = resolver.settle_layouts();
+    let identities = resolver.settle_identities();
+    let mut composed_identities = BTreeMap::new();
+    for entry in identities
+        .entries
+        .iter()
+        .chain(&resolver.linked_identities)
+        .cloned()
+    {
+        add_entry(&mut composed_identities, entry);
+    }
     let failures = match resolver.errors {
         Errors::Deferred => resolver.settle_failures(&mut modules),
         Errors::Reported => {
@@ -130,12 +146,15 @@ pub fn resolve_crate<'tcx>(
         absent,
         needs: settled.needs,
         requirements: settled.requirements,
+        identity_templates: identities.templates,
+        composed_identities: identities.entries,
         krate: Crate {
             name: tcx.crate_name(LOCAL_CRATE).to_string(),
             key: local_crate_key(tcx),
             source_files,
             std_locations,
             payload_identities,
+            composed_identities: composed_identities.into_values().collect(),
             origin,
             island: IslandHome::None,
             kind,

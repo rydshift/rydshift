@@ -5,7 +5,8 @@ use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
-use super::super::runtime::{CharMethod, RuntimeValue};
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::scalars::CharMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn conjunction(

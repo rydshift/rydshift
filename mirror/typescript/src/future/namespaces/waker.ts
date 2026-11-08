@@ -2,4 +2,6 @@
 export {
 	noop,
 	wake,
+	CloneWaker as Clone,
+	DebugWaker as Debug,
 } from "../future.ts";

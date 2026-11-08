@@ -1,0 +1,140 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./tickets.std-locations.ts";
+import { island } from "./tickets.island.ts";
+import { U8, U32, Usize, Fmt, print, Process, Island, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function takeTicket(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:bin:tickets:island:0"));
+}
+function twoTickets(): [number, number] {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:bin:tickets:island:1", call);
+	const value = Island.of<[number, number]>({
+		encode: (writer, value2) => {
+			Island.u32.encode(writer, value2[0]);
+			Island.u32.encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.u32.decode(reader), Island.u32.decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function handedOut(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:bin:tickets:island:2"));
+}
+function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [takeTicket()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["first: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let second!: number;
+	let third!: number;
+	let patternValue: [number, number] = twoTickets();
+	true && (second = patternValue[0], true) && (third = patternValue[1], true);
+	let v2!: Arguments;
+	const args3: [number, number, number] = [
+		takeTicket(),
+		second,
+		third
+	] satisfies [number, number, number];
+	const args4: Argument[] = [
+		Fmt.arg(args3[1], U32.Display.fmt),
+		Fmt.arg(args3[2], U32.Display.fmt),
+		Fmt.arg(args3[0], U32.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"then two: ",
+		" ",
+		" and one more: ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number | bigint] = [handedOut(), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size] satisfies [number, number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"handed out: ",
+		" a word is ",
+		" bytes\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+Process.run(main);

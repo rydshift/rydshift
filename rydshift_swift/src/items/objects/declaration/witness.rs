@@ -15,6 +15,7 @@ use crate::generics::own_bound;
 use crate::items::inout::requirement_place;
 use crate::items::objects::WITNESS;
 use crate::items::objects::shape::{ObjectShape, Receiver, fixing, opened_object};
+use crate::items::shims::requirement_shim;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Literal, Relation, Requirement,
@@ -74,6 +75,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     },
                     Expression::name("param0").member("value"),
                 ),
+                Receiver::Passed => (dynamic.clone(), Expression::name("param0")),
                 Receiver::Boxed => (
                     Type::Std(StdType::Box, vec![dynamic.clone()]),
                     Expression::name("param0").member("value"),
@@ -83,10 +85,14 @@ impl<'ir> SwiftCodegen<'ir> {
                     Expression::name("param0").member("value"),
                 ),
             };
-            let mut params = vec![param("param0", self.swift_type(&receiver, span)?)];
+            let mut receiver_param = param("param0", self.swift_type(&receiver, span)?);
+            receiver_param.inout = matches!(method.receiver, Receiver::Passed);
+            let mut params = vec![receiver_param];
             let mut arguments = match method.receiver {
                 Receiver::Counted => vec![Expression::name("param0")],
-                Receiver::Shared | Receiver::Mutable | Receiver::Boxed => Vec::new(),
+                Receiver::Shared | Receiver::Mutable | Receiver::Boxed | Receiver::Passed => {
+                    Vec::new()
+                }
             };
             for (position, ty) in method.method.params.iter().enumerate().skip(1) {
                 let name = format!("param{position}");
@@ -156,7 +162,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 .map(|method| self.omitted_object_method(method, trait_item))
                 .collect::<Option<Vec<_>>>()
         })?;
-        members.extend(omitted);
+        members.extend(omitted.into_iter().flatten());
         if self
             .context
             .index
@@ -176,24 +182,36 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// A method excluded from a Rust trait object's vtable still has to meet the full Swift
-    /// witness protocol. Rust permits the object only when the method requires `Self: Sized`, so
-    /// this body cannot be reached by a well-typed Rust program.
+    /// witness protocol, its shim too where only some impl tracks it. Rust permits the object
+    /// only when the method requires `Self: Sized`, so these bodies cannot be reached by a
+    /// well-typed Rust program.
     fn omitted_object_method(
         &self,
         method: &'ir rydshift_ir::item::TraitMethod,
         trait_item: &'ir rydshift_ir::item::Trait,
-    ) -> Option<Declaration> {
-        let Declaration::Function(mut function) = self.requirement(method, trait_item)? else {
-            return None;
+    ) -> Option<Vec<Declaration>> {
+        let requirement = self.requirement(method, trait_item)?;
+        let shim = match method.caller {
+            RequirementCaller::ImplTracked => requirement_shim(&requirement),
+            RequirementCaller::Own | RequirementCaller::Tracked => None,
         };
-        function.body = Some(vec![Statement::Expression(
-            Expression::path("Swift", &["fatalError"]).call(vec![Expression::Literal(
-                Literal::String(
-                    "a Self: Sized method called through a trait object's witness".to_owned(),
-                ),
-            )]),
-        )]);
-        Some(Declaration::Function(function))
+        std::iter::once(requirement)
+            .chain(shim)
+            .map(|declared| {
+                let Declaration::Function(mut function) = declared else {
+                    return None;
+                };
+                function.body = Some(vec![Statement::Expression(
+                    Expression::path("Swift", &["fatalError"]).call(vec![Expression::Literal(
+                        Literal::String(
+                            "a Self: Sized method called through a trait object's witness"
+                                .to_owned(),
+                        ),
+                    )]),
+                )]);
+                Some(Declaration::Function(function))
+            })
+            .collect()
     }
 }
 

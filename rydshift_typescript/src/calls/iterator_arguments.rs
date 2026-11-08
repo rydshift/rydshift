@@ -8,7 +8,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
-use super::super::runtime::iterator::IteratorMethod;
+use super::super::runtime::iterator::{IteratorMethod, IteratorRecordMethod};
 use super::super::runtime::option_result::OptionResultMethod;
 use super::super::runtime::ordering::IteratorSupertrait;
 use rydshift_ir::symbol::SpanId;
@@ -44,6 +44,71 @@ impl<'a> TsCodegen<'_, 'a> {
         impls: &[Proof],
         span: SpanId,
     ) -> JsExpression<'a> {
+        if let Some((iterated, _)) = self
+            .dyn_tail(ty)
+            .filter(|(object, _)| object.iterator_item().is_some())
+        {
+            // A `&mut` of the pair, or the pair a `DerefMut` reached through one, may be a
+            // reference object to the place that holds it.
+            let held_ty = if let Type::Reference {
+                mutable: true,
+                pointee,
+            } = ty
+            {
+                pointee.as_ref()
+            } else {
+                ty
+            };
+            let receiver = self.js.call(self.runtime(RuntimeValue::Deref), [receiver]);
+            let object = self.spill("dyn", receiver, held_ty);
+            let vtable = || {
+                self.js
+                    .member(self.js.ident(&object), DynField::Vtable.as_str())
+            };
+            let record = self
+                .js
+                .member(vtable(), IteratorSupertrait::Iterator.as_str());
+            // A double-ended or exact-size object's own method is its principal's, by name: the
+            // record the runtime steps it by has it beside `Iterator`'s.
+            let principal = if let Type::TraitObject(object) = iterated {
+                Some(object.trait_id)
+            } else {
+                None
+            };
+            let own = match principal {
+                Some(TraitId::Std(StdTrait::DoubleEndedIterator)) => Some((
+                    IteratorSupertrait::DoubleEnded,
+                    IteratorRecordMethod::NextBack,
+                )),
+                Some(TraitId::Std(StdTrait::ExactSizeIterator)) => {
+                    Some((IteratorSupertrait::ExactSize, IteratorRecordMethod::Len))
+                }
+                Some(TraitId::Std(_) | TraitId::User(_)) | None => None,
+            };
+            let record = match own {
+                Some((principal, method)) => self.js.object_with_spread(
+                    record,
+                    [(
+                        method.as_str().to_string(),
+                        self.js.member(
+                            self.js.member(vtable(), principal.as_str()),
+                            method.as_str(),
+                        ),
+                    )],
+                ),
+                None => record,
+            };
+            let data = self
+                .js
+                .member(self.js.ident(&object), DynField::Data.as_str());
+            return self.js.call(
+                self.runtime_member(
+                    RuntimeValue::Iter,
+                    IteratorMethod::from_record(self.program.integers).as_str(),
+                ),
+                [data, record],
+            );
+        }
         if matches!(
             ty.peel_references(),
             Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_))

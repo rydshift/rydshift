@@ -76,15 +76,15 @@ private func islandBytesOf(_ hex: Swift.String) -> [UInt8]? {
 
 private func islandEncoded<Value>(_ codec: IslandCodec<Value>, _ value: Value) -> [UInt8] {
     var writer = IslandWriter()
-    try codec.encode(value, &writer)
+    codec.encode(value, &writer)
     return writer.bytes
 }
 
 /// The one value `bytes` are, with none left over.
 private func islandDecoded<Value>(_ codec: IslandCodec<Value>, _ bytes: [UInt8]) -> Value {
     var reader = IslandReader(bytes: bytes)
-    let value = try codec.decode(&reader)
-    try reader.finish()
+    let value = codec.decode(&reader)
+    reader.finish()
     return value
 }
 
@@ -105,12 +105,12 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
             corpus.first { (line: IslandCorpusLine) in line.name == name && line.type == type },
             "the corpus has no `\(name)` of type `\(type)`")
         let bytes = try #require(islandBytesOf(line.fromHex), "`\(name)` is not hexadecimal")
-        let written = try islandEncoded(codec, value)
+        let written = islandEncoded(codec, value)
         #expect(islandHexOf(written) == line.intoHex, "`\(name)` as bytes")
-        let read = try islandDecoded(codec, bytes)
+        let read = islandDecoded(codec, bytes)
         #expect(matches(read), "`\(name)` from bytes")
         // The bytes of what was read say more than its equality does: a zero keeps its sign.
-        let rewritten = try islandEncoded(codec, read)
+        let rewritten = islandEncoded(codec, read)
         #expect(islandHexOf(rewritten) == line.intoHex, "`\(name)` read and written again")
         checked.append(name)
     }
@@ -199,36 +199,36 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
 @Test(.stdLocations) func islandWideIntegersKeepEveryBit() throws {
     let signed: [Int128] = [0, 1, -1, Int128(1) << 64, -(Int128(1) << 64), Int128.max, Int128.min]
     for value in signed {
-        #expect(try islandDecoded(IslandCodecs.i128, try islandEncoded(IslandCodecs.i128, value)) == value)
+        #expect(islandDecoded(IslandCodecs.i128, islandEncoded(IslandCodecs.i128, value)) == value)
     }
     let unsigned: [UInt128] = [0, 1, UInt128(UInt64.max), UInt128(1) << 64, UInt128.max]
     for value in unsigned {
-        #expect(try islandDecoded(IslandCodecs.u128, try islandEncoded(IslandCodecs.u128, value)) == value)
+        #expect(islandDecoded(IslandCodecs.u128, islandEncoded(IslandCodecs.u128, value)) == value)
     }
 }
 
 @Test(.stdLocations) func islandBytesGrowAsTheyAreWritten() throws {
     let long = str(Swift.String(repeating: "\u{1F600}", count: 5000))
-    #expect(try islandDecoded(IslandCodecs.text, try islandEncoded(IslandCodecs.text, long)) == long)
+    #expect(islandDecoded(IslandCodecs.text, islandEncoded(IslandCodecs.text, long)) == long)
     let many = (0..<70_000).map { (index: Swift.Int) in UInt16(truncatingIfNeeded: index) }
     let codec = IslandCodecs.slice(IslandCodecs.u16)
-    #expect(Array(try islandDecoded(codec, try islandEncoded(codec, many[...]))) == many)
+    #expect(Array(islandDecoded(codec, islandEncoded(codec, many[...]))) == many)
     // A byte order mark is a character like any other in a Rust string.
     let marked = str("\u{FEFF}marked")
-    #expect(try islandDecoded(IslandCodecs.text, try islandEncoded(IslandCodecs.text, marked)) == marked)
+    #expect(islandDecoded(IslandCodecs.text, islandEncoded(IslandCodecs.text, marked)) == marked)
 }
 
 @Test(.stdLocations) func islandOwnedValuesKeepTheirCapacityAndLayout() throws {
-    let vector = try islandDecoded(
+    let vector = islandDecoded(
         IslandCodecs.vec(IslandCodecs.u16),
         islandBytesOf("02000000010002000a0000000000000002000000000000000200000000000000") ?? [])
     #expect(vector.elements == [1, 2])
     #expect(vector.capacity == 10)
     #expect(vector.growth.element == RustLayout(size: 2, align: 2))
-    #expect(islandHexOf(try islandEncoded(IslandCodecs.vec(IslandCodecs.u16), vector))
+    #expect(islandHexOf(islandEncoded(IslandCodecs.vec(IslandCodecs.u16), vector))
         == "02000000010002000a00000000000000")
 
-    let text = try islandDecoded(
+    let text = islandDecoded(
         IslandCodecs.string, islandBytesOf("02000000c3a90c00000000000000") ?? [])
     #expect(text.bytes == Array("é".utf8))
     #expect(text.capacity == 12)
@@ -239,17 +239,17 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     writer.variant(3)
     writer.variant(UInt32.max)
     var reader = IslandReader(bytes: writer.bytes)
-    let first = try reader.variant()
-    let second = try reader.variant()
+    let first = reader.variant()
+    let second = reader.variant()
     #expect(first == 3)
     #expect(second == UInt32.max)
-    try reader.finish()
+    reader.finish()
 }
 
 @Test(.stdLocations) func islandHandlesCrossAsTheIslandsAddress() throws {
     let handle = IslandHandle(address: 0x0102)
-    #expect(islandHexOf(try islandEncoded(IslandCodecs.handle, handle)) == "0201000000000000")
-    #expect(try islandDecoded(IslandCodecs.handle, [2, 1, 0, 0, 0, 0, 0, 0]) == handle)
+    #expect(islandHexOf(islandEncoded(IslandCodecs.handle, handle)) == "0201000000000000")
+    #expect(islandDecoded(IslandCodecs.handle, [2, 1, 0, 0, 0, 0, 0, 0]) == handle)
 }
 
 /// Whether an exit test's process wrote `message` to standard error as it ended: what broke a
@@ -261,10 +261,10 @@ func endedWith(_ result: ExitTest.Result?, _ message: Swift.String) -> Swift.Boo
 
 @Test(.stdLocations) func islandFormattedTextIsWrittenWhereTheFormatterWrites() throws {
     let sink = ByteSink()
-    try Island.formatted(Formatter(sink), str("value"))
+    Island.formatted(Formatter(sink), str("value"))
     #expect(sink.bytes == Array("value".utf8))
     // Inside `{:#?}` each line is indented as a nested value's.
     let padded = ByteSink()
-    try Island.formatted(Formatter(PadAdapter(padded)), str("x {\n    y\n}"))
+    Island.formatted(Formatter(PadAdapter(padded)), str("x {\n    y\n}"))
     #expect(Swift.String(decoding: padded.bytes, as: UTF8.self) == "    x {\n        y\n    }")
 }

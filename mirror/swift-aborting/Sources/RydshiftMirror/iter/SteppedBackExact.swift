@@ -13,38 +13,38 @@ public final class SteppedBackExact<
         base = SteppedBack(iterator, dropIterator)
     }
 
-    override public func drop() { base.drop() }
-    override public func next() -> Back.Bound0.Item? { base.next() }
-    override public func nextBack() -> Back.Bound0.Item? { base.nextBack() }
-    override public func sizeHint() -> SizeHint { base.sizeHint() }
-    override public func len() -> Swift.UInt { Exact.len(base.iterator) }
-    override public func nth(_ index: Swift.UInt) -> Back.Bound0.Item? {
+    override func dropImpl() { base.drop() }
+    override func nextImpl() -> Back.Bound0.Item? { base.next() }
+    override func nextBackImpl() -> Back.Bound0.Item? { base.nextBack() }
+    override func sizeHintImpl() -> SizeHint { base.sizeHint() }
+    override func lenImpl() -> Swift.UInt { Exact.len(base.iterator) }
+    override func nthImpl(_ index: Swift.UInt) -> Back.Bound0.Item? {
         base.nth(index)
     }
-    override public func nthBack(_ index: Swift.UInt) -> Back.Bound0.Item? {
+    override func nthBackImpl(_ index: Swift.UInt) -> Back.Bound0.Item? {
         base.nthBack(index)
     }
-    override public func count() -> Swift.UInt { base.count() }
-    override public func last() -> Back.Bound0.Item? { base.last() }
-    override public func count(at location: Location) -> Swift.UInt {
+    override func countImpl() -> Swift.UInt { base.count() }
+    override func lastImpl() -> Back.Bound0.Item? { base.last() }
+    override func countImpl(at location: Location) -> Swift.UInt {
         base.count(at: location)
     }
-    override public func last(at location: Location) -> Back.Bound0.Item? {
+    override func lastImpl(at location: Location) -> Back.Bound0.Item? {
         base.last(at: location)
     }
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Back.Bound0.Item) -> Accumulated
     ) -> Accumulated {
         base.fold(initial, folder)
     }
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Back.Bound0.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         base.tryFold(initial, folder)
     }
-    override public func forEach(
+    override func forEachImpl(
         _ visitor: (Back.Bound0.Item) -> Void
     ) {
         base.forEach(visitor)

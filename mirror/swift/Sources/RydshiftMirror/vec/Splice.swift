@@ -43,11 +43,11 @@ public final class Splice<Item>: Iter<Item> {
         self.replacements = replacements
     }
 
-    override public func next() throws(Panic) -> Item? { try drained.next() }
-    override public func nextBack() throws(Panic) -> Item? { try drained.nextBack() }
-    override public func sizeHint() throws(Panic) -> SizeHint { try drained.sizeHint() }
+    override func nextImpl() throws(Panic) -> Item? { try drained.next() }
+    override func nextBackImpl() throws(Panic) -> Item? { try drained.nextBack() }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { try drained.sizeHint() }
 
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         guard let replacing = replacements else { return }
         replacements = nil
         drained.dropItem = dropItem

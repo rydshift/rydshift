@@ -62,6 +62,23 @@ typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing
     #expect(cloned.ownedValue.elements == [7])
 }
 
+@Test func ownedConversionWitnessesPreserveTheirValuesAndBuffers() throws {
+    let character: Unicode.Scalar = "é"
+    #expect(StringFromChar.from(character).str == Str("é"))
+    let vector = StringIntoVec.from(RustString(bytes: [97, 98], cap: 20))
+    #expect(vector.elements == [97, 98])
+    #expect(vector.capacity == 20)
+    #expect(BoxFromValue<UInt16>.from(9).value == 9)
+    #expect(OptionFromValue<UInt16>.from(9) == .some(9))
+    #expect(OptionFromValue<UInt16?>.from(nil) == .some(nil))
+    #expect(BoxStrFromStr.from(Str("box")).value == Str("box"))
+    #expect(Array(BoxSliceFromArray<UInt8>.from([3, 4]).value) == [3, 4])
+    let valid = StringTryFromVec.tryFrom(Vec(elements: [111, 107], growth: .bytes))
+    #expect(valid.okValue.str == Str("ok"))
+    let invalid = StringTryFromVec.tryFrom(Vec(elements: [255], growth: .bytes))
+    #expect(invalid.isErr)
+}
+
 @Test(.stdLocations) func aCowOfTextDerefsToItAndComparesWithTextOfAnotherType() throws {
     let owned = Cow<Str, RustString>.Owned(RustString(Str("text")))
     #expect(owned.deref(Str.ToOwned.self) == Str("text"))

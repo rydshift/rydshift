@@ -11,6 +11,7 @@ mod deques;
 mod discarded;
 mod dropped;
 mod entries;
+mod extends;
 pub(crate) mod fmt;
 mod functions;
 mod futures;

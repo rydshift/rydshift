@@ -5,6 +5,7 @@ import { enumeration as enumerationLayout } from "./enumeration.ts";
 import type { SortLayout } from "./layout.ts";
 import { arrayLayout, type LayoutRepr, REPR_RUST, type RustLayout, withoutNiche } from "./rust-layout.ts";
 import { univariant } from "./univariant.ts";
+import { composedIdentity } from "../../lang/type-id.ts";
 
 /** A part's layout, which may be missing where only a collection's growth reads it. */
 type Part = SortLayout | undefined;
@@ -36,15 +37,51 @@ function joined(name: readonly NamePiece<SortLayout>[]): string {
 	return name.map((piece) => (typeof piece === "string" ? piece : piece.name)).join("");
 }
 
-/** A composed layout, whose name is also its collision-free structural identity. */
+/** A composed layout, whose identity is there only where `identified` looks it up. */
 function composed(memory: RustLayout, copy: boolean, freeze: boolean, name: string): SortLayout {
 	return {
 		...memory,
 		copy,
 		freeze,
 		name,
-		identity: `@${name}`,
+		identity: null,
 	};
+}
+
+/** The identity of `layout`, which generic code reads only of a layout whose identity is there. */
+export function identityOf(layout: SortLayout): string {
+	if (layout.identity === null) throw new Error("rydshift: the identity of a composed type no generic code reads");
+	return layout.identity;
+}
+
+/**
+ * `layout`, of a composed type whose identity generic code reads: the program's table's, of rustc's hash of the type as its
+ * item writes it, `template`, and of its atoms' identities.
+ */
+export function identified(layout: SortLayout, template: string, atoms: readonly SortLayout[]): SortLayout {
+	return { ...layout, identity: composedIdentity(template, atoms.map(identityOf)) };
+}
+
+/** An entry of the program's table of layouts: the template, its atoms' identities, and the instance's layout. */
+export type TabledLayoutEntry = readonly [string, readonly string[], SortLayout];
+
+const tabledKey = (template: string, atoms: readonly string[]): string => `${template}:${atoms.join(",")}`;
+
+let tabledLayouts: ReadonlyMap<string, SortLayout> = new Map();
+
+/** Sets rustc's layout of each instance generic code is handed from the table, which the program's build tabulates. */
+export function setTabled(entries: readonly TabledLayoutEntry[]): undefined {
+	tabledLayouts = new Map(entries.map(([template, atoms, layout]) => [tabledKey(template, atoms), layout]));
+}
+
+/**
+ * The layout of an instance of a type no layout of its parts composes, built of parameters no one site knows all of: the
+ * program's table's, of rustc's hash of the type as its item writes it, `template`, and of its atoms' identities.
+ */
+export function tabled(template: string, atoms: readonly SortLayout[]): SortLayout {
+	const layout = tabledLayouts.get(tabledKey(template, atoms.map(identityOf)));
+	if (layout === undefined) throw new Error("rydshift: an instance of a type whose layout the program's build did not tabulate");
+	return layout;
 }
 
 /** A tuple of `parts`, whose last may be unsized, named as rustc names a tuple. */

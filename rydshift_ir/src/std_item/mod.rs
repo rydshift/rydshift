@@ -170,6 +170,9 @@ pub enum StdType {
     MaybeUninit,
     /// `mem::ManuallyDrop`: the value it holds, whose drop glue never runs.
     ManuallyDrop,
+    /// `cell::UnsafeCell`: the value it holds, which only a raw pointer, and so an island,
+    /// changes through a shared reference.
+    UnsafeCell,
     /// `mem::Assume`, the four guarantees of a transmutation query.
     Assume,
     /// `process::ExitCode`, the status a `main` ends the process with.
@@ -188,8 +191,6 @@ pub enum StdType {
     TryFromCharError,
     /// `char::CharTryFromError`: a `u32` that is no `char`.
     CharTryFromError,
-    /// `char::TryFromCharError`: a `char` that does not fit an integer.
-    TryFromCharError,
     Duration,
     ParseFloatError,
     ParseBoolError,

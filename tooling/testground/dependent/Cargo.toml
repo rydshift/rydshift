@@ -1,0 +1,24 @@
+[package]
+name = "testground_dependent"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+[dependencies]
+base16ct = "=1.0.0"
+either = "1.19"
+either_two = { package = "either", path = "../../../fixtures/either_two" }
+fixtures_dependency = { path = "../../../fixtures/dependency" }
+fixtures_dependency_base = { path = "../../../fixtures/dependency_base" }
+fixtures_dependency_derive = { path = "../../../fixtures/dependency_derive" }
+local_base16ct = { package = "base16ct", path = "../../../fixtures/dependency_same_version/local" }
+
+# A case is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(rydshift)"] }
+
+[lints.clippy]
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"

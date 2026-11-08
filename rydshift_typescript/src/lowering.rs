@@ -2,7 +2,7 @@
 //! function's own integers are crosses only at those the program holds otherwise than the runtime
 //! (`IntegerHolding::crosses`), and is the value itself where it has none.
 
-use rydshift_ir::call::StdTraitMethodName;
+use rydshift_ir::call::{CallItem, ProofSource, StdTraitMethod, StdTraitMethodName, TraitMethodId};
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::crossing::{Crossing, StdCallee};
 use rydshift_ir::expression::{Expression, ExpressionKind};
@@ -10,6 +10,7 @@ use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::std_item::num::{NumFunction, Numeric};
+use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::walk::module_expressions;
 use rydshift_ir::{Crate, Module};
@@ -55,7 +56,21 @@ fn lower_crossing(expression: &mut Expression, holding: IntegerHolding) {
                 ..
             }
         );
-    if !(sites.is_empty() || of_bounds || takes_as_held(*callee)) {
+    // An index the standard library reads by position is read as the program holds it, which
+    // reports one past any length exactly.
+    let index = matches!(
+        callee,
+        StdCallee::TraitMethod(StdTraitMethod {
+            method: StdTraitMethodName::Index | StdTraitMethodName::IndexMut,
+            ..
+        }) | StdCallee::Item(StdItem::Ops(OpsFunction::Index | OpsFunction::IndexMut))
+    ) && sites.iter().all(|site| site.steps.is_empty());
+    if !(sites.is_empty()
+        || of_bounds
+        || index
+        || takes_as_held(*callee)
+        || through_program_record(value))
+    {
         return;
     }
     let kind = std::mem::replace(&mut expression.kind, ExpressionKind::Tuple(Vec::new()));
@@ -64,8 +79,32 @@ fn lower_crossing(expression: &mut Expression, holding: IntegerHolding) {
     }
 }
 
+/// Whether `value` is a call of a standard trait's method through the record of an impl a bound
+/// hands in or the crate writes, or through a trait object's vtable: the program's own, which
+/// takes and gives every integer as the program holds it.
+fn through_program_record(value: &Expression) -> bool {
+    let ExpressionKind::Call { call, .. } = &value.kind else {
+        return false;
+    };
+    matches!(
+        call.item,
+        CallItem::TraitMethod {
+            method: TraitMethodId::Std(_),
+            ..
+        }
+    ) && call.proofs.first().is_some_and(|proof| {
+        matches!(
+            proof.source,
+            ProofSource::Local(_)
+                | ProofSource::EnclosingBound { .. }
+                | ProofSource::AssociatedTypeBound { .. }
+                | ProofSource::Vtable { .. }
+        )
+    })
+}
+
 /// Whether `callee` takes and gives every integer as the program holds it: an integer's own
-/// functions and the conversions between integers are the namespace of each type. A float's are
+/// functions, a `NonZero`'s and the conversions between integers are the namespace of each type. A float's are
 /// the runtime's, and `to_bits` gives a `u64` the runtime holds. Room asked of a vector, a deque
 /// or a heap is checked exactly against what can be laid out, however large the count.
 fn takes_as_held(callee: StdCallee) -> bool {
@@ -90,6 +129,7 @@ fn takes_as_held(callee: StdCallee) -> bool {
         StdCallee::Item(StdItem::Atomic(_)) => true,
         StdCallee::Item(StdItem::Num(
             NumFunction::Method(Numeric::Int(_), _)
+            | NumFunction::NonZero(_)
             | NumFunction::Ascii(_)
             | NumFunction::From
             | NumFunction::TryFrom

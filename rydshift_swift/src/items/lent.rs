@@ -1,15 +1,17 @@
 //! A method of an impl of a trait of the crate's that takes a `&mut` of an object of the
-//! runtime's where its trait takes one of a type parameter: the impl's method takes the object,
-//! which is the reference, and the protocol's requirement a `MutRef`. The witness meets the
+//! runtime's where its trait takes one of a type parameter the call keeps: the impl's method takes
+//! the object, which is the reference, and the protocol's requirement a `MutRef`. The witness meets the
 //! requirement with a member of the protocol's types that hands the method the object the
 //! reference reads, whose writes the object takes in place.
 
-use rydshift_ir::item::{Code, Impl, Trait};
+use rydshift_ir::item::{Code, Impl, RequirementCaller, Trait};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
 use crate::generics::own_bound;
+use crate::items::inout::requirement_place;
+use crate::items::names::shim_name;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Declaration, Expression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
@@ -74,7 +76,15 @@ impl<'ir> SwiftCodegen<'ir> {
                 .params
                 .iter()
                 .zip(params)
-                .map(|(declared, written)| taken(declared, &written.ty))
+                .enumerate()
+                .map(|(position, (declared, written))| {
+                    // A requirement that takes the place `inout` takes the object as it is.
+                    if requirement_place(method, position).is_some() {
+                        Taken::AsDeclared
+                    } else {
+                        taken(declared, &written.ty)
+                    }
+                })
                 .collect();
             let output_taking = taken(&method.output, &function.output);
             if !taking
@@ -125,7 +135,7 @@ impl<'ir> SwiftCodegen<'ir> {
             }
             // The requirement's parameters are the method's, then what it is handed beside them,
             // which the method is handed alike.
-            let arguments = requirement
+            let arguments: Vec<Expression> = requirement
                 .params
                 .iter()
                 .enumerate()
@@ -143,55 +153,72 @@ impl<'ir> SwiftCodegen<'ir> {
                     }
                 })
                 .collect();
-            let called = Expression::TypeName(SwiftType::Conforming)
-                .member(&name)
-                .call(arguments)
-                .tried();
-            requirement.body = Some(match output_taking {
-                Taken::AsDeclared => vec![Statement::Return(Some(called))],
-                Taken::Object => {
-                    let lent = "_lentResult".to_owned();
-                    let written = "_lentWritten".to_owned();
-                    let output = self.swift_type(&function.output, Some(place))?;
-                    let set = vec![Statement::Let {
-                        name: "_".to_owned(),
-                        ty: None,
-                        value: Some(
-                            Expression::name(&lent)
-                                .member("replace")
-                                .call_labelled("with", Expression::name(&written)),
-                        ),
-                    }];
-                    vec![
-                        Statement::Let {
-                            name: lent.clone(),
-                            ty: Some(output.clone()),
-                            value: Some(called),
-                        },
-                        Statement::Return(Some(Runtime::MutRef.value().call_with(vec![
-                            Argument {
-                                label: Some("get".to_owned()),
-                                value: Expression::Closure {
-                                    params: Vec::new(),
-                                    throws: None,
-                                    output: output.clone(),
-                                    body: vec![Statement::Return(Some(Expression::name(&lent)))],
-                                },
+            // What calls the method `called` names with `arguments`, and gives what it gives.
+            let calling = |called: &str, arguments: Vec<Expression>| -> Option<Vec<Statement>> {
+                let called = Expression::TypeName(SwiftType::Conforming)
+                    .member(called)
+                    .call(arguments)
+                    .tried();
+                Some(match output_taking {
+                    Taken::AsDeclared => vec![Statement::Return(Some(called))],
+                    Taken::Object => {
+                        let lent = "_lentResult".to_owned();
+                        let written = "_lentWritten".to_owned();
+                        let output = self.swift_type(&function.output, Some(place))?;
+                        let set = vec![Statement::Let {
+                            name: "_".to_owned(),
+                            ty: None,
+                            value: Some(
+                                Expression::name(&lent)
+                                    .member("replace")
+                                    .call_labelled("with", Expression::name(&written)),
+                            ),
+                        }];
+                        vec![
+                            Statement::Let {
+                                name: lent.clone(),
+                                ty: Some(output.clone()),
+                                value: Some(called),
                             },
-                            Argument {
-                                label: Some("set".to_owned()),
-                                value: Expression::Closure {
-                                    params: vec![(written, output)],
-                                    throws: None,
-                                    output: SwiftType::unit(),
-                                    body: set,
+                            Statement::Return(Some(Runtime::MutRef.value().call_with(vec![
+                                Argument {
+                                    label: Some("get".to_owned()),
+                                    value: Expression::Closure {
+                                        params: Vec::new(),
+                                        throws: None,
+                                        output: output.clone(),
+                                        body: vec![Statement::Return(Some(Expression::name(
+                                            &lent,
+                                        )))],
+                                    },
                                 },
-                            },
-                        ]))),
-                    ]
-                }
-                Taken::Window => vec![Statement::Return(Some(called.member("lent")))],
-            });
+                                Argument {
+                                    label: Some("set".to_owned()),
+                                    value: Expression::Closure {
+                                        params: vec![(written, output)],
+                                        throws: None,
+                                        output: SwiftType::unit(),
+                                        body: set,
+                                    },
+                                },
+                            ]))),
+                        ]
+                    }
+                    Taken::Window => vec![Statement::Return(Some(called.member("lent")))],
+                })
+            };
+            // Where only some impl tracks the method, a trait object's entry calls the shim,
+            // which takes no location and calls the method's own shim.
+            if method.caller == RequirementCaller::ImplTracked {
+                let mut shim = requirement.clone();
+                shim.name = shim_name(&shim.name);
+                shim.params.pop();
+                let mut unlocated = arguments.clone();
+                unlocated.pop();
+                shim.body = Some(calling(&shim_name(&name), unlocated)?);
+                members.push(Declaration::Function(shim));
+            }
+            requirement.body = Some(calling(&name, arguments)?);
             members.push(Declaration::Function(requirement));
         }
         Some(members)

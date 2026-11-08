@@ -40,6 +40,7 @@ export {
 	Ord,
 	PartialOrd,
 	Debug,
+	DebugControlFlow,
 	Clone,
 	Hash,
 } from "../result.ts";

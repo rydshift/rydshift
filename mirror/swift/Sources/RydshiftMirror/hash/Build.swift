@@ -52,6 +52,14 @@ public struct RandomState {
         public static func `default`() throws(Panic) -> RandomState { RandomState() }
     }
 
+    public enum Debug: DebugWitness {
+        public typealias Value = RandomState
+
+        public static func fmt(_ value: RandomState, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.writeStr(Str("RandomState { .. }"))
+        }
+    }
+
     /// A clone holds the same keys.
     public typealias Clone = Copied<RandomState>
 }
@@ -73,6 +81,16 @@ public struct BuildHasherDefault<H> {
         public typealias Value = BuildHasherDefault<H>
 
         public static func `default`() throws(Panic) -> BuildHasherDefault<H> { BuildHasherDefault() }
+    }
+
+    public enum Debug: DebugWitness {
+        public typealias Value = BuildHasherDefault<H>
+
+        public static func fmt(
+            _ value: BuildHasherDefault<H>, _ formatter: Formatter
+        ) throws(Panic) -> FmtResult {
+            try formatter.writeStr(Str("BuildHasherDefault"))
+        }
     }
 
     public typealias Clone = Copied<BuildHasherDefault<H>>

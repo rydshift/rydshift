@@ -13,6 +13,7 @@ import type { Count } from "../vec/capacity.ts";
 import { checkedByteCapacity, exactCount } from "../vec/capacity.ts";
 import { newString, push, pushStr } from "./basics.ts";
 import { RustString } from "./rust-string.ts";
+import type { Slice } from "../vec/indexing.ts";
 
 function replacementCapacity(value: string, pattern: StrPattern, replacement: string, count: Count | null): RustString {
 	const output = count === null ? replacePrimitive(value, pattern, replacement) : replacenPrimitive(value, pattern, replacement, count);
@@ -98,30 +99,36 @@ export function repeat(value: string, count: Count): RustString {
 	return length === 0 ? newString() : new RustString(text, length, length);
 }
 
-function texts(values: readonly (string | RustString)[]): string[] {
-	return values.map((value) => typeof value === "string" ? value : value.text);
+function texts(values: Slice<string | RustString>): string[] {
+	const result: string[] = [];
+	for (const value of values) result.push(typeof value === "string" ? value : value.text);
+	return result;
 }
 
-export function concat(values: readonly string[]): RustString;
-export function concat(values: readonly RustString[]): RustString;
-export function concat(values: readonly (string | RustString)[]): RustString { return joined(values, ""); }
+export function concat(values: Slice<string>): RustString;
+export function concat(values: Slice<RustString>): RustString;
+export function concat(values: Slice<string | RustString>): RustString { return joined(values, ""); }
 export function concatBorrowed<T>(
-	values: readonly T[], borrowing: { borrow: (value: T) => string },
+	values: Slice<T>, borrowing: { borrow: (value: T) => string },
 ): RustString {
-	return joined(values.map((value) => borrowing.borrow(value)), "");
+	const borrowed: string[] = [];
+	for (const value of values) borrowed.push(borrowing.borrow(value));
+	return joined(borrowed, "");
 }
-export function join(values: readonly string[], separator: string): RustString;
-export function join(values: readonly RustString[], separator: string): RustString;
-export function join(values: readonly (string | RustString)[], separator: string): RustString {
+export function join(values: Slice<string>, separator: string): RustString;
+export function join(values: Slice<RustString>, separator: string): RustString;
+export function join(values: Slice<string | RustString>, separator: string): RustString {
 	return joined(values, separator);
 }
 export function joinBorrowed<T>(
-	values: readonly T[], separator: string, borrowing: { borrow: (value: T) => string },
+	values: Slice<T>, separator: string, borrowing: { borrow: (value: T) => string },
 ): RustString {
-	return joined(values.map((value) => borrowing.borrow(value)), separator);
+	const borrowed: string[] = [];
+	for (const value of values) borrowed.push(borrowing.borrow(value));
+	return joined(borrowed, separator);
 }
 
-function joined(values: readonly (string | RustString)[], separator: string): RustString {
+function joined(values: Slice<string | RustString>, separator: string): RustString {
 	const parts = texts(values);
 	const text = parts.join(separator);
 	const length = checkedByteCapacity(textLength(text));

@@ -4,6 +4,7 @@ export {
 	toMut,
 	toMutRef,
 	intoOwned,
+	intoText,
 	intoVec,
 	intoElements,
 	isBorrowed,
@@ -15,6 +16,7 @@ export {
 	Hash,
 	Debug,
 	Display,
+	DisplayText,
 	Default,
 	PartialEqText,
 } from "../cow.ts";

@@ -19,7 +19,7 @@ function relayAbort(): undefined {
 }
 
 /** Starts the worker of the thread `id`, which runs from `argument`. */
-function spawn(id: number, argument: number): undefined {
+function spawn(id: number, argument: bigint): undefined {
 	if (running === undefined) throw new Error("the spawner of an island's threads was asked for a thread before it started");
 	const worker = new Worker(new URL("./thread.js", import.meta.url), { type: "module" });
 	worker.onerror = (event) => {

@@ -1,0 +1,127 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.decisions {
+    public enum by_attribute {
+        public struct Meters {
+            public var _0: Swift.UInt16
+
+            public init(_ _0: Swift.UInt16) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl1: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.decisions.by_attribute.Meters
+
+            public static func clone(_ this: crate.decisions.by_attribute.Meters, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.decisions.by_attribute.Meters) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.decisions.by_attribute.Meters, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.decisions.by_attribute.Meters) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters {
+                return this
+            }
+        }
+
+        public enum impl2: RydshiftMirror.CopyWitness {
+            public typealias Value = crate.decisions.by_attribute.Meters
+
+            public static func copy(_ value: crate.decisions.by_attribute.Meters) -> crate.decisions.by_attribute.Meters {
+                return crate.decisions.by_attribute.Meters(value._0)
+            }
+        }
+
+        public enum impl3: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.decisions.by_attribute.Meters
+
+            public static func fmt(_ this: crate.decisions.by_attribute.Meters, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.UInt16 = this._0
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Meters"), [RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt16>.Debug.fmt(value, formatter)
+                })])
+            }
+        }
+
+        public enum impl4: RydshiftMirror.AddWitness {
+            public typealias Value = crate.decisions.by_attribute.Meters
+
+            public typealias Rhs = crate.decisions.by_attribute.Meters
+
+            public typealias Output = crate.decisions.by_attribute.Meters
+
+            public static func _dropOutput(_ value: crate.decisions.by_attribute.Meters) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func add(_ this: crate.decisions.by_attribute.Meters, _ other: crate.decisions.by_attribute.Meters, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters {
+                return try Self.add(this, other)
+            }
+
+            public static func _shim_add(_ this: crate.decisions.by_attribute.Meters, _ other: crate.decisions.by_attribute.Meters) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters {
+                return try Self.add(this, other)
+            }
+
+            public static func add(_ this: crate.decisions.by_attribute.Meters, _ other: crate.decisions.by_attribute.Meters, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters {
+                return try Self.add(this, other)
+            }
+
+            public static func add(_ this: crate.decisions.by_attribute.Meters, _ other: crate.decisions.by_attribute.Meters) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters {
+                return crate.decisions.by_attribute.Meters(try RydshiftMirror.Integer<Swift.UInt16>.add(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/decisions.rs", line: (153 as Swift.UInt32), column: (20 as Swift.UInt32))))
+            }
+        }
+
+        public static func total(_ parts: Swift.ArraySlice<crate.decisions.by_attribute.Meters>) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters {
+            let operand: Swift.Optional<RydshiftMirror.CopiedIter<crate.decisions.by_attribute.Meters>> = .`some`(RydshiftMirror.Elements(parts, .coercible).copied())
+            let value: crate.decisions.by_attribute.Meters = crate.decisions.by_attribute.Meters((0 as Swift.UInt16))
+            let value_1 = operand!
+            return try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters in
+                return try value_1.fold(value, { (argument0: crate.decisions.by_attribute.Meters, argument1: crate.decisions.by_attribute.Meters) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters in
+                    return try crate.decisions.by_attribute.impl4.add(argument0, argument1)
+                })
+            }, { () throws(RydshiftMirror.Panic) -> () in
+                try value_1.drop()
+            })
+        }
+
+        public static func negated(_ value: Swift.Int8) throws(RydshiftMirror.Panic) -> Swift.Int8 {
+            return try RydshiftMirror.Integer<Swift.Int8>.neg(value, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/decisions.rs", line: (168 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        }
+
+        public static func run() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: (crate.decisions.by_attribute.Meters, crate.decisions.by_attribute.Meters, Swift.Int8) = (try crate.decisions.by_attribute.total([crate.decisions.by_attribute.Meters((60000 as Swift.UInt16)), crate.decisions.by_attribute.Meters((5535 as Swift.UInt16))][...]), try crate.decisions.by_attribute.Meters.doubled(crate.decisions.by_attribute.Meters((32767 as Swift.UInt16))), try crate.decisions.by_attribute.negated((-127 as Swift.Int8)))
+                let value_1: crate.decisions.by_attribute.Meters = args.0
+                let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.decisions.by_attribute.impl3.fmt(value_1, formatter)
+                })
+                let value_2: crate.decisions.by_attribute.Meters = args.1
+                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.decisions.by_attribute.impl3.fmt(value_2, formatter_1)
+                })
+                let value_4: Swift.Int8 = args.2
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, value_5, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int8>.Display.fmt(value_4, formatter_2)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+    }
+}
+
+extension crate.decisions.by_attribute.Meters {
+    public static func doubled(_ this: crate.decisions.by_attribute.Meters) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters {
+        return crate.decisions.by_attribute.Meters(try RydshiftMirror.Integer<Swift.UInt16>.mul(this._0, (2 as Swift.UInt16), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/decisions.rs", line: (159 as Swift.UInt32), column: (20 as Swift.UInt32))))
+    }
+}

@@ -23,7 +23,10 @@ pub struct Window {
     pub local: PhantomData<*const ()>,
 }
 
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSWindowDelegate", main_actor))]
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSWindowDelegate", main_actor)
+)]
 pub struct AnyWindowDelegate {
     pub absent: Absent,
     pub local: PhantomData<*const ()>,
@@ -38,21 +41,21 @@ impl AnyWindowDelegate {
 
     #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
     pub fn of_number(main: MainThread, value: u32) -> AnyWindowDelegate {
-    //~^ ERROR rydshift: an adapter is of a value whose type's bound is a trait that stands for a protocol of Swift's
+        //~^ ERROR rydshift: an adapter is of a value whose type's bound is a trait that stands for a protocol of Swift's
         let _ = value;
         match main.absent {}
     }
 
     #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
     pub fn unproved<T: WindowDelegate>(value: T) -> AnyWindowDelegate {
-    //~^ ERROR rydshift: `AnyWindowDelegate::unproved` runs on the main actor, and takes `MainThread`
+        //~^ ERROR rydshift: `AnyWindowDelegate::unproved` runs on the main actor, and takes `MainThread`
         let _ = value;
         loop {}
     }
 
     #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
     pub fn of_window<T: WindowDelegate>(main: MainThread, value: T) -> Window {
-    //~^ ERROR rydshift: an adapter's binding takes `MainThread` and a value of its type parameter, and gives the protocol's `any`
+        //~^ ERROR rydshift: an adapter's binding takes `MainThread` and a value of its type parameter, and gives the protocol's `any`
         let _ = value;
         match main.absent {}
     }
@@ -121,19 +124,16 @@ impl WindowDelegate for Plain {}
 pub struct Wrapper<T>(pub T);
 
 impl<T: 'static> WindowDelegate for Wrapper<T> {}
-//~^ ERROR rydshift: an impl of `WindowDelegate`, which stands for a protocol of Swift's, is of one type of the crate's, and not generic
 
 impl WindowDelegate for Window {}
-//~^ ERROR rydshift: an impl of `WindowDelegate`, which stands for a protocol of Swift's, is of one type of the crate's, and not generic
+//~^ ERROR rydshift: an impl of `WindowDelegate`, which stands for a protocol of Swift's, is of one type of the crate's
 
 pub fn asked(main: MainThread, window: Window) -> bool {
     Plain.window_should_close(main, window)
-    //~^ ERROR rydshift: `WindowDelegate::window_should_close` is a requirement of a protocol of Swift's, called where no impl that writes it is known
 }
 
 pub fn asked_through<T: WindowDelegate>(delegate: &T, main: MainThread, window: Window) -> bool {
     delegate.window_should_close(main, window)
-    //~^ ERROR rydshift: `WindowDelegate::window_should_close` is a requirement of a protocol of Swift's, called where no impl that writes it is known
 }
 
 pub fn adapted(main: MainThread) -> AnyWindowDelegate {

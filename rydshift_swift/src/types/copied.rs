@@ -50,7 +50,7 @@ impl SwiftCodegen<'_> {
 pub(crate) fn holds_remade(ty: &Type) -> bool {
     match ty {
         Type::Function { cloning, .. } => *cloning == Cloning::Remakes,
-        Type::Tuple(parts) | Type::Adt(_, parts) | Type::Std(_, parts) => {
+        Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
             parts.iter().any(holds_remade)
         }
         Type::Array { element, .. } => holds_remade(element),

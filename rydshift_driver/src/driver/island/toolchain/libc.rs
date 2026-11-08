@@ -1,0 +1,152 @@
+//! The C library and the unwinder an island links: wasi-libc, of a fork that builds for memory
+//! addressed by 64 bits, and the WebAssembly unwinder of LLVM's libunwind, which a WASI program
+//! that unwinds links and rustc ships for 32-bit targets alone.
+
+use std::ffi::OsString;
+use std::path::Path;
+use std::process::Command as Process;
+
+use super::fetch::Pinned;
+use super::ran;
+
+/// wasi-libc, of the fork that builds it for 64-bit memory.
+pub(super) const WASI_LIBC: Pinned = Pinned {
+    repository: "https://github.com/yagehu/wasi-libc",
+    commit: "43d714d6aa51b23382579883eb8a50b0a000f33f",
+    paths: &[],
+};
+
+/// What the fork lacks for threads: the start of a thread and the argument `thread-spawn` hands
+/// it are as wide as a pointer.
+const PATCH: &str = include_str!("wasi-libc.patch");
+
+/// LLVM's libunwind, at the release of the clang that compiles it.
+pub(super) const LIBUNWIND: Pinned = Pinned {
+    repository: "https://github.com/llvm/llvm-project",
+    commit: "2078da43e25a4623cab2d0d60decddf709aaea28",
+    paths: &["libunwind"],
+};
+
+/// The tools a C library for WebAssembly is built with: a clang that targets it, and LLVM's
+/// archiver and its index, which read its objects.
+pub(super) struct NativeTools {
+    clang: OsString,
+    archiver: OsString,
+    indexer: OsString,
+}
+
+impl NativeTools {
+    /// The tools the environment names, or those on the path.
+    pub fn from_environment() -> NativeTools {
+        let tool = |name: &str, default: &str| {
+            std::env::var_os(name).unwrap_or_else(|| OsString::from(default))
+        };
+        NativeTools {
+            clang: tool("RYDSHIFT_CLANG", "clang"),
+            archiver: tool("RYDSHIFT_LLVM_AR", "llvm-ar"),
+            indexer: tool("RYDSHIFT_LLVM_RANLIB", "llvm-ranlib"),
+        }
+    }
+}
+
+/// Applies what the fork lacks to its source at `source`.
+pub(super) fn patch(source: &Path, work: &Path) -> Result<(), String> {
+    let file = work.join("wasi-libc.patch");
+    std::fs::write(&file, PATCH)
+        .map_err(|error| format!("cannot write {}: {error}", file.display()))?;
+    let mut apply = Process::new("git");
+    apply.arg("apply").arg(&file).current_dir(source);
+    ran(
+        apply,
+        "`git apply` of what wasi-libc lacks for 64-bit threads",
+    )
+}
+
+/// Builds wasi-libc of `source` for `triple` in `build`, and installs it in `prefix`, whose
+/// `lib/<triple>` then holds its libraries and start files.
+pub(super) fn build_libc(
+    tools: &NativeTools,
+    source: &Path,
+    build: &Path,
+    prefix: &Path,
+    triple: &str,
+) -> Result<(), String> {
+    std::fs::create_dir_all(build)
+        .map_err(|error| format!("cannot create {}: {error}", build.display()))?;
+    // The compiler's builtins are linked only into shared libraries and tests, which are not
+    // built: an empty archive stands for them, so nothing is downloaded.
+    let builtins = build.join("builtins.a");
+    let mut empty = Process::new(&tools.archiver);
+    empty.arg("rc").arg(&builtins);
+    ran(empty, "LLVM's archiver")?;
+    let define = |name: &str, value: &dyn AsRef<std::ffi::OsStr>| {
+        let mut definition = OsString::from(format!("-D{name}="));
+        definition.push(value.as_ref());
+        definition
+    };
+    let mut configure = Process::new("cmake");
+    configure
+        .arg("-S")
+        .arg(source)
+        .arg("-B")
+        .arg(build)
+        .arg(define("CMAKE_C_COMPILER", &tools.clang))
+        .arg(define("CMAKE_AR", &tools.archiver))
+        .arg(define("CMAKE_RANLIB", &tools.indexer))
+        .arg(define("TARGET_TRIPLE", &triple))
+        .arg(define("BUILD_TESTS", &"OFF"))
+        .arg(define("BUILD_SHARED", &"OFF"))
+        .arg(define("BUILTINS_LIB", &builtins))
+        .arg(define("CMAKE_INSTALL_PREFIX", &prefix));
+    ran(
+        configure,
+        &format!("cmake's configuration of wasi-libc for {triple}"),
+    )?;
+    let jobs = std::thread::available_parallelism().map_or(1, std::num::NonZero::get);
+    let mut compile = Process::new("cmake");
+    compile
+        .arg("--build")
+        .arg(build)
+        .args(["--parallel", &jobs.to_string()]);
+    ran(compile, &format!("cmake's build of wasi-libc for {triple}"))?;
+    let mut install = Process::new("cmake");
+    install.arg("--install").arg(build);
+    ran(
+        install,
+        &format!("cmake's install of wasi-libc for {triple}"),
+    )
+}
+
+/// Builds the WebAssembly unwinder of `libunwind`, LLVM's source of it, for `triple` against the
+/// C library in `prefix`, and puts it beside that library.
+pub(super) fn build_libunwind(
+    tools: &NativeTools,
+    libunwind: &Path,
+    prefix: &Path,
+    build: &Path,
+    triple: &str,
+) -> Result<(), String> {
+    std::fs::create_dir_all(build)
+        .map_err(|error| format!("cannot create {}: {error}", build.display()))?;
+    let object = build.join("Unwind-wasm.o");
+    let mut compile = Process::new(&tools.clang);
+    compile
+        .arg(format!("--target={triple}"))
+        .arg(format!("--sysroot={}", prefix.display()))
+        .args(["-std=c23", "-O2", "-DNDEBUG", "-fwasm-exceptions"])
+        // A static library's symbols are the program's own: none is exported from it.
+        .args(["-D_LIBUNWIND_HIDE_SYMBOLS", "-D_LIBUNWIND_IS_NATIVE_ONLY"])
+        .arg(format!("-I{}", libunwind.join("include").display()))
+        .arg("-c")
+        .arg(libunwind.join("src").join("Unwind-wasm.c"))
+        .arg("-o")
+        .arg(&object);
+    ran(
+        compile,
+        &format!("clang's compilation of libunwind for {triple}"),
+    )?;
+    let library = prefix.join("lib").join(triple).join("libunwind.a");
+    let mut archive = Process::new(&tools.archiver);
+    archive.arg("rc").arg(&library).arg(&object);
+    ran(archive, "LLVM's archiver")
+}

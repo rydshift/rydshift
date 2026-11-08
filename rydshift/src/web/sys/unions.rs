@@ -4,21 +4,19 @@
 // again; never edit it.
 
 include!("unions/blob_part.rs");
-include!("unions/request_info.rs");
-include!("unions/unsigned_long_or_unsigned_long_sequence.rs");
-include!("unions/event_listener_options_or_boolean.rs");
-include!("unions/trusted_html_or_trusted_script_or_trusted_script_url_or_string.rs");
-include!("unions/file_system_write_chunk_type.rs");
-include!("unions/boolean_or_unrestricted_double_or_string.rs");
+include!("unions/request_or_string_or_request_info_sequence.rs");
+include!("unions/css_style_value_or_string.rs");
+include!("unions/view_transition_update_callback_or_start_view_transition_options.rs");
+include!("unions/headers_init.rs");
+include!("unions/html_option_element_or_html_opt_group_element.rs");
 include!("unions/string_or_canvas_gradient_or_canvas_pattern.rs");
 include!("unions/offscreen_rendering_context.rs");
 include!("unions/sanitizer_element_with_attributes.rs");
-include!("unions/string_or_shared_worker_options.rs");
-include!("unions/router_rule_or_router_rule_sequence.rs");
-include!("unions/string_or_audio_sink_info.rs");
-include!("unions/uint_32_list.rs");
-include!("unions/document_or_blob_or_buffer_source_or_form_data_or_url_search_params_or_string.rs");
-include!("unions/sanitizer_or_sanitizer_config_or_sanitizer_presets.rs");
-include!("unions/buffer_source_or_string.rs");
-include!("unions/audio_context_render_size_category_or_unsigned_long.rs");
-include!("unions/url_pattern_compatible.rs");
+include!("unions/element_or_document.rs");
+include!("unions/client_or_service_worker_or_message_port.rs");
+include!("unions/algorithm_identifier.rs");
+include!("unions/media_stream_track_or_string.rs");
+include!("unions/boolean_or_string.rs");
+include!("unions/start_in_directory.rs");
+include!("unions/router_source.rs");
+include!("unions/gpu_copy_external_image_source.rs");

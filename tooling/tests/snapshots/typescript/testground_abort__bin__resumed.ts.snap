@@ -1,0 +1,71 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./resumed.std-locations.ts";
+import { U8, Str, Fmt, print, Process, unwinding, abortOnPanic, Discriminant, Unwind } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+abortOnPanic();
+function dropGlue0(value: Guard): void {
+	drop(value);
+}
+type Guard = {
+	0: string;
+};
+export function drop(self: Guard): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function main(): undefined {
+	const _guard: Guard = { 0: "the program's guard" } satisfies Guard;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["resuming\n"], [], []));
+			const vt = { typeId: "cfb1622e7734f8af272d8d182905dc25" };
+			Unwind.resumeUnwind({
+				data: 7,
+				layout: {
+					size: 1,
+					align: 1,
+					copy: true,
+					freeze: true,
+					name: "u8",
+					identity: "cfb1622e7734f8af272d8d182905dc25",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt,
+					Any: vt
+				}
+			}, {
+				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+				formatted: "90c70f3e06d18d6052b04a255d7175ff"
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(_guard);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(_guard);
+			}
+		}
+	}
+}
+Process.run(main);

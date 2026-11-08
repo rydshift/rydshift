@@ -3,6 +3,7 @@ export {
 	upgrade,
 	dropWeak as drop,
 	newWeak as new,
+	DefaultWeak as Default,
 	fromAllocation,
 	strongCountWeak as strongCount,
 	weakCountWeak as weakCount,

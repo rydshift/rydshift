@@ -90,10 +90,15 @@ impl<'ir> Lowering<'ir, '_> {
                             ])
                             .tried()
                     }
-                    Some(_) | None => future
-                        .member("poll")
-                        .call_with(vec![Argument::unlabelled(context), at])
-                        .tried(),
+                    Some(_) | None => {
+                        let placed = arguments.first().map_or(future.clone(), |argument| {
+                            future_place(&argument.ty, future)
+                        });
+                        placed
+                            .member("poll")
+                            .call_with(vec![Argument::unlabelled(context), at])
+                            .tried()
+                    }
                 }
             }
             FutureFunction::WakerNoop => Runtime::Waker.value().member("noop"),
@@ -105,9 +110,22 @@ impl<'ir> Lowering<'ir, '_> {
             }
             FutureFunction::ContextWaker => operand()?.member("waker"),
             FutureFunction::WakerWake => operand()?.member("wake").call(Vec::new()),
-            // A pinned box is the box.
+            // A pinned box is the box, which of a function is the function's `Owning`, as
+            // `Box::new` makes it.
             FutureFunction::BoxPin => {
-                SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![operand()?])
+                let value = operand()?;
+                match arguments.first().map(|argument| &argument.ty) {
+                    Some(held) if self.module.callable_signature(held).is_some() => {
+                        if self.module.is_owning(held) {
+                            value
+                        } else {
+                            crate::runtime::owning_of(value)
+                        }
+                    }
+                    Some(_) | None => {
+                        SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![value])
+                    }
+                }
             }
             // `as_mut` reborrows the pin a `&mut` reaches; `get_mut` and `get_unchecked_mut` give
             // the `&mut` a `Pin<&mut T>` is.
@@ -118,7 +136,12 @@ impl<'ir> Lowering<'ir, '_> {
                     && let Some(held) = boxed.first()
                 {
                     let target = operand()?.member("value");
-                    self.place_reference(target, held, span)?
+                    // A `&mut` of an object is the object; of anything else, its place.
+                    if mutable_reference_is_object(held) {
+                        target
+                    } else {
+                        self.place_reference(target, held, span)?
+                    }
                 } else {
                     let reborrowed = matches!(
                         arguments.first().map(|pin| &pin.ty),
@@ -286,7 +309,7 @@ fn pointer_holds(pointer: &Type) -> bool {
         Type::Reference {
             mutable: true,
             pointee,
-        } => !changed_in_place(pointee),
+        } => !mutable_reference_is_object(pointee),
         Type::Std(StdType::Box | StdType::Rc, _) => true,
         Type::Reference { mutable: false, .. }
         | Type::Unit

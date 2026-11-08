@@ -1,9 +1,11 @@
 //! Left-to-right operand evaluation.
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
-use rydshift_ir::expression::Expression;
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
 use super::properties::{is_constant, is_total, is_total_statement};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -18,6 +20,17 @@ impl<'a> TsCodegen<'_, 'a> {
             let value = match value {
                 Some(value) => value,
                 None => self.rejected(expression.span, "rydshift: operand value is missing"),
+            };
+            // A value of `!` is never made: what made it diverged, and what would take it is
+            // never reached. It stands as the runtime's `unreachable`, which fits any type.
+            let value = if matches!(expression.ty, Type::Never) {
+                if !is_constant(&value) {
+                    self.push(self.js.expr_stmt(value));
+                }
+                self.js
+                    .call(self.runtime_member(RuntimeValue::Never, "unreachable"), [])
+            } else {
+                value
             };
             let later = expressions
                 .get(position.saturating_add(1)..)
@@ -72,9 +85,16 @@ impl<'a> TsCodegen<'_, 'a> {
             if !is_constant(held) {
                 let taken = std::mem::replace(held, self.js.null());
                 // A value crossing into the runtime is held as the runtime holds it.
-                *held = self
-                    .js
-                    .ident(&self.as_value(earlier, || self.spill("s", taken, &earlier.ty)));
+                *held = self.js.ident(&self.as_value(earlier, || {
+                    // A value that crosses into the runtime is of the type its crossing makes,
+                    // bounds or an iterator of what the runtime holds, which its own type
+                    // does not say.
+                    if matches!(earlier.kind, ExpressionKind::IntegerCrossing { .. }) {
+                        self.spill_inferred("s", taken)
+                    } else {
+                        self.spill("s", taken, &earlier.ty)
+                    }
+                }));
             }
         }
     }

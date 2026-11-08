@@ -4,12 +4,13 @@
 use std::path::Path;
 use std::process::Command as Process;
 
-use rydshift_ir::backend::{BuiltIsland, Codegen};
+use rydshift_ir::backend::{BuiltIsland, Codegen, IslandTarget};
 use rydshift_ir::island::manifest::{Manifest, held_target};
 
 use super::super::toolchain::Toolchain;
 use super::binary::BinaryArtifact;
 use super::panics::{PanicFlags, build_std, panic_flags};
+use super::target::compiled_target;
 use crate::driver::tool::PLATFORMS_ENV;
 use crate::driver::{BINARY_ENV, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
 
@@ -29,6 +30,9 @@ pub(in crate::driver) struct Cargo<'build> {
     pub platforms: &'build str,
     pub package: &'build str,
     pub target_dir: &'build Path,
+    /// Where the driver writes the specifications of the targets it makes, which is no directory
+    /// cargo cleans.
+    pub targets: &'build Path,
     /// The package's binary targets, by the names cargo knows them by.
     pub binaries: &'build [String],
     /// The dependencies whose island functions an island holds, by the specifications cargo
@@ -47,18 +51,19 @@ fn run(mut cargo: Process, what: &str) -> Result<(), String> {
     }
 }
 
-/// Cleans what cargo kept of the dependencies the islands hold, for the islands' target `triple`:
+/// Cleans what cargo kept of the dependencies the islands hold, for the islands' target `target`:
 /// cargo does not know what is written into their source. Every island of a build writes the
 /// same into a dependency, so the first island compiles it for all of them.
-pub(super) fn clean_dependencies(cargo: &Cargo<'_>, triple: &str) -> Result<(), String> {
+pub(super) fn clean_dependencies(cargo: &Cargo<'_>, target: &IslandTarget) -> Result<(), String> {
     if cargo.dependencies.is_empty() {
         return Ok(());
     }
+    let compiled = compiled_target(cargo.toolchain, target, cargo.targets)?;
     let mut clean = cargo.toolchain.cargo();
     clean
         .arg("clean")
         .args(cargo.common)
-        .args(["--target", triple]);
+        .args(compiled.arguments());
     for package in cargo.dependencies {
         clean.args(["-p", package]);
     }
@@ -85,14 +90,14 @@ fn build_island(
         return Ok(());
     };
     let name = &manifest.crate_name;
-    let triple = target.triple.as_str();
+    let compiled = compiled_target(cargo.toolchain, target, cargo.targets)?;
     // Cargo does not know what is written into a crate, so nothing it kept of an earlier
     // island is the one these manifests describe.
     let mut clean = cargo.toolchain.cargo();
     clean
         .arg("clean")
         .args(cargo.common)
-        .args(["--target", triple]);
+        .args(compiled.arguments());
     run(clean, "`cargo clean` for the island")?;
     let mut build = cargo.toolchain.cargo();
     build.arg("rustc").args(cargo.common).args(cargo.features);
@@ -106,7 +111,11 @@ fn build_island(
             (&target.binary, target.binary.file_name(binary))
         }
     };
-    let path = cargo.target_dir.join(triple).join("debug").join(file);
+    let path = cargo
+        .target_dir
+        .join(&compiled.directory)
+        .join("debug")
+        .join(file);
     match (built, artifact.crate_type) {
         (Built::Library, Some(crate_type)) => {
             build
@@ -131,8 +140,10 @@ fn build_island(
             build.env_remove(BINARY_ENV);
         }
     }
-    build.args(["--target", triple]);
-    if let Some(standard) = build_std(manifest.panics, target) {
+    build.args(compiled.arguments());
+    if let Some(standard) =
+        build_std(manifest.panics, target).filter(|_| !compiled.has_standard_library())
+    {
         build.arg(standard);
     }
     build.args([
@@ -151,14 +162,16 @@ fn build_island(
     ]);
     match panic_flags(
         manifest.panics,
+        &compiled.rust_flags(manifest.panics),
         std::env::var_os("CARGO_ENCODED_RUSTFLAGS"),
         std::env::var_os("RUSTFLAGS"),
-    ) {
+    )? {
         PanicFlags::Environment { name, value } => build.env(name, value),
         PanicFlags::Configuration(setting) => build.args(["--config", &setting]),
     };
-    if !artifact.flags.is_empty() {
-        build.arg("--").args(&artifact.flags);
+    let linked = compiled.link_flags();
+    if !artifact.flags.is_empty() || !linked.is_empty() {
+        build.arg("--").args(&artifact.flags).args(linked);
     }
     // Every crate of the island goes through the wrapper, a dependency with island functions
     // the package reaches too.

@@ -3,6 +3,8 @@
 
 pub(super) mod standard;
 
+use std::borrow::Cow;
+
 use rydshift_ir::adt::{AdtKind, Variant};
 use rydshift_ir::expression::{Destructor, Expression};
 use rydshift_ir::pattern::Pattern;
@@ -11,6 +13,7 @@ use rydshift_ir::types::Type;
 
 use super::Lowering;
 use super::patterns::Matched;
+use crate::generics::handed::Callee;
 use crate::items::{VARIANT, accessor, field_name};
 use crate::runtime::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
@@ -100,6 +103,36 @@ impl<'ir> Lowering<'ir, '_> {
         let kept = self.module.kept_destructor(&made.ty, destructor, span)?;
         let swift_type = self.ty(&made.ty, span)?;
         let mut values = self.operands(fields.iter().map(|(_, value)| value), out)?;
+        // A type generic over a callable holds each field of one in the form its declaration
+        // erases it to, as a call of a function generic over one hands it.
+        if let (Some(adt), Type::Adt(_, type_arguments, _)) =
+            (self.module.context.index.adt(symbol), &made.ty)
+        {
+            let declared_fields = fields
+                .iter()
+                .map(|(index, _)| {
+                    declared
+                        .fields
+                        .get(*index)
+                        .map(|field| Cow::Borrowed(&field.ty))
+                })
+                .collect::<Option<Vec<_>>>()?;
+            let argument_types: Vec<&Type> = fields.iter().map(|(_, value)| &value.ty).collect();
+            let callee = Callee {
+                parent: None,
+                own: &adt.generics,
+                params: declared_fields,
+                output: &made.ty,
+            };
+            self.handed_callables(
+                &mut values,
+                &argument_types,
+                &callee,
+                type_arguments,
+                span,
+                out,
+            )?;
+        }
         // Swift builds a value from its fields in their declared order, and Rust evaluates them
         // in the order they are written: each is held first, where those differ.
         let in_order = fields.windows(2).all(|pair| match pair {
@@ -177,6 +210,42 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The kind of the type `symbol` and its variant `variant`, as the crate declares them.
+    /// `read`, the field `field` of the variant `variant` of a value of `base`, a type generic
+    /// over a callable, as the code that reads it holds what it is: a field of one is held in the
+    /// form the type's declaration erases it to, given back as a call gives back what it gives.
+    pub(crate) fn field_given_back(
+        &mut self,
+        read: SwiftExpression,
+        variant: VariantOf,
+        field: usize,
+        base: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let (Some(adt), Type::Adt(_, type_arguments, _)) = (
+            self.module.context.index.adt(variant.symbol),
+            base.peel_references(),
+        ) else {
+            return Some(read);
+        };
+        let (_, declared) = self.declared_variant(variant, span)?;
+        let Some(declared_field) = declared.fields.get(field) else {
+            self.module.error(
+                span,
+                "rydshift: a read of a field its variant does not declare",
+            );
+            return None;
+        };
+        let callee = Callee {
+            parent: None,
+            own: &adt.generics,
+            params: Vec::new(),
+            output: &declared_field.ty,
+        };
+        let handed = self.handed_callables(&mut [], &[], &callee, type_arguments, span, out)?;
+        self.given_back(read, handed.given, span, out)
+    }
+
     fn declared_variant(
         &self,
         VariantOf { symbol, variant }: VariantOf,

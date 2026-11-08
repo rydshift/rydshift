@@ -43,7 +43,9 @@ pub(crate) fn carries_associated_glue(trait_id: TraitId) -> bool {
             | StdTrait::Unary(_)
             | StdTrait::Index
             | StdTrait::FromStr
-            | StdTrait::ToOwned,
+            | StdTrait::ToOwned
+            | StdTrait::BuildHasher
+            | StdTrait::Deref,
         ) => true,
         TraitId::Std(
             StdTrait::Copy
@@ -60,7 +62,6 @@ pub(crate) fn carries_associated_glue(trait_id: TraitId) -> bool {
             | StdTrait::Hasher
             | StdTrait::FmtWrite
             | StdTrait::IoWrite
-            | StdTrait::BuildHasher
             | StdTrait::StructuralPartialEq
             | StdTrait::TrivialClone
             | StdTrait::Freeze
@@ -78,7 +79,6 @@ pub(crate) fn carries_associated_glue(trait_id: TraitId) -> bool {
             | StdTrait::DerefPure
             | StdTrait::AtomicPrimitive
             | StdTrait::Any
-            | StdTrait::Deref
             | StdTrait::DerefMut
             | StdTrait::IndexMut
             | StdTrait::Into
@@ -164,22 +164,38 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The record this code holds for `bound`: the dictionary it was handed for a bound of
-    /// its item, or the member that the record of another bound keeps for a bound declared on
-    /// one of its trait's associated types.
+    /// its item, the member that dictionary keeps for a supertrait, or the member that the
+    /// record of another bound keeps for a bound declared on one of its trait's associated
+    /// types.
     fn bound_record(&self, bound: &TraitRef) -> Option<JsExpression<'a>> {
-        let handed = self
-            .bounds
-            .borrow()
+        let dictionary = |index: usize| {
+            self.proof_dictionaries
+                .borrow()
+                .get(&index)
+                .map(|dictionary| dictionary.name.clone())
+        };
+        let bounds = self.bounds.borrow().clone();
+        if let Some(name) = bounds
             .iter()
             .position(|candidate| candidate == bound)
-            .and_then(|index| {
-                self.proof_dictionaries
-                    .borrow()
-                    .get(&index)
-                    .map(|dictionary| dictionary.name.clone())
-            });
-        if let Some(dictionary) = handed {
-            return Some(self.js.ident(&dictionary));
+            .and_then(dictionary)
+        {
+            return Some(self.js.ident(&name));
+        }
+        // The bounds are those of the item being generated, which says where a defect is.
+        for (index, candidate) in bounds.iter().enumerate() {
+            if let (Some(path), Some(name)) =
+                (self.supertrait_path(candidate, bound), dictionary(index))
+            {
+                let span = self.symbol_span(self.item.get()?)?;
+                let mut record = self.js.ident(&name);
+                for step in path {
+                    record = self
+                        .js
+                        .member(record, &self.trait_record_member(step, span)?);
+                }
+                return Some(record);
+            }
         }
         let Type::Projection {
             trait_ref: outer,
@@ -228,6 +244,25 @@ impl<'a> TsCodegen<'_, 'a> {
             ty: Some(glue),
             optional: true,
         }
+    }
+
+    /// `glue`, of the hasher `ty`, as glue of the runtime's hasher generic code holds it as: of
+    /// the hasher the runtime's wraps.
+    pub(crate) fn hasher_glue(&self, glue: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
+        let value = RecordParameter::Value.as_str();
+        let original = self.js.call_typed(
+            self.runtime_member(RuntimeValue::Hasher, HasherForwarding::Original.as_str()),
+            vec![self.compile_type(ty)],
+            [self.js.ident(value)],
+        );
+        self.js.arrow_expr(
+            vec![JsParam {
+                name: value.to_string(),
+                ty: Some(self.runtime_type(RuntimeType::Hasher)),
+                optional: false,
+            }],
+            self.js.call(glue, [original]),
+        )
     }
 
     /// A glue parameter for a type parameter represented by the runtime's hasher.
@@ -308,23 +343,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     if !self.hasher_parameter(&parameter_ty, parent, own) {
                         return glue;
                     }
-                    let value = RecordParameter::Value.as_str();
-                    let original = self.js.call_typed(
-                        self.runtime_member(
-                            RuntimeValue::Hasher,
-                            HasherForwarding::Original.as_str(),
-                        ),
-                        vec![self.compile_type(argument)],
-                        [self.js.ident(value)],
-                    );
-                    self.js.arrow_expr(
-                        vec![JsParam {
-                            name: value.to_string(),
-                            ty: Some(self.runtime_type(RuntimeType::Hasher)),
-                            optional: false,
-                        }],
-                        self.js.call(glue, [original]),
-                    )
+                    self.hasher_glue(glue, argument)
                 })
             })
             .collect();

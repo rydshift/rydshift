@@ -1,0 +1,79 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { I32, RustString, Fmt } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { impl3 } from "./model.ts";
+import type { Level, Reading } from "./model.ts";
+export function summary(self: Reading): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [RustString, number, Level] = [
+		self.name,
+		self.value,
+		self.level
+	] satisfies [RustString, number, Level];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], RustString.Display.fmt),
+		Fmt.arg(args[1], I32.Display.fmt),
+		Fmt.arg(args[2], impl3.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		"=",
+		" (",
+		")"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = RustString.format(v2);
+	return v;
+}
+var KINDCell: {
+	v: string;
+} | undefined;
+export function KIND(): string {
+	if (KINDCell === void 0) {
+		KINDCell = { v: "reading" };
+	}
+	return KINDCell.v;
+}
+export const impl0 = {
+	summary: (arg0: Reading) => {
+		return summary(arg0);
+	},
+	KIND
+};

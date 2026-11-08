@@ -1,8 +1,6 @@
-// A worker runs a public function of the crate that spawns it, named where it is spawned, and its
-// messages cross as bytes: the module written for the worker imports the function, and a
-// message is a copy written by the codec of its type.
-
-use std::collections::HashMap;
+// A worker runs a function of the crate, whose module is written beside the place it becomes a
+// function value and registered for that value, and its messages cross as bytes: a message is a
+// copy written by the codec of its type.
 
 // The platform's types, in a module of their own: outside it no value of one is known to be
 // impossible to make, as outside the crate that declares them.
@@ -35,7 +33,10 @@ pub mod platform {
 
     impl<In, Out> Worker<In, Out> {
         #[cfg_attr(rydshift, rydshift_tool::web(runtime = "spawn_worker", throws))]
-        pub fn spawn(scope: &Global, entry: fn(WorkerScope<In, Out>)) -> Result<Worker<In, Out>, JsError> {
+        pub fn spawn(
+            scope: &Global,
+            entry: fn(WorkerScope<In, Out>),
+        ) -> Result<Worker<In, Out>, JsError> {
             let _ = entry;
             match scope.absent {}
         }
@@ -77,41 +78,12 @@ pub mod platform {
     }
 }
 
-use platform::{Global, Worker, WorkerScope};
+use platform::WorkerScope;
 
 pub fn run(scope: WorkerScope<u8, u8>) {
     let _ = scope;
 }
 
-pub fn run_map(scope: WorkerScope<HashMap<String, u8>, u8>) {
-    let _ = scope;
-}
-
-fn hidden(scope: WorkerScope<u8, u8>) {
-    let _ = scope;
-}
-
 pub fn untyped(byte: u8) {
     let _ = byte;
-}
-
-pub fn named_elsewhere(scope: &Global) {
-    let entry: fn(WorkerScope<u8, u8>) = run;
-    let _ = Worker::spawn(scope, entry);
-    //~^ ERROR rydshift: a worker runs a function of the crate, named where the worker is spawned
-}
-
-pub fn of_another_crate(scope: &Global) {
-    let _ = Worker::<u8, u8>::spawn(scope, std::mem::drop);
-    //~^ ERROR rydshift: a worker runs a function of the crate that spawns it
-}
-
-pub fn private(scope: &Global) {
-    let _ = Worker::spawn(scope, hidden);
-    //~^ ERROR rydshift: `hidden` runs in a worker, whose module imports it: it is public
-}
-
-pub fn uncopied(scope: &Global) {
-    let _ = Worker::spawn(scope, run_map);
-    //~^ ERROR rydshift: a worker's messages cross as bytes, and `std::collections::HashMap<std::string::String, u8>` has none
 }

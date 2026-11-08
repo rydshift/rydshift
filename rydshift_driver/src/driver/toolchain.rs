@@ -10,6 +10,7 @@ use rustc_session::config::Sysroot;
 pub(super) struct Toolchain {
     cargo: PathBuf,
     rustc: PathBuf,
+    sysroot: PathBuf,
 }
 
 impl Toolchain {
@@ -35,7 +36,18 @@ impl Toolchain {
         Ok(Toolchain {
             cargo: binary("cargo")?,
             rustc: binary("rustc")?,
+            sysroot: sysroot.to_path_buf(),
         })
+    }
+
+    /// The source of the toolchain's standard library, which `rust-src` installs.
+    pub(super) fn library(&self) -> PathBuf {
+        self.sysroot
+            .join("lib")
+            .join("rustlib")
+            .join("src")
+            .join("rust")
+            .join("library")
     }
 
     /// The toolchain's cargo, which compiles with the toolchain's rustc.

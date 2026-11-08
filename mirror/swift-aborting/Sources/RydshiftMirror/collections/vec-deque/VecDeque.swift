@@ -360,6 +360,7 @@ public final class VecDeque<T> {
 
     /// `mem::swap` of two deques.
     public func swap(with other: VecDeque<T>) {
+        if self === other { return }
         let held = replace(with: other)
         _ = other.replace(with: held)
     }

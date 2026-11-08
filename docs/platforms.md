@@ -43,9 +43,31 @@ fields the call hands the platform as its arguments (`arguments.ts`). Every item
 Rust with a platform's attribute; without a browser no value
 of a handle exists, so nothing reached from one runs. Each event type has a trait in `sys`
 (`OnClick::on_click`), implemented for the interfaces webref says dispatch it, typed by the
-interface every engine dispatches it as. The rest is written by hand on top: `events`
+interface every engine dispatches it as. A callback argument that is a dictionary is typed as
+the dictionary's exact object shape and converted member by member before Rust runs. A recursive
+dictionary has a named TypeScript shape and named conversion functions that call themselves for
+the member holding another value of the dictionary. A function
+inside a platform result becomes a Rust closure whose arguments and result use the same codecs.
+Feature proof tokens have no platform value: calls erase them and results reconstruct their
+unit fields. A tuple crosses as an array of its parts, each by its own codec, and a 128-bit
+integer as a `bigint`, which the platform giving one past the width is a panic.
+An operation arguments struct is flattened field by field, including arguments structs directly
+nested in it. A platform union follows WebIDL's ordered conversion tests: undefined, nullish, interface,
+buffer, callable, iterable, object, then each primitive by `typeof`. The compiler reads each
+variant's test off the type it holds, so a variant takes no attribute; a dictionary or record is
+the object left after the more specific object tests. A union the platform gives with members
+WebIDL calls indistinguishable (two dictionaries, two of one primitive) is rejected: nothing in
+its value tells them apart. Only a union declared outside WebIDL can have them.
+The rest is written by hand on top: `events`
 (listeners removed with their guard), `timers`, `render` (animation frames), `task`
-(`spawn_local`), `net`, `storage`, `console`, and `worker`: a public function of the crate run
-in a worker, its messages crossing as the bytes the island's codecs write. The build writes the
-worker's module beside the function's (`<module>.worker.<function>.ts`, `host/worker.rs`), and
-spawns it as `new Worker(new URL(..), { type: "module" })`, which bundlers find workers by.
+(`spawn_local`), `net`, `storage`, `console`, and `worker`: a function of the crate run
+in a worker, its messages crossing as the bytes the island's codecs write. Its function is any
+function value of the type a worker is spawned with, however it got there: each place a function
+becomes one, in any crate of the program, writes the function's worker module beside its module
+(`<module>.worker.<function>.ts`, `host/worker.rs`) and registers a literal `new Worker(new
+URL(..), { type: "module" })` for the value, which bundlers find workers by, and a spawn makes
+the worker the value was registered with.
+Both sides are runtime handles, so identity, construction and port access pass those handles
+directly and require no generated declaration for their Rust marker types.
+Message codecs compose through records, enums, tuples, sequences and default-hasher `HashMap`s;
+the map codec carries its randomized state, capacity and entries.

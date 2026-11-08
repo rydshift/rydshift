@@ -64,6 +64,42 @@ impl Lowering<'_, '_> {
         if let (Type::Str | Type::Std(StdType::String, _), Type::Std(StdType::String, _)) = pair {
             return Some(self.owned_text(value, Some(source)));
         }
+        if let Type::Std(StdType::Cow, parts) = source
+            && parts.first() == Some(&Type::Str)
+            && matches!(target, Type::Std(StdType::String, _))
+        {
+            return Some(value.member("intoString").call(Vec::new()));
+        }
+        if let Type::Std(StdType::Cow, parts) = source
+            && parts.first() == Some(&Type::Str)
+            && matches!(target, Type::Std(StdType::Box, held) if held.first() == Some(&Type::Str))
+        {
+            let text = value.member("intoString").call(Vec::new()).member("str");
+            return Some(
+                SwiftExpression::TypeName(self.module.swift_type(target, Some(span))?)
+                    .call(vec![text]),
+            );
+        }
+        // A boxed `str` holds the text, copied out of a `String` or a borrow of one.
+        if let (Type::Str | Type::Std(StdType::String, _), Type::Std(StdType::Box, boxed)) = pair
+            && boxed.first() == Some(&Type::Str)
+        {
+            let text = if matches!(source, Type::Reference { mutable: true, pointee } if **pointee == Type::Str)
+            {
+                value.member("value")
+            } else if matches!(source, Type::Reference { mutable: true, pointee } if matches!(pointee.as_ref(), Type::Std(StdType::String, _)))
+            {
+                value.member("value").member("str")
+            } else if matches!(pair.0, Type::Std(StdType::String, _)) {
+                value.member("str")
+            } else {
+                value
+            };
+            return Some(
+                SwiftExpression::TypeName(self.module.swift_type(target, Some(span))?)
+                    .call(vec![text]),
+            );
+        }
         if let Some(made) =
             self.cloning_conversion(value.clone(), source, target, proofs, layouts, span)
         {
@@ -147,16 +183,18 @@ impl Lowering<'_, '_> {
     }
 }
 
-/// The variant of a `Cow` of a slice that `From` makes of `value`, of `source`, and what it holds:
-/// a borrow of a slice, of an array or of a vector borrows its elements, and a vector is owned.
+/// The variant of a `Cow` that `From` makes of `value`, of `source`, and what it holds: a borrow
+/// of a slice, an array or a vector borrows its elements, one of text or a `String` its text, and
+/// a vector or a `String` is owned.
 fn cow_of(source: &Type, value: SwiftExpression) -> Option<(&'static str, SwiftExpression)> {
     match source {
-        Type::Std(StdType::Vec, _) => Some(("Owned", value)),
+        Type::Std(StdType::Vec | StdType::String, _) => Some(("Owned", value)),
         Type::Reference {
             mutable: false,
             pointee,
         } => match pointee.as_ref() {
-            Type::Slice(_) => Some(("Borrowed", value)),
+            Type::Slice(_) | Type::Str => Some(("Borrowed", value)),
+            Type::Std(StdType::String, _) => Some(("Borrowed", value.member("str"))),
             Type::Array { .. } => Some(("Borrowed", SwiftExpression::Whole(Box::new(value)))),
             Type::Std(StdType::Vec, _) => Some((
                 "Borrowed",
@@ -166,7 +204,6 @@ fn cow_of(source: &Type, value: SwiftExpression) -> Option<(&'static str, SwiftE
             | Type::Never
             | Type::Bool
             | Type::Char
-            | Type::Str
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }

@@ -1,9 +1,12 @@
 import type { Formatter } from "../fmt/fmt.ts";
-import { deref, type Ref } from "./ref.ts";
+import { cell, deref, type Ref } from "./ref.ts";
 import type { Clone, Hash, Ord, PartialEq, PartialOrd } from "./traits.ts";
 import { forwardPartialOrd, notEqual, wrappedEqAt } from "../cmp/cmp.ts";
 
 interface Formats<T> { fmt(value: T, formatter: Formatter): unknown }
+
+/** The independent empty place that is the default mutable string reference. */
+export function defaultStr(): Ref<string> { return cell(""); }
 
 /**
  * Records of `&mut T`. A borrow of a value-like `T` is a `Ref`, and one generic code holds of a

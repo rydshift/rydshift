@@ -32,13 +32,25 @@ impl<'a> TsCodegen<'_, 'a> {
             | Conversion::Unit
             | Conversion::Future
             | Conversion::Entry(_) => value,
-            Conversion::Token => self.rejected(
-                span,
-                "rydshift: a feature's token is handed to the platform",
-            ),
+            Conversion::Token(_) => js.undefined(),
             // A program that holds every integer as a number holds a 64-bit one as the platform does.
             Conversion::Wide { .. } if self.program.integers == IntegerHolding::Number => value,
             Conversion::Wide { .. } => js.call(self.browser(BrowserFunction::ToNumber), [value]),
+            // A program that holds every integer as a number makes the platform's `bigint`.
+            Conversion::Bigint { .. } if self.program.integers == IntegerHolding::Number => {
+                js.call(self.browser(BrowserFunction::ToBigint), [value])
+            }
+            Conversion::Bigint { .. } => value,
+            Conversion::Tuple(parts)
+                if parts.iter().all(|part| matches!(part, Conversion::Same)) =>
+            {
+                value
+            }
+            Conversion::Tuple(parts) => {
+                self.applied(BrowserFunction::Mapped, value, "tuple", |tuple| {
+                    self.tuple_parts(tuple, parts, ty, span, Self::to_platform)
+                })
+            }
             Conversion::Optional(inner) if matches!(**inner, Conversion::Same) => value,
             Conversion::Optional(inner) => {
                 let held = type_argument(ty);
@@ -87,6 +99,18 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.dictionary_to_platform(dictionary, *adt, members, span)
                 })
             }
+            Conversion::Recursive { adt, value: inner } => {
+                self.recursive_to_platform(value, *adt, inner, ty, span)
+            }
+            Conversion::Recurse(adt) => self.recursive_to_platform.borrow().get(adt).map_or_else(
+                || {
+                    self.rejected(
+                        span,
+                        "rydshift: a recursive web conversion without its root",
+                    )
+                },
+                |name| js.call(js.ident(name), [value]),
+            ),
             Conversion::Union { adt, variants } => {
                 self.applied(BrowserFunction::Mapped, value, "union", |union| {
                     self.union_to_platform(union, *adt, variants, span)
@@ -128,6 +152,23 @@ impl<'a> TsCodegen<'_, 'a> {
             Conversion::Unit => js.sequence([value, js.undefined()]),
             Conversion::Wide { .. } if self.program.integers == IntegerHolding::Number => value,
             Conversion::Wide { .. } => js.call(self.browser(BrowserFunction::ToBigint), [value]),
+            Conversion::Bigint { signed } => {
+                let checked = js.call(
+                    self.browser(BrowserFunction::FromBigint),
+                    [value, js.bool(*signed)],
+                );
+                if self.program.integers == IntegerHolding::Number {
+                    js.call(self.browser(BrowserFunction::ToNumber), [checked])
+                } else {
+                    checked
+                }
+            }
+            // An array the platform gives is copied part by part, as a sequence is.
+            Conversion::Tuple(parts) => {
+                self.applied(BrowserFunction::Mapped, value, "tuple", |tuple| {
+                    self.tuple_parts(tuple, parts, ty, span, Self::received)
+                })
+            }
             // What the platform gives for nothing is `null`, or `undefined` where it is a
             // JavaScript `Map`'s or a global's.
             Conversion::Optional(inner) if matches!(**inner, Conversion::Same) => {
@@ -190,17 +231,31 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.dictionary_from_platform(dictionary, *adt, members, span)
                 })
             }
+            Conversion::Recursive { adt, value: inner } => {
+                self.recursive_from_platform(value, *adt, inner, ty, span)
+            }
+            Conversion::Recurse(adt) => self.recursive_from_platform.borrow().get(adt).map_or_else(
+                || {
+                    self.rejected(
+                        span,
+                        "rydshift: a recursive web conversion without its root",
+                    )
+                },
+                |name| js.call(js.ident(name), [value]),
+            ),
             Conversion::Union { adt, variants } => {
                 self.applied(BrowserFunction::Mapped, value, "union", |union| {
                     self.union_from_platform(union, *adt, variants, span)
                 })
             }
-            Conversion::Callback { .. }
-            | Conversion::Attempt { .. }
+            Conversion::Token(token) => self.token(token.adt, token.fields, span),
+            Conversion::Callback {
+                arguments, output, ..
+            } => self.callback_from_platform(value, arguments, output, ty, span),
+            Conversion::Attempt { .. }
             | Conversion::Promise { .. }
             | Conversion::Present { .. }
             | Conversion::Arguments { .. }
-            | Conversion::Token
             | Conversion::Entry(_) => self.rejected(
                 span,
                 "rydshift: a value the platform gives that has no conversion here",
@@ -208,8 +263,33 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// `[convert(tuple[0]), convert(tuple[1]), ...]`: each part of the tuple named `tuple`.
+    fn tuple_parts(
+        &self,
+        tuple: &str,
+        parts: &[Conversion],
+        ty: &Type,
+        span: SpanId,
+        convert: fn(&Self, JsExpression<'a>, &Conversion, &Type, SpanId) -> JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        js.array(
+            parts
+                .iter()
+                .zip(tuple_parts(ty))
+                .enumerate()
+                .map(|(index, (part, held))| {
+                    let element = js.index(
+                        js.ident(tuple),
+                        js.number(f64::from(u32::try_from(index).unwrap_or(u32::MAX))),
+                    );
+                    convert(self, element, part, &held, span)
+                }),
+        )
+    }
+
     /// `Browser.function(value, (part) => body(part))`, the arrow typed by where it is passed.
-    fn applied(
+    pub(super) fn applied(
         &self,
         function: BrowserFunction,
         value: JsExpression<'a>,
@@ -325,6 +405,15 @@ impl<'a> TsCodegen<'_, 'a> {
             self.browser(BrowserFunction::IsInstance),
             [value, self.js.string(interface)],
         )
+    }
+}
+
+/// The types of a tuple's parts.
+pub(super) fn tuple_parts(ty: &Type) -> Vec<Type> {
+    if let Type::Tuple(parts) = ty.peel_references() {
+        parts.clone()
+    } else {
+        Vec::new()
     }
 }
 

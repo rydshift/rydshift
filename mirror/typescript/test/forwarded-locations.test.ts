@@ -117,7 +117,7 @@ describe("standard-library forwarding locations", () => {
     cloneTakeWhile(sourceClone, trackedClone(received)).clone(new TakeWhileIter(source, predicate));
     cloneSkipWhile(sourceClone, trackedClone(received)).clone(new SkipWhileIter(source, predicate));
     cloneMapWhile<number, number>(sourceClone, trackedClone(received)).clone(new MapWhileIter(source, optionalMapper));
-    cloneScan<number, number, number>(sourceClone, trackedClone(received), trackedClone(received)).clone(new ScanIter(source, 0, (_state, value) => value));
+    cloneScan<number, number, number, number>(sourceClone, trackedClone(received), trackedClone(received)).clone(new ScanIter(source, 0, (_state, value) => value, (state) => state.v));
     cloneInspect(sourceClone, trackedClone(received)).clone(new InspectIter(source, () => undefined));
     cloneSuccessors<number>(trackedClone(received), trackedClone(received)).clone(new SuccessorsIter<number>(null, () => null));
     cloneFromFn<number>(trackedClone(received)).clone(new FromFnIter<number>(() => null));

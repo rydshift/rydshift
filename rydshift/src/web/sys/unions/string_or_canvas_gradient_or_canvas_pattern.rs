@@ -7,11 +7,8 @@
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum StringOrCanvasGradientOrCanvasPattern {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "CanvasGradient"))]
     CanvasGradient(CanvasGradient),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "CanvasPattern"))]
     CanvasPattern(CanvasPattern),
 }
 
@@ -43,19 +40,12 @@ impl From<CanvasPattern> for StringOrCanvasGradientOrCanvasPattern {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum CanvasImageSource {
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "HTMLImageElement"))]
     HtmlImageElement(HtmlImageElement),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "SVGImageElement"))]
     SvgImageElement(SvgImageElement),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "HTMLVideoElement"))]
     HtmlVideoElement(HtmlVideoElement),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "HTMLCanvasElement"))]
     HtmlCanvasElement(HtmlCanvasElement),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "ImageBitmap"))]
     ImageBitmap(ImageBitmap),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "OffscreenCanvas"))]
     OffscreenCanvas(OffscreenCanvas),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "VideoFrame"))]
     VideoFrame(VideoFrame),
 }
 
@@ -105,7 +95,6 @@ impl From<VideoFrame> for CanvasImageSource {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum UnrestrictedDoubleOrDomPointInit {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "number"))]
     UnrestrictedDouble(f64),
     DomPointInit(Box<DomPointInit>),
 }
@@ -126,10 +115,8 @@ impl From<DomPointInit> for UnrestrictedDoubleOrDomPointInit {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum UnrestrictedDoubleOrDomPointInitOrValueSequence {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "number"))]
     UnrestrictedDouble(f64),
     DomPointInit(Box<DomPointInit>),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "Array"))]
     ValueSequence(Vec<UnrestrictedDoubleOrDomPointInit>),
 }
 
@@ -157,9 +144,7 @@ impl From<Vec<UnrestrictedDoubleOrDomPointInit>>
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum Path2DOrString {
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "Path2D"))]
     Path2D(Path2D),
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
 }
 
@@ -185,9 +170,7 @@ impl From<&str> for Path2DOrString {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum HtmlCanvasElementOrOffscreenCanvas {
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "HTMLCanvasElement"))]
     HtmlCanvasElement(HtmlCanvasElement),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "OffscreenCanvas"))]
     OffscreenCanvas(OffscreenCanvas),
 }
 

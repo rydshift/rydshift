@@ -1,0 +1,76 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_testground_islands
+
+extension crate.crossed_types {
+    public enum shapes {
+        public struct Circle {
+            public var centre: crate.crossed_types.Point
+
+            public var radius: Swift.UInt32
+
+            public init(centre: crate.crossed_types.Point, radius: Swift.UInt32) {
+                self.centre = centre
+                self.radius = radius
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.crossed_types.shapes.Circle> {
+                func encode(_ value: crate.crossed_types.shapes.Circle, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    try crate.crossed_types.Point._islandCodec().encode(value.centre, &writer)
+                    try RydshiftMirror.IslandCodecs.u32.encode(value.radius, &writer)
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.crossed_types.shapes.Circle {
+                    let field0 = try crate.crossed_types.Point._islandCodec().decode(&reader)
+                    let field1 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
+                    return crate.crossed_types.shapes.Circle(centre: field0, radius: field1)
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.crossed_types.shapes.Circle
+
+            public static func fmt(_ this: crate.crossed_types.shapes.Circle, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.crossed_types.Point = this.centre
+                let value_1: Swift.UInt32 = this.radius
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Circle"), [(RydshiftMirror.Str("centre"), RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.crossed_types.impl14.fmt(value, formatter)
+                })), (RydshiftMirror.Str("radius"), RydshiftMirror.DynDebug({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Debug.fmt(value_1, formatter_1)
+                }))])
+            }
+        }
+
+        public static func grown(_ circle: crate.crossed_types.shapes.Circle, _ by: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.crossed_types.shapes.Circle {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_types.shapes.Circle._islandCodec().encode(circle, &writer)
+            try RydshiftMirror.IslandCodecs.u32.encode(by, &writer)
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), writer, { () -> () in
+                rydshift_lib_testground_islands_island_216()
+            })
+            let value: crate.crossed_types.shapes.Circle = try crate.crossed_types.shapes.Circle._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func radius(_ circle: crate.crossed_types.shapes.Circle) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_types.shapes.Circle._islandCodec().encode(circle, &writer)
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), writer, { () -> () in
+                rydshift_lib_testground_islands_island_217()
+            })
+            let value: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
+            try reader.finish()
+            return value
+        }
+    }
+}
+
+extension crate.crossed_types.shapes.Circle {
+    public static func new(_ centre: crate.crossed_types.Point, _ radius: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.crossed_types.shapes.Circle {
+        return crate.crossed_types.shapes.Circle(centre: centre, radius: radius)
+    }
+}

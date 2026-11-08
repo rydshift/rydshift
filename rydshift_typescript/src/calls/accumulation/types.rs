@@ -158,6 +158,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
             )
         }));
+        // The glue of `Item`, the trait's own associated type, which the record carries too.
+        members.extend(
+            self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Item))
+                .map(|glue| {
+                    self.js
+                        .optional_property_signature(&glue, self.value_glue(item))
+                }),
+        );
         self.js.ty_literal(members)
     }
 

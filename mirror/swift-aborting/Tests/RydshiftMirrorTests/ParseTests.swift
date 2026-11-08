@@ -51,7 +51,7 @@ func floatParse<T: RustFloat>(_ text: StaticString, _ type: T.Type) -> Swift.Str
     #expect(Char.fromStr(Str("")).errValue == ParseCharError(.emptyString))
     #expect(Char.fromStr(Str("ab")).errValue == ParseCharError(.tooManyChars))
     let debugged = Argument { (formatter: Formatter) in
-        try ParseIntError.Debug.fmt(ParseIntError(.invalidDigit), formatter)
+        ParseIntError.Debug.fmt(ParseIntError(.invalidDigit), formatter)
     }
     #expect(try text(Arguments([placeholder(0)], [debugged])) == "ParseIntError { kind: InvalidDigit }")
 }

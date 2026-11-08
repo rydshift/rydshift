@@ -9,7 +9,7 @@ use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::swift::Expression as SwiftExpression;
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 impl Lowering<'_, '_> {
     /// The view `proof` selects of `lent`, the `&mut` of what it views: the borrow itself where it
@@ -39,7 +39,7 @@ impl Lowering<'_, '_> {
             && held.first() == Some(viewed)
         {
             let place = lent.member("value");
-            return if changed_in_place(viewed) {
+            return if mutable_reference_is_object(viewed) {
                 Some(place)
             } else {
                 self.place_reference(place, viewed, span)

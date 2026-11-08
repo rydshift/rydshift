@@ -57,11 +57,15 @@ public enum Itself<Held>: AsRefWitness, BorrowWitness, DerefWitness {
     public static func deref(_ value: Held) throws(Panic) -> Held { value }
 }
 
-/// `impl<T> BorrowMut<T> for T` of a value Swift holds in its place: the place.
-public enum LentPlace<Held>: BorrowMutWitness, DerefMutWitness {
+/// `impl<T> AsMut<T> for T` and `BorrowMut<T> for T` of a value Swift holds in its place: the
+/// place.
+public enum LentPlace<Held>: AsMutWitness, BorrowMutWitness, DerefMutWitness {
     public typealias Value = Held
     public typealias Lent = MutRef<Held>
     public typealias Bound0 = Itself<Held>
+
+    @inlinable
+    public static func asMut(_ value: MutRef<Held>) throws(Panic) -> MutRef<Held> { value }
 
     @inlinable
     public static func borrowMut(_ value: MutRef<Held>) throws(Panic) -> MutRef<Held> { value }
@@ -84,13 +88,18 @@ public enum LentHeld<Held>: BorrowMutWitness, DerefMutWitness {
     public static func derefMut(_ value: MutRef<Held>) throws(Panic) -> Held { value.value }
 }
 
-/// `impl<T> Borrow<T> for &mut T` of a value Swift holds in its place: what the place holds.
-public enum BorrowedThrough<Held>: BorrowWitness {
+/// `impl<T> Borrow<T> for &mut T` and `Deref` of `&mut T` of a value Swift holds in its place:
+/// what the place holds.
+public enum BorrowedThrough<Held>: BorrowWitness, DerefWitness {
     public typealias Value = MutRef<Held>
     public typealias Borrowed = Held
+    public typealias Target = Held
 
     @inlinable
     public static func borrow(_ value: MutRef<Held>) throws(Panic) -> Held { value.value }
+
+    @inlinable
+    public static func deref(_ value: MutRef<Held>) throws(Panic) -> Held { value.value }
 }
 
 /// `impl<T> BorrowMut<T> for &mut T` of a value Swift holds in its place: the place it borrows.

@@ -4,12 +4,12 @@
 
 public final class MapIter<Source, Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlace: VecBuffer? { source.inPlace }
+    override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Source>
-    let mapper: (Source) -> Item
-    let trackedMapper: ((Source, Location) -> Item)?
-    let remaking: Owning<Source, Item>?
+    var source: Iter<Source>
+    var mapper: (Source) -> Item
+    var trackedMapper: ((Source, Location) -> Item)?
+    var remaking: Owning<Source, Item>?
 
     init(_ source: Iter<Source>, _ mapper: @escaping (Source) -> Item) {
         self.source = source
@@ -43,32 +43,32 @@ public final class MapIter<Source, Item>: Iter<Item> {
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
-    override public func drop() {
+    override func dropImpl() {
         Panics.withCleanup({ () in source.drop() }) { () in
             if let remaking { remaking.drop() } else { dropClosure() }
         }
     }
 
-    override public func next() -> Item? {
+    override func nextImpl() -> Item? {
         guard let value = source.next() else { return nil }
         return mapped(value, at: StdLocations.current.iterators.clonedOptionClone)
     }
 
-    override public func nextBack() -> Item? {
+    override func nextBackImpl() -> Item? {
         guard let value = source.nextBack() else { return nil }
         return mapped(value, at: StdLocations.current.iterators.clonedOptionClone)
     }
 
-    override public func sizeHint() -> SizeHint { source.sizeHint() }
-    override public func len() -> Swift.UInt { source.len() }
-    override public var trustedLen: Swift.Bool { source.trustedLen }
-    override public var access: Access { source.access }
-    override public func item(at index: Swift.UInt) -> Item {
+    override func sizeHintImpl() -> SizeHint { source.sizeHint() }
+    override func lenImpl() -> Swift.UInt { source.len() }
+    override var trustedLenImpl: Swift.Bool { source.trustedLen }
+    override var accessImpl: Access { source.access }
+    override func itemImpl(at index: Swift.UInt) -> Item {
         mapped(
             source.item(at: index), at: StdLocations.current.iterators.clonedItemClone)
     }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         source.fold(initial) { (accumulated: Accumulated, value: Source) in
@@ -77,7 +77,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         source.rfold(initial) { (accumulated: Accumulated, value: Source) in
@@ -86,7 +86,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         source.tryFold(initial) { (accumulated: Accumulated, value: Source) in
@@ -95,7 +95,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         source.tryRfold(initial) { (accumulated: Accumulated, value: Source) in
@@ -108,11 +108,11 @@ public final class MapIter<Source, Item>: Iter<Item> {
 /// `filter`: its `next` is the source's `find`.
 public final class FilterIter<Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlace: VecBuffer? { source.inPlace }
+    override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Item>
-    let predicate: (Item) -> Swift.Bool
-    let remaking: Owning<Item, Swift.Bool>?
+    var source: Iter<Item>
+    var predicate: (Item) -> Swift.Bool
+    var remaking: Owning<Item, Swift.Bool>?
 
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) -> Swift.Bool) {
         self.source = source
@@ -127,18 +127,18 @@ public final class FilterIter<Item>: Iter<Item> {
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
-    override public func drop() {
+    override func dropImpl() {
         Panics.withCleanup({ () in source.drop() }) { () in
             if let remaking { remaking.drop() } else { dropClosure() }
         }
     }
 
-    override public func next() -> Item? { source.find(predicate) }
-    override public func nextBack() -> Item? { source.rfind(predicate) }
-    override public func sizeHint() -> SizeHint { (0, source.sizeHint().1) }
+    override func nextImpl() -> Item? { source.find(predicate) }
+    override func nextBackImpl() -> Item? { source.rfind(predicate) }
+    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint().1) }
 
     /// As Rust's: a sum of whether each item passes, which overflows where a sum of `usize` does.
-    override public func count() -> Swift.UInt {
+    override func countImpl() -> Swift.UInt {
         source.fold(0) { (counted: Swift.UInt, item: Item) in
             discarding(item) { () in
                 Integer<Swift.UInt>.add(
@@ -148,7 +148,7 @@ public final class FilterIter<Item>: Iter<Item> {
         }
     }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         source.fold(initial) { (accumulated: Accumulated, item: Item) in
@@ -156,7 +156,7 @@ public final class FilterIter<Item>: Iter<Item> {
         }
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         source.rfold(initial) { (accumulated: Accumulated, item: Item) in
@@ -164,7 +164,7 @@ public final class FilterIter<Item>: Iter<Item> {
         }
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         source.tryFold(initial) { (accumulated: Accumulated, item: Item) in
@@ -172,7 +172,7 @@ public final class FilterIter<Item>: Iter<Item> {
         }
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         source.tryRfold(initial) { (accumulated: Accumulated, item: Item) in
@@ -184,11 +184,11 @@ public final class FilterIter<Item>: Iter<Item> {
 /// `filter_map`: its `next` is the source's `find_map`.
 public final class FilterMapIter<Source, Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlace: VecBuffer? { source.inPlace }
+    override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Source>
-    let mapper: (Source) -> Item?
-    let remaking: Owning<Source, Item?>?
+    var source: Iter<Source>
+    var mapper: (Source) -> Item?
+    var remaking: Owning<Source, Item?>?
 
     init(_ source: Iter<Source>, _ mapper: @escaping (Source) -> Item?) {
         self.source = source
@@ -203,15 +203,15 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
-    override public func drop() {
+    override func dropImpl() {
         Panics.withCleanup({ () in source.drop() }) { () in
             if let remaking { remaking.drop() } else { dropClosure() }
         }
     }
 
-    override public func next() -> Item? { source.findMap(mapper) }
+    override func nextImpl() -> Item? { source.findMap(mapper) }
 
-    override public func nextBack() -> Item? {
+    override func nextBackImpl() -> Item? {
         let found: Flow<Void, Item> = source.tryRfold(()) { (_: Void, value: Source) in
             guard let mapped = mapper(value) else { return .proceed(()) }
             return .stop(mapped)
@@ -220,9 +220,9 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
         return mapped
     }
 
-    override public func sizeHint() -> SizeHint { (0, source.sizeHint().1) }
+    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint().1) }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         source.fold(initial) { (accumulated: Accumulated, value: Source) in
@@ -231,7 +231,7 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         source.rfold(initial) { (accumulated: Accumulated, value: Source) in
@@ -240,7 +240,7 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         source.tryFold(initial) { (accumulated: Accumulated, value: Source) in
@@ -249,7 +249,7 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         source.tryRfold(initial) { (accumulated: Accumulated, value: Source) in
@@ -262,7 +262,7 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
 /// `map_while`, and what `scan` steps, through a closure handed its state.
 public final class MapWhileIter<Source, Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlace: VecBuffer? { source.inPlace }
+    override var inPlaceImpl: VecBuffer? { source.inPlace }
 
     let source: Iter<Source>
     let mapper: (Source) -> Item?
@@ -281,20 +281,20 @@ public final class MapWhileIter<Source, Item>: Iter<Item> {
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
-    override public func drop() {
+    override func dropImpl() {
         Panics.withCleanup({ () in source.drop() }) { () in
             if let remaking { remaking.drop() } else { dropClosure() }
         }
     }
 
-    override public func next() -> Item? {
+    override func nextImpl() -> Item? {
         guard let value = source.next() else { return nil }
         return mapper(value)
     }
 
-    override public func sizeHint() -> SizeHint { (0, source.sizeHint().1) }
+    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint().1) }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = source.tryFold(initial) {
@@ -312,7 +312,7 @@ public final class MapWhileIter<Source, Item>: Iter<Item> {
     }
 
     /// As Rust's: a `try_fold` that cannot stop.
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         folded(tryFold(initial) { (accumulated: Accumulated, item: Item) -> Flow<Accumulated, Never> in
@@ -323,46 +323,46 @@ public final class MapWhileIter<Source, Item>: Iter<Item> {
 
 /// `rev`: each method of the source from its other end.
 public final class RevIter<Item>: Iter<Item> {
-    let source: Iter<Item>
+    var source: Iter<Item>
 
     init(_ source: Iter<Item>) {
         self.source = source
     }
 
     /// The drop: what it adapts, as its Rust type's fields drop.
-    override public func drop() {
+    override func dropImpl() {
         source.drop()
     }
 
-    override public func next() -> Item? { source.nextBack() }
-    override public func nextBack() -> Item? { source.next() }
-    override public func sizeHint() -> SizeHint { source.sizeHint() }
-    override public func len() -> Swift.UInt { source.len() }
-    override public var trustedLen: Swift.Bool { source.trustedLen }
-    override public func advanceBy(_ count: Swift.UInt) -> Swift.UInt { source.advanceBackBy(count) }
-    override public func advanceBackBy(_ count: Swift.UInt) -> Swift.UInt { source.advanceBy(count) }
-    override public func nth(_ index: Swift.UInt) -> Item? { source.nthBack(index) }
-    override public func nthBack(_ index: Swift.UInt) -> Item? { source.nth(index) }
+    override func nextImpl() -> Item? { source.nextBack() }
+    override func nextBackImpl() -> Item? { source.next() }
+    override func sizeHintImpl() -> SizeHint { source.sizeHint() }
+    override func lenImpl() -> Swift.UInt { source.len() }
+    override var trustedLenImpl: Swift.Bool { source.trustedLen }
+    override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt { source.advanceBackBy(count) }
+    override func advanceBackByImpl(_ count: Swift.UInt) -> Swift.UInt { source.advanceBy(count) }
+    override func nthImpl(_ index: Swift.UInt) -> Item? { source.nthBack(index) }
+    override func nthBackImpl(_ index: Swift.UInt) -> Item? { source.nth(index) }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         source.rfold(initial, folder)
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         source.fold(initial, folder)
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         source.tryRfold(initial, folder)
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         source.tryFold(initial, folder)
@@ -373,11 +373,11 @@ public final class RevIter<Item>: Iter<Item> {
 public final class FuseIter<Item>: Iter<Item> {
     var source: Iter<Item>?
     /// What its type is, whatever it holds now.
-    let trusted: Swift.Bool
-    let reading: Access
-    let effects: Swift.Bool
+    var trusted: Swift.Bool
+    var reading: Access
+    var effects: Swift.Bool
     /// Whether it fuses a `FusedIterator`, which Rust's keeps and asks again once it ends.
-    let keeps: Swift.Bool
+    var keeps: Swift.Bool
 
     init(_ source: Iter<Item>, keeps: Swift.Bool) {
         self.source = source
@@ -413,66 +413,66 @@ public final class FuseIter<Item>: Iter<Item> {
     }
 
     /// The drop: what it adapts, as its Rust type's fields drop.
-    override public func drop() {
+    override func dropImpl() {
         source?.drop()
     }
 
-    override public func next() -> Item? {
+    override func nextImpl() -> Item? {
         stepped { (running: Iter<Item>) in running.next() }
     }
 
-    override public func nextBack() -> Item? {
+    override func nextBackImpl() -> Item? {
         stepped { (running: Iter<Item>) in running.nextBack() }
     }
 
-    override public func nth(_ index: Swift.UInt) -> Item? {
+    override func nthImpl(_ index: Swift.UInt) -> Item? {
         stepped { (running: Iter<Item>) in running.nth(index) }
     }
 
-    override public func nthBack(_ index: Swift.UInt) -> Item? {
+    override func nthBackImpl(_ index: Swift.UInt) -> Item? {
         stepped { (running: Iter<Item>) in running.nthBack(index) }
     }
 
-    override public func advanceBy(_ count: Swift.UInt) -> Swift.UInt {
+    override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt {
         guard let running = source else { return count }
         let left = running.advanceBy(count)
         if left != 0 { clear(running) }
         return left
     }
 
-    override public func sizeHint() -> SizeHint { source?.sizeHint() ?? (0, 0) }
-    override public func len() -> Swift.UInt { source?.len() ?? 0 }
-    override public var trustedLen: Swift.Bool { trusted }
-    override public var access: Access { reading }
-    override public var sideEffects: Swift.Bool { effects }
+    override func sizeHintImpl() -> SizeHint { source?.sizeHint() ?? (0, 0) }
+    override func lenImpl() -> Swift.UInt { source?.len() ?? 0 }
+    override var trustedLenImpl: Swift.Bool { trusted }
+    override var accessImpl: Access { reading }
+    override var sideEffectsImpl: Swift.Bool { effects }
 
-    override public func item(at index: Swift.UInt) -> Item {
+    override func itemImpl(at index: Swift.UInt) -> Item {
         guard let running = source else { fatalError("an item read by position of an ended fuse") }
         return running.item(at: index)
     }
 
-    override public func count() -> Swift.UInt {
+    override func countImpl() -> Swift.UInt {
         source?.count(at: StdLocations.current.iterators.fuseCountSource) ?? 0
     }
-    override public func last() -> Item? {
+    override func lastImpl() -> Item? {
         source?.last(at: StdLocations.current.iterators.fuseLastSource)
     }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         guard let running = source else { return initial }
         return running.fold(initial, folder)
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         guard let running = source else { return initial }
         return running.rfold(initial, folder)
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         guard let running = source else { return .proceed(initial) }
@@ -481,7 +481,7 @@ public final class FuseIter<Item>: Iter<Item> {
         return flow
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         guard let running = source else { return .proceed(initial) }

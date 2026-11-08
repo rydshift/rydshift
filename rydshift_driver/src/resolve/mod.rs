@@ -34,7 +34,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 
 use deferred::{Deferred, Errors};
-use layouts::{LayoutDemands, LayoutNeed};
+use layouts::{LayoutDemands, LayoutNeed, Template};
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE, LocalDefId};
@@ -46,7 +46,8 @@ use rydshift_ir::island::classification::Hosting;
 use rydshift_ir::island::home::has_island_functions;
 use rydshift_ir::island::select::Export;
 use rydshift_ir::item::Item;
-use rydshift_ir::link::{Failure, ItemKey, ItemPath, Library, PortableNeed};
+use rydshift_ir::layout::IdentityEntry;
+use rydshift_ir::link::{Failure, ItemKey, ItemPath, Library, PortableNeed, PortableTemplate};
 use rydshift_ir::need::Need;
 use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::symbol::{CrateKey, ModuleId, PanicLocation, SpanId, SymbolId, SymbolTable};
@@ -101,6 +102,14 @@ pub struct Resolver<'tcx> {
     linked_requirements: FxHashMap<SymbolId, Vec<PortableNeed>>,
     /// Those rebuilt here, or what of them cannot be.
     rebuilt_requirements: RefCell<FxHashMap<DefId, Result<Vec<LayoutNeed<'tcx>>, String>>>,
+    /// The composed types of the crate's items' generics whose identities generic code reads
+    /// (`layouts/identities.rs`).
+    identity_templates: RefCell<Vec<Template<'tcx>>>,
+    /// The same of the linked crates' items, as their crates wrote them.
+    linked_templates: Vec<PortableTemplate>,
+    /// rustc's identity of each instance of a composed type the linked crates' code
+    /// instantiates.
+    linked_identities: Vec<IdentityEntry>,
     /// The platforms whose bindings the back end reaches and the needs it expresses, which
     /// selection says.
     reach: host::Reach,
@@ -348,12 +357,16 @@ pub fn declare_crate(
     let mut linked_failure_list = Vec::new();
     let mut linked_needs = FxHashMap::default();
     let mut linked_requirements = FxHashMap::default();
+    let mut linked_templates = Vec::new();
+    let mut linked_identities = Vec::new();
     for library in linked {
         let parts = library.into_linked();
         symbols.link(parts.linked.key, parts.symbols);
         keys.extend(parts.keys);
         linked_needs.extend(parts.needs);
         linked_requirements.extend(parts.requirements);
+        linked_templates.extend(parts.identity_templates);
+        linked_identities.extend(parts.composed_identities);
         linked_crates.push(parts.linked);
         for failure in parts.failures {
             let index = linked_failure_list.len();
@@ -399,6 +412,9 @@ pub fn declare_crate(
         rebuilt_needs: RefCell::default(),
         linked_requirements,
         rebuilt_requirements: RefCell::default(),
+        identity_templates: RefCell::default(),
+        linked_templates,
+        linked_identities,
         host_items: RefCell::default(),
         translation,
         attribute_settings: RefCell::default(),

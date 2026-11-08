@@ -1,7 +1,8 @@
 //! What a call of a binding newer than the oldest version the build runs on gives, made where
 //! Swift knows the platform has it, and the token that proves the platform does.
 
-use rydshift_ir::host::swift::{Availability, Since, SwiftCall};
+use rydshift_ir::host::swift::SwiftCall;
+use rydshift_ir::host::swift::availability::{Availability, Since};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 

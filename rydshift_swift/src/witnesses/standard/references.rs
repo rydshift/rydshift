@@ -29,11 +29,12 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let name = witnessed.name();
-        let unsupported = || {
-            self.unsupported(
-                Some(span),
-                &format!("the standard library's `{name}` of this type"),
-            )
+        let absent = || {
+            self.error(
+                span,
+                "rydshift: rustc selected a standard witness for a trait the type does not implement",
+            );
+            None
         };
         Some(match witnessed {
             // A reference is formatted and compared as what it refers to, by the impl its
@@ -81,8 +82,20 @@ impl SwiftCodegen<'_> {
                         | Witnessed::Hasher => inner,
                     });
                 }
+                // A mutable slice is formatted as the elements it views.
+                if let Type::Slice(element) = &**pointee
+                    && witnessed == Witnessed::Format(FmtTrait::Debug)
+                {
+                    return Some(
+                        runtime_type(
+                            Runtime::MutSlice,
+                            vec![self.swift_type(element, Some(span))?],
+                        )
+                        .member(name, vec![inner]),
+                    );
+                }
                 match witnessed {
-                    Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
+                    Witnessed::Format(_)
                     | Witnessed::PartialEq
                     | Witnessed::PartialOrd
                     | Witnessed::Ord
@@ -90,10 +103,7 @@ impl SwiftCodegen<'_> {
                         runtime_type(Runtime::MutRef, vec![self.swift_type(pointee, Some(span))?])
                             .member(name, vec![inner])
                     }
-                    Witnessed::Format(_)
-                    | Witnessed::Clone
-                    | Witnessed::Copy
-                    | Witnessed::Hasher => return unsupported(),
+                    Witnessed::Clone | Witnessed::Copy | Witnessed::Hasher => return absent(),
                 }
             }
             // A shared reference is copied by Swift's copy of it.
@@ -116,7 +126,7 @@ impl SwiftCodegen<'_> {
                     }],
                 )
             }
-            Witnessed::Hasher => return unsupported(),
+            Witnessed::Hasher => return absent(),
         })
     }
 }

@@ -2,13 +2,14 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_browser.std-locations.ts";
-import { U8, Str, Fmt, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Result, Discriminant, Iter, Browser } from "@rydshift/mirror";
+import { U8, Str, Fmt, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Result, Discriminant, Iter, Location, Browser } from "@rydshift/mirror";
 import type { Host } from "@rydshift/mirror";
-import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
-import { dynInto } from "./deps/rydshift-0.1.0/web/host.ts";
-import { impl7180, impl7183, impl7184, impl7701, impl7704, impl7705, impl8164, impl8167, impl8168, impl11003, impl11412, impl11473, impl11495, impl11516 } from "./deps/rydshift-0.1.0/web/sys.ts";
-import type { Error_ } from "./deps/rydshift-0.1.0/web.ts";
-import type { NodeOrString, SyntaxError, NoModificationAllowedError, DocumentCreateElementError, ElementReplaceChildrenError, DomTokenListAddError } from "./deps/rydshift-0.1.0/web/sys.ts";
+import { impl0 } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web.ts";
+import { dynInto } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/host.ts";
+import { impl7180, impl7183, impl7184, impl7701, impl7704, impl7705, impl8164, impl8167, impl8168, impl11003, impl11412, impl11473, impl11495, impl11516 } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/sys.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web.ts";
+import type { NodeOrString, SyntaxError, NoModificationAllowedError, DocumentCreateElementError, ElementReplaceChildrenError, DomTokenListAddError } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/sys.ts";
+const panicSite0 = Location.at("fixtures/browser/src/dom.rs", 13, 44);
 export function appendItem(document: Host.Document, list: Host.Element, text: string): Result<Host.Element, Error_> {
 	const try_: Result<Host.Element, DocumentCreateElementError> = Browser.attempt(() => {
 		return document.createElement("li");
@@ -27,7 +28,7 @@ export function appendItem(document: Host.Document, list: Host.Element, text: st
 	const item: Host.Element = try_.value;
 	item.textContent = some(text), void 0;
 	const try_2: Result<undefined, unknown> = Browser.attempt(() => {
-		return item.setAttribute("data-kind", Browser.mapped(impl11003.from("item"), (union) => {
+		return item.setAttribute("data-kind", Browser.mapped(impl11003.from("item", panicSite0), (union) => {
 			return union.tag === "TrustedHtml" ? union[0] : union.tag === "TrustedScript" ? union[0] : union.tag === "TrustedScriptUrl" ? union[0] : union[0];
 		})), void 0;
 	});

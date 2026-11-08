@@ -136,15 +136,9 @@ pub(super) fn landing_package(
     let library = original.join("src/lib.rs");
     let declared = fs::read_to_string(&library)
         .map_err(|error| RunnerError::io(format!("failed to read {}", library.display()), error))?;
-    let kept: Vec<&str> = declared
-        .lines()
-        .filter(|line| {
-            line.trim()
-                .strip_prefix("pub mod ")
-                .and_then(|rest| rest.strip_suffix(';'))
-                .is_none_or(|module| modules.iter().chain(reached).any(|kept| kept == module))
-        })
-        .collect();
+    let kept = kept_declarations(&declared, |module| {
+        modules.iter().chain(reached).any(|kept| kept == module)
+    });
     write(&source.join("lib.rs"), &(kept.join("\n") + "\n"))?;
     // A private module is what the fixture modules share, which every build of the suite has.
     let shared = kept.iter().filter_map(|line| {
@@ -188,6 +182,32 @@ pub(super) fn landing_package(
         })?;
     }
     Ok(package)
+}
+
+/// The lines of `declared`, a library root, without each `pub mod` whose module `keeps` turns
+/// down, and without the attributes and doc comments written on it, which would otherwise apply
+/// to the item after it.
+fn kept_declarations(declared: &str, keeps: impl Fn(&str) -> bool) -> Vec<&str> {
+    let mut kept: Vec<&str> = Vec::new();
+    let mut pending: Vec<&str> = Vec::new();
+    for line in declared.lines() {
+        let trimmed = line.trim();
+        if trimmed.starts_with("#[") || trimmed.starts_with("///") {
+            pending.push(line);
+            continue;
+        }
+        let dropped = trimmed
+            .strip_prefix("pub mod ")
+            .and_then(|rest| rest.strip_suffix(';'))
+            .is_some_and(|module| !keeps(module));
+        if !dropped {
+            kept.append(&mut pending);
+            kept.push(line);
+        }
+        pending.clear();
+    }
+    kept.append(&mut pending);
+    kept
 }
 
 /// The `[profile…]` tables of a workspace's `manifest`, each with its keys.
@@ -308,7 +328,9 @@ mod tests {
 
     use std::path::Path;
 
-    use super::{Landed, dependency_paths, inherited_workspace_tables, profiles_of};
+    use super::{
+        Landed, dependency_paths, inherited_workspace_tables, kept_declarations, profiles_of,
+    };
 
     #[test]
     fn a_workspace_hands_on_its_profiles_alone() {
@@ -334,6 +356,26 @@ mod tests {
         assert_eq!(
             dependency_paths(manifest),
             [Path::new("../../rydshift"), Path::new("../either_two")]
+        );
+    }
+
+    #[test]
+    fn a_dropped_module_takes_its_attributes_along() {
+        let declared = "#![feature(x)]\n#[cfg_attr(rydshift, checked)]\n/// Checked.\npub mod checked;\npub mod plain;\nmod shared;\n";
+        assert_eq!(
+            kept_declarations(declared, |module| module == "plain"),
+            ["#![feature(x)]", "pub mod plain;", "mod shared;"]
+        );
+        assert_eq!(
+            kept_declarations(declared, |_| true),
+            [
+                "#![feature(x)]",
+                "#[cfg_attr(rydshift, checked)]",
+                "/// Checked.",
+                "pub mod checked;",
+                "pub mod plain;",
+                "mod shared;"
+            ]
         );
     }
 

@@ -1,0 +1,4199 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, ErrorVtable, Result, Arguments, Argument, ErasedIteratorRecord, Ref, SliceMut, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/objects.rs", 69, 9);
+const panicSite1 = Location.at("tooling/testground/src/objects.rs", 181, 26);
+const panicSite2 = Location.at("tooling/testground/src/objects.rs", 181, 9);
+const panicSite3 = Location.at("tooling/testground/src/objects.rs", 193, 9);
+const panicSite4 = Location.at("tooling/testground/src/objects.rs", 201, 9);
+const panicSite5 = Location.at("tooling/testground/src/objects.rs", 319, 16);
+const panicSite6 = Location.at("tooling/testground/src/objects.rs", 320, 15);
+const panicSite7 = Location.at("tooling/testground/src/objects.rs", 324, 18);
+const panicSite8 = Location.at("tooling/testground/src/objects.rs", 326, 16);
+const panicSite9 = Location.at("tooling/testground/src/objects.rs", 333, 16);
+const panicSite10 = Location.at("tooling/testground/src/objects.rs", 397, 30);
+function dropGlue0(value: Person): void {
+	drop(value);
+}
+function dropGlue1(value: Dyn<unknown, Rc<unknown>>): void {
+	if (Rc.drop(value.data)) {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+function dropGlue2(value: Dyn<{
+	"name"(arg0: unknown): RustString;
+} & {
+	readonly Named: {
+		"name"(arg0: unknown): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}, Rc<unknown>>): void {
+	if (Rc.drop(value.data)) {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+function dropGlue3(value: Steps): void {
+	drop_2(value);
+}
+function dropGlue4(value: Dyn<{
+	"greet"(arg0: unknown): RustString;
+} & {
+	readonly Greeter: {
+		"greet"(arg0: unknown): RustString;
+	};
+	readonly Named: {
+		"name"(arg0: unknown): RustString;
+	};
+	readonly Display: {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}, Rc<unknown>>): void {
+	if (Rc.drop(value.data)) {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+function dropGlue6(value: Dyn<{
+	"bump"(arg0: unknown): number;
+	"total"(arg0: unknown): number;
+} & {
+	readonly Counter: {
+		"bump"(arg0: unknown): number;
+		"total"(arg0: unknown): number;
+	};
+	readonly Debug: {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}, RefCell<unknown>>): void {
+	Dyn.drop({
+		data: RefCell.intoInner(value.data),
+		layout: value.layout,
+		vtable: value.vtable
+	});
+}
+function dropGlue5(value: Dyn<{
+	"bump"(arg0: unknown): number;
+	"total"(arg0: unknown): number;
+} & {
+	readonly Counter: {
+		"bump"(arg0: unknown): number;
+		"total"(arg0: unknown): number;
+	};
+	readonly Debug: {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}, Rc<RefCell<unknown>>>): void {
+	if (Rc.drop(value.data)) {
+		dropGlue6({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+function dropGlue8(value: RefCell<Steps>): void {
+	dropGlue3(RefCell.intoInner(value));
+}
+function dropGlue7(value: Rc<RefCell<Steps>>): void {
+	if (Rc.drop(value)) {
+		dropGlue8(value.value);
+	}
+}
+function dropGlue9(value: Log): void {
+	drop_3(value);
+}
+function dropGlue11(value: Dyn<{
+	"seen"(arg0: unknown, arg1: number): undefined;
+} & {
+	readonly Observer: {
+		"seen"(arg0: unknown, arg1: number): undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}, Rc<unknown>>): void {
+	if (Rc.drop(value.data)) {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+function dropGlue10(value: Dyn<{
+	"seen"(arg0: unknown, arg1: number): undefined;
+} & {
+	readonly Observer: {
+		"seen"(arg0: unknown, arg1: number): undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}, Rc<unknown>>[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue11(element);
+	});
+}
+function dropGlue12(value: Dyn<{
+	"bump"(arg0: unknown): number;
+	"total"(arg0: unknown): number;
+} & {
+	readonly Counter: {
+		"bump"(arg0: unknown): number;
+		"total"(arg0: unknown): number;
+	};
+	readonly Debug: {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+function dropGlue13(value: Rc<Log>): void {
+	if (Rc.drop(value)) {
+		dropGlue9(value.value);
+	}
+}
+function dropGlue14(value: Dyn<{
+	"area"(arg0: unknown): number;
+	"name"(arg0: unknown): RustString;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+function dropGlue15(value: Dyn<{
+	"get"(arg0: unknown): number;
+	"count"(arg0: unknown): number | bigint;
+} & {
+	readonly Supply: {
+		"get"(arg0: unknown): number;
+		"count"(arg0: unknown): number | bigint;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+export function greet<Self>(self: Self, dictionary1: DynBound<Self, {
+	"name"(arg0: Self): RustString;
+}, {
+	"name"(arg0: Self): RustString;
+}>, dictionary2: {
+	"fmt"(value: Self, formatter: Formatter): unknown;
+}, dictionary4: DynBound<Self, {
+	"greet"(arg0: Self): RustString;
+	readonly named: DynBound<Self, {
+		"name"(arg0: Self): RustString;
+	}, {
+		"name"(arg0: Self): RustString;
+	}>;
+	readonly Display: {
+		"fmt"(value: Self, formatter: Formatter): unknown;
+	};
+}, {
+	"greet"(arg0: Self): RustString;
+	readonly named: DynBound<Self, {
+		"name"(arg0: Self): RustString;
+	}, {
+		"name"(arg0: Self): RustString;
+	}>;
+	readonly Display: {
+		"fmt"(value: Self, formatter: Formatter): unknown;
+	};
+}>, drop0?: (value: Self) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [RustString] = [dictionary1.name(self)] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["hello ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+type Person = {
+	0: RustString;
+};
+export function name(self: Person): RustString {
+	return RustString.Clone.clone(self[0]);
+}
+export function fmt(self: Person, formatter: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [RustString] = [self[0]] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["<", ">"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export function drop(self: Person): undefined {
+	let v!: Arguments;
+	const args: [RustString] = [self[0]] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function show(named: Dyn<{
+	"name"(arg0: unknown): RustString;
+} & {
+	readonly Named: {
+		"name"(arg0: unknown): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}>): RustString {
+	const dyn: Dyn<{
+		"name"(arg0: unknown): RustString;
+	} & {
+		readonly Named: {
+			"name"(arg0: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}> = deref(named);
+	return dyn.vtable.name(dyn.data);
+}
+function display(value: unknown): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [unknown] = [value] satisfies [unknown];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Dyn.Display as {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	}).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+type Steps = {
+	label: string;
+	count: number;
+};
+export function fmt2(self: Steps, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Steps", ["label", "count"], [self.label, self.count], [Str.Debug, U32.Debug]);
+}
+export function bump(self: Steps): number {
+	self.count = U32.add(self.count, 1, panicSite0);
+	return self.count;
+}
+export function total(self: Steps): number {
+	return self.count;
+}
+export function drop_2(self: Steps): undefined {
+	let v!: Arguments;
+	const args: [string, number] = [self.label, self.count] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"drop steps ",
+		" at ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function genericDebug<Value>(value: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+type Log = {
+	0: string;
+};
+export function seen(self: Log, value: number): undefined {
+	let v!: Arguments;
+	const args: [string, number] = [self[0], value] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function drop_3(self: Log): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop log ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function notify(observers: Dyn<{
+	"seen"(arg0: unknown, arg1: number): undefined;
+} & {
+	readonly Observer: {
+		"seen"(arg0: unknown, arg1: number): undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}, Rc<unknown>>[] | SliceMut<Dyn<{
+	"seen"(arg0: unknown, arg1: number): undefined;
+} & {
+	readonly Observer: {
+		"seen"(arg0: unknown, arg1: number): undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}, Rc<unknown>>>, value: number): undefined {
+	loop: for (const item of observers) {
+		const observer: Dyn<{
+			"seen"(arg0: unknown, arg1: number): undefined;
+		} & {
+			readonly Observer: {
+				"seen"(arg0: unknown, arg1: number): undefined;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+		}, Rc<unknown>> = item;
+		const fat: Dyn<{
+			"seen"(arg0: unknown, arg1: number): undefined;
+		} & {
+			readonly Observer: {
+				"seen"(arg0: unknown, arg1: number): undefined;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+		}, Rc<unknown>> = observer;
+		const dyn: Dyn<{
+			"seen"(arg0: unknown, arg1: number): undefined;
+		} & {
+			readonly Observer: {
+				"seen"(arg0: unknown, arg1: number): undefined;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+		}> = deref({
+			data: fat.data.value,
+			layout: fat.layout,
+			vtable: fat.vtable
+		});
+		dyn.vtable.seen(dyn.data, value);
+	}
+	return;
+}
+type Countdown = {
+	0: number;
+};
+export function next(self: Countdown): Option<number> {
+	const value: number = self[0];
+	const value2: number = U32.saturatingSub(self[0], 1);
+	self[0] = value2;
+	return Cmp.ne({
+		...U32.PartialEq,
+		isEq: true
+	}, value, 0) ? some(value) : null;
+}
+export function sourceName(self: Countdown): string {
+	return "countdown";
+}
+export function count<
+	Self,
+	Associated0
+>(self: Self, dictionary1: DynBound<Self, {
+	"get"(arg0: Self): Associated0;
+	"count"(arg0: Self): number | bigint;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, {
+	"get"(arg0: Self): Associated0;
+	"count"(arg0: Self): number | bigint;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}>, drop0?: (value: Self) => void): number | bigint {
+	return 1;
+}
+type One = {};
+export function get(self: One): number {
+	return 1;
+}
+type Words = {
+	0: RustString[];
+};
+export function get2(self: Words): RustString {
+	return RustString.joinBorrowed(self[0], " ", { borrow: (value: RustString) => {
+		return value.text;
+	} });
+}
+export function count2(self: Words): number | bigint {
+	return IntegerCrossing.wideHybrid(Vec.len(self[0]));
+}
+export function scaled<
+	Self,
+	T
+>(self: Self, by: T, dictionary1: {
+	"area"(arg0: Self): number;
+	"scaled"<T>(arg0: Self, arg1: T, dictionary3: {
+		readonly into: (value: T, at?: Location) => number;
+	}, drop1?: (value: T) => void): number;
+	"name"(arg0: Self): RustString;
+}, dictionary3: {
+	readonly into: (value: T, at?: Location) => number;
+}, drop0?: (value: Self) => void, drop1?: (value: T) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: number = dictionary1.area(self);
+			live = false;
+			return U32.Mul.mul(s, dictionary3.into(by, panicSite1), panicSite2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(by);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(by);
+					}
+				}
+			}
+		}
+	}
+}
+export function name2<Self>(self: Self, dictionary1: DynBound<Self, {
+	"area"(arg0: Self): number;
+	"name"(arg0: Self): RustString;
+}, {
+	"area"(arg0: Self): number;
+	"scaled"<T>(arg0: Self, arg1: T, dictionary3: {
+		readonly into: (value: T, at?: Location) => number;
+	}, drop1?: (value: T) => void): number;
+	"name"(arg0: Self): RustString;
+}>, drop0?: (value: Self) => void): RustString {
+	return RustString.from("shape");
+}
+type Square = {
+	0: number;
+};
+export function area(self: Square): number {
+	return U32.Mul.mul(self[0], self[0], panicSite3);
+}
+type Circle = {
+	0: number;
+};
+export function area2(self: Circle): number {
+	return U32.Mul.mul(U32.Mul.mul(3, self[0], panicSite4), self[0], panicSite4);
+}
+export function name3(self: Circle): RustString {
+	return RustString.from("circle");
+}
+function genericArea<T>(shape: T, dictionary1: DynBound<T, {
+	"area"(arg0: T): number;
+	"name"(arg0: T): RustString;
+}, {
+	"area"(arg0: T): number;
+	"scaled"<T_>(arg0: T, arg1: T_, dictionary3: {
+		readonly into: (value: T_, at?: Location) => number;
+	}, drop1?: (value: T_) => void): number;
+	"name"(arg0: T): RustString;
+}>, drop0?: (value: T) => void): number {
+	return dictionary1.area(shape);
+}
+type Family = {};
+export function parent(self: Family, value: number): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["parent ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function child(self: Family): string {
+	return "child";
+}
+type Rejected = {
+	0: number;
+};
+export function fmt3(self: Rejected, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Rejected", [self[0]], [I32.Debug]);
+}
+export function fmt4(self: Rejected, formatter: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["rejected ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export function description(self: {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]): string {
+	return "function";
+}
+function answer(): number {
+	return 42;
+}
+function check(value: number): Result<number, Dyn<ErrorVtable>> {
+	if (Cmp.lt(I32.PartialOrd, value, 0)) {
+		const vt = impl21;
+		return err({
+			data: { 0: value } satisfies Rejected,
+			layout: {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				name: "testground::objects::Rejected",
+				identity: "5308392f5a950a6497be79bc692e94fe",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Error: vt,
+				Debug: impl19,
+				Display: impl20
+			}
+		});
+	}
+	if ({
+		...I32.PartialEq,
+		isEq: true
+	}.eq(value, 0)) {
+		return err({
+			data: "zero is not allowed",
+			layout: void 0,
+			vtable: {
+				source: (value: string) => {
+					return null;
+				},
+				Error: { source: (value: string) => {
+					return null;
+				} },
+				Debug: Str.Debug,
+				Display: Str.Display
+			}
+		});
+	}
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "0"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	const try_: Result<number, ParseIntError> = I32.fromStr(v.text);
+	const vt2 = { source: (value: ParseIntError) => {
+		return null;
+	} };
+	if (!try_.ok) {
+		return err({ from: (value: ParseIntError) => {
+			return {
+				data: value,
+				layout: void 0,
+				vtable: {
+					...vt2,
+					Error: vt2,
+					Debug: ParseIntError.Debug,
+					Display: ParseIntError.Display
+				}
+			};
+		} }.from(try_.error));
+	}
+	const parsed: number = try_.value;
+	return ok(parsed);
+}
+function upcasts(): undefined {
+	const vt = impl3(impl0, impl1);
+	const greeter: Dyn<{
+		"greet"(arg0: unknown): RustString;
+	} & {
+		readonly Greeter: {
+			"greet"(arg0: unknown): RustString;
+		};
+		readonly Named: {
+			"name"(arg0: unknown): RustString;
+		};
+		readonly Display: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}> = {
+		data: { 0: RustString.from("ann") } satisfies Person,
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "testground::objects::Person",
+			identity: "0f5c4cae95544a0d08c6b05633dfc4c9",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Greeter: vt,
+			Named: impl0,
+			Display: impl1,
+			[Dyn.DROP_GLUE]: dropGlue0
+		}
+	};
+	let live = true;
+	{
+		let unwound8 = false;
+		try {
+			let v!: Arguments;
+			const dyn: Dyn<{
+				"greet"(arg0: unknown): RustString;
+			} & {
+				readonly Greeter: {
+					"greet"(arg0: unknown): RustString;
+				};
+				readonly Named: {
+					"name"(arg0: unknown): RustString;
+				};
+				readonly Display: {
+					"fmt"(value: unknown, formatter: Formatter): unknown;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}> = deref(greeter);
+			const s: RustString = dyn.vtable.greet(dyn.data);
+			const dyn2 = greeter;
+			const s2: RustString = s;
+			const s3: RustString = show({
+				data: dyn2.data,
+				layout: dyn2.layout,
+				vtable: {
+					...dyn2.vtable,
+					...dyn2.vtable.Named
+				}
+			});
+			const dyn3 = greeter;
+			const args: [RustString, RustString, RustString, Dyn<{
+				"greet"(arg0: unknown): RustString;
+			} & {
+				readonly Greeter: {
+					"greet"(arg0: unknown): RustString;
+				};
+				readonly Named: {
+					"name"(arg0: unknown): RustString;
+				};
+				readonly Display: {
+					"fmt"(value: unknown, formatter: Formatter): unknown;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}>] = [
+				s2,
+				s3,
+				display({
+					data: dyn3.data,
+					layout: dyn3.layout,
+					vtable: {
+						...dyn3.vtable,
+						...dyn3.vtable.Display
+					}
+				}),
+				greeter
+			] satisfies [RustString, RustString, RustString, Dyn<{
+				"greet"(arg0: unknown): RustString;
+			} & {
+				readonly Greeter: {
+					"greet"(arg0: unknown): RustString;
+				};
+				readonly Named: {
+					"name"(arg0: unknown): RustString;
+				};
+				readonly Display: {
+					"fmt"(value: unknown, formatter: Formatter): unknown;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}>];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], RustString.Display.fmt),
+				Fmt.arg(args[1], RustString.Display.fmt),
+				Fmt.arg(args[3], (Dyn.Display as {
+					"fmt"(value: Dyn<{
+						"greet"(arg0: unknown): RustString;
+					} & {
+						readonly Greeter: {
+							"greet"(arg0: unknown): RustString;
+						};
+						readonly Named: {
+							"name"(arg0: unknown): RustString;
+						};
+						readonly Display: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}>, formatter: Formatter): unknown;
+				}).fmt),
+				Fmt.arg(args[2], RustString.Display.fmt)
+			] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				" ",
+				" ",
+				"\n"
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v);
+			live = false;
+			const dyn4 = greeter;
+			const named: Dyn<{
+				"name"(arg0: unknown): RustString;
+			} & {
+				readonly Named: {
+					"name"(arg0: unknown): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}> = {
+				data: dyn4.data,
+				layout: dyn4.layout,
+				vtable: {
+					...dyn4.vtable,
+					...dyn4.vtable.Named
+				}
+			};
+			{
+				let unwound7 = false;
+				try {
+					let v2!: Arguments;
+					const dyn5: Dyn<{
+						"name"(arg0: unknown): RustString;
+					} & {
+						readonly Named: {
+							"name"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}> = deref(named);
+					const args3: [RustString] = [dyn5.vtable.name(dyn5.data)] satisfies [RustString];
+					const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["upcast box ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					const vt2 = impl3(impl0, impl1);
+					const counted: Dyn<{
+						"greet"(arg0: unknown): RustString;
+					} & {
+						readonly Greeter: {
+							"greet"(arg0: unknown): RustString;
+						};
+						readonly Named: {
+							"name"(arg0: unknown): RustString;
+						};
+						readonly Display: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}, Rc<unknown>> = {
+						data: Rc.new({ 0: RustString.from("rc") } satisfies Person),
+						layout: {
+							size: 24,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							},
+							copy: false,
+							freeze: true,
+							name: "testground::objects::Person",
+							identity: "0f5c4cae95544a0d08c6b05633dfc4c9",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt2,
+							Greeter: vt2,
+							Named: impl0,
+							Display: impl1,
+							[Dyn.DROP_GLUE]: dropGlue0
+						}
+					};
+					let live2 = true;
+					{
+						let unwound6 = false;
+						try {
+							const fat: Dyn<{
+								"greet"(arg0: unknown): RustString;
+							} & {
+								readonly Greeter: {
+									"greet"(arg0: unknown): RustString;
+								};
+								readonly Named: {
+									"name"(arg0: unknown): RustString;
+								};
+								readonly Display: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}, Rc<unknown>> = counted;
+							const pinned: Dyn<{
+								"greet"(arg0: unknown): RustString;
+							} & {
+								readonly Greeter: {
+									"greet"(arg0: unknown): RustString;
+								};
+								readonly Named: {
+									"name"(arg0: unknown): RustString;
+								};
+								readonly Display: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}, Rc<unknown>> = {
+								data: Rc.Clone<unknown>().clone(fat.data),
+								layout: fat.layout,
+								vtable: fat.vtable
+							};
+							let live3 = true;
+							{
+								let unwound5 = false;
+								try {
+									live3 = false;
+									const dyn6 = pinned;
+									const pinnedDisplay: Dyn<unknown, Rc<unknown>> = {
+										data: dyn6.data,
+										layout: dyn6.layout,
+										vtable: {
+											...dyn6.vtable,
+											...dyn6.vtable.Display
+										}
+									};
+									let live4 = true;
+									{
+										let unwound4 = false;
+										try {
+											live4 = false;
+											dropGlue1(pinnedDisplay);
+											const fat2: Dyn<{
+												"greet"(arg0: unknown): RustString;
+											} & {
+												readonly Greeter: {
+													"greet"(arg0: unknown): RustString;
+												};
+												readonly Named: {
+													"name"(arg0: unknown): RustString;
+												};
+												readonly Display: {
+													"fmt"(value: unknown, formatter: Formatter): unknown;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+											}, Rc<unknown>> = counted;
+											const dyn7 = {
+												data: Rc.Clone<unknown>().clone(fat2.data),
+												layout: fat2.layout,
+												vtable: fat2.vtable
+											};
+											const named2: Dyn<{
+												"name"(arg0: unknown): RustString;
+											} & {
+												readonly Named: {
+													"name"(arg0: unknown): RustString;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+											}, Rc<unknown>> = {
+												data: dyn7.data,
+												layout: dyn7.layout,
+												vtable: {
+													...dyn7.vtable,
+													...dyn7.vtable.Named
+												}
+											};
+											let live5 = true;
+											{
+												let unwound3 = false;
+												try {
+													live2 = false;
+													const dyn8 = counted;
+													const displayed: Dyn<unknown, Rc<unknown>> = {
+														data: dyn8.data,
+														layout: dyn8.layout,
+														vtable: {
+															...dyn8.vtable,
+															...dyn8.vtable.Display
+														}
+													};
+													{
+														let unwound2 = false;
+														try {
+															let v3!: Arguments;
+															const fat3: Dyn<{
+																"name"(arg0: unknown): RustString;
+															} & {
+																readonly Named: {
+																	"name"(arg0: unknown): RustString;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: unknown): void;
+															}, Rc<unknown>> = named2;
+															const dyn9: Dyn<{
+																"name"(arg0: unknown): RustString;
+															} & {
+																readonly Named: {
+																	"name"(arg0: unknown): RustString;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: unknown): void;
+															}> = deref({
+																data: fat3.data.value,
+																layout: fat3.layout,
+																vtable: fat3.vtable
+															});
+															const args5: [RustString, Dyn<unknown, Rc<unknown>>] = [dyn9.vtable.name(dyn9.data), displayed] satisfies [RustString, Dyn<unknown, Rc<unknown>>];
+															const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], Dyn.wrapped("Display", (inner) => {
+																return Rc.Display(inner);
+															}).fmt)] satisfies Argument[];
+															v3 = Fmt.compose([
+																"upcast rc ",
+																" ",
+																"\n"
+															], args6, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}, {
+																arg: 1,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v3);
+															live5 = false;
+															dropGlue2(named2);
+															const steps: Steps = {
+																label: "traced",
+																count: 5
+															} satisfies Steps;
+															{
+																let unwound = false;
+																try {
+																	const vt3 = impl6(impl5(impl4));
+																	const traced: Dyn<{} & {
+																		readonly TracedCounter: {};
+																		readonly Counter: {
+																			"bump"(arg0: unknown): number;
+																			"total"(arg0: unknown): number;
+																		};
+																		readonly Debug: {
+																			"fmt"(value: unknown, formatter: Formatter): unknown;
+																		} & {
+																			readonly trustedRandomAccess?: boolean | undefined;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}> = {
+																		data: steps,
+																		layout: {
+																			size: 24,
+																			align: 8,
+																			niche: {
+																				offset: 0,
+																				bytes: 8,
+																				start: 1n,
+																				end: 18446744073709551615n
+																			},
+																			copy: false,
+																			freeze: true,
+																			name: "testground::objects::Steps",
+																			identity: "1423ae5eac17654394b5eca3791f5b15",
+																			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																		},
+																		vtable: {
+																			...vt3,
+																			TracedCounter: vt3,
+																			Counter: impl5(impl4),
+																			Debug: impl4
+																		}
+																	};
+																	let v4!: Arguments;
+																	const args7: [RustString] = [genericDebug<Dyn<{} & {
+																		readonly TracedCounter: {};
+																		readonly Counter: {
+																			"bump"(arg0: unknown): number;
+																			"total"(arg0: unknown): number;
+																		};
+																		readonly Debug: {
+																			"fmt"(value: unknown, formatter: Formatter): unknown;
+																		} & {
+																			readonly trustedRandomAccess?: boolean | undefined;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}>>(traced, Dyn.Debug as {
+																		"fmt"(value: Dyn<{} & {
+																			readonly TracedCounter: {};
+																			readonly Counter: {
+																				"bump"(arg0: unknown): number;
+																				"total"(arg0: unknown): number;
+																			};
+																			readonly Debug: {
+																				"fmt"(value: unknown, formatter: Formatter): unknown;
+																			} & {
+																				readonly trustedRandomAccess?: boolean | undefined;
+																			};
+																		} & {
+																			[Dyn.DROP_GLUE]?(value: unknown): void;
+																		}>, formatter: Formatter): unknown;
+																	} & {
+																		readonly trustedRandomAccess?: boolean | undefined;
+																	}, (value: Dyn<{} & {
+																		readonly TracedCounter: {};
+																		readonly Counter: {
+																			"bump"(arg0: unknown): number;
+																			"total"(arg0: unknown): number;
+																		};
+																		readonly Debug: {
+																			"fmt"(value: unknown, formatter: Formatter): unknown;
+																		} & {
+																			readonly trustedRandomAccess?: boolean | undefined;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}>): void => {
+																		Dyn.drop(value);
+																	})] satisfies [RustString];
+																	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
+																	v4 = Fmt.compose(["transitive debug ", "\n"], args8, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v4);
+																	let countdown: Countdown = { 0: 3 } satisfies Countdown;
+																	const vt4 = impl12(impl11(impl10));
+																	const layered: Dyn<{} & {
+																		readonly LayeredSource: {};
+																		readonly Source: {
+																			"sourceName"(arg0: unknown): string;
+																		};
+																		readonly Iterator: {
+																			"next"(iterator: unknown): Option<number>;
+																			"sizeHint"?(iterator: unknown): [number | bigint, Option<number | bigint>];
+																			"count"?(iterator: unknown): number | bigint;
+																			"last"?(iterator: unknown): Option<number>;
+																			"nth"?(iterator: unknown, index: number | bigint): Option<number>;
+																			"fold"?<Folded>(iterator: unknown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+																		} & {
+																			readonly Item_drop?: ((value: number) => void) | undefined;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}> = {
+																		data: countdown,
+																		layout: {
+																			size: 4,
+																			align: 4,
+																			copy: false,
+																			freeze: true,
+																			name: "testground::objects::Countdown",
+																			identity: "f73e7a58efad0788f2a42930082554b7",
+																			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																		},
+																		vtable: {
+																			...vt4,
+																			LayeredSource: vt4,
+																			Source: impl11(impl10),
+																			Iterator: impl10
+																		}
+																	};
+																	let v5!: Arguments;
+																	const dyn10: Dyn<{} & {
+																		readonly LayeredSource: {};
+																		readonly Source: {
+																			"sourceName"(arg0: unknown): string;
+																		};
+																		readonly Iterator: {
+																			"next"(iterator: unknown): Option<number>;
+																			"sizeHint"?(iterator: unknown): [number | bigint, Option<number | bigint>];
+																			"count"?(iterator: unknown): number | bigint;
+																			"last"?(iterator: unknown): Option<number>;
+																			"nth"?(iterator: unknown, index: number | bigint): Option<number>;
+																			"fold"?<Folded>(iterator: unknown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+																		} & {
+																			readonly Item_drop?: ((value: number) => void) | undefined;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}> = deref(layered);
+																	const s4: string = dyn10.vtable.Source.sourceName(dyn10.data);
+																	const dyn11: Dyn<{} & {
+																		readonly LayeredSource: {};
+																		readonly Source: {
+																			"sourceName"(arg0: unknown): string;
+																		};
+																		readonly Iterator: {
+																			"next"(iterator: unknown): Option<number>;
+																			"sizeHint"?(iterator: unknown): [number | bigint, Option<number | bigint>];
+																			"count"?(iterator: unknown): number | bigint;
+																			"last"?(iterator: unknown): Option<number>;
+																			"nth"?(iterator: unknown, index: number | bigint): Option<number>;
+																			"fold"?<Folded>(iterator: unknown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+																		} & {
+																			readonly Item_drop?: ((value: number) => void) | undefined;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}> = layered;
+																	const args9: [string, Option<number>] = [s4, Iter.next(Iter.fromRecordHybrid(dyn11.data, dyn11.vtable.Iterator))] satisfies [string, Option<number>];
+																	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+																	v5 = Fmt.compose([
+																		"",
+																		" ",
+																		"\n"
+																	], args10, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}, {
+																		arg: 1,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v5);
+																	const dyn12 = layered;
+																	const source: Dyn<{
+																		"sourceName"(arg0: unknown): string;
+																	} & {
+																		readonly Source: {
+																			"sourceName"(arg0: unknown): string;
+																		};
+																		readonly Iterator: {
+																			"next"(iterator: unknown): Option<number>;
+																			"sizeHint"?(iterator: unknown): [number | bigint, Option<number | bigint>];
+																			"count"?(iterator: unknown): number | bigint;
+																			"last"?(iterator: unknown): Option<number>;
+																			"nth"?(iterator: unknown, index: number | bigint): Option<number>;
+																			"fold"?<Folded>(iterator: unknown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+																		} & {
+																			readonly Item_drop?: ((value: number) => void) | undefined;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}> = {
+																		data: dyn12.data,
+																		layout: dyn12.layout,
+																		vtable: {
+																			...dyn12.vtable,
+																			...dyn12.vtable.Source
+																		}
+																	};
+																	const dyn13 = source;
+																	const iterator: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+																		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}> = {
+																		data: dyn13.data,
+																		layout: dyn13.layout,
+																		vtable: {
+																			...dyn13.vtable,
+																			...dyn13.vtable.Iterator
+																		}
+																	};
+																	let v6!: Arguments;
+																	const dyn14: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+																		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}> = deref(iterator);
+																	const args11: [Option<number>] = [Iter.next(Iter.fromRecordHybrid(dyn14.data, dyn14.vtable.Iterator))] satisfies [Option<number>];
+																	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+																	v6 = Fmt.compose(["upcast iterator ", "\n"], args12, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v6);
+																	const vt5 = impl18(impl17);
+																	const child2: Dyn<{
+																		"child"(arg0: unknown): string;
+																	} & {
+																		readonly Child: {
+																			"child"(arg0: unknown): string;
+																		};
+																		readonly Parent: {
+																			"parent"(arg0: unknown, arg1: number): RustString;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}> = {
+																		data: {} satisfies Family,
+																		layout: {
+																			size: 0,
+																			align: 1,
+																			copy: false,
+																			freeze: true,
+																			name: "testground::objects::Family",
+																			identity: "8517cd4232882357c776b315efc607a5",
+																			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																		},
+																		vtable: {
+																			...vt5,
+																			Child: vt5,
+																			Parent: impl17
+																		}
+																	};
+																	const dyn15 = child2;
+																	const parent2: Dyn<{
+																		"parent"(arg0: unknown, arg1: number): RustString;
+																	} & {
+																		readonly Parent: {
+																			"parent"(arg0: unknown, arg1: number): RustString;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}> = {
+																		data: dyn15.data,
+																		layout: dyn15.layout,
+																		vtable: {
+																			...dyn15.vtable,
+																			...dyn15.vtable.Parent
+																		}
+																	};
+																	let v7!: Arguments;
+																	const dyn16: Dyn<{
+																		"child"(arg0: unknown): string;
+																	} & {
+																		readonly Child: {
+																			"child"(arg0: unknown): string;
+																		};
+																		readonly Parent: {
+																			"parent"(arg0: unknown, arg1: number): RustString;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}> = deref(child2);
+																	const s5: string = dyn16.vtable.child(dyn16.data);
+																	const dyn17: Dyn<{
+																		"child"(arg0: unknown): string;
+																	} & {
+																		readonly Child: {
+																			"child"(arg0: unknown): string;
+																		};
+																		readonly Parent: {
+																			"parent"(arg0: unknown, arg1: number): RustString;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}> = deref(child2);
+																	const s6: string = s5;
+																	const s7: RustString = dyn17.vtable.Parent.parent(dyn17.data, 7);
+																	const dyn18: Dyn<{
+																		"parent"(arg0: unknown, arg1: number): RustString;
+																	} & {
+																		readonly Parent: {
+																			"parent"(arg0: unknown, arg1: number): RustString;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																	}> = deref(parent2);
+																	const args13: [string, RustString, RustString] = [
+																		s6,
+																		s7,
+																		dyn18.vtable.parent(dyn18.data, 8)
+																	] satisfies [string, RustString, RustString];
+																	const args14: Argument[] = [
+																		Fmt.arg(args13[0], Str.Display.fmt),
+																		Fmt.arg(args13[1], RustString.Display.fmt),
+																		Fmt.arg(args13[2], RustString.Display.fmt)
+																	] satisfies Argument[];
+																	v7 = Fmt.compose([
+																		"",
+																		" ",
+																		" ",
+																		"\n"
+																	], args14, [
+																		{
+																			arg: 0,
+																			fill: " ",
+																			align: null,
+																			sign: null,
+																			alternate: false,
+																			zeroPad: false,
+																			width: null,
+																			precision: null,
+																			debugHex: null
+																		},
+																		{
+																			arg: 1,
+																			fill: " ",
+																			align: null,
+																			sign: null,
+																			alternate: false,
+																			zeroPad: false,
+																			width: null,
+																			precision: null,
+																			debugHex: null
+																		},
+																		{
+																			arg: 2,
+																			fill: " ",
+																			align: null,
+																			sign: null,
+																			alternate: false,
+																			zeroPad: false,
+																			width: null,
+																			precision: null,
+																			debugHex: null
+																		}
+																	]);
+																	print(v7);
+																	return;
+																} catch (thrown) {
+																	unwound = true;
+																	unwinding(thrown, () => {
+																		dropGlue3(steps);
+																	});
+																	throw thrown;
+																} finally {
+																	if (!unwound) {
+																		dropGlue3(steps);
+																	}
+																}
+															}
+														} catch (thrown2) {
+															unwound2 = true;
+															unwinding(thrown2, () => {
+																dropGlue1(displayed);
+															});
+															throw thrown2;
+														} finally {
+															if (!unwound2) {
+																dropGlue1(displayed);
+															}
+														}
+													}
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
+														if (live5) {
+															dropGlue2(named2);
+														}
+													});
+													throw thrown3;
+												} finally {
+													if (!unwound3) {
+														if (live5) {
+															dropGlue2(named2);
+														}
+													}
+												}
+											}
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												if (live4) {
+													dropGlue1(pinnedDisplay);
+												}
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												if (live4) {
+													dropGlue1(pinnedDisplay);
+												}
+											}
+										}
+									}
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live3) {
+											dropGlue4(pinned);
+										}
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										if (live3) {
+											dropGlue4(pinned);
+										}
+									}
+								}
+							}
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (live2) {
+									dropGlue4(counted);
+								}
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								if (live2) {
+									dropGlue4(counted);
+								}
+							}
+						}
+					}
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						Dyn.drop(named);
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						Dyn.drop(named);
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (live) {
+					Dyn.drop(greeter);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (live) {
+					Dyn.drop(greeter);
+				}
+			}
+		}
+	}
+}
+function shared(): undefined {
+	const concrete: Rc<RefCell<Steps>> = Rc.new(RefCell.new({
+		label: "walk",
+		count: 0
+	} satisfies Steps));
+	let live = true;
+	{
+		let unwound13 = false;
+		try {
+			const vt = impl5(impl4);
+			const shared2: Dyn<{
+				"bump"(arg0: unknown): number;
+				"total"(arg0: unknown): number;
+			} & {
+				readonly Counter: {
+					"bump"(arg0: unknown): number;
+					"total"(arg0: unknown): number;
+				};
+				readonly Debug: {
+					"fmt"(value: unknown, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}, Rc<RefCell<unknown>>> = {
+				data: Rc.Clone<RefCell<Steps>>().clone(concrete),
+				layout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: false,
+					freeze: true,
+					name: "testground::objects::Steps",
+					identity: "1423ae5eac17654394b5eca3791f5b15",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt,
+					Counter: vt,
+					Debug: impl4,
+					[Dyn.DROP_GLUE]: dropGlue3
+				}
+			};
+			let live2 = true;
+			{
+				let unwound12 = false;
+				try {
+					const fat: Dyn<{
+						"bump"(arg0: unknown): number;
+						"total"(arg0: unknown): number;
+					} & {
+						readonly Counter: {
+							"bump"(arg0: unknown): number;
+							"total"(arg0: unknown): number;
+						};
+						readonly Debug: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}, Rc<RefCell<unknown>>> = shared2;
+					const again: Dyn<{
+						"bump"(arg0: unknown): number;
+						"total"(arg0: unknown): number;
+					} & {
+						readonly Counter: {
+							"bump"(arg0: unknown): number;
+							"total"(arg0: unknown): number;
+						};
+						readonly Debug: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}, Rc<RefCell<unknown>>> = {
+						data: Rc.Clone<RefCell<unknown>>().clone(fat.data),
+						layout: fat.layout,
+						vtable: fat.vtable
+					};
+					let live3 = true;
+					{
+						let unwound11 = false;
+						try {
+							let tmp!: Dyn<{
+								"bump"(arg0: unknown): number;
+								"total"(arg0: unknown): number;
+							} & {
+								readonly Counter: {
+									"bump"(arg0: unknown): number;
+									"total"(arg0: unknown): number;
+								};
+								readonly Debug: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}, BorrowRefMut<unknown>> | undefined;
+							let tmp2!: Dyn<{
+								"bump"(arg0: unknown): number;
+								"total"(arg0: unknown): number;
+							} & {
+								readonly Counter: {
+									"bump"(arg0: unknown): number;
+									"total"(arg0: unknown): number;
+								};
+								readonly Debug: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}, BorrowRefMut<unknown>> | undefined;
+							{
+								let unwound = false;
+								try {
+									let v!: Arguments;
+									const fat2: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, Rc<RefCell<unknown>>> = shared2;
+									const fat3: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, RefCell<unknown>> = {
+										data: fat2.data.value,
+										layout: fat2.layout,
+										vtable: fat2.vtable
+									};
+									const t: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, BorrowRefMut<unknown>> = {
+										data: RefCell.borrowMut(fat3.data, panicSite5),
+										layout: fat3.layout,
+										vtable: fat3.vtable
+									};
+									tmp = t;
+									const fat4: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, BorrowRefMut<unknown>> = deref(t);
+									const dyn: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}> = deref({
+										data: fat4.data.v,
+										layout: fat4.layout,
+										vtable: fat4.vtable
+									});
+									const s: number = dyn.vtable.bump(dyn.data);
+									const fat5: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, Rc<RefCell<unknown>>> = again;
+									const fat6: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, RefCell<unknown>> = {
+										data: fat5.data.value,
+										layout: fat5.layout,
+										vtable: fat5.vtable
+									};
+									const t2: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, BorrowRefMut<unknown>> = {
+										data: RefCell.borrowMut(fat6.data, panicSite6),
+										layout: fat6.layout,
+										vtable: fat6.vtable
+									};
+									tmp2 = t2;
+									const fat7: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, BorrowRefMut<unknown>> = deref(t2);
+									const dyn2: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}> = deref({
+										data: fat7.data.v,
+										layout: fat7.layout,
+										vtable: fat7.vtable
+									});
+									const args: [number, number] = [s, dyn2.vtable.bump(dyn2.data)] satisfies [number, number];
+									const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+									v = Fmt.compose([
+										"bump ",
+										" ",
+										"\n"
+									], args2, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v);
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										let failure!: unknown;
+										try {
+											if (tmp2 !== void 0) {
+												BorrowRefMut.drop(tmp2.data);
+											}
+										} catch (error) {
+											failure = continued(failure, error);
+										}
+										try {
+											if (tmp !== void 0) {
+												BorrowRefMut.drop(tmp.data);
+											}
+										} catch (error2) {
+											failure = continued(failure, error2);
+										}
+										if (failure !== void 0) {
+											throw continueUnwinding(failure);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										let failure!: unknown;
+										try {
+											if (tmp2 !== void 0) {
+												BorrowRefMut.drop(tmp2.data);
+											}
+										} catch (error) {
+											failure = continued(failure, error);
+										}
+										try {
+											if (tmp !== void 0) {
+												BorrowRefMut.drop(tmp.data);
+											}
+										} catch (error2) {
+											failure = continued(failure, error2);
+										}
+										if (failure !== void 0) {
+											throw continueUnwinding(failure);
+										}
+									}
+								}
+							}
+							let tmp3!: BorrowRef<Steps> | undefined;
+							let tmp4!: Dyn<{
+								"bump"(arg0: unknown): number;
+								"total"(arg0: unknown): number;
+							} & {
+								readonly Counter: {
+									"bump"(arg0: unknown): number;
+									"total"(arg0: unknown): number;
+								};
+								readonly Debug: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}, BorrowRef<unknown>> | undefined;
+							{
+								let unwound2 = false;
+								try {
+									let v2!: Arguments;
+									const t3: BorrowRef<Steps> = RefCell.borrow(concrete.value, panicSite7);
+									tmp3 = t3;
+									const s2: number = t3.v.count;
+									const s3: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(concrete));
+									const fat8: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, Rc<RefCell<unknown>>> = shared2;
+									const fat9: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, RefCell<unknown>> = {
+										data: fat8.data.value,
+										layout: fat8.layout,
+										vtable: fat8.vtable
+									};
+									const t4: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, BorrowRef<unknown>> = {
+										data: RefCell.borrow(fat9.data, panicSite8),
+										layout: fat9.layout,
+										vtable: fat9.vtable
+									};
+									tmp4 = t4;
+									const args3: [number, number | bigint, Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, BorrowRef<unknown>>] = [
+										s2,
+										s3,
+										t4
+									] satisfies [number, number | bigint, Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, BorrowRef<unknown>>];
+									const args4: Argument[] = [
+										Fmt.arg(args3[0], U32.Display.fmt),
+										Fmt.arg(args3[1], Usize.Display.fmt),
+										Fmt.arg(args3[2], Dyn.wrapped("Debug", (inner) => {
+											return BorrowRef.Debug(inner);
+										}).fmt)
+									] satisfies Argument[];
+									v2 = Fmt.compose([
+										"concrete sees ",
+										" with ",
+										" owners ",
+										"\n"
+									], args4, [
+										{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 2,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}
+									]);
+									print(v2);
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										let failure2!: unknown;
+										try {
+											if (tmp4 !== void 0) {
+												BorrowRef.drop(tmp4.data);
+											}
+										} catch (error3) {
+											failure2 = continued(failure2, error3);
+										}
+										try {
+											if (tmp3 !== void 0) {
+												BorrowRef.drop(tmp3);
+											}
+										} catch (error4) {
+											failure2 = continued(failure2, error4);
+										}
+										if (failure2 !== void 0) {
+											throw continueUnwinding(failure2);
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										let failure2!: unknown;
+										try {
+											if (tmp4 !== void 0) {
+												BorrowRef.drop(tmp4.data);
+											}
+										} catch (error3) {
+											failure2 = continued(failure2, error3);
+										}
+										try {
+											if (tmp3 !== void 0) {
+												BorrowRef.drop(tmp3);
+											}
+										} catch (error4) {
+											failure2 = continued(failure2, error4);
+										}
+										if (failure2 !== void 0) {
+											throw continueUnwinding(failure2);
+										}
+									}
+								}
+							}
+							live3 = false;
+							dropGlue5(again);
+							live = false;
+							dropGlue7(concrete);
+							let tmp5!: Dyn<{
+								"bump"(arg0: unknown): number;
+								"total"(arg0: unknown): number;
+							} & {
+								readonly Counter: {
+									"bump"(arg0: unknown): number;
+									"total"(arg0: unknown): number;
+								};
+								readonly Debug: {
+									"fmt"(value: unknown, formatter: Formatter): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}, BorrowRef<unknown>> | undefined;
+							{
+								let unwound3 = false;
+								try {
+									let v3!: Arguments;
+									const fat10: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, Rc<RefCell<unknown>>> = shared2;
+									const s4: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(fat10.data));
+									const fat11: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, Rc<RefCell<unknown>>> = shared2;
+									const fat12: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, RefCell<unknown>> = {
+										data: fat11.data.value,
+										layout: fat11.layout,
+										vtable: fat11.vtable
+									};
+									const t5: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, BorrowRef<unknown>> = {
+										data: RefCell.borrow(fat12.data, panicSite9),
+										layout: fat12.layout,
+										vtable: fat12.vtable
+									};
+									tmp5 = t5;
+									const fat13: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, BorrowRef<unknown>> = t5;
+									const dyn3: Dyn<{
+										"bump"(arg0: unknown): number;
+										"total"(arg0: unknown): number;
+									} & {
+										readonly Counter: {
+											"bump"(arg0: unknown): number;
+											"total"(arg0: unknown): number;
+										};
+										readonly Debug: {
+											"fmt"(value: unknown, formatter: Formatter): unknown;
+										} & {
+											readonly trustedRandomAccess?: boolean | undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}> = deref({
+										data: fat13.data.v,
+										layout: fat13.layout,
+										vtable: fat13.vtable
+									});
+									const args5: [number | bigint, number] = [s4, dyn3.vtable.total(dyn3.data)] satisfies [number | bigint, number];
+									const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
+									v3 = Fmt.compose([
+										"owners left ",
+										" total ",
+										"\n"
+									], args6, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v3);
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (tmp5 !== void 0) {
+											BorrowRef.drop(tmp5.data);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (tmp5 !== void 0) {
+											BorrowRef.drop(tmp5.data);
+										}
+									}
+								}
+							}
+							live2 = false;
+							dropGlue5(shared2);
+							const log: Rc<Log> = Rc.new({ 0: "log" } satisfies Log);
+							{
+								let unwound10 = false;
+								try {
+									const s5: unknown = Vec.new() satisfies unknown;
+									const vt2 = impl8;
+									let observers: Dyn<{
+										"seen"(arg0: unknown, arg1: number): undefined;
+									} & {
+										readonly Observer: {
+											"seen"(arg0: unknown, arg1: number): undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, Rc<unknown>>[] = Vec.made([{
+										data: Rc.Clone<Log>().clone(log),
+										layout: {
+											size: 16,
+											align: 8,
+											niche: {
+												offset: 0,
+												bytes: 8,
+												start: 1n,
+												end: 18446744073709551615n
+											},
+											copy: false,
+											freeze: true,
+											name: "testground::objects::Log",
+											identity: "6d79bf5c4a2f266e14842afbbaf26000",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										},
+										vtable: {
+											...vt2,
+											Observer: vt2,
+											[Dyn.DROP_GLUE]: dropGlue9
+										}
+									}] satisfies Dyn<{
+										"seen"(arg0: unknown, arg1: number): undefined;
+									} & {
+										readonly Observer: {
+											"seen"(arg0: unknown, arg1: number): undefined;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}, Rc<unknown>>[], {
+										size: 16,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										},
+										copy: false,
+										freeze: true,
+										name: "alloc::rcs::rc::Rc<dyn testground::objects::Observer>",
+										identity: "d57046b6e2d6272e9370f66fb347d1b0",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
+									let live4 = true;
+									{
+										let unwound9 = false;
+										try {
+											const s6: Dyn<{
+												"seen"(arg0: unknown, arg1: number): undefined;
+											} & {
+												readonly Observer: {
+													"seen"(arg0: unknown, arg1: number): undefined;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+											}, Rc<unknown>>[] = observers;
+											const vt3 = impl8;
+											Vec.push(s6, {
+												data: Rc.new({ 0: "second" } satisfies Log),
+												layout: {
+													size: 16,
+													align: 8,
+													niche: {
+														offset: 0,
+														bytes: 8,
+														start: 1n,
+														end: 18446744073709551615n
+													},
+													copy: false,
+													freeze: true,
+													name: "testground::objects::Log",
+													identity: "6d79bf5c4a2f266e14842afbbaf26000",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+												},
+												vtable: {
+													...vt3,
+													Observer: vt3,
+													[Dyn.DROP_GLUE]: dropGlue9
+												}
+											});
+											notify(observers, 7);
+											let v4!: Arguments;
+											const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(log))] satisfies [number | bigint];
+											const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+											v4 = Fmt.compose(["count ", "\n"], args8, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v4);
+											live4 = false;
+											dropGlue10(observers);
+											let v5!: Arguments;
+											const args9: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(log))] satisfies [number | bigint];
+											const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+											v5 = Fmt.compose(["count ", "\n"], args10, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v5);
+											const s8: unknown = Vec.new() satisfies unknown;
+											const vt4 = impl5(impl4);
+											const held: Dyn<{
+												"bump"(arg0: unknown): number;
+												"total"(arg0: unknown): number;
+											} & {
+												readonly Counter: {
+													"bump"(arg0: unknown): number;
+													"total"(arg0: unknown): number;
+												};
+												readonly Debug: {
+													"fmt"(value: unknown, formatter: Formatter): unknown;
+												} & {
+													readonly trustedRandomAccess?: boolean | undefined;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+											}> = {
+												data: {
+													label: "first",
+													count: 1
+												} satisfies Steps,
+												layout: {
+													size: 24,
+													align: 8,
+													niche: {
+														offset: 0,
+														bytes: 8,
+														start: 1n,
+														end: 18446744073709551615n
+													},
+													copy: false,
+													freeze: true,
+													name: "testground::objects::Steps",
+													identity: "1423ae5eac17654394b5eca3791f5b15",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+												},
+												vtable: {
+													...vt4,
+													Counter: vt4,
+													Debug: impl4,
+													[Dyn.DROP_GLUE]: dropGlue3
+												}
+											};
+											let s7!: Dyn<{
+												"bump"(arg0: unknown): number;
+												"total"(arg0: unknown): number;
+											} & {
+												readonly Counter: {
+													"bump"(arg0: unknown): number;
+													"total"(arg0: unknown): number;
+												};
+												readonly Debug: {
+													"fmt"(value: unknown, formatter: Formatter): unknown;
+												} & {
+													readonly trustedRandomAccess?: boolean | undefined;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+											}>;
+											let live5 = true;
+											{
+												let unwound4 = false;
+												try {
+													const vt5 = impl5(impl4);
+													s7 = {
+														data: {
+															label: "second",
+															count: 2
+														} satisfies Steps,
+														layout: {
+															size: 24,
+															align: 8,
+															niche: {
+																offset: 0,
+																bytes: 8,
+																start: 1n,
+																end: 18446744073709551615n
+															},
+															copy: false,
+															freeze: true,
+															name: "testground::objects::Steps",
+															identity: "1423ae5eac17654394b5eca3791f5b15",
+															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+														},
+														vtable: {
+															...vt5,
+															Counter: vt5,
+															Debug: impl4,
+															[Dyn.DROP_GLUE]: dropGlue3
+														}
+													};
+													live5 = false;
+												} catch (thrown4) {
+													unwound4 = true;
+													unwinding(thrown4, () => {
+														if (live5) {
+															Dyn.drop(held);
+														}
+													});
+													throw thrown4;
+												} finally {
+													if (!unwound4) {
+														if (live5) {
+															Dyn.drop(held);
+														}
+													}
+												}
+											}
+											const counters: Dyn<{
+												"bump"(arg0: unknown): number;
+												"total"(arg0: unknown): number;
+											} & {
+												readonly Counter: {
+													"bump"(arg0: unknown): number;
+													"total"(arg0: unknown): number;
+												};
+												readonly Debug: {
+													"fmt"(value: unknown, formatter: Formatter): unknown;
+												} & {
+													readonly trustedRandomAccess?: boolean | undefined;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+											}>[] = Vec.made([held, s7] satisfies Dyn<{
+												"bump"(arg0: unknown): number;
+												"total"(arg0: unknown): number;
+											} & {
+												readonly Counter: {
+													"bump"(arg0: unknown): number;
+													"total"(arg0: unknown): number;
+												};
+												readonly Debug: {
+													"fmt"(value: unknown, formatter: Formatter): unknown;
+												} & {
+													readonly trustedRandomAccess?: boolean | undefined;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+											}>[], {
+												size: 16,
+												align: 8,
+												niche: {
+													offset: 0,
+													bytes: 8,
+													start: 1n,
+													end: 18446744073709551615n
+												},
+												copy: false,
+												freeze: true,
+												name: "alloc::boxed::Box<dyn testground::objects::Counter>",
+												identity: "37812e575ad3995990892c38e958057e",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											});
+											{
+												let unwound8 = false;
+												try {
+													let v6!: Arguments;
+													const args11: [number[]] = [Iter.collectVec(Iter.map(Vec.iter(counters), (counter: Dyn<{
+														"bump"(arg0: unknown): number;
+														"total"(arg0: unknown): number;
+													} & {
+														readonly Counter: {
+															"bump"(arg0: unknown): number;
+															"total"(arg0: unknown): number;
+														};
+														readonly Debug: {
+															"fmt"(value: unknown, formatter: Formatter): unknown;
+														} & {
+															readonly trustedRandomAccess?: boolean | undefined;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+													}>): number => {
+														const dyn4: Dyn<{
+															"bump"(arg0: unknown): number;
+															"total"(arg0: unknown): number;
+														} & {
+															readonly Counter: {
+																"bump"(arg0: unknown): number;
+																"total"(arg0: unknown): number;
+															};
+															readonly Debug: {
+																"fmt"(value: unknown, formatter: Formatter): unknown;
+															} & {
+																readonly trustedRandomAccess?: boolean | undefined;
+															};
+														} & {
+															[Dyn.DROP_GLUE]?(value: unknown): void;
+														}> = deref(counter);
+														return dyn4.vtable.total(dyn4.data);
+													}), void 0, {
+														size: 4,
+														align: 4,
+														copy: true,
+														freeze: true,
+														name: "u32",
+														identity: "79f19461b401588885a89e43144b08f1",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													})] satisfies [number[]];
+													const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+													v6 = Fmt.compose(["totals ", "\n"], args12, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v6);
+													let borrowed: Steps = {
+														label: "borrowed upcast",
+														count: 4
+													} satisfies Steps;
+													{
+														let unwound7 = false;
+														try {
+															const vt6 = impl5(impl4);
+															const counter2: Dyn<{
+																"bump"(arg0: unknown): number;
+																"total"(arg0: unknown): number;
+															} & {
+																readonly Counter: {
+																	"bump"(arg0: unknown): number;
+																	"total"(arg0: unknown): number;
+																};
+																readonly Debug: {
+																	"fmt"(value: unknown, formatter: Formatter): unknown;
+																} & {
+																	readonly trustedRandomAccess?: boolean | undefined;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: unknown): void;
+															}> = {
+																data: borrowed,
+																layout: {
+																	size: 24,
+																	align: 8,
+																	niche: {
+																		offset: 0,
+																		bytes: 8,
+																		start: 1n,
+																		end: 18446744073709551615n
+																	},
+																	copy: false,
+																	freeze: true,
+																	name: "testground::objects::Steps",
+																	identity: "1423ae5eac17654394b5eca3791f5b15",
+																	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																},
+																vtable: {
+																	...vt6,
+																	Counter: vt6,
+																	Debug: impl4
+																}
+															};
+															const dyn5 = counter2;
+															const debug: unknown = {
+																data: dyn5.data,
+																layout: dyn5.layout,
+																vtable: {
+																	...dyn5.vtable,
+																	...dyn5.vtable.Debug
+																}
+															};
+															let v7!: Arguments;
+															const args13: [unknown] = [debug] satisfies [unknown];
+															const args14: Argument[] = [Fmt.arg(args13[0], (Dyn.Debug as {
+																"fmt"(value: unknown, formatter: Formatter): unknown;
+															} & {
+																readonly trustedRandomAccess?: boolean | undefined;
+															}).fmt)] satisfies Argument[];
+															v7 = Fmt.compose(["mutable debug ", "\n"], args14, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v7);
+															const vt7 = impl5(impl4);
+															const boxed: Dyn<{
+																"bump"(arg0: unknown): number;
+																"total"(arg0: unknown): number;
+															} & {
+																readonly Counter: {
+																	"bump"(arg0: unknown): number;
+																	"total"(arg0: unknown): number;
+																};
+																readonly Debug: {
+																	"fmt"(value: unknown, formatter: Formatter): unknown;
+																} & {
+																	readonly trustedRandomAccess?: boolean | undefined;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: unknown): void;
+															}> = {
+																data: {
+																	label: "upcast",
+																	count: 3
+																} satisfies Steps,
+																layout: {
+																	size: 24,
+																	align: 8,
+																	niche: {
+																		offset: 0,
+																		bytes: 8,
+																		start: 1n,
+																		end: 18446744073709551615n
+																	},
+																	copy: false,
+																	freeze: true,
+																	name: "testground::objects::Steps",
+																	identity: "1423ae5eac17654394b5eca3791f5b15",
+																	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																},
+																vtable: {
+																	...vt7,
+																	Counter: vt7,
+																	Debug: impl4,
+																	[Dyn.DROP_GLUE]: dropGlue3
+																}
+															};
+															let live6 = true;
+															{
+																let unwound6 = false;
+																try {
+																	live6 = false;
+																	const dyn6 = boxed;
+																	const debug2: unknown = {
+																		data: dyn6.data,
+																		layout: dyn6.layout,
+																		vtable: {
+																			...dyn6.vtable,
+																			...dyn6.vtable.Debug
+																		}
+																	};
+																	{
+																		let unwound5 = false;
+																		try {
+																			let v8!: Arguments;
+																			const args15: [unknown] = [debug2] satisfies [unknown];
+																			const args16: Argument[] = [Fmt.arg(args15[0], (Dyn.Debug as {
+																				"fmt"(value: unknown, formatter: Formatter): unknown;
+																			} & {
+																				readonly trustedRandomAccess?: boolean | undefined;
+																			}).fmt)] satisfies Argument[];
+																			v8 = Fmt.compose(["boxed debug ", "\n"], args16, [{
+																				arg: 0,
+																				fill: " ",
+																				align: null,
+																				sign: null,
+																				alternate: false,
+																				zeroPad: false,
+																				width: null,
+																				precision: null,
+																				debugHex: null
+																			}]);
+																			print(v8);
+																			return;
+																		} catch (thrown5) {
+																			unwound5 = true;
+																			unwinding(thrown5, () => {
+																				Dyn.drop(debug2);
+																			});
+																			throw thrown5;
+																		} finally {
+																			if (!unwound5) {
+																				Dyn.drop(debug2);
+																			}
+																		}
+																	}
+																} catch (thrown6) {
+																	unwound6 = true;
+																	unwinding(thrown6, () => {
+																		if (live6) {
+																			Dyn.drop(boxed);
+																		}
+																	});
+																	throw thrown6;
+																} finally {
+																	if (!unwound6) {
+																		if (live6) {
+																			Dyn.drop(boxed);
+																		}
+																	}
+																}
+															}
+														} catch (thrown7) {
+															unwound7 = true;
+															unwinding(thrown7, () => {
+																dropGlue3(borrowed);
+															});
+															throw thrown7;
+														} finally {
+															if (!unwound7) {
+																dropGlue3(borrowed);
+															}
+														}
+													}
+												} catch (thrown8) {
+													unwound8 = true;
+													unwinding(thrown8, () => {
+														dropGlue12(counters);
+													});
+													throw thrown8;
+												} finally {
+													if (!unwound8) {
+														dropGlue12(counters);
+													}
+												}
+											}
+										} catch (thrown9) {
+											unwound9 = true;
+											unwinding(thrown9, () => {
+												if (live4) {
+													dropGlue10(observers);
+												}
+											});
+											throw thrown9;
+										} finally {
+											if (!unwound9) {
+												if (live4) {
+													dropGlue10(observers);
+												}
+											}
+										}
+									}
+								} catch (thrown10) {
+									unwound10 = true;
+									unwinding(thrown10, () => {
+										dropGlue13(log);
+									});
+									throw thrown10;
+								} finally {
+									if (!unwound10) {
+										dropGlue13(log);
+									}
+								}
+							}
+						} catch (thrown11) {
+							unwound11 = true;
+							unwinding(thrown11, () => {
+								if (live3) {
+									dropGlue5(again);
+								}
+							});
+							throw thrown11;
+						} finally {
+							if (!unwound11) {
+								if (live3) {
+									dropGlue5(again);
+								}
+							}
+						}
+					}
+				} catch (thrown12) {
+					unwound12 = true;
+					unwinding(thrown12, () => {
+						if (live2) {
+							dropGlue5(shared2);
+						}
+					});
+					throw thrown12;
+				} finally {
+					if (!unwound12) {
+						if (live2) {
+							dropGlue5(shared2);
+						}
+					}
+				}
+			}
+		} catch (thrown13) {
+			unwound13 = true;
+			unwinding(thrown13, () => {
+				if (live) {
+					dropGlue7(concrete);
+				}
+			});
+			throw thrown13;
+		} finally {
+			if (!unwound13) {
+				if (live) {
+					dropGlue7(concrete);
+				}
+			}
+		}
+	}
+}
+function vtables(): undefined {
+	const vt = impl13;
+	const one: Dyn<{
+		"get"(arg0: unknown): number;
+		"count"(arg0: unknown): number | bigint;
+	} & {
+		readonly Supply: {
+			"get"(arg0: unknown): number;
+			"count"(arg0: unknown): number | bigint;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}> = {
+		data: {} satisfies One,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "testground::objects::One",
+			identity: "143c17cd77d91541cbe421c78c377a35",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Supply: vt
+		}
+	};
+	const vt2 = impl14;
+	const words: Dyn<{
+		"get"(arg0: unknown): RustString;
+		"count"(arg0: unknown): number | bigint;
+	} & {
+		readonly Supply: {
+			"get"(arg0: unknown): RustString;
+			"count"(arg0: unknown): number | bigint;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}> = {
+		data: { 0: Vec.made([RustString.from("a"), RustString.from("b")] satisfies RustString[], {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) } satisfies Words,
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "testground::objects::Words",
+			identity: "834ddae4d94486729b56588d2cafa3fd",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Supply: vt2
+		}
+	};
+	{
+		let unwound7 = false;
+		try {
+			const vt3 = impl13;
+			const held: Dyn<{
+				"get"(arg0: unknown): number;
+				"count"(arg0: unknown): number | bigint;
+			} & {
+				readonly Supply: {
+					"get"(arg0: unknown): number;
+					"count"(arg0: unknown): number | bigint;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}> = {
+				data: {} satisfies One,
+				layout: {
+					size: 0,
+					align: 1,
+					copy: false,
+					freeze: true,
+					name: "testground::objects::One",
+					identity: "143c17cd77d91541cbe421c78c377a35",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt3,
+					Supply: vt3
+				}
+			};
+			let s!: Dyn<{
+				"get"(arg0: unknown): number;
+				"count"(arg0: unknown): number | bigint;
+			} & {
+				readonly Supply: {
+					"get"(arg0: unknown): number;
+					"count"(arg0: unknown): number | bigint;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}>;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					const vt4 = impl13;
+					s = {
+						data: {} satisfies One,
+						layout: {
+							size: 0,
+							align: 1,
+							copy: false,
+							freeze: true,
+							name: "testground::objects::One",
+							identity: "143c17cd77d91541cbe421c78c377a35",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt4,
+							Supply: vt4
+						}
+					};
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							Dyn.drop(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							Dyn.drop(held);
+						}
+					}
+				}
+			}
+			const sources: Dyn<{
+				"get"(arg0: unknown): number;
+				"count"(arg0: unknown): number | bigint;
+			} & {
+				readonly Supply: {
+					"get"(arg0: unknown): number;
+					"count"(arg0: unknown): number | bigint;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}>[] = [held, s] satisfies Dyn<{
+				"get"(arg0: unknown): number;
+				"count"(arg0: unknown): number | bigint;
+			} & {
+				readonly Supply: {
+					"get"(arg0: unknown): number;
+					"count"(arg0: unknown): number | bigint;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}>[];
+			{
+				let unwound6 = false;
+				try {
+					let v!: Arguments;
+					const dyn: Dyn<{
+						"get"(arg0: unknown): number;
+						"count"(arg0: unknown): number | bigint;
+					} & {
+						readonly Supply: {
+							"get"(arg0: unknown): number;
+							"count"(arg0: unknown): number | bigint;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}> = deref(one);
+					const s2: number = dyn.vtable.get(dyn.data);
+					const dyn2: Dyn<{
+						"get"(arg0: unknown): number;
+						"count"(arg0: unknown): number | bigint;
+					} & {
+						readonly Supply: {
+							"get"(arg0: unknown): number;
+							"count"(arg0: unknown): number | bigint;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}> = deref(one);
+					const s3: number = s2;
+					const s4: number | bigint = dyn2.vtable.count(dyn2.data);
+					const dyn3: Dyn<{
+						"get"(arg0: unknown): RustString;
+						"count"(arg0: unknown): number | bigint;
+					} & {
+						readonly Supply: {
+							"get"(arg0: unknown): RustString;
+							"count"(arg0: unknown): number | bigint;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}> = deref(words);
+					const s5: number = s3;
+					const s6: number | bigint = s4;
+					const s7: RustString = dyn3.vtable.get(dyn3.data);
+					const dyn4: Dyn<{
+						"get"(arg0: unknown): RustString;
+						"count"(arg0: unknown): number | bigint;
+					} & {
+						readonly Supply: {
+							"get"(arg0: unknown): RustString;
+							"count"(arg0: unknown): number | bigint;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}> = deref(words);
+					const args: [number, number | bigint, RustString, number | bigint, number] = [
+						s5,
+						s6,
+						s7,
+						dyn4.vtable.count(dyn4.data),
+						Iter.sum(Iter.map(Vec.iter(sources), (source: Dyn<{
+							"get"(arg0: unknown): number;
+							"count"(arg0: unknown): number | bigint;
+						} & {
+							readonly Supply: {
+								"get"(arg0: unknown): number;
+								"count"(arg0: unknown): number | bigint;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+						}>): number => {
+							const dyn5: Dyn<{
+								"get"(arg0: unknown): number;
+								"count"(arg0: unknown): number | bigint;
+							} & {
+								readonly Supply: {
+									"get"(arg0: unknown): number;
+									"count"(arg0: unknown): number | bigint;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}> = deref(source);
+							return U32.cast(dyn5.vtable.get(dyn5.data), "u8");
+						}), U32)
+					] satisfies [number, number | bigint, RustString, number | bigint, number];
+					const args2: Argument[] = [
+						Fmt.arg(args[0], U8.Display.fmt),
+						Fmt.arg(args[1], Usize.Display.fmt),
+						Fmt.arg(args[2], RustString.Display.fmt),
+						Fmt.arg(args[3], Usize.Display.fmt),
+						Fmt.arg(args[4], U32.Display.fmt)
+					] satisfies Argument[];
+					v = Fmt.compose([
+						"",
+						" ",
+						" ",
+						" ",
+						" ",
+						"\n"
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 4,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v);
+					const s9: unknown = Vec.new() satisfies unknown;
+					const vt5 = impl15;
+					const held2: Dyn<{
+						"area"(arg0: unknown): number;
+						"name"(arg0: unknown): RustString;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"name"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}> = {
+						data: { 0: 2 } satisfies Square,
+						layout: {
+							size: 4,
+							align: 4,
+							copy: false,
+							freeze: true,
+							name: "testground::objects::Square",
+							identity: "91afe672f447e289219775fb59e9bbc3",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt5,
+							Shape: vt5
+						}
+					};
+					let s8!: Dyn<{
+						"area"(arg0: unknown): number;
+						"name"(arg0: unknown): RustString;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"name"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}>;
+					let live2 = true;
+					{
+						let unwound2 = false;
+						try {
+							const vt6 = impl16;
+							s8 = {
+								data: { 0: 1 } satisfies Circle,
+								layout: {
+									size: 4,
+									align: 4,
+									copy: false,
+									freeze: true,
+									name: "testground::objects::Circle",
+									identity: "7b104398dba45273c1a492cbff170f77",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {
+									...vt6,
+									Shape: vt6
+								}
+							};
+							live2 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live2) {
+									Dyn.drop(held2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live2) {
+									Dyn.drop(held2);
+								}
+							}
+						}
+					}
+					const shapes: Dyn<{
+						"area"(arg0: unknown): number;
+						"name"(arg0: unknown): RustString;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"name"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}>[] = Vec.made([held2, s8] satisfies Dyn<{
+						"area"(arg0: unknown): number;
+						"name"(arg0: unknown): RustString;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"name"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}>[], {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: false,
+						freeze: true,
+						name: "alloc::boxed::Box<dyn testground::objects::Shape>",
+						identity: "d9dc161818951cc27a1b5a86fd0dc33a",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					{
+						let unwound5 = false;
+						try {
+							loop: for (const item of shapes) {
+								const shape: Dyn<{
+									"area"(arg0: unknown): number;
+									"name"(arg0: unknown): RustString;
+								} & {
+									readonly Shape: {
+										"area"(arg0: unknown): number;
+										"name"(arg0: unknown): RustString;
+									};
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+								}> = item;
+								let v2!: Arguments;
+								const dyn6: Dyn<{
+									"area"(arg0: unknown): number;
+									"name"(arg0: unknown): RustString;
+								} & {
+									readonly Shape: {
+										"area"(arg0: unknown): number;
+										"name"(arg0: unknown): RustString;
+									};
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+								}> = deref(shape);
+								const s10: RustString = dyn6.vtable.name(dyn6.data);
+								const dyn7: Dyn<{
+									"area"(arg0: unknown): number;
+									"name"(arg0: unknown): RustString;
+								} & {
+									readonly Shape: {
+										"area"(arg0: unknown): number;
+										"name"(arg0: unknown): RustString;
+									};
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+								}> = deref(shape);
+								const args3: [RustString, number] = [s10, dyn7.vtable.area(dyn7.data)] satisfies [RustString, number];
+								const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
+								v2 = Fmt.compose([
+									"",
+									" ",
+									"\n"
+								], args4, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}, {
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v2);
+							}
+							let v3!: Arguments;
+							const args5: [number, number] = [genericArea<Dyn<{
+								"area"(arg0: unknown): number;
+								"name"(arg0: unknown): RustString;
+							} & {
+								readonly Shape: {
+									"area"(arg0: unknown): number;
+									"name"(arg0: unknown): RustString;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}>>(Vec.index(shapes, 0, panicSite10), {
+								area: (arg0: Dyn<{
+									"area"(arg0: unknown): number;
+									"name"(arg0: unknown): RustString;
+								} & {
+									readonly Shape: {
+										"area"(arg0: unknown): number;
+										"name"(arg0: unknown): RustString;
+									};
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+								}>): number => {
+									return arg0.vtable.area(arg0.data);
+								},
+								name: (arg0: Dyn<{
+									"area"(arg0: unknown): number;
+									"name"(arg0: unknown): RustString;
+								} & {
+									readonly Shape: {
+										"area"(arg0: unknown): number;
+										"name"(arg0: unknown): RustString;
+									};
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+								}>): RustString => {
+									return arg0.vtable.name(arg0.data);
+								}
+							}, (value: Dyn<{
+								"area"(arg0: unknown): number;
+								"name"(arg0: unknown): RustString;
+							} & {
+								readonly Shape: {
+									"area"(arg0: unknown): number;
+									"name"(arg0: unknown): RustString;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}>): void => {
+								Dyn.drop(value);
+							}), scaled<Square, number>({ 0: 3 } satisfies Square, 2, impl15, { into: (value: number, at?: Location) => {
+								return U32.cast(value, "u8");
+							} })] satisfies [number, number];
+							const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose([
+								"generic dyn ",
+								" scaled ",
+								"\n"
+							], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							loop2: for (const item2 of [
+								4,
+								0,
+								-3
+							] satisfies number[]) {
+								const value: number = item2;
+								let patternValue: Result<number, Dyn<ErrorVtable>> = check(value);
+								let matched: boolean = false;
+								let checked!: number;
+								if (!matched && true && patternValue.ok && (checked = patternValue.value, true)) {
+									matched = true;
+									let v4!: Arguments;
+									const args7: [number, number] = [value, checked] satisfies [number, number];
+									const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
+									v4 = Fmt.compose([
+										"check(",
+										") = ",
+										"\n"
+									], args8, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v4);
+								}
+								let error!: Dyn<ErrorVtable>;
+								if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+									{
+										let unwound3 = false;
+										try {
+											matched = true;
+											let v5!: Arguments;
+											const args9: [number, Dyn<ErrorVtable>] = [value, error] satisfies [number, Dyn<ErrorVtable>];
+											const args10: Argument[] = [
+												Fmt.arg(args9[0], I32.Display.fmt),
+												Fmt.arg(args9[1], (Dyn.Display as {
+													"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+												}).fmt),
+												Fmt.arg(args9[1], (Dyn.Debug as {
+													"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+												} & {
+													readonly trustedRandomAccess?: boolean | undefined;
+												}).fmt)
+											] satisfies Argument[];
+											v5 = Fmt.compose([
+												"check(",
+												") failed: ",
+												" / ",
+												"\n"
+											], args10, [
+												{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 1,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 2,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}
+											]);
+											print(v5);
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
+												Dyn.drop(error);
+											});
+											throw thrown3;
+										} finally {
+											if (!unwound3) {
+												Dyn.drop(error);
+											}
+										}
+									}
+								}
+								if (!matched) {
+									panicLiteral("internal error: entered unreachable code: no match arm matched");
+								}
+							}
+							const function_: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"] = answer;
+							const vt7 = impl22;
+							const described: Dyn<{
+								"description"(arg0: unknown): string;
+							} & {
+								readonly FunctionDescription: {
+									"description"(arg0: unknown): string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}> = {
+								data: function_,
+								layout: {
+									size: 8,
+									align: 8,
+									niche: {
+										offset: 0,
+										bytes: 8,
+										start: 1n,
+										end: 18446744073709551615n
+									},
+									copy: true,
+									freeze: true,
+									name: "fn() -> i32",
+									identity: "42a600dd924c31b8173a6267f358a86e",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {
+									...vt7,
+									FunctionDescription: vt7
+								}
+							};
+							{
+								let unwound4 = false;
+								try {
+									let v6!: Arguments;
+									const dyn8: Dyn<{
+										"description"(arg0: unknown): string;
+									} & {
+										readonly FunctionDescription: {
+											"description"(arg0: unknown): string;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+									}> = deref(described);
+									const args11: [string, number] = [dyn8.vtable.description(dyn8.data), answer()] satisfies [string, number];
+									const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];
+									v6 = Fmt.compose([
+										"",
+										" ",
+										"\n"
+									], args12, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v6);
+									return;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										Dyn.drop(described);
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										Dyn.drop(described);
+									}
+								}
+							}
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								dropGlue14(shapes);
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								dropGlue14(shapes);
+							}
+						}
+					}
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						dropGlue15(sources);
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						dropGlue15(sources);
+					}
+				}
+			}
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				Dyn.drop(words);
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				Dyn.drop(words);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	upcasts();
+	shared();
+	vtables();
+	return;
+}
+export const impl0 = { name: (arg0: Person) => {
+	return name(arg0);
+} };
+export const impl1 = { fmt: (arg0: Person, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function impl3(supertrait0: {
+	"name"(arg0: Person): RustString;
+}, supertrait1: {
+	"fmt"(value: Person, formatter: Formatter): unknown;
+}): {
+	"greet"(arg0: Person): RustString;
+	readonly named: {
+		"name"(arg0: Person): RustString;
+	};
+	readonly Display: {
+		"fmt"(value: Person, formatter: Formatter): unknown;
+	};
+} {
+	const record = {
+		greet: (arg0: Person) => {
+			return greet<Person>(arg0, supertrait0, supertrait1, record, dropGlue0);
+		},
+		named: supertrait0,
+		Display: supertrait1
+	};
+	return record;
+}
+export const impl4 = { fmt: (arg0: Steps, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function impl5(supertrait0: {
+	"fmt"(value: Steps, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}): {
+	"bump"(arg0: Steps | Ref<Steps>): number;
+	"total"(arg0: Steps): number;
+	readonly Debug: {
+		"fmt"(value: Steps, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+} {
+	const record2 = {
+		bump: (arg0: Steps | Ref<Steps>) => {
+			return bump(deref(arg0));
+		},
+		total: (arg0: Steps) => {
+			return total(arg0);
+		},
+		Debug: supertrait0
+	};
+	return record2;
+}
+export function impl6(supertrait0: {
+	"bump"(arg0: Steps | Ref<Steps>): number;
+	"total"(arg0: Steps): number;
+	readonly Debug: {
+		"fmt"(value: Steps, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+}): {
+	readonly counter: {
+		"bump"(arg0: Steps | Ref<Steps>): number;
+		"total"(arg0: Steps): number;
+		readonly Debug: {
+			"fmt"(value: Steps, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+	};
+} {
+	const record3 = { counter: supertrait0 };
+	return record3;
+}
+export const impl8 = { seen: (arg0: Log, arg1: number) => {
+	return seen(arg0, arg1);
+} };
+export const impl10 = { next: (arg0: Countdown | Ref<Countdown>) => {
+	return next(deref(arg0));
+} };
+export function impl11(supertrait0: {
+	readonly next: (iterator: Countdown) => Option<number>;
+	readonly sizeHint?: ((iterator: Countdown) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Countdown) => number | bigint) | undefined;
+	readonly last?: ((iterator: Countdown) => Option<number>) | undefined;
+	readonly nth?: ((iterator: Countdown, index: number | bigint) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}): {
+	"sourceName"(arg0: Countdown): string;
+	readonly Iterator: {
+		readonly next: (iterator: Countdown) => Option<number>;
+		readonly sizeHint?: ((iterator: Countdown) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Countdown) => number | bigint) | undefined;
+		readonly last?: ((iterator: Countdown) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Countdown, index: number | bigint) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+} {
+	const record4 = {
+		sourceName: (arg0: Countdown) => {
+			return sourceName(arg0);
+		},
+		Iterator: supertrait0
+	};
+	return record4;
+}
+export function impl12(supertrait0: {
+	"sourceName"(arg0: Countdown): string;
+	readonly Iterator: {
+		readonly next: (iterator: Countdown) => Option<number>;
+		readonly sizeHint?: ((iterator: Countdown) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Countdown) => number | bigint) | undefined;
+		readonly last?: ((iterator: Countdown) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Countdown, index: number | bigint) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+}): {
+	readonly source: {
+		"sourceName"(arg0: Countdown): string;
+		readonly Iterator: {
+			readonly next: (iterator: Countdown) => Option<number>;
+			readonly sizeHint?: ((iterator: Countdown) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Countdown) => number | bigint) | undefined;
+			readonly last?: ((iterator: Countdown) => Option<number>) | undefined;
+			readonly nth?: ((iterator: Countdown, index: number | bigint) => Option<number>) | undefined;
+			"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		} & {
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		};
+	};
+} {
+	const record5 = { source: supertrait0 };
+	return record5;
+}
+export const impl13 = {
+	get: (arg0: One) => {
+		return get(arg0);
+	},
+	count: (arg0: One) => {
+		return count<One, number>(arg0, impl13);
+	}
+};
+export const impl14 = {
+	get: (arg0: Words) => {
+		return get2(arg0);
+	},
+	count: (arg0: Words) => {
+		return count2(arg0);
+	}
+};
+export const impl15 = {
+	area: (arg0: Square) => {
+		return area(arg0);
+	},
+	scaled: <T>(arg0: Square, arg1: T, dictionary1: {
+		readonly into: (value: T, at?: Location) => number;
+	}, drop0?: (value: T) => void): number => {
+		return scaled<Square, T>(arg0, arg1, impl15, dictionary1, void 0, drop0);
+	},
+	name: (arg0: Square) => {
+		return name2<Square>(arg0, impl15);
+	}
+};
+export const impl16 = {
+	area: (arg0: Circle) => {
+		return area2(arg0);
+	},
+	name: (arg0: Circle) => {
+		return name3(arg0);
+	},
+	scaled: <T>(arg0: Circle, arg1: T, dictionary1: {
+		readonly into: (value: T, at?: Location) => number;
+	}, drop0?: (value: T) => void): number => {
+		return scaled<Circle, T>(arg0, arg1, impl16, dictionary1, void 0, drop0);
+	}
+};
+export const impl17 = { parent: (arg0: Family, arg1: number) => {
+	return parent(arg0, arg1);
+} };
+export function impl18(supertrait0: {
+	"parent"(arg0: Family, arg1: number): RustString;
+	readonly Answer_drop?: ((value: RustString) => void) | undefined;
+}): {
+	"child"(arg0: Family): string;
+	readonly parent: {
+		"parent"(arg0: Family, arg1: number): RustString;
+		readonly Answer_drop?: ((value: RustString) => void) | undefined;
+	};
+} {
+	const record6 = {
+		child: (arg0: Family) => {
+			return child(arg0);
+		},
+		parent: supertrait0
+	};
+	return record6;
+}
+export const impl19 = { fmt: (arg0: Rejected, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl20 = { fmt: (arg0: Rejected, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl21 = { source: (value: Rejected) => {
+	return null;
+} };
+export const impl22 = { description: (arg0: {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]) => {
+	return description(arg0);
+} };

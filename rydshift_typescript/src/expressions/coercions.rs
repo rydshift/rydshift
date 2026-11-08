@@ -5,12 +5,12 @@ use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::host::worker::spawned;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{DynDrop, DynField};
@@ -25,6 +25,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         proof: &Proof,
         span: SpanId,
+        borrowed_iterator: bool,
         seen: &mut Vec<TraitId>,
         keyed: &mut Vec<(String, JsExpression<'a>)>,
     ) -> Option<()> {
@@ -32,12 +33,13 @@ impl<'a> TsCodegen<'_, 'a> {
             let trait_id = supertrait.trait_ref.trait_id;
             if !seen.contains(&trait_id) {
                 seen.push(trait_id);
+                let record = self.trait_record(supertrait, span)?;
                 keyed.push((
                     self.vtable_member(trait_id, span)?,
-                    self.trait_record(supertrait, span)?,
+                    self.borrowed_iterator_record(record, trait_id, borrowed_iterator),
                 ));
             }
-            self.object_supertrait_records(supertrait, span, seen, keyed)?;
+            self.object_supertrait_records(supertrait, span, borrowed_iterator, seen, keyed)?;
         }
         Some(())
     }
@@ -73,10 +75,25 @@ impl<'a> TsCodegen<'_, 'a> {
                 .unwrap_or_else(|| self.js.undefined());
         }
         if let CoercionKind::RangeBounds { proof } = kind {
-            return self.range_of_bounds(value, proof, expression.span);
+            let held = self.consumed_range(value, &operand.ty);
+            return self.range_of_bounds(held, proof, expression.span);
         }
         if let CoercionKind::TraitObjectUpcast { proof } = kind {
             return self.trait_object_upcast(value, proof, expression.span);
+        }
+        // A function a worker can run is registered with the module written for its worker.
+        if matches!(
+            kind,
+            CoercionKind::ReifyFunctionPointer | CoercionKind::ClosureFunctionPointer
+        ) && let Some(spawned) = spawned(operand, &expression.ty)
+        {
+            return match spawned {
+                Ok(spawned) => self.worker_entry(&spawned, value),
+                Err(()) => self.rejected(
+                    expression.span,
+                    "rydshift: a worker's module is written of the function it runs where it becomes a function value, and this is an instance the type parameters around it choose",
+                ),
+            };
         }
         if matches!(
             (&operand.ty, &expression.ty),
@@ -110,19 +127,12 @@ impl<'a> TsCodegen<'_, 'a> {
         owned: Option<&Type>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        let borrowed_iterator = iterator_behind_cell(&proof.trait_ref.self_ty);
         let layout = self
             .site_layouts(layout, span)
             .into_iter()
             .next()
             .unwrap_or_else(|| self.js.undefined());
-        if matches!(
-            trait_id,
-            TraitId::Std(
-                StdTrait::Iterator | StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator
-            )
-        ) {
-            return self.iterator_object(data, proof, owned, span);
-        }
         // An object of auto traits alone has no record: its vtable holds the drop glue.
         if let TraitId::Std(marker) = trait_id
             && marker.is_marker()
@@ -147,6 +157,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(record) = self.trait_record(proof, span) else {
             return self.js.undefined();
         };
+        let record = self.borrowed_iterator_record(record, trait_id, borrowed_iterator);
         let record_name = self.temp("vt");
         self.push(self.js.let_decl(&record_name, None, Some(record), true));
         let mut keyed = Vec::new();
@@ -156,7 +167,7 @@ impl<'a> TsCodegen<'_, 'a> {
         keyed.push((principal, self.js.ident(&record_name)));
         let mut seen = vec![trait_id];
         if self
-            .object_supertrait_records(proof, span, &mut seen, &mut keyed)
+            .object_supertrait_records(proof, span, borrowed_iterator, &mut seen, &mut keyed)
             .is_none()
         {
             return self.js.undefined();
@@ -180,49 +191,33 @@ impl<'a> TsCodegen<'_, 'a> {
         ])
     }
 
-    /// An object of an iterator trait: the runtime's iterator. One of the runtime's is itself;
-    /// any other is wrapped by its record, with the records of what else the object steps it
-    /// by, and dropped by the object where the object owns it.
-    fn iterator_object(
+    /// An iterator record whose receiver is the `RefMut` that guards its concrete iterator.
+    fn borrowed_iterator_record(
         &self,
-        iterator: JsExpression<'a>,
-        proof: &Proof,
-        owned: Option<&Type>,
-        span: SpanId,
+        record: JsExpression<'a>,
+        trait_id: TraitId,
+        borrowed: bool,
     ) -> JsExpression<'a> {
-        let concrete = proof.trait_ref.self_ty.peel_references();
-        if !matches!(
-            concrete,
-            Type::Adt(..) | Type::Parameter(_) | Type::Projection { .. }
-        ) {
-            return iterator;
+        if !borrowed {
+            return record;
         }
-        // The record of `Iterator` is the proof's own, or the supertrait's beside it.
-        let stepped = std::iter::once(proof)
-            .chain(&proof.supertraits)
-            .find(|bound| bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator));
-        let Some(record) = stepped.and_then(|bound| self.iterator_record(bound, span)) else {
-            return self.rejected(
-                span,
-                "rydshift: an iterator object without its Iterator proof",
-            );
+        let method = match trait_id {
+            TraitId::Std(StdTrait::Iterator) => Some(IteratorMethod::BorrowedRecord),
+            TraitId::Std(StdTrait::DoubleEndedIterator) => {
+                Some(IteratorMethod::BorrowedDoubleEndedRecord)
+            }
+            TraitId::Std(StdTrait::ExactSizeIterator) => {
+                Some(IteratorMethod::BorrowedExactSizeRecord)
+            }
+            TraitId::Std(_) | TraitId::User(_) => None,
         };
-        let record = if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator) {
-            record
-        } else {
-            let Some(own) = self.trait_record(proof, span) else {
-                return self.js.undefined();
-            };
-            self.js.spread([record, own])
-        };
-        let glue = owned.and_then(|owned| self.drop_function(owned));
-        self.js.call(
-            self.runtime_member(
-                RuntimeValue::Iter,
-                IteratorMethod::from_record(self.program.integers).as_str(),
+        match method {
+            Some(method) => self.js.call(
+                self.runtime_member(RuntimeValue::Iter, method.as_str()),
+                [record],
             ),
-            [iterator, record].into_iter().chain(glue),
-        )
+            None => record,
+        }
     }
 
     /// `Box<dyn Error>` made from text. The standard library wraps it in a private error whose
@@ -257,6 +252,7 @@ impl<'a> TsCodegen<'_, 'a> {
         ]);
         js.object([
             (DynField::Data.as_str().to_string(), text),
+            (DynField::Layout.as_str().to_string(), self.js.undefined()),
             (DynField::Vtable.as_str().to_string(), vtable),
         ])
     }
@@ -269,31 +265,6 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         if !matches!(proof.source, ProofSource::Vtable { .. }) {
             return self.rejected(span, "rydshift: trait-object upcast lacks vtable proof");
-        }
-        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator) {
-            let object_name = self.temp("dyn");
-            self.push(self.js.let_decl(&object_name, None, Some(value), true));
-            let object = || self.js.ident(&object_name);
-            let vtable = || self.js.member(object(), DynField::Vtable.as_str());
-            let Some(target) = self.vtable_member(proof.trait_ref.trait_id, span) else {
-                return self.js.undefined();
-            };
-            let record = self.js.member(vtable(), &target);
-            let glue = self.js.index(
-                vtable(),
-                self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
-            );
-            return self.js.call(
-                self.runtime_member(
-                    RuntimeValue::Iter,
-                    IteratorMethod::from_record(self.program.integers).as_str(),
-                ),
-                [
-                    self.js.member(object(), DynField::Data.as_str()),
-                    record,
-                    glue,
-                ],
-            );
         }
         let Some(target) = self.vtable_member(proof.trait_ref.trait_id, span) else {
             return self.js.undefined();
@@ -325,5 +296,57 @@ impl<'a> TsCodegen<'_, 'a> {
                     .object_of_spreads(vec![source_vtable, target_record]),
             ),
         ])
+    }
+}
+
+/// Whether an iterator trait object in `ty` is held in a `RefCell`. Calls on the object then
+/// carry a `RefMut` as their data while the borrow lives.
+fn iterator_behind_cell(ty: &Type) -> bool {
+    fn iterator_object(ty: &Type) -> bool {
+        match ty {
+            Type::TraitObject(object) => object.iterator_item().is_some(),
+            Type::Reference { pointee, .. } => iterator_object(pointee),
+            Type::Std(_, held) => held.first().is_some_and(iterator_object),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::Adt(..)
+            | Type::Host(_) => false,
+        }
+    }
+
+    match ty {
+        Type::Std(StdType::RefCell, held) => held.first().is_some_and(iterator_object),
+        Type::Reference { pointee, .. } => iterator_behind_cell(pointee),
+        Type::Std(StdType::Box | StdType::Pin | StdType::Rc | StdType::Weak, held) => {
+            held.first().is_some_and(iterator_behind_cell)
+        }
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Host(_) => false,
     }
 }

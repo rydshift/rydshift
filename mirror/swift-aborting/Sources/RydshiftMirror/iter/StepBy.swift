@@ -2,8 +2,8 @@
 /// `step_by`: the first item, then each `step`th after it, each reached through the source's
 /// `nth`.
 public final class StepByIter<Item>: Iter<Item> {
-    let source: Iter<Item>
-    let stepMinusOne: Swift.UInt
+    var source: Iter<Item>
+    var stepMinusOne: Swift.UInt
     var firstTake = true
 
     /// A step of zero panics, dropping the source, a parameter of Rust's `StepBy::new`.
@@ -28,17 +28,17 @@ public final class StepByIter<Item>: Iter<Item> {
     var step: Swift.UInt { stepMinusOne + 1 }
 
     /// The drop: what it adapts, as its Rust type's fields drop.
-    override public func drop() {
+    override func dropImpl() {
         source.drop()
     }
 
-    override public func next() -> Item? {
+    override func nextImpl() -> Item? {
         let skipped = firstTake ? 0 : stepMinusOne
         firstTake = false
         return source.nth(skipped)
     }
 
-    override public func sizeHint() -> SizeHint {
+    override func sizeHintImpl() -> SizeHint {
         let counted = { (length: Swift.UInt) -> Swift.UInt in
             self.firstTake ? (length == 0 ? 0 : 1 + (length - 1) / self.step) : length / self.step
         }
@@ -46,10 +46,10 @@ public final class StepByIter<Item>: Iter<Item> {
         return (counted(lower), upper.map(counted))
     }
 
-    override public var trustedLen: Swift.Bool { source.access == .coercible }
+    override var trustedLenImpl: Swift.Bool { source.access == .coercible }
 
     /// As Rust's: the first item, then one `nth` of the source as far as a `usize` reaches.
-    override public func nth(_ index: Swift.UInt) -> Item? {
+    override func nthImpl(_ index: Swift.UInt) -> Item? {
         var wanted = index
         if firstTake {
             firstTake = false
@@ -82,7 +82,7 @@ public final class StepByIter<Item>: Iter<Item> {
         }
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         var accumulated = initial
@@ -98,7 +98,7 @@ public final class StepByIter<Item>: Iter<Item> {
         return FromFn { () in self.source.nth(skipped) }.tryFold(accumulated, folder)
     }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         var accumulated = initial
@@ -118,17 +118,17 @@ public final class StepByIter<Item>: Iter<Item> {
         return remainder
     }
 
-    override public func nextBack() -> Item? {
+    override func nextBackImpl() -> Item? {
         source.nthBack(backIndex())
     }
 
-    override public func nthBack(_ index: Swift.UInt) -> Item? {
+    override func nthBackImpl(_ index: Swift.UInt) -> Item? {
         let (stretched, overflow) = index.multipliedReportingOverflow(by: step)
         let skipped = saturatingAdd(overflow ? Swift.UInt.max : stretched, backIndex())
         return source.nthBack(skipped)
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         guard let last = nextBack() else { return .proceed(initial) }
@@ -141,7 +141,7 @@ public final class StepByIter<Item>: Iter<Item> {
         }
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         guard let last = nextBack() else { return initial }

@@ -89,16 +89,6 @@ public enum SliceRangeAccess<T>: RangeIndexAccess {
     }
 }
 
-/// A slice viewed mutably needs its own paired `Index` witness: generic Swift sees its `Self` as
-/// `MutSlice`, while a shared Rust slice is an `ArraySlice`.
-public enum SliceMutRangeAccess<T>: RangeIndexAccess {
-    public typealias Value = MutSlice<T>
-    public typealias Element = T
-
-    public static func shared(_ value: MutSlice<T>) -> ArraySlice<T> { value.shared }
-    public static func mutable(_ value: MutRef<MutSlice<T>>) -> MutSlice<T> { value.value }
-}
-
 /// How `str` and `String` expose the text their range indexing borrows.
 public protocol TextRangeAccess {
     associatedtype Value

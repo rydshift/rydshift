@@ -47,6 +47,7 @@ impl AssertKind {
 /// of what it holds.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum RefRecordMethod {
+    DefaultStr,
     Fmt,
     PartialEq,
     PartialOrd,
@@ -79,6 +80,7 @@ impl RefRecordMethod {
 
     pub const fn as_str(self) -> &'static str {
         match self {
+            Self::DefaultStr => "defaultStr",
             Self::Fmt => "fmt",
             Self::PartialEq => "partialEq",
             Self::PartialOrd => "partialOrd",

@@ -1,0 +1,1809 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Unit, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
+import { drop_4 as drop_4_2 } from "./kit.ts";
+import type { Tick } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/default_consumers.rs", 25, 9);
+const panicSite1 = Location.at("tooling/testground/src/default_consumers.rs", 85, 27);
+const panicSite2 = Location.at("tooling/testground/src/default_consumers.rs", 104, 13);
+const panicSite3 = Location.at("tooling/testground/src/default_consumers.rs", 120, 9);
+const panicSite4 = Location.at("tooling/testground/src/default_consumers.rs", 132, 11);
+const panicSite5 = Location.at("tooling/testground/src/default_consumers.rs", 136, 11);
+const panicSite6 = Location.at("tooling/testground/src/default_consumers.rs", 146, 23);
+const panicSite7 = Location.at("tooling/testground/src/default_consumers.rs", 150, 23);
+const panicSite8 = Location.at("tooling/testground/src/default_consumers.rs", 155, 22);
+const panicSite9 = Location.at("tooling/testground/src/default_consumers.rs", 156, 25);
+const panicSite10 = Location.at("tooling/testground/src/default_consumers.rs", 157, 5);
+const panicSite11 = Location.at("tooling/testground/src/default_consumers.rs", 158, 60);
+const panicSite12 = Location.at("tooling/testground/src/default_consumers.rs", 162, 21);
+const panicSite13 = Location.at("tooling/testground/src/default_consumers.rs", 163, 32);
+const panicSite14 = Location.at("tooling/testground/src/default_consumers.rs", 180, 39);
+const panicSite15 = Location.at("tooling/testground/src/default_consumers.rs", 181, 27);
+function dropGlue0(value: Tally): void {
+	drop_2(value);
+}
+function dropGlue1(value: Folded): void {
+	drop_3(value);
+}
+function dropGlue2<
+	I,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as Associated0);
+		}
+	}
+}
+function dropGlue3(value: Tick): void {
+	drop_4_2(value);
+}
+function dropGlue4(value: Tick[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue3(element);
+	});
+}
+function dropGlue5(value: Numbers): void {
+	drop(value);
+}
+function dropGlue6(value: Option<Tick>): void {
+	if (value !== null) {
+		dropGlue3(value);
+	}
+}
+function dropGlue7(value: Fragiles): void {
+	drop_5(value);
+}
+function dropGlue8(value: Fragile): void {
+	drop_4(value);
+}
+function dropGlue9(value: Option<Fragile>): void {
+	if (value !== null) {
+		dropGlue8(value);
+	}
+}
+type Numbers = {
+	given: number;
+	end: number;
+};
+function numbers(end: number): Numbers {
+	return {
+		given: 0,
+		end
+	} satisfies Numbers;
+}
+export function next(self: Numbers): Option<Tick> {
+	if ({
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self.given, self.end)) {
+		return null;
+	}
+	self.given = U8.add(self.given, 1, panicSite0);
+	return some({ 0: self.given } satisfies Tick);
+}
+export function drop(self: Numbers): undefined {
+	let v!: Arguments;
+	const args: [number] = [self.given] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop numbers at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Tally = {
+	left: number | bigint;
+};
+export function next2(self: Tally): Option<Tick> {
+	const try_: Option<number | bigint> = Usize.checkedSub(self.left, 1);
+	if (try_ === null) {
+		return null;
+	}
+	const value: number | bigint = unwrapSome<number | bigint>(try_);
+	self.left = value;
+	return some({ 0: 70 } satisfies Tick);
+}
+export function count(self: Tally): number | bigint {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [number | bigint] = [self.left] satisfies [number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["tally counts ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return self.left;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(self);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(self);
+			}
+		}
+	}
+}
+export function drop_2(self: Tally): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [self.left] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop tally at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Folded = {
+	left: number;
+};
+export function next3(self: Folded): Option<undefined> {
+	const try_: Option<number> = U32.checkedSub(self.left, 1);
+	if (try_ === null) {
+		return null;
+	}
+	const value: number = unwrapSome<number>(try_);
+	self.left = value;
+	return some(void 0);
+}
+export function fold<
+	Accumulated,
+	Folder extends {
+		"call"(arg0: Accumulated, arg1: undefined, caller0?: Location, traitCaller?: Location): Accumulated;
+	}["call"]
+>(self: Folded, initial: Accumulated, folder: Folder, drop0?: (value: Accumulated) => void, drop1?: (value: Folder) => void): Accumulated {
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			{
+				let unwound3 = false;
+				try {
+					{
+						let unwound2 = false;
+						try {
+							let v!: Arguments;
+							const args: [number] = [self.left] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["own fold at ", "\n"], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v);
+							live = false;
+							let accumulated: Accumulated = initial;
+							let live2 = true;
+							{
+								let unwound = false;
+								try {
+									loop: while (true) {
+										let item!: undefined;
+										let patternValue: Option<undefined> = next3(self);
+										if (true && patternValue !== null && (item = unwrapSome<undefined>(patternValue), true)) {
+											live2 = false;
+											const old: Accumulated = accumulated;
+											const was = live2;
+											accumulated = deref(ref(() => {
+												return folder;
+											}, (value: Folder) => {
+												folder = value;
+											}))(accumulated, item, panicSite1, Location.std().library.fnMutCallMut);
+											live2 = true;
+											if (was) {
+												if (drop0 !== void 0) {
+													drop0(old);
+												}
+											}
+										} else {
+											break loop;
+										}
+									}
+									live2 = false;
+									return accumulated;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live2) {
+											if (drop0 !== void 0) {
+												drop0(accumulated);
+											}
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live2) {
+											if (drop0 !== void 0) {
+												drop0(accumulated);
+											}
+										}
+									}
+								}
+							}
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (drop1 !== void 0) {
+									drop1(folder);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (drop1 !== void 0) {
+									drop1(folder);
+								}
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(initial);
+							}
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(initial);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue1(self);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue1(self);
+			}
+		}
+	}
+}
+export function drop_3(self: Folded): undefined {
+	let v!: Arguments;
+	const args: [number] = [self.left] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop folded at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Fragile = {
+	0: number;
+};
+export function drop_4(self: Fragile): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop fragile ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if ({
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], 2)) {
+		panicArguments(Fmt.compose(["fragile 2 broke"], [], []), panicSite2);
+	}
+}
+type Fragiles = {
+	given: number;
+};
+export function next4(self: Fragiles): Option<Fragile> {
+	if ({
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self.given, 4)) {
+		return null;
+	}
+	self.given = U32.add(self.given, 1, panicSite3);
+	return some({ 0: self.given } satisfies Fragile);
+}
+export function drop_5(self: Fragiles): undefined {
+	let v!: Arguments;
+	const args: [number] = [self.given] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop fragiles at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function counted<
+	I,
+	Associated0
+>(items: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): number | bigint {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(items, dictionary1, drop0), dictionary1.Item_drop, panicSite4));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function lasted<
+	I,
+	Associated0
+>(items: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Option<Associated0> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.last(Iter.fromRecordHybrid(items, dictionary1, drop0), dictionary1.Item_drop, panicSite5);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function nthOf<
+	I,
+	Associated0
+>(items: I, index: number | bigint, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Option<Associated0> {
+	{
+		let unwound2 = false;
+		try {
+			const found: Option<Associated0> = Iter.nth(Iter.fromRecordHybrid(items, dictionary1), IntegerCrossing.narrowHybrid(index), dictionary1.Item_drop);
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					print(Fmt.compose(["nth taken\n"], [], []));
+					live = false;
+					return found;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue2(found, dictionary1.Item_drop);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue2(found, dictionary1.Item_drop);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop0 !== void 0) {
+					drop0(items);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop0 !== void 0) {
+					drop0(items);
+				}
+			}
+		}
+	}
+}
+function countedAll<
+	J,
+	Associated0,
+	Associated1
+>(items: J, dictionary1: {
+	readonly intoIter: (value: J) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Associated1>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Associated1>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: J) => void): number | bigint {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary1.intoIter(items), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop, panicSite6));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function lastedAll<
+	J,
+	Associated0,
+	Associated1
+>(items: J, dictionary1: {
+	readonly intoIter: (value: J) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Associated1>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<Associated1>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: J) => void): Option<Associated1> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.last(Iter.fromRecordHybrid(dictionary1.intoIter(items), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop, panicSite7);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function folded<
+	Items,
+	Parameter1 extends {
+		"call"(caller0?: Location, traitCaller?: Location): Items;
+	}["call"]
+>(make: Parameter1, dictionary2: {
+	readonly next: (iterator: Items) => Option<undefined>;
+	readonly sizeHint?: ((iterator: Items) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Items) => number | bigint) | undefined;
+	readonly last?: ((iterator: Items) => Option<undefined>) | undefined;
+	readonly nth?: ((iterator: Items, index: number | bigint) => Option<undefined>) | undefined;
+	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: undefined) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: undefined) => void) | undefined;
+}, drop0?: (value: Items) => void, drop1?: (value: Parameter1) => void): undefined {
+	{
+		let unwound3 = false;
+		try {
+			const held2: Items = make(panicSite8, Location.std().library.fnCall);
+			let s!: {
+				"call"(arg0: undefined, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = (parameter: undefined): number => {
+						const patternValue = parameter;
+						return 1;
+					};
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					}
+				}
+			}
+			const total: number = Iter.sum(Iter.map(Iter.fromRecordHybrid(held2, dictionary2, drop0), s), U32);
+			const collected: undefined = Iter.collectUnit(Iter.fromRecordHybrid(make(panicSite9, Location.std().library.fnCall), dictionary2, drop0));
+			const held3: Items = make(panicSite10, Location.std().library.fnCall);
+			let s2!: {
+				"call"(arg0: undefined, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = (parameter2: undefined): undefined => {
+						const patternValue2 = parameter2;
+						print(Fmt.compose(["visit\n"], [], []));
+						return;
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held3);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held3);
+							}
+						}
+					}
+				}
+			}
+			Iter.forEach(Iter.fromRecordHybrid(held3, dictionary2, drop0), s2);
+			let v!: Arguments;
+			const args: [Option<undefined>, number, undefined] = [
+				Iter.max(Iter.fromRecordHybrid(make(panicSite11, Location.std().library.fnCall), dictionary2, drop0), Unit.Ord, Unit.PartialOrd, dictionary2.Item_drop),
+				total,
+				collected
+			] satisfies [Option<undefined>, number, undefined];
+			const args2: Argument[] = [
+				Fmt.arg(args[1], U32.Display.fmt),
+				Fmt.arg(args[2], Unit.Debug.fmt),
+				Fmt.arg(args[0], Option.Debug(Unit.Debug).fmt)
+			] satisfies Argument[];
+			v = Fmt.compose([
+				"sum ",
+				" collect ",
+				" max ",
+				"\n"
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v);
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (drop1 !== void 0) {
+					drop1(make);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (drop1 !== void 0) {
+					drop1(make);
+				}
+			}
+		}
+	}
+}
+function ticked<
+	Items,
+	Parameter1 extends {
+		"call"(caller0?: Location, traitCaller?: Location): Items;
+	}["call"]
+>(make: Parameter1, dictionary2: {
+	readonly next: (iterator: Items) => Option<Tick>;
+	readonly sizeHint?: ((iterator: Items) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Items) => number | bigint) | undefined;
+	readonly last?: ((iterator: Items) => Option<Tick>) | undefined;
+	readonly nth?: ((iterator: Items, index: number | bigint) => Option<Tick>) | undefined;
+	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: Tick) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Tick) => void) | undefined;
+}, drop0?: (value: Items) => void, drop1?: (value: Parameter1) => void): undefined {
+	{
+		let unwound4 = false;
+		try {
+			const held2: Items = make(panicSite12, Location.std().library.fnCall);
+			let s!: {
+				"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					s = (item: Tick): number => {
+						{
+							let unwound = false;
+							try {
+								return item[0];
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									dropGlue3(item);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									dropGlue3(item);
+								}
+							}
+						}
+					};
+					live = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					}
+				}
+			}
+			const total: number = Iter.sum(Iter.map(Iter.fromRecordHybrid(held2, dictionary2, drop0), s), U8);
+			const collected: Tick[] = Iter.collectVec(Iter.fromRecordHybrid(make(panicSite13, Location.std().library.fnCall), dictionary2, drop0), dictionary2.Item_drop, {
+				size: 1,
+				align: 1,
+				copy: false,
+				freeze: true,
+				name: "testground::kit::Tick",
+				identity: "0bfd127cc32dd230684238183f76b188",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			{
+				let unwound3 = false;
+				try {
+					let v!: Arguments;
+					const args: [number | bigint, number] = [IntegerCrossing.wideHybrid(Vec.len(collected)), total] satisfies [number | bigint, number];
+					const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose([
+						"ticked sum ",
+						" collected ",
+						"\n"
+					], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue4(collected);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue4(collected);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (drop1 !== void 0) {
+					drop1(make);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (drop1 !== void 0) {
+					drop1(make);
+				}
+			}
+		}
+	}
+}
+function held(item: Option<Tick>): number {
+	return Option.mapOr(item, 0, (item2: Tick): number => {
+		return item2[0];
+	});
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [counted(numbers(3), impl0, dropGlue5)] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["counted ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const last: Option<Tick> = lasted<Numbers, Tick>(numbers(3), impl0, dropGlue5);
+	let live = true;
+	{
+		let unwound14 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [number] = [held(Option.asRef(last))] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["last ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			live = false;
+			dropGlue6(last);
+			const found: Option<Tick> = nthOf<Numbers, Tick>(numbers(4), 2, impl0, dropGlue5);
+			let live2 = true;
+			{
+				let unwound13 = false;
+				try {
+					let v3!: Arguments;
+					const args5: [number] = [held(Option.asRef(found))] satisfies [number];
+					const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["nth ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					live2 = false;
+					dropGlue6(found);
+					let tmp!: Option<Tick> | undefined;
+					{
+						let unwound = false;
+						try {
+							let v4!: Arguments;
+							const t: Option<Tick> = nthOf<Numbers, Tick>(numbers(2), 5, impl0, dropGlue5);
+							tmp = t;
+							const args7: [number] = [held(Option.asRef(t))] satisfies [number];
+							const args8: Argument[] = [Fmt.arg(args7[0], U8.Display.fmt)] satisfies Argument[];
+							v4 = Fmt.compose(["nth ", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									dropGlue6(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									dropGlue6(tmp);
+								}
+							}
+						}
+					}
+					let v5!: Arguments;
+					const args9: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(numbers(3), {
+						next: (iterator: Numbers) => {
+							return next(iterator);
+						},
+						Item_drop: dropGlue3
+					}, dropGlue5), dropGlue3, panicSite14))] satisfies [number | bigint];
+					const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["counted ", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					const last2: Option<Tick> = Iter.last(Iter.fromRecordHybrid(numbers(3), {
+						next: (iterator: Numbers) => {
+							return next(iterator);
+						},
+						Item_drop: dropGlue3
+					}, dropGlue5), dropGlue3, panicSite15);
+					let live3 = true;
+					{
+						let unwound12 = false;
+						try {
+							let v6!: Arguments;
+							const args11: [number] = [held(Option.asRef(last2))] satisfies [number];
+							const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt)] satisfies Argument[];
+							v6 = Fmt.compose(["last ", "\n"], args12, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v6);
+							live3 = false;
+							dropGlue6(last2);
+							let direct: Numbers = numbers(5);
+							let live4 = true;
+							{
+								let unwound11 = false;
+								try {
+									const found2: Option<Tick> = Iter.nth(Iter.fromRecordHybrid(direct, {
+										next: (iterator: Numbers) => {
+											return next(iterator);
+										},
+										Item_drop: dropGlue3
+									}), IntegerCrossing.narrowHybrid(1), dropGlue3);
+									let live5 = true;
+									{
+										let unwound10 = false;
+										try {
+											let v7!: Arguments;
+											const args13: [number] = [held(Option.asRef(found2))] satisfies [number];
+											const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt)] satisfies Argument[];
+											v7 = Fmt.compose(["nth ", "\n"], args14, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v7);
+											live5 = false;
+											dropGlue6(found2);
+											let tmp2!: Option<Tick> | undefined;
+											{
+												let unwound2 = false;
+												try {
+													let v8!: Arguments;
+													const t2: Option<Tick> = next(direct);
+													tmp2 = t2;
+													const args15: [number] = [held(Option.asRef(t2))] satisfies [number];
+													const args16: Argument[] = [Fmt.arg(args15[0], U8.Display.fmt)] satisfies Argument[];
+													v8 = Fmt.compose(["next ", "\n"], args16, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v8);
+												} catch (thrown2) {
+													unwound2 = true;
+													unwinding(thrown2, () => {
+														if (tmp2 !== void 0) {
+															dropGlue6(tmp2);
+														}
+													});
+													throw thrown2;
+												} finally {
+													if (!unwound2) {
+														if (tmp2 !== void 0) {
+															dropGlue6(tmp2);
+														}
+													}
+												}
+											}
+											live4 = false;
+											dropGlue5(direct);
+											let v9!: Arguments;
+											const args17: [number | bigint, number | bigint] = [count({ left: 2 } satisfies Tally), counted({ left: 3 } satisfies Tally, impl2, dropGlue0)] satisfies [number | bigint, number | bigint];
+											const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
+											v9 = Fmt.compose([
+												"counted ",
+												" ",
+												"\n"
+											], args18, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v9);
+											let v10!: Arguments;
+											const s2: unknown = Vec.new() satisfies unknown;
+											const held2: Tick = { 0: 11 } satisfies Tick;
+											let s!: Tick;
+											let live6 = true;
+											{
+												let unwound3 = false;
+												try {
+													s = { 0: 12 } satisfies Tick;
+													live6 = false;
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
+														if (live6) {
+															dropGlue3(held2);
+														}
+													});
+													throw thrown3;
+												} finally {
+													if (!unwound3) {
+														if (live6) {
+															dropGlue3(held2);
+														}
+													}
+												}
+											}
+											const args19: [number | bigint] = [counted(Vec.intoIter<Tick>(Vec.made([held2, s] satisfies Tick[], {
+												size: 1,
+												align: 1,
+												copy: false,
+												freeze: true,
+												name: "testground::kit::Tick",
+												identity: "0bfd127cc32dd230684238183f76b188",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}), dropGlue3), {
+												next: (iterator: ArrayIter<Tick>) => {
+													return Iter.next(iterator);
+												},
+												sizeHint: (iterator: ArrayIter<Tick>) => {
+													return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+														return IntegerCrossing.wideHybrid(crossed);
+													}, (crossed2) => {
+														return Option.map(crossed2, (crossed3) => {
+															return IntegerCrossing.wideHybrid(crossed3);
+														});
+													});
+												},
+												Item_drop: dropGlue3
+											}, (value: ArrayIter<Tick>): void => {
+												Iter.drop(value);
+											})] satisfies [number | bigint];
+											const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
+											v10 = Fmt.compose(["counted ", "\n"], args20, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v10);
+											let v11!: Arguments;
+											const s4: unknown = Vec.new() satisfies unknown;
+											const held3: Tick = { 0: 13 } satisfies Tick;
+											let s3!: Tick;
+											let live7 = true;
+											{
+												let unwound4 = false;
+												try {
+													s3 = { 0: 14 } satisfies Tick;
+													live7 = false;
+												} catch (thrown4) {
+													unwound4 = true;
+													unwinding(thrown4, () => {
+														if (live7) {
+															dropGlue3(held3);
+														}
+													});
+													throw thrown4;
+												} finally {
+													if (!unwound4) {
+														if (live7) {
+															dropGlue3(held3);
+														}
+													}
+												}
+											}
+											const args21: [number | bigint] = [countedAll(Vec.made([held3, s3] satisfies Tick[], {
+												size: 1,
+												align: 1,
+												copy: false,
+												freeze: true,
+												name: "testground::kit::Tick",
+												identity: "0bfd127cc32dd230684238183f76b188",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}), {
+												intoIter: (value: Tick[]) => {
+													return Vec.intoIter<Tick>(value, dropGlue3);
+												},
+												intoIter_0: {
+													next: (iterator: ArrayIter<Tick>) => {
+														return Iter.next(iterator);
+													},
+													sizeHint: (iterator: ArrayIter<Tick>) => {
+														return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+															return IntegerCrossing.wideHybrid(crossed4);
+														}, (crossed5) => {
+															return Option.map(crossed5, (crossed6) => {
+																return IntegerCrossing.wideHybrid(crossed6);
+															});
+														});
+													},
+													Item_drop: dropGlue3
+												},
+												IntoIter_drop: (value: ArrayIter<Tick>): void => {
+													Iter.drop(value);
+												},
+												Item_drop: dropGlue3
+											}, dropGlue4)] satisfies [number | bigint];
+											const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
+											v11 = Fmt.compose(["counted ", "\n"], args22, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v11);
+											const s6: unknown = Vec.new() satisfies unknown;
+											const held4: Tick = { 0: 15 } satisfies Tick;
+											let s5!: Tick;
+											let live8 = true;
+											{
+												let unwound5 = false;
+												try {
+													s5 = { 0: 16 } satisfies Tick;
+													live8 = false;
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														if (live8) {
+															dropGlue3(held4);
+														}
+													});
+													throw thrown5;
+												} finally {
+													if (!unwound5) {
+														if (live8) {
+															dropGlue3(held4);
+														}
+													}
+												}
+											}
+											const last3: Option<Tick> = lasted<ArrayIter<Tick>, Tick>(Vec.intoIter<Tick>(Vec.made([held4, s5] satisfies Tick[], {
+												size: 1,
+												align: 1,
+												copy: false,
+												freeze: true,
+												name: "testground::kit::Tick",
+												identity: "0bfd127cc32dd230684238183f76b188",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}), dropGlue3), {
+												next: (iterator: ArrayIter<Tick>) => {
+													return Iter.next(iterator);
+												},
+												sizeHint: (iterator: ArrayIter<Tick>) => {
+													return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+														return IntegerCrossing.wideHybrid(crossed7);
+													}, (crossed8) => {
+														return Option.map(crossed8, (crossed9) => {
+															return IntegerCrossing.wideHybrid(crossed9);
+														});
+													});
+												},
+												Item_drop: dropGlue3
+											}, (value: ArrayIter<Tick>): void => {
+												Iter.drop(value);
+											});
+											let live9 = true;
+											{
+												let unwound9 = false;
+												try {
+													let v12!: Arguments;
+													const args23: [number] = [held(Option.asRef(last3))] satisfies [number];
+													const args24: Argument[] = [Fmt.arg(args23[0], U8.Display.fmt)] satisfies Argument[];
+													v12 = Fmt.compose(["last ", "\n"], args24, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v12);
+													live9 = false;
+													dropGlue6(last3);
+													const s8: unknown = Vec.new() satisfies unknown;
+													const held5: Tick = { 0: 17 } satisfies Tick;
+													let s7!: Tick;
+													let live10 = true;
+													{
+														let unwound6 = false;
+														try {
+															s7 = { 0: 18 } satisfies Tick;
+															live10 = false;
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
+																if (live10) {
+																	dropGlue3(held5);
+																}
+															});
+															throw thrown6;
+														} finally {
+															if (!unwound6) {
+																if (live10) {
+																	dropGlue3(held5);
+																}
+															}
+														}
+													}
+													const last4: Option<Tick> = lastedAll(Vec.made([held5, s7] satisfies Tick[], {
+														size: 1,
+														align: 1,
+														copy: false,
+														freeze: true,
+														name: "testground::kit::Tick",
+														identity: "0bfd127cc32dd230684238183f76b188",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}), {
+														intoIter: (value: Tick[]) => {
+															return Vec.intoIter<Tick>(value, dropGlue3);
+														},
+														intoIter_0: {
+															next: (iterator: ArrayIter<Tick>) => {
+																return Iter.next(iterator);
+															},
+															sizeHint: (iterator: ArrayIter<Tick>) => {
+																return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+																	return IntegerCrossing.wideHybrid(crossed10);
+																}, (crossed11) => {
+																	return Option.map(crossed11, (crossed12) => {
+																		return IntegerCrossing.wideHybrid(crossed12);
+																	});
+																});
+															},
+															Item_drop: dropGlue3
+														},
+														IntoIter_drop: (value: ArrayIter<Tick>): void => {
+															Iter.drop(value);
+														},
+														Item_drop: dropGlue3
+													}, dropGlue4);
+													let live11 = true;
+													{
+														let unwound8 = false;
+														try {
+															let v13!: Arguments;
+															const args25: [number] = [held(Option.asRef(last4))] satisfies [number];
+															const args26: Argument[] = [Fmt.arg(args25[0], U8.Display.fmt)] satisfies Argument[];
+															v13 = Fmt.compose(["last ", "\n"], args26, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v13);
+															live11 = false;
+															dropGlue6(last4);
+															let v14!: Arguments;
+															const args27: [number | bigint] = [counted(Option.intoIter<Tick>(some({ 0: 19 } satisfies Tick), dropGlue3), {
+																next: (iterator: ArrayIter<Tick>) => {
+																	return Iter.next(iterator);
+																},
+																sizeHint: (iterator: ArrayIter<Tick>) => {
+																	return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+																		return IntegerCrossing.wideHybrid(crossed13);
+																	}, (crossed14) => {
+																		return Option.map(crossed14, (crossed15) => {
+																			return IntegerCrossing.wideHybrid(crossed15);
+																		});
+																	});
+																},
+																Item_drop: dropGlue3
+															}, (value: ArrayIter<Tick>): void => {
+																Iter.drop(value);
+															})] satisfies [number | bigint];
+															const args28: Argument[] = [Fmt.arg(args27[0], Usize.Display.fmt)] satisfies Argument[];
+															v14 = Fmt.compose(["counted ", "\n"], args28, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v14);
+															let tmp3!: Option<Tick> | undefined;
+															{
+																let unwound7 = false;
+																try {
+																	let v15!: Arguments;
+																	const t3: Option<Tick> = lasted<ArrayIter<Tick>, Tick>(Option.intoIter<Tick>(some({ 0: 20 } satisfies Tick), dropGlue3), {
+																		next: (iterator: ArrayIter<Tick>) => {
+																			return Iter.next(iterator);
+																		},
+																		sizeHint: (iterator: ArrayIter<Tick>) => {
+																			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+																				return IntegerCrossing.wideHybrid(crossed16);
+																			}, (crossed17) => {
+																				return Option.map(crossed17, (crossed18) => {
+																					return IntegerCrossing.wideHybrid(crossed18);
+																				});
+																			});
+																		},
+																		Item_drop: dropGlue3
+																	}, (value: ArrayIter<Tick>): void => {
+																		Iter.drop(value);
+																	});
+																	tmp3 = t3;
+																	const args29: [number] = [held(Option.asRef(t3))] satisfies [number];
+																	const args30: Argument[] = [Fmt.arg(args29[0], U8.Display.fmt)] satisfies Argument[];
+																	v15 = Fmt.compose(["last ", "\n"], args30, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v15);
+																} catch (thrown7) {
+																	unwound7 = true;
+																	unwinding(thrown7, () => {
+																		if (tmp3 !== void 0) {
+																			dropGlue6(tmp3);
+																		}
+																	});
+																	throw thrown7;
+																} finally {
+																	if (!unwound7) {
+																		if (tmp3 !== void 0) {
+																			dropGlue6(tmp3);
+																		}
+																	}
+																}
+															}
+															folded<Folded, {
+																"call"(caller0?: Location, traitCaller?: Location): Folded;
+															}["call"]>((): Folded => {
+																return { left: 3 } satisfies Folded;
+															}, impl4, dropGlue1);
+															ticked<Numbers, {
+																"call"(caller0?: Location, traitCaller?: Location): Numbers;
+															}["call"]>((): Numbers => {
+																return numbers(3);
+															}, impl0, dropGlue5);
+															print(Fmt.compose(["done\n"], [], []));
+															return;
+														} catch (thrown8) {
+															unwound8 = true;
+															unwinding(thrown8, () => {
+																if (live11) {
+																	dropGlue6(last4);
+																}
+															});
+															throw thrown8;
+														} finally {
+															if (!unwound8) {
+																if (live11) {
+																	dropGlue6(last4);
+																}
+															}
+														}
+													}
+												} catch (thrown9) {
+													unwound9 = true;
+													unwinding(thrown9, () => {
+														if (live9) {
+															dropGlue6(last3);
+														}
+													});
+													throw thrown9;
+												} finally {
+													if (!unwound9) {
+														if (live9) {
+															dropGlue6(last3);
+														}
+													}
+												}
+											}
+										} catch (thrown10) {
+											unwound10 = true;
+											unwinding(thrown10, () => {
+												if (live5) {
+													dropGlue6(found2);
+												}
+											});
+											throw thrown10;
+										} finally {
+											if (!unwound10) {
+												if (live5) {
+													dropGlue6(found2);
+												}
+											}
+										}
+									}
+								} catch (thrown11) {
+									unwound11 = true;
+									unwinding(thrown11, () => {
+										if (live4) {
+											dropGlue5(direct);
+										}
+									});
+									throw thrown11;
+								} finally {
+									if (!unwound11) {
+										if (live4) {
+											dropGlue5(direct);
+										}
+									}
+								}
+							}
+						} catch (thrown12) {
+							unwound12 = true;
+							unwinding(thrown12, () => {
+								if (live3) {
+									dropGlue6(last2);
+								}
+							});
+							throw thrown12;
+						} finally {
+							if (!unwound12) {
+								if (live3) {
+									dropGlue6(last2);
+								}
+							}
+						}
+					}
+				} catch (thrown13) {
+					unwound13 = true;
+					unwinding(thrown13, () => {
+						if (live2) {
+							dropGlue6(found);
+						}
+					});
+					throw thrown13;
+				} finally {
+					if (!unwound13) {
+						if (live2) {
+							dropGlue6(found);
+						}
+					}
+				}
+			}
+		} catch (thrown14) {
+			unwound14 = true;
+			unwinding(thrown14, () => {
+				if (live) {
+					dropGlue6(last);
+				}
+			});
+			throw thrown14;
+		} finally {
+			if (!unwound14) {
+				if (live) {
+					dropGlue6(last);
+				}
+			}
+		}
+	}
+}
+export function panicCaseItemDropInGenericCount(): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [counted({ given: 0 } satisfies Fragiles, impl7, dropGlue7)] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["counted ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseItemDropInNth(): undefined {
+	let fragiles: Fragiles = { given: 0 } satisfies Fragiles;
+	{
+		let unwound4 = false;
+		try {
+			const found: Option<Fragile> = Iter.nth(Iter.fromRecordHybrid(fragiles, {
+				next: (iterator: Fragiles) => {
+					return next4(iterator);
+				},
+				Item_drop: dropGlue8
+			}), IntegerCrossing.narrowHybrid(3), dropGlue8);
+			let live = true;
+			{
+				let unwound3 = false;
+				try {
+					let v!: Arguments;
+					live = false;
+					const held2: Option<Fragile> = found;
+					let s!: {
+						"call"(arg0: Fragile, caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+					let live2 = true;
+					{
+						let unwound2 = false;
+						try {
+							s = (fragile: Fragile): number => {
+								{
+									let unwound = false;
+									try {
+										return fragile[0];
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											dropGlue8(fragile);
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											dropGlue8(fragile);
+										}
+									}
+								}
+							};
+							live2 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live2) {
+									dropGlue9(held2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live2) {
+									dropGlue9(held2);
+								}
+							}
+						}
+					}
+					const args: [number] = [Option.mapOr(held2, 0, s)] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["found ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live) {
+							dropGlue9(found);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live) {
+							dropGlue9(found);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue7(fragiles);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue7(fragiles);
+			}
+		}
+	}
+}
+export const impl0 = {
+	next: (arg0: Numbers | Ref<Numbers>) => {
+		return next(deref(arg0));
+	},
+	Item_drop: dropGlue3
+};
+export const impl2 = {
+	next: (arg0: Tally | Ref<Tally>) => {
+		return next2(deref(arg0));
+	},
+	count: (arg0: Tally) => {
+		return count(arg0);
+	},
+	Item_drop: dropGlue3
+};
+export const impl4 = {
+	next: (arg0: Folded | Ref<Folded>) => {
+		return next3(deref(arg0));
+	},
+	fold: <
+		Accumulated,
+		Folder extends {
+			"call"(arg0: Accumulated, arg1: undefined, caller0?: Location, traitCaller?: Location): Accumulated;
+		}["call"]
+	>(arg0: Folded, arg1: Accumulated, arg2: Folder, drop0?: (value: Accumulated) => void, drop1?: (value: Folder) => void): Accumulated => {
+		return fold(arg0, arg1, arg2, drop0, drop1);
+	}
+};
+export const impl7 = {
+	next: (arg0: Fragiles | Ref<Fragiles>) => {
+		return next4(deref(arg0));
+	},
+	Item_drop: dropGlue8
+};

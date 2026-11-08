@@ -80,7 +80,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return Err(FieldFailure::Reported);
         }
         let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
-            return Err(FieldFailure::Unsupported("a field of an unresolved type"));
+            // A type no symbol stands for is refused where its type is resolved, which reports
+            // it; one of the standard library's resolves, and its field is what is refused.
+            return Err(
+                if let rydshift_ir::types::Type::Std(..) = self.ty(base_ty, span) {
+                    FieldFailure::Unsupported("a field of this type of the standard library")
+                } else {
+                    FieldFailure::Reported
+                },
+            );
         };
         Ok(ExpressionKind::Field {
             base: Box::new(base),

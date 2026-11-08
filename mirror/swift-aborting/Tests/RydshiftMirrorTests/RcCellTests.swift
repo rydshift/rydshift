@@ -17,6 +17,47 @@ import Testing
     #expect(Rc.strongCount(shared) == 1)
 }
 
+// A cell of an array unsized to one of a slice shares its borrows and its elements.
+@Test(.stdLocations) func aCellOfASliceSharesTheCellOfTheArray() throws {
+    let cell = RefCell([Int32(1), 2])
+    let sliced = cell.sliced()
+    let lent = sliced.borrowMut(at: testPanicLocation)
+    lent.place.value[lent.place.value.startIndex] = 10
+    #expect(!cell.tryBorrow().isOk)
+    lent.release()
+    #expect(cell.value == [10, 2])
+    cell.value[1] = 20
+    #expect(Array(sliced.value) == [10, 20])
+}
+
+// A weak reference unsized keeps the allocation's counts.
+@Test(.stdLocations) func aWeakReferenceUnsizedKeepsItsCounts() throws {
+    let strong = Rc([Int32(3), 4])
+    let weak = Rc.downgrade(strong).unsized { (place: MutRef<[Int32]>) in place.value[...] }
+    #expect(Weak.strongCount(weak) == 1)
+    #expect(Weak.upgrade(weak).map { (upgraded: Rc<ArraySlice<Int32>>) in Array(upgraded.value) } == [3, 4])
+    #expect(Weak.upgrade(Weak<[Int32]>().unsized { (place: MutRef<[Int32]>) in place.value[...] }) == nil)
+}
+
+// A context written through a `&mut` of it holds the other's waker.
+@Test(.stdLocations) func aContextReplacedHoldsTheOthersWaker() {
+    let context = Context(fromWaker: Waker.noop)
+    let waker = Waker(nil)
+    let previous = context.replace(with: Context(fromWaker: waker))
+    #expect(context.waker === waker)
+    #expect(previous.waker === Waker.noop)
+}
+
+// A plain cell of an array unsized to one of a slice shares its elements.
+@Test(.stdLocations) func aPlainCellOfASliceSharesTheCellOfTheArray() {
+    let cell = Cell([Int32(5), 6])
+    let sliced = cell.sliced()
+    sliced.value[sliced.value.startIndex + 1] = 60
+    #expect(cell.get() == [5, 60])
+    cell.set([7, 8])
+    #expect(Array(sliced.get()) == [7, 8])
+}
+
 @Test func sharedValuesAndLocksTakeAnothersContentsInPlace() throws {
     let first = Rc(Int32(1))
     let kept = first
@@ -57,4 +98,18 @@ import Testing
     window.update { (elements: inout [Int32]) in elements[1] = 9 }
     #expect(Array(boxed.value) == [1, 9])
     #expect(window.elements == [1, 9])
+}
+
+@Test(.stdLocations) func cellsUseTheirValuesOrdering() throws {
+    let small = Cell(Int32(2))
+    let large = Cell(Int32(5))
+    #expect(Cell<Int32>.PartialOrd<Integer<Int32>.PartialOrd>.lt(
+        small, large, at: testPanicLocation))
+    #expect(Cell<Int32>.Ord<Integer<Int32>.Ord>.cmp(small, large) == .Less)
+
+    let left = RefCell(Int32(8))
+    let right = RefCell(Int32(3))
+    #expect(RefCell<Int32>.PartialOrd<Integer<Int32>.PartialOrd>.gt(
+        left, right, at: testPanicLocation))
+    #expect(RefCell<Int32>.Ord<Integer<Int32>.Ord>.cmp(left, right) == .Greater)
 }

@@ -18,13 +18,13 @@ import Testing
 
 @Test(.stdLocations) func aRangeOfValuesComparesItsEndsByTheirImpls() throws {
     let words = ValueRange(Str("b"), Str("k"))
-    #expect(try ValueRange<Str>.RangeBounds.contains(words, Str("c"), Str.PartialOrd.self, Str.PartialOrd.self))
-    #expect(!(try ValueRange<Str>.RangeBounds.contains(words, Str("k"), Str.PartialOrd.self, Str.PartialOrd.self)))
+    #expect(try ValueRange<Str>.RangeBounds.contains(words, Str("c"), Str.PartialOrd.self, Primitive<Str>.self, Str.PartialOrd.self, Primitive<Str>.self))
+    #expect(!(try ValueRange<Str>.RangeBounds.contains(words, Str("k"), Str.PartialOrd.self, Primitive<Str>.self, Str.PartialOrd.self, Primitive<Str>.self)))
     #expect(!(try words.isEmpty(Str.PartialOrd.self)))
     #expect(try ValueRange(Str("k"), Str("b")).isEmpty(Str.PartialOrd.self))
     #expect(!(try ValueRangeInclusive(Str("b"), Str("b")).isEmpty(Str.PartialOrd.self)))
     let through = ValueRangeInclusive(Str("b"), Str("k"))
-    #expect(try ValueRangeInclusive<Str>.RangeBounds.contains(through, Str("k"), Str.PartialOrd.self, Str.PartialOrd.self))
+    #expect(try ValueRangeInclusive<Str>.RangeBounds.contains(through, Str("k"), Str.PartialOrd.self, Primitive<Str>.self, Str.PartialOrd.self, Primitive<Str>.self))
 }
 
 @Test(.stdLocations) func aRangeIsEqualAndHashedAsItsDerivesAre() throws {
@@ -52,7 +52,7 @@ import Testing
     } else {
         Issue.record("no end of its own")
     }
-    #expect(try RustRangeTo<UInt8>.RangeBounds.contains(RustRangeTo(3), 2, Integer<UInt8>.PartialOrd.self, Integer<UInt8>.PartialOrd.self))
+    #expect(try RustRangeTo<UInt8>.RangeBounds.contains(RustRangeTo(3), 2, Integer<UInt8>.PartialOrd.self, Integer<UInt8>.PartialEq.self, Integer<UInt8>.PartialOrd.self, Integer<UInt8>.PartialEq.self))
     #expect(!(try RustRangeFull.RangeBounds<UInt8>.startBound(RustRangeFull()).isIncluded))
 }
 

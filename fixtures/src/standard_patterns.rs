@@ -5,7 +5,7 @@ use core::panicking::AssertKind;
 use std::collections::btree_map::Entry as TreeEntry;
 use std::collections::hash_map::Entry;
 use std::collections::{BTreeMap, HashMap};
-use std::ops::{Deref, DerefMut, DerefPure};
+use std::ops::{Deref, DerefMut, DerefPure, RangeFull};
 use std::rc::Rc;
 
 /// A key that says when it is dropped.
@@ -218,6 +218,12 @@ fn assertion_kind(kind: AssertKind) -> &'static str {
     }
 }
 
+fn range_full(value: RangeFull) -> &'static str {
+    match value {
+        RangeFull => "full",
+    }
+}
+
 /// A parcel whose contents a deref pattern moves out of its box.
 struct Parcel {
     contents: Box<Option<String>>,
@@ -298,6 +304,7 @@ fn derefs() {
         assertion_kind(AssertKind::Ne),
         assertion_kind(AssertKind::Match)
     );
+    println!("{}", range_full(..));
 }
 
 pub fn main() {

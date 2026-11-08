@@ -5,7 +5,7 @@
 //! borrow. Joining drops each clone already placed in its output when a later clone panics.
 
 use std::cell::Cell;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BinaryHeap, HashMap};
 
 static mut PANIC_ON: u32 = 0;
 
@@ -95,10 +95,14 @@ pub fn panic_case_from_elem() {
     let _filled = vec![value; 4];
 }
 
+fn cloned<Value: Clone>(value: &Value) -> Value {
+    value.clone()
+}
+
 pub fn panic_case_tuple_clone() {
     let tuple = (fragile(1), fragile(2), fragile(3));
     panic_on(3);
-    let _copy = tuple.clone();
+    let _copy = cloned(&tuple);
 }
 
 pub fn panic_case_tuple_clone_witness() {
@@ -118,6 +122,12 @@ pub fn panic_case_btree_map_clone() {
     let map: BTreeMap<u32, Fragile> = (0..30).map(|id| (id, fragile(id + 100))).collect();
     panic_on(120);
     let _copy = map.clone();
+}
+
+pub fn panic_case_binary_heap_clone() {
+    let values = BinaryHeap::from([fragile(1), fragile(2), fragile(3)]);
+    panic_on(2);
+    let _copy = values.clone();
 }
 
 pub fn panic_case_concat() {

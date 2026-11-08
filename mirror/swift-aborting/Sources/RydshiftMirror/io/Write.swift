@@ -106,6 +106,27 @@ public enum VecWrite: IoWriteWitness {
     }
 }
 
+/// `impl io::Write for VecDeque<u8>`: every byte pushed at the back, which never fails.
+public enum VecDequeWrite: IoWriteWitness {
+    public typealias Value = VecDeque<UInt8>
+
+    public static func write(_ writer: MutRef<Value>, _ bytes: ArraySlice<UInt8>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        _ = writeAll(writer, bytes)
+        return .ok(Swift.UInt(bytes.count))
+    }
+
+    public static func flush(_ writer: MutRef<Value>) -> RustResult<(), IoError> { .ok(()) }
+
+    public static func writeAll(_ writer: MutRef<Value>, _ bytes: ArraySlice<UInt8>)
+        -> RustResult<(), IoError>
+    {
+        for byte in bytes { writer.value.pushBack(byte) }
+        return .ok(())
+    }
+}
+
 /// `impl io::Write for &mut [u8]`: as many bytes as the slice has room for, written at its front,
 /// and the slice left to what they did not fill. `write_all` fails once it is full.
 public enum SliceWrite: IoWriteWitness {

@@ -31,6 +31,7 @@ public final class HashSet<T, S> {
 
     /// `mem::swap` of two sets.
     public func swap(with other: HashSet<T, S>) {
+        if self === other { return }
         map.swap(with: other.map)
     }
 

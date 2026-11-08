@@ -1,5 +1,8 @@
 # The IR
 
+The standard layout item family includes `Layout::array`; a back end receives the element layout
+at its layout site and the element count as its value operand.
+
 `rydshift_ir`: the contract a back end implements, and island selection.
 
 ## `rydshift_ir/`
@@ -13,8 +16,8 @@ Stable Rust: it knows neither rustc nor any output language, and depends on `ser
 the text of `mirror/island`'s sources.
   - `src/`: the IR at the crate's root. Owned data, independent of rustc and of any output
     language. `std_item/` holds the std library's items as enums, one file per family;
-    functions whose operands and environment say everything, including `std::process::id` and
-    the checked and unchecked UTF-8 constructors, are library items whose target runtime
+    functions whose operands and environment say everything, including `std::process::id`,
+    in-place ASCII case conversion, and the checked and unchecked UTF-8 constructors, are library items whose target runtime
     supplies their operation;
     compiler hints are their own family: `black_box` preserves its operand and `spin_loop`
     permits an output target's processor hint without changing program state;
@@ -34,15 +37,28 @@ the text of `mirror/island`'s sources.
     platforms provide, a module per platform (`web.rs`, `swift.rs`): `HostCall` and `HostType`
     are an enum of them, and each back end matches its own. A host character conversion carries
     one Unicode scalar between Rust `char` and a platform string or Swift `Character`.
+    A call's `Proof` keeps both its selected concrete trait reference and, when it is handed to a
+    generic callee, the callee's declaration-form reference. The latter preserves representation
+    decisions that depend on whether a trait argument was declared as a type parameter. It also
+    keeps the selecting item's overflow decision for standard operator records.
+    A web
+    feature-token conversion carries the token's Rust shape so an inbound proof can be rebuilt
+    while outbound conversion erases the proof from the platform value. A web union records
+    the tests WebIDL's conversion of a value to a union makes for each variant, read off the
+    type it holds: a nullable or nested union variant has several, `UnionTest`'s declaration
+    order is the order WebIDL checks them in.
   - `src/backend.rs`: `Codegen`, the trait an output language implements: what it can
     express, the files it transpiles each crate to, and `Capabilities`: the needs its language
     expresses and what it does with the rest, and the platforms whose bindings it reaches
     (`hosts`). A back end with islands describes the targets
     rustc compiles them for and how (`IslandHost`, `IslandTarget`: the triple, its pointer
-    width, which the driver holds to rustc's, whether the standard library is built, and the
+    width, which the driver holds to rustc's, the target of rustc's it widens where rustc has
+    none by that triple, whether the standard library is built, and the
     crate type, flags and file of a library's island and a binary's), says where in the
     output the island goes (`GeneratedCrate::island_file`), and checks a built island before it is
-    kept (`Codegen::check_island`).
+    kept (`Codegen::check_island`). Thread needs describe operations and state that require
+    concurrency. Error values such as channel errors and `AccessError` do not carry that need by
+    themselves.
   - `src/island/`: what classification reports and what is selected from it, given what
     a back end expresses. `home.rs` is where the IR has an island function compiled.
     `select/` decides which items are set aside and which of them an export reaches

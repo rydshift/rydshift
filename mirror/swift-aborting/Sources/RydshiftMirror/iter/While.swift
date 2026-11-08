@@ -4,11 +4,11 @@
 /// `take_while`: it stops at the first item that fails, and stays stopped.
 public final class TakeWhileIter<Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlace: VecBuffer? { source.inPlace }
+    override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Item>
-    let predicate: (Item) -> Swift.Bool
-    let remaking: Owning<Item, Swift.Bool>?
+    var source: Iter<Item>
+    var predicate: (Item) -> Swift.Bool
+    var remaking: Owning<Item, Swift.Bool>?
     var finished = false
 
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) -> Swift.Bool) {
@@ -24,13 +24,13 @@ public final class TakeWhileIter<Item>: Iter<Item> {
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
-    override public func drop() {
+    override func dropImpl() {
         Panics.withCleanup({ () in source.drop() }) { () in
             if let remaking { remaking.drop() } else { dropClosure() }
         }
     }
 
-    override public func next() -> Item? {
+    override func nextImpl() -> Item? {
         guard !finished, let value = source.next() else { return nil }
         if guarding(value, { () in predicate(value) }) { return value }
         finished = true
@@ -38,11 +38,11 @@ public final class TakeWhileIter<Item>: Iter<Item> {
         return nil
     }
 
-    override public func sizeHint() -> SizeHint {
+    override func sizeHintImpl() -> SizeHint {
         finished ? (0, 0) : (0, source.sizeHint().1)
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         guard !finished else { return .proceed(initial) }
@@ -68,11 +68,11 @@ public final class TakeWhileIter<Item>: Iter<Item> {
 /// `skip_while`: its `next` is the source's `find` of the first item that fails.
 public final class SkipWhileIter<Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlace: VecBuffer? { source.inPlace }
+    override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Item>
-    let predicate: (Item) -> Swift.Bool
-    let remaking: Owning<Item, Swift.Bool>?
+    var source: Iter<Item>
+    var predicate: (Item) -> Swift.Bool
+    var remaking: Owning<Item, Swift.Bool>?
     var skipped = false
 
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) -> Swift.Bool) {
@@ -88,13 +88,13 @@ public final class SkipWhileIter<Item>: Iter<Item> {
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
-    override public func drop() {
+    override func dropImpl() {
         Panics.withCleanup({ () in source.drop() }) { () in
             if let remaking { remaking.drop() } else { dropClosure() }
         }
     }
 
-    override public func next() -> Item? {
+    override func nextImpl() -> Item? {
         source.find { (item: Item) in
             if skipped { return true }
             if predicate(item) { return false }
@@ -103,9 +103,9 @@ public final class SkipWhileIter<Item>: Iter<Item> {
         }
     }
 
-    override public func sizeHint() -> SizeHint { (0, source.sizeHint().1) }
+    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint().1) }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         var accumulated = initial
@@ -116,7 +116,7 @@ public final class SkipWhileIter<Item>: Iter<Item> {
         return source.fold(accumulated, folder)
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         var accumulated = initial

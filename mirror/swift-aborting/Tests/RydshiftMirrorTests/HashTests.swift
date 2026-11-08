@@ -7,8 +7,8 @@ import Testing
 func sipped<Hashed: HashWitness>(_ value: Hashed.Value, _ witness: Hashed.Type) throws -> UInt64 {
     var hasher = DefaultHasher()
     let place = MutRef<DefaultHasher>(get: { hasher }, set: { (written: DefaultHasher) in hasher = written })
-    try witness.hash(value, place, DefaultHasher.Hasher.self)
-    return try DefaultHasher.Hasher.finish(hasher)
+    witness.hash(value, place, DefaultHasher.Hasher.self)
+    return DefaultHasher.Hasher.finish(hasher)
 }
 
 /// A hasher that writes down each call it is asked, keeping Rust's defaults but `write_u32`.
@@ -36,12 +36,12 @@ struct Recorder {
 func recorded<Hashed: HashWitness>(_ value: Hashed.Value, _ witness: Hashed.Type) throws -> [Swift.String] {
     var recorder = Recorder()
     let place = MutRef<Recorder>(get: { recorder }, set: { (written: Recorder) in recorder = written })
-    try witness.hash(value, place, Recorder.Hasher.self)
+    witness.hash(value, place, Recorder.Hasher.self)
     return recorder.calls
 }
 
 @Test(.stdLocations) func defaultHasherIsRustsSipHash() throws {
-    #expect(try DefaultHasher.Hasher.finish(DefaultHasher()) == 15_130_871_412_783_076_140)
+    #expect(DefaultHasher.Hasher.finish(DefaultHasher()) == 15_130_871_412_783_076_140)
     #expect(try sipped(5, Integer<UInt32>.Hash.self) == 14_828_406_784_900_857_967)
     #expect(try sipped(-1, Integer<Int8>.Hash.self) == 3_476_900_567_878_811_119)
     #expect(try sipped(7, Integer<Swift.UInt>.Hash.self) == 7_364_705_619_221_056_123)
@@ -97,10 +97,10 @@ func recorded<Hashed: HashWitness>(_ value: Hashed.Value, _ witness: Hashed.Type
     let place = MutRef<Recorder>(get: { recorder }, set: { (written: Recorder) in recorder = written })
     var borrow = place
     let borrowed = MutRef<MutRef<Recorder>>(get: { borrow }, set: { (written: MutRef<Recorder>) in borrow = written })
-    try MutRef<Recorder>.Hasher<Recorder.Hasher>.writeU32(borrowed, 4)
-    try MutRef<Recorder>.Hasher<Recorder.Hasher>.writeU8(borrowed, 1)
+    MutRef<Recorder>.Hasher<Recorder.Hasher>.writeU32(borrowed, 4)
+    MutRef<Recorder>.Hasher<Recorder.Hasher>.writeU8(borrowed, 1)
     #expect(recorder.calls == ["u32 4", "[1]"])
-    #expect(try MutRef<Recorder>.Hasher<Recorder.Hasher>.finish(place) == 2)
+    #expect(MutRef<Recorder>.Hasher<Recorder.Hasher>.finish(place) == 2)
 }
 
 /// What SipHash-1-3 keyed with `k0` and `k1` gives for `value` hashed by `witness`.
@@ -109,8 +109,8 @@ func keyed<Hashed: HashWitness>(_ k0: UInt64, _ k1: UInt64, _ value: Hashed.Valu
 {
     var hasher = DefaultHasher(k0: k0, k1: k1)
     let place = MutRef<DefaultHasher>(get: { hasher }, set: { (written: DefaultHasher) in hasher = written })
-    try witness.hash(value, place, DefaultHasher.Hasher.self)
-    return try DefaultHasher.Hasher.finish(hasher)
+    witness.hash(value, place, DefaultHasher.Hasher.self)
+    return DefaultHasher.Hasher.finish(hasher)
 }
 
 @Test(.stdLocations) func aRandomStateHashesWithKeyedSipHashAndStepsItsKeys() throws {
@@ -123,6 +123,12 @@ func keyed<Hashed: HashWitness>(_ k0: UInt64, _ k1: UInt64, _ value: Hashed.Valu
     let second = RandomState()
     #expect(second.k0 == first.k0 &+ 1)
     #expect(second.k1 == first.k1)
-    let cloned = try RandomState.Clone.clone(second, at: testPanicLocation)
+    let cloned = RandomState.Clone.clone(second, at: testPanicLocation)
     #expect(cloned.k0 == second.k0 && cloned.k1 == second.k1)
+}
+
+@Test func hashBuilderStatesHaveRustsDebugOutput() throws {
+    #expect(try debugged(RandomState(), RandomState.Debug.self) == "RandomState { .. }")
+    typealias State = BuildHasherDefault<DefaultHasher>
+    #expect(try debugged(State(), State.Debug.self) == "BuildHasherDefault")
 }

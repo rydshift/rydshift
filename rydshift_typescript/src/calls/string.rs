@@ -78,6 +78,8 @@ fn str_call(function: StringFunction) -> StrCall {
         StringFunction::AsBytes => StrCall::Value(StrMethod::AsBytes),
         StringFunction::ToAsciiUppercase => StrCall::Value(StrMethod::ToAsciiUppercase),
         StringFunction::ToAsciiLowercase => StrCall::Value(StrMethod::ToAsciiLowercase),
+        StringFunction::MakeAsciiUppercase => StrCall::Update(StrMethod::ToAsciiUppercase),
+        StringFunction::MakeAsciiLowercase => StrCall::Update(StrMethod::ToAsciiLowercase),
         StringFunction::EqIgnoreAsciiCase => StrCall::Value(StrMethod::EqIgnoreAsciiCase),
         StringFunction::Index => StrCall::Value(StrMethod::SliceRange),
         StringFunction::Push => StrCall::Update(StrMethod::Push),
@@ -110,7 +112,7 @@ impl<'a> TsCodegen<'_, 'a> {
         arguments: &[&Expression],
         output: &Type,
         span: SpanId,
-        mut values: std::vec::IntoIter<JsExpression<'a>>,
+        values: std::vec::IntoIter<JsExpression<'a>>,
     ) -> JsExpression<'a> {
         let StringCall { impls, caller } = call;
         let js = &self.js;
@@ -120,6 +122,20 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             (call, _) => call,
         };
+        let mut values = values
+            .into_iter()
+            .zip(arguments)
+            .map(|(value, argument)| match &argument.ty {
+                Type::Reference {
+                    mutable: true,
+                    pointee,
+                } if matches!(pointee.peel_references(), Type::Function { .. }) => {
+                    js.member(value, ReferenceField::Value.as_str())
+                }
+                _ => value,
+            })
+            .collect::<Vec<_>>()
+            .into_iter();
         let objects = self.holds_string_objects();
         match call {
             StrCall::Capacity if objects => js.call(
@@ -253,10 +269,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut operands = vec![js.member(js.ident(&text), ReferenceField::Value.as_str())];
         operands.extend(values);
         operands.extend(self.handed_caller(caller, span));
-        let updated = js.call(
-            self.runtime_member(self.string_namespace(), method.as_str()),
-            operands,
-        );
+        let namespace = if matches!(argument.ty.peel_references(), Type::Str) {
+            RuntimeValue::Str
+        } else {
+            self.string_namespace()
+        };
+        let updated = js.call(self.runtime_member(namespace, method.as_str()), operands);
         Some((text, updated))
     }
 

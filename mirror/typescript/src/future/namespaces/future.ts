@@ -9,4 +9,4 @@ export {
 	ready,
 	FutureFuture as Future,
 } from "../future.ts";
-export { promise } from "../promise.ts";
+export { promise, promisedFuture } from "../promise.ts";

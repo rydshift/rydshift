@@ -4,7 +4,7 @@
 
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, VecDeque};
-use std::hash::{Hash, Hasher};
+use std::hash::{BuildHasherDefault, DefaultHasher, Hash, Hasher};
 use std::hint::black_box;
 
 struct Noisy(u8);
@@ -221,7 +221,9 @@ pub fn panic_case_btree_set_retain_panics() {
 }
 
 pub fn panic_case_hash_set_retain_panics() {
-    let mut values: HashSet<Tagged> = (65..70).map(|value| Tagged(value, value)).collect();
+    // A fixed hasher, so the order the set drops what it holds is the same on every run.
+    let mut values: HashSet<Tagged, BuildHasherDefault<DefaultHasher>> =
+        (65..70).map(|value| Tagged(value, value)).collect();
     let capture = Noisy(110);
     values.retain(move |tagged| {
         let _ = &capture;

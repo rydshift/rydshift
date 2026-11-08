@@ -15,8 +15,19 @@ use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::crossing::CrossingMethod;
+use super::super::runtime::dynamic::ClosureMethod;
 use super::super::runtime::option_result::OptionResultMethod;
 use crate::decisions::IntegerHolding;
+
+/// How a `usize` the program holds past 2^53 is narrowed into the number-counted runtime.
+#[derive(Clone, Copy)]
+pub(crate) enum Narrowing {
+    /// Exactly, refusing one the runtime cannot count.
+    Exact,
+    /// Clamped to the greatest exact number, for a count only whether it reaches a length matters
+    /// of.
+    Clamped,
+}
 
 /// The step of each of `sites` at `depth`, where it has one.
 fn step_at(site: &IntegerSite, depth: usize) -> Option<CrossingStep> {
@@ -52,16 +63,30 @@ impl<'a> TsCodegen<'_, 'a> {
         made
     }
 
+    /// `body`, with the types it writes those of the program's own code, which holds its
+    /// integers as the program does wherever it is handed to the runtime.
+    pub(crate) fn as_program<T>(&self, body: impl FnOnce() -> T) -> T {
+        let outer = self.runtime_held.replace(false);
+        let made = body();
+        self.runtime_held.set(outer);
+        made
+    }
+
     /// `value`, an index of type `ty` the runtime reads, as it reads one: a `usize` or a range
     /// of them is a number where the crate holds them as bigints.
     pub(crate) fn runtime_index(&self, value: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
-        if self.program.integers != IntegerHolding::Bigint {
+        if self.program.integers == IntegerHolding::Number {
             return value;
         }
         match ty.peel_references() {
-            Type::Int(IntType::Usize) => self
-                .js
-                .call(self.pointer_member(CrossingMethod::Narrow), [value]),
+            Type::Int(IntType::Usize) => {
+                let method = match self.program.integers {
+                    IntegerHolding::Exact => CrossingMethod::NarrowHybrid,
+                    IntegerHolding::Bigint => CrossingMethod::Narrow,
+                    IntegerHolding::Number => return value,
+                };
+                self.js.call(self.pointer_member(method), [value])
+            }
             Type::Std(
                 StdType::Range
                 | StdType::RangeInclusive
@@ -69,9 +94,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::RangeTo
                 | StdType::RangeToInclusive,
                 parts,
-            ) if parts.first() == Some(&Type::Int(IntType::Usize)) => self
-                .js
-                .call(self.pointer_member(CrossingMethod::NarrowRange), [value]),
+            ) if parts.first() == Some(&Type::Int(IntType::Usize)) => self.js.call(
+                self.pointer_member(match self.program.integers {
+                    IntegerHolding::Exact => CrossingMethod::NarrowRangeHybrid,
+                    IntegerHolding::Bigint => CrossingMethod::NarrowRange,
+                    IntegerHolding::Number => return value,
+                }),
+                [value],
+            ),
             _ => value,
         }
     }
@@ -85,16 +115,15 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Vec<JsExpression<'a>> {
         values
             .into_iter()
-            .zip(
-                arguments
-                    .iter()
-                    .map(|argument| Some(&argument.ty))
-                    .chain(std::iter::repeat(None)),
-            )
-            .enumerate()
-            .map(|(position, (value, ty))| match (position, ty) {
-                (1, Some(ty)) => self.runtime_index(value, ty),
-                _ => value,
+            .zip(arguments)
+            .map(|(value, argument)| {
+                // A position is read as the program holds it, which reports one past any length
+                // exactly; a range as the runtime's.
+                if argument.ty == Type::Int(IntType::Usize) {
+                    value
+                } else {
+                    self.runtime_index(value, &argument.ty)
+                }
             })
             .collect()
     }
@@ -102,7 +131,10 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `value`, a `usize` the runtime gives, as the crate holds it.
     pub(crate) fn runtime_index_held(&self, value: JsExpression<'a>) -> JsExpression<'a> {
         match self.program.integers {
-            IntegerHolding::Exact | IntegerHolding::Number => value,
+            IntegerHolding::Exact => self
+                .js
+                .call(self.pointer_member(CrossingMethod::WideHybrid), [value]),
+            IntegerHolding::Number => value,
             IntegerHolding::Bigint => self
                 .js
                 .call(self.pointer_member(CrossingMethod::Wide), [value]),
@@ -111,7 +143,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `hint`, a size hint the runtime gives, as the crate holds its `usize`s.
     pub(crate) fn size_hint_held(&self, hint: JsExpression<'a>, span: SpanId) -> JsExpression<'a> {
-        if self.program.integers != IntegerHolding::Bigint {
+        if self.program.integers == IntegerHolding::Number {
             return hint;
         }
         let lower = IntegerSite {
@@ -123,6 +155,18 @@ impl<'a> TsCodegen<'_, 'a> {
             int: IntType::Usize,
         };
         self.crossed(hint, &[&lower, &upper], 0, Crossing::OutOfRuntime, span)
+    }
+
+    /// The functions that cross a count as the program holds a `usize`: out of the runtime, then
+    /// into it.
+    pub(crate) fn usize_crossings(&self, span: SpanId) -> [JsExpression<'a>; 2] {
+        let site = IntegerSite {
+            steps: Vec::new(),
+            int: IntType::Usize,
+        };
+        [Crossing::OutOfRuntime, Crossing::IntoRuntime].map(|crossing| {
+            self.crossing_function(|count| self.crossed(count, &[&site], 0, crossing, span))
+        })
     }
 
     fn pointer_member(&self, method: CrossingMethod) -> JsExpression<'a> {
@@ -156,11 +200,50 @@ impl<'a> TsCodegen<'_, 'a> {
         crossing: Crossing,
         span: SpanId,
     ) -> JsExpression<'a> {
+        self.crossed_narrowing(value, sites, depth, crossing, Narrowing::Exact, span)
+    }
+
+    /// `crossed`, narrowing a `usize` the value is into the runtime as `narrowing` says.
+    pub(crate) fn crossed_narrowing(
+        &self,
+        value: JsExpression<'a>,
+        sites: &[&IntegerSite],
+        depth: usize,
+        crossing: Crossing,
+        narrowing: Narrowing,
+        span: SpanId,
+    ) -> JsExpression<'a> {
         let js = &self.js;
         if let Some(site) = sites.iter().find(|site| site.steps.len() == depth) {
             let method = match (crossing, site.int) {
-                (Crossing::IntoRuntime, IntType::Usize) => CrossingMethod::Narrow,
-                (Crossing::IntoRuntime, IntType::Isize) => CrossingMethod::NarrowSigned,
+                (Crossing::IntoRuntime, IntType::Usize) => {
+                    match (self.program.integers, narrowing) {
+                        (IntegerHolding::Exact, Narrowing::Exact) => CrossingMethod::NarrowHybrid,
+                        (IntegerHolding::Exact, Narrowing::Clamped) => {
+                            CrossingMethod::NarrowCountHybrid
+                        }
+                        (IntegerHolding::Bigint, Narrowing::Exact) => CrossingMethod::Narrow,
+                        (IntegerHolding::Bigint, Narrowing::Clamped) => CrossingMethod::NarrowCount,
+                        (IntegerHolding::Number, Narrowing::Exact | Narrowing::Clamped) => {
+                            CrossingMethod::Same
+                        }
+                    }
+                }
+                (Crossing::IntoRuntime, IntType::Isize) => match self.program.integers {
+                    IntegerHolding::Exact => CrossingMethod::NarrowSignedHybrid,
+                    IntegerHolding::Bigint => CrossingMethod::NarrowSigned,
+                    IntegerHolding::Number => CrossingMethod::Same,
+                },
+                (Crossing::OutOfRuntime, IntType::Usize)
+                    if self.program.integers == IntegerHolding::Exact =>
+                {
+                    CrossingMethod::WideHybrid
+                }
+                (Crossing::OutOfRuntime, IntType::Isize)
+                    if self.program.integers == IntegerHolding::Exact =>
+                {
+                    CrossingMethod::WideSignedHybrid
+                }
                 (Crossing::OutOfRuntime, IntType::Usize) => CrossingMethod::Wide,
                 (Crossing::OutOfRuntime, IntType::Isize) => CrossingMethod::WideSigned,
                 (Crossing::IntoRuntime, IntType::U64) => CrossingMethod::BigU64,
@@ -323,7 +406,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
         });
-        let called = js.call(value, arguments.collect::<Vec<_>>());
+        let callee = self.names.borrow_mut().fresh("call");
+        let called = js.call(js.ident(&callee), arguments.collect::<Vec<_>>());
         let returned: Vec<&IntegerSite> = sites
             .iter()
             .copied()
@@ -334,7 +418,7 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             self.crossed(called, &returned, depth.saturating_add(1), crossing, span)
         };
-        js.arrow_expr(
+        let wrapper = js.arrow_expr(
             names
                 .into_iter()
                 .map(|name| JsParam {
@@ -344,6 +428,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .collect(),
             body,
+        );
+        // The wrapper drops and clones as the closure it calls does.
+        js.call(
+            self.runtime_member(RuntimeValue::Closure, ClosureMethod::Crossed.as_str()),
+            [
+                value,
+                js.arrow_expr(
+                    vec![JsParam {
+                        name: callee,
+                        ty: None,
+                        optional: false,
+                    }],
+                    wrapper,
+                ),
+            ],
         )
     }
 }

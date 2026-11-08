@@ -366,22 +366,6 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
         SwiftExpression::Name(name)
     }
 
-    /// Declares `value` in a variable of its own, so a call can pass its place `inout`.
-    pub(crate) fn spill_mutable(
-        &mut self,
-        value: SwiftExpression,
-        out: &mut Vec<Statement>,
-    ) -> SwiftExpression {
-        let name = self.fresh("value");
-        self.held.insert(name.clone());
-        out.push(Statement::Var {
-            name: name.clone(),
-            ty: None,
-            value: Some(value),
-        });
-        SwiftExpression::Name(name)
-    }
-
     /// `value`, of `ty`, bound to a fresh constant of that type, which Swift would otherwise
     /// warn of where it infers `()` or an optional of it.
     pub(crate) fn spill_typed(

@@ -1,36 +1,15 @@
-//! Witness-backed glue for a trait's `Self`, parameters, and associated types.
+//! The glue of a value of an associated type of a trait of the crate's, through its witness.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamId, TraitRef};
-use rydshift_ir::item::Trait;
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::AssociatedTypeId;
 
-use super::{HeldGlue, VALUE, drops_parameter, drops_self};
+use super::defaults::member_glue_name;
 use crate::SwiftCodegen;
-use crate::runtime::{Runtime, panics};
-use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Generic, Param, Statement,
-    Type as SwiftType,
-};
-use crate::types::parameter;
-use crate::witnesses::associated::associated_drop;
-
-/// The enum beside a protocol that drops values of its associated type `associated`.
-fn associated_glue_name(protocol: &str, associated: &str) -> String {
-    format!("{protocol}_{associated}_Glue")
-}
+use crate::swift::Type as SwiftType;
 
 impl SwiftCodegen<'_> {
-    /// The enum beside a protocol that drops its associated type through a witness.
-    pub(crate) fn associated_glue_declaration(protocol: &str, associated: &str) -> Declaration {
-        Self::default_associated_glue_declaration(
-            protocol,
-            associated,
-            associated_glue_name(protocol, associated),
-        )
-    }
-
     /// The glue type for a projection of a user trait, through the bound witness in scope.
     pub(super) fn associated_glue_type(
         &self,
@@ -51,54 +30,10 @@ impl SwiftCodegen<'_> {
             return Some(None);
         };
         let witness = self.projection_witness_type(trait_ref, span)?;
-        path.push(associated_glue_name(&protocol, &name));
+        path.push(member_glue_name(&protocol, &name));
         Some(Some(SwiftType::Named {
             path,
             arguments: vec![witness],
         }))
-    }
-
-    fn default_associated_glue_declaration(
-        protocol: &str,
-        associated: &str,
-        name: String,
-    ) -> Declaration {
-        let witness = SwiftType::named("Witness", &[]);
-        let value = witness.clone().member(associated, Vec::new());
-        Declaration::Witness {
-            name,
-            generics: vec![Generic {
-                name: "Witness".to_owned(),
-                conforms: Some(SwiftType::named(protocol, &[])),
-            }],
-            conforms: vec![Runtime::DropGlue.ty(Vec::new())],
-            requirements: Vec::new(),
-            members: vec![
-                Declaration::TypeAlias {
-                    name: VALUE.to_owned(),
-                    ty: value.clone(),
-                },
-                Declaration::Function(SwiftFunction {
-                    name: "drop".to_owned(),
-                    is_static: true,
-                    generics: Vec::new(),
-                    params: vec![Param {
-                        label: None,
-                        name: "value".to_owned(),
-                        ty: value,
-                        inout: false,
-                    }],
-                    throws: Some(panics()),
-                    output: SwiftType::unit(),
-                    requirements: Vec::new(),
-                    body: Some(vec![Statement::Expression(
-                        Expression::TypeName(witness)
-                            .member(&associated_drop(associated))
-                            .call(vec![Expression::name("value")])
-                            .tried(),
-                    )]),
-                }),
-            ],
-        }
     }
 }

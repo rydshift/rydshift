@@ -20,12 +20,12 @@ mod traits;
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, Generics};
-use rydshift_ir::item::{Code, Function, RequirementCaller, Trait};
+use rydshift_ir::item::{Code, Function, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
 
-use self::inout::member_place;
+use self::inout::{member_place, passed_directly};
 use self::names::{laid_default, method_name};
 use crate::SwiftCodegen;
 use crate::body::locations::CALLER;
@@ -40,7 +40,6 @@ use crate::swift::{
     Declaration, Expression as SwiftExpression, Function as SwiftFunction, Generic, Param,
     Relation, Requirement, Statement, Type as SwiftType,
 };
-use crate::types::parameter;
 
 /// Where a declaration of an item goes in its module's file.
 pub(crate) enum Placed {
@@ -128,7 +127,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     | Type::Function { .. }
                     | Type::TraitObject(_)
                     | Type::Host(_)
-                    | Type::Adt(_, _)
+                    | Type::Adt(..)
                     | Type::Std(_, _),
                     _,
                 )
@@ -228,7 +227,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     type_params(parent)
                         .filter(|param| unplaced.contains(&param.id))
                         .map(|param| Generic {
-                            name: parameter(&param.id),
+                            name: self.parameter_name(&param.id),
                             conforms: None,
                         })
                         .collect()
@@ -261,7 +260,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let offset = parent.map_or(0, |parent| parent.bounds.len());
         self.bound_witnesses(&function.generics, offset, place, &mut witnesses)?;
         for (param, _) in self.dropping.borrow().iter() {
-            witnesses.add_drop_glue(param);
+            witnesses.add_drop_glue(param, self.parameter_name(param));
         }
         self.projected_drop_generics(&mut witnesses, place)?;
         let mut lowering = Lowering::new(self, body, function.symbol);
@@ -331,31 +330,34 @@ impl<'ir> SwiftCodegen<'ir> {
                 | Member::TraitDefault(_) => member_place(self.context, function, position),
                 Member::Platform(_) => None,
             };
-            if let Some(pointee) = passed {
-                let held_type = self.swift_inout_type(pointee, Some(param.span))?;
-                if param.pattern.is_none() && lowering.declare_inout_place(param.local) {
-                    statements.extend(bound.statements);
-                    layers.push(Layer::parameter(
-                        param.local,
-                        lowering.local(param.local, param.span)?,
-                        param.span,
-                    ));
-                    layers.push(Layer::bindings(bound.bindings));
-                    swift_params.push(Param {
-                        escaping: true,
-                        label: None,
-                        name: bound.name,
-                        ty: held_type,
-                        inout: true,
-                    });
-                    continue;
+            let (name, ty, inout) = match passed {
+                // A body that uses it only as its place names the parameter itself.
+                Some(pointee)
+                    if param.pattern.is_none() && lowering.declare_inout_place(param.local) =>
+                {
+                    (
+                        bound.name,
+                        self.swift_inout_type(pointee, Some(param.span))?,
+                        true,
+                    )
                 }
-                let place_name = lowering.fresh(&format!("{}_place", bound.name));
-                // A `&mut` of a runtime object or of a slice is written as the object or the
-                // window itself, which reaches the place.
-                let reference = if ty == held_type {
-                    SwiftExpression::Name(place_name.clone())
-                } else {
+                // The object or view is the reference itself, which the body changes in place.
+                Some(pointee) if passed_directly(pointee) => {
+                    let place_name = lowering.fresh(&format!("{}_place", bound.name));
+                    statements.push(Statement::Let {
+                        name: bound.name,
+                        ty: Some(ty),
+                        value: Some(SwiftExpression::Name(place_name.clone())),
+                    });
+                    (
+                        place_name,
+                        self.swift_inout_type(pointee, Some(param.span))?,
+                        true,
+                    )
+                }
+                Some(pointee) => {
+                    let held_type = self.swift_inout_type(pointee, Some(param.span))?;
+                    let place_name = lowering.fresh(&format!("{}_place", bound.name));
                     let held = lowering.fresh(&format!("{}_held", bound.name));
                     let written = lowering.fresh("written");
                     statements.push(Statement::Var {
@@ -367,29 +369,19 @@ impl<'ir> SwiftCodegen<'ir> {
                         target: SwiftExpression::Name(place_name.clone()),
                         value: SwiftExpression::Name(held.clone()),
                     }]));
-                    mut_ref(SwiftExpression::Name(held), held_type.clone(), written)
-                };
-                statements.push(Statement::Let {
-                    name: bound.name.clone(),
-                    ty: Some(ty),
-                    value: Some(reference),
-                });
-                statements.extend(bound.statements);
-                layers.push(Layer::parameter(
-                    param.local,
-                    lowering.local(param.local, param.span)?,
-                    param.span,
-                ));
-                layers.push(Layer::bindings(bound.bindings));
-                swift_params.push(Param {
-                    escaping: true,
-                    label: None,
-                    name: place_name,
-                    ty: held_type,
-                    inout: true,
-                });
-                continue;
-            }
+                    statements.push(Statement::Let {
+                        name: bound.name,
+                        ty: Some(ty),
+                        value: Some(mut_ref(
+                            SwiftExpression::Name(held),
+                            held_type.clone(),
+                            written,
+                        )),
+                    });
+                    (place_name, held_type, true)
+                }
+                None => (bound.name, ty, false),
+            };
             statements.extend(bound.statements);
             layers.push(Layer::parameter(
                 param.local,
@@ -400,9 +392,9 @@ impl<'ir> SwiftCodegen<'ir> {
             swift_params.push(Param {
                 escaping: self.try_fold.borrow().is_none(),
                 label: None,
-                name: bound.name,
+                name,
                 ty,
-                inout: false,
+                inout,
             });
         }
         swift_params.extend(witnesses.params);

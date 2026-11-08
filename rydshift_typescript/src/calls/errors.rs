@@ -9,7 +9,9 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
+use super::super::runtime::dynamic::DynRecord;
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
 
@@ -37,6 +39,13 @@ impl<'a> TsCodegen<'_, 'a> {
             // A reference is the error it borrows; a box or a shared pointer holds it.
             let target = if let Type::Reference { .. } = self_ty {
                 value()
+            } else if matches!(self_ty, Type::Std(StdType::Rc, _))
+                && self.fat_tail(self_ty).is_some()
+            {
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Dyn, DynRecord::UnwrapRc.as_str()),
+                    [value()],
+                )
             } else {
                 self.shared_target(self_ty, value())?
             };
@@ -107,10 +116,15 @@ const fn sourceless(std_type: StdType) -> bool {
             | StdType::TryFromIntError
             | StdType::TryFromCharError
             | StdType::CharTryFromError
-            | StdType::TryFromCharError
             | StdType::ParseFloatError
             | StdType::ParseBoolError
             | StdType::ParseCharError
             | StdType::FmtError
+            | StdType::AccessError
+            | StdType::SendError
+            | StdType::TrySendError
+            | StdType::RecvError
+            | StdType::TryRecvError
+            | StdType::RecvTimeoutError
     )
 }

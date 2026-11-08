@@ -11,6 +11,7 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::names::value_case;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
 use crate::calls::records::members::runtime_dictionary;
 
@@ -90,7 +91,19 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(receiver_ir) = arguments.first() else {
             return self.rejected(span, "rydshift: virtual call without a receiver");
         };
-        let object = self.spill("dyn", receiver, &receiver_ir.ty);
+        // A `&mut` of the pair, or one a transparent wrapper's method gave of a borrow of the
+        // place that holds it, may be a reference object to that place.
+        let held_ty = if let Type::Reference {
+            mutable: true,
+            pointee,
+        } = &receiver_ir.ty
+        {
+            pointee.as_ref()
+        } else {
+            &receiver_ir.ty
+        };
+        let receiver = self.js.call(self.runtime(RuntimeValue::Deref), [receiver]);
+        let object = self.spill("dyn", receiver, held_ty);
         let mut call_arguments = vec![
             self.js
                 .member(self.js.ident(&object), DynField::Data.as_str()),

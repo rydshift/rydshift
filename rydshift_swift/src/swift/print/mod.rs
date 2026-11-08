@@ -199,12 +199,12 @@ impl Printer {
                 ));
             }
             Declaration::Static { name, ty, value } => {
-                self.binding(
-                    "nonisolated(unsafe) public static var",
-                    name,
-                    Some(ty),
-                    Some(value),
-                );
+                let keyword = if isolated.is_empty() {
+                    "nonisolated(unsafe) public static var".to_owned()
+                } else {
+                    format!("{isolated}public static var")
+                };
+                self.binding(&keyword, name, Some(ty), Some(value));
             }
             Declaration::StaticComputed { name, ty, get } => {
                 self.line(&format!(
@@ -257,7 +257,6 @@ impl Printer {
                 self.members(members);
                 self.line("}");
             }
-            Declaration::Mutating(function) => self.function_of(function, "mutating "),
             Declaration::AssociatedType {
                 name,
                 conforms,

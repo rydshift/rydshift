@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { wideSharedMemory } from "../src/island/memory.ts";
 import { type Host, wasiHost } from "../src/island/wasi.ts";
 import { decoded } from "./island-probe.ts";
 
@@ -12,15 +13,15 @@ const IO = 29;
 const NOT_SUPPORTED = 58;
 const INVALID_SEEK = 70;
 
-/** A host over a memory of its own, as an island would have one. */
+/** A host over a memory addressed by 64 bits, as an island has one. */
 function hosted(): { host: Host; memory: WebAssembly.Memory } {
-	const memory = new WebAssembly.Memory({ initial: 1 });
+	const memory = wideSharedMemory(1, 1);
 	return { host: wasiHost(() => memory), memory };
 }
 
 /** The host of a thread an island spawned, over the memory its threads share. */
 function spawnedThread(): { host: Host; memory: WebAssembly.Memory } {
-	const memory = new WebAssembly.Memory({ initial: 1, maximum: 1, shared: true });
+	const memory = wideSharedMemory(1, 1);
 	return { host: wasiHost(() => memory, { memory, spawn: () => 1, spawned: true }), memory };
 }
 
@@ -53,27 +54,27 @@ function imported(host: Host, name: string): Function {
 	return value;
 }
 
-/** Lays `chunks` out in `memory` with a vector for each, and gives where the vectors start. */
-function vectors(memory: WebAssembly.Memory, chunks: number[][]): number {
+/** Lays `chunks` out in `memory` with a vector of two 64-bit words for each, and gives where the vectors start. */
+function vectors(memory: WebAssembly.Memory, chunks: number[][]): bigint {
 	const view = new DataView(memory.buffer);
 	const table = 1024;
 	let at = 2048;
 	chunks.forEach((chunk, index) => {
 		new Uint8Array(memory.buffer, at, chunk.length).set(chunk);
-		view.setUint32(table + index * 8, at, true);
-		view.setUint32(table + index * 8 + 4, chunk.length, true);
+		view.setBigUint64(table + index * 16, BigInt(at), true);
+		view.setBigUint64(table + index * 16 + 8, BigInt(chunk.length), true);
 		at += chunk.length;
 	});
-	return table;
+	return BigInt(table);
 }
 
 /** Writes `chunks` to `descriptor` as an island does, and gives the error number and the count. */
 function write(target: { host: Host; memory: WebAssembly.Memory }, descriptor: number, chunks: number[][]): [number, number] {
 	const written = 512;
-	new DataView(target.memory.buffer).setUint32(written, 0xDEAD, true);
-	const errno: unknown = imported(target.host, "fd_write")(descriptor, vectors(target.memory, chunks), chunks.length, written);
+	new DataView(target.memory.buffer).setBigUint64(written, 0xDEADn, true);
+	const errno: unknown = imported(target.host, "fd_write")(descriptor, vectors(target.memory, chunks), BigInt(chunks.length), BigInt(written));
 	if (typeof errno !== "number") throw new Error("fd_write gave no error number");
-	return [errno, new DataView(target.memory.buffer).getUint32(written, true)];
+	return [errno, Number(new DataView(target.memory.buffer).getBigUint64(written, true))];
 }
 
 function bytes(text: string): number[] {
@@ -132,8 +133,8 @@ describe("what an island is given in place of an operating system", () => {
 		streams();
 		expect(write(target, 0, [bytes("to stdin")])[0]).toBe(BAD_DESCRIPTOR);
 		expect(write(target, 3, [bytes("to nothing")])[0]).toBe(BAD_DESCRIPTOR);
-		expect(imported(target.host, "fd_prestat_get")(3, 0)).toBe(BAD_DESCRIPTOR);
-		expect(imported(target.host, "fd_prestat_dir_name")(3, 0, 0)).toBe(BAD_DESCRIPTOR);
+		expect(imported(target.host, "fd_prestat_get")(3, 0n)).toBe(BAD_DESCRIPTOR);
+		expect(imported(target.host, "fd_prestat_dir_name")(3, 0n, 0n)).toBe(BAD_DESCRIPTOR);
 	});
 
 	it("closes a descriptor once, and nothing is written to it after", () => {
@@ -151,20 +152,20 @@ describe("what an island is given in place of an operating system", () => {
 	it("says a stream has no position to move", () => {
 		const target = hosted();
 		const seek = imported(target.host, "fd_seek");
-		expect(seek(1, 0n, 0, 0)).toBe(INVALID_SEEK);
-		expect(seek(7, 0n, 0, 0)).toBe(BAD_DESCRIPTOR);
+		expect(seek(1, 0n, 0, 0n)).toBe(INVALID_SEEK);
+		expect(seek(7, 0n, 0, 0n)).toBe(BAD_DESCRIPTOR);
 		imported(target.host, "fd_close")(1);
-		expect(seek(1, 0n, 0, 0)).toBe(BAD_DESCRIPTOR);
+		expect(seek(1, 0n, 0, 0n)).toBe(BAD_DESCRIPTOR);
 	});
 
 	it("has no environment", () => {
 		const target = hosted();
 		const view = new DataView(target.memory.buffer);
-		view.setUint32(64, 7, true);
-		view.setUint32(68, 7, true);
-		expect(imported(target.host, "environ_sizes_get")(64, 68)).toBe(SUCCESS);
-		expect([view.getUint32(64, true), view.getUint32(68, true)]).toStrictEqual([0, 0]);
-		expect(imported(target.host, "environ_get")(64, 68)).toBe(SUCCESS);
+		view.setBigUint64(64, 7n, true);
+		view.setBigUint64(72, 7n, true);
+		expect(imported(target.host, "environ_sizes_get")(64n, 72n)).toBe(SUCCESS);
+		expect([view.getBigUint64(64, true), view.getBigUint64(72, true)]).toStrictEqual([0n, 0n]);
+		expect(imported(target.host, "environ_get")(64n, 72n)).toBe(SUCCESS);
 	});
 
 	it("tells the time of the two clocks it has, in nanoseconds", () => {
@@ -172,16 +173,16 @@ describe("what an island is given in place of an operating system", () => {
 		const clock = imported(target.host, "clock_time_get");
 		const view = new DataView(target.memory.buffer);
 		const before = BigInt(Date.now()) * 1_000_000n;
-		expect(clock(0, 0n, 128)).toBe(SUCCESS);
+		expect(clock(0, 0n, 128n)).toBe(SUCCESS);
 		const wall = view.getBigUint64(128, true);
 		const after = BigInt(Date.now() + 1) * 1_000_000n;
 		expect(wall >= before && wall <= after).toBe(true);
-		expect(clock(1, 0n, 136)).toBe(SUCCESS);
+		expect(clock(1, 0n, 136n)).toBe(SUCCESS);
 		const first = view.getBigUint64(136, true);
-		expect(clock(1, 0n, 136)).toBe(SUCCESS);
+		expect(clock(1, 0n, 136n)).toBe(SUCCESS);
 		expect(view.getBigUint64(136, true) >= first).toBe(true);
 		view.setBigUint64(144, 99n, true);
-		expect(clock(2, 0n, 144)).toBe(INVALID);
+		expect(clock(2, 0n, 144n)).toBe(INVALID);
 		expect(view.getBigUint64(144, true)).toBe(99n);
 	});
 
@@ -214,9 +215,9 @@ describe("what an island is given in place of an operating system", () => {
 		subscribe(view, 256, 0x1234n, { clock: 1, timeout: 30_000_000n, absolute: false });
 		subscribe(view, 304, 0x5678n, { clock: 1, timeout: 10_000_000_000n, absolute: false });
 		const start = performance.now();
-		expect(imported(target.host, "poll_oneoff")(256, 512, 2, 640)).toBe(SUCCESS);
+		expect(imported(target.host, "poll_oneoff")(256n, 512n, 2n, 640n)).toBe(SUCCESS);
 		expect(performance.now() - start).toBeGreaterThanOrEqual(30);
-		expect(view.getUint32(640, true)).toBe(1);
+		expect(view.getBigUint64(640, true)).toBe(1n);
 		expect(events(view, 512, 1)).toStrictEqual([[0x1234n, SUCCESS, 0]]);
 	});
 
@@ -224,14 +225,14 @@ describe("what an island is given in place of an operating system", () => {
 		const target = hosted();
 		const view = new DataView(target.memory.buffer);
 		subscribe(view, 256, 1n, { clock: 1, timeout: 0n, absolute: true });
-		expect(imported(target.host, "poll_oneoff")(256, 512, 1, 640)).toBe(SUCCESS);
-		expect(events(view, 512, view.getUint32(640, true))).toStrictEqual([[1n, SUCCESS, 0]]);
+		expect(imported(target.host, "poll_oneoff")(256n, 512n, 1n, 640n)).toBe(SUCCESS);
+		expect(events(view, 512, Number(view.getBigUint64(640, true)))).toStrictEqual([[1n, SUCCESS, 0]]);
 		subscribe(view, 256, 2n, { stream: 0 });
 		subscribe(view, 304, 3n, { clock: 1, timeout: 10_000_000_000n, absolute: false });
 		subscribe(view, 352, 4n, { clock: 9, timeout: 0n, absolute: false });
-		expect(imported(target.host, "poll_oneoff")(256, 512, 3, 640)).toBe(SUCCESS);
-		expect(events(view, 512, view.getUint32(640, true))).toStrictEqual([[2n, NOT_SUPPORTED, 1], [4n, INVALID, 0]]);
-		expect(imported(target.host, "poll_oneoff")(256, 512, 0, 640)).toBe(INVALID);
+		expect(imported(target.host, "poll_oneoff")(256n, 512n, 3n, 640n)).toBe(SUCCESS);
+		expect(events(view, 512, Number(view.getBigUint64(640, true)))).toStrictEqual([[2n, NOT_SUPPORTED, 1], [4n, INVALID, 0]]);
+		expect(imported(target.host, "poll_oneoff")(256n, 512n, 0n, 640n)).toBe(INVALID);
 	});
 
 	it("has nothing to give way to when a thread yields", () => {
@@ -242,7 +243,7 @@ describe("what an island is given in place of an operating system", () => {
 		const target = spawnedThread();
 		expect(target.host.imports.env?.memory).toBe(target.memory);
 		const spawn = target.host.imports.wasi?.["thread-spawn"];
-		expect(typeof spawn === "function" ? spawn(5) : undefined).toBe(1);
+		expect(typeof spawn === "function" ? spawn(5n) : undefined).toBe(1);
 		expect(hosted().host.imports.wasi).toBeUndefined();
 	});
 

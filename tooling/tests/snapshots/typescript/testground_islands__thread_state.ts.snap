@@ -1,0 +1,30 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { Fmt, Dyn, print, Island } from "@rydshift/mirror";
+import type { Context, Poll, Handle } from "@rydshift/mirror";
+import { island } from "./testground_islands.island.ts";
+type Noisy = Handle;
+type Early = Handle;
+type Gone = {};
+export function drop(self: Gone): undefined {
+	print(Fmt.compose(["drop gone\n"], [], []));
+	return;
+}
+type Late = Handle;
+type Shared = Dyn<{
+	"poll"(value: unknown, right: Context): Poll<number>;
+} & {
+	readonly Future: {
+		"poll"(value: unknown, right: Context): Poll<number>;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>;
+export function main(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:600");
+}
+export function panicCaseAfterALocal(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:601");
+}

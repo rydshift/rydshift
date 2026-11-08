@@ -1,0 +1,135 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./cleanup_abort.std-locations.ts";
+import { Isize, U8, Discriminant, Layouts } from "@rydshift/mirror";
+Layouts.setTabled([
+	[
+		"64dd71afa9de579ed593537e68a65eec",
+		["20eff0baf1c4a6b94cfebd6565ec4c14", "79f19461b401588885a89e43144b08f1"],
+		{
+			size: 16,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "(u16, u32, u64)",
+			identity: "a2fcd787d637c9d0c6c8c0fe372f0d26",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"64dd71afa9de579ed593537e68a65eec",
+		["20eff0baf1c4a6b94cfebd6565ec4c14", "cfb1622e7734f8af272d8d182905dc25"],
+		{
+			size: 16,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "(u16, u8, u64)",
+			identity: "59851aef7b28ac90dfa914f3e5dfe8f4",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"64dd71afa9de579ed593537e68a65eec",
+		["cfb1622e7734f8af272d8d182905dc25", "79f19461b401588885a89e43144b08f1"],
+		{
+			size: 8,
+			align: 4,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u32>",
+			identity: "7e5d2ab56c8b958740e739cdb826eb8b",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}
+	],
+	[
+		"64dd71afa9de579ed593537e68a65eec",
+		["cfb1622e7734f8af272d8d182905dc25", "cfb1622e7734f8af272d8d182905dc25"],
+		{
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}
+	],
+	[
+		"b5cef1fcde1406a49109e7ae2d944bb6",
+		["20eff0baf1c4a6b94cfebd6565ec4c14", "da02a6d6c8bcbf95908eb86e20628227"],
+		{
+			size: 10,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "[u16; 5]",
+			identity: "92d7b61364be8cd201d8f85a97ae5ba4",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"b5cef1fcde1406a49109e7ae2d944bb6",
+		["20eff0baf1c4a6b94cfebd6565ec4c14", "fdb8a90020b981f4e94d6f9977c5cef1"],
+		{
+			size: 6,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "[u16; 3]",
+			identity: "26c3b64253c6330b8f3488ea07d84e01",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"b5cef1fcde1406a49109e7ae2d944bb6",
+		["cfb1622e7734f8af272d8d182905dc25", "da02a6d6c8bcbf95908eb86e20628227"],
+		{
+			size: 12,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "([u8; 5], u32)",
+			identity: "03e4240521b5cd505e287ddd1cc72e08",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"b5cef1fcde1406a49109e7ae2d944bb6",
+		["cfb1622e7734f8af272d8d182905dc25", "fdb8a90020b981f4e94d6f9977c5cef1"],
+		{
+			size: 8,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "([u8; 3], u32)",
+			identity: "305dec3192c1a9d3ff5aff4f16c72c50",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	]
+]);

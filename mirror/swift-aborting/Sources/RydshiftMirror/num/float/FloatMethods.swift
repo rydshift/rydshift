@@ -128,6 +128,16 @@ extension Floating where T: RustFloat {
     }
 
     @inlinable public static func isNan(_ value: T) -> Swift.Bool { value.isNaN }
+    @inlinable public static func classify(_ value: T) -> Swift.String {
+        switch value.floatingPointClass {
+        case .signalingNaN, .quietNaN: "Nan"
+        case .negativeInfinity, .positiveInfinity: "Infinite"
+        case .negativeZero, .positiveZero: "Zero"
+        case .negativeSubnormal, .positiveSubnormal: "Subnormal"
+        case .negativeNormal, .positiveNormal: "Normal"
+        @unknown default: "Nan"
+        }
+    }
     @inlinable public static func isInfinite(_ value: T) -> Swift.Bool { value.isInfinite }
     @inlinable public static func isFinite(_ value: T) -> Swift.Bool { value.isFinite }
     @inlinable public static func isNormal(_ value: T) -> Swift.Bool { value.isNormal }

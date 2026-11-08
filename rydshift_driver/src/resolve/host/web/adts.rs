@@ -5,11 +5,13 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
 use rustc_span::Span;
 use rydshift_ir::host::TokenShape;
-use rydshift_ir::host::web::{Conversion, DictionaryMember, EnumerationValue, UnionVariant};
+use rydshift_ir::host::web::{
+    Conversion, DictionaryMember, EnumerationValue, Primitive, UnionTest, UnionVariant,
+};
 use rydshift_ir::std_item::StdType;
 
 use crate::resolve::Resolver;
-use crate::resolve::host::attribute::{HostItem, WebItem};
+use crate::resolve::host::attribute::{HostItem, HostTypeKind, WebItem};
 use crate::resolve::paths::std_path;
 
 impl<'tcx> Resolver<'tcx> {
@@ -24,7 +26,7 @@ impl<'tcx> Resolver<'tcx> {
     ) -> Option<Conversion> {
         match item {
             HostItem::Web(WebItem::Type(_)) => Some(Conversion::Same),
-            HostItem::Web(WebItem::Token) => Some(Conversion::Token),
+            HostItem::Web(WebItem::Token) => Some(Conversion::Token(self.token_shape(ty, span)?)),
             HostItem::Rejected => None,
             HostItem::Web(WebItem::Dictionary) => self.dictionary(did, args, span, within),
             HostItem::Web(WebItem::Enumeration) => self.enumeration(did, args),
@@ -40,7 +42,6 @@ impl<'tcx> Resolver<'tcx> {
             }
             HostItem::Web(WebItem::Member(_))
             | HostItem::Web(WebItem::Value(_))
-            | HostItem::Web(WebItem::Test(_))
             | HostItem::Web(WebItem::Handles)
             | HostItem::Web(WebItem::Binding(_))
             | HostItem::Apple(_) => self.crosses_not(ty, span),
@@ -132,18 +133,17 @@ impl<'tcx> Resolver<'tcx> {
         let adt = self.symbol_of(did)?;
         let mut variants = Vec::new();
         for variant in self.tcx.adt_def(did).variants() {
-            let test = match self.host_item(variant.def_id) {
-                Some(HostItem::Web(WebItem::Test(test))) => Some(test),
+            match self.host_item(variant.def_id) {
+                None => {}
                 Some(HostItem::Rejected) => return None,
-                None => None,
-                Some(_) => {
+                Some(HostItem::Web(_) | HostItem::Apple(_)) => {
                     self.error(
                         self.tcx.def_span(variant.def_id),
-                        "rydshift: a variant of a union says how it is told: `rydshift_tool::web(instance_of = \"..\")` or `type_of`",
+                        "rydshift: a variant of a union is told apart by the type it holds, and takes no host attribute",
                     );
                     return None;
                 }
-            };
+            }
             let [field] = variant.fields.raw.as_slice() else {
                 self.error(
                     self.tcx.def_span(variant.def_id),
@@ -152,12 +152,128 @@ impl<'tcx> Resolver<'tcx> {
                 return None;
             };
             let field_ty = self.normalized(field.ty(self.tcx, args).skip_normalization());
-            variants.push(UnionVariant {
-                test,
-                conversion: self.converted(field_ty, span, within)?,
-            });
+            let conversion = self.converted(field_ty, span, within)?;
+            let Some(tests) = self.union_tests(field_ty, &conversion) else {
+                self.error(
+                    self.tcx.def_span(variant.def_id),
+                    format!(
+                        "rydshift: a variant of a union holds a value of the platform, and `{field_ty}` is none"
+                    ),
+                );
+                return None;
+            };
+            variants.push(UnionVariant { tests, conversion });
         }
         Some(Conversion::Union { adt, variants })
+    }
+
+    /// What WebIDL's conversion of a value to a union checks to tell it is of a member of
+    /// `ty`, converted by `conversion`: `None` where `ty` is no value of the platform.
+    fn union_tests(&self, ty: Ty<'tcx>, conversion: &Conversion) -> Option<Vec<UnionTest>> {
+        let held = self.unboxed(ty);
+        let test = match conversion {
+            Conversion::Recursive { value, .. } => return self.union_tests(ty, value),
+            Conversion::Optional(inner) => {
+                let mut tests = vec![UnionTest::Nullish];
+                tests.extend(self.union_tests(self.option_payload(held)?, inner)?);
+                return Some(tests);
+            }
+            Conversion::Union { variants, .. } => {
+                return Some(
+                    variants
+                        .iter()
+                        .flat_map(|variant| variant.tests.iter().cloned())
+                        .collect(),
+                );
+            }
+            Conversion::Detected { value, .. } => {
+                let TyKind::Adt(adt, args) = held.kind() else {
+                    return None;
+                };
+                let field = adt.all_fields().nth(1)?;
+                let value_ty = self.normalized(field.ty(self.tcx, args).skip_normalization());
+                return self.union_tests(value_ty, value);
+            }
+            Conversion::Unit => UnionTest::Undefined,
+            Conversion::Bytes => UnionTest::Buffer,
+            Conversion::Callback { .. } => UnionTest::Callable,
+            Conversion::Sequence(_) | Conversion::Tuple(_) => UnionTest::Iterable,
+            Conversion::Bigint { .. } => UnionTest::TypeOf(Primitive::Bigint),
+            Conversion::Dictionary { .. } | Conversion::Record(_) => UnionTest::Object,
+            Conversion::Wide { .. } => UnionTest::TypeOf(Primitive::Number),
+            Conversion::Char | Conversion::Enumeration { .. } => {
+                UnionTest::TypeOf(Primitive::String)
+            }
+            Conversion::Same => self.same_test(held)?,
+            Conversion::Arguments { .. }
+            | Conversion::Attempt { .. }
+            | Conversion::Promise { .. }
+            | Conversion::Present { .. }
+            | Conversion::Future
+            | Conversion::Token(_)
+            | Conversion::Entry(_)
+            | Conversion::Recurse(_) => return None,
+        };
+        Some(vec![test])
+    }
+
+    /// The test of a value whose representation is the platform's own.
+    fn same_test(&self, ty: Ty<'tcx>) -> Option<UnionTest> {
+        Some(match ty.kind() {
+            TyKind::Bool => UnionTest::TypeOf(Primitive::Boolean),
+            TyKind::Int(_) | TyKind::Uint(_) | TyKind::Float(_) => {
+                UnionTest::TypeOf(Primitive::Number)
+            }
+            TyKind::Str => UnionTest::TypeOf(Primitive::String),
+            TyKind::Adt(adt, _) => match self.host_item(adt.did()) {
+                Some(HostItem::Web(WebItem::Type(HostTypeKind::Interface(name)))) => {
+                    UnionTest::InstanceOf(name)
+                }
+                Some(HostItem::Web(WebItem::Type(HostTypeKind::Function))) => UnionTest::Callable,
+                Some(HostItem::Web(WebItem::Type(HostTypeKind::Value | HostTypeKind::Promise))) => {
+                    UnionTest::Any
+                }
+                None if StdType::parse(&std_path(self.tcx, adt.did())) == Some(StdType::String) => {
+                    UnionTest::TypeOf(Primitive::String)
+                }
+                // A side of a worker is the runtime's, made where the worker is spawned.
+                Some(HostItem::Web(WebItem::Type(HostTypeKind::Worker(_))))
+                | Some(HostItem::Web(
+                    WebItem::Dictionary
+                    | WebItem::Member(_)
+                    | WebItem::Enumeration
+                    | WebItem::Value(_)
+                    | WebItem::Union
+                    | WebItem::Exceptions
+                    | WebItem::Exception(_)
+                    | WebItem::Handles
+                    | WebItem::Token
+                    | WebItem::Detected
+                    | WebItem::Arguments
+                    | WebItem::Binding(_),
+                ))
+                | Some(HostItem::Apple(_) | HostItem::Rejected)
+                | None => return None,
+            },
+            // A type parameter bounded by handles is some interface, which one is not known
+            // where the union is converted: nothing tells it from another member.
+            TyKind::Param(_) | TyKind::Alias(..) => UnionTest::Any,
+            _ => return None,
+        })
+    }
+
+    /// `ty` without the references and boxes a conversion looks through.
+    fn unboxed(&self, ty: Ty<'tcx>) -> Ty<'tcx> {
+        let ty = self.normalized(ty);
+        match ty.kind() {
+            TyKind::Ref(_, pointee, _) => self.unboxed(*pointee),
+            TyKind::Adt(adt, args)
+                if StdType::parse(&std_path(self.tcx, adt.did())) == Some(StdType::Box) =>
+            {
+                args.types().next().map_or(ty, |held| self.unboxed(held))
+            }
+            _ => ty,
+        }
     }
 
     /// A value beside the token proving the scope takes it: the struct's first field is the

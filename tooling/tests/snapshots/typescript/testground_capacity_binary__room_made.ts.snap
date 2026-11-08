@@ -1,0 +1,61 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_capacity_binary.std-locations.ts";
+import { IntegerCrossing, RustString, Fmt, print, Range, ref } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+export function roomy(): RustString {
+	let text: RustString = RustString.withCapacity(IntegerCrossing.narrowHybrid(40));
+	const string_: Ref<RustString> = ref(() => {
+		return text;
+	}, (value: RustString) => {
+		text = value;
+	});
+	string_.v = RustString.pushStr(string_.v, "ab");
+	return text;
+}
+export function grown(count: number | bigint): RustString {
+	let text: RustString = RustString.new();
+	loop: for (const item of Range.new<number | bigint>(0, count)) {
+		const _: number | bigint = item;
+		const string_: Ref<RustString> = ref(() => {
+			return text;
+		}, (value: RustString) => {
+			text = value;
+		});
+		string_.v = RustString.push(string_.v, "x");
+	}
+	return text;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [RustString, RustString] = [roomy(), grown(9)] satisfies [RustString, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

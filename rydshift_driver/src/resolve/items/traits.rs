@@ -1,8 +1,10 @@
 //! Trait and impl items.
 
 use rustc_hir::def::DefKind;
-use rustc_hir::def_id::LocalDefId;
-use rustc_middle::ty::{GenericArgs, IsRigid, Ty, TypingEnv, Unnormalized};
+use rustc_hir::def_id::{DefId, LocalDefId};
+use rustc_middle::ty::{
+    GenericArgs, GenericParamDefKind, IsRigid, Ty, TyCtxt, TypingEnv, Unnormalized,
+};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{ProjectionEquality, TraitRef};
 use rydshift_ir::item::{
@@ -27,8 +29,8 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
     let tcx = resolver.tcx;
     let generics = resolver.generics(def_id.to_def_id());
     let own_trait = resolver.symbol_of(def_id.to_def_id())?;
-    // A trait that stands for a protocol of Swift's has the protocol's requirements, whose
-    // defaults are the platform's: none of them is translated.
+    // A trait that stands for a protocol has the platform's requirements. Their Rust defaults
+    // remain callable by Rust even though an adapter that omits one uses the platform's default.
     let host = match resolver.host_protocol(def_id) {
         Some(None) => return None,
         Some(Some(host)) => Some(host),
@@ -64,13 +66,16 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
                         .map(|ty| resolver.resolve_type(*ty, tcx.def_span(local)))
                         .collect(),
                     output: resolver.resolve_type(signature.output(), tcx.def_span(local)),
-                    default: (associated.defaultness(tcx).has_value() && host.is_none())
+                    default: associated
+                        .defaultness(tcx)
+                        .has_value()
                         .then(|| resolve_function(resolver, local))
                         .flatten(),
                 });
             }
             DefKind::AssocTy => associated_types.push(AssociatedTypeDeclaration {
                 id: associated_type_id(resolver, associated.def_id)?,
+                has_own_generics: generic_over_values(tcx, associated.def_id),
                 requires_sized_self: tcx.generics_require_sized_self(associated.def_id),
                 bounds: associated_item_bounds(resolver, associated.def_id),
                 projections: associated_item_projections(resolver, associated.def_id),
@@ -129,6 +134,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
         .instantiate_identity()
         .skip_normalization();
     let self_ty = resolver.resolve_type(rust_self_ty, tcx.def_span(impl_id));
+    let boxed_conformer = resolver.boxed_conformer(impl_id);
     let trait_ref = match tcx.impl_opt_trait_ref(impl_id) {
         Some(trait_ref) => Some(resolver.resolve_trait_ref(
             trait_ref.instantiate_identity().skip_normalization(),
@@ -163,6 +169,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
                 if let Some(id) = associated_type_id(resolver, declaration) {
                     associated_types.push(AssociatedTypeValue {
                         id,
+                        has_own_generics: generic_over_values(tcx, declaration),
                         ty: resolver.resolve_type(
                             tcx.type_of(local)
                                 .instantiate_identity()
@@ -223,6 +230,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
             };
             associated_types.push(AssociatedTypeValue {
                 id,
+                has_own_generics: generic_over_values(tcx, associated.def_id),
                 ty: resolver.resolve_type(concrete, span),
                 proofs: associated_default_proofs(
                     resolver,
@@ -259,6 +267,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
         symbol: resolver.symbol_of(impl_id.to_def_id())?,
         trait_ref,
         self_ty,
+        boxed_conformer,
         generics,
         functions,
         associated_types,
@@ -308,4 +317,16 @@ fn place_equality(
         projection: supertrait_projection(trait_ref, supertrait, associated),
         value: resolver.resolve_type(value, span),
     })
+}
+
+/// Whether the associated type `def_id` is generic over a type or a constant of its own. One
+/// generic only over lifetimes is one type once they are erased.
+fn generic_over_values(tcx: TyCtxt<'_>, def_id: DefId) -> bool {
+    tcx.generics_of(def_id)
+        .own_params
+        .iter()
+        .any(|param| match param.kind {
+            GenericParamDefKind::Lifetime => false,
+            GenericParamDefKind::Type { .. } | GenericParamDefKind::Const { .. } => true,
+        })
 }

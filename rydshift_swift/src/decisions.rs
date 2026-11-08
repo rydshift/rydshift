@@ -1,7 +1,8 @@
 //! The decisions of how Swift is written, which the back end declares and the driver reads from
 //! `[translation]`, and what the back end reads them into once for a crate.
 
-use rydshift_ir::host::swift::{ApplePlatform, Version};
+use rydshift_ir::host::swift::ApplePlatform;
+use rydshift_ir::host::swift::availability::Version;
 use rydshift_ir::translation::{Declared, Scope, Strategy};
 
 /// The key `platform` is set by.

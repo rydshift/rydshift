@@ -7,7 +7,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
-use super::counted::counted_of;
+use super::counted::{counted_of, undropped};
 use super::object_behind;
 use super::shape::Formatted;
 use super::standard::Principal;
@@ -58,6 +58,14 @@ pub(super) struct Making<'ty> {
     pub(super) value: SwiftExpression,
 }
 
+/// The impl a trait object is made of: the trait it is an object of, the impl of it `proof`
+/// selects, and the layout of the value it holds.
+pub(super) struct ObjectImpl<'proof> {
+    pub(super) principal: Principal,
+    pub(super) proof: &'proof Proof,
+    pub(super) layout: SwiftExpression,
+}
+
 pub(crate) struct ObjectMetadata<'ty> {
     pub(crate) layout: LayoutSite,
     pub(crate) owned: Option<&'ty Type>,
@@ -68,9 +76,9 @@ pub(crate) struct ObjectMetadata<'ty> {
 pub(super) fn pointer_of<'ty>(source: &'ty Type, target: &Type) -> Option<(Pointer, &'ty Type)> {
     if let (Type::Std(StdType::Box, held), Type::Std(StdType::Box, objects)) =
         (unpinned(source), unpinned(target))
-        && matches!(objects.first(), Some(Type::TraitObject(_)))
+        && matches!(objects.first().map(undropped), Some(Type::TraitObject(_)))
     {
-        return Some((Pointer::Boxed, held.first()?));
+        return Some((Pointer::Boxed, undropped(held.first()?)));
     }
     if let (
         Type::Reference {
@@ -83,14 +91,14 @@ pub(super) fn pointer_of<'ty>(source: &'ty Type, target: &Type) -> Option<(Point
         },
     ) = (unpinned(source), unpinned(target))
         && source_mutable == target_mutable
-        && matches!(**object, Type::TraitObject(_))
+        && matches!(undropped(object), Type::TraitObject(_))
     {
         let pointer = if *source_mutable {
             Pointer::Mutable
         } else {
             Pointer::Shared
         };
-        return Some((pointer, &**pointee));
+        return Some((pointer, undropped(pointee)));
     }
     None
 }
@@ -145,16 +153,26 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        if let Some(counted) = counted_of(&operand.ty, ty) {
-            let source = self.value(operand, out)?;
-            return self.counted_object(principal, source, proof, &counted, owned, span);
-        }
-        let Some((pointer, concrete)) = pointer_of(&operand.ty, ty) else {
-            return self.fielded_object(principal, operand, proof, ty, span, out);
-        };
-        let value = self.value(operand, out)?;
         let layout =
             SwiftExpression::TypeName(self.module.handed_layout_kind(layout, span)?).member("rust");
+        if let Some(counted) = counted_of(&operand.ty, ty) {
+            let source = self.value(operand, out)?;
+            let implementation = ObjectImpl {
+                principal,
+                proof,
+                layout,
+            };
+            return self.counted_object(implementation, source, &counted, owned, span);
+        }
+        let Some((pointer, concrete)) = pointer_of(&operand.ty, ty) else {
+            let implementation = ObjectImpl {
+                principal,
+                proof,
+                layout,
+            };
+            return self.fielded_object(implementation, operand, ty, span, out);
+        };
+        let value = self.value(operand, out)?;
         let making = Making {
             pointer,
             pointer_type: &operand.ty,
@@ -279,6 +297,13 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let witness = self.module.witness_type(proof, span)?;
         let (holder, value) = match made.pointer {
+            // A box of a function is the function's `Owning`; the holder boxes the function.
+            Pointer::Boxed if self.module.callable_signature(made.concrete).is_some() => (
+                "Boxed",
+                Runtime::Box
+                    .value()
+                    .call(vec![made.held.clone().member("function")]),
+            ),
             Pointer::Boxed => ("Boxed", made.held.clone()),
             Pointer::Shared => ("Lent", made.held.clone()),
             Pointer::Mutable if mutable_reference_is_object(made.concrete) => (
@@ -287,16 +312,19 @@ impl<'ir> Lowering<'ir, '_> {
             ),
             Pointer::Mutable => ("Placed", made.held.clone()),
         };
+        let Some(layout) = made.layout.clone() else {
+            self.module.error(
+                span,
+                "rydshift: a trait object of the crate's made without its value's layout",
+            );
+            return None;
+        };
         let conformer = self
             .module
             .object_namespace_type(symbol, Some(span))?
             .member(holder, vec![witness]);
-        let made = SwiftExpression::TypeName(conformer).call(vec![
-            value,
-            made.layout.clone()?,
-            made.glue.clone(),
-        ]);
-        let object = self.module.object_type_of(symbol, fixed, Some(span))?;
+        let made =
+            SwiftExpression::TypeName(conformer).call(vec![value, layout, made.glue.clone()]);
         Some(SwiftExpression::Cast {
             value: Box::new(made),
             ty: self.module.object_type_of(object, Some(span))?,

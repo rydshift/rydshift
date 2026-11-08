@@ -1,0 +1,82 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_numbers.std-locations.ts";
+import { U8, U64Number, Fmt, print, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/numbers/src/held_checked.rs", 6, 5);
+const panicSite1 = Location.at("tooling/testground/numbers/src/held_checked.rs", 10, 5);
+function add(left: number, right: number): number {
+	return U8.Add.add(left, right, panicSite0);
+}
+function multiply(left: number, right: number): number {
+	return U64Number.Mul.mul(left, right, panicSite1);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number, number] = [add(100, 100), multiply(3e6, 3e6)] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U64Number.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseNarrowOverflow(): undefined {
+	let v!: Arguments;
+	const args: [number] = [add(200, 100)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseWideOverflow(): undefined {
+	let v!: Arguments;
+	const args: [number] = [multiply(5e9, 5e9)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U64Number.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

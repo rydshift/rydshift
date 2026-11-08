@@ -1,0 +1,79 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./room_reader.std-locations.ts";
+import { Usize, IntegerCrossing, RustString, Fmt, print, Process } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { roomy, grown } from "../room_made.ts";
+function main(): undefined {
+	const made: RustString = roomy();
+	const pushed: RustString = grown(9);
+	let v!: Arguments;
+	const args: [number | bigint, number | bigint, RustString, RustString] = [
+		IntegerCrossing.wideHybrid(RustString.capacity(made)),
+		IntegerCrossing.wideHybrid(RustString.capacity(pushed)),
+		made,
+		pushed
+	] satisfies [number | bigint, number | bigint, RustString, RustString];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], RustString.Display.fmt),
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[3], RustString.Display.fmt),
+		Fmt.arg(args[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+Process.run(main);

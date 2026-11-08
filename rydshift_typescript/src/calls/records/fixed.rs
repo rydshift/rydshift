@@ -244,6 +244,8 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Str | Type::Std(StdType::String, _) => RuntimeValue::Str,
         // A `TypeId` is its hash written as hex digits, ordered, hashed and written as Rust's.
         Type::Std(StdType::TypeId, _) => RuntimeValue::TypeId,
+        // An `UnsafeCell`'s `Debug` writes none of what it holds.
+        Type::Std(StdType::UnsafeCell, _) => RuntimeValue::UnsafeCell,
         Type::Unit => RuntimeValue::Unit,
         Type::Std(StdType::Ordering, _) => RuntimeValue::Ordering,
         Type::Std(StdType::AtomicOrdering, _) => RuntimeValue::AtomicOrdering,
@@ -259,12 +261,16 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::ParseFloatError, _) => RuntimeValue::ParseFloatError,
         Type::Std(StdType::ParseBoolError, _) => RuntimeValue::ParseBoolError,
         Type::Std(StdType::AccessError, _) => RuntimeValue::AccessError,
+        Type::Std(StdType::SendError, _) => RuntimeValue::SendError,
+        Type::Std(StdType::TrySendError, _) => RuntimeValue::TrySendError,
+        Type::Std(StdType::RecvError, _) => RuntimeValue::RecvError,
+        Type::Std(StdType::TryRecvError, _) => RuntimeValue::TryRecvError,
+        Type::Std(StdType::RecvTimeoutError, _) => RuntimeValue::RecvTimeoutError,
         Type::Std(StdType::ParseCharError, _) => RuntimeValue::ParseCharError,
         Type::Never => RuntimeValue::Never,
         Type::Std(StdType::TryFromIntError, _) => RuntimeValue::TryFromIntError,
         Type::Std(StdType::TryFromCharError, _) => RuntimeValue::TryFromCharError,
         Type::Std(StdType::CharTryFromError, _) => RuntimeValue::CharTryFromError,
-        Type::Std(StdType::TryFromCharError, _) => RuntimeValue::TryFromCharError,
         Type::Std(StdType::FmtError, _) => RuntimeValue::FmtError,
         Type::Std(StdType::PoisonError, _) => RuntimeValue::PoisonError,
         Type::Std(StdType::TryLockError, _) => RuntimeValue::TryLockError,
@@ -277,6 +283,10 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::CharToLowercase, _) => RuntimeValue::ToLowercase,
         Type::Std(StdType::CharToUppercase, _) => RuntimeValue::ToUppercase,
         Type::Std(StdType::ExitCode, _) => RuntimeValue::ExitCode,
+        Type::Std(StdType::FmtArguments, _) => RuntimeValue::Fmt,
+        Type::Std(StdType::PanicLocation, _) => RuntimeValue::Location,
+        Type::Std(StdType::Waker, _) => RuntimeValue::Waker,
+        Type::Std(StdType::Context, _) => RuntimeValue::Context,
         Type::Reference { .. }
         | Type::Tuple(_)
         | Type::Array { .. }

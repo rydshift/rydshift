@@ -1,0 +1,1232 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { I8, I16, I32, I64, Isize, U8, U16, U32, U64, Usize, F32, F64, Bool, Char, Fmt, print, Island, Vec, Tuple, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./testground_islands.island.ts";
+const panicSite0 = Location.at("tooling/testground/islands/src/crossed_scalars.rs", 350, 36);
+function bumpI8(value: number): number {
+	return Island.i8.lift(Island.call(island, "rydshift:lib:testground_islands:island:0", Island.i8.lower(value)));
+}
+function bumpU8(value: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:1", Island.u8.lower(value)));
+}
+function bumpI16(value: number): number {
+	return Island.i16.lift(Island.call(island, "rydshift:lib:testground_islands:island:2", Island.i16.lower(value)));
+}
+function bumpU16(value: number): number {
+	return Island.u16.lift(Island.call(island, "rydshift:lib:testground_islands:island:3", Island.u16.lower(value)));
+}
+function bumpI32(value: number): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:4", Island.i32.lower(value)));
+}
+function bumpU32(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:5", Island.u32.lower(value)));
+}
+function bumpI64(value: bigint): bigint {
+	return Island.i64.lift(Island.call(island, "rydshift:lib:testground_islands:island:6", Island.i64.lower(value)));
+}
+function bumpU64(value: bigint): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:7", Island.u64.lower(value)));
+}
+function bumpIsize(value: number | bigint): number | bigint {
+	return Island.isize.lift(Island.call(island, "rydshift:lib:testground_islands:island:8", Island.isize.lower(value)));
+}
+function bumpUsize(value: number | bigint): number | bigint {
+	return Island.usize.lift(Island.call(island, "rydshift:lib:testground_islands:island:9", Island.usize.lower(value)));
+}
+function lowByte(value: bigint): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:10", Island.u64.lower(value)));
+}
+function lowSignedByte(value: number): number {
+	return Island.i8.lift(Island.call(island, "rydshift:lib:testground_islands:island:11", Island.i32.lower(value)));
+}
+function lowHalf(value: number): number {
+	return Island.u16.lift(Island.call(island, "rydshift:lib:testground_islands:island:12", Island.u32.lower(value)));
+}
+function lowSignedHalf(value: bigint): number {
+	return Island.i16.lift(Island.call(island, "rydshift:lib:testground_islands:island:13", Island.i64.lower(value)));
+}
+function widened(value: number): bigint {
+	return Island.i64.lift(Island.call(island, "rydshift:lib:testground_islands:island:14", Island.i8.lower(value)));
+}
+function widenedUnsigned(value: number): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:15", Island.u16.lower(value)));
+}
+function asSigned(value: bigint): bigint {
+	return Island.i64.lift(Island.call(island, "rydshift:lib:testground_islands:island:16", Island.u64.lower(value)));
+}
+function asUnsigned(value: bigint): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:17", Island.i64.lower(value)));
+}
+function narrowed(value: number): number {
+	return Island.f32.lift(Island.call(island, "rydshift:lib:testground_islands:island:18", Island.f64.lower(value)));
+}
+function widenedSingle(value: number): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:19", Island.f32.lower(value)));
+}
+function truncated(value: number): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:20", Island.f64.lower(value)));
+}
+function truncatedWide(value: number): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:21", Island.f64.lower(value)));
+}
+function fromInteger(value: bigint): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:22", Island.i64.lower(value)));
+}
+function flip(flag: boolean): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:testground_islands:island:23", Island.bool.lower(flag)));
+}
+function isNegative(value: bigint): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:testground_islands:island:24", Island.i64.lower(value)));
+}
+function scalarOf(letter: string): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:25", Island.char.lower(letter)));
+}
+function nextLetter(letter: string): string {
+	return Island.char.lift(Island.call(island, "rydshift:lib:testground_islands:island:26", Island.char.lower(letter)));
+}
+function letterOf(scalar: number): string {
+	return Island.char.lift(Island.call(island, "rydshift:lib:testground_islands:island:27", Island.u32.lower(scalar)));
+}
+function join(high: number, low: number): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:28", Island.u32.lower(high), Island.u32.lower(low)));
+}
+function blendNarrow(flag: boolean, letter: string, small: number, byte: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:29", Island.bool.lower(flag), Island.char.lower(letter), Island.i8.lower(small), Island.u8.lower(byte)));
+}
+function blendWide(short: number, half: number, whole: number, word: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:30", Island.i16.lower(short), Island.u16.lower(half), Island.i32.lower(whole), Island.u32.lower(word)));
+}
+function sum(first: bigint, second: number, third: bigint, fourth: number): bigint {
+	return Island.i64.lift(Island.call(island, "rydshift:lib:testground_islands:island:31", Island.i64.lower(first), Island.u8.lower(second), Island.u64.lower(third), Island.i32.lower(fourth)));
+}
+function largest(): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:32"));
+}
+function lowest(): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:33"));
+}
+function nothing(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:34");
+}
+function rebound(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:35", Island.u32.lower(value)));
+}
+function bitsOf(value: number): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:36", Island.f64.lower(value)));
+}
+function fromBits(bits: bigint): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:37", Island.u64.lower(bits)));
+}
+function singleBitsOf(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:38", Island.f32.lower(value)));
+}
+function singleFromBits(bits: number): number {
+	return Island.f32.lift(Island.call(island, "rydshift:lib:testground_islands:island:39", Island.u32.lower(bits)));
+}
+function halve(value: number): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:40", Island.f64.lower(value)));
+}
+function root(value: number): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:41", Island.f64.lower(value)));
+}
+function isNan(value: number): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:testground_islands:island:42", Island.f32.lower(value)));
+}
+function addSingles(left: number, right: number): number {
+	return Island.f32.lift(Island.call(island, "rydshift:lib:testground_islands:island:43", Island.f32.lower(left), Island.f32.lower(right)));
+}
+function multiplySingles(left: number, right: number): number {
+	return Island.f32.lift(Island.call(island, "rydshift:lib:testground_islands:island:44", Island.f32.lower(left), Island.f32.lower(right)));
+}
+function pointerWidths(): [number | bigint, number | bigint] {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:45", call);
+	const value = Island.of<[number | bigint, number | bigint]>({
+		encode: (writer, value2) => {
+			Island.usize.encode(writer, value2[0]);
+			Island.usize.encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.usize.decode(reader), Island.usize.decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function totalSizes(sizes: [number, number | bigint][]): bigint {
+	const call = Island.begin();
+	Island.ownedVec(Island.of<[number, number | bigint]>({
+		encode: (writer, value) => {
+			Island.u8.encode(writer, value[0]);
+			Island.usize.encode(writer, value[1]);
+		},
+		decode: (reader) => {
+			return [Island.u8.decode(reader), Island.usize.decode(reader)];
+		}
+	})).encode(call, sizes);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:46", call);
+	const value2 = Island.u64.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export type Span = {
+	start: number | bigint;
+	length: number;
+};
+function spanEnd(span: Span): number | bigint {
+	const call = Island.begin();
+	Island.of<Span>({
+		encode: (writer, value) => {
+			Island.isize.encode(writer, value.start);
+			Island.u32.encode(writer, value.length);
+		},
+		decode: (reader) => {
+			return {
+				start: Island.isize.decode(reader),
+				length: Island.u32.decode(reader)
+			};
+		}
+	}).encode(call, span);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:48", call);
+	const value2 = Island.isize.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function halves(value: number | bigint): (number | bigint)[] {
+	const call = Island.begin();
+	Island.usize.encode(call, value);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:49", call);
+	const value2 = Island.ownedVec(Island.usize).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function main(): undefined {
+	const letters: string[] = [
+		"a",
+		"\0",
+		"é",
+		"퟿",
+		"",
+		"😀",
+		"􏿿"
+	] satisfies string[];
+	let v!: Arguments;
+	const args: [boolean, boolean, number[], string[]] = [
+		flip(true),
+		flip(false),
+		Vec.map(letters.slice(), scalarOf),
+		Vec.map(letters.slice(), nextLetter)
+	] satisfies [boolean, boolean, number[], string[]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args[3], Vec.Debug(Char.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string[]] = [Vec.map([
+		65,
+		128512,
+		55296,
+		57343,
+		1114111,
+		1114112,
+		4294967295
+	] satisfies number[], letterOf)] satisfies [string[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number[], number[], bigint[]] = [
+		Vec.map([
+			-128,
+			-1,
+			0,
+			127
+		] satisfies number[], bumpI8),
+		Vec.map([
+			0,
+			127,
+			128,
+			255
+		] satisfies number[], bumpU8),
+		Vec.map([
+			-128,
+			-1,
+			127
+		] satisfies number[], widened)
+	] satisfies [number[], number[], bigint[]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Vec.Debug(I8.Debug).fmt),
+		Fmt.arg(args5[1], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args5[2], Vec.Debug(I64.Debug).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number[], number[], bigint[]] = [
+		Vec.map([
+			-32768,
+			-1,
+			32767
+		] satisfies number[], bumpI16),
+		Vec.map([
+			0,
+			32768,
+			65535
+		] satisfies number[], bumpU16),
+		Vec.map([0, 65535] satisfies number[], widenedUnsigned)
+	] satisfies [number[], number[], bigint[]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Vec.Debug(I16.Debug).fmt),
+		Fmt.arg(args7[1], Vec.Debug(U16.Debug).fmt),
+		Fmt.arg(args7[2], Vec.Debug(U64.Debug).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number[], number[], number[], number[]] = [
+		Vec.map([
+			-2147483648,
+			-1,
+			2147483647
+		] satisfies number[], bumpI32),
+		Vec.map([
+			0,
+			2147483647,
+			2147483648,
+			4294967295
+		] satisfies number[], bumpU32),
+		Vec.map([
+			-2147483648,
+			-1,
+			255
+		] satisfies number[], lowSignedByte),
+		Vec.map([4294967168, 65536] satisfies number[], lowHalf)
+	] satisfies [number[], number[], number[], number[]];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args9[1], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args9[2], Vec.Debug(I8.Debug).fmt),
+		Fmt.arg(args9[3], Vec.Debug(U16.Debug).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	const signed: bigint[] = [
+		-9223372036854775808n,
+		-9007199254740993n,
+		-9007199254740992n,
+		-1n,
+		0n,
+		9007199254740993n,
+		9223372036854775807n
+	] satisfies bigint[];
+	let v6!: Arguments;
+	const args11: [bigint[], boolean[], bigint[], number[]] = [
+		Vec.map(signed.slice(), bumpI64),
+		Vec.map(signed.slice(), isNegative),
+		Vec.map(signed.slice(), asUnsigned),
+		Vec.map(signed.slice(), lowSignedHalf)
+	] satisfies [bigint[], boolean[], bigint[], number[]];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Vec.Debug(I64.Debug).fmt),
+		Fmt.arg(args11[1], Vec.Debug(Bool.Debug).fmt),
+		Fmt.arg(args11[2], Vec.Debug(U64.Debug).fmt),
+		Fmt.arg(args11[3], Vec.Debug(I16.Debug).fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	const unsigned: bigint[] = [
+		0n,
+		4294967295n,
+		4294967296n,
+		9007199254740993n,
+		9223372036854775809n,
+		18446744073709551615n
+	] satisfies bigint[];
+	let v7!: Arguments;
+	const args13: [bigint[], bigint[], number[]] = [
+		Vec.map(unsigned.slice(), bumpU64),
+		Vec.map(unsigned.slice(), asSigned),
+		Vec.map(unsigned.slice(), lowByte)
+	] satisfies [bigint[], bigint[], number[]];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Vec.Debug(U64.Debug).fmt),
+		Fmt.arg(args13[1], Vec.Debug(I64.Debug).fmt),
+		Fmt.arg(args13[2], Vec.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [bigint, bigint, bigint, bigint, number] = [
+		join(0, 0),
+		join(4294967295, 4294967295),
+		join(2147483648, 1),
+		largest(),
+		lowest()
+	] satisfies [bigint, bigint, bigint, bigint, number];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], U64.Display.fmt),
+		Fmt.arg(args15[1], U64.Display.fmt),
+		Fmt.arg(args15[2], U64.Display.fmt),
+		Fmt.arg(args15[3], U64.Display.fmt),
+		Fmt.arg(args15[4], I32.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	nothing();
+	let v9!: Arguments;
+	const args17: [number, number, bigint, bigint, number] = [
+		blendNarrow(true, "😀", -7, 250),
+		blendWide(-3e4, 6e4, -2147483648, 4294967295),
+		sum(9223372036854775807n, 255, 18446744073709551615n, -2147483648),
+		sum(-1n, 0, 0n, 1),
+		rebound(41)
+	] satisfies [number, number, bigint, bigint, number];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], U32.Display.fmt),
+		Fmt.arg(args17[1], U32.Display.fmt),
+		Fmt.arg(args17[2], I64.Display.fmt),
+		Fmt.arg(args17[3], I64.Display.fmt),
+		Fmt.arg(args17[4], U32.Display.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	const doubles: number[] = [
+		0,
+		-0,
+		1.5,
+		.1,
+		22250738585072014e-324,
+		5e-324,
+		17976931348623157e292,
+		2220446049250313e-31,
+		9007199254740992,
+		Number.POSITIVE_INFINITY,
+		-Infinity,
+		Number.NaN,
+		2147483647.9,
+		-3e9
+	] satisfies number[];
+	let v10!: Arguments;
+	const args19: [[bigint, number, number, number][]] = [Vec.map(doubles.slice(), (value: number): [bigint, number, number, number] => {
+		return [
+			bitsOf(value),
+			halve(value),
+			root(value),
+			narrowed(value)
+		] satisfies [bigint, number, number, number];
+	})] satisfies [[bigint, number, number, number][]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(Tuple.Debug<[bigint, number, number, number]>([
+		U64.Debug,
+		F64.Debug,
+		F64.Debug,
+		F32.Debug
+	])).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [number[], bigint[]] = [Vec.map(doubles.slice(), truncated), Vec.map(doubles.slice(), truncatedWide)] satisfies [number[], bigint[]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args21[1], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [number[]] = [Vec.map([
+		0n,
+		9223372036854775808n,
+		4607182418800017409n,
+		1n,
+		9218868437227405312n,
+		18442240474082181120n
+	] satisfies bigint[], fromBits)] satisfies [number[]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(F64.Debug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	const singles: number[] = [
+		0,
+		-0,
+		.10000000149011612,
+		16777216,
+		16777216,
+		11754943508222875e-54,
+		1401298464324817e-60,
+		34028234663852886e22,
+		Number.POSITIVE_INFINITY,
+		Number.NaN
+	] satisfies number[];
+	let v13!: Arguments;
+	const args25: [number[], number[], boolean[]] = [
+		Vec.map(singles.slice(), singleBitsOf),
+		Vec.map(singles.slice(), widenedSingle),
+		Vec.map(singles.slice(), isNan)
+	] satisfies [number[], number[], boolean[]];
+	const args26: Argument[] = [
+		Fmt.arg(args25[0], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args25[1], Vec.Debug(F64.Debug).fmt),
+		Fmt.arg(args25[2], Vec.Debug(Bool.Debug).fmt)
+	] satisfies Argument[];
+	v13 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args26, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [number[]] = [Vec.map([
+		0,
+		2147483648,
+		1065353217,
+		1,
+		2139095040
+	] satisfies number[], singleFromBits)] satisfies [number[]];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(F32.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [number, number, number, number] = [
+		addSingles(.10000000149011612, .20000000298023224),
+		addSingles(16777216, 1),
+		multiplySingles(34028234663852886e22, 2),
+		multiplySingles(10000000031710769e-46, 10000000031710769e-46)
+	] satisfies [number, number, number, number];
+	const args30: Argument[] = [
+		Fmt.arg(args29[0], F32.Display.fmt),
+		Fmt.arg(args29[1], F32.Display.fmt),
+		Fmt.arg(args29[2], F32.Display.fmt),
+		Fmt.arg(args29[3], F32.Display.fmt)
+	] satisfies Argument[];
+	v15 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args30, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v15);
+	let v16!: Arguments;
+	const args31: [number[]] = [Vec.map([
+		9007199254740993n,
+		-9223372036854775808n,
+		9223372036854775807n
+	] satisfies bigint[], fromInteger)] satisfies [number[]];
+	const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(F64.Debug).fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [(number | bigint)[], (number | bigint)[]] = [Vec.map([
+		0,
+		9007199254740993n,
+		Usize.sub(18446744073709551615n, 1, panicSite0),
+		18446744073709551615n
+	] satisfies (number | bigint)[], bumpUsize), Vec.map([
+		-9223372036854775808n,
+		-1,
+		9007199254740993n,
+		9223372036854775807n
+	] satisfies (number | bigint)[], bumpIsize)] satisfies [(number | bigint)[], (number | bigint)[]];
+	const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args33[1], Vec.Debug(Isize.Debug).fmt)] satisfies Argument[];
+	v17 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [[number | bigint, number | bigint], (number | bigint)[], (number | bigint)[]] = [
+		pointerWidths(),
+		halves(18446744073709551615n),
+		halves(9007199254740993n)
+	] satisfies [[number | bigint, number | bigint], (number | bigint)[], (number | bigint)[]];
+	const args36: Argument[] = [
+		Fmt.arg(args35[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt),
+		Fmt.arg(args35[1], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args35[2], Vec.Debug(Usize.Debug).fmt)
+	] satisfies Argument[];
+	v18 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args36, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v18);
+	let v19!: Arguments;
+	const args37: [bigint, number | bigint, number | bigint] = [
+		totalSizes(Vec.made([
+			[1, 2] satisfies [number, number | bigint],
+			[3, 4294967296] satisfies [number, number | bigint],
+			[2, 18446744073709551615n] satisfies [number, number | bigint]
+		] satisfies [number, number | bigint][], {
+			size: 16,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "(u8, usize)",
+			identity: "47bfd929b22ce7a23b26a1f02f5a6f6e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		spanEnd({
+			start: -5,
+			length: 3
+		} satisfies Span),
+		spanEnd({
+			start: 9223372036854775807n,
+			length: 1
+		} satisfies Span)
+	] satisfies [bigint, number | bigint, number | bigint];
+	const args38: Argument[] = [
+		Fmt.arg(args37[0], U64.Display.fmt),
+		Fmt.arg(args37[1], Isize.Display.fmt),
+		Fmt.arg(args37[2], Isize.Display.fmt)
+	] satisfies Argument[];
+	v19 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args38, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v19);
+	return;
+}

@@ -38,7 +38,7 @@ enum Selected {
     /// `Rc`'s `PartialEq` for what is `Eq`, which Rust specializes to compare identity first.
     Identity,
     Adaptive,
-    Untranslated,
+    Absent,
 }
 
 impl Shared {
@@ -72,8 +72,12 @@ impl Shared {
             (Shared::Rc | Shared::Cell | Shared::RefCell, Witnessed::PartialEq) => {
                 Selected::Over(StdTrait::PartialEq)
             }
-            (Shared::Rc, Witnessed::PartialOrd) => Selected::Over(StdTrait::PartialOrd),
-            (Shared::Rc, Witnessed::Ord) => Selected::Over(StdTrait::Ord),
+            (Shared::Rc | Shared::Cell | Shared::RefCell, Witnessed::PartialOrd) => {
+                Selected::Over(StdTrait::PartialOrd)
+            }
+            (Shared::Rc | Shared::Cell | Shared::RefCell, Witnessed::Ord) => {
+                Selected::Over(StdTrait::Ord)
+            }
             (Shared::Rc, Witnessed::Hash) => Selected::Over(StdTrait::Hash),
             (
                 Shared::Rc
@@ -94,7 +98,7 @@ impl Shared {
                 | Witnessed::Ord
                 | Witnessed::Hash
                 | Witnessed::Hasher,
-            ) => Selected::Untranslated,
+            ) => Selected::Absent,
         }
     }
 }
@@ -132,11 +136,12 @@ impl SwiftCodegen<'_> {
             Selected::Over(trait_id) => own.member(name, vec![held(trait_id)?]),
             Selected::Identity => own.member("PartialEqIdentity", vec![held(StdTrait::PartialEq)?]),
             Selected::Adaptive => own.member("PartialEqAdaptive", vec![held(StdTrait::PartialEq)?]),
-            Selected::Untranslated => {
-                return self.unsupported(
-                    Some(span),
-                    &format!("the standard library's `{name}` of this type"),
+            Selected::Absent => {
+                self.error(
+                    span,
+                    "rydshift: rustc selected a standard witness for a trait the type does not implement",
                 );
+                return None;
             }
         })
     }

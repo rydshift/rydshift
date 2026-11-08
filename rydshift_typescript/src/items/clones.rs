@@ -184,7 +184,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::TryFromCharError
                 | StdType::CharTryFromError
                 | StdType::Ipv4Addr
-                | StdType::Ipv6Addr,
+                | StdType::Ipv6Addr
+                | StdType::FmtError,
                 _,
             ) => true,
             Type::Tuple(fields) => fields.iter().all(|field| self.identity_clone(field)),

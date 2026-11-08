@@ -137,6 +137,10 @@ public class Iter<Item> {
     /// Whether it is `TrustedLen`: its hint is exact, or says it holds more than a `usize` counts.
     var trustedLenImpl: Swift.Bool { false }
 
+    /// The program's iterator it steps by its impls, where it holds one, which that iterator's
+    /// own `Debug` formats.
+    var programIterator: Any? { nil }
+
     /// The buffer of the vector whose `IntoIter` it is or adapts, through adapters that are
     /// `InPlaceIterable`, which a `collect` of it into a vector may reuse as Rust's does.
     var inPlaceImpl: VecBuffer? { nil }

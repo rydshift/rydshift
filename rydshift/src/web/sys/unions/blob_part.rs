@@ -8,9 +8,7 @@
 #[derive(Clone)]
 pub enum BlobPart {
     BufferSource(Vec<u8>),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "Blob"))]
     Blob(Blob),
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
 }
 
@@ -42,11 +40,8 @@ impl From<&str> for BlobPart {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum IdbObjectStoreOrIdbIndexOrIdbCursor {
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "IDBObjectStore"))]
     IdbObjectStore(IdbObjectStore),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "IDBIndex"))]
     IdbIndex(IdbIndex),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "IDBCursor"))]
     IdbCursor(IdbCursor),
 }
 
@@ -72,9 +67,7 @@ impl From<IdbCursor> for IdbObjectStoreOrIdbIndexOrIdbCursor {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum StringOrStringSequence {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "Array"))]
     StringSequence(Vec<String>),
 }
 
@@ -100,9 +93,7 @@ impl From<Vec<String>> for StringOrStringSequence {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum IdbObjectStoreOrIdbIndex {
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "IDBObjectStore"))]
     IdbObjectStore(IdbObjectStore),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "IDBIndex"))]
     IdbIndex(IdbIndex),
 }
 
@@ -122,9 +113,7 @@ impl From<IdbIndex> for IdbObjectStoreOrIdbIndex {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum StringOrTrustedScriptUrl {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "TrustedScriptURL"))]
     TrustedScriptUrl(TrustedScriptUrl),
 }
 
@@ -151,7 +140,6 @@ impl From<TrustedScriptUrl> for StringOrTrustedScriptUrl {
 #[derive(Clone)]
 pub enum Int32ArrayOrGLintSequence {
     Int32Array(JsValue),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "Array"))]
     GLintSequence(Vec<i32>),
 }
 
@@ -172,7 +160,6 @@ impl From<Vec<i32>> for Int32ArrayOrGLintSequence {
 #[derive(Clone)]
 pub enum Int32ArrayOrGLsizeiSequence {
     Int32Array(JsValue),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "Array"))]
     GLsizeiSequence(Vec<i32>),
 }
 
@@ -185,5 +172,31 @@ impl From<JsValue> for Int32ArrayOrGLsizeiSequence {
 impl From<Vec<i32>> for Int32ArrayOrGLsizeiSequence {
     fn from(value: Vec<i32>) -> Self {
         Int32ArrayOrGLsizeiSequence::GLsizeiSequence(value)
+    }
+}
+
+/// One of the platform's types the union `RequestInfo` holds.
+#[cfg_attr(rydshift, rydshift_tool::web(union))]
+#[derive(Clone)]
+pub enum RequestInfo {
+    Request(Request),
+    String(String),
+}
+
+impl From<Request> for RequestInfo {
+    fn from(value: Request) -> Self {
+        RequestInfo::Request(value)
+    }
+}
+
+impl From<String> for RequestInfo {
+    fn from(value: String) -> Self {
+        RequestInfo::String(value)
+    }
+}
+
+impl From<&str> for RequestInfo {
+    fn from(value: &str) -> Self {
+        RequestInfo::String(value.to_string())
     }
 }

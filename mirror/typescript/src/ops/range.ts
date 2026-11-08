@@ -31,7 +31,6 @@ import type {
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import { writeU8 as writeU8Hasher } from "../hash/hash.ts";
 import { lessOrEqual, lessThan } from "../cmp/cmp.ts";
-import { contains as containsBounded, RangeRangeBounds } from "./bound.ts";
 import {
   bigintStep,
   CHAR_MAX,
@@ -383,12 +382,7 @@ function hybridStep(integer?: IntegerStep<RangeValue>): Step<RangeValue> {
   };
 }
 
-export function numericRange(start: number, end: number): Range<number>;
-export function numericRange(start: bigint, end: bigint): Range<bigint>;
-export function numericRange(
-  start: RangeValue,
-  end: RangeValue,
-): Range<RangeValue>;
+export function numericRange<T extends RangeValue>(start: T, end: T): Range<T>;
 export function numericRange(
   start: RangeValue,
   end: RangeValue,
@@ -402,21 +396,11 @@ export function numericRange(
   return new RangeImpl(start, end, hybridStep());
 }
 
-export function numericInclusive(
-  start: number,
-  end: number,
-  integer?: IntegerStep<number>,
-): RangeInclusive<number>;
-export function numericInclusive(
-  start: bigint,
-  end: bigint,
-  integer?: IntegerStep<bigint>,
-): RangeInclusive<bigint>;
-export function numericInclusive(
-  start: RangeValue,
-  end: RangeValue,
-  integer?: IntegerStep<RangeValue>,
-): RangeInclusive<RangeValue>;
+export function numericInclusive<T extends RangeValue>(
+  start: T,
+  end: T,
+  integer?: IntegerStep<T>,
+): RangeInclusive<T>;
 export function numericInclusive(
   start: RangeValue,
   end: RangeValue,
@@ -455,18 +439,10 @@ export function numericInclusive(
   return new RangeInclusiveImpl(start, end, hybridStep(integer));
 }
 
-export function numericRangeFrom(
-  start: number,
-  maximum: number,
-): RangeFrom<number>;
-export function numericRangeFrom(
-  start: bigint,
-  maximum: bigint,
-): RangeFrom<bigint>;
-export function numericRangeFrom(
-  start: RangeValue,
-  maximum: RangeValue,
-): RangeFrom<RangeValue>;
+export function numericRangeFrom<T extends RangeValue>(
+  start: T,
+  maximum: T,
+): RangeFrom<T>;
 export function numericRangeFrom(
   start: RangeValue,
   maximum: RangeValue,

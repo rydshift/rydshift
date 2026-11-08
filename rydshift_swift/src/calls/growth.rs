@@ -89,7 +89,8 @@ impl crate::SwiftCodegen<'_> {
             ArgumentLayout::Unknown => growth.member("unknown"),
             ArgumentLayout::Need(_)
             | ArgumentLayout::Requirement(_)
-            | ArgumentLayout::Composed(_) => growth.call(vec![SwiftExpression::Metatype(
+            | ArgumentLayout::Composed(_)
+            | ArgumentLayout::Tabled(_) => growth.call(vec![SwiftExpression::Metatype(
                 self.growth_kind(layout, span)?,
             )]),
         })

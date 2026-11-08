@@ -10,7 +10,7 @@ use rydshift_ir::types::Type;
 use super::{Iterated, Place};
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 impl<'ir> Lowering<'ir, '_> {
     /// The loop over the iterator of the crate's `taken`, which `proof` says how to step.
@@ -130,7 +130,7 @@ impl<'ir> Lowering<'ir, '_> {
                 },
             )),
             ProofSource::Standard => {
-                let held_value = if borrowed && changed_in_place(held) {
+                let held_value = if borrowed && mutable_reference_is_object(held) {
                     value
                 } else {
                     value.member("value")

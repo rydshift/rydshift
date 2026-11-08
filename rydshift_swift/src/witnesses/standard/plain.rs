@@ -16,8 +16,10 @@ use crate::swift::Type as SwiftType;
 
 /// A plain value of the standard library's, by what its impls are.
 pub(super) enum Plain {
-    /// A span or a point of time, or `fmt::Error`: a value its derives compare and hash.
+    /// A span or a point of time: a value its derives compare and hash.
     Timed(Runtime),
+    /// `fmt::Error`: compared and hashed by its derives, and written by its `Display` too.
+    FmtError,
     /// An error a conversion or a parse reports: `Copy` is asked only of those Rust's are.
     Error(Runtime),
     /// What `SystemTime::duration_since` reports: formatted and cloned.
@@ -40,11 +42,13 @@ pub(super) enum Plain {
     /// that integer's.
     Atomic,
     /// A type of `std::thread`'s or of `std::sync`'s that has the impls `has` lists, each a
-    /// witness of the runtime's type; one `generic` at what it holds names its arguments.
+    /// witness of the runtime's type; one `generic` at what it holds names its arguments, and
+    /// those of `over` are bounded by the same impl of what it holds, whose witness they take.
     Library {
         runtime: Runtime,
         generic: bool,
         has: &'static [Witnessed],
+        over: &'static [Witnessed],
     },
 }
 
@@ -58,11 +62,26 @@ impl Plain {
             runtime,
             generic: false,
             has,
+            over: &[],
         };
         let generic = |runtime: Runtime, has: &'static [Witnessed]| Plain::Library {
             runtime,
             generic: true,
             has,
+            over: &[],
+        };
+        // A channel's error derives what it compares and copies over what it holds.
+        let holding = |runtime: Runtime| Plain::Library {
+            runtime,
+            generic: true,
+            has: &[
+                DEBUG,
+                DISPLAY,
+                Witnessed::Clone,
+                Witnessed::Copy,
+                Witnessed::PartialEq,
+            ],
+            over: &[Witnessed::Clone, Witnessed::Copy, Witnessed::PartialEq],
         };
         let copied = &[
             DEBUG,
@@ -80,7 +99,7 @@ impl Plain {
         [
             (StdType::Duration, Plain::Timed(Runtime::RustDuration)),
             (StdType::TypeId, Plain::TypeId),
-            (StdType::FmtError, Plain::Timed(Runtime::FmtError)),
+            (StdType::FmtError, Plain::FmtError),
             (StdType::Instant, Plain::Timed(Runtime::Instant)),
             (StdType::SystemTime, Plain::Timed(Runtime::SystemTime)),
             (StdType::SystemTimeError, Plain::SystemTimeError),
@@ -95,10 +114,6 @@ impl Plain {
             (
                 StdType::CharTryFromError,
                 Plain::Error(Runtime::CharTryFromError),
-            ),
-            (
-                StdType::TryFromCharError,
-                Plain::Error(Runtime::TryFromCharError),
             ),
             (StdType::ParseIntError, Plain::Error(Runtime::ParseIntError)),
             (
@@ -159,14 +174,8 @@ impl Plain {
                 generic(Runtime::SyncSender, &[DEBUG, Witnessed::Clone]),
             ),
             (StdType::Receiver, generic(Runtime::Receiver, &[DEBUG])),
-            (
-                StdType::SendError,
-                generic(Runtime::SendError, &[DEBUG, DISPLAY]),
-            ),
-            (
-                StdType::TrySendError,
-                generic(Runtime::TrySendError, &[DEBUG, DISPLAY]),
-            ),
+            (StdType::SendError, holding(Runtime::SendError)),
+            (StdType::TrySendError, holding(Runtime::TrySendError)),
             (StdType::RecvError, library(Runtime::RecvError, failure)),
             (
                 StdType::BorrowError,
@@ -187,16 +196,22 @@ impl Plain {
             (StdType::Atomic, Plain::Atomic),
             (
                 StdType::AtomicOrdering,
-                library(Runtime::AtomicOrdering, copied),
+                library(
+                    Runtime::AtomicOrdering,
+                    &[
+                        DEBUG,
+                        Witnessed::Clone,
+                        Witnessed::Copy,
+                        Witnessed::PartialEq,
+                        Witnessed::Hash,
+                    ],
+                ),
             ),
             (
                 StdType::IoError,
                 library(Runtime::IoError, &[DEBUG, DISPLAY]),
             ),
-            (
-                StdType::AccessError,
-                library(Runtime::AccessError, &[DEBUG, DISPLAY]),
-            ),
+            (StdType::AccessError, library(Runtime::AccessError, failure)),
         ]
         .into_iter()
         .find(|(known, _)| *known == std_type)
@@ -215,11 +230,12 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<SwiftType> {
         let name = witnessed.name();
-        let unsupported = || {
-            self.unsupported(
-                Some(span),
-                &format!("the standard library's `{name}` of this type"),
-            )
+        let absent = || {
+            self.error(
+                span,
+                "rydshift: rustc selected a standard witness for a trait the type does not implement",
+            );
+            None
         };
         let own =
             |runtime: Runtime| Some(runtime_type(runtime, Vec::new()).member(name, Vec::new()));
@@ -232,7 +248,17 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash => own(runtime),
-                Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
+                Witnessed::Format(_) | Witnessed::Hasher => absent(),
+            },
+            Plain::FmtError => match witnessed {
+                Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash => own(Runtime::FmtError),
+                Witnessed::Format(_) | Witnessed::Hasher => absent(),
             },
             Plain::Error(runtime) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
@@ -243,7 +269,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash
-                | Witnessed::Hasher => unsupported(),
+                | Witnessed::Hasher => absent(),
             },
             Plain::SystemTimeError => match witnessed {
                 Witnessed::Format(FmtTrait::Debug | FmtTrait::Display) | Witnessed::Clone => {
@@ -255,7 +281,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash
-                | Witnessed::Hasher => unsupported(),
+                | Witnessed::Hasher => absent(),
             },
             Plain::TypeId => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
@@ -265,7 +291,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash => own(Runtime::TypeId),
-                Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
+                Witnessed::Format(_) | Witnessed::Hasher => absent(),
             },
             Plain::Ordering => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
@@ -275,7 +301,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash => own(Runtime::Ordering),
-                Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
+                Witnessed::Format(_) | Witnessed::Hasher => absent(),
             },
             Plain::IoErrorKind => match witnessed {
                 Witnessed::Format(FmtTrait::Debug) => Some(
@@ -300,7 +326,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash
-                | Witnessed::Hasher => unsupported(),
+                | Witnessed::Hasher => absent(),
             },
             Plain::Discriminant => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
@@ -315,7 +341,7 @@ impl SwiftCodegen<'_> {
                 Witnessed::Format(_)
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
-                | Witnessed::Hasher => unsupported(),
+                | Witnessed::Hasher => absent(),
             },
             Plain::Never => {
                 let never = || self.swift_type(ty, Some(span));
@@ -330,18 +356,29 @@ impl SwiftCodegen<'_> {
                     Witnessed::PartialOrd | Witnessed::Ord => {
                         Some(runtime_type(Runtime::Ordered, vec![never()?]))
                     }
-                    Witnessed::Format(_) | Witnessed::Hash | Witnessed::Hasher => unsupported(),
+                    Witnessed::Format(_) | Witnessed::Hash | Witnessed::Hasher => absent(),
                 }
             }
             Plain::Library {
                 runtime,
                 generic,
                 has,
+                over,
             } => {
                 if !has.contains(&witnessed) {
-                    return unsupported();
+                    return absent();
                 }
-                if generic {
+                if over.contains(&witnessed) {
+                    let Some(held) = proof.nested.first() else {
+                        self.error(
+                            span,
+                            "rydshift: an impl of a generic type without its parameter's",
+                        );
+                        return None;
+                    };
+                    let held = self.witness_type(held, span)?;
+                    Some(self.swift_type(ty, Some(span))?.member(name, vec![held]))
+                } else if generic {
                     Some(self.swift_type(ty, Some(span))?.member(name, Vec::new()))
                 } else {
                     own(runtime)
@@ -367,7 +404,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash
-                | Witnessed::Hasher => unsupported(),
+                | Witnessed::Hasher => absent(),
             },
             Plain::Integer => {
                 if let Type::Std(_, held) = ty
@@ -405,7 +442,7 @@ impl SwiftCodegen<'_> {
                     let held = self.witness_type(held, span)?;
                     Some(self.swift_type(ty, Some(span))?.member(name, vec![held]))
                 }
-                Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
+                Witnessed::Format(_) | Witnessed::Hasher => absent(),
             },
         }
     }

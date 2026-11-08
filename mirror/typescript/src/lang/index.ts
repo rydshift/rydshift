@@ -24,7 +24,7 @@ export type { PanicHook, PanicHookInfo } from "./panic.ts";
  */
 export interface Dyn<Vtable, Data = unknown> {
 	readonly data: Data;
-	readonly layout: import("../slice/sort/layout.ts").SortLayout;
+	readonly layout?: import("../slice/sort/layout.ts").SortLayout | undefined;
 	readonly vtable: Vtable;
 }
 export type DynBound<Value, ObjectRecord, Record> = Value extends Dyn<unknown> ? ObjectRecord : Record;

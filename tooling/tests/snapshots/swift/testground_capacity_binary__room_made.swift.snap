@@ -1,0 +1,49 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum room_made {
+        public static func roomy() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            let text: RydshiftMirror.RustString = try RydshiftMirror.RustString.withCapacity((40 as Swift.UInt))
+            try text.pushStr(RydshiftMirror.Str("ab"))
+            return text
+        }
+
+        public static func grown(_ count: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            let text: RydshiftMirror.RustString = RydshiftMirror.RustString()
+            do {
+                let value = (0 as Swift.UInt)
+                let value_1 = count
+                var next: Swift.Optional<Swift.UInt> = RydshiftMirror.Integer<Swift.UInt>.rangeStart(value, value_1)
+                block: while let ignored: Swift.UInt = next {
+                    next = RydshiftMirror.Integer<Swift.UInt>.rangeNext(ignored, value_1)
+                    try text.push(("x" as Swift.Unicode.Scalar))
+                }
+            }
+            return text
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.RustString = try crate.room_made.roomy()
+                let value_1: RydshiftMirror.RustString = temporary
+                let temporary_1: RydshiftMirror.RustString = try crate.room_made.grown((9 as Swift.UInt))
+                let args: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (value_1, temporary_1)
+                let value_2: RydshiftMirror.RustString = args.0
+                let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
+                })
+                let value_3: RydshiftMirror.RustString = args.1
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_3, formatter_1)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+    }
+}

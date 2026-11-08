@@ -1,0 +1,43 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../../testground_islands.std-locations.ts";
+import { Island } from "@rydshift/mirror";
+import { described } from "../../held_in_island.ts";
+import type { Meter } from "../inner.ts";
+import { island } from "../../testground_islands.island.ts";
+export function area(self: Meter): number {
+	const call = Island.begin();
+	Island.of<Meter>({
+		encode: (writer, value) => {
+			Island.i64.encode(writer, value.reading);
+		},
+		decode: (reader) => {
+			return { reading: Island.i64.decode(reader) };
+		}
+	}).encode(call, self);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:371", call);
+	const value2 = Island.f64.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function name(self: Meter): string {
+	return "meter";
+}
+export function sides(): number {
+	return 1;
+}
+export const impl1 = {
+	area: (arg0: Meter) => {
+		return area(arg0);
+	},
+	name: (arg0: Meter) => {
+		return name(arg0);
+	},
+	sides: () => {
+		return sides();
+	},
+	described: (arg0: Meter) => {
+		return described<Meter>(arg0, impl1);
+	}
+};

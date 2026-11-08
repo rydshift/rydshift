@@ -18,24 +18,31 @@ use crate::host::future::PolledBy;
 use crate::items::objects::ObjectMetadata;
 use crate::items::objects::object_behind;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::runtime_future_output;
+use crate::swift::{Argument, Expression as SwiftExpression, Statement};
+use crate::types::{mutable_reference_is_object, runtime_future_output};
 
 impl<'ir> Lowering<'ir, '_> {
-    /// A tracked callable behind a trait object, whose shim supplies the line of the trait method.
+    /// A callable that takes the caller's locations, a `#[track_caller]` closure or one generic
+    /// code is handed, behind a trait object: its vtable's shim hands it the line of the trait's
+    /// method. `value_ty` is the callable's type, or a box of or a borrow of it; an `Owning` of
+    /// one keeps what it drops.
     fn trait_object_callable(
         &mut self,
         function: SwiftExpression,
-        ty: &Type,
+        value_ty: &Type,
         trait_id: StdTrait,
         span: SpanId,
+        out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let Some((params, output)) = self.module.callable_signature(ty) else {
-            self.module.error(
-                span,
-                "rydshift: a function-trait-object coercion reached Swift lowering without a callable signature",
-            );
-            return None;
+        let viewed = value_ty.peel_references();
+        let held = match viewed {
+            Type::Std(StdType::Box, held) => held.first().unwrap_or(viewed),
+            other => other,
+        };
+        let Some((params, output)) = self.module.callable_signature(held) else {
+            return self
+                .module
+                .unsupported(Some(span), "this value made into a `dyn Fn`");
         };
         let site = if trait_id == StdTrait::Fn {
             LibrarySite::FnCall
@@ -44,11 +51,16 @@ impl<'ir> Lowering<'ir, '_> {
         } else if trait_id == StdTrait::FnOnce {
             LibrarySite::FnOnceCallOnce
         } else {
-            self.module.error(
-                span,
-                "rydshift: a function-trait-object coercion named a non-function trait",
-            );
-            return None;
+            return self
+                .module
+                .unsupported(Some(span), "a function object of a non-function trait");
+        };
+        let owning = self.module.is_owning(viewed);
+        // The shim and what it drops read one value.
+        let function = if self.settled(&function) {
+            function
+        } else {
+            self.spill(function, out)
         };
         let mut taken = Vec::new();
         for param in &params {
@@ -62,23 +74,30 @@ impl<'ir> Lowering<'ir, '_> {
             self.caller_location(CallerLocation::Std(StdPanicSite::Library(site)), span)?;
         arguments.push(location.clone());
         arguments.push(location);
-        let called = if self.module.is_owning(ty) {
-            function.clone().member("call").call(arguments).tried()
+        let called = if owning {
+            function.clone().member("call")
         } else {
-            function.clone().call(arguments).tried()
+            function.clone()
         };
-        let adapted = SwiftExpression::Closure {
+        let shim = SwiftExpression::Closure {
             params: taken,
             throws: Some(crate::runtime::panics()),
             output: self.ty(&output, span)?,
-            body: vec![Statement::Return(Some(called))],
+            body: vec![Statement::Return(Some(called.call(arguments).tried()))],
         };
-        if !self.module.is_owning(ty) {
-            return Some(adapted);
+        if !owning {
+            return Some(shim);
+        }
+        // A borrow drops nothing of what it reaches.
+        if let Type::Reference { .. } = value_ty {
+            return Some(crate::runtime::owning_of(shim));
         }
         Some(Runtime::Owning.value().call_with(vec![
-            crate::swift::Argument::unlabelled(adapted),
-            crate::swift::Argument {
+            Argument {
+                label: None,
+                value: shim,
+            },
+            Argument {
                 label: Some("drop".to_owned()),
                 value: SwiftExpression::Closure {
                     params: Vec::new(),
@@ -199,10 +218,9 @@ impl<'ir> Lowering<'ir, '_> {
             CoercionKind::UnsafeFunctionPointer => self.value(operand, out),
             CoercionKind::Unsize
             | CoercionKind::ReifyFunctionPointer
-            | CoercionKind::ClosureFunctionPointer => {
-                self.module
-                    .unsupported(Some(span), "an unsizing coercion behind this pointer")
-            }
+            | CoercionKind::ClosureFunctionPointer => self
+                .module
+                .unsupported(Some(span), "an unsizing coercion behind this pointer"),
         }
     }
 
@@ -272,6 +290,10 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             };
+            // A `&mut` of an object is the object; of anything else, its `MutRef`.
+            if mutable_reference_is_object(target) {
+                return Some(future);
+            }
             return self.lent_object_reference(future, target, span);
         }
         if matches!(unpinned, Some(Type::Reference { mutable: false, .. })) {
@@ -324,10 +346,8 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             Some(ty)
         };
-        let (
-            Some(future),
-            Some(Type::Std(StdType::Rc | StdType::Weak, objects)),
-        ) = (held.first(), target)
+        let (Some(future), Some(Type::Std(StdType::Rc | StdType::Weak, objects))) =
+            (held.first(), target)
         else {
             self.module.error(
                 span,
@@ -356,27 +376,28 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let place = self.fresh("place");
-        let object = if let (Type::Std(StdType::RefCell, cells), Type::Std(StdType::RefCell, objects)) =
-            (held, object_type)
-            && let (Some(future), Some(object)) = (cells.first(), objects.first())
-        {
-            let inner = self.future_making(future, object, proof, span)?;
-            SwiftExpression::name(&place)
-                .member("value")
-                .member("unsized")
-                .call(vec![inner])
-        } else if runtime_future_output(held).is_some() {
-            // A future of an async body is the runtime's future already, which the place holds.
-            SwiftExpression::name(&place).member("value")
-        } else {
-            self.future_argument(
-                SwiftExpression::name(&place),
-                held,
-                std::slice::from_ref(proof),
-                PolledBy::Placed,
-                span,
-            )?
-        };
+        let object =
+            if let (Type::Std(StdType::RefCell, cells), Type::Std(StdType::RefCell, objects)) =
+                (held, object_type)
+                && let (Some(future), Some(object)) = (cells.first(), objects.first())
+            {
+                let inner = self.future_making(future, object, proof, span)?;
+                SwiftExpression::name(&place)
+                    .member("value")
+                    .member("unsized")
+                    .call(vec![inner])
+            } else if runtime_future_output(held).is_some() {
+                // A future of an async body is the runtime's future already, which the place holds.
+                SwiftExpression::name(&place).member("value")
+            } else {
+                self.future_argument(
+                    SwiftExpression::name(&place),
+                    held,
+                    std::slice::from_ref(proof),
+                    PolledBy::Placed,
+                    span,
+                )?
+            };
         Some(SwiftExpression::Closure {
             params: vec![(place, Runtime::MutRef.ty(vec![self.ty(held, span)?]))],
             throws: None,

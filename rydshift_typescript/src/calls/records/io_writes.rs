@@ -96,11 +96,7 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return self.trait_record(held, span);
         }
-        let Some(writer) = RuntimeWriter::of(&bound.trait_ref.self_ty) else {
-            self.error(span, "rydshift: this writer's `io::Write` is not generated");
-            return None;
-        };
-        let record = self.runtime_member(RuntimeValue::Io, writer.record());
+        let record = self.runtime_io_write_record(bound, span)?;
         // The runtime counts in numbers, and a program that holds `usize` as a bigint reads its
         // counts so.
         Some(match self.program.integers {
@@ -110,6 +106,23 @@ impl<'a> TsCodegen<'_, 'a> {
                 [record],
             ),
         })
+    }
+
+    /// The runtime's own record of `io::Write` for the writer `bound`, a proof of the standard
+    /// library's, proves it of. It counts in numbers.
+    pub(crate) fn runtime_io_write_record(
+        &self,
+        bound: &Proof,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let Some(writer) = RuntimeWriter::of(&bound.trait_ref.self_ty) else {
+            self.error(
+                span,
+                "rydshift: a resolved standard `io::Write` impl has no runtime record",
+            );
+            return None;
+        };
+        Some(self.runtime_member(RuntimeValue::Io, writer.record()))
     }
 
     /// The record of `io::Write` of a trait object: each method the object's own, through the

@@ -1,0 +1,384 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_browser.std-locations.ts";
+import { U64, Usize, IntegerCrossing, F64, Bool, Str, Fmt, Closure, format, Vec, panicLiteral, unwinding, Option, Tuple, Rc, RefCell, BorrowRefMut, Location, Browser } from "@rydshift/mirror";
+import type { Arguments, Argument, Host, HostFunction, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/browser/src/union_fallback.rs", 45, 48);
+function dropGlue0(value: Rc<RefCell<string[]>>): void {
+	Rc.drop(value);
+}
+export type Absent = never;
+export type Payload = {
+	label: string;
+};
+export type Value = {
+	readonly tag: "Dictionary";
+	0: Payload;
+} | {
+	readonly tag: "Primitive";
+	0: boolean;
+} | {
+	readonly tag: "Number";
+	0: number;
+} | {
+	readonly tag: "Text";
+	0: string;
+} | {
+	readonly tag: "Nullable";
+	0: Option<Host.Blob>;
+} | {
+	readonly tag: "Sequence";
+	0: string[];
+} | {
+	readonly tag: "Bytes";
+	0: number[];
+} | {
+	readonly tag: "Interface";
+	0: Host.Element;
+};
+export function callback(self: Host.EventTarget, closure: {
+	"call"(arg0: Value, caller0?: Location, traitCaller?: Location): undefined;
+}["call"]): HostFunction {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Host.EventTarget = self;
+			live = false;
+			return Browser.callback(closure, (closure2: {
+				"call"(arg0: Value, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]) => {
+				return (argument: {
+					readonly label: string;
+				} | boolean | number | string | (Host.Blob | null) | ReadonlyArray<string> | (ArrayBuffer | ArrayBufferView) | Host.Element) => {
+					return closure2(Browser.mapped(argument, (union) => {
+						return union === null || union === void 0 ? {
+							tag: "Nullable",
+							0: union ?? null
+						} : Browser.isInstance(union, "Blob") ? {
+							tag: "Nullable",
+							0: union ?? null
+						} : Browser.isInstance(union, "Element") ? {
+							tag: "Interface",
+							0: union
+						} : Browser.isBuffer(union) ? {
+							tag: "Bytes",
+							0: Browser.fromBytes(union)
+						} : Browser.isSequence(union) ? {
+							tag: "Sequence",
+							0: Browser.fromSequence(union)
+						} : typeof union === "object" && union !== null ? {
+							tag: "Dictionary",
+							0: Browser.mapped(union, (dictionary) => {
+								return { label: dictionary.label };
+							})
+						} : typeof union === "boolean" ? {
+							tag: "Primitive",
+							0: union
+						} : typeof union === "number" ? {
+							tag: "Number",
+							0: union
+						} : typeof union === "string" ? {
+							tag: "Text",
+							0: union
+						} : Browser.unmatched(union, "Value");
+					}));
+				};
+			}, "exclusive");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Closure.drop(closure);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Closure.drop(closure);
+				}
+			}
+		}
+	}
+}
+export function observe(target: Host.EventTarget, seen: Rc<RefCell<string[]>>): HostFunction {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const s: Host.EventTarget = target;
+			live = false;
+			const make = (seen2: Rc<RefCell<string[]>>): Remade<{
+				"call"(arg0: Value, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((value: Value): undefined => {
+					let tmp!: BorrowRefMut<string[]> | undefined;
+					{
+						let unwound = false;
+						try {
+							const t: BorrowRefMut<string[]> = RefCell.borrowMut(seen2.value, panicSite0);
+							tmp = t;
+							return Vec.push(t.v, show(value));
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									BorrowRefMut.drop(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									BorrowRefMut.drop(tmp);
+								}
+							}
+						}
+					}
+				}, (): void => {
+					if (owned) {
+						dropGlue0(seen2);
+					}
+				}), (): Remade<{
+					"call"(arg0: Value, caller0?: Location, traitCaller?: Location): undefined;
+				}["call"]> => {
+					const made: [Rc<RefCell<string[]>>] = Tuple.Clone<[Rc<RefCell<string[]>>]>([Rc.Clone<RefCell<string[]>>()], [dropGlue0], Location.std().library.closureCloneCapture).clone([seen2]);
+					return make(made[0]);
+				});
+			};
+			return Browser.callback(make(seen), (closure: {
+				"call"(arg0: Value, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]) => {
+				return (argument: {
+					readonly label: string;
+				} | boolean | number | string | (Host.Blob | null) | ReadonlyArray<string> | (ArrayBuffer | ArrayBufferView) | Host.Element) => {
+					return closure(Browser.mapped(argument, (union) => {
+						return union === null || union === void 0 ? {
+							tag: "Nullable",
+							0: union ?? null
+						} : Browser.isInstance(union, "Blob") ? {
+							tag: "Nullable",
+							0: union ?? null
+						} : Browser.isInstance(union, "Element") ? {
+							tag: "Interface",
+							0: union
+						} : Browser.isBuffer(union) ? {
+							tag: "Bytes",
+							0: Browser.fromBytes(union)
+						} : Browser.isSequence(union) ? {
+							tag: "Sequence",
+							0: Browser.fromSequence(union)
+						} : typeof union === "object" && union !== null ? {
+							tag: "Dictionary",
+							0: Browser.mapped(union, (dictionary) => {
+								return { label: dictionary.label };
+							})
+						} : typeof union === "boolean" ? {
+							tag: "Primitive",
+							0: union
+						} : typeof union === "number" ? {
+							tag: "Number",
+							0: union
+						} : typeof union === "string" ? {
+							tag: "Text",
+							0: union
+						} : Browser.unmatched(union, "Value");
+					}));
+				};
+			}, "exclusive");
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(seen);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(seen);
+				}
+			}
+		}
+	}
+}
+function show(value: Value): string {
+	let matched: boolean = false;
+	let payload!: Payload;
+	if (!matched && true && value.tag === "Dictionary" && (payload = value[0], true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string] = [payload.label] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["dictionary ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let primitive!: boolean;
+	if (!matched && true && value.tag === "Primitive" && (primitive = value[0], true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [boolean] = [primitive] satisfies [boolean];
+		const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["primitive ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	let number_!: number;
+	if (!matched && true && value.tag === "Number" && (number_ = value[0], true)) {
+		matched = true;
+		let v5!: string;
+		let v6!: Arguments;
+		const args5: [number] = [number_] satisfies [number];
+		const args6: Argument[] = [Fmt.arg(args5[0], F64.Display.fmt)] satisfies Argument[];
+		v6 = Fmt.compose(["number ", ""], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v5 = format(v6);
+		return v5;
+	}
+	let text!: string;
+	if (!matched && true && value.tag === "Text" && (text = value[0], true)) {
+		matched = true;
+		let v7!: string;
+		let v8!: Arguments;
+		const args7: [string] = [text] satisfies [string];
+		const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+		v8 = Fmt.compose(["text ", ""], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v7 = format(v8);
+		return v7;
+	}
+	let blob!: Option<Host.Blob>;
+	if (!matched && true && value.tag === "Nullable" && (blob = value[0], true)) {
+		matched = true;
+		let v9!: string;
+		let v10!: Arguments;
+		const args9: [bigint] = [Option.mapOr(blob, 0n, (blob2: Host.Blob): bigint => {
+			return Browser.toBigint(blob2.size);
+		})] satisfies [bigint];
+		const args10: Argument[] = [Fmt.arg(args9[0], U64.Display.fmt)] satisfies Argument[];
+		v10 = Fmt.compose(["nullable ", ""], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v9 = format(v10);
+		return v9;
+	}
+	let sequence!: string[];
+	if (!matched && true && value.tag === "Sequence" && (sequence = value[0], true)) {
+		matched = true;
+		let v11!: string;
+		let v12!: Arguments;
+		const args11: [string] = [Str.joinBorrowed(sequence, " ", { borrow: (value: string) => {
+			return value;
+		} })] satisfies [string];
+		const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+		v12 = Fmt.compose(["sequence ", ""], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v11 = format(v12);
+		return v11;
+	}
+	let bytes!: number[];
+	if (!matched && true && value.tag === "Bytes" && (bytes = value[0], true)) {
+		matched = true;
+		let v13!: string;
+		let v14!: Arguments;
+		const args13: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(bytes))] satisfies [number | bigint];
+		const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+		v14 = Fmt.compose(["bytes ", ""], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v13 = format(v14);
+		return v13;
+	}
+	let element!: Host.Element;
+	if (!matched && true && value.tag === "Interface" && (element = value[0], true)) {
+		matched = true;
+		let v15!: string;
+		let v16!: Arguments;
+		const args15: [string] = [element.tagName] satisfies [string];
+		const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+		v16 = Fmt.compose(["interface ", ""], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v15 = format(v16);
+		return v15;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}

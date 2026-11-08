@@ -1,0 +1,13 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+export type Level = {
+	readonly tag: "Low";
+} | {
+	readonly tag: "High";
+	0: bigint;
+};
+export function area(): string {
+	return "elsewhere area";
+}

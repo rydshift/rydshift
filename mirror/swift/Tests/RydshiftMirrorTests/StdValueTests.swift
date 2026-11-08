@@ -21,9 +21,7 @@ enum PanickingBorrow: ToOwnedWitness {
     typealias Value = Int32
     typealias Owned = Int32
 
-    static func toOwned(
-        _ value: Int32, _ dropping: ((Int32) throws(Panic) -> Void)?
-    ) throws(Panic) -> Int32 { value }
+    static func toOwned(_ value: Int32) throws(Panic) -> Int32 { value }
 
     static func borrow(_ owned: Int32) throws(Panic) -> Int32 {
         try Panics.raise("borrow failed", at: testPanicLocation)
@@ -122,7 +120,7 @@ typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing
 
 @Test(.stdLocations) func aCowOfTextDerefsToItAndComparesWithTextOfAnotherType() throws {
     let owned = Cow<Str, RustString>.Owned(RustString(Str("text")))
-    #expect(owned.deref(Str.ToOwned.self) == Str("text"))
+    #expect(try owned.deref(Str.ToOwned.self) == Str("text"))
     #expect(try CowText.EqStr.eq(owned, Str("text"), at: testPanicLocation))
     #expect(try CowText.StrEq.eq(Str("lent"), .Borrowed(Str("lent")), at: testPanicLocation))
     #expect(try !CowText.StringEq.eq(RustString(Str("one")), owned, at: testPanicLocation))

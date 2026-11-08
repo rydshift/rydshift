@@ -1,4 +1,5 @@
-//! The Swift type of each standard iterator the runtime holds as a class of its own.
+//! The Swift type of each standard iterator the runtime holds as a class of its own, and what
+//! code may ask of an iterator it makes the runtime's.
 
 use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::symbol::SpanId;
@@ -7,6 +8,16 @@ use rydshift_ir::types::Type;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
+
+/// What code may ask of an iterator once it is the runtime's.
+#[derive(Clone, Copy)]
+pub(crate) enum Asked {
+    /// Whatever its type's impls give: code still names its type, and a later call may ask it
+    /// to step from the back or say its length.
+    ByType,
+    /// Only what the traits of the trait object it becomes give.
+    ByObject,
+}
 
 impl SwiftCodegen<'_> {
     /// The runtime class that holds a standard iterator of `kind` whose items and sources are

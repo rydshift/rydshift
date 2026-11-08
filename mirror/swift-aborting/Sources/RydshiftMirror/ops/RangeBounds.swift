@@ -2,22 +2,38 @@
 // `RangeBounds` as a witness: the two ends of a range, which a range of the runtime's and a pair
 // of bounds give. A borrow of what an end holds is the value, so an end is a `Bound` of it.
 
-/// `RangeBounds<Bounded>` of `Value`. `contains` is the trait's own, which no impl writes.
+/// `RangeBounds<Bounded>` of `Value`. `contains` is the trait's own unless an impl writes its
+/// own, which takes the witnesses of the trait's bounds of it in the order it declares them:
+/// each `PartialOrd`, then the `PartialEq` it extends.
 public protocol RangeBoundsWitness {
     associatedtype Value
     associatedtype Bounded
     static func startBound(_ range: Value) -> Bound<Bounded>
     static func endBound(_ range: Value) -> Bound<Bounded>
+    static func contains<
+        U, Start: PartialOrdWitness, StartEq: PartialEqWitness, Item: PartialOrdWitness,
+        ItemEq: PartialEqWitness
+    >(
+        _ range: Value, _ item: U, _ start: Start.Type, _ startEq: StartEq.Type,
+        _ ordering: Item.Type, _ itemEq: ItemEq.Type
+    ) -> Swift.Bool
+    where Start.Value == Bounded, Start.Other == U, StartEq.Value == Bounded, StartEq.Other == U,
+        Item.Value == U, Item.Other == Bounded, ItemEq.Value == U, ItemEq.Other == Bounded
 }
 
 extension RangeBoundsWitness {
     /// Whether `item` is after the start, by `Start`, which compares the start with it, and before
     /// the end, by `Item`, which compares it with the end: the end is not asked where the start
     /// is past the item.
-    public static func contains<U, Start: PartialOrdWitness, Item: PartialOrdWitness>(
-        _ range: Value, _ item: U, _ start: Start.Type, _ ordering: Item.Type
+    public static func contains<
+        U, Start: PartialOrdWitness, StartEq: PartialEqWitness, Item: PartialOrdWitness,
+        ItemEq: PartialEqWitness
+    >(
+        _ range: Value, _ item: U, _ start: Start.Type, _ startEq: StartEq.Type,
+        _ ordering: Item.Type, _ itemEq: ItemEq.Type
     ) -> Swift.Bool
-    where Start.Value == Bounded, Start.Other == U, Item.Value == U, Item.Other == Bounded {
+    where Start.Value == Bounded, Start.Other == U, StartEq.Value == Bounded, StartEq.Other == U,
+        Item.Value == U, Item.Other == Bounded, ItemEq.Value == U, ItemEq.Other == Bounded {
         let after: Swift.Bool
         switch startBound(range) {
         case .Included(let low):

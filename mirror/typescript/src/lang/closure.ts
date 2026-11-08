@@ -44,6 +44,28 @@ export function remade<F extends object>(call: F, remake: () => Remade<F>): Rema
   return Object.assign(call, { [REMAKE]: remake });
 }
 
+/** Whether `call` is a closure that holds values a clone copies. */
+function isRemade<F extends object>(call: F): call is Remade<F> {
+  return REMAKE in call;
+}
+
+/** A clone of `call`: made again where it holds values a clone copies, and itself otherwise. */
+export function cloned<F extends object>(call: F): F {
+  return isRemade(call) ? call[REMAKE]() : call;
+}
+
+/**
+ * What `wrap` makes of `inner`: a function that calls it with integers converted between how the
+ * runtime holds them and how the crate does. A drop of it drops what `inner` owns, and a clone
+ * of it is what `wrap` makes of a clone of `inner`, where a clone makes `inner` again.
+ */
+export function crossed<F extends object, G extends object>(inner: F, wrap: (call: F) => G): G {
+  const wrapper = wrap(inner);
+  if (owned.has(inner)) owned.set(wrapper, () => { drop(inner); });
+  if (isRemade(inner)) Object.assign(wrapper, { [REMAKE]: () => crossed(inner[REMAKE](), wrap) });
+  return wrapper;
+}
+
 /** The record of `Clone` of a closure that holds values a clone copies. */
 export function cloneRemade<F>(): Clone<Remade<F>> {
   return { clone: (call) => call[REMAKE]() };

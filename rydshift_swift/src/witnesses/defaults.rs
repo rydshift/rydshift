@@ -2,9 +2,11 @@
 
 use rydshift_ir::TableGroup;
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::expression::Literal;
+use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use super::runtime_type;
 use crate::SwiftCodegen;
@@ -39,7 +41,7 @@ impl SwiftCodegen<'_> {
             Type::Bool => named(Runtime::Boolean),
             Type::Char => named(Runtime::Char),
             Type::Unit => named(Runtime::Unit),
-            // `&str` and `&[T]` are empty.
+            // A borrowed string or slice is empty.
             Type::Reference {
                 mutable: false,
                 pointee,
@@ -53,14 +55,46 @@ impl SwiftCodegen<'_> {
             Type::Reference {
                 mutable: true,
                 pointee,
-            } if let Type::Slice(element) = &**pointee => Runtime::MutSlice
-                .ty(vec![self.swift_type(element, Some(span))?])
+            } if matches!(**pointee, Type::Str) => self
+                .swift_type(ty, Some(span))?
+                .member("Default", vec![named(Runtime::Str)]),
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if matches!(**pointee, Type::Slice(_)) => self
+                .swift_type(ty, Some(span))?
+                .member("Default", Vec::new()),
+            // Each default iterator is the empty element source the runtime represents it by.
+            Type::Std(StdType::SliceIter | StdType::SliceIterMut, _)
+            | Type::Std(
+                StdType::Iterated(StdIterator::Owning(Owner::Vec) | StdIterator::Empty),
+                _,
+            ) => self
+                .swift_type(ty, Some(span))?
                 .member("Default", Vec::new()),
             Type::Std(StdType::String, _) => named(Runtime::RustString),
             Type::Std(StdType::Duration, _) => named(Runtime::RustDuration),
             Type::Std(StdType::FmtError, _) => named(Runtime::FmtError),
             Type::Std(StdType::DefaultHasher, _) => named(Runtime::DefaultHasher),
             Type::Std(StdType::RandomState, _) => named(Runtime::RandomState),
+            Type::Std(StdType::ExitCode, _) => named(Runtime::ExitCode),
+            Type::Std(StdType::Condvar, _) => named(Runtime::Condvar),
+            // A box or an `Rc` of a `str` or a slice holds an empty one, which no bound makes.
+            Type::Std(StdType::Box | StdType::Rc, held) if held.first() == Some(&Type::Str) => self
+                .swift_type(ty, Some(span))?
+                .member("Default", vec![named(Runtime::Str)]),
+            Type::Std(StdType::Box | StdType::Rc, held)
+                if let Some(Type::Slice(element)) = held.first() =>
+            {
+                let empty = Runtime::Slices
+                    .ty(vec![self.swift_type(element, Some(span))?])
+                    .member("Default", Vec::new());
+                self.swift_type(ty, Some(span))?
+                    .member("Default", vec![empty])
+            }
+            Type::Std(StdType::Atomic, held) if let Some(value) = held.first() => self
+                .swift_type(ty, Some(span))?
+                .member("Default", vec![self.default_witness(value, proof, span)?]),
             Type::Std(StdType::BTreeMap | StdType::BTreeSet, arguments) => {
                 return self.tree_default_witness(ty, arguments, proof, span);
             }
@@ -82,6 +116,61 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Vec | StdType::VecDeque, _) => self
                 .swift_type(ty, Some(span))?
                 .member("Default", vec![self.table_items_kind(proof, span)?]),
+            Type::Std(StdType::BinaryHeap, arguments) => {
+                let Some(element) = arguments.first() else {
+                    self.error(span, "rydshift: a collection without its parameters");
+                    return None;
+                };
+                let ordered = self.nested_witness(proof, StdTrait::PartialOrd, element, span)?;
+                self.swift_type(ty, Some(span))?.member(
+                    "Default",
+                    vec![ordered, self.table_items_kind(proof, span)?],
+                )
+            }
+            Type::Std(StdType::Weak, _) => self
+                .swift_type(ty, Some(span))?
+                .member("Default", Vec::new()),
+            // Rust's `[T; 0]` asks no `Default` of its element.
+            Type::Array {
+                element,
+                length: ArrayLength::Constant(0),
+            } => Runtime::Arrays
+                .ty(vec![self.swift_type(element, Some(span))?])
+                .member("DefaultEmpty", Vec::new()),
+            Type::Array { element, length } => {
+                let ArrayLength::Constant(length) = length else {
+                    self.error(
+                        span,
+                        "rydshift: a selected standard array `Default` has a generic length",
+                    );
+                    return None;
+                };
+                let Some(held) = proof.nested.first() else {
+                    self.error(
+                        span,
+                        "rydshift: an impl of a generic type without its parameter's",
+                    );
+                    return None;
+                };
+                let length = self.const_value_type(
+                    &Literal::Int {
+                        magnitude: u128::from(*length),
+                        negative: false,
+                    },
+                    &Type::Int(IntType::Usize),
+                    span,
+                )?;
+                Runtime::Arrays
+                    .ty(vec![self.swift_type(element, Some(span))?])
+                    .member(
+                        "Default",
+                        vec![
+                            self.witness_type(held, span)?,
+                            self.drop_glue_type(element, span)?,
+                            length,
+                        ],
+                    )
+            }
             Type::Std(
                 StdType::BuildHasherDefault | StdType::PhantomData | StdType::RangeFull,
                 _,
@@ -112,6 +201,17 @@ impl SwiftCodegen<'_> {
                 let held = self.witness_type(held, span)?;
                 self.swift_type(ty, Some(span))?
                     .member("Default", vec![held])
+            }
+            // Each is represented by the value its parameter's default makes.
+            Type::Std(StdType::ManuallyDrop | StdType::UnsafeCell | StdType::Pin, _) => {
+                let Some(held) = proof.nested.first() else {
+                    self.error(
+                        span,
+                        "rydshift: an impl of a generic type without its parameter's",
+                    );
+                    return None;
+                };
+                self.witness_type(held, span)?
             }
             // An owned value of the owned type's default, by the `ToOwned` of what it borrows.
             Type::Std(StdType::Cow, _) => {
@@ -167,7 +267,6 @@ impl SwiftCodegen<'_> {
             | Type::Str
             | Type::Reference { .. }
             | Type::Tuple(_)
-            | Type::Array { .. }
             | Type::Slice(_)
             | Type::Function { .. }
             | Type::TraitObject(_)

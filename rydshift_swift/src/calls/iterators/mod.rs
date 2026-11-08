@@ -8,6 +8,7 @@ mod methods;
 pub(in crate::calls) mod owning;
 mod receivers;
 mod sources;
+mod through;
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -20,10 +21,12 @@ use rydshift_ir::types::{ArrayLength, IntType, Type};
 use self::methods::Method;
 use self::owning::Called;
 use self::receivers::trait_proof;
+pub(in crate::calls) use self::receivers::{iterable_item, trait_proof_for};
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
-use crate::types::{changed_in_place, integer, mutable_reference_is_object, yielded};
+use crate::types::iterators::Asked;
+use crate::types::{integer, yielded};
 
 /// How a method of the runtime's `Iter` is called: whether it may panic, and so is tried.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -138,7 +141,13 @@ impl<'ir> Lowering<'ir, '_> {
         if function == IterFunction::ByRef {
             return Some(receiver_value);
         }
-        let mut iterator = self.as_iter(receiver_value, &receiver.ty, &call.proofs, span)?;
+        let mut iterator = self.as_iter(
+            receiver_value,
+            &receiver.ty,
+            &call.proofs,
+            Asked::ByType,
+            span,
+        )?;
         // A method that takes the iterator by value, called through a `&mut` of one of the
         // standard library's, steps it as Rust's `impl Iterator for &mut I` does.
         if let Type::Reference {
@@ -405,84 +414,6 @@ fn compares_iterators(function: IterFunction) -> bool {
 pub(super) fn gathers_vectors(output: &Type) -> bool {
     matches!(output, Type::Tuple(parts)
         if parts.len() == 2 && parts.iter().all(|part| matches!(part, Type::Std(StdType::Vec, _))))
-}
-
-impl<'ir> Lowering<'ir, '_> {
-    /// `values`, each a closure that calls through the reference where its argument is a `&mut`
-    /// of a closure: the runtime calls what it is handed, as Rust's `FnMut` of `&mut F` calls `F`.
-    pub(crate) fn called_through(
-        &mut self,
-        values: &mut [SwiftExpression],
-        arguments: &'ir [Expression],
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<()> {
-        for (value, argument) in values.iter_mut().zip(arguments) {
-            let Type::Reference {
-                mutable: true,
-                pointee,
-            } = &argument.ty
-            else {
-                continue;
-            };
-            // A closure, or a type parameter generic code takes as a function type.
-            let (params, output) = match &**pointee {
-                Type::Function { params, output, .. } => (params.clone(), (**output).clone()),
-                Type::Parameter(param) => {
-                    let erased = self.module.erased.borrow();
-                    let Some(erased) = erased.iter().find(|erased| erased.param == *param) else {
-                        continue;
-                    };
-                    (erased.params.clone(), erased.output.clone())
-                }
-                Type::Unit
-                | Type::Never
-                | Type::Bool
-                | Type::Char
-                | Type::Str
-                | Type::Int(_)
-                | Type::Float(_)
-                | Type::Projection { .. }
-                | Type::Reference { .. }
-                | Type::Tuple(_)
-                | Type::Array { .. }
-                | Type::Slice(_)
-                | Type::Adt(..)
-                | Type::Std(..)
-                | Type::TraitObject(_)
-                | Type::Host(_) => continue,
-            };
-            // The reference is made where Rust makes it, before the call.
-            let reference = if self.settled(value) {
-                value.clone()
-            } else {
-                self.spill(value.clone(), out)
-            };
-            let mut taken = Vec::new();
-            for param in &params {
-                taken.push((self.fresh("argument"), self.ty(param, span)?));
-            }
-            let handed = taken
-                .iter()
-                .map(|(name, _)| SwiftExpression::Name(name.clone()))
-                .collect();
-            *value = SwiftExpression::Closure {
-                params: taken,
-                throws: Some(panics()),
-                output: self.ty(&output, span)?,
-                body: vec![Statement::Return(Some(
-                    if self.module.is_owning(pointee) {
-                        reference.member("value").member("call")
-                    } else {
-                        reference.member("value")
-                    }
-                    .call(handed)
-                    .tried(),
-                ))],
-            };
-        }
-        Some(())
-    }
 }
 
 /// What `last` of a `Box<I>` hands `I`'s own, which Rust calls at its line where `I` is sized; a

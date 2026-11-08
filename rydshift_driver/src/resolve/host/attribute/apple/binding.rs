@@ -2,9 +2,8 @@
 //! names it with its labels, and what is said of where and since when it runs.
 
 use rustc_span::Span;
-use rydshift_ir::host::swift::{
-    Access, Availability, Completion, Delivery, Detection, Isolation, is_identifier,
-};
+use rydshift_ir::host::swift::availability::Availability;
+use rydshift_ir::host::swift::{Access, Completion, Delivery, Detection, Isolation, is_identifier};
 
 use super::AppleItem;
 use crate::resolve::Resolver;

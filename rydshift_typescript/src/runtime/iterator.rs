@@ -3,10 +3,22 @@
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum IteratorMethod {
     FromRecord,
+    /// `fromRecord` of a record whose `usize`s use the exact hybrid representation.
+    FromRecordHybrid,
     /// `fromRecord` of a record whose `usize`s are bigints.
     FromRecordWide,
     /// The record of `impl Iterator for Box<I>`, made of `I`'s.
     BoxedRecord,
+    /// The record of `dyn Iterator`, which steps what the object holds through its vtable.
+    ObjectRecord,
+    /// The record of `impl Iterator for &mut I`, made of `I`'s.
+    MutRefRecord,
+    /// An iterator record called through a `RefMut` of its iterator.
+    BorrowedRecord,
+    /// A double-ended iterator record called through a `RefMut`.
+    BorrowedDoubleEndedRecord,
+    /// An exact-size iterator record called through a `RefMut`.
+    BorrowedExactSizeRecord,
     /// A box of an iterator, which forwards what Rust's `impl Iterator for Box<I>` forwards.
     Boxed,
 }
@@ -15,8 +27,14 @@ impl IteratorMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::FromRecord => "fromRecord",
+            Self::FromRecordHybrid => "fromRecordHybrid",
             Self::FromRecordWide => "fromRecordWide",
             Self::BoxedRecord => "boxedRecord",
+            Self::ObjectRecord => "objectRecord",
+            Self::MutRefRecord => "mutRefRecord",
+            Self::BorrowedRecord => "borrowedRecord",
+            Self::BorrowedDoubleEndedRecord => "borrowedDoubleEndedRecord",
+            Self::BorrowedExactSizeRecord => "borrowedExactSizeRecord",
             Self::Boxed => "boxed",
         }
     }
@@ -24,9 +42,8 @@ impl IteratorMethod {
     /// The function that makes an iterator of a record, as the crate holds a `usize`.
     pub const fn from_record(holding: crate::decisions::IntegerHolding) -> Self {
         match holding {
-            crate::decisions::IntegerHolding::Exact | crate::decisions::IntegerHolding::Number => {
-                Self::FromRecord
-            }
+            crate::decisions::IntegerHolding::Exact => Self::FromRecordHybrid,
+            crate::decisions::IntegerHolding::Number => Self::FromRecord,
             crate::decisions::IntegerHolding::Bigint => Self::FromRecordWide,
         }
     }
@@ -198,6 +215,8 @@ pub enum IterMethod {
     CollectBTreeSet,
     CollectVecDeque,
     CollectBinaryHeap,
+    CollectTuple,
+    PartitionInto,
     All,
     Inspect,
     Take,
@@ -216,6 +235,7 @@ pub enum IterMethod {
     FlattenInto,
     FlatMapInto,
     Scan,
+    ScanRef,
     Fold,
     TryFoldOption,
     TryFoldResult,
@@ -233,6 +253,7 @@ pub enum IterMethod {
     Len,
     Unzip,
     Partition,
+    ExtendTuple,
     Cloned,
     MapWhile,
     Fuse,
@@ -315,6 +336,8 @@ impl IterMethod {
             Self::CollectBTreeSet => "collectBTreeSet",
             Self::CollectVecDeque => "collectVecDeque",
             Self::CollectBinaryHeap => "collectBinaryHeap",
+            Self::CollectTuple => "collectTuple",
+            Self::PartitionInto => "partitionInto",
             Self::All => "all",
             Self::Inspect => "inspect",
             Self::Take => "take",
@@ -333,6 +356,7 @@ impl IterMethod {
             Self::FlattenInto => "flattenInto",
             Self::FlatMapInto => "flatMapInto",
             Self::Scan => "scan",
+            Self::ScanRef => "scanRef",
             Self::Fold => "fold",
             Self::TryFoldOption => "tryFoldOption",
             Self::TryFoldResult => "tryFoldResult",
@@ -350,6 +374,7 @@ impl IterMethod {
             Self::Len => "len",
             Self::Unzip => "unzip",
             Self::Partition => "partition",
+            Self::ExtendTuple => "extendTuple",
             Self::Cloned => "cloned",
             Self::MapWhile => "mapWhile",
             Self::Fuse => "fuse",

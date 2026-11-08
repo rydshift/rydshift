@@ -3,12 +3,13 @@
 use rustc_attr_ir::LangItem;
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
-use rustc_middle::ty::{GenericArgsRef, Instance};
+use rustc_middle::ty::GenericArgsRef;
 use rustc_span::Span;
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{CallerLocation, StdPanicSite};
 
 use super::super::body::BodyResolver;
+use super::called::trait_site;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     pub(in crate::resolve) fn call_caller(
@@ -20,7 +21,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if self.resolver.tcx.is_lang_item(def_id, LangItem::FuturePoll) {
             return Some(self.poll_caller(generic_args, span));
         }
-        self.requires_caller(def_id, generic_args)
+        self.resolver
+            .requires_caller(def_id, generic_args, self.typing_env)
             .then(|| self.caller(span))
     }
 
@@ -40,14 +42,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// Where `def_id` as the value `id` reports a panic, where it tracks its caller: the method of
-    /// the `Fn` trait a bound calls it through, and its definition through a reification shim.
+    /// the `Fn` trait a bound calls it through, fixed where the standard library's function is
+    /// handed it, and its definition through a reification shim.
     pub(in crate::resolve) fn value_caller(
         &self,
         id: ExprId,
         def_id: DefId,
         generic_args: GenericArgsRef<'tcx>,
     ) -> Option<CallerLocation> {
-        if !self.requires_caller(def_id, generic_args) {
+        if !self
+            .resolver
+            .requires_caller(def_id, generic_args, self.typing_env)
+        {
             return None;
         }
         let id = self.strip_scopes(id);
@@ -57,29 +63,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .resolver
                     .caller_location(self.resolver.tcx.def_span(def_id)),
             }
+        } else if let Some(through) = self.std_called.get(&id) {
+            trait_site(*through)
         } else {
             CallerLocation::Handed
         })
-    }
-
-    pub(in crate::resolve) fn requires_caller(
-        &self,
-        def_id: DefId,
-        generic_args: GenericArgsRef<'tcx>,
-    ) -> bool {
-        let tcx = self.resolver.tcx;
-        let instance = Instance::try_resolve(tcx, self.typing_env, def_id, generic_args)
-            .ok()
-            .flatten();
-        match instance {
-            // A call Rust resolves hands what the function it reaches takes.
-            Some(instance) => instance.def.requires_caller_location(tcx),
-            // A call through a bound hands its location where the impl it reaches tracks, which
-            // any impl in the trait's crate may.
-            None if tcx.trait_of_assoc(def_id).is_some() => {
-                self.resolver.requirement_caller(def_id).handed()
-            }
-            None => self.resolver.tracks(def_id),
-        }
     }
 }

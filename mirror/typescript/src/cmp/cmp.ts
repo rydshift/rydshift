@@ -116,35 +116,35 @@ export function wrappedEqAt(wrapper: Wrapper): Location {
 }
 
 /** `PartialEq::ne` of the record's type: its own, or `!eq`, which the library's default calls. */
-export function notEqual<T>(record: PartialEq<T>, left: T, right: T, at?: Location): boolean {
+export function notEqual<T, U>(record: PartialEq<T, U>, left: T, right: U, at?: Location): boolean {
   return record.ne !== undefined
     ? record.ne(left, right, at)
     : !record.eq(left, right, stdLocations().library.partialEqNeEq);
 }
 
 /** `PartialOrd::lt` of the record's type: its own, or `partial_cmp` giving `Less`. */
-export function lessThan<T>(record: PartialOrd<T>, left: T, right: T, at?: Location): boolean {
+export function lessThan<T, U>(record: PartialOrd<T, U>, left: T, right: U, at?: Location): boolean {
   return record.lt !== undefined
     ? record.lt(left, right, at)
     : record.partialCmp(left, right, stdLocations().library.partialOrdLtPartialCmp) === "Less";
 }
 
 /** `PartialOrd::le`: its own, or `partial_cmp` giving `Less` or `Equal`. */
-export function lessOrEqual<T>(record: PartialOrd<T>, left: T, right: T, at?: Location): boolean {
+export function lessOrEqual<T, U>(record: PartialOrd<T, U>, left: T, right: U, at?: Location): boolean {
   if (record.le !== undefined) return record.le(left, right, at);
   const ordering = record.partialCmp(left, right, stdLocations().library.partialOrdLePartialCmp);
   return ordering === "Less" || ordering === "Equal";
 }
 
 /** `PartialOrd::gt`: its own, or `partial_cmp` giving `Greater`. */
-export function greaterThan<T>(record: PartialOrd<T>, left: T, right: T, at?: Location): boolean {
+export function greaterThan<T, U>(record: PartialOrd<T, U>, left: T, right: U, at?: Location): boolean {
   return record.gt !== undefined
     ? record.gt(left, right, at)
     : record.partialCmp(left, right, stdLocations().library.partialOrdGtPartialCmp) === "Greater";
 }
 
 /** `PartialOrd::ge`: its own, or `partial_cmp` giving `Greater` or `Equal`. */
-export function greaterOrEqual<T>(record: PartialOrd<T>, left: T, right: T, at?: Location): boolean {
+export function greaterOrEqual<T, U>(record: PartialOrd<T, U>, left: T, right: U, at?: Location): boolean {
   if (record.ge !== undefined) return record.ge(left, right, at);
   const ordering = record.partialCmp(left, right, stdLocations().library.partialOrdGePartialCmp);
   return ordering === "Greater" || ordering === "Equal";

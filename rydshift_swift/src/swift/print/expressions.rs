@@ -124,6 +124,9 @@ impl Printer {
                 let params: Vec<String> = params
                     .iter()
                     .map(|(name, ty)| {
+                        if ty.holds_opaque() {
+                            return identifier(name);
+                        }
                         let escaping = if matches!(ty, Type::Function { .. }) {
                             "@escaping "
                         } else {

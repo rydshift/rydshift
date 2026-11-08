@@ -1,4 +1,5 @@
 export { RustString } from "../rust-string.ts";
+export { WriteString as FmtWrite } from "../../fmt/write.ts";
 export {
 	newString as new,
 	withCapacity,
@@ -27,6 +28,7 @@ export {
 	drainRange,
 	drainIterRange,
 	lentStr,
+	sliceRangeMut,
 } from "../basics.ts";
 export {
 	replace,
@@ -80,4 +82,5 @@ export {
 	FromStrRustString as FromStr,
 	fromStr,
 	ToOwnedStr,
+	IndexRustString as Index,
 } from "../records.ts";

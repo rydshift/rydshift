@@ -3,6 +3,7 @@ export {
 	lock,
 	tryLock,
 	isPoisoned,
+	clearPoison,
 	readValueMutex as readValue,
 	newMutex as new,
 	intoInner,

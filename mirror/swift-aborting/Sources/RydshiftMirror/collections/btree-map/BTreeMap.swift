@@ -68,6 +68,18 @@ public final class BTreeMap<K, V> {
         return kv
     }
 
+    func foundBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ key: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) -> TreeHandle<K, V>?
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        guard let root else { return nil }
+        let result = root.searchTree(key) { (sought: Q, stored: K) in
+            Ordered.cmp(sought, Borrowing.borrow(stored))
+        }
+        guard case .kv(let kv) = result else { return nil }
+        return kv
+    }
+
     /// Inserts a pair at the leaf edge `edge`, or into a new root where there is no tree.
     @discardableResult
     func insert(at edge: TreeHandle<K, V>?, _ key: K, _ value: V) -> TreeHandle<K, V> {
@@ -117,13 +129,41 @@ public final class BTreeMap<K, V> {
 
     public func get(_ key: K) -> V? { found(key)?.value }
 
+    public func getBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ key: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) -> V?
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        foundBorrowed(key, borrowing, ordered)?.value
+    }
+
+    public func getKeyValueBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ key: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) -> (K, V)?
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        foundBorrowed(key, borrowing, ordered).map { (kv: TreeHandle<K, V>) in (kv.key, kv.value) }
+    }
+
     public func getKeyValue(_ key: K) -> (K, V)? {
         found(key).map { (kv: TreeHandle<K, V>) in (kv.key, kv.value) }
     }
 
     public func getMut(_ key: K) -> MutRef<V>? { found(key).map(BTreeMap.place) }
 
+    public func getMutBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ key: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) -> MutRef<V>?
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        foundBorrowed(key, borrowing, ordered).map(BTreeMap.place)
+    }
+
     public func containsKey(_ key: K) -> Swift.Bool { found(key) != nil }
+
+    public func containsKeyBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ key: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) -> Swift.Bool
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        foundBorrowed(key, borrowing, ordered) != nil
+    }
 
     public func index(_ key: K, at location: Location) -> V {
         guard let kv = found(key) else {
@@ -136,6 +176,24 @@ public final class BTreeMap<K, V> {
         guard let kv = found(key) else { return nil }
         let removed = remove(at: kv)
         return (removed.key, removed.value)
+    }
+
+    public func removeEntryBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ key: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) -> (K, V)?
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        guard let kv = foundBorrowed(key, borrowing, ordered) else { return nil }
+        let removed = remove(at: kv)
+        return (removed.key, removed.value)
+    }
+
+    public func removeBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ key: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) -> V?
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        guard let removed = removeEntryBorrowed(key, borrowing, ordered) else { return nil }
+        drops.dropKey(removed.0)
+        return removed.1
     }
 
     /// Removes the pair of `key`, dropping its key, and gives back its value. A key whose
@@ -345,6 +403,7 @@ public final class BTreeMap<K, V> {
 
     /// `mem::swap` of two maps.
     public func swap(with other: BTreeMap<K, V>) {
+        if self === other { return }
         let held = replace(with: other)
         _ = other.replace(with: held)
     }

@@ -28,8 +28,10 @@ try {
   if (typeof fixtureExport !== "function") {
     throw new Error(`fixture module ${modulePath} has no callable export ${exportName}`);
   }
-  // An async entry gives back its future, which runs to its end as a program blocking on it.
-  Future.drive(await fixtureExport());
+  // An async entry gives back its future, which runs to its end as a program blocking on it: one
+  // a promise wraps is taken back from it and polled until it is ready, as Rust's executor polls.
+  const made: unknown = fixtureExport();
+  Future.drive(Future.promisedFuture(made) ?? (await made));
   // The main thread ends with the entry, dropping its `thread_local!` values, as a process
   // ends once `main` returns.
   Process.endMainThread();

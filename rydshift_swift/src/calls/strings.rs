@@ -35,9 +35,14 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let mut values = self.operands(arguments.iter(), out)?;
         // A closure pattern that owns a value is dropped once the search ends, or held by the
-        // split that steps it.
-        let owned =
-            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
+        // split that steps it, by its searcher where a clone of the split clones it.
+        let owned = if function == StringFunction::Split
+            && searched::searcher_owns(Searched::Split, arguments)
+        {
+            Vec::new()
+        } else {
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?
+        };
         let mut values = values.into_iter();
         let mut receiver = || {
             let receiver = values.next();
@@ -178,6 +183,20 @@ impl<'ir> Lowering<'ir, '_> {
             }
             StringFunction::ToAsciiLowercase => {
                 receiver()?.member("toAsciiLowercase").call(Vec::new())
+            }
+            StringFunction::MakeAsciiUppercase | StringFunction::MakeAsciiLowercase => {
+                let text = receiver()?;
+                let method = if function == StringFunction::MakeAsciiUppercase {
+                    "toAsciiUppercase"
+                } else {
+                    "toAsciiLowercase"
+                };
+                let changed = text.clone().member("value").member(method).call(Vec::new());
+                out.push(Statement::Assign {
+                    target: text.member("value"),
+                    value: changed.member("str"),
+                });
+                SwiftExpression::Tuple(Vec::new())
             }
             StringFunction::AsBytes => receiver()?.member("bytes"),
             StringFunction::SplitWhitespace => {

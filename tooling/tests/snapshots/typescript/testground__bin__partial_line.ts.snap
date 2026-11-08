@@ -1,0 +1,12 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./partial_line.std-locations.ts";
+import { Fmt, print, eprint, Io, Process } from "@rydshift/mirror";
+function main(): undefined {
+	print(Fmt.compose(["first line\nno newline yet"], [], []));
+	eprint(Fmt.compose(["to stderr\n"], [], []));
+	print(Fmt.compose([" then more"], [], []));
+	Io.exit(3);
+}
+Process.run(main);

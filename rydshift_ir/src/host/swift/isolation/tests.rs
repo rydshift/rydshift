@@ -2,7 +2,8 @@ use std::collections::BTreeSet;
 
 use super::{Held, Node, NodeKind, holds, settle};
 use crate::host::HostType;
-use crate::host::swift::{Availability, Isolation, SwiftHostType, SwiftPath};
+use crate::host::swift::availability::Availability;
+use crate::host::swift::{Isolation, SwiftHostType, SwiftPath};
 use crate::std_item::StdType;
 use crate::symbol::{CrateKey, SymbolId};
 use crate::types::Type;

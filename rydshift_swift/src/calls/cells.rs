@@ -62,7 +62,10 @@ impl<'ir> Lowering<'ir, '_> {
         if function == CellFunction::WeakNew {
             return Some(made(self, Some(output))?.call(Vec::new()));
         }
-        let mut values: Vec<SwiftExpression> = self.operands(arguments.iter(), out)?;
+        // A bounds check or another located operation in an operand consumes its own location,
+        // not the cell operation's location.
+        let mut values: Vec<SwiftExpression> =
+            self.own_caller(|lowering| lowering.operands(arguments.iter(), out))?;
         let owned = if matches!(
             function,
             CellFunction::RefCellReplaceWith | CellFunction::RefMutMap
@@ -176,7 +179,7 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 made(self, first)?.member(name).call(values).tried()
             }
-            CellFunction::MutexGetMut => {
+            CellFunction::CellGetMut | CellFunction::MutexGetMut | CellFunction::RwLockGetMut => {
                 let name = if object(first.and_then(held)) {
                     "getMutObject"
                 } else {
@@ -185,14 +188,9 @@ impl<'ir> Lowering<'ir, '_> {
                 method(name, rest)
             }
         };
-        // The location `replace_with` tracks is its own call's, not the cleanup's around it.
-        let made = if owned.is_empty() {
-            made
-        } else {
-            let located = self.caller_handed(made, call, span)?;
-            self.caller_consumed = true;
-            located
-        };
+        // A tracked cell operation receives its own call's location before any cleanup wraps it.
+        let made = self.caller_handed(made, call, span)?;
+        self.caller_consumed |= call.caller.is_some();
         self.dropping_owned_after_made(made, owned, output, span)
     }
 }

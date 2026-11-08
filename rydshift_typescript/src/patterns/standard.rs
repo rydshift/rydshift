@@ -148,8 +148,9 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdConstructor::AssertUnwindSafe
             | StdConstructor::Wrapping
             | StdConstructor::Saturating => js.bool(true),
-            StdConstructor::RangeFull => js.bool(false),
-            StdConstructor::PhantomData | StdConstructor::FmtError => js.bool(true),
+            StdConstructor::RangeFull | StdConstructor::PhantomData | StdConstructor::FmtError => {
+                js.bool(true)
+            }
             StdConstructor::EntryOccupied(map) => self.entry_occupied(map, place),
             StdConstructor::EntryVacant(map) => js.not(self.entry_occupied(map, place)),
             StdConstructor::Tagged(variant) => js.binary(

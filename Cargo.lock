@@ -1060,6 +1060,51 @@ dependencies = [
 ]
 
 [[package]]
+name = "testground"
+version = "0.1.0"
+
+[[package]]
+name = "testground_capacity_binary"
+version = "0.1.0"
+
+[[package]]
+name = "testground_decided"
+version = "0.1.0"
+
+[[package]]
+name = "testground_dependent"
+version = "0.1.0"
+dependencies = [
+ "base16ct 1.0.0",
+ "base16ct 1.0.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "either 1.19.0",
+ "either 2.0.0",
+ "fixtures_dependency",
+ "fixtures_dependency_base",
+ "fixtures_dependency_derive",
+]
+
+[[package]]
+name = "testground_islands"
+version = "0.1.0"
+dependencies = [
+ "fixtures_islands_dependency",
+ "fixtures_islands_handle_dependency",
+]
+
+[[package]]
+name = "testground_numbers"
+version = "0.1.0"
+
+[[package]]
+name = "testground_wide_atomics"
+version = "0.1.0"
+
+[[package]]
+name = "testground_wrapping"
+version = "0.1.0"
+
+[[package]]
 name = "textwrap"
 version = "0.16.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1144,6 +1189,14 @@ dependencies = [
  "rydshift_ir",
  "serde",
  "serde_json",
+ "testground",
+ "testground_capacity_binary",
+ "testground_decided",
+ "testground_dependent",
+ "testground_islands",
+ "testground_numbers",
+ "testground_wide_atomics",
+ "testground_wrapping",
 ]
 
 [[package]]

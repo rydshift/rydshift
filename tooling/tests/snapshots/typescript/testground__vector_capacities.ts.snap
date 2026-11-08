@@ -1,0 +1,1845 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, U16, U32, U64, Usize, IntegerCrossing, RustString, Fmt, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Tuple, Unit, Range, Discriminant, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, OrderingType, SortLayout, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/vector_capacities.rs", 16, 27);
+const panicSite1 = Location.at("tooling/testground/src/vector_capacities.rs", 17, 12);
+const panicSite2 = Location.at("tooling/testground/src/vector_capacities.rs", 18, 35);
+const panicSite3 = Location.at("tooling/testground/src/vector_capacities.rs", 20, 36);
+const panicSite4 = Location.at("tooling/testground/src/vector_capacities.rs", 22, 25);
+const panicSite5 = Location.at("tooling/testground/src/vector_capacities.rs", 23, 9);
+const panicSite6 = Location.at("tooling/testground/src/vector_capacities.rs", 24, 9);
+const panicSite7 = Location.at("tooling/testground/src/vector_capacities.rs", 25, 9);
+const panicSite8 = Location.at("tooling/testground/src/vector_capacities.rs", 35, 23);
+const panicSite9 = Location.at("tooling/testground/src/vector_capacities.rs", 44, 12);
+const panicSite10 = Location.at("tooling/testground/src/vector_capacities.rs", 53, 40);
+const panicSite11 = Location.at("tooling/testground/src/vector_capacities.rs", 55, 57);
+const panicSite12 = Location.at("tooling/testground/src/vector_capacities.rs", 57, 24);
+const panicSite13 = Location.at("tooling/testground/src/vector_capacities.rs", 59, 35);
+const panicSite14 = Location.at("tooling/testground/src/vector_capacities.rs", 63, 29);
+const panicSite15 = Location.at("tooling/testground/src/vector_capacities.rs", 67, 38);
+const panicSite16 = Location.at("tooling/testground/src/vector_capacities.rs", 73, 46);
+const panicSite17 = Location.at("tooling/testground/src/vector_capacities.rs", 74, 65);
+const panicSite18 = Location.at("tooling/testground/src/vector_capacities.rs", 75, 29);
+const panicSite19 = Location.at("tooling/testground/src/vector_capacities.rs", 75, 44);
+const panicSite20 = Location.at("tooling/testground/src/vector_capacities.rs", 75, 59);
+const panicSite21 = Location.at("tooling/testground/src/vector_capacities.rs", 85, 44);
+const panicSite22 = Location.at("tooling/testground/src/vector_capacities.rs", 102, 60);
+const panicSite23 = Location.at("tooling/testground/src/vector_capacities.rs", 136, 40);
+const panicSite24 = Location.at("tooling/testground/src/vector_capacities.rs", 169, 39);
+const panicSite25 = Location.at("tooling/testground/src/vector_capacities.rs", 189, 65);
+const panicSite26 = Location.at("tooling/testground/src/vector_capacities.rs", 212, 26);
+function dropGlue0<T>(value: VecDeque<T>, drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue2<T>(value: BinaryHeap<T>, drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue3<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue4<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as T);
+		}
+	}
+}
+function pushed<T>(value: T, count: number | bigint, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, dictionary4: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[][] {
+	{
+		let unwound4 = false;
+		try {
+			const held2: T[] = Vec.made(Vec.new(), layout0) satisfies T[];
+			let s2!: VecDeque<T>;
+			let s3!: BinaryHeap<T>;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					const held: VecDeque<T> = VecDeque.new(layout0) satisfies VecDeque<T>;
+					let s!: BinaryHeap<T>;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							s = BinaryHeap.new(dictionary2, layout0) satisfies BinaryHeap<T>;
+							live = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue0(held, drop0);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue0(held, drop0);
+								}
+							}
+						}
+					}
+					s2 = held;
+					s3 = s;
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue1(held2, drop0);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue1(held2, drop0);
+						}
+					}
+				}
+			}
+			let vector!: T[];
+			let deque!: VecDeque<T>;
+			let heap!: BinaryHeap<T>;
+			const patternValue = [
+				held2,
+				s2,
+				s3
+			] satisfies [T[], VecDeque<T>, BinaryHeap<T>];
+			true && (vector = patternValue[0], true) && (deque = patternValue[1], true) && (heap = patternValue[2], true);
+			{
+				let unwound3 = false;
+				try {
+					let caps: (number | bigint)[][] = [
+						Vec.made(Vec.new(), {
+							size: 8,
+							align: 8,
+							copy: true,
+							freeze: true,
+							name: "usize",
+							identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}) satisfies (number | bigint)[],
+						Vec.made(Vec.new(), {
+							size: 8,
+							align: 8,
+							copy: true,
+							freeze: true,
+							name: "usize",
+							identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}) satisfies (number | bigint)[],
+						Vec.made(Vec.new(), {
+							size: 8,
+							align: 8,
+							copy: true,
+							freeze: true,
+							name: "usize",
+							identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}) satisfies (number | bigint)[]
+					] satisfies (number | bigint)[][];
+					loop: for (const item of Range.new<number | bigint>(0, count)) {
+						const index: number | bigint = item;
+						Vec.push(vector, dictionary4.clone(value, panicSite0));
+						if ({
+							...Usize.PartialEq,
+							isEq: true
+						}.eq(Usize.rem(index, 2, panicSite1), 0)) {
+							VecDeque.pushBack(deque, dictionary4.clone(value, panicSite2));
+						} else {
+							VecDeque.pushFront(deque, dictionary4.clone(value, panicSite3));
+						}
+						BinaryHeap.push(heap, dictionary4.clone(value, panicSite4));
+						Vec.push(Vec.index(caps, IntegerCrossing.narrowHybrid(0), panicSite5), IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+						Vec.push(Vec.index(caps, IntegerCrossing.narrowHybrid(1), panicSite6), IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
+						Vec.push(Vec.index(caps, IntegerCrossing.narrowHybrid(2), panicSite7), IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)));
+					}
+					return caps;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						let failure!: unknown;
+						try {
+							dropGlue2(heap, drop0);
+						} catch (error) {
+							failure = continued(failure, error);
+						}
+						try {
+							dropGlue0(deque, drop0);
+						} catch (error2) {
+							failure = continued(failure, error2);
+						}
+						try {
+							dropGlue1(vector, drop0);
+						} catch (error3) {
+							failure = continued(failure, error3);
+						}
+						if (failure !== void 0) {
+							throw continueUnwinding(failure);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						let failure!: unknown;
+						try {
+							dropGlue2(heap, drop0);
+						} catch (error) {
+							failure = continued(failure, error);
+						}
+						try {
+							dropGlue0(deque, drop0);
+						} catch (error2) {
+							failure = continued(failure, error2);
+						}
+						try {
+							dropGlue1(vector, drop0);
+						} catch (error3) {
+							failure = continued(failure, error3);
+						}
+						if (failure !== void 0) {
+							throw continueUnwinding(failure);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function reserved<T>(value: T, dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[] {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let vector: T[] = Vec.withCapacity(3, layout0);
+			{
+				let unwound = false;
+				try {
+					let caps: (number | bigint)[] = Vec.made([IntegerCrossing.wideHybrid(Vec.capacity(vector))] satisfies (number | bigint)[], {
+						size: 8,
+						align: 8,
+						copy: true,
+						freeze: true,
+						name: "usize",
+						identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					Vec.reserve(vector, 1, layout0);
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+					Vec.push(vector, dictionary1.clone(value, panicSite8));
+					Vec.reserve(vector, 10, layout0);
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+					Vec.reserveExact(vector, 40, layout0);
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+					Vec.shrinkTo(vector, IntegerCrossing.narrowHybrid(20));
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+					Vec.shrinkToFit(vector);
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+					const s: T[] = vector;
+					const s2 = IntegerCrossing.narrowHybrid(0);
+					live = false;
+					Vec.insert(s, s2, value, panicSite9);
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+					Vec.clear(vector, drop0);
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+					return caps;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue1(vector, drop0);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue1(vector, drop0);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function changed<T>(value: T, dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[] {
+	let live = true;
+	{
+		let unwound7 = false;
+		try {
+			let vector: T[] = Vec.made(Vec.new(), layout0) satisfies T[];
+			{
+				let unwound6 = false;
+				try {
+					Vec.extend(vector, Iter.map(Range.new<number>(0, 5), (_: number): T => {
+						return dictionary1.clone(value, panicSite10);
+					}));
+					let caps: (number | bigint)[] = Vec.made([IntegerCrossing.wideHybrid(Vec.capacity(vector))] satisfies (number | bigint)[], {
+						size: 8,
+						align: 8,
+						copy: true,
+						freeze: true,
+						name: "usize",
+						identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					Vec.extend(vector, Iter.map(Iter.filter(Range.new<number>(0, 9), (_2: number): boolean => {
+						return true;
+					}), (_3: number): T => {
+						return dictionary1.clone(value, panicSite11);
+					}));
+					Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+					const other: T[] = Vec.splitOff(vector, IntegerCrossing.narrowHybrid(10), panicSite12);
+					{
+						let unwound5 = false;
+						try {
+							Vec.extend(caps, [IntegerCrossing.wideHybrid(Vec.capacity(vector)), IntegerCrossing.wideHybrid(Vec.capacity(other))] satisfies (number | bigint)[]);
+							const held: T = dictionary1.clone(value, panicSite13);
+							let s!: number;
+							let live2 = true;
+							{
+								let unwound = false;
+								try {
+									s = IntegerCrossing.narrowHybrid(3);
+									live2 = false;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live2) {
+											if (drop0 !== void 0) {
+												drop0(held);
+											}
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live2) {
+											if (drop0 !== void 0) {
+												drop0(held);
+											}
+										}
+									}
+								}
+							}
+							let appended: T[] = Vec.made(Vec.fromElem(held, s, dictionary1, drop0), layout0);
+							{
+								let unwound4 = false;
+								try {
+									Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(appended)));
+									Vec.append(vector, appended);
+									Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+									Vec.resize(vector, IntegerCrossing.narrowHybrid(40), dictionary1.clone(value, panicSite14), dictionary1, drop0);
+									Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+									Vec.truncate(vector, IntegerCrossing.narrowCountHybrid(2), drop0);
+									let tmp!: T[] | undefined;
+									{
+										let unwound2 = false;
+										try {
+											const s2: (number | bigint)[] = caps;
+											const t: T[] = Vec.Clone(dictionary1, drop0, Location.std().collections.vecCloneElement).clone(vector);
+											tmp = t;
+											Vec.push(s2, IntegerCrossing.wideHybrid(Vec.capacity(t)));
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (tmp !== void 0) {
+													dropGlue1(tmp, drop0);
+												}
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												if (tmp !== void 0) {
+													dropGlue1(tmp, drop0);
+												}
+											}
+										}
+									}
+									let tmp2!: T[] | undefined;
+									{
+										let unwound3 = false;
+										try {
+											const s4: T[] = vector;
+											const s3: T = dictionary1.clone(value, panicSite15);
+											live = false;
+											const t2: T[] = [s3, value] satisfies T[];
+											tmp2 = t2;
+											Vec.extendFromSlice(s4, t2, dictionary1);
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
+												if (tmp2 !== void 0) {
+													dropGlue3(tmp2, drop0);
+												}
+											});
+											throw thrown3;
+										} finally {
+											if (!unwound3) {
+												if (tmp2 !== void 0) {
+													dropGlue3(tmp2, drop0);
+												}
+											}
+										}
+									}
+									Vec.push(caps, IntegerCrossing.wideHybrid(Vec.capacity(vector)));
+									return caps;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										dropGlue1(appended, drop0);
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										dropGlue1(appended, drop0);
+									}
+								}
+							}
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								dropGlue1(other, drop0);
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								dropGlue1(other, drop0);
+							}
+						}
+					}
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						dropGlue1(vector, drop0);
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						dropGlue1(vector, drop0);
+					}
+				}
+			}
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function collected<T>(value: T, dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary2: {
+	readonly default: () => T;
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[] {
+	{
+		let unwound11 = false;
+		try {
+			const exact: T[] = Iter.collectVec(Iter.map(Range.new<number>(0, 7), (_: number): T => {
+				return dictionary1.clone(value, panicSite16);
+			}), drop0, layout0);
+			{
+				let unwound10 = false;
+				try {
+					const inexact: T[] = Iter.collectVec(Iter.map(Iter.filter(Range.new<number>(0, 6), (_2: number): boolean => {
+						return true;
+					}), (_3: number): T => {
+						return dictionary1.clone(value, panicSite17);
+					}), drop0, layout0);
+					{
+						let unwound9 = false;
+						try {
+							const s4: unknown = Vec.new() satisfies unknown;
+							const held2: T = dictionary1.clone(value, panicSite18);
+							let s2!: T;
+							let s3!: T;
+							let live2 = true;
+							{
+								let unwound2 = false;
+								try {
+									const held: T = dictionary1.clone(value, panicSite19);
+									let s!: T;
+									let live = true;
+									{
+										let unwound = false;
+										try {
+											s = dictionary1.clone(value, panicSite20);
+											live = false;
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												if (live) {
+													if (drop0 !== void 0) {
+														drop0(held);
+													}
+												}
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												if (live) {
+													if (drop0 !== void 0) {
+														drop0(held);
+													}
+												}
+											}
+										}
+									}
+									s2 = held;
+									s3 = s;
+									live2 = false;
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (live2) {
+											if (drop0 !== void 0) {
+												drop0(held2);
+											}
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (live2) {
+											if (drop0 !== void 0) {
+												drop0(held2);
+											}
+										}
+									}
+								}
+							}
+							const listed: T[] = Vec.made([
+								held2,
+								s2,
+								s3
+							] satisfies T[], layout0);
+							{
+								let unwound8 = false;
+								try {
+									let v!: (number | bigint)[];
+									let tmp!: T[] | undefined;
+									let tmp2!: T[] | undefined;
+									{
+										let unwound3 = false;
+										try {
+											const s12: unknown = Vec.new() satisfies unknown;
+											const s5 = IntegerCrossing.wideHybrid(Vec.capacity(exact));
+											const s6 = IntegerCrossing.wideHybrid(Vec.capacity(inexact));
+											const s7 = IntegerCrossing.wideHybrid(Vec.capacity(listed));
+											const t: T[] = Vec.made(Vec.new(), layout0) satisfies T[];
+											tmp = t;
+											const s8 = s5;
+											const s9 = s6;
+											const s10 = s7;
+											const s11 = IntegerCrossing.wideHybrid(Vec.capacity(t));
+											const t2: T[] = Vec.Default<T>(layout0).default() satisfies T[];
+											tmp2 = t2;
+											v = Vec.made([
+												s8,
+												s9,
+												s10,
+												s11,
+												IntegerCrossing.wideHybrid(Vec.capacity(t2))
+											] satisfies (number | bigint)[], {
+												size: 8,
+												align: 8,
+												copy: true,
+												freeze: true,
+												name: "usize",
+												identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											});
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
+												let failure!: unknown;
+												try {
+													if (tmp2 !== void 0) {
+														dropGlue1(tmp2, drop0);
+													}
+												} catch (error) {
+													failure = continued(failure, error);
+												}
+												try {
+													if (tmp !== void 0) {
+														dropGlue1(tmp, drop0);
+													}
+												} catch (error2) {
+													failure = continued(failure, error2);
+												}
+												if (failure !== void 0) {
+													throw continueUnwinding(failure);
+												}
+											});
+											throw thrown3;
+										} finally {
+											if (!unwound3) {
+												let failure!: unknown;
+												try {
+													if (tmp2 !== void 0) {
+														dropGlue1(tmp2, drop0);
+													}
+												} catch (error) {
+													failure = continued(failure, error);
+												}
+												try {
+													if (tmp !== void 0) {
+														dropGlue1(tmp, drop0);
+													}
+												} catch (error2) {
+													failure = continued(failure, error2);
+												}
+												if (failure !== void 0) {
+													throw continueUnwinding(failure);
+												}
+											}
+										}
+									}
+									let caps: (number | bigint)[] = v;
+									loop: for (const item of [
+										0,
+										2,
+										5
+									] satisfies number[]) {
+										const advanced: number = item;
+										let source: T[] = Vec.withCapacity(12, layout0);
+										let live3 = true;
+										{
+											let unwound7 = false;
+											try {
+												Vec.extend(source, Iter.map(Range.new<number>(0, 8), (_4: number): T => {
+													return dictionary1.clone(value, panicSite21);
+												}));
+												live3 = false;
+												let given: ArrayIter<T> = Vec.intoIter<T>(source, drop0);
+												let live4 = true;
+												{
+													let unwound6 = false;
+													try {
+														loop2: for (const item2 of Range.new<number>(0, advanced)) {
+															const _5: number = item2;
+															let tmp3!: Option<T> | undefined;
+															{
+																let unwound4 = false;
+																try {
+																	const t3: Option<T> = Iter.next(given);
+																	tmp3 = t3;
+																} catch (thrown4) {
+																	unwound4 = true;
+																	unwinding(thrown4, () => {
+																		if (tmp3 !== void 0) {
+																			dropGlue4(tmp3, drop0);
+																		}
+																	});
+																	throw thrown4;
+																} finally {
+																	if (!unwound4) {
+																		if (tmp3 !== void 0) {
+																			dropGlue4(tmp3, drop0);
+																		}
+																	}
+																}
+															}
+														}
+														let tmp4!: T[] | undefined;
+														{
+															let unwound5 = false;
+															try {
+																const s13: (number | bigint)[] = caps;
+																live4 = false;
+																const t4: T[] = Iter.collectVec(given, drop0, layout0);
+																tmp4 = t4;
+																Vec.push(s13, IntegerCrossing.wideHybrid(Vec.capacity(t4)));
+															} catch (thrown5) {
+																unwound5 = true;
+																unwinding(thrown5, () => {
+																	if (tmp4 !== void 0) {
+																		dropGlue1(tmp4, drop0);
+																	}
+																});
+																throw thrown5;
+															} finally {
+																if (!unwound5) {
+																	if (tmp4 !== void 0) {
+																		dropGlue1(tmp4, drop0);
+																	}
+																}
+															}
+														}
+													} catch (thrown6) {
+														unwound6 = true;
+														unwinding(thrown6, () => {
+															if (live4) {
+																Iter.drop(given);
+															}
+														});
+														throw thrown6;
+													} finally {
+														if (!unwound6) {
+															if (live4) {
+																Iter.drop(given);
+															}
+														}
+													}
+												}
+											} catch (thrown7) {
+												unwound7 = true;
+												unwinding(thrown7, () => {
+													if (live3) {
+														dropGlue1(source, drop0);
+													}
+												});
+												throw thrown7;
+											} finally {
+												if (!unwound7) {
+													if (live3) {
+														dropGlue1(source, drop0);
+													}
+												}
+											}
+										}
+									}
+									return caps;
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										dropGlue1(listed, drop0);
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										dropGlue1(listed, drop0);
+									}
+								}
+							}
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								dropGlue1(inexact, drop0);
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								dropGlue1(inexact, drop0);
+							}
+						}
+					}
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						dropGlue1(exact, drop0);
+					});
+					throw thrown10;
+				} finally {
+					if (!unwound10) {
+						dropGlue1(exact, drop0);
+					}
+				}
+			}
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown11;
+		} finally {
+			if (!unwound11) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function inPlace(): (number | bigint)[] {
+	const halves: number[] = Iter.collectVec(Iter.map(Vec.intoIter<bigint>(Vec.withCapacity(10, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), (_: bigint): number => {
+		return 0;
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let values: bigint[] = Vec.withCapacity(10, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.extend(values, Range.new<bigint>(0n, 6n));
+	const kept: bigint[] = Iter.collectVec(Iter.filter(Vec.intoIter<bigint>(values, void 0, "positional"), (value: bigint): boolean => {
+		return {
+			...U64.PartialEq,
+			isEq: true
+		}.eq(U64.rem(value, 2n, panicSite22), 0n);
+	}), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const paired: [number, number][] = Iter.collectVec(Iter.map(Vec.intoIter<bigint>(Iter.collectVec(Range.new<bigint>(0n, 3n), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), (_2: bigint): [number, number] => {
+		return [0, 0] satisfies [number, number];
+	}), void 0, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let roomy: number[] = Vec.withCapacity(10, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(roomy, 1);
+	return Vec.made([
+		IntegerCrossing.wideHybrid(Vec.capacity(halves)),
+		IntegerCrossing.wideHybrid(Vec.capacity(kept)),
+		IntegerCrossing.wideHybrid(Vec.capacity(paired)),
+		IntegerCrossing.wideHybrid(Vec.capacity(Vec.made(roomy, {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})))
+	] satisfies (number | bigint)[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+function dequeRoom(): (number | bigint)[] {
+	let deque: VecDeque<number> = VecDeque.withCapacity(3, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let caps: (number | bigint)[] = Vec.made([IntegerCrossing.wideHybrid(VecDeque.capacity(deque))] satisfies (number | bigint)[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	VecDeque.reserve(deque, 1, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(caps, IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
+	VecDeque.pushBack(deque, 1);
+	VecDeque.reserve(deque, 10, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(caps, IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
+	VecDeque.reserveExact(deque, 40, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(caps, IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
+	VecDeque.shrinkTo(deque, IntegerCrossing.narrowHybrid(20));
+	Vec.push(caps, IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
+	VecDeque.shrinkToFit(deque);
+	Vec.push(caps, IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
+	VecDeque.extend(deque, Vec.made([
+		2,
+		3,
+		4
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	Vec.push(caps, IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
+	VecDeque.extend(deque, Range.new<number>(0, 5));
+	Vec.push(caps, IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
+	VecDeque.extend(deque, Iter.filter(Range.new<number>(0, 9), (value: number): boolean => {
+		return {
+			...U32.PartialEq,
+			isEq: true
+		}.eq(U32.rem(value, 2, panicSite23), 0);
+	}));
+	Vec.push(caps, IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
+	let other: VecDeque<number> = VecDeque.withCapacity(30, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	VecDeque.extend(other, [7, 8] satisfies number[]);
+	VecDeque.append(deque, other);
+	Vec.extend(caps, [
+		IntegerCrossing.wideHybrid(VecDeque.capacity(deque)),
+		IntegerCrossing.wideHybrid(VecDeque.capacity(other)),
+		IntegerCrossing.wideHybrid(VecDeque.capacity(VecDeque.splitOff(deque, IntegerCrossing.narrowHybrid(3)))),
+		IntegerCrossing.wideHybrid(VecDeque.capacity(VecDeque.Clone(U32.Clone).clone(deque)))
+	] satisfies (number | bigint)[]);
+	VecDeque.truncate(deque, IntegerCrossing.narrowCountHybrid(1));
+	VecDeque.clear(deque);
+	Vec.push(caps, IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
+	return caps;
+}
+function heapRoom(): (number | bigint)[] {
+	let heap: BinaryHeap<number> = BinaryHeap.withCapacity(3, U32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let caps: (number | bigint)[] = Vec.made([IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap))] satisfies (number | bigint)[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	BinaryHeap.reserve(heap, 1, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(caps, IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)));
+	BinaryHeap.push(heap, 1);
+	BinaryHeap.reserve(heap, 10, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(caps, IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)));
+	BinaryHeap.reserveExact(heap, 40, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(caps, IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)));
+	BinaryHeap.shrinkTo(heap, IntegerCrossing.narrowHybrid(20));
+	Vec.push(caps, IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)));
+	BinaryHeap.shrinkToFit(heap);
+	Vec.push(caps, IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)));
+	BinaryHeap.extend(heap, Vec.made([
+		5,
+		3,
+		9
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	Vec.push(caps, IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)));
+	BinaryHeap.extend(heap, Iter.filter(Range.new<number>(0, 9), (value: number): boolean => {
+		return {
+			...U32.PartialEq,
+			isEq: true
+		}.eq(U32.rem(value, 2, panicSite24), 0);
+	}));
+	Vec.push(caps, IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)));
+	let other: BinaryHeap<number> = BinaryHeap.withCapacity(30, U32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	BinaryHeap.extend(other, [7, 8] satisfies number[]);
+	BinaryHeap.append(heap, other);
+	Vec.extend(caps, [IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)), IntegerCrossing.wideHybrid(BinaryHeap.capacity(BinaryHeap.Clone(U32.Clone).clone(heap)))] satisfies (number | bigint)[]);
+	BinaryHeap.clear(heap);
+	Vec.push(caps, IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)));
+	return caps;
+}
+function converted(): (number | bigint)[] {
+	let vector: number[] = Vec.withCapacity(40, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.extend(vector, [
+		3,
+		1,
+		4,
+		1,
+		5
+	] satisfies number[]);
+	const fromVector: VecDeque<number> = VecDeque.from(Vec.Clone(U16.Clone, void 0, Location.std().collections.vecCloneElement).clone(vector), {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let advanced: ArrayIter<number> = Vec.intoIter<number>(Vec.Clone(U16.Clone, void 0, Location.std().collections.vecCloneElement).clone(vector), void 0, "positional");
+	Iter.next(advanced);
+	const collectedVector: VecDeque<number> = Iter.collectVecDeque(advanced, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const collectedDeque: VecDeque<number> = Iter.collectVecDeque(VecDeque.intoIter(VecDeque.Clone(U16.Clone).clone(fromVector)), {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const collectedRange: VecDeque<number> = Iter.collectVecDeque(Range.new<number>(0, 9), {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const collectedFilter: VecDeque<number> = Iter.collectVecDeque(Iter.filter(Range.new<number>(0, 9), (value: number): boolean => {
+		return {
+			...U16.PartialEq,
+			isEq: true
+		}.eq(U16.rem(value, 3, panicSite25), 0);
+	}), {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let roomy: VecDeque<number> = VecDeque.withCapacity(12, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	VecDeque.extend(roomy, [5, 6] satisfies number[]);
+	const heap: BinaryHeap<number> = BinaryHeap.from(Vec.Clone(U16.Clone, void 0, Location.std().collections.vecCloneElement).clone(vector), U16.PartialOrd, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let heapRoomy: BinaryHeap<number> = BinaryHeap.withCapacity(9, U8.PartialOrd, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	BinaryHeap.push(heapRoomy, 3);
+	return Vec.made([
+		IntegerCrossing.wideHybrid(VecDeque.capacity(fromVector)),
+		IntegerCrossing.wideHybrid(VecDeque.capacity(collectedVector)),
+		IntegerCrossing.wideHybrid(VecDeque.capacity(collectedDeque)),
+		IntegerCrossing.wideHybrid(VecDeque.capacity(collectedRange)),
+		IntegerCrossing.wideHybrid(VecDeque.capacity(collectedFilter)),
+		IntegerCrossing.wideHybrid(VecDeque.capacity(VecDeque.from([
+			1,
+			2,
+			3
+		] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}))),
+		IntegerCrossing.wideHybrid(VecDeque.capacity(VecDeque.Default<bigint>({
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "u64",
+			identity: "9110c405939d5d41da31bd531a9a1255",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}).default() satisfies VecDeque<bigint>)),
+		IntegerCrossing.wideHybrid(VecDeque.capacity(VecDeque.new({
+			size: 0,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "()",
+			identity: "05fc01408e45e7cddf9e041e3391eafc",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies VecDeque<undefined>)),
+		IntegerCrossing.wideHybrid(Vec.capacity(VecDeque.intoVec(VecDeque.Clone(U16.Clone).clone(roomy)))),
+		IntegerCrossing.wideHybrid(Vec.capacity(Iter.collectVec(VecDeque.intoIter(roomy), void 0, {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}))),
+		IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)),
+		IntegerCrossing.wideHybrid(BinaryHeap.capacity(Iter.collectBinaryHeap(Range.new<number>(0, 9), U16.PartialOrd, {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}))),
+		IntegerCrossing.wideHybrid(Vec.capacity(BinaryHeap.intoVec(BinaryHeap.Clone(U16.Clone).clone(heap)))),
+		IntegerCrossing.wideHybrid(Vec.capacity(BinaryHeap.intoSortedVec(BinaryHeap.Clone(U16.Clone).clone(heap)))),
+		IntegerCrossing.wideHybrid(Vec.capacity(Iter.collectVec(BinaryHeap.intoIter(BinaryHeap.Clone(U16.Clone).clone(heap)), void 0, {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}))),
+		IntegerCrossing.wideHybrid(Vec.capacity(Iter.collectVec(Iter.map(BinaryHeap.intoIter(heap), (value2: number): number => {
+			return U16.Add.add(value2, 1, panicSite26);
+		}), void 0, {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}))),
+		IntegerCrossing.wideHybrid(BinaryHeap.capacity(BinaryHeap.from([1, 2] satisfies number[], U8.PartialOrd, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}))),
+		IntegerCrossing.wideHybrid(Vec.capacity(BinaryHeap.intoVec(heapRoomy)))
+	] satisfies (number | bigint)[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const s: (number | bigint)[][] = pushed<number>(1, 18, U8.Ord, U8.PartialOrd, {
+		...U8.PartialEq,
+		isEq: true
+	}, U8.Clone, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const s2: (number | bigint)[][] = pushed<bigint>(1n, 10, U64.Ord, U64.PartialOrd, {
+		...U64.PartialEq,
+		isEq: true
+	}, U64.Clone, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const repeat: number = 0;
+	const args: [(number | bigint)[][], (number | bigint)[][], (number | bigint)[][]] = [
+		s,
+		s2,
+		pushed<number[]>(Array.from({ length: 2e3 }, () => {
+			return repeat;
+		}), 5, Vec.Ord(U8.Ord), Vec.PartialOrd(U8.PartialOrd), {
+			...Vec.PartialEq({
+				...U8.PartialEq,
+				isEq: true
+			}, Location.std().slices.sliceNeElement),
+			isEq: true
+		}, Vec.Clone(U8.Clone, void 0, Location.std().slices.arrayCloneElement), {
+			size: 2e3,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "[u8; 2000]",
+			identity: "8167d246a1e72a18164ecc40772770f6",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies [(number | bigint)[][], (number | bigint)[][], (number | bigint)[][]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Vec.Debug(Vec.Debug(Usize.Debug)).fmt),
+		Fmt.arg(args[1], Vec.Debug(Vec.Debug(Usize.Debug)).fmt),
+		Fmt.arg(args[2], Vec.Debug(Vec.Debug(Usize.Debug)).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [(number | bigint)[][], (number | bigint)[][]] = [pushed<number>(1, 10, U16.Ord, U16.PartialOrd, {
+		...U16.PartialEq,
+		isEq: true
+	}, U16.Clone, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), pushed<undefined>(void 0, 3, Unit.Ord, Unit.PartialOrd, {
+		...Unit.PartialEq,
+		isEq: true
+	}, Unit.Clone, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "()",
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number | bigint)[][], (number | bigint)[][]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Vec.Debug(Usize.Debug)).fmt), Fmt.arg(args3[1], Vec.Debug(Vec.Debug(Usize.Debug)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const s3: (number | bigint)[] = reserved<number>(1, U8.Clone, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const repeat2: number = 0;
+	const args5: [(number | bigint)[], (number | bigint)[], (number | bigint)[], (number | bigint)[]] = [
+		s3,
+		reserved<number[]>(Array.from({ length: 600 }, () => {
+			return repeat2;
+		}), Vec.Clone(U16.Clone, void 0, Location.std().slices.arrayCloneElement), {
+			size: 1200,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "[u16; 600]",
+			identity: "7afe094e2ea30bb44949d37237f5f096",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		changed<number>(1, U32.Clone, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		changed<[number, number, number]>([
+			1,
+			2,
+			3
+		] satisfies [number, number, number], Tuple.Clone<[number, number, number]>([
+			U8.Clone,
+			U8.Clone,
+			U8.Clone
+		]), {
+			size: 3,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "(u8, u8, u8)",
+			identity: "886db8ebf2838c726be16be823f8935f",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies [(number | bigint)[], (number | bigint)[], (number | bigint)[], (number | bigint)[]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args5[1], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args5[2], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args5[3], Vec.Debug(Usize.Debug).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [(number | bigint)[], (number | bigint)[], (number | bigint)[]] = [
+		collected<number>(7, U8.Clone, U8.Default, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		collected<RustString>(RustString.from("held"), RustString.Clone, RustString.Default, {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		inPlace()
+	] satisfies [(number | bigint)[], (number | bigint)[], (number | bigint)[]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args7[1], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args7[2], Vec.Debug(Usize.Debug).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [(number | bigint)[], (number | bigint)[], (number | bigint)[]] = [
+		dequeRoom(),
+		heapRoom(),
+		converted()
+	] satisfies [(number | bigint)[], (number | bigint)[], (number | bigint)[]];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args9[1], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args9[2], Vec.Debug(Usize.Debug).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let direct: number[] = Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	Vec.push(direct, 1);
+	let v6!: Arguments;
+	const args11: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.capacity(direct)), IntegerCrossing.wideHybrid(Vec.capacity(Vec.made(Vec.new(), {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "()",
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies undefined[]))] satisfies [number | bigint, number | bigint];
+	const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function panicCaseVectorCapacityOverflow(): undefined {
+	let huge: bigint[] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies bigint[];
+	Vec.reserve(huge, 18446744073709551615n, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	return;
+}
+export function panicCaseDequeReserveOverflow(): undefined {
+	let deque: VecDeque<number> = VecDeque.from([1] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	VecDeque.reserve(deque, 18446744073709551615n, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	return;
+}
+export function panicCaseDequeWithCapacityOverflow(): undefined {
+	const deque: VecDeque<bigint> = VecDeque.withCapacity(18446744073709551615n, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(VecDeque.capacity(deque))] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseHeapReserveOverflow(): undefined {
+	let heap: BinaryHeap<number> = BinaryHeap.from([1] satisfies number[], U8.PartialOrd, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	BinaryHeap.reserve(heap, 18446744073709551615n, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	return;
+}

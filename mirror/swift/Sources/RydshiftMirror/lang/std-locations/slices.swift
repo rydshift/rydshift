@@ -6,6 +6,7 @@ public struct SlicesLocations: Sendable {
     public let sortOrderViolation: Location
     public let rotateLeft: Location
     public let arrayCloneElement: Location
+    public let arrayIntoIterCloneElement: Location
     public let sliceNeElement: Location
     public let sliceContainsCompare: Location
     public let slicePartialCompareElement: Location
@@ -27,6 +28,7 @@ public struct SlicesLocations: Sendable {
         sortOrderViolation: Location,
         rotateLeft: Location,
         arrayCloneElement: Location,
+        arrayIntoIterCloneElement: Location,
         sliceNeElement: Location,
         sliceContainsCompare: Location,
         slicePartialCompareElement: Location,
@@ -47,6 +49,7 @@ public struct SlicesLocations: Sendable {
         self.sortOrderViolation = sortOrderViolation
         self.rotateLeft = rotateLeft
         self.arrayCloneElement = arrayCloneElement
+        self.arrayIntoIterCloneElement = arrayIntoIterCloneElement
         self.sliceNeElement = sliceNeElement
         self.sliceContainsCompare = sliceContainsCompare
         self.slicePartialCompareElement = slicePartialCompareElement

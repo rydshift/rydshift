@@ -2,7 +2,7 @@
 //! cloned, what it borrows shared, and a closure it holds cloned with what the closure holds.
 //! `cycle` runs a clone of the iterator again each time it ends, its closures included.
 
-use std::collections::{BTreeMap, HashMap, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 struct Point {
@@ -259,9 +259,84 @@ fn copies_and_fuses() {
     drop(pending);
 }
 
+#[expect(
+    clippy::chunks_exact_to_as_chunks,
+    reason = "the fixture specifically translates ChunksExact::clone"
+)]
+fn remaining_sources() {
+    let mut owned_result = Ok::<u8, ()>(3).into_iter();
+    owned_result.next();
+    println!(
+        "result owned {:?}",
+        owned_result.clone().collect::<Vec<_>>()
+    );
+    let result = Ok::<u8, ()>(4);
+    println!("result borrowed {:?}", result.iter().clone().next());
+
+    let values = [1, 2, 3, 4, 5];
+    let mut chunks = values.chunks_exact(2);
+    chunks.next();
+    println!("chunks {:?}", chunks.clone().collect::<Vec<_>>());
+    let mut pieces = "a1b2".match_indices(char::is_numeric);
+    pieces.next();
+    println!("matches {:?}", pieces.clone().collect::<Vec<_>>());
+
+    let left_hash: HashSet<u8> = [1, 2, 3].into_iter().collect();
+    let right_hash: HashSet<u8> = [2, 3, 4].into_iter().collect();
+    let shown = |name: &str, values: Vec<u8>| {
+        let mut values = values;
+        values.sort_unstable();
+        println!("hash {name} {values:?}");
+    };
+    shown(
+        "difference",
+        left_hash.difference(&right_hash).clone().copied().collect(),
+    );
+    shown(
+        "intersection",
+        left_hash
+            .intersection(&right_hash)
+            .clone()
+            .copied()
+            .collect(),
+    );
+    shown(
+        "union",
+        left_hash.union(&right_hash).clone().copied().collect(),
+    );
+    shown(
+        "symmetric",
+        left_hash
+            .symmetric_difference(&right_hash)
+            .clone()
+            .copied()
+            .collect(),
+    );
+
+    let left_tree: BTreeSet<u8> = [1, 2, 3].into_iter().collect();
+    let right_tree: BTreeSet<u8> = [2, 3, 4].into_iter().collect();
+    println!(
+        "tree {:?} {:?} {:?} {:?}",
+        left_tree
+            .difference(&right_tree)
+            .clone()
+            .collect::<Vec<_>>(),
+        left_tree
+            .intersection(&right_tree)
+            .clone()
+            .collect::<Vec<_>>(),
+        left_tree.union(&right_tree).clone().collect::<Vec<_>>(),
+        left_tree
+            .symmetric_difference(&right_tree)
+            .clone()
+            .collect::<Vec<_>>()
+    );
+}
+
 pub fn main() {
     cycles();
     clones();
     sources();
     copies_and_fuses();
+    remaining_sources();
 }

@@ -7,6 +7,16 @@ public func bridgedCharacter(_ value: Character) -> Character {
     value
 }
 
+/// 128-bit integers handed through Swift's own and given back.
+public func bridgedWide(_ signed: Int128, _ unsigned: UInt128) -> (Int128, UInt128) {
+    (signed, unsigned)
+}
+
+/// What a binding of a tuple of one part is handed: the part.
+public func bridgedSingle(_ value: UInt32) -> UInt32 {
+    value
+}
+
 /// How a value crosses between its Rust representation and Swift's, as each conversion of an
 /// Apple binding crosses it. Text and bytes are copied each way; a count is checked.
 public enum Bridge {

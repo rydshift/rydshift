@@ -65,6 +65,17 @@ enum TakesNothing: IoWriteWitness {
     #expect(vector.elements == [7, 8])
 }
 
+@Test(.stdLocations) func aDequeTakesAndCountsEveryByteAtItsBack() throws {
+    let deque = VecDeque<UInt8>(growth: .bytes)
+    deque.pushBack(6)
+    guard case .ok(let count) = VecDequeWrite.write(MutRef.of(deque), [7, 8][...]) else {
+        Issue.record("a deque's write failed")
+        return
+    }
+    #expect(count == 2)
+    #expect(deque.elements == [6, 7, 8])
+}
+
 @Test func aSliceWritesAtItsFrontAndIsLeftToWhatItDidNotFill() throws {
     var storage: [UInt8] = [0, 0, 0, 0]
     let array = MutRef(get: { storage }, set: { (written: [UInt8]) in storage = written })

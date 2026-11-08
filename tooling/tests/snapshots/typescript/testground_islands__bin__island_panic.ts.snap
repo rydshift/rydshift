@@ -1,0 +1,82 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./island_panic.std-locations.ts";
+import { U8, U32, Fmt, print, Process, Cmp, panicArguments, unwinding, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/islands/src/bin/island_panic.rs", 16, 5);
+function dropGlue0(value: Guard): void {
+	drop(value);
+}
+type Guard = {};
+export function drop(self: Guard): undefined {
+	print(Fmt.compose(["dropped the program's guard\n"], [], []));
+	return;
+}
+function checked(value: number): number {
+	({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).size;
+	if (!Cmp.lt(U32.PartialOrd, value, 10)) {
+		let v!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["the value ", " is too large"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v, panicSite0);
+	}
+	return value;
+}
+function main(): undefined {
+	const _guard: Guard = {} satisfies Guard;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [number] = [checked(3)] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["checked: ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			print(Fmt.compose(["about to panic "], [], []));
+			checked(42);
+			print(Fmt.compose(["never printed\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(_guard);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(_guard);
+			}
+		}
+	}
+}
+Process.run(main);

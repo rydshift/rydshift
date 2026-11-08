@@ -2,18 +2,35 @@
 // the impl's, and so are `Into` and `FromStr`. Each names Rust's parameter of its trait as what it
 // converts from or to.
 
-/// `From<Source>` of `Value`.
+/// `From<Source>` of `Value`. A call through a bound hands its location, which an impl that
+/// tracks its caller reports, and one that does not drops.
 public protocol FromWitness {
     associatedtype Value
     associatedtype Source
     static func from(_ value: Source) throws(Panic) -> Value
+    static func from(_ value: Source, at location: Location) throws(Panic) -> Value
 }
 
-/// `Into<Target>` of `Value`.
+extension FromWitness {
+    @inlinable
+    public static func from(_ value: Source, at location: Location) throws(Panic) -> Value {
+        try from(value)
+    }
+}
+
+/// `Into<Target>` of `Value`, handed the location as `From` is.
 public protocol IntoWitness {
     associatedtype Value
     associatedtype Target
     static func into(_ value: Value) throws(Panic) -> Target
+    static func into(_ value: Value, at location: Location) throws(Panic) -> Target
+}
+
+extension IntoWitness {
+    @inlinable
+    public static func into(_ value: Value, at location: Location) throws(Panic) -> Target {
+        try into(value)
+    }
 }
 
 /// `FromStr` of `Value`, whose `Err` is what text that does not parse gives, which generic code
@@ -42,6 +59,12 @@ public enum IntoByFrom<Made: FromWitness>: IntoWitness {
     @inlinable
     public static func into(_ value: Made.Source) throws(Panic) -> Made.Value {
         try Made.from(value)
+    }
+
+    /// Rust's `into` tracks its caller and hands its location to the `from` it calls.
+    @inlinable
+    public static func into(_ value: Made.Source, at location: Location) throws(Panic) -> Made.Value {
+        try Made.from(value, at: location)
     }
 }
 

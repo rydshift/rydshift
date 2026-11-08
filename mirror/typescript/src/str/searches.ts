@@ -1,4 +1,4 @@
-import { type UncountedIter } from "../iter/iter.ts";
+import type { UncountedIter } from "../iter/iter.ts";
 import { uncounted } from "../iter/sources.ts";
 import type { Integer } from "../num/integer/spec.ts";
 import { utf16IndexFromByte } from "./utf8.ts";

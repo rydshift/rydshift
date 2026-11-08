@@ -37,6 +37,8 @@ public final class SteppedExact<Witness: ExactSizeIteratorWitness>: Iter<Witness
     /// Whether `count` or `last` took the iterator.
     var taken = false
 
+    override var programIterator: Any? { iterator }
+
     public init(_ iterator: Witness.Value) {
         self.iterator = iterator
         self.dropIterator = nil
@@ -51,30 +53,30 @@ public final class SteppedExact<Witness: ExactSizeIteratorWitness>: Iter<Witness
         MutRef(get: { self.iterator }, set: { (written: Witness.Value) in self.iterator = written })
     }
 
-    override public func drop() {
+    override func dropImpl() {
         guard !taken else { return }
         dropIterator?(iterator)
     }
 
-    override public func next() -> Witness.Bound0.Item? { Witness.Bound0.next(place) }
-    override public func sizeHint() -> SizeHint { Witness.Bound0.sizeHint(iterator) }
-    override public func len() -> Swift.UInt { Witness.len(iterator) }
+    override func nextImpl() -> Witness.Bound0.Item? { Witness.Bound0.next(place) }
+    override func sizeHintImpl() -> SizeHint { Witness.Bound0.sizeHint(iterator) }
+    override func lenImpl() -> Swift.UInt { Witness.len(iterator) }
 
-    override public func nth(_ index: Swift.UInt) -> Witness.Bound0.Item? {
+    override func nthImpl(_ index: Swift.UInt) -> Witness.Bound0.Item? {
         Witness.Bound0.nth(place, index)
     }
 
-    override public func count() -> Swift.UInt {
+    override func countImpl() -> Swift.UInt {
         taken = true
         return Witness.Bound0.count(iterator)
     }
 
-    override public func last() -> Witness.Bound0.Item? {
+    override func lastImpl() -> Witness.Bound0.Item? {
         taken = true
         return Witness.Bound0.last(iterator)
     }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Bound0.Item) -> Accumulated
     ) -> Accumulated {
@@ -85,14 +87,14 @@ public final class SteppedExact<Witness: ExactSizeIteratorWitness>: Iter<Witness
         }
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Bound0.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         Witness.Bound0.tryFold(place, initial, folder)
     }
 
-    override public func forEach(_ visitor: (Witness.Bound0.Item) -> Void) {
+    override func forEachImpl(_ visitor: (Witness.Bound0.Item) -> Void) {
         taken = true
         withoutActuallyEscaping(visitor) {
             (escaped: @escaping (Witness.Bound0.Item) -> Void) -> Void in

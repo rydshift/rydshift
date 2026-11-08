@@ -82,7 +82,10 @@ fn crossings() {
         7,
     );
     println!("pair {} {} {seed}", counter(), counter());
-    println!("array {}", sum_all([|value| value + 1, |value| value + 2], 10));
+    println!(
+        "array {}",
+        sum_all([|value| value + 1, |value| value + 2], 10)
+    );
     let base = 5;
     let add = move |value| value + base;
     println!("copied array {}", sum_all([add; 2], 1));
@@ -132,7 +135,10 @@ fn copies() {
     if let (Some(mut one), Some(mut other)) = (option, copied.take()) {
         println!("option {} {} {}", one(), one(), other());
     }
-    let counted = Counted { step, label: "counted" };
+    let counted = Counted {
+        step,
+        label: "counted",
+    };
     let mut again = counted;
     let mut original = counted;
     println!(
@@ -159,9 +165,19 @@ fn copies() {
     let (mut one, mut two) = dup(step);
     println!("generic {} {} {}", one(), one(), two());
     let ((mut left_step, _), (mut right_step, label)) = dup((step, "tuple"));
-    println!("generic {label} {} {} {}", left_step(), left_step(), right_step());
+    println!(
+        "generic {label} {} {} {}",
+        left_step(),
+        left_step(),
+        right_step()
+    );
     if let [Some(mut first_step), Some(mut second_step)] = copied_twice(Some(step)) {
-        println!("generic option {} {} {}", first_step(), first_step(), second_step());
+        println!(
+            "generic option {} {} {}",
+            first_step(),
+            first_step(),
+            second_step()
+        );
     }
     let either = Either::Step(step);
     let kept = either;
@@ -176,7 +192,12 @@ fn copies() {
 fn shared() {
     let slice: Rc<[i32]> = Rc::new([1, 2, 3]);
     let other = Rc::clone(&slice);
-    println!("slice {:?} {} {}", slice, other.len(), Rc::strong_count(&slice));
+    println!(
+        "slice {:?} {} {}",
+        slice,
+        other.len(),
+        Rc::strong_count(&slice)
+    );
     let cells: Rc<RefCell<[i32]>> = Rc::new(RefCell::new([4, 5]));
     println!("cells {}", cells.borrow().len());
     let sized = Rc::new(RefCell::new([6, 7]));
@@ -185,7 +206,10 @@ fn shared() {
     sized.borrow_mut()[1] = 70;
     println!("shared cells {:?} {:?}", sized.borrow(), sliced.borrow());
     let weak: Weak<RefCell<[i32]>> = Rc::downgrade(&sized) as Weak<RefCell<[i32; 2]>>;
-    println!("weak cells {:?}", weak.upgrade().map(|cell| cell.borrow()[1]));
+    println!(
+        "weak cells {:?}",
+        weak.upgrade().map(|cell| cell.borrow()[1])
+    );
     let mut held = RefCell::new([8, 9]);
     let lent: &mut RefCell<[i32]> = &mut held;
     lent.borrow_mut()[1] = 90;
@@ -213,7 +237,6 @@ fn shared() {
     println!("weak function {:?}", function.upgrade().map(|call| call(6)));
     drop(called);
     println!("weak function dropped {}", function.upgrade().is_none());
-
 }
 
 /// Ready once polled as many more times as it holds.

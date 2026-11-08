@@ -1,0 +1,17 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.cells {
+    public enum other {
+        nonisolated(unsafe) public static var SHARED: Swift.Int64 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.Int64 in
+            return (-1 as Swift.Int64)
+        })
+
+        public static func bump() throws(RydshiftMirror.Panic) -> Swift.Int64 {
+            crate.cells.other.SHARED = try RydshiftMirror.Integer<Swift.Int64>.add(crate.cells.other.SHARED, (10 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/testground/src/cells.rs", line: (225 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            return crate.cells.other.SHARED
+        }
+    }
+}

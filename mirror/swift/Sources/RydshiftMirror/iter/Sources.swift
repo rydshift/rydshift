@@ -3,8 +3,8 @@
 /// position is its Rust type's: a slice's iterator wherever, a vector's or an array's where its
 /// elements are `Copy`, an option's not at all.
 public final class Elements<Item>: Iter<Item> {
-    let elements: ArraySlice<Item>
-    let reading: Access
+    var elements: ArraySlice<Item>
+    var reading: Access
     var front: Swift.Int
     var back: Swift.Int
     /// The buffer of the vector it gives up the elements of, where it is a `vec::IntoIter`, and
@@ -88,6 +88,17 @@ public final class Elements<Item>: Iter<Item> {
 }
 
 extension Elements {
+    /// The empty state shared by the standard iterator types that implement `Default`.
+    public enum Default: DefaultWitness {
+        public typealias Value = Elements<Item>
+
+        public static func `default`() throws(Panic) -> Elements<Item> {
+            Elements([], .sequential)
+        }
+    }
+}
+
+extension Elements {
     func clonedEach<Element: CloneWitness>(
         _: Element.Type, at location: Location
     ) throws(Panic) -> Elements<Item> where Element.Value == Item {
@@ -155,9 +166,9 @@ public final class FromFn<Item>: Iter<Item> {
 /// `iter::repeat`: a clone of the value, again and again. Skipping clones nothing, and it has
 /// no end to count or to take the last of.
 public final class Repeat<Item>: Iter<Item> {
-    let value: Item
-    let clone: (Item) throws(Panic) -> Item
-    let reached: Reached
+    var value: Item
+    var clone: (Item) throws(Panic) -> Item
+    var reached: Reached
 
     /// How the repeat is reached: as itself, or through `Copied`, whose `count` and `last` call
     /// its own at their line, as Swift holds a copied iterator as the one it copies.
@@ -202,7 +213,7 @@ public final class Repeat<Item>: Iter<Item> {
     }
 
     /// The drop: the value it repeats.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         try discard(value)
     }
 }
@@ -211,7 +222,7 @@ public final class Repeat<Item>: Iter<Item> {
 public final class RepeatN<Item>: Iter<Item> {
     var value: Item?
     var remaining: Swift.UInt
-    let clone: (Item) throws(Panic) -> Item
+    var clone: (Item) throws(Panic) -> Item
 
     init(_ value: Item, _ count: Swift.UInt, _ clone: @escaping (Item) throws(Panic) -> Item) {
         self.value = count == 0 ? nil : value

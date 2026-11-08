@@ -1,0 +1,16 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground_islands.std-locations.ts";
+import { U8, U32, Discriminant } from "@rydshift/mirror";
+export function width(): number {
+	return U32.cast({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize");
+}

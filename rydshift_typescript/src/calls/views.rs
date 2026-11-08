@@ -88,6 +88,47 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let parameter = RecordParameter::Value.as_str();
+        // A bound declared on `&mut T` receives a reference to that generic reference. Forward
+        // through it to the selected impl of `T`, even where the concrete `T` is an object that
+        // TypeScript ordinarily lends directly.
+        if view.mutable()
+            && matches!(
+                bound
+                    .declared_trait_ref
+                    .as_ref()
+                    .map(|declared| &declared.self_ty),
+                Some(Type::Reference { mutable: true, .. })
+            )
+            && let Some(nested) = bound
+                .nested
+                .iter()
+                .find(|nested| nested.trait_ref.trait_id == bound.trait_ref.trait_id)
+        {
+            let record = self.trait_record(nested, span)?;
+            let method = TraitMethod::of_view(view).as_str();
+            let forwarded = self.js.call(
+                self.js.member(record, method),
+                [self.js.call(
+                    self.runtime(RuntimeValue::Deref),
+                    [self.js.ident(parameter)],
+                )],
+            );
+            let borrowed = Type::Reference {
+                mutable: true,
+                pointee: Box::new(bound.trait_ref.self_ty.clone()),
+            };
+            return Some(self.js.object([(
+                method.to_string(),
+                self.js.arrow_expr(
+                    vec![JsParam {
+                        name: parameter.to_string(),
+                        ty: Some(self.compile_type(&borrowed)),
+                        optional: false,
+                    }],
+                    forwarded,
+                ),
+            )]));
+        }
         // Generic code borrows its value mutably as a reference object whatever the value is,
         // and an object borrowed mutably is the object, which the reference holds.
         let value = if view.mutable() && !self.reference_is_boxed(&bound.trait_ref.self_ty) {

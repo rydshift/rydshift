@@ -1,0 +1,348 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, F64, Bool, Str, RustString, Fmt, print, eprint, Vec, some, ok, Option, Result, Tuple, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export function main(): undefined {
+	print(Fmt.compose(["\n"], [], []));
+	print(Fmt.compose(["partial "], [], []));
+	print(Fmt.compose(["line"], [], []));
+	print(Fmt.compose([" ends\n"], [], []));
+	eprint(Fmt.compose(["stderr: 404\n"], [], []));
+	let name!: string;
+	let age!: number;
+	let active!: boolean;
+	let balance!: number;
+	let score!: number;
+	let patternValue: [string, number, boolean, number, number] = [
+		"text",
+		30,
+		true,
+		1250.75,
+		95.5
+	] satisfies [string, number, boolean, number, number];
+	true && (name = patternValue[0], true) && (age = patternValue[1], true) && (active = patternValue[2], true) && (balance = patternValue[3], true) && (score = patternValue[4], true);
+	let v!: Arguments;
+	const args: [string, number, boolean, number, number] = [
+		name,
+		age,
+		active,
+		balance,
+		score
+	] satisfies [string, number, boolean, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], I32.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt),
+		Fmt.arg(args[3], F64.Display.fmt),
+		Fmt.arg(args[4], F64.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"display: ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: 2,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[], string[], [number, number]] = [
+		[
+			1,
+			2,
+			3
+		] satisfies number[],
+		Vec.made(["a", "b"] satisfies string[], {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		[10, 20] satisfies [number, number]
+	] satisfies [number[], string[], [number, number]];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args3[1], Vec.Debug(Str.Debug).fmt),
+		Fmt.arg(args3[2], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"debug: ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const some2: Option<number> = some(42);
+	const ok2: Result<RustString, RustString> = ok(RustString.from("success"));
+	let v3!: Arguments;
+	const args5: [Option<number>, Result<RustString, RustString>] = [some2, ok2] satisfies [Option<number>, Result<RustString, RustString>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args5[1], Result.Debug(RustString.Debug, RustString.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"enums: ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const record: Record = {
+		fieldName: RustString.from("test"),
+		numberValue: 42,
+		isEnabled: true
+	} satisfies Record;
+	let firstName!: string;
+	let lastName!: string;
+	let userId!: number;
+	let patternValue2: [string, string, number] = [
+		"John",
+		"Doe",
+		123
+	] satisfies [string, string, number];
+	true && (firstName = patternValue2[0], true) && (lastName = patternValue2[1], true) && (userId = patternValue2[2], true);
+	let v4!: Arguments;
+	const args7: [RustString, number, boolean] = [
+		record.fieldName,
+		record.numberValue,
+		record.isEnabled
+	] satisfies [RustString, number, boolean];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], RustString.Display.fmt),
+		Fmt.arg(args7[1], I32.Display.fmt),
+		Fmt.arg(args7[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"Field: ",
+		" Number: ",
+		" Enabled: ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [RustString, string, string, number] = [
+		Record.fieldName(record),
+		firstName,
+		lastName,
+		userId
+	] satisfies [RustString, string, string, number];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], RustString.Display.fmt),
+		Fmt.arg(args9[1], Str.Display.fmt),
+		Fmt.arg(args9[2], Str.Display.fmt),
+		Fmt.arg(args9[3], I32.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"Name: ",
+		" User: ",
+		" ",
+		" (ID: ",
+		")\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	return;
+}
+type Record = {
+	fieldName: RustString;
+	numberValue: number;
+	isEnabled: boolean;
+};
+const Record = { fieldName: function(self: Record): RustString {
+	return RustString.Clone.clone(self.fieldName);
+} };

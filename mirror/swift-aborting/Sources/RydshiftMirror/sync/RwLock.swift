@@ -64,7 +64,7 @@ public final class RwLock<T> {
     }
 
     /// `RwLock::try_read`.
-    func tryRead() -> RustResult<RwLockReadGuard<T>, TryLockError<RwLockReadGuard<T>>> {
+    public func tryRead() -> RustResult<RwLockReadGuard<T>, TryLockError<RwLockReadGuard<T>>> {
         let caller = Threads.current().id
         let taken = monitor.locked { () -> Swift.Bool in
             if writer != nil { return false }
@@ -100,9 +100,43 @@ public final class RwLock<T> {
         return isPoisoned ? .err(PoisonError(guarded)) : .ok(guarded)
     }
 
+    /// `RwLock::try_write`.
+    public func tryWrite() -> RustResult<RwLockWriteGuard<T>, TryLockError<RwLockWriteGuard<T>>> {
+        let caller = Threads.current().id
+        let taken = monitor.locked { () -> Swift.Bool in
+            if writer != nil || !readers.isEmpty { return false }
+            writer = caller
+            return true
+        }
+        if !taken { return .err(.wouldBlock) }
+        let guarded = RwLockWriteGuard(owner: self, panicking: Panics.panicking)
+        return isPoisoned ? .err(.poisoned(PoisonError(guarded))) : .ok(guarded)
+    }
+
     /// `RwLock::is_poisoned`.
     public var isPoisoned: Swift.Bool {
         monitor.locked { poison.failed }
+    }
+
+    /// `RwLock::clear_poison`.
+    public func clearPoison() {
+        monitor.locked { poison.failed = false }
+    }
+
+    /// `RwLock::into_inner`.
+    public func intoInner() -> RustResult<T, PoisonError<T>> {
+        isPoisoned ? .err(PoisonError(value)) : .ok(value)
+    }
+
+    /// `RwLock::get_mut`.
+    public func getMut() -> RustResult<MutRef<T>, PoisonError<MutRef<T>>> {
+        let place = MutRef(get: { self.value }, set: { self.value = $0 })
+        return isPoisoned ? .err(PoisonError(place)) : .ok(place)
+    }
+
+    /// `get_mut` of a value an object of the runtime's, which its `&mut` is.
+    public func getMutObject() -> RustResult<T, PoisonError<T>> {
+        isPoisoned ? .err(PoisonError(value)) : .ok(value)
     }
 
     /// One read by `reader` given back.
@@ -237,6 +271,7 @@ extension RwLock {
 
     /// `mem::swap` of two locks, neither held.
     public func swap(with other: RwLock<T>) {
+        if self === other { return }
         Swift.swap(&value, &other.value)
         Swift.swap(&poison, &other.poison)
     }

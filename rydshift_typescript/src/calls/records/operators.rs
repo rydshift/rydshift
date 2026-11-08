@@ -2,19 +2,24 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::operator::{BinaryOp, Overflow, UnaryOp};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::std_sites::LibrarySite;
-use rydshift_ir::symbol::StdPanicSite;
+use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::super::super::TsCodegen;
+use super::super::super::format::StdCall;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
+use super::super::super::runtime::collection::CollectionMethod;
 use super::super::super::runtime::integer::IntMethod;
+use super::super::super::runtime::iterator::IterMethod;
 use super::super::super::runtime::javascript::ReferenceField;
 use super::super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::super::runtime::records::RecordParameter;
+use crate::calls::std_trait_items::from_iterator_item;
 use crate::decisions::Single;
 
 /// How the integer an operator works on is held: as itself, or as a `Wrapping` or a `Saturating`
@@ -104,11 +109,102 @@ fn wrapper_site(held: Held, op: BinaryOp) -> Option<(IntMethod, LibrarySite)> {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The record of an operator on two borrowed sets: the corresponding lazy operation, cloned
+    /// and collected into the owned set Rust returns.
+    fn set_operator_record(
+        &self,
+        bound: &Proof,
+        op: BinaryOp,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let collection = bound.trait_ref.self_ty.peel_references();
+        let Type::Std(kind @ (StdType::HashSet | StdType::BTreeSet), parts) = collection else {
+            return None;
+        };
+        let element = parts.first()?;
+        let cloning = bound.nested.iter().find(|proof| {
+            proof.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
+                && proof.trait_ref.self_ty == *element
+        })?;
+        let cloning = self.trait_record(cloning, span)?;
+        let (operation, method) = match op {
+            BinaryOp::BitAnd => (CollectionMethod::Intersection, TraitMethod::BitAnd),
+            BinaryOp::BitOr => (CollectionMethod::Union, TraitMethod::BitOr),
+            BinaryOp::BitXor => (CollectionMethod::SymmetricDifference, TraitMethod::BitXor),
+            BinaryOp::Sub => (CollectionMethod::Difference, TraitMethod::Sub),
+            BinaryOp::Add
+            | BinaryOp::Mul
+            | BinaryOp::Div
+            | BinaryOp::Rem
+            | BinaryOp::Shl
+            | BinaryOp::Shr
+            | BinaryOp::Eq
+            | BinaryOp::Ne
+            | BinaryOp::Lt
+            | BinaryOp::Le
+            | BinaryOp::Gt
+            | BinaryOp::Ge => return None,
+        };
+        let namespace = if *kind == StdType::HashSet {
+            RuntimeValue::HashSet
+        } else {
+            RuntimeValue::BTreeSet
+        };
+        let left = RecordParameter::Left.as_str();
+        let right = RecordParameter::Right.as_str();
+        let lazy = self.js.call(
+            self.runtime_member(namespace, operation.as_str()),
+            [self.js.ident(left), self.js.ident(right)],
+        );
+        let cloned = self.js.call(
+            self.runtime_member(RuntimeValue::Iter, IterMethod::Cloned.as_str()),
+            [lazy, cloning],
+        );
+        let iterator = Expression {
+            kind: ExpressionKind::Literal(Literal::Unit),
+            ty: Type::Std(StdType::Iterator, vec![element.clone()]),
+            span,
+        };
+        let gathered = self.std_call_with(
+            StdCall {
+                item: from_iterator_item(collection)?,
+                impls: &bound.nested,
+                layouts: bound.layouts,
+                caller: None,
+                site: None,
+            },
+            &[&iterator],
+            collection,
+            span,
+            vec![cloned],
+        );
+        let parameter = |name: &str| JsParam {
+            name: name.to_string(),
+            ty: Some(self.compile_type(collection)),
+            optional: false,
+        };
+        Some(
+            self.js.object([(
+                method.as_str().to_string(),
+                self.js
+                    .arrow_expr(vec![parameter(left), parameter(right)], gathered),
+            )]),
+        )
+    }
+
     /// The record of an operator trait or of `Index` for a number, a bool, text or a time value: a
     /// member of the type's namespace. A `NonZero`'s operators are those of the integer it holds,
     /// and a `Wrapping`'s and a `Saturating`'s its wrapping and saturating functions. The runtime
     /// has none for a compound assignment, which is the operator applied to what the target holds.
-    pub(super) fn operator_record(&self, bound: &Proof) -> Option<JsExpression<'a>> {
+    pub(super) fn operator_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+        if let TraitId::Std(StdTrait::Binary(op)) = bound.trait_ref.trait_id
+            && matches!(
+                bound.trait_ref.self_ty.peel_references(),
+                Type::Std(StdType::HashSet | StdType::BTreeSet, _)
+            )
+        {
+            return self.set_operator_record(bound, op, span);
+        }
         let (operand, held) = match bound.trait_ref.self_ty.peel_references() {
             Type::Std(StdType::NonZero, parts) => (parts.first()?, Held::Plain),
             Type::Std(StdType::Wrapping, parts) => (parts.first()?, Held::Wrapping),

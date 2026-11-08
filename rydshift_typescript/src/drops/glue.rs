@@ -9,7 +9,9 @@ use std::collections::HashSet;
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::expression::StdField;
+use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
 
 use super::shapes::{StdDrop, std_drop};
@@ -110,13 +112,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::VacantKey => {}
             }
         }
-        if let Type::TraitObject(object) = ty {
-            // An object of an iterator trait is an iterator of the runtime's, which drops what
-            // it owns itself.
-            if object.iterator_item().is_some() {
-                let release = self.runtime_member(RuntimeValue::Iter, GuardMember::Drop.as_str());
-                return Some(self.js.expr_stmt(self.js.call(release, [value])));
-            }
+        if let Type::TraitObject(_) = ty {
             let run = self.runtime_member(RuntimeValue::Dyn, DynDrop::Run.as_str());
             return Some(self.js.expr_stmt(self.js.call(run, [value])));
         }
@@ -240,20 +236,19 @@ impl<'a> TsCodegen<'_, 'a> {
         let body = self.drop_glue_body(ty, value);
         let mut params = vec![JsParam {
             name: value.to_string(),
-            ty: Some(self.compile_type(ty)),
+            ty: Some(self.generic_argument_type(ty)),
             optional: false,
         }];
-        if let Type::Adt(_, _, const_arguments) = ty {
-            params.extend(
-                const_arguments
-                    .iter()
-                    .enumerate()
-                    .map(|(index, argument)| JsParam {
-                        name: self.drop_const_name(argument, index),
-                        ty: None,
-                        optional: false,
-                    }),
-            );
+        if let Type::Adt(symbol, _, const_arguments) = ty {
+            params.extend(const_arguments.iter().enumerate().map(|(index, argument)| {
+                JsParam {
+                    name: self.drop_const_name(argument, index),
+                    ty: self
+                        .drop_const_type(*symbol, index)
+                        .map(|ty| self.compile_type(ty)),
+                    optional: false,
+                }
+            }));
         }
         params.extend(
             handed
@@ -334,6 +329,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 format!("const{index}")
             }
         }
+    }
+
+    /// The declared type of the const argument at `index` on `symbol`.
+    fn drop_const_type(&self, symbol: SymbolId, index: usize) -> Option<&Type> {
+        self.index
+            .adt(symbol)?
+            .generics
+            .params
+            .iter()
+            .filter_map(|parameter| match &parameter.kind {
+                GenericParamKind::Const(ty) => Some(ty),
+                GenericParamKind::Type => None,
+            })
+            .nth(index)
     }
 
     /// `for (const element of value) drop(element)`, or nothing when an element has no glue.

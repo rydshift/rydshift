@@ -46,6 +46,13 @@ pub fn main() {
     println!("{:?}", Arc::into_inner(atomic));
     let cell = Cell::new(7);
     println!("{} {}", cell.take(), cell.get());
+    let lesser_cell = Cell::new(2);
+    let greater_cell = Cell::new(5);
+    println!(
+        "{:?} {:?}",
+        lesser_cell.partial_cmp(&greater_cell),
+        lesser_cell.cmp(&greater_cell)
+    );
     let text_cell = Cell::new(String::from("taken"));
     println!("{:?} {:?}", text_cell.take(), text_cell.take());
     let refcell = RefCell::new(vec![1, 2, 3]);
@@ -57,6 +64,13 @@ pub fn main() {
         "{} {}",
         counter.replace_with(|value| *value + 4),
         counter.borrow()
+    );
+    let lesser_refcell = RefCell::new(3);
+    let greater_refcell = RefCell::new(8);
+    println!(
+        "{:?} {:?}",
+        lesser_refcell.partial_cmp(&greater_refcell),
+        lesser_refcell.cmp(&greater_refcell)
     );
     let config_cell = RefCell::new(Config {
         name: "cell".to_string(),

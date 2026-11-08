@@ -4,6 +4,7 @@
 import type { Location } from "../lang/location.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { grownByOne, made, reserved } from "../vec/capacity.ts";
+import { drop as dropClosure } from "../lang/closure.ts";
 import { unwinding, withCleanup } from "../lang/panic.ts";
 import type { Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
@@ -12,6 +13,7 @@ import type { Result } from "../result/index.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { lessThan, max as ordMax, min as ordMin } from "../cmp/cmp.ts";
 import { stdLocations } from "../lang/std-locations.ts";
+import { cell, deref, type Ref } from "../lang/ref.ts";
 import {
   Iter,
   Peekable,
@@ -26,6 +28,70 @@ import {
   type SumOps,
 } from "./iter.ts";
 import { of } from "./sources.ts";
+
+type DynamicExtend = {
+  extend: (value: unknown, iterable: unknown[], record: typeof singletonRecord) => undefined;
+};
+
+const singletonRecord = {
+  intoIter: (values: unknown[]) => of(values),
+  intoIter_0: {
+    next: (iterator: Iter<unknown>) => iterator.next(),
+    sizeHint: (iterator: Iter<unknown>) => iterator.sizeHint(),
+  },
+};
+
+function isDynamicExtend(value: unknown): value is DynamicExtend {
+  return typeof value === "object" && value !== null && "extend" in value && typeof value.extend === "function";
+}
+
+function dynamicExtend(value: unknown): DynamicExtend {
+  if (isDynamicExtend(value)) return value;
+  throw new TypeError("an `Extend` record has no extend method");
+}
+
+/** `Extend` of a tuple: each field's record takes the corresponding field of every item. */
+export function extendTuple<T extends unknown[]>(self: Iter<T>, target: unknown[] | Ref<unknown[]>, records: readonly unknown[]): undefined {
+  const values = deref(target);
+  forEach(self, (item) => {
+    for (let index = 0; index < records.length; index += 1) {
+      const current = values[index];
+      const place = cell(current);
+      dynamicExtend(records[index]).extend(place, [item[index]], singletonRecord);
+      values[index] = place.v;
+    }
+  });
+}
+
+/** `FromIterator` of a tuple: its defaults, extended field by field. */
+export function collectTuple<O extends unknown[], I extends unknown[] = unknown[]>(self: Iter<I>, target: O, records: readonly unknown[]): O {
+  extendTuple(self, target, records);
+  return target;
+}
+
+/** `Iterator::partition` into the two defaulted collections selected by its `Extend` records. */
+export function partitionInto<O extends [unknown, unknown], T>(
+  self: Iter<T>, predicate: (value: T) => boolean, target: O, records: readonly unknown[],
+  dropItem?: (value: T) => void, dropLeft?: (value: O[0]) => void,
+  dropRight?: (value: O[1]) => void,
+): O {
+  try {
+    forEach(self, (value) => {
+      const accepts = lend(value, (held) => self.release(held, dropItem), predicate);
+      const index = accepts ? 0 : 1;
+      const place = cell(target[index]);
+      dynamicExtend(records[index]).extend(place, [value], singletonRecord);
+      target[index] = place.v;
+    });
+  } catch (error) {
+    unwinding(error, () => withCleanup(
+      () => dropRight?.(target[1]),
+      () => dropLeft?.(target[0]),
+    ));
+    throw error;
+  }
+  return target;
+}
 
 /**
  * Drops an item that a method consumed without handing it on: with the glue the caller
@@ -211,6 +277,9 @@ function byKey<T, K>(
       dropPair(later);
       return held;
     });
+    // Rust's adapter holds the closure the keys are made by, and drops it as the fold ends,
+    // before the key of what it gives.
+    dropClosure(key);
     dropKey?.(best.key);
     return some(best.value);
   } catch (error) {

@@ -107,6 +107,37 @@ public struct TupleDefault<each Field: DefaultWitness>: DefaultWitness {
     }
 }
 
+/// `Extend<(A, B, ...)>` of a tuple: each field is extended by the corresponding item field.
+public struct TupleExtend<each Field: ExtendWitness>: ExtendWitness {
+    public typealias Value = (repeat (each Field).Value)
+    public typealias A = (repeat (each Field).A)
+
+    public static func extend<I, Witness0: IntoIteratorWitness>(
+        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type
+    ) where Witness0.Value == I, Witness0.Item == A {
+        extendIterator(value, madeIterator(iterable, witness0))
+    }
+
+    public static func extendIterator(_ value: MutRef<Value>, _ items: Iter<A>) {
+        items.owning { () in
+            items.forEach { (item: A) in
+                let current = value.value
+                value.value = (repeat extended(each current, each item, (each Field).self))
+            }
+        }
+        items.drop()
+    }
+
+    private static func extended<Witness: ExtendWitness>(
+        _ value: Witness.Value, _ item: Witness.A, _ witness: Witness.Type
+    ) -> Witness.Value {
+        var result = value
+        let place = MutRef(get: { result }, set: { result = $0 })
+        Witness.extendOne(place, item, nil)
+        return result
+    }
+}
+
 public struct TupleCopy<each Field: CopyWitness>: CopyWitness {
     public typealias Value = (repeat (each Field).Value)
 

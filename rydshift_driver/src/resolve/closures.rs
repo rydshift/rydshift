@@ -241,9 +241,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     match self.field_access(ty, value, *variant, *field, span) {
                         Ok(kind) => kind,
                         Err(FieldFailure::Unsupported(what)) => {
-                            // Rust's precise captures stop before every projection that
-                            // `field_access` cannot resolve. Keep this as an internal defect if
-                            // a compiler update hands one on.
+                            // A capture projects only into a tuple or an ADT, and every
+                            // field of the standard library's a program can name is a
+                            // `StdField`.
                             self.resolver
                                 .error(span, format!("rydshift: {what} is not supported"));
                             return None;

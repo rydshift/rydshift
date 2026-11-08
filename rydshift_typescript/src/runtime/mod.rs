@@ -3,7 +3,7 @@
 pub mod atomic;
 pub mod methods;
 mod names;
-mod scalars;
+pub mod scalars;
 mod values;
 
 pub mod cells;
@@ -127,13 +127,17 @@ runtime_names! {
         ParseFloatError => "ParseFloatError",
         ParseBoolError => "ParseBoolError",
         AccessError => "AccessError",
+        SendError => "SendError",
+        TrySendError => "TrySendError",
+        RecvError => "RecvError",
+        TryRecvError => "TryRecvError",
+        RecvTimeoutError => "RecvTimeoutError",
         ParseCharError => "ParseCharError",
         Never => "Never",
         TypeId => "TypeId",
         TryFromIntError => "TryFromIntError",
         TryFromCharError => "TryFromCharError",
         CharTryFromError => "CharTryFromError",
-        TryFromCharError => "TryFromCharError",
         Ordering => "Ordering",
         RangeFull => "RangeFull",
         FmtError => "FmtError",
@@ -149,6 +153,7 @@ runtime_names! {
         AssertUnwindSafe => "AssertUnwindSafe",
         Unwind => "Unwind",
         ManuallyDrop => "ManuallyDrop",
+        UnsafeCell => "UnsafeCell",
         ExitCode => "ExitCode",
         RangeTo => "RangeTo",
         RangeToInclusive => "RangeToInclusive",
@@ -162,6 +167,7 @@ runtime_names! {
         Poll => "Poll",
         Bound => "Bound",
         Cow => "Cow",
+        Pin => "Pin",
         Hasher => "Hasher",
         DefaultHasher => "DefaultHasher",
         RandomState => "RandomState",
@@ -187,6 +193,8 @@ runtime_names! {
         Arguments => "Arguments",
         Argument => "Argument",
         Iter => "Iter",
+        IteratorRecord => "IteratorRecord",
+        ErasedIteratorRecord => "ErasedIteratorRecord",
         ControlFlow => "ControlFlow",
         RangeInclusive => "RangeInclusive",
         Range => "Range",
@@ -218,7 +226,6 @@ runtime_names! {
         TryFromIntError => "TryFromIntError",
         TryFromCharError => "TryFromCharError",
         CharTryFromError => "CharTryFromError",
-        TryFromCharError => "TryFromCharError",
         Duration => "Duration",
         ParseFloatError => "ParseFloatError",
         ParseBoolError => "ParseBoolError",
@@ -276,6 +283,7 @@ runtime_names! {
         WorkerScope => "WorkerScope",
         ToLowercase => "ToLowercase",
         ToUppercase => "ToUppercase",
+        RustLayout => "RustLayout",
         SortLayout => "SortLayout",
         ArrayIter => "ArrayIter",
         UncountedIter => "UncountedIter",
@@ -344,46 +352,6 @@ pub enum DurationMethod {
     SumSome,
     /// A sum of results of durations, which ends at the first `Err`.
     SumOk,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum RangeMethod {
-    New,
-    Chars,
-    Bounds,
-    ContainsWith,
-    IsEmptyWith,
-    Start,
-    End,
-    IntoInner,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum CharMethod {
-    ToU32,
-    IsAlphabetic,
-    IsNumeric,
-    IsAlphanumeric,
-    IsWhitespace,
-    IsUppercase,
-    IsLowercase,
-    IsAsciiDigit,
-    IsAsciiAlphabetic,
-    IsAsciiUppercase,
-    IsAsciiLowercase,
-    EqIgnoreAsciiCase,
-    ToLowercase,
-    ToUppercase,
-    IsAsciiPunctuation,
-    ToDigit,
-    FromDigit,
-    LenUtf8,
-    FromU8,
-    TryFromU32,
-    TryIntoInteger,
-    TryIntoU8,
-    TryIntoU16,
-    TryIntoUsize,
 }
 
 pub mod collection;

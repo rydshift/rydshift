@@ -8,13 +8,15 @@ mod builder;
 mod call;
 mod callback;
 mod conversion;
-mod direct;
+pub(crate) mod direct;
 pub(crate) mod future;
+mod operand;
 mod requirement;
 
 pub(crate) use adapter::ADAPT;
 
-use rydshift_ir::host::swift::{Availability, Since, SwiftHostType, SwiftPath};
+use rydshift_ir::host::swift::availability::{Availability, Since, Version};
+use rydshift_ir::host::swift::{SwiftHostType, SwiftPath};
 use rydshift_ir::symbol::SpanId;
 
 use crate::SwiftCodegen;
@@ -104,10 +106,7 @@ impl SwiftCodegen<'_> {
 
     /// The version of the build's platform since which it has what has `availability`, where
     /// the oldest version the build runs on does not have it already.
-    pub(crate) fn newer(
-        &self,
-        availability: Availability,
-    ) -> Option<rydshift_ir::host::swift::Version> {
+    pub(crate) fn newer(&self, availability: Availability) -> Option<Version> {
         match availability.on(self.context.program.platform) {
             Since::Version(version) if version > self.context.program.deployment => Some(version),
             Since::Version(_) | Since::Always | Since::Never => None,

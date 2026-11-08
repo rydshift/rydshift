@@ -1,0 +1,1004 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { U8, U16, U32, U64, IntegerCrossing, F32, F64, Atomic, AtomicOrdering, Str, Fmt, Closure, format, print, Island, Vec, unwinding, Option, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { Kernels } from "@rydshift/mirror/kernels";
+import type { Arguments, Argument, Formatter, SliceMut, AtomicType, ArrayIter, MapIter, StepByIter, Remade } from "@rydshift/mirror";
+import { tally, checksum, update, label } from "./deps/fixtures_islands_dependency-0.1.0-6bdbcebe85c79217/index.ts";
+import { IslandValue } from "./deps/fixtures_islands_handle_dependency-0.1.0-ecc6f18362dc13c2/index.ts";
+import type { Parcel } from "./deps/fixtures_islands_dependency-0.1.0-6bdbcebe85c79217/index.ts";
+import { island } from "./testground_islands.island.ts";
+function dropGlue0(value: IslandValue): void {
+	Island.release(island, "rydshift:lib:fixtures_islands_handle_dependency:drop:0", value);
+}
+function tallyInside(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:374", Island.u32.lower(value)));
+}
+function moved(value: IslandValue): IslandValue {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["moving value\n"], [], []));
+			live = false;
+			return value;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(value);
+				}
+			}
+		}
+	}
+}
+var TICKETSCell: {
+	v: AtomicType<number>;
+} | undefined;
+function TICKETS(): AtomicType<number> {
+	if (TICKETSCell === void 0) {
+		TICKETSCell = { v: Atomic.new(0, U32) };
+	}
+	return TICKETSCell.v;
+}
+export function nextTicket(): number {
+	({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).size;
+	return Atomic.fetchAdd(TICKETS(), 1, AtomicOrdering.Relaxed);
+}
+export function ticketsHandedOut(): number {
+	({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).size;
+	return Atomic.load(TICKETS(), AtomicOrdering.Relaxed);
+}
+type Bytes = {
+	0: number[];
+};
+function sum(bytes: Bytes): number {
+	const call = Island.begin();
+	Island.of<Bytes>({
+		encode: (writer, value) => {
+			Island.ownedVec(Island.u8).encode(writer, value[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.ownedVec(Island.u8).decode(reader) };
+		}
+	}).encode(call, bytes);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:387", call);
+	const value2 = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function firstWord(bytes: number[] | SliceMut<number>): bigint {
+	const call = Island.begin();
+	Island.vec(Island.u8).encode(call, bytes);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:388", call);
+	const value = Island.u64.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function firstHalf(bytes: number[] | SliceMut<number>): number {
+	const call = Island.begin();
+	Island.vec(Island.u8).encode(call, bytes);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:389", call);
+	const value = Island.u16.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function tableSum(scale: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:390", Island.u32.lower(scale)));
+}
+type Unary = [string, {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]];
+function shown<
+	T,
+	Parameter1
+>(values: Parameter1, dictionary2: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, dictionary3: {
+	readonly next: (iterator: Parameter1) => Option<T>;
+	readonly sizeHint?: ((iterator: Parameter1) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Parameter1) => number | bigint) | undefined;
+	readonly last?: ((iterator: Parameter1) => Option<T>) | undefined;
+	readonly nth?: ((iterator: Parameter1, index: number | bigint) => Option<T>) | undefined;
+	"fold"?<Folded>(iterator: Parameter1, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): string {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const held: Parameter1 = values;
+			let s!: {
+				"call"(arg0: T, caller0?: Location, traitCaller?: Location): string;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = (value: T): string => {
+						{
+							let unwound = false;
+							try {
+								let v!: string;
+								let v2!: Arguments;
+								const args: [T] = [value] satisfies [T];
+								const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+								v2 = Fmt.compose(["", ""], args2, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: 4,
+									debugHex: null
+								}]);
+								v = format(v2);
+								return v;
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (drop0 !== void 0) {
+										drop0(value);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (drop0 !== void 0) {
+										drop0(value);
+									}
+								}
+							}
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(held);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(held);
+							}
+						}
+					}
+				}
+			}
+			return Str.joinBorrowed(Iter.collectVec(Iter.map(Iter.fromRecordHybrid(held, dictionary3, drop1), s), void 0, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}), " ", { borrow: (value: string) => {
+				return value;
+			} });
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(values);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(values);
+					}
+				}
+			}
+		}
+	}
+}
+function kernels(): undefined {
+	let values: number[] = Vec.made([
+		0,
+		-0,
+		1,
+		-1,
+		.5,
+		2,
+		10,
+		-10,
+		100,
+		1.0000000116860974e-7,
+		999994610111476e-55,
+		10000000150474662e14,
+		Number.POSITIVE_INFINITY,
+		-Infinity,
+		Number.NaN
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "f32",
+		identity: "1f814bf16f812452b283244dea52bee6",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.extend(values, Iter.map(Range.new<number>(0, 41), (step: number): number => {
+		return Math.fround(Math.fround(Math.fround(step) - 20) / 3.700000047683716);
+	}));
+	const unary: [string, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]][] = [
+		["acos", (argument0_: number): number => {
+			return Kernels.f32Acos(argument0_);
+		}] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["atan", (argument0_2: number): number => {
+			return Kernels.f32Atan(argument0_2);
+		}] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["sinh", (argument0_3: number): number => {
+			return Kernels.f32Sinh(argument0_3);
+		}] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["cosh", (argument0_4: number): number => {
+			return Kernels.f32Cosh(argument0_4);
+		}] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["tanh", (argument0_5: number): number => {
+			return Kernels.f32Tanh(argument0_5);
+		}] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["asinh", (argument0_6: number): number => {
+			return Kernels.f32Asinh(argument0_6);
+		}] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["atanh", (argument0_7: number): number => {
+			return Kernels.f32Atanh(argument0_7);
+		}] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["exp", (argument0_8: number): number => {
+			return Kernels.f32Exp(argument0_8);
+		}] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["exp_m1", (argument0_9: number): number => {
+			return Kernels.f32ExpM1(argument0_9);
+		}] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["ln_1p", (argument0_10: number): number => {
+			return Kernels.f32Ln1p(argument0_10);
+		}] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["log2", (argument0_11: number): number => {
+			return Kernels.f32Log2(argument0_11);
+		}] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]],
+		["log10", (argument0_12: number): number => {
+			return Kernels.f32Log10(argument0_12);
+		}] satisfies [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]]
+	] satisfies [string, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]][];
+	loop: for (const item of unary.slice()) {
+		const item2: [string, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]] = item;
+		let name!: string;
+		let function_!: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"];
+		const patternValue = item2;
+		true && (name = patternValue[0], true) && (function_ = patternValue[1], true);
+		let v!: Arguments;
+		const args: [string, string] = [shown<number, MapIter<number, number>>(Iter.map(Vec.iter(values), (value: number): number => {
+			return function_(value);
+		}), F32.LowerExp, {
+			next: (iterator: MapIter<number, number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: MapIter<number, number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		}), name] satisfies [string, string];
+		const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	const s: StepByIter<number> = Iter.stepBy(Vec.iter(values), IntegerCrossing.narrowHybrid(5));
+	const make = (): Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): MapIter<number, [number, number]>;
+	}["call"]> => {
+		return Closure.remade((value2: number): MapIter<number, [number, number]> => {
+			return Iter.map(Iter.stepBy(Vec.iter(values), IntegerCrossing.narrowHybrid(7)), (other: number): [number, number] => {
+				return [value2, other] satisfies [number, number];
+			});
+		}, (): Remade<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): MapIter<number, [number, number]>;
+		}["call"]> => {
+			const made: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+			return make();
+		});
+	};
+	const pairs: [number, number][] = Iter.collectVec(Iter.flatMap<number, MapIter<number, [number, number]>, [number, number]>(s, make(), "keeps"), void 0, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(f32, f32)",
+		identity: "5a92dcc594e7e63954a7d3b4aa72b196",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [string] = [shown<number, MapIter<[number, number], number>>(Iter.map(Vec.iter(pairs), (parameter: [number, number]): number => {
+		let value3!: number;
+		let other2!: number;
+		const patternValue2 = parameter;
+		true && (value3 = patternValue2[0], true) && (other2 = patternValue2[1], true);
+		return Kernels.f32Atan2(value3, other2);
+	}), F32.LowerExp, {
+		next: (iterator: MapIter<[number, number], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number, number], number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		}
+	})] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["atan2 ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [shown<number, MapIter<[number, number], number>>(Iter.map(Vec.iter(pairs), (parameter2: [number, number]): number => {
+		let value4!: number;
+		let other3!: number;
+		const patternValue3 = parameter2;
+		true && (value4 = patternValue3[0], true) && (other3 = patternValue3[1], true);
+		return Kernels.f32Log(value4, other3);
+	}), F32.LowerExp, {
+		next: (iterator: MapIter<[number, number], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number, number], number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
+		}
+	})] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["log ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string] = [shown<number, MapIter<[number, number], number>>(Iter.map(Vec.iter(pairs), (parameter3: [number, number]): number => {
+		let value5!: number;
+		let other4!: number;
+		const patternValue4 = parameter3;
+		true && (value5 = patternValue4[0], true) && (other4 = patternValue4[1], true);
+		return Kernels.f32Powf(value5, other4);
+	}), F32.LowerExp, {
+		next: (iterator: MapIter<[number, number], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number, number], number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+				return IntegerCrossing.wideHybrid(crossed10);
+			}, (crossed11) => {
+				return Option.map(crossed11, (crossed12) => {
+					return IntegerCrossing.wideHybrid(crossed12);
+				});
+			});
+		}
+	})] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["powf ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const wide: number[] = Iter.collectVec(Iter.map(Vec.iter(values), (value6: number): number => {
+		return F64.Mul.mul(value6, 1.75);
+	}), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v5!: Arguments;
+	const args9: [string] = [shown<number, MapIter<number, number>>(Iter.map(Vec.iter(wide), (value7: number): number => {
+		return Kernels.f64Exp2(value7);
+	}), F64.LowerExp, {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+				return IntegerCrossing.wideHybrid(crossed13);
+			}, (crossed14) => {
+				return Option.map(crossed14, (crossed15) => {
+					return IntegerCrossing.wideHybrid(crossed15);
+				});
+			});
+		}
+	})] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["exp2 ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string] = [shown<number, MapIter<number, number>>(Iter.map(Iter.stepBy(Vec.iter(wide), IntegerCrossing.narrowHybrid(3)), (value8: number): number => {
+		return Kernels.f64MulAdd(value8, 1 / 3, -.1);
+	}), F64.LowerExp, {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+				return IntegerCrossing.wideHybrid(crossed16);
+			}, (crossed17) => {
+				return Option.map(crossed17, (crossed18) => {
+					return IntegerCrossing.wideHybrid(crossed18);
+				});
+			});
+		}
+	})] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["mul_add ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const tanh: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = (argument0_13: number): number => {
+		return Kernels.f32Tanh(argument0_13);
+	};
+	let v7!: Arguments;
+	const args13: [string] = [shown<number, ArrayIter<number>>(Vec.intoIter<number>(Vec.map([.25, 3] satisfies number[], tanh), void 0, "positional"), F32.LowerExp, {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+				return IntegerCrossing.wideHybrid(crossed19);
+			}, (crossed20) => {
+				return Option.map(crossed20, (crossed21) => {
+					return IntegerCrossing.wideHybrid(crossed21);
+				});
+			});
+		}
+	})] satisfies [string];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [bigint, string, string, string] = [
+		checksum([
+			104,
+			101,
+			108,
+			108,
+			111
+		]),
+		label(tally(2)),
+		label(tallyInside(3)),
+		label(tally(4))
+	] satisfies [bigint, string, string, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U64.Display.fmt),
+		Fmt.arg(args[1], Str.Display.fmt),
+		Fmt.arg(args[2], Str.Display.fmt),
+		Fmt.arg(args[3], Str.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const parcel: Parcel = update({
+		count: 4,
+		label: "parcel"
+	} satisfies Parcel);
+	let v2!: Arguments;
+	const args3: [number, string] = [parcel.count, parcel.label] satisfies [number, string];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let first: IslandValue = IslandValue.make("first");
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			IslandValue.rename(first, "renamed");
+			live = false;
+			const second: IslandValue = moved(first);
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					let v3!: Arguments;
+					const args5: [string] = [IslandValue.label(second)] satisfies [string];
+					const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["moved ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					live2 = false;
+					dropGlue0(second);
+					const last: IslandValue = IslandValue.make("last");
+					{
+						let unwound = false;
+						try {
+							let v4!: Arguments;
+							const args7: [string] = [IslandValue.label(last)] satisfies [string];
+							const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+							v4 = Fmt.compose(["leaving ", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+							let ticket!: number;
+							let another!: number;
+							let patternValue: [number, number] = [nextTicket(), nextTicket()] satisfies [number, number];
+							true && (ticket = patternValue[0], true) && (another = patternValue[1], true);
+							let v5!: Arguments;
+							const args9: [number, number, number] = [
+								ticketsHandedOut(),
+								ticket,
+								another
+							] satisfies [number, number, number];
+							const args10: Argument[] = [
+								Fmt.arg(args9[1], U32.Display.fmt),
+								Fmt.arg(args9[2], U32.Display.fmt),
+								Fmt.arg(args9[0], U32.Display.fmt)
+							] satisfies Argument[];
+							v5 = Fmt.compose([
+								"tickets: ",
+								" ",
+								", ",
+								" handed out\n"
+							], args10, [
+								{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 2,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}
+							]);
+							print(v5);
+							let v6!: Arguments;
+							const args11: [number, bigint, bigint, number, number, number] = [
+								sum({ 0: Vec.made([
+									1,
+									2,
+									3,
+									250
+								] satisfies number[], {
+									size: 1,
+									align: 1,
+									copy: true,
+									freeze: true,
+									name: "u8",
+									identity: "cfb1622e7734f8af272d8d182905dc25",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								}) } satisfies Bytes),
+								firstWord([
+									1,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									128,
+									9
+								] satisfies number[]),
+								firstWord([
+									1,
+									2,
+									3
+								] satisfies number[]),
+								firstHalf([
+									1,
+									2,
+									3
+								] satisfies number[]),
+								firstHalf([9] satisfies number[]),
+								tableSum(2)
+							] satisfies [number, bigint, bigint, number, number, number];
+							const args12: Argument[] = [
+								Fmt.arg(args11[0], U32.Display.fmt),
+								Fmt.arg(args11[1], U64.Display.fmt),
+								Fmt.arg(args11[2], U64.Display.fmt),
+								Fmt.arg(args11[3], U16.Display.fmt),
+								Fmt.arg(args11[4], U16.Display.fmt),
+								Fmt.arg(args11[5], U32.Display.fmt)
+							] satisfies Argument[];
+							v6 = Fmt.compose([
+								"",
+								" ",
+								" ",
+								" ",
+								" ",
+								" ",
+								"\n"
+							], args12, [
+								{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 2,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 3,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 4,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 5,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}
+							]);
+							print(v6);
+							kernels();
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue0(last);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue0(last);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(second);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(second);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue0(first);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue0(first);
+				}
+			}
+		}
+	}
+}

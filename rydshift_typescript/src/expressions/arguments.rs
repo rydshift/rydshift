@@ -10,6 +10,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::index::FunctionDeclaration;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
 use super::construction::mutable_slice_source;
 
@@ -29,6 +30,21 @@ impl<'a> TsCodegen<'_, 'a> {
             return value;
         };
         let value = self.hasher_argument(value, &declared, argument, call, callee, span);
+        let callable = self
+            .callable_parameter_type(&declared, callee.parent_generics, &callee.function.generics)
+            .is_some();
+        let value = match &argument.ty {
+            ty if callable && self.generic_reference(ty) => {
+                self.js.call(self.runtime(RuntimeValue::Deref), [value])
+            }
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if callable && self.reference_is_boxed(pointee) => {
+                self.js.member(value, ReferenceField::Value.as_str())
+            }
+            _ => value,
+        };
         if !matches!(
             declared.as_ref(),
             Type::Reference { mutable: true, pointee }

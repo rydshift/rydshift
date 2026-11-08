@@ -10,7 +10,7 @@ use rydshift_ir::host::{HostCall, HostPlatform};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::StdType;
 
-use super::conversion::{holds_arguments, holds_token, unreceivable};
+use super::conversion::{flattenable_arguments, holds_arguments, unreceivable};
 use crate::resolve::body::BodyResolver;
 use crate::resolve::calls::{CallOperands, CallSite};
 use crate::resolve::host::attribute::{Binding, HostItem, HostTypeKind, WebItem};
@@ -85,7 +85,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             call.operation,
             WebOperation::Runtime(RuntimeOperation::SpawnWorker)
         ) {
-            let Some(entry) = self.worker_entry(&operands, generic_args, span) else {
+            let Some(entry) = self.worker_entry(generic_args, span) else {
                 return self.unsupported_value(site);
             };
             if let Some(operand) = call.operands.get_mut(1) {
@@ -245,13 +245,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 let mut operands = Vec::new();
                 for input in inputs {
                     let operand = resolver.conversion(*input, span)?;
-                    if !matches!(operand, Conversion::Token) && holds_token(&operand) {
-                        resolver.error(
-                            span,
-                            format!("rydshift: `{input}` holds a feature's token, which is never handed to the platform"),
-                        );
-                        return None;
-                    }
                     operands.push(operand);
                 }
                 operands
@@ -289,8 +282,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         // A struct of the operation's arguments is handed as those arguments: it is the last
         // operand, and nothing else holds one.
         let misplaced = match operands.split_last() {
-            Some((Conversion::Arguments { fields, .. }, leading)) => {
-                fields.iter().chain(leading).any(holds_arguments)
+            Some((last @ Conversion::Arguments { .. }, leading)) => {
+                !flattenable_arguments(last) || leading.iter().any(holds_arguments)
             }
             Some((last, leading)) => holds_arguments(last) || leading.iter().any(holds_arguments),
             None => false,

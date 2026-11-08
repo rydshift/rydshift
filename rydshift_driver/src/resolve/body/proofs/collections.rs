@@ -7,6 +7,7 @@ use rustc_middle::ty::{TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::{Span, sym};
 use rydshift_ir::call::Proof;
 use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{StdTrait, StdType};
 
@@ -16,6 +17,38 @@ use crate::resolve::layouts::DemandKind;
 use crate::resolve::paths::std_path;
 
 impl<'tcx> ProofCx<'_, 'tcx> {
+    /// Extra evidence an operator on borrowed sets needs to build its owned output.
+    pub(super) fn set_operation(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Option<(Vec<Proof>, Option<LayoutSite>)> {
+        if !matches!(
+            StdTrait::parse(&std_path(self.resolver.tcx, selected.def_id)),
+            Some(StdTrait::Binary(
+                BinaryOp::BitAnd | BinaryOp::BitOr | BinaryOp::BitXor | BinaryOp::Sub
+            ))
+        ) {
+            return None;
+        }
+        let collection = match selected.self_ty().kind() {
+            TyKind::Ref(_, collection, _) => *collection,
+            _ => return None,
+        };
+        let TyKind::Adt(adt, arguments) = collection.kind() else {
+            return None;
+        };
+        let kind = match StdType::parse(&std_path(self.resolver.tcx, adt.did())) {
+            Some(StdType::HashSet) => CollectionKind::HashSet,
+            Some(StdType::BTreeSet) => CollectionKind::BTreeSet,
+            Some(_) | None => return None,
+        };
+        let element = arguments.types().next()?;
+        let mut proofs = self.building_proofs(kind, element, span);
+        proofs.extend(self.gathered_hasher_proofs(collection, span));
+        Some((proofs, self.building_layouts(kind, collection, span)))
+    }
+
     /// The records a collection is built with: how its keys or elements hash and compare.
     fn construction_proofs(
         &self,
@@ -166,22 +199,31 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             }
             _ => selected.self_ty(),
         };
-        // A vector grows by the layout of its elements.
+        // A vector, a boxed slice and a cow of a slice grow the vector that owns their elements.
         if let TyKind::Adt(adt, arguments) = collection.kind()
-            && StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::Vec)
+            && matches!(
+                StdType::parse(&std_path(tcx, adt.did())),
+                Some(StdType::Vec | StdType::Box | StdType::Cow)
+            )
         {
-            let element = arguments.types().next()?;
+            let held = arguments.types().next()?;
+            let element = match held.kind() {
+                TyKind::Slice(element) => *element,
+                _ if StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::Vec) => held,
+                _ => return None,
+            };
             return Some((
                 Vec::new(),
                 Some(self.resolver.growth_layout_site(self.owner, span, element)),
             ));
         }
-        // Any other collection is built with nothing beside its values.
+        // Other standard impls keep their own bounds, such as every field's `Default` and
+        // `Extend` for a tuple.
         let (Some(kind), TyKind::Adt(_, arguments)) = (
             CollectionKind::of(&self.ty(collection, span)),
             collection.kind(),
         ) else {
-            return Some((Vec::new(), None));
+            return None;
         };
         let Some(element) = arguments.types().next() else {
             return Some((Vec::new(), None));

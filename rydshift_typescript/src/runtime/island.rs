@@ -31,6 +31,7 @@ pub enum IslandMember {
     Unit,
     Vec,
     OwnedVec,
+    HashMap,
     Array,
     Option,
     Result,
@@ -68,6 +69,7 @@ impl IslandMember {
             Self::Unit => "unit",
             Self::Vec => "vec",
             Self::OwnedVec => "ownedVec",
+            Self::HashMap => "hashMap",
             Self::Array => "array",
             Self::Option => "option",
             Self::Result => "result",
@@ -83,7 +85,7 @@ impl IslandMember {
     }
 }
 
-/// The module an island for `wasm32-wasip1` takes its host from.
+/// The module an island takes its system interface from.
 const WASI_MODULE: &str = "wasi_snapshot_preview1";
 
 /// A function of the system interface the runtime gives an island.
@@ -199,11 +201,12 @@ impl CodecMethod {
 }
 
 /// The codec of a scalar in the namespace, for a program holding its integers as `holding`. A
-/// value as wide as a pointer has none: it is not the same value in a WebAssembly island as in
-/// the program. One of 128 bits has a codec that writes and reads it as bytes only.
-pub const fn codec(scalar: Scalar, holding: IntegerHolding) -> Option<&'static str> {
+/// value as wide as a pointer is 64 bits in an island, as where its crate was analysed, and
+/// crosses as one held the program's way. One of 128 bits has a codec that writes and reads it
+/// as bytes only.
+pub const fn codec(scalar: Scalar, holding: IntegerHolding) -> &'static str {
     let number = matches!(holding, IntegerHolding::Number);
-    Some(match scalar {
+    match scalar {
         Scalar::Bool => "bool",
         Scalar::Char => "char",
         Scalar::Int(IntType::I8) => "i8",
@@ -222,6 +225,15 @@ pub const fn codec(scalar: Scalar, holding: IntegerHolding) -> Option<&'static s
         Scalar::Int(IntType::I128) => "i128",
         Scalar::Int(IntType::U128) if number => "u128Number",
         Scalar::Int(IntType::U128) => "u128",
-        Scalar::Int(IntType::Isize | IntType::Usize) => return None,
-    })
+        Scalar::Int(IntType::Usize) => match holding {
+            IntegerHolding::Exact => "usize",
+            IntegerHolding::Bigint => "u64",
+            IntegerHolding::Number => "u64Number",
+        },
+        Scalar::Int(IntType::Isize) => match holding {
+            IntegerHolding::Exact => "isize",
+            IntegerHolding::Bigint => "i64",
+            IntegerHolding::Number => "i64Number",
+        },
+    }
 }

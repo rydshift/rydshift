@@ -1,5 +1,7 @@
 use std::cmp::Reverse;
+use std::collections::hash_map::{DefaultHasher, RandomState};
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, VecDeque};
+use std::hash::BuildHasherDefault;
 use std::ops::Deref;
 
 struct BorrowedPart([i32; 2]);
@@ -17,6 +19,15 @@ pub struct Key {
 }
 
 struct Separator(String);
+
+#[derive(Eq, Ord, PartialEq, PartialOrd)]
+struct Dropped(i32);
+
+impl Drop for Dropped {
+    fn drop(&mut self) {
+        println!("drop tree {}", self.0);
+    }
+}
 
 impl Deref for Separator {
     type Target = str;
@@ -88,6 +99,18 @@ fn increment_first(values: &mut [i32]) {
 }
 
 pub fn main() {
+    println!("{:?}", RandomState::new());
+    println!("{:?}", BuildHasherDefault::<DefaultHasher>::default());
+    {
+        let mut map: BTreeMap<Dropped, Dropped> = Default::default();
+        map.insert(Dropped(1), Dropped(10));
+        println!("default tree map {}", map.len());
+    }
+    {
+        let mut set: BTreeSet<Dropped> = Default::default();
+        set.insert(Dropped(2));
+        println!("default tree set {}", set.len());
+    }
     println!("vector_edits = {:?}", vector_edits());
     let mut values = vec![5, 1, 4, 2, 3];
     println!("pop = {:?}", values.pop());

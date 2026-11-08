@@ -71,9 +71,11 @@ impl MainActorItems {
     /// Whether `named` names an item of the main actor's or a type that puts code there.
     fn names_main(&self, named: &BTreeSet<SymbolId>) -> bool {
         self.calls_main(named)
-            || named
-                .iter()
-                .any(|symbol| self.glued.contains(symbol) || self.bound.contains(symbol))
+            || named.iter().any(|symbol| {
+                self.glued.contains(symbol)
+                    || self.bound.contains(symbol)
+                    || self.made_on_main.contains(symbol)
+            })
     }
 
     /// Whether `named` calls code of the main actor's or uses a conformance isolated to it.

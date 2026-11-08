@@ -13,6 +13,7 @@ mod method_generics;
 mod projections;
 mod promised;
 pub(super) mod substitutions;
+mod try_fold;
 
 use std::collections::HashMap;
 
@@ -34,6 +35,7 @@ use super::body::Dest;
 use super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
 use super::names::{Positional, value_case};
 use super::runtime::RuntimeType;
+use super::types::held_as_runtime_hasher;
 use crate::decisions::Decided;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
@@ -147,45 +149,36 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             output: Box::new(output.clone()),
             captures: Captures::None,
             cloning: Cloning::Shares,
-            caller: CallerTracking::Own,
+            // Generic code hands the location to whatever callable it is given, which a
+            // `#[track_caller]` closure takes.
+            caller: CallerTracking::Tracked,
         })
     }
 
+    /// Whether a parameter or result of type `ty`, of an item with these generics, is held as
+    /// the runtime's hasher: a type parameter bound by `Hasher`, the hasher a `BuildHasher`
+    /// makes where no equality fixes it, or a borrow of either.
     pub(crate) fn hasher_parameter(
         &self,
         ty: &Type,
         parent: Option<&Generics>,
         own: &Generics,
     ) -> bool {
-        let parameter = match ty {
-            Type::Parameter(parameter) => parameter,
-            Type::Reference { pointee, .. } => {
-                let Type::Parameter(parameter) = pointee.as_ref() else {
-                    return false;
-                };
-                parameter
-            }
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Host(_)
-            | Type::Adt(..)
-            | Type::Std(_, _)
-            | Type::Projection { .. } => return false,
+        let peeled = match ty {
+            Type::Reference { pointee, .. } => pointee.as_ref(),
+            other => other,
         };
-        parent
-            .into_iter()
+        let generics = || parent.into_iter().chain(std::iter::once(own));
+        if held_as_runtime_hasher(peeled) {
+            return !generics()
+                .flat_map(|generics| &generics.projections)
+                .any(|equality| equality.projection == *peeled);
+        }
+        let Type::Parameter(parameter) = peeled else {
+            return false;
+        };
+        generics()
             .flat_map(|generics| &generics.bounds)
-            .chain(&own.bounds)
             .any(|bound| {
                 bound.self_ty == Type::Parameter(parameter.clone())
                     && bound.trait_id == TraitId::Std(StdTrait::Hasher)
@@ -194,7 +187,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
 
     /// Starts the code of `body`, a function's or a constant's: none of the locals, flags and
     /// dictionaries of the last body it compiled.
-    fn start_body(&self, body: &'ir Body) {
+    pub(crate) fn start_body(&self, body: &'ir Body) {
         *self.locals.borrow_mut() = HashMap::new();
         self.drop_flags.borrow_mut().clear();
         self.part_flags.borrow_mut().clear();
@@ -265,37 +258,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             Code::Body { params, body } => (params, body),
             Code::Island(island) => return self.island_binding(function, island),
         };
-        let is_try_fold = self
-            .krate
-            .symbols
-            .get(function.symbol)
-            .is_some_and(|symbol| symbol.name == "try_fold");
-        let try_fold = if is_try_fold {
-            match &function.output {
-                Type::Parameter(result) => parameters
-                    .get(1)
-                    .map(|initial| (result.clone(), initial.ty.clone())),
-                Type::Unit
-                | Type::Never
-                | Type::Bool
-                | Type::Char
-                | Type::Str
-                | Type::Int(_)
-                | Type::Float(_)
-                | Type::Projection { .. }
-                | Type::Reference { .. }
-                | Type::Tuple(_)
-                | Type::Array { .. }
-                | Type::Slice(_)
-                | Type::Function { .. }
-                | Type::TraitObject(_)
-                | Type::Host(_)
-                | Type::Adt(_, _)
-                | Type::Std(_, _) => None,
-            }
-        } else {
-            None
-        };
+        let try_fold = self.try_fold_override(function);
         self.try_fold.replace(try_fold);
         // A const parameter is bound under its own name, which no temporary may take.
         for param in parent

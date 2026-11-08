@@ -1,0 +1,2181 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, I64, Isize, U8, U16, U32, Usize, F64, Char, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Vec, some, panicArguments, unwinding, Option, Tuple, ref, RefRecord, deref, Discriminant, Layouts, Location, Waker, Cow } from "@rydshift/mirror";
+import type { DynBound, Result, Arguments, Argument, Ref, FmtError, SortLayout, Remade } from "@rydshift/mirror";
+import { Loud, impl0 as impl0_2, drop as drop_2 } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/trait_values.rs", 86, 9);
+const panicSite1 = Location.at("tooling/testground/src/trait_values.rs", 109, 9);
+const panicSite2 = Location.at("tooling/testground/src/trait_values.rs", 120, 9);
+const panicSite3 = Location.at("tooling/testground/src/trait_values.rs", 127, 5);
+const panicSite4 = Location.at("tooling/testground/src/trait_values.rs", 131, 5);
+const panicSite5 = Location.at("tooling/testground/src/trait_values.rs", 131, 14);
+const panicSite6 = Location.at("tooling/testground/src/trait_values.rs", 139, 41);
+const panicSite7 = Location.at("tooling/testground/src/trait_values.rs", 146, 13);
+const panicSite8 = Location.at("tooling/testground/src/trait_values.rs", 153, 23);
+const panicSite9 = Location.at("tooling/testground/src/trait_values.rs", 155, 13);
+const panicSite10 = Location.at("tooling/testground/src/trait_values.rs", 162, 13);
+const panicSite11 = Location.at("tooling/testground/src/trait_values.rs", 170, 11);
+const panicSite12 = Location.at("tooling/testground/src/trait_values.rs", 209, 9);
+const panicSite13 = Location.at("tooling/testground/src/trait_values.rs", 214, 9);
+const panicSite14 = Location.at("tooling/testground/src/trait_values.rs", 219, 9);
+const panicSite15 = Location.at("tooling/testground/src/trait_values.rs", 226, 5);
+const panicSite16 = Location.at("tooling/testground/src/trait_values.rs", 241, 13);
+const panicSite17 = Location.at("tooling/testground/src/trait_values.rs", 251, 24);
+function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1(value: Loud): void {
+	drop_2(value);
+}
+function dropGlue2(value: Counter): void {
+	drop(value);
+}
+type Marker = {};
+export function clone(self: Marker): Marker {
+	return self;
+}
+export function fmt(self: Marker, f: Formatter): Result<undefined, FmtError> {
+	return Formatter.writeStr(f, "Marker");
+}
+type Tagged<T> = {
+	id: number;
+	marker: undefined;
+};
+export function clone2<T>(self: Tagged<T>, dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): Tagged<T> {
+	return {
+		id: U8.Clone.clone(self.id),
+		marker: { clone: (value: unknown) => {
+			return void 0;
+		} }.clone(self.marker)
+	} satisfies Tagged<T>;
+}
+export function fmt2<T>(self: Tagged<T>, f: Formatter, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Tagged", ["id", "marker"], [self.id, self.marker], [U8.Debug, { fmt: (value: undefined, formatter: Formatter) => {
+		return Formatter.writeStr(formatter, "PhantomData<" + layout0.name + ">");
+	} }]);
+}
+function marked<T>(marker: undefined, layout0: SortLayout, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [undefined] = [marker] satisfies [undefined];
+	const args2: Argument[] = [Fmt.arg(args[0], { fmt: (value: undefined, formatter: Formatter) => {
+		return Formatter.writeStr(formatter, "PhantomData<" + layout0.name + ">");
+	} }.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function tagged<T>(id: number, drop0?: (value: T) => void): Tagged<T> {
+	return {
+		id,
+		marker: void 0
+	} satisfies Tagged<T>;
+}
+function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): RustString {
+	return marked<T[]>(void 0, Layouts.laid({
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		}
+	}, false, true, [
+		"alloc::vec::Vec<",
+		layout0,
+		">"
+	]), (value: T[]): void => {
+		dropGlue0(value, drop0);
+	});
+}
+function phantoms(): undefined {
+	let v!: Arguments;
+	const args: [undefined, undefined, undefined] = [
+		void 0,
+		void 0,
+		void 0
+	] satisfies [undefined, undefined, undefined];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], { fmt: (value: undefined, formatter: Formatter) => {
+			return Formatter.writeStr(formatter, "PhantomData<" + "u8" + ">");
+		} }.fmt),
+		Fmt.arg(args[1], { fmt: (value: undefined, formatter: Formatter) => {
+			return Formatter.writeStr(formatter, "PhantomData<" + "alloc::string::String" + ">");
+		} }.fmt),
+		Fmt.arg(args[2], { fmt: (value: undefined, formatter: Formatter) => {
+			return Formatter.writeStr(formatter, "PhantomData<" + "alloc::vec::Vec<core::option::Option<i32>>" + ">");
+		} }.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [undefined, undefined, undefined, undefined] = [
+		void 0,
+		void 0,
+		void 0,
+		void 0
+	] satisfies [undefined, undefined, undefined, undefined];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], { fmt: (value: undefined, formatter: Formatter) => {
+			return Formatter.writeStr(formatter, "PhantomData<" + "&str" + ">");
+		} }.fmt),
+		Fmt.arg(args3[1], { fmt: (value: undefined, formatter: Formatter) => {
+			return Formatter.writeStr(formatter, "PhantomData<" + "(u8, char)" + ">");
+		} }.fmt),
+		Fmt.arg(args3[2], { fmt: (value: undefined, formatter: Formatter) => {
+			return Formatter.writeStr(formatter, "PhantomData<" + "[u16; 3]" + ">");
+		} }.fmt),
+		Fmt.arg(args3[3], { fmt: (value: undefined, formatter: Formatter) => {
+			return Formatter.writeStr(formatter, "PhantomData<" + "testground::trait_values::Marker" + ">");
+		} }.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const markedCopy: Tagged<Marker> = tagged<Marker>(7);
+	const copy: Tagged<Marker> = markedCopy;
+	const copied2: Tagged<Marker> = {
+		id: copy.id,
+		marker: copy.marker
+	} satisfies Tagged<Marker>;
+	let v3!: Arguments;
+	const args5: [number, Tagged<Marker>] = [copied2.id, markedCopy] satisfies [number, Tagged<Marker>];
+	const args6: Argument[] = [Fmt.arg(args5[1], impl6<Marker>(impl3, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "testground::trait_values::Marker",
+		identity: "caac8364c4b68e9a890a87f26075b2ac",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).fmt), Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Tagged<Marker>] = [markedCopy] satisfies [Tagged<Marker>];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl6<Marker>(impl3, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "testground::trait_values::Marker",
+		identity: "caac8364c4b68e9a890a87f26075b2ac",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [undefined, Option<undefined>] = [void 0, some(copied2.marker)] satisfies [undefined, Option<undefined>];
+	const args10: Argument[] = [Fmt.arg(args9[0], { fmt: (value: undefined, formatter: Formatter) => {
+		return Formatter.writeStr(formatter, "PhantomData<" + "testground::trait_values::Marker" + ">");
+	} }.fmt), Fmt.arg(args9[1], Option.Debug({ fmt: (value: undefined, formatter: Formatter) => {
+		return Formatter.writeStr(formatter, "PhantomData<" + "testground::trait_values::Marker" + ">");
+	} }).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"[",
+		"] ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 40,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [RustString, RustString, RustString] = [
+		marked<number>(void 0, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		marked<RustString>(void 0, {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		marked<Option<[number, string]>>(void 0, {
+			size: 24,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<(u8, &str)>",
+			identity: "02beda352f30b90480a079a5fe87eae8",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		})
+	] satisfies [RustString, RustString, RustString];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], RustString.Display.fmt),
+		Fmt.arg(args11[1], RustString.Display.fmt),
+		Fmt.arg(args11[2], RustString.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	const three: Tagged<bigint> = tagged<bigint>(3);
+	let v7!: Arguments;
+	const args13: [number, Tagged<string>, RustString, Tagged<bigint>] = [
+		three.id,
+		{
+			id: 1,
+			marker: void 0
+		} satisfies Tagged<string>,
+		nested<number>({
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		three
+	] satisfies [number, Tagged<string>, RustString, Tagged<bigint>];
+	const args14: Argument[] = [
+		Fmt.arg(args13[3], impl6<bigint>(I64.Debug, {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "i64",
+			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}).fmt),
+		Fmt.arg(args13[0], U8.Display.fmt),
+		Fmt.arg(args13[1], impl6<string>(Char.Debug, {
+			size: 4,
+			align: 4,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
+			copy: true,
+			freeze: true,
+			name: "char",
+			identity: "e866b71937db8ff78d5e938f3bd33ce0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}).fmt),
+		Fmt.arg(args13[2], RustString.Display.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	return;
+}
+export function next(value2: number): number {
+	return U8.Add.add(value2, 1, panicSite0);
+}
+export function value(): number {
+	return 2;
+}
+export function apply<
+	Self,
+	Function extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]
+>(function_: Function, dictionary3: DynBound<Self, {
+	"apply"(arg0: Function): number;
+}, {
+	"apply"(arg0: Function): number;
+}>, drop0?: (value: Self) => void, drop1?: (value: Function) => void): number {
+	{
+		let unwound = false;
+		try {
+			return function_(1, panicSite1, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop1 !== void 0) {
+					drop1(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop1 !== void 0) {
+					drop1(function_);
+				}
+			}
+		}
+	}
+}
+export function addThree<
+	Self,
+	T
+>(first: T, second: T, third: T, dictionary2: {
+	readonly add: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, dictionary3: {
+	readonly clone: (value: T) => T;
+}, dictionary4: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary5: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary6: DynBound<Self, {
+	"addThree"(arg0: T, arg1: T, arg2: T): T;
+}, {
+	"addThree"(arg0: T, arg1: T, arg2: T): T;
+}>, drop0?: (value: Self) => void): T {
+	return dictionary2.add(dictionary2.add(dictionary3.clone(first), dictionary3.clone(second), panicSite2), dictionary3.clone(third), panicSite2);
+}
+function apply2<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, value2: number, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return function_(value2, panicSite3, Location.std().library.fnCall);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			}
+		}
+	}
+}
+function twice<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(next2: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return I32.Add.add(deref(ref(() => {
+				return next2;
+			}, (value2: F) => {
+				next2 = value2;
+			}))(panicSite4, Location.std().library.fnMutCallMut), deref(ref(() => {
+				return next2;
+			}, (value3: F) => {
+				next2 = value3;
+			}))(panicSite5, Location.std().library.fnMutCallMut), panicSite4);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(next2);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(next2);
+				}
+			}
+		}
+	}
+}
+function protocols(): undefined {
+	let v!: Arguments;
+	const args: [number, number, number] = [
+		next(1),
+		value(),
+		apply<undefined, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>((value2: number): number => {
+			return I32.Add.add(value2, 2, panicSite6);
+		}, impl9<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>())
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U8.Display.fmt),
+		Fmt.arg(args[1], U8.Display.fmt),
+		Fmt.arg(args[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const held: Loud = { 0: "callable capture" } satisfies Loud;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			live = false;
+			const make = (held2: Loud): Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((value3: number): number => {
+					let v3!: Arguments;
+					const args3: [string] = [Loud.name(held2)] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["call ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					return I32.Add.add(value3, 3, panicSite7);
+				}, (): void => {
+					if (owned) {
+						dropGlue1(held2);
+					}
+				}), (): Remade<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]> => {
+					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue1], Location.std().library.closureCloneCapture).clone([held2]);
+					return make(made2[0]);
+				});
+			};
+			const args5: [number] = [apply<undefined, Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>>(make(held), impl9<Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>>((value: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>): void => {
+				Closure.drop(value);
+			}), void 0, (value: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>): void => {
+				Closure.drop(value);
+			})] satisfies [number];
+			const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			let count: number = 0;
+			let v4!: Arguments;
+			const args7: [number, number, number] = [
+				addThree<undefined, number>(1, 2, 3, I32.Add, I32.Clone, I32.Clone, I32.Debug, impl10(I32.Add, I32.Clone, I32.Clone, I32.Debug)),
+				apply2<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]>((value4: number): number => {
+					return I32.Mul.mul(value4, 2, panicSite8);
+				}, 21),
+				twice<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>((): number => {
+					count = I32.add(count, 1, panicSite9);
+					return count;
+				})
+			] satisfies [number, number, number];
+			const args8: Argument[] = [
+				Fmt.arg(args7[0], I32.Display.fmt),
+				Fmt.arg(args7[1], I32.Display.fmt),
+				Fmt.arg(args7[2], I32.Display.fmt)
+			] satisfies Argument[];
+			v4 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args8, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v4);
+			let v5!: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			let total: number = 0;
+			const make2 = (total2: number): Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> => {
+				return Closure.remade((): number => {
+					total2 = I32.add(total2, 5, panicSite10);
+					return total2;
+				}, (): Remade<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]> => {
+					const made3: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([total2]);
+					return make2(made3[0]);
+				});
+			};
+			v5 = make2(total);
+			let step2: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = v5;
+			let v6!: Arguments;
+			const args9: [number, number, RustString] = [
+				ref(() => {
+					return step2;
+				}, (value5: Remade<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>) => {
+					step2 = value5;
+				}).v(),
+				ref(() => {
+					return step2;
+				}, (value6: Remade<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>) => {
+					step2 = value6;
+				}).v(),
+				RustString.pushStr(RustString.from("a"), "b")
+			] satisfies [number, number, RustString];
+			const args10: Argument[] = [
+				Fmt.arg(args9[0], I32.Display.fmt),
+				Fmt.arg(args9[1], I32.Display.fmt),
+				Fmt.arg(args9[2], RustString.Display.fmt)
+			] satisfies Argument[];
+			v6 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args10, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v6);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(held);
+				}
+			}
+		}
+	}
+}
+function cloned<T>(value2: T, dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): T {
+	return dictionary1.clone(value2, panicSite11);
+}
+function copied<T>(value2: T, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): T {
+	return dictionary1.clone(value2);
+}
+function show<T>(value2: T, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [T] = [value2] satisfies [T];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt), Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" | ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value2);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value2);
+				}
+			}
+		}
+	}
+}
+function showArguments(value2: Arguments): undefined {
+	show<Arguments>(copied<Arguments>(value2, Fmt.Clone, Fmt.Clone), Fmt.Debug, Fmt.Display);
+	show<Arguments>(cloned<Arguments>(value2, Fmt.Clone), Fmt.Debug, Fmt.Display);
+	return;
+}
+function showLocation(caller0: Location): undefined {
+	const location: Location = caller0;
+	show<Location>(copied<Location>(location, Location.Clone, RefRecord.cloneShared<Location>()), Location.Debug, RustString.unspecialized(Location.Display));
+	show<Location>(cloned<Location>(location, RefRecord.cloneShared<Location>()), Location.Debug, RustString.unspecialized(Location.Display));
+	return;
+}
+type Counter = {
+	0: number;
+};
+export function drop(self: Counter): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop counter at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function step(self: Counter): number {
+	self[0] = U32.add(self[0], 1, panicSite12);
+	return self[0];
+}
+export function peek(self: Counter): number {
+	return U32.Mul.mul(self[0], 10, panicSite13);
+}
+export function finish(self: Counter): number {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [number] = [self[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["finishing at ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return U32.Add.add(self[0], 100, panicSite14);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(self);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(self);
+			}
+		}
+	}
+}
+function runtimeValues(): undefined {
+	showArguments(Fmt.compose(["fixed"], [], []));
+	showArguments(Fmt.compose(["value 7"], [], []));
+	showLocation(panicSite15);
+	Waker.wake(deref(cloned<Waker>(Waker.noop(), Waker.Clone)));
+	const vt = impl12;
+	let boxed: Dyn<{
+		"step"(arg0: unknown): number;
+		"peek"(arg0: unknown): number;
+		"finish"(arg0: unknown): number;
+	} & {
+		readonly Step: {
+			"step"(arg0: unknown): number;
+			"peek"(arg0: unknown): number;
+			"finish"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}> = {
+		data: { 0: 0 } satisfies Counter,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "testground::trait_values::Counter",
+			identity: "e9fa1dd98b977183dd6bad183e14ecb2",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Step: vt,
+			[Dyn.DROP_GLUE]: dropGlue2
+		}
+	};
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const dyn: Dyn<{
+				"step"(arg0: unknown): number;
+				"peek"(arg0: unknown): number;
+				"finish"(arg0: unknown): number;
+			} & {
+				readonly Step: {
+					"step"(arg0: unknown): number;
+					"peek"(arg0: unknown): number;
+					"finish"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}> = deref(boxed);
+			const s: number = dyn.vtable.step(dyn.data);
+			const dyn2: Dyn<{
+				"step"(arg0: unknown): number;
+				"peek"(arg0: unknown): number;
+				"finish"(arg0: unknown): number;
+			} & {
+				readonly Step: {
+					"step"(arg0: unknown): number;
+					"peek"(arg0: unknown): number;
+					"finish"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}> = deref(boxed);
+			const args: [number, number] = [s, dyn2.vtable.step(dyn2.data)] satisfies [number, number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let tmp!: Counter | undefined;
+			{
+				let unwound = false;
+				try {
+					const t: Counter = { 0: 7 } satisfies Counter;
+					tmp = t;
+					const vt2 = impl12;
+					const shared: Dyn<{
+						"step"(arg0: unknown): number;
+						"peek"(arg0: unknown): number;
+						"finish"(arg0: unknown): number;
+					} & {
+						readonly Step: {
+							"step"(arg0: unknown): number;
+							"peek"(arg0: unknown): number;
+							"finish"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}> = {
+						data: t,
+						layout: {
+							size: 4,
+							align: 4,
+							copy: false,
+							freeze: true,
+							name: "testground::trait_values::Counter",
+							identity: "e9fa1dd98b977183dd6bad183e14ecb2",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt2,
+							Step: vt2
+						}
+					};
+					let v2!: Arguments;
+					const dyn3: Dyn<{
+						"step"(arg0: unknown): number;
+						"peek"(arg0: unknown): number;
+						"finish"(arg0: unknown): number;
+					} & {
+						readonly Step: {
+							"step"(arg0: unknown): number;
+							"peek"(arg0: unknown): number;
+							"finish"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}> = deref(shared);
+					const s2: number = dyn3.vtable.peek(dyn3.data);
+					live = false;
+					const dyn4: Dyn<{
+						"step"(arg0: unknown): number;
+						"peek"(arg0: unknown): number;
+						"finish"(arg0: unknown): number;
+					} & {
+						readonly Step: {
+							"step"(arg0: unknown): number;
+							"peek"(arg0: unknown): number;
+							"finish"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}> = deref(boxed);
+					const args3: [number, number] = [s2, dyn4.vtable.finish(dyn4.data)] satisfies [number, number];
+					const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							dropGlue2(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							dropGlue2(tmp);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Dyn.drop(boxed);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Dyn.drop(boxed);
+				}
+			}
+		}
+	}
+}
+type Borrowed = {
+	0: number;
+};
+type Owned = {
+	0: Borrowed;
+};
+export function borrow(self: Owned): Borrowed {
+	if ({
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self[0][0], 0)) {
+		panicArguments(Fmt.compose(["borrow failed"], [], []), panicSite16);
+	}
+	return self[0];
+}
+export function toOwned(self: Borrowed): Owned {
+	return { 0: { 0: U8.Add.add(self[0], 1, panicSite17) } satisfies Borrowed } satisfies Owned;
+}
+function borrowed<
+	Value,
+	Associated0
+>(owned: Associated0, dictionary1: ({
+	readonly toOwned: (value: Value) => Associated0;
+} & {
+	readonly owned_0: {
+		"borrow"(value: Associated0): Value;
+	};
+}) & {
+	readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: Value) => void): Value {
+	return dictionary1.owned_0.borrow(owned);
+}
+function made<
+	Value,
+	Associated0
+>(value2: Value, dictionary1: ({
+	readonly toOwned: (value: Value) => Associated0;
+} & {
+	readonly owned_0: {
+		"borrow"(value: Associated0): Value;
+	};
+}) & {
+	readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: Value) => void): Associated0 {
+	return dictionary1.toOwned(value2);
+}
+function octal<Value>(value2: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value2] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function lowerHex<Value>(value2: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value2] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function upperHex<Value>(value2: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value2] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function binary<Value>(value2: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value2] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function lowerExp<Value>(value2: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value2] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function upperExp<Value>(value2: Value, dictionary1: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+}, drop0?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Value] = [value2] satisfies [Value];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+type Selected<T> = {
+	0: T;
+};
+const Selected = {
+	incremented: function(self: Selected<number>): number {
+		return Option.unwrapOr(U8.checkedAdd(self[0], INCREMENT()), 0);
+	},
+	incremented2: function(self: Selected<number>): number {
+		return Option.unwrapOr(U16.checkedAdd(self[0], INCREMENT2()), 0);
+	}
+};
+type ConstSelected = {};
+const ConstSelected = {
+	output: function(): number | bigint {
+		return OUTPUT();
+	},
+	output2: function(): number | bigint {
+		return OUTPUT2();
+	}
+};
+var INCREMENTCell: {
+	v: number;
+} | undefined;
+export function INCREMENT(): number {
+	if (INCREMENTCell === void 0) {
+		INCREMENTCell = { v: 3 };
+	}
+	return INCREMENTCell.v;
+}
+var INCREMENT2Cell: {
+	v: number;
+} | undefined;
+export function INCREMENT2(): number {
+	if (INCREMENT2Cell === void 0) {
+		INCREMENT2Cell = { v: 4 };
+	}
+	return INCREMENT2Cell.v;
+}
+var OUTPUTCell: {
+	v: number | bigint;
+} | undefined;
+export function OUTPUT(): number | bigint {
+	if (OUTPUTCell === void 0) {
+		OUTPUTCell = { v: 10 };
+	}
+	return OUTPUTCell.v;
+}
+var OUTPUT2Cell: {
+	v: number | bigint;
+} | undefined;
+export function OUTPUT2(): number | bigint {
+	if (OUTPUT2Cell === void 0) {
+		OUTPUT2Cell = { v: 20 };
+	}
+	return OUTPUT2Cell.v;
+}
+function ownedAndSelected(): undefined {
+	const local: Owned = made<Borrowed, Owned>({ 0: 4 } satisfies Borrowed, impl14);
+	let v!: Arguments;
+	const args: [string, number, number] = [
+		borrowed<string, RustString>(RustString.from("owned"), {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}),
+		local[0][0],
+		borrowed<Borrowed, Owned>(local, impl14)[0]
+	] satisfies [string, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], U8.Display.fmt),
+		Fmt.arg(args[2], U8.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const vt = U8.Octal;
+	const octalObject: unknown = {
+		data: 10,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Octal: vt
+		}
+	};
+	{
+		let unwound6 = false;
+		try {
+			const vt2 = U8.LowerHex;
+			const lowerHexObject: unknown = {
+				data: 26,
+				layout: {
+					size: 1,
+					align: 1,
+					copy: true,
+					freeze: true,
+					name: "u8",
+					identity: "cfb1622e7734f8af272d8d182905dc25",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					LowerHex: vt2
+				}
+			};
+			{
+				let unwound5 = false;
+				try {
+					const vt3 = U8.UpperHex;
+					const upperHexObject: unknown = {
+						data: 26,
+						layout: {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "cfb1622e7734f8af272d8d182905dc25",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt3,
+							UpperHex: vt3
+						}
+					};
+					{
+						let unwound4 = false;
+						try {
+							const vt4 = U8.Binary;
+							const binaryObject: unknown = {
+								data: 10,
+								layout: {
+									size: 1,
+									align: 1,
+									copy: true,
+									freeze: true,
+									name: "u8",
+									identity: "cfb1622e7734f8af272d8d182905dc25",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {
+									...vt4,
+									Binary: vt4
+								}
+							};
+							{
+								let unwound3 = false;
+								try {
+									const vt5 = F64.LowerExp;
+									const lowerExpObject: unknown = {
+										data: 12.5,
+										layout: {
+											size: 8,
+											align: 8,
+											copy: true,
+											freeze: true,
+											name: "f64",
+											identity: "ac4203ffdec97ce4180c889da671fbaf",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										},
+										vtable: {
+											...vt5,
+											LowerExp: vt5
+										}
+									};
+									{
+										let unwound2 = false;
+										try {
+											const vt6 = F64.UpperExp;
+											const upperExpObject: unknown = {
+												data: 12.5,
+												layout: {
+													size: 8,
+													align: 8,
+													copy: true,
+													freeze: true,
+													name: "f64",
+													identity: "ac4203ffdec97ce4180c889da671fbaf",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+												},
+												vtable: {
+													...vt6,
+													UpperExp: vt6
+												}
+											};
+											{
+												let unwound = false;
+												try {
+													let v2!: Arguments;
+													const args3: [RustString, RustString, RustString, RustString] = [
+														octal<unknown>(octalObject, Dyn.Octal as {
+															"fmt"(value: unknown, formatter: Formatter): unknown;
+														}, (value: unknown): void => {
+															Dyn.drop(value);
+														}),
+														lowerHex<unknown>(lowerHexObject, Dyn.LowerHex as {
+															"fmt"(value: unknown, formatter: Formatter): unknown;
+														}, (value: unknown): void => {
+															Dyn.drop(value);
+														}),
+														upperHex<unknown>(upperHexObject, Dyn.UpperHex as {
+															"fmt"(value: unknown, formatter: Formatter): unknown;
+														}, (value: unknown): void => {
+															Dyn.drop(value);
+														}),
+														binary<unknown>(binaryObject, Dyn.Binary as {
+															"fmt"(value: unknown, formatter: Formatter): unknown;
+														}, (value: unknown): void => {
+															Dyn.drop(value);
+														})
+													] satisfies [RustString, RustString, RustString, RustString];
+													const args4: Argument[] = [
+														Fmt.arg(args3[0], RustString.Display.fmt),
+														Fmt.arg(args3[1], RustString.Display.fmt),
+														Fmt.arg(args3[2], RustString.Display.fmt),
+														Fmt.arg(args3[3], RustString.Display.fmt)
+													] satisfies Argument[];
+													v2 = Fmt.compose([
+														"",
+														" ",
+														" ",
+														" ",
+														"\n"
+													], args4, [
+														{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 1,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 2,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 3,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}
+													]);
+													print(v2);
+													let v3!: Arguments;
+													const args5: [RustString, RustString] = [lowerExp<unknown>(lowerExpObject, Dyn.LowerExp as {
+														"fmt"(value: unknown, formatter: Formatter): unknown;
+													}, (value: unknown): void => {
+														Dyn.drop(value);
+													}), upperExp<unknown>(upperExpObject, Dyn.UpperExp as {
+														"fmt"(value: unknown, formatter: Formatter): unknown;
+													}, (value: unknown): void => {
+														Dyn.drop(value);
+													})] satisfies [RustString, RustString];
+													const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
+													v3 = Fmt.compose([
+														"",
+														" ",
+														"\n"
+													], args6, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}, {
+														arg: 1,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v3);
+													const incremented: {
+														"call"(arg0: Selected<number>, caller0?: Location, traitCaller?: Location): number;
+													}["call"] = Selected.incremented;
+													let v4!: Arguments;
+													const args7: [number, number, number, number] = [
+														Selected.incremented({ 0: 4 } satisfies Selected<number>),
+														INCREMENT(),
+														incremented({ 0: 5 } satisfies Selected<number>),
+														Selected.incremented2({ 0: 6 } satisfies Selected<number>)
+													] satisfies [number, number, number, number];
+													const args8: Argument[] = [
+														Fmt.arg(args7[0], U8.Display.fmt),
+														Fmt.arg(args7[1], U8.Display.fmt),
+														Fmt.arg(args7[2], U8.Display.fmt),
+														Fmt.arg(args7[3], U16.Display.fmt)
+													] satisfies Argument[];
+													v4 = Fmt.compose([
+														"",
+														" ",
+														" ",
+														" ",
+														"\n"
+													], args8, [
+														{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 1,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 2,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 3,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}
+													]);
+													print(v4);
+													let v5!: Arguments;
+													const args9: [number | bigint, number | bigint, number | bigint, number | bigint] = [
+														ConstSelected.output(),
+														OUTPUT(),
+														ConstSelected.output2(),
+														OUTPUT2()
+													] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
+													const args10: Argument[] = [
+														Fmt.arg(args9[0], Usize.Display.fmt),
+														Fmt.arg(args9[1], Usize.Display.fmt),
+														Fmt.arg(args9[2], Usize.Display.fmt),
+														Fmt.arg(args9[3], Usize.Display.fmt)
+													] satisfies Argument[];
+													v5 = Fmt.compose([
+														"",
+														" ",
+														" ",
+														" ",
+														"\n"
+													], args10, [
+														{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 1,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 2,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 3,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}
+													]);
+													print(v5);
+													return;
+												} catch (thrown) {
+													unwound = true;
+													unwinding(thrown, () => {
+														Dyn.drop(upperExpObject);
+													});
+													throw thrown;
+												} finally {
+													if (!unwound) {
+														Dyn.drop(upperExpObject);
+													}
+												}
+											}
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												Dyn.drop(lowerExpObject);
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												Dyn.drop(lowerExpObject);
+											}
+										}
+									}
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										Dyn.drop(binaryObject);
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										Dyn.drop(binaryObject);
+									}
+								}
+							}
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								Dyn.drop(upperHexObject);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								Dyn.drop(upperHexObject);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						Dyn.drop(lowerHexObject);
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						Dyn.drop(lowerHexObject);
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				Dyn.drop(octalObject);
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				Dyn.drop(octalObject);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	phantoms();
+	protocols();
+	runtimeValues();
+	ownedAndSelected();
+	return;
+}
+export function panicCaseLocalBorrow(): undefined {
+	const variant: Cow<Borrowed, Owned> = {
+		tag: "Owned",
+		0: { 0: { 0: 0 } satisfies Borrowed } satisfies Owned
+	};
+	const cow: Cow<Borrowed, Owned> = variant;
+	Cow.deref(cow, impl14);
+	return;
+}
+export const impl1 = { clone: (arg0: Marker, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Marker): Marker => {
+	return value;
+} };
+export const impl3 = { fmt: (arg0: Marker, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function impl4<T>(dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Tagged<T>, at?: Location) => Tagged<T>;
+} & {
+	"cloneFrom"?(target: Tagged<T>, source: Tagged<T>, at?: Location): undefined;
+} {
+	const record = { clone: (arg0: Tagged<T>, _at?: Location) => {
+		return clone2<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl5<T>(dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): {
+	readonly clone: (value: Tagged<T>, at?: Location) => Tagged<T>;
+} & {
+	"cloneFrom"?(target: Tagged<T>, source: Tagged<T>, at?: Location): undefined;
+} {
+	const record2 = { clone: (value: Tagged<T>): Tagged<T> => {
+		const copy: Tagged<T> = value;
+		return {
+			id: copy.id,
+			marker: copy.marker
+		} satisfies Tagged<T>;
+	} };
+	return record2;
+}
+export function impl6<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): {
+	"fmt"(value: Tagged<T>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record3 = { fmt: (arg0: Tagged<T>, arg1: Formatter) => {
+		return fmt2<T>(arg0, arg1, dictionary1, layout0, drop0);
+	} };
+	return record3;
+}
+export const impl7 = { next: (arg0: number) => {
+	return next(arg0);
+} };
+export const impl8 = { value: () => {
+	return value();
+} };
+export function impl9<Function extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(drop0?: (value: Function) => void): {
+	"apply"(arg0: Function): number;
+} {
+	const record4 = { apply: (arg0: Function) => {
+		return apply<undefined, Function>(arg0, record4, void 0, drop0);
+	} };
+	return record4;
+}
+export function impl10<T>(dictionary0: {
+	readonly add: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary3: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary4: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}): {
+	"addThree"(arg0: T, arg1: T, arg2: T): T;
+} {
+	const record5 = { addThree: (arg0: T, arg1: T, arg2: T) => {
+		return addThree<undefined, T>(arg0, arg1, arg2, dictionary0, dictionary2, dictionary3, dictionary4, record5);
+	} };
+	return record5;
+}
+export const impl12 = {
+	step: (arg0: Counter) => {
+		return step(arg0);
+	},
+	peek: (arg0: Counter) => {
+		return peek(arg0);
+	},
+	finish: (arg0: Counter) => {
+		return finish(arg0);
+	}
+};
+export const impl13 = { borrow: (arg0: Owned) => {
+	return borrow(arg0);
+} };
+export const impl14 = {
+	toOwned: (arg0: Borrowed) => {
+		return toOwned(arg0);
+	},
+	owned_0: impl13
+};

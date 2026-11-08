@@ -96,7 +96,7 @@ impl SwiftCodegen<'_> {
                 mutable: true,
                 pointee,
             } => Some(Runtime::MutRef.ty(vec![self.callee_type(pointee, instantiation, span)?])),
-            Type::Adt(_, parts) => {
+            Type::Adt(symbol, parts, _) => {
                 let Some(path) = self.context.index.type_path(self.context.krate, declared) else {
                     self.error(
                         span,
@@ -104,10 +104,26 @@ impl SwiftCodegen<'_> {
                     );
                     return None;
                 };
-                Some(SwiftType::Named {
-                    path,
-                    arguments: each(parts)?,
-                })
+                let Some(adt) = self.context.index.adt(*symbol) else {
+                    self.error(
+                        span,
+                        "rydshift: a type of the crate's the Swift back end cannot find",
+                    );
+                    return None;
+                };
+                let type_count = adt.type_argument_count();
+                let mut arguments = Vec::new();
+                for (param, part) in
+                    crate::generics::type_params(&adt.generics).zip(parts.iter().take(type_count))
+                {
+                    if !crate::generics::callables::erased_by(param, adt.generics.bounds.iter()) {
+                        arguments.push(self.callee_type(part, instantiation, span)?);
+                    }
+                }
+                for part in parts.iter().skip(type_count) {
+                    arguments.push(self.callee_type(part, instantiation, span)?);
+                }
+                Some(SwiftType::Named { path, arguments })
             }
             Type::Unit
             | Type::Never

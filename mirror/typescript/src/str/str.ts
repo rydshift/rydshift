@@ -1,4 +1,5 @@
-import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
+import { FORMATTED, LITERAL, panic, unwinding } from "../lang/panic.ts";
+import { drop as dropClosure } from "../lang/closure.ts";
 import type { Location } from "../lang/location.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import type { Option } from "../option/index.ts";
@@ -25,7 +26,7 @@ import {
   utf16IndexFromByte,
   utf8Bytes,
 } from "./utf8.ts";
-import { type ArrayIter, Iter, type UncountedIter } from "../iter/iter.ts";
+import { type ArrayIter, Iter, UncountedIter } from "../iter/iter.ts";
 import type { RangeBounds } from "../ops/range.ts";
 import { of, uncounted } from "../iter/sources.ts";
 import { chars } from "./iterators.ts";
@@ -394,11 +395,23 @@ export const find = (value: string, pattern: StrPattern): Option<number> =>
 export const rfind = (value: string, pattern: StrPattern): Option<number> =>
   findPattern(value, pattern, true);
 
+/**
+ * `str::split`: the pieces, the closure it splits by, where it is one, owned by the split, which
+ * drops it as a panic of it unwinds.
+ */
 export function split(
   value: string,
   pattern: StrPattern,
 ): UncountedIter<string> {
-  return uncounted(splitPattern(value, pattern));
+  const owned = typeof pattern === "function" ? pattern : undefined;
+  let pieces: string[];
+  try {
+    pieces = splitPattern(value, pattern);
+  } catch (error) {
+    unwinding(error, () => dropClosure(owned));
+    throw error;
+  }
+  return new UncountedIter(pieces, undefined, owned);
 }
 
 export function rsplit(

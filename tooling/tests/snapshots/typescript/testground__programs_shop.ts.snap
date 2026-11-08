@@ -1,0 +1,2419 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I64, Isize, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, deref, ParseIntError, Ordering, Discriminant, HashMap, BTreeMap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { DynBound, ErrorVtable, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/programs_shop.rs", 25, 69);
+const panicSite1 = Location.at("tooling/testground/src/programs_shop.rs", 79, 28);
+const panicSite2 = Location.at("tooling/testground/src/programs_shop.rs", 128, 9);
+const panicSite3 = Location.at("tooling/testground/src/programs_shop.rs", 184, 9);
+const panicSite4 = Location.at("tooling/testground/src/programs_shop.rs", 185, 9);
+const panicSite5 = Location.at("tooling/testground/src/programs_shop.rs", 358, 21);
+const panicSite6 = Location.at("tooling/testground/src/programs_shop.rs", 367, 13);
+const panicSite7 = Location.at("tooling/testground/src/programs_shop.rs", 368, 30);
+const panicSite8 = Location.at("tooling/testground/src/programs_shop.rs", 368, 13);
+const panicSite9 = Location.at("tooling/testground/src/programs_shop.rs", 371, 47);
+const panicSite10 = Location.at("tooling/testground/src/programs_shop.rs", 372, 13);
+const panicSite11 = Location.at("tooling/testground/src/programs_shop.rs", 378, 31);
+const panicSite12 = Location.at("tooling/testground/src/programs_shop.rs", 484, 9);
+function dropGlue0(value: [string, {
+	"call"(arg0: Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"kind"(arg0: unknown): string;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"summary"(arg0: unknown): RustString;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"kind"(arg0: unknown): string;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"summary"(arg0: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}>, caller0?: Location, traitCaller?: Location): boolean;
+}["call"]]): void {
+	Closure.drop(value[1]);
+}
+function dropGlue1(value: [string, {
+	"call"(arg0: Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"kind"(arg0: unknown): string;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"summary"(arg0: unknown): RustString;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"kind"(arg0: unknown): string;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"summary"(arg0: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}>, caller0?: Location, traitCaller?: Location): boolean;
+}["call"]][]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue2(value: Dyn<{
+	"ledger"(arg0: unknown): Ledger;
+	"ledgerMut"(arg0: unknown): Ledger;
+	"kind"(arg0: unknown): string;
+	"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"summary"(arg0: unknown): RustString;
+} & {
+	readonly Account: {
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"kind"(arg0: unknown): string;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"summary"(arg0: unknown): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+function dropGlue3(value: Result<bigint, Dyn<ErrorVtable>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+type Entry = {
+	readonly tag: "Deposit";
+	cents: bigint;
+	note: RustString;
+} | {
+	readonly tag: "Withdrawal";
+	cents: bigint;
+	note: RustString;
+} | {
+	readonly tag: "Interest";
+	cents: bigint;
+	rate: number;
+} | {
+	readonly tag: "Fee";
+	cents: bigint;
+};
+const Entry = {
+	signed: function(self: Entry): bigint {
+		let matched: boolean = false;
+		let cents!: bigint;
+		if (!matched && (false || true && self.tag === "Deposit" && (cents = self.cents, true) || true && self.tag === "Interest" && (cents = self.cents, true))) {
+			matched = true;
+			return cents;
+		}
+		let cents2!: bigint;
+		if (!matched && (false || true && self.tag === "Withdrawal" && (cents2 = self.cents, true) || true && self.tag === "Fee" && (cents2 = self.cents, true))) {
+			matched = true;
+			return I64.neg(cents2, panicSite0);
+		}
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	},
+	label: function(self: Entry): string {
+		let matched: boolean = false;
+		let note!: RustString;
+		if (!matched && (false || true && self.tag === "Deposit" && (note = self.note, true) || true && self.tag === "Withdrawal" && (note = self.note, true))) {
+			matched = true;
+			return note.text;
+		}
+		if (!matched && true && self.tag === "Interest") {
+			matched = true;
+			return "interest";
+		}
+		if (!matched && true && self.tag === "Fee") {
+			matched = true;
+			return "fee";
+		}
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+};
+export function fmt(self: Entry, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: bigint;
+	let __self1!: RustString;
+	if (!matched && true && self.tag === "Deposit" && (__self0 = self.cents, true) && (__self1 = self.note, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Deposit", ["cents", "note"], [__self0, __self1], [I64.Debug, RustString.Debug]);
+	}
+	let __self0_2!: bigint;
+	let __self1_2!: RustString;
+	if (!matched && true && self.tag === "Withdrawal" && (__self0_2 = self.cents, true) && (__self1_2 = self.note, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Withdrawal", ["cents", "note"], [__self0_2, __self1_2], [I64.Debug, RustString.Debug]);
+	}
+	let __self0_3!: bigint;
+	let __self1_3!: number;
+	if (!matched && true && self.tag === "Interest" && (__self0_3 = self.cents, true) && (__self1_3 = self.rate, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Interest", ["cents", "rate"], [__self0_3, __self1_3], [I64.Debug, F64.Debug]);
+	}
+	let __self0_4!: bigint;
+	if (!matched && true && self.tag === "Fee" && (__self0_4 = self.cents, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Fee", ["cents"], [__self0_4], [I64.Debug]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+type BankError = {
+	readonly tag: "InvalidAmount";
+	0: bigint;
+} | {
+	readonly tag: "InsufficientFunds";
+	available: bigint;
+	requested: bigint;
+} | {
+	readonly tag: "Overflow";
+};
+export function fmt2(self: BankError, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: bigint;
+	if (!matched && true && self.tag === "InvalidAmount" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "InvalidAmount", [__self0], [I64.Debug]);
+	}
+	let __self0_2!: bigint;
+	let __self1!: bigint;
+	if (!matched && true && self.tag === "InsufficientFunds" && (__self0_2 = self.available, true) && (__self1 = self.requested, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "InsufficientFunds", ["available", "requested"], [__self0_2, __self1], [I64.Debug, I64.Debug]);
+	}
+	if (!matched && true && self.tag === "Overflow") {
+		matched = true;
+		return Formatter.writeStr(f, "Overflow");
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function fmt3(self: BankError, formatter: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let cents!: bigint;
+	if (!matched && true && self.tag === "InvalidAmount" && (cents = self[0], true)) {
+		matched = true;
+		const s: Formatter = formatter;
+		let v!: Arguments;
+		const args: [bigint] = [cents] satisfies [bigint];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I64.Display).fmt)] satisfies Argument[];
+		v = Fmt.compose(["invalid amount: ", " cents"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s, v);
+	}
+	let available!: bigint;
+	let requested!: bigint;
+	if (!matched && true && self.tag === "InsufficientFunds" && (available = self.available, true) && (requested = self.requested, true)) {
+		matched = true;
+		const s2: Formatter = formatter;
+		let v2!: Arguments;
+		const args3: [bigint, bigint] = [available, requested] satisfies [bigint, bigint];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I64.Display).fmt), Fmt.arg(args3[1], RustString.unspecialized(I64.Display).fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"insufficient funds: ",
+			" available, ",
+			" requested"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s2, v2);
+	}
+	if (!matched && true && self.tag === "Overflow") {
+		matched = true;
+		return Formatter.writeFmt(formatter, Fmt.compose(["balance arithmetic overflow"], [], []));
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+type Ledger = {
+	owner: RustString;
+	balance: bigint;
+	entries: Entry[];
+};
+const Ledger = { record: function(self: Ledger, entry: Entry): Result<undefined, BankError> {
+	const cents: bigint = Entry.signed(entry);
+	if ({
+		...I64.PartialEq,
+		isEq: true
+	}.eq(cents, 0n)) {
+		return err(({
+			tag: "InvalidAmount",
+			0: cents
+		} satisfies BankError) as BankError);
+	}
+	const try_: Result<bigint, BankError> = Option.okOr(I64.checkedAdd(self.balance, cents), ({ tag: "Overflow" } satisfies BankError) as BankError);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const balance: bigint = try_.value;
+	if (Cmp.lt(I64.PartialOrd, balance, 0n)) {
+		return err(({
+			tag: "InsufficientFunds",
+			available: self.balance,
+			requested: I64.neg(cents, panicSite1)
+		} satisfies BankError) as BankError);
+	}
+	self.balance = balance;
+	Vec.push(self.entries, entry);
+	return ok(void 0);
+} };
+export function deposit<Self>(self: Self | Ref<Self>, cents: bigint, note: string, dictionary1: DynBound<Self, {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"kind"(arg0: Self): string;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"summary"(arg0: Self): RustString;
+}, {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"kind"(arg0: Self): string;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"summary"(arg0: Self): RustString;
+}>, drop0?: (value: Self) => void): Result<undefined, BankError> {
+	return Ledger.record(dictionary1.ledgerMut(self), ({
+		tag: "Deposit",
+		cents,
+		note: RustString.from(note)
+	} satisfies Entry) as Entry);
+}
+export function withdraw<Self>(self: Self | Ref<Self>, cents: bigint, note: string, dictionary1: DynBound<Self, {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"kind"(arg0: Self): string;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"summary"(arg0: Self): RustString;
+}, {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"kind"(arg0: Self): string;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"summary"(arg0: Self): RustString;
+}>, drop0?: (value: Self) => void): Result<undefined, BankError> {
+	return Ledger.record(dictionary1.ledgerMut(self), ({
+		tag: "Withdrawal",
+		cents,
+		note: RustString.from(note)
+	} satisfies Entry) as Entry);
+}
+export function summary<Self>(self: Self, dictionary1: DynBound<Self, {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"kind"(arg0: Self): string;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"summary"(arg0: Self): RustString;
+}, {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"kind"(arg0: Self): string;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"summary"(arg0: Self): RustString;
+}>, drop0?: (value: Self) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [string, RustString, RustString] = [
+		dictionary1.kind(self),
+		dictionary1.ledger(self).owner,
+		money(dictionary1.ledger(self).balance)
+	] satisfies [string, RustString, RustString];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], RustString.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		": ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = RustString.format(v2);
+	return v;
+}
+type Checking = {
+	ledger: Ledger;
+	free: number | bigint;
+	withdrawals: number | bigint;
+};
+const Checking = { purchase: function(self: Checking, cents: bigint, merchant: string): Result<undefined, BankError> {
+	const try_: Result<undefined, BankError> = withdraw<Checking>(self, cents, merchant, impl7);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	self.withdrawals = Usize.add(self.withdrawals, 1, panicSite2);
+	if (Cmp.gt(Usize.PartialOrd, self.withdrawals, self.free)) {
+		const try_2: Result<undefined, BankError> = Ledger.record(self.ledger, ({
+			tag: "Fee",
+			cents: 75n
+		} satisfies Entry) as Entry);
+		if (!try_2.ok) {
+			return err(try_2.error);
+		}
+		try_2.value;
+	}
+	return ok(void 0);
+} };
+export function ledger(self: Checking): Ledger {
+	return self.ledger;
+}
+export function ledgerMut(self: Checking): Ledger {
+	let v!: Ledger;
+	v = self.ledger;
+	return v;
+}
+export function kind(self: Checking): string {
+	return "checking";
+}
+type Savings = {
+	ledger: Ledger;
+	rate: number;
+};
+export function ledger2(self: Savings): Ledger {
+	return self.ledger;
+}
+export function ledgerMut2(self: Savings): Ledger {
+	let v!: Ledger;
+	v = self.ledger;
+	return v;
+}
+export function kind2(self: Savings): string {
+	return "savings";
+}
+function ledger3(owner: string, cents: bigint): Ledger {
+	return {
+		owner: RustString.from(owner),
+		balance: cents,
+		entries: Vec.made([({
+			tag: "Deposit",
+			cents,
+			note: RustString.from("opening")
+		} satisfies Entry) as Entry] satisfies Entry[], {
+			size: 40,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 3n
+			},
+			copy: false,
+			freeze: true,
+			name: "testground::programs_shop::Entry",
+			identity: "8e1b41c48b56a9ffd5fb549e33f65694",
+			discriminant: Discriminant.reader([
+				{
+					name: "Deposit",
+					value: 0
+				},
+				{
+					name: "Withdrawal",
+					value: 1
+				},
+				{
+					name: "Interest",
+					value: 2
+				},
+				{
+					name: "Fee",
+					value: 3
+				}
+			], Isize.Debug, Isize.Hash)
+		})
+	} satisfies Ledger;
+}
+function money(cents: bigint): RustString {
+	const c: boolean = Cmp.lt(I64.PartialOrd, cents, 0n);
+	let v3!: string;
+	if (c) {
+		v3 = "-";
+	} else {
+		let v4!: string;
+		v4 = "";
+		v3 = v4;
+	}
+	const sign: string = v3;
+	let v5!: RustString;
+	let v6!: Arguments;
+	const args: [bigint, bigint, string] = [
+		U64.div(I64.unsignedAbs(cents), 100n, panicSite3),
+		U64.rem(I64.unsignedAbs(cents), 100n, panicSite4),
+		sign
+	] satisfies [bigint, bigint, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], Str.Display.fmt),
+		Fmt.arg(args[0], U64.Display.fmt),
+		Fmt.arg(args[1], U64.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		"$",
+		".",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: true,
+			width: 2,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v5 = RustString.format(v6);
+	return v5;
+}
+type Rule = [string, {
+	"call"(arg0: Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"kind"(arg0: unknown): string;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"summary"(arg0: unknown): RustString;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"kind"(arg0: unknown): string;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"summary"(arg0: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}>, caller0?: Location, traitCaller?: Location): boolean;
+}["call"]];
+function bank(): Result<undefined, BankError> {
+	let checking: Checking = {
+		ledger: ledger3("Avery", 25000n),
+		free: 1,
+		withdrawals: 0
+	} satisfies Checking;
+	const try_: Result<undefined, BankError> = deposit<Checking>(checking, 2500n, "paycheck", impl7);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	const try_2: Result<undefined, BankError> = Checking.purchase(checking, 3499n, "grocer");
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	try_2.value;
+	const try_3: Result<undefined, BankError> = Checking.purchase(checking, 850n, "bookshop");
+	if (!try_3.ok) {
+		return err(try_3.error);
+	}
+	try_3.value;
+	let v!: Arguments;
+	const args: [Option<BankError>, Result<undefined, RustString>] = [Result.err(Checking.purchase(checking, 99999n, "spaceship")), Result.mapErr(deposit<Checking>(checking, 0n, "nothing", impl7), (error: BankError): RustString => {
+		return RustString.toString(error, impl3);
+	})] satisfies [Option<BankError>, Result<undefined, RustString>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(impl2).fmt), Fmt.arg(args[1], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let savings: Savings = {
+		ledger: ledger3("Blair", 100000n),
+		rate: .048
+	} satisfies Savings;
+	const interest: bigint = I64.cast(F64.round(F64.Mul.mul(F64.fromBigInt(savings.ledger.balance), savings.rate) / 12), "f64");
+	const try_4: Result<undefined, BankError> = Ledger.record(savings.ledger, ({
+		tag: "Interest",
+		cents: interest,
+		rate: savings.rate
+	} satisfies Entry) as Entry);
+	if (!try_4.ok) {
+		return err(try_4.error);
+	}
+	try_4.value;
+	const s2: unknown = Vec.new() satisfies unknown;
+	const vt = impl7;
+	const held: Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"kind"(arg0: unknown): string;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"summary"(arg0: unknown): RustString;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"kind"(arg0: unknown): string;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"summary"(arg0: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}> = {
+		data: checking,
+		layout: {
+			size: 72,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "testground::programs_shop::Checking",
+			identity: "031d91a1de5972e1ecb345b1d9365c71",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Account: vt
+		}
+	};
+	let s!: Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"kind"(arg0: unknown): string;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"summary"(arg0: unknown): RustString;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"kind"(arg0: unknown): string;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"summary"(arg0: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const vt2 = impl8;
+			s = {
+				data: savings,
+				layout: {
+					size: 64,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "testground::programs_shop::Savings",
+					identity: "ba5bdd8a80dc0c720f40b12b580abdb3",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					Account: vt2
+				}
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Dyn.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Dyn.drop(held);
+				}
+			}
+		}
+	}
+	const accounts: Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"kind"(arg0: unknown): string;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"summary"(arg0: unknown): RustString;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"kind"(arg0: unknown): string;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"summary"(arg0: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}>[] = Vec.made([held, s] satisfies Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"kind"(arg0: unknown): string;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"summary"(arg0: unknown): RustString;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"kind"(arg0: unknown): string;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"summary"(arg0: unknown): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::boxed::Box<dyn testground::programs_shop::Account>",
+		identity: "cef012d0add2537ee00b6aa7c4f41949",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound4 = false;
+		try {
+			const held2: [string, {
+				"call"(arg0: Dyn<{
+					"ledger"(arg0: unknown): Ledger;
+					"ledgerMut"(arg0: unknown): Ledger;
+					"kind"(arg0: unknown): string;
+					"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"summary"(arg0: unknown): RustString;
+				} & {
+					readonly Account: {
+						"ledger"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger;
+						"kind"(arg0: unknown): string;
+						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"summary"(arg0: unknown): RustString;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+				}>, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]] = ["positive", (account: Dyn<{
+				"ledger"(arg0: unknown): Ledger;
+				"ledgerMut"(arg0: unknown): Ledger;
+				"kind"(arg0: unknown): string;
+				"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+				"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+				"summary"(arg0: unknown): RustString;
+			} & {
+				readonly Account: {
+					"ledger"(arg0: unknown): Ledger;
+					"ledgerMut"(arg0: unknown): Ledger;
+					"kind"(arg0: unknown): string;
+					"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"summary"(arg0: unknown): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}>): boolean => {
+				const dyn: Dyn<{
+					"ledger"(arg0: unknown): Ledger;
+					"ledgerMut"(arg0: unknown): Ledger;
+					"kind"(arg0: unknown): string;
+					"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"summary"(arg0: unknown): RustString;
+				} & {
+					readonly Account: {
+						"ledger"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger;
+						"kind"(arg0: unknown): string;
+						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"summary"(arg0: unknown): RustString;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+				}> = deref(account);
+				return Cmp.gt(I64.PartialOrd, dyn.vtable.ledger(dyn.data).balance, 0n);
+			}] satisfies [string, {
+				"call"(arg0: Dyn<{
+					"ledger"(arg0: unknown): Ledger;
+					"ledgerMut"(arg0: unknown): Ledger;
+					"kind"(arg0: unknown): string;
+					"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"summary"(arg0: unknown): RustString;
+				} & {
+					readonly Account: {
+						"ledger"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger;
+						"kind"(arg0: unknown): string;
+						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"summary"(arg0: unknown): RustString;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+				}>, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]];
+			let s3!: [string, {
+				"call"(arg0: Dyn<{
+					"ledger"(arg0: unknown): Ledger;
+					"ledgerMut"(arg0: unknown): Ledger;
+					"kind"(arg0: unknown): string;
+					"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"summary"(arg0: unknown): RustString;
+				} & {
+					readonly Account: {
+						"ledger"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger;
+						"kind"(arg0: unknown): string;
+						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"summary"(arg0: unknown): RustString;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+				}>, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]];
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s3 = ["cushion", (account2: Dyn<{
+						"ledger"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger;
+						"kind"(arg0: unknown): string;
+						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"summary"(arg0: unknown): RustString;
+					} & {
+						readonly Account: {
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"kind"(arg0: unknown): string;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"summary"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}>): boolean => {
+						const dyn2: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"kind"(arg0: unknown): string;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"summary"(arg0: unknown): RustString;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"kind"(arg0: unknown): string;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"summary"(arg0: unknown): RustString;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+						}> = deref(account2);
+						return Cmp.ge(I64.PartialOrd, dyn2.vtable.ledger(dyn2.data).balance, 50000n);
+					}] satisfies [string, {
+						"call"(arg0: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"kind"(arg0: unknown): string;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"summary"(arg0: unknown): RustString;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"kind"(arg0: unknown): string;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"summary"(arg0: unknown): RustString;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+						}>, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"]];
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			const rules: [string, {
+				"call"(arg0: Dyn<{
+					"ledger"(arg0: unknown): Ledger;
+					"ledgerMut"(arg0: unknown): Ledger;
+					"kind"(arg0: unknown): string;
+					"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"summary"(arg0: unknown): RustString;
+				} & {
+					readonly Account: {
+						"ledger"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger;
+						"kind"(arg0: unknown): string;
+						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"summary"(arg0: unknown): RustString;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+				}>, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]][] = [held2, s3] satisfies [string, {
+				"call"(arg0: Dyn<{
+					"ledger"(arg0: unknown): Ledger;
+					"ledgerMut"(arg0: unknown): Ledger;
+					"kind"(arg0: unknown): string;
+					"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"summary"(arg0: unknown): RustString;
+				} & {
+					readonly Account: {
+						"ledger"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger;
+						"kind"(arg0: unknown): string;
+						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"summary"(arg0: unknown): RustString;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+				}>, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]][];
+			{
+				let unwound3 = false;
+				try {
+					loop: for (const item of accounts) {
+						const account3: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"kind"(arg0: unknown): string;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"summary"(arg0: unknown): RustString;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"kind"(arg0: unknown): string;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"summary"(arg0: unknown): RustString;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+						}> = item;
+						const results: [string, boolean][] = Iter.collectVec(Iter.map(Vec.iter(rules), (parameter: [string, {
+							"call"(arg0: Dyn<{
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"kind"(arg0: unknown): string;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"summary"(arg0: unknown): RustString;
+							} & {
+								readonly Account: {
+									"ledger"(arg0: unknown): Ledger;
+									"ledgerMut"(arg0: unknown): Ledger;
+									"kind"(arg0: unknown): string;
+									"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+									"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+									"summary"(arg0: unknown): RustString;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}>, caller0?: Location, traitCaller?: Location): boolean;
+						}["call"]]): [string, boolean] => {
+							let name!: string;
+							let check!: {
+								"call"(arg0: Dyn<{
+									"ledger"(arg0: unknown): Ledger;
+									"ledgerMut"(arg0: unknown): Ledger;
+									"kind"(arg0: unknown): string;
+									"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+									"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+									"summary"(arg0: unknown): RustString;
+								} & {
+									readonly Account: {
+										"ledger"(arg0: unknown): Ledger;
+										"ledgerMut"(arg0: unknown): Ledger;
+										"kind"(arg0: unknown): string;
+										"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+										"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+										"summary"(arg0: unknown): RustString;
+									};
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+								}>, caller0?: Location, traitCaller?: Location): boolean;
+							}["call"];
+							const patternValue = parameter;
+							true && (name = patternValue[0], true) && (check = patternValue[1], true);
+							return [name, check(account3, Location.std().library.fnCall, Location.std().library.fnCall)] satisfies [string, boolean];
+						}), void 0, {
+							size: 24,
+							align: 8,
+							niche: {
+								offset: 16,
+								bytes: 1,
+								start: 0n,
+								end: 1n
+							},
+							copy: true,
+							freeze: true,
+							name: "(&str, bool)",
+							identity: "9a50ed706acc12a645fa36510b22b6f0",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						});
+						let v2!: Arguments;
+						const dyn3: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"kind"(arg0: unknown): string;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"summary"(arg0: unknown): RustString;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"kind"(arg0: unknown): string;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"summary"(arg0: unknown): RustString;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+						}> = deref(account3);
+						const args3: [RustString, [string, boolean][]] = [dyn3.vtable.summary(dyn3.data), results] satisfies [RustString, [string, boolean][]];
+						const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], Vec.Debug(Tuple.Debug<[string, boolean]>([Str.Debug, Bool.Debug])).fmt)] satisfies Argument[];
+						v2 = Fmt.compose([
+							"",
+							" ",
+							"\n"
+						], args4, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}, {
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v2);
+						const dyn4: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"kind"(arg0: unknown): string;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"summary"(arg0: unknown): RustString;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"kind"(arg0: unknown): string;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"summary"(arg0: unknown): RustString;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+						}> = deref(account3);
+						loop2: for (const item2 of dyn4.vtable.ledger(dyn4.data).entries) {
+							const entry: Entry = item2;
+							let matched: boolean = false;
+							let rate!: number;
+							if (!matched && true && entry.tag === "Interest" && (rate = entry.rate, true)) {
+								matched = true;
+								let v3!: Arguments;
+								const args5: [string, RustString, number] = [
+									Entry.label(entry),
+									money(Entry.signed(entry)),
+									rate
+								] satisfies [string, RustString, number];
+								const args6: Argument[] = [
+									Fmt.arg(args5[0], Str.Display.fmt),
+									Fmt.arg(args5[1], RustString.Display.fmt),
+									Fmt.arg(args5[2], RustString.unspecialized(F64.Display).fmt)
+								] satisfies Argument[];
+								v3 = Fmt.compose([
+									"  ",
+									" ",
+									" rate=",
+									"\n"
+								], args6, [
+									{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									},
+									{
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									},
+									{
+										arg: 2,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: 3,
+										debugHex: null
+									}
+								]);
+								print(v3);
+							}
+							if (!matched && true) {
+								matched = true;
+								let v4!: Arguments;
+								const args7: [string, RustString] = [Entry.label(entry), money(Entry.signed(entry))] satisfies [string, RustString];
+								const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
+								v4 = Fmt.compose([
+									"  ",
+									" ",
+									"\n"
+								], args8, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}, {
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v4);
+							}
+							if (!matched) {
+								panicLiteral("internal error: entered unreachable code: no match arm matched");
+							}
+						}
+					}
+					let v5!: Arguments;
+					const args9: [RustString] = [money(Iter.sum(Iter.filter(Iter.map(Vec.iter(accounts), (account4: Dyn<{
+						"ledger"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger;
+						"kind"(arg0: unknown): string;
+						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"summary"(arg0: unknown): RustString;
+					} & {
+						readonly Account: {
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"kind"(arg0: unknown): string;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"summary"(arg0: unknown): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}>): bigint => {
+						const dyn5: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"kind"(arg0: unknown): string;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"summary"(arg0: unknown): RustString;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"kind"(arg0: unknown): string;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"summary"(arg0: unknown): RustString;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+						}> = deref(account4);
+						return dyn5.vtable.ledger(dyn5.data).balance;
+					}), (balance: bigint): boolean => {
+						return Cmp.gt(I64.PartialOrd, balance, 0n);
+					}), I64))] satisfies [RustString];
+					const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					return ok(void 0);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue1(rules);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue1(rules);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue2(accounts);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue2(accounts);
+			}
+		}
+	}
+}
+type Product = {
+	sku: RustString;
+	price: bigint;
+	quantity: number;
+};
+export function clone(self: Product): Product {
+	return {
+		sku: RustString.Clone.clone(self.sku),
+		price: U64.Clone.clone(self.price),
+		quantity: U32.Clone.clone(self.quantity)
+	} satisfies Product;
+}
+export function fmt4(self: Product, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Product", [
+		"sku",
+		"price",
+		"quantity"
+	], [
+		self.sku,
+		self.price,
+		self.quantity
+	], [
+		RustString.Debug,
+		U64.Debug,
+		U32.Debug
+	]);
+}
+type Receipt = {
+	number_: number;
+	lines: [RustString, number, bigint][];
+	total: bigint;
+};
+type InventoryError = {
+	readonly tag: "Duplicate";
+	0: RustString;
+} | {
+	readonly tag: "Unknown";
+	0: RustString;
+} | {
+	readonly tag: "Insufficient";
+	sku: RustString;
+	requested: number;
+	available: number;
+};
+export function fmt5(self: InventoryError, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: RustString;
+	if (!matched && true && self.tag === "Duplicate" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Duplicate", [__self0], [RustString.Debug]);
+	}
+	let __self0_2!: RustString;
+	if (!matched && true && self.tag === "Unknown" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Unknown", [__self0_2], [RustString.Debug]);
+	}
+	let __self0_3!: RustString;
+	let __self1!: number;
+	let __self2!: number;
+	if (!matched && true && self.tag === "Insufficient" && (__self0_3 = self.sku, true) && (__self1 = self.requested, true) && (__self2 = self.available, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Insufficient", [
+			"sku",
+			"requested",
+			"available"
+		], [
+			__self0_3,
+			__self1,
+			__self2
+		], [
+			RustString.Debug,
+			U32.Debug,
+			U32.Debug
+		]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function fmt6(self: InventoryError, formatter: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let sku!: RustString;
+	if (!matched && true && self.tag === "Duplicate" && (sku = self[0], true)) {
+		matched = true;
+		const s: Formatter = formatter;
+		let v!: Arguments;
+		const args: [RustString] = [sku] satisfies [RustString];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
+		v = Fmt.compose(["duplicate SKU ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s, v);
+	}
+	let sku2!: RustString;
+	if (!matched && true && self.tag === "Unknown" && (sku2 = self[0], true)) {
+		matched = true;
+		const s2: Formatter = formatter;
+		let v2!: Arguments;
+		const args3: [RustString] = [sku2] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["unknown SKU ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s2, v2);
+	}
+	let sku3!: RustString;
+	let requested!: number;
+	let available!: number;
+	if (!matched && true && self.tag === "Insufficient" && (sku3 = self.sku, true) && (requested = self.requested, true) && (available = self.available, true)) {
+		matched = true;
+		const s3: Formatter = formatter;
+		let v3!: Arguments;
+		const args5: [RustString, number, number] = [
+			sku3,
+			requested,
+			available
+		] satisfies [RustString, number, number];
+		const args6: Argument[] = [
+			Fmt.arg(args5[0], RustString.unspecialized(RustString.Display).fmt),
+			Fmt.arg(args5[1], RustString.unspecialized(U32.Display).fmt),
+			Fmt.arg(args5[2], RustString.unspecialized(U32.Display).fmt)
+		] satisfies Argument[];
+		v3 = Fmt.compose([
+			"insufficient stock for ",
+			": requested ",
+			", available ",
+			""
+		], args6, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		return Formatter.writeFmt(s3, v3);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+type AppError = {
+	readonly tag: "Inventory";
+	0: InventoryError;
+} | {
+	readonly tag: "Input";
+	0: RustString;
+};
+export function fmt7(self: AppError, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: InventoryError;
+	if (!matched && true && self.tag === "Inventory" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Inventory", [__self0], [impl11]);
+	}
+	let __self0_2!: RustString;
+	if (!matched && true && self.tag === "Input" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Input", [__self0_2], [RustString.Debug]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function fmt8(self: AppError, formatter: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let error!: InventoryError;
+	if (!matched && true && self.tag === "Inventory" && (error = self[0], true)) {
+		matched = true;
+		const s: Formatter = formatter;
+		let v!: Arguments;
+		const args: [InventoryError] = [error] satisfies [InventoryError];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(impl12).fmt)] satisfies Argument[];
+		v = Fmt.compose(["inventory error: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s, v);
+	}
+	let message!: RustString;
+	if (!matched && true && self.tag === "Input" && (message = self[0], true)) {
+		matched = true;
+		const s2: Formatter = formatter;
+		let v2!: Arguments;
+		const args3: [RustString] = [message] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["invalid input: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s2, v2);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function source(self: AppError): Option<Dyn<ErrorVtable>> {
+	let matched: boolean = false;
+	let error!: InventoryError;
+	if (!matched && true && self.tag === "Inventory" && (error = self[0], true)) {
+		matched = true;
+		const vt = impl13;
+		return some({
+			data: error,
+			layout: {
+				size: 32,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775809n
+				},
+				copy: false,
+				freeze: true,
+				name: "testground::programs_shop::InventoryError",
+				identity: "34d36fac49816a9137f650dd84da55ab",
+				discriminant: Discriminant.reader([
+					{
+						name: "Duplicate",
+						value: 0
+					},
+					{
+						name: "Unknown",
+						value: 1
+					},
+					{
+						name: "Insufficient",
+						value: 2
+					}
+				], Isize.Debug, Isize.Hash)
+			},
+			vtable: {
+				...vt,
+				Error: vt,
+				Debug: impl11,
+				Display: impl12
+			}
+		});
+	}
+	if (!matched && true && self.tag === "Input" && true) {
+		matched = true;
+		return null;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function from(error: InventoryError): AppError {
+	return ({
+		tag: "Inventory",
+		0: error
+	} satisfies AppError) as AppError;
+}
+type Inventory = {
+	products: HashMap<RustString, Product, RandomState>;
+	orders: Receipt[];
+	sold: BTreeMap<RustString, number>;
+};
+const Inventory = {
+	add: function(self: Inventory, product: Product): Result<undefined, InventoryError> {
+		if (HashMap.containsKeyBorrowed(self.products, product.sku, { borrow: (value: RustString) => {
+			return value;
+		} }, RustString.Hash, {
+			...RustString.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher)) {
+			return err(({
+				tag: "Duplicate",
+				0: product.sku
+			} satisfies InventoryError) as InventoryError);
+		}
+		HashMap.insert(self.products, RustString.Clone.clone(product.sku), product);
+		return ok(void 0);
+	},
+	order: function(self: Inventory, lines: [RustString, number][]): Result<Receipt, InventoryError> {
+		loop: for (const item of lines) {
+			const item2: [RustString, number] = item;
+			let sku!: RustString;
+			let quantity!: number;
+			const patternValue = item2;
+			true && (sku = patternValue[0], true) && (quantity = patternValue[1], true);
+			const try_: Result<Product, InventoryError> = Option.okOrElse(HashMap.getBorrowed(self.products, sku, { borrow: (value: RustString) => {
+				return value;
+			} }, RustString.Hash, {
+				...RustString.PartialEq,
+				isEq: true
+			}, RandomState.BuildHasher), (): InventoryError => {
+				return ({
+					tag: "Unknown",
+					0: RustString.Clone.clone(sku)
+				} satisfies InventoryError) as InventoryError;
+			});
+			if (!try_.ok) {
+				return err(try_.error);
+			}
+			const product: Product = try_.value;
+			if (Cmp.lt(U32.PartialOrd, product.quantity, quantity)) {
+				return err(({
+					tag: "Insufficient",
+					sku: RustString.Clone.clone(sku),
+					requested: quantity,
+					available: product.quantity
+				} satisfies InventoryError) as InventoryError);
+			}
+		}
+		let receipt: Receipt = {
+			number_: U32.Add.add(1001, Result.unwrapOr(U32.tryCast(IntegerCrossing.wideHybrid(Vec.len(self.orders)), "usize"), 0), panicSite5),
+			lines: Vec.made(Vec.new(), {
+				size: 40,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "(alloc::string::String, u32, u64)",
+				identity: "99c0d617e232a48b0cf165280a3e5349",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) satisfies [RustString, number, bigint][],
+			total: 0n
+		} satisfies Receipt;
+		loop2: for (const item3 of lines) {
+			const item4: [RustString, number] = item3;
+			let sku2!: RustString;
+			let quantity2!: number;
+			const patternValue2 = item4;
+			true && (sku2 = patternValue2[0], true) && (quantity2 = patternValue2[1], true);
+			const try_2: Result<Product, InventoryError> = Option.okOrElse(HashMap.getBorrowed(self.products, sku2, { borrow: (value: RustString) => {
+				return value;
+			} }, RustString.Hash, {
+				...RustString.PartialEq,
+				isEq: true
+			}, RandomState.BuildHasher), (): InventoryError => {
+				return ({
+					tag: "Unknown",
+					0: RustString.Clone.clone(sku2)
+				} satisfies InventoryError) as InventoryError;
+			});
+			if (!try_2.ok) {
+				return err(try_2.error);
+			}
+			const product2: Product = try_2.value;
+			product2.quantity = U32.sub(product2.quantity, quantity2, panicSite6);
+			const value: bigint = U64.Mul.mul(product2.price, U64.cast(quantity2, "u32"), panicSite7);
+			receipt.total = U64.add(receipt.total, value, panicSite8);
+			Vec.push(receipt.lines, [
+				RustString.Clone.clone(sku2),
+				quantity2,
+				U64.Mul.mul(product2.price, U64.cast(quantity2, "u32"), panicSite9)
+			] satisfies [RustString, number, bigint]);
+			const place2: Ref<number> = BTreeMap.orDefault(BTreeMap.entry(self.sold, sku2), U32.Default);
+			place2.v = U32.add(place2.v, quantity2, panicSite10);
+		}
+		Vec.sortBy(receipt.lines, (left: [RustString, number, bigint], right: [RustString, number, bigint]): OrderingType => {
+			return Ordering.thenWith(RustString.Ord.cmp(left[0], right[0]), (): OrderingType => {
+				return U32.Ord.cmp(left[1], right[1]);
+			});
+		}, {
+			size: 40,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "(alloc::string::String, u32, u64)",
+			identity: "99c0d617e232a48b0cf165280a3e5349",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		Vec.push(self.orders, receipt);
+		return ok(Option.expect(Vec.last(self.orders), "the receipt was just appended", panicSite11));
+	}
+};
+export function default_(): Inventory {
+	return {
+		products: HashMap.Default<RustString, Product, RandomState>(RandomState.Default, RustString.Hash, {
+			...RustString.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher, {
+			size: 64,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "(alloc::string::String, testground::programs_shop::Product)",
+			identity: "828b1628a7624bb30e7d27ca8c781bc5",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, HashMap.WIDE).default() satisfies HashMap<RustString, Product, RandomState>,
+		orders: Vec.Default<Receipt>({
+			size: 40,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "testground::programs_shop::Receipt",
+			identity: "20504c68ea76e31f87552902a4159af0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}).default() satisfies Receipt[],
+		sold: BTreeMap.Default<RustString, number>(RustString.Ord).default() satisfies BTreeMap<RustString, number>
+	} satisfies Inventory;
+}
+function parseOrder(source2: string): Result<[RustString, number][], Dyn<ErrorVtable>> {
+	let lines: [RustString, number][] = Vec.made(Vec.new(), {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, u32)",
+		identity: "3540f2fae29374885fd882e7c25a0d8f",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies [RustString, number][];
+	loop: for (const item of Str.split(source2, ",")) {
+		const field: string = item;
+		let sku!: string;
+		let quantity!: string;
+		const try_: Result<[string, string], AppError> = Option.okOrElse(Str.splitOnce(Str.trim(field), ":"), (): AppError => {
+			return ({
+				tag: "Input",
+				0: RustString.from(Str.trim(field))
+			} satisfies AppError) as AppError;
+		});
+		const vt = impl16;
+		if (!try_.ok) {
+			return err({ from: (value: AppError) => {
+				return {
+					data: value,
+					layout: void 0,
+					vtable: {
+						...vt,
+						Error: vt,
+						Debug: impl14,
+						Display: impl15
+					}
+				};
+			} }.from(try_.error));
+		}
+		let patternValue: [string, string] = try_.value;
+		true && (sku = patternValue[0], true) && (quantity = patternValue[1], true);
+		const s2: [RustString, number][] = lines;
+		const s: RustString = RustString.from(Str.trim(sku));
+		const try_2: Result<number, ParseIntError> = U32.fromStr(Str.trim(quantity));
+		const vt2 = { source: (value: ParseIntError) => {
+			return null;
+		} };
+		if (!try_2.ok) {
+			return err({ from: (value: ParseIntError) => {
+				return {
+					data: value,
+					layout: void 0,
+					vtable: {
+						...vt2,
+						Error: vt2,
+						Debug: ParseIntError.Debug,
+						Display: ParseIntError.Display
+					}
+				};
+			} }.from(try_2.error));
+		}
+		Vec.push(s2, [s, try_2.value] satisfies [RustString, number]);
+	}
+	return ok(lines);
+}
+function place(inventory: Inventory, source2: string): Result<bigint, Dyn<ErrorVtable>> {
+	const try_: Result<[RustString, number][], Dyn<ErrorVtable>> = parseOrder(source2);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const lines: [RustString, number][] = try_.value;
+	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.order(inventory, lines), (argument0_: InventoryError): AppError => {
+		return from(argument0_);
+	});
+	const vt = impl16;
+	if (!try_2.ok) {
+		return err({ from: (value: AppError) => {
+			return {
+				data: value,
+				layout: void 0,
+				vtable: {
+					...vt,
+					Error: vt,
+					Debug: impl14,
+					Display: impl15
+				}
+			};
+		} }.from(try_2.error));
+	}
+	return ok(try_2.value.total);
+}
+function shop(): undefined {
+	let inventory: Inventory = impl18.default();
+	loop: for (const item of [
+		[
+			"PEN",
+			125n,
+			20
+		] satisfies [string, bigint, number],
+		[
+			"BOOK",
+			450n,
+			8
+		] satisfies [string, bigint, number],
+		[
+			"BAG",
+			1299n,
+			3
+		] satisfies [string, bigint, number],
+		[
+			"PEN",
+			1n,
+			1
+		] satisfies [string, bigint, number]
+	] satisfies [string, bigint, number][]) {
+		const item2: [string, bigint, number] = item;
+		let sku!: string;
+		let price!: bigint;
+		let quantity!: number;
+		const patternValue = item2;
+		true && (sku = patternValue[0], true) && (price = patternValue[1], true) && (quantity = patternValue[2], true);
+		let v!: Arguments;
+		const args: [Result<undefined, RustString>] = [Result.mapErr(Inventory.add(inventory, {
+			sku: RustString.from(sku),
+			price,
+			quantity
+		} satisfies Product), (error: InventoryError): RustString => {
+			return RustString.toString(error, impl12);
+		})] satisfies [Result<undefined, RustString>];
+		const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
+		v = Fmt.compose(["", " "], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	print(Fmt.compose(["\n"], [], []));
+	loop2: for (const item3 of [
+		"PEN:3, BOOK:2",
+		"BAG:1,PEN:2",
+		"PEN:many",
+		"PEN",
+		"TAPE:1",
+		"BAG:9"
+	] satisfies string[]) {
+		const source2: string = item3;
+		const placed: Result<bigint, Dyn<ErrorVtable>> = place(inventory, source2);
+		{
+			let unwound = false;
+			try {
+				let v2!: Arguments;
+				const args3: [Result<bigint, RustString>, Option<RustString>, string] = [
+					Result.mapErr(Result.asRef(placed), (argument0_: Dyn<ErrorVtable>): RustString => {
+						return RustString.toString(argument0_, Dyn.Display as {
+							"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+						});
+					}),
+					Option.map(Option.andThen(Result.err(Result.asRef(placed)), (error2: Dyn<ErrorVtable>): Option<Dyn<ErrorVtable>> => {
+						return { source: (value: Dyn<ErrorVtable>) => {
+							return value.vtable.Error.source(value.data);
+						} }.source(error2);
+					}), (argument0_2: Dyn<ErrorVtable>): RustString => {
+						return RustString.toString(argument0_2, Dyn.Display as {
+							"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+						});
+					}),
+					source2
+				] satisfies [Result<bigint, RustString>, Option<RustString>, string];
+				const args4: Argument[] = [
+					Fmt.arg(args3[2], Str.Display.fmt),
+					Fmt.arg(args3[0], Result.Debug(U64.Debug, RustString.Debug).fmt),
+					Fmt.arg(args3[1], Option.Debug(RustString.Debug).fmt)
+				] satisfies Argument[];
+				v2 = Fmt.compose([
+					"",
+					" ",
+					" ",
+					"\n"
+				], args4, [
+					{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					},
+					{
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					},
+					{
+						arg: 2,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}
+				]);
+				print(v2);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue3(placed);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue3(placed);
+				}
+			}
+		}
+	}
+	let v3!: Arguments;
+	const args5: [[number, bigint, [RustString, number, bigint][]][]] = [Iter.collectVec(Iter.map(Vec.iter(inventory.orders), (receipt: Receipt): [number, bigint, [RustString, number, bigint][]] => {
+		return [
+			receipt.number_,
+			receipt.total,
+			receipt.lines
+		] satisfies [number, bigint, [RustString, number, bigint][]];
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(u32, u64, &alloc::vec::Vec<(alloc::string::String, u32, u64)>)",
+		identity: "8f243abe00d724c2bb3343eb37b133a2",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number, bigint, [RustString, number, bigint][]][]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[number, bigint, [RustString, number, bigint][]]>([
+		U32.Debug,
+		U64.Debug,
+		Vec.Debug(Tuple.Debug<[RustString, number, bigint]>([
+			RustString.Debug,
+			U32.Debug,
+			U64.Debug
+		]))
+	])).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let stock: Product[] = Iter.collectVec(HashMap.values(inventory.products), void 0, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&testground::programs_shop::Product",
+		identity: "d9009b1f1d5d5a453e91f399797eac7d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortByKey(stock, (product: Product): [number, string] => {
+		return [product.quantity, product.sku.text] satisfies [number, string];
+	}, Tuple.PartialOrd<[number, string]>([U32.PartialOrd, RefRecord.sharedPartialOrd(Str.PartialOrd)]), {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&testground::programs_shop::Product",
+		identity: "d9009b1f1d5d5a453e91f399797eac7d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let sold: [string, number][] = Iter.collectVec(Iter.map(BTreeMap.iter(inventory.sold), (parameter: [RustString, number]): [string, number] => {
+		let sku2!: RustString;
+		let quantity2!: number;
+		const patternValue2 = parameter;
+		true && (sku2 = patternValue2[0], true) && (quantity2 = patternValue2[1], true);
+		return [sku2.text, quantity2] satisfies [string, number];
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, u32)",
+		identity: "46fdd87694d36a87dea251b59dcb12e7",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortByKey(sold, (parameter2: [string, number]): [Reverse<number>, string] => {
+		let sku3!: string;
+		let quantity3!: number;
+		const patternValue3 = parameter2;
+		true && (sku3 = patternValue3[0], true) && (quantity3 = patternValue3[1], true);
+		return [Reverse.new(quantity3), sku3] satisfies [Reverse<number>, string];
+	}, Tuple.PartialOrd<[Reverse<number>, string]>([Reverse.PartialOrd(U32.PartialOrd), RefRecord.sharedPartialOrd(Str.PartialOrd)]), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, u32)",
+		identity: "46fdd87694d36a87dea251b59dcb12e7",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const byPrice: {
+		"call"(arg0: Product, arg1: Product, caller0?: Location, traitCaller?: Location): OrderingType;
+	}["call"] = (left: Product, right: Product): OrderingType => {
+		return Ordering.thenWith(U64.Ord.cmp(left.price, right.price), (): OrderingType => {
+			return RustString.Ord.cmp(left.sku, right.sku);
+		});
+	};
+	let catalog: Product[] = Iter.collectVec(HashMap.values(inventory.products), void 0, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&testground::programs_shop::Product",
+		identity: "d9009b1f1d5d5a453e91f399797eac7d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortBy(catalog, byPrice, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&testground::programs_shop::Product",
+		identity: "d9009b1f1d5d5a453e91f399797eac7d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [RustString[], Product[], [string, number][]] = [
+		Iter.collectVec(Iter.map(Vec.iter(catalog), (product2: Product): RustString => {
+			return product2.sku;
+		}), void 0, {
+			size: 8,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&alloc::string::String",
+			identity: "75d66d49c97bb8ba4525bdb331244dac",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		stock,
+		sold
+	] satisfies [RustString[], Product[], [string, number][]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[1], Vec.Debug(impl10).fmt),
+		Fmt.arg(args7[2], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, U32.Debug])).fmt),
+		Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	return;
+}
+export function main(): undefined {
+	let error!: BankError;
+	let patternValue: Result<undefined, BankError> = bank();
+	if (true && !patternValue.ok && (error = patternValue.error, true)) {
+		let v!: Arguments;
+		const args: [BankError] = [error] satisfies [BankError];
+		const args2: Argument[] = [Fmt.arg(args[0], impl3.fmt)] satisfies Argument[];
+		v = Fmt.compose(["unexpected ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	shop();
+	return;
+}
+export function panicCaseOverdraw(): undefined {
+	let account: Checking = {
+		ledger: ledger3("Casey", 500n),
+		free: 2,
+		withdrawals: 0
+	} satisfies Checking;
+	let error!: BankError;
+	let patternValue: Result<undefined, BankError> = withdraw<Checking>(account, 700n, "rent", impl7);
+	if (true && !patternValue.ok && (error = patternValue.error, true)) {
+		let v!: Arguments;
+		const args: [BankError] = [error] satisfies [BankError];
+		const args2: Argument[] = [Fmt.arg(args[0], impl3.fmt)] satisfies Argument[];
+		v = Fmt.compose(["", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v, panicSite12);
+	}
+}
+export const impl0 = { fmt: (arg0: Entry, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { fmt: (arg0: BankError, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl3 = { fmt: (arg0: BankError, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl4 = { source: (value: BankError) => {
+	return null;
+} };
+export const impl7 = {
+	ledger: (arg0: Checking) => {
+		return ledger(arg0);
+	},
+	ledgerMut: (arg0: Checking | Ref<Checking>) => {
+		return ledgerMut(deref(arg0));
+	},
+	kind: (arg0: Checking) => {
+		return kind(arg0);
+	},
+	deposit: (arg0: Checking, arg1: bigint, arg2: string) => {
+		return deposit<Checking>(arg0, arg1, arg2, impl7);
+	},
+	withdraw: (arg0: Checking, arg1: bigint, arg2: string) => {
+		return withdraw<Checking>(arg0, arg1, arg2, impl7);
+	},
+	summary: (arg0: Checking) => {
+		return summary<Checking>(arg0, impl7);
+	}
+};
+export const impl8 = {
+	ledger: (arg0: Savings) => {
+		return ledger2(arg0);
+	},
+	ledgerMut: (arg0: Savings | Ref<Savings>) => {
+		return ledgerMut2(deref(arg0));
+	},
+	kind: (arg0: Savings) => {
+		return kind2(arg0);
+	},
+	deposit: (arg0: Savings, arg1: bigint, arg2: string) => {
+		return deposit<Savings>(arg0, arg1, arg2, impl8);
+	},
+	withdraw: (arg0: Savings, arg1: bigint, arg2: string) => {
+		return withdraw<Savings>(arg0, arg1, arg2, impl8);
+	},
+	summary: (arg0: Savings) => {
+		return summary<Savings>(arg0, impl8);
+	}
+};
+export const impl9 = { clone: (arg0: Product, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl10 = { fmt: (arg0: Product, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl11 = { fmt: (arg0: InventoryError, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export const impl12 = { fmt: (arg0: InventoryError, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };
+export const impl13 = { source: (value: InventoryError) => {
+	return null;
+} };
+export const impl14 = { fmt: (arg0: AppError, arg1: Formatter) => {
+	return fmt7(arg0, arg1);
+} };
+export const impl15 = { fmt: (arg0: AppError, arg1: Formatter) => {
+	return fmt8(arg0, arg1);
+} };
+export const impl16 = { source: (arg0: AppError) => {
+	return source(arg0);
+} };
+export const impl17 = { from: (arg0: InventoryError, _at?: Location) => {
+	return from(arg0);
+} };
+export const impl18 = { default: () => {
+	return default_();
+} };

@@ -1,0 +1,130 @@
+//! The standard library's conversions: `From` and `Into`, and `TryFrom` and `TryInto`.
+
+use rydshift_ir::call::{Call, StdTraitMethodName, TraitId};
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use crate::body::Lowering;
+use crate::items::objects::errors::boxes_error;
+use crate::swift::{Expression as SwiftExpression, Statement};
+
+impl<'ir> Lowering<'ir, '_> {
+    /// A call of `name`, one of the four conversions, which `call` makes of `arguments`.
+    pub(super) fn std_conversion(
+        &mut self,
+        name: StdTraitMethodName,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        match name {
+            StdTraitMethodName::From | StdTraitMethodName::Into => {
+                // `Into` hands its caller to `From::from`, which tracks none in an impl that is
+                // translated: its location is handed to nothing.
+                self.caller_consumed = true;
+                // `From`'s `Self` is what it makes, and `Into`'s what it is called on.
+                let target = if name == StdTraitMethodName::From {
+                    call.type_arguments.first()
+                } else {
+                    call.type_arguments.get(1)
+                };
+                // A collection of `std::collections` made from an array or a vector is built as
+                // its `collect` builds it, by what the proof of its `From` is handed.
+                if let Some(made) = target.filter(|made| CollectionKind::of(made).is_some()) {
+                    let from = call.proofs.iter().find_map(|proof| {
+                        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::From) {
+                            Some(proof)
+                        } else {
+                            proof.nested.iter().find(|nested| {
+                                nested.trait_ref.trait_id == TraitId::Std(StdTrait::From)
+                            })
+                        }
+                    });
+                    let (Some(from), Some(source)) = (from, arguments.first()) else {
+                        self.module.error(
+                            span,
+                            "rydshift: a collection made from values without its impl",
+                        );
+                        return None;
+                    };
+                    let value = self.one(arguments, span, out)?;
+                    let iterator = self.iterator_of(value, &source.ty, &[], span)?;
+                    return self.gathered_collection(
+                        iterator,
+                        made,
+                        &from.nested,
+                        call.layouts,
+                        span,
+                    );
+                }
+                // A `Box<dyn Error>` is made of text or of an error, which it then owns.
+                if target.is_some_and(boxes_error)
+                    && let Some(source) = arguments.first()
+                {
+                    let value = self.one(arguments, span, out)?;
+                    return self.boxed_error(value, &source.ty, &call.proofs, span, out);
+                }
+                let (source, target) = self.conversion(target, arguments, span)?;
+                let value = self.one(arguments, span, out)?;
+                self.converted(value, source, target, &call.proofs, call.layouts, span)
+            }
+            StdTraitMethodName::TryFrom | StdTraitMethodName::TryInto => {
+                let target = if name == StdTraitMethodName::TryFrom {
+                    call.type_arguments.first()
+                } else {
+                    call.type_arguments.get(1)
+                };
+                let (source, target) = self.conversion(target, arguments, span)?;
+                let value = self.one(arguments, span, out)?;
+                self.try_converted(value, source, target, span)
+            }
+            StdTraitMethodName::Index
+            | StdTraitMethodName::IndexMut
+            | StdTraitMethodName::FromStr
+            | StdTraitMethodName::ToString
+            | StdTraitMethodName::ToOwned
+            | StdTraitMethodName::Deref
+            | StdTraitMethodName::DerefMut
+            | StdTraitMethodName::Format(_)
+            | StdTraitMethodName::Write(_)
+            | StdTraitMethodName::IoWrite(_)
+            | StdTraitMethodName::IntoIterator
+            | StdTraitMethodName::View(_)
+            | StdTraitMethodName::FromIterator
+            | StdTraitMethodName::Sum
+            | StdTraitMethodName::Product
+            | StdTraitMethodName::Extend
+            | StdTraitMethodName::Hash
+            | StdTraitMethodName::Hasher(_)
+            | StdTraitMethodName::Source
+            | StdTraitMethodName::TypeId
+            | StdTraitMethodName::RangeBounds(_) => {
+                self.module
+                    .error(span, "rydshift: a conversion lowered for another method");
+                None
+            }
+        }
+    }
+
+    /// What a conversion converts from, its argument's type, and to, `target`.
+    fn conversion(
+        &self,
+        target: Option<&'ir Type>,
+        arguments: &'ir [Expression],
+        span: SpanId,
+    ) -> Option<(&'ir Type, &'ir Type)> {
+        let source = arguments.first().map(|argument| &argument.ty);
+        let (Some(source), Some(target)) = (source, target) else {
+            self.module.error(
+                span,
+                "rydshift: a conversion without what it converts or to what",
+            );
+            return None;
+        };
+        Some((source, target))
+    }
+}

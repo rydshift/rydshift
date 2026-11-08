@@ -1,3 +1,5 @@
+import type { Slice } from "../vec/indexing.ts";
+
 /**
  * A hasher. What a hasher overrides of Rust's `Hasher` is a method of its class, and each other
  * method writes as Rust's default does: a signed integer as the unsigned one of its width, an
@@ -5,7 +7,7 @@
  * `usize`. So a hasher sees the calls Rust's would see.
  */
 export abstract class Hasher {
-	abstract write(bytes: readonly number[]): undefined;
+	abstract write(bytes: Slice<number>): undefined;
 	abstract finish(): bigint;
 
 	writeU8(value: number): undefined {
@@ -86,7 +88,7 @@ export function littleEndian(value: bigint, count: number): number[] {
 	return bytes;
 }
 
-export function write(self: Hasher, bytes: readonly number[]): undefined { return self.write(bytes); }
+export function write(self: Hasher, bytes: Slice<number>): undefined { return self.write(bytes); }
 
 export function writeU8(self: Hasher, value: number): undefined { return self.writeU8(value); }
 

@@ -1,0 +1,1569 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, I64, Isize, U8, U64, Usize, IntegerCrossing, F64, Bool, Fmt, Formatter, print, Vec, Mem, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Tuple, Range, ref, deref, assignThrough, asRef, Discriminant, VecDeque, BinaryHeap, Reverse, Iter, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, SliceMut, FmtError, SortLayout, MapIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/programs_graphs.rs", 19, 22);
+const panicSite1 = Location.at("tooling/testground/src/programs_graphs.rs", 21, 26);
+const panicSite2 = Location.at("tooling/testground/src/programs_graphs.rs", 34, 16);
+const panicSite3 = Location.at("tooling/testground/src/programs_graphs.rs", 37, 50);
+const panicSite4 = Location.at("tooling/testground/src/programs_graphs.rs", 38, 28);
+const panicSite5 = Location.at("tooling/testground/src/programs_graphs.rs", 39, 28);
+const panicSite6 = Location.at("tooling/testground/src/programs_graphs.rs", 48, 12);
+const panicSite7 = Location.at("tooling/testground/src/programs_graphs.rs", 51, 9);
+const panicSite8 = Location.at("tooling/testground/src/programs_graphs.rs", 53, 46);
+const panicSite9 = Location.at("tooling/testground/src/programs_graphs.rs", 61, 21);
+const panicSite10 = Location.at("tooling/testground/src/programs_graphs.rs", 61, 13);
+const panicSite11 = Location.at("tooling/testground/src/programs_graphs.rs", 72, 50);
+const panicSite12 = Location.at("tooling/testground/src/programs_graphs.rs", 73, 25);
+const panicSite13 = Location.at("tooling/testground/src/programs_graphs.rs", 73, 17);
+const panicSite14 = Location.at("tooling/testground/src/programs_graphs.rs", 74, 28);
+const panicSite15 = Location.at("tooling/testground/src/programs_graphs.rs", 85, 18);
+const panicSite16 = Location.at("tooling/testground/src/programs_graphs.rs", 87, 25);
+const panicSite17 = Location.at("tooling/testground/src/programs_graphs.rs", 90, 55);
+const panicSite18 = Location.at("tooling/testground/src/programs_graphs.rs", 91, 33);
+const panicSite19 = Location.at("tooling/testground/src/programs_graphs.rs", 92, 29);
+const panicSite20 = Location.at("tooling/testground/src/programs_graphs.rs", 93, 30);
+const panicSite21 = Location.at("tooling/testground/src/programs_graphs.rs", 118, 23);
+const panicSite22 = Location.at("tooling/testground/src/programs_graphs.rs", 119, 54);
+const panicSite23 = Location.at("tooling/testground/src/programs_graphs.rs", 119, 24);
+const panicSite24 = Location.at("tooling/testground/src/programs_graphs.rs", 121, 20);
+const panicSite25 = Location.at("tooling/testground/src/programs_graphs.rs", 129, 21);
+const panicSite26 = Location.at("tooling/testground/src/programs_graphs.rs", 129, 44);
+const panicSite27 = Location.at("tooling/testground/src/programs_graphs.rs", 132, 20);
+const panicSite28 = Location.at("tooling/testground/src/programs_graphs.rs", 133, 42);
+const panicSite29 = Location.at("tooling/testground/src/programs_graphs.rs", 133, 18);
+const panicSite30 = Location.at("tooling/testground/src/programs_graphs.rs", 133, 9);
+const panicSite31 = Location.at("tooling/testground/src/programs_graphs.rs", 134, 9);
+const panicSite32 = Location.at("tooling/testground/src/programs_graphs.rs", 200, 20);
+const panicSite33 = Location.at("tooling/testground/src/programs_graphs.rs", 200, 9);
+const panicSite34 = Location.at("tooling/testground/src/programs_graphs.rs", 213, 30);
+const panicSite35 = Location.at("tooling/testground/src/programs_graphs.rs", 229, 67);
+const panicSite36 = Location.at("tooling/testground/src/programs_graphs.rs", 231, 38);
+const panicSite37 = Location.at("tooling/testground/src/programs_graphs.rs", 231, 19);
+const panicSite38 = Location.at("tooling/testground/src/programs_graphs.rs", 263, 9);
+const panicSite39 = Location.at("tooling/testground/src/programs_graphs.rs", 272, 34);
+const panicSite40 = Location.at("tooling/testground/src/programs_graphs.rs", 282, 9);
+const panicSite41 = Location.at("tooling/testground/src/programs_graphs.rs", 286, 45);
+const panicSite42 = Location.at("tooling/testground/src/programs_graphs.rs", 290, 33);
+const panicSite43 = Location.at("tooling/testground/src/programs_graphs.rs", 290, 56);
+const panicSite44 = Location.at("tooling/testground/src/programs_graphs.rs", 290, 29);
+const panicSite45 = Location.at("tooling/testground/src/programs_graphs.rs", 290, 21);
+const panicSite46 = Location.at("tooling/testground/src/programs_graphs.rs", 306, 45);
+const panicSite47 = Location.at("tooling/testground/src/programs_graphs.rs", 309, 16);
+const panicSite48 = Location.at("tooling/testground/src/programs_graphs.rs", 318, 70);
+const panicSite49 = Location.at("tooling/testground/src/programs_graphs.rs", 318, 56);
+const panicSite50 = Location.at("tooling/testground/src/programs_graphs.rs", 335, 11);
+const panicSite51 = Location.at("tooling/testground/src/programs_graphs.rs", 336, 11);
+const panicSite52 = Location.at("tooling/testground/src/programs_graphs.rs", 240, 5);
+const panicSite53 = Location.at("tooling/testground/src/programs_graphs.rs", 250, 5);
+function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+type Graph = {
+	adjacency: [number | bigint, bigint][][];
+};
+const Graph = {
+	fromEdges: function(nodeCount: number | bigint, edges: [number | bigint, number | bigint, bigint][] | SliceMut<[number | bigint, number | bigint, bigint]>, undirected: boolean): Graph {
+		let adjacency: [number | bigint, bigint][][] = Vec.made(Vec.fromElem(Vec.made(Vec.new(), {
+			size: 16,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "(usize, u64)",
+			identity: "2214f9cbb11110bbb5be60764f2d05b6",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies [number | bigint, bigint][], IntegerCrossing.narrowHybrid(nodeCount), Vec.Clone(Tuple.Clone<[number | bigint, bigint]>([Usize.Clone, U64.Clone]), void 0, Location.std().collections.vecCloneElement)), {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::vec::Vec<(usize, u64)>",
+			identity: "25f2856c5426869026e47f90d00f5eb0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		loop: for (const item of edges) {
+			const item2: [number | bigint, number | bigint, bigint] = item;
+			let from!: number | bigint;
+			let to!: number | bigint;
+			let weight!: bigint;
+			const patternValue = item2;
+			true && (from = patternValue[0], true) && (to = patternValue[1], true) && (weight = patternValue[2], true);
+			Vec.push(Vec.index(adjacency, from, panicSite0), [to, weight] satisfies [number | bigint, bigint]);
+			if (undirected) {
+				Vec.push(Vec.index(adjacency, to, panicSite1), [from, weight] satisfies [number | bigint, bigint]);
+			}
+		}
+		loop2: for (const item3 of adjacency) {
+			const neighbors: [number | bigint, bigint][] = item3;
+			Vec.sortByKey(neighbors, (parameter: [number | bigint, bigint]): [number | bigint, bigint] => {
+				let node!: number | bigint;
+				let weight2!: bigint;
+				const patternValue2 = parameter;
+				true && (node = patternValue2[0], true) && (weight2 = patternValue2[1], true);
+				return [node, weight2] satisfies [number | bigint, bigint];
+			}, Tuple.PartialOrd<[number | bigint, bigint]>([Usize.PartialOrd, U64.PartialOrd]), {
+				size: 16,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "(usize, u64)",
+				identity: "2214f9cbb11110bbb5be60764f2d05b6",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		}
+		return { adjacency } satisfies Graph;
+	},
+	breadthFirst: function(self: Graph, start: number | bigint): (number | bigint)[] {
+		let visited: boolean[] = Vec.made(Vec.fromElem(false, IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(self.adjacency))), Bool.Clone), {
+			size: 1,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "bool",
+			identity: "380942019dd8a6fe137938170a0ccf21",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		let queue: VecDeque<number | bigint> = VecDeque.from([start] satisfies (number | bigint)[], {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		let order: (number | bigint)[] = Vec.made(Vec.new(), {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies (number | bigint)[];
+		Vec.indexMut(visited, start, panicSite2).v = true;
+		loop: while (true) {
+			let node!: number | bigint;
+			let patternValue: Option<number | bigint> = VecDeque.popFront(queue);
+			if (true && patternValue !== null && (node = patternValue, true)) {
+				Vec.push(order, node);
+				loop2: for (const item of Vec.index(self.adjacency, node, panicSite3)) {
+					const item2: [number | bigint, bigint] = item;
+					let neighbor!: number | bigint;
+					const patternValue2 = item2;
+					true && (neighbor = patternValue2[0], true) && true;
+					if (!Vec.index(visited, neighbor, panicSite4)) {
+						Vec.indexMut(visited, neighbor, panicSite5).v = true;
+						VecDeque.pushBack(queue, neighbor);
+					}
+				}
+			} else {
+				break loop;
+			}
+		}
+		return order;
+	},
+	depthFirst: function(self: Graph, node: number | bigint, visited: boolean[] | SliceMut<boolean>, order: (number | bigint)[]): undefined {
+		if (Vec.index(visited, IntegerCrossing.narrowHybrid(node), panicSite6)) {
+			return;
+		}
+		Vec.indexMut(visited, IntegerCrossing.narrowHybrid(node), panicSite7).v = true;
+		Vec.push(order, node);
+		loop: for (const item of Vec.index(self.adjacency, node, panicSite8)) {
+			const item2: [number | bigint, bigint] = item;
+			let neighbor!: number | bigint;
+			const patternValue = item2;
+			true && (neighbor = patternValue[0], true) && true;
+			Graph.depthFirst(self, neighbor, visited, order);
+		}
+		return;
+	},
+	topological: function(self: Graph): Option<(number | bigint)[]> {
+		let incoming: number[] = Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(self.adjacency))), I32.Clone), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		loop: for (const item of Iter.flatten<[number | bigint, bigint][], [number | bigint, bigint]>(Vec.iter(self.adjacency), "keeps")) {
+			const item2: [number | bigint, bigint] = item;
+			let neighbor!: number | bigint;
+			const patternValue = item2;
+			true && (neighbor = patternValue[0], true) && true;
+			const place: Ref<number> = Vec.indexMut(incoming, neighbor, panicSite9);
+			place.v = I32.add(place.v, 1, panicSite10);
+		}
+		let ready: BinaryHeap<Reverse<number | bigint>> = Iter.collectBinaryHeap(Iter.map(Iter.filter(IntegerCrossing.iterator(Iter.enumerate(Vec.iter(incoming)), (crossed) => {
+			return IntegerCrossing.pair(crossed, (crossed2) => {
+				return IntegerCrossing.wideHybrid(crossed2);
+			}, IntegerCrossing.same);
+		}), (parameter: [number | bigint, number]): boolean => {
+			let degree!: number;
+			const patternValue2 = parameter;
+			true && true && (degree = patternValue2[1], true);
+			return {
+				...I32.PartialEq,
+				isEq: true
+			}.eq(degree, 0);
+		}), (parameter2: [number | bigint, number]): Reverse<number | bigint> => {
+			let node!: number | bigint;
+			const patternValue3 = parameter2;
+			true && (node = patternValue3[0], true) && true;
+			return Reverse.new(node);
+		}), Reverse.PartialOrd(Usize.PartialOrd), {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "core::cmp::Reverse<usize>",
+			identity: "799ffaac5b9e887f428315082e58a72c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		let order: (number | bigint)[] = Vec.made(Vec.new(), {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies (number | bigint)[];
+		loop2: while (true) {
+			let node2!: number | bigint;
+			let patternValue4: Option<Reverse<number | bigint>> = BinaryHeap.pop(ready);
+			if (true && patternValue4 !== null && true && true && (node2 = patternValue4[0], true)) {
+				Vec.push(order, node2);
+				loop3: for (const item3 of Vec.index(self.adjacency, node2, panicSite11)) {
+					const item4: [number | bigint, bigint] = item3;
+					let neighbor2!: number | bigint;
+					const patternValue5 = item4;
+					true && (neighbor2 = patternValue5[0], true) && true;
+					const place2: Ref<number> = Vec.indexMut(incoming, neighbor2, panicSite12);
+					place2.v = I32.sub(place2.v, 1, panicSite13);
+					if ({
+						...I32.PartialEq,
+						isEq: true
+					}.eq(Vec.index(incoming, neighbor2, panicSite14), 0)) {
+						BinaryHeap.push(ready, Reverse.new(neighbor2));
+					}
+				}
+			} else {
+				break loop2;
+			}
+		}
+		return {
+			...Usize.PartialEq,
+			isEq: true
+		}.eq(IntegerCrossing.wideHybrid(Vec.len(order)), IntegerCrossing.wideHybrid(Vec.len(self.adjacency))) ? some(order) : null;
+	},
+	shortest: function(self: Graph, start: number | bigint): Option<bigint>[] {
+		let distances: Option<bigint>[] = Vec.made(Vec.fromElem(null, IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(self.adjacency))), Option.Clone(U64.Clone)), {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u64>",
+			identity: "1d5d1f1ff8b1b1e7788786c1286155e8",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		});
+		let queue: BinaryHeap<Reverse<[bigint, number | bigint]>> = BinaryHeap.from([Reverse.new([0n, start] satisfies [bigint, number | bigint])] satisfies Reverse<[bigint, number | bigint]>[], Reverse.PartialOrd(Tuple.PartialOrd<[bigint, number | bigint]>([U64.PartialOrd, Usize.PartialOrd])), {
+			size: 16,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "core::cmp::Reverse<(u64, usize)>",
+			identity: "4f851c0c99993a492cb2beda317570fd",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		const value: Option<bigint> = some(0n);
+		Vec.indexMut(distances, start, panicSite15).v = value;
+		loop: while (true) {
+			let distance!: bigint;
+			let node!: number | bigint;
+			let patternValue: Option<Reverse<[bigint, number | bigint]>> = BinaryHeap.pop(queue);
+			if (true && patternValue !== null && true && true && true && (distance = patternValue[0][0], true) && (node = patternValue[0][1], true)) {
+				if (Option.isSomeAnd(Vec.index(distances, node, panicSite16), (known: bigint): boolean => {
+					return Cmp.gt(U64.PartialOrd, distance, known);
+				})) {
+					continue loop;
+				}
+				loop2: for (const item of Vec.index(self.adjacency, node, panicSite17)) {
+					const item2: [number | bigint, bigint] = item;
+					let neighbor!: number | bigint;
+					let weight!: bigint;
+					const patternValue2 = item2;
+					true && (neighbor = patternValue2[0], true) && (weight = patternValue2[1], true);
+					const candidate: bigint = U64.Add.add(distance, weight, panicSite18);
+					if (Option.isNoneOr(Vec.index(distances, neighbor, panicSite19), (known2: bigint): boolean => {
+						return Cmp.lt(U64.PartialOrd, candidate, known2);
+					})) {
+						const value2: Option<bigint> = some(candidate);
+						Vec.indexMut(distances, neighbor, panicSite20).v = value2;
+						BinaryHeap.push(queue, Reverse.new([candidate, neighbor] satisfies [bigint, number | bigint]));
+					}
+				}
+			} else {
+				break loop;
+			}
+		}
+		return distances;
+	}
+};
+type UnionFind = {
+	parent: (number | bigint)[];
+	size: (number | bigint)[];
+	components: number | bigint;
+};
+const UnionFind = {
+	make: function(count: number | bigint): UnionFind {
+		return {
+			parent: Iter.collectVec(Range.new<number | bigint>(0, count), void 0, {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}),
+			size: Vec.made(Vec.fromElem(1, IntegerCrossing.narrowHybrid(count), Usize.Clone), {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}),
+			components: count
+		} satisfies UnionFind;
+	},
+	find: function(self: UnionFind, node: number | bigint): number | bigint {
+		if (Cmp.ne({
+			...Usize.PartialEq,
+			isEq: true
+		}, Vec.index(self.parent, node, panicSite21), node)) {
+			const value: number | bigint = UnionFind.find(self, Vec.index(self.parent, node, panicSite22));
+			Vec.indexMut(self.parent, node, panicSite23).v = value;
+		}
+		return Vec.index(self.parent, node, panicSite24);
+	},
+	union: function(self: UnionFind, left: number | bigint, right: number | bigint): boolean {
+		let leftRoot!: number | bigint;
+		let rightRoot!: number | bigint;
+		let patternValue: [number | bigint, number | bigint] = [UnionFind.find(self, left), UnionFind.find(self, right)] satisfies [number | bigint, number | bigint];
+		true && (leftRoot = patternValue[0], true) && (rightRoot = patternValue[1], true);
+		if ({
+			...Usize.PartialEq,
+			isEq: true
+		}.eq(leftRoot, rightRoot)) {
+			return false;
+		}
+		if (Cmp.lt(Usize.PartialOrd, Vec.index(self.size, leftRoot, panicSite25), Vec.index(self.size, rightRoot, panicSite26))) {
+			Mem.swap(ref(() => {
+				return leftRoot;
+			}, (value: number | bigint) => {
+				leftRoot = value;
+			}), ref(() => {
+				return rightRoot;
+			}, (value2: number | bigint) => {
+				rightRoot = value2;
+			}));
+		}
+		Vec.indexMut(self.parent, rightRoot, panicSite27).v = leftRoot;
+		const value3: number | bigint = Vec.index(self.size, rightRoot, panicSite28);
+		const place: Ref<number | bigint> = Vec.indexMut(self.size, leftRoot, panicSite29);
+		place.v = Usize.add(place.v, value3, panicSite30);
+		self.components = Usize.sub(self.components, 1, panicSite31);
+		return true;
+	}
+};
+function graphs(): undefined {
+	const edges: [number | bigint, number | bigint, bigint][] = [
+		[
+			0,
+			1,
+			4n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			0,
+			2,
+			1n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			2,
+			1,
+			2n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			1,
+			3,
+			1n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			2,
+			3,
+			5n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			3,
+			4,
+			3n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			1,
+			4,
+			7n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			4,
+			5,
+			2n
+		] satisfies [number | bigint, number | bigint, bigint]
+	] satisfies [number | bigint, number | bigint, bigint][];
+	const graph: Graph = Graph.fromEdges(7, edges, false);
+	let order: (number | bigint)[] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies (number | bigint)[];
+	const s: Graph = graph;
+	const repeat: boolean = false;
+	const slice: boolean[] = Array.from({ length: 7 }, () => {
+		return repeat;
+	});
+	const slice2: boolean[] | SliceMut<boolean> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	Graph.depthFirst(s, 0, Vec.sliceMut(slice2, 0, Vec.len(slice2)), order);
+	let v!: Arguments;
+	const args: [(number | bigint)[], Option<bigint>[], Option<(number | bigint)[]>, (number | bigint)[]] = [
+		Graph.breadthFirst(graph, 0),
+		Graph.shortest(graph, 0),
+		Graph.topological(graph),
+		order
+	] satisfies [(number | bigint)[], Option<bigint>[], Option<(number | bigint)[]>, (number | bigint)[]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args[3], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args[1], Vec.Debug(Option.Debug(U64.Debug)).fmt),
+		Fmt.arg(args[2], Option.Debug(Vec.Debug(Usize.Debug)).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Option<(number | bigint)[]>] = [Graph.topological(Graph.fromEdges(3, [
+		[
+			0,
+			1,
+			1n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			1,
+			2,
+			1n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			2,
+			0,
+			1n
+		] satisfies [number | bigint, number | bigint, bigint]
+	] satisfies [number | bigint, number | bigint, bigint][], false))] satisfies [Option<(number | bigint)[]>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Vec.Debug(Usize.Debug)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const undirected: [number | bigint, number | bigint, bigint][] = [
+		[
+			0,
+			1,
+			7n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			0,
+			3,
+			5n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			1,
+			2,
+			8n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			1,
+			3,
+			9n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			1,
+			4,
+			7n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			2,
+			4,
+			5n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			3,
+			4,
+			15n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			3,
+			5,
+			6n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			4,
+			5,
+			8n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			4,
+			6,
+			9n
+		] satisfies [number | bigint, number | bigint, bigint],
+		[
+			5,
+			6,
+			11n
+		] satisfies [number | bigint, number | bigint, bigint]
+	] satisfies [number | bigint, number | bigint, bigint][];
+	let sorted: [number | bigint, number | bigint, bigint][] = Vec.made(Vec.toVec(undirected, Tuple.Clone<[number | bigint, number | bigint, bigint]>([
+		Usize.Clone,
+		Usize.Clone,
+		U64.Clone
+	])), {
+		size: 24,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "(usize, usize, u64)",
+		identity: "f99998bcce3b1af96eb5168b0452fb22",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortByKey(sorted, (parameter: [number | bigint, number | bigint, bigint]): [bigint, number | bigint, number | bigint] => {
+		let left!: number | bigint;
+		let right!: number | bigint;
+		let weight!: bigint;
+		const patternValue = parameter;
+		true && (left = patternValue[0], true) && (right = patternValue[1], true) && (weight = patternValue[2], true);
+		return [
+			weight,
+			left,
+			right
+		] satisfies [bigint, number | bigint, number | bigint];
+	}, Tuple.PartialOrd<[bigint, number | bigint, number | bigint]>([
+		U64.PartialOrd,
+		Usize.PartialOrd,
+		Usize.PartialOrd
+	]), {
+		size: 24,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "(usize, usize, u64)",
+		identity: "f99998bcce3b1af96eb5168b0452fb22",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let sets: UnionFind = UnionFind.make(7);
+	const chosen: [number | bigint, number | bigint, bigint][] = Iter.collectVec(Iter.filter(Vec.intoIter<[number | bigint, number | bigint, bigint]>(sorted, void 0, "positional"), (parameter2: [number | bigint, number | bigint, bigint]): boolean => {
+		let left2!: number | bigint;
+		let right2!: number | bigint;
+		const patternValue2 = parameter2;
+		true && (left2 = patternValue2[0], true) && (right2 = patternValue2[1], true) && true;
+		return UnionFind.union(sets, left2, right2);
+	}), void 0, {
+		size: 24,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "(usize, usize, u64)",
+		identity: "f99998bcce3b1af96eb5168b0452fb22",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [(number | bigint)[], bigint, number | bigint, [number | bigint, number | bigint, bigint][]] = [
+		Graph.breadthFirst(Graph.fromEdges(7, undirected, true), 0),
+		Iter.sum(Iter.map(Vec.iter(chosen), (edge: [number | bigint, number | bigint, bigint]): bigint => {
+			return edge[2];
+		}), U64),
+		sets.components,
+		chosen
+	] satisfies [(number | bigint)[], bigint, number | bigint, [number | bigint, number | bigint, bigint][]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Vec.Debug(Usize.Debug).fmt),
+		Fmt.arg(args5[1], U64.Display.fmt),
+		Fmt.arg(args5[3], Vec.Debug(Tuple.Debug<[number | bigint, number | bigint, bigint]>([
+			Usize.Debug,
+			Usize.Debug,
+			U64.Debug
+		])).fmt),
+		Fmt.arg(args5[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	return;
+}
+type Matrix<T> = {
+	rows: number | bigint;
+	columns: number | bigint;
+	values: T[];
+};
+const Matrix = {
+	make: function<T>(rows: number | bigint, columns: number | bigint, values: T[], drop0?: (value: T) => void): Matrix<T> {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				let patternValue: [number | bigint, number | bigint] = [Usize.Mul.mul(rows, columns, panicSite32), IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint, number | bigint];
+				let matched: boolean = false;
+				let leftVal!: number | bigint;
+				let rightVal!: number | bigint;
+				if (!matched && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
+					matched = true;
+					if (!{
+						...Usize.PartialEq,
+						isEq: true
+					}.eq(leftVal, rightVal)) {
+						const kind: "Eq" | "Ne" | "Match" = "Eq";
+						Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite33);
+					}
+				}
+				if (!matched) {
+					panicLiteral("internal error: entered unreachable code: no match arm matched");
+				}
+				const s: number | bigint = rows;
+				const s2: number | bigint = columns;
+				live = false;
+				return {
+					rows: s,
+					columns: s2,
+					values
+				} satisfies Matrix<T>;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue0(values, drop0);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue0(values, drop0);
+					}
+				}
+			}
+		}
+	},
+	transpose: function<T>(self: Matrix<T>, dictionary1: {
+		readonly clone: (value: T) => T;
+	}, dictionary2: {
+		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	}, layout0: SortLayout | undefined): Matrix<T> {
+		const values: T[] = Iter.collectVec(Iter.map(Iter.flatMap<number | bigint, MapIter<number | bigint, [number | bigint, number | bigint]>, [number | bigint, number | bigint]>(Range.new<number | bigint>(0, self.columns), (column: number | bigint): MapIter<number | bigint, [number | bigint, number | bigint]> => {
+			const s: Range<number | bigint> = Range.new<number | bigint>(0, self.rows);
+			const column2: number | bigint = column;
+			return Iter.map(s, (row: number | bigint): [number | bigint, number | bigint] => {
+				return [row, column2] satisfies [number | bigint, number | bigint];
+			});
+		}, "keeps"), (place: [number | bigint, number | bigint]): T => {
+			return dictionary1.clone(index<T>(self, place, panicSite34));
+		}), void 0, layout0);
+		return Matrix.make<T>(self.columns, self.rows, values);
+	},
+	map: function<
+		T,
+		U,
+		F extends {
+			"call"(arg0: T, caller0?: Location, traitCaller?: Location): U;
+		}["call"]
+	>(self: Matrix<T>, transform: F, dictionary1: {
+		readonly clone: (value: T) => T;
+	}, dictionary2: {
+		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	}, layout0: SortLayout | undefined, drop0?: (value: U) => void, drop1?: (value: F) => void): Matrix<U> {
+		{
+			let unwound = false;
+			try {
+				return Matrix.make<U>(self.rows, self.columns, Iter.collectVec(Iter.map(Iter.copied(Vec.iter(self.values), (value: T): T => {
+					return dictionary1.clone(value);
+				}), ref(() => {
+					return transform;
+				}, (value2: F) => {
+					transform = value2;
+				}).v), drop0, layout0), drop0);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (drop1 !== void 0) {
+						drop1(transform);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (drop1 !== void 0) {
+						drop1(transform);
+					}
+				}
+			}
+		}
+	},
+	identity: function<T>(size: number | bigint, dictionary1: {
+		readonly clone: (value: T) => T;
+	}, dictionary2: {
+		readonly clone: (value: T, at?: Location) => T;
+	} & {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	}, dictionary3: {
+		readonly default: () => T;
+	}, dictionary4: {
+		readonly from: (value: number, at?: Location) => T;
+	}, layout0: SortLayout | undefined): Matrix<T> {
+		let matrix: Matrix<T> = Matrix.make<T>(size, size, Vec.made(Vec.fromElem(dictionary3.default(), IntegerCrossing.narrowHybrid(Usize.Mul.mul(size, size, panicSite35)), dictionary2), layout0));
+		loop: for (const item of Range.new<number | bigint>(0, size)) {
+			const index2: number | bigint = item;
+			const value: T = dictionary4.from(1, panicSite36);
+			assignThrough(indexMut<T>(matrix, [index2, index2] satisfies [number | bigint, number | bigint], panicSite37), value);
+		}
+		return matrix;
+	}
+};
+export function clone<T>(self: Matrix<T>, dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): Matrix<T> {
+	return {
+		rows: Usize.Clone.clone(self.rows),
+		columns: Usize.Clone.clone(self.columns),
+		values: Vec.Clone(dictionary1, drop0, Location.std().collections.vecCloneElement).clone(self.values)
+	} satisfies Matrix<T>;
+}
+export function fmt<T>(self: Matrix<T>, f: Formatter, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Matrix", [
+		"rows",
+		"columns",
+		"values"
+	], [
+		self.rows,
+		self.columns,
+		self.values
+	], [
+		Usize.Debug,
+		Usize.Debug,
+		Vec.Debug(dictionary1)
+	]);
+}
+export function eq<T>(self: Matrix<T>, other: Matrix<T>, dictionary1: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: T) => void): boolean {
+	return {
+		...Usize.PartialEq,
+		isEq: true
+	}.eq(self.rows, other.rows) && {
+		...Usize.PartialEq,
+		isEq: true
+	}.eq(self.columns, other.columns) && Vec.PartialEq(dictionary1, Location.std().slices.sliceNeElement).eq(self.values, other.values);
+}
+export function index<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], caller0: Location, drop0?: (value: T) => void): T {
+	let row!: number | bigint;
+	let column!: number | bigint;
+	const patternValue = parameter;
+	true && (row = patternValue[0], true) && (column = patternValue[1], true);
+	if (!(Cmp.lt(Usize.PartialOrd, row, self.rows) && Cmp.lt(Usize.PartialOrd, column, self.columns))) {
+		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
+	}
+	return Vec.index(self.values, Usize.Add.add(Usize.Mul.mul(row, self.columns, caller0), column, caller0), caller0);
+}
+export function indexMut<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], caller0: Location, drop0?: (value: T) => void): T | Ref<T> {
+	let row!: number | bigint;
+	let column!: number | bigint;
+	const patternValue = parameter;
+	true && (row = patternValue[0], true) && (column = patternValue[1], true);
+	let v!: T | Ref<T>;
+	if (!(Cmp.lt(Usize.PartialOrd, row, self.rows) && Cmp.lt(Usize.PartialOrd, column, self.columns))) {
+		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
+	}
+	v = Vec.indexMut(self.values, Usize.Add.add(Usize.Mul.mul(row, self.columns, caller0), column, caller0), caller0);
+	return v;
+}
+export function add<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
+	readonly clone: (value: T) => T;
+}, dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary2: {
+	readonly add: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, layout0: SortLayout | undefined): Matrix<T> {
+	let patternValue: [[number | bigint, number | bigint], [number | bigint, number | bigint]] = [[self.rows, self.columns] satisfies [number | bigint, number | bigint], [right.rows, right.columns] satisfies [number | bigint, number | bigint]] satisfies [[number | bigint, number | bigint], [number | bigint, number | bigint]];
+	let matched: boolean = false;
+	let leftVal!: [number | bigint, number | bigint];
+	let rightVal!: [number | bigint, number | bigint];
+	if (!matched && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
+		matched = true;
+		if (!{
+			...Tuple.PartialEq<[number | bigint, number | bigint]>([{
+				...Usize.PartialEq,
+				isEq: true
+			}, {
+				...Usize.PartialEq,
+				isEq: true
+			}]),
+			isEq: true
+		}.eq(leftVal, rightVal)) {
+			const kind: "Eq" | "Ne" | "Match" = "Eq";
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix addition shape mismatch"], [], [])), Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]), Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]), panicSite38);
+		}
+	}
+	if (!matched) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const values: T[] = Iter.collectVec(Iter.map(Iter.zip(Vec.intoIter<T>(self.values), right.values), (parameter: [T, T]): T => {
+		let left!: T;
+		let right2!: T;
+		const patternValue2 = parameter;
+		true && (left = dictionary0.clone(patternValue2[0]), true) && (right2 = dictionary0.clone(patternValue2[1]), true);
+		return dictionary2.add(dictionary0.clone(left), dictionary0.clone(right2), panicSite39);
+	}), void 0, layout0);
+	return Matrix.make<T>(self.rows, self.columns, values);
+}
+export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
+	readonly add: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, dictionary2: {
+	readonly mul: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, dictionary3: {
+	readonly clone: (value: T) => T;
+}, dictionary4: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary5: {
+	readonly default: () => T;
+}, layout0: SortLayout | undefined): Matrix<T> {
+	let patternValue: [number | bigint, number | bigint] = [self.columns, right.rows] satisfies [number | bigint, number | bigint];
+	let matched: boolean = false;
+	let leftVal!: number | bigint;
+	let rightVal!: number | bigint;
+	if (!matched && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
+		matched = true;
+		if (!{
+			...Usize.PartialEq,
+			isEq: true
+		}.eq(leftVal, rightVal)) {
+			const kind: "Eq" | "Ne" | "Match" = "Eq";
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix multiplication shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite40);
+		}
+	}
+	if (!matched) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let values: T[] = Vec.withCapacity(Usize.Mul.mul(self.rows, right.columns, panicSite41), layout0);
+	loop: for (const item of Range.new<number | bigint>(0, self.rows)) {
+		const row: number | bigint = item;
+		loop2: for (const item2 of Range.new<number | bigint>(0, right.columns)) {
+			const column: number | bigint = item2;
+			Vec.push(values, Iter.fold(Range.new<number | bigint>(0, self.columns), dictionary5.default(), (total: T, offset: number | bigint): T => {
+				return dictionary0.add(dictionary3.clone(total), dictionary2.mul(dictionary3.clone(index<T>(self, [row, offset] satisfies [number | bigint, number | bigint], panicSite42)), dictionary3.clone(index<T>(right, [offset, column] satisfies [number | bigint, number | bigint], panicSite43)), panicSite44), panicSite45);
+			}));
+		}
+	}
+	return Matrix.make<T>(self.rows, right.columns, values);
+}
+export function fmt2<T>(self: Matrix<T>, formatter: Formatter, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	loop: for (const item of Range.new<number | bigint>(0, self.rows)) {
+		const row: number | bigint = item;
+		const try_: Result<undefined, FmtError> = Formatter.writeFmt(formatter, Fmt.compose(["["], [], []));
+		if (!try_.ok) {
+			return err(try_.error);
+		}
+		try_.value;
+		loop2: for (const item2 of Range.new<number | bigint>(0, self.columns)) {
+			const column: number | bigint = item2;
+			if (Cmp.gt(Usize.PartialOrd, column, 0)) {
+				const try_2: Result<undefined, FmtError> = Formatter.writeFmt(formatter, Fmt.compose([", "], [], []));
+				if (!try_2.ok) {
+					return err(try_2.error);
+				}
+				try_2.value;
+			}
+			const s: Formatter = formatter;
+			let v!: Arguments;
+			const args: [T] = [index<T>(self, [row, column] satisfies [number | bigint, number | bigint], panicSite46, drop0)] satisfies [T];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			const try_3: Result<undefined, FmtError> = Formatter.writeFmt(s, v);
+			if (!try_3.ok) {
+				return err(try_3.error);
+			}
+			try_3.value;
+		}
+		const try_4: Result<undefined, FmtError> = Formatter.writeFmt(formatter, Fmt.compose(["]"], [], []));
+		if (!try_4.ok) {
+			return err(try_4.error);
+		}
+		try_4.value;
+		if (Cmp.lt(Usize.PartialOrd, Usize.Add.add(row, 1, panicSite47), self.rows)) {
+			const try_5: Result<undefined, FmtError> = Formatter.writeFmt(formatter, Fmt.compose(["\n"], [], []));
+			if (!try_5.ok) {
+				return err(try_5.error);
+			}
+			try_5.value;
+		}
+	}
+	return ok(void 0);
+}
+function trace<T>(matrix: Matrix<T>, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary3: {
+	readonly add: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, dictionary4: {
+	readonly default: () => T;
+}): T {
+	return Iter.fold(Range.new<number | bigint>(0, matrix.rows), dictionary4.default(), (total: T, index2: number | bigint): T => {
+		return dictionary3.add(dictionary1.clone(total), dictionary1.clone(index<T>(matrix, [index2, index2] satisfies [number | bigint, number | bigint], panicSite48)), panicSite49);
+	});
+}
+function matrices(): undefined {
+	const left: Matrix<bigint> = Matrix.make<bigint>(2, 3, Vec.made([
+		1n,
+		2n,
+		3n,
+		4n,
+		5n,
+		6n
+	] satisfies bigint[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	const product: Matrix<bigint> = mul<bigint>(impl2<bigint>(I64.Clone).clone(left), Matrix.make<bigint>(3, 2, Vec.made([
+		7n,
+		8n,
+		9n,
+		10n,
+		11n,
+		12n
+	] satisfies bigint[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const identity: Matrix<bigint> = Matrix.identity<bigint>(2, I64.Clone, I64.Clone, I64.Default, { from: (value: number) => {
+		return I64.cast(value, "u8");
+	} }, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [Matrix<bigint>, bigint, boolean, Matrix<bigint>, Matrix<bigint>] = [
+		Matrix.transpose<bigint>(left, I64.Clone, I64.Clone, {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "i64",
+			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		trace<bigint>(product, I64.Clone, I64.Clone, I64.Add, I64.Default),
+		eq<bigint>(mul<bigint>(impl2<bigint>(I64.Clone).clone(product), impl2<bigint>(I64.Clone).clone(identity), I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "i64",
+			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), product, {
+			...I64.PartialEq,
+			isEq: true
+		}),
+		left,
+		product
+	] satisfies [Matrix<bigint>, bigint, boolean, Matrix<bigint>, Matrix<bigint>];
+	const args2: Argument[] = [
+		Fmt.arg(args[3], impl13<bigint>(I64.Display).fmt),
+		Fmt.arg(args[0], impl13<bigint>(I64.Display).fmt),
+		Fmt.arg(args[4], impl13<bigint>(I64.Display).fmt),
+		Fmt.arg(args[1], I64.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		"\n",
+		"\n",
+		"\n",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Matrix<bigint>] = [add<bigint>(product, identity, I64.Clone, I64.Clone, I64.Add, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [Matrix<bigint>];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl13<bigint>(I64.Display).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const floats: Matrix<number> = mul<number>(Matrix.make<number>(2, 2, Vec.made([
+		1.5,
+		2,
+		-.5,
+		4
+	] satisfies number[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), Matrix.make<number>(2, 2, Vec.made([
+		2,
+		0,
+		0,
+		.5
+	] satisfies number[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), F64.Add, F64.Mul, F64.Clone, F64.Clone, F64.Default, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let edited: Matrix<number> = Matrix.identity<number>(3, F64.Clone, F64.Clone, F64.Default, { from: (value: number) => {
+		return value;
+	} }, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	asRef(indexMut<number>(edited, [0, 2] satisfies [number | bigint, number | bigint], panicSite50)).v = 2.5;
+	asRef(indexMut<number>(edited, [2, 0] satisfies [number | bigint, number | bigint], panicSite51)).v = -1.25;
+	let v3!: Arguments;
+	const args5: [number, Matrix<number>, Matrix<number>, Matrix<number>] = [
+		trace<number>(floats, F64.Clone, F64.Clone, F64.Add, F64.Default),
+		Matrix.map<number, number, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(floats, (argument0_: number): number => {
+			return F64.round(argument0_);
+		}, F64.Clone, F64.Clone, {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "f64",
+			identity: "ac4203ffdec97ce4180c889da671fbaf",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		floats,
+		edited
+	] satisfies [number, Matrix<number>, Matrix<number>, Matrix<number>];
+	const args6: Argument[] = [
+		Fmt.arg(args5[2], impl13<number>(F64.Display).fmt),
+		Fmt.arg(args5[0], F64.Display.fmt),
+		Fmt.arg(args5[1], impl13<number>(F64.Display).fmt),
+		Fmt.arg(args5[3], impl13<number>(F64.Display).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		"\n",
+		"\n",
+		"\n",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: 2,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	return;
+}
+export function main(): undefined {
+	graphs();
+	matrices();
+	return;
+}
+export function panicCaseShapeMismatch(): undefined {
+	mul<bigint>(Matrix.make<bigint>(1, 2, Vec.made([1n, 2n] satisfies bigint[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), Matrix.make<bigint>(1, 2, Vec.made([3n, 4n] satisfies bigint[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	return;
+}
+export function impl2<T>(dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Matrix<T>, at?: Location) => Matrix<T>;
+} & {
+	"cloneFrom"?(target: Matrix<T>, source: Matrix<T>, at?: Location): undefined;
+} {
+	const record = { clone: (arg0: Matrix<T>, _at?: Location) => {
+		return clone<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl3<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: Matrix<T>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record2 = { fmt: (arg0: Matrix<T>, arg1: Formatter) => {
+		return fmt<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record2;
+}
+export function impl5<T>(dictionary1: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	readonly eq: (left: Matrix<T>, right: Matrix<T>, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+} {
+	const record3 = { eq: (arg0: Matrix<T>, arg1: Matrix<T>, _at?: Location) => {
+		return eq<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record3;
+}
+export function impl9<T>(drop0?: (value: T) => void): {
+	readonly index: (left: Matrix<T>, right: [number | bigint, number | bigint], at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+} {
+	const record4 = {
+		index: (arg0: Matrix<T>, arg1: [number | bigint, number | bigint], caller0?: Location) => {
+			return index<T>(arg0, arg1, caller0 ?? panicSite52, drop0);
+		},
+		Output_drop: drop0
+	};
+	return record4;
+}
+export function impl10<T>(drop0?: (value: T) => void): {
+	"indexMut"(left: Matrix<T>, right: [number | bigint, number | bigint], at?: Location): T | Ref<T>;
+} {
+	const record5 = { indexMut: (arg0: Matrix<T> | Ref<Matrix<T>>, arg1: [number | bigint, number | bigint], caller0?: Location) => {
+		return indexMut<T>(deref(arg0), arg1, caller0 ?? panicSite53, drop0);
+	} };
+	return record5;
+}
+export function impl11<T>(dictionary0: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary2: {
+	readonly add: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, layout0: SortLayout | undefined): {
+	readonly add: (left: Matrix<T>, right: Matrix<T>, at?: Location) => Matrix<T>;
+} & {
+	readonly Output_drop?: ((value: Matrix<T>) => void) | undefined;
+} {
+	const record6 = { add: (arg0: Matrix<T>, arg1: Matrix<T>) => {
+		return add(arg0, arg1, dictionary0, dictionary1, dictionary2, layout0);
+	} };
+	return record6;
+}
+export function impl12<T>(dictionary0: {
+	readonly add: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, dictionary2: {
+	readonly mul: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, dictionary3: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary4: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary5: {
+	readonly default: () => T;
+}, layout0: SortLayout | undefined): {
+	readonly mul: (left: Matrix<T>, right: Matrix<T>, at?: Location) => Matrix<T>;
+} & {
+	readonly Output_drop?: ((value: Matrix<T>) => void) | undefined;
+} {
+	const record7 = { mul: (arg0: Matrix<T>, arg1: Matrix<T>) => {
+		return mul(arg0, arg1, dictionary0, dictionary2, dictionary3, dictionary4, dictionary5, layout0);
+	} };
+	return record7;
+}
+export function impl13<T>(dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: Matrix<T>, formatter: Formatter): unknown;
+} {
+	const record8 = { fmt: (arg0: Matrix<T>, arg1: Formatter) => {
+		return fmt2<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record8;
+}

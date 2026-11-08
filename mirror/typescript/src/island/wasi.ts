@@ -1,8 +1,11 @@
 import { abort, exit, flushStdout, ProcessAbort, writeStderr, writeStdout } from "../io/io.ts";
 import { CANNOT_BLOCK, block, canBlock } from "./blocking.ts";
-import { buffer, bytes } from "./memory.ts";
+import { buffer, bytes, place } from "./memory.ts";
 
-/** The module an island for `wasm32-wasip1` imports its host from. */
+/**
+ * The module an island imports its host from. An island's memory is addressed by 64 bits, so
+ * every place and size an import takes is a big integer, and a size it writes back is 8 bytes.
+ */
 const MODULE = "wasi_snapshot_preview1";
 /** The module `wasi-threads` imports the start of a thread from, and that import's name. */
 const THREADS_MODULE = "wasi";
@@ -27,6 +30,12 @@ const REALTIME = 0;
 const MONOTONIC = 1;
 const NANOSECONDS_PER_MILLISECOND = 1_000_000;
 const NANOSECONDS_PER_MILLISECOND_WIDE = 1_000_000n;
+
+/** An `iovec`: where its bytes are, then how many, each 8 bytes. */
+const VECTOR_LENGTH_AT = 8;
+const VECTOR_STRIDE = 16;
+/** A size written back, as wide as a pointer. */
+const SIZE_BYTES = 8;
 
 // A subscription of `poll_oneoff`, and the event it answers one with.
 const SUBSCRIPTION_SIZE = 48;
@@ -66,7 +75,7 @@ export interface Threaded {
 	/** The memory every thread of the island shares. */
 	memory: WebAssembly.Memory;
 	/** Starts a thread at `argument`, and gives its id, or a negative error number. */
-	spawn(argument: number): number;
+	spawn(argument: bigint): number;
 	/** Whether the thread is one the island spawned, which is not the program's own. */
 	spawned: boolean;
 }
@@ -116,17 +125,20 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 
 	const host = new Host({
 		[MODULE]: {
-			fd_write(descriptor: number, vectors: number, count: number, written: number): number {
+			fd_write(descriptor: number, vectorsAt: bigint, countGiven: bigint, writtenAt: bigint): number {
 				const stream = streams.get(descriptor);
 				if (stream === undefined || !open.has(descriptor)) return BAD_DESCRIPTOR;
-				const memoryView = view(Math.max(vectors + count * 8, written + 4));
+				const vectors = place(vectorsAt);
+				const count = place(countGiven);
+				const written = place(writtenAt);
+				const memoryView = view(Math.max(vectors + count * VECTOR_STRIDE, written + SIZE_BYTES));
 				let text = "";
-				let total = 0;
+				let total = 0n;
 				for (let index = 0; index < count; index += 1) {
-					const base = memoryView.getUint32(vectors + index * 8, true);
-					const length = memoryView.getUint32(vectors + index * 8 + 4, true);
+					const base = place(memoryView.getBigUint64(vectors + index * VECTOR_STRIDE, true));
+					const length = memoryView.getBigUint64(vectors + index * VECTOR_STRIDE + VECTOR_LENGTH_AT, true);
 					try {
-						text += stream.decoder.decode(bytes(memory(), base, length), { stream: true });
+						text += stream.decoder.decode(bytes(memory(), base, place(length)), { stream: true });
 					} catch (error) {
 						// Bytes that are not UTF-8 are nothing the program's output can hold. The
 						// decoder is left mid-character by them, so the stream starts over.
@@ -146,7 +158,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 					host.failure = { cause: error };
 					return IO;
 				}
-				memoryView.setUint32(written, total, true);
+				memoryView.setBigUint64(written, total, true);
 				return SUCCESS;
 			},
 			fd_close(descriptor: number): number {
@@ -164,18 +176,21 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 				return BAD_DESCRIPTOR;
 			},
 			/** The island has no environment variables. */
-			environ_sizes_get(count: number, size: number): number {
-				const memoryView = view(Math.max(count, size) + 4);
-				memoryView.setUint32(count, 0, true);
-				memoryView.setUint32(size, 0, true);
+			environ_sizes_get(countAt: bigint, sizeAt: bigint): number {
+				const count = place(countAt);
+				const size = place(sizeAt);
+				const memoryView = view(Math.max(count, size) + SIZE_BYTES);
+				memoryView.setBigUint64(count, 0n, true);
+				memoryView.setBigUint64(size, 0n, true);
 				return SUCCESS;
 			},
 			environ_get(): number {
 				return SUCCESS;
 			},
-			clock_time_get(clock: number, _precision: bigint, time: number): number {
+			clock_time_get(clock: number, _precision: bigint, timeAt: bigint): number {
 				const nanoseconds = now(clock);
 				if (nanoseconds === undefined) return INVALID;
+				const time = place(timeAt);
 				view(time + 8).setBigUint64(time, nanoseconds, true);
 				return SUCCESS;
 			},
@@ -184,9 +199,13 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 			 * sleeps. A subscription to a stream is not one the host can wait on, and is answered
 			 * at once with an error.
 			 */
-			poll_oneoff(subscriptions: number, events: number, count: number, eventCount: number): number {
+			poll_oneoff(subscriptionsAt: bigint, eventsAt: bigint, countGiven: bigint, eventCountAt: bigint): number {
+				const subscriptions = place(subscriptionsAt);
+				const events = place(eventsAt);
+				const count = place(countGiven);
+				const eventCount = place(eventCountAt);
 				if (count === 0) return INVALID;
-				const memoryView = view(Math.max(subscriptions + count * SUBSCRIPTION_SIZE, events + count * EVENT_SIZE, eventCount + 4));
+				const memoryView = view(Math.max(subscriptions + count * SUBSCRIPTION_SIZE, events + count * EVENT_SIZE, eventCount + SIZE_BYTES));
 				const due: bigint[] = [];
 				const answered: { index: number; error: number }[] = [];
 				for (let index = 0; index < count; index += 1) {
@@ -222,7 +241,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 					memoryView.setUint16(at + EVENT_ERROR, error, true);
 					memoryView.setUint8(at + EVENT_TYPE, memoryView.getUint8(subscription + 8));
 				});
-				memoryView.setUint32(eventCount, answered.length, true);
+				memoryView.setBigUint64(eventCount, BigInt(answered.length), true);
 				return SUCCESS;
 			},
 			/** Another thread of the island runs whenever it can: there is nothing to give way to. */
@@ -244,7 +263,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 			? {}
 			: {
 				[MEMORY_MODULE]: { [MEMORY]: threaded.memory },
-				[THREADS_MODULE]: { [THREAD_SPAWN]: (argument: number): number => threaded.spawn(argument) },
+				[THREADS_MODULE]: { [THREAD_SPAWN]: (argument: bigint): number => threaded.spawn(argument) },
 			}),
 	});
 	return host;

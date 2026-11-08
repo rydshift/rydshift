@@ -8,7 +8,7 @@ use crate::body::Lowering;
 use crate::body::references::mut_ref;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 impl Lowering<'_, '_> {
     /// The `&mut` of what `boxed`, a box of `held` of the type `ty`, holds: the object itself, or
@@ -20,7 +20,7 @@ impl Lowering<'_, '_> {
         held: &Type,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        if changed_in_place(held) {
+        if mutable_reference_is_object(held) {
             return Some(boxed.member("value"));
         }
         let held_type = self.module.swift_type(held, Some(span))?;
@@ -61,7 +61,7 @@ impl Lowering<'_, '_> {
             held = held.member("value");
             boxed = true;
         }
-        if boxed && !read && !changed_in_place(held_type) {
+        if boxed && !read && !mutable_reference_is_object(held_type) {
             held = self.place_reference(held, held_type, span)?;
         }
         if read
@@ -73,7 +73,7 @@ impl Lowering<'_, '_> {
                 mutable: true,
                 pointee: lent,
             } = &**pointee
-            && !changed_in_place(lent)
+            && !mutable_reference_is_object(lent)
         {
             held = held.member("value");
         }

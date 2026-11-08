@@ -49,6 +49,21 @@ impl<'a> TsCodegen<'_, 'a> {
         let proof = proof.filter(|_| {
             !(self.decided().overflow == Overflow::Unchecked && matches!(operand_ty, Type::Int(_)))
         });
+        if matches!(operand_ty, Type::Function { .. }) && matches!(op, BinaryOp::Eq | BinaryOp::Ne)
+        {
+            let address = |value| {
+                js.call(
+                    self.runtime_member(RuntimeValue::Mem, "functionAddress"),
+                    [value],
+                )
+            };
+            let operator = if op == BinaryOp::Eq {
+                BinaryOperator::StrictEquality
+            } else {
+                BinaryOperator::StrictInequality
+            };
+            return js.binary(address(left), operator, address(right));
+        }
         if let Some(proof) = proof {
             let Some(dictionary) = self.trait_record(proof, span) else {
                 return self.rejected(span, "rydshift: the operator proof is unavailable");

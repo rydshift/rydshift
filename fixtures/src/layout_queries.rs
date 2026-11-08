@@ -48,7 +48,26 @@ fn generic_offset<T>() -> usize {
     std::mem::offset_of!(GenericRecord<T>, value)
 }
 
+fn through_nested_function() -> usize {
+    fn inner() -> usize {
+        std::mem::align_of::<u64>()
+    }
+    inner()
+}
+
+struct Meter;
+
+impl Meter {
+    fn through_method(&self) -> usize {
+        fn inner() -> usize {
+            std::mem::size_of::<u32>()
+        }
+        inner()
+    }
+}
+
 pub fn main() {
+    let through_closure = || std::mem::align_of::<u16>();
     println!(
         "record: {} {}",
         std::mem::size_of::<Record>(),
@@ -75,4 +94,10 @@ pub fn main() {
     let layout = Layout::new::<Option<&u8>>();
     println!("layout: {} {}", layout.size(), layout.align());
     println!("dyn: {:?}", dynamic(&7_u64));
+    println!(
+        "nested: {} {} {}",
+        through_nested_function(),
+        through_closure(),
+        Meter.through_method()
+    );
 }

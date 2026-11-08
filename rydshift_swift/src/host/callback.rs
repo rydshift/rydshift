@@ -75,10 +75,27 @@ impl<'ir> Lowering<'ir, '_> {
         // What the platform hands the closure, and what Rust is handed of it.
         let mut handed = Vec::new();
         let mut rust = Vec::new();
+        let mut transported = Vec::new();
         for (conversion, param) in arguments.iter().zip(params) {
             let name = self.fresh("handed");
             handed.push((name.clone(), self.platform_type(conversion, param, span)?));
-            rust.push(self.rust_value(conversion, Expression::Name(name), param, span)?);
+            let handed_value = Expression::Name(name);
+            if let Conversion::MainBound(inner) = conversion {
+                let bound = self.fresh("bound_argument");
+                transported.push(Statement::Let {
+                    name: bound.clone(),
+                    ty: None,
+                    value: Some(apple("MainBound").call(vec![handed_value])),
+                });
+                rust.push(self.rust_value(
+                    inner,
+                    Expression::name(&bound).member("value"),
+                    param,
+                    span,
+                )?);
+            } else {
+                rust.push(self.rust_value(conversion, handed_value, param, span)?);
+            }
         }
         let given_name = self.fresh("given");
         let given_rust = Expression::Name(given_name.clone());
@@ -89,6 +106,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.future_argument(given_rust, given, proofs, PolledBy::Platform, span)?,
             ),
             conversion @ (Conversion::Same
+            | Conversion::Conformer { .. }
             | Conversion::Char
             | Conversion::Unit
             | Conversion::Count
@@ -103,6 +121,7 @@ impl<'ir> Lowering<'ir, '_> {
             | Conversion::Tuple(_)
             | Conversion::Throws(_)
             | Conversion::Built(_)
+            | Conversion::MainBound(_)
             | Conversion::Callback { .. }) => (
                 self.platform_type(conversion, given, span)?,
                 self.platform_value(conversion, given_rust, given, Handing::Entry, span)?,
@@ -110,19 +129,18 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let closure = match delivery {
             Delivery::During | Delivery::Main => {
-                let body = vec![
-                    Statement::Let {
-                        name: given_name,
-                        ty: Some(self.ty(given, span)?),
-                        value: Some(
-                            Expression::name(&callback)
-                                .member("call")
-                                .call(rust)
-                                .tried(),
-                        ),
-                    },
-                    Statement::Return(Some(given_value)),
-                ];
+                let mut body = transported;
+                body.push(Statement::Let {
+                    name: given_name,
+                    ty: Some(self.ty(given, span)?),
+                    value: Some(
+                        Expression::name(&callback)
+                            .member("call")
+                            .call(rust)
+                            .tried(),
+                    ),
+                });
+                body.push(Statement::Return(Some(given_value)));
                 Expression::Closure {
                     params: handed,
                     throws: None,
@@ -153,18 +171,40 @@ impl<'ir> Lowering<'ir, '_> {
                     .member("call")
                     .call(rust)
                     .tried();
-                Expression::Closure {
-                    params: handed,
-                    throws: None,
-                    output: SwiftType::unit(),
-                    body: vec![Statement::Expression(apple("Boundary").member("hop").call(
+                if matches!(output.as_ref(), Conversion::Unit) {
+                    transported.push(Statement::Expression(apple("Boundary").member("hop").call(
                         vec![Expression::Closure {
                             params: Vec::new(),
                             throws: Some(panics()),
                             output: SwiftType::unit(),
                             body: vec![Statement::Expression(call)],
                         }],
-                    ))],
+                    )));
+                } else {
+                    let body = vec![
+                        Statement::Let {
+                            name: given_name,
+                            ty: Some(self.ty(given, span)?),
+                            value: Some(call),
+                        },
+                        Statement::Return(Some(given_value)),
+                    ];
+                    transported.push(Statement::Return(Some(
+                        apple("Boundary")
+                            .member("hopReturning")
+                            .call(vec![Expression::Closure {
+                                params: Vec::new(),
+                                throws: Some(panics()),
+                                output: platform_output.clone(),
+                                body,
+                            }]),
+                    )));
+                }
+                Expression::Closure {
+                    params: handed,
+                    throws: None,
+                    output: platform_output,
+                    body: transported,
                 }
             }
         };

@@ -12,6 +12,7 @@ use super::super::calls::instantiate::instantiate_type;
 use super::super::js::Param as JsParam;
 use super::super::runtime::javascript::{ArrayMember, ResultField};
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::records::RefRecordMethod;
 use super::super::runtime::{RuntimeValue, StrMethod, TupleMethod};
 use super::super::types::is_bigint;
 use super::super::{TsCodegen, index_number};
@@ -66,7 +67,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     .is_some_and(|adt| adt.kind == AdtKind::Struct && adt.variants.len() == 1) =>
             {
                 let name = self.spill("copy", value, ty);
-                let Some(adt) = self.index.adt(*symbol).and_then(Adt::fields) else {
+                let Some((declaration, adt)) = self
+                    .index
+                    .adt(*symbol)
+                    .and_then(|declaration| Some((declaration, declaration.fields()?)))
+                else {
                     return self.rejected(span, "rydshift: copied type has no declaration");
                 };
                 let Some(variant) = adt.variants.first() else {
@@ -78,7 +83,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     .enumerate()
                     .map(|(index, field)| {
                         let key = self.naming.fields.get(&(*symbol, 0, index))?.clone();
-                        let field_ty = instantiate_type(&field.ty, arguments);
+                        let field_ty =
+                            instantiate_type(&field.ty, &declaration.generics, arguments);
                         let value = self.js.member(self.js.ident(&name), &key);
                         Some((key, self.copy_value(value, &field_ty, bound_parts, span)))
                     })
@@ -154,14 +160,13 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Std(StdType::ExitCode | StdType::Utf8Error, _) => value,
             // A pin is the pointer it pins, `Copy` where that pointer is.
-            Type::Std(StdType::MaybeUninit | StdType::ManuallyDrop | StdType::Pin, arguments) => {
-                match arguments.first() {
-                    Some(held) => self.copy_value(value, held, bound_parts, span),
-                    None => {
-                        self.rejected(span, "rydshift: a copied wrapper without its value's type")
-                    }
-                }
-            }
+            Type::Std(
+                StdType::MaybeUninit | StdType::ManuallyDrop | StdType::UnsafeCell | StdType::Pin,
+                arguments,
+            ) => match arguments.first() {
+                Some(held) => self.copy_value(value, held, bound_parts, span),
+                None => self.rejected(span, "rydshift: a copied wrapper without its value's type"),
+            },
             Type::Std(StdType::Option, arguments)
                 if arguments
                     .iter()
@@ -243,13 +248,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::TryFromIntError
                 | StdType::TryFromCharError
                 | StdType::CharTryFromError
-                | StdType::TryFromCharError
                 | StdType::NonZero
                 | StdType::Wrapping
                 | StdType::Saturating
                 | StdType::TypeId
                 | StdType::Ipv4Addr
-                | StdType::Ipv6Addr,
+                | StdType::Ipv6Addr
+                | StdType::FmtError,
                 _,
             ) => value,
             // An address is a tag and the bits of a number, and a binding may change those bits
@@ -400,9 +405,20 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Float(_) => self.js.number(0.0),
             Type::Std(StdType::Option, _) => self.js.null(),
             Type::Std(StdType::Vec, _) => self.js.array([]),
-            Type::Reference { pointee, .. } if matches!(pointee.peel_references(), Type::Str) => {
-                self.js.string("")
-            }
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if matches!(pointee.peel_references(), Type::Str) => self.js.call(
+                self.runtime_member(
+                    RuntimeValue::RefRecord,
+                    RefRecordMethod::DefaultStr.as_str(),
+                ),
+                [],
+            ),
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(pointee.peel_references(), Type::Str) => self.js.string(""),
             Type::Reference { pointee, .. }
                 if matches!(pointee.peel_references(), Type::Slice(_)) =>
             {

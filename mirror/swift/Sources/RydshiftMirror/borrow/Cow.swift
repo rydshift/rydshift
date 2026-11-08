@@ -152,3 +152,13 @@ public enum CowText {
         }
     }
 }
+
+extension Cow where B == Str, O == RustString {
+    /// Consumes text, retaining owned storage and copying a borrow.
+    public func intoString() -> RustString {
+        switch self {
+        case .Borrowed(let borrowed): RustString(borrowed)
+        case .Owned(let owned): owned
+        }
+    }
+}

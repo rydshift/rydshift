@@ -31,8 +31,8 @@ private enum Given: FutureWitness {
     let seen = SeenLocations()
     let future = recording(seen)
     let context = Context(fromWaker: Waker.noop)
-    #expect(try future.poll(context, at: first).isPending)
-    #expect(try future.poll(context, at: second).readyValue == 7)
+    #expect(future.poll(context, at: first).isPending)
+    #expect(future.poll(context, at: second).readyValue == 7)
     #expect(seen.locations == [first, second])
 }
 
@@ -42,7 +42,7 @@ private enum Given: FutureWitness {
     var future = recording(seen)
     let held = MutRef(get: { future }, set: { written in future = written })
     let context = Context(fromWaker: Waker.noop)
-    #expect(try Polled<Int32>.poll(held, context, at: location).isPending)
+    #expect(Polled<Int32>.poll(held, context, at: location).isPending)
     #expect(seen.locations == [location])
 }
 
@@ -50,5 +50,5 @@ private enum Given: FutureWitness {
     var value: Int32 = 9
     let held = MutRef(get: { value }, set: { written in value = written })
     let location = Location(file: "generic.rs", line: 5, column: 6)
-    #expect(try Given.poll(held, Context(fromWaker: Waker.noop), at: location).readyValue == 9)
+    #expect(Given.poll(held, Context(fromWaker: Waker.noop), at: location).readyValue == 9)
 }

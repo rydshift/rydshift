@@ -1,14 +1,16 @@
 //! Rust's operators on primitive values.
 
+mod logical;
+
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::operator::{BinaryOp, LogicalOp, Overflow, UnaryOp};
+use rydshift_ir::operator::{BinaryOp, Overflow, UnaryOp};
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::Lowering;
+use super::casts::function_address;
 use crate::runtime::Runtime;
-use crate::swift::throws::expression_throws;
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
@@ -194,6 +196,18 @@ impl<'ir> Lowering<'ir, '_> {
             caller,
         } = operation;
         let primitive = Primitive::of(&lhs.ty).filter(|_| Primitive::of(&rhs.ty).is_some());
+        if matches!(lhs.ty, Type::Function { .. }) && matches!(op, BinaryOp::Eq | BinaryOp::Ne) {
+            let mut values = self.operands([lhs, rhs].into_iter(), out)?.into_iter();
+            let left = values.next()?;
+            let right = values.next()?;
+            self.caller_consumed |= caller.is_some();
+            let operator = if op == BinaryOp::Eq { "==" } else { "!=" };
+            return Some(infix(
+                operator,
+                function_address(left),
+                function_address(right),
+            ));
+        }
         let witnessed = proof.filter(|proof| by_witness(proof, [&lhs.ty, &rhs.ty].into_iter()));
         if let Some(proof) = witnessed {
             let witness = self.witness(proof, span)?;
@@ -403,61 +417,6 @@ impl<'ir> Lowering<'ir, '_> {
                 None
             }
         }
-    }
-
-    /// `&&` and `||`, which evaluate their right operand only when the left does not decide.
-    pub(crate) fn logical(
-        &mut self,
-        op: LogicalOp,
-        lhs: &'ir Expression,
-        rhs: &'ir Expression,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let left = self.value(lhs, out)?;
-        let mut needed = Vec::new();
-        let right = self.value(rhs, &mut needed);
-        let operator = match op {
-            LogicalOp::And => "&&",
-            LogicalOp::Or => "||",
-        };
-        // Swift's `&&` and `||` take what may throw untyped, which a function that throws a
-        // `Panic` cannot: a right operand that may throw is evaluated as a statement.
-        let throws = right.as_ref().is_some_and(expression_throws);
-        if needed.is_empty() && !throws {
-            return Some(infix(operator, left, right?));
-        }
-        // The right operand's statements run only when the left does not decide.
-        // A right operand that diverges writes nothing.
-        let name = self.fresh("decided");
-        let ty = Some(SwiftType::named("Swift", &["Bool"]));
-        out.push(match &right {
-            Some(_) => Statement::Var {
-                name: name.clone(),
-                ty,
-                value: Some(left),
-            },
-            None => Statement::Let {
-                name: name.clone(),
-                ty,
-                value: Some(left),
-            },
-        });
-        let undecided = match op {
-            LogicalOp::And => SwiftExpression::name(&name),
-            LogicalOp::Or => prefix("!", SwiftExpression::name(&name)),
-        };
-        if let Some(right) = right {
-            needed.push(Statement::Assign {
-                target: SwiftExpression::name(&name),
-                value: right,
-            });
-        }
-        out.push(Statement::If {
-            condition: undecided,
-            then: needed,
-            otherwise: None,
-        });
-        Some(SwiftExpression::Name(name))
     }
 
     /// `place op value` for a compound assignment, `place` evaluated after `value`.

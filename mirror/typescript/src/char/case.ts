@@ -1,8 +1,10 @@
+import { debugList, debugTuple, entriesDebugList, fieldDebugTuple, finishDebugList, finishDebugTuple } from "../fmt/builders.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
-import type { Clone, Display } from "../lang/traits.ts";
+import type { Clone, Debug, Display } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import { type DoubleEndedIter, Iter } from "../iter/iter.ts";
+import { DebugChar } from "./char.ts";
 
 /**
  * `ToLowercase` or `ToUppercase`: the characters one character's case maps to, yielded one by
@@ -50,3 +52,25 @@ export const CloneCaseMapping: Clone<CaseMapping> = {
 export const DisplayCaseMapping: Display<CaseMapping> = {
 	fmt: (value, formatter) => writeStrFormatter(formatter, value.characters.slice(value.front, value.back).join("")),
 };
+
+function debugCaseMapping(name: string): Debug<CaseMapping> {
+	const remaining: Debug<CaseMapping> = {
+		fmt: (value, formatter) => finishDebugList(entriesDebugList(
+			debugList(formatter),
+			value.characters.slice(value.front, value.back),
+			DebugChar,
+		)),
+	};
+	const into: Debug<CaseMapping> = {
+		fmt: (value, formatter) => finishDebugTuple(fieldDebugTuple(debugTuple(formatter, "IntoIter"), value, remaining)),
+	};
+	const mapping: Debug<CaseMapping> = {
+		fmt: (value, formatter) => finishDebugTuple(fieldDebugTuple(debugTuple(formatter, "CaseMappingIter"), value, into)),
+	};
+	return {
+		fmt: (value, formatter) => finishDebugTuple(fieldDebugTuple(debugTuple(formatter, name), value, mapping)),
+	};
+}
+
+export const DebugToUppercase = debugCaseMapping("ToUppercase");
+export const DebugToLowercase = debugCaseMapping("ToLowercase");

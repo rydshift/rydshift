@@ -39,10 +39,11 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<Vec<Statement>> {
         let Some(name) = self.associated_name(associated) else {
-            return self.unsupported(
-                Some(span),
-                "the drop of a value of an associated type of the standard library's",
+            self.error(
+                span,
+                "rydshift: a witness was asked to drop a standard associated type it does not declare drop glue for",
             );
+            return None;
         };
         let witness = self.projected_witness(trait_ref, Some(span))?;
         Some(vec![Statement::Expression(

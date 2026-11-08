@@ -1,8 +1,8 @@
 /// `step_by`: the first item, then each `step`th after it, each reached through the source's
 /// `nth`.
 public final class StepByIter<Item>: Iter<Item> {
-    let source: Iter<Item>
-    let stepMinusOne: Swift.UInt
+    var source: Iter<Item>
+    var stepMinusOne: Swift.UInt
     var firstTake = true
 
     /// A step of zero panics, dropping the source, a parameter of Rust's `StepBy::new`.

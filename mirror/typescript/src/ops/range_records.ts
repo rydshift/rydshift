@@ -13,7 +13,7 @@ import type {
   PartialOrd,
 } from "../lang/traits.ts";
 import { CHAR_MAX, charStep } from "../iter/step.ts";
-import { contains as containsBounded, RangeRangeBounds } from "./bound.ts";
+import { RangeRangeBounds, traitContains } from "./bound.ts";
 import type {
   Range,
   RangeFrom,
@@ -39,7 +39,7 @@ export function containsWith<T>(
   value: T,
   order: PartialOrd<T>,
 ): boolean {
-  return containsBounded(range, RangeRangeBounds<T>(), value, order, order);
+  return traitContains(range, RangeRangeBounds<T>(), value, order, order);
 }
 function atMost<T>(left: T, right: T, order: PartialOrd<T>): boolean {
   return lessOrEqual(order, left, right);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Formatter, toString as toStringFormatter } from "../src/fmt/fmt.ts";
 import { unwrapSome } from "../src/option/option.ts";
-import { Char, CharTryFromError, ParseCharError, Str, Range } from "../src/index.ts";
+import { Char, CharTryFromError, ParseCharError, Str, Range, TryFromCharError } from "../src/index.ts";
 
 describe("UTF-8 strings and chars", () => {
 	it("uses UTF-8 byte offsets", () => {
@@ -54,10 +54,12 @@ describe("UTF-8 strings and chars", () => {
 		const tryFromFormatter = new Formatter();
 		CharTryFromError.Display.fmt(surrogate.error, tryFromFormatter);
 		expect(toStringFormatter(tryFromFormatter)).toBe("converted integer out of range for `char`");
-		expect(Char.tryIntoU8("ÿ")).toEqual({ ok: true, value: 255 });
-		expect(Char.tryIntoU8("Ā").ok).toBe(false);
-		expect(Char.tryIntoU16("⚧")).toEqual({ ok: true, value: 0x26a7 });
-		expect(Char.tryIntoU16("🥷").ok).toBe(false);
+		expect(Char.tryIntoInteger({ ok: true, value: 255 })).toEqual({ ok: true, value: 255 });
+		const tooLarge = Char.tryIntoInteger({ ok: false, error: undefined });
+		if (tooLarge.ok) throw new Error("an integer cast that failed converts nothing");
+		const tryIntoFormatter = new Formatter();
+		TryFromCharError.Display.fmt(tooLarge.error, tryIntoFormatter);
+		expect(toStringFormatter(tryIntoFormatter)).toBe("unicode code point out of range");
 
 		expect(Char.fromStr("\ud83e\udd80")).toEqual({ ok: true, value: "\ud83e\udd80" });
 		const empty = Char.fromStr("");

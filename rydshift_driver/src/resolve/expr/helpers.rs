@@ -16,7 +16,7 @@ use rydshift_ir::types::Type;
 
 use super::super::body::BodyResolver;
 
-pub(super) fn binary_op(op: BinOp) -> Option<BinaryOp> {
+pub(in crate::resolve) fn binary_op(op: BinOp) -> Option<BinaryOp> {
     Some(match op {
         BinOp::Add | BinOp::AddUnchecked => BinaryOp::Add,
         BinOp::Sub | BinOp::SubUnchecked => BinaryOp::Sub,

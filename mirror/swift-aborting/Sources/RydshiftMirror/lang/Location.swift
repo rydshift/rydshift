@@ -72,3 +72,35 @@ private func unknownLibraryCall() -> Never {
     fatalError(
         "rydshift: a `#[track_caller]` closure the standard library called read where it was called, which the runtime does not know")
 }
+
+extension Location {
+    public enum Display: DisplayWitness {
+        public typealias Value = Location
+
+        public static func fmt(_ value: Location, _ formatter: Formatter) -> FmtResult {
+            if case .err(let error) = formatter.pad(value.fileBytes) { return .err(error) }
+            return formatter.pad(Array(":\(value.lineNumber):\(value.columnNumber)".utf8))
+        }
+    }
+
+    public enum Debug: DebugWitness {
+        public typealias Value = Location
+
+        public static func fmt(_ value: Location, _ formatter: Formatter) -> FmtResult {
+            Formatter.debugStruct(formatter, Str("Location"), [
+                (Str("file"), DynDebug { (inner: Formatter) in
+                    Str.Debug.fmt(value.file(), inner)
+                }),
+                (Str("line"), DynDebug { (inner: Formatter) in
+                    Integer<UInt32>.Debug.fmt(value.lineNumber, inner)
+                }),
+                (Str("column"), DynDebug { (inner: Formatter) in
+                    Integer<UInt32>.Debug.fmt(value.columnNumber, inner)
+                }),
+            ])
+        }
+    }
+
+    public typealias Clone = Copied<Location>
+    public typealias Copy = Copied<Location>
+}

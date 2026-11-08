@@ -36,9 +36,8 @@ pub(super) fn capabilities(islands: Islands) -> Capabilities {
         layouts: LayoutHanding::Composed,
         islands: match islands {
             Islands::Enabled => IslandSupport::Enabled(Box::new(IslandHost {
-                target: wasm_target("wasm32-wasip1"),
-                // The same, with atomics and a memory every thread shares.
-                threaded: wasm_target("wasm32-wasip1-threads"),
+                target: wasm_target(WASM),
+                threaded: wasm_target(THREADED_WASM),
                 // A WebAssembly module has a memory of its own, which values are copied into.
                 memory: IslandMemory::Apart,
             })),
@@ -52,16 +51,37 @@ pub(super) fn capabilities(islands: Islands) -> Capabilities {
     }
 }
 
-/// An island compiled for the WASI target `triple`. Its standard library reaches the host for
+/// What islands are compiled for: WASI with a memory addressed by 64 bits, as pointers are where
+/// a crate is analysed, so a pointer-sized integer is the same on both sides. Rustc has no such
+/// target, and the driver makes it of the 32-bit one it has.
+pub(super) const WASM: WasmTarget = WasmTarget {
+    triple: "wasm64-wasip1",
+    widens: "wasm32-wasip1",
+};
+
+/// The same, with atomics and a memory every thread shares.
+pub(super) const THREADED_WASM: WasmTarget = WasmTarget {
+    triple: "wasm64-wasip1-threads",
+    widens: "wasm32-wasip1-threads",
+};
+
+/// A WASI target of 64-bit memory, and the 32-bit target rustc has that it widens.
+pub(super) struct WasmTarget {
+    pub triple: &'static str,
+    pub widens: &'static str,
+}
+
+/// An island compiled for the WASI target `target`. Its standard library reaches the host for
 /// output, time and the environment, and is compiled to unwind, since the target's own aborts.
 /// What the crate declares and nothing defines is asked of the host, which the check of the
 /// island's imports then names. A binary's island is called into and does not run its `main`:
 /// it is built as one that initialises itself and waits.
-pub(super) fn wasm_target(triple: &str) -> IslandTarget {
+pub(super) fn wasm_target(target: WasmTarget) -> IslandTarget {
     let undefined = "-Clink-arg=--allow-undefined".to_owned();
     IslandTarget {
-        triple: triple.to_owned(),
-        pointer_width: 32,
+        triple: target.triple.to_owned(),
+        pointer_width: 64,
+        widens: Some(target.widens.to_owned()),
         build_std: true,
         library: IslandArtifact {
             crate_type: Some(CrateType::Cdylib),

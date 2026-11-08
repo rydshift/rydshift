@@ -1,6 +1,8 @@
 //! A value crossing between its Rust representation and Swift's, as each conversion of an Apple
 //! binding says: to the platform as an operand, from it as what the binding gives.
 
+mod types;
+
 use rydshift_ir::adt::{AdtKind, Fields};
 use rydshift_ir::host::swift::{Conversion, RawKind};
 use rydshift_ir::std_item::StdType;
@@ -76,6 +78,16 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<Expression> {
         Some(match conversion {
             Conversion::Same | Conversion::Unit => value,
+            Conversion::Conformer { .. } => {
+                self.module.error(
+                    span,
+                    "rydshift: a direct protocol conformer converted outside a binding operand",
+                );
+                return None;
+            }
+            Conversion::MainBound(inner) => {
+                return self.platform_value(inner, value, ty, handing, span);
+            }
             Conversion::Char => bridge("platformChar", unlabelled(vec![value])),
             Conversion::Count => match handing {
                 Handing::Call(location) => bridge(
@@ -180,6 +192,11 @@ impl<'ir> Lowering<'ir, '_> {
                 Expression::TypeName(self.module.framework_type(platform, Some(span))?)
                     .call_with(arguments)
             }
+            // Swift's tuple of one part is the part.
+            Conversion::Tuple(parts) if let [part] = parts.as_slice() => {
+                let part_type = tuple_parts(ty)?.first()?;
+                self.platform_value(part, value.member("_0"), part_type, handing, span)?
+            }
             Conversion::Tuple(parts) => {
                 let mut handed = Vec::new();
                 for (index, (part, part_type)) in parts.iter().zip(tuple_parts(ty)?).enumerate() {
@@ -214,6 +231,16 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<Expression> {
         Some(match conversion {
             Conversion::Same | Conversion::Unit => value,
+            Conversion::Conformer { .. } => {
+                self.module.error(
+                    span,
+                    "rydshift: a direct protocol conformer was given as a binding output",
+                );
+                return None;
+            }
+            Conversion::MainBound(inner) => {
+                return self.rust_value(inner, value, ty, span);
+            }
             Conversion::Char => bridge("rustChar", unlabelled(vec![value])),
             Conversion::Count => bridge("rustCount", unlabelled(vec![value])),
             Conversion::Text => bridge("rustText", unlabelled(vec![value])),
@@ -293,6 +320,12 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 Expression::TypeName(self.ty(ty, span)?).call_with(arguments)
             }
+            Conversion::Tuple(parts) if let [part] = parts.as_slice() => {
+                let part_type = tuple_parts(ty)?.first()?;
+                Runtime::Tuple1
+                    .value()
+                    .call(vec![self.rust_value(part, value, part_type, span)?])
+            }
             Conversion::Tuple(parts) => {
                 let mut given = Vec::new();
                 for (index, (part, part_type)) in parts.iter().zip(tuple_parts(ty)?).enumerate() {
@@ -323,71 +356,6 @@ impl<'ir> Lowering<'ir, '_> {
             "rydshift: a Rust future crosses to the platform only as a binding's argument",
         );
         None
-    }
-
-    /// The Swift type of what `conversion` makes of a value of the Rust type `ty` for Swift.
-    pub(super) fn platform_type(
-        &self,
-        conversion: &Conversion,
-        ty: &Type,
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        Some(match conversion {
-            Conversion::Same => self.ty(ty.peel_references(), span)?,
-            Conversion::Char => SwiftType::named("Swift", &["Character"]),
-            Conversion::Unit => SwiftType::unit(),
-            Conversion::Count => SwiftType::named("Swift", &["Int"]),
-            Conversion::Text => SwiftType::named("Swift", &["String"]),
-            Conversion::Measure => measure(),
-            Conversion::Data => SwiftType::named("Foundation", &["Data"]),
-            Conversion::Optional(inner) => SwiftType::Named {
-                path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                arguments: vec![self.platform_type(inner, held(ty)?, span)?],
-            },
-            Conversion::Sequence(inner) => SwiftType::Named {
-                path: vec!["Swift".to_owned(), "Array".to_owned()],
-                arguments: vec![self.platform_type(inner, held(ty)?, span)?],
-            },
-            Conversion::Raw { platform, .. }
-            | Conversion::Cases { platform, .. }
-            | Conversion::Record { platform, .. } => {
-                self.module.framework_type(platform, Some(span))?
-            }
-            Conversion::Throws(inner) => {
-                let value = match ty {
-                    Type::Std(StdType::Result, arguments) => arguments.first()?,
-                    _ => return None,
-                };
-                self.platform_type(inner, value, span)?
-            }
-            Conversion::Future => return self.future_elsewhere(span),
-            Conversion::Tuple(parts) => SwiftType::Tuple(
-                parts
-                    .iter()
-                    .zip(tuple_parts(ty)?)
-                    .map(|(part, part_type)| self.platform_type(part, part_type, span))
-                    .collect::<Option<_>>()?,
-            ),
-            Conversion::Built(builder) => SwiftType::Function {
-                params: Vec::new(),
-                throws: None,
-                output: Box::new(self.module.built_type(ty, builder, Some(span))?),
-            },
-            Conversion::Callback {
-                arguments, output, ..
-            } => {
-                let (params, given) = callback_signature(ty)?;
-                let mut platform = Vec::new();
-                for (conversion, param) in arguments.iter().zip(params) {
-                    platform.push(self.platform_type(conversion, param, span)?);
-                }
-                SwiftType::Function {
-                    params: platform,
-                    throws: None,
-                    output: Box::new(self.platform_type(output, given, span)?),
-                }
-            }
-        })
     }
 
     /// `{ (value: T) throws(Panic) -> U in return converted }`, which converts what an

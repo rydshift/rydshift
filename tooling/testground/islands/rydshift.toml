@@ -1,0 +1,20 @@
+islands = true
+
+# Set aside for the island whatever they need: `forced_aside` checks that they run there as
+# they would anywhere.
+[island]
+functions = [
+	"testground_islands::forced_aside::checksum",
+	"testground_islands::forced_aside::Accumulator::add",
+]
+modules = ["testground_islands::forced_aside::kernels"]
+
+# The translation decisions of `decisions`, set for a module by its table.
+[translation.modules."testground_islands::decisions::bounds"]
+bounds = "unchecked"
+
+[translation.modules."testground_islands::decisions::by_item"]
+integers = "wrapping"
+
+[translation.modules."testground_islands::decisions::by_table"]
+integers = "checked"

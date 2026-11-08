@@ -1,0 +1,113 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground_islands.std-locations.ts";
+import { I32, I64, I128, U32, U64, Fmt, print, Tuple } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function operated(small: number, wide: bigint, widest: bigint): [number, number, bigint, bigint, bigint, bigint] {
+	return [
+		small + 7,
+		Math.trunc(small * -3 / 2) % 5,
+		U64.wrappingShr(U64.wrappingShl(wide, 3), 1),
+		wide * 4n / 3n - 1n,
+		-widest * 2n,
+		widest % 7n + I128.wrappingShr(widest, 2)
+	] satisfies [number, number, bigint, bigint, bigint, bigint];
+}
+function accumulated(steps: number): [number, bigint] {
+	let left: number = steps;
+	let total: bigint = 0n;
+	loop: while (true) {
+		if (left > 0) {
+			total = total + I64.cast(left, "u32") * 3n;
+			total = total - 1n;
+			left = left - 1;
+		} else {
+			break loop;
+		}
+	}
+	return [left, total] satisfies [number, bigint];
+}
+export function run(): undefined {
+	let v!: Arguments;
+	const args: [[number, number, bigint, bigint, bigint, bigint], [number, number, bigint, bigint, bigint, bigint], [number, bigint], [number, bigint]] = [
+		operated(41, 1000000007n, -12345678901234567n),
+		operated(-9, 3n, 1n),
+		accumulated(10),
+		accumulated(0)
+	] satisfies [[number, number, bigint, bigint, bigint, bigint], [number, number, bigint, bigint, bigint, bigint], [number, bigint], [number, bigint]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Tuple.Debug<[number, number, bigint, bigint, bigint, bigint]>([
+			I32.Debug,
+			I32.Debug,
+			U64.Debug,
+			U64.Debug,
+			I128.Debug,
+			I128.Debug
+		]).fmt),
+		Fmt.arg(args[1], Tuple.Debug<[number, number, bigint, bigint, bigint, bigint]>([
+			I32.Debug,
+			I32.Debug,
+			U64.Debug,
+			U64.Debug,
+			I128.Debug,
+			I128.Debug
+		]).fmt),
+		Fmt.arg(args[2], Tuple.Debug<[number, bigint]>([U32.Debug, I64.Debug]).fmt),
+		Fmt.arg(args[3], Tuple.Debug<[number, bigint]>([U32.Debug, I64.Debug]).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}

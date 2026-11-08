@@ -5,6 +5,7 @@ import { lessOrEqual, lessThan } from "../cmp/cmp.ts";
 import type { Clone, Debug, Hash, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { RangeBounds } from "./range.ts";
 import { stdLocations } from "../lang/std-locations.ts";
+import { unwinding } from "../lang/panic.ts";
 
 /** `core::ops::Bound`: one end of a range, which holds its value unless it is unbounded. */
 export type Bound<T> =
@@ -16,6 +17,12 @@ export type Bound<T> =
 export interface RangeBoundsRecord<R, T> {
 	startBound(value: R): Bound<T>;
 	endBound(value: R): Bound<T>;
+	/**
+	 * An impl's own `contains`, where it overrides the trait's, handed the records of the bounds the trait's
+	 * `contains` declares: the `PartialOrd` of the start with the item and of the item with the end, then the
+	 * `PartialEq` each is bound by.
+	 */
+	contains?(value: R, item: T, start: PartialOrd<T>, end: PartialOrd<T>, startEq: PartialEq<T>, endEq: PartialEq<T>): boolean;
 }
 
 const UNBOUNDED: Bound<never> = { tag: "Unbounded" };
@@ -93,10 +100,49 @@ export function RangeRangeBounds<T>(): RangeBoundsRecord<RangeBounds<T>, T> {
 }
 
 /**
- * `RangeBounds::contains`, the trait's own: the start compared with the item by `start`'s
- * `PartialOrd`, and only then the item with the end by `end`'s, as Rust's `&&` does.
+ * `call`, a call of the standard library that takes a range by value, then `release`, which drops what it took:
+ * once the call returns, or as a panic of it unwinds, as Rust's drops it at the end of the call.
  */
-export function contains<R, T>(value: R, record: RangeBoundsRecord<R, T>, item: T, start: PartialOrd<T>, end: PartialOrd<T>): boolean {
+export function consuming<T>(call: () => T, release: () => void): T {
+	let made: T;
+	try {
+		made = call();
+	} catch (error) {
+		unwinding(error, release);
+		throw error;
+	}
+	release();
+	return made;
+}
+
+/**
+ * `RangeBounds::contains`: the impl's own where it overrides it, handed every record the trait's declares;
+ * otherwise the trait's.
+ */
+export function contains<R, T>(
+	value: R,
+	record: RangeBoundsRecord<R, T>,
+	item: T,
+	start: PartialOrd<T>,
+	end: PartialOrd<T>,
+	startEq: PartialEq<T>,
+	endEq: PartialEq<T>,
+): boolean {
+	if (record.contains !== undefined) return record.contains(value, item, start, end, startEq, endEq);
+	return traitContains(value, record, item, start, end);
+}
+
+/**
+ * The trait's own `contains`: the start compared with the item by `start`'s `PartialOrd`, and only then the item
+ * with the end by `end`'s, as Rust's `&&` does.
+ */
+export function traitContains<R, T>(
+	value: R,
+	record: RangeBoundsRecord<R, T>,
+	item: T,
+	start: PartialOrd<T>,
+	end: PartialOrd<T>,
+): boolean {
 	const first = record.startBound(value);
 	const afterStart = first.tag === "Included"
 		? lessOrEqual(start, first[0], item, stdLocations().library.rangeBoundsContainsIncludedStart)

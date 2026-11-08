@@ -1,0 +1,56 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_browser.std-locations.ts";
+import { Str, Island, HashMap, Browser } from "@rydshift/mirror";
+import type { WorkerScope } from "@rydshift/mirror";
+import type { Job as Job2, Answer as Answer2 } from "./workers.ts";
+Browser.serveWorker((argument0_: WorkerScope<Job2, Answer2>): undefined => {
+	return;
+}, Island.of<Job2>({
+	encode: (writer, value) => {
+		if (value.tag === "Sum") {
+			Island.writeVariant(writer, 0);
+			Island.ownedVec(Island.u32).encode(writer, value[0]);
+		} else if (value.tag === "SumMap") {
+			Island.writeVariant(writer, 1);
+			Island.hashMap(Island.string, Island.u8, Str.Hash, Str.PartialEq, HashMap.WIDE).encode(writer, value[0]);
+		} else {
+			Island.writeVariant(writer, 2);
+			Island.string.encode(writer, value[0]);
+		}
+	},
+	decode: (reader) => {
+		return Island.variant<Job2>(reader, [
+			(reader2) => {
+				return {
+					tag: "Sum",
+					0: Island.ownedVec(Island.u32).decode(reader2)
+				};
+			},
+			(reader3) => {
+				return {
+					tag: "SumMap",
+					0: Island.hashMap(Island.string, Island.u8, Str.Hash, Str.PartialEq, HashMap.WIDE).decode(reader3)
+				};
+			},
+			(reader4) => {
+				return {
+					tag: "Echo",
+					0: Island.string.decode(reader4)
+				};
+			}
+		]);
+	}
+}), Island.of<Answer2>({
+	encode: (writer2, value2) => {
+		Island.u32.encode(writer2, value2.asked);
+		Island.string.encode(writer2, value2.text);
+	},
+	decode: (reader5) => {
+		return {
+			asked: Island.u32.decode(reader5),
+			text: Island.string.decode(reader5)
+		};
+	}
+}));

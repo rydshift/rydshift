@@ -15,13 +15,26 @@ pub fn panic_case_division_by_zero() {
     println!("{}", 1 / zero);
 }
 
+#[expect(
+    unpredictable_function_pointer_comparisons,
+    reason = "the fixture holds function-pointer identity behavior"
+)]
 pub fn main() {
     let function: fn() -> i32 = pointed_value;
+    let same = function;
     let first_address = function as usize;
     let second_address = function as usize;
     println!(
         "function pointer address = {:?}",
         (first_address != 0, first_address == second_address)
+    );
+    println!(
+        "function pointer identity = {:?}",
+        (
+            function == same,
+            function != same,
+            std::ptr::fn_addr_eq(function, same)
+        )
     );
     for pair in [(7, 2), (-7, 2), (7, -2)] {
         println!("arithmetic({pair:?}) = {:?}", arithmetic(pair.0, pair.1));

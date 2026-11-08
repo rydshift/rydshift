@@ -2,10 +2,13 @@
 
 mod clones;
 mod conversions;
+mod defaults;
 pub(crate) mod fixed;
+mod implied;
 mod io_writes;
 pub(crate) mod members;
 mod operators;
+mod references;
 mod standard;
 mod vtables;
 
@@ -24,43 +27,17 @@ use super::super::runtime::records::{RecordParameter, RefRecordMethod};
 use members::runtime_bound;
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// The record of a reference to `pointee`, given the record of `pointee`. A shared borrow
-    /// is the value it refers to. A mutable borrow of a value-like type is a reference object,
-    /// which the record has to be read through.
-    pub(crate) fn record_of_reference(
-        &self,
-        mutable: bool,
-        pointee: &Type,
-        bound: &Proof,
-        record: JsExpression<'a>,
-    ) -> JsExpression<'a> {
-        // A comparison through a borrow calls the value's at the borrow's site in the library,
-        // which an impl that tracks its caller reports.
-        let trait_id = bound.trait_ref.trait_id;
-        let equality = trait_id == TraitId::Std(StdTrait::PartialEq);
-        let through = if equality || trait_id == TraitId::Std(StdTrait::PartialOrd) {
-            Some(match (mutable, equality) {
-                (false, true) => RefRecordMethod::SharedPartialEq,
-                (false, false) => RefRecordMethod::SharedPartialOrd,
-                (true, true) => RefRecordMethod::PartialEq,
-                (true, false) => RefRecordMethod::PartialOrd,
-            })
-        } else {
-            (mutable && self.reference_is_boxed(pointee))
-                .then(|| RefRecordMethod::of(trait_id))
-                .flatten()
-        };
-        match through {
-            Some(method) => self.js.call(
-                self.runtime_member(RuntimeValue::RefRecord, method.as_str()),
-                [record],
-            ),
-            None => record,
-        }
+    /// The record `bound` proves. It is the program's own wherever it is handed, so its members
+    /// hold their integers as the program does.
+    pub(crate) fn trait_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+        self.as_program(|| self.handed_record(bound, span))
     }
 
-    pub(crate) fn trait_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+    fn handed_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         let mut record = self.proved_record(bound, span)?;
+        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator) {
+            record = self.borrowed_local_iterator(bound, record);
+        }
         if bound.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq) {
             record = match bound.eq {
                 EqCapability::Yes => self
@@ -133,6 +110,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.error(span, "rydshift: this associated type bound is not declared");
                     return None;
                 }
+                // The bounds an associated type is declared with are each the record's own, the
+                // standard library's supertraits they imply among them: one of those is its own
+                // member, not a member of the bound that implies it.
+                let (bound_index, supertraits) =
+                    match self.implied_bound(source, associated, supertraits) {
+                        Some(implied) => (implied, &[][..]),
+                        None => (bound_index, &supertraits[..]),
+                    };
                 let Some(member) = self.associated_bound_member_name(associated, bound_index)
                 else {
                     self.error(span, "rydshift: associated type bound has no output name");
@@ -245,29 +230,56 @@ impl<'a> TsCodegen<'_, 'a> {
                 [],
             ));
         }
-        if let Type::Reference { mutable, pointee } = &bound.trait_ref.self_ty
-            && let [nested] = bound.nested.as_slice()
+        let declared_reference_view =
+            matches!(bound.trait_ref.trait_id, TraitId::Std(StdTrait::View(_)))
+                && matches!(
+                    bound
+                        .declared_trait_ref
+                        .as_ref()
+                        .map(|declared| &declared.self_ty),
+                    Some(Type::Reference { .. })
+                );
+        // A reference's record is its referent's, but an iterator's, whose `&mut I` forwards less.
+        if !declared_reference_view
+            && bound.trait_ref.trait_id != TraitId::Std(StdTrait::Iterator)
+            && let Type::Reference { mutable, pointee } = &bound.trait_ref.self_ty
+            && let [nested] = bound.nested.as_ref()
             && nested.trait_ref.trait_id == bound.trait_ref.trait_id
         {
             let record = self.trait_record(nested, span)?;
             let record = self.record_of_reference(*mutable, pointee, bound, record);
             return Some(self.unspecialized_display(bound, record));
         }
-        if let Some(record) = self.operator_record(bound) {
+        if let Some(record) = self.operator_record(bound, span) {
             return Some(record);
         }
         if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Default)
-            && matches!(
-                bound.trait_ref.self_ty,
-                Type::Reference { ref pointee, .. }
-                    if matches!(pointee.peel_references(), Type::Str | Type::Slice(_))
-            )
+            && let Some(value) = self.empty_default(&bound.trait_ref.self_ty, span)
         {
-            let value = self.default_value(&bound.trait_ref.self_ty, span);
             return Some(self.js.object([(
                 TraitMethod::Default.as_str().to_string(),
                 self.js.arrow_expr(Vec::new(), value),
             )]));
+        }
+        // An `Rc` of a `str` or a slice holds an empty one, which no bound of it makes.
+        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Default)
+            && let Type::Std(StdType::Rc, held) = &bound.trait_ref.self_ty
+            && let Some(inner @ (Type::Str | Type::Slice(_))) = held.first()
+        {
+            let borrowed = Type::Reference {
+                mutable: false,
+                pointee: Box::new(inner.clone()),
+            };
+            let empty = self.js.object([(
+                TraitMethod::Default.as_str().to_string(),
+                self.js
+                    .arrow_expr(Vec::new(), self.default_value(&borrowed, span)),
+            )]);
+            return Some(self.js.call_typed(
+                self.runtime_member(RuntimeValue::Rc, TraitRecordMember::Default.as_str()),
+                vec![self.compile_type(inner)],
+                [empty],
+            ));
         }
         let member = match bound.trait_ref.trait_id {
             TraitId::Std(StdTrait::Fmt(_)) => return self.fmt_record_for_bound(bound, span),

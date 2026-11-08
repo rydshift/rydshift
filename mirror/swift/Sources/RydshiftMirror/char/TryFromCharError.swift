@@ -37,13 +37,3 @@ extension Integer {
         return .ok(converted)
     }
 }
-
-extension Char {
-    /// `u8::try_from(char)`, `u16::try_from(char)` and `usize::try_from(char)`.
-    public static func tryIntoInteger<Target: FixedWidthInteger>(
-        _ value: Unicode.Scalar
-    ) -> RustResult<Target, TryFromCharError> {
-        guard let integer = Target(exactly: value.value) else { return .err(TryFromCharError()) }
-        return .ok(integer)
-    }
-}

@@ -143,7 +143,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     && matches!(
                         receiver.ty.peel_references(),
                         Type::Std(StdType::Pin, pinned)
-                            if matches!(pinned.first(), Some(Type::Std(StdType::Box, _)))
+                            if matches!(
+                                pinned.first(),
+                                Some(Type::Std(StdType::Box, held))
+                                    if held.first().is_some_and(|inner| self.reference_is_boxed(inner))
+                            )
                     )
                 {
                     return self.boxed_mutable_borrow(receiver, span);

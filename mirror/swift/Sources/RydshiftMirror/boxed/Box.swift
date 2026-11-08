@@ -19,6 +19,7 @@ public final class Box<T> {
 
     /// `mem::swap` of two boxes.
     public func swap(with other: Box<T>) {
+        if self === other { return }
         Swift.swap(&value, &other.value)
     }
 }
@@ -47,6 +48,32 @@ extension Box {
 
         public static func clone(_ value: Box<T>, at location: Location) throws(Panic) -> Box<T> {
             Box(try Held.clone(value.value, at: StdLocations.current.library.boxCloneValue))
+        }
+    }
+
+    /// `Clone` of a boxed slice: `to_vec` of its elements, boxed.
+    public enum SliceClone<Element: CloneWitness>: CloneWitness
+    where T == ArraySlice<Element.Value> {
+        public typealias Value = Box<T>
+
+        public static func clone(_ value: Box<T>, at location: Location) throws(Panic) -> Box<T> {
+            Box(try Vec<Element.Value>.clonedElements(
+                value.value, Element.self, at: StdLocations.current.collections.vecCloneElement)[...])
+        }
+    }
+
+    /// `Clone` of a boxed slice whose elements have glue: a clone that panics drops every
+    /// element it made before the panic, as `to_vec`'s guard does.
+    public enum SliceCloneDropping<Element: CloneWitness, Glue: DropGlue>: CloneWitness
+    where T == ArraySlice<Element.Value>, Glue.Value == Element.Value {
+        public typealias Value = Box<T>
+
+        public static func clone(_ value: Box<T>, at location: Location) throws(Panic) -> Box<T> {
+            Box(try Vec<Element.Value>.clonedElements(
+                value.value, Element.self, at: StdLocations.current.collections.vecCloneElement
+            ) { (element: Element.Value) throws(Panic) in
+                try Glue.drop(element)
+            }[...])
         }
     }
 

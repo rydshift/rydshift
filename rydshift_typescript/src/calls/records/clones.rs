@@ -11,6 +11,7 @@ use rydshift_ir::types::{Cloning, Type};
 use super::super::super::TsCodegen;
 use super::super::super::runtime::clones::CloneFunction;
 use super::super::super::runtime::ordering::TraitMethod;
+use crate::decisions::IntegerHolding;
 
 /// How the runtime clones a type: the function, its type arguments, and what each bound of the
 /// type's `Clone` impl clones.
@@ -90,11 +91,16 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// A copy of `value`, a closure of `ty` whose copy makes it again: what it holds is `Copy`, so
     /// the runtime's clone of it, which clones each, copies each.
-    pub(crate) fn closure_copy(&self, value: JsExpression<'a>, ty: &Type) -> Option<JsExpression<'a>> {
+    pub(crate) fn closure_copy(
+        &self,
+        value: JsExpression<'a>,
+        ty: &Type,
+    ) -> Option<JsExpression<'a>> {
         let clone = self.runtime_clone(ty)?;
         let function = self.runtime_member(clone.function.namespace(), clone.function.as_str());
         let record = if clone.function.is_made() {
-            self.js.call_typed(function, clone.type_arguments, Vec::new())
+            self.js
+                .call_typed(function, clone.type_arguments, Vec::new())
         } else {
             function
         };
@@ -143,6 +149,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::HashMapIter
                 | StdType::MapKeys
                 | StdType::MapValues => plain(CloneFunction::Array, vec![item()]),
+                StdType::CharIndices if self.program.integers == IntegerHolding::Exact => plain(
+                    CloneFunction::CrossedText,
+                    vec![
+                        self.js
+                            .ty_tuple(vec![self.js.ty_number(), self.js.ty_string()]),
+                        item(),
+                    ],
+                ),
                 StdType::Chars | StdType::CharIndices => plain(CloneFunction::Text, vec![item()]),
                 StdType::StrSplit
                 | StdType::SplitWhitespace
@@ -201,6 +215,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::RefMut
                 | StdType::MaybeUninit
                 | StdType::ManuallyDrop
+                | StdType::UnsafeCell
                 | StdType::Assume
                 | StdType::ExitCode
                 | StdType::FmtArguments
@@ -211,7 +226,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::TryFromIntError
                 | StdType::TryFromCharError
                 | StdType::CharTryFromError
-                | StdType::TryFromCharError
                 | StdType::Duration
                 | StdType::ParseFloatError
                 | StdType::ParseBoolError
@@ -316,6 +330,15 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::Map => (CloneFunction::Map, class_arguments),
             StdIterator::Filter => (CloneFunction::Filter, class_arguments),
             StdIterator::FilterMap => (CloneFunction::FilterMap, class_arguments),
+            StdIterator::Enumerate if self.program.integers == IntegerHolding::Exact => {
+                let source = match arguments.first() {
+                    Some(Type::Tuple(parts)) => parts
+                        .get(1)
+                        .map_or_else(|| self.js.ty_never(), |part| self.compile_type(part)),
+                    Some(_) | None => self.js.ty_never(),
+                };
+                (CloneFunction::CrossedEnumerate, vec![source, item()])
+            }
             StdIterator::Enumerate => (CloneFunction::Enumerate, class_arguments),
             StdIterator::Zip => (CloneFunction::Zip, class_arguments),
             StdIterator::Chain => (CloneFunction::Chain, class_arguments),
@@ -347,6 +370,14 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::Owning(Owner::VecDeque) => (CloneFunction::VecDequeArray, vec![item()]),
             StdIterator::Empty | StdIterator::Borrowing(_) | StdIterator::HashDrain => {
                 (CloneFunction::Array, vec![item()])
+            }
+            StdIterator::StrPieces
+                if arguments
+                    .first()
+                    .and_then(|item| self.crossed_item_types(item))
+                    .is_some() =>
+            {
+                (CloneFunction::CrossedUncounted, class_arguments)
             }
             StdIterator::BTreeSetRange | StdIterator::StrPieces => {
                 (CloneFunction::Uncounted, vec![item()])

@@ -121,7 +121,7 @@ mod inner {
 
     impl Meter {
         pub fn doubled(&self) -> i64 {
-            let _ = std::mem::size_of::<u8>();
+            let _ = std::ptr::null::<u8>();
             self.reading * 2
         }
     }
@@ -130,14 +130,14 @@ mod inner {
         /// An impl in another module than its type, which it names from where it is.
         impl super::Meter {
             pub fn halved(&self) -> i64 {
-                let _ = std::mem::size_of::<u8>();
+                let _ = std::ptr::null::<u8>();
                 self.reading / 2
             }
         }
 
         impl crate::island_methods::Shape for super::Meter {
             fn area(&self) -> f64 {
-                let _ = std::mem::size_of::<u8>();
+                let _ = std::ptr::null::<u8>();
                 self.reading as f64
             }
 

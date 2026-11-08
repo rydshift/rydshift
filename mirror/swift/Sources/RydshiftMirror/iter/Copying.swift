@@ -1,7 +1,7 @@
 /// An adapter whose operation is represented by `source`, while its own type and `Debug` remain
 /// distinct from that source's.
 public class CopyingIter<Item>: Iter<Item> {
-    let source: Iter<Item>
+    var source: Iter<Item>
 
     init(_ source: Iter<Item>) {
         self.source = source
@@ -74,7 +74,7 @@ public class CopyingIter<Item>: Iter<Item> {
 public final class CopiedIter<Item>: CopyingIter<Item> {}
 
 public final class ClonedIter<Item>: CopyingIter<Item> {
-    let mapped: MapIter<Item, Item>
+    var mapped: MapIter<Item, Item>
 
     init(_ mapped: MapIter<Item, Item>) {
         self.mapped = mapped

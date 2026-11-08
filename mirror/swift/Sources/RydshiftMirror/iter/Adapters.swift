@@ -5,10 +5,10 @@ public final class MapIter<Source, Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
     override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Source>
-    let mapper: (Source) throws(Panic) -> Item
-    let trackedMapper: ((Source, Location) throws(Panic) -> Item)?
-    let remaking: Owning<Source, Item>?
+    var source: Iter<Source>
+    var mapper: (Source) throws(Panic) -> Item
+    var trackedMapper: ((Source, Location) throws(Panic) -> Item)?
+    var remaking: Owning<Source, Item>?
 
     init(_ source: Iter<Source>, _ mapper: @escaping (Source) throws(Panic) -> Item) {
         self.source = source
@@ -109,9 +109,9 @@ public final class FilterIter<Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
     override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Item>
-    let predicate: (Item) throws(Panic) -> Swift.Bool
-    let remaking: Owning<Item, Swift.Bool>?
+    var source: Iter<Item>
+    var predicate: (Item) throws(Panic) -> Swift.Bool
+    var remaking: Owning<Item, Swift.Bool>?
 
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) {
         self.source = source
@@ -185,9 +185,9 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
     override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Source>
-    let mapper: (Source) throws(Panic) -> Item?
-    let remaking: Owning<Source, Item?>?
+    var source: Iter<Source>
+    var mapper: (Source) throws(Panic) -> Item?
+    var remaking: Owning<Source, Item?>?
 
     init(_ source: Iter<Source>, _ mapper: @escaping (Source) throws(Panic) -> Item?) {
         self.source = source
@@ -322,7 +322,7 @@ public final class MapWhileIter<Source, Item>: Iter<Item> {
 
 /// `rev`: each method of the source from its other end.
 public final class RevIter<Item>: Iter<Item> {
-    let source: Iter<Item>
+    var source: Iter<Item>
 
     init(_ source: Iter<Item>) {
         self.source = source
@@ -372,11 +372,11 @@ public final class RevIter<Item>: Iter<Item> {
 public final class FuseIter<Item>: Iter<Item> {
     var source: Iter<Item>?
     /// What its type is, whatever it holds now.
-    let trusted: Swift.Bool
-    let reading: Access
-    let effects: Swift.Bool
+    var trusted: Swift.Bool
+    var reading: Access
+    var effects: Swift.Bool
     /// Whether it fuses a `FusedIterator`, which Rust's keeps and asks again once it ends.
-    let keeps: Swift.Bool
+    var keeps: Swift.Bool
 
     init(_ source: Iter<Item>, keeps: Swift.Bool) {
         self.source = source

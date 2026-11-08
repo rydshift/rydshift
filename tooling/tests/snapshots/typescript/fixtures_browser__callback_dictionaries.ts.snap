@@ -1,0 +1,360 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_browser.std-locations.ts";
+import { F64, Str, Fmt, Closure, format as mirrorFormat, Vec, unwinding, Option, Tuple, ref, Rc, RefCell, BorrowRefMut, Location, Browser } from "@rydshift/mirror";
+import type { Arguments, Argument, Host, HostFunction, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/browser/src/callback_dictionaries.rs", 49, 14);
+const panicSite1 = Location.at("fixtures/browser/src/callback_dictionaries.rs", 57, 18);
+function dropGlue0(value: Rc<RefCell<string[]>>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: Option<{
+	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
+}["call"]>): void {
+	if (value !== null) {
+		Closure.drop(value);
+	}
+}
+function dropGlue1(value: Handlers): void {
+	dropGlue2(value.format);
+}
+function dropGlue3(value: Rc<RefCell<string[]>>): void {
+	Rc.drop(value);
+}
+export type Absent = never;
+export type Point = {
+	x: number;
+	label: Option<string>;
+};
+export type Handlers = {
+	format: Option<{
+		"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
+	}["call"]>;
+};
+export function callback(self: Host.EventTarget, closure: {
+	"call"(arg0: Point, caller0?: Location, traitCaller?: Location): undefined;
+}["call"]): HostFunction {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Host.EventTarget = self;
+			live = false;
+			return Browser.callback(closure, (closure2: {
+				"call"(arg0: Point, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]) => {
+				return (argument: {
+					readonly x: number;
+					readonly label?: string | undefined;
+				}) => {
+					return closure2(Browser.mapped(argument, (dictionary) => {
+						return {
+							x: dictionary.x,
+							label: dictionary.label === void 0 ? null : dictionary.label
+						};
+					}));
+				};
+			}, "exclusive");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Closure.drop(closure);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Closure.drop(closure);
+				}
+			}
+		}
+	}
+}
+export function handlers(self: Host.EventTarget, closure: {
+	"call"(arg0: Handlers, caller0?: Location, traitCaller?: Location): undefined;
+}["call"]): HostFunction {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Host.EventTarget = self;
+			live = false;
+			return Browser.callback(closure, (closure2: {
+				"call"(arg0: Handlers, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]) => {
+				return (argument: {
+					readonly format?: ((arg0: string) => string) | undefined;
+				}) => {
+					return closure2(Browser.mapped(argument, (dictionary) => {
+						return { format: dictionary.format === void 0 ? null : Browser.mapped(dictionary.format, (function_) => {
+							return (argument_2: string) => {
+								return Browser.fromChar(function_(argument_2));
+							};
+						}) };
+					}));
+				};
+			}, "exclusive");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Closure.drop(closure);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Closure.drop(closure);
+				}
+			}
+		}
+	}
+}
+export function observe(target: Host.EventTarget, seen: Rc<RefCell<string[]>>): HostFunction {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const s2: Host.EventTarget = target;
+			live = false;
+			const make = (seen2: Rc<RefCell<string[]>>): Remade<{
+				"call"(arg0: Point, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((point: Point): undefined => {
+					let tmp!: BorrowRefMut<string[]> | undefined;
+					{
+						let unwound = false;
+						try {
+							const t: BorrowRefMut<string[]> = RefCell.borrowMut(seen2.value, panicSite0);
+							tmp = t;
+							const s: string[] = t.v;
+							let v!: string;
+							let v2!: Arguments;
+							const args: [number, Option<string>] = [point.x, point.label] satisfies [number, Option<string>];
+							const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt), Fmt.arg(args[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+							v2 = Fmt.compose([
+								"",
+								" ",
+								""
+							], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							v = mirrorFormat(v2);
+							Vec.push(s, v);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									BorrowRefMut.drop(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									BorrowRefMut.drop(tmp);
+								}
+							}
+						}
+					}
+					return;
+				}, (): void => {
+					if (owned) {
+						dropGlue0(seen2);
+					}
+				}), (): Remade<{
+					"call"(arg0: Point, caller0?: Location, traitCaller?: Location): undefined;
+				}["call"]> => {
+					const made: [Rc<RefCell<string[]>>] = Tuple.Clone<[Rc<RefCell<string[]>>]>([Rc.Clone<RefCell<string[]>>()], [dropGlue0], Location.std().library.closureCloneCapture).clone([seen2]);
+					return make(made[0]);
+				});
+			};
+			return Browser.callback(make(seen), (closure: {
+				"call"(arg0: Point, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]) => {
+				return (argument: {
+					readonly x: number;
+					readonly label?: string | undefined;
+				}) => {
+					return closure(Browser.mapped(argument, (dictionary) => {
+						return {
+							x: dictionary.x,
+							label: dictionary.label === void 0 ? null : dictionary.label
+						};
+					}));
+				};
+			}, "exclusive");
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(seen);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(seen);
+				}
+			}
+		}
+	}
+}
+export function format(target: Host.EventTarget, seen: Rc<RefCell<string[]>>): HostFunction {
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			const s: Host.EventTarget = target;
+			live = false;
+			const make = (seen2: Rc<RefCell<string[]>>): Remade<{
+				"call"(arg0: Handlers, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((handlers2: Handlers): undefined => {
+					let moved = false;
+					{
+						let unwound3 = false;
+						try {
+							let format2!: {
+								"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
+							}["call"];
+							if (true && handlers2.format !== null && (format2 = handlers2.format, true)) {
+								{
+									let unwound2 = false;
+									try {
+										moved = true;
+										let tmp!: BorrowRefMut<string[]> | undefined;
+										{
+											let unwound = false;
+											try {
+												const t: BorrowRefMut<string[]> = RefCell.borrowMut(seen2.value, panicSite1);
+												tmp = t;
+												Vec.push(t.v, ref(() => {
+													return format2;
+												}, (value: {
+													"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
+												}["call"]) => {
+													format2 = value;
+												}).v("value", Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut));
+											} catch (thrown) {
+												unwound = true;
+												unwinding(thrown, () => {
+													if (tmp !== void 0) {
+														BorrowRefMut.drop(tmp);
+													}
+												});
+												throw thrown;
+											} finally {
+												if (!unwound) {
+													if (tmp !== void 0) {
+														BorrowRefMut.drop(tmp);
+													}
+												}
+											}
+										}
+										return;
+									} catch (thrown2) {
+										unwound2 = true;
+										unwinding(thrown2, () => {
+											Closure.drop(format2);
+										});
+										throw thrown2;
+									} finally {
+										if (!unwound2) {
+											Closure.drop(format2);
+										}
+									}
+								}
+							}
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (handlers2.format !== null) {
+									if (!moved) {
+										Closure.drop(handlers2.format);
+									}
+								} else {
+									dropGlue2(handlers2.format);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (handlers2.format !== null) {
+									if (!moved) {
+										Closure.drop(handlers2.format);
+									}
+								} else {
+									dropGlue2(handlers2.format);
+								}
+							}
+						}
+					}
+				}, (): void => {
+					if (owned) {
+						dropGlue3(seen2);
+					}
+				}), (): Remade<{
+					"call"(arg0: Handlers, caller0?: Location, traitCaller?: Location): undefined;
+				}["call"]> => {
+					const made: [Rc<RefCell<string[]>>] = Tuple.Clone<[Rc<RefCell<string[]>>]>([Rc.Clone<RefCell<string[]>>()], [dropGlue3], Location.std().library.closureCloneCapture).clone([seen2]);
+					return make(made[0]);
+				});
+			};
+			return Browser.callback(make(seen), (closure: {
+				"call"(arg0: Handlers, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]) => {
+				return (argument: {
+					readonly format?: ((arg0: string) => string) | undefined;
+				}) => {
+					return closure(Browser.mapped(argument, (dictionary) => {
+						return { format: dictionary.format === void 0 ? null : Browser.mapped(dictionary.format, (function_) => {
+							return (argument_2: string) => {
+								return Browser.fromChar(function_(argument_2));
+							};
+						}) };
+					}));
+				};
+			}, "exclusive");
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue3(seen);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue3(seen);
+				}
+			}
+		}
+	}
+}

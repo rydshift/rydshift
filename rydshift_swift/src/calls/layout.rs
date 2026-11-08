@@ -8,6 +8,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 fn usize(value: SwiftExpression) -> SwiftExpression {
@@ -34,7 +35,8 @@ impl<'ir> Lowering<'ir, '_> {
                     | LayoutFunction::AlignOf
                     | LayoutFunction::AlignOfVal
                     | LayoutFunction::OffsetOf
-                    | LayoutFunction::New => return None,
+                    | LayoutFunction::New
+                    | LayoutFunction::Array => return None,
                 };
                 Some(usize(value.member(member)))
             }
@@ -43,7 +45,8 @@ impl<'ir> Lowering<'ir, '_> {
             | LayoutFunction::AlignOf
             | LayoutFunction::AlignOfVal
             | LayoutFunction::OffsetOf
-            | LayoutFunction::New => {
+            | LayoutFunction::New
+            | LayoutFunction::Array => {
                 if matches!(
                     function,
                     LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal
@@ -64,6 +67,16 @@ impl<'ir> Lowering<'ir, '_> {
                 let site = call.layouts?;
                 let kind = self.module.handed_layout_kind(site, span)?;
                 let layout = SwiftExpression::TypeName(kind).member("rust");
+                // A slice's or text's size is its length times its element's.
+                if function == LayoutFunction::SizeOfVal
+                    && let Some(length) = self.unsized_length(arguments, span, out)?
+                {
+                    return Some(SwiftExpression::Binary {
+                        operator: "*",
+                        lhs: Box::new(usize(layout.member("size"))),
+                        rhs: Box::new(length),
+                    });
+                }
                 Some(match function {
                     LayoutFunction::SizeOf | LayoutFunction::SizeOfVal => {
                         usize(layout.member("size"))
@@ -72,6 +85,12 @@ impl<'ir> Lowering<'ir, '_> {
                         usize(layout.member("align"))
                     }
                     LayoutFunction::New => layout,
+                    LayoutFunction::Array => {
+                        let count = self.one(arguments, span, out)?;
+                        SwiftExpression::TypeName(Runtime::RustLayout.ty(Vec::new()))
+                            .member("queriedArray")
+                            .call(vec![layout, count])
+                    }
                     LayoutFunction::OffsetOf => {
                         let values = self.operands(arguments.iter(), out)?;
                         usize(layout.member("fieldOffset").call(values))
@@ -80,5 +99,38 @@ impl<'ir> Lowering<'ir, '_> {
                 })
             }
         }
+    }
+
+    /// The length, in elements, of the slice or text the first of `arguments` refers to:
+    /// `Some(None)` where it refers to neither.
+    fn unsized_length(
+        &mut self,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<Option<SwiftExpression>> {
+        let Some(argument) = arguments.first() else {
+            return Some(None);
+        };
+        Some(match argument.ty.peel_references() {
+            Type::Slice(_) => Some(usize(self.one(arguments, span, out)?.member("count"))),
+            Type::Str => Some(self.one(arguments, span, out)?.member("len")),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => None,
+        })
     }
 }

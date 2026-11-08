@@ -75,6 +75,7 @@ impl StdType {
             "core::cell::BorrowMutError" => Self::BorrowMutError,
             "core::mem::maybe_uninit::MaybeUninit" => Self::MaybeUninit,
             "core::mem::manually_drop::ManuallyDrop" => Self::ManuallyDrop,
+            "core::cell::UnsafeCell" => Self::UnsafeCell,
             "core::mem::transmutability::Assume" => Self::Assume,
             "std::process::ExitCode" => Self::ExitCode,
             "core::fmt::Arguments" => Self::FmtArguments,
@@ -88,9 +89,6 @@ impl StdType {
             | "std::char::TryFromCharError" => Self::TryFromCharError,
             "core::num::nonzero::NonZero" => Self::NonZero,
             "core::char::convert::CharTryFromError" => Self::CharTryFromError,
-            "core::char::TryFromCharError" | "core::char::convert::TryFromCharError" => {
-                Self::TryFromCharError
-            }
             "core::time::Duration" => Self::Duration,
             "core::num::float_parse::ParseFloatError" => Self::ParseFloatError,
             "core::str::error::ParseBoolError" => Self::ParseBoolError,

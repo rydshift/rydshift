@@ -6,7 +6,7 @@ import Testing
 /// The text of `characters`.
 func joined(_ characters: Elements<Unicode.Scalar>) throws -> Swift.String {
     var text = ""
-    while let character = try characters.next() { text.unicodeScalars.append(character) }
+    while let character = characters.next() { text.unicodeScalars.append(character) }
     return text
 }
 
@@ -30,9 +30,9 @@ func plain(_ text: RustString) -> Swift.String {
 }
 
 @Test(.stdLocations) func textMapsItsCaseWithTheFinalSigma() throws {
-    #expect(plain(try str("ΣΑΣ ΟΔΟΣ").toLowercase()) == "σας οδος")
-    #expect(plain(try str("straße").toUppercase()) == "STRASSE")
-    #expect(plain(try str("Σ").toLowercase()) == "σ")
+    #expect(plain(str("ΣΑΣ ΟΔΟΣ").toLowercase()) == "σας οδος")
+    #expect(plain(str("straße").toUppercase()) == "STRASSE")
+    #expect(plain(str("Σ").toLowercase()) == "σ")
     #expect(plain(str("Hello, Wörld").toAsciiUppercase()) == "HELLO, WöRLD")
     #expect(plain(str("ÀB").toAsciiLowercase()) == "Àb")
 }

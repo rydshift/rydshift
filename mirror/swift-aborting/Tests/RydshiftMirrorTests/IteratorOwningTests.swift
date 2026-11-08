@@ -27,12 +27,12 @@ private enum CountingDown: IteratorImplWitness {
         total.value += value
         return total.value
     }
-    #expect(try scanned.next() == 1)
-    #expect(try scanned.next() == 3)
-    let copy = try ScanIter<Int32, Int32, Int32>.Clone<IterClone<Int32, Elements<Int32>.Clone>, Copied<Int32>>
+    #expect(scanned.next() == 1)
+    #expect(scanned.next() == 3)
+    let copy = ScanIter<Int32, Int32, Int32>.Clone<IterClone<Int32, Elements<Int32>.Clone>, Copied<Int32>>
         .clone(scanned, at: testPanicLocation)
-    #expect(try scanned.collectVec().elements == [6, 10])
-    #expect(try copy.collectVec().elements == [6, 10])
+    #expect(scanned.collectVec().elements == [6, 10])
+    #expect(copy.collectVec().elements == [6, 10])
 }
 
 @Test(.stdLocations) func aSortByKeyDropsBothKeysOfEachComparison() throws {
@@ -40,7 +40,7 @@ private enum CountingDown: IteratorImplWitness {
     var values: [Int32] = [2, 1]
     var dropped: [Int32] = []
     let dropKey = { (key: Int32) in dropped.append(key) }
-    try Sorts.sortByKey(&values, { (value: Int32) in value }, Ordered<Int32>.self, layout, dropKey)
+    Sorts.sortByKey(&values, { (value: Int32) in value }, Ordered<Int32>.self, layout, dropKey)
     #expect(values == [1, 2])
     #expect(dropped == [2, 1])
 }
@@ -50,7 +50,7 @@ private enum CountingDown: IteratorImplWitness {
     let wide = SortLayout(size: 16, copy: false, freeze: true)
     var values: [Int32] = [3, 1, 2]
     var log: [Swift.String] = []
-    try Sorts.sortByCachedKey(
+    Sorts.sortByCachedKey(
         &values, { (value: Int32) in value }, Ordered<Int32>.self, narrow, wide,
         { (key: Int32) in log.append("key \(key)") }, { () in log.append("closure") })
     #expect(values == [1, 2, 3])

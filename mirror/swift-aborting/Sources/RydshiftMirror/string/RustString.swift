@@ -33,6 +33,7 @@ public final class RustString {
 
     /// `mem::swap` of two strings.
     public func swap(with other: RustString) {
+        if self === other { return }
         Swift.swap(&bytes, &other.bytes)
         Swift.swap(&cap, &other.cap)
     }

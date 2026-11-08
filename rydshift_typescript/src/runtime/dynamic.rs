@@ -58,6 +58,9 @@ impl DestructorMember {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ClosureMethod {
     Owning,
+    /// A function that calls a closure with integers converted between the runtime's holding and
+    /// the crate's, which drops and clones as the closure does.
+    Crossed,
     Drop,
     /// A closure that holds values a clone copies, with how it is made again.
     Remade,
@@ -67,6 +70,7 @@ impl ClosureMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Owning => "owning",
+            Self::Crossed => "crossed",
             Self::Drop => "drop",
             Self::Remade => "remade",
         }
@@ -97,6 +101,9 @@ pub enum DynRecord {
     Wrapped,
     IsWrappedRc,
     DropWrappedRc,
+    UnwrapRc,
+    /// The concrete layout of a sized trait object.
+    Layout,
 }
 
 impl DynRecord {
@@ -105,6 +112,23 @@ impl DynRecord {
             Self::Wrapped => "wrapped",
             Self::IsWrappedRc => "isWrappedRc",
             Self::DropWrappedRc => "dropWrappedRc",
+            Self::UnwrapRc => "unwrapRc",
+            Self::Layout => "layout",
+        }
+    }
+}
+
+/// What maps the guard a lock's error holds, which pairs a guard of a lock of a trait object
+/// again with the object's vtable.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum LockErrorMethod {
+    Map,
+}
+
+impl LockErrorMethod {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Map => "map",
         }
     }
 }

@@ -1,7 +1,7 @@
 //! Vec, array, and slice standard-library calls.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::collection::CollectionKind;
@@ -13,6 +13,7 @@ use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use super::super::expressions::properties::is_inert;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::iterator::IterMethod;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
 use super::super::types::boxed_mutable_reference;
@@ -44,6 +45,53 @@ impl<'a> TsCodegen<'_, 'a> {
             })
         {
             return self.string_extended(arguments, values, span);
+        }
+        if function == VecFunction::Extend
+            && let Some(Type::Tuple(fields)) = arguments
+                .first()
+                .map(|receiver| receiver.ty.peel_references())
+        {
+            let mut values = values;
+            let (Some(target), Some(items)) = (values.next(), values.next()) else {
+                return self.rejected(span, "rydshift: a tuple extension without its operands");
+            };
+            let Some(Type::Tuple(item_fields)) = arguments
+                .get(1)
+                .and_then(|iterable| extended_item(&iterable.ty))
+            else {
+                return self.rejected(span, "rydshift: a tuple extended by a non-tuple item");
+            };
+            let records = fields
+                .iter()
+                .zip(&item_fields)
+                .filter_map(|(field, item)| {
+                    let synthesized;
+                    let proof = if let Some(proof) = extend_proof(impls, field, item) {
+                        proof
+                    } else {
+                        synthesized = Proof::standard_extend(field.clone(), item.clone());
+                        &synthesized
+                    };
+                    self.trait_record(proof, span)
+                })
+                .collect::<Vec<_>>();
+            if records.len() != fields.len() {
+                return self.rejected(
+                    span,
+                    "rydshift: a tuple's `Extend` without each field's impl",
+                );
+            }
+            let iterated = self
+                .js
+                .call(self.runtime_member(RuntimeValue::Iter, "from"), [items]);
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Iter, IterMethod::ExtendTuple.as_str()),
+                [
+                    iterated,
+                    self.js.call(self.runtime(RuntimeValue::Deref), [target]),
+                    self.js.array(records),
+                ],
+            );
         }
         let mut values: Vec<JsExpression<'a>> = values.collect();
         if function == VecFunction::Extend
@@ -118,7 +166,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     None => self.rejected(span, "rydshift: Vec wrapper without a value"),
                 };
             }
-            VecFunction::BoxNew | VecFunction::AsSlice => {
+            VecFunction::BoxNew | VecFunction::AsSlice | VecFunction::IntoBoxedSlice => {
                 return match values.into_iter().next() {
                     Some(value) => value,
                     None => self.rejected(span, "rydshift: Vec wrapper without a value"),
@@ -215,8 +263,16 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             values.push(self.js.string(reading.as_str()));
         }
-        let made = self.js.call(
+        let type_arguments = if function == VecFunction::IntoIter {
+            element
+                .map(|element| vec![self.compile_type(element)])
+                .unwrap_or_default()
+        } else {
+            Vec::new()
+        };
+        let made = self.js.call_typed(
             self.runtime_member(RuntimeValue::Vec, method.as_str()),
+            type_arguments,
             values,
         );
         // A vector made empty or of what it holds grows by the layout its call hands.
@@ -250,6 +306,29 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 }
 
+fn extended_item(ty: &Type) -> Option<Type> {
+    ty.iterator_item()
+        .cloned()
+        .or_else(|| element_of(ty).cloned())
+}
+
+fn extend_proof<'proof>(
+    proofs: &'proof [Proof],
+    extended: &Type,
+    item: &Type,
+) -> Option<&'proof Proof> {
+    proofs.iter().find_map(|proof| {
+        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Extend)
+            && proof.trait_ref.self_ty == *extended
+            && proof.trait_ref.arguments.first() == Some(item)
+        {
+            Some(proof)
+        } else {
+            extend_proof(&proof.nested, extended, item)
+        }
+    })
+}
+
 /// Whether the runtime is handed the drop glue of the elements this function drops.
 pub(crate) fn hands_element_glue(function: VecFunction) -> bool {
     match function {
@@ -281,6 +360,7 @@ pub(crate) fn hands_element_glue(function: VecFunction) -> bool {
         | VecFunction::First
         | VecFunction::IsEmpty
         | VecFunction::AsSlice
+        | VecFunction::IntoBoxedSlice
         | VecFunction::IntoVec
         | VecFunction::Insert
         | VecFunction::Remove

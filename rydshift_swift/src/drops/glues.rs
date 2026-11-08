@@ -6,8 +6,8 @@
 use std::cell::RefCell;
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind};
-use rydshift_ir::item::{Function, Impl, Trait};
+use rydshift_ir::generics::{GenericParam, GenericParamId};
+use rydshift_ir::item::{Function, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -52,23 +52,6 @@ impl HeldGlue {
 
 /// The name a trait's protocol gives its `Self`, whose values a witness drops in `_dropValue`.
 pub(crate) const VALUE: &str = "Value";
-
-/// Whether defaults of `trait_item` may drop values of its type parameters. A default can take
-/// any of them by value, so every parameter that may need drop is handed glue through the
-/// protocol's witness.
-pub(crate) fn drops_parameter(trait_item: &Trait, param: &GenericParam) -> bool {
-    !param.id.is_self
-        && param.may_need_drop
-        && matches!(param.kind, GenericParamKind::Type)
-        && (trait_item
-            .methods
-            .iter()
-            .any(|method| method.default.is_some())
-            || trait_item
-                .associated_constants
-                .iter()
-                .any(|constant| constant.default.is_some()))
-}
 
 /// The enum that drops a value of the `index`th type whose glue a module hands on.
 fn drop_glue_enum(index: usize) -> String {
@@ -333,10 +316,18 @@ impl SwiftCodegen<'_> {
             match known {
                 Some(index) => index,
                 None => {
+                    // Reserve the name before building the declaration: dropping this value may
+                    // recursively declare glue for a field, which must receive the next name.
+                    let index = self.drop_glues.borrow().len();
+                    self.drop_glues.borrow_mut().push((shape.clone(), None));
                     let declaration = self.drop_glue_declaration(&shape, &parameters, span)?;
                     let mut glues = self.drop_glues.borrow_mut();
-                    glues.push((shape, declaration));
-                    glues.len().saturating_sub(1)
+                    let Some((_, reserved)) = glues.get_mut(index) else {
+                        self.error(span, "rydshift: reserved drop glue has no declaration slot");
+                        return None;
+                    };
+                    *reserved = Some(declaration);
+                    index
                 }
             }
         };
@@ -347,6 +338,17 @@ impl SwiftCodegen<'_> {
 
     /// The glue type in scope for a type parameter: a witness's, a function's, or no glue.
     fn parameter_drop_glue_type(&self, param: &GenericParamId, span: SpanId) -> Option<SwiftType> {
+        if self.owning_erased(param) {
+            let ty = Type::Parameter(param.clone());
+            let SwiftType::Named { arguments, .. } = self.swift_type(&ty, Some(span))? else {
+                self.error(
+                    span,
+                    "rydshift: a type parameter taken as `Owning` is no named type",
+                );
+                return None;
+            };
+            return Some(Runtime::OwningGlue.ty(arguments));
+        }
         if let Some((_, HeldGlue::Kind(glue))) = self
             .held_glues
             .borrow()
@@ -382,7 +384,7 @@ impl SwiftCodegen<'_> {
         parameters: &[GenericParamId],
         span: SpanId,
     ) -> Option<Declaration> {
-        let index = self.drop_glues.borrow().len();
+        let index = self.drop_glues.borrow().len().saturating_sub(1);
         let value = self.swift_type(ty, Some(span))?;
         let outer = self.held_glues.borrow().clone();
         let mut held = outer.clone();

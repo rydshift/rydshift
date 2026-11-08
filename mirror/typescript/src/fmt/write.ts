@@ -2,6 +2,8 @@
 // and `write_fmt`, where the impl writes none of its own, are Rust's defaults made of its
 // `write_str`, and the records of `String`'s and `Formatter`'s impls.
 import type { Ref } from "../lang/ref.ts";
+import { pushStr } from "../string/basics.ts";
+import { RustString } from "../string/rust-string.ts";
 import { type Arguments, asStr } from "./arguments.ts";
 import { DEFAULT_SPEC, type FmtResult, Formatter, OK_UNIT, outcome, writeChar, writeFmt, writeStrFormatter } from "./fmt.ts";
 
@@ -33,14 +35,29 @@ export function defaultWriteFmt<W>(record: WriteRecord<W>, writer: W, argumentsV
 	);
 }
 
+type StringWriter = Ref<string> | RustString | Ref<RustString>;
+
+function appendString(writer: StringWriter, text: string): undefined {
+	if (writer instanceof RustString) {
+		const updated = pushStr(writer, text);
+		writer.text = updated.text;
+		writer.len = updated.len;
+		writer.cap = updated.cap;
+		return undefined;
+	}
+	if (typeof writer.v === "string") writer.v += text;
+	else writer.v = pushStr(writer.v, text);
+	return undefined;
+}
+
 /** `impl fmt::Write for String`: the text pushed, which never fails. */
-export const WriteString: WriteRecord<Ref<string>> = {
+export const WriteString: WriteRecord<StringWriter> = {
 	writeStr: (writer, text) => {
-		writer.v += text;
+		appendString(writer, text);
 		return OK_UNIT;
 	},
 	writeChar: (writer, character) => {
-		writer.v += character;
+		appendString(writer, character);
 		return OK_UNIT;
 	},
 	writeFmt: (writer, argumentsValue) => defaultWriteFmt(WriteString, writer, argumentsValue),

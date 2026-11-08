@@ -1,0 +1,282 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground_decided.std-locations.ts";
+import { I8, I32, U32, U64, IntegerCrossing, F32, F64, Str, Fmt, Formatter, format, print, panicArguments, measureInUtf16, Result, ref, Cell, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+measureInUtf16();
+const panicSite0 = Location.at("tooling/testground/decided/src/decided_formats.rs", 70, 24);
+const panicSite1 = Location.at("tooling/testground/decided/src/decided_formats.rs", 104, 9);
+const panicSite2 = Location.at("tooling/testground/decided/src/decided_formats.rs", 114, 9);
+type Point = {
+	x: number;
+	y: number;
+};
+export function fmt(self: Point, formatter: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [number, number] = [self.x, self.y] satisfies [number, number];
+	v = Fmt.text(`(${args[0]}, ${Fmt.shown(args[1], F64.Display.fmt)})`);
+	return Formatter.writeFmt(s, v);
+}
+type DebugPoint = {
+	x: number;
+	y: number;
+};
+export function fmt2(self: DebugPoint, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "DebugPoint", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+type Counted = {
+	0: Cell<number>;
+	1: string;
+};
+export function fmt3(self: Counted, formatter: Formatter): Result<undefined, FmtError> {
+	Cell.set(self[0], U32.Add.add(Cell.get(self[0]), 1, panicSite0));
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [string, number] = [self[1], Cell.get(self[0])] satisfies [string, number];
+	v = Fmt.text(`${args[0]}#${args[1]}`);
+	return Formatter.writeFmt(s, v);
+}
+function padded(value: number): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[0], U32.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"[",
+		"] ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 5,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function run(): undefined {
+	const name: string = "Ada";
+	const count: bigint = 18446744073709551615n;
+	const small: number = -128;
+	const ratio: number = F64.Add.add(.1, .2);
+	let accented!: string;
+	let flag!: boolean;
+	let tiny!: number;
+	let patternValue: [string, boolean, number] = [
+		"é",
+		true,
+		1.0000000116860974e-7
+	] satisfies [string, boolean, number];
+	true && (accented = patternValue[0], true) && (flag = patternValue[1], true) && (tiny = patternValue[2], true);
+	let v!: Arguments;
+	const args: [string, bigint, number, string, boolean, number, number] = [
+		name,
+		count,
+		small,
+		accented,
+		flag,
+		ratio,
+		tiny
+	] satisfies [string, bigint, number, string, boolean, number, number];
+	v = Fmt.text(`${args[0]} has ${args[1]} and ${args[2]} ${args[3]} ${args[4]} ${Fmt.shown(args[5], F64.Display.fmt)} ${Fmt.shown(args[6], F32.Display.fmt)}
+`);
+	print(v);
+	let v2!: Arguments;
+	const args2: [Point, Point] = [{
+		x: -3,
+		y: 2.5
+	} satisfies Point, {
+		x: 0,
+		y: -0
+	} satisfies Point] satisfies [Point, Point];
+	v2 = Fmt.text(`${Fmt.shown(args2[0], impl0.fmt)} then ${Fmt.shown(args2[1], impl0.fmt)}
+`);
+	print(v2);
+	const calls: Cell<number> = Cell.new(0);
+	let v3!: Arguments;
+	const args3: [string, bigint, Counted, Counted] = [
+		name,
+		count,
+		{
+			0: calls,
+			1: "a"
+		} satisfies Counted,
+		{
+			0: calls,
+			1: "b"
+		} satisfies Counted
+	] satisfies [string, bigint, Counted, Counted];
+	const argument = args3[1];
+	const argument_2 = args3[0];
+	const argument_3 = args3[3];
+	const argument_4 = args3[2];
+	v3 = Fmt.text(`${argument} before ${argument_2}, ${argument_2} twice ${Fmt.shown(argument_3, impl2.fmt)} ${Fmt.shown(argument_4, impl2.fmt)} ${Fmt.shown(argument_4, impl2.fmt)}
+`);
+	print(v3);
+	print(Fmt.compose(["a `backtick`, ${not} a hole, a \\ backslash, {braces}\r\n"], [], []));
+	let text: string = "";
+	const s: Ref<string> = ref(() => {
+		return text;
+	}, (value: string) => {
+		text = value;
+	});
+	let v4!: Arguments;
+	const args4: [string] = [name] satisfies [string];
+	v4 = Fmt.text(`3 of ${args4[0]}`);
+	const written: Result<undefined, FmtError> = Fmt.writeString(s, v4);
+	let v5!: Arguments;
+	const args5: [boolean, string, string] = [
+		Result.isOk(written),
+		padded(42),
+		text
+	] satisfies [boolean, string, string];
+	v5 = Fmt.text(`${args5[0]} ${args5[2]} ${args5[1]}
+`);
+	print(v5);
+	let v6!: Arguments;
+	const args6: [number | bigint, string, bigint, number, number] = [
+		9,
+		name,
+		count,
+		small,
+		ratio
+	] satisfies [number | bigint, string, bigint, number, number];
+	const value2 = args6[1];
+	const formatArgument = Fmt.arg(value2, Str.Display.fmt);
+	const value3 = args6[1];
+	const formatArgument2 = Fmt.arg(value3, Str.Debug.fmt);
+	const value4 = args6[2];
+	const formatArgument3 = Fmt.arg(value4, U64.LowerHex.fmt);
+	const value5 = args6[3];
+	const formatArgument4 = Fmt.arg(value5, I8.Display.fmt);
+	const value6 = args6[4];
+	const formatArgument5 = Fmt.arg(value6, F64.Display.fmt);
+	const formatArgument6 = Fmt.count(IntegerCrossing.narrowHybrid(args6[0]), panicSite1);
+	const formatArguments = [
+		formatArgument,
+		formatArgument2,
+		formatArgument3,
+		formatArgument4,
+		formatArgument5,
+		formatArgument6
+	];
+	v6 = Fmt.text(`mixed ${value2} ${format(Fmt.compose(["", ""], formatArguments, [{
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]))} [${format(Fmt.compose(["", ""], formatArguments, [{
+		arg: 2,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: 22,
+		precision: null,
+		debugHex: null
+	}]))}] ${format(Fmt.compose(["", ""], formatArguments, [{
+		arg: 3,
+		fill: " ",
+		align: null,
+		sign: "+",
+		alternate: false,
+		zeroPad: true,
+		width: 5,
+		precision: null,
+		debugHex: null
+	}]))} ${format(Fmt.compose(["", ""], formatArguments, [{
+		arg: 4,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 3,
+		debugHex: null
+	}]))} [${format(Fmt.compose(["", ""], formatArguments, [{
+		arg: 0,
+		fill: "*",
+		align: "center",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: { arg: 5 },
+		precision: null,
+		debugHex: null
+	}]))}]
+`);
+	print(v6);
+	let v7!: string;
+	let v8!: Arguments;
+	const args7: [string, string] = ["left", "r"] satisfies [string, string];
+	v8 = Fmt.text(`${args7[0]}-${args7[1]}`);
+	v7 = format(v8);
+	const joined: string = v7;
+	let v9!: Arguments;
+	const args8: [DebugPoint, string] = [{
+		x: 3,
+		y: -4
+	} satisfies DebugPoint, joined] satisfies [DebugPoint, string];
+	const value7 = args8[0];
+	const formatArgument7 = Fmt.arg(value7, impl1.fmt);
+	const value8 = args8[1];
+	const formatArgument8 = Fmt.arg(value8, Str.Display.fmt);
+	const formatArguments2 = [formatArgument7, formatArgument8];
+	v9 = Fmt.text(`debug ${format(Fmt.compose(["", ""], formatArguments2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]))} ${value8}
+`);
+	print(v9);
+	return;
+}
+export function message(): undefined {
+	const limit: number = 7;
+	let v!: Arguments;
+	const args: [Point, number] = [{
+		x: 1,
+		y: .5
+	} satisfies Point, limit] satisfies [Point, number];
+	v = Fmt.text(`the limit ${args[1]} is ${Fmt.shown(args[0], impl0.fmt)} short`);
+	panicArguments(v, panicSite2);
+}
+export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: DebugPoint, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = { fmt: (arg0: Counted, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };

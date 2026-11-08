@@ -46,6 +46,11 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         }
         for declaration in &trait_item.associated_types {
+            // A type generic over parameters of its own has no form among a protocol's
+            // associated types: each use of it is the impl's own, at the arguments it names.
+            if declaration.has_own_generics {
+                continue;
+            }
             let Some(name) = self.associated_name(&declaration.id) else {
                 self.error(
                     place,

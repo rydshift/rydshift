@@ -4,6 +4,7 @@ import { unwrapSome } from "../src/option/option.ts";
 import { Vec } from "../src/index.ts";
 import { collectVec } from "../src/iter/collect.ts";
 import { UNREAD_IDENTITY } from "./layouts.ts";
+import { panic } from "../src/lang/panic.ts";
 
 const NumberEq: PartialEq<number> = {
   eq: (left, right) => left === right,
@@ -155,6 +156,10 @@ describe("slice algorithms", () => {
     });
     expect(Vec.binarySearchByKey(values, 1, (value) => value.key, NumberOrd))
       .toEqual({ ok: true, value: 2 });
+    const droppedKeys: number[] = [];
+    expect(Vec.binarySearchByKey([1, 3, 5], 4, (value) => value, NumberOrd, (key) => droppedKeys.push(key)))
+      .toEqual({ ok: false, error: 2 });
+    expect(droppedKeys).toEqual([3, 5, 3]);
   });
 
   it("supports ranges, windows, chunks, and adjacent comparisons", () => {
@@ -246,5 +251,21 @@ describe("the rest of an array bound by mutable reference", () => {
     inner[0] = 50;
     expect(values).toEqual([9, 7, 50, 3, 1]);
     expect(Object.keys(inner)).toEqual(["0", "1"]);
+  });
+});
+
+describe("an array's Default", () => {
+  it("drops what it made, in the reverse of the order it made it, where an element's default panics", () => {
+    let made = 0;
+    const drops: number[] = [];
+    const failing = {
+      default: () => {
+        if (made === 2) panic("default failed");
+        made += 1;
+        return made - 1;
+      },
+    };
+    expect(() => Vec.ArrayDefault(failing, 3, (value: number) => drops.push(value)).default()).toThrow("default failed");
+    expect(drops).toEqual([1, 0]);
   });
 });

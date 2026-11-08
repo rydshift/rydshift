@@ -92,7 +92,10 @@ impl<'ir> Lowering<'ir, '_> {
             |name: &str, handed: Vec<SwiftExpression>| receiver.clone().member(name).call(handed);
         let borrowed = |lowering: &Self, value: Option<SwiftExpression>| {
             let Some(value) = value else {
-                lowering.module.error(span, "rydshift: a borrowed collection query without its key");
+                lowering.module.error(
+                    span,
+                    "rydshift: a borrowed collection query without its key",
+                );
                 return None;
             };
             let mut handed = vec![value];
@@ -190,13 +193,15 @@ impl<'ir> Lowering<'ir, '_> {
             (Hashed::Map | Hashed::Set, CollectionOperation::Get) => {
                 called("getBorrowed", borrowed(self, values.next())?).tried()
             }
-            (Hashed::Map, CollectionOperation::GetMut) => {
-                called(
-                    if objects { "getBorrowed" } else { "getMutBorrowed" },
-                    borrowed(self, values.next())?,
-                )
-                .tried()
-            }
+            (Hashed::Map, CollectionOperation::GetMut) => called(
+                if objects {
+                    "getBorrowed"
+                } else {
+                    "getMutBorrowed"
+                },
+                borrowed(self, values.next())?,
+            )
+            .tried(),
             (Hashed::Map, CollectionOperation::ContainsKey) => {
                 called("containsKeyBorrowed", borrowed(self, values.next())?).tried()
             }
@@ -377,7 +382,8 @@ impl<'ir> Lowering<'ir, '_> {
             Some(
                 layout @ (ArgumentLayout::Need(_)
                 | ArgumentLayout::Requirement(_)
-                | ArgumentLayout::Composed(_)),
+                | ArgumentLayout::Composed(_)
+                | ArgumentLayout::Tabled(_)),
             ) => Some(
                 SwiftExpression::TypeName(self.module.growth_kind(layout, span)?)
                     .member("itemSize"),

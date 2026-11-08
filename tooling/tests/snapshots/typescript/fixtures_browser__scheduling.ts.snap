@@ -2,13 +2,13 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_browser.std-locations.ts";
-import { U32, Closure, some, ok, err, panicLiteral, unwinding, Tuple, deref, Rc, Cell, Future, Browser } from "@rydshift/mirror";
-import type { Option, Result, Ref, Context, Poll, Host, PromiseFuture, Remade, Location } from "@rydshift/mirror";
-import { AnimationFrame } from "./deps/rydshift-0.1.0/web/render.ts";
-import { impl1109, from90 } from "./deps/rydshift-0.1.0/web/sys.ts";
-import { Timeout, drop, Interval, drop_2 } from "./deps/rydshift-0.1.0/web/timers.ts";
-import type { Error_ } from "./deps/rydshift-0.1.0/web.ts";
-import type { ScrollIntoViewOptions, ScrollBehavior } from "./deps/rydshift-0.1.0/web/sys.ts";
+import { U8, U32, Closure, some, ok, err, panicLiteral, unwinding, Tuple, deref, Rc, Cell, Discriminant, Location, Future, Browser } from "@rydshift/mirror";
+import type { Option, Result, Ref, Context, Poll, Host, PromiseFuture, Remade } from "@rydshift/mirror";
+import { AnimationFrame } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/render.ts";
+import { impl1109, from90 } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/sys.ts";
+import { Timeout, drop, Interval, drop_2 } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/timers.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web.ts";
+import type { ScrollIntoViewOptions, ScrollBehavior } from "./deps/rydshift-0.1.0-05b1a68fbf1be747/web/sys.ts";
 function dropGlue0(value: Rc<Cell<number>>): void {
 	Rc.drop(value);
 }
@@ -30,7 +30,9 @@ export function tick(window: Host.Window, milliseconds: number, ticks: Rc<Cell<n
 			const s: Host.Global = scope;
 			const s2: number = milliseconds;
 			live = false;
-			const make = (ticks2: Rc<Cell<number>>): Remade<() => undefined> => {
+			const make = (ticks2: Rc<Cell<number>>): Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): undefined => {
 					return Cell.set(ticks2.value, U32.saturatingAdd(Cell.get(ticks2.value), 1));
@@ -38,12 +40,32 @@ export function tick(window: Host.Window, milliseconds: number, ticks: Rc<Cell<n
 					if (owned) {
 						dropGlue0(ticks2);
 					}
-				}), (): Remade<() => undefined> => {
-					const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue0]).clone([ticks2]);
+				}), (): Remade<{
+					"call"(caller0?: Location, traitCaller?: Location): undefined;
+				}["call"]> => {
+					const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue0], Location.std().library.closureCloneCapture).clone([ticks2]);
 					return make(made[0]);
 				});
 			};
-			const try_: Result<Interval, Error_> = Interval.make<Remade<() => undefined>>(s, s2, make(ticks), (value: Remade<() => undefined>): void => {
+			const try_: Result<Interval, Error_> = Interval.make<Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]>>(s, s2, make(ticks), {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures_browser::scheduling::tick::{{closure}}",
+				identity: "3299c31abdbcd54de3f482b80f14584f",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, (value: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]>): void => {
 				Closure.drop(value);
 			});
 			if (!try_.ok) {
@@ -54,8 +76,18 @@ export function tick(window: Host.Window, milliseconds: number, ticks: Rc<Cell<n
 			{
 				let unwound2 = false;
 				try {
-					const try_2: Result<Timeout, Error_> = Timeout.make<() => undefined>(scope, 1e3, (): undefined => {
+					const try_2: Result<Timeout, Error_> = Timeout.make<{
+						"call"(caller0?: Location, traitCaller?: Location): undefined;
+					}["call"]>(scope, 1e3, (): undefined => {
 						return;
+					}, {
+						size: 0,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "fixtures_browser::scheduling::tick::{{closure}}",
+						identity: "b9584a58c81307aa6b21c0c9dd849229",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					if (!try_2.ok) {
 						return err(try_2.error);
@@ -125,7 +157,9 @@ export function frame(window: Host.Window, drawn: Rc<Cell<number>>): Result<Anim
 		try {
 			const s: Host.Window = window;
 			live = false;
-			const make = (drawn2: Rc<Cell<number>>): Remade<(arg0: number) => undefined> => {
+			const make = (drawn2: Rc<Cell<number>>): Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((timestamp: number): undefined => {
 					return Cell.set(drawn2.value, timestamp);
@@ -133,12 +167,32 @@ export function frame(window: Host.Window, drawn: Rc<Cell<number>>): Result<Anim
 					if (owned) {
 						dropGlue3(drawn2);
 					}
-				}), (): Remade<(arg0: number) => undefined> => {
-					const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue3]).clone([drawn2]);
+				}), (): Remade<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				}["call"]> => {
+					const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue3], Location.std().library.closureCloneCapture).clone([drawn2]);
 					return make(made[0]);
 				});
 			};
-			return AnimationFrame.request<Remade<(arg0: number) => undefined>>(s, make(drawn), (value: Remade<(arg0: number) => undefined>): void => {
+			return AnimationFrame.request<Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]>>(s, make(drawn), {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures_browser::scheduling::frame::{{closure}}",
+				identity: "c84c68ac928c275a81017fb4859f6a9c",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, (value: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]>): void => {
 				Closure.drop(value);
 			});
 		} catch (thrown) {

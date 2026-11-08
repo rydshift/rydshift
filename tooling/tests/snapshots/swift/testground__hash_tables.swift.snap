@@ -1,0 +1,1938 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum hash_tables {
+        nonisolated(unsafe) public static var HASHES: Swift.UInt32 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+            return (0 as Swift.UInt32)
+        })
+
+        nonisolated(unsafe) public static var COMPARISONS: Swift.UInt32 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+            return (0 as Swift.UInt32)
+        })
+
+        nonisolated(unsafe) public static var PANIC_AT: Swift.UInt32 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+            return (0 as Swift.UInt32)
+        })
+
+        public static func counts() throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.UInt32) {
+            return (crate.hash_tables.HASHES, crate.hash_tables.COMPARISONS)
+        }
+
+        public static func reset() throws(RydshiftMirror.Panic) -> () {
+            crate.hash_tables.HASHES = (0 as Swift.UInt32)
+            crate.hash_tables.COMPARISONS = (0 as Swift.UInt32)
+            crate.hash_tables.PANIC_AT = (0 as Swift.UInt32)
+            return
+        }
+
+        public static func panic_after(_ after: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+            do {
+                let value: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(crate.hash_tables.HASHES, after, at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (28 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                crate.hash_tables.PANIC_AT = value
+            }
+            return
+        }
+
+        public static func hashed() throws(RydshiftMirror.Panic) -> () {
+            crate.hash_tables.HASHES = try RydshiftMirror.Integer<Swift.UInt32>.add(crate.hash_tables.HASHES, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (34 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            let count: Swift.UInt32 = crate.hash_tables.HASHES
+            if count == crate.hash_tables.PANIC_AT {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(count)
+                    let value_1: Swift.UInt32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("hash "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_1)
+                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (37 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                }
+            } else {
+                return
+            }
+        }
+
+        public struct Identity {
+            public var _0: Swift.UInt64
+
+            public init(_ _0: Swift.UInt64) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl1: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.hash_tables.Identity
+
+            public static func clone(_ this: crate.hash_tables.Identity, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.hash_tables.Identity {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.hash_tables.Identity) throws(RydshiftMirror.Panic) -> crate.hash_tables.Identity {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.hash_tables.Identity, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.hash_tables.Identity {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.hash_tables.Identity) throws(RydshiftMirror.Panic) -> crate.hash_tables.Identity {
+                return this
+            }
+        }
+
+        public enum impl2: RydshiftMirror.CopyWitness {
+            public typealias Value = crate.hash_tables.Identity
+
+            public static func copy(_ value: crate.hash_tables.Identity) -> crate.hash_tables.Identity {
+                return crate.hash_tables.Identity(value._0)
+            }
+        }
+
+        public enum impl3: RydshiftMirror.DefaultWitness {
+            public typealias Value = crate.hash_tables.Identity
+
+            public static func `default`() throws(RydshiftMirror.Panic) -> crate.hash_tables.Identity {
+                return crate.hash_tables.Identity(try RydshiftMirror.Integer<Swift.UInt64>.Default.`default`())
+            }
+        }
+
+        public enum impl4: RydshiftMirror.HasherWitness {
+            public typealias Value = crate.hash_tables.Identity
+
+            public static func finish(_ this: crate.hash_tables.Identity) throws(RydshiftMirror.Panic) -> Swift.UInt64 {
+                return this._0
+            }
+
+            public static func write(_ this: RydshiftMirror.MutRef<crate.hash_tables.Identity>, _ bytes: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                return try Self.write(&this.value, bytes)
+            }
+
+            public static func write(_ this: inout crate.hash_tables.Identity, _ bytes: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                block: for byte: Swift.UInt8 in bytes {
+                    do {
+                        let value: Swift.UInt64 = (try RydshiftMirror.Integer<Swift.UInt64>.shl(this._0, (8 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (53 as Swift.UInt32), column: (22 as Swift.UInt32)))) | Swift.UInt64(byte)
+                        this._0 = value
+                    }
+                }
+                return
+            }
+
+            public static func writeU64(_ this: RydshiftMirror.MutRef<crate.hash_tables.Identity>, _ value: Swift.UInt64) throws(RydshiftMirror.Panic) -> () {
+                return try Self.writeU64(&this.value, value)
+            }
+
+            public static func writeU64(_ this: inout crate.hash_tables.Identity, _ value: Swift.UInt64) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    let value_1: Swift.UInt64 = value
+                    this._0 = value_1
+                }
+                return
+            }
+        }
+
+        public struct Seeded {
+            public var seed: Swift.UInt64
+
+            public init(seed: Swift.UInt64) {
+                self.seed = seed
+            }
+        }
+
+        public enum impl5: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.hash_tables.Seeded
+
+            public static func clone(_ this: crate.hash_tables.Seeded, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.hash_tables.Seeded {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.hash_tables.Seeded) throws(RydshiftMirror.Panic) -> crate.hash_tables.Seeded {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.hash_tables.Seeded, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.hash_tables.Seeded {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.hash_tables.Seeded) throws(RydshiftMirror.Panic) -> crate.hash_tables.Seeded {
+                return crate.hash_tables.Seeded(seed: try RydshiftMirror.Integer<Swift.UInt64>.Clone.clone(this.seed, at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (65 as Swift.UInt32), column: (10 as Swift.UInt32))))
+            }
+        }
+
+        public enum impl6: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.hash_tables.Seeded
+
+            public static func fmt(_ this: crate.hash_tables.Seeded, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.UInt64 = this.seed
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Seeded"), [(RydshiftMirror.Str("seed"), RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt64>.Debug.fmt(value, formatter)
+                }))])
+            }
+        }
+
+        public enum impl7: RydshiftMirror.BuildHasherWitness {
+            public typealias Value = crate.hash_tables.Seeded
+
+            public typealias Hashing = crate.hash_tables.impl8
+
+            public static func buildHasher(_ this: crate.hash_tables.Seeded) throws(RydshiftMirror.Panic) -> crate.hash_tables.Mixing {
+                return crate.hash_tables.Mixing(this.seed)
+            }
+        }
+
+        public struct Mixing {
+            public var _0: Swift.UInt64
+
+            public init(_ _0: Swift.UInt64) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl8: RydshiftMirror.HasherWitness {
+            public typealias Value = crate.hash_tables.Mixing
+
+            public static func finish(_ this: crate.hash_tables.Mixing) throws(RydshiftMirror.Panic) -> Swift.UInt64 {
+                return this._0
+            }
+
+            public static func write(_ this: RydshiftMirror.MutRef<crate.hash_tables.Mixing>, _ bytes: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                return try Self.write(&this.value, bytes)
+            }
+
+            public static func write(_ this: inout crate.hash_tables.Mixing, _ bytes: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                block: for byte: Swift.UInt8 in bytes {
+                    do {
+                        let value: Swift.UInt64 = RydshiftMirror.Integer<Swift.UInt64>.wrappingMul(this._0 ^ Swift.UInt64(byte), (1099511628211 as Swift.UInt64))
+                        this._0 = value
+                    }
+                }
+                return
+            }
+        }
+
+        public struct Overriding {
+            public init() {
+            }
+        }
+
+        public enum impl9: RydshiftMirror.DefaultWitness {
+            public typealias Value = crate.hash_tables.Overriding
+
+            public static func `default`() throws(RydshiftMirror.Panic) -> crate.hash_tables.Overriding {
+                return crate.hash_tables.Overriding()
+            }
+        }
+
+        public enum impl10: RydshiftMirror.BuildHasherWitness {
+            public typealias Value = crate.hash_tables.Overriding
+
+            public typealias Hashing = crate.hash_tables.impl4
+
+            public static func buildHasher(_ this: crate.hash_tables.Overriding) throws(RydshiftMirror.Panic) -> crate.hash_tables.Identity {
+                return try crate.hash_tables.impl3.`default`()
+            }
+
+            public static func hashOne<T, Witness1: RydshiftMirror.HashWitness>(_ this: crate.hash_tables.Overriding, _ value: T, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> Swift.UInt64 where Witness1.Value == T {
+                do {
+                    let value_1: T = value
+                    var borrowed: crate.hash_tables.Identity = try crate.hash_tables.impl10.buildHasher(this)
+                    try Witness1.hash(value_1, RydshiftMirror.MutRef(get: { () -> crate.hash_tables.Identity in
+                        return borrowed
+                    }, set: { (written: crate.hash_tables.Identity) -> () in
+                        borrowed = written
+                    }), crate.hash_tables.impl4.self)
+                }
+                return (99 as Swift.UInt64)
+            }
+        }
+
+        public struct Announced {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.hash_tables.impl12.drop(&place)
+            }
+        }
+
+        public enum impl11: RydshiftMirror.BuildHasherWitness {
+            public typealias Value = crate.hash_tables.Announced
+
+            public typealias Hashing = RydshiftMirror.DefaultHasher.Hasher
+
+            public static func buildHasher(_ this: crate.hash_tables.Announced) throws(RydshiftMirror.Panic) -> RydshiftMirror.DefaultHasher {
+                return RydshiftMirror.DefaultHasher()
+            }
+        }
+
+        public enum impl12 {
+            public typealias Value = crate.hash_tables.Announced
+
+            public static func drop(_ this: inout crate.hash_tables.Announced) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop state "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public struct CollectedState {
+            public init() {
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.hash_tables.impl15.drop(&place)
+            }
+        }
+
+        public enum impl13: RydshiftMirror.DefaultWitness {
+            public typealias Value = crate.hash_tables.CollectedState
+
+            public static func `default`() throws(RydshiftMirror.Panic) -> crate.hash_tables.CollectedState {
+                return crate.hash_tables.CollectedState()
+            }
+        }
+
+        public enum impl14: RydshiftMirror.BuildHasherWitness {
+            public typealias Value = crate.hash_tables.CollectedState
+
+            public typealias Hashing = RydshiftMirror.DefaultHasher.Hasher
+
+            public static func buildHasher(_ this: crate.hash_tables.CollectedState) throws(RydshiftMirror.Panic) -> RydshiftMirror.DefaultHasher {
+                return RydshiftMirror.DefaultHasher()
+            }
+        }
+
+        public enum impl15 {
+            public typealias Value = crate.hash_tables.CollectedState
+
+            public static func drop(_ this: inout crate.hash_tables.CollectedState) throws(RydshiftMirror.Panic) -> () {
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("drop collected state\n")))
+                return
+            }
+        }
+
+        public struct Counted {
+            public var at: Swift.UInt64
+
+            public var id: Swift.UInt32
+
+            public init(at: Swift.UInt64, id: Swift.UInt32) {
+                self.at = at
+                self.id = id
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.hash_tables.impl20.drop(&place)
+            }
+        }
+
+        public enum impl16: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.hash_tables.Counted
+
+            public static func fmt(_ this: crate.hash_tables.Counted, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.UInt64 = this.at
+                let value_1: Swift.UInt32 = this.id
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Counted"), [(RydshiftMirror.Str("at"), RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt64>.Debug.fmt(value, formatter)
+                })), (RydshiftMirror.Str("id"), RydshiftMirror.DynDebug({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Debug.fmt(value_1, formatter_1)
+                }))])
+            }
+        }
+
+        public enum impl17: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.hash_tables.Counted
+
+            public typealias Other = crate.hash_tables.Counted
+
+            public static func eq(_ this: crate.hash_tables.Counted, _ other: crate.hash_tables.Counted, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.hash_tables.Counted, _ other: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                crate.hash_tables.COMPARISONS = try RydshiftMirror.Integer<Swift.UInt32>.add(crate.hash_tables.COMPARISONS, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (152 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                return this.at == other.at
+            }
+        }
+
+        public enum impl19: RydshiftMirror.HashWitness {
+            public typealias Value = crate.hash_tables.Counted
+
+            public static func hash<H, Witness1: RydshiftMirror.HasherWitness>(_ this: crate.hash_tables.Counted, _ state: RydshiftMirror.MutRef<H>, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == H {
+                try crate.hash_tables.hashed()
+                try Witness1.writeU64(state, this.at)
+                return
+            }
+        }
+
+        public enum impl20 {
+            public typealias Value = crate.hash_tables.Counted
+
+            public static func drop(_ this: inout crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () {
+                if this.id >= (1000 as Swift.UInt32) {
+                    do {
+                        var value: RydshiftMirror.Arguments
+                        let args: (Swift.UInt64, Swift.UInt32) = (this.at, this.id)
+                        let value_1: Swift.UInt64 = args.0
+                        let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt64>.Display.fmt(value_1, formatter)
+                        })
+                        let value_2: Swift.UInt32 = args.1
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter_1)
+                        })]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" #"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    }
+                    return
+                } else {
+                    return
+                }
+            }
+        }
+
+        public static func counted(_ at: Swift.UInt64) throws(RydshiftMirror.Panic) -> crate.hash_tables.Counted {
+            return crate.hash_tables.Counted(at: at, id: (0 as Swift.UInt32))
+        }
+
+        public static func tagged(_ at: Swift.UInt64, _ id: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.hash_tables.Counted {
+            return crate.hash_tables.Counted(at: at, id: id)
+        }
+
+        public struct Value {
+            public var _0: Swift.UInt32
+
+            public init(_ _0: Swift.UInt32) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.hash_tables.impl22.drop(&place)
+            }
+        }
+
+        public enum impl21: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.hash_tables.Value
+
+            public static func fmt(_ this: crate.hash_tables.Value, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.UInt32 = this._0
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Value"), [RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Debug.fmt(value, formatter)
+                })])
+            }
+        }
+
+        public enum impl22 {
+            public typealias Value = crate.hash_tables.Value
+
+            public static func drop(_ this: inout crate.hash_tables.Value) throws(RydshiftMirror.Panic) -> () {
+                if this._0 >= (1000 as Swift.UInt32) {
+                    do {
+                        var value: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this._0)
+                        let value_1: Swift.UInt32 = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                        })]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop value "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    }
+                    return
+                } else {
+                    return
+                }
+            }
+        }
+
+        public static func order<K, V, S, Witness3: RydshiftMirror.CopyWitness, Witness4: RydshiftMirror.CloneWitness, DropV: RydshiftMirror.DropGlue, DropS: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ map: RydshiftMirror.HashMap<K, V, S>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ layout0: Layout0.Type, _ dropV: DropV.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<K> where Witness3.Value == K, Witness4.Value == K, DropV.Value == V, DropS.Value == S {
+            return try map.keys().copied().collectVec(RydshiftMirror.VecGrowth(Layout0.self))
+        }
+
+        public static func fingerprint<S, DropS: RydshiftMirror.DropGlue>(_ map: RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, S>, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> Swift.UInt64 where DropS.Value == S {
+            return try map.iter().fold((0 as Swift.UInt64), { (acc: Swift.UInt64, parameter: (Swift.UInt32, Swift.UInt32)) throws(RydshiftMirror.Panic) -> Swift.UInt64 in
+                let key: Swift.UInt32 = parameter.0
+                let value: Swift.UInt32 = parameter.1
+                return RydshiftMirror.Integer<Swift.UInt64>.wrappingAdd(RydshiftMirror.Integer<Swift.UInt64>.wrappingMul(acc, (31 as Swift.UInt64)), try RydshiftMirror.Integer<Swift.UInt64>.add(try RydshiftMirror.Integer<Swift.UInt64>.mul(Swift.UInt64(key), (7 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (201 as Swift.UInt32), column: (27 as Swift.UInt32))), Swift.UInt64(value), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (201 as Swift.UInt32), column: (27 as Swift.UInt32))))
+            })
+        }
+
+        public static func returned<H, Witness1: RydshiftMirror.HasherWitness, DropH: RydshiftMirror.DropGlue>(_ hasher: H, _ witness1: Witness1.Type, _ dropH: DropH.Type) throws(RydshiftMirror.Panic) -> H where Witness1.Value == H, DropH.Value == H {
+            var live_hasher: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_hasher = false
+                let result: H = hasher
+                if RydshiftMirror.Live.holds(live_hasher) {
+                    live_hasher = false
+                    try DropH.drop(hasher)
+                }
+                return result
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_hasher) {
+                        try DropH.drop(hasher)
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func hash_dynamically(_ hasher_place: inout RydshiftMirror.DynHasher) throws(RydshiftMirror.Panic) -> Swift.UInt64 {
+            var hasher_held: RydshiftMirror.DynHasher = hasher_place
+            defer {
+                hasher_place = hasher_held
+            }
+            let hasher: RydshiftMirror.MutRef<RydshiftMirror.DynHasher> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.DynHasher in
+                return hasher_held
+            }, set: { (written: RydshiftMirror.DynHasher) -> () in
+                hasher_held = written
+            })
+            try RydshiftMirror.DynHasher.Hasher.writeU64(hasher.value, (73 as Swift.UInt64))
+            return try RydshiftMirror.MutRef<RydshiftMirror.DynHasher>.Hasher<RydshiftMirror.DynHasher.Hasher>.finish(hasher)
+        }
+
+        public static func states() throws(RydshiftMirror.Panic) -> () {
+            let state: crate.hash_tables.Overriding = crate.hash_tables.Overriding()
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt64> = RydshiftMirror.Tuple1(try crate.hash_tables.impl10.hashOne(state, (7 as Swift.UInt64), RydshiftMirror.Integer<Swift.UInt64>.Hash.self))
+                let value_1: Swift.UInt64 = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt64>.Display.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            let map: RydshiftMirror.HashMap<Swift.UInt64, RydshiftMirror.Str, crate.hash_tables.Overriding> = try RydshiftMirror.HashMap<Swift.UInt64, RydshiftMirror.Str, crate.hash_tables.Overriding>.withHasher(state, RydshiftMirror.Integer<Swift.UInt64>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt64>.PartialEq>.self, crate.hash_tables.impl10.self, (24 as Swift.Int), RydshiftMirror.TableGroup.wide)
+            _ = try map.insert((7 as Swift.UInt64), RydshiftMirror.Str("seven"))
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<Swift.Optional<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(try map.getBorrowed((7 as Swift.UInt64), RydshiftMirror.Itself<Swift.UInt64>.self, RydshiftMirror.Integer<Swift.UInt64>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt64>.PartialEq>.self, crate.hash_tables.impl10.self))
+                let value_3: Swift.Optional<RydshiftMirror.Str> = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_3, formatter_1)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            var returned: crate.hash_tables.Identity = try crate.hash_tables.returned(try crate.hash_tables.impl3.`default`(), crate.hash_tables.impl4.self, RydshiftMirror.NoGlue<crate.hash_tables.Identity>.self)
+            try crate.hash_tables.impl4.writeU64(&returned, (42 as Swift.UInt64))
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let value_9: Swift.UInt64 = try crate.hash_tables.impl4.finish(returned)
+                let value_10: Swift.UInt = Swift.UInt([try crate.hash_tables.impl3.`default`(), try crate.hash_tables.impl3.`default`()][...].count)
+                var borrowed: crate.hash_tables.Identity = try crate.hash_tables.impl3.`default`()
+                let value_5: RydshiftMirror.MutRef<crate.hash_tables.Identity> = RydshiftMirror.MutRef(get: { () -> crate.hash_tables.Identity in
+                    return borrowed
+                }, set: { (written: crate.hash_tables.Identity) -> () in
+                    borrowed = written
+                })
+                let value_6 = { () throws(RydshiftMirror.Panic) -> () in
+                }
+                let value_7 = RydshiftMirror.DynHasher(value_5, crate.hash_tables.impl4.self, value_6)
+                let value_8 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.DynHasher in
+                    return value_7
+                }, set: { (_: RydshiftMirror.DynHasher) -> () in
+                })
+                let args_4: (Swift.UInt64, Swift.UInt, Swift.UInt64) = (value_9, value_10, try crate.hash_tables.hash_dynamically(&value_8.value))
+                let value_11: Swift.UInt64 = args_4.0
+                let value_13: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt64>.Display.fmt(value_11, formatter_2)
+                })
+                let value_12: Swift.UInt = args_4.1
+                let value_15: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_12, formatter_3)
+                })
+                let value_14: Swift.UInt64 = args_4.2
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [value_13, value_15, RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt64>.Display.fmt(value_14, formatter_4)
+                })]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" dynamic "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            let seeded: RydshiftMirror.HashMap<RydshiftMirror.Str, Swift.UInt, crate.hash_tables.Seeded> = try RydshiftMirror.HashMap<RydshiftMirror.Str, Swift.UInt, crate.hash_tables.Seeded>.withHasher(crate.hash_tables.Seeded(seed: (7 as Swift.UInt64)), RydshiftMirror.Str.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.self, crate.hash_tables.impl7.self, (24 as Swift.Int), RydshiftMirror.TableGroup.wide)
+            block: for key: RydshiftMirror.Str in [RydshiftMirror.Str("alpha"), RydshiftMirror.Str("beta"), RydshiftMirror.Str("gamma"), RydshiftMirror.Str("delta"), RydshiftMirror.Str("epsilon")] {
+                _ = try seeded.insert(key, key.len)
+            }
+            do {
+                var value_16: RydshiftMirror.Arguments
+                let args_6: (crate.hash_tables.Seeded, RydshiftMirror.HashMap<RydshiftMirror.Str, Swift.UInt, crate.hash_tables.Seeded>) = (seeded.state, seeded)
+                let value_17: RydshiftMirror.HashMap<RydshiftMirror.Str, Swift.UInt, crate.hash_tables.Seeded> = args_6.1
+                let value_19: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.HashMap<RydshiftMirror.Str, Swift.UInt, crate.hash_tables.Seeded>.Debug<RydshiftMirror.Str.Debug, RydshiftMirror.Integer<Swift.UInt>.Debug>.fmt(value_17, formatter_5)
+                })
+                let value_18: crate.hash_tables.Seeded = args_6.0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [value_19, RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.hash_tables.impl6.fmt(value_18, formatter_6)
+                })]
+                value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_16)
+            }
+            let sized: RydshiftMirror.HashMap<Swift.UInt16, (), crate.hash_tables.Seeded> = try RydshiftMirror.HashMap<Swift.UInt16, (), crate.hash_tables.Seeded>.withCapacityAndHasher((40 as Swift.UInt), crate.hash_tables.Seeded(seed: (99 as Swift.UInt64)), RydshiftMirror.Integer<Swift.UInt16>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>.self, crate.hash_tables.impl7.self, (2 as Swift.Int), RydshiftMirror.TableGroup.wide)
+            do {
+                var value_20: RydshiftMirror.Arguments
+                let args_8: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(sized.capacity)
+                let value_21: Swift.UInt = args_8._0
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_21, formatter_7)
+                })]
+                value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_20)
+            }
+            try sized.extend(RydshiftMirror.RustRange<Swift.UInt16>((0 as Swift.UInt16), (30 as Swift.UInt16)).map({ (key_1: Swift.UInt16) throws(RydshiftMirror.Panic) -> (Swift.UInt16, ()) in
+                return (key_1, ())
+            }))
+            do {
+                var value_22: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.Vec<Swift.UInt16> = try sized.keys().collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt16>> = RydshiftMirror.Tuple1(temporary)
+                let value_23: RydshiftMirror.Vec<Swift.UInt16> = args_10._0
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.UInt16>.Debug<RydshiftMirror.Integer<Swift.UInt16>.Debug>.fmt(value_23, formatter_8)
+                })]
+                value_22 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_22)
+            }
+            try sized.shrinkTo((10 as Swift.UInt))
+            do {
+                var value_24: RydshiftMirror.Arguments
+                let value_25: Swift.UInt = sized.capacity
+                let temporary_1: RydshiftMirror.Vec<Swift.UInt16> = try sized.keys().take((5 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                let args_12: (Swift.UInt, RydshiftMirror.Vec<Swift.UInt16>) = (value_25, temporary_1)
+                let value_26: Swift.UInt = args_12.0
+                let value_28: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_26, formatter_9)
+                })
+                let value_27: RydshiftMirror.Vec<Swift.UInt16> = args_12.1
+                let args_13: Swift.Array<RydshiftMirror.Argument> = [value_28, RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.UInt16>.Debug<RydshiftMirror.Integer<Swift.UInt16>.Debug>.fmt(value_27, formatter_10)
+                })]
+                value_24 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                try RydshiftMirror.Io.print(value_24)
+            }
+            try sized.clear()
+            try sized.shrinkToFit()
+            let cloned: RydshiftMirror.HashMap<RydshiftMirror.Str, Swift.UInt, crate.hash_tables.Seeded> = try RydshiftMirror.HashMap<RydshiftMirror.Str, Swift.UInt, crate.hash_tables.Seeded>.Clone<RydshiftMirror.Copied<RydshiftMirror.Str>, RydshiftMirror.Integer<Swift.UInt>.Clone, crate.hash_tables.impl5>.clone(seeded, at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (245 as Swift.UInt32), column: (25 as Swift.UInt32)))
+            do {
+                var value_29: RydshiftMirror.Arguments
+                let args_14: (Swift.UInt, Swift.UInt, crate.hash_tables.Seeded, Swift.Optional<Swift.UInt>) = (sized.capacity, sized.len, cloned.state, try cloned.getBorrowed(RydshiftMirror.Str("gamma"), RydshiftMirror.Itself<RydshiftMirror.Str>.self, RydshiftMirror.Str.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.self, crate.hash_tables.impl7.self))
+                let value_30: Swift.UInt = args_14.0
+                let value_32: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_30, formatter_11)
+                })
+                let value_31: Swift.UInt = args_14.1
+                let value_34: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_31, formatter_12)
+                })
+                let value_33: crate.hash_tables.Seeded = args_14.2
+                let value_36: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.hash_tables.impl6.fmt(value_33, formatter_13)
+                })
+                let value_35: Swift.Optional<Swift.UInt> = args_14.3
+                let args_15: Swift.Array<RydshiftMirror.Argument> = [value_32, value_34, value_36, RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.UInt>.Debug<RydshiftMirror.Integer<Swift.UInt>.Debug>.fmt(value_35, formatter_14)
+                })]
+                value_29 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                try RydshiftMirror.Io.print(value_29)
+            }
+            return
+        }
+
+        public static func sipped() throws(RydshiftMirror.Panic) -> () {
+            let map: RydshiftMirror.HashMap<Swift.UInt32, RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>> = try RydshiftMirror.HashMap<Swift.UInt32, RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.Default<RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.Default, RydshiftMirror.Integer<Swift.UInt32>.Hash, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout1>>.`default`()
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: (Swift.UInt, Swift.UInt) = (map.len, map.capacity)
+                let value_1: Swift.UInt = args.0
+                let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                })
+                let value_2: Swift.UInt = args.1
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_2, formatter_1)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                let value_4 = (0 as Swift.UInt32)
+                let value_5 = (20 as Swift.UInt32)
+                var next: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_4, value_5)
+                block: while let key: Swift.UInt32 = next {
+                    next = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(key, value_5)
+                    _ = try map.insert(try RydshiftMirror.Integer<Swift.UInt32>.mul(key, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (259 as Swift.UInt32), column: (20 as Swift.UInt32))), RydshiftMirror.Str("x"))
+                    if (try RydshiftMirror.Integer<Swift.UInt32>.rem(key, (4 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (260 as Swift.UInt32), column: (12 as Swift.UInt32)))) == (0 as Swift.UInt32) {
+                        do {
+                            var value_6: RydshiftMirror.Arguments
+                            let value_7: Swift.UInt = map.capacity
+                            let temporary: RydshiftMirror.Vec<Swift.UInt32> = try crate.hash_tables.order(map, RydshiftMirror.Integer<Swift.UInt32>.Copy.self, RydshiftMirror.Integer<Swift.UInt32>.Clone.self, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout2>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self, RydshiftMirror.NoGlue<RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.self)
+                            let args_2: (Swift.UInt, RydshiftMirror.Vec<Swift.UInt32>) = (value_7, temporary)
+                            let value_8: Swift.UInt = args_2.0
+                            let value_10: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_8, formatter_2)
+                            })
+                            let value_9: RydshiftMirror.Vec<Swift.UInt32> = args_2.1
+                            let args_3: Swift.Array<RydshiftMirror.Argument> = [value_10, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_9, formatter_3)
+                            })]
+                            value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                            try RydshiftMirror.Io.print(value_6)
+                        }
+                    }
+                }
+            }
+            do {
+                var value_11: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<RydshiftMirror.HashMap<Swift.UInt32, RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>> = RydshiftMirror.Tuple1(map)
+                let value_12: RydshiftMirror.HashMap<Swift.UInt32, RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>> = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.HashMap<Swift.UInt32, RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug, RydshiftMirror.Str.Debug>.fmt(value_12, formatter_4)
+                })]
+                value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_11)
+            }
+            block_1: for key_1: Swift.UInt32 in [(0 as Swift.UInt32), (9 as Swift.UInt32), (30 as Swift.UInt32), (57 as Swift.UInt32), (100 as Swift.UInt32)] {
+                do {
+                    var value_13: RydshiftMirror.Arguments
+                    let args_6: (Swift.Optional<RydshiftMirror.Str>, Swift.UInt32) = (try map.removeBorrowed(key_1, RydshiftMirror.Itself<Swift.UInt32>.self, RydshiftMirror.Integer<Swift.UInt32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>.self), key_1)
+                    let value_14: Swift.UInt32 = args_6.1
+                    let value_16: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_14, formatter_5)
+                    })
+                    let value_15: Swift.Optional<RydshiftMirror.Str> = args_6.0
+                    let args_7: Swift.Array<RydshiftMirror.Argument> = [value_16, RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_15, formatter_6)
+                    })]
+                    value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                    try RydshiftMirror.Io.print(value_13)
+                }
+            }
+            _ = try map.insert((100 as Swift.UInt32), RydshiftMirror.Str("y"))
+            try map.retain({ (key_2: Swift.UInt32, ignored: RydshiftMirror.MutRef<RydshiftMirror.Str>) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                return (try RydshiftMirror.Integer<Swift.UInt32>.rem(key_2, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (269 as Swift.UInt32), column: (25 as Swift.UInt32)))) == (0 as Swift.UInt32)
+            })
+            do {
+                var value_17: RydshiftMirror.Arguments
+                let temporary_1: RydshiftMirror.Vec<Swift.UInt32> = try crate.hash_tables.order(map, RydshiftMirror.Integer<Swift.UInt32>.Copy.self, RydshiftMirror.Integer<Swift.UInt32>.Clone.self, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout2>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self, RydshiftMirror.NoGlue<RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.self)
+                let args_8: (RydshiftMirror.Vec<Swift.UInt32>, Swift.UInt) = (temporary_1, map.capacity)
+                let value_18: RydshiftMirror.Vec<Swift.UInt32> = args_8.0
+                let value_20: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_18, formatter_7)
+                })
+                let value_19: Swift.UInt = args_8.1
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [value_20, RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_19, formatter_8)
+                })]
+                value_17 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_17)
+            }
+            do {
+                let value_21: RydshiftMirror.Str = RydshiftMirror.Str("w")
+                let value_22 = try (try map.entry((6 as Swift.UInt32))).orInsert(RydshiftMirror.Str("z"))
+                value_22.value = value_21
+            }
+            _ = try (try map.entry((7 as Swift.UInt32))).orInsert(RydshiftMirror.Str("v"))
+            do {
+                var value_23: RydshiftMirror.Arguments
+                let args_10: (Swift.Optional<RydshiftMirror.Str>, Swift.Optional<RydshiftMirror.Str>, Swift.Bool) = (try map.getBorrowed((6 as Swift.UInt32), RydshiftMirror.Itself<Swift.UInt32>.self, RydshiftMirror.Integer<Swift.UInt32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>.self), try map.getBorrowed((7 as Swift.UInt32), RydshiftMirror.Itself<Swift.UInt32>.self, RydshiftMirror.Integer<Swift.UInt32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>.self), try map.containsKeyBorrowed((8 as Swift.UInt32), RydshiftMirror.Itself<Swift.UInt32>.self, RydshiftMirror.Integer<Swift.UInt32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>.self))
+                let value_24: Swift.Optional<RydshiftMirror.Str> = args_10.0
+                let value_26: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_24, formatter_9)
+                })
+                let value_25: Swift.Optional<RydshiftMirror.Str> = args_10.1
+                let value_28: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_25, formatter_10)
+                })
+                let value_27: Swift.Bool = args_10.2
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [value_26, value_28, RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_27, formatter_11)
+                })]
+                value_23 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_23)
+            }
+            let copy: RydshiftMirror.HashMap<Swift.UInt32, RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>> = try RydshiftMirror.HashMap<Swift.UInt32, RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.Clone<RydshiftMirror.Integer<Swift.UInt32>.Clone, RydshiftMirror.Copied<RydshiftMirror.Str>, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.Clone>.clone(map, at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (279 as Swift.UInt32), column: (20 as Swift.UInt32)))
+            do {
+                var value_29: RydshiftMirror.Arguments
+                let value_31: Swift.Bool = try RydshiftMirror.EqPartialEq<RydshiftMirror.HashMap<Swift.UInt32, RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>>>.eq(copy, map, at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (280 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                let temporary_2: RydshiftMirror.Vec<Swift.UInt32> = try crate.hash_tables.order(copy, RydshiftMirror.Integer<Swift.UInt32>.Copy.self, RydshiftMirror.Integer<Swift.UInt32>.Clone.self, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout2>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self, RydshiftMirror.NoGlue<RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.self)
+                let value_30: RydshiftMirror.Vec<Swift.UInt32> = temporary_2
+                let temporary_3: RydshiftMirror.Vec<Swift.UInt32> = try crate.hash_tables.order(map, RydshiftMirror.Integer<Swift.UInt32>.Copy.self, RydshiftMirror.Integer<Swift.UInt32>.Clone.self, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout2>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self, RydshiftMirror.NoGlue<RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.self)
+                let args_12: (Swift.Bool, Swift.Bool) = (value_31, try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<Swift.UInt32>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>>>.eq(value_30, temporary_3, at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (280 as Swift.UInt32), column: (38 as Swift.UInt32))))
+                let value_32: Swift.Bool = args_12.0
+                let value_34: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_32, formatter_12)
+                })
+                let value_33: Swift.Bool = args_12.1
+                let args_13: Swift.Array<RydshiftMirror.Argument> = [value_34, RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Debug.fmt(value_33, formatter_13)
+                })]
+                value_29 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                try RydshiftMirror.Io.print(value_29)
+            }
+            let gathered: RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>> = try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.gathered(RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), (12 as Swift.UInt32)).map({ (key_3: Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.UInt32) in
+                return (key_3, try RydshiftMirror.Integer<Swift.UInt32>.mul(key_3, key_3, at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (281 as Swift.UInt32), column: (72 as Swift.UInt32))))
+            }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher> in
+                return try RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.Default.`default`()
+            }, RydshiftMirror.Integer<Swift.UInt32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>.self, (8 as Swift.Int), RydshiftMirror.TableGroup.wide)
+            do {
+                var value_35: RydshiftMirror.Arguments
+                let args_14: RydshiftMirror.Tuple1<RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>> = RydshiftMirror.Tuple1(gathered)
+                let value_36: RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>> = args_14._0
+                let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug, RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_36, formatter_14)
+                })]
+                value_35 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                try RydshiftMirror.Io.print(value_35)
+            }
+            let set: RydshiftMirror.HashSet<RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>> = try RydshiftMirror.HashSet<RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.Default<RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.Default, RydshiftMirror.Str.Hash, RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout3>>.`default`()
+            try set.extend(RydshiftMirror.Elements([RydshiftMirror.Str("one"), RydshiftMirror.Str("two"), RydshiftMirror.Str("three"), RydshiftMirror.Str("four"), RydshiftMirror.Str("five"), RydshiftMirror.Str("six"), RydshiftMirror.Str("seven")], .positional))
+            let other: RydshiftMirror.HashSet<RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>> = try RydshiftMirror.HashSet<RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.gathered(RydshiftMirror.Elements([RydshiftMirror.Str("two"), RydshiftMirror.Str("six"), RydshiftMirror.Str("nine")], .positional), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher> in
+                return try RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.Default.`default`()
+            }, RydshiftMirror.Str.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.self, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>.self, (16 as Swift.Int), RydshiftMirror.TableGroup.wide)
+            do {
+                var value_37: RydshiftMirror.Arguments
+                let value_38: Swift.Bool = try set.containsBorrowed(RydshiftMirror.Str("four"), RydshiftMirror.Itself<RydshiftMirror.Str>.self, RydshiftMirror.Str.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.self, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>.self)
+                let temporary_4: RydshiftMirror.Vec<RydshiftMirror.Str> = try set.intersection(other).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                let value_39: RydshiftMirror.Vec<RydshiftMirror.Str> = temporary_4
+                let temporary_5: RydshiftMirror.Vec<RydshiftMirror.Str> = try set.difference(other).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                let args_16: (Swift.Bool, RydshiftMirror.Vec<RydshiftMirror.Str>, RydshiftMirror.Vec<RydshiftMirror.Str>, RydshiftMirror.HashSet<RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>) = (value_38, value_39, temporary_5, set)
+                let value_40: RydshiftMirror.HashSet<RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>> = args_16.3
+                let value_42: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.HashSet<RydshiftMirror.Str, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.Debug<RydshiftMirror.Str.Debug>.fmt(value_40, formatter_15)
+                })
+                let value_41: Swift.Bool = args_16.0
+                let value_44: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_41, formatter_16)
+                })
+                let value_43: RydshiftMirror.Vec<RydshiftMirror.Str> = args_16.1
+                let value_46: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_43, formatter_17)
+                })
+                let value_45: RydshiftMirror.Vec<RydshiftMirror.Str> = args_16.2
+                let args_17: Swift.Array<RydshiftMirror.Argument> = [value_42, value_44, value_46, RydshiftMirror.Argument({ (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_45, formatter_18)
+                })]
+                value_37 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                try RydshiftMirror.Io.print(value_37)
+            }
+            return
+        }
+
+        public static func tombstoned(_ id: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> {
+            let map: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = try RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>>.Default<RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.Default, crate.hash_tables.impl19, RydshiftMirror.EqPartialEq<crate.hash_tables.impl17>, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.BuildHasher<crate.hash_tables.impl4, crate.hash_tables.impl3>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout4>>.`default`()
+            var live_map: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    let value = (0 as Swift.UInt64)
+                    let value_1 = (28 as Swift.UInt64)
+                    var next: Swift.Optional<Swift.UInt64> = RydshiftMirror.Integer<Swift.UInt64>.rangeStart(value, value_1)
+                    block: while let at: Swift.UInt64 = next {
+                        next = RydshiftMirror.Integer<Swift.UInt64>.rangeNext(at, value_1)
+                        do {
+                            let value_2: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = map
+                            let operand: Swift.Optional<crate.hash_tables.Counted> = .`some`(try crate.hash_tables.tagged(at, try RydshiftMirror.Integer<Swift.UInt32>.add(id, Swift.UInt32(truncatingIfNeeded: at), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (299 as Swift.UInt32), column: (31 as Swift.UInt32)))))
+                            _ = try value_2.insert(operand!, Swift.UInt32(truncatingIfNeeded: at), RydshiftMirror.EntryDrops<crate.hash_tables.Counted, Swift.UInt32>(key: { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                try crate.hash_tables.Counted._drop(dropped)
+                            }, value: nil))
+                        }
+                    }
+                }
+                do {
+                    let operand_1: Swift.Optional<RydshiftMirror.StepByIter<Swift.UInt64>> = .`some`(try RydshiftMirror.RustRange<Swift.UInt64>((2 as Swift.UInt64), (28 as Swift.UInt64)).stepBy((2 as Swift.UInt)))
+                    let value_3 = operand_1!.chain(RydshiftMirror.Elements([(25 as Swift.UInt64), (27 as Swift.UInt64)], .positional))
+                    do throws(RydshiftMirror.Panic) {
+                        block_1: while let at_1: Swift.UInt64 = try value_3.next() {
+                            do {
+                                var temporary: Swift.Optional<crate.hash_tables.Counted> = nil
+                                do throws(RydshiftMirror.Panic) {
+                                    let value_4: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = map
+                                    temporary = .`some`(try crate.hash_tables.counted(at_1))
+                                    _ = try value_4.removeBorrowed(temporary!, RydshiftMirror.Itself<crate.hash_tables.Counted>.self, crate.hash_tables.impl19.self, RydshiftMirror.EqPartialEq<crate.hash_tables.impl17>.self, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.BuildHasher<crate.hash_tables.impl4, crate.hash_tables.impl3>.self, RydshiftMirror.EntryDrops<crate.hash_tables.Counted, Swift.UInt32>(key: { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_tables.Counted._drop(dropped)
+                                    }, value: nil))
+                                } catch let panic {
+                                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                        if case .`some`(let dropped) = temporary {
+                                            temporary = nil
+                                            try crate.hash_tables.Counted._drop(dropped)
+                                        }
+                                    })
+                                    throw panic
+                                }
+                                if case .`some`(let dropped) = temporary {
+                                    temporary = nil
+                                    try crate.hash_tables.Counted._drop(dropped)
+                                }
+                            }
+                        }
+                    } catch let panic_1 {
+                        RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                            try value_3.drop()
+                        })
+                        throw panic_1
+                    }
+                    try value_3.drop()
+                }
+                live_map = false
+                let result: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = map
+                if RydshiftMirror.Live.holds(live_map) {
+                    live_map = false
+                    try map.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                    }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                        try crate.hash_tables.Counted._drop(dropped)
+                    }, { (dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                    })
+                }
+                return result
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_map) {
+                        try map.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                        }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                            try crate.hash_tables.Counted._drop(dropped)
+                        }, { (dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                        })
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public static func placed() throws(RydshiftMirror.Panic) -> () {
+            try crate.hash_tables.reset()
+            let map: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = try crate.hash_tables.tombstoned((0 as Swift.UInt32))
+            var live_map: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (Swift.UInt, Swift.UInt, (Swift.UInt32, Swift.UInt32)) = (map.len, map.capacity, try crate.hash_tables.counts())
+                    let value_1: Swift.UInt = args.0
+                    let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                    })
+                    let value_2: Swift.UInt = args.1
+                    let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_2, formatter_1)
+                    })
+                    let value_4: (Swift.UInt32, Swift.UInt32) = args.2
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, value_5, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt32>.Debug, RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_4, formatter_2)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                block: for at: Swift.UInt64 in [(40 as Swift.UInt64), (41 as Swift.UInt64), (33 as Swift.UInt64), (2 as Swift.UInt64)] {
+                    do {
+                        let value_6: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = map
+                        let operand: Swift.Optional<crate.hash_tables.Counted> = .`some`(try crate.hash_tables.counted(at))
+                        _ = try value_6.insert(operand!, (0 as Swift.UInt32), RydshiftMirror.EntryDrops<crate.hash_tables.Counted, Swift.UInt32>(key: { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                            try crate.hash_tables.Counted._drop(dropped)
+                        }, value: nil))
+                    }
+                    do {
+                        var value_7: RydshiftMirror.Arguments
+                        let args_2: (Swift.UInt, Swift.UInt, (Swift.UInt32, Swift.UInt32)) = (map.len, map.capacity, try crate.hash_tables.counts())
+                        let value_8: Swift.UInt = args_2.0
+                        let value_10: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_8, formatter_3)
+                        })
+                        let value_9: Swift.UInt = args_2.1
+                        let value_12: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_9, formatter_4)
+                        })
+                        let value_11: (Swift.UInt32, Swift.UInt32) = args_2.2
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [value_10, value_12, RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt32>.Debug, RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_11, formatter_5)
+                        })]
+                        value_7 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                        try RydshiftMirror.Io.print(value_7)
+                    }
+                }
+                do {
+                    var value_13: RydshiftMirror.Arguments
+                    let temporary: RydshiftMirror.Vec<Swift.UInt64> = try map.keys().map({ (key: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> Swift.UInt64 in
+                        return key.at
+                    }).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                    let args_4: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt64>> = RydshiftMirror.Tuple1(temporary)
+                    let value_14: RydshiftMirror.Vec<Swift.UInt64> = args_4._0
+                    let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Vec<Swift.UInt64>.Debug<RydshiftMirror.Integer<Swift.UInt64>.Debug>.fmt(value_14, formatter_6)
+                    })]
+                    value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                    try RydshiftMirror.Io.print(value_13)
+                }
+                try crate.hash_tables.reset()
+                let colliding: RydshiftMirror.HashMap<crate.hash_tables.Counted, (), RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = try RydshiftMirror.HashMap<crate.hash_tables.Counted, (), RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>>.Default<RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.Default, crate.hash_tables.impl19, RydshiftMirror.EqPartialEq<crate.hash_tables.impl17>, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.BuildHasher<crate.hash_tables.impl4, crate.hash_tables.impl3>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout5>>.`default`()
+                var live_colliding: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        let value_15 = (0 as Swift.UInt64)
+                        let value_16 = (12 as Swift.UInt64)
+                        var next: Swift.Optional<Swift.UInt64> = RydshiftMirror.Integer<Swift.UInt64>.rangeStart(value_15, value_16)
+                        block_1: while let step: Swift.UInt64 = next {
+                            next = RydshiftMirror.Integer<Swift.UInt64>.rangeNext(step, value_16)
+                            do {
+                                let value_17: RydshiftMirror.HashMap<crate.hash_tables.Counted, (), RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = colliding
+                                let operand_1: Swift.Optional<crate.hash_tables.Counted> = .`some`(try crate.hash_tables.counted(try RydshiftMirror.Integer<Swift.UInt64>.mul(step, (64 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (319 as Swift.UInt32), column: (34 as Swift.UInt32)))))
+                                _ = try value_17.insert(operand_1!, (), RydshiftMirror.EntryDrops<crate.hash_tables.Counted, ()>(key: { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.hash_tables.Counted._drop(dropped)
+                                }, value: nil))
+                            }
+                        }
+                    }
+                    do {
+                        var value_18: RydshiftMirror.Arguments
+                        let value_19: (Swift.UInt32, Swift.UInt32) = try crate.hash_tables.counts()
+                        let temporary_1: RydshiftMirror.Vec<Swift.UInt64> = try colliding.keys().map({ (key_1: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> Swift.UInt64 in
+                            return key_1.at
+                        }).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                        let args_6: ((Swift.UInt32, Swift.UInt32), RydshiftMirror.Vec<Swift.UInt64>) = (value_19, temporary_1)
+                        let value_20: (Swift.UInt32, Swift.UInt32) = args_6.0
+                        let value_22: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt32>.Debug, RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_20, formatter_7)
+                        })
+                        let value_21: RydshiftMirror.Vec<Swift.UInt64> = args_6.1
+                        let args_7: Swift.Array<RydshiftMirror.Argument> = [value_22, RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Vec<Swift.UInt64>.Debug<RydshiftMirror.Integer<Swift.UInt64>.Debug>.fmt(value_21, formatter_8)
+                        })]
+                        value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                        try RydshiftMirror.Io.print(value_18)
+                    }
+                    do {
+                        var temporary_2: Swift.Optional<crate.hash_tables.Counted> = nil
+                        do throws(RydshiftMirror.Panic) {
+                            var value_23: RydshiftMirror.Arguments
+                            let value_24: RydshiftMirror.HashMap<crate.hash_tables.Counted, (), RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = colliding
+                            temporary_2 = .`some`(try crate.hash_tables.counted(try RydshiftMirror.Integer<Swift.UInt64>.mul((11 as Swift.UInt64), (64 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (328 as Swift.UInt32), column: (41 as Swift.UInt32)))))
+                            let args_8: (Swift.Bool, (Swift.UInt32, Swift.UInt32)) = (try value_24.containsKeyBorrowed(temporary_2!, RydshiftMirror.Itself<crate.hash_tables.Counted>.self, crate.hash_tables.impl19.self, RydshiftMirror.EqPartialEq<crate.hash_tables.impl17>.self, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.BuildHasher<crate.hash_tables.impl4, crate.hash_tables.impl3>.self), try crate.hash_tables.counts())
+                            let value_25: Swift.Bool = args_8.0
+                            let value_27: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Boolean.Display.fmt(value_25, formatter_9)
+                            })
+                            let value_26: (Swift.UInt32, Swift.UInt32) = args_8.1
+                            let args_9: Swift.Array<RydshiftMirror.Argument> = [value_27, RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt32>.Debug, RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_26, formatter_10)
+                            })]
+                            value_23 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                            try RydshiftMirror.Io.print(value_23)
+                        } catch let panic {
+                            RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped) = temporary_2 {
+                                    temporary_2 = nil
+                                    try crate.hash_tables.Counted._drop(dropped)
+                                }
+                            })
+                            throw panic
+                        }
+                        if case .`some`(let dropped) = temporary_2 {
+                            temporary_2 = nil
+                            try crate.hash_tables.Counted._drop(dropped)
+                        }
+                    }
+                    try crate.hash_tables.reset()
+                    let empty: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = try RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>>.Default<RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.Default, crate.hash_tables.impl19, RydshiftMirror.EqPartialEq<crate.hash_tables.impl17>, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.BuildHasher<crate.hash_tables.impl4, crate.hash_tables.impl3>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout4>>.`default`()
+                    var live_empty: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var temporary_3: Swift.Optional<crate.hash_tables.Counted> = nil
+                            var temporary_4: Swift.Optional<crate.hash_tables.Counted> = nil
+                            do throws(RydshiftMirror.Panic) {
+                                var value_28: RydshiftMirror.Arguments
+                                let value_29: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = empty
+                                temporary_3 = .`some`(try crate.hash_tables.counted((1 as Swift.UInt64)))
+                                let value_31: Swift.Optional<Swift.UInt32> = try value_29.getBorrowed(temporary_3!, RydshiftMirror.Itself<crate.hash_tables.Counted>.self, crate.hash_tables.impl19.self, RydshiftMirror.EqPartialEq<crate.hash_tables.impl17>.self, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.BuildHasher<crate.hash_tables.impl4, crate.hash_tables.impl3>.self)
+                                let value_30: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = empty
+                                temporary_4 = .`some`(try crate.hash_tables.counted((2 as Swift.UInt64)))
+                                let args_10: (Swift.Optional<Swift.UInt32>, Swift.Bool, (Swift.UInt32, Swift.UInt32)) = (value_31, try value_30.containsKeyBorrowed(temporary_4!, RydshiftMirror.Itself<crate.hash_tables.Counted>.self, crate.hash_tables.impl19.self, RydshiftMirror.EqPartialEq<crate.hash_tables.impl17>.self, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.BuildHasher<crate.hash_tables.impl4, crate.hash_tables.impl3>.self), try crate.hash_tables.counts())
+                                let value_32: Swift.Optional<Swift.UInt32> = args_10.0
+                                let value_34: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_32, formatter_11)
+                                })
+                                let value_33: Swift.Bool = args_10.1
+                                let value_36: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Boolean.Display.fmt(value_33, formatter_12)
+                                })
+                                let value_35: (Swift.UInt32, Swift.UInt32) = args_10.2
+                                let args_11: Swift.Array<RydshiftMirror.Argument> = [value_34, value_36, RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt32>.Debug, RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_35, formatter_13)
+                                })]
+                                value_28 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                                try RydshiftMirror.Io.print(value_28)
+                            } catch let panic_1 {
+                                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                                    if case .`some`(let dropped_1) = temporary_4 {
+                                        temporary_4 = nil
+                                        try crate.hash_tables.Counted._drop(dropped_1)
+                                    }
+                                    if case .`some`(let dropped_2) = temporary_3 {
+                                        temporary_3 = nil
+                                        try crate.hash_tables.Counted._drop(dropped_2)
+                                    }
+                                })
+                                throw panic_1
+                            }
+                            do throws(RydshiftMirror.Panic) {
+                                if case .`some`(let dropped_1) = temporary_4 {
+                                    temporary_4 = nil
+                                    try crate.hash_tables.Counted._drop(dropped_1)
+                                }
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    if case .`some`(let dropped_2) = temporary_3 {
+                                        temporary_3 = nil
+                                        try crate.hash_tables.Counted._drop(dropped_2)
+                                    }
+                                })
+                                throw dropping
+                            }
+                            if case .`some`(let dropped_2) = temporary_3 {
+                                temporary_3 = nil
+                                try crate.hash_tables.Counted._drop(dropped_2)
+                            }
+                        }
+                        do {
+                            var temporary_5: Swift.Optional<crate.hash_tables.Counted> = nil
+                            do throws(RydshiftMirror.Panic) {
+                                var value_37: RydshiftMirror.Arguments
+                                let value_38: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = empty
+                                temporary_5 = .`some`(try crate.hash_tables.counted((3 as Swift.UInt64)))
+                                let args_12: (Swift.Optional<Swift.UInt32>, (Swift.UInt32, Swift.UInt32)) = (try value_38.removeBorrowed(temporary_5!, RydshiftMirror.Itself<crate.hash_tables.Counted>.self, crate.hash_tables.impl19.self, RydshiftMirror.EqPartialEq<crate.hash_tables.impl17>.self, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.BuildHasher<crate.hash_tables.impl4, crate.hash_tables.impl3>.self, RydshiftMirror.EntryDrops<crate.hash_tables.Counted, Swift.UInt32>(key: { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.hash_tables.Counted._drop(dropped)
+                                }, value: nil)), try crate.hash_tables.counts())
+                                let value_39: Swift.Optional<Swift.UInt32> = args_12.0
+                                let value_41: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_39, formatter_14)
+                                })
+                                let value_40: (Swift.UInt32, Swift.UInt32) = args_12.1
+                                let args_13: Swift.Array<RydshiftMirror.Argument> = [value_41, RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt32>.Debug, RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_40, formatter_15)
+                                })]
+                                value_37 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                                try RydshiftMirror.Io.print(value_37)
+                            } catch let panic_2 {
+                                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                                    if case .`some`(let dropped_3) = temporary_5 {
+                                        temporary_5 = nil
+                                        try crate.hash_tables.Counted._drop(dropped_3)
+                                    }
+                                })
+                                throw panic_2
+                            }
+                            if case .`some`(let dropped_3) = temporary_5 {
+                                temporary_5 = nil
+                                try crate.hash_tables.Counted._drop(dropped_3)
+                            }
+                        }
+                        do {
+                            let announced: RydshiftMirror.HashMap<crate.hash_tables.Counted, (), crate.hash_tables.Announced> = try RydshiftMirror.HashMap<crate.hash_tables.Counted, (), crate.hash_tables.Announced>.withHasher(crate.hash_tables.Announced(RydshiftMirror.Str("dropped")), crate.hash_tables.impl19.self, RydshiftMirror.EqPartialEq<crate.hash_tables.impl17>.self, crate.hash_tables.impl11.self, (16 as Swift.Int), RydshiftMirror.TableGroup.wide)
+                            do throws(RydshiftMirror.Panic) {
+                                block_2: for at_1: Swift.UInt64 in [(3 as Swift.UInt64), (1 as Swift.UInt64), (2 as Swift.UInt64)] {
+                                    do {
+                                        let value_42: RydshiftMirror.HashMap<crate.hash_tables.Counted, (), crate.hash_tables.Announced> = announced
+                                        let operand_3: Swift.Optional<crate.hash_tables.Counted> = .`some`(try crate.hash_tables.tagged(at_1, try RydshiftMirror.Integer<Swift.UInt32>.add((2000 as Swift.UInt32), Swift.UInt32(truncatingIfNeeded: at_1), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (343 as Swift.UInt32), column: (41 as Swift.UInt32)))))
+                                        _ = try value_42.insert(operand_3!, (), RydshiftMirror.EntryDrops<crate.hash_tables.Counted, ()>(key: { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.hash_tables.Counted._drop(dropped)
+                                        }, value: nil))
+                                    }
+                                }
+                                do {
+                                    var value_43: RydshiftMirror.Arguments
+                                    let temporary_6: RydshiftMirror.Vec<Swift.UInt64> = try announced.keys().map({ (key_2: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> Swift.UInt64 in
+                                        return key_2.at
+                                    }).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                                    let args_14: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt64>> = RydshiftMirror.Tuple1(temporary_6)
+                                    let value_44: RydshiftMirror.Vec<Swift.UInt64> = args_14._0
+                                    let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Vec<Swift.UInt64>.Debug<RydshiftMirror.Integer<Swift.UInt64>.Debug>.fmt(value_44, formatter_16)
+                                    })]
+                                    value_43 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                                    try RydshiftMirror.Io.print(value_43)
+                                }
+                            } catch let panic_3 {
+                                RydshiftMirror.Panics.unwinding(panic_3, { () throws(RydshiftMirror.Panic) -> () in
+                                    try announced.drop({ (dropped: crate.hash_tables.Announced) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_tables.Announced._drop(dropped)
+                                    }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_tables.Counted._drop(dropped)
+                                    }, { (dropped: ()) throws(RydshiftMirror.Panic) -> () in
+                                    })
+                                })
+                                throw panic_3
+                            }
+                            try announced.drop({ (dropped: crate.hash_tables.Announced) throws(RydshiftMirror.Panic) -> () in
+                                try crate.hash_tables.Announced._drop(dropped)
+                            }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                try crate.hash_tables.Counted._drop(dropped)
+                            }, { (dropped: ()) throws(RydshiftMirror.Panic) -> () in
+                            })
+                        }
+                        let set: RydshiftMirror.HashSet<Swift.UInt8, crate.hash_tables.Announced> = try RydshiftMirror.HashSet<Swift.UInt8, crate.hash_tables.Announced>.withHasher(crate.hash_tables.Announced(RydshiftMirror.Str("consumed")), RydshiftMirror.Integer<Swift.UInt8>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>.self, crate.hash_tables.impl11.self, (1 as Swift.Int), RydshiftMirror.TableGroup.wide)
+                        var live_set: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            try set.extend(RydshiftMirror.Elements([(5 as Swift.UInt8), (6 as Swift.UInt8), (7 as Swift.UInt8)], .positional))
+                            do {
+                                live_set = false
+                                let value_45 = try set.intoIter(droppingState: { (dropped: crate.hash_tables.Announced) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.hash_tables.Announced._drop(dropped)
+                                })
+                                do throws(RydshiftMirror.Panic) {
+                                    block_3: while let value_46: Swift.UInt8 = try value_45.next() {
+                                        do {
+                                            var value_47: RydshiftMirror.Arguments
+                                            let args_16: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_46)
+                                            let value_48: Swift.UInt8 = args_16._0
+                                            let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_48, formatter_17)
+                                            })]
+                                            value_47 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                                            try RydshiftMirror.Io.print(value_47)
+                                        }
+                                    }
+                                } catch let panic_4 {
+                                    RydshiftMirror.Panics.unwinding(panic_4, { () throws(RydshiftMirror.Panic) -> () in
+                                        try value_45.drop()
+                                    })
+                                    throw panic_4
+                                }
+                                try value_45.drop()
+                            }
+                            let looped: RydshiftMirror.HashMap<crate.hash_tables.Counted, (), RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = try RydshiftMirror.HashMap<crate.hash_tables.Counted, (), RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>>.Default<RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.Default, crate.hash_tables.impl19, RydshiftMirror.EqPartialEq<crate.hash_tables.impl17>, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.BuildHasher<crate.hash_tables.impl4, crate.hash_tables.impl3>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout5>>.`default`()
+                            var live_looped: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                block_4: for at_2: Swift.UInt64 in [(7 as Swift.UInt64), (5 as Swift.UInt64), (9 as Swift.UInt64)] {
+                                    do {
+                                        let value_49: RydshiftMirror.HashMap<crate.hash_tables.Counted, (), RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = looped
+                                        let operand_5: Swift.Optional<crate.hash_tables.Counted> = .`some`(try crate.hash_tables.tagged(at_2, try RydshiftMirror.Integer<Swift.UInt32>.add((4000 as Swift.UInt32), Swift.UInt32(truncatingIfNeeded: at_2), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (357 as Swift.UInt32), column: (34 as Swift.UInt32)))))
+                                        _ = try value_49.insert(operand_5!, (), RydshiftMirror.EntryDrops<crate.hash_tables.Counted, ()>(key: { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.hash_tables.Counted._drop(dropped)
+                                        }, value: nil))
+                                    }
+                                }
+                                live_looped = false
+                                let value_50 = looped.intoIter().dropping({ (dropped: (crate.hash_tables.Counted, ())) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.hash_tables.Counted._drop(dropped.0)
+                                })
+                                do throws(RydshiftMirror.Panic) {
+                                    block_5: while let item: (crate.hash_tables.Counted, ()) = try value_50.next() {
+                                        let key_3: crate.hash_tables.Counted = item.0
+                                        var holds_part: Swift.Bool = true
+                                        var live_item: Swift.Bool = true
+                                        do throws(RydshiftMirror.Panic) {
+                                            holds_part = false
+                                            var live_key_3: Swift.Bool = true
+                                            do throws(RydshiftMirror.Panic) {
+                                                if key_3.at == (5 as Swift.UInt64) {
+                                                    if RydshiftMirror.Live.holds(live_key_3) {
+                                                        live_key_3 = false
+                                                        try crate.hash_tables.Counted._drop(key_3)
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_item) {
+                                                        live_item = false
+                                                        if RydshiftMirror.Live.holds(holds_part) {
+                                                            try crate.hash_tables.Counted._drop(item.0)
+                                                        }
+                                                    }
+                                                    break block_5
+                                                }
+                                            } catch let panic_5 {
+                                                RydshiftMirror.Panics.unwinding(panic_5, { () throws(RydshiftMirror.Panic) -> () in
+                                                    if RydshiftMirror.Live.holds(live_key_3) {
+                                                        try crate.hash_tables.Counted._drop(key_3)
+                                                    }
+                                                })
+                                                throw panic_5
+                                            }
+                                            if RydshiftMirror.Live.holds(live_key_3) {
+                                                try crate.hash_tables.Counted._drop(key_3)
+                                            }
+                                        } catch let panic_6 {
+                                            RydshiftMirror.Panics.unwinding(panic_6, { () throws(RydshiftMirror.Panic) -> () in
+                                                if RydshiftMirror.Live.holds(live_item) {
+                                                    if RydshiftMirror.Live.holds(holds_part) {
+                                                        try crate.hash_tables.Counted._drop(item.0)
+                                                    }
+                                                }
+                                            })
+                                            throw panic_6
+                                        }
+                                        if RydshiftMirror.Live.holds(live_item) {
+                                            if RydshiftMirror.Live.holds(holds_part) {
+                                                try crate.hash_tables.Counted._drop(item.0)
+                                            }
+                                        }
+                                    }
+                                } catch let panic_7 {
+                                    RydshiftMirror.Panics.unwinding(panic_7, { () throws(RydshiftMirror.Panic) -> () in
+                                        try value_50.drop()
+                                    })
+                                    throw panic_7
+                                }
+                                try value_50.drop()
+                                if RydshiftMirror.Live.holds(live_looped) {
+                                    live_looped = false
+                                    try looped.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                                    }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_tables.Counted._drop(dropped)
+                                    }, { (dropped: ()) throws(RydshiftMirror.Panic) -> () in
+                                    })
+                                }
+                                if RydshiftMirror.Live.holds(live_set) {
+                                    live_set = false
+                                    try set.drop({ (dropped: crate.hash_tables.Announced) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_tables.Announced._drop(dropped)
+                                    }, { (dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () in
+                                    })
+                                }
+                                if RydshiftMirror.Live.holds(live_empty) {
+                                    live_empty = false
+                                    try empty.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                                    }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_tables.Counted._drop(dropped)
+                                    }, { (dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                                    })
+                                }
+                                if RydshiftMirror.Live.holds(live_colliding) {
+                                    live_colliding = false
+                                    try colliding.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                                    }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_tables.Counted._drop(dropped)
+                                    }, { (dropped: ()) throws(RydshiftMirror.Panic) -> () in
+                                    })
+                                }
+                                if RydshiftMirror.Live.holds(live_map) {
+                                    live_map = false
+                                    try map.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                                    }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_tables.Counted._drop(dropped)
+                                    }, { (dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                                    })
+                                }
+                                return
+                            } catch let panic_8 {
+                                RydshiftMirror.Panics.unwinding(panic_8, { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_looped) {
+                                        try looped.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                                        }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.hash_tables.Counted._drop(dropped)
+                                        }, { (dropped: ()) throws(RydshiftMirror.Panic) -> () in
+                                        })
+                                    }
+                                })
+                                throw panic_8
+                            }
+                        } catch let panic_9 {
+                            RydshiftMirror.Panics.unwinding(panic_9, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_set) {
+                                    try set.drop({ (dropped: crate.hash_tables.Announced) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_tables.Announced._drop(dropped)
+                                    }, { (dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () in
+                                    })
+                                }
+                            })
+                            throw panic_9
+                        }
+                    } catch let panic_10 {
+                        RydshiftMirror.Panics.unwinding(panic_10, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_empty) {
+                                try empty.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                                }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.hash_tables.Counted._drop(dropped)
+                                }, { (dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                                })
+                            }
+                        })
+                        throw panic_10
+                    }
+                } catch let panic_11 {
+                    RydshiftMirror.Panics.unwinding(panic_11, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_colliding) {
+                            try colliding.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                            }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                                try crate.hash_tables.Counted._drop(dropped)
+                            }, { (dropped: ()) throws(RydshiftMirror.Panic) -> () in
+                            })
+                        }
+                    })
+                    throw panic_11
+                }
+            } catch let panic_12 {
+                RydshiftMirror.Panics.unwinding(panic_12, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_map) {
+                        try map.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                        }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                            try crate.hash_tables.Counted._drop(dropped)
+                        }, { (dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                        })
+                    }
+                })
+                throw panic_12
+            }
+        }
+
+        public static func made<S, Witness1: RydshiftMirror.BuildHasherWitness, Witness2: RydshiftMirror.DefaultWitness, DropS: RydshiftMirror.DropGlue, DropHasher1: RydshiftMirror.DropGlue>(_ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropS: DropS.Type, _ dropHasher1: DropHasher1.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, S> where Witness1.Value == S, Witness2.Value == S, DropS.Value == S, DropHasher1.Value == Witness1.Hashing.Value {
+            return try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, S>.gathered(RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), (9 as Swift.UInt32)).map({ (key: Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.UInt32) in
+                return (try RydshiftMirror.Integer<Swift.UInt32>.mul(key, (11 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (367 as Swift.UInt32), column: (23 as Swift.UInt32))), key)
+            }), { () throws(RydshiftMirror.Panic) -> S in
+                return try Witness2.`default`()
+            }, RydshiftMirror.Integer<Swift.UInt32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, Witness1.self, (8 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<Swift.UInt32, Swift.UInt32>(key: nil, value: nil), { (dropped: S) throws(RydshiftMirror.Panic) -> () in
+                try DropS.drop(dropped)
+            })
+        }
+
+        public static func gathered<Collection, Witness1: RydshiftMirror.FromIteratorWitness, DropCollection: RydshiftMirror.DropGlue>(_ witness1: Witness1.Type, _ dropCollection: DropCollection.Type) throws(RydshiftMirror.Panic) -> Collection where Witness1.Value == Collection, Witness1.A == Swift.UInt8, DropCollection.Value == Collection {
+            return try Witness1.fromIter(RydshiftMirror.Elements([(3 as Swift.UInt8), (1 as Swift.UInt8), (2 as Swift.UInt8)], .positional), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>>>.self)
+        }
+
+        public static func long_run() throws(RydshiftMirror.Panic) -> () {
+            let map: RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>> = try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.Default<RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.Default, RydshiftMirror.Integer<Swift.UInt32>.Hash, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout6>>.`default`()
+            let placing: RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>>.Default<RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.Default, RydshiftMirror.Integer<Swift.UInt32>.Hash, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.BuildHasher<crate.hash_tables.impl4, crate.hash_tables.impl3>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout6>>.`default`()
+            var state: Swift.UInt32 = (12345 as Swift.UInt32)
+            let value = (0 as Swift.UInt32)
+            let value_1 = (4000 as Swift.UInt32)
+            var next: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value, value_1)
+            block: while let step: Swift.UInt32 = next {
+                next = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(step, value_1)
+                do {
+                    let value_2: Swift.UInt32 = RydshiftMirror.Integer<Swift.UInt32>.wrappingAdd(RydshiftMirror.Integer<Swift.UInt32>.wrappingMul(state, (1103515245 as Swift.UInt32)), (12345 as Swift.UInt32))
+                    state = value_2
+                }
+                let key: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.rem(try RydshiftMirror.Integer<Swift.UInt32>.shr(state, (16 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (380 as Swift.UInt32), column: (19 as Swift.UInt32))), (600 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (380 as Swift.UInt32), column: (19 as Swift.UInt32)))
+                if RydshiftMirror.Integer<Swift.UInt32>.isMultipleOf(state, (3 as Swift.UInt32)) {
+                    _ = try map.removeBorrowed(key, RydshiftMirror.Itself<Swift.UInt32>.self, RydshiftMirror.Integer<Swift.UInt32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>.self)
+                    _ = try placing.removeBorrowed(try RydshiftMirror.Integer<Swift.UInt32>.mul(key, (16 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (383 as Swift.UInt32), column: (29 as Swift.UInt32))), RydshiftMirror.Itself<Swift.UInt32>.self, RydshiftMirror.Integer<Swift.UInt32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.BuildHasher<crate.hash_tables.impl4, crate.hash_tables.impl3>.self)
+                } else {
+                    _ = try map.insert(key, step)
+                    _ = try placing.insert(try RydshiftMirror.Integer<Swift.UInt32>.mul(key, (16 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (386 as Swift.UInt32), column: (28 as Swift.UInt32))), step)
+                }
+                if (try RydshiftMirror.Integer<Swift.UInt32>.rem(step, (500 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (388 as Swift.UInt32), column: (12 as Swift.UInt32)))) == (499 as Swift.UInt32) {
+                    do {
+                        var value_3: RydshiftMirror.Arguments
+                        let args: (Swift.UInt, Swift.UInt, Swift.UInt64, Swift.UInt, Swift.UInt64) = (map.len, map.capacity, try crate.hash_tables.fingerprint(map, RydshiftMirror.NoGlue<RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.self), placing.capacity, try crate.hash_tables.fingerprint(placing, RydshiftMirror.NoGlue<RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>>.self))
+                        let value_4: Swift.UInt = args.0
+                        let value_6: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_4, formatter)
+                        })
+                        let value_5: Swift.UInt = args.1
+                        let value_8: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_5, formatter_1)
+                        })
+                        let value_7: Swift.UInt64 = args.2
+                        let value_10: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt64>.Display.fmt(value_7, formatter_2)
+                        })
+                        let value_9: Swift.UInt = args.3
+                        let value_12: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_9, formatter_3)
+                        })
+                        let value_11: Swift.UInt64 = args.4
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_6, value_8, value_10, value_12, RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt64>.Display.fmt(value_11, formatter_4)
+                        })]
+                        value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (4 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_3)
+                    }
+                }
+            }
+            return
+        }
+
+        public static func measured(_ label: RydshiftMirror.Str, _ run: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()>) throws(RydshiftMirror.Panic) -> () {
+            var live_run: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let before: Swift.UInt32 = (try crate.hash_tables.counts()).0
+                do {
+                    live_run = false
+                    let value = run
+                    try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> () in
+                        return try value.call(RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (403 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                    }, { () throws(RydshiftMirror.Panic) -> () in
+                        try value.drop()
+                    })
+                }
+                do {
+                    var value_1: RydshiftMirror.Arguments
+                    let args: (Swift.UInt32, RydshiftMirror.Str) = (try RydshiftMirror.Integer<Swift.UInt32>.sub((try crate.hash_tables.counts()).0, before, at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (404 as Swift.UInt32), column: (36 as Swift.UInt32))), label)
+                    let value_2: RydshiftMirror.Str = args.1
+                    let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_2, formatter)
+                    })
+                    let value_3: Swift.UInt32 = args.0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_3, formatter_1)
+                    })]
+                    value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" hashes\n")], args_1)
+                    try RydshiftMirror.Io.print(value_1)
+                }
+                if RydshiftMirror.Live.holds(live_run) {
+                    live_run = false
+                    try run.drop()
+                }
+                return
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_run) {
+                        try run.drop()
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.hash_tables.states()
+            try crate.hash_tables.sipped()
+            try crate.hash_tables.placed()
+            do {
+                let collected: RydshiftMirror.HashSet<Swift.UInt8, crate.hash_tables.CollectedState> = try crate.hash_tables.gathered(RydshiftMirror.HashSet<Swift.UInt8, crate.hash_tables.CollectedState>.FromIterator<RydshiftMirror.Integer<Swift.UInt8>.Hash, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>, crate.hash_tables.impl13, crate.hash_tables.impl14, crate.hash_tables.drop_glue_1, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout7>>.self, crate.hash_tables.drop_glue_0.self)
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(collected.len)
+                        let value_1: Swift.UInt = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                        })]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("collected "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    }
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        try collected.drop({ (dropped: crate.hash_tables.CollectedState) throws(RydshiftMirror.Panic) -> () in
+                            try crate.hash_tables.CollectedState._drop(dropped)
+                        }, { (dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () in
+                        })
+                    })
+                    throw panic
+                }
+                try collected.drop({ (dropped: crate.hash_tables.CollectedState) throws(RydshiftMirror.Panic) -> () in
+                    try crate.hash_tables.CollectedState._drop(dropped)
+                }, { (dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () in
+                })
+            }
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.RandomState> = try crate.hash_tables.made(RydshiftMirror.RandomState.BuildHasher.self, RydshiftMirror.RandomState.Default.self, RydshiftMirror.NoGlue<RydshiftMirror.RandomState>.self, RydshiftMirror.NoGlue<RydshiftMirror.DefaultHasher>.self)
+                let value_3: Swift.UInt = temporary.len
+                let temporary_1: RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>> = try crate.hash_tables.made(RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>.self, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.Default.self, RydshiftMirror.NoGlue<RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.self, RydshiftMirror.NoGlue<RydshiftMirror.DefaultHasher>.self)
+                let temporary_2: RydshiftMirror.Vec<Swift.UInt32> = try crate.hash_tables.order(temporary_1, RydshiftMirror.Integer<Swift.UInt32>.Copy.self, RydshiftMirror.Integer<Swift.UInt32>.Clone.self, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout2>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.NoGlue<RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.self)
+                let args_2: (Swift.UInt, RydshiftMirror.Vec<Swift.UInt32>) = (value_3, temporary_2)
+                let value_4: Swift.UInt = args_2.0
+                let value_6: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_4, formatter_1)
+                })
+                let value_5: RydshiftMirror.Vec<Swift.UInt32> = args_2.1
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_6, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_5, formatter_2)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            try crate.hash_tables.long_run()
+            return
+        }
+
+        public static func panic_case_rehash_in_place() throws(RydshiftMirror.Panic) -> () {
+            try crate.hash_tables.reset()
+            let map: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = try crate.hash_tables.tombstoned((1000 as Swift.UInt32))
+            var live_map: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (Swift.UInt, Swift.UInt) = (map.len, map.capacity)
+                    let value_1: Swift.UInt = args.0
+                    let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                    })
+                    let value_2: Swift.UInt = args.1
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_2, formatter_1)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                try crate.hash_tables.panic_after((3 as Swift.UInt32))
+                do {
+                    let value_4: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = map
+                    let operand: Swift.Optional<crate.hash_tables.Counted> = .`some`(try crate.hash_tables.counted((50 as Swift.UInt64)))
+                    _ = try value_4.insert(operand!, (0 as Swift.UInt32), RydshiftMirror.EntryDrops<crate.hash_tables.Counted, Swift.UInt32>(key: { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                        try crate.hash_tables.Counted._drop(dropped)
+                    }, value: nil))
+                }
+                if RydshiftMirror.Live.holds(live_map) {
+                    live_map = false
+                    try map.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                    }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                        try crate.hash_tables.Counted._drop(dropped)
+                    }, { (dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                    })
+                }
+                return
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_map) {
+                        try map.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                        }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                            try crate.hash_tables.Counted._drop(dropped)
+                        }, { (dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                        })
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func panic_case_resize() throws(RydshiftMirror.Panic) -> () {
+            try crate.hash_tables.reset()
+            let map: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = try RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>>.Default<RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.Default, crate.hash_tables.impl19, RydshiftMirror.EqPartialEq<crate.hash_tables.impl17>, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>.BuildHasher<crate.hash_tables.impl4, crate.hash_tables.impl3>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout4>>.`default`()
+            var live_map: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                block: for at: Swift.UInt64 in [(9 as Swift.UInt64), (1 as Swift.UInt64), (5 as Swift.UInt64), (3 as Swift.UInt64)] {
+                    do {
+                        let value: RydshiftMirror.HashMap<crate.hash_tables.Counted, Swift.UInt32, RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>> = map
+                        let operand: Swift.Optional<crate.hash_tables.Counted> = .`some`(try crate.hash_tables.tagged(at, try RydshiftMirror.Integer<Swift.UInt32>.add((1000 as Swift.UInt32), Swift.UInt32(truncatingIfNeeded: at), at: RydshiftMirror.Location(file: "tooling/testground/src/hash_tables.rs", line: (437 as Swift.UInt32), column: (31 as Swift.UInt32)))))
+                        _ = try value.insert(operand!, (0 as Swift.UInt32), RydshiftMirror.EntryDrops<crate.hash_tables.Counted, Swift.UInt32>(key: { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                            try crate.hash_tables.Counted._drop(dropped)
+                        }, value: nil))
+                    }
+                }
+                try crate.hash_tables.panic_after((2 as Swift.UInt32))
+                try map.reserve((10 as Swift.UInt), RydshiftMirror.EntryDrops<crate.hash_tables.Counted, Swift.UInt32>(key: { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                    try crate.hash_tables.Counted._drop(dropped)
+                }, value: nil))
+                if RydshiftMirror.Live.holds(live_map) {
+                    live_map = false
+                    try map.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                    }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                        try crate.hash_tables.Counted._drop(dropped)
+                    }, { (dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                    })
+                }
+                return
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_map) {
+                        try map.drop({ (dropped: RydshiftMirror.BuildHasherDefault<crate.hash_tables.Identity>) throws(RydshiftMirror.Panic) -> () in
+                        }, { (dropped: crate.hash_tables.Counted) throws(RydshiftMirror.Panic) -> () in
+                            try crate.hash_tables.Counted._drop(dropped)
+                        }, { (dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                        })
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func panic_case_clear() throws(RydshiftMirror.Panic) -> () {
+            let map: RydshiftMirror.HashMap<Swift.UInt32, crate.kit.Brittle, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>> = try RydshiftMirror.HashMap<Swift.UInt32, crate.kit.Brittle, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.Default<RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.Default, RydshiftMirror.Integer<Swift.UInt32>.Hash, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>.BuildHasher<RydshiftMirror.DefaultHasher.Hasher, RydshiftMirror.DefaultHasher.Default>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout8>>.`default`()
+            var live_map: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    let value = try RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), (8 as Swift.UInt32)).zip(RydshiftMirror.Elements([RydshiftMirror.Str("zero"), RydshiftMirror.Str("one"), RydshiftMirror.Str("two"), RydshiftMirror.Str("three"), RydshiftMirror.Str("four"), RydshiftMirror.Str("five"), RydshiftMirror.Str("six"), RydshiftMirror.Str("seven")], .positional))
+                    do throws(RydshiftMirror.Panic) {
+                        block: while let item: (Swift.UInt32, RydshiftMirror.Str) = try value.next() {
+                            let key: Swift.UInt32 = item.0
+                            let name: RydshiftMirror.Str = item.1
+                            do {
+                                let value_2: RydshiftMirror.HashMap<Swift.UInt32, crate.kit.Brittle, RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>> = map
+                                let value_3: Swift.UInt32 = key
+                                var value_1: crate.kit.Brittle
+                                if key == (4 as Swift.UInt32) {
+                                    value_1 = try crate.kit.Brittle.panicking(name)
+                                } else {
+                                    value_1 = try crate.kit.Brittle.quiet(name)
+                                }
+                                let discarded: Swift.Optional<crate.kit.Brittle> = try value_2.insert(value_3, value_1, RydshiftMirror.EntryDrops<Swift.UInt32, crate.kit.Brittle>(key: nil, value: { (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.kit.Brittle._drop(dropped)
+                                }))
+                                if case .`some`(let payload) = discarded {
+                                    try crate.kit.Brittle._drop(payload)
+                                }
+                            }
+                        }
+                    } catch let panic {
+                        RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                            try value.drop()
+                        })
+                        throw panic
+                    }
+                    try value.drop()
+                }
+                do {
+                    var value_4: RydshiftMirror.Arguments
+                    let temporary: RydshiftMirror.Vec<Swift.UInt32> = try crate.hash_tables.order(map, RydshiftMirror.Integer<Swift.UInt32>.Copy.self, RydshiftMirror.Integer<Swift.UInt32>.Clone.self, RydshiftMirror.TableItems.Of<crate.hash_tables._Layout2>.self, crate.hash_tables.drop_glue_2.self, RydshiftMirror.NoGlue<RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>>.self)
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary)
+                    let value_5: RydshiftMirror.Vec<Swift.UInt32> = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_5, formatter)
+                    })]
+                    value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value_4)
+                }
+                try map.clear(RydshiftMirror.EntryDrops<Swift.UInt32, crate.kit.Brittle>(key: nil, value: { (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
+                    try crate.kit.Brittle._drop(dropped)
+                }))
+                if RydshiftMirror.Live.holds(live_map) {
+                    live_map = false
+                    try map.drop({ (dropped: RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>) throws(RydshiftMirror.Panic) -> () in
+                    }, { (dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                    }, { (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
+                        try crate.kit.Brittle._drop(dropped)
+                    })
+                }
+                return
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_map) {
+                        try map.drop({ (dropped: RydshiftMirror.BuildHasherDefault<RydshiftMirror.DefaultHasher>) throws(RydshiftMirror.Panic) -> () in
+                        }, { (dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                        }, { (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
+                            try crate.kit.Brittle._drop(dropped)
+                        })
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public enum drop_glue_0: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.HashSet<Swift.UInt8, crate.hash_tables.CollectedState>
+
+            public static func drop(_ value: RydshiftMirror.HashSet<Swift.UInt8, crate.hash_tables.CollectedState>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop({ (dropped: crate.hash_tables.CollectedState) throws(RydshiftMirror.Panic) -> () in
+                    try crate.hash_tables.CollectedState._drop(dropped)
+                }, { (dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () in
+                })
+            }
+        }
+
+        public enum drop_glue_1: RydshiftMirror.DropGlue {
+            public typealias Value = crate.hash_tables.CollectedState
+
+            public static func drop(_ value: crate.hash_tables.CollectedState) throws(RydshiftMirror.Panic) -> () {
+                try crate.hash_tables.CollectedState._drop(value)
+            }
+        }
+
+        public enum drop_glue_2: RydshiftMirror.DropGlue {
+            public typealias Value = crate.kit.Brittle
+
+            public static func drop(_ value: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () {
+                try crate.kit.Brittle._drop(value)
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground::hash_tables::Identity")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 11255936971182666477, high: 3678844633141896635)
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (24 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (8 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("(u32, &str)")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2631917577162913704, high: 2050221631228277210)
+            }
+        }
+
+        public enum _Layout2: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u32")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 9631121814072264945, high: 8786967495329273992)
+            }
+        }
+
+        public enum _Layout3: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("&str")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 13399900886812718684, high: 2648505749699871217)
+            }
+        }
+
+        public enum _Layout4: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (24 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("(testground::hash_tables::Counted, u32)")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2336282555043103767, high: 144658009281521822)
+            }
+        }
+
+        public enum _Layout5: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("(testground::hash_tables::Counted, ())")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 11883804208896856310, high: 4834961811093739541)
+            }
+        }
+
+        public enum _Layout6: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("(u32, u32)")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 14580209407121257837, high: 10583007718829144991)
+            }
+        }
+
+        public enum _Layout7: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u8")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2823067676338150437, high: 14965850988436846767)
+            }
+        }
+
+        public enum _Layout8: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (32 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (24 as Swift.Int), bytes: (1 as Swift.Int), start: (0 as Swift.UInt128), end: (1 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("(u32, testground::kit::Brittle)")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 12379026154412840107, high: 7896026545327592169)
+            }
+        }
+    }
+}

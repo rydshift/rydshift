@@ -7,7 +7,7 @@ import Testing
 
 /// What `write` writes, as text.
 private func waitingText(_ write: @escaping (Formatter) -> FmtResult) throws -> Swift.String {
-    try text(Arguments([placeholder(0)], [Argument { formatter in try write(formatter) }]))
+    try text(Arguments([placeholder(0)], [Argument { formatter in write(formatter) }]))
 }
 
 /// A value under a mutex and the condition variable its threads wait on.
@@ -19,16 +19,16 @@ private final class WaitedValue: @unchecked Sendable {
 
 @Test(.stdLocations) func aTimedWaitEndsForItsTime() throws {
     let shared = WaitedValue()
-    let (held, result) = try shared.condvar.waitTimeout(try shared.mutex.lock().okValue, RustDuration.fromMillis(5)).okValue
+    let (held, result) = shared.condvar.waitTimeout(shared.mutex.lock().okValue, RustDuration.fromMillis(5)).okValue
     #expect(result.timedOut())
     #expect(
-        try waitingText { formatter in try WaitTimeoutResult.Debug.fmt(result, formatter) }
+        try waitingText { formatter in WaitTimeoutResult.Debug.fmt(result, formatter) }
             == "WaitTimeoutResult(true)")
-    let (unchanged, waited) = try shared.condvar.waitTimeoutWhile(held, RustDuration.fromMillis(5)) {
+    let (unchanged, waited) = shared.condvar.waitTimeoutWhile(held, RustDuration.fromMillis(5)) {
         (value: MutRef<Int32>) -> Swift.Bool in value.value == 0
     }.okValue
     #expect(waited.timedOut())
-    let (_, untimed) = try shared.condvar.waitTimeoutWhile(unchanged, RustDuration.fromMillis(5)) {
+    let (_, untimed) = shared.condvar.waitTimeoutWhile(unchanged, RustDuration.fromMillis(5)) {
         (value: MutRef<Int32>) -> Swift.Bool in value.value != 0
     }.okValue
     #expect(!untimed.timedOut())

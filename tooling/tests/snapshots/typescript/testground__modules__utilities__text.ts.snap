@@ -1,0 +1,68 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../../testground.std-locations.ts";
+import { I32, Str, RustString, Fmt } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { scale, label } from "./math.ts";
+import { impl0 } from "./math/detail.ts";
+import type { Label } from "./math/detail.ts";
+export function headline<T>(value: T, dictionary1: {
+	"summary"(arg0: T): RustString;
+	readonly KIND: () => string;
+}, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [string, RustString, Label] = [
+		dictionary1.KIND(),
+		dictionary1.summary(value),
+		label(RustString.toString(scale(7), I32.Display).text)
+	] satisfies [string, RustString, Label];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], impl0.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"[",
+		"] ",
+		" ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = RustString.format(v2);
+	return v;
+}

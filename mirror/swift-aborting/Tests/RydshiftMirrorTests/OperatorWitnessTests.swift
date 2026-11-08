@@ -6,7 +6,7 @@ import Testing
 /// `left + right` as generic code over `T: Add<Output = T>` computes it: by the witness it is handed.
 func added<Witness: AddWitness>(_ left: Witness.Value, _ right: Witness.Rhs, _ witness: Witness.Type)-> Witness.Output
 {
-    try Witness.add(left, right, at: testPanicLocation)
+    Witness.add(left, right, at: testPanicLocation)
 }
 
 /// `place += value` as generic code over `T: AddAssign` computes it.
@@ -14,37 +14,37 @@ func increased<Witness: AddAssignWitness>(
     _ place: Witness.Value, _ value: Witness.Rhs, _ witness: Witness.Type
 ) -> Witness.Value {
     var held = place
-    try Witness.addAssign(MutRef(get: { held }, set: { held = $0 }), value, at: testPanicLocation)
+    Witness.addAssign(MutRef(get: { held }, set: { held = $0 }), value, at: testPanicLocation)
     return held
 }
 
 @Test(.stdLocations) func anIntegersWrappingOperatorsWrapAsABuildWithoutChecksDoes() throws {
-    #expect(try added(Int8.max, 1, Integer<Int8>.WrappingAdd.self) == .min)
-    #expect(try Integer<UInt16>.WrappingSub.sub(0, 1, at: testPanicLocation) == .max)
-    #expect(try Integer<UInt64>.WrappingMul.mul(.max, 3, at: testPanicLocation) == .max &- 2)
-    #expect(try Integer<Int32>.WrappingNeg.neg(.min, at: testPanicLocation) == .min)
-    #expect(try Integer<Int32>.WrappingShl<UInt32>.shl(1, 33, at: testPanicLocation) == 2)
+    #expect(added(Int8.max, 1, Integer<Int8>.WrappingAdd.self) == .min)
+    #expect(Integer<UInt16>.WrappingSub.sub(0, 1, at: testPanicLocation) == .max)
+    #expect(Integer<UInt64>.WrappingMul.mul(.max, 3, at: testPanicLocation) == .max &- 2)
+    #expect(Integer<Int32>.WrappingNeg.neg(.min, at: testPanicLocation) == .min)
+    #expect(Integer<Int32>.WrappingShl<UInt32>.shl(1, 33, at: testPanicLocation) == 2)
 }
 
 @Test(.stdLocations) func aFloatsOperatorsAreIEEEArithmetic() throws {
-    #expect(try added(2.5, 1.0, Floating<Double>.Add.self) == 3.5)
-    #expect(try Floating<Double>.Rem.rem(7.5, 2.0, at: testPanicLocation) == 1.5)
-    #expect(try Floating<Double>.Rem.rem(-7.5, 2.0, at: testPanicLocation) == -1.5)
-    #expect(try Floating<Float>.Neg.neg(-2.5, at: testPanicLocation) == 2.5)
-    #expect(try Floating<Double>.Div.div(1, 0, at: testPanicLocation) == .infinity)
+    #expect(added(2.5, 1.0, Floating<Double>.Add.self) == 3.5)
+    #expect(Floating<Double>.Rem.rem(7.5, 2.0, at: testPanicLocation) == 1.5)
+    #expect(Floating<Double>.Rem.rem(-7.5, 2.0, at: testPanicLocation) == -1.5)
+    #expect(Floating<Float>.Neg.neg(-2.5, at: testPanicLocation) == 2.5)
+    #expect(Floating<Double>.Div.div(1, 0, at: testPanicLocation) == .infinity)
 }
 
 @Test(.stdLocations) func aBoolsOperatorsReadBothOperands() throws {
-    #expect(try Boolean.Not.not(true) == false)
-    #expect(try Boolean.BitXor.bitxor(true, true) == false)
-    #expect(try Boolean.BitAnd.bitand(true, false) == false)
-    #expect(try Boolean.BitOr.bitor(false, true) == true)
+    #expect(Boolean.Not.not(true) == false)
+    #expect(Boolean.BitXor.bitxor(true, true) == false)
+    #expect(Boolean.BitAnd.bitand(true, false) == false)
+    #expect(Boolean.BitOr.bitor(false, true) == true)
 }
 
 @Test(.stdLocations) func aStringPlusTextPushesTheTextOntoTheStringItTakes() throws {
     let prefix = RustString(Str("ab"))
-    let joined = try added(prefix, Str("cd"), RustString.Add.self)
+    let joined = added(prefix, Str("cd"), RustString.Add.self)
     #expect(joined === prefix)
     #expect(joined.bytes == Array("abcd".utf8))
-    #expect(try increased(RustString(Str("x")), Str("y"), RustString.AddAssign.self).bytes == Array("xy".utf8))
+    #expect(increased(RustString(Str("x")), Str("y"), RustString.AddAssign.self).bytes == Array("xy".utf8))
 }

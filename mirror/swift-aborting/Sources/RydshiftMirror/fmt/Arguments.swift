@@ -172,5 +172,26 @@ public struct Arguments {
     }
 }
 
+extension Arguments {
+    public enum Debug: DebugWitness {
+        public typealias Value = Arguments
+
+        public static func fmt(_ value: Arguments, _ formatter: Formatter) -> FmtResult {
+            formatter.writeFmt(value)
+        }
+    }
+
+    public enum Display: DisplayWitness {
+        public typealias Value = Arguments
+
+        public static func fmt(_ value: Arguments, _ formatter: Formatter) -> FmtResult {
+            formatter.writeFmt(value)
+        }
+    }
+
+    public typealias Clone = Copied<Arguments>
+    public typealias Copy = Copied<Arguments>
+}
+
 /// What `format!` and printing panic with when an implementation fails on its own.
 let streamDidNot = "a formatting trait implementation returned an error when the underlying stream did not"

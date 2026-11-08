@@ -126,6 +126,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | Conversion::Char
             | Conversion::Unit
             | Conversion::Wide { .. }
+            | Conversion::Bigint { .. }
+            | Conversion::Tuple(_)
             | Conversion::Optional(_)
             | Conversion::Sequence(_)
             | Conversion::Bytes
@@ -134,10 +136,12 @@ impl<'a> TsCodegen<'_, 'a> {
             | Conversion::Detected { .. }
             | Conversion::Arguments { .. }
             | Conversion::Dictionary { .. }
+            | Conversion::Recursive { .. }
+            | Conversion::Recurse(_)
             | Conversion::Union { .. }
             | Conversion::Callback { .. }
             | Conversion::Future
-            | Conversion::Token
+            | Conversion::Token(_)
             | Conversion::Entry(_) => {
                 // What the runtime gives for a binding of `()` is already `undefined`.
                 if matches!(conversion, Conversion::Unit) && !gives_value(kind) {
@@ -175,14 +179,14 @@ fn gives_value(operation: &WebOperation) -> bool {
         | WebOperation::Identity
         | WebOperation::Detect(_)
         | WebOperation::Runtime(
-            RuntimeOperation::Describe
+            RuntimeOperation::Callback
+            | RuntimeOperation::Describe
             | RuntimeOperation::SpawnWorker
             | RuntimeOperation::ReceiveMessage
             | RuntimeOperation::MessagePort,
         ) => true,
         WebOperation::Runtime(
-            RuntimeOperation::Callback
-            | RuntimeOperation::Revoke
+            RuntimeOperation::Revoke
             | RuntimeOperation::Spawn
             | RuntimeOperation::PollPromise
             | RuntimeOperation::PostMessage

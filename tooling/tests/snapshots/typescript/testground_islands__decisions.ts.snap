@@ -1,0 +1,190 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { I8, I16, I32, U8, U32, Fmt, print, Vec } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { checkedAgain, run } from "./decisions/bounds.ts";
+import { Meters, impl3, total, negated, run as run2 } from "./decisions/by_attribute.ts";
+import { power, summed, stepped, run as run3 } from "./decisions/by_item.ts";
+import { add, run as run4 } from "./decisions/by_table.ts";
+import { multiply } from "./decisions/by_table/inner.ts";
+import { run as run5 } from "./decisions/unchecked.ts";
+export function main(): undefined {
+	run();
+	run2();
+	run3();
+	run4();
+	run5();
+	return;
+}
+export function panicCaseCheckedAgain(): undefined {
+	let v!: Arguments;
+	const args: [number] = [checkedAgain([
+		1,
+		2,
+		3
+	] satisfies number[], 3)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseAttributeTotal(): undefined {
+	let v!: Arguments;
+	const args: [Meters] = [total([{ 0: 6e4 } satisfies Meters, { 0: 5536 } satisfies Meters] satisfies Meters[])] satisfies [Meters];
+	const args2: Argument[] = [Fmt.arg(args[0], impl3.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseAttributeDoubled(): undefined {
+	let v!: Arguments;
+	const args: [Meters] = [Meters.doubled({ 0: 32768 } satisfies Meters)] satisfies [Meters];
+	const args2: Argument[] = [Fmt.arg(args[0], impl3.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseAttributeNegated(): undefined {
+	let v!: Arguments;
+	const args: [number] = [negated(-128)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseItemPower(): undefined {
+	let v!: Arguments;
+	const args: [number] = [power(2, 32)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseItemSummed(): undefined {
+	let v!: Arguments;
+	const args: [number] = [summed([
+		100,
+		100,
+		56
+	] satisfies number[])] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseItemStepped(): undefined {
+	let v!: Arguments;
+	const args: [number[]] = [stepped(32e3, 300, 4)] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I16.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseTableAdd(): undefined {
+	let v!: Arguments;
+	const args: [number] = [add(200, 56)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseTableInner(): undefined {
+	let v!: Arguments;
+	const args: [number] = [multiply(46341, 46341)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

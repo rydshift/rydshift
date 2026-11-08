@@ -1,5 +1,8 @@
 # The TypeScript back end
 
+Layout queries include checked array layout construction, retaining `Layout::array`'s `Result`
+and exact byte counts past JavaScript's safe integer range.
+
 The back end, its runtime `@rydshift/mirror`, and the kernels it calls.
 
 ## `rydshift_typescript/`
@@ -31,23 +34,42 @@ pointee, both use the object directly (`calls/places.rs`). A callable type param
 value-like here: `&mut F` remains a reference object so assigning through it replaces the
 callable in its Rust place, and calling through it reads the current callable from that object.
 Standard `Index` and `IndexMut` records similarly preserve mutable range views for sequences and
-UTF-8 text, including writes through a generic `&mut str` range. Map records carry the selected
+UTF-8 text, including writes through a generic `&mut str` range and in-place ASCII case
+conversion. A `String` held as an object lends that range through a text reference which
+replaces the object's fields in place. Map records carry the selected
 borrowed-key hashing, equality, and ordering records.
-Generated drop glue for an ADT takes its const arguments as values alongside the value being
-dropped. It hands them to the `Drop` impl before bound records and type-parameter glue, so two
+When string capacities are observable, a tree range borrowed as `str` converts both bounds to
+the stored `RustString` form and compares them with the stored key's records.
+Generated drop glue for an ADT reads stored generic layouts and bound records through distinct
+symbols. It takes const arguments as values alongside the value being dropped and hands them to
+the `Drop` impl before bound records and type-parameter glue, so two
 instantiations such as `Buffer<3>` and `Buffer<64>` run their destructor with distinct constants.
 `Pin<Box<T>>` is held as the boxed value. Its mutable projection is emitted as a reference
-with a getter and setter, so assigning through `Pin::as_mut` writes the original local.
+with a getter and setter for a value-like pointee, so assigning through `Pin::as_mut` writes the
+original local; an object pointee, including a trait object, is projected directly in place.
 An escaping mutable reference is either a `Ref<T>` place or an object kept in place. Generic
 `mem::replace` and `mem::swap` distinguish those at runtime; object replacement transfers own
 property descriptors to a fresh old value and installs the replacement's descriptors on the
 stable object, so erased iterators, futures, formatters, builders, guards and task objects need
-no type-specific downcast.
+no type-specific downcast. An object returned through a generic mutable reference remains that
+object when handed to these operations, including an object such as `PeekMut` that also acts as
+a reference to what it guards.
+An associated type fixed to a slice is resolved before that representation choice, so its
+mutable reference is an array-or-slice view instead of a reference to an owned array.
 `Option::as_deref` dispatches custom and generic payloads through their selected `Deref`
 record. Standard erased wrappers, including `Pin` and `ManuallyDrop`, keep the represented
-value, while a non-text `Cow` maps its present variant through `Cow.deref`.
+value, while a non-text `Cow` maps its present variant through `Cow.deref`; an `Rc` or an
+`Arc` maps to the value it shares, and an option of a reference to a pointer to that pointer.
+A call of a function of the crate writes out its type arguments, those of the associated types
+the callee declares a type parameter for among them, each as the call's argument and result
+types show it (`expressions/calls/type_arguments.rs`); a call that cannot show one leaves them
+all to inference. An impl's record resolves what the impls of its trait's bounds fix their
+associated types at from their proofs, and the standard records of `Deref`, `Index` and
+`BuildHasherDefault` carry the glue of the associated type they fix.
 Slice joining and concatenation similarly dispatch generic parts through their selected
 `Borrow<str>` or `Borrow<[T]>` record before calling the text or vector runtime operation.
+Joining slices distinguishes a single-element separator from a slice separator, whose elements
+are cloned into the result in order.
 `ControlFlow` uses the runtime `Result` shape, with `Continue` as success and `Break` as
 failure, including its variant-specific drop behavior and `?` branching.
 Web bindings represent a Rust `char` as a JavaScript string and validate that a platform result
@@ -56,6 +78,26 @@ contains exactly one Unicode scalar.
 effect while leaving scheduling to the JavaScript host.
 Patterns of tagged standard enums, including both variants of `TryLockError`, compare the
 runtime object's `tag` and read its numeric payload where the variant holds one.
+A mutable reference to a function value uses the runtime reference object, so replacing a
+function pointer writes the caller's place. Function-pointer equality and `ptr::fn_addr_eq`
+compare the stable synthetic addresses used by pointer-to-integer casts. Shared function references remain the function
+value itself. When a callable reference is handed through another callable bound, the call reads
+the referenced function and instantiates the receiving bound with that function's signature,
+while keeping the original place borrowed rather than transferring its drop glue.
+Borrowed hash and tree set operators dispatch through their standard trait records and return
+owned sets, matching the corresponding lazy set operation followed by cloning and collection.
+The records of `Pin` clone and format its pointer, while comparison and hashing use
+that pointer's selected `Deref` record, and its default is the pointer's. Array default records
+carry the fixed length and drop partially made values if an element's default throws; `[T; 0]`
+and a box of a `str` or a slice, whose impls ask no default of what they hold, are empty. A
+mutable slice or string likewise defaults to its empty view. Slice iterators, mutable slice
+iterators, vector owning iterators and `Empty` use one record that makes an empty `ArrayIter`.
+A record of `Extend` hands the collection the iterator its bound makes; `()`'s takes each item and
+keeps none. Text records accept boxed and borrowed-or-owned text, and tuple records distribute
+each item field through the corresponding field's record. Formatting arguments and panic locations expose their standard copy, clone and
+formatting records; a waker its clone, which shares its data, and its `Debug`, which writes the
+addresses of its data and vtable as `fmt::Pointer` does (`fmt/pointer.ts`, `lang/address.ts`),
+and a context its `Debug`.
 
 ## `mirror/typescript/`
 
@@ -76,20 +118,57 @@ so a bundler keeps only what a program calls. A runtime type
 namespace with its name, each taking the value first (`HashMap.insert(map, key, value)`).
 Slice algorithms are functions of `Vec`; `partitionPoint` uses Rust's binary-search probe
 sequence, including the final repeated probe.
-`RcValue<T>` keeps generic `Rc<T>` accurate when `T` is instantiated with a trait object,
-whose vtable travels beside the shared pointer rather than inside it.
+Read-only byte consumers, including UTF-8 validation and lossy decoding, accept arrays and
+mutable slice views and traverse a view without first copying it.
+`RcValue<T>` keeps generic `Rc<T>` accurate when a `T: ?Sized` parameter is instantiated with a
+trait object, whose vtable travels beside the shared pointer rather than inside it. An implicit
+`T: Sized` parameter remains the ordinary `Rc<T>` representation.
+An iterator object inside a `RefCell` keeps that vtable through a borrow; its iterator records
+read the guarded iterator through the resulting guard, whose lifetime continues to control the
+cell's borrow flag.
 Borrowed map and set queries use dedicated runtime functions carrying `Borrow<K, Q>` and the
 query's own `Hash` and equality or order records; hash tables hash `Q`, not the stored `K`.
 The `Process` namespace reads the current Deno or Node process identity and uses the single
 page identity where no host process exists.
 `PartialEq` records also carry whether Rust's `Eq` marker holds, which lets generic `Rc`
 comparison select Rust's identity-first specialization.
-`Debug` records carry the corresponding trusted random-access marker for generic `Zip` output.
+Only the two iterator `Debug` records handed to a generic `Zip` carry its trusted random-access
+marker; ordinary formatting records keep their original shape. `ToOwned` records carry the associated `Owned: Borrow<Self>` record used by generated generic
+code, beside the owned value's drop glue.
 An iterator is the same (`Iter.map(iterator, f)`), so generated code wraps calls where Rust
 chains them; the iterator class keeps only what an adapter overrides (`next`, `nextBack`,
 `sizeHint`, `len`, `drop`). Each function gives the exact class it makes (`Iter.map` a
 `MapIter`), and the back end types an iterator as the class of its Rust type
-(`types/iterators.rs`). A record of `Clone` of an iterator or a closure is a function of
+(`types/iterators.rs`). A `scan` keeps its state in a runtime cell, but hands the mapping closure
+the object itself for an object-held state and the cell reference for a value-held state, matching
+the representation of Rust's `&mut State` in either case.
+Range constructors explicitly name their element type, so a hybrid pointer-sized endpoint does
+not narrow the range expression to the representation of one endpoint.
+Array and vector `IntoIterator` calls likewise name their Rust element type, including an empty
+array whose JavaScript literal alone would infer `never`.
+Immutable exact-chunk iterators expose the shared-slice representation their Rust item type
+names, while the runtime may populate that iterator with array snapshots.
+An iterator whose pointer-sized item field crosses from the number-counted runtime is named and
+cloned as the mapping adapter that performs that crossing.
+Clone records carry an overridden `clone_from` when an impl supplies one; generic calls dispatch
+to it and otherwise retain the default clone-then-replace behavior.
+Owned deque iteration is selected from the resolved iterator result, and the iterator receives
+the element glue needed to drop values it has not yielded.
+An iterator trait object remains a `Dyn` pair, including its concrete layout and vtable, and is
+adapted to the runtime iterator only while an iterator operation steps it. Runtime wrappers
+around any trait object, including `Weak`, keep that same pair outside the wrapper. A struct
+whose last field holds a trait object is the data of such a pair; its destructor, generic over
+that field, is handed a view of the struct whose sized fields read and write the data and whose
+last field is the pair of what it holds (`drops/glue/adts.rs`).
+A standard iterator whose items cross out of the runtime is held as a mapping of the runtime's
+own, and its `Debug` writes the iterator it maps (`IterDebug.crossed`, `types/iterators.rs`). A program iterator record is adapted from the program's `usize`
+representation to the runtime's number counts, including exact-mode records whose counts may
+be numbers or bigints. Standard iterator impls for mutable references forward the nested
+iterator record one reference at a time; this preserves generic witnesses and lets a referenced
+box reach the box adapter instead of being mistaken for a concrete runtime iterator. Exact-mode
+pointer integers likewise narrow only when they enter a
+number-counted runtime operation; a bigint beyond its exact counting range is refused. A record
+of `Clone` of an iterator or a closure is a function of
 its namespace (`iter/clone.ts`: `Iter.cloneMap(source, mapper)`; `Closure.cloneRemade`),
 handed the records the Rust type's `Clone` impl asks for, in its order
 (`StdIterator::clone_parts`); a record of `Copy` of a closure or a function is its record of
@@ -102,7 +181,13 @@ short-circuiting defaults call that member when the impl supplies it. A record o
 `IterDebug` (`iter/debug.ts`), handed the records of what the iterator holds, its source or its
 items, and writes the state Rust's type keeps (`format/iterator_debug.rs`). A function that consumes an `impl IntoIterator` (an `extend`, a
 formatter's `entries`) takes it through `consume` (`iter/consume.ts`), which drops an iterator
-once it ends. No namespace exports a function named `then`: a module with
+once it ends. `FromIterator` reuses the vector and string collectors for boxed slices, boxed
+text and cows of slices; tuple collection defaults each field and extends it through its own
+record (`iter/consumers.ts`). Collection `IntoIterator` calls distinguish ownership from shared and mutable
+borrows, so a mutable map uses `iterMut` and an owned map still gives up its entries. A
+synthesized record carries item drop glue both on its nested iterator witness and on its outer
+associated `Item`, so generic consumers drop replaced items at their Rust point. No
+namespace exports a function named `then`: a module with
 one is a promise to whatever awaits it. The numeric
 modules (`src/num/integer/namespaces/i8.ts` to `usize.ts`, `src/num/float/namespaces/f32.ts`
 and `f64.ts`) are generated: `pixi run generate:numeric` writes
@@ -118,14 +203,20 @@ tables.
 `island/` is not a family of `std`: it hosts an island. `Island.load` reads the island
 from the address of its file, `Island.instantiate` gives it a
 WASI host (`wasi.ts`) in place of an operating system and `Island.call` calls one of its
-exports, throwing a panic that unwound inside it as the `RustPanic` it is. A value that
-is one value of the machine crosses as itself through the codec of its type (`codec.ts`:
-`Island.u32.lower`, `Island.u32.lift`). Anything more crosses as bytes (`wire.ts`): the
+exports, throwing a panic that unwound inside it as the `RustPanic` it is. An island's memory is
+addressed by 64 bits, so every place and size it hands the host or takes from it is a bigint,
+read as a number while it is safe (`memory.ts`), and a size the host writes back is 8 bytes. A
+value that is one value of the machine crosses as itself through the codec of its type
+(`codec.ts`: `Island.u32.lower`, `Island.u32.lift`); a `usize` or an `isize` crosses as the
+64-bit integer it is, held as the program holds pointer-sized integers (`Island.usize`, or
+`u64` and `u64Number` under the other holdings). Anything more crosses as bytes (`wire.ts`): the
 arguments are written into what `Island.begin` gives, `Island.send` calls the export and
 gives its answer to read, and each value is written and read by the `encode` and `decode`
 of its codec (`Island.text`, `Island.vec(Island.u8)`, `Island.option(...)`); a tuple, a
 struct or an enum has its codec written out in place by the back end, over the codecs of
-its parts. Only the `write*` functions of `wire.ts` touch a writer's buffer, since making
+its parts. A slice codec encodes either an array or a mutable slice view and decodes an owned
+array; `Option` and `Result` preserve that distinction for nested slices. Only the `write*`
+functions of `wire.ts` touch a writer's buffer, since making
 room may replace it. What
 the host provides is listed twice, here and as `WasiFunction` in the back end's
 `runtime/island.rs`, which is what a built island's imports are checked against
@@ -135,8 +226,8 @@ waiting, so the two keep their order. A host import never throws, since Rust cod
 the stack: it answers with a WASI error number. `proc_exit` is the one that cannot return,
 so `std::process::exit` inside an island is exact where there is a process to end and not
 in a browser, where it unwinds through the island. An island compiled for threads imports
-its memory: `Island.load` makes it shared, as large as the import section asks
-(`memory.ts`), and every thread is a worker of the runtime's (`thread.ts`) over the same
+its memory: `Island.load` makes it shared and addressed by 64 bits, as large as the import
+section asks (`memory.ts`), and refuses one addressed by 32, and every thread is a worker of the runtime's (`thread.ts`) over the same
 module and memory, started by the spawner (`spawner.ts`), a worker that never waits, which
 each thread asks through a port (`threads.ts`). Only the program's side starts the spawner
 (`spawning.ts`), so no worker module imports one that starts it: a bundler refuses workers
@@ -155,9 +246,31 @@ first, as Rust's runtime drops it, and aborts the process where that drop panics
 an exception a binding may throw into its `Result`, and any other into a panic;
 `Browser.callback` makes a function the platform calls from a Rust closure, each call an
 entry into the program (`boundary.ts`: a panic there ends the program as `main` ends it);
+the synthetic callback operation evaluates that function and unit output conversion then yields
+`undefined`, matching the Rust binding's return;
 `Browser.promise` is a future over a promise, `Browser.spawnLocal` polls a future on the
 event loop, `Browser.detect*` detect features, and `Browser.gated` reaches a member an engine
 may lack, which generated code reaches only with its feature's token.
+Feature tokens have no JavaScript value. A host call omits a direct token and omits token
+members from dictionaries, while a host result or callback argument reconstructs the Rust
+proof with each of its unit fields.
+A function nested in a host result is wrapped as a Rust closure, converting each later call's
+arguments toward JavaScript and its result back toward Rust.
+Recursive web values use a named module-local type for their platform shape and named conversion
+functions in each direction, so a callback can receive a finite dictionary whose next member is
+another dictionary of the same kind.
+Host calls recursively flatten directly nested argument structs after evaluating their outer
+operand once. An inbound union makes every member's test in WebIDL's order, whichever variant it is of
+(`host/structures.rs`), with dictionary and record members as the object case after interface,
+buffer, callable and iterable members.
+A web worker entry is exported even when it is private in Rust. Each place a function, or
+`mem::drop`, becomes a value of the type a worker is spawned with generates the function's worker
+module beside its own module and registers it for the value (`Browser.workerEntry`, by the
+function's identity in a `WeakMap`), so a value from anywhere, a parameter, a field or another
+crate, spawns the worker it was registered with and every module stays visible to a bundler.
+Worker codecs instantiate the fields of generic structs and enums at the message type's concrete
+arguments before composing their field codecs. A decoded crate value keeps its ordinary runtime
+shape, so its generated drop glue runs a destructor just as it does for a value made locally.
 A panic is a thrown `RustPanic` (`lang/panic.ts`). A program's main thread reports each one as
 it begins, as Rust's default hook does, so a panic `catch_unwind` stops is reported too, and
 `resume_unwind` reports nothing. Each carries its payload as Rust's `Box<dyn Any + Send>` does:
@@ -169,7 +282,11 @@ own `panic!`, `panic_any` and assertions hand their location, a `#[track_caller]
 closure takes its caller's as its last parameter before its glue (`caller0`, `locations.rs`),
 and `Location::caller` is that location. The runtime's own panics carry the location their
 call was handed, or their site in the program's table of the standard library's
-(`docs/panic-locations.md`).
+(`docs/panic-locations.md`). A caught panic payload carries the optional dynamic layout that
+trait-object operations read. Rust's `Layout` is the memory-only `RustLayout`; `SortLayout`
+adds the traits, name and identity used when generated collections operate on an element type.
+`Location` debug output names its three fields `file`, `line` and `column`, as the pinned
+standard library does.
 A vector, a deque and a heap keep `RawVec`'s cap beside the array that holds their elements,
 grown as Rust's grows it by the layout of the elements, which the call that makes one hands
 (`vec/capacity.ts`): a push that fills it doubles it, `reserve`, `extend` and `collect` reserve
@@ -189,17 +306,28 @@ an owned one preserves its vector's capacity. What reads a string as text reads 
 `to_string` write it write by write through the formatter, `to_string` specialized by the type
 as the standard library specializes it (`Display`'s `specToString`), so such a program's
 formatting is never one template literal.
+An uninitialized boxed value has the opaque `unknown` type until `Box::write` supplies its real
+value, so an object-held `String` is not confused with the temporary empty allocation marker.
 A `Cow`, of `str` as of anything else, is tagged with its variant (`borrow/cow.ts`). What it owns
 is read as what it borrows through the record of `ToOwned`, whose `borrow` is the owned value
 itself except for a `String` held as an object, which borrows as its text; a `Cow` of `str`
+compares with text of another type by the text of each (`PartialEqText`), and conversion to a
+boxed `str` moves that same text from either variant.
+is read as what it borrows through the nested `Borrow` record of `ToOwned`, whose borrow is the
+owned value itself except for a `String` held as an object, which borrows as its text; a `Cow` of `str`
 compares with text of another type by the text of each (`PartialEqText`).
 `Option::as_deref` maps a cell or lock guard to its `v`, while an `Arc` maps to the value its
 shared runtime pointer holds.
-A mutable slice is a view of its source; `chunks_mut` and `chunks_exact_mut` return disjoint
-views that write through it, with the exact form omitting the trailing short window.
+A mutable slice is a view of its source; a mutable reference to that reference is a `Ref` place,
+not the slice view itself. `chunks_mut` and `chunks_exact_mut` return disjoint views that write
+through it, with the exact form omitting the trailing short window. A shared reborrow of a
+mutable slice and an unsized slice used as a generic argument preserve that view representation.
 A `&mut` of a shared reference, of a mutable one to a slice or an array, or of a function is a
 reference object (`boxed_mutable_reference`): writing through it makes the reference view another
 place, and leaves what it viewed as it was. Calling the function reads it from that reference.
+Indices handed to slice, text and collection runtime operations keep the program's exact hybrid
+or bigint `usize`; the operation checks the exact value before converting a valid array position
+to a JavaScript number.
 A float, and an integer in exponent notation with zeros of precision, is written in the parts
 Rust's `flt2dec` and `exp_u64` render, each by its own `write_str` and its padding by
 `write_char`, as a writer of the crate's sees Rust's (`fmt/numfmt.ts`, `num/float/parts.ts`).
@@ -211,12 +339,16 @@ through that object's vtable, and conversion from `ErrorKind` is the kind-only f
 Checked conversions from `char` to `u8` or `u16` return the runtime's distinct
 `TryFromCharError`; checked `u32` to `char` conversions return `CharTryFromError`.
 A concrete trait bound is proved where written and occupies no record argument; a bound that
-mentions a parameter is handed its selected record. `DynBound` selects the object-safe record
-when that parameter is instantiated with `Dyn`, and the full record otherwise, so methods with
-`Self: Sized` do not prevent generic code from accepting an object. Trait-object vtables carry the records of
+mentions a parameter is handed its selected record. For a possibly unsized parameter,
+`DynBound` selects the object-safe record when that parameter is instantiated with `Dyn`, and
+the full record otherwise. A parameter known to be `Sized`, or a trait whose generic methods
+make it unavailable as a trait object, takes the full record directly, so its generic methods
+remain callable. Trait-object vtables carry the records of
 every runtime supertrait transitively, so a standard trait such as `Debug` remains directly
 reachable through multiple user-trait steps, and an `Iterator` supertrait can be called or
-upcast to its runtime iterator. A standard `From` that clones what a slice or an array borrows makes a vector, a boxed slice or
+upcast to its runtime iterator. Local impl records are declared after item bodies, in dependency
+order, so an associated-type bound record is initialized before a record that embeds it. A
+standard `From` that clones what a slice or an array borrows makes a vector, a boxed slice or
 a shared slice of each element's clone by the `Clone` record its impl's proof nests, as `to_vec`,
 `clone_from_ref` and `from_iter_exact` call it, each at its own location; a shared pointer of
 text or elements takes what owns them, a tuple and an array of its parts are one array, and a
@@ -228,8 +360,9 @@ is still evaluated. `io::Write`'s `write`, `write_fmt`, `write_all` and `flush` 
 fills in Rust's `write_all` (by `write`, `WriteZero` where a write takes nothing) and
 `write_fmt` (each piece by `write_all`, a panic where a formatter fails while the writer did
 not); the runtime's for a `Vec<u8>`, a `VecDeque<u8>`, a `&mut [u8]` (which each write leaves to what it did not fill)
-and the streams, their counts made bigints by `wideWrites`
-where a program holds `usize` so; a box's and a `&mut`'s, those of what they hold; and a
+and the streams, handed to generic code with their counts made bigints by `wideWrites`
+where a program holds `usize` so, and called directly with the count converted where the call
+crosses; a box's and a `&mut`'s, those of what they hold; and a
 `dyn Write`'s, through its vtable (`io/write.ts`). An `IpAddr` is tagged with its variant, a version-four address the number of its
 bits and a version-six one a bigint (`net/ip.ts`).
 Generic code is handed the layouts it sorts or grows by as `SortLayout` parameters after its
@@ -238,12 +371,35 @@ of the method hands (`layouts/required.rs`). A direct call carries its impl reco
 before the selected function's, and passes only the latter to the function itself. It composes
 the layout of a type it builds of
 those of its parts, as rustc lays the type out (`Layouts`, `slice/sort/compose.ts`, held to
-rustc's by `pixi run test:layouts`); its composed type name is also a structural identity, so
-types built from impl and method parameters stay distinct at run time. A size or offset through `2^53` is a number; a larger one is a
+rustc's by `pixi run test:layouts`). Where generic code reads the identity of a type it builds,
+`Layouts.identified` looks it up in the program's table, which the crate's std-locations module
+sets (`TypeId.setComposed`), by rustc's hash of the type as its item writes it and its atoms'
+identities; a composed layout no generic code reads the identity of holds none. A size or offset through `2^53` is a number; a larger one is a
 bigint, and composition converts both to bigint for exact arithmetic.
+Runtime operations that read only memory layout accept any structural extension of `RustLayout`,
+so the full `SortLayout` literals emitted at direct sites retain their comparison metadata.
+A local `Clone`, `PartialEq` or `PartialOrd` record accepts the optional standard-library call
+site even when its implementation does not track the caller; a tracking implementation forwards
+that site into its function.
+Callable types accept the two optional locations used by calls through `Fn` traits; an untracked
+callable ignores them. Vector `partition` and `unzip` use the runtime's capacity-aware vector
+paths, so their resolved `Default` and `Extend` proofs do not become runtime arguments.
+Integer literals follow the same holding decision: fixed wide integers are bigint literals,
+pointer-sized exact integers choose a number or bigint by magnitude, and every narrower literal
+is within JavaScript's exact integer range.
+Pointer-sized values returned by the number-counted runtime use that same hybrid representation;
+the runtime's `2^64` sentinel for `usize::MAX` becomes the exact bigint value at the boundary.
+An exact-mode `enumerate` is typed as the `MapIter` that crosses its number-held runtime index
+into the program's hybrid `usize`, and its clone record composes the concrete enumerator clone
+with the crossing mapper.
+Pattern bindings whose declared type is a mutable reference keep a writable reference to the
+matched place, including whole `ref mut` bindings represented by a shared pattern read.
+Callable types accept the optional caller locations that calls through `Fn` traits may append;
+closures without `#[track_caller]` ignore them as JavaScript ignores extra arguments.
 `size_of`, `align_of`, their `*_val` forms, and `Layout::new` read that same layout. Concrete
 queries use rustc's known answer and generic queries read the handed `SortLayout`. A trait
-object retains the concrete layout from its unsizing coercion for dynamic `*_val` queries;
+object retains the concrete layout from its unsizing coercion for dynamic `*_val` queries when
+its erased value has a concrete sized layout; objects of unsized values leave it absent;
 `offset_of!` remains the constant rustc resolves.
 A value whose destructor reads layouts stores them under the runtime's destructor symbol where
 it is built, beside any records of the destructor's bounds; its drop glue hands both to `drop`.
@@ -257,12 +413,14 @@ functions and data types; rustc has already enforced that bound. The bigint name
 `AtomicI128` and `AtomicU128` the same operations as every narrower integer atomic.
 `MaybeUninit`, `Box::new_uninit` and `Box::write` erase to the value they initialize. Their IR
 still records the wrapper, so dropping a `MaybeUninit<T>` never invokes the drop of `T`.
-A hasher of translated code is wrapped when generic code takes it through a `Hasher` bound, so
-the runtime can call the translated impl's methods, and is taken back out when that code returns
-it. A `BuildHasher` record keeps `build_hasher` and an overridden `hash_one` separately: maps use
+A hasher of translated code is wrapped when generic code takes it through a `Hasher` bound, or
+as the hasher a `BuildHasher` makes, so the runtime can call the translated impl's methods, and
+is taken back out when that code returns it or drops it. A `BuildHasher` record keeps `build_hasher` and an overridden `hash_one` separately: maps use
 the former, while a direct `hash_one` call uses the latter. A `ToOwned` record also keeps the
 `Borrow` record Rust requires of its `Owned` associated type, so generic code can borrow an owned
 value through that declared associated bound.
+The standard `io::Write` implementations whose writer types are generated use fixed runtime
+records; crate implementations and generic bounds use their generated or handed records.
 `kernels/` is the package's second entry (`@rydshift/mirror/kernels`): its `Kernels` are the
 float functions of `num/libm/` the port computes slowest, as Rust's own compiled to
 WebAssembly, carried as text in the generated `kernels/bytes.ts` and compiled as the entry loads,

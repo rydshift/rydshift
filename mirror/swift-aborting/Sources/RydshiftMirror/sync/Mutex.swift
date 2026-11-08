@@ -214,6 +214,7 @@ extension Mutex {
 
     /// `mem::swap` of two mutexes, neither locked.
     public func swap(with other: Mutex<T>) {
+        if self === other { return }
         Swift.swap(&value, &other.value)
         Swift.swap(&poison, &other.poison)
     }

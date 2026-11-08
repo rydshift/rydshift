@@ -26,10 +26,10 @@ describe("the threads of an island", () => {
 		const asked = new Promise<unknown>((resolve) => {
 			channel.port2.onmessage = (event) => resolve(event.data);
 		});
-		expect(spawnFromThread(threads, channel.port1, 77)).toBe(1);
-		expect(await asked).toStrictEqual({ kind: "spawn", id: 1, argument: 77 });
+		expect(spawnFromThread(threads, channel.port1, 77n)).toBe(1);
+		expect(await asked).toStrictEqual({ kind: "spawn", id: 1, argument: 77n });
 		expect(Atomics.load(threads.control, LIVE)).toBe(2);
-		expect(spawnFromThread(threads, channel.port1, 78)).toBe(2);
+		expect(spawnFromThread(threads, channel.port1, 78n)).toBe(2);
 		channel.port1.close();
 		channel.port2.close();
 	});
@@ -49,7 +49,7 @@ describe("the threads of an island", () => {
 
 	it("send one another only what they were meant to", () => {
 		const threads = shared();
-		expect(request({ kind: "spawn", id: 3, argument: 9 })).toStrictEqual({ kind: "spawn", id: 3, argument: 9 });
+		expect(request({ kind: "spawn", id: 3, argument: 9n })).toStrictEqual({ kind: "spawn", id: 3, argument: 9n });
 		expect(request({ kind: "ended" })).toStrictEqual({ kind: "ended" });
 		expect(request({ kind: "start", shared: threads, persistent: true })).toStrictEqual({ kind: "start", shared: threads, persistent: true });
 		expect(() => request({ kind: "spawn", id: "3" })).toThrow("never meant to be");
@@ -57,8 +57,8 @@ describe("the threads of an island", () => {
 		expect(report({ kind: "aborted" })).toStrictEqual({ kind: "aborted" });
 		expect(() => report("ready")).toThrow("never meant to");
 		const channel = new MessageChannel();
-		expect(start({ shared: threads, id: 1, argument: 2, port: channel.port1 }).id).toBe(1);
-		expect(() => start({ shared: threads, id: 1, argument: 2 })).toThrow("other than the thread to run");
+		expect(start({ shared: threads, id: 1, argument: 2n, port: channel.port1 }).id).toBe(1);
+		expect(() => start({ shared: threads, id: 1, argument: 2n })).toThrow("other than the thread to run");
 		channel.port1.close();
 		channel.port2.close();
 	});

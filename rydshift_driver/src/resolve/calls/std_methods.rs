@@ -155,13 +155,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .or_else(|| self.built_vector(method.method, site.output, span));
         match (method.method, built) {
             (StdTraitMethodName::FromIterator, Some((kind, collection))) => {
-                proof.nested =
-                    self.collection_impls(CollectionFunction::Collect(kind), collection, span);
+                proof.nested = self
+                    .collection_impls(CollectionFunction::Collect(kind), collection, span)
+                    .into_boxed_slice();
             }
-            (StdTraitMethodName::FromIterator, None) => proof.nested = Vec::new(),
+            (StdTraitMethodName::FromIterator, None) => proof.nested = Box::new([]),
             (StdTraitMethodName::From, Some((kind, collection))) => {
-                proof.nested =
-                    self.collection_impls(CollectionFunction::From(kind), collection, span);
+                proof.nested = self
+                    .collection_impls(CollectionFunction::From(kind), collection, span)
+                    .into_boxed_slice();
             }
             // `Into` is the `From` it holds.
             (StdTraitMethodName::Into, Some((kind, collection))) => {
@@ -169,7 +171,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     self.collection_impls(CollectionFunction::From(kind), collection, span);
                 for from in &mut proof.nested {
                     if from.trait_ref.trait_id == TraitId::Std(StdTrait::From) {
-                        from.nested.clone_from(&nested);
+                        from.nested = nested.clone().into_boxed_slice();
                     }
                 }
             }
@@ -201,7 +203,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 _,
             ) => {}
         }
-        // `contains` compares the start with the item and the item with the end.
+        // `contains` compares the start with the item and the item with the end. An impl's own
+        // is handed the record of each bound the trait's declares, the `PartialEq` of each
+        // comparison among them, which follow.
         let mut types = generic_args.types().skip(1);
         let comparisons: Vec<_> = match (method.method, types.next(), types.next()) {
             (
@@ -212,6 +216,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 vec![
                     self.prove(StdTrait::PartialOrd, end, &[item], span),
                     self.prove(StdTrait::PartialOrd, item, &[end], span),
+                    self.prove(StdTrait::PartialEq, end, &[item], span),
+                    self.prove(StdTrait::PartialEq, item, &[end], span),
                 ]
             }
             _ => Vec::new(),

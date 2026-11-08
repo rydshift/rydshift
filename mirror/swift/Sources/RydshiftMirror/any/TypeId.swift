@@ -2,7 +2,7 @@
 
 /// `any::TypeId`: the identity of a type, rustc's 128-bit hash of it, held as the two words
 /// Rust's holds on a little-endian target: the low half, then the high half.
-public struct TypeId: Equatable, Comparable, Sendable {
+public struct TypeId: Hashable, Comparable, Sendable {
     let low: Swift.UInt64
     let high: Swift.UInt64
 
@@ -49,6 +49,55 @@ public struct TypeId: Equatable, Comparable, Sendable {
             let digits = Array(Swift.String(word, radix: 16).utf8)
             return [UInt8](repeating: UInt8(ascii: "0"), count: 16 - digits.count) + digits
         }
+    }
+}
+
+extension TypeId {
+    /// rustc's identity of an instance of a composed type generic code reads the identity of:
+    /// the program's table's, of the type as its item writes it and its atoms' identities.
+    public static func composed(_ template: TypeId, _ atoms: [TypeId]) -> TypeId {
+        let key = ComposedIdentities.Key(template: template, atoms: atoms)
+        guard let identity = StdLocations.current.identities.table[key] else {
+            fatalError("rydshift: an instance of a composed type the program's build did not tabulate")
+        }
+        return identity
+    }
+}
+
+/// rustc's identity of each instance of a composed type the program reads the identity of,
+/// which its build tabulates from rustc's monomorphization: a function of rustc's hash of the
+/// type as its item writes it and of its atoms' identities, as no hash of parts is rustc's.
+public struct ComposedIdentities: Sendable {
+    struct Key: Hashable, Sendable {
+        let template: TypeId
+        let atoms: [TypeId]
+    }
+
+    let table: [Key: TypeId]
+
+    public static let none = ComposedIdentities(table: [:])
+
+    init(table: [Key: TypeId]) {
+        self.table = table
+    }
+
+    /// The table of its entries written as words, each the template's two words, the number of
+    /// atoms, each atom's two words, and the identity's two, every identity low half first.
+    public init(_ words: [Swift.UInt64]) {
+        var table: [Key: TypeId] = [:]
+        var position = 0
+        func identity() -> TypeId {
+            defer { position += 2 }
+            return TypeId(low: words[position], high: words[position + 1])
+        }
+        while position < words.count {
+            let template = identity()
+            let count = Swift.Int(words[position])
+            position += 1
+            let atoms = (0..<count).map { _ in identity() }
+            table[Key(template: template, atoms: atoms)] = identity()
+        }
+        self.table = table
     }
 }
 
@@ -172,5 +221,59 @@ extension Box where T == DynAny {
     public func downcast<Held>(_ identity: TypeId, _ held: Held.Type) -> RustResult<Box<Held>, Box<DynAny>> {
         guard value.holds(identity) else { return .err(self) }
         return .ok(Box<Held>(DynAny.held(value.read(), held)))
+    }
+}
+
+/// rustc's layout of one instance of a type generic code is handed from the program's table,
+/// built of parameters no one site knows all of: what its layout's enum gives.
+public struct TabledLayout: Sendable {
+    public let rust: RustLayout
+    public let copy: Swift.Bool
+    public let freeze: Swift.Bool
+    let nameBytes: ArraySlice<UInt8>
+    public let id: TypeId
+    public let discriminant: DiscriminantLayout
+
+    /// The type's name, as rustc writes it.
+    public var name: Str { Str(bytes: nameBytes) }
+
+    /// What the layout's enum `kind` gives.
+    public init<Kind: TypeLayoutKind>(of kind: Kind.Type) {
+        self.rust = Kind.rust
+        self.copy = Kind.layout.copy
+        self.freeze = Kind.layout.freeze
+        self.nameBytes = Kind.name().bytes
+        self.id = Kind.id()
+        self.discriminant = Kind.discriminant
+    }
+}
+
+/// rustc's layout of each instance of a type generic code is handed from the table, which the
+/// program's build tabulates from rustc's monomorphization, keyed as `ComposedIdentities` is.
+public struct TabledLayouts: Sendable {
+    let table: [ComposedIdentities.Key: TabledLayout]
+
+    public static let none = TabledLayouts(table: [:])
+
+    init(table: [ComposedIdentities.Key: TabledLayout]) {
+        self.table = table
+    }
+
+    /// The table of its entries: each the template, its atoms' identities, and the layout.
+    public init(_ entries: [(TypeId, [TypeId], TabledLayout)]) {
+        var table: [ComposedIdentities.Key: TabledLayout] = [:]
+        for (template, atoms, layout) in entries {
+            table[ComposedIdentities.Key(template: template, atoms: atoms)] = layout
+        }
+        self.table = table
+    }
+
+    /// The layout of the instance of `template` its atoms' identities, `atoms`, key.
+    public static func entry(_ template: TypeId, _ atoms: [TypeId]) -> TabledLayout {
+        let key = ComposedIdentities.Key(template: template, atoms: atoms)
+        guard let layout = StdLocations.current.layouts.table[key] else {
+            fatalError("rydshift: an instance of a type whose layout the program's build did not tabulate")
+        }
+        return layout
     }
 }

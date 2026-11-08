@@ -75,7 +75,16 @@ impl<'a> TsCodegen<'_, 'a> {
         values: Vec<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let Some(record) = self.trait_record(proof, span) else {
+        // A call of the standard library's own `io::Write` impl takes the counts the runtime
+        // gives, which the call's crossing converts to the program's holding.
+        let standard = matches!(proof.source, ProofSource::Standard)
+            && proof.trait_ref.trait_id == TraitId::Std(StdTrait::IoWrite);
+        let record = if standard {
+            self.runtime_io_write_record(proof, span)
+        } else {
+            self.trait_record(proof, span)
+        };
+        let Some(record) = record else {
             return self.js.undefined();
         };
         self.js.call(

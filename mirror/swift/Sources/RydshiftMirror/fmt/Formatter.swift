@@ -13,6 +13,15 @@ public struct FmtError: Comparable, Sendable {
         }
     }
 
+    /// Rust's writes its message as a `str`'s `Display` writes it, padded.
+    public enum Display: DisplayWitness {
+        public typealias Value = FmtError
+
+        public static func fmt(_ value: FmtError, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.pad(Array("an error occurred when formatting an argument".utf8))
+        }
+    }
+
     public enum Hash: HashWitness {
         public typealias Value = FmtError
 
@@ -161,6 +170,7 @@ public final class Formatter {
     }
 
     public func swap(with other: Formatter) {
+        if self === other { return }
         Swift.swap(&sink, &other.sink)
         Swift.swap(&fill, &other.fill)
         Swift.swap(&align, &other.align)

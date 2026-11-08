@@ -241,6 +241,28 @@ export function zip<T, U>(left: Debug<Iter<T>>, right: Debug<Iter<U>>): Debug<Zi
 /** `Zip` of two iterators Rust reads by position, which it does not write the state of. */
 export const opaqueZip: Debug<unknown> = { fmt: (_iterator, formatter) => finishDebugStruct(debugStruct(formatter, "Zip")) };
 
+/**
+ * The `Debug` of a program's iterator, `debug`, as an adapter that holds it writes it: of the value its record steps,
+ * with the random-access fact `debug` carries.
+ */
+export function program(debug: Debug<unknown>): Debug<Iter<unknown>> {
+	return {
+		trustedRandomAccess: debug.trustedRandomAccess,
+		fmt: (iterator, formatter) => debug.fmt(iterator.programIterator, formatter),
+	};
+}
+
+/**
+ * The `Debug` of a standard iterator whose items cross out of the runtime, which the program holds as a mapping of the
+ * runtime's own: `debug`, the runtime iterator's, of the iterator it maps.
+ */
+export function crossed<T, U>(debug: Debug<unknown>): Debug<MapIter<T, U>> {
+	return {
+		trustedRandomAccess: debug.trustedRandomAccess,
+		fmt: (iterator, formatter) => debug.fmt(iterator.source, formatter),
+	};
+}
+
 /** `Zip` debug selected from the trusted random-access facts generic evidence carries. */
 export function adaptiveZip<T, U>(left: Debug<Iter<T>>, right: Debug<Iter<U>>): Debug<ZipIter<T, U>> {
 	const trusted = left.trustedRandomAccess === true && right.trustedRandomAccess === true;

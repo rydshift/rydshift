@@ -4,11 +4,11 @@
 //! the constants the impl gives the trait and the layouts the impl's record hands it.
 
 use rydshift_ir::generics::GenericParamKind;
-use rydshift_ir::item::{Code, Impl, Trait};
+use rydshift_ir::item::{Code, Impl, RequirementCaller, Trait};
 use rydshift_ir::layout::ArgumentLayout;
 use rydshift_ir::symbol::SpanId;
 
-use super::names::laid_default;
+use super::names::{laid_default, shim_name};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::generics::own_bound;
@@ -86,9 +86,14 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            // The requirement takes the drops of the method's own type parameters last, and the
-            // default after its constants and its layouts.
-            let forwarded: Vec<Expression> = requirement
+            // The requirement takes the drops of the method's own type parameters last, but for
+            // the caller's location where it takes one, and the default takes them after its
+            // constants and its layouts, the location last.
+            let located = matches!(
+                method.caller,
+                RequirementCaller::Tracked | RequirementCaller::ImplTracked
+            );
+            let mut forwarded: Vec<Expression> = requirement
                 .params
                 .iter()
                 .map(|param| {
@@ -100,6 +105,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     }
                 })
                 .collect();
+            let caller = if located { forwarded.pop() } else { None };
             // What the call hands for the method's own type parameters, which come before its
             // own constants and the drops, the member hands on to the default as its layouts
             // rather than forwards; the method's own constants follow the trait's.
@@ -128,7 +134,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            let arguments = taken
+            let unlocated: Vec<Expression> = taken
                 .iter()
                 .cloned()
                 .chain(consts)
@@ -136,13 +142,33 @@ impl<'ir> SwiftCodegen<'ir> {
                 .chain(layouts)
                 .chain(drops.iter().cloned())
                 .collect();
-            statements.push(Statement::Return(Some(
-                Expression::TypeName(SwiftType::Conforming)
-                    .member(&laid_default(&name))
-                    .call(arguments)
-                    .tried(),
-            )));
-            requirement.body = Some(statements);
+            let calling = |arguments: Vec<Expression>| {
+                let mut body = statements.clone();
+                body.push(Statement::Return(Some(
+                    Expression::TypeName(SwiftType::Conforming)
+                        .member(&laid_default(&name))
+                        .call(arguments)
+                        .tried(),
+                )));
+                body
+            };
+            // Where only some impl tracks the method, a trait object's entry calls the shim,
+            // which hands the default no location; and a direct call of the default, which does
+            // not track its caller, hands none either.
+            if method.caller == RequirementCaller::ImplTracked {
+                let mut shim = requirement.clone();
+                shim.name = shim_name(&shim.name);
+                shim.params.pop();
+                shim.body = Some(calling(unlocated.clone()));
+                members.push(Declaration::Function(shim));
+            }
+            if located && !default.caller.tracks() {
+                let mut direct = requirement.clone();
+                direct.params.pop();
+                direct.body = Some(calling(unlocated.clone()));
+                members.push(Declaration::Function(direct));
+            }
+            requirement.body = Some(calling(unlocated.into_iter().chain(caller).collect()));
             members.push(Declaration::Function(requirement));
         }
         Some(members)

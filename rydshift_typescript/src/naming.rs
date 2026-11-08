@@ -3,9 +3,11 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use rydshift_ir::adt::AdtKind;
+use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::host::web::WorkerEntry;
 use rydshift_ir::item::{Function, FunctionKind, Item};
-use rydshift_ir::references;
+use rydshift_ir::references::{self, References};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{ModuleId, SymbolId};
 use rydshift_ir::types::Type;
@@ -24,6 +26,27 @@ enum NameCase {
 enum InherentMemberName {
     Constructor,
     Ordinary,
+}
+
+/// Items a generated module beside its Rust module imports.
+struct BesideExports<'a>(&'a mut BTreeSet<SymbolId>);
+
+impl References for BesideExports<'_> {
+    fn symbol(&mut self, _symbol: SymbolId) {}
+
+    /// A function a worker can run, which the module written for its worker imports, and what
+    /// a closure or a generic instance it is written of names.
+    fn reified(&mut self, operand: &Expression, pointer: &Type) {
+        if WorkerEntry::messages(pointer).is_none() {
+            return;
+        }
+        match WorkerEntry::named(operand, pointer) {
+            Some(symbol) => {
+                self.0.insert(symbol);
+            }
+            None => references::expression_symbols(operand, self.0),
+        }
+    }
 }
 
 /// Every name the runtime exports.
@@ -71,13 +94,13 @@ pub(super) fn const_parameter(id: &GenericParamId, module: Option<&NameScope>) -
     name
 }
 
-/// The member of a record that holds the record of an associated type's bound. The underscore
-/// keeps it apart from a method: a method's name has none once it is in camel case.
 /// The member of a trait's record that holds the drop glue of the associated type `name`.
 pub(super) fn associated_drop_member(name: &str) -> String {
     format!("{name}_drop")
 }
 
+/// The member of a record that holds the record of an associated type's bound. The underscore
+/// keeps it apart from a method: a method's name has none once it is in camel case.
 pub(super) fn associated_bound_member(name: &str, bound_index: usize) -> String {
     format!("{}_{bound_index}", value_case(name))
 }
@@ -271,7 +294,15 @@ impl Naming {
         }
         naming.name_members(krate);
         naming.name_cross_module_exports(krate);
+        naming.name_beside_exports(krate);
         naming
+    }
+
+    fn name_beside_exports(&mut self, krate: &Crate) {
+        let mut exports = BesideExports(&mut self.exports);
+        for item in krate.all_modules().flat_map(|module| module.items.iter()) {
+            references::item_symbols(item, &mut exports);
+        }
     }
 
     fn name_cross_module_exports(&mut self, krate: &Crate) {

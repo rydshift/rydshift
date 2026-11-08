@@ -163,6 +163,12 @@ pub fn std_locations_file(krate: &Crate) -> PathBuf {
     island_loader_file(krate).with_file_name(format!("{}.std-locations.ts", krate.name))
 }
 
+/// The module that sets the program's table of layouts generic code is handed from it, which
+/// the module of panic locations imports first.
+pub fn tabled_layouts_file(krate: &Crate) -> PathBuf {
+    island_loader_file(krate).with_file_name(format!("{}.tabled-layouts.ts", krate.name))
+}
+
 /// The island's file, which is beside the module that loads it.
 pub fn island_file_name(krate: &Crate) -> String {
     format!("{}.wasm", krate.name)

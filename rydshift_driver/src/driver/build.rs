@@ -401,6 +401,7 @@ pub(super) fn build(
         platforms: &platforms_written(&capabilities.hosts),
         package: &package,
         target_dir: &target_dir,
+        targets: &target_dir.join("targets"),
         binaries: &binaries,
         dependencies: &dependency_packages,
     };

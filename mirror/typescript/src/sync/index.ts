@@ -20,5 +20,10 @@ export type RwLockWriteGuard<T> = RwLockWriteGuardObject<T>;
 export * as PoisonError from "./namespaces/poison-error.ts";
 export type PoisonError<T> = PoisonErrorObject<T>;
 export * as TryLockError from "./namespaces/try-lock-error.ts";
+export * as SendError from "./namespaces/send-error.ts";
+export * as TrySendError from "./namespaces/try-send-error.ts";
+export * as RecvError from "./namespaces/recv-error.ts";
+export * as TryRecvError from "./namespaces/try-recv-error.ts";
+export * as RecvTimeoutError from "./namespaces/recv-timeout-error.ts";
 /** `std::sync::TryLockError<T>`, shaped like any other Rust enum with a payload. */
 export type TryLockError<T> = { readonly tag: "Poisoned"; readonly 0: PoisonErrorObject<T> } | { readonly tag: "WouldBlock" };

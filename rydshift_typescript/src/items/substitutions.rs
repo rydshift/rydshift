@@ -1,8 +1,13 @@
 //! Type substitution for selected trait references.
 
+use std::collections::HashSet;
+
+use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::item::Trait;
 use rydshift_ir::types::Type;
+
+use crate::TsCodegen;
 
 pub(super) fn substitute_trait_ref(
     trait_ref: &TraitRef,
@@ -126,4 +131,35 @@ pub(super) fn renamed(ty: &Type, renaming: &[(GenericParamId, GenericParamId)]) 
             .find(|(from, _)| from == parameter)
             .map(|(_, to)| Type::Parameter(to.clone()))
     })
+}
+
+impl TsCodegen<'_, '_> {
+    /// The supertraits, in order, through which the record of `from` reaches the record of `to`,
+    /// a supertrait of its trait's or of one of those in turn. None where `to` is no such one.
+    pub(crate) fn supertrait_path(&self, from: &TraitRef, to: &TraitRef) -> Option<Vec<TraitId>> {
+        self.supertrait_path_avoiding(from, to, &mut HashSet::new())
+    }
+
+    fn supertrait_path_avoiding(
+        &self,
+        from: &TraitRef,
+        to: &TraitRef,
+        visiting: &mut HashSet<TraitRef>,
+    ) -> Option<Vec<TraitId>> {
+        if !visiting.insert(from.clone()) {
+            return None;
+        }
+        let declaration = self.index.user_trait(from.trait_id)?;
+        for supertrait in &declaration.supertraits {
+            let selected = substitute_trait_ref(supertrait, declaration, from);
+            if &selected == to {
+                return Some(vec![selected.trait_id]);
+            }
+            if let Some(mut rest) = self.supertrait_path_avoiding(&selected, to, visiting) {
+                rest.insert(0, selected.trait_id);
+                return Some(rest);
+            }
+        }
+        None
+    }
 }

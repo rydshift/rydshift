@@ -22,6 +22,11 @@ export class PoisonError<T> {
 	constructor(readonly value: T) {}
 }
 
+/** `PoisonError::new`. */
+export function newPoisonError<T>(value: T): PoisonError<T> {
+	return new PoisonError(value);
+}
+
 /** `PoisonError::into_inner`: the guard the poisoned lock was taken with. */
 export function intoInnerPoisonError<T>(error: PoisonError<T>): T {
 	return error.value;
@@ -30,6 +35,19 @@ export function intoInnerPoisonError<T>(error: PoisonError<T>): T {
 /** `PoisonError::get_ref`: a shared borrow of that guard, which is the guard. */
 export function getRefPoisonError<T>(error: PoisonError<T>): T {
 	return error.value;
+}
+
+/**
+ * The error holding what `operation` makes of the guard: the guard of a lock of a trait object,
+ * which the lock was taken through, paired again with the object's vtable.
+ */
+export function mapPoisonError<T, U>(error: PoisonError<T>, operation: (guard: T) => U): PoisonError<U> {
+	return new PoisonError(operation(error.value));
+}
+
+/** `TryLockError` holding what `operation` makes of a poisoned lock's guard, as `mapPoisonError`. */
+export function mapTryLockError<T, U>(error: TryLockError<T>, operation: (guard: T) => U): TryLockError<U> {
+	return error.tag === "WouldBlock" ? error : { tag: "Poisoned", 0: mapPoisonError(error[0], operation) };
 }
 
 const POISONED = "poisoned lock: another task failed inside";
@@ -132,7 +150,7 @@ export function intoInner<T>(source: Mutex<T>): Result<T, PoisonError<T>> {
 }
 
 /** `Mutex::get_mut` of a value that is an object, which its `&mut` is. */
-export function getMut<T extends object>(source: Mutex<T>): Result<T, PoisonError<T>> {
+export function getMut<T>(source: Mutex<T>): Result<T, PoisonError<T>> {
 	return source.poisoned ? err(new PoisonError(source.value)) : ok(source.value);
 }
 
@@ -181,6 +199,11 @@ export function lock<T>(self: Mutex<T>): Result<MutexGuard<T>, PoisonError<Mutex
 		return panic("rydshift: re-entrant Mutex::lock would deadlock");
 	}
 	return acquired(self);
+}
+
+/** `Mutex::clear_poison`. */
+export function clearPoison<T>(self: Mutex<T>): undefined {
+	self.poisoned = false;
 }
 
 /** `Mutex::is_poisoned`: whether a panic poisoned the lock. */
@@ -302,7 +325,7 @@ function reading<T>(self: RwLock<T>): Result<RwLockReadGuard<T>, PoisonError<RwL
 }
 
 /** `RwLock::try_read`. */
-function tryRead<T>(self: RwLock<T>): Result<RwLockReadGuard<T>, TryLockError<RwLockReadGuard<T>>> {
+export function tryRead<T>(self: RwLock<T>): Result<RwLockReadGuard<T>, TryLockError<RwLockReadGuard<T>>> {
 	if (self.writing) return err({ tag: "WouldBlock" });
 	const taken = reading(self);
 	return taken.ok ? ok(taken.value) : err({ tag: "Poisoned", 0: taken.error });
@@ -330,4 +353,45 @@ export function write<T>(self: RwLock<T>): Result<RwLockWriteGuard<T>, PoisonErr
 /** What the lock holds, which its drop drops. */
 export function readValueRwLock<T>(self: RwLock<T>): T {
 	return self.value;
+}
+
+/** `RwLock::try_write`. */
+export function tryWrite<T>(self: RwLock<T>): Result<RwLockWriteGuard<T>, TryLockError<RwLockWriteGuard<T>>> {
+	if (self.writing || self.readers !== 0) return err({ tag: "WouldBlock" });
+	self.writing = true;
+	const guard = new RwLockWriteGuard(self, panicking());
+	return self.poisoned ? err({ tag: "Poisoned", 0: new PoisonError(guard) }) : ok(guard);
+}
+
+/** `RwLock::is_poisoned`. */
+export function isPoisonedRwLock<T>(self: RwLock<T>): boolean {
+	return self.poisoned;
+}
+
+/** `RwLock::clear_poison`. */
+export function clearPoisonRwLock<T>(self: RwLock<T>): undefined {
+	self.poisoned = false;
+}
+
+/** `RwLock::into_inner`. */
+export function intoInnerRwLock<T>(source: RwLock<T>): Result<T, PoisonError<T>> {
+	return source.poisoned ? err(new PoisonError(source.value)) : ok(source.value);
+}
+
+/** `RwLock::get_mut` of a value that is an object, which its `&mut` is. */
+export function getMutRwLock<T>(source: RwLock<T>): Result<T, PoisonError<T>> {
+	return source.poisoned ? err(new PoisonError(source.value)) : ok(source.value);
+}
+
+/** `RwLock::get_mut` of a value held by a reference object. */
+export function getMutRefRwLock<T>(source: RwLock<T>): Result<Ref<T>, PoisonError<Ref<T>>> {
+	const place: Ref<T> = {
+		get v(): T {
+			return source.value;
+		},
+		set v(value: T) {
+			source.value = value;
+		},
+	};
+	return source.poisoned ? err(new PoisonError(place)) : ok(place);
 }

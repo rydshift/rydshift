@@ -16,7 +16,7 @@ use super::option_parts::{deref_call, payload};
 use crate::body::Lowering;
 use crate::calls::proof_of;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::{changed_in_place, mutable_reference_is_object};
+use crate::types::mutable_reference_is_object;
 
 /// Whether a method of the runtime's may panic, and so is tried.
 #[derive(Clone, Copy)]
@@ -99,11 +99,13 @@ impl<'ir> Lowering<'ir, '_> {
         // runtime's would be itself.
         let lent = |name: &str, rest: Vec<SwiftExpression>, panics: Panics| {
             let lent = method(name, rest, panics);
-            Some(if payload(&held.ty).is_some_and(mutable_reference_is_object) {
-                lent.member("value")
-            } else {
-                lent
-            })
+            Some(
+                if payload(&held.ty).is_some_and(mutable_reference_is_object) {
+                    lent.member("value")
+                } else {
+                    lent
+                },
+            )
         };
         let made = match function {
             OptionResultFunction::TryFromOutput => {
@@ -291,22 +293,15 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a result without both of its parts");
             return None;
         };
-        let method = match (mutable_reference_is_object(ok), mutable_reference_is_object(error)) {
+        let method = match (
+            mutable_reference_is_object(ok),
+            mutable_reference_is_object(error),
+        ) {
             (false, false) => "asMut",
             (true, false) => "asMutOkObject",
             (false, true) => "asMutErrObject",
             (true, true) => "asMutObjects",
         };
         Some(result.member(method).call(Vec::new()))
-    }
-
-}
-
-/// What an option of `ty`, behind any references, holds.
-pub(super) fn payload(ty: &Type) -> Option<&Type> {
-    if let Type::Std(StdType::Option, parts) = ty.peel_references() {
-        parts.first()
-    } else {
-        None
     }
 }

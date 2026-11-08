@@ -34,8 +34,8 @@ func digit(_ character: Unicode.Scalar) -> Swift.Bool {
     #expect(try pieces(str("A.B.").rsplitTerminator(.char("."))) == ["B", "A"])
     #expect(try pieces(str("A..B..").rsplitTerminator(.text(str(".")))) == ["", "B", "", "A"])
     let split = str("a,b,c").split(.char(","))
-    #expect(plain(try split.nextBack()) == "c")
-    #expect(plain(try split.next()) == "a")
+    #expect(plain(split.nextBack()) == "c")
+    #expect(plain(split.next()) == "a")
     #expect(try pieces(split) == ["b"])
     #expect(try hinted(str("a,b").split(.char(","))) == [0, nil])
 }
@@ -46,14 +46,14 @@ func digit(_ character: Unicode.Scalar) -> Swift.Bool {
         handed.append(character)
         return character == ","
     }))
-    #expect(plain(try split.next()) == "ab")
+    #expect(plain(split.next()) == "ab")
     #expect(handed == ["a", "b", ","])
 }
 
 @Test(.stdLocations) func textIsSplitAtWhitespace() throws {
     #expect(try pieces(str(" a\t b\n c ").splitWhitespace()) == ["a", "b", "c"])
     #expect(try pieces(str("\u{feff}x\u{a0}y\u{3000}").splitWhitespace()) == ["\u{feff}x", "y"])
-    #expect(plain(try str("a b  c ").splitWhitespace().last()) == "c")
+    #expect(plain(str("a b  c ").splitWhitespace().last()) == "c")
     #expect(try pieces(str("   ").splitWhitespace()) == [])
 }
 
@@ -67,18 +67,18 @@ func digit(_ character: Unicode.Scalar) -> Swift.Bool {
 }
 
 @Test(.stdLocations) func textIsSplitOnceAndReplaced() throws {
-    let once = try str("key=value").splitOnce(.char("="))
+    let once = str("key=value").splitOnce(.char("="))
     #expect(plain(once?.0) == "key")
     #expect(plain(once?.1) == "value")
-    #expect(try str("key").splitOnce(.char("=")) == nil)
-    let last = try str("a=b=c").rsplitOnce(.char("="))
+    #expect(str("key").splitOnce(.char("=")) == nil)
+    let last = str("a=b=c").rsplitOnce(.char("="))
     #expect(plain(last?.0) == "a=b")
     #expect(plain(last?.1) == "c")
-    #expect(plain(try str("a-b-a").replace(.char("a"), str("x"))) == "x-b-x")
-    #expect(plain(try str("ab").replace(.text(str("")), str("-"))) == "-a-b-")
-    #expect(plain(try str("🦀a🦀b🦀").replacen(.char("🦀"), str("*"), 2)) == "*a*b🦀")
+    #expect(plain(str("a-b-a").replace(.char("a"), str("x"))) == "x-b-x")
+    #expect(plain(str("ab").replace(.text(str("")), str("-"))) == "-a-b-")
+    #expect(plain(str("🦀a🦀b🦀").replacen(.char("🦀"), str("*"), 2)) == "*a*b🦀")
     var handed = 0
-    _ = try str("aaaa").replacen(
+    _ = str("aaaa").replacen(
         .predicate({ (character: Unicode.Scalar) -> Swift.Bool in
             handed += 1
             return character == "a"
@@ -87,15 +87,15 @@ func digit(_ character: Unicode.Scalar) -> Swift.Bool {
 }
 
 @Test(.stdLocations) func textIsTrimmedOfAPattern() throws {
-    #expect(plain(try str("...hello...").trimMatches(.char("."))) == "hello")
-    #expect(plain(try str("🦀a🦀b🦀").trimMatches(.char("🦀"))) == "a🦀b")
-    #expect(plain(try str("xxx").trimMatches(.char("x"))) == "")
-    #expect(plain(try str("xxabcxx").trimStartMatches(.char("x"))) == "abcxx")
-    #expect(plain(try str("xxabcxx").trimEndMatches(.text(str("xx")))) == "xxabc")
-    #expect(plain(try str("xxx").trimEndMatches(.text(str("xx")))) == "x")
-    #expect(plain(try str("xxx").trimStartMatches(.text(str("")))) == "xxx")
+    #expect(plain(str("...hello...").trimMatches(.char("."))) == "hello")
+    #expect(plain(str("🦀a🦀b🦀").trimMatches(.char("🦀"))) == "a🦀b")
+    #expect(plain(str("xxx").trimMatches(.char("x"))) == "")
+    #expect(plain(str("xxabcxx").trimStartMatches(.char("x"))) == "abcxx")
+    #expect(plain(str("xxabcxx").trimEndMatches(.text(str("xx")))) == "xxabc")
+    #expect(plain(str("xxx").trimEndMatches(.text(str("xx")))) == "x")
+    #expect(plain(str("xxx").trimStartMatches(.text(str("")))) == "xxx")
     var handed: [Unicode.Scalar] = []
-    let trimmed = try str("1a2").trimMatches(.predicate({ (character: Unicode.Scalar) -> Swift.Bool in
+    let trimmed = str("1a2").trimMatches(.predicate({ (character: Unicode.Scalar) -> Swift.Bool in
         handed.append(character)
         return Char.isAsciiDigit(character)
     }))

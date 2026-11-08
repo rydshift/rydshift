@@ -2,6 +2,7 @@ import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import type { Option } from "../option/index.ts";
+import type { Slice } from "../vec/indexing.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import {
   codePoint,
@@ -320,6 +321,26 @@ export const concat = (values: readonly string[]): string => values.join("");
 
 export const join = (values: readonly string[], separator: string): string =>
   values.join(separator);
+
+/** The text each of `values` lends through its `Borrow<str>`. */
+function borrowedTexts<T>(values: Slice<T>, borrowing: { borrow: (value: T) => string }): string[] {
+  const texts: string[] = [];
+  for (const value of values) texts.push(borrowing.borrow(value));
+  return texts;
+}
+
+/** `concat` of what each of `values` lends as text. */
+export const concatBorrowed = <T>(
+  values: Slice<T>,
+  borrowing: { borrow: (value: T) => string },
+): string => borrowedTexts(values, borrowing).join("");
+
+/** `join` of what each of `values` lends as text. */
+export const joinBorrowed = <T>(
+  values: Slice<T>,
+  separator: string,
+  borrowing: { borrow: (value: T) => string },
+): string => borrowedTexts(values, borrowing).join(separator);
 
 export const pushStr = (value: string, suffix: string): string =>
   value + suffix;

@@ -1,0 +1,12 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.modules.shapes.round {
+    public enum deeper {
+        public static func reach() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            return try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Integer<Swift.UInt32>.add(crate.modules.shapes.UNIT, try crate.modules.shapes.area((1 as Swift.UInt32), (1 as Swift.UInt32)), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (68 as Swift.UInt32), column: (17 as Swift.UInt32))), try crate.modules.shapes.round.area((1 as Swift.UInt32)), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (68 as Swift.UInt32), column: (17 as Swift.UInt32)))
+        }
+    }
+}

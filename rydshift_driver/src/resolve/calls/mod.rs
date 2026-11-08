@@ -2,9 +2,9 @@
 
 mod accumulation;
 mod arguments;
+mod called;
 mod caller;
 mod cells;
-mod closure_calls;
 mod collection;
 mod function_uses;
 mod held_objects;
@@ -81,6 +81,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .and_then(|trait_id| self.fn_trait(trait_id));
             return self.call_function_value(id, args, receiver, through);
         }
+        if !self.resolver.is_user(*def_id) {
+            self.note_std_called(*def_id, args);
+        }
         let site = self.thir_call_site(id, args, fn_span);
         self.call_item(&site, *def_id, generic_args, CallOperands::Thir(args))
     }
@@ -118,13 +121,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 return self.adapting_call(site, callee, callee_args, adapting, operands);
             }
             Some(HostItem::Web(_) | HostItem::Apple(_) | HostItem::Rejected) | None => {}
-        }
-        if !self.requirement_reached(
-            def_id,
-            resolved_trait_method.map(|(_, target, _)| target),
-            span,
-        ) {
-            return self.unsupported_value(site);
         }
         let kind = if let Some((symbol, target, selected_args)) = resolved_trait_method {
             ExpressionKind::Call {

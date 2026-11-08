@@ -1,0 +1,1874 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I8, I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, Tuple, Unit, RangeFrom, RefRecord, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/keys.rs", 111, 9);
+const panicSite1 = Location.at("tooling/testground/src/keys.rs", 122, 9);
+const panicSite2 = Location.at("tooling/testground/src/keys.rs", 136, 9);
+const panicSite3 = Location.at("tooling/testground/src/keys.rs", 155, 5);
+const panicSite4 = Location.at("tooling/testground/src/keys.rs", 188, 43);
+const panicSite5 = Location.at("tooling/testground/src/keys.rs", 189, 52);
+const panicSite6 = Location.at("tooling/testground/src/keys.rs", 206, 5);
+type Suit = "Clubs" | "Hearts";
+export function clone(self: Suit): Suit {
+	return self;
+}
+export function fmt(self: Suit, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Clubs") {
+		matched = true;
+		v = "Clubs";
+	}
+	if (!matched && self === "Hearts") {
+		matched = true;
+		v = "Hearts";
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export function hash<__H>(self: Suit, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	const enum_: Suit = self;
+	return Isize.Hash.hash(enum_ === "Clubs" ? 0 : 1, state);
+}
+export function cmp(self: Suit, other: Suit): OrderingType {
+	const enum_: Suit = self;
+	const s: number | bigint = enum_ === "Clubs" ? 0 : 1;
+	const enum_2: Suit = other;
+	return Isize.Ord.cmp(s, enum_2 === "Clubs" ? 0 : 1);
+}
+export function eq(self: Suit, other: Suit): boolean {
+	const enum_: Suit = self;
+	const s: number | bigint = enum_ === "Clubs" ? 0 : 1;
+	const enum_2: Suit = other;
+	return {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2 === "Clubs" ? 0 : 1);
+}
+export function partialCmp(self: Suit, other: Suit): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+type Card = {
+	suit: Suit;
+	rank: number;
+};
+export function clone2(self: Card): Card {
+	return {
+		suit: impl1.clone(self.suit),
+		rank: U8.Clone.clone(self.rank)
+	} satisfies Card;
+}
+export function fmt2(self: Card, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Card", ["suit", "rank"], [self.suit, self.rank], [impl3, U8.Debug]);
+}
+export function assertFieldsAreEq(self: Card): undefined {
+	return;
+}
+export function hash2<__H>(self: Card, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	impl5.hash(self.suit, state);
+	return U8.Hash.hash(self.rank, state);
+}
+export function cmp2(self: Card, other: Card): OrderingType {
+	let patternValue: OrderingType = cmp(self.suit, other.suit);
+	let matched: boolean = false;
+	if (!matched && true && patternValue === Ordering.Equal) {
+		matched = true;
+		return U8.Ord.cmp(self.rank, other.rank);
+	}
+	let cmp4!: OrderingType;
+	if (!matched && (cmp4 = patternValue, true)) {
+		matched = true;
+		return cmp4;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function eq2(self: Card, other: Card): boolean {
+	return {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self.rank, other.rank) && eq(self.suit, other.suit);
+}
+export function partialCmp2(self: Card, other: Card): Option<OrderingType> {
+	return some(cmp2(self, other));
+}
+type Name = {
+	0: RustString;
+};
+export function fmt3(self: Name, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Name", [self[0]], [RustString.Debug]);
+}
+export function assertFieldsAreEq2(self: Name): undefined {
+	return;
+}
+export function hash3<__H>(self: Name, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	return RustString.Hash.hash(self[0], state);
+}
+export function cmp3(self: Name, other: Name): OrderingType {
+	return RustString.Ord.cmp(self[0], other[0]);
+}
+export function eq3(self: Name, other: Name): boolean {
+	return {
+		...RustString.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
+}
+export function partialCmp3(self: Name, other: Name): Option<OrderingType> {
+	return some(cmp3(self, other));
+}
+export function borrow(self: Name): string {
+	return self[0].text;
+}
+type Stable = BuildHasherDefault;
+type Sided = {
+	0: string;
+};
+export function eq4(self: Sided, other: Sided): boolean {
+	let v!: Arguments;
+	const args: [string, string] = [self[0], other[0]] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" == ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return true;
+}
+export function hash4<H>(self: Sided, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	U8.Hash.hash(1, state);
+	return;
+}
+function derived(): undefined {
+	let grid: HashMap<[number, number], string, RandomState> = HashMap.new(Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), {
+		...Tuple.PartialEq<[number, number]>([{
+			...I32.PartialEq,
+			isEq: true
+		}, {
+			...I32.PartialEq,
+			isEq: true
+		}]),
+		isEq: true
+	}, {
+		size: 12,
+		align: 4,
+		niche: {
+			offset: 8,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "((i32, i32), char)",
+		identity: "1f5849b517cae0d954d49ccc911c9608",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<[number, number], string, RandomState>;
+	HashMap.insert(grid, [0, 0] satisfies [number, number], "a");
+	HashMap.insert(grid, [0, 1] satisfies [number, number], "b");
+	HashMap.insert(grid, [0, 0] satisfies [number, number], "c");
+	let v!: Arguments;
+	const args: [number | bigint, Option<string>, Option<string>] = [
+		IntegerCrossing.wideHybrid(HashMap.len(grid)),
+		HashMap.getBorrowed(grid, [0, 0] satisfies [number, number], { borrow: (value: [number, number]) => {
+			return value;
+		} }, Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), {
+			...Tuple.PartialEq<[number, number]>([{
+				...I32.PartialEq,
+				isEq: true
+			}, {
+				...I32.PartialEq,
+				isEq: true
+			}]),
+			isEq: true
+		}, RandomState.BuildHasher),
+		HashMap.getBorrowed(grid, [1, 0] satisfies [number, number], { borrow: (value: [number, number]) => {
+			return value;
+		} }, Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), {
+			...Tuple.PartialEq<[number, number]>([{
+				...I32.PartialEq,
+				isEq: true
+			}, {
+				...I32.PartialEq,
+				isEq: true
+			}]),
+			isEq: true
+		}, RandomState.BuildHasher)
+	] satisfies [number | bigint, Option<string>, Option<string>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Option.Debug(Char.Debug).fmt),
+		Fmt.arg(args[2], Option.Debug(Char.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const ordered: BTreeMap<[number, RustString], number> = BTreeMap.from([
+		[[2, RustString.from("b")] satisfies [number, RustString], 1] satisfies [[number, RustString], number],
+		[[1, RustString.from("z")] satisfies [number, RustString], 2] satisfies [[number, RustString], number],
+		[[2, RustString.from("a")] satisfies [number, RustString], 3] satisfies [[number, RustString], number]
+	] satisfies [[number, RustString], number][], Tuple.Ord<[number, RustString]>([I32.Ord, RustString.Ord]), {
+		...Tuple.PartialEq<[number, RustString]>([{
+			...I32.PartialEq,
+			isEq: true
+		}, {
+			...RustString.PartialEq,
+			isEq: true
+		}]),
+		isEq: true
+	}, {
+		size: 40,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "((i32, alloc::string::String), i32)",
+		identity: "cebc8d28284650ec1a3a2e60eabac066",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [Option<[[number, RustString], number]>, BTreeMap<[number, RustString], number>] = [Iter.next(BTreeMap.range(ordered, RangeFrom.bounds<[number, RustString]>([1, RustString.from("zz")] satisfies [number, RustString]), Tuple.PartialOrd<[number, RustString]>([I32.PartialOrd, RustString.PartialOrd]), {
+		...Tuple.PartialEq<[number, RustString]>([{
+			...I32.PartialEq,
+			isEq: true
+		}, {
+			...RustString.PartialEq,
+			isEq: true
+		}]),
+		isEq: true
+	})), ordered] satisfies [Option<[[number, RustString], number]>, BTreeMap<[number, RustString], number>];
+	const args4: Argument[] = [Fmt.arg(args3[1], BTreeMap.Debug(Tuple.Debug<[number, RustString]>([I32.Debug, RustString.Debug]), I32.Debug).fmt), Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[[number, RustString], number]>([Tuple.Debug<[number, RustString]>([I32.Debug, RustString.Debug]), I32.Debug])).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const letters: BTreeSet<string> = Iter.collectBTreeSet(Iter.filter(Str.chars("hello world"), (letter: string): boolean => {
+		return Cmp.ne({
+			...Char.PartialEq,
+			isEq: true
+		}, letter, " ");
+	}), Char.Ord, Char.PartialOrd, {
+		...Char.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const hand: BTreeSet<Card> = BTreeSet.from([
+		{
+			suit: ("Hearts" satisfies Suit) as Suit,
+			rank: 2
+		} satisfies Card,
+		{
+			suit: ("Clubs" satisfies Suit) as Suit,
+			rank: 9
+		} satisfies Card,
+		{
+			suit: ("Clubs" satisfies Suit) as Suit,
+			rank: 3
+		} satisfies Card
+	] satisfies Card[], impl14, impl17, {
+		...impl16,
+		isEq: true
+	}, {
+		size: 2,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::keys::Card",
+		identity: "0b1a77e45e3b94332805d490d2326cf6",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [BTreeSet<string>, BTreeSet<Card>] = [letters, hand] satisfies [BTreeSet<string>, BTreeSet<Card>];
+	const args6: Argument[] = [Fmt.arg(args5[0], BTreeSet.Debug(Char.Debug).fmt), Fmt.arg(args5[1], BTreeSet.Debug(impl11).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const seen: HashSet<Card, RandomState> = Iter.collectHashSet(Iter.cloned(BTreeSet.iter(hand), impl10), impl13, {
+		...impl16,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 2,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::keys::Card",
+		identity: "0b1a77e45e3b94332805d490d2326cf6",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v4!: Arguments;
+	const args7: [boolean, boolean] = [HashSet.containsBorrowed(seen, {
+		suit: ("Clubs" satisfies Suit) as Suit,
+		rank: 3
+	} satisfies Card, { borrow: (value: Card) => {
+		return value;
+	} }, impl13, {
+		...impl16,
+		isEq: true
+	}, RandomState.BuildHasher), HashSet.containsBorrowed(seen, {
+		suit: ("Hearts" satisfies Suit) as Suit,
+		rank: 3
+	} satisfies Card, { borrow: (value: Card) => {
+		return value;
+	} }, impl13, {
+		...impl16,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [boolean, boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let bySuit: BTreeMap<Suit, number[]> = BTreeMap.new(impl6) satisfies BTreeMap<Suit, number[]>;
+	loop: for (const item of hand) {
+		const card: Card = item;
+		Vec.push(BTreeMap.orDefaultValue(BTreeMap.entry(bySuit, card.suit), Vec.Default<number>({
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})), card.rank);
+	}
+	let words: HashMap<RustString, number | bigint, RandomState> = HashMap.new(RustString.Hash, {
+		...RustString.PartialEq,
+		isEq: true
+	}, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, usize)",
+		identity: "8520165dd78b244a1e6e808a89c5b167",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<RustString, number | bigint, RandomState>;
+	loop2: for (const item2 of Str.split("a b a c b a", " ")) {
+		const word: string = item2;
+		const place: Ref<number | bigint> = HashMap.orInsert(HashMap.entry(words, RustString.from(word)), 0);
+		place.v = Usize.add(place.v, 1, panicSite0);
+	}
+	let counted: [RustString, number | bigint][] = Iter.collectVec(HashMap.iter(words), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&alloc::string::String, &usize)",
+		identity: "de6fe781dfec558ddb2504133673ef8c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sort(counted, Tuple.PartialOrd<[RustString, number | bigint]>([RefRecord.sharedPartialOrd(RustString.PartialOrd), RefRecord.sharedPartialOrd(Usize.PartialOrd)]), {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&alloc::string::String, &usize)",
+		identity: "de6fe781dfec558ddb2504133673ef8c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v5!: Arguments;
+	const args9: [BTreeMap<Suit, number[]>, [RustString, number | bigint][]] = [bySuit, counted] satisfies [BTreeMap<Suit, number[]>, [RustString, number | bigint][]];
+	const args10: Argument[] = [Fmt.arg(args9[0], BTreeMap.Debug(impl3, Vec.Debug(U8.Debug)).fmt), Fmt.arg(args9[1], Vec.Debug(Tuple.Debug<[RustString, number | bigint]>([RustString.Debug, Usize.Debug])).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+function borrowed(): undefined {
+	let hashMap: HashMap<Name, number, BuildHasherDefault> = HashMap.Default<Name, number, BuildHasherDefault>(BuildHasherDefault.Default, impl20, {
+		...impl23,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}), {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(testground::keys::Name, i32)",
+		identity: "f019d05b41ea2183c40b8b998f559227",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE).default() satisfies HashMap<Name, number, BuildHasherDefault>;
+	HashMap.insert(hashMap, { 0: RustString.from("alpha") } satisfies Name, 10);
+	let value!: Ref<number>;
+	let patternValue: Option<Ref<number>> = HashMap.getMutBorrowed(hashMap, "alpha", impl25, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}));
+	if (true && patternValue !== null && (value = patternValue, true)) {
+		value.v = I32.add(value.v, 2, panicSite1);
+	}
+	let v!: Arguments;
+	const args: [Option<number>, boolean] = [HashMap.getBorrowed(hashMap, "alpha", impl25, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	})), HashMap.containsKeyBorrowed(hashMap, "beta", impl25, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}))] satisfies [Option<number>, boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Option<[Name, number]>] = [HashMap.removeEntryBorrowed(hashMap, "alpha", impl25, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}))] satisfies [Option<[Name, number]>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[Name, number]>([impl18, I32.Debug])).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let hashSet: HashSet<Name, BuildHasherDefault> = HashSet.Default<Name, BuildHasherDefault>(BuildHasherDefault.Default, impl20, {
+		...impl23,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::keys::Name",
+		identity: "cb5d241ed601b8e49b5cdd205dfb4513",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE).default() satisfies HashSet<Name, BuildHasherDefault>;
+	HashSet.insert(hashSet, { 0: RustString.from("beta") } satisfies Name);
+	let v3!: Arguments;
+	const args5: [Option<Name>, boolean] = [HashSet.getBorrowed(hashSet, "beta", impl25, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	})), HashSet.containsBorrowed(hashSet, "beta", impl25, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}))] satisfies [Option<Name>, boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(impl18).fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [boolean] = [HashSet.removeBorrowed(hashSet, "beta", impl25, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}))] satisfies [boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let treeMap: BTreeMap<Name, number> = BTreeMap.from([[{ 0: RustString.from("gamma") } satisfies Name, 20] satisfies [Name, number]] satisfies [Name, number][], impl21, {
+		...impl23,
+		isEq: true
+	}, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(testground::keys::Name, i32)",
+		identity: "f019d05b41ea2183c40b8b998f559227",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let value2!: Ref<number>;
+	let patternValue2: Option<Ref<number>> = BTreeMap.getMutBorrowed(treeMap, "gamma", impl25, Str.Ord);
+	if (true && patternValue2 !== null && (value2 = patternValue2, true)) {
+		value2.v = I32.add(value2.v, 3, panicSite2);
+	}
+	let v5!: Arguments;
+	const args9: [Option<number>, boolean] = [BTreeMap.getBorrowed(treeMap, "gamma", impl25, Str.Ord), BTreeMap.containsKeyBorrowed(treeMap, "delta", impl25, Str.Ord)] satisfies [Option<number>, boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Option<[Name, number]>] = [BTreeMap.removeEntryBorrowed(treeMap, "gamma", impl25, Str.Ord)] satisfies [Option<[Name, number]>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Tuple.Debug<[Name, number]>([impl18, I32.Debug])).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let treeSet: BTreeSet<Name> = BTreeSet.from([{ 0: RustString.from("delta") } satisfies Name] satisfies Name[], impl21, impl24, {
+		...impl23,
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::keys::Name",
+		identity: "cb5d241ed601b8e49b5cdd205dfb4513",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v7!: Arguments;
+	const args13: [Option<Name>, boolean] = [BTreeSet.getBorrowed(treeSet, "delta", impl25, Str.Ord), BTreeSet.containsBorrowed(treeSet, "delta", impl25, Str.Ord)] satisfies [Option<Name>, boolean];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(impl18).fmt), Fmt.arg(args13[1], Bool.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [boolean] = [BTreeSet.removeBorrowed(treeSet, "delta", impl25, Str.Ord)] satisfies [boolean];
+	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}
+function sides(): undefined {
+	let map: HashMap<Sided, number, RandomState> = HashMap.new(impl28, {
+		...impl26,
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "(testground::keys::Sided, i32)",
+		identity: "a30f7cfa02d2aec0301fe51bd78bb8cc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<Sided, number, RandomState>;
+	HashMap.insert(map, { 0: "stored" } satisfies Sided, 10);
+	let v!: Arguments;
+	const args: [Option<number>] = [HashMap.insert(map, { 0: "inserted" } satisfies Sided, 11)] satisfies [Option<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["insert ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Option<number>] = [HashMap.getBorrowed(map, { 0: "got" } satisfies Sided, { borrow: (value: Sided) => {
+		return value;
+	} }, impl28, {
+		...impl26,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [Option<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["get ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean] = [HashMap.containsKeyBorrowed(map, { 0: "asked" } satisfies Sided, { borrow: (value: Sided) => {
+		return value;
+	} }, impl28, {
+		...impl26,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["contains ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const place: Ref<number> = HashMap.orInsert(HashMap.entry(map, { 0: "entered" } satisfies Sided), 0);
+	place.v = I32.add(place.v, 1, panicSite3);
+	let v4!: Arguments;
+	const args7: [Option<number>] = [HashMap.removeBorrowed(map, { 0: "removed" } satisfies Sided, { borrow: (value: Sided) => {
+		return value;
+	} }, impl28, {
+		...impl26,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [Option<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["remove ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let set: HashSet<Sided, RandomState> = HashSet.from([{ 0: "member" } satisfies Sided] satisfies Sided[], impl28, {
+		...impl26,
+		isEq: true
+	}, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::keys::Sided",
+		identity: "3b4b1f121d7cf1c307d735afeef89dd5",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v5!: Arguments;
+	const args9: [boolean, boolean] = [HashSet.containsBorrowed(set, { 0: "sought" } satisfies Sided, { borrow: (value: Sided) => {
+		return value;
+	} }, impl28, {
+		...impl26,
+		isEq: true
+	}, RandomState.BuildHasher), HashSet.insert(set, { 0: "again" } satisfies Sided)] satisfies [boolean, boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"set ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+function optionValues(): undefined {
+	let scores: HashMap<string, Option<number>, RandomState> = HashMap.from([["ada", some(3)] satisfies [string, Option<number>], ["bob", null] satisfies [string, Option<number>]] satisfies [string, Option<number>][], Str.Hash, {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 4,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, core::option::Option<u32>)",
+		identity: "6e9b31019259067004571aa381b7d47c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v!: Arguments;
+	const args: [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>] = [
+		HashMap.getBorrowed(scores, "ada", { borrow: (value: string) => {
+			return value;
+		} }, Str.Hash, {
+			...Str.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher),
+		HashMap.getBorrowed(scores, "bob", { borrow: (value: string) => {
+			return value;
+		} }, Str.Hash, {
+			...Str.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher),
+		HashMap.getBorrowed(scores, "cy", { borrow: (value: string) => {
+			return value;
+		} }, Str.Hash, {
+			...Str.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher)
+	] satisfies [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Option.Debug(Option.Debug(U32.Debug)).fmt),
+		Fmt.arg(args[1], Option.Debug(Option.Debug(U32.Debug)).fmt),
+		Fmt.arg(args[2], Option.Debug(Option.Debug(U32.Debug)).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let slot!: Ref<Option<number>>;
+	let patternValue: Option<Ref<Option<number>>> = HashMap.getMutBorrowed(scores, "bob", { borrow: (value: string) => {
+		return value;
+	} }, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher);
+	if (true && patternValue !== null && (slot = unwrapSome<Ref<Option<number>>>(patternValue), true)) {
+		const value: Option<number> = some(7);
+		slot.v = value;
+	}
+	let v2!: Arguments;
+	const args3: [Option<number>] = [Option.flatten(Option.copied(HashMap.getBorrowed(scores, "bob", { borrow: (value: string) => {
+		return value;
+	} }, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher)))] satisfies [Option<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const nested: Option<Option<number>>[] = Vec.made([
+		null,
+		some(null),
+		some(some(4))
+	] satisfies Option<Option<number>>[], {
+		size: 2,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 2n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<core::option::Option<u8>>",
+		identity: "a82d29cdceefdc1b21af53d2af606828",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	loop: for (const item of nested) {
+		const value2: Option<Option<number>> = item;
+		let matched: boolean = false;
+		if (!matched && true && value2 === null) {
+			matched = true;
+			print(Fmt.compose(["none\n"], [], []));
+		}
+		if (!matched && true && value2 !== null && true && unwrapSome<Option<number>>(value2) === null) {
+			matched = true;
+			print(Fmt.compose(["some none\n"], [], []));
+		}
+		let inner!: number;
+		if (!matched && true && value2 !== null && true && unwrapSome<Option<number>>(value2) !== null && (inner = unwrapSome<number>(unwrapSome<Option<number>>(value2)), true)) {
+			matched = true;
+			let v3!: Arguments;
+			const args5: [number] = [inner] satisfies [number];
+			const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["some some ", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	const units: Option<undefined>[] = Vec.made([
+		some(void 0),
+		null,
+		some(void 0)
+	] satisfies Option<undefined>[], {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<()>",
+		identity: "c59288af546e5a4653c98473b193893e",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [number | bigint, number | bigint, Option<Option<number>>[], Option<undefined>[]] = [
+		IntegerCrossing.wideHybrid(Iter.count(Iter.flattenInto<Option<number>, number>(Iter.flattenInto<Option<Option<number>>, Option<number>>(Vec.iter(nested), "keeps", Option.iter, { kind: "atMostOne" }), "keeps", Option.iter, { kind: "atMostOne" }), void 0, panicSite4)),
+		IntegerCrossing.wideHybrid(Iter.count(Iter.filter(Vec.iter(units), (unit: Option<undefined>): boolean => {
+			return Option.isSome(unit);
+		}), void 0, panicSite5)),
+		nested,
+		units
+	] satisfies [number | bigint, number | bigint, Option<Option<number>>[], Option<undefined>[]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[2], Vec.Debug(Option.Debug(Option.Debug(U8.Debug))).fmt),
+		Fmt.arg(args7[0], Usize.Display.fmt),
+		Fmt.arg(args7[3], Vec.Debug(Option.Debug(Unit.Debug)).fmt),
+		Fmt.arg(args7[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let ordered: BTreeMap<number, Option<Option<string>>> = BTreeMap.from([
+		[2, some(null)] satisfies [number, Option<Option<string>>],
+		[1, some(some("one"))] satisfies [number, Option<Option<string>>],
+		[3, null] satisfies [number, Option<Option<string>>]
+	] satisfies [number, Option<Option<string>>][], U8.Ord, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "(u8, core::option::Option<core::option::Option<&str>>)",
+		identity: "f6a3806ce8a563147d57f3fda0d1e7d3",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v5!: Arguments;
+	const args9: [Option<Option<Option<string>>>, BTreeMap<number, Option<Option<string>>>] = [BTreeMap.removeBorrowed(ordered, 2, { borrow: (value: number) => {
+		return value;
+	} }, U8.Ord), ordered] satisfies [Option<Option<Option<string>>>, BTreeMap<number, Option<Option<string>>>];
+	const args10: Argument[] = [Fmt.arg(args9[1], BTreeMap.Debug(U8.Debug, Option.Debug(Option.Debug(Str.Debug))).fmt), Fmt.arg(args9[0], Option.Debug(Option.Debug(Option.Debug(Str.Debug))).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let queue: VecDeque<Option<number>> = VecDeque.new({
+		size: 2,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<i8>",
+		identity: "a2649a98f0a75ea2d8389fb5ac18f762",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	}) satisfies VecDeque<Option<number>>;
+	VecDeque.pushBack(queue, null);
+	VecDeque.pushFront(queue, some(-1));
+	let v6!: Arguments;
+	const args11: [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>] = [
+		VecDeque.popBack(queue),
+		VecDeque.popBack(queue),
+		VecDeque.popBack(queue)
+	] satisfies [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Option.Debug(Option.Debug(I8.Debug)).fmt),
+		Fmt.arg(args11[1], Option.Debug(Option.Debug(I8.Debug)).fmt),
+		Fmt.arg(args11[2], Option.Debug(Option.Debug(I8.Debug)).fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	return;
+}
+function added<T>(left: T, right: T, dictionary1: {
+	readonly add: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: T = left;
+					live2 = false;
+					return dictionary1.add(s, right, panicSite6);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			}
+		}
+	}
+}
+function wrappingWitness(): number {
+	return added<number>(20, 22, { add: U8.wrappingAdd });
+}
+function checkedWitness(): number {
+	return Iter.sum(Vec.intoIter<number>([40, 2] satisfies number[], void 0, "positional"), U8);
+}
+function operators(): undefined {
+	const hashLeft: HashSet<number, RandomState> = HashSet.from([
+		1,
+		2,
+		3
+	] satisfies number[], I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	const hashRight: HashSet<number, RandomState> = HashSet.from([
+		2,
+		3,
+		4
+	] satisfies number[], I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	loop: for (const item of [
+		{ bitand: (left: HashSet<number, RandomState>, right: HashSet<number, RandomState>) => {
+			return Iter.collectHashSet(Iter.cloned(HashSet.intersection(left, right), I32.Clone), I32.Hash, {
+				...I32.PartialEq,
+				isEq: true
+			}, RandomState.Default, RandomState.BuildHasher, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, HashMap.WIDE);
+		} }.bitand(hashLeft, hashRight),
+		{ bitor: (left: HashSet<number, RandomState>, right: HashSet<number, RandomState>) => {
+			return Iter.collectHashSet(Iter.cloned(HashSet.union(left, right), I32.Clone), I32.Hash, {
+				...I32.PartialEq,
+				isEq: true
+			}, RandomState.Default, RandomState.BuildHasher, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, HashMap.WIDE);
+		} }.bitor(hashLeft, hashRight),
+		{ bitxor: (left: HashSet<number, RandomState>, right: HashSet<number, RandomState>) => {
+			return Iter.collectHashSet(Iter.cloned(HashSet.symmetricDifference(left, right), I32.Clone), I32.Hash, {
+				...I32.PartialEq,
+				isEq: true
+			}, RandomState.Default, RandomState.BuildHasher, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, HashMap.WIDE);
+		} }.bitxor(hashLeft, hashRight),
+		{ sub: (left: HashSet<number, RandomState>, right: HashSet<number, RandomState>) => {
+			return Iter.collectHashSet(Iter.cloned(HashSet.difference(left, right), I32.Clone), I32.Hash, {
+				...I32.PartialEq,
+				isEq: true
+			}, RandomState.Default, RandomState.BuildHasher, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, HashMap.WIDE);
+		} }.sub(hashLeft, hashRight)
+	] satisfies HashSet<number, RandomState>[]) {
+		const result: HashSet<number, RandomState> = item;
+		let values: number[] = Iter.collectVec(HashSet.iter(result), void 0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		Vec.sort(values, I32.PartialOrd, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		let v!: Arguments;
+		const args: [number[]] = [values] satisfies [number[]];
+		const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+		v = Fmt.compose(["", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	const treeLeft: BTreeSet<number> = BTreeSet.from([
+		1,
+		2,
+		3
+	] satisfies number[], I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const treeRight: BTreeSet<number> = BTreeSet.from([
+		2,
+		3,
+		4
+	] satisfies number[], I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [BTreeSet<number>, BTreeSet<number>, BTreeSet<number>, BTreeSet<number>] = [
+		{ bitand: (left: BTreeSet<number>, right: BTreeSet<number>) => {
+			return Iter.collectBTreeSet(Iter.cloned(BTreeSet.intersection(left, right), I32.Clone), I32.Ord, I32.PartialOrd, {
+				...I32.PartialEq,
+				isEq: true
+			}, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} }.bitand(treeLeft, treeRight),
+		{ bitor: (left: BTreeSet<number>, right: BTreeSet<number>) => {
+			return Iter.collectBTreeSet(Iter.cloned(BTreeSet.union(left, right), I32.Clone), I32.Ord, I32.PartialOrd, {
+				...I32.PartialEq,
+				isEq: true
+			}, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} }.bitor(treeLeft, treeRight),
+		{ bitxor: (left: BTreeSet<number>, right: BTreeSet<number>) => {
+			return Iter.collectBTreeSet(Iter.cloned(BTreeSet.symmetricDifference(left, right), I32.Clone), I32.Ord, I32.PartialOrd, {
+				...I32.PartialEq,
+				isEq: true
+			}, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} }.bitxor(treeLeft, treeRight),
+		{ sub: (left: BTreeSet<number>, right: BTreeSet<number>) => {
+			return Iter.collectBTreeSet(Iter.cloned(BTreeSet.difference(left, right), I32.Clone), I32.Ord, I32.PartialOrd, {
+				...I32.PartialEq,
+				isEq: true
+			}, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} }.sub(treeLeft, treeRight)
+	] satisfies [BTreeSet<number>, BTreeSet<number>, BTreeSet<number>, BTreeSet<number>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], BTreeSet.Debug(I32.Debug).fmt),
+		Fmt.arg(args3[1], BTreeSet.Debug(I32.Debug).fmt),
+		Fmt.arg(args3[2], BTreeSet.Debug(I32.Debug).fmt),
+		Fmt.arg(args3[3], BTreeSet.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number] = [wrappingWitness(), checkedWitness()] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt), Fmt.arg(args5[1], U8.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function main(): undefined {
+	derived();
+	borrowed();
+	sides();
+	optionValues();
+	operators();
+	return;
+}
+export const impl1 = { clone: (arg0: Suit, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Suit): Suit => {
+	return value;
+} };
+export const impl3 = { fmt: (arg0: Suit, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl8 = { eq: (arg0: Suit, arg1: Suit, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl5 = { hash: <__H>(arg0: Suit, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export const impl9 = { partialCmp: (arg0: Suit, arg1: Suit, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl6 = { cmp: (arg0: Suit, arg1: Suit) => {
+	return cmp(arg0, arg1);
+} };
+export const impl10 = { clone: (arg0: Card, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl11 = { fmt: (arg0: Card, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl16 = { eq: (arg0: Card, arg1: Card, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl13 = { hash: <__H>(arg0: Card, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash2(arg0, arg1, drop0);
+} };
+export const impl17 = { partialCmp: (arg0: Card, arg1: Card, _at?: Location) => {
+	return partialCmp2(arg0, arg1);
+} };
+export const impl14 = { cmp: (arg0: Card, arg1: Card) => {
+	return cmp2(arg0, arg1);
+} };
+export const impl18 = { fmt: (arg0: Name, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl23 = { eq: (arg0: Name, arg1: Name, _at?: Location) => {
+	return eq3(arg0, arg1);
+} };
+export const impl20 = { hash: <__H>(arg0: Name, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash3(arg0, arg1, drop0);
+} };
+export const impl24 = { partialCmp: (arg0: Name, arg1: Name, _at?: Location) => {
+	return partialCmp3(arg0, arg1);
+} };
+export const impl21 = { cmp: (arg0: Name, arg1: Name) => {
+	return cmp3(arg0, arg1);
+} };
+export const impl25 = { borrow: (arg0: Name) => {
+	return borrow(arg0);
+} };
+export const impl26 = { eq: (arg0: Sided, arg1: Sided, _at?: Location) => {
+	return eq4(arg0, arg1);
+} };
+export const impl28 = { hash: <H>(arg0: Sided, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash4(arg0, arg1, drop0);
+} };

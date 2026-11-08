@@ -1,45 +1,37 @@
-//! A trait of the crate's is a protocol its impls' witnesses conform to: its `Value` is the
-//! trait's `Self`, and each method is a static requirement taking the receiver first, and last
-//! the drop of each of its own type parameters whose values it may drop (`generics/methods.rs`).
-//! Each type parameter and associated type of the trait is an associated type of the protocol,
+//! A trait of the crate's is a protocol its impl witnesses conform to. Its `Value` is `Self`, and
+//! each method is a static requirement. Method const parameters are generic `ConstValue` types.
+//! Each trait type parameter and associated type is an associated type of the protocol,
 //! beside the witness of each bound the trait or an associated type declares that is no marker
 //! (`witnesses/associated.rs`), and each associated constant is a static requirement that makes
 //! it. Its default methods and constants are an extension of the protocol, in which the witness of
 //! the trait's own bound is `Self`, so a default calls the methods of whichever impl it is the
 //! default of. A default handed the trait's constants or layouts is declared beside the
 //! requirement it meets, which each impl that takes it writes, handing it what it gives the trait
-//! and what its record holds (`defaults.rs`); where a default holds a value of `Self` or a trait
-//! type parameter, each witness drops one (`_dropValue` or `_drop<Parameter>`).
+//! and what its record holds (`defaults.rs`). A default drops held values through its witness.
+//! A Rust associated type named `Value` takes a private stable name to avoid the protocol's name.
 
 use std::collections::BTreeSet;
 
 use rydshift_ir::generics::{GenericParamKind, ProjectionEquality, TraitRef};
 use rydshift_ir::host::HostProtocol;
 use rydshift_ir::host::swift::conformance::ConformanceKind;
-use rydshift_ir::item::{AssociatedConstantDeclaration, RequirementCaller, Trait, TraitMethod};
+use rydshift_ir::item::{AssociatedConstantDeclaration, RequirementCaller, Trait};
 use rydshift_ir::symbol::SpanId;
 
-use super::inout::requirement_place;
 use super::shims::requirement_shim;
 use super::{Member, Placed};
 use crate::SwiftCodegen;
-use crate::body::locations::CALLER;
-use crate::drops::glues::{
-    VALUE, drop_glue_parameter, drops_parameter, drops_self, drops_trait_parameter,
-};
+use crate::drops::glues::{VALUE, drops_self, drops_trait_parameter};
 use crate::generics::callables::{ErasedOf, erased};
-use crate::generics::{drop_glue_value_name, own_bound};
-use crate::runtime::{Runtime, panics};
-use crate::swift::{
-    Declaration, Function as SwiftFunction, Param, Relation, Requirement, Type as SwiftType,
-};
-use crate::types::parameter;
+use crate::generics::own_bound;
+use crate::swift::{Declaration, Param, Relation, Requirement, Type as SwiftType};
 use crate::witnesses::associated::{
     associated_bound_member, associated_drop, bound_member, copied,
 };
 
 mod declarations;
 mod names;
+mod requirements;
 
 use declarations::{associated_type, static_requirement};
 
@@ -163,15 +155,12 @@ impl<'ir> SwiftCodegen<'ir> {
             .iter()
             .filter(|param| !param.id.is_self && drops_trait_parameter(trait_item, &param.id))
             .map(|param| {
-                SwiftCodegen::default_parameter_glue_declaration(
-                    &name,
-                    &self.parameter_name(&param.id),
-                )
+                SwiftCodegen::member_glue_declaration(&name, &self.parameter_name(&param.id))
             })
             .collect();
         let mut associated_glues = Vec::new();
         for associated in &trait_item.associated_types {
-            if copied(associated) {
+            if copied(associated) || associated.has_own_generics {
                 continue;
             }
             let Some(associated_name) = self.associated_name(&associated.id) else {
@@ -181,7 +170,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            associated_glues.push(SwiftCodegen::associated_glue_declaration(
+            associated_glues.push(SwiftCodegen::member_glue_declaration(
                 &name,
                 &associated_name,
             ));
@@ -246,6 +235,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 drops.push(static_requirement(
                     associated_drop(&self.parameter_name(&param.id)),
                     vec![Param {
+                        escaping: true,
                         label: None,
                         name: "param0".to_owned(),
                         ty: SwiftType::named(&self.parameter_name(&param.id), &[]),
@@ -256,6 +246,11 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         }
         for declaration in &trait_item.associated_types {
+            // A type generic over parameters of its own has no form among a protocol's
+            // associated types: each use of it is the impl's own, at the arguments it names.
+            if declaration.has_own_generics {
+                continue;
+            }
             let Some(name) = self.associated_name(&declaration.id) else {
                 self.error(
                     place,
@@ -387,116 +382,5 @@ impl<'ir> SwiftCodegen<'ir> {
             Vec::new(),
             self.swift_type(&constant.ty, Some(span))?,
         ))
-    }
-
-    /// The requirement of the protocol of `trait_item` `method` is: generic at the method's own
-    /// type parameters and the witnesses of its bounds, numbered after the trait's as a default
-    /// method numbers them, then handed the drop of each of its own type parameters whose values
-    /// it may drop, so an impl's method and the default both meet it.
-    pub(super) fn requirement(
-        &self,
-        method: &'ir TraitMethod,
-        trait_item: &'ir Trait,
-    ) -> Option<Declaration> {
-        let parent = &trait_item.generics;
-        let mut functions = erased(parent, ErasedOf::Parent);
-        functions.extend(erased(&method.generics, ErasedOf::Function));
-        let previous = self.erased.replace(functions);
-        let bounds = parent
-            .bounds
-            .iter()
-            .chain(&method.generics.bounds)
-            .cloned()
-            .enumerate()
-            .collect();
-        let outer = self.bounds.replace(bounds);
-        let declared = self.declared_requirement(method, trait_item);
-        self.erased.replace(previous);
-        self.bounds.replace(outer);
-        declared
-    }
-
-    fn declared_requirement(
-        &self,
-        method: &'ir TraitMethod,
-        trait_item: &'ir Trait,
-    ) -> Option<Declaration> {
-        let parent = &trait_item.generics;
-        let span = self.symbol_span(method.symbol);
-        let Some(place) = span else {
-            self.error_unplaced("rydshift: a method of a trait with no place in the source");
-            return None;
-        };
-        let mut witnesses = self.type_parameters(&method.generics);
-        self.bound_witnesses(&method.generics, parent.bounds.len(), place, &mut witnesses)?;
-        let dropped = self.method_dropped(trait_item, &method.generics);
-        for param in &dropped {
-            witnesses.add_drop_glue(&param.id);
-        }
-        let Some(name) = self.symbol_name(method.symbol) else {
-            self.error_unplaced("rydshift: a method the symbol table does not name");
-            return None;
-        };
-        let mut params = Vec::new();
-        for (position, ty) in method.params.iter().enumerate() {
-            let passed = requirement_place(method, position);
-            params.push(Param {
-                escaping: true,
-                label: None,
-                name: format!("param{position}"),
-                ty: match passed {
-                    Some(pointee) => self.swift_inout_type(pointee, span)?,
-                    None => self.swift_type(ty, span)?,
-                },
-                inout: passed.is_some(),
-            });
-        }
-        params.extend(witnesses.params);
-        // What each call hands the impl that meets the method, for the types its own type
-        // parameters build that it sorts by.
-        let (required_generics, required) =
-            Self::required_params(&self.required_layouts(method.symbol));
-        witnesses.generics.extend(required_generics);
-        params.extend(required);
-        // The value of each of the method's own const parameters, which each call hands.
-        for param in &method.generics.params {
-            if let GenericParamKind::Const(ty) = &param.kind {
-                params.push(Param {
-                    escaping: true,
-                    label: None,
-                    name: parameter(&param.id),
-                    ty: self.swift_type(ty, span)?,
-                    inout: false,
-                });
-            }
-        }
-        for param in dropped {
-            params.push(Param {
-                escaping: true,
-                label: None,
-                name: drop_glue_value_name(&param.id),
-                ty: SwiftType::Metatype(Box::new(drop_glue_parameter(&param.id))),
-                inout: false,
-            });
-        }
-        if method.caller.handed() {
-            params.push(Param {
-                escaping: true,
-                label: None,
-                name: CALLER.to_owned(),
-                ty: Runtime::Location.ty(Vec::new()),
-                inout: false,
-            });
-        }
-        Some(Declaration::Function(SwiftFunction {
-            name,
-            is_static: true,
-            generics: witnesses.generics,
-            params,
-            throws: Some(panics()),
-            output: self.swift_type(&method.output, span)?,
-            requirements: witnesses.requirements,
-            body: None,
-        }))
     }
 }

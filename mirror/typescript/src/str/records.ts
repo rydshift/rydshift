@@ -9,6 +9,14 @@ import { failed, pad as padFormatter, writeChar as writeCharFormatter, writeStrF
 import { writeStr as writeStrHasher } from "../hash/hash.ts";
 import { compare } from "./str.ts";
 import { from as fromRustString } from "../string/basics.ts";
+import type { Location } from "../lang/location.ts";
+import type { Integer } from "../num/integer/spec.ts";
+import type { RangeBounds } from "../ops/range.ts";
+import { sliceRange } from "./str.ts";
+
+export const IndexStr = {
+  index: (left: string, right: RangeBounds<Integer>, at?: Location) => sliceRange(left, right, at),
+};
 
 export const PartialEqStr = { eq: (left: string, right: string) => left === right } satisfies PartialEq<string>;
 

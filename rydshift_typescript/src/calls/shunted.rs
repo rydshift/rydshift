@@ -171,19 +171,15 @@ impl<'a> TsCodegen<'_, 'a> {
         let record = self.trait_record(proof, span)?;
         let stepped = Type::Std(StdType::Iterator, vec![item.clone()]);
         let iterating = Proof {
-            trait_ref: TraitRef {
-                trait_id: TraitId::Std(StdTrait::Iterator),
-                self_ty: stepped.clone(),
-                arguments: Vec::new(),
-            },
-            source: ProofSource::Standard,
-            type_arguments: Vec::new(),
-            const_arguments: Vec::new(),
-            nested: Vec::new(),
-            supertraits: Vec::new(),
-            layouts: None,
-            eq: rydshift_ir::call::EqCapability::No,
-            trusted: rydshift_ir::call::TrustedCapability::No,
+            overflow: proof.overflow,
+            ..Proof::standard(
+                TraitRef {
+                    trait_id: TraitId::Std(StdTrait::Iterator),
+                    self_ty: stepped.clone(),
+                    arguments: Vec::new(),
+                },
+                Vec::new(),
+            )
         };
         // The shunt owns the iterator it shunts, which its drop drops what that still holds of.
         let arguments = vec![

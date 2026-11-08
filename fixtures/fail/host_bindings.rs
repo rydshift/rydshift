@@ -19,10 +19,14 @@ pub struct Unsettled {
 }
 
 pub fn hold(promise: &Unsettled) -> bool {
-//~^ ERROR rydshift: the crate's promise future names what it settles to
+    //~^ ERROR rydshift: the crate's promise future names what it settles to
     let _ = promise;
     //~^ ERROR rydshift: the crate's promise future names what it settles to
     true
+}
+
+pub struct Place {
+    pub x: u32,
 }
 
 #[cfg_attr(rydshift, rydshift_tool::web(dom_exception = "SyntaxError"))]
@@ -64,7 +68,7 @@ pub enum Pace {
 
 #[cfg_attr(rydshift, rydshift_tool::web(detected))]
 pub struct Lone<T> {
-//~^ ERROR rydshift: a detected value is a struct of the feature's token and the value
+    //~^ ERROR rydshift: a detected value is a struct of the feature's token and the value
     pub value: T,
 }
 
@@ -84,22 +88,27 @@ pub struct Corner {
 pub enum Either {
     #[cfg_attr(rydshift, rydshift_tool::web(value = "thing"))]
     Thing(Thing),
-    //~^ ERROR rydshift: a variant of a union says how it is told: `rydshift_tool::web(instance_of = "..")` or `type_of`
+    //~^ ERROR rydshift: a variant of a union is told apart by the type it holds, and takes no host attribute
     Text(String),
 }
 
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 pub enum Pair {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     Both(String, String),
     //~^ ERROR rydshift: a variant of a union holds one value
 }
 
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
-pub enum Untold {
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "Thing"))]
-    Thing(Thing),
+pub enum Proved {
+    Proof(Proof),
+    //~^ ERROR rydshift: a variant of a union holds a value of the platform, and `Proof` is none
     Text(String),
+}
+
+#[cfg_attr(rydshift, rydshift_tool::web(union))]
+pub enum Untold {
+    First(Point),
+    Second(Point),
 }
 
 #[cfg_attr(rydshift, rydshift_tool::web(exceptions))]
@@ -134,32 +143,32 @@ pub struct JsFunction {
 impl Thing {
     #[cfg_attr(rydshift, rydshift_tool::web(getter = "size"))]
     pub fn size() -> u32 {
-    //~^ ERROR rydshift: this host binding does not take the parameters its operation does
+        //~^ ERROR rydshift: this host binding does not take the parameters its operation does
         0
     }
 
     #[cfg_attr(rydshift, rydshift_tool::web(method = "log", variadic))]
     pub fn log(&self, last: u32) {
-    //~^ ERROR rydshift: a variadic host binding takes a slice last
+        //~^ ERROR rydshift: a variadic host binding takes a slice last
         let _ = last;
         match self.absent {}
     }
 
     #[cfg_attr(rydshift, rydshift_tool::web(method = "parse", throws))]
     pub fn parse(&self) -> u32 {
-    //~^ ERROR rydshift: a host binding that throws gives a `Result`
+        //~^ ERROR rydshift: a host binding that throws gives a `Result`
         match self.absent {}
     }
 
     #[cfg_attr(rydshift, rydshift_tool::web(method = "load", promise))]
     pub fn load(&self) -> u32 {
-    //~^ ERROR rydshift: a host binding of a promise gives the crate's promise future
+        //~^ ERROR rydshift: a host binding of a promise gives the crate's promise future
         match self.absent {}
     }
 
     #[cfg_attr(rydshift, rydshift_tool::web(method = "check", throws))]
     pub fn check(&self) -> Result<u32, u32> {
-    //~^ ERROR rydshift: `u32` is not what a binding that throws gives: exceptions, one exception or `JsError`
+        //~^ ERROR rydshift: `u32` is not what a binding that throws gives: exceptions, one exception or `JsError`
         match self.absent {}
     }
 
@@ -170,7 +179,7 @@ impl Thing {
 
     #[cfg_attr(rydshift, rydshift_tool::web(detect_global = "Thing"))]
     pub fn detect(&self) -> bool {
-    //~^ ERROR rydshift: feature detection gives `Option` of a token whose fields are all `()`
+        //~^ ERROR rydshift: feature detection gives `Option` of a token whose fields are all `()`
         match self.absent {}
     }
 
@@ -180,10 +189,11 @@ impl Thing {
         match self.absent {}
     }
 
-    #[cfg_attr(rydshift, rydshift_tool::web(method = "wide"))]
-    pub fn wide(&self, wide: u128) {
-    //~^ ERROR rydshift: a value of `u128` does not cross to the platform
-        let _ = wide;
+    // A struct of the crate no attribute says the platform form of.
+    #[cfg_attr(rydshift, rydshift_tool::web(method = "placed"))]
+    pub fn placed(&self, place: Place) {
+        //~^ ERROR rydshift: a value of `Place` does not cross to the platform
+        let _ = place;
         match self.absent {}
     }
 
@@ -219,21 +229,21 @@ impl Thing {
 
     #[cfg_attr(rydshift, rydshift_tool::web(method = "run"))]
     pub fn unproven(&self, mode: Unproven<String>) {
-    //~^ ERROR rydshift: `u8` is not a feature's token
+        //~^ ERROR rydshift: `u8` is not a feature's token
         let _ = mode;
         match self.absent {}
     }
 
     #[cfg_attr(rydshift, rydshift_tool::web(method = "place"))]
     pub fn place(&self, corner: Corner, scale: f64) {
-    //~^ ERROR rydshift: an operation's arguments are the last parameter of its binding, and nothing else holds them
+        //~^ ERROR rydshift: an operation's arguments are the last parameter of its binding, and nothing else holds them
         let _ = (corner, scale);
         match self.absent {}
     }
 
     #[cfg_attr(rydshift, rydshift_tool::web(method = "corner"))]
     pub fn corner(&self) -> Corner {
-    //~^ ERROR rydshift: an operation's arguments are the last parameter of its binding, and nothing else holds them
+        //~^ ERROR rydshift: an operation's arguments are the last parameter of its binding, and nothing else holds them
         match self.absent {}
     }
 
@@ -249,15 +259,21 @@ impl Thing {
         match self.absent {}
     }
 
+    #[cfg_attr(rydshift, rydshift_tool::web(method = "proved"))]
+    pub fn proved(&self, proved: Proved) {
+        let _ = proved;
+        match self.absent {}
+    }
+
     #[cfg_attr(rydshift, rydshift_tool::web(method = "give"))]
     pub fn give(&self) -> Untold {
-    //~^ ERROR rydshift: the platform gives `Untold`, which holds a union with a variant that cannot be told apart
+        //~^ ERROR rydshift: the platform gives `Untold`, which holds a union with members WebIDL calls indistinguishable, and nothing in its value tells which it is
         match self.absent {}
     }
 
     #[cfg_attr(rydshift, rydshift_tool::web(method = "raise"))]
     pub fn raise(&self, error: SyntaxError) {
-    //~^ ERROR rydshift: an exception crosses only as what a binding that throws gives
+        //~^ ERROR rydshift: an exception crosses only as what a binding that throws gives
         let _ = error;
         match self.absent {}
     }
@@ -269,33 +285,29 @@ impl Thing {
 
     #[cfg_attr(rydshift, rydshift_tool::web(runtime = "callback"))]
     pub fn listen(&self, closure: Box<dyn FnMut(Point)>) -> JsFunction {
-    //~^ ERROR rydshift: a closure the platform calls cannot take `Point`, which holds a dictionary
         let _ = closure;
         match self.absent {}
     }
 
     #[cfg_attr(rydshift, rydshift_tool::web(runtime = "callback"))]
     pub fn receive(&self, closure: Box<dyn FnMut(Untold)>) -> JsFunction {
-    //~^ ERROR rydshift: the platform gives `Untold`, which holds a union with a variant that cannot be told apart
+        //~^ ERROR rydshift: the platform gives `Untold`, which holds a union with members WebIDL calls indistinguishable, and nothing in its value tells which it is
         let _ = closure;
         match self.absent {}
     }
 
     #[cfg_attr(rydshift, rydshift_tool::web(method = "handlers"))]
     pub fn handlers(&self) -> Handlers {
-    //~^ ERROR rydshift: the platform gives `Handlers`, which holds a closure: a function of the platform's is a host function
         match self.absent {}
     }
 
     #[cfg_attr(rydshift, rydshift_tool::web(method = "proven"))]
     pub fn proven(&self) -> Proven {
-    //~^ ERROR rydshift: the platform gives `Proven`, which holds a feature's token: only detection makes one
         match self.absent {}
     }
 
     #[cfg_attr(rydshift, rydshift_tool::web(method = "prove"))]
     pub fn prove(&self, proven: &Proven) {
-    //~^ ERROR rydshift: `&Proven` holds a feature's token, which is never handed to the platform
         let _ = proven;
         match self.absent {}
     }

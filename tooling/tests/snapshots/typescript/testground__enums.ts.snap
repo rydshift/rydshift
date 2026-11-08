@@ -1,0 +1,3080 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I8, I32, I64, Isize, U8, U16, U32, U64, Usize, IntegerCrossing, F64, Bool, RustString, Fmt, Formatter, print, Vec, Mem, Cmp, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, Unit, ref, fieldRef, RefRecord, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, DiscriminantObject, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/enums.rs", 96, 15);
+const panicSite1 = Location.at("tooling/testground/src/enums.rs", 236, 5);
+const panicSite2 = Location.at("tooling/testground/src/enums.rs", 245, 26);
+const panicSite3 = Location.at("tooling/testground/src/enums.rs", 249, 27);
+const panicSite4 = Location.at("tooling/testground/src/enums.rs", 254, 57);
+const panicSite5 = Location.at("tooling/testground/src/enums.rs", 267, 5);
+const panicSite6 = Location.at("tooling/testground/src/enums.rs", 387, 28);
+const panicSite7 = Location.at("tooling/testground/src/enums.rs", 387, 61);
+const panicSite8 = Location.at("tooling/testground/src/enums.rs", 418, 29);
+const panicSite9 = Location.at("tooling/testground/src/enums.rs", 420, 9);
+const panicSite10 = Location.at("tooling/testground/src/enums.rs", 422, 51);
+type Direction = "North" | "East" | "South" | "West";
+export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "North") {
+		matched = true;
+		v = "North";
+	}
+	if (!matched && self === "East") {
+		matched = true;
+		v = "East";
+	}
+	if (!matched && self === "South") {
+		matched = true;
+		v = "South";
+	}
+	if (!matched && self === "West") {
+		matched = true;
+		v = "West";
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export function clone(self: Direction): Direction {
+	return self;
+}
+export function eq(self: Direction, other: Direction): boolean {
+	const enum_: Direction = self;
+	const s: number | bigint = enum_ === "North" ? 0 : enum_ === "East" ? 1 : enum_ === "South" ? 2 : 3;
+	const enum_2: Direction = other;
+	return {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
+}
+type Ship = {
+	heading: Direction;
+	log: Direction[];
+};
+const Ship = {
+	comeAbout: function(self: Ship): undefined {
+		Vec.push(self.log, self.heading);
+		const place: Ship = self;
+		turnTwice(ref(() => {
+			return place.heading;
+		}, (value: Direction) => {
+			place.heading = value;
+		}));
+		return;
+	},
+	headingMut: function(self: Ship): Ref<Direction> {
+		let v!: Ref<Direction>;
+		const place: Ship = self;
+		v = ref(() => {
+			return place.heading;
+		}, (value: Direction) => {
+			place.heading = value;
+		});
+		return v;
+	}
+};
+export function fmt2(self: Ship, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Ship", ["heading", "log"], [self.heading, self.log], [impl0, Vec.Debug(impl0)]);
+}
+function turn(direction: Ref<Direction>): undefined {
+	let v!: Direction;
+	let matched: boolean = false;
+	if (!matched && direction.v === "North") {
+		matched = true;
+		v = ("East" satisfies Direction) as Direction;
+	}
+	if (!matched && direction.v === "East") {
+		matched = true;
+		v = ("South" satisfies Direction) as Direction;
+	}
+	if (!matched && direction.v === "South") {
+		matched = true;
+		v = ("West" satisfies Direction) as Direction;
+	}
+	if (!matched && direction.v === "West") {
+		matched = true;
+		v = ("North" satisfies Direction) as Direction;
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	direction.v = v;
+	return;
+}
+function turnTwice(direction: Ref<Direction>): undefined {
+	turn(direction);
+	turn(direction);
+	return;
+}
+function set(direction: Ref<Direction>, to: Direction): Direction {
+	return Mem.replace(direction, to);
+}
+function swap(left: Ref<Direction>, right: Ref<Direction>): undefined {
+	Mem.swap(left, right);
+	return;
+}
+function turnIfNorth(direction: Ref<Direction>): boolean {
+	if (eq(direction.v, ("North" satisfies Direction) as Direction)) {
+		const value: Direction = ("South" satisfies Direction) as Direction;
+		direction.v = value;
+		return true;
+	} else {
+		return false;
+	}
+}
+function turnAll(directions: Direction[] | SliceMut<Direction>): undefined {
+	loop: for (const item of Vec.iterMut(directions)) {
+		const direction: Ref<Direction> = item;
+		turn(direction);
+	}
+	return;
+}
+function turnPresent(direction: Ref<Option<Direction>>): undefined {
+	let direction2!: Ref<Direction>;
+	if (true && direction.v !== null && (direction2 = ref(() => {
+		return unwrapSome<Direction>(direction.v);
+	}, (value: Direction) => {
+		return direction.v = some(value);
+	}), true)) {
+		turn(direction2);
+		return;
+	}
+}
+function references(): undefined {
+	let direction: Direction = ("North" satisfies Direction) as Direction;
+	turn(ref(() => {
+		return direction;
+	}, (value: Direction) => {
+		direction = value;
+	}));
+	let v!: Arguments;
+	const args: [Direction] = [direction] satisfies [Direction];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose(["turn: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	turnTwice(ref(() => {
+		return direction;
+	}, (value2: Direction) => {
+		direction = value2;
+	}));
+	let v2!: Arguments;
+	const args3: [Direction] = [direction] satisfies [Direction];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["turn twice: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const before: Direction = set(ref(() => {
+		return direction;
+	}, (value3: Direction) => {
+		direction = value3;
+	}), ("North" satisfies Direction) as Direction);
+	let v3!: Arguments;
+	const args5: [Direction, Direction] = [before, direction] satisfies [Direction, Direction];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt), Fmt.arg(args5[1], impl0.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"set: ",
+		" then ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let other: Direction = ("South" satisfies Direction) as Direction;
+	swap(ref(() => {
+		return direction;
+	}, (value4: Direction) => {
+		direction = value4;
+	}), ref(() => {
+		return other;
+	}, (value5: Direction) => {
+		other = value5;
+	}));
+	let v4!: Arguments;
+	const args7: [Direction, Direction] = [direction, other] satisfies [Direction, Direction];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl0.fmt), Fmt.arg(args7[1], impl0.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"swap: ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const turned: boolean = turnIfNorth(ref(() => {
+		return other;
+	}, (value6: Direction) => {
+		other = value6;
+	}));
+	let v5!: Arguments;
+	const args9: [boolean, Direction] = [turned, other] satisfies [boolean, Direction];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], impl0.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"turn if north: ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const turned2: boolean = turnIfNorth(ref(() => {
+		return other;
+	}, (value7: Direction) => {
+		other = value7;
+	}));
+	let v6!: Arguments;
+	const args11: [boolean, Direction] = [turned2, other] satisfies [boolean, Direction];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt), Fmt.arg(args11[1], impl0.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"and again: ",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let directions: Direction[] = [("North" satisfies Direction) as Direction, ("West" satisfies Direction) as Direction] satisfies Direction[];
+	const slice: Direction[] = directions;
+	const slice2: Direction[] | SliceMut<Direction> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	turnAll(Vec.sliceMut(slice2, 0, Vec.len(slice2)));
+	let v7!: Arguments;
+	const args13: [Direction[]] = [directions] satisfies [Direction[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["turn all: ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	turn(Vec.indexMut(directions, IntegerCrossing.narrowHybrid(0), panicSite0));
+	let v8!: Arguments;
+	const args15: [Direction[]] = [directions] satisfies [Direction[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["turn one: ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let list: Direction[] = Vec.made(Vec.fromElem(("East" satisfies Direction) as Direction, IntegerCrossing.narrowHybrid(2), impl2), {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 3n
+		},
+		copy: true,
+		freeze: true,
+		name: "testground::enums::Direction",
+		identity: "183b852cd468d1a2e2545d4d14b6f9ff",
+		discriminant: Discriminant.reader([
+			{
+				name: "North",
+				value: 0
+			},
+			{
+				name: "East",
+				value: 1
+			},
+			{
+				name: "South",
+				value: 2
+			},
+			{
+				name: "West",
+				value: 3
+			}
+		], Isize.Debug, Isize.Hash)
+	});
+	turnAll(list);
+	let last!: Ref<Direction>;
+	let patternValue: Option<Ref<Direction>> = Vec.lastMut(list);
+	if (true && patternValue !== null && (last = patternValue, true)) {
+		turn(last);
+	}
+	let v9!: Arguments;
+	const args17: [Direction[]] = [list] satisfies [Direction[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["turn a vector: ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let present: Option<Direction> = some(("East" satisfies Direction) as Direction);
+	turnPresent(ref(() => {
+		return present;
+	}, (value8: Option<Direction>) => {
+		present = value8;
+	}));
+	let absent: Option<Direction> = null;
+	turnPresent(ref(() => {
+		return absent;
+	}, (value9: Option<Direction>) => {
+		absent = value9;
+	}));
+	let v10!: Arguments;
+	const args19: [Option<Direction>, Option<Direction>] = [present, absent] satisfies [Option<Direction>, Option<Direction>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(impl0).fmt), Fmt.arg(args19[1], Option.Debug(impl0).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"turn present: ",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let ship: Ship = {
+		heading: ("West" satisfies Direction) as Direction,
+		log: Vec.made(Vec.new(), {
+			size: 1,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 3n
+			},
+			copy: true,
+			freeze: true,
+			name: "testground::enums::Direction",
+			identity: "183b852cd468d1a2e2545d4d14b6f9ff",
+			discriminant: Discriminant.reader([
+				{
+					name: "North",
+					value: 0
+				},
+				{
+					name: "East",
+					value: 1
+				},
+				{
+					name: "South",
+					value: 2
+				},
+				{
+					name: "West",
+					value: 3
+				}
+			], Isize.Debug, Isize.Hash)
+		}) satisfies Direction[]
+	} satisfies Ship;
+	Ship.comeAbout(ship);
+	const place: Ship = ship;
+	turn(ref(() => {
+		return place.heading;
+	}, (value10: Direction) => {
+		place.heading = value10;
+	}));
+	const value11: Direction = ("North" satisfies Direction) as Direction;
+	Ship.headingMut(ship).v = value11;
+	turn(Ship.headingMut(ship));
+	let v11!: Arguments;
+	const args21: [Ship] = [ship] satisfies [Ship];
+	const args22: Argument[] = [Fmt.arg(args21[0], impl6.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["ship: ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let pair: [Direction, number] = [("North" satisfies Direction) as Direction, 1] satisfies [Direction, number];
+	const place2: [Direction, number] = pair;
+	turn(ref(() => {
+		return place2[0];
+	}, (value12: Direction) => {
+		place2[0] = value12;
+	}));
+	let v12!: Arguments;
+	const args23: [[Direction, number]] = [pair] satisfies [[Direction, number]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Tuple.Debug<[Direction, number]>([impl0, I32.Debug]).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["in a tuple: ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	const reference: Ref<Direction> = ref(() => {
+		return direction;
+	}, (value13: Direction) => {
+		direction = value13;
+	});
+	const value14: Direction = ("West" satisfies Direction) as Direction;
+	reference.v = value14;
+	turn(reference);
+	let v13!: Arguments;
+	const args25: [Direction] = [direction] satisfies [Direction];
+	const args26: Argument[] = [Fmt.arg(args25[0], impl0.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["through a binding: ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	return;
+}
+export type Point = {
+	x: number;
+	y: number;
+};
+export function fmt3(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+export function clone2(self: Point): Point {
+	const copy: Point = self;
+	return {
+		x: copy.x,
+		y: copy.y
+	} satisfies Point;
+}
+export function eq2(self: Point, other: Point): boolean {
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.x, other.x) && {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.y, other.y);
+}
+export type Light = {
+	readonly tag: "Red";
+} | {
+	readonly tag: "Green";
+} | {
+	readonly tag: "Blinking";
+	0: number;
+};
+export function fmt4(self: Light, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Red") {
+		matched = true;
+		return Formatter.writeStr(f, "Red");
+	}
+	if (!matched && true && self.tag === "Green") {
+		matched = true;
+		return Formatter.writeStr(f, "Green");
+	}
+	let __self0!: number;
+	if (!matched && true && self.tag === "Blinking" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Blinking", [__self0], [U8.Debug]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function clone3(self: Light): Light {
+	const copyEnum: Light = self;
+	return copyEnum.tag === "Red" ? { tag: "Red" } satisfies Light : copyEnum.tag === "Green" ? { tag: "Green" } satisfies Light : {
+		tag: "Blinking",
+		0: (copyEnum as {
+			readonly 0: number;
+		})[0]
+	} satisfies Light;
+}
+export function eq3(self: Light, other: Light): boolean {
+	const enum_: Light = self;
+	const s: number | bigint = enum_.tag === "Red" ? 0 : enum_.tag === "Green" ? 1 : 2;
+	const enum_2: Light = other;
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Red" ? 0 : enum_2.tag === "Green" ? 1 : 2);
+	let v!: boolean;
+	let __self0!: number;
+	let __arg10!: number;
+	if (b) {
+		let patternValue: [Light, Light] = [self, other] satisfies [Light, Light];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Blinking" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Blinking" && (__arg10 = patternValue[1][0], true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...U8.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+type Tracked = {
+	last: Option<Point>;
+	outcome: Result<Point, number>;
+};
+export function fmt5(self: Tracked, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Tracked", ["last", "outcome"], [self.last, self.outcome], [Option.Debug(impl8), Result.Debug(impl8, I32.Debug)]);
+}
+export function clone4(self: Tracked): Tracked {
+	const copy: Tracked = self;
+	const copy2: Option<Point> = copy.last;
+	const result: Result<Point, number> = copy.outcome;
+	return {
+		last: copy2 === null ? null : function(): Option<Point> {
+			const copy3: Point = unwrapSome(copy2) as Point;
+			return some({
+				x: copy3.x,
+				y: copy3.y
+			} satisfies Point);
+		}(),
+		outcome: result.ok ? function(): Result<Point, number> {
+			const copy4: Point = (result as {
+				readonly value: Point;
+			}).value;
+			return ok({
+				x: copy4.x,
+				y: copy4.y
+			} satisfies Point);
+		}() : err((result as {
+			readonly error: number;
+		}).error)
+	} satisfies Tracked;
+}
+function copiedOption(): undefined {
+	const first: Option<Point> = some({
+		x: 1,
+		y: 2
+	} satisfies Point);
+	const copy: Option<Point> = first;
+	let second: Option<Point> = copy === null ? null : function(): Option<Point> {
+		const copy2: Point = unwrapSome(copy) as Point;
+		return some({
+			x: copy2.x,
+			y: copy2.y
+		} satisfies Point);
+	}();
+	let point!: Point;
+	let patternValue: Ref<Option<Point>> = ref(() => {
+		return second;
+	}, (value: Option<Point>) => {
+		second = value;
+	});
+	if (true && patternValue.v !== null && (point = patternValue.v, true)) {
+		point.x = 10;
+	}
+	let v!: Arguments;
+	const args: [Option<Point>, Option<Point>] = [first, second] satisfies [Option<Point>, Option<Point>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(impl8).fmt), Fmt.arg(args[1], Option.Debug(impl8).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"option = ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const good: Result<Point, number> = ok({
+		x: 3,
+		y: 4
+	} satisfies Point);
+	const result: Result<Point, number> = good;
+	let other: Result<Point, number> = result.ok ? function(): Result<Point, number> {
+		const copy3: Point = (result as {
+			readonly value: Point;
+		}).value;
+		return ok({
+			x: copy3.x,
+			y: copy3.y
+		} satisfies Point);
+	}() : err((result as {
+		readonly error: number;
+	}).error);
+	let point2!: Point;
+	let patternValue2: Ref<Result<Point, number>> = ref(() => {
+		return other;
+	}, (value2: Result<Point, number>) => {
+		other = value2;
+	});
+	if (true && patternValue2.v.ok && (point2 = patternValue2.v.value, true)) {
+		point2.y = 40;
+	}
+	let v2!: Arguments;
+	const args3: [Result<Point, number>, Result<Point, number>] = [good, other] satisfies [Result<Point, number>, Result<Point, number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(impl8, I32.Debug).fmt), Fmt.arg(args3[1], Result.Debug(impl8, I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"result = ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const copy4: Option<Point> = first;
+	const s: Option<Point> = copy4 === null ? null : function(): Option<Point> {
+		const copy5: Point = unwrapSome(copy4) as Point;
+		return some({
+			x: copy5.x,
+			y: copy5.y
+		} satisfies Point);
+	}();
+	const result2: Result<Point, number> = good;
+	const tracked: Tracked = {
+		last: s,
+		outcome: result2.ok ? function(): Result<Point, number> {
+			const copy6: Point = (result2 as {
+				readonly value: Point;
+			}).value;
+			return ok({
+				x: copy6.x,
+				y: copy6.y
+			} satisfies Point);
+		}() : err((result2 as {
+			readonly error: number;
+		}).error)
+	} satisfies Tracked;
+	const copy7: Tracked = tracked;
+	const copy8: Option<Point> = copy7.last;
+	const result3: Result<Point, number> = copy7.outcome;
+	let changed: Tracked = {
+		last: copy8 === null ? null : function(): Option<Point> {
+			const copy9: Point = unwrapSome(copy8) as Point;
+			return some({
+				x: copy9.x,
+				y: copy9.y
+			} satisfies Point);
+		}(),
+		outcome: result3.ok ? function(): Result<Point, number> {
+			const copy10: Point = (result3 as {
+				readonly value: Point;
+			}).value;
+			return ok({
+				x: copy10.x,
+				y: copy10.y
+			} satisfies Point);
+		}() : err((result3 as {
+			readonly error: number;
+		}).error)
+	} satisfies Tracked;
+	let point3!: Point;
+	const place: Tracked = changed;
+	let patternValue3: Option<Point> = Option.asMut(ref(() => {
+		return place.last;
+	}, (value3: Option<Point>) => {
+		place.last = value3;
+	}), false);
+	if (true && patternValue3 !== null && (point3 = patternValue3, true)) {
+		point3.y = 99;
+	}
+	let point4!: Point;
+	const place2: Tracked = changed;
+	let patternValue4: Result<Point, Ref<number>> = Result.asMut(ref(() => {
+		return place2.outcome;
+	}, (value4: Result<Point, number>) => {
+		place2.outcome = value4;
+	}), false, true);
+	if (true && patternValue4.ok && (point4 = patternValue4.value, true)) {
+		point4.x = 77;
+	}
+	let v3!: Arguments;
+	const args5: [Tracked, Tracked] = [tracked, changed] satisfies [Tracked, Tracked];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl20.fmt), Fmt.arg(args5[1], impl20.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"tracked = ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const pair: [Option<Point>, number] = [some({
+		x: 5,
+		y: 5
+	} satisfies Point), 1] satisfies [Option<Point>, number];
+	const copy11: [Option<Point>, number] = pair;
+	const copy12: Option<Point> = copy11[0];
+	let pairCopy: [Option<Point>, number] = [copy12 === null ? null : function(): Option<Point> {
+		const copy13: Point = unwrapSome(copy12) as Point;
+		return some({
+			x: copy13.x,
+			y: copy13.y
+		} satisfies Point);
+	}(), copy11[1]] as [Option<Point>, number];
+	let point5!: Point;
+	const place3: [Option<Point>, number] = pairCopy;
+	let patternValue5: Ref<Option<Point>> = ref(() => {
+		return place3[0];
+	}, (value5: Option<Point>) => {
+		place3[0] = value5;
+	});
+	if (true && patternValue5.v !== null && (point5 = patternValue5.v, true)) {
+		point5.x = 50;
+	}
+	let v4!: Arguments;
+	const args7: [[Option<Point>, number], [Option<Point>, number]] = [pair, pairCopy] satisfies [[Option<Point>, number], [Option<Point>, number]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[Option<Point>, number]>([Option.Debug(impl8), I32.Debug]).fmt), Fmt.arg(args7[1], Tuple.Debug<[Option<Point>, number]>([Option.Debug(impl8), I32.Debug]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"pair = ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const nested: Option<Option<Point>> = some(some({
+		x: 6,
+		y: 6
+	} satisfies Point));
+	const copy14: Option<Option<Point>> = nested;
+	let nestedCopy: Option<Option<Point>> = copy14 === null ? null : function(): Option<Option<Point>> {
+		const copy15: Option<Point> = unwrapSome(copy14) as Option<Point>;
+		return some(copy15 === null ? null : function(): Option<Point> {
+			const copy16: Point = unwrapSome(copy15) as Point;
+			return some({
+				x: copy16.x,
+				y: copy16.y
+			} satisfies Point);
+		}());
+	}();
+	let point6!: Point;
+	let patternValue6: Ref<Option<Option<Point>>> = ref(() => {
+		return nestedCopy;
+	}, (value6: Option<Option<Point>>) => {
+		nestedCopy = value6;
+	});
+	if (true && patternValue6.v !== null && true && unwrapSome<Option<Point>>(patternValue6.v) !== null && (point6 = unwrapSome<Point>(unwrapSome<Option<Point>>(patternValue6.v)), true)) {
+		point6.x = 60;
+	}
+	let v5!: Arguments;
+	const args9: [Option<Option<Point>>, Option<Option<Point>>] = [nested, nestedCopy] satisfies [Option<Option<Point>>, Option<Option<Point>>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Option.Debug(impl8)).fmt), Fmt.arg(args9[1], Option.Debug(Option.Debug(impl8)).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"nested = ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+function straightLineMatches(): undefined {
+	const light: Light = ({ tag: "Green" } satisfies Light) as Light;
+	let matched: boolean = false;
+	if (!matched && true && light.tag === "Red") {
+		matched = true;
+		print(Fmt.compose(["red\n"], [], []));
+	}
+	if (!matched && true && light.tag === "Green") {
+		matched = true;
+		print(Fmt.compose(["green\n"], [], []));
+	}
+	let times!: number;
+	if (!matched && true && light.tag === "Blinking" && (times = light[0], true)) {
+		matched = true;
+		let v!: Arguments;
+		const args: [number] = [times] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["blinking ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	if (!matched) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let state: Light = ({ tag: "Red" } satisfies Light) as Light;
+	if (eq3(state, ({ tag: "Red" } satisfies Light) as Light)) {
+		state = ({
+			tag: "Blinking",
+			0: 3
+		} satisfies Light) as Light;
+	}
+	let times2!: number;
+	if (true && state.tag === "Blinking" && (times2 = state[0], true)) {
+		let v2!: Arguments;
+		const args3: [number] = [times2] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["now blinking ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	const missing: Option<Point> = null;
+	let point!: Point;
+	if (true && missing !== null && (point = function(): Point {
+		const copy2: Point = unwrapSome<Point>(missing);
+		return {
+			x: copy2.x,
+			y: copy2.y
+		} satisfies Point;
+	}(), true)) {
+		let v3!: Arguments;
+		const args5: [number] = [point.x] satisfies [number];
+		const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["unexpected ", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	} else {
+		print(Fmt.compose(["missing\n"], [], []));
+	}
+	const outcome: Result<number, RustString> = ok(4);
+	let matched2: boolean = false;
+	let value!: number;
+	if (!matched2 && true && outcome.ok && (value = outcome.value, true)) {
+		matched2 = true;
+		let v4!: Arguments;
+		const args7: [number] = [value] satisfies [number];
+		const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["ok ", "\n"], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+	}
+	let message!: RustString;
+	if (!matched2 && true && !outcome.ok && (message = outcome.error, true)) {
+		matched2 = true;
+		let v5!: Arguments;
+		const args9: [RustString] = [message] satisfies [RustString];
+		const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["err ", "\n"], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	if (!matched2) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const order: OrderingType = Ordering.Less;
+	if ({
+		...Ordering.PartialEq,
+		isEq: true
+	}.eq(order, Ordering.Greater)) {
+		print(Fmt.compose(["greater\n"], [], []));
+		return;
+	} else {
+		let v6!: Arguments;
+		const args11: [OrderingType] = [order] satisfies [OrderingType];
+		const args12: Argument[] = [Fmt.arg(args11[0], Ordering.Debug.fmt)] satisfies Argument[];
+		v6 = Fmt.compose(["not greater ", "\n"], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+		return;
+	}
+}
+function copies(): undefined {
+	copiedOption();
+	straightLineMatches();
+	indexedCopies();
+	return;
+}
+export type Slot = {
+	readonly tag: "Empty";
+} | {
+	readonly tag: "Holding";
+	0: Option<Point>;
+} | {
+	readonly tag: "Pair";
+	0: Point;
+	1: Point;
+};
+export function fmt6(self: Slot, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return Formatter.writeStr(f, "Empty");
+	}
+	let __self0!: Option<Point>;
+	if (!matched && true && self.tag === "Holding" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Holding", [__self0], [Option.Debug(impl8)]);
+	}
+	let __self0_2!: Point;
+	let __self1!: Point;
+	if (!matched && true && self.tag === "Pair" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Pair", [__self0_2, __self1], [impl8, impl8]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function clone5(self: Slot): Slot {
+	const copyEnum: Slot = self;
+	return copyEnum.tag === "Empty" ? { tag: "Empty" } satisfies Slot : copyEnum.tag === "Holding" ? function(): Slot {
+		const copy3: Option<Point> = (copyEnum as {
+			readonly 0: Option<Point>;
+		})[0];
+		return {
+			tag: "Holding",
+			0: copy3 === null ? null : function(): Option<Point> {
+				const copy4: Point = unwrapSome(copy3) as Point;
+				return some({
+					x: copy4.x,
+					y: copy4.y
+				} satisfies Point);
+			}()
+		} satisfies Slot;
+	}() : function(): Slot {
+		const copy: Point = (copyEnum as {
+			readonly 0: Point;
+		})[0];
+		const copy2: Point = (copyEnum as {
+			readonly 1: Point;
+		})[1];
+		return {
+			tag: "Pair",
+			0: {
+				x: copy.x,
+				y: copy.y
+			} satisfies Point,
+			1: {
+				x: copy2.x,
+				y: copy2.y
+			} satisfies Point
+		} satisfies Slot;
+	}();
+}
+export function eq4(self: Slot, other: Slot): boolean {
+	const enum_: Slot = self;
+	const s: number | bigint = enum_.tag === "Empty" ? 0 : enum_.tag === "Holding" ? 1 : 2;
+	const enum_2: Slot = other;
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Empty" ? 0 : enum_2.tag === "Holding" ? 1 : 2);
+	let v!: boolean;
+	let __self0!: Option<Point>;
+	let __arg10!: Option<Point>;
+	let __self0_2!: Point;
+	let __self1!: Point;
+	let __arg10_2!: Point;
+	let __arg11!: Point;
+	if (b) {
+		let patternValue: [Slot, Slot] = [self, other] satisfies [Slot, Slot];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Holding" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Holding" && (__arg10 = patternValue[1][0], true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...Option.PartialEq({
+						...impl13,
+						isEq: false
+					}),
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self0, __arg10);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Pair" && (__self0_2 = patternValue[0][0], true) && (__self1 = patternValue[0][1], true) && true && patternValue[1].tag === "Pair" && (__arg10_2 = patternValue[1][0], true) && (__arg11 = patternValue[1][1], true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...impl13,
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self0_2, __arg10_2) && {
+				...RefRecord.sharedPartialEq({
+					...impl13,
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self1, __arg11);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+function pick<T>(items: Option<T>[] | SliceMut<Option<T>>, index: number | bigint, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): Option<T> {
+	const copy: Option<T> = Vec.index(items, IntegerCrossing.narrowHybrid(index), panicSite1);
+	return copy === null ? null : some(dictionary1.clone(unwrapSome(copy) as T));
+}
+export function indexedCopies(): undefined {
+	const slots: Slot[] = Vec.made([
+		({
+			tag: "Holding",
+			0: some({
+				x: 1,
+				y: 1
+			} satisfies Point)
+		} satisfies Slot) as Slot,
+		({
+			tag: "Pair",
+			0: {
+				x: 2,
+				y: 2
+			} satisfies Point,
+			1: {
+				x: 3,
+				y: 3
+			} satisfies Point
+		} satisfies Slot) as Slot,
+		({ tag: "Empty" } satisfies Slot) as Slot
+	] satisfies Slot[], {
+		size: 20,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 2n
+		},
+		copy: true,
+		freeze: true,
+		name: "testground::enums::Slot",
+		identity: "b27d1dd170922b417031fff816ef5b6c",
+		discriminant: Discriminant.reader([
+			{
+				name: "Empty",
+				value: 0
+			},
+			{
+				name: "Holding",
+				value: 1
+			},
+			{
+				name: "Pair",
+				value: 2
+			}
+		], Isize.Debug, Isize.Hash)
+	});
+	const copyEnum: Slot = Vec.index(slots, 0, panicSite2);
+	let first: Slot = copyEnum.tag === "Empty" ? { tag: "Empty" } satisfies Slot : copyEnum.tag === "Holding" ? function(): Slot {
+		const copy3: Option<Point> = (copyEnum as {
+			readonly 0: Option<Point>;
+		})[0];
+		return {
+			tag: "Holding",
+			0: copy3 === null ? null : function(): Option<Point> {
+				const copy4: Point = unwrapSome(copy3) as Point;
+				return some({
+					x: copy4.x,
+					y: copy4.y
+				} satisfies Point);
+			}()
+		} satisfies Slot;
+	}() : function(): Slot {
+		const copy: Point = (copyEnum as {
+			readonly 0: Point;
+		})[0];
+		const copy2: Point = (copyEnum as {
+			readonly 1: Point;
+		})[1];
+		return {
+			tag: "Pair",
+			0: {
+				x: copy.x,
+				y: copy.y
+			} satisfies Point,
+			1: {
+				x: copy2.x,
+				y: copy2.y
+			} satisfies Point
+		} satisfies Slot;
+	}();
+	let point!: Point;
+	let patternValue: Slot = first;
+	if (true && patternValue.tag === "Holding" && true && patternValue[0] !== null && (point = patternValue[0], true)) {
+		point.x = 100;
+	}
+	const copyEnum2: Slot = Vec.index(slots, 1, panicSite3);
+	let second: Slot = copyEnum2.tag === "Empty" ? { tag: "Empty" } satisfies Slot : copyEnum2.tag === "Holding" ? function(): Slot {
+		const copy7: Option<Point> = (copyEnum2 as {
+			readonly 0: Option<Point>;
+		})[0];
+		return {
+			tag: "Holding",
+			0: copy7 === null ? null : function(): Option<Point> {
+				const copy8: Point = unwrapSome(copy7) as Point;
+				return some({
+					x: copy8.x,
+					y: copy8.y
+				} satisfies Point);
+			}()
+		} satisfies Slot;
+	}() : function(): Slot {
+		const copy5: Point = (copyEnum2 as {
+			readonly 0: Point;
+		})[0];
+		const copy6: Point = (copyEnum2 as {
+			readonly 1: Point;
+		})[1];
+		return {
+			tag: "Pair",
+			0: {
+				x: copy5.x,
+				y: copy5.y
+			} satisfies Point,
+			1: {
+				x: copy6.x,
+				y: copy6.y
+			} satisfies Point
+		} satisfies Slot;
+	}();
+	let left!: Point;
+	let patternValue2: Slot = second;
+	if (true && patternValue2.tag === "Pair" && (left = patternValue2[0], true) && true) {
+		left.y = 200;
+	}
+	let v!: Arguments;
+	const args: [Slot[]] = [slots] satisfies [Slot[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(impl24).fmt)] satisfies Argument[];
+	v = Fmt.compose(["slots = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Slot, Slot, Slot] = [
+		Vec.index(slots, 2, panicSite4),
+		first,
+		second
+	] satisfies [Slot, Slot, Slot];
+	const args4: Argument[] = [
+		Fmt.arg(args3[1], impl24.fmt),
+		Fmt.arg(args3[2], impl24.fmt),
+		Fmt.arg(args3[0], impl24.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"copies = ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const options: Option<Point>[] = [some({
+		x: 7,
+		y: 7
+	} satisfies Point), null] satisfies Option<Point>[];
+	let picked: Option<Point> = pick<Point>(options, 0, impl11, impl10);
+	let point2!: Point;
+	let patternValue3: Option<Point> = Option.asMut(ref(() => {
+		return picked;
+	}, (value: Option<Point>) => {
+		picked = value;
+	}), false);
+	if (true && patternValue3 !== null && (point2 = patternValue3, true)) {
+		point2.x = 70;
+	}
+	let v3!: Arguments;
+	const args5: [Option<Point>, Option<Point>[], Option<Point>] = [
+		pick<Point>(options, 1, impl11, impl10),
+		options,
+		picked
+	] satisfies [Option<Point>, Option<Point>[], Option<Point>];
+	const args6: Argument[] = [
+		Fmt.arg(args5[1], Vec.Debug(Option.Debug(impl8)).fmt),
+		Fmt.arg(args5[2], Option.Debug(impl8).fmt),
+		Fmt.arg(args5[0], Option.Debug(impl8).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"picked = ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	const unitOption: Option<undefined> = some(void 0);
+	const unitCopy: Option<undefined> = unitOption;
+	const grid: Option<bigint>[][] = [[some(1n), null] satisfies Option<bigint>[], [null, some(4n)] satisfies Option<bigint>[]] satisfies Option<bigint>[][];
+	let gridCopy: Option<bigint>[][] = grid.map((element: Option<bigint>[]): Option<bigint>[] => {
+		return element.slice();
+	});
+	Vec.indexMut(Vec.indexMut(gridCopy, IntegerCrossing.narrowHybrid(0), panicSite5).v, IntegerCrossing.narrowHybrid(0), panicSite5).v = null;
+	let v4!: Arguments;
+	const args7: [Option<undefined>, Option<undefined>, Option<bigint>[][], Option<bigint>[][]] = [
+		unitOption,
+		unitCopy,
+		grid,
+		gridCopy
+	] satisfies [Option<undefined>, Option<undefined>, Option<bigint>[][], Option<bigint>[][]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Option.Debug(Unit.Debug).fmt),
+		Fmt.arg(args7[1], Option.Debug(Unit.Debug).fmt),
+		Fmt.arg(args7[2], Vec.Debug(Vec.Debug(Option.Debug(I64.Debug))).fmt),
+		Fmt.arg(args7[3], Vec.Debug(Vec.Debug(Option.Debug(I64.Debug))).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"misc = ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	return;
+}
+function genericDiscriminant<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): DiscriminantObject {
+	return Discriminant.fromLayout(layout0, value);
+}
+type Shape = {
+	readonly tag: "Circle";
+	0: number;
+} | {
+	readonly tag: "Square";
+	side: number;
+} | {
+	readonly tag: "Point";
+};
+function size(shape: Shape): number {
+	let matched: boolean = false;
+	let radius!: number;
+	if (!matched && true && shape.tag === "Circle" && (radius = shape[0], true)) {
+		matched = true;
+		return radius;
+	}
+	let side!: number;
+	if (!matched && true && shape.tag === "Square" && (side = shape.side, true)) {
+		matched = true;
+		return side;
+	}
+	if (!matched && true && shape.tag === "Point") {
+		matched = true;
+		return 0;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+type Level = "Low" | "Middle" | "High";
+export function clone6(self: Level): Level {
+	return self;
+}
+export function fmt7(self: Level, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Low") {
+		matched = true;
+		v = "Low";
+	}
+	if (!matched && self === "Middle") {
+		matched = true;
+		v = "Middle";
+	}
+	if (!matched && self === "High") {
+		matched = true;
+		v = "High";
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export function eq5(self: Level, other: Level): boolean {
+	const enum_: Level = self;
+	const s: number | bigint = enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3;
+	const enum_2: Level = other;
+	return {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3);
+}
+export function partialCmp(self: Level, other: Level): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export function cmp(self: Level, other: Level): OrderingType {
+	const enum_: Level = self;
+	const s: number | bigint = enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3;
+	const enum_2: Level = other;
+	return Isize.Ord.cmp(s, enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3);
+}
+type Signed = "Negative" | "Next" | "Big";
+export function clone7(self: Signed): Signed {
+	return self;
+}
+export function fmt8(self: Signed, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Negative") {
+		matched = true;
+		v = "Negative";
+	}
+	if (!matched && self === "Next") {
+		matched = true;
+		v = "Next";
+	}
+	if (!matched && self === "Big") {
+		matched = true;
+		v = "Big";
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+type Wide = "Small" | "Huge";
+export function clone8(self: Wide): Wide {
+	return self;
+}
+export function fmt9(self: Wide, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Small") {
+		matched = true;
+		v = "Small";
+	}
+	if (!matched && self === "Huge") {
+		matched = true;
+		v = "Huge";
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+type Byte = "Top";
+export function clone9(self: Byte): Byte {
+	return self;
+}
+function number_(level: Level): number {
+	const enum_: Level = level;
+	return I32.cast(enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3, "isize");
+}
+function discriminants(): undefined {
+	let v!: Arguments;
+	const args: [DiscriminantObject, DiscriminantObject, DiscriminantObject, DiscriminantObject] = [
+		genericDiscriminant<Option<number>>(some(3), {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}),
+		genericDiscriminant<Option<number>>(null, {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}),
+		genericDiscriminant<Result<number, number>>(err(4), {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::result::Result<u8, u8>",
+			identity: "8149e8e10da5cfdb0b9b322a80d3c458",
+			discriminant: Discriminant.reader([{
+				name: "Ok",
+				value: 0
+			}, {
+				name: "Err",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}),
+		genericDiscriminant<OrderingType>(Ordering.Greater, {
+			size: 1,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 255n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::cmp::Ordering",
+			identity: "0c4d41c4b50b34396e232d0ff496ac25",
+			discriminant: Discriminant.reader([
+				{
+					name: "Less",
+					value: -1
+				},
+				{
+					name: "Equal",
+					value: 0
+				},
+				{
+					name: "Greater",
+					value: 1
+				}
+			], I8.Debug, I8.Hash)
+		})
+	] satisfies [DiscriminantObject, DiscriminantObject, DiscriminantObject, DiscriminantObject];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Discriminant.Debug.fmt),
+		Fmt.arg(args[1], Discriminant.Debug.fmt),
+		Fmt.arg(args[2], Discriminant.Debug.fmt),
+		Fmt.arg(args[3], Discriminant.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"generic ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean, boolean, DiscriminantObject] = [
+		{
+			...Discriminant.PartialEq,
+			isEq: true
+		}.eq(genericDiscriminant<Option<number>>(some(1), {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}), genericDiscriminant<Option<number>>(some(2), {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		})),
+		{
+			...Discriminant.PartialEq,
+			isEq: true
+		}.eq(genericDiscriminant<Option<number>>(some(1), {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}), genericDiscriminant<Option<number>>(null, {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		})),
+		genericDiscriminant<number>(5, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies [boolean, boolean, DiscriminantObject];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Bool.Display.fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[2], Discriminant.Debug.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"generic equal ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const genericKinds: HashSet<DiscriminantObject, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter([
+		some(1),
+		null,
+		some(2)
+	] satisfies Option<number>[]), (argument0: Option<number>): DiscriminantObject => {
+		return genericDiscriminant<Option<number>>(argument0, {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		});
+	}), Discriminant.Hash, {
+		...Discriminant.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "core::mem::Discriminant<core::option::Option<u8>>",
+		identity: "a7a3f37497975bad278248ed53341fea",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v3!: Arguments;
+	const args5: [number | bigint] = [IntegerCrossing.wideHybrid(HashSet.len(genericKinds))] satisfies [number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["generic kinds ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const levels: Level[] = [
+		("Low" satisfies Level) as Level,
+		("Middle" satisfies Level) as Level,
+		("High" satisfies Level) as Level
+	] satisfies Level[];
+	loop: for (const item of levels.slice()) {
+		const level: Level = item;
+		let v4!: Arguments;
+		const enum_: Level = level;
+		const s: number = I32.cast(enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3, "isize");
+		const enum_2: Level = level;
+		const args7: [number, number, number, Level] = [
+			s,
+			U8.cast(enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3, "isize"),
+			number_(level),
+			level
+		] satisfies [number, number, number, Level];
+		const args8: Argument[] = [
+			Fmt.arg(args7[3], impl33.fmt),
+			Fmt.arg(args7[0], I32.Display.fmt),
+			Fmt.arg(args7[1], U8.Display.fmt),
+			Fmt.arg(args7[2], I32.Display.fmt)
+		] satisfies Argument[];
+		v4 = Fmt.compose([
+			"",
+			" ",
+			" ",
+			" ",
+			"\n"
+		], args8, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v4);
+	}
+	let sorted: Level[] = levels.slice();
+	const slice: Level[] = sorted;
+	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), impl37, {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 2n,
+			end: 10n
+		},
+		copy: true,
+		freeze: true,
+		name: "testground::enums::Level",
+		identity: "0aba14eede2d1a78628a6da3c49311d0",
+		discriminant: Discriminant.reader([
+			{
+				name: "Low",
+				value: 10
+			},
+			{
+				name: "Middle",
+				value: 2
+			},
+			{
+				name: "High",
+				value: 3
+			}
+		], Isize.Debug, Isize.Hash)
+	});
+	let v5!: Arguments;
+	const args9: [Level[]] = [sorted] satisfies [Level[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(impl33).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [boolean, OrderingType] = [Cmp.gt(impl37, ("Low" satisfies Level) as Level, ("High" satisfies Level) as Level), cmp(("Middle" satisfies Level) as Level, ("High" satisfies Level) as Level)] satisfies [boolean, OrderingType];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt), Fmt.arg(args11[1], Ordering.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	loop2: for (const item2 of [
+		("Negative" satisfies Signed) as Signed,
+		("Next" satisfies Signed) as Signed,
+		("Big" satisfies Signed) as Signed
+	] satisfies Signed[]) {
+		const signed: Signed = item2;
+		let v7!: Arguments;
+		const enum_3: Signed = signed;
+		const s2: number = enum_3 === "Negative" ? -2 : enum_3 === "Next" ? -1 : 127;
+		const enum_4: Signed = signed;
+		const s3: number = s2;
+		const s4: number = U8.cast(enum_4 === "Negative" ? -2 : enum_4 === "Next" ? -1 : 127, "i8");
+		const enum_5: Signed = signed;
+		const args13: [number, number, bigint, Signed] = [
+			s3,
+			s4,
+			I64.cast(enum_5 === "Negative" ? -2 : enum_5 === "Next" ? -1 : 127, "i8"),
+			signed
+		] satisfies [number, number, bigint, Signed];
+		const args14: Argument[] = [
+			Fmt.arg(args13[3], impl42.fmt),
+			Fmt.arg(args13[0], I8.Display.fmt),
+			Fmt.arg(args13[1], U8.Display.fmt),
+			Fmt.arg(args13[2], I64.Display.fmt)
+		] satisfies Argument[];
+		v7 = Fmt.compose([
+			"",
+			" ",
+			" ",
+			" ",
+			"\n"
+		], args14, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v7);
+	}
+	loop3: for (const item3 of [("Small" satisfies Wide) as Wide, ("Huge" satisfies Wide) as Wide] satisfies Wide[]) {
+		const wide: Wide = item3;
+		let v8!: Arguments;
+		const enum_6: Wide = wide;
+		const s5: bigint = enum_6 === "Small" ? 1n : 18446744073709551615n;
+		const enum_7: Wide = wide;
+		const s6: bigint = s5;
+		const s7: bigint = I64.cast(enum_7 === "Small" ? 1n : 18446744073709551615n, "u64");
+		const enum_8: Wide = wide;
+		const args15: [bigint, bigint, number, Wide] = [
+			s6,
+			s7,
+			U8.cast(enum_8 === "Small" ? 1n : 18446744073709551615n, "u64"),
+			wide
+		] satisfies [bigint, bigint, number, Wide];
+		const args16: Argument[] = [
+			Fmt.arg(args15[3], impl46.fmt),
+			Fmt.arg(args15[0], U64.Display.fmt),
+			Fmt.arg(args15[1], I64.Display.fmt),
+			Fmt.arg(args15[2], U8.Display.fmt)
+		] satisfies Argument[];
+		v8 = Fmt.compose([
+			"",
+			" ",
+			" ",
+			" ",
+			"\n"
+		], args16, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v8);
+	}
+	const byte: Byte = "Top" satisfies Byte;
+	let v9!: Arguments;
+	const enum_9: Byte = byte;
+	const s8: number = I8.cast(255, "u8");
+	const enum_10: Byte = byte;
+	const args17: [number, number] = [s8, U16.cast(255, "u8")] satisfies [number, number];
+	const args18: Argument[] = [Fmt.arg(args17[0], I8.Display.fmt), Fmt.arg(args17[1], U16.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const reference: Level = ("High" satisfies Level) as Level;
+	let v10!: Arguments;
+	const enum_11: Level = reference;
+	const args19: [number | bigint] = [Usize.cast(enum_11 === "Low" ? 10 : enum_11 === "Middle" ? 2 : 3, "isize")] satisfies [number | bigint];
+	const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const enum_12: Level = ("Low" satisfies Level) as Level;
+	const s9: DiscriminantObject = Discriminant.make(enum_12 === "Low" ? 10 : enum_12 === "Middle" ? 2 : 3, Isize.Debug, Isize.Hash);
+	const enum_13: Level = ("Low" satisfies Level) as Level;
+	const s11: boolean = {
+		...Discriminant.PartialEq,
+		isEq: true
+	}.eq(s9, Discriminant.make(enum_13 === "Low" ? 10 : enum_13 === "Middle" ? 2 : 3, Isize.Debug, Isize.Hash));
+	const enum_14: Level = ("Low" satisfies Level) as Level;
+	const s10: DiscriminantObject = Discriminant.make(enum_14 === "Low" ? 10 : enum_14 === "Middle" ? 2 : 3, Isize.Debug, Isize.Hash);
+	const enum_15: Level = ("High" satisfies Level) as Level;
+	const args21: [boolean, boolean] = [s11, {
+		...Discriminant.PartialEq,
+		isEq: true
+	}.eq(s10, Discriminant.make(enum_15 === "Low" ? 10 : enum_15 === "Middle" ? 2 : 3, Isize.Debug, Isize.Hash))] satisfies [boolean, boolean];
+	const args22: Argument[] = [Fmt.arg(args21[0], Bool.Display.fmt), Fmt.arg(args21[1], Bool.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const shapes: Shape[] = [
+		({
+			tag: "Circle",
+			0: 1
+		} satisfies Shape) as Shape,
+		({
+			tag: "Circle",
+			0: 2.5
+		} satisfies Shape) as Shape,
+		({
+			tag: "Square",
+			side: 3
+		} satisfies Shape) as Shape,
+		({ tag: "Point" } satisfies Shape) as Shape
+	] satisfies Shape[];
+	const kinds: HashSet<DiscriminantObject, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), (argument0_: Shape): DiscriminantObject => {
+		const enum_16: Shape = argument0_;
+		return Discriminant.make(enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash);
+	}), Discriminant.Hash, {
+		...Discriminant.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "core::mem::Discriminant<testground::enums::Shape>",
+		identity: "66a7c2824a95e6ad78db9ecda382a843",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v12!: Arguments;
+	const s13: number | bigint = IntegerCrossing.wideHybrid(HashSet.len(kinds));
+	const s14: number = Iter.sum(Iter.map(Vec.iter(shapes), size), F64);
+	const enum_17: Shape = Vec.index(shapes, IntegerCrossing.narrowHybrid(0), panicSite6);
+	const s12: DiscriminantObject = Discriminant.make(enum_17.tag === "Circle" ? 0 : enum_17.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash);
+	const enum_18: Shape = Vec.index(shapes, IntegerCrossing.narrowHybrid(1), panicSite7);
+	const s15: number | bigint = s13;
+	const s16: number = s14;
+	const s17: boolean = {
+		...Discriminant.PartialEq,
+		isEq: true
+	}.eq(s12, Discriminant.make(enum_18.tag === "Circle" ? 0 : enum_18.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash));
+	const enum_19: Level = ("Middle" satisfies Level) as Level;
+	const args23: [number | bigint, number, boolean, DiscriminantObject] = [
+		s15,
+		s16,
+		s17,
+		Discriminant.make(enum_19 === "Low" ? 10 : enum_19 === "Middle" ? 2 : 3, Isize.Debug, Isize.Hash)
+	] satisfies [number | bigint, number, boolean, DiscriminantObject];
+	const args24: Argument[] = [
+		Fmt.arg(args23[0], Usize.Display.fmt),
+		Fmt.arg(args23[1], F64.Display.fmt),
+		Fmt.arg(args23[2], Bool.Display.fmt),
+		Fmt.arg(args23[3], Discriminant.Debug.fmt)
+	] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args24, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v12);
+	return;
+}
+type Event = {
+	readonly tag: "Click";
+	tag2: number;
+	x: number;
+} | {
+	readonly tag: "Key";
+	tag2: RustString;
+} | {
+	readonly tag: "Plain";
+};
+export function fmt10(self: Event, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Click" && (__self0 = self.tag2, true) && (__self1 = self.x, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Click", ["tag", "x"], [__self0, __self1], [U32.Debug, I32.Debug]);
+	}
+	let __self0_2!: RustString;
+	if (!matched && true && self.tag === "Key" && (__self0_2 = self.tag2, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Key", ["tag"], [__self0_2], [RustString.Debug]);
+	}
+	if (!matched && true && self.tag === "Plain") {
+		matched = true;
+		return Formatter.writeStr(f, "Plain");
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function clone10(self: Event): Event {
+	let matched: boolean = false;
+	let __self0!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Click" && (__self0 = self.tag2, true) && (__self1 = self.x, true)) {
+		matched = true;
+		return ({
+			tag: "Click",
+			tag2: U32.Clone.clone(__self0),
+			x: I32.Clone.clone(__self1)
+		} satisfies Event) as Event;
+	}
+	let __self0_2!: RustString;
+	if (!matched && true && self.tag === "Key" && (__self0_2 = self.tag2, true)) {
+		matched = true;
+		return ({
+			tag: "Key",
+			tag2: RustString.Clone.clone(__self0_2)
+		} satisfies Event) as Event;
+	}
+	if (!matched && true && self.tag === "Plain") {
+		matched = true;
+		return ({ tag: "Plain" } satisfies Event) as Event;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function eq6(self: Event, other: Event): boolean {
+	const enum_: Event = self;
+	const s: number | bigint = enum_.tag === "Click" ? 0 : enum_.tag === "Key" ? 1 : 2;
+	const enum_2: Event = other;
+	let b: boolean = {
+		...Isize.PartialEq,
+		isEq: true
+	}.eq(s, enum_2.tag === "Click" ? 0 : enum_2.tag === "Key" ? 1 : 2);
+	let v!: boolean;
+	let __self0!: number;
+	let __self1!: number;
+	let __arg10!: number;
+	let __arg11!: number;
+	let __self0_2!: RustString;
+	let __arg10_2!: RustString;
+	if (b) {
+		let patternValue: [Event, Event] = [self, other] satisfies [Event, Event];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Click" && (__self0 = patternValue[0].tag2, true) && (__self1 = patternValue[0].x, true) && true && patternValue[1].tag === "Click" && (__arg10 = patternValue[1].tag2, true) && (__arg11 = patternValue[1].x, true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...U32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10) && {
+				...RefRecord.sharedPartialEq({
+					...I32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self1, __arg11);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Key" && (__self0_2 = patternValue[0].tag2, true) && true && patternValue[1].tag === "Key" && (__arg10_2 = patternValue[1].tag2, true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_2, __arg10_2);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+function tagged(event: Event): RustString {
+	let matched: boolean = false;
+	let tag!: number;
+	let x!: number;
+	if (!matched && true && event.tag === "Click" && (tag = event.tag2, true) && (x = event.x, true)) {
+		matched = true;
+		let v!: RustString;
+		let v2!: Arguments;
+		const args: [number, number] = [tag, x] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args[1], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"click ",
+			" at ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = RustString.format(v2);
+		return v;
+	}
+	let tag2!: RustString;
+	if (!matched && true && event.tag === "Key" && (tag2 = event.tag2, true)) {
+		matched = true;
+		let v3!: RustString;
+		let v4!: Arguments;
+		const args3: [RustString] = [tag2] satisfies [RustString];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["key ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = RustString.format(v4);
+		return v3;
+	}
+	if (!matched && true && event.tag === "Plain") {
+		matched = true;
+		return RustString.from("plain");
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function tagField(): undefined {
+	const events: Event[] = Vec.made([
+		({
+			tag: "Click",
+			tag2: 7,
+			x: -3
+		} satisfies Event) as Event,
+		({
+			tag: "Key",
+			tag2: RustString.from("Enter")
+		} satisfies Event) as Event,
+		({ tag: "Plain" } satisfies Event) as Event
+	] satisfies Event[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775810n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::enums::Event",
+		identity: "6ef98a135fa83d09b991eb2a768d0a5b",
+		discriminant: Discriminant.reader([
+			{
+				name: "Click",
+				value: 0
+			},
+			{
+				name: "Key",
+				value: 1
+			},
+			{
+				name: "Plain",
+				value: 2
+			}
+		], Isize.Debug, Isize.Hash)
+	});
+	loop: for (const item of events) {
+		const event: Event = item;
+		let v!: Arguments;
+		const args: [RustString, Event] = [tagged(event), event] satisfies [RustString, Event];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], impl50.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	let changed: Event = impl51.clone(Vec.index(events, 0, panicSite8));
+	let tag!: Ref<number>;
+	let patternValue: Event = changed;
+	if (true && patternValue.tag === "Click" && (tag = fieldRef(patternValue, "tag2"), true)) {
+		tag.v = U32.add(tag.v, 1, panicSite9);
+	}
+	let v2!: Arguments;
+	const args3: [Event, boolean] = [changed, eq6(changed, Vec.index(events, 0, panicSite10))] satisfies [Event, boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl50.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function main(): undefined {
+	references();
+	copies();
+	discriminants();
+	tagField();
+	return;
+}
+export const impl0 = { fmt: (arg0: Direction, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { clone: (arg0: Direction, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Direction): Direction => {
+	return value;
+} };
+export const impl5 = { eq: (arg0: Direction, arg1: Direction, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl6 = { fmt: (arg0: Ship, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl8 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl10 = { clone: (arg0: Point, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl11 = { clone: (value: Point): Point => {
+	const copy: Point = value;
+	return {
+		x: copy.x,
+		y: copy.y
+	} satisfies Point;
+} };
+export const impl13 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl14 = { fmt: (arg0: Light, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl16 = { clone: (arg0: Light, _at?: Location) => {
+	return clone3(arg0);
+} };
+export const impl17 = { clone: (value: Light): Light => {
+	const copyEnum: Light = value;
+	return copyEnum.tag === "Red" ? { tag: "Red" } satisfies Light : copyEnum.tag === "Green" ? { tag: "Green" } satisfies Light : {
+		tag: "Blinking",
+		0: (copyEnum as {
+			readonly 0: number;
+		})[0]
+	} satisfies Light;
+} };
+export const impl19 = { eq: (arg0: Light, arg1: Light, _at?: Location) => {
+	return eq3(arg0, arg1);
+} };
+export const impl20 = { fmt: (arg0: Tracked, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export const impl22 = { clone: (arg0: Tracked, _at?: Location) => {
+	return clone4(arg0);
+} };
+export const impl23 = { clone: (value: Tracked): Tracked => {
+	const copy2: Tracked = value;
+	const copy3: Option<Point> = copy2.last;
+	const result: Result<Point, number> = copy2.outcome;
+	return {
+		last: copy3 === null ? null : function(): Option<Point> {
+			const copy4: Point = unwrapSome(copy3) as Point;
+			return some({
+				x: copy4.x,
+				y: copy4.y
+			} satisfies Point);
+		}(),
+		outcome: result.ok ? function(): Result<Point, number> {
+			const copy5: Point = (result as {
+				readonly value: Point;
+			}).value;
+			return ok({
+				x: copy5.x,
+				y: copy5.y
+			} satisfies Point);
+		}() : err((result as {
+			readonly error: number;
+		}).error)
+	} satisfies Tracked;
+} };
+export const impl24 = { fmt: (arg0: Slot, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };
+export const impl26 = { clone: (arg0: Slot, _at?: Location) => {
+	return clone5(arg0);
+} };
+export const impl27 = { clone: (value: Slot): Slot => {
+	const copyEnum2: Slot = value;
+	return copyEnum2.tag === "Empty" ? { tag: "Empty" } satisfies Slot : copyEnum2.tag === "Holding" ? function(): Slot {
+		const copy8: Option<Point> = (copyEnum2 as {
+			readonly 0: Option<Point>;
+		})[0];
+		return {
+			tag: "Holding",
+			0: copy8 === null ? null : function(): Option<Point> {
+				const copy9: Point = unwrapSome(copy8) as Point;
+				return some({
+					x: copy9.x,
+					y: copy9.y
+				} satisfies Point);
+			}()
+		} satisfies Slot;
+	}() : function(): Slot {
+		const copy6: Point = (copyEnum2 as {
+			readonly 0: Point;
+		})[0];
+		const copy7: Point = (copyEnum2 as {
+			readonly 1: Point;
+		})[1];
+		return {
+			tag: "Pair",
+			0: {
+				x: copy6.x,
+				y: copy6.y
+			} satisfies Point,
+			1: {
+				x: copy7.x,
+				y: copy7.y
+			} satisfies Point
+		} satisfies Slot;
+	}();
+} };
+export const impl29 = { eq: (arg0: Slot, arg1: Slot, _at?: Location) => {
+	return eq4(arg0, arg1);
+} };
+export const impl31 = { clone: (arg0: Level, _at?: Location) => {
+	return clone6(arg0);
+} };
+export const impl32 = { clone: (value: Level): Level => {
+	return value;
+} };
+export const impl33 = { fmt: (arg0: Level, arg1: Formatter) => {
+	return fmt7(arg0, arg1);
+} };
+export const impl35 = { eq: (arg0: Level, arg1: Level, _at?: Location) => {
+	return eq5(arg0, arg1);
+} };
+export const impl37 = { partialCmp: (arg0: Level, arg1: Level, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl38 = { cmp: (arg0: Level, arg1: Level) => {
+	return cmp(arg0, arg1);
+} };
+export const impl40 = { clone: (arg0: Signed, _at?: Location) => {
+	return clone7(arg0);
+} };
+export const impl41 = { clone: (value: Signed): Signed => {
+	return value;
+} };
+export const impl42 = { fmt: (arg0: Signed, arg1: Formatter) => {
+	return fmt8(arg0, arg1);
+} };
+export const impl44 = { clone: (arg0: Wide, _at?: Location) => {
+	return clone8(arg0);
+} };
+export const impl45 = { clone: (value: Wide): Wide => {
+	return value;
+} };
+export const impl46 = { fmt: (arg0: Wide, arg1: Formatter) => {
+	return fmt9(arg0, arg1);
+} };
+export const impl48 = { clone: (arg0: Byte, _at?: Location) => {
+	return clone9(arg0);
+} };
+export const impl49 = { clone: (value: Byte): Byte => {
+	return value;
+} };
+export const impl50 = { fmt: (arg0: Event, arg1: Formatter) => {
+	return fmt10(arg0, arg1);
+} };
+export const impl51 = { clone: (arg0: Event, _at?: Location) => {
+	return clone10(arg0);
+} };
+export const impl53 = { eq: (arg0: Event, arg1: Event, _at?: Location) => {
+	return eq6(arg0, arg1);
+} };

@@ -18,6 +18,7 @@ import type {
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import { forwardPartialOrd, notEqual } from "../cmp/cmp.ts";
 import { stdLocations } from "../lang/std-locations.ts";
+import type { Dyn } from "../lang/index.ts";
 
 type Allocation<T> = {
   value: T;
@@ -48,8 +49,8 @@ export function clone<T>(source: Rc<T>): Rc<T> {
   return new Rc(source.allocation);
 }
 
-export function strongCountRc<T>(source: Rc<T>): number {
-  return source.allocation.strong;
+export function strongCountRc<T>(source: Rc<T> | Dyn<unknown, Rc<unknown>>): number {
+  return (source instanceof Rc ? source : source.data).allocation.strong;
 }
 
 export function weakCountRc<T>(source: Rc<T>): number {
@@ -92,7 +93,7 @@ export function intoInnerBoxed<T>(source: Rc<T>): Option<T> {
   return null;
 }
 
-export function getMut<T extends object>(source: Rc<T>): Option<T> {
+export function getMut<T>(source: Rc<T>): Option<T> {
   return isUnique(source) ? some(source.allocation.value) : null;
 }
 
@@ -227,6 +228,10 @@ export const DebugWeak: Debug<Weak<unknown>> = {
 
 export function newWeak<T>(): Weak<T> {
   return new Weak<T>(null);
+}
+
+export function DefaultWeak<T>(): Default<Weak<T>> {
+  return { default: newWeak };
 }
 
 export function fromAllocation<T>(allocation: Allocation<T>): Weak<T> {

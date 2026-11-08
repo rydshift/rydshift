@@ -284,6 +284,12 @@ public struct Weak<T> {
         allocation = nil
     }
 
+    public enum Default: DefaultWitness {
+        public typealias Value = Weak<T>
+
+        public static func `default`() throws(Panic) -> Weak<T> { Weak() }
+    }
+
     init(allocation: RcAllocation<T>) {
         self.allocation = allocation
     }
@@ -341,6 +347,7 @@ extension Rc {
 
     /// `mem::swap` of two `Rc`s.
     public func swap(with other: Rc<T>) {
+        if self === other { return }
         Swift.swap(&allocation, &other.allocation)
     }
 }

@@ -19,7 +19,6 @@ use super::super::runtime::integer::IntMethod;
 use super::super::runtime::methods::member_case;
 use super::super::runtime::ordering::TraitRecordMember;
 use super::super::types::is_bigint;
-use crate::decisions::IntegerHolding;
 
 /// What the runtime's `TryFromIntError` namespace makes an error with.
 #[derive(Clone, Copy)]
@@ -141,7 +140,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
                 [self.js.call(
                     self.runtime_member(
-                        RuntimeValue::of_int(int, IntegerHolding::Exact),
+                        RuntimeValue::of_int(int, self.program.integers),
                         &member_case(NumMethod::FromStrRadix.name()),
                     ),
                     std::iter::once(value).chain(values),
@@ -205,23 +204,17 @@ impl<'a> TsCodegen<'_, 'a> {
         js.call(checking, [value])
     }
 
-    /// The runtime's member `method` of `int`, which a call of a function of `NonZero` the runtime
-    /// has no counterpart of is handed its integers as: the crossing of the call's own integers
-    /// made them as the runtime holds them.
+    /// The program's member `method` of `int`.
     fn held_method(&self, int: IntType, method: IntMethod) -> JsExpression<'a> {
         self.runtime_member(
-            RuntimeValue::of_int(int, IntegerHolding::Exact),
+            RuntimeValue::of_int(int, self.program.integers),
             method.as_str(),
         )
     }
 
-    /// The type of a value of `int` as the runtime holds it.
+    /// The type of a value of `int` as the program holds it.
     fn held_type(&self, int: IntType) -> TSType<'a> {
-        if is_bigint(int, IntegerHolding::Exact) {
-            self.js.ty_bigint()
-        } else {
-            self.js.ty_number()
-        }
+        self.compile_type(&Type::Int(int))
     }
 
     /// `NonZero::midpoint`, as the standard library's `((lhs ^ rhs) >> 1) + (lhs & rhs)`, which
@@ -276,7 +269,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         let js = &self.js;
         let one = || {
-            if is_bigint(int, IntegerHolding::Exact) {
+            if is_bigint(int, self.program.integers) {
                 js.bigint("1")
             } else {
                 js.number(1.0)

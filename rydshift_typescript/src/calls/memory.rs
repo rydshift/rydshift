@@ -1,17 +1,17 @@
 //! `core::mem` operations on resolved places.
 
-use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::Proof;
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::expression::ExpressionKind;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::mem::MemFunction;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::expressions::properties::is_inert;
+use super::super::names::value_case;
 use super::super::runtime::methods::DiscriminantMember;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::{MemMethod, RuntimeValue};
@@ -32,7 +32,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.drop_value(arguments.first().copied(), values.next(), span);
             }
             MemFunction::Forget => return self.forget_value(values.next(), span),
-            MemFunction::ManuallyDrop | MemFunction::MaybeUninitNew => {
+            MemFunction::ManuallyDrop | MemFunction::UnsafeCell | MemFunction::MaybeUninitNew => {
                 return values.next().unwrap_or_else(|| {
                     self.rejected(span, "rydshift: memory wrapper without a value")
                 });
@@ -74,6 +74,25 @@ impl<'a> TsCodegen<'_, 'a> {
                     [layout, value],
                 );
             }
+            MemFunction::FunctionAddressEq => {
+                let (Some(left), Some(right)) = (values.next(), values.next()) else {
+                    return self.rejected(
+                        span,
+                        "rydshift: `ptr::fn_addr_eq` without two function pointers",
+                    );
+                };
+                let address = |value| {
+                    self.js.call(
+                        self.runtime_member(RuntimeValue::Mem, "functionAddress"),
+                        [value],
+                    )
+                };
+                return self.js.binary(
+                    address(left),
+                    BinaryOperator::StrictEquality,
+                    address(right),
+                );
+            }
             MemFunction::Swap | MemFunction::Replace | MemFunction::Take => {}
         }
         let Some(place_type) = arguments.first().and_then(|argument| {
@@ -110,18 +129,14 @@ impl<'a> TsCodegen<'_, 'a> {
             MemFunction::Drop
             | MemFunction::Forget
             | MemFunction::ManuallyDrop
+            | MemFunction::UnsafeCell
             | MemFunction::MaybeUninitNew
-            | MemFunction::Discriminant => {
+            | MemFunction::Discriminant
+            | MemFunction::FunctionAddressEq => {
                 return self.rejected(span, "rydshift: this is not an operation on a place");
             }
         };
         let mut values: Vec<JsExpression<'a>> = values.collect();
-        if !boxed_mutable_reference(place_type, self.index)
-            && let (Some(argument), Some(place)) = (arguments.first(), values.first_mut())
-        {
-            let source = memory_place(argument);
-            *place = self.compile_expr(source);
-        }
         if function == MemFunction::Take {
             values.push(self.proved_default(place_type, impls.first(), span));
         }
@@ -143,34 +158,111 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
-        let (Some(target), Some(source), Some(record)) = (
-            values.next(),
-            values.next(),
-            impls
-                .first()
-                .and_then(|proof| self.trait_record(proof, span)),
-        ) else {
+        let (Some(target), Some(source), Some(proof)) =
+            (values.next(), values.next(), impls.first())
+        else {
             return self.rejected(span, "rydshift: clone_from without its operands");
         };
-        let copy = js.call(js.member(record, TraitMethod::Clone.as_str()), [source]);
+        let Some(record) = self.trait_record(proof, span) else {
+            return self.rejected(span, "rydshift: clone_from without its operands");
+        };
+        let target_name = self.temp("cloneTarget");
+        let source_name = self.temp("cloneSource");
+        let record_name = self.temp("cloneRecord");
+        self.push(js.let_decl(&target_name, None, Some(target), true));
+        self.push(js.let_decl(&source_name, None, Some(source), true));
+        // A record not of the crate's own is typed as a `Clone` bound's, whose `clone_from` it may
+        // have or not.
+        let record_type = match proof.source {
+            ProofSource::Local(_) => None,
+            ProofSource::Standard
+            | ProofSource::Builtin
+            | ProofSource::EnclosingBound { .. }
+            | ProofSource::AssociatedTypeBound { .. }
+            | ProofSource::Vtable { .. }
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_)
+            | ProofSource::HandedTypeIdentity(_)
+            | ProofSource::OpaqueZip => Some(self.std_dictionary_type(&proof.trait_ref)),
+        };
+        self.push(js.let_decl(&record_name, record_type, Some(record), true));
+        let custom = |callee: JsExpression<'a>| {
+            js.expr_stmt(js.call(callee, [js.ident(&target_name), js.ident(&source_name)]))
+        };
+        let copy = js.call(
+            js.member(js.ident(&record_name), TraitMethod::Clone.as_str()),
+            [js.ident(&source_name)],
+        );
         let replaced = self.memory_call(
             MemFunction::Replace,
             &[],
             None,
             arguments,
             span,
-            vec![target, copy].into_iter(),
+            vec![js.ident(&target_name), copy].into_iter(),
         );
         let place_ty = arguments.first().map(|target| target.ty.peel_references());
-        match place_ty {
-            Some(place_ty) if self.needs_drop(place_ty) => {
-                if let Some(drop) = self.drop_statement(place_ty, replaced) {
-                    self.push(drop);
+        let fallback = match place_ty {
+            Some(place_ty) if self.needs_drop(place_ty) => self
+                .drop_statement(place_ty, replaced)
+                .into_iter()
+                .collect(),
+            Some(_) | None => vec![js.expr_stmt(replaced)],
+        };
+        let own_member = || js.member(js.ident(&record_name), TraitMethod::CloneFrom.as_str());
+        // An impl of the crate's own has `clone_from` or not, which its record's type says; any
+        // other record has it as an optional member.
+        match proof.source {
+            ProofSource::Local(symbol) if self.defines_clone_from(symbol) => {
+                self.push(custom(own_member()));
+            }
+            ProofSource::Local(_) => {
+                for statement in fallback {
+                    self.push(statement);
                 }
             }
-            Some(_) | None => self.push(js.expr_stmt(replaced)),
+            ProofSource::Standard
+            | ProofSource::Builtin
+            | ProofSource::EnclosingBound { .. }
+            | ProofSource::AssociatedTypeBound { .. }
+            | ProofSource::Vtable { .. }
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_)
+            | ProofSource::OpaqueZip
+            | ProofSource::HandedTypeIdentity(_) => {
+                let custom_name = self.temp("cloneFrom");
+                self.push(js.let_decl(&custom_name, None, Some(own_member()), true));
+                let has_custom = js.binary(
+                    js.ident(&custom_name),
+                    BinaryOperator::StrictInequality,
+                    js.undefined(),
+                );
+                self.push(js.if_stmt(
+                    has_custom,
+                    vec![custom(js.ident(&custom_name))],
+                    Some(fallback),
+                ));
+            }
         }
         js.undefined()
+    }
+
+    /// Whether the impl `symbol` of the crate writes its own `clone_from`.
+    fn defines_clone_from(&self, symbol: SymbolId) -> bool {
+        self.index
+            .implementation_of(symbol)
+            .is_some_and(|implementation| {
+                implementation.functions.iter().any(|function| {
+                    self.krate
+                        .symbols
+                        .get(function.symbol)
+                        .is_some_and(|named| {
+                            value_case(&named.name) == TraitMethod::CloneFrom.as_str()
+                        })
+                })
+            })
     }
 
     /// `mem::forget(value)`: the value is taken and nothing is done with it.
@@ -202,58 +294,5 @@ impl<'a> TsCodegen<'_, 'a> {
             self.push(drop);
         }
         self.js.undefined()
-    }
-}
-
-fn memory_place(expression: &Expression) -> &Expression {
-    match &expression.kind {
-        ExpressionKind::Borrow { place, .. }
-        | ExpressionKind::Copy { operand: place, .. }
-        | ExpressionKind::Coerce { operand: place, .. }
-        | ExpressionKind::Deref(place) => memory_place(place),
-        ExpressionKind::Literal(_)
-        | ExpressionKind::Local(_)
-        | ExpressionKind::Item(_)
-        | ExpressionKind::Static(_)
-        | ExpressionKind::StaticMut(_)
-        | ExpressionKind::Function(_)
-        | ExpressionKind::Constructor { .. }
-        | ExpressionKind::Constant { .. }
-        | ExpressionKind::TraitFunction { .. }
-        | ExpressionKind::Unary { .. }
-        | ExpressionKind::Binary { .. }
-        | ExpressionKind::Logical { .. }
-        | ExpressionKind::Cast(_)
-        | ExpressionKind::Assign { .. }
-        | ExpressionKind::AssignOp { .. }
-        | ExpressionKind::Let { .. }
-        | ExpressionKind::Call { .. }
-        | ExpressionKind::CallValue { .. }
-        | ExpressionKind::Closure { .. }
-        | ExpressionKind::Yield(_)
-        | ExpressionKind::Scope { .. }
-        | ExpressionKind::Temporary { .. }
-        | ExpressionKind::If { .. }
-        | ExpressionKind::Match { .. }
-        | ExpressionKind::For { .. }
-        | ExpressionKind::Loop { .. }
-        | ExpressionKind::Labelled { .. }
-        | ExpressionKind::Break { .. }
-        | ExpressionKind::Continue { .. }
-        | ExpressionKind::Return(_)
-        | ExpressionKind::Block(_)
-        | ExpressionKind::Try { .. }
-        | ExpressionKind::Tuple(_)
-        | ExpressionKind::Array(_)
-        | ExpressionKind::Repeat { .. }
-        | ExpressionKind::Adt { .. }
-        | ExpressionKind::StdAdt { .. }
-        | ExpressionKind::Range { .. }
-        | ExpressionKind::Index { .. }
-        | ExpressionKind::TupleField { .. }
-        | ExpressionKind::Field { .. }
-        | ExpressionKind::StdField { .. }
-        | ExpressionKind::FormatArguments { .. }
-        | ExpressionKind::IntegerCrossing { .. } => expression,
     }
 }

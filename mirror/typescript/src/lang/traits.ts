@@ -4,22 +4,23 @@ import type { Ordering } from "../cmp/index.ts";
 import type { Result } from "../result/index.ts";
 import type { Location } from "./location.ts";
 import type { RustString } from "../string/rust-string.ts";
+import type { Ref } from "./ref.ts";
 
 /** A type that overrides `ne` hands its own; otherwise `ne` is `!eq`. */
 /** Each method that an impl may track its caller by is handed where it is called. */
 export interface PartialEq<T, U = T> {
   /** Whether Rust's marker trait `Eq` also holds, for standard-library specialization. */
-  isEq?: boolean;
+  isEq?: boolean | undefined;
   eq(left: T, right: U, at?: Location): boolean;
   ne?(left: T, right: U, at?: Location): boolean;
 }
 /** A type that overrides `lt`, `le`, `gt` or `ge` hands its own; the rest follow `partial_cmp`. */
-export interface PartialOrd<T> {
-  partialCmp(left: T, right: T, at?: Location): Ordering | null;
-  lt?(left: T, right: T, at?: Location): boolean;
-  le?(left: T, right: T, at?: Location): boolean;
-  gt?(left: T, right: T, at?: Location): boolean;
-  ge?(left: T, right: T, at?: Location): boolean;
+export interface PartialOrd<T, U = T> {
+  partialCmp(left: T, right: U, at?: Location): Ordering | null;
+  lt?(left: T, right: U, at?: Location): boolean;
+  le?(left: T, right: U, at?: Location): boolean;
+  gt?(left: T, right: U, at?: Location): boolean;
+  ge?(left: T, right: U, at?: Location): boolean;
 }
 /** A type that overrides `max`, `min` or `clamp` hands its own. */
 export interface Ord<T> {
@@ -33,7 +34,14 @@ export interface Hash<T> {
   hash(value: T, state: Hasher): undefined;
   hashSlice?(values: readonly T[], state: Hasher): undefined;
 }
-export interface Clone<T> { clone(value: T, at?: Location): T }
+export interface Clone<T> {
+  clone(value: T, at?: Location): T;
+  /**
+   * A method, so a clone of a narrower iterator is one of a wider. Its target is the place it clones into: a
+   * reference of a value, or the object a value the runtime holds as one is, which is its own `&mut`.
+   */
+  cloneFrom?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}
 export interface Default<T> { default(): T }
 /** `FromStr`: a value of the type parsed from text, or the error that says why it is not one. */
 export interface FromStr<T, E> { fromStr(value: string): Result<T, E> }
@@ -43,7 +51,7 @@ export interface Display<T> {
 }
 export interface Debug<T> {
   /** Whether this iterator supports Rust's trusted random-access specialization. */
-  trustedRandomAccess?: boolean;
+  trustedRandomAccess?: boolean | undefined;
   fmt(value: T, formatter: Formatter): unknown;
 }
 export interface LowerHex<T> { fmt(value: T, formatter: Formatter): unknown }

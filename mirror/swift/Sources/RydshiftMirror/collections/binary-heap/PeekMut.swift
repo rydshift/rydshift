@@ -18,6 +18,7 @@ public final class PeekMut<T> {
     }
 
     public func swap(with other: PeekMut<T>) {
+        if self === other { return }
         Swift.swap(&heap, &other.heap)
         Swift.swap(&setAside, &other.setAside)
     }

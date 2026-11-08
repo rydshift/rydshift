@@ -1,0 +1,91 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_browser.std-locations.ts";
+import { U8, Fmt, Closure, print, unwinding, Browser } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Host, Location } from "@rydshift/mirror";
+type platform_value = {
+	readonly value: number;
+	readonly next?: platform_value | undefined;
+};
+function from_platform(value: platform_value): Node {
+	return Browser.mapped(value, (dictionary) => {
+		return {
+			value: dictionary.value,
+			next: dictionary.next === void 0 ? null : from_platform(dictionary.next)
+		};
+	});
+}
+export type Absent = never;
+export type Node = {
+	value: number;
+	next: Option<Node>;
+};
+export function callback(self: Host.EventTarget, closure: {
+	"call"(arg0: Node, caller0?: Location, traitCaller?: Location): undefined;
+}["call"]): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Host.EventTarget = self;
+			live = false;
+			return Browser.callback(closure, (closure2: {
+				"call"(arg0: Node, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]) => {
+				return (argument: platform_value) => {
+					return closure2(from_platform(argument));
+				};
+			}, "exclusive"), void 0;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Closure.drop(closure);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Closure.drop(closure);
+				}
+			}
+		}
+	}
+}
+export function observe(target: Host.EventTarget): undefined {
+	return Browser.callback((node: Node): undefined => {
+		let total: number = 0;
+		loop: while (true) {
+			total = U8.wrappingAdd(total, node.value);
+			let next!: Node;
+			if (!(true && node.next !== null && (next = node.next, true))) {
+				break loop;
+			}
+			node = next;
+		}
+		let v!: Arguments;
+		const args: [number] = [total] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	}, (closure: {
+		"call"(arg0: Node, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]) => {
+		return (argument: platform_value) => {
+			return closure(from_platform(argument));
+		};
+	}, "exclusive"), void 0;
+}

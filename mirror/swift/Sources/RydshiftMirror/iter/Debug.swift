@@ -4,15 +4,17 @@ func debugValue<Shown: DebugWitness>(_ value: Shown.Value, _ shown: Shown.Type) 
     }
 }
 
-/// A concrete iterator's `Debug` while an adapter stores it as its `Iter` superclass.
-public enum IterDebug<Item, Concrete: DebugWitness>: DebugWitness
-    where Concrete.Value: Iter<Item>
-{
+/// A concrete iterator's `Debug` while an adapter stores it as its `Iter` superclass: the
+/// runtime's iterator itself, or the program's one it steps.
+public enum IterDebug<Item, Concrete: DebugWitness>: DebugWitness {
     public typealias Value = Iter<Item>
     public static var isTrustedRandomAccess: Swift.Bool { Concrete.isTrustedRandomAccess }
 
     public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
-        guard let concrete = value as? Concrete.Value else { return .err(FmtError()) }
+        if let concrete = value as? Concrete.Value { return try Concrete.fmt(concrete, formatter) }
+        guard let concrete = value.programIterator as? Concrete.Value else {
+            return .err(FmtError())
+        }
         return try Concrete.fmt(concrete, formatter)
     }
 }

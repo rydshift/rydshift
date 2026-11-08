@@ -3,6 +3,8 @@
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import type { Formatter, FormatSpec } from "./fmt.ts";
+import { writeFmt } from "./fmt.ts";
+import type { Clone, Debug, Display } from "../lang/traits.ts";
 
 export type Argument = RenderArgument | CountArgument;
 
@@ -88,3 +90,8 @@ export function compose(pieces: readonly string[], args: readonly Argument[], pl
 }
 
 export function asStr(argumentsValue: Arguments): string | null { return argumentsValue.args.length === 0 && argumentsValue.pieces.length === 1 ? argumentsValue.pieces[0] ?? "" : null; }
+
+export const CloneArguments: Clone<Arguments> = { clone: (value) => value };
+export const CopyArguments = CloneArguments;
+export const DebugArguments: Debug<Arguments> = { fmt: (value, formatter) => writeFmt(formatter, value) };
+export const DisplayArguments: Display<Arguments> = { fmt: (value, formatter) => writeFmt(formatter, value) };

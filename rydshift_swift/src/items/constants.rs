@@ -21,12 +21,6 @@ use crate::swift::{
 
 impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn constant(&self, constant: &'ir Constant) -> Option<Declaration> {
-        if self.context.main_actor.made_on_main(constant.symbol) {
-            return self.unsupported(
-                self.symbol_span(constant.symbol),
-                "a static, or a constant made once, whose value code of the main actor makes, as Swift makes it on whichever thread first reads it",
-            );
-        }
         let read = match constant.kind {
             ConstantKind::ThreadLocal(init) => return self.thread_local(constant, init),
             ConstantKind::Const(read) => Some(read),
@@ -41,18 +35,21 @@ impl<'ir> SwiftCodegen<'ir> {
             Some(ConstantRead::Fresh) => {
                 self.isolated(constant.symbol, constant_function(name, ty, body))
             }
-            Some(ConstantRead::Shared | ConstantRead::Copied) | None => Declaration::Static {
-                name,
-                value: Runtime::Panics.value().member("evaluated").call(vec![
-                    Expression::Closure {
-                        params: Vec::new(),
-                        throws: Some(panics()),
-                        output: ty.clone(),
-                        body,
-                    },
-                ]),
-                ty,
-            },
+            Some(ConstantRead::Shared | ConstantRead::Copied) | None => self.isolated_made(
+                constant.symbol,
+                Declaration::Static {
+                    name,
+                    value: Runtime::Panics.value().member("evaluated").call(vec![
+                        Expression::Closure {
+                            params: Vec::new(),
+                            throws: Some(panics()),
+                            output: ty.clone(),
+                            body,
+                        },
+                    ]),
+                    ty,
+                },
+            ),
         })
     }
 

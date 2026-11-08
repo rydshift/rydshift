@@ -172,6 +172,7 @@ public final class DebugStruct {
     }
 
     public func swap(with other: DebugStruct) {
+        if self === other { return }
         Swift.swap(&formatter, &other.formatter)
         Swift.swap(&result, &other.result)
         Swift.swap(&hasFields, &other.hasFields)
@@ -252,6 +253,7 @@ public final class DebugTuple {
     }
 
     public func swap(with other: DebugTuple) {
+        if self === other { return }
         Swift.swap(&formatter, &other.formatter)
         Swift.swap(&result, &other.result)
         Swift.swap(&fields, &other.fields)
@@ -327,6 +329,7 @@ public final class DebugList {
     }
 
     public func swap(with other: DebugList) {
+        if self === other { return }
         Swift.swap(&formatter, &other.formatter)
         Swift.swap(&result, &other.result)
         Swift.swap(&hasFields, &other.hasFields)

@@ -21,6 +21,20 @@ private enum FourBytes: SortLayoutKind {
     static var rust: RustLayout { RustLayout(size: 4, align: 4) }
 }
 
+private enum Three: ConstValue {
+    static func value() -> Swift.UInt { 3 }
+}
+
+nonisolated(unsafe) private var defaultCount: Int32 = 0
+nonisolated(unsafe) private var defaultDrops: [Int32] = []
+
+private enum DefaultGlue: DropGlue {
+    typealias Value = Int32
+
+    static func drop(_ value: Int32) { defaultDrops.append(value) }
+}
+
+
 // Each capacity is what Rust's table gives once it holds one entry, on x86-64 for a wide group
 // and on AArch64 for NEON.
 @Test(.stdLocations) func aDefaultMapGrowsAsOneWithTheHasherOfItsState() throws {
@@ -69,10 +83,37 @@ private enum FourBytes: SortLayoutKind {
     #expect(set.capacity == 14)
 }
 
+@Test(.stdLocations) func defaultTreesKeepTheDropGlueTheyAreHanded() throws {
+    typealias MapDefault = BTreeMap<Int32, Int32>.Default<
+        Ordered<Int32>, NoGlue<Int32>, NoGlue<Int32>>
+    let map = MapDefault.default()
+    #expect(map.isEmpty)
+    _ = map.insert(1, 10)
+    #expect(map.len == 1)
+
+    typealias SetDefault = BTreeSet<Int32>.Default<Ordered<Int32>, NoGlue<Int32>>
+    let set = SetDefault.default()
+    #expect(set.isEmpty)
+    #expect(set.insert(2))
+}
+
 @Test(.stdLocations) func emptyTextAndSlicesAreTheDefaults() throws {
     #expect(Str.Default.default() == Str(""))
     #expect(Slices<Int32>.Default.default().isEmpty)
     #expect(Tuple1<RustString>.Default<RustString.Default>.default()._0.bytes.isEmpty)
+}
+
+@Test func defaultIteratorsAreEmpty() throws {
+    let iterator = Elements<Int32>.Default.default()
+    #expect(iterator.next() == nil)
+    #expect(iterator.sizeHint() == (0, 0))
+}
+
+@Test func mutableViewsDefaultToIndependentEmptyPlaces() throws {
+    let text = MutRef<Str>.Default<Str.Default>.default()
+    let slice = MutSlice<Int32>.Default.default()
+    #expect(text.value.isEmpty)
+    #expect(slice.count == 0)
 }
 
 @Test(.stdLocations) func aDefaultRangeIsEmptyAtZero() throws {

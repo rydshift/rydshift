@@ -1,0 +1,837 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U32, Bool, Str, Fmt, print, Process, Vec, Cmp, panicLiteral, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/flow.rs", 20, 12);
+const panicSite1 = Location.at("tooling/testground/src/flow.rs", 23, 9);
+const panicSite2 = Location.at("tooling/testground/src/flow.rs", 34, 20);
+const panicSite3 = Location.at("tooling/testground/src/flow.rs", 66, 9);
+const panicSite4 = Location.at("tooling/testground/src/flow.rs", 67, 12);
+const panicSite5 = Location.at("tooling/testground/src/flow.rs", 88, 9);
+const panicSite6 = Location.at("tooling/testground/src/flow.rs", 89, 12);
+const panicSite7 = Location.at("tooling/testground/src/flow.rs", 113, 16);
+const panicSite8 = Location.at("tooling/testground/src/flow.rs", 124, 16);
+const panicSite9 = Location.at("tooling/testground/src/flow.rs", 128, 13);
+const panicSite10 = Location.at("tooling/testground/src/flow.rs", 130, 9);
+const panicSite11 = Location.at("tooling/testground/src/flow.rs", 137, 16);
+const panicSite12 = Location.at("tooling/testground/src/flow.rs", 141, 13);
+const panicSite13 = Location.at("tooling/testground/src/flow.rs", 146, 9);
+const panicSite14 = Location.at("tooling/testground/src/flow.rs", 164, 31);
+const panicSite15 = Location.at("tooling/testground/src/flow.rs", 171, 5);
+const panicSite16 = Location.at("tooling/testground/src/flow.rs", 175, 23);
+const panicSite17 = Location.at("tooling/testground/src/flow.rs", 177, 23);
+const panicSite18 = Location.at("tooling/testground/src/flow.rs", 179, 13);
+const panicSite19 = Location.at("tooling/testground/src/flow.rs", 181, 13);
+const panicSite20 = Location.at("tooling/testground/src/flow.rs", 198, 13);
+const panicSite21 = Location.at("tooling/testground/src/flow.rs", 206, 9);
+const panicSite22 = Location.at("tooling/testground/src/flow.rs", 207, 9);
+const panicSite23 = Location.at("tooling/testground/src/flow.rs", 209, 21);
+const panicSite24 = Location.at("tooling/testground/src/flow.rs", 210, 9);
+const panicSite25 = Location.at("tooling/testground/src/flow.rs", 222, 17);
+const panicSite26 = Location.at("tooling/testground/src/flow.rs", 231, 17);
+const panicSite27 = Location.at("tooling/testground/src/flow.rs", 233, 21);
+const panicSite28 = Location.at("tooling/testground/src/flow.rs", 234, 9);
+const panicSite29 = Location.at("tooling/testground/src/flow.rs", 236, 6);
+const panicSite30 = Location.at("tooling/testground/src/flow.rs", 272, 13);
+const panicSite31 = Location.at("tooling/testground/src/flow.rs", 270, 9);
+const panicSite32 = Location.at("tooling/testground/src/flow.rs", 274, 9);
+const panicSite33 = Location.at("tooling/testground/src/flow.rs", 278, 9);
+function find(values: number[] | SliceMut<number>, target: number): number {
+	loop: for (const item of values) {
+		const value: number = item;
+		if ({
+			...I32.PartialEq,
+			isEq: true
+		}.eq(value, target)) {
+			return value;
+		}
+	}
+	return -1;
+}
+function squareOver(limit: number): number {
+	let current: number = 0;
+	loop: while (true) {
+		if (Cmp.lt(I32.PartialOrd, current, limit)) {
+			if (Cmp.gt(I32.PartialOrd, I32.Mul.mul(current, current, panicSite0), 20)) {
+				return current;
+			}
+			current = I32.add(current, 1, panicSite1);
+		} else {
+			break loop;
+		}
+	}
+	return -1;
+}
+function fromLoop(value: number): number {
+	loop: while (true) {
+		if (false) {
+			continue loop;
+		}
+		if (Cmp.ge(I32.PartialOrd, value, 0)) {
+			return I32.Add.add(value, 1, panicSite2);
+		}
+		return -1;
+	}
+}
+function fromArm(value: number): string {
+	let matched: boolean = false;
+	if (!matched && value === 0) {
+		matched = true;
+		if (true) {
+			return "zero";
+		}
+		return "unreachable";
+	}
+	if (!matched && true && 1 <= value && value <= 9) {
+		matched = true;
+		return "small";
+	}
+	if (!matched && true) {
+		matched = true;
+		return "other";
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function fromBlock(enabled: boolean): number {
+	if (enabled) {
+		return 7;
+	}
+	return 9;
+}
+function loops(limit: number): [number[], number[], number[], number] {
+	let whiles: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	let current: number = 0;
+	loop: while (true) {
+		if (Cmp.lt(I32.PartialOrd, current, limit)) {
+			current = I32.add(current, 1, panicSite3);
+			if ({
+				...I32.PartialEq,
+				isEq: true
+			}.eq(I32.rem(current, 2, panicSite4), 0)) {
+				continue loop;
+			}
+			if (Cmp.gt(I32.PartialOrd, current, 7)) {
+				break loop;
+			}
+			Vec.push(whiles, current);
+		} else {
+			break loop;
+		}
+	}
+	let fors: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	loop2: for (const item of Range.new<number>(0, limit)) {
+		const current2: number = item;
+		if (Cmp.lt(I32.PartialOrd, current2, 2)) {
+			continue loop2;
+		}
+		if (Cmp.gt(I32.PartialOrd, current2, 5)) {
+			break loop2;
+		}
+		Vec.push(fors, current2);
+	}
+	let loops2: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	let current3: number = 0;
+	let v!: number;
+	loop3: while (true) {
+		current3 = I32.add(current3, 1, panicSite5);
+		if ({
+			...I32.PartialEq,
+			isEq: true
+		}.eq(I32.rem(current3, 3, panicSite6), 0)) {
+			continue loop3;
+		}
+		if (Cmp.ge(I32.PartialOrd, current3, limit)) {
+			v = current3;
+			break loop3;
+		}
+		Vec.push(loops2, current3);
+	}
+	const stopped: number = v;
+	return [
+		whiles,
+		fors,
+		loops2,
+		stopped
+	] satisfies [number[], number[], number[], number];
+}
+type Visits = [number, number][];
+function labeled(stop: number): [[number, number][], [number, number][], [number, number][], [number, number][]] {
+	let fors: [number, number][] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies [number, number][];
+	loop: for (const item of Range.new<number>(0, 4)) {
+		const row: number = item;
+		loop2: for (const item2 of Range.new<number>(0, 4)) {
+			const column: number = item2;
+			if ({
+				...I32.PartialEq,
+				isEq: true
+			}.eq(column, 1)) {
+				continue loop2;
+			}
+			if ({
+				...I32.PartialEq,
+				isEq: true
+			}.eq(column, 3)) {
+				continue loop;
+			}
+			if (Cmp.ge(I32.PartialOrd, I32.Add.add(row, column, panicSite7), stop)) {
+				break loop;
+			}
+			Vec.push(fors, [row, column] satisfies [number, number]);
+		}
+	}
+	let whiles: [number, number][] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies [number, number][];
+	let row2: number = 0;
+	loop3: while (true) {
+		if (Cmp.lt(I32.PartialOrd, row2, 4)) {
+			let column2: number = 0;
+			loop4: while (true) {
+				if (Cmp.lt(I32.PartialOrd, column2, 4)) {
+					if (Cmp.ge(I32.PartialOrd, I32.Add.add(row2, column2, panicSite8), stop)) {
+						break loop3;
+					}
+					Vec.push(whiles, [row2, column2] satisfies [number, number]);
+					column2 = I32.add(column2, 1, panicSite9);
+				} else {
+					break loop4;
+				}
+			}
+			row2 = I32.add(row2, 1, panicSite10);
+		} else {
+			break loop3;
+		}
+	}
+	let loops2: [number, number][] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies [number, number][];
+	let row3: number = 0;
+	loop5: while (true) {
+		let column3: number = 0;
+		loop6: while (true) {
+			if (Cmp.ge(I32.PartialOrd, I32.Add.add(row3, column3, panicSite11), stop)) {
+				break loop5;
+			}
+			Vec.push(loops2, [row3, column3] satisfies [number, number]);
+			column3 = I32.add(column3, 1, panicSite12);
+			if ({
+				...I32.PartialEq,
+				isEq: true
+			}.eq(column3, 3)) {
+				break loop6;
+			}
+		}
+		row3 = I32.add(row3, 1, panicSite13);
+	}
+	let continued2: [number, number][] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies [number, number][];
+	loop7: for (const item3 of Range.new<number>(0, stop)) {
+		const row4: number = item3;
+		loop8: for (const item4 of Range.new<number>(0, 3)) {
+			const column4: number = item4;
+			if ({
+				...I32.PartialEq,
+				isEq: true
+			}.eq(column4, 1)) {
+				continue loop7;
+			}
+			Vec.push(continued2, [row4, column4] satisfies [number, number]);
+		}
+	}
+	return [
+		fors,
+		whiles,
+		loops2,
+		continued2
+	] satisfies [[number, number][], [number, number][], [number, number][], [number, number][]];
+}
+function labeledValue(limit: number): number {
+	loop: while (true) {
+		loop2: for (const item of Range.new<number>(0, 10)) {
+			const value: number = item;
+			if (Cmp.ge(I32.PartialOrd, value, limit)) {
+				return I32.Mul.mul(value, 2, panicSite14);
+				break loop;
+			}
+		}
+	}
+}
+function consume(value: number): number {
+	return I32.Add.add(value, 3, panicSite15);
+}
+function expressions(condition: boolean, value: number): [number, number, number] {
+	const c: boolean = condition;
+	let v3!: number;
+	if (c) {
+		v3 = 1;
+	} else {
+		v3 = 2;
+	}
+	const conditional: number = I32.Add.add(v3, 1, panicSite16);
+	let v4!: number;
+	const doubled: number = I32.Mul.mul(value, 2, panicSite17);
+	if (Cmp.gt(I32.PartialOrd, doubled, 5)) {
+		v4 = I32.Add.add(doubled, 1, panicSite18);
+	} else {
+		v4 = I32.sub(doubled, 1, panicSite19);
+	}
+	const block: number = v4;
+	let v5!: number;
+	let matched: boolean = false;
+	if (!matched && value === 0) {
+		matched = true;
+		v5 = 10;
+	}
+	if (!matched && true) {
+		matched = true;
+		v5 = 20;
+	}
+	if (!matched) {
+		v5 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const matched2: number = consume(v5);
+	return [
+		conditional,
+		block,
+		matched2
+	] satisfies [number, number, number];
+}
+function closureReturn(values: number[] | SliceMut<number>): number[] {
+	return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): number => {
+		if (Cmp.lt(I32.PartialOrd, value, 0)) {
+			return 0;
+		}
+		return I32.Mul.mul(value, 2, panicSite20);
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+function sideEffects(left: number, right: number): number[] {
+	let values: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	loop: while (true) {
+		let b: boolean = Cmp.lt(I32.PartialOrd, left, 8) && Cmp.gt(I32.PartialOrd, right, 0);
+		let v!: boolean;
+		if (b) {
+			left = I32.add(left, 1, panicSite21);
+			v = {
+				...I32.PartialEq,
+				isEq: true
+			}.eq(I32.rem(left, 2, panicSite22), 0) || Cmp.gt(I32.PartialOrd, right, 2);
+			b = v;
+		}
+		if (b) {
+			Vec.push(values, I32.Add.add(left, right, panicSite23));
+			right = I32.sub(right, 1, panicSite24);
+		} else {
+			break loop;
+		}
+	}
+	return values;
+}
+function pushAndGet(log: number[], value: number): number {
+	Vec.push(log, value);
+	return value;
+}
+function operandOrder(): [number, number[]] {
+	let log: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	const s: number = pushAndGet(log, 1);
+	let v!: number;
+	Vec.push(log, 2);
+	v = 2;
+	const total: number = I32.Add.add(s, v, panicSite25);
+	return [total, log] satisfies [number, number[]];
+}
+function shadowing(value: number): [number, number] {
+	const original: number = value;
+	const value2: number = I32.Add.add(value, 1, panicSite26);
+	let v!: number;
+	const value3: number = I32.Mul.mul(value2, 2, panicSite27);
+	v = I32.Add.add(value3, 1, panicSite28);
+	const inner: number = v;
+	return [I32.Add.add(original, value2, panicSite29), inner] satisfies [number, number];
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number[], number[], number[]] = [
+		Vec.map([
+			1,
+			5,
+			9
+		] satisfies number[], (target: number): number => {
+			return find([
+				1,
+				3,
+				5
+			] satisfies number[], target);
+		}),
+		Vec.map([3, 10] satisfies number[], squareOver),
+		Vec.map([-2, 8] satisfies number[], fromLoop)
+	] satisfies [number[], number[], number[]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args[2], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string[], number[]] = [Vec.map([
+		0,
+		4,
+		12
+	] satisfies number[], fromArm), Vec.map([false, true] satisfies boolean[], fromBlock)] satisfies [string[], number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Str.Debug).fmt), Fmt.arg(args3[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	loop: for (const item of [
+		1,
+		5,
+		12
+	] satisfies number[]) {
+		const limit: number = item;
+		let v3!: Arguments;
+		const args5: [[number[], number[], number[], number]] = [loops(limit)] satisfies [[number[], number[], number[], number]];
+		const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number[], number[], number[], number]>([
+			Vec.Debug(I32.Debug),
+			Vec.Debug(I32.Debug),
+			Vec.Debug(I32.Debug),
+			I32.Debug
+		]).fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	loop2: for (const item2 of [
+		1,
+		3,
+		7
+	] satisfies number[]) {
+		const stop: number = item2;
+		let v4!: Arguments;
+		const args7: [[[number, number][], [number, number][], [number, number][], [number, number][]], number] = [labeled(stop), labeledValue(stop)] satisfies [[[number, number][], [number, number][], [number, number][], [number, number][]], number];
+		const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[[number, number][], [number, number][], [number, number][], [number, number][]]>([
+			Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])),
+			Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])),
+			Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])),
+			Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]))
+		]).fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+	}
+	let v5!: Arguments;
+	const args9: [[number, number, number][], number[]] = [Vec.map([[false, 0] satisfies [boolean, number], [true, 4] satisfies [boolean, number]] satisfies [boolean, number][], (parameter: [boolean, number]): [number, number, number] => {
+		let condition!: boolean;
+		let value!: number;
+		const patternValue = parameter;
+		true && (condition = patternValue[0], true) && (value = patternValue[1], true);
+		return expressions(condition, value);
+	}), closureReturn([
+		-2,
+		0,
+		3
+	] satisfies number[])] satisfies [[number, number, number][], number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[number, number, number]>([
+		I32.Debug,
+		I32.Debug,
+		I32.Debug
+	])).fmt), Fmt.arg(args9[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number[][], [number, number[]]] = [Vec.map([
+		[0, 4] satisfies [number, number],
+		[3, 2] satisfies [number, number],
+		[8, 2] satisfies [number, number]
+	] satisfies [number, number][], (parameter2: [number, number]): number[] => {
+		let left!: number;
+		let right!: number;
+		const patternValue2 = parameter2;
+		true && (left = patternValue2[0], true) && (right = patternValue2[1], true);
+		return sideEffects(left, right);
+	}), operandOrder()] satisfies [number[][], [number, number[]]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args11[1], Tuple.Debug<[number, number[]]>([I32.Debug, Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [[number, number][]] = [Vec.map([-1, 4] satisfies number[], shadowing)] satisfies [[number, number][]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	let v9!: number;
+	const increment: number = 3;
+	v9 = I32.Add.add(increment, 1, panicSite30);
+	const s: number = I32.Mul.mul(5, v9, panicSite31);
+	let v10!: number;
+	let patternValue3: number = 2;
+	let matched: boolean = false;
+	if (!matched && patternValue3 === 1) {
+		matched = true;
+		v10 = 10;
+	}
+	if (!matched && true) {
+		matched = true;
+		v10 = 20;
+	}
+	if (!matched) {
+		v10 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const s2: number = s;
+	const s3: number = I32.Add.add(2, v10, panicSite32);
+	const c: boolean = true;
+	let v13!: number;
+	if (c) {
+		v13 = 4;
+	} else {
+		v13 = 5;
+	}
+	const args15: [number, number, number] = [
+		s2,
+		s3,
+		I32.Mul.mul(2, v13, panicSite33)
+	] satisfies [number, number, number];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], I32.Display.fmt),
+		Fmt.arg(args15[1], I32.Display.fmt),
+		Fmt.arg(args15[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	const direct: number = Process.id();
+	const id: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"] = (): number => {
+		return Process.id();
+	};
+	const indirect: number = Process.id();
+	let v14!: Arguments;
+	const args17: [boolean, boolean, boolean] = [
+		Cmp.ne({
+			...U32.PartialEq,
+			isEq: true
+		}, direct, 0),
+		Cmp.ne({
+			...U32.PartialEq,
+			isEq: true
+		}, indirect, 0),
+		{
+			...U32.PartialEq,
+			isEq: true
+		}.eq(direct, indirect)
+	] satisfies [boolean, boolean, boolean];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Bool.Display.fmt),
+		Fmt.arg(args17[1], Bool.Display.fmt),
+		Fmt.arg(args17[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v14 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v14);
+	return;
+}

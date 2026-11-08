@@ -25,6 +25,101 @@ public protocol ProductWitness {
         throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A
 }
 
+extension Unit {
+    public enum FromIterator: FromIteratorWitness {
+        public typealias Value = Void
+        public typealias A = Void
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(
+            _ iterable: I, _ witness0: Witness0.Type
+        ) throws(Panic) where Witness0.Value == I, Witness0.Item == Void {
+            try madeIterator(iterable, witness0).collectUnit()
+        }
+    }
+}
+
+extension Box {
+    public enum FromIterator<Element, Items: TableItemsKind>: FromIteratorWitness
+        where T == ArraySlice<Element>
+    {
+        public typealias Value = Box<ArraySlice<Element>>
+        public typealias A = Element
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(
+            _ iterable: I, _ witness0: Witness0.Type
+        ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == Element {
+            let vector = try Vec<Element>.FromIterator<Items>.fromIter(iterable, witness0)
+            return Box(vector.elements[...])
+        }
+    }
+
+    /// `FromIterator<&str>` of `Box<str>`: text gathered as a string, then boxed as its text.
+    public enum FromStrs: FromIteratorWitness where T == Str {
+        public typealias Value = Box<Str>
+        public typealias A = Str
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(
+            _ iterable: I, _ witness0: Witness0.Type
+        ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == Str {
+            Box(try RustString.FromStrs.fromIter(iterable, witness0).str)
+        }
+    }
+}
+
+extension Rc {
+    public enum FromIterator<Element, Items: TableItemsKind>: FromIteratorWitness
+        where T == ArraySlice<Element>
+    {
+        public typealias Value = Rc<ArraySlice<Element>>
+        public typealias A = Element
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(
+            _ iterable: I, _ witness0: Witness0.Type
+        ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == Element {
+            let vector = try Vec<Element>.FromIterator<Items>.fromIter(iterable, witness0)
+            return Rc(vector.elements[...])
+        }
+    }
+}
+
+extension Cow {
+    /// `FromIterator<T>` of `Cow<[T]>`: the vector gathered from the items, held owned.
+    public enum FromIterator<Element, Items: TableItemsKind>: FromIteratorWitness
+        where B == ArraySlice<Element>, O == Vec<Element>
+    {
+        public typealias Value = Cow<ArraySlice<Element>, Vec<Element>>
+        public typealias A = Element
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(
+            _ iterable: I, _ witness0: Witness0.Type
+        ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == Element {
+            .Owned(try Vec<Element>.FromIterator<Items>.fromIter(iterable, witness0))
+        }
+    }
+}
+
+/// A `FromIterator` implemented as `Default` followed by `Extend`, including a tuple's.
+public struct FromDefaultExtend<
+    Making: DefaultWitness, Extending: ExtendWitness, Glue: DropGlue
+>: FromIteratorWitness where Making.Value == Extending.Value, Glue.Value == Making.Value {
+    public typealias Value = Making.Value
+    public typealias A = Extending.A
+
+    public static func fromIter<I, Witness0: IntoIteratorWitness>(
+        _ iterable: I, _ witness0: Witness0.Type
+    ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
+        var value = try Making.default()
+        let place = MutRef(get: { value }, set: { (written: Value) in value = written })
+        do {
+            try Extending.extend(place, iterable, witness0)
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try Glue.drop(value) }
+            throw panic
+        }
+        return value
+    }
+}
+
 /// What `into_iter` of `iterable` makes, as an iterator of the runtime's: the one it is where it
 /// is the standard library's, and otherwise one its impl steps.
 func madeIterator<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
@@ -120,6 +215,20 @@ extension RustString {
             try madeIterator(iterable, witness0).collectString()
         }
     }
+
+    /// `FromIterator<Box<str>>` of `String`.
+    public enum FromBoxes: FromIteratorWitness {
+        public typealias Value = RustString
+        public typealias A = Box<Str>
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(
+            _ iterable: I, _ witness0: Witness0.Type
+        ) throws(Panic) -> RustString where Witness0.Value == I, Witness0.Item == Box<Str> {
+            let result = RustString()
+            try result.extendBoxes(try madeIterator(iterable, witness0))
+            return result
+        }
+    }
 }
 
 /// `Sum` of an integer: a fold from zero by its `Add`, which checks for overflow where the crate
@@ -170,6 +279,68 @@ where Multiplying.Value: Numeric, Multiplying.Rhs == Multiplying.Value, Multiply
             }
             return try Multiplying.mul(
                 total, item, at: StdLocations.current.iterators.integerProductI8Overflow)
+        }
+    }
+}
+
+extension Option {
+    public enum Sum<Inner: SumWitness>: SumWitness where Inner.Value == T {
+        public typealias Value = T?
+        public typealias A = Inner.A?
+
+        public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+            throws(Panic) -> T? where Witness0.Value == I, Witness0.Item == Inner.A?
+        {
+            let source = SteppedOwning<Witness0>(iterator, Witness0._dropValue)
+            let shunt = Shunt(source, optionBranch, someOf)
+            let total = try Inner.sum(shunt, Iterating<Inner.A>.self)
+            return shunt.residual == nil ? total : nil
+        }
+    }
+
+    public enum Product<Inner: ProductWitness>: ProductWitness where Inner.Value == T {
+        public typealias Value = T?
+        public typealias A = Inner.A?
+
+        public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+            throws(Panic) -> T? where Witness0.Value == I, Witness0.Item == Inner.A?
+        {
+            let source = SteppedOwning<Witness0>(iterator, Witness0._dropValue)
+            let shunt = Shunt(source, optionBranch, someOf)
+            let total = try Inner.product(shunt, Iterating<Inner.A>.self)
+            return shunt.residual == nil ? total : nil
+        }
+    }
+}
+
+extension RustResult {
+    public enum Sum<Inner: SumWitness>: SumWitness where Inner.Value == T {
+        public typealias Value = RustResult<T, E>
+        public typealias A = RustResult<Inner.A, E>
+
+        public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+            throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A
+        {
+            let source = SteppedOwning<Witness0>(iterator, Witness0._dropValue)
+            let shunt = Shunt(source, resultBranch, okOf)
+            let total = try Inner.sum(shunt, Iterating<Inner.A>.self)
+            if let failure = shunt.residual { return .err(failure) }
+            return .ok(total)
+        }
+    }
+
+    public enum Product<Inner: ProductWitness>: ProductWitness where Inner.Value == T {
+        public typealias Value = RustResult<T, E>
+        public typealias A = RustResult<Inner.A, E>
+
+        public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+            throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A
+        {
+            let source = SteppedOwning<Witness0>(iterator, Witness0._dropValue)
+            let shunt = Shunt(source, resultBranch, okOf)
+            let total = try Inner.product(shunt, Iterating<Inner.A>.self)
+            if let failure = shunt.residual { return .err(failure) }
+            return .ok(total)
         }
     }
 }

@@ -10,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::generics::callables::{ErasedOf, erased};
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
@@ -30,16 +31,35 @@ impl<'ir> Lowering<'ir, '_> {
         let Code::Body { params, .. } = &function.code else {
             return Some(());
         };
+        let functions = erased(&function.generics, ErasedOf::Function);
         for (position, ((value, argument), param)) in
             values.iter_mut().zip(arguments).zip(params).enumerate()
         {
             if crate::items::inout::passed_place(function, position).is_some() {
                 continue;
             }
-            let (Some(generic), Some(pointee)) = (lent(&param.ty), lent(&argument.ty)) else {
+            // An argument of a trait object's type is a borrow of one, which the resolver makes
+            // the object itself.
+            let borrowed = match &argument.ty {
+                Type::TraitObject(_) => Some(&argument.ty),
+                other => lent(other),
+            };
+            let (Some(generic), Some(pointee)) = (lent(&param.ty), borrowed) else {
                 continue;
             };
-            if !matches!(generic, Type::Parameter(_)) || !mutable_reference_is_object(pointee) {
+            let Type::Parameter(lent_param) = generic else {
+                continue;
+            };
+            // One the callee takes as a function crosses as its `Owning` (`handed_callables`).
+            if functions.iter().any(|erased| erased.param == *lent_param) {
+                continue;
+            }
+            // A mutable slice is lent to generic code as the place of its elements.
+            if matches!(pointee, Type::Slice(_)) {
+                *value = value.clone().member("genericPlace");
+                continue;
+            }
+            if !mutable_reference_is_object(pointee) {
                 continue;
             }
             let object = if self.settled(value) {
@@ -63,7 +83,25 @@ impl<'ir> Lowering<'ir, '_> {
         let sized = !matches!(pointee, Type::TraitObject(_));
         let ty = self.ty(pointee, span)?;
         let written = self.fresh("written");
-        Some(Runtime::MutRef.value().call_with(vec![
+        // The object takes what replaces it in place, and gives back its old contents.
+        let exchanged = sized.then(|| {
+            let replacing = self.fresh("replacing");
+            Argument {
+                label: Some("exchange".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: vec![(replacing.clone(), ty.clone())],
+                    throws: None,
+                    output: ty.clone(),
+                    body: vec![Statement::Return(Some(
+                        object
+                            .clone()
+                            .member("replace")
+                            .call_labelled("with", SwiftExpression::Name(replacing)),
+                    ))],
+                },
+            }
+        });
+        let mut arguments = vec![
             Argument {
                 label: Some("get".to_owned()),
                 value: SwiftExpression::Closure {
@@ -94,7 +132,9 @@ impl<'ir> Lowering<'ir, '_> {
                     },
                 },
             },
-        ]))
+        ];
+        arguments.extend(exchanged);
+        Some(Runtime::MutRef.value().call_with(arguments))
     }
 
     /// A directly represented runtime `object` handed to a generic Swift `inout`. The temporary

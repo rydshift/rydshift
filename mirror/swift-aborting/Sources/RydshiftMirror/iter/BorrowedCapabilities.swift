@@ -9,12 +9,14 @@ public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
         self.place = place
     }
 
-    override public func next() -> Witness.Item? { Witness.next(place) }
-    override public func sizeHint() -> SizeHint { Witness.sizeHint(place.value) }
-    override public func nth(_ index: Swift.UInt) -> Witness.Item? {
+    override var programIterator: Any? { place }
+
+    override func nextImpl() -> Witness.Item? { Witness.next(place) }
+    override func sizeHintImpl() -> SizeHint { Witness.sizeHint(place.value) }
+    override func nthImpl(_ index: Swift.UInt) -> Witness.Item? {
         Witness.nth(place, index)
     }
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) -> Accumulated
     ) -> Accumulated {
         folded(Witness.tryFold(place, initial) {
@@ -22,7 +24,7 @@ public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
             .proceed(folder(accumulated, item))
         })
     }
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
@@ -34,10 +36,10 @@ public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
 public final class BorrowedBack<Witness: DoubleEndedIteratorWitness>:
     BorrowedCapable<Witness.Bound0>
 {
-    override public func nextBack() -> Witness.Bound0.Item? {
+    override func nextBackImpl() -> Witness.Bound0.Item? {
         Witness.nextBack(place)
     }
-    override public func nthBack(_ index: Swift.UInt) -> Witness.Bound0.Item? {
+    override func nthBackImpl(_ index: Swift.UInt) -> Witness.Bound0.Item? {
         Witness.nthBack(place, index)
     }
 }
@@ -46,18 +48,18 @@ public final class BorrowedBack<Witness: DoubleEndedIteratorWitness>:
 public final class BorrowedExact<Witness: ExactSizeIteratorWitness>:
     BorrowedCapable<Witness.Bound0>
 {
-    override public func len() -> Swift.UInt { Witness.len(place.value) }
+    override func lenImpl() -> Swift.UInt { Witness.len(place.value) }
 }
 
 /// A double-ended, exact-size iterator behind `&mut`.
 public final class BorrowedBackExact<Back: DoubleEndedIteratorWitness, Exact: ExactSizeIteratorWitness>:
     BorrowedCapable<Back.Bound0>
 where Back.Value == Exact.Value, Back.Bound0 == Exact.Bound0 {
-    override public func nextBack() -> Back.Bound0.Item? {
+    override func nextBackImpl() -> Back.Bound0.Item? {
         Back.nextBack(place)
     }
-    override public func nthBack(_ index: Swift.UInt) -> Back.Bound0.Item? {
+    override func nthBackImpl(_ index: Swift.UInt) -> Back.Bound0.Item? {
         Back.nthBack(place, index)
     }
-    override public func len() -> Swift.UInt { Exact.len(place.value) }
+    override func lenImpl() -> Swift.UInt { Exact.len(place.value) }
 }

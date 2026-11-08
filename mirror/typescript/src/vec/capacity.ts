@@ -6,8 +6,6 @@ import { LITERAL, panic } from "../lang/panic.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import { exactSize, type RustLayout } from "../slice/sort/rust-layout.ts";
 
-/** `usize::MAX` as the runtime takes a `usize`: the power of two nearest it. */
-const USIZE_MAX = 2 ** 64;
 const USIZE_MAX_EXACT = (1n << 64n) - 1n;
 const ISIZE_MAX = (1n << 63n) - 1n;
 
@@ -33,7 +31,7 @@ function zeroSized(layout: RustLayout): boolean {
 }
 
 /** `RawVec::MIN_NON_ZERO_CAP`. */
-export function minimumNonZeroCap(layout: RustLayout): number {
+export function minimumNonZeroCap<L extends RustLayout>(layout: L): number {
 	return layout.size === 1 ? 8 : layout.size <= 1024 ? 4 : 1;
 }
 
@@ -109,13 +107,16 @@ export function layoutOf<T>(values: readonly T[]): RustLayout | undefined {
 	return buffers.get(values)?.layout;
 }
 
-/** `capacity`: `usize::MAX` for zero-sized elements. */
+/**
+ * `capacity`: `usize::MAX` for zero-sized elements, as the runtime gives a `usize`: a number, `2 ** 64` standing for
+ * the maximum, which a program that holds it otherwise converts.
+ */
 export function capacity<T>(values: readonly T[]): number {
 	const buffer = buffers.get(values);
 	if (buffer === undefined) {
 		throw new Error("rydshift: the capacity of a vector made where nothing handed its elements' layout");
 	}
-	return zeroSized(buffer.layout) ? USIZE_MAX : buffer.cap;
+	return zeroSized(buffer.layout) ? 2 ** 64 : buffer.cap;
 }
 
 /** `reserve`: room for `additional` more past what `values` holds, grown as `RawVec` grows. */
@@ -179,7 +180,7 @@ export function bufferOf<T>(values: readonly T[]): Buffer | undefined {
  * The cap of a vector of `into` collected in `buffer`, where Rust collects it in place: neither
  * layout zero-sized, the alignments the same, and an element at most as large as the buffer's.
  */
-export function inPlaceCap(buffer: Buffer, into: RustLayout): number | undefined {
+export function inPlaceCap<L extends RustLayout>(buffer: Buffer, into: L): number | undefined {
 	const from = buffer.layout;
 	if (zeroSized(from) || zeroSized(into) || from.align !== into.align || from.size < into.size) return undefined;
 	return Number((BigInt(buffer.cap) * exactSize(from.size)) / exactSize(into.size));

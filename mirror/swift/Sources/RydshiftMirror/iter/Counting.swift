@@ -4,7 +4,7 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
     override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Source>
+    var source: Iter<Source>
     var counted: Swift.UInt = 0
 
     init(_ source: Iter<Source>) {
@@ -122,7 +122,7 @@ public final class TakeIter<Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
     override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Item>
+    var source: Iter<Item>
     var remaining: Swift.UInt
 
     init(_ source: Iter<Item>, _ count: Swift.UInt) {
@@ -277,7 +277,7 @@ public final class SkipIter<Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
     override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Item>
+    var source: Iter<Item>
     var skipping: Swift.UInt
 
     init(_ source: Iter<Item>, _ count: Swift.UInt) {

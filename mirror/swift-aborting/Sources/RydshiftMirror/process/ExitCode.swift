@@ -35,4 +35,10 @@ public struct ExitCode: Equatable, Sendable {
     public typealias Clone = Copied<ExitCode>
     public typealias Copy = Copied<ExitCode>
     public typealias PartialEq = Primitive<ExitCode>
+
+    public enum Default: DefaultWitness {
+        public typealias Value = ExitCode
+
+        public static func `default`() -> ExitCode { .SUCCESS }
+    }
 }

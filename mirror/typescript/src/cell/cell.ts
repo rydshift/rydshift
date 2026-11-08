@@ -4,7 +4,7 @@ import { forwardPartialOrd } from "../cmp/cmp.ts";
 import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";
 import type { Ordering } from "../cmp/index.ts";
-import { REF_BRAND, type Ref } from "../lang/ref.ts";
+import { ref, REF_BRAND, type Ref } from "../lang/ref.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdLocations } from "../lang/std-locations.ts";
@@ -45,6 +45,23 @@ export function replaceCell<T>(source: Cell<T>, value: T): T {
 
 export function takeCell<T>(source: Cell<T>, defaultRecord: Default<T>): T {
   return replaceCell(source, defaultRecord.default());
+}
+
+/** `Cell::get_mut` of a value that is an object, which its `&mut` is. */
+export function getMutCell<T>(source: Cell<T>): T {
+  return source.value;
+}
+
+/** `Cell::get_mut` of a value held by a reference object: the place of the cell's value. */
+export function getMutRefCell<T>(source: Cell<T>): Ref<T> {
+  return {
+    get v(): T {
+      return source.value;
+    },
+    set v(value: T) {
+      source.value = value;
+    },
+  };
 }
 
 export function intoInnerCell<T>(source: Cell<T>): T {
@@ -118,8 +135,12 @@ type SharedBorrow<T> = {
   read: () => T;
 };
 
+/**
+ * A method, so a guard of a value is one of the trait object it is unsized to, whose value is
+ * of a type the guard does not name.
+ */
 type MutableBorrow<T> = SharedBorrow<T> & {
-  write: (value: T) => void;
+  write(value: T): void;
 };
 
 export class BorrowRef<T> {
@@ -189,6 +210,11 @@ export class BorrowRefMut<T> implements Ref<T> {
   set v(value: T) {
     this.borrow.write(value);
   }
+}
+
+/** The mutable target of `RefMut<T>`, whether generic code lends the guard directly or by place. */
+export function derefMutBorrowRefMut<T>(value: BorrowRefMut<T> | Ref<BorrowRefMut<T>>): BorrowRefMut<T> {
+  return value instanceof BorrowRefMut ? value : value.v;
 }
 
 export function DebugBorrowRefMut<T>(inner: Debug<T>): Debug<BorrowRefMut<T>> {
@@ -374,6 +400,21 @@ export function CloneRefCell<T>(inner: Clone<T>): Clone<RefCell<T>> {
       } finally {
         dropBorrowRef(guard);
       }
+    },
+    /** Rust's: the value cloned from the source's, borrowed, in place. */
+    cloneFrom: (target: RefCell<T>, source: RefCell<T>, at?: Location) => {
+      const guard = borrowRefCell(source, at);
+      try {
+        const cloneFrom = inner.cloneFrom;
+        if (cloneFrom !== undefined) {
+          cloneFrom(ref(() => target.value, (value: T) => { target.value = value; }), guard.v, at);
+        } else {
+          target.value = inner.clone(guard.v, at);
+        }
+      } finally {
+        dropBorrowRef(guard);
+      }
+      return undefined;
     },
   };
 }

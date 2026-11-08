@@ -23,7 +23,7 @@ func floatCalls(_ value: Double, _ style: Floating<Double>.Style, _ configure: (
     let sink = CallSink()
     let formatter = Formatter(sink)
     configure(formatter)
-    _ = try Floating<Double>.written(value, formatter, style)
+    _ = Floating<Double>.written(value, formatter, style)
     return sink.calls
 }
 

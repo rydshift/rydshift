@@ -13,15 +13,13 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type as RustType};
 use crate::SwiftCodegen;
 use crate::body::adts::built;
 use crate::drops::glues::VALUE;
-use crate::items::inout::passed_place;
-use crate::runtime::{Runtime, panics};
+use crate::items::inout::{passed_directly, passed_place};
 use crate::items::{VARIANT, accessor, field_name};
-use crate::types::mutable_reference_is_object;
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation,
     Requirement, Statement, Type,
 };
-use crate::types::changed_in_place;
 
 /// The methods of `Ord` an impl may write, each with the parameters generic code hands it beside
 /// its receiver, and the form generic code of values with glue asks.
@@ -34,8 +32,8 @@ const CHOICES: [(&str, &[&str], &str); 3] = [
 impl SwiftCodegen<'_> {
     /// The runtime protocols predate `inout`. Their requirement forwards immediately to the
     /// impl's `inout` overload of `rust`, so the Rust method itself and every direct call use a
-    /// place. The requirement takes a `MutRef`, but a runtime object or a slice's window, which
-    /// a `&mut` of one is written as: a copy of it reaches the same place.
+    /// place. The requirement takes a `MutRef`, including in its located overload, but a runtime
+    /// object or a slice's window is copied because the copy reaches the same place.
     pub(super) fn standard_inout_adapter(
         &self,
         rust: &Function,
@@ -54,9 +52,7 @@ impl SwiftCodegen<'_> {
             let value = Expression::name(&param.name);
             let value = if !param.inout {
                 value
-            } else if passed_place(rust, position).is_some_and(|pointee| {
-                changed_in_place(pointee) || matches!(pointee, RustType::Slice(_))
-            }) {
+            } else if passed_place(rust, position).is_some_and(passed_directly) {
                 param.inout = false;
                 let copy = format!("{}_passed", param.name);
                 copies.push(Statement::Var {
@@ -134,26 +130,6 @@ impl SwiftCodegen<'_> {
                     place,
                 )?);
             }
-            // `ToOwned::Owned` is bounded by `Borrow<Self>`; its witness forwards the runtime's
-            // borrow requirement through that selected impl.
-            TraitId::Std(StdTrait::ToOwned) => {
-                let owned =
-                    self.associated_value(implementation, StdAssociatedType::Owned, place)?;
-                let borrowing = owned.proofs.iter().find(|proof| {
-                    proof.trait_ref.trait_id
-                        == TraitId::Std(StdTrait::View(
-                            rydshift_ir::std_item::traits::ViewTrait::Borrow,
-                        ))
-                });
-                let Some(borrowing) = borrowing else {
-                    self.error(
-                        place,
-                        "rydshift: a `ToOwned` impl without its owned type's `Borrow` impl",
-                    );
-                    return None;
-                };
-                members.push(to_owned_borrow(self.witness_type(borrowing, place)?));
-            }
             // An impl's own `max`, `min` or `clamp` drops what it does not give back itself.
             TraitId::Std(StdTrait::Ord) => {
                 for (method, others, dropping) in CHOICES {
@@ -190,6 +166,7 @@ impl SwiftCodegen<'_> {
             is_static: true,
             generics: Vec::new(),
             params: vec![Param {
+                escaping: true,
                 label: None,
                 name: "value".to_owned(),
                 ty: value_type.clone(),
@@ -211,10 +188,7 @@ impl SwiftCodegen<'_> {
         out: &mut Vec<Statement>,
         depth: usize,
     ) -> Option<Expression> {
-        if let Some(proof) = proofs
-            .iter()
-            .find(|proof| proof.trait_ref.self_ty == *ty)
-        {
+        if let Some(proof) = proofs.iter().find(|proof| proof.trait_ref.self_ty == *ty) {
             return Some(
                 Expression::TypeName(self.witness_type(proof, place)?)
                     .member("copy")
@@ -234,9 +208,13 @@ impl SwiftCodegen<'_> {
             && let Some(held) = parts.first()
         {
             let witness = self.copy_part_witness(ty, held, proofs, place)?;
-            return Some(Expression::TypeName(witness).member("copy").call(vec![value]));
+            return Some(
+                Expression::TypeName(witness)
+                    .member("copy")
+                    .call(vec![value]),
+            );
         }
-        let RustType::Adt(symbol, arguments) = ty else {
+        let RustType::Adt(symbol, arguments, _) = ty else {
             return Some(value);
         };
         let Some(adt) = self.context.index.adt(*symbol) else {
@@ -244,7 +222,10 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let Some(fields) = adt.fields() else {
-            self.error(place, "rydshift: a copied type whose fields the crate does not hold");
+            self.error(
+                place,
+                "rydshift: a copied type whose fields the crate does not hold",
+            );
             return None;
         };
         let swift_type = self.swift_type(ty, Some(place))?;
@@ -272,7 +253,13 @@ impl SwiftCodegen<'_> {
                     )?,
                 ));
             }
-            Some(built(fields.kind, variant, swift_type.clone(), copied, None))
+            Some(built(
+                fields.kind,
+                variant,
+                swift_type.clone(),
+                copied,
+                None,
+            ))
         };
         if fields.kind == AdtKind::Struct {
             let Some(variant) = fields.variants.first() else {
@@ -331,11 +318,11 @@ impl SwiftCodegen<'_> {
         proofs: &[Proof],
         place: SpanId,
     ) -> Option<Type> {
-        let Some(proof) = proofs
-            .iter()
-            .find(|proof| proof.trait_ref.self_ty == *held)
-        else {
-            self.error(place, "rydshift: a derived Copy impl without its field's proof");
+        let Some(proof) = proofs.iter().find(|proof| proof.trait_ref.self_ty == *held) else {
+            self.error(
+                place,
+                "rydshift: a derived Copy impl without its field's proof",
+            );
             return None;
         };
         Some(
@@ -363,31 +350,6 @@ impl SwiftCodegen<'_> {
         }
         found
     }
-}
-
-/// The `Borrow<Self>` of a `ToOwned` impl's `Owned`, through the selected witness.
-fn to_owned_borrow(borrowing: Type) -> Declaration {
-    Declaration::Function(SwiftFunction {
-        name: "borrow".to_owned(),
-        is_static: true,
-        generics: Vec::new(),
-        params: vec![Param {
-            escaping: true,
-            label: None,
-            name: "owned".to_owned(),
-            ty: Type::named("Owned", &[]),
-            inout: false,
-        }],
-        throws: Some(panics()),
-        output: Type::named("Value", &[]),
-        requirements: Vec::new(),
-        body: Some(vec![Statement::Return(Some(
-            Expression::TypeName(borrowing)
-                .member("borrow")
-                .call(vec![Expression::name("owned")])
-                .tried(),
-        ))]),
-    })
 }
 
 /// The member `dropping` of an `Ord` witness whose impl writes its own `method`: the impl's own,

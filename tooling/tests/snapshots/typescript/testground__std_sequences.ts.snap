@@ -1,0 +1,2522 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, Cmp, some, ok, err, panicArguments, unwinding, Option, Result, ref, RefRecord, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, ArrayIter, RepeatIter, RepeatNIter, MapIter } from "@rydshift/mirror";
+import { Brittle, impl10, impl12, impl13, impl15, impl16, impl18, impl19, drop_2 } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/std_sequences.rs", 16, 9);
+const panicSite1 = Location.at("tooling/testground/src/std_sequences.rs", 72, 59);
+const panicSite2 = Location.at("tooling/testground/src/std_sequences.rs", 77, 14);
+const panicSite3 = Location.at("tooling/testground/src/std_sequences.rs", 193, 59);
+const panicSite4 = Location.at("tooling/testground/src/std_sequences.rs", 197, 59);
+const panicSite5 = Location.at("tooling/testground/src/std_sequences.rs", 201, 66);
+const panicSite6 = Location.at("tooling/testground/src/std_sequences.rs", 205, 66);
+const panicSite7 = Location.at("tooling/testground/src/std_sequences.rs", 261, 21);
+const panicSite8 = Location.at("tooling/testground/src/std_sequences.rs", 269, 62);
+function dropGlue0<
+	Value,
+	Parameter1
+>(value: Result<Value, Parameter1>, drop0?: (value: Value) => void, drop1?: (value: Parameter1) => void): void {
+	if (value.ok) {
+		if (drop0 !== void 0) {
+			drop0(value.value);
+		}
+	} else if (drop1 !== void 0) {
+		drop1(value.error);
+	}
+}
+function dropGlue1(value: Brittle): void {
+	drop_2(value);
+}
+function dropGlue2(value: Option<Brittle>): void {
+	if (value !== null) {
+		dropGlue1(value);
+	}
+}
+function dropGlue3(value: Brittle[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+function dropGlue5(value: [number, Brittle]): void {
+	dropGlue1(value[1]);
+}
+function dropGlue4(value: Option<[number, Brittle]>): void {
+	if (value !== null) {
+		dropGlue5(value);
+	}
+}
+function dropGlue7(value: VecDeque<Brittle>): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+function dropGlue6(value: Option<VecDeque<Brittle>>): void {
+	if (value !== null) {
+		dropGlue7(value);
+	}
+}
+function dropGlue8(value: Result<VecDeque<Brittle>, Brittle>): void {
+	if (value.ok) {
+		dropGlue7(value.value);
+	} else {
+		dropGlue1(value.error);
+	}
+}
+function dropGlue10(value: BTreeSet<Brittle>): void {
+	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
+		dropGlue1(element);
+	});
+}
+function dropGlue9(value: Result<BTreeSet<Brittle>, Brittle>): void {
+	if (value.ok) {
+		dropGlue10(value.value);
+	} else {
+		dropGlue1(value.error);
+	}
+}
+function dropGlue12(value: HashSet<Brittle, RandomState>): void {
+	for (const entry of value) {
+		dropGlue1(entry);
+	}
+}
+function dropGlue11(value: Result<HashSet<Brittle, RandomState>, Brittle>): void {
+	if (value.ok) {
+		dropGlue12(value.value);
+	} else {
+		dropGlue1(value.error);
+	}
+}
+function dropGlue14(value: BinaryHeap<Brittle>): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+function dropGlue13(value: Result<BinaryHeap<Brittle>, Brittle>): void {
+	if (value.ok) {
+		dropGlue14(value.value);
+	} else {
+		dropGlue1(value.error);
+	}
+}
+function dropGlue16(value: HashMap<number | bigint, Brittle, RandomState>): void {
+	for (const entry of value) {
+		dropGlue1(entry[1]);
+	}
+}
+function dropGlue15(value: Option<HashMap<number | bigint, Brittle, RandomState>>): void {
+	if (value !== null) {
+		dropGlue16(value);
+	}
+}
+function dropGlue17(value: Option<HashSet<Brittle, RandomState>>): void {
+	if (value !== null) {
+		dropGlue12(value);
+	}
+}
+function dropGlue19(value: BTreeMap<number | bigint, Brittle>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		dropGlue1(entry[1]);
+	});
+}
+function dropGlue18(value: Option<BTreeMap<number | bigint, Brittle>>): void {
+	if (value !== null) {
+		dropGlue19(value);
+	}
+}
+function dropGlue20(value: Option<BTreeSet<Brittle>>): void {
+	if (value !== null) {
+		dropGlue10(value);
+	}
+}
+function dropGlue21(value: Option<BinaryHeap<Brittle>>): void {
+	if (value !== null) {
+		dropGlue14(value);
+	}
+}
+function dropGlue22(value: Option<Brittle>[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue2(element);
+	});
+}
+type PanickingDefault = {};
+export function default_(): PanickingDefault {
+	panicArguments(Fmt.compose(["making the default panics"], [], []), panicSite0);
+}
+function unwrapDefault<
+	Value,
+	Parameter1
+>(result: Result<Value, Parameter1>, dictionary2: {
+	readonly default: () => Value;
+}, drop0?: (value: Value) => void, drop1?: (value: Parameter1) => void): Value {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const operand: Result<Value, Parameter1> = result;
+			let v!: Value;
+			{
+				let unwound = false;
+				try {
+					v = Result.unwrapOr(operand, dictionary2.default());
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (!operand.ok) {
+							if (drop1 !== void 0) {
+								drop1(operand.error);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (!operand.ok) {
+							if (drop1 !== void 0) {
+								drop1(operand.error);
+							}
+						}
+					}
+				}
+			}
+			return v;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(result, drop0, drop1);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(result, drop0, drop1);
+				}
+			}
+		}
+	}
+}
+function quiet(name: string): Brittle {
+	return Brittle.quiet(name);
+}
+function failed(error: Brittle): Result<Brittle, Brittle> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return err(error);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(error);
+				}
+			}
+		}
+	}
+}
+function succeeded(value: Brittle): Result<Brittle, Brittle> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return ok(value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(value);
+				}
+			}
+		}
+	}
+}
+function options(): undefined {
+	let replaced: Option<Brittle> = some(quiet("insert old"));
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let v!: Arguments;
+			const args: [string] = [Option.insert(ref(() => {
+				return replaced;
+			}, (value: Option<Brittle>) => {
+				replaced = value;
+			}), quiet("insert replacement"), false, dropGlue1).name] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["inserted ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live = false;
+			dropGlue2(replaced);
+			let occupied: Option<Brittle> = some(quiet("held"));
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [string] = [Option.getOrInsert(ref(() => {
+						return occupied;
+					}, (value2: Option<Brittle>) => {
+						occupied = value2;
+					}), quiet("unused"), false, dropGlue1).name] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["kept ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					live2 = false;
+					dropGlue2(occupied);
+					let vacant: Option<Brittle> = null;
+					let live3 = true;
+					{
+						let unwound = false;
+						try {
+							let v3!: Arguments;
+							const args5: [string] = [Option.getOrInsert(ref(() => {
+								return vacant;
+							}, (value3: Option<Brittle>) => {
+								vacant = value3;
+							}), quiet("inserted"), false, dropGlue1).name] satisfies [string];
+							const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["made ", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							live3 = false;
+							dropGlue2(vacant);
+							Iter.drop(Result.intoIter<Brittle, Brittle>(failed(quiet("result error")), dropGlue1, dropGlue1));
+							Iter.drop(Result.intoIter<Brittle, Brittle>(succeeded(quiet("result value")), dropGlue1, dropGlue1));
+							Iter.drop(Option.intoIter<Brittle>(some(quiet("option iterator value")), dropGlue1));
+							print(Fmt.compose(["iterators dropped\n"], [], []));
+							dropGlue1(unwrapDefault<Brittle, Brittle>(failed(quiet("unwrap default error")), impl18, dropGlue1, dropGlue1));
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live3) {
+									dropGlue2(vacant);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live3) {
+									dropGlue2(vacant);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue2(occupied);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue2(occupied);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue2(replaced);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue2(replaced);
+				}
+			}
+		}
+	}
+}
+function repeats(): undefined {
+	const held: RepeatIter<Brittle> = Iter.repeat(quiet("repeated"), impl19, dropGlue1);
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = IntegerCrossing.narrowHybrid(2);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const taken: Brittle[] = Iter.collectVec(Iter.take(held, s), dropGlue1, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Brittle",
+		identity: "5fd56452cdc6b486601eff080079ea59",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let live2 = true;
+	{
+		let unwound16 = false;
+		try {
+			let v!: Arguments;
+			const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(taken))] satisfies [number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["repeat gave ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live2 = false;
+			dropGlue3(taken);
+			const held2: Brittle = quiet("repeated none");
+			let s2!: number;
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = IntegerCrossing.narrowHybrid(0);
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							dropGlue1(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							dropGlue1(held2);
+						}
+					}
+				}
+			}
+			const none: Brittle[] = Iter.collectVec(Iter.repeatN(held2, s2, impl19, dropGlue1), dropGlue1, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 16,
+					bytes: 1,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "testground::kit::Brittle",
+				identity: "5fd56452cdc6b486601eff080079ea59",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			{
+				let unwound15 = false;
+				try {
+					const held3: Brittle = quiet("repeated thrice");
+					let s3!: number;
+					let live4 = true;
+					{
+						let unwound3 = false;
+						try {
+							s3 = IntegerCrossing.narrowHybrid(3);
+							live4 = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live4) {
+									dropGlue1(held3);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live4) {
+									dropGlue1(held3);
+								}
+							}
+						}
+					}
+					const all: Brittle[] = Iter.collectVec(Iter.repeatN(held3, s3, impl19, dropGlue1), dropGlue1, {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 16,
+							bytes: 1,
+							start: 0n,
+							end: 1n
+						},
+						copy: false,
+						freeze: true,
+						name: "testground::kit::Brittle",
+						identity: "5fd56452cdc6b486601eff080079ea59",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					let live5 = true;
+					{
+						let unwound14 = false;
+						try {
+							let v2!: Arguments;
+							const args3: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(none)), IntegerCrossing.wideHybrid(Vec.len(all))] satisfies [number | bigint, number | bigint];
+							const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose([
+								"repeat_n gave ",
+								" ",
+								"\n"
+							], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							live5 = false;
+							dropGlue3(all);
+							const held4: Brittle = quiet("repeated partly");
+							let s4!: number;
+							let live6 = true;
+							{
+								let unwound4 = false;
+								try {
+									s4 = IntegerCrossing.narrowHybrid(3);
+									live6 = false;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live6) {
+											dropGlue1(held4);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live6) {
+											dropGlue1(held4);
+										}
+									}
+								}
+							}
+							let some2: RepeatNIter<Brittle> = Iter.repeatN(held4, s4, impl19, dropGlue1);
+							let live7 = true;
+							{
+								let unwound13 = false;
+								try {
+									const first: Option<Brittle> = Iter.next(some2);
+									let live8 = true;
+									{
+										let unwound12 = false;
+										try {
+											live7 = false;
+											Iter.drop(some2);
+											let v3!: Arguments;
+											const args5: [boolean] = [Option.isSome(first)] satisfies [boolean];
+											const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+											v3 = Fmt.compose(["repeat_n dropped, began with ", "\n"], args6, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v3);
+											live8 = false;
+											dropGlue2(first);
+											let v4!: Arguments;
+											const held5: Brittle = quiet("repeated counted");
+											let s5!: number;
+											let live9 = true;
+											{
+												let unwound5 = false;
+												try {
+													s5 = IntegerCrossing.narrowHybrid(3);
+													live9 = false;
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														if (live9) {
+															dropGlue1(held5);
+														}
+													});
+													throw thrown5;
+												} finally {
+													if (!unwound5) {
+														if (live9) {
+															dropGlue1(held5);
+														}
+													}
+												}
+											}
+											const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(Iter.repeatN(held5, s5, impl19, dropGlue1), dropGlue1, panicSite1))] satisfies [number | bigint];
+											const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+											v4 = Fmt.compose(["repeat_n counted ", "\n"], args8, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v4);
+											let tmp!: Option<Brittle> | undefined;
+											{
+												let unwound7 = false;
+												try {
+													let v5!: Arguments;
+													const held6: Brittle = quiet("repeated last");
+													let s6!: number;
+													let live10 = true;
+													{
+														let unwound6 = false;
+														try {
+															s6 = IntegerCrossing.narrowHybrid(3);
+															live10 = false;
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
+																if (live10) {
+																	dropGlue1(held6);
+																}
+															});
+															throw thrown6;
+														} finally {
+															if (!unwound6) {
+																if (live10) {
+																	dropGlue1(held6);
+																}
+															}
+														}
+													}
+													const t: Option<Brittle> = Iter.last(Iter.repeatN(held6, s6, impl19, dropGlue1), dropGlue1, panicSite2);
+													tmp = t;
+													const args9: [boolean] = [Option.isSome(t)] satisfies [boolean];
+													const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+													v5 = Fmt.compose(["repeat_n last ", "\n"], args10, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v5);
+												} catch (thrown7) {
+													unwound7 = true;
+													unwinding(thrown7, () => {
+														if (tmp !== void 0) {
+															dropGlue2(tmp);
+														}
+													});
+													throw thrown7;
+												} finally {
+													if (!unwound7) {
+														if (tmp !== void 0) {
+															dropGlue2(tmp);
+														}
+													}
+												}
+											}
+											const held7: Brittle = quiet("repeated skipped past");
+											let s7!: number;
+											let live11 = true;
+											{
+												let unwound8 = false;
+												try {
+													s7 = IntegerCrossing.narrowHybrid(2);
+													live11 = false;
+												} catch (thrown8) {
+													unwound8 = true;
+													unwinding(thrown8, () => {
+														if (live11) {
+															dropGlue1(held7);
+														}
+													});
+													throw thrown8;
+												} finally {
+													if (!unwound8) {
+														if (live11) {
+															dropGlue1(held7);
+														}
+													}
+												}
+											}
+											let skipped: RepeatNIter<Brittle> = Iter.repeatN(held7, s7, impl19, dropGlue1);
+											let live12 = true;
+											{
+												let unwound11 = false;
+												try {
+													let tmp2!: Option<Brittle> | undefined;
+													{
+														let unwound9 = false;
+														try {
+															let v6!: Arguments;
+															const t2: Option<Brittle> = Iter.nth(skipped, IntegerCrossing.narrowHybrid(5), dropGlue1);
+															tmp2 = t2;
+															const args11: [boolean] = [Option.isSome(t2)] satisfies [boolean];
+															const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
+															v6 = Fmt.compose(["repeat_n past its end gave ", "\n"], args12, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v6);
+														} catch (thrown9) {
+															unwound9 = true;
+															unwinding(thrown9, () => {
+																if (tmp2 !== void 0) {
+																	dropGlue2(tmp2);
+																}
+															});
+															throw thrown9;
+														} finally {
+															if (!unwound9) {
+																if (tmp2 !== void 0) {
+																	dropGlue2(tmp2);
+																}
+															}
+														}
+													}
+													live12 = false;
+													Iter.drop(skipped);
+													const held8: RepeatIter<Brittle> = Iter.repeat(quiet("repeated under take"), impl19, dropGlue1);
+													let s8!: number;
+													let live13 = true;
+													{
+														let unwound10 = false;
+														try {
+															s8 = IntegerCrossing.narrowHybrid(1);
+															live13 = false;
+														} catch (thrown10) {
+															unwound10 = true;
+															unwinding(thrown10, () => {
+																if (live13) {
+																	Iter.drop(held8);
+																}
+															});
+															throw thrown10;
+														} finally {
+															if (!unwound10) {
+																if (live13) {
+																	Iter.drop(held8);
+																}
+															}
+														}
+													}
+													Iter.drop(Iter.take(held8, s8));
+													return;
+												} catch (thrown11) {
+													unwound11 = true;
+													unwinding(thrown11, () => {
+														if (live12) {
+															Iter.drop(skipped);
+														}
+													});
+													throw thrown11;
+												} finally {
+													if (!unwound11) {
+														if (live12) {
+															Iter.drop(skipped);
+														}
+													}
+												}
+											}
+										} catch (thrown12) {
+											unwound12 = true;
+											unwinding(thrown12, () => {
+												if (live8) {
+													dropGlue2(first);
+												}
+											});
+											throw thrown12;
+										} finally {
+											if (!unwound12) {
+												if (live8) {
+													dropGlue2(first);
+												}
+											}
+										}
+									}
+								} catch (thrown13) {
+									unwound13 = true;
+									unwinding(thrown13, () => {
+										if (live7) {
+											Iter.drop(some2);
+										}
+									});
+									throw thrown13;
+								} finally {
+									if (!unwound13) {
+										if (live7) {
+											Iter.drop(some2);
+										}
+									}
+								}
+							}
+						} catch (thrown14) {
+							unwound14 = true;
+							unwinding(thrown14, () => {
+								if (live5) {
+									dropGlue3(all);
+								}
+							});
+							throw thrown14;
+						} finally {
+							if (!unwound14) {
+								if (live5) {
+									dropGlue3(all);
+								}
+							}
+						}
+					}
+				} catch (thrown15) {
+					unwound15 = true;
+					unwinding(thrown15, () => {
+						dropGlue3(none);
+					});
+					throw thrown15;
+				} finally {
+					if (!unwound15) {
+						dropGlue3(none);
+					}
+				}
+			}
+		} catch (thrown16) {
+			unwound16 = true;
+			unwinding(thrown16, () => {
+				if (live2) {
+					dropGlue3(taken);
+				}
+			});
+			throw thrown16;
+		} finally {
+			if (!unwound16) {
+				if (live2) {
+					dropGlue3(taken);
+				}
+			}
+		}
+	}
+}
+function iterators(): undefined {
+	const s4: unknown = Vec.new() satisfies unknown;
+	const held2: Brittle = quiet("vec first");
+	let s2!: Brittle;
+	let s3!: Brittle;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Brittle = quiet("vec second");
+			let s!: Brittle;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = quiet("vec third");
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue1(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue1(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue1(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue1(held2);
+				}
+			}
+		}
+	}
+	let values: ArrayIter<Brittle> = Vec.intoIter<Brittle>(Vec.made([
+		held2,
+		s2,
+		s3
+	] satisfies Brittle[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Brittle",
+		identity: "5fd56452cdc6b486601eff080079ea59",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), dropGlue1);
+	let live3 = true;
+	{
+		let unwound7 = false;
+		try {
+			const first: Option<Brittle> = Iter.next(values);
+			let live4 = true;
+			{
+				let unwound6 = false;
+				try {
+					live3 = false;
+					Iter.drop(values);
+					let v!: Arguments;
+					const args: [Option<string>] = [Option.map(Option.asRef(first), (value: Brittle): string => {
+						return value.name;
+					})] satisfies [Option<string>];
+					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+					v = Fmt.compose(["vec iterator dropped after ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live4 = false;
+					dropGlue2(first);
+					Iter.drop(HashMap.intoIter(HashMap.from([[1, quiet("map only value")] satisfies [number, Brittle]] satisfies [number, Brittle][], I32.Hash, {
+						...I32.PartialEq,
+						isEq: true
+					}, {
+						size: 32,
+						align: 8,
+						niche: {
+							offset: 24,
+							bytes: 1,
+							start: 0n,
+							end: 1n
+						},
+						copy: false,
+						freeze: true,
+						name: "(i32, testground::kit::Brittle)",
+						identity: "a8901f3d72a5929eda7fa83117345864",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, HashMap.WIDE, { value: dropGlue1 }), void 0, { value: dropGlue1 }));
+					let iterator: Iter<Brittle> = HashSet.iter(HashSet.from([quiet("set only element")] satisfies Brittle[], impl12, {
+						...impl15,
+						isEq: true
+					}, {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 16,
+							bytes: 1,
+							start: 0n,
+							end: 1n
+						},
+						copy: false,
+						freeze: true,
+						name: "testground::kit::Brittle",
+						identity: "5fd56452cdc6b486601eff080079ea59",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, HashMap.WIDE, dropGlue1));
+					let live5 = true;
+					{
+						let unwound5 = false;
+						try {
+							const taken: Option<Brittle> = Iter.next(iterator);
+							let live6 = true;
+							{
+								let unwound4 = false;
+								try {
+									live5 = false;
+									Iter.drop(iterator);
+									let v2!: Arguments;
+									const args3: [boolean] = [Option.isSome(taken)] satisfies [boolean];
+									const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+									v2 = Fmt.compose(["set iterator gave ", "\n"], args4, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v2);
+									live6 = false;
+									dropGlue2(taken);
+									let iterator2: ArrayIter<[number, Brittle]> = HashMap.intoIter(HashMap.from([[1, quiet("map value left")] satisfies [number, Brittle]] satisfies [number, Brittle][], I32.Hash, {
+										...I32.PartialEq,
+										isEq: true
+									}, {
+										size: 32,
+										align: 8,
+										niche: {
+											offset: 24,
+											bytes: 1,
+											start: 0n,
+											end: 1n
+										},
+										copy: false,
+										freeze: true,
+										name: "(i32, testground::kit::Brittle)",
+										identity: "a8901f3d72a5929eda7fa83117345864",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}, HashMap.WIDE, { value: dropGlue1 }), void 0, { value: dropGlue1 });
+									{
+										let unwound3 = false;
+										try {
+											dropGlue4(Iter.next(iterator2));
+											print(Fmt.compose(["map iterator emptied\n"], [], []));
+											return;
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
+												Iter.drop(iterator2);
+											});
+											throw thrown3;
+										} finally {
+											if (!unwound3) {
+												Iter.drop(iterator2);
+											}
+										}
+									}
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live6) {
+											dropGlue2(taken);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live6) {
+											dropGlue2(taken);
+										}
+									}
+								}
+							}
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (live5) {
+									Iter.drop(iterator);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								if (live5) {
+									Iter.drop(iterator);
+								}
+							}
+						}
+					}
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (live4) {
+							dropGlue2(first);
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (live4) {
+							dropGlue2(first);
+						}
+					}
+				}
+			}
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (live3) {
+					Iter.drop(values);
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (live3) {
+					Iter.drop(values);
+				}
+			}
+		}
+	}
+}
+var NAMESCell: {
+	v: string[];
+} | undefined;
+function NAMES(): string[] {
+	if (NAMESCell === void 0) {
+		NAMESCell = { v: [
+			"gathered first",
+			"gathered second",
+			"never reached"
+		] satisfies string[] };
+	}
+	return NAMESCell.v;
+}
+function items(stopAt: number | bigint): MapIter<[number | bigint, string], Option<Brittle>> {
+	const s = IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	});
+	const stopAt2: number | bigint = stopAt;
+	return Iter.map(s, (parameter: [number | bigint, string]): Option<Brittle> => {
+		let index!: number | bigint;
+		let name!: string;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (name = patternValue[1], true);
+		return Option.boolThen(Cmp.ne({
+			...Usize.PartialEq,
+			isEq: true
+		}, index, stopAt2), (): Brittle => {
+			return quiet(name);
+		});
+	});
+}
+function results(stopAt: number | bigint): MapIter<[number | bigint, string], Result<Brittle, Brittle>> {
+	const s = IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	});
+	const stopAt2: number | bigint = stopAt;
+	return Iter.map(s, (parameter: [number | bigint, string]): Result<Brittle, Brittle> => {
+		let index!: number | bigint;
+		let name!: string;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (name = patternValue[1], true);
+		if ({
+			...Usize.PartialEq,
+			isEq: true
+		}.eq(index, stopAt2)) {
+			return err(quiet("stopping error"));
+		} else {
+			return ok(quiet(name));
+		}
+	});
+}
+function keyed(stopAt: number | bigint): MapIter<[number | bigint, string], Option<[number | bigint, Brittle]>> {
+	const s = IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	});
+	const stopAt2: number | bigint = stopAt;
+	return Iter.map(s, (parameter: [number | bigint, string]): Option<[number | bigint, Brittle]> => {
+		let index!: number | bigint;
+		let name!: string;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (name = patternValue[1], true);
+		return Option.boolThen(Cmp.ne({
+			...Usize.PartialEq,
+			isEq: true
+		}, index, stopAt2), (): [number | bigint, Brittle] => {
+			return [index, quiet(name)] satisfies [number | bigint, Brittle];
+		});
+	});
+}
+function collections(): undefined {
+	const deque: Option<VecDeque<Brittle>> = Iter.collectOptionVecDeque(items(2), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Brittle",
+		identity: "5fd56452cdc6b486601eff080079ea59",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue1);
+	{
+		let unwound11 = false;
+		try {
+			const heap: Option<BinaryHeap<Brittle>> = Iter.collectOptionBinaryHeap(items(2), impl16, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 16,
+					bytes: 1,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "testground::kit::Brittle",
+				identity: "5fd56452cdc6b486601eff080079ea59",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, dropGlue1);
+			{
+				let unwound10 = false;
+				try {
+					const treeSet: Option<BTreeSet<Brittle>> = Iter.collectOptionBTreeSet(items(2), impl13, impl16, {
+						...impl15,
+						isEq: true
+					}, {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 16,
+							bytes: 1,
+							start: 0n,
+							end: 1n
+						},
+						copy: false,
+						freeze: true,
+						name: "testground::kit::Brittle",
+						identity: "5fd56452cdc6b486601eff080079ea59",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, dropGlue1);
+					{
+						let unwound9 = false;
+						try {
+							const treeMap: Option<BTreeMap<number | bigint, Brittle>> = Iter.collectOptionBTreeMap(keyed(2), Usize.Ord, {
+								...Usize.PartialEq,
+								isEq: true
+							}, {
+								size: 32,
+								align: 8,
+								niche: {
+									offset: 24,
+									bytes: 1,
+									start: 0n,
+									end: 1n
+								},
+								copy: false,
+								freeze: true,
+								name: "(usize, testground::kit::Brittle)",
+								identity: "81ca326f958d686d9c0a5f8d6f45e17f",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}, { value: dropGlue1 });
+							{
+								let unwound8 = false;
+								try {
+									const hashSet: Option<HashSet<Brittle, RandomState>> = Iter.collectOptionHashSet(items(1), impl12, {
+										...impl15,
+										isEq: true
+									}, RandomState.Default, RandomState.BuildHasher, {
+										size: 24,
+										align: 8,
+										niche: {
+											offset: 16,
+											bytes: 1,
+											start: 0n,
+											end: 1n
+										},
+										copy: false,
+										freeze: true,
+										name: "testground::kit::Brittle",
+										identity: "5fd56452cdc6b486601eff080079ea59",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}, HashMap.WIDE, dropGlue1);
+									{
+										let unwound7 = false;
+										try {
+											const hashMap: Option<HashMap<number | bigint, Brittle, RandomState>> = Iter.collectOptionHashMap(keyed(1), Usize.Hash, {
+												...Usize.PartialEq,
+												isEq: true
+											}, RandomState.Default, RandomState.BuildHasher, {
+												size: 32,
+												align: 8,
+												niche: {
+													offset: 24,
+													bytes: 1,
+													start: 0n,
+													end: 1n
+												},
+												copy: false,
+												freeze: true,
+												name: "(usize, testground::kit::Brittle)",
+												identity: "81ca326f958d686d9c0a5f8d6f45e17f",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}, HashMap.WIDE, { value: dropGlue1 });
+											{
+												let unwound6 = false;
+												try {
+													let v!: Arguments;
+													const args: [boolean, boolean, boolean, boolean, boolean, boolean] = [
+														Option.isNone(deque),
+														Option.isNone(heap),
+														Option.isNone(treeSet),
+														Option.isNone(treeMap),
+														Option.isNone(hashSet),
+														Option.isNone(hashMap)
+													] satisfies [boolean, boolean, boolean, boolean, boolean, boolean];
+													const args2: Argument[] = [
+														Fmt.arg(args[0], Bool.Display.fmt),
+														Fmt.arg(args[1], Bool.Display.fmt),
+														Fmt.arg(args[2], Bool.Display.fmt),
+														Fmt.arg(args[3], Bool.Display.fmt),
+														Fmt.arg(args[4], Bool.Display.fmt),
+														Fmt.arg(args[5], Bool.Display.fmt)
+													] satisfies Argument[];
+													v = Fmt.compose([
+														"stopped ",
+														" ",
+														" ",
+														" ",
+														" ",
+														" ",
+														"\n"
+													], args2, [
+														{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 1,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 2,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 3,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 4,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 5,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}
+													]);
+													print(v);
+													const full: Option<VecDeque<Brittle>> = Iter.collectOptionVecDeque(items(3), {
+														size: 24,
+														align: 8,
+														niche: {
+															offset: 16,
+															bytes: 1,
+															start: 0n,
+															end: 1n
+														},
+														copy: false,
+														freeze: true,
+														name: "testground::kit::Brittle",
+														identity: "5fd56452cdc6b486601eff080079ea59",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}, dropGlue1);
+													let live = true;
+													{
+														let unwound5 = false;
+														try {
+															let v2!: Arguments;
+															const args3: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, (argument0_: VecDeque<Brittle>): number | bigint => {
+																return IntegerCrossing.wideHybrid(VecDeque.len(argument0_));
+															})] satisfies [number | bigint];
+															const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+															v2 = Fmt.compose(["deque gathered ", "\n"], args4, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v2);
+															live = false;
+															dropGlue6(full);
+															const deque2: Result<VecDeque<Brittle>, Brittle> = Iter.collectResultVecDeque(results(2), {
+																size: 24,
+																align: 8,
+																niche: {
+																	offset: 16,
+																	bytes: 1,
+																	start: 0n,
+																	end: 1n
+																},
+																copy: false,
+																freeze: true,
+																name: "testground::kit::Brittle",
+																identity: "5fd56452cdc6b486601eff080079ea59",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															}, dropGlue1);
+															let live2 = true;
+															{
+																let unwound4 = false;
+																try {
+																	let v3!: Arguments;
+																	const args5: [boolean] = [Result.isErr(deque2)] satisfies [boolean];
+																	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+																	v3 = Fmt.compose(["deque result stopped ", "\n"], args6, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v3);
+																	live2 = false;
+																	dropGlue8(deque2);
+																	const treeSet2: Result<BTreeSet<Brittle>, Brittle> = Iter.collectResultBTreeSet(results(2), impl13, impl16, {
+																		...impl15,
+																		isEq: true
+																	}, {
+																		size: 24,
+																		align: 8,
+																		niche: {
+																			offset: 16,
+																			bytes: 1,
+																			start: 0n,
+																			end: 1n
+																		},
+																		copy: false,
+																		freeze: true,
+																		name: "testground::kit::Brittle",
+																		identity: "5fd56452cdc6b486601eff080079ea59",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	}, dropGlue1);
+																	let live3 = true;
+																	{
+																		let unwound3 = false;
+																		try {
+																			let v4!: Arguments;
+																			const args7: [boolean] = [Result.isErr(treeSet2)] satisfies [boolean];
+																			const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+																			v4 = Fmt.compose(["tree set result stopped ", "\n"], args8, [{
+																				arg: 0,
+																				fill: " ",
+																				align: null,
+																				sign: null,
+																				alternate: false,
+																				zeroPad: false,
+																				width: null,
+																				precision: null,
+																				debugHex: null
+																			}]);
+																			print(v4);
+																			live3 = false;
+																			dropGlue9(treeSet2);
+																			const hashSet2: Result<HashSet<Brittle, RandomState>, Brittle> = Iter.collectResultHashSet(results(1), impl12, {
+																				...impl15,
+																				isEq: true
+																			}, RandomState.Default, RandomState.BuildHasher, {
+																				size: 24,
+																				align: 8,
+																				niche: {
+																					offset: 16,
+																					bytes: 1,
+																					start: 0n,
+																					end: 1n
+																				},
+																				copy: false,
+																				freeze: true,
+																				name: "testground::kit::Brittle",
+																				identity: "5fd56452cdc6b486601eff080079ea59",
+																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																			}, HashMap.WIDE, dropGlue1);
+																			let live4 = true;
+																			{
+																				let unwound2 = false;
+																				try {
+																					let v5!: Arguments;
+																					const args9: [boolean] = [Result.isErr(hashSet2)] satisfies [boolean];
+																					const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+																					v5 = Fmt.compose(["hash set result stopped ", "\n"], args10, [{
+																						arg: 0,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}]);
+																					print(v5);
+																					live4 = false;
+																					dropGlue11(hashSet2);
+																					const full2: Result<BinaryHeap<Brittle>, Brittle> = Iter.collectResultBinaryHeap(results(3), impl16, {
+																						size: 24,
+																						align: 8,
+																						niche: {
+																							offset: 16,
+																							bytes: 1,
+																							start: 0n,
+																							end: 1n
+																						},
+																						copy: false,
+																						freeze: true,
+																						name: "testground::kit::Brittle",
+																						identity: "5fd56452cdc6b486601eff080079ea59",
+																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																					}, dropGlue1);
+																					{
+																						let unwound = false;
+																						try {
+																							let v6!: Arguments;
+																							const args11: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, (argument0_2: BinaryHeap<Brittle>): number | bigint => {
+																								return IntegerCrossing.wideHybrid(BinaryHeap.len(argument0_2));
+																							})] satisfies [number | bigint];
+																							const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+																							v6 = Fmt.compose(["heap result gathered ", "\n"], args12, [{
+																								arg: 0,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}]);
+																							print(v6);
+																							return;
+																						} catch (thrown) {
+																							unwound = true;
+																							unwinding(thrown, () => {
+																								dropGlue13(full2);
+																							});
+																							throw thrown;
+																						} finally {
+																							if (!unwound) {
+																								dropGlue13(full2);
+																							}
+																						}
+																					}
+																				} catch (thrown2) {
+																					unwound2 = true;
+																					unwinding(thrown2, () => {
+																						if (live4) {
+																							dropGlue11(hashSet2);
+																						}
+																					});
+																					throw thrown2;
+																				} finally {
+																					if (!unwound2) {
+																						if (live4) {
+																							dropGlue11(hashSet2);
+																						}
+																					}
+																				}
+																			}
+																		} catch (thrown3) {
+																			unwound3 = true;
+																			unwinding(thrown3, () => {
+																				if (live3) {
+																					dropGlue9(treeSet2);
+																				}
+																			});
+																			throw thrown3;
+																		} finally {
+																			if (!unwound3) {
+																				if (live3) {
+																					dropGlue9(treeSet2);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown4) {
+																	unwound4 = true;
+																	unwinding(thrown4, () => {
+																		if (live2) {
+																			dropGlue8(deque2);
+																		}
+																	});
+																	throw thrown4;
+																} finally {
+																	if (!unwound4) {
+																		if (live2) {
+																			dropGlue8(deque2);
+																		}
+																	}
+																}
+															}
+														} catch (thrown5) {
+															unwound5 = true;
+															unwinding(thrown5, () => {
+																if (live) {
+																	dropGlue6(full);
+																}
+															});
+															throw thrown5;
+														} finally {
+															if (!unwound5) {
+																if (live) {
+																	dropGlue6(full);
+																}
+															}
+														}
+													}
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
+														dropGlue15(hashMap);
+													});
+													throw thrown6;
+												} finally {
+													if (!unwound6) {
+														dropGlue15(hashMap);
+													}
+												}
+											}
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
+												dropGlue17(hashSet);
+											});
+											throw thrown7;
+										} finally {
+											if (!unwound7) {
+												dropGlue17(hashSet);
+											}
+										}
+									}
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										dropGlue18(treeMap);
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										dropGlue18(treeMap);
+									}
+								}
+							}
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								dropGlue20(treeSet);
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								dropGlue20(treeSet);
+							}
+						}
+					}
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						dropGlue21(heap);
+					});
+					throw thrown10;
+				} finally {
+					if (!unwound10) {
+						dropGlue21(heap);
+					}
+				}
+			}
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
+				dropGlue6(deque);
+			});
+			throw thrown11;
+		} finally {
+			if (!unwound11) {
+				dropGlue6(deque);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	options();
+	repeats();
+	iterators();
+	collections();
+	return;
+}
+export function panicCaseInsertOldDrop(): undefined {
+	let occupied: Option<Brittle> = some(Brittle.panicking("insert old panics"));
+	{
+		let unwound = false;
+		try {
+			Option.insert(ref(() => {
+				return occupied;
+			}, (value: Option<Brittle>) => {
+				occupied = value;
+			}), quiet("insert replacement while unwinding"), false, dropGlue1);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(occupied);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(occupied);
+			}
+		}
+	}
+}
+export function panicCaseGetOrInsertDrop(): undefined {
+	let occupied: Option<Brittle> = some(quiet("held while unwinding"));
+	{
+		let unwound = false;
+		try {
+			Option.getOrInsert(ref(() => {
+				return occupied;
+			}, (value: Option<Brittle>) => {
+				occupied = value;
+			}), Brittle.panicking("unused panics"), false, dropGlue1);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(occupied);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(occupied);
+			}
+		}
+	}
+}
+export function panicCaseResultIntoIterErrorDrop(): undefined {
+	const _iterator: ArrayIter<Brittle> = Result.intoIter<Brittle, Brittle>(failed(Brittle.panicking("result error panics")), dropGlue1, dropGlue1);
+	{
+		let unwound = false;
+		try {
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Iter.drop(_iterator);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Iter.drop(_iterator);
+			}
+		}
+	}
+}
+export function panicCaseOptionIntoIterPayloadDrop(): undefined {
+	Iter.drop(Option.intoIter<Brittle>(some(Brittle.panicking("option iterator payload panics")), dropGlue1));
+	return;
+}
+export function panicCaseUnwrapDropsError(): undefined {
+	let tmp!: Brittle | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const operand: Result<Brittle, Brittle> = failed(quiet("unwrap error while unwinding"));
+			let v!: Brittle;
+			{
+				let unwound = false;
+				try {
+					v = Result.unwrap(operand, impl10, panicSite3);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (!operand.ok) {
+							dropGlue1(operand.error);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (!operand.ok) {
+							dropGlue1(operand.error);
+						}
+					}
+				}
+			}
+			const t: Brittle = v;
+			tmp = t;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			}
+		}
+	}
+	return;
+}
+export function panicCaseExpectDropsError(): undefined {
+	let tmp!: Brittle | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const operand: Result<Brittle, Brittle> = failed(quiet("expect error while unwinding"));
+			const operand2: string = "expected a value";
+			let v!: Brittle;
+			{
+				let unwound = false;
+				try {
+					v = Result.expect(operand, operand2, impl10, panicSite4);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (!operand.ok) {
+							dropGlue1(operand.error);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (!operand.ok) {
+							dropGlue1(operand.error);
+						}
+					}
+				}
+			}
+			const t: Brittle = v;
+			tmp = t;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			}
+		}
+	}
+	return;
+}
+export function panicCaseUnwrapErrDropsValue(): undefined {
+	let tmp!: Brittle | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const operand: Result<Brittle, Brittle> = succeeded(quiet("unwrap err value while unwinding"));
+			let v!: Brittle;
+			{
+				let unwound = false;
+				try {
+					v = Result.unwrapErr(operand, impl10, panicSite5);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (operand.ok) {
+							dropGlue1(operand.value);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (operand.ok) {
+							dropGlue1(operand.value);
+						}
+					}
+				}
+			}
+			const t: Brittle = v;
+			tmp = t;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			}
+		}
+	}
+	return;
+}
+export function panicCaseExpectErrDropsValue(): undefined {
+	let tmp!: Brittle | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const operand: Result<Brittle, Brittle> = succeeded(quiet("expect err value while unwinding"));
+			const operand2: string = "expected an error";
+			let v!: Brittle;
+			{
+				let unwound = false;
+				try {
+					v = Result.expectErr(operand, operand2, impl10, panicSite6);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (operand.ok) {
+							dropGlue1(operand.value);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (operand.ok) {
+							dropGlue1(operand.value);
+						}
+					}
+				}
+			}
+			const t: Brittle = v;
+			tmp = t;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			}
+		}
+	}
+	return;
+}
+export function panicCaseUnwrapDefaultMakingValue(): undefined {
+	const _value: PanickingDefault = unwrapDefault<PanickingDefault, Brittle>(err(quiet("error while making default")), impl0, void 0, dropGlue1);
+	return;
+}
+export function panicCaseUnwrapDefaultErrorDrop(): undefined {
+	const _value: Brittle = unwrapDefault<Brittle, Brittle>(failed(Brittle.panicking("unwrap default error panics")), impl18, dropGlue1, dropGlue1);
+	{
+		let unwound = false;
+		try {
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(_value);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(_value);
+			}
+		}
+	}
+}
+export function panicCaseRepeatNOfNoneDrop(): undefined {
+	const held: Brittle = Brittle.panicking("repeated none panics");
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = IntegerCrossing.narrowHybrid(0);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(held);
+				}
+			}
+		}
+	}
+	const _none: Brittle[] = Iter.collectVec(Iter.repeatN(held, s, impl19, dropGlue1), dropGlue1, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Brittle",
+		identity: "5fd56452cdc6b486601eff080079ea59",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue3(_none);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue3(_none);
+			}
+		}
+	}
+}
+export function panicCaseRepeatDroppedValue(): undefined {
+	const held: RepeatIter<Brittle> = Iter.repeat(Brittle.panicking("repeated value panics"), impl19, dropGlue1);
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = IntegerCrossing.narrowHybrid(1);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const taken: Brittle[] = Iter.collectVec(Iter.take(held, s), dropGlue1, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Brittle",
+		identity: "5fd56452cdc6b486601eff080079ea59",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(taken))] satisfies [number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["took ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue3(taken);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue3(taken);
+			}
+		}
+	}
+}
+export function panicCaseVecIteratorRestDrop(): undefined {
+	const s4: unknown = Vec.new() satisfies unknown;
+	const held2: Brittle = quiet("vec taken");
+	let s2!: Brittle;
+	let s3!: Brittle;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Brittle = Brittle.panicking("vec left panics");
+			let s!: Brittle;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = quiet("vec left after");
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue1(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue1(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue1(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue1(held2);
+				}
+			}
+		}
+	}
+	let values: ArrayIter<Brittle> = Vec.intoIter<Brittle>(Vec.made([
+		held2,
+		s2,
+		s3
+	] satisfies Brittle[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Brittle",
+		identity: "5fd56452cdc6b486601eff080079ea59",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), dropGlue1);
+	let live3 = true;
+	{
+		let unwound4 = false;
+		try {
+			const _first: Option<Brittle> = Iter.next(values);
+			{
+				let unwound3 = false;
+				try {
+					live3 = false;
+					Iter.drop(values);
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue2(_first);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue2(_first);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live3) {
+					Iter.drop(values);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live3) {
+					Iter.drop(values);
+				}
+			}
+		}
+	}
+}
+export function panicCaseMapIteratorRestDrop(): undefined {
+	Iter.drop(HashMap.intoIter(HashMap.from([[1, Brittle.panicking("map left panics")] satisfies [number, Brittle]] satisfies [number, Brittle][], I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 24,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "(i32, testground::kit::Brittle)",
+		identity: "a8901f3d72a5929eda7fa83117345864",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE, { value: dropGlue1 }), void 0, { value: dropGlue1 }));
+	return;
+}
+export function panicCaseOptionCollectGatheredDrop(): undefined {
+	const held: Option<Brittle> = some(Brittle.panicking("gathered panics"));
+	let s!: Option<Brittle>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = some(quiet("gathered after"));
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue2(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue2(held);
+				}
+			}
+		}
+	}
+	const items2: Option<Brittle>[] = [
+		held,
+		s,
+		null
+	] satisfies Option<Brittle>[];
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			live2 = false;
+			const _stopped: Option<VecDeque<Brittle>> = Iter.collectOptionVecDeque(Vec.intoIter<Option<Brittle>>(items2, dropGlue2), {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 16,
+					bytes: 1,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "testground::kit::Brittle",
+				identity: "5fd56452cdc6b486601eff080079ea59",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, dropGlue1);
+			{
+				let unwound2 = false;
+				try {
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue6(_stopped);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue6(_stopped);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live2) {
+					dropGlue22(items2);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live2) {
+					dropGlue22(items2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseResultCollectIterator(): undefined {
+	const items2: MapIter<string, Result<Brittle, Brittle>> = Iter.map(Vec.intoIter<string>(["gathered before", "panicking item"] satisfies string[], void 0, "positional"), (name: string): Result<Brittle, Brittle> => {
+		if ({
+			...RefRecord.sharedPartialEq({
+				...Str.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(name, "panicking item")) {
+			panicArguments(Fmt.compose(["the iterator panics"], [], []), panicSite7);
+		}
+		return ok(quiet(name));
+	});
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const _stopped: Result<BTreeSet<Brittle>, Brittle> = Iter.collectResultBTreeSet(items2, impl13, impl16, {
+				...impl15,
+				isEq: true
+			}, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 16,
+					bytes: 1,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "testground::kit::Brittle",
+				identity: "5fd56452cdc6b486601eff080079ea59",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, dropGlue1);
+			{
+				let unwound = false;
+				try {
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue9(_stopped);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue9(_stopped);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Iter.drop(items2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Iter.drop(items2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseRepeatLastIsInfinite(): undefined {
+	const _last: Option<Brittle> = Iter.last(Iter.repeat(quiet("repeated forever"), impl19, dropGlue1), dropGlue1, panicSite8);
+	{
+		let unwound = false;
+		try {
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(_last);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(_last);
+			}
+		}
+	}
+}
+export const impl0 = { default: () => {
+	return default_();
+} };

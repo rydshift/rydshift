@@ -2,12 +2,16 @@
 
 use std::borrow::{Borrow, BorrowMut};
 use std::cmp::Ordering;
-use std::collections::VecDeque;
+use std::collections::{BinaryHeap, VecDeque};
 use std::fmt::Display;
 use std::future::Future;
+use std::hash::{DefaultHasher, Hash, Hasher};
+use std::mem::ManuallyDrop;
 use std::ops::{Bound, RangeBounds};
 use std::pin::Pin;
-use std::rc::Rc;
+use std::process::ExitCode;
+use std::rc::{Rc, Weak};
+use std::sync::atomic::{AtomicI32, AtomicUsize, Ordering as AtomicOrdering};
 use std::task::{Context, Poll, Waker};
 
 /// Bounded by traits that only mark what a type may do.
@@ -83,9 +87,49 @@ fn owned<T: ToOwned + ?Sized>(value: &T) -> T::Owned {
     value.to_owned()
 }
 
+fn cloned<T: Clone>(value: &T) -> T {
+    value.clone()
+}
+
+fn copied<T: Copy>(value: &T) -> T {
+    *value
+}
+
+fn made<T: Default>() -> T {
+    T::default()
+}
+
+fn traits<T: Clone + std::fmt::Debug + Ord + Hash>(left: &T, right: &T) {
+    let copy = cloned(left);
+    let mut hasher = DefaultHasher::new();
+    copy.hash(&mut hasher);
+    println!("{copy:?} {:?} {}", left.cmp(right), hasher.finish());
+}
+
 #[derive(Clone, Debug)]
 struct Tally {
     count: i32,
+}
+
+static DEFAULT_CALLS: AtomicUsize = AtomicUsize::new(0);
+
+struct DefaultBomb(usize);
+
+impl Default for DefaultBomb {
+    fn default() -> Self {
+        let index = DEFAULT_CALLS.fetch_add(1, AtomicOrdering::Relaxed);
+        println!("default {index}");
+        if index == 2 {
+            std::panic::panic_any("default failed");
+        }
+        Self(index)
+    }
+}
+
+impl Drop for DefaultBomb {
+    fn drop(&mut self) {
+        println!("drop {}", self.0);
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, PartialOrd)]
@@ -274,8 +318,29 @@ impl AsRef<str> for Name {
 }
 
 pub fn main() {
+    let mut formatted = 255_i32;
+    println!("{:o}", &mut formatted);
+    println!("{:x}", &mut formatted);
+    println!("{:X}", &mut formatted);
+    println!("{:b}", &mut formatted);
+    let mut exponent = 12.5_f64;
+    println!("{:e}", &mut exponent);
+    println!("{:E}", &mut exponent);
     let one: (String,) = Default::default();
     println!("tuple default {:?}", one);
+    let array: [u8; 3] = made();
+    let weak: Weak<u8> = made();
+    let mut heap: BinaryHeap<String> = made();
+    heap.push(String::from("heap"));
+    let atomic: AtomicI32 = made();
+    let pin: Pin<Box<i32>> = made();
+    let manual: ManuallyDrop<String> = made();
+    let exit: ExitCode = made();
+    println!(
+        "defaults {array:?} {} {:?} {atomic:?} {pin} {manual:?} {exit:?}",
+        weak.strong_count(),
+        heap.peek()
+    );
     println!("{}", shared(7));
     println!("{}", shared("text"));
     println!("{}", named(2.5));
@@ -351,6 +416,14 @@ pub fn main() {
 
     println!("{} {} {}", text(5), text('c'), text("str"));
     println!("{} {:?}", owned("text"), owned(&[1, 2][..]));
+    let manual = ManuallyDrop::new(7_i32);
+    traits(&manual, &ManuallyDrop::new(9));
+    println!("{:?}", copied(&manual));
+    let pinned = Box::pin(4_i32);
+    traits(&pinned, &Box::pin(6));
+    let pinned_value = 4_i32;
+    let pinned_ref = Pin::new(&pinned_value);
+    println!("{}", copied(&pinned_ref));
     // An owned value is a clone, which changes apart from what it was made from.
     let original = Tally { count: 1 };
     let mut made = owned(&original);
@@ -399,4 +472,9 @@ pub fn main() {
     let mut taken = Ledger::default();
     taken.extend([10, 20]);
     println!("{taken:?}");
+}
+
+pub fn panic_case_array_default() {
+    DEFAULT_CALLS.store(0, AtomicOrdering::Relaxed);
+    let _: [DefaultBomb; 4] = made();
 }

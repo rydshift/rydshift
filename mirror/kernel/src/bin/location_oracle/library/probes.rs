@@ -128,6 +128,27 @@ impl PartialEq for NonEqProbe {
     }
 }
 
+/// What a probe converts to, by a `From` and a `TryFrom` that track their callers and trip.
+pub(super) struct Converted;
+
+impl From<Probe> for Converted {
+    #[track_caller]
+    fn from(_probe: Probe) -> Self {
+        trip(10);
+        Self
+    }
+}
+
+impl TryFrom<NonEqProbe> for Converted {
+    type Error = ();
+
+    #[track_caller]
+    fn try_from(_probe: NonEqProbe) -> Result<Self, ()> {
+        trip(11);
+        Ok(Self)
+    }
+}
+
 /// An async body that tracks its caller: it trips where the poll that resumed it says.
 #[track_caller]
 pub(super) async fn tracked_body() {

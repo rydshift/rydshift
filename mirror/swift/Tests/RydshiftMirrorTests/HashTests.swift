@@ -125,3 +125,9 @@ func keyed<Hashed: HashWitness>(_ k0: UInt64, _ k1: UInt64, _ value: Hashed.Valu
     let cloned = try RandomState.Clone.clone(second, at: testPanicLocation)
     #expect(cloned.k0 == second.k0 && cloned.k1 == second.k1)
 }
+
+@Test func hashBuilderStatesHaveRustsDebugOutput() throws {
+    #expect(try debugged(RandomState(), RandomState.Debug.self) == "RandomState { .. }")
+    typealias State = BuildHasherDefault<DefaultHasher>
+    #expect(try debugged(State(), State.Debug.self) == "BuildHasherDefault")
+}

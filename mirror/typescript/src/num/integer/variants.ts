@@ -150,21 +150,21 @@ export function checkedPow<T extends Integer>(spec: IntegerState<T>, value: T, e
 }
 
 export function saturatingAdd<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
-  return spec.useBigInt
-    ? bounded(spec, bigintValue(spec, left) + bigintValue(spec, right))
-    : numberBounded(spec, Number(left) + Number(right));
+  return !spec.useBigInt && spec.bits <= 32
+    ? numberBounded(spec, Number(left) + Number(right))
+    : bounded(spec, bigintValue(spec, left) + bigintValue(spec, right));
 }
 
 export function saturatingSub<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
-  return spec.useBigInt
-    ? bounded(spec, bigintValue(spec, left) - bigintValue(spec, right))
-    : numberBounded(spec, Number(left) - Number(right));
+  return !spec.useBigInt && spec.bits <= 32
+    ? numberBounded(spec, Number(left) - Number(right))
+    : bounded(spec, bigintValue(spec, left) - bigintValue(spec, right));
 }
 
 export function saturatingMul<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
-  return spec.useBigInt
-    ? bounded(spec, bigintValue(spec, left) * bigintValue(spec, right))
-    : numberBounded(spec, Number(left) * Number(right));
+  return !spec.useBigInt && spec.bits <= 32
+    ? numberBounded(spec, Number(left) * Number(right))
+    : bounded(spec, bigintValue(spec, left) * bigintValue(spec, right));
 }
 
 export function saturatingDiv<T extends Integer>(spec: IntegerState<T>, left: T, right: T, at?: Location): T {

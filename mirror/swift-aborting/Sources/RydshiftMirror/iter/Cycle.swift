@@ -26,20 +26,20 @@ public final class CycleIter<Item>: Iter<Item> {
     }
 
     /// The drop: the original, then what it runs, as Rust's fields drop.
-    override public func drop() {
+    override func dropImpl() {
         Panics.withCleanup({ () in original.drop() }) { () in
             running.drop()
         }
     }
 
-    override public func next() -> Item? {
+    override func nextImpl() -> Item? {
         if let item = running.next() { return item }
         restart(at: StdLocations.current.iterators.cycleNextClone)
         return running.next()
     }
 
     /// Empty where the original is, endless where it has an item, and either where it may.
-    override public func sizeHint() -> SizeHint {
+    override func sizeHintImpl() -> SizeHint {
         switch original.sizeHint() {
         case (0, .some(0)): return (0, 0)
         case (0, _): return (0, nil)
@@ -49,7 +49,7 @@ public final class CycleIter<Item>: Iter<Item> {
 
     /// Rust's: what it runs to its end, then a whole round, which says whether the original is
     /// empty, and round after round only where it is not.
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         var accumulated: Accumulated
@@ -78,7 +78,7 @@ public final class CycleIter<Item>: Iter<Item> {
     }
 
     /// Rust's: what it runs, then round after round, until a round takes nothing of what is left.
-    override public func advanceBy(_ count: Swift.UInt) -> Swift.UInt {
+    override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt {
         var left = running.advanceBy(count)
         if left == 0 { return 0 }
         while left > 0 {

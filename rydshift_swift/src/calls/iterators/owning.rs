@@ -42,7 +42,20 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<Vec<SwiftExpression>> {
         let mut held = Vec::new();
+        // What the receiver holds of its type arguments, a map's value or a vector's element,
+        // it stores as it is: no closure it calls.
+        let stored = if let Some(Type::Std(_, parts)) = arguments
+            .first()
+            .map(|receiver| receiver.ty.peel_references())
+        {
+            parts.as_slice()
+        } else {
+            &[]
+        };
         for (position, argument) in arguments.iter().enumerate() {
+            if position > 0 && stored.contains(&argument.ty) {
+                continue;
+            }
             // An adapter keeps a remade closure as its `Owning`, so its `Clone` can rebuild it.
             if function.is_some_and(keeps_remade)
                 && matches!(
@@ -80,14 +93,8 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             }
             if !owning {
-                *value = self.library_called(
-                    value.clone(),
-                    &argument.ty,
-                    function,
-                    called,
-                    span,
-                    out,
-                )?;
+                *value =
+                    self.library_called(value.clone(), &argument.ty, function, called, span, out)?;
                 continue;
             }
             let owning = self.spill(value.clone(), out);
@@ -197,6 +204,15 @@ impl<'ir> Lowering<'ir, '_> {
             .map(|(name, _)| SwiftExpression::Name(name.clone()))
             .collect();
         handed.extend(library_locations(library_function, called));
+        // A shared borrow of an `Owning` is the `Owning`, called through its `call`; a `&mut` of
+        // a closure is called through already (`called_through`).
+        let shared_owning = matches!(ty, Type::Reference { mutable: false, pointee }
+            if self.module.is_owning(pointee.peel_references()));
+        let function = if shared_owning {
+            function.member("call")
+        } else {
+            function
+        };
         Some(SwiftExpression::Closure {
             params: taken,
             throws: Some(panics()),
@@ -235,10 +251,7 @@ impl<'ir> Lowering<'ir, '_> {
 /// The locations the library hands a function value that takes them, as Rust's do: where its own
 /// code calls it, which a `#[track_caller]` closure reads and the runtime does not know, and the
 /// line of the method of the function trait it calls it through, which a function reads.
-fn library_locations(
-    function: Option<IterFunction>,
-    called: Called,
-) -> [SwiftExpression; 2] {
+fn library_locations(function: Option<IterFunction>, called: Called) -> [SwiftExpression; 2] {
     let site = match called {
         Called::ByReference => LibrarySite::FnMutCallMut,
         Called::ByValue => LibrarySite::FnOnceCallOnce,

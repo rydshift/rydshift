@@ -22,7 +22,7 @@ use crate::symbol::{CrateKey, SpanId};
 
 /// The version of `rydshift_ir` a back end is built against: the driver runs only one built
 /// against its own.
-pub const IR_VERSION: &str = "0.7.0";
+pub const IR_VERSION: &str = "0.9.0";
 
 /// Whether the build opted in to islands for what the back end's language cannot express.
 #[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
@@ -234,6 +234,21 @@ pub fn ask(path: &Path, envelope: &Envelope) -> Result<Answer, String> {
 
 /// Where the launcher keeps what it installs, which it names to the driver it runs.
 pub const HOME_ENV: &str = "RYDSHIFT_HOME";
+
+/// Where the launcher keeps what it installs: where `RYDSHIFT_HOME` says, by default `rydshift`
+/// in cargo's home.
+pub fn home() -> Result<std::path::PathBuf, String> {
+    if let Some(home) = std::env::var_os(HOME_ENV) {
+        return Ok(std::path::PathBuf::from(home));
+    }
+    let cargo = match std::env::var_os("CARGO_HOME") {
+        Some(cargo) => std::path::PathBuf::from(cargo),
+        None => std::env::home_dir()
+            .ok_or("rydshift: there is no home directory to keep the driver in: set RYDSHIFT_HOME")?
+            .join(".cargo"),
+    };
+    Ok(cargo.join("rydshift"))
+}
 
 /// The file under the launcher's home the installed plugins are listed in.
 pub const INSTALLED_FILE: &str = "plugins.toml";

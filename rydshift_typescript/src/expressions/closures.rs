@@ -6,7 +6,7 @@ use rydshift_ir::expression::{CallReceiver, Capture, ClosureKind, Expression};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{CallerLocation, LocalId, SpanId, StdPanicSite, SymbolId};
-use rydshift_ir::types::{Captures, Type};
+use rydshift_ir::types::Type;
 
 use super::super::body::Dest;
 use super::super::js::Param as JsParam;
@@ -334,20 +334,42 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         let called = self.compile_expr(callee);
         // A mutable reference to a callable type parameter can be either the callable object
-        // itself or a `Ref` when the caller's place must be replaceable. Read through that
-        // representation before invoking it so a preceding `*function = other` is observed.
-        let called = if self.generic_reference(&callee.ty) {
-            js.call(self.runtime(RuntimeValue::Deref), [called])
-        } else {
-            called
+        // itself or a `Ref` when the caller's place must be replaceable, and one to any other
+        // boxed place is its `Ref`. Read through it before invoking it so a preceding
+        // `*function = other` is observed.
+        let called = match &callee.ty {
+            ty if self.generic_reference(ty) => {
+                js.call(self.runtime(RuntimeValue::Deref), [called])
+            }
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if self.reference_is_boxed(pointee) => {
+                js.member(called, ReferenceField::Value.as_str())
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. } => called,
         };
         let arguments: Vec<&Expression> = arguments.iter().collect();
-        // A `#[track_caller]` closure is handed the location of its call.
-        let tracked = matches!(callee.ty.peel_references(), Type::Function { caller, captures, .. } if caller.tracks() || *captures == Captures::Unknown)
-            || (self.located_callable_parameters.get()
-                && matches!(callee.ty.peel_references(), Type::Parameter(_)));
+        // What may be a `#[track_caller]` closure is handed the locations the driver gives.
         let located = |mut values: Vec<JsExpression<'a>>| {
-            if tracked {
+            if callers.0.is_some() {
                 values.extend(self.handed_caller(callers.0, span));
                 values.extend(self.handed_caller(callers.1, span));
             }

@@ -7,6 +7,8 @@ use std::io;
 use std::num::NonZeroUsize;
 use std::thread;
 
+use super::suites::Suite;
+
 #[derive(Debug)]
 pub(super) enum RunnerError {
     Message(String),
@@ -45,7 +47,7 @@ pub(super) struct Config {
     pub(super) no_run: bool,
     /// How many fixture entries run at once.
     pub(super) jobs: usize,
-    /// The suites to run, by package; every suite when empty.
+    /// The suites to run, by package; the parity suite when empty.
     pub(super) requested_suites: Vec<String>,
     pub(super) requested_modules: Vec<String>,
     /// The reject fixtures named `fail/<name>`, by name: each checked alone.
@@ -58,6 +60,10 @@ pub(super) struct Config {
     /// suffix; every one when empty.
     pub(super) requested_variants: Vec<String>,
 }
+
+/// Where the parity suite's packages are: a run that names no suite builds them, and the
+/// fixture packages only where a module named or the record of the last runs reaches them.
+const PARITY: &str = "tooling/testground";
 
 /// The back ends of the repository, which the runner checks when none is named.
 pub(super) const BACK_ENDS: [&str; 2] = ["typescript", "swift"];
@@ -84,9 +90,16 @@ impl Config {
             || self.requested_variants.iter().any(|name| name == variant)
     }
 
-    /// Whether the run covers the suite of `package`.
-    pub(super) fn names_suite(&self, package: &str) -> bool {
-        self.requested_suites.is_empty() || self.requested_suites.iter().any(|name| name == package)
+    /// Whether the run covers `suite`: the suites named, or with none named the parity suite,
+    /// and a fixture package where a module named or the record of the last runs reaches it.
+    pub(super) fn names_suite(&self, suite: &Suite) -> bool {
+        if !self.requested_suites.is_empty() {
+            return self
+                .requested_suites
+                .iter()
+                .any(|name| name == suite.package);
+        }
+        suite.directory.starts_with(PARITY) || self.failed || !self.requested_modules.is_empty()
     }
 }
 

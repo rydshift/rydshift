@@ -8,8 +8,10 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::Written;
 use rydshift_ir::std_item::io::IoWriteMethod;
 use rydshift_ir::std_item::traits::ViewTrait;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 
+use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
@@ -118,7 +120,7 @@ impl<'ir> Lowering<'ir, '_> {
         if method == StdTraitMethodName::TypeId {
             return self.type_id_of(proof, arguments, span, out).map(Some);
         }
-        let Some(name) = witnessed_name(method) else {
+        let Some(mut name) = witnessed_name(method) else {
             return Some(None);
         };
         let nested_handed = move |trait_id: StdTrait| -> Option<&'ir Proof> {
@@ -130,11 +132,17 @@ impl<'ir> Lowering<'ir, '_> {
             proof.source,
             ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
         );
+        if method == StdTraitMethodName::Extend && changed_in_place(&proof.trait_ref.self_ty) {
+            name = "extendObject";
+        }
         let forwarded_write = matches!(method, StdTraitMethodName::Write(_))
             && matches!(
                 proof.trait_ref.self_ty,
                 rydshift_ir::types::Type::Reference { mutable: true, .. }
             );
+        // The line of the library's own a call made through one of its impls reports, where the
+        // impl is one that tracks no caller.
+        let mut library_site = None;
         let (proof, name) = if method == StdTraitMethodName::Source {
             // An error's source is the object's or the impl's own (`error_source`), but for a
             // bound's, which its witness gives.
@@ -159,14 +167,23 @@ impl<'ir> Lowering<'ir, '_> {
             && let Some(from) = nested_handed(StdTrait::From)
         {
             // The standard library's `Into` is the `From` it is bound by, and its `TryInto` the
-            // `TryFrom`; the location `Into` tracks is handed to nothing, as `from` takes none.
-            self.caller_consumed = true;
+            // `TryFrom`. `into` tracks its caller and hands the location on to `from`.
             (from, "from")
         } else if method == StdTraitMethodName::TryInto
             && let Some(from) = nested_handed(StdTrait::TryFrom)
         {
-            self.caller_consumed = true;
+            // `try_into` tracks no caller: the `try_from` it calls reports the library's line.
+            library_site = Some(StdPanicSite::Library(LibrarySite::TryIntoTryFrom));
             (from, "tryFrom")
+        } else if method == StdTraitMethodName::TryFrom
+            && proof
+                .nested
+                .iter()
+                .any(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Into))
+        {
+            // The library's `try_from` of what is `Into` the type is its runtime witness, which
+            // calls that `into` and hands it the library's line.
+            (proof, name)
         } else if matches!(method, StdTraitMethodName::IoWrite(_)) {
             // An `io::Write` of the standard library's is its runtime witness.
             (proof, name)
@@ -184,7 +201,15 @@ impl<'ir> Lowering<'ir, '_> {
         // the object.
         let in_place_writer = matches!(method, StdTraitMethodName::IoWrite(_))
             && call.type_arguments.first().is_some_and(changed_in_place);
+        let in_place_view = matches!(method, StdTraitMethodName::View(view) if view.mutable())
+            && changed_in_place(&proof.trait_ref.self_ty);
         let mut values = self.operands(arguments.iter(), out)?;
+        if in_place_view && let Some(viewed) = values.first_mut() {
+            *viewed = Runtime::MutRef
+                .value()
+                .member("of")
+                .call(vec![viewed.clone()]);
+        }
         if in_place_writer && let Some(writer) = values.first_mut() {
             *writer = Runtime::MutRef
                 .value()
@@ -214,7 +239,8 @@ impl<'ir> Lowering<'ir, '_> {
         if method == StdTraitMethodName::ToOwned {
             values.push(SwiftExpression::Literal(Literal::Nil));
         }
-        // `contains` compares the start with the item and the item with the end.
+        // `contains` compares the start with the item and the item with the end, each by a
+        // `PartialOrd` handed with the `PartialEq` it extends.
         if method == StdTraitMethodName::RangeBounds(RangeBoundsMethod::Contains) {
             let (Some(start), Some(end)) = (call.proofs.get(1), call.proofs.get(2)) else {
                 self.module
@@ -222,14 +248,14 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             };
             for compared in [start, end] {
-                values.push(SwiftExpression::Metatype(
-                    self.module.witness_type(compared, span)?,
-                ));
+                values.extend(self.module.contains_comparison(compared, span)?);
             }
         }
-        Some(Some(
-            self.witness(proof, span)?.member(name).call(values).tried(),
-        ))
+        let called = self.witness(proof, span)?.member(name).call(values).tried();
+        Some(Some(match library_site {
+            Some(site) => self.hand_runtime_caller(called, CallerLocation::Std(site), span)?,
+            None => called,
+        }))
     }
 
     /// `Any::type_id` of what `arguments` borrows: the identity the witness of `proof` gives,
@@ -256,5 +282,31 @@ impl<'ir> Lowering<'ir, '_> {
     /// The identity of the type `proof` proves `Any` of, which its witness gives.
     fn identity(&self, proof: &Proof, span: SpanId) -> Option<SwiftExpression> {
         Some(self.witness(proof, span)?.member("typeId").call(Vec::new()))
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// What `RangeBounds::contains` is handed of one of its comparisons, the `PartialOrd`
+    /// `compared` proves: its witness, then that of the `PartialEq` it extends.
+    pub(crate) fn contains_comparison(
+        &self,
+        compared: &Proof,
+        span: SpanId,
+    ) -> Option<[SwiftExpression; 2]> {
+        let Some(equality) = compared
+            .supertraits
+            .iter()
+            .find(|supertrait| supertrait.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq))
+        else {
+            self.error(
+                span,
+                "rydshift: a comparison of `contains` without the equality it extends",
+            );
+            return None;
+        };
+        Some([
+            SwiftExpression::Metatype(self.witness_type(compared, span)?),
+            SwiftExpression::Metatype(self.witness_type(equality, span)?),
+        ])
     }
 }

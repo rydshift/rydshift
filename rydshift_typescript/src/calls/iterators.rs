@@ -1,13 +1,5 @@
 //! Iterator construction, adapters, and consumers.
 
-use oxc_ast::ast::{Expression as JsExpression, TSType};
-use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::iter::IterFunction;
-use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
-
 use super::super::TsCodegen;
 use super::super::format::StdCall;
 use super::super::runtime::RuntimeValue;
@@ -20,6 +12,15 @@ use super::numeric::Numeric;
 use super::shunted::shunted;
 use super::vec::element_of;
 use crate::decisions::IntegerHolding;
+use oxc_ast::ast::{Expression as JsExpression, TSType};
+use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+mod items;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn iter_call(
@@ -44,6 +45,15 @@ impl<'a> TsCodegen<'_, 'a> {
             (None, _) => {
                 return self.rejected(span, "rydshift: a `try_` method without its residual");
             }
+        };
+        let method = if method == IterMethod::Scan
+            && source_arguments
+                .get(1)
+                .is_some_and(|state| self.reference_is_boxed(&state.ty))
+        {
+            IterMethod::ScanRef
+        } else {
+            method
         };
         // A source is a function of the runtime's `Iter`. One that repeats a value clones it.
         if is_source(function) {
@@ -108,11 +118,18 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
         let mut arguments: Vec<JsExpression<'a>> = values.collect();
+        // A scan owns its state, which it drops with itself.
+        if function == IterFunction::Scan {
+            arguments.extend(
+                source_arguments
+                    .get(1)
+                    .and_then(|state| self.drop_function(&state.ty)),
+            );
+        }
         let method = if function == IterFunction::Map
-            && source_arguments.get(1).is_some_and(|argument| {
-                matches!(&argument.ty, Type::Function { caller, .. } if caller.tracks())
-            })
-        {
+            && source_arguments.get(1).is_some_and(
+                |argument| matches!(&argument.ty, Type::Function { caller, .. } if caller.tracks()),
+            ) {
             IterMethod::MapTracked
         } else {
             method
@@ -194,7 +211,9 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // A `String` held as an object is collected as `FromIterator` of what the items are
         // grows it.
-        if let Some(collected) = self.object_string_collect(function, impls, source_arguments) {
+        if let Some(collected) =
+            self.object_string_collect(function, output, impls, source_arguments)
+        {
             return match collected {
                 Some(member) => self.js.call(
                     self.runtime_member(RuntimeValue::RustString, &member),
@@ -205,6 +224,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     "rydshift: a `String` collected from items that are not text",
                 ),
             };
+        }
+        if self.is_custom_tuple_consumer(function, output) {
+            return self.custom_tuple_consumer(
+                function,
+                receiver,
+                arguments,
+                impls,
+                (source_arguments, output),
+                span,
+            );
         }
         let mut method = method;
         // A sum into an option or a result of what no number makes is a shunt's.
@@ -271,7 +300,11 @@ impl<'a> TsCodegen<'_, 'a> {
                         | StdTrait::Sum
                         | StdTrait::Product
                 )
-            )
+            ) && !(matches!(function, IterFunction::Partition | IterFunction::Unzip)
+                && matches!(
+                    bound.trait_ref.trait_id,
+                    TraitId::Std(StdTrait::Default | StdTrait::Extend)
+                ))
         }) {
             // A cycle clones the iterator it holds.
             let record = if function == IterFunction::Cycle {
@@ -307,18 +340,18 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         } else if matches!(function, IterFunction::Zip | IterFunction::Chain) {
             // A collection handed over by value is the adapter's, which drops what it has not
-            // yielded, and is read by position as its Rust type says.
-            let glue = self.other_glue(source_arguments);
-            match source_arguments
+            // yielded, and is read by position as its Rust type says. A zip drops the item of its
+            // own side whose partner ran out.
+            let reading = source_arguments
                 .get(1)
                 .and_then(|other| self.reading(&other.ty))
-            {
-                Some(reading) => {
-                    arguments.push(glue.unwrap_or_else(|| self.js.undefined()));
-                    arguments.push(self.js.string(reading.as_str()));
-                }
-                None => arguments.extend(glue),
-            }
+                .map(|reading| self.js.string(reading.as_str()));
+            let own = (function == IterFunction::Zip).then(item_glue).flatten();
+            arguments.extend(self.trailing_optional(vec![
+                self.other_glue(source_arguments),
+                reading,
+                own,
+            ]));
         } else if function == IterFunction::Peekable || function.flattens() {
             // The adapter holds items it yields: a peeked one, the rest of an inner collection.
             let glue = output
@@ -405,7 +438,11 @@ impl<'a> TsCodegen<'_, 'a> {
         if (function.flattens() || function == IterFunction::Scan)
             && let Type::Std(StdType::Iterated(kind), arguments) = output
         {
-            self.iterated_class(*kind, arguments).1
+            let mut types = self.iterated_class(*kind, arguments).1;
+            if function == IterFunction::Scan {
+                types.pop();
+            }
+            types
         } else {
             Vec::new()
         }
@@ -433,59 +470,5 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
             })
             .and_then(|item| self.drop_function(item))
-    }
-}
-
-impl<'a> TsCodegen<'_, 'a> {
-    /// The glue of the items of an iterator generic code holds: what the record of its bound
-    /// carries as its `Item`'s, which nothing about the type alone can name.
-    fn bound_item_glue(&self, impls: &[Proof], span: SpanId) -> Option<JsExpression<'a>> {
-        let bound = impls.iter().find(|bound| {
-            bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
-                && matches!(
-                    bound.trait_ref.self_ty.peel_references(),
-                    Type::Parameter(_) | Type::Projection { .. }
-                )
-        })?;
-        let member =
-            self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Item))?;
-        Some(self.js.member(self.trait_record(bound, span)?, &member))
-    }
-
-    /// What the iterator `impls` proves `Iterator` of yields, where it is no standard iterator:
-    /// the bound's `Item` of one generic code holds, and the `Item` the impl of one of the
-    /// crate's names.
-    pub(crate) fn iterated_item(&self, impls: &[Proof]) -> Option<Type> {
-        let bound = impls
-            .iter()
-            .find(|bound| bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator))?;
-        match bound.trait_ref.self_ty.peel_references() {
-            Type::Parameter(_) | Type::Projection { .. } => Some(Type::Projection {
-                trait_ref: Box::new(bound.trait_ref.clone()),
-                associated: AssociatedTypeId::Std(StdAssociatedType::Item),
-            }),
-            Type::Adt(symbol, _, _) => self
-                .index
-                .implementation(bound.trait_ref.trait_id, *symbol)?
-                .associated_types
-                .iter()
-                .find(|associated| associated.id == AssociatedTypeId::Std(StdAssociatedType::Item))
-                .map(|associated| associated.ty.clone()),
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Reference { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Host(_)
-            | Type::Std(_, _) => None,
-        }
     }
 }

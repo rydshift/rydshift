@@ -10,6 +10,42 @@ use super::super::runtime::RuntimeType;
 use crate::decisions::IntegerHolding;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The runtime and program item types where an exact-mode pointer integer crosses while an
+    /// iterator yields it. `None` where the item needs no crossing.
+    pub(crate) fn crossed_item_types(&self, item: &Type) -> Option<(TSType<'a>, TSType<'a>)> {
+        if self.program.integers != IntegerHolding::Exact {
+            return None;
+        }
+        let runtime = item.replaced(&|part| match part {
+            Type::Int(rydshift_ir::types::IntType::Isize) => {
+                Some(Type::Int(rydshift_ir::types::IntType::I32))
+            }
+            Type::Int(rydshift_ir::types::IntType::Usize) => {
+                Some(Type::Int(rydshift_ir::types::IntType::U32))
+            }
+            _ => None,
+        });
+        (runtime != *item).then(|| (self.compile_type(&runtime), self.compile_type(item)))
+    }
+
+    /// Whether the program holds the standard iterator `ty` as a mapping of the runtime's own,
+    /// whose items cross out of the runtime as it yields them.
+    pub(crate) fn crossed_iterator(&self, ty: &Type) -> bool {
+        if self.program.integers != IntegerHolding::Exact {
+            return false;
+        }
+        let Type::Std(std_type, arguments) = ty.peel_references() else {
+            return false;
+        };
+        *std_type == StdType::CharIndices
+            || *std_type == StdType::Iterated(StdIterator::Enumerate)
+            || (*std_type == StdType::Iterated(StdIterator::StrPieces)
+                && arguments
+                    .first()
+                    .and_then(|item| self.crossed_item_types(item))
+                    .is_some())
+    }
+
     /// What a standard iterator of type `ty` yields, as the runtime's `Iter` is given it. None
     /// for a type that is not one the runtime holds as an `Iter` of its own.
     pub(crate) fn iterated(&self, ty: &Type) -> Option<TSType<'a>> {
@@ -89,6 +125,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::RefMut
             | StdType::MaybeUninit
             | StdType::ManuallyDrop
+            | StdType::UnsafeCell
             | StdType::Assume
             | StdType::ExitCode
             | StdType::FmtArguments
@@ -99,7 +136,6 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::TryFromIntError
             | StdType::TryFromCharError
             | StdType::CharTryFromError
-            | StdType::TryFromCharError
             | StdType::Duration
             | StdType::ParseFloatError
             | StdType::ParseBoolError
@@ -195,6 +231,10 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::HashMapIter
             | StdType::MapValues
             | StdType::MapKeys => RuntimeType::ArrayIter,
+            StdType::CharIndices if self.crossed_iterator(ty) => {
+                let source = js.ty_tuple(vec![js.ty_number(), js.ty_string()]);
+                return self.runtime_type_with_arguments(RuntimeType::MapIter, vec![source, item]);
+            }
             StdType::Chars | StdType::CharIndices => RuntimeType::TextIter,
             StdType::StrSplit
             | StdType::SplitWhitespace
@@ -242,6 +282,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::RefMut
             | StdType::MaybeUninit
             | StdType::ManuallyDrop
+            | StdType::UnsafeCell
             | StdType::Assume
             | StdType::ExitCode
             | StdType::FmtArguments
@@ -252,7 +293,6 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::TryFromIntError
             | StdType::TryFromCharError
             | StdType::CharTryFromError
-            | StdType::TryFromCharError
             | StdType::Duration
             | StdType::ParseFloatError
             | StdType::ParseBoolError
@@ -368,13 +408,20 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::MapWhile => (RuntimeType::MapWhileIter, vec![part(1), item]),
             StdIterator::Flatten => (RuntimeType::FlattenIter, vec![part(1), item]),
             StdIterator::FlatMap => (RuntimeType::FlatMapIter, vec![part(1), part(2), item]),
-            StdIterator::Scan => (RuntimeType::ScanIter, vec![part(1), part(2), item]),
+            StdIterator::Scan => {
+                let borrow = arguments
+                    .get(2)
+                    .map_or_else(|| js.ty_never(), |state| self.mutable_target(state));
+                (RuntimeType::ScanIter, vec![part(1), part(2), item, borrow])
+            }
             StdIterator::Zip => (RuntimeType::ZipIter, vec![pair(0), pair(1)]),
             StdIterator::Enumerate => match self.program.integers {
                 IntegerHolding::Number => (RuntimeType::EnumerateIter, vec![pair(1)]),
+                // Crossing its yielded `usize` out of the number-held runtime wraps the
+                // concrete enumerator in a mapping adapter.
                 IntegerHolding::Exact => (
-                    RuntimeType::EnumerateIter,
-                    vec![pair(1), js.ty_union(vec![js.ty_number(), js.ty_bigint()])],
+                    RuntimeType::MapIter,
+                    vec![js.ty_tuple(vec![js.ty_number(), pair(1)]), item],
                 ),
                 IntegerHolding::Bigint => {
                     (RuntimeType::EnumerateIter, vec![pair(1), js.ty_bigint()])
@@ -404,6 +451,18 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdIterator::Owning(_)
             | StdIterator::Borrowing(_) => (RuntimeType::ArrayIter, vec![item]),
             StdIterator::HashDrain => (RuntimeType::HashDrain, vec![item]),
+            StdIterator::StrPieces
+                if arguments
+                    .first()
+                    .and_then(|item| self.crossed_item_types(item))
+                    .is_some() =>
+            {
+                let (source, output) = arguments
+                    .first()
+                    .and_then(|item| self.crossed_item_types(item))
+                    .unwrap_or_else(|| (js.ty_never(), js.ty_never()));
+                (RuntimeType::MapIter, vec![source, output])
+            }
             StdIterator::BTreeSetRange | StdIterator::StrPieces => {
                 (RuntimeType::UncountedIter, vec![item])
             }

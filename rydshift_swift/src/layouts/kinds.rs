@@ -9,13 +9,14 @@ use std::collections::BTreeSet;
 
 use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::layout::recipe::LayoutRecipe;
-use rydshift_ir::layout::{DiscriminantLayout, TypeLayout};
+use rydshift_ir::layout::{ComposedLayout, DiscriminantLayout, TypeLayout};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::IntType;
 
 use super::Wanted;
 use super::composer::{
-    Composer, Parts, Read, bound_name, canonical, flag, labelled, part_name, rust_layout, text,
+    Composer, Parts, Read, atom_position, bound_name, canonical, flag, labelled, part_name,
+    rust_layout, text,
 };
 use crate::SwiftCodegen;
 use crate::paths;
@@ -33,17 +34,38 @@ fn composed_name(index: usize) -> String {
     format!("_Composed{index}")
 }
 
-/// A layout the module composes: its canonical recipe, whether each atom's must be there, and
-/// the enum that composes it.
-pub(crate) struct ComposedLayout {
+/// A layout the module composes: its canonical recipe, what its identity is looked up by,
+/// whether each atom's must be there, and the enum that composes it.
+pub(crate) struct ComposedKind {
     recipe: LayoutRecipe,
+    identity: Option<PartsIdentity>,
     wanted: Wanted,
     declaration: Declaration,
 }
 
+/// What a composed layout's identity is looked up by, of its enum's parts: its template, and
+/// the position among them of each atom whose identity keys it.
+#[derive(Clone, PartialEq)]
+pub(super) struct PartsIdentity {
+    template: TypeIdentity,
+    parts: Vec<usize>,
+}
+
+/// What a layout's enum gives as its identity.
+pub(super) enum IdentityMember {
+    /// rustc's, which the module knows.
+    Known(TypeIdentity),
+    /// The program's table's, of its template and its parts' identities.
+    Composed(PartsIdentity),
+    /// None: no generic code reads it.
+    Unread,
+    /// What this reads.
+    Read(Expression),
+}
+
 impl SwiftCodegen<'_> {
     /// The module's enum of the layout `known`, which it declares once.
-    pub(super) fn known_layout_kind(&self, known: &TypeLayout) -> Type {
+    pub(crate) fn known_layout_kind(&self, known: &TypeLayout) -> Type {
         let mut layouts = self.known_layouts.borrow_mut();
         let index = layouts
             .iter()
@@ -60,15 +82,24 @@ impl SwiftCodegen<'_> {
         }
     }
 
-    /// The module's enum that composes `recipe`, at the layouts of the atoms it reads as the code
-    /// being generated holds them, and whether it is all of the layout, each atom's being there.
+    /// The module's enum that composes `composed`, at the layouts of the atoms it reads as the
+    /// code being generated holds them, and whether it is all of the layout, each atom's being
+    /// there.
     pub(super) fn composed_layout_kind(
         &self,
-        recipe: &LayoutRecipe,
+        composed: &ComposedLayout,
         span: SpanId,
     ) -> Option<(Type, Wanted)> {
         let mut atoms = Vec::new();
-        let shape = canonical(recipe, &mut atoms);
+        let shape = canonical(&composed.recipe, &mut atoms);
+        let identity = composed.identity.as_ref().map(|identity| PartsIdentity {
+            template: identity.template,
+            parts: identity
+                .atoms
+                .iter()
+                .map(|atom| atom_position(atom, &mut atoms))
+                .collect(),
+        });
         let held = atoms
             .iter()
             .map(|atom| self.held(atom, span))
@@ -81,6 +112,13 @@ impl SwiftCodegen<'_> {
         } else {
             Wanted::Possibly
         };
+        if identity.is_some() && wanted == Wanted::Possibly {
+            self.error(
+                span,
+                "rydshift: the identity of a composed type read of layouts that may be missing",
+            );
+            return None;
+        }
         let arguments = held
             .into_iter()
             .map(|part| match wanted {
@@ -88,22 +126,23 @@ impl SwiftCodegen<'_> {
                 Wanted::Possibly => Some(self.held_growth_kind(part)),
             })
             .collect::<Option<Vec<_>>>()?;
-        let declared = self
-            .composed_layouts
-            .borrow()
-            .iter()
-            .position(|composed| composed.recipe == shape && composed.wanted == wanted);
+        let declared = self.composed_layouts.borrow().iter().position(|declared| {
+            declared.recipe == shape && declared.identity == identity && declared.wanted == wanted
+        });
         let index = match declared {
             Some(index) => index,
             None => {
                 let name = composed_name(self.composed_layouts.borrow().len());
                 let declaration = match wanted {
-                    Wanted::Always => self.composed_enum(name, &shape, atoms.len(), span)?,
+                    Wanted::Always => {
+                        self.composed_enum(name, &shape, identity.clone(), atoms.len(), span)?
+                    }
                     Wanted::Possibly => self.growth_enum(name, &shape, atoms.len(), span)?,
                 };
                 let mut composed = self.composed_layouts.borrow_mut();
-                composed.push(ComposedLayout {
+                composed.push(ComposedKind {
                     recipe: shape,
+                    identity,
                     wanted,
                     declaration,
                 });
@@ -115,11 +154,13 @@ impl SwiftCodegen<'_> {
         Some((Type::Named { path, arguments }, wanted))
     }
 
-    /// The enum `name` that composes all of `shape` of the layouts of its `parts` atoms.
+    /// The enum `name` that composes all of `shape` of the layouts of its `parts` atoms, whose
+    /// identity is looked up by `identity` where generic code reads it.
     fn composed_enum(
         &self,
         name: String,
         shape: &LayoutRecipe,
+        identity: Option<PartsIdentity>,
         parts: usize,
         span: SpanId,
     ) -> Option<Declaration> {
@@ -134,7 +175,7 @@ impl SwiftCodegen<'_> {
             copy: composer.read(shape, Read::Copy)?,
             freeze: composer.read(shape, Read::Freeze)?,
             name: composer.read(shape, Read::Name)?,
-            identity: None,
+            identity: identity.map_or(IdentityMember::Unread, IdentityMember::Composed),
             discriminant: Runtime::DiscriminantLayout.value().member("zero"),
         };
         Some(layout_enum(
@@ -206,7 +247,7 @@ impl SwiftCodegen<'_> {
                         copy: flag(known.copy),
                         freeze: flag(known.freeze),
                         name: text(&known.name),
-                        identity: Some(known.identity),
+                        identity: IdentityMember::Known(known.identity),
                         discriminant: discriminant_layout(&known.discriminant),
                     },
                 )
@@ -216,12 +257,15 @@ impl SwiftCodegen<'_> {
             .take()
             .into_iter()
             .map(|composed| composed.declaration);
-        known.chain(composed).collect()
+        known
+            .chain(composed)
+            .chain(self.tabled_declarations())
+            .collect()
     }
 }
 
 /// The type parameters of a composed layout's enum of its `parts` atoms, `wanted` as each is.
-fn part_generics(parts: usize, wanted: Wanted) -> Vec<Generic> {
+pub(super) fn part_generics(parts: usize, wanted: Wanted) -> Vec<Generic> {
     (0..parts)
         .map(|part| Generic {
             name: part_name(part),
@@ -231,14 +275,14 @@ fn part_generics(parts: usize, wanted: Wanted) -> Vec<Generic> {
 }
 
 /// What a layout's enum gives: its runtime layout, whether it is `Copy` and `Freeze`, its name,
-/// and its static identity, when it has one.
-struct LayoutMembers {
-    rust: Expression,
-    copy: Expression,
-    freeze: Expression,
-    name: Expression,
-    identity: Option<TypeIdentity>,
-    discriminant: Expression,
+/// its identity, and its discriminant's layout.
+pub(super) struct LayoutMembers {
+    pub(super) rust: Expression,
+    pub(super) copy: Expression,
+    pub(super) freeze: Expression,
+    pub(super) name: Expression,
+    pub(super) identity: IdentityMember,
+    pub(super) discriminant: Expression,
 }
 
 fn discriminant_layout(layout: &DiscriminantLayout) -> Expression {
@@ -288,32 +332,35 @@ fn discriminant_layout(layout: &DiscriminantLayout) -> Expression {
     ])
 }
 
-/// A process-local identity of this composed generic layout kind.
-fn composed_type_id() -> Expression {
-    let identity = Expression::path("Swift", &["ObjectIdentifier"]).call(vec![
-        Expression::Metatype(Type::Named {
-            path: vec!["Self".to_owned()],
-            arguments: Vec::new(),
-        }),
-    ]);
-    let address = Expression::TypeName(Type::named("Swift", &["UInt"])).call_with(vec![
-        labelled("bitPattern", identity),
-    ]);
-    let low = Expression::TypeName(Type::named("Swift", &["UInt64"])).call(vec![address]);
-    Expression::TypeName(Runtime::TypeId.ty(Vec::new())).call_with(vec![
-        labelled("low", low),
-        labelled(
-            "high",
-            Expression::Literal(Literal::Integer {
-                magnitude: 0,
-                negative: false,
-            }),
-        ),
-    ])
+/// The identity of a composed layout's type: the program's table's, of its template and its
+/// parts' identities.
+fn composed_type_id(identity: &PartsIdentity) -> Expression {
+    let atoms = identity
+        .parts
+        .iter()
+        .map(|part| {
+            Expression::TypeName(Type::Named {
+                path: vec![part_name(*part)],
+                arguments: Vec::new(),
+            })
+            .member("id")
+            .call(Vec::new())
+        })
+        .collect();
+    Expression::TypeName(Runtime::TypeId.ty(Vec::new()))
+        .member("composed")
+        .call(vec![
+            type_id_value(identity.template),
+            Expression::Array(atoms),
+        ])
 }
 
 /// The caseless enum `name` of a layout, generic at `generics` where it is composed.
-fn layout_enum(name: String, generics: Vec<Generic>, members: LayoutMembers) -> Declaration {
+pub(super) fn layout_enum(
+    name: String,
+    generics: Vec<Generic>,
+    members: LayoutMembers,
+) -> Declaration {
     let returning = |value: Expression| vec![Statement::Return(Some(value))];
     Declaration::Witness {
         name,
@@ -358,9 +405,20 @@ fn layout_enum(name: String, generics: Vec<Generic>, members: LayoutMembers) -> 
                 throws: None,
                 output: Runtime::TypeId.ty(Vec::new()),
                 requirements: Vec::new(),
-                body: Some(match members.identity {
-                    Some(identity) => returning(type_id_value(identity)),
-                    None => returning(composed_type_id()),
+                body: Some(match &members.identity {
+                    IdentityMember::Known(identity) => returning(type_id_value(*identity)),
+                    IdentityMember::Composed(identity) => returning(composed_type_id(identity)),
+                    IdentityMember::Read(identity) => returning(identity.clone()),
+                    // Generic code reads the identity of a composed type only where the site
+                    // that composes it says so.
+                    IdentityMember::Unread => vec![Statement::Expression(
+                        Expression::path("Swift", &["fatalError"]).call(vec![Expression::Literal(
+                            Literal::String(
+                                "rydshift: the identity of a composed type no generic code reads"
+                                    .to_owned(),
+                            ),
+                        )]),
+                    )],
                 }),
             }),
         ],

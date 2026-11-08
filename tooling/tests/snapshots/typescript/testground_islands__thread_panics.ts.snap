@@ -1,0 +1,657 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { U32, Bool, Str, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, Unwind, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./testground_islands.island.ts";
+const panicSite0 = Location.at("tooling/testground/islands/src/thread_panics.rs", 114, 50);
+const panicSite1 = Location.at("tooling/testground/islands/src/thread_panics.rs", 119, 51);
+const panicSite2 = Location.at("tooling/testground/islands/src/thread_panics.rs", 119, 81);
+const panicSite3 = Location.at("tooling/testground/islands/src/thread_panics.rs", 125, 51);
+const panicSite4 = Location.at("tooling/testground/islands/src/thread_panics.rs", 125, 81);
+const panicSite5 = Location.at("tooling/testground/islands/src/thread_panics.rs", 143, 53);
+const panicSite6 = Location.at("tooling/testground/islands/src/thread_panics.rs", 143, 83);
+const panicSite7 = Location.at("tooling/testground/islands/src/thread_panics.rs", 147, 6);
+const panicSite8 = Location.at("tooling/testground/islands/src/thread_panics.rs", 242, 5);
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Result<number, Dyn<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+}>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+type Noisy = {
+	0: number;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop noisy ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function joinedMessage(code: number): string {
+	const call = Island.begin();
+	Island.u32.encode(call, code);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:553", call);
+	const value = Island.string.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function poisoned(value: number): [boolean, number] {
+	const call = Island.begin();
+	Island.u32.encode(call, value);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:554", call);
+	const value2 = Island.of<[boolean, number]>({
+		encode: (writer, value3) => {
+			Island.bool.encode(writer, value3[0]);
+			Island.u32.encode(writer, value3[1]);
+		},
+		decode: (reader) => {
+			return [Island.bool.decode(reader), Island.u32.decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function scopePanics(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:555"));
+}
+function unwrapped(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:556"));
+}
+function caughtPayloads(): [boolean, number, boolean] {
+	const caught: Result<number, Dyn<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}>> = Unwind.catchUnwind((): number => {
+		return Unwind.panicAny({ 0: 1 } satisfies Noisy, "8ae8bfae02c8e8e5eb9e8ef80f871e1d", {
+			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		}, panicSite0, dropGlue0);
+	}, {
+		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+	});
+	let live = true;
+	{
+		let unwound6 = false;
+		try {
+			print(Fmt.compose(["caught noisy 1\n"], [], []));
+			const failed: boolean = Result.isErr(caught);
+			live = false;
+			dropGlue1(caught);
+			print(Fmt.compose(["after dropping the payload of noisy 1\n"], [], []));
+			const payload: Dyn<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
+				return Unwind.panicAny({ 0: 2 } satisfies Noisy, "8ae8bfae02c8e8e5eb9e8ef80f871e1d", {
+					literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+					formatted: "90c70f3e06d18d6052b04a255d7175ff"
+				}, panicSite1, dropGlue0);
+			}, {
+				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+				formatted: "90c70f3e06d18d6052b04a255d7175ff"
+			}), U32.Debug, panicSite2);
+			let live2 = true;
+			{
+				let unwound5 = false;
+				try {
+					let v!: number;
+					live2 = false;
+					const object_: Dyn<{
+						readonly typeId: string;
+					} & {
+						readonly Any: {
+							readonly typeId: string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}> = payload;
+					const identity = "8ae8bfae02c8e8e5eb9e8ef80f871e1d";
+					let patternValue: Result<Noisy, Dyn<{
+						readonly typeId: string;
+					} & {
+						readonly Any: {
+							readonly typeId: string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}>> = Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? ok(object_.data) : err(object_);
+					let matched: boolean = false;
+					let noisy!: Noisy;
+					if (!matched && true && patternValue.ok && (noisy = patternValue.value, true)) {
+						{
+							let unwound = false;
+							try {
+								matched = true;
+								v = noisy[0];
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									dropGlue0(noisy);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									dropGlue0(noisy);
+								}
+							}
+						}
+					}
+					let other!: Dyn<{
+						readonly typeId: string;
+					} & {
+						readonly Any: {
+							readonly typeId: string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}>;
+					if (!matched && true && !patternValue.ok && (other = patternValue.error, true)) {
+						{
+							let unwound2 = false;
+							try {
+								matched = true;
+								const object_2: Dyn<{
+									readonly typeId: string;
+								} & {
+									readonly Any: {
+										readonly typeId: string;
+									};
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+								}> = other;
+								const identity2 = "90c70f3e06d18d6052b04a255d7175ff";
+								v = U32.cast(Dyn.holds<string>(object_2.data, object_2.vtable, identity2), "bool");
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									Dyn.drop(other);
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									Dyn.drop(other);
+								}
+							}
+						}
+					}
+					if (!matched) {
+						v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+					}
+					const moved: number = v;
+					print(Fmt.compose(["after the downcast value dropped\n"], [], []));
+					const payload2: Dyn<{
+						readonly typeId: string;
+					} & {
+						readonly Any: {
+							readonly typeId: string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
+						return Unwind.panicAny({ 0: 3 } satisfies Noisy, "8ae8bfae02c8e8e5eb9e8ef80f871e1d", {
+							literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+							formatted: "90c70f3e06d18d6052b04a255d7175ff"
+						}, panicSite3, dropGlue0);
+					}, {
+						literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+						formatted: "90c70f3e06d18d6052b04a255d7175ff"
+					}), U32.Debug, panicSite4);
+					let live3 = true;
+					{
+						let unwound4 = false;
+						try {
+							let v2!: boolean;
+							live3 = false;
+							const object_3: Dyn<{
+								readonly typeId: string;
+							} & {
+								readonly Any: {
+									readonly typeId: string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}> = payload2;
+							const identity3 = "90c70f3e06d18d6052b04a255d7175ff";
+							let patternValue2: Result<string, Dyn<{
+								readonly typeId: string;
+							} & {
+								readonly Any: {
+									readonly typeId: string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}>> = Dyn.holds<string>(object_3.data, object_3.vtable, identity3) ? ok(object_3.data) : err(object_3);
+							let matched2: boolean = false;
+							let text!: string;
+							if (!matched2 && true && patternValue2.ok && (text = patternValue2.value, true)) {
+								matched2 = true;
+								v2 = Str.isEmpty(text);
+							}
+							let payload3!: Dyn<{
+								readonly typeId: string;
+							} & {
+								readonly Any: {
+									readonly typeId: string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+							}>;
+							let live4 = false;
+							if (!matched2 && true && !patternValue2.ok && (payload3 = patternValue2.error, live4 = true, true)) {
+								{
+									let unwound3 = false;
+									try {
+										matched2 = true;
+										let v3!: Arguments;
+										const object_4: Dyn<{
+											readonly typeId: string;
+										} & {
+											readonly Any: {
+												readonly typeId: string;
+											};
+										} & {
+											[Dyn.DROP_GLUE]?(value: unknown): void;
+										}> = payload3;
+										const identity4 = "8ae8bfae02c8e8e5eb9e8ef80f871e1d";
+										const args: [Option<number>] = [Option.map(Dyn.holds<Noisy>(object_4.data, object_4.vtable, identity4) ? some(object_4.data) : null, (noisy2: Noisy): number => {
+											return noisy2[0];
+										})] satisfies [Option<number>];
+										const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+										v3 = Fmt.compose(["given back holding noisy ", "\n"], args2, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v3);
+										live4 = false;
+										Dyn.drop(payload3);
+										print(Fmt.compose(["after dropping the box given back\n"], [], []));
+										v2 = true;
+									} catch (thrown3) {
+										unwound3 = true;
+										unwinding(thrown3, () => {
+											if (live4) {
+												Dyn.drop(payload3);
+											}
+										});
+										throw thrown3;
+									} finally {
+										if (!unwound3) {
+											if (live4) {
+												Dyn.drop(payload3);
+											}
+										}
+									}
+								}
+							}
+							if (!matched2) {
+								v2 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+							}
+							const givenBack: boolean = v2;
+							return [
+								failed,
+								moved,
+								givenBack
+							] satisfies [boolean, number, boolean];
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (live3) {
+									Dyn.drop(payload2);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (live3) {
+									Dyn.drop(payload2);
+								}
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live2) {
+							Dyn.drop(payload);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live2) {
+							Dyn.drop(payload);
+						}
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (live) {
+					dropGlue1(caught);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (live) {
+					dropGlue1(caught);
+				}
+			}
+		}
+	}
+}
+function resumed(): Option<number> {
+	const second: Dyn<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
+		const first: Dyn<{
+			readonly typeId: string;
+		} & {
+			readonly Any: {
+				readonly typeId: string;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+		}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
+			return Unwind.panicAny({ 0: 4 } satisfies Noisy, "8ae8bfae02c8e8e5eb9e8ef80f871e1d", {
+				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+				formatted: "90c70f3e06d18d6052b04a255d7175ff"
+			}, panicSite5, dropGlue0);
+		}, {
+			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		}), U32.Debug, panicSite6);
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				print(Fmt.compose(["caught noisy 4 once\n"], [], []));
+				live = false;
+				return Unwind.resumeUnwind(first, {
+					literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+					formatted: "90c70f3e06d18d6052b04a255d7175ff"
+				});
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						Dyn.drop(first);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						Dyn.drop(first);
+					}
+				}
+			}
+		}
+	}, {
+		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+	}), U32.Debug, panicSite7);
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const object_: Dyn<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}> = second;
+			const identity = "8ae8bfae02c8e8e5eb9e8ef80f871e1d";
+			const held: Option<number> = Option.map(Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? some(object_.data) : null, (noisy: Noisy): number => {
+				return noisy[0];
+			});
+			live2 = false;
+			Dyn.drop(second);
+			print(Fmt.compose(["after dropping the resumed payload\n"], [], []));
+			return held;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					Dyn.drop(second);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					Dyn.drop(second);
+				}
+			}
+		}
+	}
+}
+function threadPayloads(): [number, boolean] {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:559", call);
+	const value = Island.of<[number, boolean]>({
+		encode: (writer, value2) => {
+			Island.u32.encode(writer, value2[0]);
+			Island.bool.encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.u32.decode(reader), Island.bool.decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+type Capture = {
+	0: string;
+};
+export function drop_2(self: Capture): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop closure ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function waited(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:563");
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [string, [boolean, number]] = [joinedMessage(3), poisoned(10)] satisfies [string, [boolean, number]];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Debug.fmt), Fmt.arg(args[1], Tuple.Debug<[boolean, number]>([Bool.Debug, U32.Debug]).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[boolean, number, boolean], Option<number>, [number, boolean]] = [
+		caughtPayloads(),
+		resumed(),
+		threadPayloads()
+	] satisfies [[boolean, number, boolean], Option<number>, [number, boolean]];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Tuple.Debug<[boolean, number, boolean]>([
+			Bool.Debug,
+			U32.Debug,
+			Bool.Debug
+		]).fmt),
+		Fmt.arg(args3[1], Option.Debug(U32.Debug).fmt),
+		Fmt.arg(args3[2], Tuple.Debug<[number, boolean]>([U32.Debug, Bool.Debug]).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	waited();
+	return;
+}
+export function panicCaseScope(): undefined {
+	let v!: Arguments;
+	const args: [number] = [scopePanics()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["scope gave ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseUnwrapped(): undefined {
+	let v!: Arguments;
+	const args: [number] = [unwrapped()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["unwrapped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseUncaught(): undefined {
+	print(Fmt.compose(["panicking with noisy 8\n"], [], []));
+	Unwind.panicAny({ 0: 8 } satisfies Noisy, "8ae8bfae02c8e8e5eb9e8ef80f871e1d", {
+		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+	}, panicSite8, dropGlue0);
+}
+export function panicCaseCondvarWaitWhileDropsClosure(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:568");
+}
+export function panicCaseCondvarWaitTimeoutWhileDropsClosure(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:569");
+}

@@ -143,7 +143,7 @@ public final class SetDifference<T>: Iter<T> {
         return next
     }
 
-    override public func next() -> T? {
+    override func nextImpl() -> T? {
         switch kind {
         case .iterate:
             return own.next()
@@ -166,7 +166,7 @@ public final class SetDifference<T>: Iter<T> {
         }
     }
 
-    override public func sizeHint() -> SizeHint {
+    override func sizeHintImpl() -> SizeHint {
         let mine = own.len()
         let theirs: Swift.UInt
         switch kind {
@@ -177,6 +177,18 @@ public final class SetDifference<T>: Iter<T> {
             theirs = others.len() + waiting
         }
         return (mine > theirs ? mine - theirs : 0, mine)
+    }
+
+    public enum Clone: CloneWitness {
+        public typealias Value = SetDifference<T>
+
+        public static func clone(_ value: Value, at location: Location) -> Value {
+            let own = Listed<T>.Clone.clone(value.own, at: location)
+            let others = Listed<T>.Clone.clone(value.others, at: location)
+            let made = SetDifference(value.kind, own, value.other, others)
+            made.peeked = value.peeked
+            return made.dropsAs(value)
+        }
     }
 }
 
@@ -203,7 +215,7 @@ public final class SetIntersection<T>: Iter<T> {
         self.others = others
     }
 
-    override public func next() -> T? {
+    override func nextImpl() -> T? {
         switch kind {
         case .answer:
             defer { answer = nil }
@@ -229,11 +241,25 @@ public final class SetIntersection<T>: Iter<T> {
         }
     }
 
-    override public func sizeHint() -> SizeHint {
+    override func sizeHintImpl() -> SizeHint {
         switch kind {
         case .answer: return answer == nil ? (0, 0) : (1, 1)
         case .search: return (0, small.len())
         case .stitch: return (0, Swift.min(small.len(), others.len()))
+        }
+    }
+
+    public enum Clone: CloneWitness {
+        public typealias Value = SetIntersection<T>
+
+        public static func clone(_ value: Value, at location: Location) -> Value {
+            SetIntersection(
+                value.kind,
+                value.answer,
+                Listed<T>.Clone.clone(value.small, at: location),
+                value.large,
+                Listed<T>.Clone.clone(value.others, at: location)
+            ).dropsAs(value)
         }
     }
 }
@@ -289,6 +315,16 @@ final class SetMerge<T> {
         let heldSecond: Swift.UInt = peeked.map { (held: (T, Swift.Bool)) in held.1 ? 0 : 1 } ?? 0
         return (first.len() + heldFirst, second.len() + heldSecond)
     }
+
+    func cloned(at location: Location) -> SetMerge<T> {
+        let made = SetMerge(
+            set,
+            Listed<T>.Clone.clone(first, at: location),
+            Listed<T>.Clone.clone(second, at: location)
+        )
+        made.peeked = peeked
+        return made
+    }
 }
 
 public final class SetUnion<T>: Iter<T> {
@@ -298,14 +334,22 @@ public final class SetUnion<T>: Iter<T> {
         self.merge = merge
     }
 
-    override public func next() -> T? {
+    override func nextImpl() -> T? {
         let (first, second) = merge.nexts()
         return first ?? second
     }
 
-    override public func sizeHint() -> SizeHint {
+    override func sizeHintImpl() -> SizeHint {
         let (first, second) = merge.lens()
         return (Swift.max(first, second), first + second)
+    }
+
+    public enum Clone: CloneWitness {
+        public typealias Value = SetUnion<T>
+
+        public static func clone(_ value: Value, at location: Location) -> Value {
+            SetUnion(value.merge.cloned(at: location)).dropsAs(value)
+        }
     }
 }
 
@@ -316,15 +360,23 @@ public final class SetSymmetricDifference<T>: Iter<T> {
         self.merge = merge
     }
 
-    override public func next() -> T? {
+    override func nextImpl() -> T? {
         while true {
             let (first, second) = merge.nexts()
             if first == nil || second == nil { return first ?? second }
         }
     }
 
-    override public func sizeHint() -> SizeHint {
+    override func sizeHintImpl() -> SizeHint {
         let (first, second) = merge.lens()
         return (0, first + second)
+    }
+
+    public enum Clone: CloneWitness {
+        public typealias Value = SetSymmetricDifference<T>
+
+        public static func clone(_ value: Value, at location: Location) -> Value {
+            SetSymmetricDifference(value.merge.cloned(at: location)).dropsAs(value)
+        }
     }
 }

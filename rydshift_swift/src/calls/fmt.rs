@@ -183,11 +183,8 @@ impl<'ir> Lowering<'ir, '_> {
                     Written::Text => "writeStr",
                     Written::Char => "writeChar",
                 };
-                let write = formatter.member(method).call(vec![value]);
-                // A `String`'s `write_str` and `write_char` push, which cannot panic.
-                let pushed = matches!(written, Written::Text | Written::Char)
-                    && matches!(receiver.ty.peel_references(), Type::Std(StdType::String, _));
-                Some(if pushed { write } else { write.tried() })
+                // A `String`'s `write_str` and `write_char` push, which panics past its capacity.
+                Some(formatter.member(method).call(vec![value]).tried())
             }
             FmtFunction::DebugStructFinish(_) => {
                 let mut values = self.operands(arguments.iter(), out)?.into_iter();

@@ -3,7 +3,7 @@
 pub(in crate::resolve) mod aggregate;
 mod coercions;
 mod control;
-mod helpers;
+pub(in crate::resolve) mod helpers;
 mod tries;
 
 use rustc_hir::def::DefKind;
@@ -216,7 +216,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     }
                 }
                 PointerCoercion::ClosureFnPointer(_) => {
-                    let operand = self.expr(*source);
+                    let operand = self.closure_pointer_operand(*source, expr.ty, span);
                     // rustc's pointer to such a closure hands it no location, and the program
                     // crashes when it calls it.
                     if let Type::Function { caller, .. } = &operand.ty

@@ -84,6 +84,11 @@ impl<'ir> SwiftCodegen<'ir> {
             .map(|param| param.id.clone())
             .filter(|id| !placed.contains(id))
             .collect();
+        let renamed: Vec<_> = unplaced
+            .iter()
+            .filter(|id| declared.contains(&parameter(id)))
+            .map(|id| (id.clone(), format!("Impl{}", parameter(id))))
+            .collect();
         let Some(path) = self
             .context
             .index
@@ -97,6 +102,11 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         let mut requirements = Vec::new();
         for (argument, declared) in arguments.iter().zip(&declared) {
+            let mut named = Vec::new();
+            argument.collect_parameters(&mut named);
+            if named.iter().any(|id| unplaced.contains(id)) {
+                continue;
+            }
             if matches!(argument, Type::Parameter(id) if parameter(id) == *declared) {
                 continue;
             }
@@ -114,6 +124,7 @@ impl<'ir> SwiftCodegen<'ir> {
             .get(adt.type_argument_count()..)
             .unwrap_or_default();
         let outer_unplaced = self.unplaced.replace(unplaced);
+        let outer_renamed = self.renamed.replace(renamed);
         let members = self.holding_projections(projections, || {
             let mut members = Vec::new();
             for function in implementation
@@ -133,6 +144,7 @@ impl<'ir> SwiftCodegen<'ir> {
             Some(members)
         });
         self.unplaced.replace(outer_unplaced);
+        self.renamed.replace(outer_renamed);
         let members = members?;
         Some(vec![Placed::FileScope(Declaration::Extension {
             path,

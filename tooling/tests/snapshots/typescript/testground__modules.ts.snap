@@ -1,0 +1,816 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, I64, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Vec, Cmp, panicLiteral, Tuple, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { area as area3 } from "./modules/elsewhere.ts";
+import { describe as describe2 } from "./modules/first.ts";
+import { impl0 as impl0_2 } from "./modules/implementation.ts";
+import { DEFAULT_RATE, APPLICATION, Reading, impl4, ZERO, capped } from "./modules/model.ts";
+import { valid } from "./modules/model/validation.ts";
+import { report } from "./modules/nested/first/second.ts";
+import { TABLE } from "./modules/second.ts";
+import { Meter, impl0, area, UNIT, reveal } from "./modules/shapes.ts";
+import { area as area2, describe } from "./modules/shapes/round.ts";
+import { reach } from "./modules/shapes/round/deeper.ts";
+import { VERSION } from "./modules/utilities.ts";
+import { map, label } from "./modules/utilities/math.ts";
+import { impl0 as impl0_3 } from "./modules/utilities/math/detail.ts";
+import { headline } from "./modules/utilities/text.ts";
+import type { Level } from "./modules/elsewhere.ts";
+import type { Level as Level2 } from "./modules/model.ts";
+import type { Label } from "./modules/utilities/math/detail.ts";
+const panicSite0 = Location.at("tooling/testground/src/modules.rs", 271, 5);
+const panicSite1 = Location.at("tooling/testground/src/modules.rs", 279, 5);
+const panicSite2 = Location.at("tooling/testground/src/modules.rs", 287, 16);
+const panicSite3 = Location.at("tooling/testground/src/modules.rs", 304, 9);
+const panicSite4 = Location.at("tooling/testground/src/modules.rs", 315, 9);
+const panicSite5 = Location.at("tooling/testground/src/modules.rs", 375, 42);
+function kindOf<T>(dictionary1: {
+	"summary"(arg0: T): RustString;
+	readonly KIND: () => string;
+}, drop0?: (value: T) => void): string {
+	return dictionary1.KIND();
+}
+type Generator = {
+	value: number;
+};
+function console(value: number): number {
+	return U32.Add.add(value, 1, panicSite0);
+}
+function require(name: string): number | bigint {
+	return IntegerCrossing.wideHybrid(Str.len(name));
+}
+function new_(value: number): number {
+	return I32.Mul.mul(value, 2, panicSite1);
+}
+function reserved(): undefined {
+	const eval_: number = 2;
+	const arguments_: number = 3;
+	const undefined_: number = 5;
+	const window: Generator = { value: U32.Add.add(eval_, arguments_, panicSite2) } satisfies Generator;
+	const process: number = console(undefined_);
+	const module: number | bigint = require("module");
+	const this_: number = 3;
+	const class_: number = 4;
+	const function_: number = 5;
+	const var_: number = 6;
+	const delete_: number = 7;
+	const typeof_: number = 8;
+	const yield_: number = 9;
+	const await_: number = 10;
+	const _x: number = 3;
+	let x1!: number;
+	let x1_2!: number;
+	let patternValue: [number, number] = [10, 20] satisfies [number, number];
+	true && (x1 = patternValue[0], true) && (x1_2 = patternValue[1], true);
+	let flag!: boolean;
+	let other!: boolean;
+	let number_!: number;
+	let x!: number;
+	let patternValue2: [boolean, boolean, number, number] = [
+		true,
+		false,
+		1,
+		3
+	] satisfies [boolean, boolean, number, number];
+	true && (flag = patternValue2[0], true) && (other = patternValue2[1], true) && (number_ = patternValue2[2], true) && (x = patternValue2[3], true);
+	let v!: Arguments;
+	const args: [number, boolean, boolean, number] = [
+		I32.neg(I32.pow(x, 2), panicSite3),
+		!(flag && other) || Cmp.gt(I32.PartialOrd, number_, 0),
+		{
+			...Bool.PartialEq,
+			isEq: true
+		}.eq({
+			...I32.PartialEq,
+			isEq: true
+		}.eq(number_, 1), flag),
+		F64.Mul.mul(F64.Add.add(number_, .5), 2)
+	] satisfies [number, boolean, boolean, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], I32.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt),
+		Fmt.arg(args[3], F64.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, [number, number, number, number, number, number, number, number], number, number, number, number, number, number, number | bigint, number, number] = [
+		window.value,
+		[
+			this_,
+			class_,
+			function_,
+			var_,
+			delete_,
+			typeof_,
+			yield_,
+			await_
+		] satisfies [number, number, number, number, number, number, number, number],
+		I32.Add.add(_x, 1, panicSite4),
+		new_(4),
+		eval_,
+		arguments_,
+		undefined_,
+		process,
+		module,
+		x1,
+		x1_2
+	] satisfies [number, [number, number, number, number, number, number, number, number], number, number, number, number, number, number, number | bigint, number, number];
+	const args4: Argument[] = [
+		Fmt.arg(args3[4], U32.Display.fmt),
+		Fmt.arg(args3[5], U32.Display.fmt),
+		Fmt.arg(args3[6], U32.Display.fmt),
+		Fmt.arg(args3[0], U32.Display.fmt),
+		Fmt.arg(args3[7], U32.Display.fmt),
+		Fmt.arg(args3[8], Usize.Display.fmt),
+		Fmt.arg(args3[1], Tuple.Debug<[number, number, number, number, number, number, number, number]>([
+			I32.Debug,
+			I32.Debug,
+			I32.Debug,
+			I32.Debug,
+			I32.Debug,
+			I32.Debug,
+			I32.Debug,
+			I32.Debug
+		]).fmt),
+		Fmt.arg(args3[2], I32.Display.fmt),
+		Fmt.arg(args3[3], I32.Display.fmt),
+		Fmt.arg(args3[9], I32.Display.fmt),
+		Fmt.arg(args3[10], I32.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 7,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 8,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 9,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 10,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	return;
+}
+export function main(): undefined {
+	let meter: Meter = Meter.make(7n);
+	let v!: Arguments;
+	const args: [bigint, bigint, bigint, RustString] = [
+		Meter.scaled(meter),
+		Meter.read(meter),
+		Meter.read(meter),
+		Meter.summary(meter)
+	] satisfies [bigint, bigint, bigint, RustString];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], I64.Display.fmt),
+		Fmt.arg(args[1], I64.Display.fmt),
+		Fmt.arg(args[2], I64.Display.fmt),
+		Fmt.arg(args[3], RustString.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const high: Meter = Meter.make(500n);
+	const byPath: {
+		"call"(arg0: Meter, caller0?: Location, traitCaller?: Location): bigint;
+	}["call"] = Meter.scaled;
+	loop: for (const item of [Meter.level(meter), Meter.level(high)] satisfies Level[]) {
+		const level: Level = item;
+		let matched: boolean = false;
+		if (!matched && true && level.tag === "Low") {
+			matched = true;
+			print(Fmt.compose(["low "], [], []));
+		}
+		let by!: bigint;
+		if (!matched && true && level.tag === "High" && (by = level[0], true)) {
+			matched = true;
+			let v2!: Arguments;
+			const args3: [bigint] = [by] satisfies [bigint];
+			const args4: Argument[] = [Fmt.arg(args3[0], I64.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["high by ", " "], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	let v3!: Arguments;
+	const args5: [bigint, Meter] = [Meter.scaled(high), meter] satisfies [bigint, Meter];
+	const args6: Argument[] = [Fmt.arg(args5[0], I64.Display.fmt), Fmt.arg(args5[1], impl0.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number, number, string, RustString, number] = [
+		area(4, 5),
+		area2(3),
+		area3(),
+		describe(),
+		reach()
+	] satisfies [number, number, string, RustString, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], U32.Display.fmt),
+		Fmt.arg(args7[1], U32.Display.fmt),
+		Fmt.arg(args7[2], Str.Display.fmt),
+		Fmt.arg(args7[3], RustString.Display.fmt),
+		Fmt.arg(args7[4], U32.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [string, number, string, string, number] = [
+		reveal(),
+		UNIT(),
+		APPLICATION(),
+		VERSION(),
+		DEFAULT_RATE()
+	] satisfies [string, number, string, string, number];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Str.Display.fmt),
+		Fmt.arg(args9[1], U32.Display.fmt),
+		Fmt.arg(args9[2], Str.Display.fmt),
+		Fmt.arg(args9[3], Str.Display.fmt),
+		Fmt.arg(args9[4], U32.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	const readings: Reading[] = [
+		Reading.make("cold", -4, ("Low" satisfies Level2) as Level2),
+		Reading.make("usual", 18, ("Medium" satisfies Level2) as Level2),
+		Reading.make("alert", 140, ("High" satisfies Level2) as Level2)
+	] satisfies Reading[];
+	loop2: for (const item2 of readings) {
+		const reading: Reading = item2;
+		let v6!: Arguments;
+		const args11: [RustString, boolean] = [headline<Reading>(reading, impl0_2), valid(reading)] satisfies [RustString, boolean];
+		const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt), Fmt.arg(args11[1], Bool.Display.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+	}
+	let v7!: Arguments;
+	const args13: [Reading, Label, string, number] = [
+		Reading.make("zero", ZERO(), ("Low" satisfies Level2) as Level2),
+		label("public"),
+		kindOf<Reading>(impl0_2),
+		map<number, number, {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(21, (value: number): number => {
+			return I32.Mul.mul(value, 2, panicSite5);
+		})
+	] satisfies [Reading, Label, string, number];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], impl4.fmt),
+		Fmt.arg(args13[1], impl0_3.fmt),
+		Fmt.arg(args13[2], Str.Display.fmt),
+		Fmt.arg(args13[3], I32.Display.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [RustString, number, number] = [
+		report(3),
+		capped(120),
+		capped(-130)
+	] satisfies [RustString, number, number];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], RustString.Display.fmt),
+		Fmt.arg(args15[1], I32.Display.fmt),
+		Fmt.arg(args15[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [RustString, number[]] = [describe2(), TABLE()] satisfies [RustString, number[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt), Fmt.arg(args17[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	reserved();
+	return;
+}

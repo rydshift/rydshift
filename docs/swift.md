@@ -37,8 +37,14 @@ enum is, its `_drop` handed the glue of each; an impl of no trait extends the ty
 by same-type requirements where it selects concrete arguments, and sees each projection as that parameter,
 equal to its witness's where a bound proves it, and a trait impl's witness is generic at each
 its bounds do not prove, and at its glue, which a proof reads from the type it proves the trait
-of. A shared reference is the value it refers to, and a `&mut` of a place the runtime's
-`MutRef`, which reads and writes the place through closures that capture its variable
+of. An impl of no trait extends its
+type. Formatting arguments and panic locations carry their standard copy, clone and formatting
+witnesses; a waker its clone, which shares its data, and its `Debug`, which writes the addresses
+of its data and vtable as `fmt::Pointer` does (`Formatter.pointer`), and a context its `Debug`.
+Mutable text writes in-place ASCII case conversions back through its `MutRef`. Standard iterable witnesses retain
+drop glue for unconsumed option and deque elements, and standard sums and products compose
+through options, results, integer wrappers and durations. A shared reference is the value it
+refers to, and a `&mut` of a place the runtime's `MutRef`, which reads and writes the place through closures that capture its variable
 (`body/references.rs`). A `&mut T` parameter whose borrow ends with the call (`Lending::Passed`)
 is Swift's `inout T`: one decision
 per member (`items/inout.rs`'s `member_place`), a trait's requirement deciding for its default
@@ -50,26 +56,41 @@ unwinding included. A local `let r = &mut place` likewise names `place` directly
 of `r` is through `*r` or forwarded immediately to another `inout`; storing, returning or otherwise
 using the reference keeps it a `MutRef`; a direct `let ref mut r = place` takes the same
 place-binding path as a destructuring pattern. Forwarding a local reference to a runtime object,
-including a trait-object iterator, hands the class reference itself as the `inout` place.
+including one whose reference layer is already erased in the expression type, hands the class
+reference itself as the `inout` place; this includes a trait-object iterator.
 `mem::swap`, `replace` and `take` hand such value places
 to the runtime as Swift `inout`. A slice hands its mutable view `inout`; a runtime object hands
 its class reference `inout`, so mutation still reaches the same object, and a body that names
 such a parameter through a reference names the object or the window itself, which is what a
 `&mut` of one is written as; and a type parameter,
-projection, function value or existential hands its Swift value `inout`. Where
+projection, function value or existential hands its Swift value `inout`. An `inout` function
+value is nonescaping, as Swift requires; an ordinary function parameter remains escaping because
+Rust may retain it. A user-trait impl takes the requirement's place type when both the requirement
+and implementation pass that parameter in place, so associated-type specialization cannot change
+the protocol signature. A caller hands an object or a view from a fresh variable, which nothing
+rebinds, and an impl of a trait of the standard library's takes one as it is, as the runtime's
+protocol does. A trait object's `&mut self` the call only passes is the place of the value its
+box or reference holds (`Receiver::Passed`). Where
 two arguments of one call are places of one root Swift checks dynamically, each after the first
 goes through a temporary written back in a `do { defer }`, so their accesses do not overlap. A
 box's `AsMut` and `BorrowMut` witnesses lend a `MutRef` over the value held by the box, both for
-a direct call and when generic code is handed the witness. An impl of a standard trait takes the
+a direct call and when generic code is handed the witness. A mutable-view witness that receives
+a runtime object is handed `MutRef.of(object)`, a place whose write is intentionally ignored,
+because mutation reaches the same object. An impl of a standard trait takes the
 object as it is, since its runtime protocol does. A non-settled place is first held in a mutable
 variable, since Swift only accepts a variable as an `inout` argument. A mutable runtime object
 erased behind `dyn Hasher` or `dyn io::Write` is viewed through a `MutRef`, as those object
-protocols require. A
+protocols require. `Box::write` consumes the uninitialized box representation and makes a box
+at the initialized output type; the array intrinsic feeding a vector keeps its array representation.
+Values stored by a box or vector retain an owning callable as
+their representation; only vector methods that invoke a callback adapt and clean it up. A
 trait is a protocol whose `Value` is its `Self` and whose methods are static requirements taking the receiver first: the crate's own (`items/traits.rs`, its
 default methods an extension of the protocol, in which the witness of the trait's own bound
 is `Self`, and which drops a value of `Self` through the witness's `_dropValue`, a requirement
 of every trait with a default, which a trait object's witness meets too), and the standard library's the runtime's (`DebugWitness`, `PartialOrdWitness`,
 and an operator's `AddWitness`, of what it takes on its right and gives, `ops/Operators.swift`,
+a borrowed hash or tree set's bitwise and subtraction witnesses clone the corresponding lazy set
+operation into the owned set Rust returns (`collections/SetOperators.swift`),
 a crate's `fmt::Write` its `FmtWriteWitness`, whose provided methods are Rust's defaults and
 whose formatter sink dispatches each string and character write through the impl,
 a compound assignment's the `AddAssigning` of its operator; a conversion's `FromWitness`,
@@ -97,18 +118,70 @@ value changes in place. Compound-assignment trait calls always receive rustc's m
 their receiver; any other IR shape is an internal error. A crate-defined or bounded
 `FromIterator` call dispatches through
 that witness before collection-specific gathering; standard collections use their exhaustive
-runtime gathering paths. `partition` and `unzip` likewise make crate-defined output collections
+runtime gathering paths. Boxed text and slices, heaps, cows of slices, String from boxed text,
+and tuples gathered through `Default` and `Extend` have records in `iter/Accumulations.swift`
+and `iter/Gatherings.swift`. `partition` and `unzip` likewise make crate-defined output collections
 through their selected `Default` witnesses and add each item through the matching `Extend`
 witness, retaining cleanup for both partially built outputs. `CloneWitness` dispatches both
-`clone` and `clone_from`, so a
-bound calls an impl's override while its protocol extension performs Rust's default replacement.
+`clone` and `clone_from`, so a bound calls an impl's override while its protocol extension
+performs Rust's default replacement. Its `MutRef` overload copies the target into an `inout`
+temporary and writes it back with `defer`, preserving changes made before a panic. Runtime
+objects use a `MutRef` setter that transfers replacement state into the borrowed identity.
 Runtime deques, heaps, and reference cells override `cloneFrom` to preserve their allocation or
 dispatch to the value they hold, matching their standard-library impls.
+Each panicking `RefCell` operation receives the location of its own call before closure cleanup
+wraps that call. A located bounds check or other operation in one of its operands consumes only
+that operand's location and cannot hide the outer cell call's.
 Collection resolution sends only actual `VecDeque` methods and constructors to deque lowering;
 another collection operation there is an internal IR error.
+`BTreeSet::get_or_insert_with` searches with the selected `Borrow` and `Ord` witnesses, calls its
+producer only for a vacant edge, and validates and drops the produced key at Rust's library
+comparison location before inserting it.
+Before printing, bindings no generated code reads are written to `_`, preserving evaluation of
+their initializers without producing Swift unused-binding warnings.
+Binary-heap clone witnesses carry the element drop glue, so a clone panic drops every element
+already cloned. Tree default witnesses likewise carry their keys' and values' drop glue into the
+empty tree they make. Hash-builder states provide their standard-library `Debug` output.
+Array default witnesses carry their fixed length and element drop glue, making each value in
+order and dropping those already made when a later default panics. Defaults of weak pointers,
+binary heaps, atomics, pinned pointers, manually dropped values, and process exit codes use their
+standard representations and selected nested witnesses. `[T; 0]` and a box or an `Rc` of a `str`
+or a slice default to empty values, asking no `Default` of what they hold, as their impls bound
+none. A slice iterator, mutable slice iterator, vector owning iterator, or `Empty` defaults to the
+runtime's empty element source. Mutable slices and strings default to their empty views.
+`Deref` of a cell's or a lock's guard and of a heap's `PeekMut` reads what it lends, and of
+a `ManuallyDrop` is the value Swift holds it as. `Deref` of a `&mut` reads what its place holds
+(`BorrowedThrough`); a `&mut [T]` is viewed as its elements and lent again as the window it is
+(`MutSlice.Shared`, `MutSlice.Lent`), and a box lends the place of what it holds, a window of a
+boxed slice (`borrow/MutViews.swift`). `Vec::into_boxed_slice` boxes a slice of the vector's
+current elements, preserving that mutable window for the boxed slice's `AsMut` witness. A view
+witness handed to generic code follows the bound's declaration-form argument: an object target
+declared as `U` is lent through `MutRef<U>`, including through a user-trait requirement, and a concrete mutable slice crosses a generic
+`&mut U` through a write-through `ArraySlice` place. A projection equality fixing a returned
+mutable borrow to a slice selects the same `MutSlice` representation as a directly named slice.
+`IntoIterator` of a shared borrow of a vector, an array, a slice, an option, a deque, a heap, a
+tree or a hash table is the iterator its `iter` makes (`iter/SharedIterables.swift`); mutable
+borrows use their write-through iterator, and results and boxed slices have owned and borrowed
+forms (`iter/MutableIterables.swift`, `iter/IterableCollections.swift`). `Extend`
+witnesses of deques, heaps, trees, hash tables (with the glue of a key or value they drop), text
+(by `char`, `str`, `String`, `Box<str>` or `Cow<str>`) and `()` take the iterator `into_iter`
+makes and drop it once done (`iter/CollectionExtends.swift`); one of borrows of `Copy` elements
+is the elements' witness. A tuple's variadic `Extend` witness distributes every item tuple to
+the corresponding field witness (`lang/Tuples.swift`).
+The derives of a channel's send errors, of `AccessError` and of an atomic `Ordering` are the
+runtime's, the send errors' over the witness of what they hold. A deque's, a heap's, a tree
+set's and a hash set's borrowing iterator and a tree set's range clone by lending the same
+elements again at the same position, and a heap's `IntoIter` as its vector's, cloning each element
+it has left.
 Primitive witness lowering receives only the traits rustc selected for `bool`, `char`, `str`, or
 unit. An ordering, formatting, or `Hasher` witness outside those types' actual impls is therefore
 an internal IR error rather than a translatable Rust program.
+`Cell` and `RefCell` ordering witnesses forward every comparison to the held value, copying a
+`Cell`'s value and borrowing a `RefCell`'s value as Rust does.
+Hash-table `FromIterator` witnesses carry the state drop glue, so making the iterator or filling
+the table drops a custom hasher state if construction panics.
+Tuple `Clone` witnesses carry the glue of every field before the last, so a later field's clone
+panic drops each clone already made in reverse order.
 Calls of a crate or bound's `fmt::Write` impl use `FmtWriteWitness`; the intrinsic formatting
 write path consequently receives only the runtime formatter and string representations.
 Debug builders own the iterator handed to `entries`, dropping each entry after it is formatted
@@ -141,7 +214,9 @@ supertrait a bound hands on is reached through them (`Witness0.Bound2`), includi
 associated type's `PartialOrd` comparison witness; a value of an
 associated type reached through a user supertrait likewise uses that supertrait's bound witness;
 a value of an associated type is dropped by its witness's `_drop<Name>`, and an associated constant is a
-static function of each witness, evaluated where it is read. A `dyn Trait` of the crate's is
+static function of each witness, evaluated where it is read. A Rust associated type named
+`Value` takes a private stable name because the protocol uses `Value` for Rust's `Self`. A
+`dyn Trait` of the crate's is
 an existential of the `Object_<Trait>` protocol beside its witness protocol
 (`items/objects/`). `Dyn_<Trait>` contains witness-generic `Boxed`, `Placed` and `Lent`
 conformers, which hold the value and its drop glue and call the impl witness directly, without
@@ -184,12 +259,17 @@ its protocol, including the fixed type parameters and associated types of a user
 one declared with `where Self: Sized` is absent from the object as Rust requires,
 and its `Witness` is the impl generic code is handed. A method requiring `Self: Sized` is absent
 from the object's vtable, while its full trait witness supplies an unreachable implementation so
-generic code using the object-safe part of the bound can still accept the object. An `Rc`
-of one (`Rc<dyn T>`, `Rc<RefCell<dyn T>>`) is the runtime's `unsized`, which shares the counts
-of the allocation it was made of and the borrows of its cell (`lang/Unsized.swift`). A handed
+generic code using the object-safe part of the bound can still accept the object. An `Rc`, a
+`Weak`, a `Ref` or a `RefMut` of one, or of a `Cell`, a `RefCell`, a `Mutex` or an `RwLock` of
+one, and a box of such a cell or lock (`Rc<dyn T>`, `Box<Mutex<dyn T>>`), is the runtime's
+`unsized`, which shares the counts of the allocation it was made of and the borrows of its cell
+or the state and poison flag of its lock (`lang/Unsized.swift`); a `ManuallyDrop` is the value it
+holds, made an object that drops nothing. A handed
 `PartialEq` witness also says whether `Eq` holds, preserving `Rc`'s identity specialization. A
 `Debug` witness similarly preserves a generic iterator's trusted random-access specialization. A
-const parameter is none of Swift's: a type keeps none, and a function of a module or of a type's own
+A borrowed callable keeps its pointee's callable signature when adapted for a library call. A
+callable represented by the runtime's owning object supplies its drop glue when a generic value
+holds it. A const parameter is none of Swift's: a type keeps none, and a function of a module or of a type's own
 impl is handed the value of each of its impl's and its own after its witnesses
 (`items/consts.rs`), then the layout of each a sort in it reads (`layouts/`, `layout<index>`),
 which a call passes from its const arguments and its site; a trait's method is handed the value
@@ -201,7 +281,9 @@ enum generic at the layouts of its atoms, the parameters and projections it hold
 composes theirs as rustc lays the type out (`_Composed<index>`, `layouts/kinds.rs`); so what an
 item is handed is only its atoms' layouts, finite whatever types reach it. A non-ADT handed to
 `mem::discriminant` therefore always carries its type layout. The instantiated
-composed layout kind supplies a process-local identity for `TypeId`. One only a hash
+composed layout kind whose identity generic code reads looks it up in the program's table
+(`TypeId.composed`, which `StdLocations` holds), by rustc's hash of the type as its item writes
+it and its atoms' identities. One only a hash
 map's growth reads, which may be missing, is a type of the runtime's `TableItemsKind`, whose
 layout is optional (`TableItems.Of`, `TableItems.Missing`); one composed of such atoms binds
 each and is missing where any is.
@@ -364,7 +446,9 @@ and the total a `None` or an `Err` ended, as Rust's do. A standard iterator's `C
 class its Rust type makes it (`witnesses/iterators.rs`, the runtime's `iter/Clones.swift`), at
 the witnesses of what its impl's bounds clone, each iterator it adapts held as an `Iter` of its
 items, which `IterClone` narrows to the class it is; a closure it calls is itself where it holds
-nothing a clone copies, and is refused otherwise. `cycle` is the runtime's `CycleIter`, which
+nothing a clone copies, and is refused otherwise. Result and exact-chunk iterators, string
+match iterators, and hash and tree set operation iterators preserve their remaining position
+and any peeked item in the cloned runtime class. `cycle` is the runtime's `CycleIter`, which
 runs the iterator, then clone after clone of the one it cloned as it was made. An iterator of
 items with glue is made with their drop (`Iter.dropping`), which the runtime's methods run
 wherever Rust's drop an item they pass over, reject or replace, and an owning one runs on what
@@ -402,8 +486,9 @@ Rust's exact binary-search probe sequence. Resolved slice `to_vec`, vector `Exte
 slice or vector receiver shape after autodereferencing; another receiver is an internal IR
 error. Text searches accept every sealed standard-library pattern shape, including character
 arrays and slices and shared or mutable borrows of predicates; text indexing lowers through the
-indexing path rather than its standard-call fallback. A type's drop glue (`drops/`) is
-its `_drop`
+indexing path rather than its standard-call fallback. Every formatting impl of a mutable reference forwards
+through `MutRef` to the referred value, including integer radix and floating-point exponent
+formatting. A type's drop glue (`drops/`) is its `_drop`
 for a struct or an enum (`drops/adts.rs`), its destructor then its fields, a generic type's
 handed the drop glue of each type parameter, as generic code is, which it hands its destructor,
 and each part's for a tuple, an array
@@ -465,7 +550,8 @@ through the witness of its bound (`IteratedGlue`, `IntoIteratedGlue`,
 handed the same for what each bound by `Iterator`, `Future`, `IntoIterator`, `Deref`, `ToOwned`,
 `Index` or `BuildHasher` of a type parameter gives (`DropItem0`, `DropOutput1`,
 `drops/projected.rs`), which a call makes of the type its proof's impl gives, or hands on from
-its own. Projection glue follows user and standard supertrait paths,
+its own. A concrete `IntoIterator` proof uses `IntoIteratorGlue<Witness>`, so its selected
+`IntoIter` type and its glue remain identical. Projection glue follows user and standard supertrait paths,
 and a call selects the proof at the end of the same path. A bound on a user associated type
 exposes its projections through requirements and glue enums beside the trait protocol
 (`drops/projected/associated.rs`). Where the type the bound is of is known, what it gives is
@@ -532,9 +618,15 @@ coerced to `Rc<dyn Fn…>` keeps the allocation and its counts, mapping its plac
 the function object holds. A pinned box keeps the same `Owning` as its box. Dereferencing a box of a non-owning function
 reads or writes its `Owning.function`; moving an owning closure from its box transfers the
 whole `Owning` (`body/references.rs`). A type parameter bound by `Fn…` that may need
-drop is an `Owning` too (`generics/callables.rs`), which the callee owns and drops: a call hands
+drop is an `Owning` too (`generics/callables.rs`), which the callee owns and drops. A generic
+type erases such a parameter from its Swift generic arguments and stores the located `Owning`
+spelled by the bound, so its fields, methods, drop glue and witnesses all use one type. A call hands
 a closure with glue as itself, and any other, or a borrow of one, as an `Owning` with nothing to
-drop that calls it (`generics/handed.rs`). The callee takes such a parameter, and one of its impl
+drop that calls it (`generics/handed.rs`). Where generic code calls through an `Fn` bound, an ordinary callable is
+wrapped at that boundary to accept and ignore the two caller locations; a tracked callable keeps
+them and observes the function-trait location. Clone and copy witnesses handed for the bound are
+adapted to that same located wrapper. A borrow of a callable parameter already carrying
+those locations is handed on without a second adaptation. The callee takes such a parameter, and one of its impl
 or trait bound by `Fn…`, with the locations a call hands, so a value the caller holds without
 them, or as a Swift function, crosses the call: an argument that holds one inside a tuple, an
 array, an option, a result, a reference or a struct of the crate's without a destructor its type
@@ -638,7 +730,11 @@ the temporary survives a suspension. A local one method binds and another
 reads is an optional field every read unwraps, or a `Place` where a closure names it, so both
 reach one place (`resume/lifted.rs`). Its every read is renamed to the field, which is exact only
 where one binding has that name, so a saved name bound twice is an internal error. A future of the
-crate's is polled in place through its `FutureWitness` (`calls/futures.rs`), and a `dyn Future` is the
+crate's is polled in place through its `FutureWitness` (`calls/futures.rs`); the call argument's
+type determines every reborrow layer in the receiver's place, and a direct runtime poll reads
+through a `MutRef` only when the mutable-reference representation made one. In particular,
+`Pin::as_mut` of a pinned box names the box's value with such a reference even when that value is
+a runtime future object. A `dyn Future` is the
 runtime's future of what it gives, a box of the crate's future coerced to one boxed again around
 the runtime's `Future.polling` of it; a mutable reference unsized to `dyn Future` is a non-owning
 runtime future that polls the value in its original place, and an `Rc` of one keeps its allocation
@@ -649,7 +745,7 @@ while adapting the upgraded value to the trait object.
 A numeric type's method is the member of the runtime's `Integer<T>` or `Floating<T>` that Rust's
 name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
 is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`). A
-function pointer cast to an integer reads a stable address word through
+function pointer cast to an integer, equality and `ptr::fn_addr_eq` read a stable address word through
 `Memory.functionAddress`, then truncates it to the destination width as Rust does
 (`body/casts.rs`). A
 literal reaches the back end only after the resolver has paired its kind with its rustc scalar
@@ -767,8 +863,15 @@ drops it in its `isolated deinit`, and has a method for each requirement the imp
 none other, each an entry through `Boundary` (`host/adapter.rs`, `host/requirement.rs`). A trait
 that stands for a protocol a type conforms to itself (`protocol = ..`, SwiftUI's `View`) has no
 protocol of its own: its impl is an extension of the type that conforms (`host/direct.rs`), and a
-bound by it a Swift constraint, handed no witness. What only the platform knows, a struct with
-`opaque = ..`, is `some P`: a local of it is inferred, and one Swift must be told is an error. A
+bound by it a Swift constraint, handed no witness. A specialization or a conformance under a
+Rust-only bound uses a nominal conformer that holds the value and the impl's witnesses. The
+driver creates that conversion only for binding receivers and arguments; a binding output is
+converted from its declared Swift representation and cannot contain the operand-only conversion.
+What
+only the platform knows, a struct with
+`opaque = ..`, is `some P`: a local of it is inferred. A flow expression that produces one is
+lowered inside an inferred-result closure and bound where that closure is called, so no typed
+storage has to name its hidden type. A
 protocol with builders makes content of Rust's tuples and `()` where it crosses to the platform
 (`host/builder.rs`: `TupleView`, `EmptyView`), as a builder's argument, a closure of what Rust
 made, and as what a requirement gives. An impl of a type of the
@@ -780,12 +883,13 @@ main thread, calls a binding of the main actor's or one Swift awaits, names such
 type whose glue runs there, or uses an isolated conformance, and a trait impl's witness
 conforms on the main actor (`@MainActor P`) where a method or a default it takes does, or its
 trait stands for a protocol of Swift's. Everything else runs on any thread, and a thread's
-closure keeps the isolation of the code it is written in, as Rust's `Send` keeps anything bound
-to the main thread out of it. Code of the main actor's makes what a call through a bound it is
+closure keeps the isolation of the code it is written in. Code of the main actor's makes what a call through a bound it is
 handed gives through the runtime's `Fresh`, as Swift holds what a conformance that may be
-isolated gives apart from the caller's values. A static made by code of the main actor's, and
-`Send` or `Sync` of a value bound to the main thread, are refused. It declares two decisions of
-the program's (`decisions.rs`): `platform`, `macos` (the default), `ios` or `maccatalyst`; and
+isolated gives apart from the caller's values. A static made by code of the main actor's is a
+main-actor static, including its lazy first read. A value bound to the main actor may implement
+`Send` or `Sync`: Swift sends its handle while every operation remains actor-isolated. It
+declares two decisions of the program's (`decisions.rs`): `platform`, `macos` (the default),
+`ios` or `maccatalyst`; and
 `deployment`,
 the oldest version of the platform the program runs on, by default the runtime's baseline
 (`ApplePlatform::baseline`, macOS 15 and iOS 18): a call newer than it runs inside `if

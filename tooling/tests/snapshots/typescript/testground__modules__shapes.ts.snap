@@ -1,0 +1,123 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { I64, U32, RustString, Fmt, Cmp, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+import { Meter as Meter2 } from "./shapes.ts";
+import { FACTOR, bounded, area as area2 } from "./shapes/round.ts";
+import type { Level } from "./elsewhere.ts";
+const panicSite0 = Location.at("tooling/testground/src/modules.rs", 93, 29);
+const panicSite1 = Location.at("tooling/testground/src/modules.rs", 49, 25);
+const panicSite2 = Location.at("tooling/testground/src/modules.rs", 49, 17);
+const panicSite3 = Location.at("tooling/testground/src/modules.rs", 53, 17);
+const panicSite4 = Location.at("tooling/testground/src/modules.rs", 33, 9);
+export type Meter = {
+	reading: bigint;
+	calls: number;
+};
+export const Meter = {
+	level: function(self: Meter): Level {
+		if (Cmp.gt(I64.PartialOrd, self.reading, 10n)) {
+			return ({
+				tag: "High",
+				0: I64.sub(self.reading, 10n, panicSite0)
+			} satisfies Level) as Level;
+		} else {
+			return ({ tag: "Low" } satisfies Level) as Level;
+		}
+	},
+	make: function(reading: bigint): Meter {
+		return {
+			reading,
+			calls: 0
+		} satisfies Meter;
+	},
+	summary: function(self: Meter): RustString {
+		let v!: RustString;
+		let v2!: Arguments;
+		const args: [bigint, number, number] = [
+			Meter2.scaled(self),
+			self.calls,
+			area2(1)
+		] satisfies [bigint, number, number];
+		const args2: Argument[] = [
+			Fmt.arg(args[0], I64.Display.fmt),
+			Fmt.arg(args[1], U32.Display.fmt),
+			Fmt.arg(args[2], U32.Display.fmt)
+		] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" read ",
+			" times ",
+			""
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		v = RustString.format(v2);
+		return v;
+	},
+	scaled: function(self: Meter): bigint {
+		return I64.Add.add(bounded(I64.Mul.mul(self.reading, FACTOR(), panicSite1)), I64.cast(self.calls, "u32"), panicSite2);
+	},
+	read: function(self: Meter): bigint {
+		self.calls = U32.add(self.calls, 1, panicSite3);
+		return self.reading;
+	}
+};
+export function fmt(self: Meter, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Meter", ["reading", "calls"], [self.reading, self.calls], [I64.Debug, U32.Debug]);
+}
+export function area(width: number, height: number): number {
+	return U32.Mul.mul(width, height, panicSite4);
+}
+var UNITCell: {
+	v: number;
+} | undefined;
+export function UNIT(): number {
+	if (UNITCell === void 0) {
+		UNITCell = { v: 1 };
+	}
+	return UNITCell.v;
+}
+function hidden(): string {
+	return "hidden";
+}
+export function reveal(): string {
+	return hidden();
+}
+export const impl0 = { fmt: (arg0: Meter, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };

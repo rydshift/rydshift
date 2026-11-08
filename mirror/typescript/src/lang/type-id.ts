@@ -9,14 +9,6 @@ import { writeStrFormatter } from "../fmt/fmt.ts";
 const lowWord = (identity: string): string => identity.slice(16);
 const highWord = (identity: string): string => identity.slice(0, 16);
 
-function syntheticWord(identity: string): bigint {
-  let hash = 0xcbf29ce484222325n;
-  for (const byte of new TextEncoder().encode(identity)) {
-    hash = BigInt.asUintN(64, (hash ^ BigInt(byte)) * 0x100000001b3n);
-  }
-  return hash;
-}
-
 /** Fixed-width lowercase hex orders as the number it writes. */
 function compareWords(left: string, right: string): Ordering {
   return left < right ? "Less" : left > right ? "Greater" : "Equal";
@@ -24,9 +16,30 @@ function compareWords(left: string, right: string): Ordering {
 
 /** As Rust's derive orders the two words: the low half first. */
 function compare(left: string, right: string): Ordering {
-  if (left.startsWith("@") || right.startsWith("@")) return compareWords(left, right);
   const low = compareWords(lowWord(left), lowWord(right));
   return low === "Equal" ? compareWords(highWord(left), highWord(right)) : low;
+}
+
+/** An entry of the program's table of composed identities: the template, its atoms' identities, and the instance's. */
+export type ComposedIdentityEntry = readonly [string, readonly string[], string];
+
+const composedKey = (template: string, atoms: readonly string[]): string => `${template}:${atoms.join(",")}`;
+
+let composedTable: ReadonlyMap<string, string> = new Map();
+
+/** Sets rustc's identity of each instance of a composed type the program reads the identity of, which its build tabulates. */
+export function setComposedIdentities(entries: readonly ComposedIdentityEntry[]): undefined {
+  composedTable = new Map(entries.map(([template, atoms, identity]) => [composedKey(template, atoms), identity]));
+}
+
+/**
+ * rustc's identity of an instance of a composed type: the program's table's, of rustc's hash of the type as its item writes it
+ * and of its atoms' identities, as no hash of parts is rustc's.
+ */
+export function composedIdentity(template: string, atoms: readonly string[]): string {
+  const identity = composedTable.get(composedKey(template, atoms));
+  if (identity === undefined) throw new Error("rydshift: an instance of a composed type the program's build did not tabulate");
+  return identity;
 }
 
 export const PartialEqTypeId = { eq: (left: string, right: string) => left === right } satisfies PartialEq<string>;
@@ -37,10 +50,7 @@ export const OrdTypeId = { cmp: compare } satisfies Ord<string>;
 
 /** Rust's hashes the second word alone, the high half. */
 export const HashTypeId = {
-  hash: (identity: string, state: Hasher) => writeU64(
-    state,
-    identity.startsWith("@") ? syntheticWord(identity) : BigInt(`0x${highWord(identity)}`),
-  ),
+  hash: (identity: string, state: Hasher) => writeU64(state, BigInt(`0x${highWord(identity)}`)),
   primitiveKey: true,
 } satisfies Hash<string> & { primitiveKey: true };
 
@@ -48,10 +58,5 @@ export const CloneTypeId = { clone: (identity: string) => identity } satisfies C
 
 /** `TypeId({:#034x})` of the hash, written whatever the formatter's flags. */
 export const DebugTypeId = {
-  fmt: (identity: string, formatter) => {
-    const shown = identity.startsWith("@")
-      ? syntheticWord(identity).toString(16).padStart(32, "0")
-      : identity;
-    return writeStrFormatter(formatter, `TypeId(0x${shown})`);
-  },
+  fmt: (identity: string, formatter) => writeStrFormatter(formatter, `TypeId(0x${identity})`),
 } satisfies Debug<string>;

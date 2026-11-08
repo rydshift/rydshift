@@ -1,0 +1,36 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../../testground.std-locations.ts";
+import { I32, Cmp, panicLiteral, Location } from "@rydshift/mirror";
+import type { Reading } from "../model.ts";
+const panicSite0 = Location.at("tooling/testground/src/modules.rs", 151, 25);
+var LIMITCell: {
+	v: number;
+} | undefined;
+function LIMIT(): number {
+	if (LIMITCell === void 0) {
+		LIMITCell = { v: 100 };
+	}
+	return LIMITCell.v;
+}
+export function valid(reading: Reading): boolean {
+	let v!: boolean;
+	let patternValue: Reading = reading;
+	let matched: boolean = false;
+	if (!matched && patternValue.level === "High") {
+		matched = true;
+		v = true;
+	}
+	if (!matched && true) {
+		matched = true;
+		v = false;
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return v || Cmp.le(I32.PartialOrd, I32.abs(reading.value), LIMIT());
+}
+export function normalized(value: number): number {
+	return I32.clamp(value, I32.neg(LIMIT(), panicSite0), LIMIT());
+}

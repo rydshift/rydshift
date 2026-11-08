@@ -327,6 +327,14 @@ impl SwiftCodegen<'_> {
         associated: StdAssociatedType,
         span: SpanId,
     ) -> Option<SwiftType> {
+        // The selected witness, rather than the IR's general iterator shape, determines the
+        // concrete iterator made by a standard `IntoIterator` impl.
+        if matches!(proof.source, ProofSource::Standard | ProofSource::Builtin)
+            && proof.trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator)
+            && associated == StdAssociatedType::IntoIter
+        {
+            return Some(Runtime::IntoIteratorGlue.ty(vec![self.witness_type(proof, span)?]));
+        }
         // This code's own bound: the glue type it was handed for it.
         if let ProofSource::EnclosingBound { .. } = &proof.source {
             let projected = projection(&proof.trait_ref, associated);
@@ -433,7 +441,8 @@ impl SwiftCodegen<'_> {
                             }
                             StdAssociatedType::Item => yielded(&proof.trait_ref.self_ty),
                             StdAssociatedType::Hasher
-                                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher) =>
+                                if proof.trait_ref.trait_id
+                                    == TraitId::Std(StdTrait::BuildHasher) =>
                             {
                                 self.known_projection(&projection(&proof.trait_ref, associated))
                             }

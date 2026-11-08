@@ -22,21 +22,21 @@ public final class MapHalf<K, V, Item>: Iter<Item> {
         return half(pair)
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         guard let pair = try entries.next() else { return nil }
         return try taken(pair)
     }
 
-    override public func nextBack() throws(Panic) -> Item? {
+    override func nextBackImpl() throws(Panic) -> Item? {
         guard let pair = try entries.nextBack() else { return nil }
         return try taken(pair)
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         try entries.sizeHint()
     }
 
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         try entries.drop()
     }
 }

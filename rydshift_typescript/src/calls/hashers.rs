@@ -5,11 +5,12 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::hasher::{BuildHasherMethod, HasherMethod};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
 use super::super::index::FunctionDeclaration;
@@ -151,14 +152,118 @@ impl<'a> TsCodegen<'_, 'a> {
             return value;
         }
         let handed = argument.ty.peel_references();
-        let Some(proof) = call.proofs.iter().find(|proof| {
-            proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher)
-                && proof.trait_ref.self_ty == *handed
-        }) else {
-            return value;
+        let proof = call
+            .proofs
+            .iter()
+            .find(|proof| {
+                proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher)
+                    && proof.trait_ref.self_ty == *handed
+            })
+            .cloned()
+            .or_else(|| self.made_hasher(self.building_proof(declared, call, callee)?));
+        match proof {
+            Some(proof) => self
+                .runtime_hasher(value, &proof, span)
+                .unwrap_or_else(|| self.js.undefined()),
+            None => value,
+        }
+    }
+
+    /// The proof among `call`'s of the `BuildHasher` that makes `declared`, the hasher of a
+    /// `BuildHasher` the callee `callee` declares, at what the call instantiates it at.
+    pub(crate) fn building_proof<'c>(
+        &self,
+        declared: &Type,
+        call: &'c Call,
+        callee: &FunctionDeclaration<'_>,
+    ) -> Option<&'c Proof> {
+        let Type::Projection { trait_ref, .. } = declared.peel_references() else {
+            return None;
         };
-        self.runtime_hasher(value, proof, span)
-            .unwrap_or_else(|| self.js.undefined())
+        let parameters: Vec<_> = callee
+            .parent_generics
+            .into_iter()
+            .flat_map(|generics| &generics.params)
+            .chain(&callee.function.generics.params)
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .collect();
+        let builder = trait_ref.self_ty.with_parameters(&|parameter| {
+            parameters
+                .iter()
+                .position(|param| param.id == *parameter)
+                .and_then(|position| call.type_arguments.get(position))
+                .cloned()
+        });
+        call.proofs.iter().find(|proof| {
+            proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher)
+                && proof.trait_ref.self_ty == builder
+        })
+    }
+
+    /// The proof of `Hasher` of the hasher the `BuildHasher` `build` proves makes, where that
+    /// hasher is not the runtime's: one of the crate's impl, or the hasher a
+    /// `BuildHasherDefault` makes. None of a hasher generic code already holds as the runtime's.
+    pub(crate) fn made_hasher(&self, build: &Proof) -> Option<Proof> {
+        let hasher = |proofs: &[Proof]| {
+            proofs
+                .iter()
+                .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher))
+                .cloned()
+        };
+        match &build.source {
+            ProofSource::Local(symbol) => self
+                .index
+                .implementation_of(*symbol)?
+                .associated_types
+                .iter()
+                .filter(|associated| {
+                    associated.id == AssociatedTypeId::Std(StdAssociatedType::Hasher)
+                })
+                .find_map(|associated| hasher(&associated.proofs)),
+            ProofSource::Standard => hasher(&build.nested),
+            ProofSource::Builtin
+            | ProofSource::EnclosingBound { .. }
+            | ProofSource::AssociatedTypeBound { .. }
+            | ProofSource::Vtable { .. }
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_)
+            | ProofSource::HandedTypeIdentity(_)
+            | ProofSource::OpaqueZip => None,
+        }
+    }
+
+    /// `called`, a call of `callee` that gives `output`, as the caller holds what it gives: a
+    /// hasher the callee gives as the runtime's is the hasher the runtime's wraps.
+    pub(crate) fn hasher_result(
+        &self,
+        called: JsExpression<'a>,
+        call: &Call,
+        callee: Option<&FunctionDeclaration<'_>>,
+        output: &Type,
+    ) -> JsExpression<'a> {
+        let bound = call.proofs.iter().any(|proof| {
+            proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher)
+                && proof.trait_ref.self_ty == *output
+        });
+        let made = callee.is_some_and(|callee| {
+            self.hasher_parameter(
+                &callee.function.output,
+                callee.parent_generics,
+                &callee.function.generics,
+            ) && self
+                .building_proof(&callee.function.output, call, callee)
+                .and_then(|build| self.made_hasher(build))
+                .is_some()
+        });
+        if !(bound || made) {
+            return called;
+        }
+        self.js.call_typed(
+            self.runtime_member(RuntimeValue::Hasher, HasherForwarding::Original.as_str()),
+            vec![self.compile_type(output)],
+            [called],
+        )
     }
 }
 
@@ -192,13 +297,26 @@ impl<'a> TsCodegen<'_, 'a> {
             [],
         );
         let runtime = self.runtime_hasher(made, hasher, span)?;
-        Some(self.js.call(
+        let record = self.js.call(
             self.runtime_member(
                 RuntimeValue::BuildHasherDefault,
                 TraitRecordMember::BuildHasher.as_str(),
             ),
             [self.js.arrow_expr(Vec::new(), runtime)],
-        ))
+        );
+        // Generic code drops the hasher it holds as the runtime's through the record.
+        Some(
+            match (
+                self.drop_function(&hasher.trait_ref.self_ty),
+                self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Hasher)),
+            ) {
+                (Some(glue), Some(member)) => self.js.object_with_spread(
+                    record,
+                    [(member, self.hasher_glue(glue, &hasher.trait_ref.self_ty))],
+                ),
+                (Some(_) | None, _) => record,
+            },
+        )
     }
 }
 
@@ -228,7 +346,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     );
                     return None;
                 };
-                self.runtime_hasher(call, proof, span)
+                if matches!(
+                    proof.source,
+                    ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
+                ) {
+                    Some(self.js.call(
+                        self.runtime_member(
+                            RuntimeValue::Hasher,
+                            HasherForwarding::held(self.program.integers).as_str(),
+                        ),
+                        [call, self.trait_record(proof, span)?],
+                    ))
+                } else {
+                    self.runtime_hasher(call, proof, span)
+                }
             }
             Some(BuildHasherMethod::HashOne) => Some(call),
             None => {

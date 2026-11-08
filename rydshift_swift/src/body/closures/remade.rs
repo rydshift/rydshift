@@ -201,7 +201,6 @@ impl<'ir> Lowering<'ir, '_> {
                     ty: swift_ty,
                     value: Some(cloned),
                 });
-                body.extend(computing);
             } else {
                 let panic = self.fresh("panic");
                 body.push(Statement::Let {

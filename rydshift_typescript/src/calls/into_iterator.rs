@@ -88,20 +88,26 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.iterator_record(made, span)?,
             ),
         ];
-        // What an iterator generic code holds or the crate wrote yields is its bound's or its
-        // impl's `Item`.
-        let item = iterator
-            .iterator_item()
-            .cloned()
-            .or_else(|| self.iterated_item(std::slice::from_ref(made)));
-        for (associated, ty) in [
-            (StdAssociatedType::IntoIter, Some(iterator)),
-            (StdAssociatedType::Item, item.as_ref()),
-        ] {
-            if let Some(glue) = ty.and_then(|ty| self.drop_function(ty))
-                && let Some(member) =
-                    self.associated_drop_member_name(&AssociatedTypeId::Std(associated))
+        if let Some(glue) = self.drop_function(iterator)
+            && let Some(member) = self
+                .associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::IntoIter))
+        {
+            members.push((member, glue));
+        }
+        if let Some(member) =
+            self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Item))
+        {
+            let glue = match iterator
+                .iterator_item()
+                .and_then(|item| self.drop_function(item))
             {
+                Some(glue) => Some(glue),
+                None if self.iterator_record_types_item_glue(made) => self
+                    .iterator_record(made, span)
+                    .map(|record| js.member(record, &member)),
+                None => None,
+            };
+            if let Some(glue) = glue {
                 members.push((member, glue));
             }
         }

@@ -143,3 +143,16 @@ extension Iter {
         return .ok(total)
     }
 }
+
+extension RustDuration {
+    public enum Sum: SumWitness {
+        public typealias Value = RustDuration
+        public typealias A = RustDuration
+
+        public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+            throws(Panic) -> RustDuration where Witness0.Value == I, Witness0.Item == RustDuration
+        {
+            try SteppedOwning<Witness0>(iterator, Witness0._dropValue).sumDurations()
+        }
+    }
+}

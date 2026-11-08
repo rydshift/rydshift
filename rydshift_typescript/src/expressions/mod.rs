@@ -23,7 +23,7 @@ mod values;
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::body::MoveSite;
-use rydshift_ir::crossing::{CrossingStep, IntegerSite, StdCallee};
+use rydshift_ir::crossing::{Crossing, CrossingStep, IntegerSite};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::ConstantRead;
 use rydshift_ir::operator::BinaryOp;
@@ -32,8 +32,10 @@ use rydshift_ir::types::Type;
 
 use super::TsCodegen;
 use super::body::Dest;
+use super::calls::crossing::Narrowing;
 use super::runtime::RuntimeValue;
 use super::runtime::javascript::{ArrayMember, ReferenceField};
+use super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::runtime::vec::VecMethod;
 use crate::decisions::IntegerHolding;
 use crate::expressions::construction::binary::OperatorDispatch;
@@ -102,6 +104,23 @@ impl<'a> TsCodegen<'_, 'a> {
                     [],
                 );
                 match read {
+                    // Each read of a constant is a value of its own, which a `String` held as an
+                    // object must not share with another read.
+                    ConstantRead::Shared
+                        if self.holds_string_objects()
+                            && matches!(expression.ty, Type::Std(StdType::String, _)) =>
+                    {
+                        self.js.call(
+                            self.js.member(
+                                self.runtime_member(
+                                    RuntimeValue::RustString,
+                                    TraitRecordMember::Clone.as_str(),
+                                ),
+                                TraitMethod::Clone.as_str(),
+                            ),
+                            [value],
+                        )
+                    }
                     ConstantRead::Shared | ConstantRead::Fresh => value,
                     ConstantRead::Copied
                         if bound_parts.is_empty() && matches!(expression.ty, Type::Tuple(_)) =>
@@ -342,7 +361,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 place,
             } if matches!(
                 place.ty.peel_references(),
-                Type::Adt(..) | Type::Std(StdType::Vec, _)
+                Type::Adt(..) | Type::Std(StdType::Vec, _) | Type::Slice(_)
             ) && !self.reference_is_boxed(&place.ty) =>
             {
                 self.compile_expr(without_copy(place))
@@ -401,7 +420,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::StdAdt {
                 constructor,
                 fields,
-            } => self.std_adt_literal(constructor, fields, expression.span),
+            } => self.std_adt_literal(constructor, fields, &expression.ty, expression.span),
             ExpressionKind::Range { start, end } => self.range(start, end),
             ExpressionKind::Index {
                 base,
@@ -428,7 +447,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 crossing,
                 callee,
             } => {
+                let outer = self
+                    .runtime_held
+                    .replace(*crossing == Crossing::OutOfRuntime || self.runtime_held.get());
                 let compiled = self.compile_expr(value);
+                self.runtime_held.set(outer);
+                if *crossing == Crossing::OutOfRuntime && crossings::gives_held(*callee) {
+                    return compiled;
+                }
                 // Where `isize` and `usize` are bigints, an iterator the runtime counts in them
                 // itself (`enumerateWide`, `charIndicesWide`, ...) gives its items as they are
                 // held, and keeps the iterator it is.
@@ -438,7 +464,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     .iter()
                     .filter(|site| !counted || site.steps.first() != Some(&CrossingStep::Item))
                     .collect();
-                self.crossed(compiled, &sites, 0, *crossing, expression.span)
+                let narrowing = if crossings::clamps_count(*callee) {
+                    Narrowing::Clamped
+                } else {
+                    Narrowing::Exact
+                };
+                self.crossed_narrowing(compiled, &sites, 0, *crossing, narrowing, expression.span)
             }
         }
     }

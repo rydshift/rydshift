@@ -1,20 +1,19 @@
-//! A method called through a trait object, and a trait object made the object of a supertrait.
+//! A method called through a trait object, reached through the supertraits it holds.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::expression::Expression;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::declaration::object_method_name;
-use super::made::{Pointer, pointer_of, unpinned};
 use super::shape::{Formatted, Inherited, Receiver};
 use super::standard::Standard;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::{changed_in_place, mutable_reference_is_object};
+use crate::types::mutable_reference_is_object;
 
 /// What a call through a trait object hands its method, and where the call is.
 pub(crate) struct ObjectCallSite<'ir, 'output> {
@@ -68,25 +67,67 @@ impl<'ir> Lowering<'ir, '_> {
                 "a method called through a trait object that takes its receiver other than by reference or in a box",
             );
         };
-        let receiver = arguments.first().map(|first| &first.ty);
         let passed: Vec<bool> = (0..arguments.len())
             .map(|position| {
                 position != 0
                     && crate::items::inout::requirement_place(held.method, position).is_some()
             })
             .collect();
-        let mut passed_arguments = self.passed_arguments(&passed, arguments, span, out)?;
-        let mut values = std::mem::take(&mut passed_arguments.values).into_iter();
-        let Some(reference) = values.next() else {
-            self.module.error(
-                span,
-                "rydshift: a call of a method of a trait object without its receiver",
-            );
-            return None;
+        let generic_slices = vec![false; passed.len()];
+        // A `&mut` borrow of an object, which the resolver gives the object's own type, is
+        // called through the place it borrows, which the method changes: the `MutRef` of it.
+        let lent_place = match arguments.first() {
+            Some(Expression {
+                ty: Type::TraitObject(object),
+                kind:
+                    ExpressionKind::Borrow {
+                        mutable: true,
+                        place,
+                    },
+                ..
+            }) if matches!(held.receiver, Receiver::Mutable | Receiver::Passed) => {
+                Some((object, place))
+            }
+            Some(_) | None => None,
         };
+        let lent_type;
+        let (receiver, reference, mut passed_arguments) = if let Some((object, place)) = lent_place
+        {
+            let lent = self.mutable_borrow(place, span, out)?;
+            let lent = if self.settled(&lent) {
+                lent
+            } else {
+                self.spill(lent, out)
+            };
+            lent_type = Type::Reference {
+                mutable: true,
+                pointee: Box::new(Type::TraitObject(object.clone())),
+            };
+            let rest = self.passed_arguments(
+                passed.get(1..).unwrap_or_default(),
+                generic_slices.get(1..).unwrap_or_default(),
+                arguments.get(1..).unwrap_or_default(),
+                span,
+                out,
+            )?;
+            (Some(&lent_type), lent, rest)
+        } else {
+            let mut all = self.passed_arguments(&passed, &generic_slices, arguments, span, out)?;
+            let mut values = std::mem::take(&mut all.values).into_iter();
+            let Some(reference) = values.next() else {
+                self.module.error(
+                    span,
+                    "rydshift: a call of a method of a trait object without its receiver",
+                );
+                return None;
+            };
+            all.values = values.collect();
+            (arguments.first().map(|first| &first.ty), reference, all)
+        };
+        let values = std::mem::take(&mut passed_arguments.values).into_iter();
         let counted = match held.receiver {
             Receiver::Counted => Some(reference.clone()),
-            Receiver::Shared | Receiver::Mutable | Receiver::Boxed => None,
+            Receiver::Shared | Receiver::Mutable | Receiver::Passed | Receiver::Boxed => None,
         };
         let base = self.object_base(receiver, reference, span)?;
         let reached = self.supertrait_object(base, object, steps, None, span)?;
@@ -138,10 +179,14 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Some(Type::Reference { .. } | Type::TraitObject(_)) => Some(reference),
             Some(Type::Std(StdType::Box | StdType::Rc, _)) => Some(reference.member("value")),
-            // A pinned box is the box; `as_mut` and `as_ref` give the object a pin's pointer
-            // reaches, whose holder writes through to where it was made.
+            // A pinned box is the box, and a pin of a `&mut` the reference, the runtime's
+            // `MutRef` of the object where it does not change in place; `as_ref` gives the object
+            // a pin's pointer reaches, whose holder writes through to where it was made.
             Some(Type::Std(StdType::Pin, pinned)) => Some(
-                if matches!(pinned.first(), Some(Type::Std(StdType::Box, _))) {
+                if matches!(pinned.first(), Some(Type::Std(StdType::Box, _)))
+                    || matches!(pinned.first(), Some(Type::Reference { mutable: true, pointee })
+                        if !mutable_reference_is_object(pointee))
+                {
                     reference.member("value")
                 } else {
                     reference
@@ -306,116 +351,5 @@ impl<'ir> Lowering<'ir, '_> {
             body: Vec::new(),
         });
         runtime.value().call(vec![render, glue])
-    }
-
-    /// `operand`, a trait object behind a box or a reference, as the object of the supertrait
-    /// `proof` proves by its vtable, behind the same pointer: the one it holds, which drops the
-    /// value where it owns it.
-    pub(crate) fn upcast_object(
-        &mut self,
-        operand: &'ir Expression,
-        proof: &Proof,
-        ty: &Type,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let (ProofSource::Vtable { supertraits }, Type::TraitObject(object)) =
-            (&proof.source, &proof.trait_ref.self_ty)
-        else {
-            self.module.error(
-                span,
-                "rydshift: a trait-object upcast lacks its source object's vtable proof",
-            );
-            return None;
-        };
-        if let (Type::Std(StdType::Rc, sources), Type::Std(StdType::Rc, targets)) =
-            (unpinned(&operand.ty), unpinned(ty))
-            && let (Some(source @ Type::TraitObject(_)), Some(target @ Type::TraitObject(_))) =
-                (sources.first(), targets.first())
-        {
-            let value = self.value(operand, out)?;
-            let place = self.fresh("place");
-            let base = SwiftExpression::Name(place.clone()).member("value");
-            let glue = SwiftExpression::Closure {
-                params: Vec::new(),
-                throws: Some(panics()),
-                output: SwiftType::unit(),
-                body: vec![Statement::Expression(
-                    base.clone().member("drop").call(Vec::new()).tried(),
-                )],
-            };
-            let inner = self.supertrait_object(base, object, supertraits, Some(glue), span)?;
-            let making = SwiftExpression::Closure {
-                params: vec![(place, Runtime::MutRef.ty(vec![self.ty(source, span)?]))],
-                throws: None,
-                output: self.ty(target, span)?,
-                body: vec![Statement::Return(Some(inner))],
-            };
-            return Some(value.member("unsized").call(vec![making]));
-        }
-        // An object a pointer reaches, borrowed again, is the object, as a shared borrow of it is.
-        let reborrowed = if matches!(operand.ty, Type::TraitObject(_)) {
-            match ty {
-                Type::Reference { mutable: false, .. } => Some(Pointer::Shared),
-                Type::Reference { mutable: true, .. } => Some(Pointer::Mutable),
-                Type::Unit
-                | Type::Never
-                | Type::Bool
-                | Type::Char
-                | Type::Str
-                | Type::Int(_)
-                | Type::Float(_)
-                | Type::Parameter(_)
-                | Type::Projection { .. }
-                | Type::Tuple(_)
-                | Type::Array { .. }
-                | Type::Slice(_)
-                | Type::Function { .. }
-                | Type::Adt(..)
-                | Type::Std(..)
-                | Type::TraitObject(_)
-                | Type::Host(_) => None,
-            }
-        } else {
-            None
-        };
-        let pointed = if let Some(pointer) = reborrowed {
-            Some((pointer, &operand.ty))
-        } else {
-            pointer_of(&operand.ty, ty)
-        };
-        let Some((pointer, pointee)) = pointed else {
-            self.module.error(
-                span,
-                "rydshift: rustc produced a trait-object upcast outside a box, an Rc, a reference or Pin wrappers",
-            );
-            return None;
-        };
-        let value = self.value(operand, out)?;
-        match pointer {
-            Pointer::Boxed => {
-                let base = value.member("value");
-                let glue = SwiftExpression::Closure {
-                    params: Vec::new(),
-                    throws: Some(panics()),
-                    output: SwiftType::unit(),
-                    body: vec![Statement::Expression(
-                        base.clone().member("drop").call(Vec::new()).tried(),
-                    )],
-                };
-                let inner = self.supertrait_object(base, object, supertraits, Some(glue), span)?;
-                Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![inner]))
-            }
-            Pointer::Shared => self.supertrait_object(value, object, supertraits, None, span),
-            Pointer::Mutable => {
-                let base = if reborrowed.is_some() || mutable_reference_is_object(pointee) {
-                    value
-                } else {
-                    value.member("value")
-                };
-                let inner = self.supertrait_object(base, object, supertraits, None, span)?;
-                self.unwritten_reference(inner, ty, span, out)
-            }
-        }
     }
 }

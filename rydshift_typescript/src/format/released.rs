@@ -6,7 +6,8 @@
 use std::cell::Cell;
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::expression::Expression;
+use rydshift_ir::crossing::Crossing;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::thread::ThreadFunction;
 use rydshift_ir::std_item::unwind::UnwindFunction;
@@ -35,11 +36,32 @@ impl<'a> TsCodegen<'_, 'a> {
                     .iter()
                     .enumerate()
                     .any(|(other, held)| other != position && occurs(ty, &held.ty));
-            if !matches!(ty, Type::Function { .. }) || kept || !self.needs_drop(ty) {
+            // A closure, or a type parameter a bound makes callable, which its glue drops.
+            let callable = matches!(ty, Type::Function { .. })
+                || matches!(ty, Type::Parameter(parameter)
+                    if self.callable_parameters.borrow().contains_key(parameter));
+            if !callable || kept || !self.needs_drop(ty) {
                 continue;
             }
             let made = std::mem::replace(value, self.js.undefined());
-            let name = self.spill("closure", made, ty);
+            // A closure crossing into the runtime is the runtime's function that calls it: its
+            // call as the runtime holds integers, which drops and clones as the closure does.
+            let name = if let (
+                ExpressionKind::IntegerCrossing {
+                    crossing: Crossing::IntoRuntime,
+                    sites,
+                    ..
+                },
+                Type::Function { params, output, .. },
+            ) = (&argument.kind, ty)
+            {
+                let name = self.temp("closure");
+                let called = self.crossed_call_type(params, output, sites);
+                self.push(self.js.let_decl(&name, Some(called), Some(made), true));
+                name
+            } else {
+                self.spill("closure", made, ty)
+            };
             *value = self.js.ident(&name);
             released.push((name, ty.clone()));
         }

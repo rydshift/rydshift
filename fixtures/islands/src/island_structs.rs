@@ -53,7 +53,7 @@ mod shapes {
     }
 
     pub fn grown(circle: Circle, by: u32) -> Circle {
-        let _ = std::mem::size_of::<u8>();
+        let _ = std::ptr::null::<u8>();
         Circle {
             centre: circle.centre,
             radius: circle.radius + by,
@@ -61,7 +61,7 @@ mod shapes {
     }
 
     pub fn radius(circle: &Circle) -> u32 {
-        let _ = std::mem::align_of::<u8>();
+        let _ = std::ptr::null::<u8>();
         circle.radius
     }
 }

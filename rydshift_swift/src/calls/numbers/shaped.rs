@@ -7,7 +7,7 @@ use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 impl Lowering<'_, '_> {
     /// `value`, of `source`, as `target` where one is a tuple and the other an array of the
@@ -98,10 +98,10 @@ impl Lowering<'_, '_> {
         if lent != mutable || **lent_payload != *payload {
             return None;
         }
-        // A shared borrow is the option; a `&mut` of an object of the runtime's is the object.
+        // A shared borrow is the option; a `&mut` that is the runtime's object is the object.
         Some(if !*mutable {
             value
-        } else if changed_in_place(payload) {
+        } else if mutable_reference_is_object(payload) {
             value.member("value")
         } else {
             value.member("asMut").call(Vec::new())

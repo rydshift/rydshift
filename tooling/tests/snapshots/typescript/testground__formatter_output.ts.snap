@@ -1,0 +1,1796 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I64, U8, U64, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Cmp, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseFloatError, FmtError, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Alignment, ArrayIter, FlatMapIter, Location } from "@rydshift/mirror";
+type Flags = {};
+export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtError> {
+	const s2: Formatter = formatter;
+	let v!: Arguments;
+	const s: string = Formatter.fill(formatter);
+	let v2!: string;
+	let patternValue: Option<Alignment> = Formatter.align(formatter);
+	let matched: boolean = false;
+	if (!matched && true && patternValue !== null && true && patternValue === "Left") {
+		matched = true;
+		v2 = "left";
+	}
+	if (!matched && true && patternValue !== null && true && patternValue === "Right") {
+		matched = true;
+		v2 = "right";
+	}
+	if (!matched && true && patternValue !== null && true && patternValue === "Center") {
+		matched = true;
+		v2 = "center";
+	}
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		v2 = "none";
+	}
+	if (!matched) {
+		v2 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const args: [string, string, Option<number | bigint>, Option<number | bigint>, boolean, boolean, boolean, boolean] = [
+		s,
+		v2,
+		Option.map(Formatter.width(formatter), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}),
+		Option.map(Formatter.precision(formatter), (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}),
+		Formatter.signPlus(formatter),
+		Formatter.signMinus(formatter),
+		Formatter.signAwareZeroPad(formatter),
+		Formatter.alternate(formatter)
+	] satisfies [string, string, Option<number | bigint>, Option<number | bigint>, boolean, boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Char.Debug.fmt),
+		Fmt.arg(args[1], Str.Display.fmt),
+		Fmt.arg(args[2], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args[3], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args[4], Bool.Display.fmt),
+		Fmt.arg(args[5], Bool.Display.fmt),
+		Fmt.arg(args[6], Bool.Display.fmt),
+		Fmt.arg(args[7], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"fill=",
+		" align=",
+		" width=",
+		" precision=",
+		" plus=",
+		" minus=",
+		" zero=",
+		" alt=",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 7,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	return Formatter.writeFmt(s2, v);
+}
+type Letters = {};
+export function fmt2(self: Letters, formatter: Formatter): Result<undefined, FmtError> {
+	const try_: Result<undefined, FmtError> = Formatter.writeChar(formatter, "a");
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	const try_2: Result<undefined, FmtError> = Formatter.writeStr(formatter, "bc");
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	try_2.value;
+	return Formatter.writeChar(formatter, "d");
+}
+type Number_ = {
+	0: bigint;
+};
+export function fmt3(self: Number_, formatter: Formatter): Result<undefined, FmtError> {
+	const digits: RustString = RustString.toString(I64.unsignedAbs(self[0]), U64.Display);
+	return Formatter.padIntegral(formatter, Cmp.ge(I64.PartialOrd, self[0], 0n), "0x", digits.text);
+}
+type Pair = "Left" | "Right";
+export function clone(self: Pair): Pair {
+	return self;
+}
+export function fmt4(self: Pair, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Left") {
+		matched = true;
+		v = "Left";
+	}
+	if (!matched && self === "Right") {
+		matched = true;
+		v = "Right";
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+type Weekday = "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
+export function clone2(self: Weekday): Weekday {
+	return self;
+}
+export function fmt5(self: Weekday, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: number | bigint;
+	let matched: boolean = false;
+	if (!matched && self === "Sunday") {
+		matched = true;
+		v = 0;
+	}
+	if (!matched && self === "Monday") {
+		matched = true;
+		v = 7;
+	}
+	if (!matched && self === "Tuesday") {
+		matched = true;
+		v = 14;
+	}
+	if (!matched && self === "Wednesday") {
+		matched = true;
+		v = 22;
+	}
+	if (!matched && self === "Thursday") {
+		matched = true;
+		v = 32;
+	}
+	if (!matched && self === "Friday") {
+		matched = true;
+		v = 41;
+	}
+	if (!matched && self === "Saturday") {
+		matched = true;
+		v = 48;
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.debugCLikeEnumWriteStr(s, "Sunday Monday Tuesday Wednesday Thursday Friday Saturday", IntegerCrossing.narrowHybrid(v));
+}
+type Named = "Ä" | "Ünïcode" | "Ascii";
+export function clone3(self: Named): Named {
+	return self;
+}
+export function fmt6(self: Named, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Ä") {
+		matched = true;
+		v = "Ä";
+	}
+	if (!matched && self === "Ünïcode") {
+		matched = true;
+		v = "Ünïcode";
+	}
+	if (!matched && self === "Ascii") {
+		matched = true;
+		v = "Ascii";
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+function floats(): undefined {
+	const values: number[] = [
+		0,
+		-0,
+		1,
+		F64.Add.add(.1, .2),
+		0x38d7ea4c68000,
+		0x2386f26fc10000,
+		1e21,
+		15e299,
+		1e-5,
+		1e-7,
+		1234e-13,
+		17976931348623157e292,
+		22250738585072014e-324,
+		123456789.12345679
+	] satisfies number[];
+	loop: for (const item of values.slice()) {
+		const value: number = item;
+		let v!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [
+			Fmt.arg(args[0], F64.Display.fmt),
+			Fmt.arg(args[0], F64.Debug.fmt),
+			Fmt.arg(args[0], F64.LowerExp.fmt)
+		] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" | ",
+			" | ",
+			" | ",
+			" | ",
+			"|\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: 3,
+				debugHex: null
+			},
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 10,
+				precision: 2,
+				debugHex: null
+			}
+		]);
+		print(v);
+	}
+	loop2: for (const item2 of [
+		Number.NaN,
+		Number.POSITIVE_INFINITY,
+		-Infinity
+	] satisfies number[]) {
+		const value2: number = item2;
+		let v2!: Arguments;
+		const args3: [number] = [value2] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], F64.Display.fmt), Fmt.arg(args3[0], F64.Debug.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" | ",
+			" | ",
+			" | ",
+			"|\n"
+		], args4, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: 2,
+				debugHex: null
+			},
+			{
+				arg: 0,
+				fill: " ",
+				align: "right",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 8,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v2);
+	}
+	loop3: for (const item3 of [
+		.10000000149011612,
+		1e10,
+		9.99999993922529e-9,
+		16777216,
+		34028234663852886e22,
+		34028234663852886e22
+	] satisfies number[]) {
+		const value3: number = item3;
+		let v3!: Arguments;
+		const args5: [number] = [value3] satisfies [number];
+		const args6: Argument[] = [
+			Fmt.arg(args5[0], F32.Display.fmt),
+			Fmt.arg(args5[0], F32.Debug.fmt),
+			Fmt.arg(args5[0], F32.LowerExp.fmt)
+		] satisfies Argument[];
+		v3 = Fmt.compose([
+			"",
+			" | ",
+			" | ",
+			"\n"
+		], args6, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v3);
+	}
+	let v4!: Arguments;
+	const args7: [number, number, number, number, number, number] = [
+		1e7,
+		12345678,
+		1e-6,
+		1e7,
+		0x2386f26fc10000,
+		1e-5
+	] satisfies [number, number, number, number, number, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], F64.Display.fmt),
+		Fmt.arg(args7[1], F64.Display.fmt),
+		Fmt.arg(args7[2], F64.Display.fmt),
+		Fmt.arg(args7[3], F64.Debug.fmt),
+		Fmt.arg(args7[4], F64.Debug.fmt),
+		Fmt.arg(args7[5], F64.Debug.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number, number, number, number] = [
+		2.5,
+		-.04,
+		-3.24159,
+		7
+	] satisfies [number, number, number, number];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], F64.Display.fmt),
+		Fmt.arg(args9[1], F64.Display.fmt),
+		Fmt.arg(args9[2], F64.Display.fmt),
+		Fmt.arg(args9[3], F64.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: "+",
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: "+",
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: 1,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: true,
+			width: 8,
+			precision: 3,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: "+",
+			alternate: false,
+			zeroPad: true,
+			width: 8,
+			precision: 2,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number, [number, number, number, boolean]] = [Math.fround(Math.fround(U8.cast(255, "f64")) / 3), [
+		1 / 3,
+		Math.fround(2 / 3),
+		F64.sqrt(1e100),
+		F64.isNan(F64.sqrt(-1))
+	] satisfies [number, number, number, boolean]] satisfies [number, [number, number, number, boolean]];
+	const args12: Argument[] = [Fmt.arg(args11[0], F32.Display.fmt), Fmt.arg(args11[1], Tuple.Debug<[number, number, number, boolean]>([
+		F64.Debug,
+		F32.Debug,
+		F64.Debug,
+		Bool.Debug
+	]).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number, number, number] = [
+		F64.fromBigInt(9007199254740993n),
+		F64.fromBigInt(18446744073709551615n),
+		F32.fromBigInt(170141183460469231731687303715884105727n)
+	] satisfies [number, number, number];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], F64.Display.fmt),
+		Fmt.arg(args13[1], F64.Display.fmt),
+		Fmt.arg(args13[2], F32.Display.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number, number, number, number, number, number] = [
+		F64.round(2.5),
+		-F64.round(2.5),
+		F64.round(.5),
+		F64.trunc(7.9),
+		-F64.floor(7.9),
+		F64.ceil(7.1)
+	] satisfies [number, number, number, number, number, number];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], F64.Display.fmt),
+		Fmt.arg(args15[1], F64.Display.fmt),
+		Fmt.arg(args15[2], F64.Display.fmt),
+		Fmt.arg(args15[3], F64.Display.fmt),
+		Fmt.arg(args15[4], F64.Display.fmt),
+		Fmt.arg(args15[5], F64.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [Result<number, ParseFloatError>, Result<number, ParseFloatError>, Result<number, ParseFloatError>, Result<boolean, ParseFloatError>, boolean] = [
+		F64.fromStr("1e3"),
+		F64.fromStr(".5"),
+		F64.fromStr("inf"),
+		Result.map(F64.fromStr("NaN"), (argument0_: number): boolean => {
+			return F64.isNan(argument0_);
+		}),
+		Result.isErr(F64.fromStr("1_0"))
+	] satisfies [Result<number, ParseFloatError>, Result<number, ParseFloatError>, Result<number, ParseFloatError>, Result<boolean, ParseFloatError>, boolean];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt),
+		Fmt.arg(args17[1], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt),
+		Fmt.arg(args17[2], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt),
+		Fmt.arg(args17[3], Result.Debug(Bool.Debug, ParseFloatError.Debug).fmt),
+		Fmt.arg(args17[4], Bool.Debug.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	return;
+}
+function formatterState(): Result<undefined, FmtError> {
+	let v!: Arguments;
+	const args: [Flags] = [{} satisfies Flags] satisfies [Flags];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Flags] = [{} satisfies Flags] satisfies [Flags];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: "*",
+		align: "left",
+		sign: "+",
+		alternate: true,
+		zeroPad: true,
+		width: 8,
+		precision: 3,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Flags] = [{} satisfies Flags] satisfies [Flags];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: "center",
+		sign: "-",
+		alternate: false,
+		zeroPad: false,
+		width: 9,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Letters] = [{} satisfies Letters] satisfies [Letters];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl1.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"[",
+		"] [",
+		"]\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 6,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Number_, Number_, Number_, Number_, Number_] = [
+		{ 0: 42n } satisfies Number_,
+		{ 0: 42n } satisfies Number_,
+		{ 0: -42n } satisfies Number_,
+		{ 0: -42n } satisfies Number_,
+		{ 0: 7n } satisfies Number_
+	] satisfies [Number_, Number_, Number_, Number_, Number_];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], impl2.fmt),
+		Fmt.arg(args9[1], impl2.fmt),
+		Fmt.arg(args9[2], impl2.fmt),
+		Fmt.arg(args9[3], impl2.fmt),
+		Fmt.arg(args9[4], impl2.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"[",
+		"] [",
+		"] [",
+		"] [",
+		"] [",
+		"]\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: "+",
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: true,
+			width: 8,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: "left",
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: 8,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let text: RustString = RustString.new();
+	const try_: Result<undefined, FmtError> = RustString.writeString(ref(() => {
+		return text;
+	}, (value: RustString) => {
+		text = value;
+	}), Fmt.compose(["1-2"], [], []));
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	const stringWriter: Ref<RustString> = ref(() => {
+		return text;
+	}, (value2: RustString) => {
+		text = value2;
+	});
+	stringWriter.v = RustString.pushStr(stringWriter.v, "!");
+	const try_2: Result<undefined, FmtError> = Fmt.OK_UNIT;
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	try_2.value;
+	const stringWriter2: Ref<RustString> = ref(() => {
+		return text;
+	}, (value3: RustString) => {
+		text = value3;
+	});
+	stringWriter2.v = RustString.push(stringWriter2.v, "?");
+	const try_3: Result<undefined, FmtError> = Fmt.OK_UNIT;
+	if (!try_3.ok) {
+		return err(try_3.error);
+	}
+	try_3.value;
+	const try_4: Result<undefined, FmtError> = RustString.writeString(ref(() => {
+		return text;
+	}, (value4: RustString) => {
+		text = value4;
+	}), Fmt.compose([" done\n"], [], []));
+	if (!try_4.ok) {
+		return err(try_4.error);
+	}
+	try_4.value;
+	let v6!: Arguments;
+	const args11: [RustString] = [text] satisfies [RustString];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", ""], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Option<string>, Option<string>] = [Fmt.asStr(Fmt.compose(["plain"], [], [])), Fmt.asStr(Fmt.compose(["1"], [], []))] satisfies [Option<string>, Option<string>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args13[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return ok(void 0);
+}
+function escapes(): undefined {
+	let v!: Arguments;
+	const args: [ArrayIter<string>, ArrayIter<string>, ArrayIter<string>] = [
+		Char.escapeDebug("\n"),
+		Char.escapeDebug("é"),
+		Char.escapeDebug("́")
+	] satisfies [ArrayIter<string>, ArrayIter<string>, ArrayIter<string>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Char.DisplayEscapeDebug.fmt),
+		Fmt.arg(args[1], Char.DisplayEscapeDebug.fmt),
+		Fmt.arg(args[2], Char.DisplayEscapeDebug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [ArrayIter<string>, ArrayIter<string>] = [Char.escapeDebug("q"), Char.escapeDebug("	")] satisfies [ArrayIter<string>, ArrayIter<string>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Char.DisplayEscapeDebug.fmt), Fmt.arg(args3[1], Char.DisplayEscapeDebug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"[",
+		"] [",
+		"]\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 6,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 6,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let literal: ArrayIter<string> = Char.escapeDebug("a");
+	let v3!: Arguments;
+	const args5: [Option<string>, [number | bigint, Option<number | bigint>], ArrayIter<string>] = [
+		Iter.next(literal),
+		IntegerCrossing.pair(Iter.sizeHint(literal), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}, (crossed2) => {
+			return Option.map(crossed2, (crossed3) => {
+				return IntegerCrossing.wideHybrid(crossed3);
+			});
+		}),
+		literal
+	] satisfies [Option<string>, [number | bigint, Option<number | bigint>], ArrayIter<string>];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Option.Debug(Char.Debug).fmt),
+		Fmt.arg(args5[2], Char.DisplayEscapeDebug.fmt),
+		Fmt.arg(args5[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" [",
+		"] ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<string>, ArrayIter<string>] = [Iter.next(literal), literal] satisfies [Option<string>, ArrayIter<string>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args7[1], Char.DisplayEscapeDebug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" [",
+		"]\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let escaped: ArrayIter<string> = Char.escapeDebug("\"");
+	let v5!: Arguments;
+	const args9: [Option<string>, [number | bigint, Option<number | bigint>], ArrayIter<string>] = [
+		Iter.next(escaped),
+		IntegerCrossing.pair(Iter.sizeHint(escaped), (crossed4) => {
+			return IntegerCrossing.wideHybrid(crossed4);
+		}, (crossed5) => {
+			return Option.map(crossed5, (crossed6) => {
+				return IntegerCrossing.wideHybrid(crossed6);
+			});
+		}),
+		escaped
+	] satisfies [Option<string>, [number | bigint, Option<number | bigint>], ArrayIter<string>];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Option.Debug(Char.Debug).fmt),
+		Fmt.arg(args9[2], Char.DisplayEscapeDebug.fmt),
+		Fmt.arg(args9[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" [",
+		"] ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	const copy: ArrayIter<string> = Iter.cloneArray<string>().clone(escaped);
+	let v6!: Arguments;
+	const args11: [Option<string>, ArrayIter<string>, ArrayIter<string>] = [
+		Iter.next(escaped),
+		escaped,
+		copy
+	] satisfies [Option<string>, ArrayIter<string>, ArrayIter<string>];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Option.Debug(Char.Debug).fmt),
+		Fmt.arg(args11[1], Char.DisplayEscapeDebug.fmt),
+		Fmt.arg(args11[2], Char.DisplayEscapeDebug.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" [",
+		"] [",
+		"]\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let text: FlatMapIter<string, Iterable<string>, string> = Str.escapeDebug("a\"b\n");
+	let v7!: Arguments;
+	const args13: [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>] = [IntegerCrossing.pair(Iter.sizeHint(text), (crossed7) => {
+		return IntegerCrossing.wideHybrid(crossed7);
+	}, (crossed8) => {
+		return Option.map(crossed8, (crossed9) => {
+			return IntegerCrossing.wideHybrid(crossed9);
+		});
+	}), text] satisfies [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
+	const args14: Argument[] = [Fmt.arg(args13[1], Str.DisplayEscapeDebug.fmt), Fmt.arg(args13[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	Iter.next(text);
+	Iter.next(text);
+	let v8!: Arguments;
+	const args15: [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>] = [IntegerCrossing.pair(Iter.sizeHint(text), (crossed10) => {
+		return IntegerCrossing.wideHybrid(crossed10);
+	}, (crossed11) => {
+		return Option.map(crossed11, (crossed12) => {
+			return IntegerCrossing.wideHybrid(crossed12);
+		});
+	}), text] satisfies [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
+	const args16: Argument[] = [Fmt.arg(args15[1], Str.DisplayEscapeDebug.fmt), Fmt.arg(args15[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"[",
+		"] ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const rest: FlatMapIter<string, Iterable<string>, string> = Str.cloneEscapeDebug().clone(text);
+	let v9!: Arguments;
+	const args17: [RustString, [number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>, FlatMapIter<string, Iterable<string>, string>] = [
+		RustString.collectChars(text),
+		IntegerCrossing.pair(Iter.sizeHint(rest), (crossed13) => {
+			return IntegerCrossing.wideHybrid(crossed13);
+		}, (crossed14) => {
+			return Option.map(crossed14, (crossed15) => {
+				return IntegerCrossing.wideHybrid(crossed15);
+			});
+		}),
+		Str.escapeDebug("x	y"),
+		rest
+	] satisfies [RustString, [number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>, FlatMapIter<string, Iterable<string>, string>];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], RustString.Debug.fmt),
+		Fmt.arg(args17[3], Str.DisplayEscapeDebug.fmt),
+		Fmt.arg(args17[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt),
+		Fmt.arg(args17[2], Str.DisplayEscapeDebug.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" [",
+		"] ",
+		" [",
+		"]\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 9,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	return;
+}
+function enums(): undefined {
+	let v!: Arguments;
+	const args: [Pair, Pair] = [("Left" satisfies Pair) as Pair, ("Right" satisfies Pair) as Pair] satisfies [Pair, Pair];
+	const args2: Argument[] = [Fmt.arg(args[0], impl6.fmt), Fmt.arg(args[1], impl6.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	loop: for (const item of [
+		("Sunday" satisfies Weekday) as Weekday,
+		("Monday" satisfies Weekday) as Weekday,
+		("Tuesday" satisfies Weekday) as Weekday,
+		("Wednesday" satisfies Weekday) as Weekday,
+		("Thursday" satisfies Weekday) as Weekday,
+		("Friday" satisfies Weekday) as Weekday,
+		("Saturday" satisfies Weekday) as Weekday
+	] satisfies Weekday[]) {
+		const day: Weekday = item;
+		let v2!: Arguments;
+		const args3: [Weekday] = [day] satisfies [Weekday];
+		const args4: Argument[] = [Fmt.arg(args3[0], impl10.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" [",
+			"] [",
+			"]\n"
+		], args4, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 0,
+				fill: " ",
+				align: "right",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 12,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 0,
+				fill: " ",
+				align: "left",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 12,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v2);
+	}
+	let v3!: Arguments;
+	const args5: [Named, Named, Named] = [
+		("Ä" satisfies Named) as Named,
+		("Ünïcode" satisfies Named) as Named,
+		("Ascii" satisfies Named) as Named
+	] satisfies [Named, Named, Named];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], impl14.fmt),
+		Fmt.arg(args5[1], impl14.fmt),
+		Fmt.arg(args5[2], impl14.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [[Weekday, Pair]] = [[("Friday" satisfies Weekday) as Weekday, ("Left" satisfies Pair) as Pair] satisfies [Weekday, Pair]] satisfies [[Weekday, Pair]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[Weekday, Pair]>([impl10, impl6]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+export function main(): undefined {
+	floats();
+	let error!: FmtError;
+	let patternValue: Result<undefined, FmtError> = formatterState();
+	if (true && !patternValue.ok && (error = patternValue.error, true)) {
+		let v!: Arguments;
+		const args: [FmtError] = [error] satisfies [FmtError];
+		const args2: Argument[] = [Fmt.arg(args[0], FmtError.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["unexpected ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	escapes();
+	enums();
+	return;
+}
+export const impl0 = { fmt: (arg0: Flags, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Letters, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = { fmt: (arg0: Number_, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl4 = { clone: (arg0: Pair, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl5 = { clone: (value: Pair): Pair => {
+	return value;
+} };
+export const impl6 = { fmt: (arg0: Pair, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl8 = { clone: (arg0: Weekday, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl9 = { clone: (value: Weekday): Weekday => {
+	return value;
+} };
+export const impl10 = { fmt: (arg0: Weekday, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export const impl12 = { clone: (arg0: Named, _at?: Location) => {
+	return clone3(arg0);
+} };
+export const impl13 = { clone: (value: Named): Named => {
+	return value;
+} };
+export const impl14 = { fmt: (arg0: Named, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };

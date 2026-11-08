@@ -29,7 +29,7 @@ private enum PanicsOnItsFirstPoll: FutureWitness {
     static func poll(_ future: MutRef<Int32>, _ context: Context) -> Poll<Int32> {
         future.value += 1
         if future.value == 1 {
-            throw Panic("first poll", at: testPanicLocation)
+            fatalError("rydshift: a panic that unwinds, in a program that aborts on one: \(Panic("first poll", at: testPanicLocation))")
         }
         return .ready(future.value)
     }
@@ -49,9 +49,9 @@ private enum CountsPolls: FutureWitness {
     var value = Int32(0)
     let place = MutRef(get: { value }, set: { written in value = written })
     let future = Future.lending(CountsPolls.self, place)
-    #expect(try future.poll(Context(fromWaker: Waker.noop)).readyValue == 1)
-    try future.drop()
+    #expect(future.poll(Context(fromWaker: Waker.noop)).readyValue == 1)
+    future.drop()
     #expect(value == 1)
-    try Future<Int32>.observing(value).drop()
+    Future<Int32>.observing(value).drop()
     #expect(value == 1)
 }

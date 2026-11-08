@@ -52,6 +52,6 @@ describe("Location", () => {
 	it("writes Rust's Display and Debug", () => {
 		const location = at("src/main.rs", 12, 5);
 		expect(rendered(location, DisplayLocation)).toBe("src/main.rs:12:5");
-		expect(rendered(location, DebugLocation)).toBe('Location { file: "src/main.rs", line: 12, col: 5 }');
+		expect(rendered(location, DebugLocation)).toBe('Location { file: "src/main.rs", line: 12, column: 5 }');
 	});
 });

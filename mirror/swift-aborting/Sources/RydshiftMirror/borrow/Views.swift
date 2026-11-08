@@ -58,11 +58,15 @@ public enum Itself<Held>: AsRefWitness, BorrowWitness, DerefWitness {
     public static func deref(_ value: Held) -> Held { value }
 }
 
-/// `impl<T> BorrowMut<T> for T` of a value Swift holds in its place: the place.
-public enum LentPlace<Held>: BorrowMutWitness, DerefMutWitness {
+/// `impl<T> AsMut<T> for T` and `BorrowMut<T> for T` of a value Swift holds in its place: the
+/// place.
+public enum LentPlace<Held>: AsMutWitness, BorrowMutWitness, DerefMutWitness {
     public typealias Value = Held
     public typealias Lent = MutRef<Held>
     public typealias Bound0 = Itself<Held>
+
+    @inlinable
+    public static func asMut(_ value: MutRef<Held>) -> MutRef<Held> { value }
 
     @inlinable
     public static func borrowMut(_ value: MutRef<Held>) -> MutRef<Held> { value }
@@ -85,13 +89,18 @@ public enum LentHeld<Held>: BorrowMutWitness, DerefMutWitness {
     public static func derefMut(_ value: MutRef<Held>) -> Held { value.value }
 }
 
-/// `impl<T> Borrow<T> for &mut T` of a value Swift holds in its place: what the place holds.
-public enum BorrowedThrough<Held>: BorrowWitness {
+/// `impl<T> Borrow<T> for &mut T` and `Deref` of `&mut T` of a value Swift holds in its place:
+/// what the place holds.
+public enum BorrowedThrough<Held>: BorrowWitness, DerefWitness {
     public typealias Value = MutRef<Held>
     public typealias Borrowed = Held
+    public typealias Target = Held
 
     @inlinable
     public static func borrow(_ value: MutRef<Held>) -> Held { value.value }
+
+    @inlinable
+    public static func deref(_ value: MutRef<Held>) -> Held { value.value }
 }
 
 /// `impl<T> BorrowMut<T> for &mut T` of a value Swift holds in its place: the place it borrows.
@@ -225,15 +234,37 @@ extension Arrays {
 }
 
 extension Box {
-    /// `AsRef<T>`, `Borrow<T>` and `Deref` of a box: what it holds.
-    public enum Contents: AsRefWitness, BorrowWitness, DerefWitness {
+    /// `AsRef<T>`, `AsMut<T>`, `Borrow<T>`, `BorrowMut<T>` and `Deref` of a box: what it holds.
+    public enum Contents: AsRefWitness, AsMutWitness, BorrowWitness, BorrowMutWitness, DerefWitness {
         public typealias Value = Box<T>
         public typealias Target = T
+        public typealias Lent = MutRef<T>
         public typealias Borrowed = T
+        public typealias Bound0 = Contents
 
         public static func asRef(_ value: Box<T>) -> T { value.value }
         public static func borrow(_ value: Box<T>) -> T { value.value }
         public static func deref(_ value: Box<T>) -> T { value.value }
+
+        public static func asMut(_ value: Box<T>) -> MutRef<T> {
+            contents(value)
+        }
+
+        public static func asMut(_ value: MutRef<Box<T>>) -> MutRef<T> {
+            contents(value.value)
+        }
+
+        public static func borrowMut(_ value: Box<T>) -> MutRef<T> {
+            contents(value)
+        }
+
+        public static func borrowMut(_ value: MutRef<Box<T>>) -> MutRef<T> {
+            contents(value.value)
+        }
+
+        private static func contents(_ boxed: Box<T>) -> MutRef<T> {
+            return MutRef(get: { boxed.value }, set: { boxed.value = $0 })
+        }
     }
 }
 

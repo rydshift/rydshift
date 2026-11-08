@@ -94,6 +94,15 @@ impl SwiftCodegen<'_> {
     ) -> Option<SwiftType> {
         let held = &proof.trait_ref.self_ty;
         let target = self.library_argument(proof, span)?;
+        let declared_target = proof
+            .declared_trait_ref
+            .as_ref()
+            .and_then(|declared| declared.arguments.first());
+        let generic_target = matches!(
+            declared_target,
+            Some(Type::Parameter(_) | Type::Projection { .. })
+        );
+        let lends_held = mutable_reference_is_object(declared_target.unwrap_or(target));
         let swift = |ty: &Type| self.swift_type(ty, Some(span));
         let unsupported = || {
             self.unsupported(
@@ -107,11 +116,7 @@ impl SwiftCodegen<'_> {
                 ViewTrait::AsRef | ViewTrait::Borrow => {
                     runtime_type(Runtime::Itself, vec![swift(held)?])
                 }
-                // A mutable slice is a window of what holds it, which no place of a slice is.
-                ViewTrait::AsMut | ViewTrait::BorrowMut if matches!(held, Type::Slice(_)) => {
-                    return unsupported();
-                }
-                ViewTrait::AsMut | ViewTrait::BorrowMut if mutable_reference_is_object(held) => {
+                ViewTrait::AsMut | ViewTrait::BorrowMut if lends_held => {
                     runtime_type(Runtime::LentHeld, vec![swift(held)?])
                 }
                 ViewTrait::AsMut | ViewTrait::BorrowMut => {
@@ -119,16 +124,63 @@ impl SwiftCodegen<'_> {
                 }
             });
         }
+        // A mutable slice is the window it is: read as its elements, and lent again as itself.
+        if let Type::Reference {
+            mutable: true,
+            pointee,
+        } = held
+            && let Type::Slice(element) = &**pointee
+            && **pointee == *target
+        {
+            let member = match view {
+                ViewTrait::AsRef | ViewTrait::Borrow => "Shared",
+                ViewTrait::AsMut | ViewTrait::BorrowMut if generic_target => "GenericLent",
+                ViewTrait::AsMut | ViewTrait::BorrowMut => "Lent",
+            };
+            return Some(
+                runtime_type(Runtime::MutSlice, vec![swift(element)?]).member(member, Vec::new()),
+            );
+        }
         if let Type::Reference { mutable, pointee } = held {
             // Swift holds the reference as what it refers to where it is shared, or where that
             // is an object of the runtime's.
-            let as_value = !*mutable || mutable_reference_is_object(pointee);
+            let represented_pointee = proof
+                .declared_trait_ref
+                .as_ref()
+                .and_then(|declared| match &declared.self_ty {
+                    Type::Reference { pointee, .. } => Some(&**pointee),
+                    Type::Unit
+                    | Type::Never
+                    | Type::Bool
+                    | Type::Char
+                    | Type::Str
+                    | Type::Int(_)
+                    | Type::Float(_)
+                    | Type::Slice(_)
+                    | Type::Array { .. }
+                    | Type::Tuple(_)
+                    | Type::Function { .. }
+                    | Type::TraitObject(_)
+                    | Type::Adt(..)
+                    | Type::Std(..)
+                    | Type::Parameter(_)
+                    | Type::Projection { .. }
+                    | Type::Host(_) => None,
+                })
+                .unwrap_or(pointee);
+            let as_value = !*mutable || mutable_reference_is_object(represented_pointee);
             // What forwards to the impl of what the reference refers to.
             let forwarded = || -> Option<SwiftType> {
                 let Some(inner) = proof.nested.first() else {
                     return unsupported();
                 };
-                self.witness_type(inner, span)
+                let mut inner = inner.clone();
+                if let Some(declared) = &proof.declared_trait_ref {
+                    let mut nested_declared = (**declared).clone();
+                    nested_declared.self_ty = inner.trait_ref.self_ty.clone();
+                    inner.declared_trait_ref = Some(Box::new(nested_declared));
+                }
+                self.witness_type(&inner, span)
             };
             return match view {
                 ViewTrait::AsRef if as_value => forwarded(),
@@ -139,7 +191,12 @@ impl SwiftCodegen<'_> {
                     Some(runtime_type(Runtime::BorrowedThrough, vec![swift(target)?]))
                 }
                 ViewTrait::BorrowMut if *mutable && as_value && **pointee == *target => {
-                    Some(runtime_type(Runtime::LentHeld, vec![swift(held)?]))
+                    let runtime = if lends_held {
+                        Runtime::LentHeld
+                    } else {
+                        Runtime::LentPlace
+                    };
+                    Some(runtime_type(runtime, vec![swift(held)?]))
                 }
                 ViewTrait::BorrowMut if *mutable && **pointee == *target => {
                     Some(runtime_type(Runtime::LentThrough, vec![swift(target)?]))
@@ -163,13 +220,23 @@ impl SwiftCodegen<'_> {
             (ViewTrait::AsRef | ViewTrait::Borrow, Viewed::Contents) => "Contents",
             (ViewTrait::AsMut | ViewTrait::BorrowMut, Viewed::Elements) => "AsMutSlice",
             (ViewTrait::AsMut | ViewTrait::BorrowMut, Viewed::Text) => "AsMutStr",
-            (ViewTrait::AsMut | ViewTrait::BorrowMut, Viewed::Contents)
-                if runtime == Runtime::Box =>
-            {
-                "Contents"
+            // A box lends the place of what it holds, a window of it where that is a slice.
+            (ViewTrait::AsMut | ViewTrait::BorrowMut, Viewed::Contents) => {
+                let Some(contents) = part else {
+                    return unsupported();
+                };
+                let box_type = runtime_type(runtime, vec![swift(contents)?]);
+                return Some(if let Type::Slice(element) = contents {
+                    box_type.member("AsMutSlice", vec![swift(element)?])
+                } else if lends_held {
+                    box_type.member("AsMutHeld", Vec::new())
+                } else {
+                    box_type.member("AsMutPlace", Vec::new())
+                });
             }
-            (ViewTrait::Borrow | ViewTrait::AsMut | ViewTrait::BorrowMut, Viewed::Bytes)
-            | (ViewTrait::AsMut | ViewTrait::BorrowMut, Viewed::Contents) => return unsupported(),
+            (ViewTrait::Borrow | ViewTrait::AsMut | ViewTrait::BorrowMut, Viewed::Bytes) => {
+                return unsupported();
+            }
         };
         let arguments = match part {
             Some(part) => vec![swift(part)?],
@@ -186,47 +253,68 @@ impl SwiftCodegen<'_> {
                 "the standard library's `Deref` of this type handed on as a witness",
             )
         };
-        // A reference Swift holds as what it refers to is that.
+        // A reference Swift holds as what it refers to is that; a mutable slice reads its
+        // elements, and any other `&mut` what its place holds.
         if let Type::Reference { mutable, pointee } = held {
-            if *mutable && !mutable_reference_is_object(pointee) {
+            if *mutable && let Type::Slice(element) = &**pointee {
                 return Some(
-                    runtime_type(Runtime::MutRef, vec![self.swift_type(pointee, Some(span))?])
-                        .member("Deref", Vec::new()),
+                    runtime_type(
+                        Runtime::MutSlice,
+                        vec![self.swift_type(element, Some(span))?],
+                    )
+                    .member("Shared", Vec::new()),
                 );
             }
+            let runtime = if *mutable && !mutable_reference_is_object(pointee) {
+                Runtime::BorrowedThrough
+            } else {
+                Runtime::Itself
+            };
             return Some(runtime_type(
-                Runtime::Itself,
+                runtime,
                 vec![self.swift_type(pointee, Some(span))?],
             ));
         }
-        if let Type::Std(StdType::Pin, arguments) = held
-            && let Some(pinned) = arguments.first()
-        {
-            return self.deref_witness(pinned, span);
-        }
-        if let Type::Std(
-            StdType::Ref
-            | StdType::RefMut
-            | StdType::MutexGuard
-            | StdType::RwLockReadGuard
-            | StdType::RwLockWriteGuard
-            | StdType::PeekMut,
-            arguments,
-        ) = held
-            && !arguments.is_empty()
-        {
-            return Some(
-                self.swift_type(held, Some(span))?
-                    .member("Deref", Vec::new()),
-            );
-        }
-        if let Type::Std(StdType::ManuallyDrop, arguments) = held
-            && let Some(inner) = arguments.first()
-        {
-            return Some(runtime_type(
-                Runtime::Itself,
-                vec![self.swift_type(inner, Some(span))?],
-            ));
+        // A guard reads what it lends; Swift holds a `ManuallyDrop` as the value it holds.
+        match held {
+            Type::Std(
+                StdType::Ref
+                | StdType::RefMut
+                | StdType::MutexGuard
+                | StdType::RwLockReadGuard
+                | StdType::RwLockWriteGuard
+                | StdType::PeekMut,
+                _,
+            ) => {
+                return Some(
+                    self.swift_type(held, Some(span))?
+                        .member("Deref", Vec::new()),
+                );
+            }
+            Type::Std(StdType::ManuallyDrop, arguments) if let Some(inner) = arguments.first() => {
+                return Some(runtime_type(
+                    Runtime::Itself,
+                    vec![self.swift_type(inner, Some(span))?],
+                ));
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => {}
         }
         if let Type::Std(StdType::AssertUnwindSafe, arguments) = held
             && crate::types::erased_assertion(held)

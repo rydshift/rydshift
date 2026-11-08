@@ -1,7 +1,7 @@
 //! The platform's values the crate declares a type for, field by field or variant by variant:
 //! an enumeration's strings, a dictionary's members and a union's alternatives.
 
-use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator};
 use rydshift_ir::host::web::{
     Conversion, DictionaryMember, EnumerationValue, UnionTest, UnionVariant,
 };
@@ -67,6 +67,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut required = Vec::new();
         let mut parts = Vec::new();
         for member in members {
+            if matches!(member.conversion, Conversion::Token(_)) {
+                continue;
+            }
             let key = self.field_key(adt, 0, member.field, span);
             let field_ty = self.field_type(adt, member.field);
             let field = || js.member(js.ident(dictionary), &key);
@@ -184,40 +187,83 @@ impl<'a> TsCodegen<'_, 'a> {
             self.browser(BrowserFunction::Unmatched),
             [js.ident(union), js.string(&self.adt_name(adt))],
         );
-        variants
-            .iter()
-            .zip(definitions)
-            .enumerate()
-            .rev()
-            .fold(unmatched, |otherwise, (index, (variant, definition))| {
-                let key = self.field_key(adt, index, 0, span);
-                let held_ty = definition.fields.first().map_or(Type::Unit, |field| field.ty.clone());
+        // WebIDL checks every member's test in its own order, whichever variant it is of.
+        let mut tested = Vec::new();
+        for (index, (variant, definition)) in variants.iter().zip(definitions).enumerate() {
+            let key = self.field_key(adt, index, 0, span);
+            let held_ty = definition
+                .fields
+                .first()
+                .map_or(Type::Unit, |field| field.ty.clone());
+            for test in &variant.tests {
                 let value = js.object([
-                    (AdtField::Tag.as_str().to_string(), js.string(&definition.name)),
                     (
-                        key,
+                        AdtField::Tag.as_str().to_string(),
+                        js.string(&definition.name),
+                    ),
+                    (
+                        key.clone(),
                         self.received(js.ident(union), &variant.conversion, &held_ty, span),
                     ),
                 ]);
-                let Some(test) = &variant.test else {
-                    return self.rejected(
-                        span,
-                        "rydshift: the platform gives a union with a variant that cannot be told apart",
-                    );
-                };
-                js.conditional(self.union_test(js.ident(union), test), value, otherwise)
+                tested.push((test, self.union_test(union, test), value));
+            }
+        }
+        tested.sort_by_key(|(test, _, _)| *test);
+        tested
+            .into_iter()
+            .rev()
+            .fold(unmatched, |otherwise, (_, test, value)| match test {
+                Some(test) => js.conditional(test, value, otherwise),
+                None => value,
             })
     }
 
-    fn union_test(&self, value: JsExpression<'a>, test: &UnionTest) -> JsExpression<'a> {
+    /// The check of `test`, or `None` for a test every value passes.
+    fn union_test(&self, value: &str, test: &UnionTest) -> Option<JsExpression<'a>> {
         let js = &self.js;
-        match test {
-            UnionTest::InstanceOf(interface) => self.is_instance(value, interface),
-            UnionTest::TypeOf(kind) => js.binary(
-                js.type_of(value),
+        Some(match test {
+            UnionTest::Undefined => js.binary(
+                js.ident(value),
                 BinaryOperator::StrictEquality,
-                js.string(kind),
+                js.undefined(),
             ),
-        }
+            UnionTest::Nullish => js.logical(
+                js.binary(js.ident(value), BinaryOperator::StrictEquality, js.null()),
+                LogicalOperator::Or,
+                js.binary(
+                    js.ident(value),
+                    BinaryOperator::StrictEquality,
+                    js.undefined(),
+                ),
+            ),
+            UnionTest::InstanceOf(interface) => self.is_instance(js.ident(value), interface),
+            UnionTest::Buffer => {
+                js.call(self.browser(BrowserFunction::IsBuffer), [js.ident(value)])
+            }
+            UnionTest::Callable => js.binary(
+                js.type_of(js.ident(value)),
+                BinaryOperator::StrictEquality,
+                js.string("function"),
+            ),
+            UnionTest::Iterable => {
+                js.call(self.browser(BrowserFunction::IsSequence), [js.ident(value)])
+            }
+            UnionTest::Object => js.logical(
+                js.binary(
+                    js.type_of(js.ident(value)),
+                    BinaryOperator::StrictEquality,
+                    js.string("object"),
+                ),
+                LogicalOperator::And,
+                js.binary(js.ident(value), BinaryOperator::StrictInequality, js.null()),
+            ),
+            UnionTest::TypeOf(primitive) => js.binary(
+                js.type_of(js.ident(value)),
+                BinaryOperator::StrictEquality,
+                js.string(primitive.as_str()),
+            ),
+            UnionTest::Any => return None,
+        })
     }
 }

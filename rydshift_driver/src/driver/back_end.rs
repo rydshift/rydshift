@@ -16,7 +16,9 @@ use rydshift_ir::plugin::{
     Answer, CheckIsland, Envelope, Generate, IR_VERSION, Installed, Options, PackageRequest,
     Request, ask,
 };
-use rydshift_ir::plugin::{HOME_ENV, INSTALLED_FILE};
+use rydshift_ir::plugin::{INSTALLED_FILE, home};
+
+use super::island::toolchain::spec::widened;
 
 /// The plugin a build generates with, as a path to its executable.
 pub(super) const PLUGIN_ENV: &str = "RYDSHIFT_PLUGIN";
@@ -103,12 +105,7 @@ impl Plugin {
 
 /// The executable of the plugin installed for the back end `name`, under the launcher's home.
 fn installed(name: &str) -> Result<PathBuf, String> {
-    let Some(home) = std::env::var_os(HOME_ENV) else {
-        return Err(format!(
-            "rydshift: the driver was run without the home the launcher keeps its plugins in: run it through `cargo rydshift`, or name the plugin of `{name}` with {PLUGIN_ENV}"
-        ));
-    };
-    let file = Path::new(&home).join(INSTALLED_FILE);
+    let file = home()?.join(INSTALLED_FILE);
     let installed: Installed = match std::fs::read_to_string(&file) {
         Ok(text) => toml::from_str(&text).map_err(|error| {
             format!(
@@ -226,8 +223,8 @@ pub(super) fn named_capabilities(plugin: &Plugin, name: &str) -> Result<Capabili
 }
 
 /// The capabilities of `back_end`, built against the `rydshift_ir` of the driver, each target it
-/// compiles islands for one rustc knows, with the pointers rustc says it has: an island
-/// function's integers cross by that width.
+/// compiles islands for one rustc knows, with the pointers rustc says it has, or one the driver
+/// makes of such a target: an island function's integers cross by that width.
 pub(super) fn capabilities(back_end: &dyn Codegen) -> Result<Capabilities, String> {
     let capabilities = back_end.capabilities()?;
     if capabilities.ir_version != IR_VERSION {
@@ -245,6 +242,9 @@ pub(super) fn capabilities(back_end: &dyn Codegen) -> Result<Capabilities, Strin
 }
 
 fn held_to_rustc(target: &IslandTarget) -> Result<(), String> {
+    if let Some(base) = &target.widens {
+        return widened(target, base).map(drop);
+    }
     let sysroot = Sysroot::new(None).default;
     let (known, _) = Target::search(&TargetTuple::from_tuple(&target.triple), &sysroot, true)
         .map_err(|error| {

@@ -1,5 +1,11 @@
 # The Swift runtime
 
+An `Owning` callable exposes drop glue for generic containers that hold its erased type. Layout
+queries construct checked array layouts and return `Err(())` when their size exceeds Rust's
+`isize::MAX` limit.
+`Location` debug output names its source-coordinate field `column`, matching the pinned standard
+library.
+
 `RydshiftApple.Bridge` converts `Unicode.Scalar` and Swift `Character` at Apple binding
 boundaries, rejecting a grapheme made of more than one scalar as no Rust `char`.
 
@@ -66,7 +72,8 @@ closures run on the items and in the order Rust's do, and says whether it is `Tr
 how it may be read by position (`Access`, Rust's `TrustedRandomAccess`), which choose the
 paths Rust's `zip`, `eq` and `collect` take; a tuple clone witness whose fields have glue pairs
 each field's clone witness with that glue, recording completed clones and dropping them last
-first if a later clone panics (`lang/Tuples.swift`). `Iter` keeps an optional exchanged iterator behind
+first if a later clone panics (`lang/Tuples.swift`). Standard iterator clones preserve owned
+values, borrowed positions, string-search state, and the peeks held by set operations. `Iter` keeps an optional exchanged iterator behind
 its stable identity: `mem::replace`, `mem::swap`, and an escaping generic `&mut T` can move any
 concrete iterator through erased `Iter<Item>` without a downcast, while the returned iterator
 continues the old state through a proxy; a type's `Hash` is its `HashWitness`, handed the

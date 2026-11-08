@@ -3,8 +3,11 @@
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{EarlyBinder, GenericArgsRef, TypeVisitableExt};
+use rustc_middle::ty::{
+    ConstKind, EarlyBinder, GenericArgKind, GenericArgsRef, Ty, TyKind, TypeVisitableExt,
+};
 use rydshift_ir::layout::{ArgumentLayout, Layouts};
+use rydshift_ir::link::NeedKind;
 
 use super::{LayoutNeed, Needs, below};
 use crate::resolve::Resolver;
@@ -91,19 +94,84 @@ impl<'tcx> Resolver<'tcx> {
         })
     }
 
-    /// What a member's function needs that the record holds, in the impl's generics.
+    /// The type parameters a need of `function`, a method of an impl, is built from, where
+    /// neither the impl's record nor a call through its trait knows it whole: built from the
+    /// impl's parameters and its own both, or from its own where a linked trait's crate requires
+    /// it of no call. Generic code is handed its layout from the program's table, keyed by their
+    /// identities, which the record and the call each hand: every call of a method of a trait
+    /// other crates implement hands its own type parameters' (`exported_requirements`).
+    pub(super) fn tabled_parameters(
+        &self,
+        function: DefId,
+        need: LayoutNeed<'tcx>,
+        requirements: &Needs<'tcx>,
+    ) -> Option<Vec<Ty<'tcx>>> {
+        let parent = self.tcx.generics_of(function).parent_count;
+        if below(need.ty, parent) || self.tcx.impl_of_assoc(function).is_none() {
+            return None;
+        }
+        if let Some((method, required)) = self.requirement_of(function, need) {
+            let unrequired = !method.is_local()
+                && self
+                    .requirements_of(method, requirements)
+                    .is_ok_and(|known| known.iter().all(|known| known.ty != required.ty));
+            if !unrequired {
+                return None;
+            }
+        }
+        // A const parameter keys it as `[(); N]`, a type whose identity is a function of `N`.
+        let mut parameters = Vec::new();
+        for part in need.ty.walk() {
+            let parameter = match part.kind() {
+                GenericArgKind::Type(ty) if matches!(ty.kind(), TyKind::Param(_)) => ty,
+                GenericArgKind::Const(constant)
+                    if matches!(constant.kind(), ConstKind::Param(_)) =>
+                {
+                    Ty::new_array_with_const_len(self.tcx, self.tcx.types.unit, constant)
+                }
+                GenericArgKind::Type(_)
+                | GenericArgKind::Const(_)
+                | GenericArgKind::Lifetime(_) => {
+                    continue;
+                }
+            };
+            if !parameters.contains(&parameter) {
+                parameters.push(parameter);
+            }
+        }
+        Some(parameters)
+    }
+
+    /// What a member's function needs that the record holds, in the impl's generics: of what
+    /// is handed from the table, the identities of the impl's parameters it is keyed by.
     pub(super) fn member_needs(
         &self,
         record: &Record<'tcx>,
         member: &Member<'tcx>,
-        needs: &Needs<'tcx>,
+        (needs, requirements): (&Needs<'tcx>, &Needs<'tcx>),
     ) -> Vec<LayoutNeed<'tcx>> {
         let Ok(needed) = self.needs_of(member.function, needs) else {
             return Vec::new();
         };
+        let parent = self.tcx.generics_of(member.function).parent_count;
         needed
             .into_iter()
-            .filter_map(|need| self.held(record, member, need))
+            .flat_map(
+                |need| match self.tabled_parameters(member.function, need, requirements) {
+                    Some(parameters) => parameters
+                        .into_iter()
+                        .filter(|parameter| below(*parameter, parent))
+                        .map(|ty| LayoutNeed {
+                            ty,
+                            kind: NeedKind::Whole,
+                        })
+                        .collect(),
+                    None => self
+                        .held(record, member, need)
+                        .into_iter()
+                        .collect::<Vec<_>>(),
+                },
+            )
             .filter(|need| need.ty.has_param())
             .collect()
     }
@@ -134,19 +202,75 @@ impl<'tcx> Resolver<'tcx> {
             };
             let handed = needed
                 .into_iter()
-                .map(|need| match self.held(record, member, need) {
-                    Some(held) => self
-                        .handed(record.implementation, held, needs, span)
-                        .unwrap_or(ArgumentLayout::Unknown),
-                    None => self
-                        .required_position(member.function, need, requirements)
-                        .map_or(ArgumentLayout::Unknown, ArgumentLayout::Requirement),
+                .map(|need| {
+                    if let Some(parameters) =
+                        self.tabled_parameters(member.function, need, requirements)
+                    {
+                        return self.tabled_member_layout(
+                            record,
+                            member.function,
+                            need.ty,
+                            parameters,
+                            (needs, requirements),
+                        );
+                    }
+                    match self.held(record, member, need) {
+                        Some(held) => self
+                            .handed(record.implementation, held, needs, span)
+                            .unwrap_or(ArgumentLayout::Unknown),
+                        None => self
+                            .required_position(member.function, need, requirements)
+                            .map_or(ArgumentLayout::Unknown, ArgumentLayout::Requirement),
+                    }
                 })
                 .collect();
             layouts
                 .members
                 .insert((implementation, function), layouts.sites.len());
             layouts.sites.push(handed);
+        }
+    }
+
+    /// What the record hands `function` for `ty`, which it is handed from the table, keyed by
+    /// `parameters`: the impl's, which the record holds, and the method's own, which the call
+    /// of the trait's method hands.
+    fn tabled_member_layout(
+        &self,
+        record: &Record<'tcx>,
+        function: DefId,
+        ty: Ty<'tcx>,
+        parameters: Vec<Ty<'tcx>>,
+        (needs, requirements): (&Needs<'tcx>, &Needs<'tcx>),
+    ) -> ArgumentLayout {
+        let parent = self.tcx.generics_of(function).parent_count;
+        let span = self.tcx.def_span(function);
+        let layouts = parameters
+            .iter()
+            .map(|parameter| {
+                let need = LayoutNeed {
+                    ty: *parameter,
+                    kind: NeedKind::Whole,
+                };
+                if below(*parameter, parent) {
+                    self.handed(record.implementation, need, needs, span)
+                } else {
+                    self.required_position(function, need, requirements)
+                        .map(ArgumentLayout::Requirement)
+                }
+            })
+            .collect::<Option<Vec<_>>>();
+        match layouts {
+            Some(layouts) => ArgumentLayout::Tabled(Box::new(
+                self.tabled_layout(function, ty, parameters, layouts),
+            )),
+            None => {
+                self.error_in(
+                    function,
+                    span,
+                    format!("rydshift: what keys the layout of `{ty}` in the program's table is not handed"),
+                );
+                ArgumentLayout::Unknown
+            }
         }
     }
 
@@ -166,8 +290,8 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// Reports the functions that need what nothing hands them, where it decides what they do:
-    /// a method of a trait's impl whose needs are built from its impl's parameters and its own
-    /// both, or from its own where its trait's crate requires them of no call.
+    /// a method of a trait's impl whose need is built from its own parameters where its trait's
+    /// crate requires them of no call, or from its impl's and its own and a const parameter.
     pub(super) fn reject_unhanded(
         &self,
         records: &[Record<'tcx>],
@@ -188,12 +312,15 @@ impl<'tcx> Resolver<'tcx> {
                         && self
                             .required_position(member.function, **need, requirements)
                             .is_none()
+                        && self
+                            .tabled_parameters(member.function, **need, requirements)
+                            .is_none()
                 }) {
                     self.error_in(
                         member.function,
                         tcx.def_span(member.function),
                         format!(
-                            "rydshift: this method is handed whole the layout of `{}`, built from its impl's type parameters and its own both, which neither its impl's record nor a call through its trait knows",
+                            "rydshift: this method is handed the layout of `{}`, which neither its impl's record nor a call through its trait hands",
                             own.ty
                         ),
                     );

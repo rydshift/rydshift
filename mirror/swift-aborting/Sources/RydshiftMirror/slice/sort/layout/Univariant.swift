@@ -132,7 +132,8 @@ extension RustLayout {
         if let reprAlign = repr.align { align = Swift.max(align, reprAlign) }
         let layout = RustLayout(
             size: aligned(offset, to: align), align: align, niche: largestNiche,
-            uninhabited: fields.contains { (field: RustLayout) in field.uninhabited })
+            uninhabited: fields.contains { (field: RustLayout) in field.uninhabited },
+            fieldOffsets: [offsets])
         return LaidVariant(layout: layout, offsets: offsets, order: order)
     }
 

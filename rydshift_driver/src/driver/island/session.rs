@@ -226,6 +226,8 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     args.push("-Zno-steal-thir".to_string());
     // A formatter lent to the island is made from the options the host hands over.
     args.push("-Zcrate-attr=feature(formatting_options)".to_string());
+    // The support's atomics of 128 bits are written by every crate of the island, weakly.
+    args.push("-Zcrate-attr=feature(linkage)".to_string());
     // The island compiles the code the analysis read.
     let platforms = match island_platforms() {
         Ok(platforms) => platforms,

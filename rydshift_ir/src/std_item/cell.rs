@@ -30,7 +30,10 @@ pub enum CellFunction {
     /// `RefCell::take`, leaving the default behind.
     RefCellTake,
     RefMutMap,
+    /// `Cell::get_mut`.
+    CellGetMut,
     MutexGetMut,
+    RwLockGetMut,
     /// The value behind a `Ref`.
     RefDeref,
     /// The value behind a `RefMut`, read.
@@ -63,10 +66,12 @@ impl CellFunction {
                 Some(Self::RcIntoInner)
             }
             "core::cell::Cell::take" => Some(Self::CellTake),
+            "core::cell::Cell::get_mut" => Some(Self::CellGetMut),
             "core::cell::RefCell::replace_with" => Some(Self::RefCellReplaceWith),
             "core::cell::RefCell::take" => Some(Self::RefCellTake),
             "core::cell::RefMut::map" => Some(Self::RefMutMap),
             "std::sync::poison::mutex::Mutex::get_mut" => Some(Self::MutexGetMut),
+            "std::sync::poison::rwlock::RwLock::get_mut" => Some(Self::RwLockGetMut),
             _ => None,
         }
     }

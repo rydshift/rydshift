@@ -13,6 +13,7 @@ use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::island::{CodecMethod, IslandMember, codec};
+use super::super::runtime::ordering::TraitRecordMember;
 use crate::runtime::javascript::AdtField;
 
 /// A parameter whose type is whatever it is handed to says.
@@ -22,6 +23,12 @@ pub(super) fn untyped<'a>(name: &str) -> JsParam<'a> {
         ty: None,
         optional: false,
     }
+}
+
+#[derive(Clone, Copy)]
+struct WireRecord<'ir> {
+    adt: &'ir Adt,
+    arguments: &'ir [Type],
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -48,17 +55,14 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The codec of the scalar `scalar`.
-    pub(super) fn scalar_wire(&self, scalar: Scalar, span: SpanId) -> JsExpression<'a> {
-        match codec(scalar, self.program.integers) {
-            Some(name) => self.runtime_member(RuntimeValue::Island, name),
-            None => self.uncrossed(span, &format!("a `{}`", scalar.rust_name())),
-        }
+    pub(super) fn scalar_wire(&self, scalar: Scalar) -> JsExpression<'a> {
+        self.runtime_member(RuntimeValue::Island, codec(scalar, self.program.integers))
     }
 
     /// The codec of a value of type `ty`.
     pub(crate) fn wire(&self, ty: &Type, span: SpanId) -> JsExpression<'a> {
         if let Some(scalar) = Scalar::of(ty) {
-            return self.scalar_wire(scalar, span);
+            return self.scalar_wire(scalar);
         }
         let first =
             |arguments: &[Type]| arguments.first().map(|argument| self.wire(argument, span));
@@ -88,6 +92,31 @@ impl<'a> TsCodegen<'_, 'a> {
                     .call(self.island_member(IslandMember::OwnedVec), [element]),
                 None => self.uncrossed(span, "a vector of nothing"),
             },
+            Type::Std(StdType::HashMap, arguments) => match arguments.as_slice() {
+                [key, value, Type::Std(StdType::RandomState, _)] => {
+                    let Some(key_hash) = self.fixed_trait_record(TraitRecordMember::Hash, key)
+                    else {
+                        return self
+                            .uncrossed(span, "a hash map whose key has no fixed hash record");
+                    };
+                    let Some(key_eq) = self.fixed_trait_record(TraitRecordMember::PartialEq, key)
+                    else {
+                        return self
+                            .uncrossed(span, "a hash map whose key has no fixed equality record");
+                    };
+                    self.js.call(
+                        self.island_member(IslandMember::HashMap),
+                        [
+                            self.wire(key, span),
+                            self.wire(value, span),
+                            key_hash,
+                            key_eq,
+                            self.table_group(),
+                        ],
+                    )
+                }
+                _ => self.uncrossed(span, "a hash map without its default randomized state"),
+            },
             Type::Array {
                 element,
                 length: ArrayLength::Constant(length),
@@ -112,12 +141,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 _ => self.uncrossed(span, "a result of other than two types"),
             },
             Type::Tuple(fields) => self.tuple_wire(ty, fields, span),
-            Type::Adt(symbol, arguments, _) if arguments.is_empty() => {
-                match self.index.adt(*symbol) {
-                    Some(adt) => self.record_wire(ty, adt, span),
-                    None => self.uncrossed(span, "a type the crate does not declare"),
-                }
-            }
+            Type::Adt(symbol, _, _) => match self.index.adt(*symbol) {
+                Some(adt) => self.record_wire(ty, adt, span),
+                None => self.uncrossed(span, "a type the crate does not declare"),
+            },
             Type::Never
             | Type::Bool
             | Type::Char
@@ -132,7 +159,6 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             | Type::Function { .. }
             | Type::TraitObject(_)
-            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Host(_) => self.uncrossed(span, "a value of a type with no bytes to cross as"),
         }
@@ -221,7 +247,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The statements that write the fields of a variant of `adt`, read off `value`.
     fn write_fields(
         &self,
-        adt: &Adt,
+        record: WireRecord<'_>,
         index: usize,
         variant: &Variant,
         writer: &str,
@@ -233,9 +259,14 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .enumerate()
             .map(|(field_index, field)| {
-                let key = self.field_key(adt.symbol, index, field_index, span);
+                let key = self.field_key(record.adt.symbol, index, field_index, span);
                 let part = self.js.member(self.js.ident(value), &key);
-                self.write_part(&field.ty, writer, part, span)
+                self.write_part(
+                    &record.adt.field_type(&field.ty, record.arguments),
+                    writer,
+                    part,
+                    span,
+                )
             })
             .collect()
     }
@@ -244,13 +275,14 @@ impl<'a> TsCodegen<'_, 'a> {
     /// carries the name of the variant.
     fn read_fields(
         &self,
-        adt: &Adt,
+        record: WireRecord<'_>,
         index: usize,
         variant: &Variant,
         reader: &str,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let is_enum = adt
+        let is_enum = record
+            .adt
             .fields()
             .is_some_and(|fields| fields.kind == AdtKind::Enum);
         let tag = is_enum.then(|| {
@@ -265,8 +297,12 @@ impl<'a> TsCodegen<'_, 'a> {
             .enumerate()
             .map(|(field_index, field)| {
                 (
-                    self.field_key(adt.symbol, index, field_index, span),
-                    self.read_part(&field.ty, reader, span),
+                    self.field_key(record.adt.symbol, index, field_index, span),
+                    self.read_part(
+                        &record.adt.field_type(&field.ty, record.arguments),
+                        reader,
+                        span,
+                    ),
                 )
             });
         self.js.object(tag.into_iter().chain(fields))
@@ -277,6 +313,10 @@ impl<'a> TsCodegen<'_, 'a> {
     /// of its variant in the program, and only the number crosses. A value that stays in the
     /// island is the handle it is held by.
     fn record_wire(&self, ty: &Type, adt: &Adt, span: SpanId) -> JsExpression<'a> {
+        let Type::Adt(_, arguments, _) = ty else {
+            return self.uncrossed(span, "a record codec requested for another type");
+        };
+        let record = WireRecord { adt, arguments };
         let variant_number = |index: usize| {
             self.js
                 .number(f64::from(u32::try_from(index).unwrap_or(u32::MAX)))
@@ -288,8 +328,8 @@ impl<'a> TsCodegen<'_, 'a> {
         match (fields.kind, fields.variants.as_slice()) {
             (AdtKind::Struct, [fields]) => self.written_wire(
                 ty,
-                |writer, value| self.write_fields(adt, 0, fields, writer, value, span),
-                |reader| self.read_fields(adt, 0, fields, reader, span),
+                |writer, value| self.write_fields(record, 0, fields, writer, value, span),
+                |reader| self.read_fields(record, 0, fields, reader, span),
             ),
             (AdtKind::Struct, _) => self.uncrossed(span, "a struct of other than one shape"),
             (AdtKind::Enum, variants) if fields.is_fieldless_enum() => {
@@ -312,7 +352,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             self.island_member(IslandMember::WriteVariant),
                             [self.js.ident(writer), variant_number(index)],
                         ))];
-                        body.extend(self.write_fields(adt, index, variant, writer, value, span));
+                        body.extend(self.write_fields(record, index, variant, writer, value, span));
                         written =
                             Some(match written {
                                 None => body,
@@ -339,7 +379,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         let inner = self.names.borrow_mut().fresh("reader");
                         self.js.arrow_expr(
                             vec![untyped(&inner)],
-                            self.read_fields(adt, index, variant, &inner, span),
+                            self.read_fields(record, index, variant, &inner, span),
                         )
                     });
                     self.js.call_typed(

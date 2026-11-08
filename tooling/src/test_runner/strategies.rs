@@ -21,7 +21,12 @@ pub(super) fn strategies_of<'back_end>(
         .description
         .strategies
         .iter()
-        .filter(move |strategy| strategy.package == suite.package)
+        .filter(move |strategy| {
+            strategy
+                .packages
+                .iter()
+                .any(|package| package == suite.package)
+        })
 }
 
 /// The variant that builds a suite with `strategy`: its settings in a file of their own.

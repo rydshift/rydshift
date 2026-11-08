@@ -11,13 +11,11 @@ use rydshift_ir::types::Type;
 
 use super::TsCodegen;
 use crate::body::Dest;
-use crate::calls::vec::element_of;
 use crate::runtime::RuntimeValue;
 use crate::runtime::collection_method::collection_member;
 use crate::runtime::iterator::IteratorMethod;
 use crate::runtime::javascript::{ArrayMember, JavaScriptGlobal};
 use crate::runtime::option_result::OptionResultMethod;
-use crate::runtime::vec::VecMethod;
 use crate::types::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -58,18 +56,16 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             None => compiled,
         };
-        let by_reference = matches!(
-            &iterable.ty,
-            Type::Reference { mutable: true, pointee }
-                if element_of(pointee).is_some_and(|held| boxed_mutable_reference(held, self.index))
-        );
-        let compiled = if by_reference {
-            js.call(
-                self.runtime_member(RuntimeValue::Vec, VecMethod::IterMut.as_str()),
+        // A loop over a `&mut` of a collection lends each item it holds as a value through a
+        // reference to its place.
+        let compiled = match lent_items(&iterable.ty)
+            .filter(|(_, held)| boxed_mutable_reference(held, self.index))
+        {
+            Some((namespace, _)) => js.call(
+                self.runtime_member(namespace, collection_member(CollectionOperation::IterMut)),
                 [compiled],
-            )
-        } else {
-            compiled
+            ),
+            None => compiled,
         };
         // An iterator of this crate is held by the loop, which steps it through its record.
         // A box of one is the iterator it holds, which it forwards what Rust's box forwards.
@@ -95,6 +91,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     stepped
                 };
+                (stepped, Some(name))
+            }
+            // An iterator object, or a box of one, is stepped through its vtable, and held to
+            // be dropped as itself.
+            None if self
+                .dyn_tail(&iterable.ty)
+                .is_some_and(|(object, _)| object.iterator_item().is_some()) =>
+            {
+                let name = self.spill("iterator", compiled, &iterable.ty);
+                let stepped =
+                    self.stepped_iterator(js.ident(&name), &iterable.ty, &[], iterable.span);
                 (stepped, Some(name))
             }
             None => (compiled, None),
@@ -214,7 +221,6 @@ struct OwnedItems {
     array: bool,
 }
 
-/// The items of a collection a `for` loop iterates by value, and so owns.
 /// The proof of `Iterator` of the iterator a box of `ty` holds, nested in `proof`, the box's.
 fn boxed_iterator<'p>(proof: &'p Proof, ty: &Type) -> Option<&'p Proof> {
     let Type::Std(StdType::Box, held) = ty.peel_references() else {
@@ -247,7 +253,7 @@ fn payload_namespace(ty: &Type) -> Option<RuntimeValue> {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => None,
@@ -280,7 +286,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Parameter(_)
             | Type::Projection { .. } => &[],
         };
@@ -310,7 +316,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Parameter(_)
             | Type::Projection { .. } => (OptionResultMethod::IntoIter, vec![value]),
@@ -326,6 +332,46 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 }
 
+/// The namespace whose `iter_mut` a loop over `ty`, a `&mut` of a collection, steps, and what it
+/// lends of each item: an element, or a map's value.
+fn lent_items(ty: &Type) -> Option<(RuntimeValue, &Type)> {
+    let Type::Reference {
+        mutable: true,
+        pointee,
+    } = ty
+    else {
+        return None;
+    };
+    match pointee.as_ref() {
+        Type::Array { element, .. } | Type::Slice(element) => Some((RuntimeValue::Vec, element)),
+        Type::Std(StdType::Vec, arguments) => Some((RuntimeValue::Vec, arguments.first()?)),
+        Type::Std(StdType::VecDeque, arguments) => {
+            Some((RuntimeValue::VecDeque, arguments.first()?))
+        }
+        Type::Std(StdType::BTreeMap, arguments) => {
+            Some((RuntimeValue::BTreeMap, arguments.get(1)?))
+        }
+        Type::Std(StdType::HashMap, arguments) => Some((RuntimeValue::HashMap, arguments.get(1)?)),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Std(_, _) => None,
+    }
+}
+
+/// The items of a collection a `for` loop iterates by value, and so owns.
 fn owned_items(ty: &Type) -> Option<OwnedItems> {
     let (element, array) = match ty {
         Type::Array { element, .. } => (element.as_ref().clone(), true),

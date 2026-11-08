@@ -12,8 +12,7 @@ use rydshift_ir::symbol::LocalId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::items::inout::{member_place, requirement_place};
-use crate::types::mutable_reference_is_object;
+use crate::items::inout::{member_place, passed_directly, requirement_place};
 
 /// Parameters used only through a dereference can name their `inout` place directly.
 pub(super) fn clean_parameters(module: &SwiftCodegen<'_>, body: &Body) -> BTreeSet<LocalId> {
@@ -76,7 +75,7 @@ pub(super) fn clean_parameters(module: &SwiftCodegen<'_>, body: &Body) -> BTreeS
     let direct_reference = |local: &LocalId| {
         body.local(*local).is_some_and(|declared| {
             matches!(&declared.ty, Type::Reference { mutable: true, pointee }
-                if mutable_reference_is_object(pointee) || matches!(**pointee, Type::Slice(_)))
+                if passed_directly(pointee))
         })
     };
     let alias_candidate = |local: &LocalId| {

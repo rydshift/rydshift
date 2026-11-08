@@ -2,7 +2,7 @@
 /// `fmt::DebugMap`: keys and values between braces, as Rust's writes them. Under `{:#?}` a key
 /// and its value are written through one `PadAdapter`, so the value goes on the key's line.
 public final class DebugMap {
-    let formatter: Formatter
+    var formatter: Formatter
     var result: FmtResult
     var hasFields = false
     var hasKey = false
@@ -12,6 +12,20 @@ public final class DebugMap {
         self.formatter = formatter
         adapter = PadAdapter(formatter.sink)
         result = formatter.written("{")
+    }
+
+    public func replace(with other: DebugMap) -> DebugMap {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: DebugMap) {
+        if self === other { return }
+        Swift.swap(&formatter, &other.formatter)
+        Swift.swap(&result, &other.result)
+        Swift.swap(&hasFields, &other.hasFields)
+        Swift.swap(&hasKey, &other.hasKey)
+        Swift.swap(&adapter, &other.adapter)
     }
 
     @discardableResult

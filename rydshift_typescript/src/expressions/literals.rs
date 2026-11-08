@@ -4,14 +4,13 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::expression::Literal;
 use rydshift_ir::std_item::constant::StdConstant;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::process::TimeConstant;
 use super::super::types::{is_bigint, is_hybrid};
 use super::casts::signed_number;
-use crate::decisions::IntegerHolding;
 
 const MAX_EXACT_NUMBER: u128 = 1 << 53;
 
@@ -68,32 +67,10 @@ impl<'a> TsCodegen<'_, 'a> {
                         js.bigint(&text)
                     }
                 }
-                Type::Int(int) => {
-                    // A program that holds every integer as a number rounds wide values.
-                    let exact = *magnitude <= MAX_EXACT_NUMBER
-                        || self.program.integers == IntegerHolding::Number
-                        || match int {
-                            IntType::I8
-                            | IntType::I16
-                            | IntType::I32
-                            | IntType::I64
-                            | IntType::I128
-                            | IntType::Isize
-                            | IntType::U8
-                            | IntType::U16
-                            | IntType::U32
-                            | IntType::U64
-                            | IntType::U128
-                            | IntType::Usize => false,
-                        };
-                    if !exact {
-                        self.error(
-                            span,
-                            "rydshift: integer literal exceeds the exact range of a JavaScript number",
-                        );
-                    }
-                    js.number(signed_number(*magnitude, *negative))
-                }
+                // In exact holding, wide integers took the bigint branch and pointer-sized
+                // integers took the hybrid branch. Every remaining Rust integer fits exactly in
+                // a JavaScript number. Number holding explicitly permits rounding wide values.
+                Type::Int(_) => js.number(signed_number(*magnitude, *negative)),
                 Type::Float(_) => js.number(signed_number(*magnitude, *negative)),
                 Type::Unit
                 | Type::Never

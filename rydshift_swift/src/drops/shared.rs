@@ -7,7 +7,8 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::swift::{Expression, Statement};
+use crate::runtime::panics;
+use crate::swift::{Expression, Statement, Type as SwiftType};
 
 impl SwiftCodegen<'_> {
     /// What drops `cell`, a `Cell`, a `RefCell`, a `Mutex` or an `RwLock` holding a value of
@@ -85,6 +86,15 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<Vec<Statement>> {
         let dropped = match held {
+            // An `Rc` of a slice owns each element of it.
+            Some(slice @ Type::Slice(element)) if self.has_glue(element, span)? => {
+                vec![Expression::Closure {
+                    params: vec![("dropped".to_owned(), self.swift_type(slice, Some(span))?)],
+                    throws: Some(panics()),
+                    output: SwiftType::unit(),
+                    body: self.drop_all(element, Expression::name("dropped"), span)?,
+                }]
+            }
             Some(held) if self.has_glue(held, span)? => vec![self.dropping_closure(held, span)?],
             Some(_) | None => Vec::new(),
         };

@@ -8,7 +8,7 @@ use rydshift_ir::types::Type;
 
 use super::{Glue, drop_each};
 use crate::SwiftCodegen;
-use crate::swift::{Expression, Statement, Type as SwiftType};
+use crate::swift::{Expression, Statement};
 use crate::types::runtime_future_output;
 
 /// How the glue of a type of the standard library's is made.
@@ -41,7 +41,7 @@ enum Held {
     Cases,
     /// What a box holds, or the function's `Owning` a box of one is.
     Boxed,
-    /// What a pin pins.
+    /// What a pin pins, or an `UnsafeCell` holds: the value itself.
     Pinned,
     /// What a cell or a lock holds.
     Contents,
@@ -85,6 +85,8 @@ enum Held {
     Borrowed,
     /// An `io::Error` drops the custom error it owns, where it has one.
     IoError,
+    /// The pattern a split searches by, a closure that may own values, which its searcher holds.
+    Pattern,
 }
 
 impl Held {
@@ -110,7 +112,7 @@ impl Held {
             StdType::Option => Held::Payload,
             StdType::Result | StdType::ControlFlow => Held::Cases,
             StdType::Box => Held::Boxed,
-            StdType::Pin => Held::Pinned,
+            StdType::Pin | StdType::UnsafeCell => Held::Pinned,
             StdType::Cell | StdType::RefCell | StdType::Mutex | StdType::RwLock => Held::Contents,
             StdType::PoisonError => Held::Poisoned,
             StdType::HashMap | StdType::HashSet => Held::Table,
@@ -134,6 +136,7 @@ impl Held {
             | StdType::MapIntoKeys
             | StdType::MapIntoValues => Held::Iterated,
             StdType::Iterator => Held::Made,
+            StdType::StrSplit => Held::Pattern,
             StdType::VecSplice => Held::Spliced,
             StdType::HashEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::VacantKey,
             StdType::MaybeUninit | StdType::ManuallyDrop => Held::Kept,
@@ -166,7 +169,6 @@ impl Held {
             | StdType::TryFromIntError
             | StdType::TryFromCharError
             | StdType::CharTryFromError
-            | StdType::TryFromCharError
             | StdType::Duration
             | StdType::ParseFloatError
             | StdType::ParseBoolError
@@ -187,7 +189,6 @@ impl Held {
             | StdType::Chunks
             | StdType::CharIndices
             | StdType::Bytes
-            | StdType::StrSplit
             | StdType::SplitWhitespace
             | StdType::Lines
             | StdType::FmtError
@@ -237,9 +238,6 @@ impl SwiftCodegen<'_> {
         visiting: &mut Vec<Type>,
     ) -> Glue {
         match Held::of(std_type) {
-            Held::Boxed if let Some(Type::Slice(element)) = arguments.first() => {
-                self.glue_within(element, visiting)
-            }
             Held::Elements
             | Held::Ring
             | Held::Heap
@@ -256,16 +254,14 @@ impl SwiftCodegen<'_> {
             | Held::Poisoned
             | Held::TryLocked => self.parts_glue(arguments, visiting),
             // A slice itself is borrowed and has no glue. A boxed slice owns its elements.
-            Held::Boxed => match arguments.first() {
-                Some(Type::Slice(element)) => self.glue_within(element, visiting),
-                Some(_) | None => self.parts_glue(arguments, visiting),
-            },
+            Held::Boxed => self.owned_glue(arguments, visiting),
             Held::Channel => Glue::Runs.and(self.parts_glue(arguments, visiting)),
-            Held::Counted | Held::Weak | Held::Guard | Held::Joined => {
-                Glue::Runs.and(self.parts_glue(arguments, visiting))
-            }
+            // An `Rc` of a slice owns its elements as a box of one does.
+            Held::Counted | Held::Weak => Glue::Runs.and(self.owned_glue(arguments, visiting)),
+            Held::Guard | Held::Joined => Glue::Runs.and(self.parts_glue(arguments, visiting)),
             Held::Sifting => Glue::Runs,
             Held::IoError | Held::Spliced => Glue::Runs,
+            Held::Pattern => self.parts_glue(arguments, visiting),
             Held::Suspended => self.parts_glue(arguments.get(1..).unwrap_or_default(), visiting),
             // Every runtime iterator has a `drop` operation. Adapter closures and iterators made
             // through witnesses are not always present in the IR type's arguments.
@@ -393,14 +389,6 @@ impl SwiftCodegen<'_> {
                 self.drop_all(element, value.member("value"), span)?
             }
             // What the box holds is dropped, and Swift frees the box once nothing holds it.
-            Held::Boxed if let Some(Type::Slice(element)) = first => {
-                let elements = Expression::TypeName(SwiftType::Named {
-                    path: ["Swift", "Array"].map(str::to_owned).to_vec(),
-                    arguments: vec![self.swift_type(element, Some(span))?],
-                })
-                .call(vec![value.member("value")]);
-                self.drop_all(element, elements, span)?
-            }
             Held::Boxed => match first {
                 Some(held) => self.drop_value(held, value.member("value"), span)?,
                 None => Vec::new(),
@@ -423,7 +411,7 @@ impl SwiftCodegen<'_> {
             Held::Channel | Held::Sifting | Held::IoError => dropped(value),
             // A future suspended unwinds its body from where it stopped.
             Held::Suspended if runtime_future_output(ty).is_some() => dropped(value),
-            Held::Iterated | Held::Made | Held::Spliced => dropped(value),
+            Held::Iterated | Held::Made | Held::Spliced | Held::Pattern => dropped(value),
             Held::VacantKey => match first {
                 Some(key) => vec![Statement::Expression(
                     value

@@ -59,6 +59,7 @@ impl Standard {
             Standard::Format(FmtTrait::Binary) => Runtime::DynBinary,
             Standard::Format(FmtTrait::LowerExp) => Runtime::DynLowerExp,
             Standard::Format(FmtTrait::UpperExp) => Runtime::DynUpperExp,
+            Standard::Format(FmtTrait::Pointer) => Runtime::DynPointer,
             Standard::Error => Runtime::DynError,
             Standard::Hasher => Runtime::DynHasher,
             Standard::IoWrite => Runtime::DynIoWrite,
@@ -91,7 +92,8 @@ impl Standard {
                 | FmtTrait::UpperHex
                 | FmtTrait::Binary
                 | FmtTrait::LowerExp
-                | FmtTrait::UpperExp,
+                | FmtTrait::UpperExp
+                | FmtTrait::Pointer,
             ) => &[],
             Standard::Error => &[Formatted::Display, Formatted::Debug],
             Standard::Hasher | Standard::IoWrite | Standard::Any | Standard::Auto => &[],
@@ -108,6 +110,7 @@ impl Standard {
             FmtTrait::Binary => "Binary",
             FmtTrait::LowerExp => "LowerExp",
             FmtTrait::UpperExp => "UpperExp",
+            FmtTrait::Pointer => "Pointer",
         }
     }
 }
@@ -213,7 +216,7 @@ impl<'ir> Lowering<'ir, '_> {
             Pointer::Boxed => object.value().member("boxed"),
         };
         let held = if matches!(made.pointer, Pointer::Mutable)
-            && crate::types::changed_in_place(made.concrete)
+            && crate::types::mutable_reference_is_object(made.concrete)
         {
             unwritten(made.held.clone(), self.ty(made.concrete, span)?)
         } else {

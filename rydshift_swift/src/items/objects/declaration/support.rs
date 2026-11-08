@@ -29,7 +29,9 @@ pub(super) fn counted_receiver(receiver: Receiver) -> (Vec<Generic>, Vec<Param>)
                 Runtime::Rc.ty(vec![SwiftType::named(super::COUNTED_OBJECT, &[])]),
             )],
         ),
-        Receiver::Shared | Receiver::Mutable | Receiver::Boxed => (Vec::new(), Vec::new()),
+        Receiver::Shared | Receiver::Mutable | Receiver::Passed | Receiver::Boxed => {
+            (Vec::new(), Vec::new())
+        }
     }
 }
 
@@ -56,7 +58,11 @@ pub(super) fn receiver(holder: Holder, kind: Receiver, value: SwiftType) -> Opti
         (Holder::Lent, Receiver::Shared) => Some(held),
         (Holder::Boxed, Receiver::Mutable) => Some(mutable_box_reference(value)),
         (Holder::Placed, Receiver::Mutable) => Some(held),
-        (Holder::Lent, Receiver::Mutable) => None,
+        (Holder::Lent, Receiver::Mutable | Receiver::Passed) => None,
+        // The place of the value, which the box or the reference holds.
+        (Holder::Boxed | Holder::Placed, Receiver::Passed) => {
+            Some(Expression::InOut(Box::new(held.member(VALUE_FIELD))))
+        }
         (Holder::Boxed, Receiver::Boxed) => Some(held),
         (Holder::Placed | Holder::Lent, Receiver::Boxed) => None,
     }

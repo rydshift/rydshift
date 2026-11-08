@@ -39,7 +39,7 @@ impl SwiftCodegen<'_> {
     }
 
     /// The witness of the standard library's `Error` that `proof` selects: a shared reference's,
-    /// which is the impl of what it refers to, or an error of the standard library's with no
+    /// which forwards to the impl of what it refers to, or an error of the standard library's with no
     /// `source`, by the impls of its supertraits.
     pub(super) fn error_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         let held = &proof.trait_ref.self_ty;
@@ -55,7 +55,10 @@ impl SwiftCodegen<'_> {
                 );
                 return None;
             };
-            return self.witness_type(referred, span);
+            return Some(runtime_type(
+                Runtime::SharedError,
+                vec![self.witness_type(referred, span)?],
+            ));
         }
         if let Type::Std(StdType::Box | StdType::Rc, _) = held {
             return self.pointer_error_witness(proof, span);

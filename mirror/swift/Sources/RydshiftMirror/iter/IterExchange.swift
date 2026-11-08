@@ -171,69 +171,69 @@ private final class ExchangedIter<Item>: Iter<Item> {
         return try body()
     }
 
-    override func nextImpl() throws(Panic) -> Item? { try originalThrowing { try source.nextImpl() } }
-    override func nextBackImpl() throws(Panic) -> Item? { try originalThrowing { try source.nextBackImpl() } }
+    override func nextImpl() throws(Panic) -> Item? { try originalThrowing { () throws(Panic) in try source.nextImpl() } }
+    override func nextBackImpl() throws(Panic) -> Item? { try originalThrowing { () throws(Panic) in try source.nextBackImpl() } }
     override func nextBackImpl(at location: Location) throws(Panic) -> Item? {
-        try originalThrowing { try source.nextBackImpl(at: location) }
+        try originalThrowing { () throws(Panic) in try source.nextBackImpl(at: location) }
     }
-    override func sizeHintImpl() throws(Panic) -> SizeHint { try originalThrowing { try source.sizeHintImpl() } }
-    override func dropImpl() throws(Panic) { try originalThrowing { try source.dropImpl() } }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { try originalThrowing { () throws(Panic) in try source.sizeHintImpl() } }
+    override func dropImpl() throws(Panic) { try originalThrowing { () throws(Panic) in try source.dropImpl() } }
     override func discardImpl(_ item: Item) throws(Panic) {
-        try originalThrowing { try source.discardImpl(item) }
+        try originalThrowing { () throws(Panic) in try source.discardImpl(item) }
     }
-    override func lenImpl() throws(Panic) -> Swift.UInt { try originalThrowing { try source.lenImpl() } }
+    override func lenImpl() throws(Panic) -> Swift.UInt { try originalThrowing { () throws(Panic) in try source.lenImpl() } }
     override var trustedLenImpl: Swift.Bool { original { source.trustedLenImpl } }
     override var inPlaceImpl: VecBuffer? { original { source.inPlaceImpl } }
     override var accessImpl: Access { original { source.accessImpl } }
     override var sideEffectsImpl: Swift.Bool { original { source.sideEffectsImpl } }
     override func itemImpl(at index: Swift.UInt) throws(Panic) -> Item {
-        try originalThrowing { try source.itemImpl(at: index) }
+        try originalThrowing { () throws(Panic) in try source.itemImpl(at: index) }
     }
     override func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
-        try originalThrowing { try source.advanceByImpl(count) }
+        try originalThrowing { () throws(Panic) in try source.advanceByImpl(count) }
     }
     override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
-        try originalThrowing { try source.advanceBackByImpl(count) }
+        try originalThrowing { () throws(Panic) in try source.advanceBackByImpl(count) }
     }
     override func advanceBackByImpl(_ count: Swift.UInt, at location: Location) throws(Panic) -> Swift.UInt {
-        try originalThrowing { try source.advanceBackByImpl(count, at: location) }
+        try originalThrowing { () throws(Panic) in try source.advanceBackByImpl(count, at: location) }
     }
     override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
-        try originalThrowing { try source.nthImpl(index) }
+        try originalThrowing { () throws(Panic) in try source.nthImpl(index) }
     }
     override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
-        try originalThrowing { try source.nthBackImpl(index) }
+        try originalThrowing { () throws(Panic) in try source.nthBackImpl(index) }
     }
-    override func countImpl() throws(Panic) -> Swift.UInt { try originalThrowing { try source.countImpl() } }
+    override func countImpl() throws(Panic) -> Swift.UInt { try originalThrowing { () throws(Panic) in try source.countImpl() } }
     override func countImpl(at location: Location) throws(Panic) -> Swift.UInt {
-        try originalThrowing { try source.countImpl(at: location) }
+        try originalThrowing { () throws(Panic) in try source.countImpl(at: location) }
     }
-    override func lastImpl() throws(Panic) -> Item? { try originalThrowing { try source.lastImpl() } }
+    override func lastImpl() throws(Panic) -> Item? { try originalThrowing { () throws(Panic) in try source.lastImpl() } }
     override func lastImpl(at location: Location) throws(Panic) -> Item? {
-        try originalThrowing { try source.lastImpl(at: location) }
+        try originalThrowing { () throws(Panic) in try source.lastImpl(at: location) }
     }
     override func copiedImpl() -> CopiedIter<Item> { original { source.copiedImpl() } }
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
-        try originalThrowing { try source.foldImpl(initial, folder) }
+        try originalThrowing { () throws(Panic) in try source.foldImpl(initial, folder) }
     }
     override func forEachImpl(_ visitor: (Item) throws(Panic) -> Void) throws(Panic) {
-        try originalThrowing { try source.forEachImpl(visitor) }
+        try originalThrowing { () throws(Panic) in try source.forEachImpl(visitor) }
     }
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
-        try originalThrowing { try source.rfoldImpl(initial, folder) }
+        try originalThrowing { () throws(Panic) in try source.rfoldImpl(initial, folder) }
     }
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try originalThrowing { try source.tryFoldImpl(initial, folder) }
+        try originalThrowing { () throws(Panic) in try source.tryFoldImpl(initial, folder) }
     }
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try originalThrowing { try source.tryRfoldImpl(initial, folder) }
+        try originalThrowing { () throws(Panic) in try source.tryRfoldImpl(initial, folder) }
     }
 }

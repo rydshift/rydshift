@@ -8,10 +8,19 @@ use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::dynamic::DynField;
+use super::super::runtime::dynamic::DynRecord;
+use crate::decisions::IntegerHolding;
 use rydshift_ir::types::Type;
 
 impl<'a> TsCodegen<'_, 'a> {
+    fn held_layout_size(&self, value: JsExpression<'a>) -> JsExpression<'a> {
+        match self.program.integers {
+            IntegerHolding::Exact => value,
+            IntegerHolding::Bigint => self.js.call(self.js.ident("BigInt"), [value]),
+            IntegerHolding::Number => self.js.call(self.js.ident("Number"), [value]),
+        }
+    }
+
     pub(crate) fn layout_call(
         &self,
         function: LayoutFunction,
@@ -33,18 +42,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     | LayoutFunction::AlignOf
                     | LayoutFunction::AlignOfVal
                     | LayoutFunction::OffsetOf
-                    | LayoutFunction::New => {
+                    | LayoutFunction::New
+                    | LayoutFunction::Array => {
                         return self.rejected(span, "rydshift: a mismatched Layout query");
                     }
                 };
-                self.js.member(layout, member)
+                self.held_layout_size(self.js.member(layout, member))
             }
             LayoutFunction::SizeOf
             | LayoutFunction::SizeOfVal
             | LayoutFunction::AlignOf
             | LayoutFunction::AlignOfVal
             | LayoutFunction::OffsetOf
-            | LayoutFunction::New => {
+            | LayoutFunction::New
+            | LayoutFunction::Array => {
                 if matches!(
                     function,
                     LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal
@@ -63,21 +74,53 @@ impl<'a> TsCodegen<'_, 'a> {
                     } else {
                         "align"
                     };
-                    return self
-                        .js
-                        .member(self.js.member(value, DynField::Layout.as_str()), member);
+                    let layout = self.js.call(
+                        self.runtime_member(RuntimeValue::Dyn, DynRecord::Layout.as_str()),
+                        [value],
+                    );
+                    return self.held_layout_size(self.js.member(layout, member));
                 }
                 let Some(layout) = self.site_layouts(layouts, span).into_iter().next() else {
                     return self.rejected(span, "rydshift: a layout query without its type layout");
                 };
+                // A slice's or text's size is its length times its element's.
+                if function == LayoutFunction::SizeOfVal
+                    && let Some(namespace) = arguments
+                        .first()
+                        .and_then(|argument| unsized_namespace(argument.ty.peel_references()))
+                {
+                    let Some(value) = values.next() else {
+                        return self.rejected(span, "rydshift: a layout query without its value");
+                    };
+                    let length = self.js.call(self.runtime_member(namespace, "len"), [value]);
+                    return self.held_layout_size(self.js.call(
+                        self.runtime_member(RuntimeValue::Layouts, "unsizedSize"),
+                        [layout, length],
+                    ));
+                }
                 match function {
                     LayoutFunction::SizeOf | LayoutFunction::SizeOfVal => {
-                        self.js.member(layout, "size")
+                        self.held_layout_size(self.js.member(layout, "size"))
                     }
                     LayoutFunction::AlignOf | LayoutFunction::AlignOfVal => {
-                        self.js.member(layout, "align")
+                        self.held_layout_size(self.js.member(layout, "align"))
                     }
-                    LayoutFunction::New => layout,
+                    LayoutFunction::New => self.js.call(
+                        self.runtime_member(RuntimeValue::Layouts, "queriedLayout"),
+                        [layout],
+                    ),
+                    LayoutFunction::Array => {
+                        let Some(count) = values.next() else {
+                            return self.rejected(
+                                span,
+                                "rydshift: Layout::array without its element count",
+                            );
+                        };
+                        self.js.call(
+                            self.runtime_member(RuntimeValue::Layouts, "queriedArray"),
+                            [layout, count],
+                        )
+                    }
                     LayoutFunction::OffsetOf => {
                         let Some(variant) = values.next() else {
                             return self.rejected(span, "rydshift: offset_of without a variant");
@@ -85,10 +128,11 @@ impl<'a> TsCodegen<'_, 'a> {
                         let Some(field) = values.next() else {
                             return self.rejected(span, "rydshift: offset_of without a field");
                         };
-                        self.js.call(
+                        let offset = self.js.call(
                             self.runtime_member(RuntimeValue::Layouts, "fieldOffset"),
                             [layout, variant, field],
-                        )
+                        );
+                        self.held_layout_size(offset)
                     }
                     LayoutFunction::Size | LayoutFunction::Align => {
                         self.rejected(span, "rydshift: a mismatched type layout query")
@@ -96,5 +140,30 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
         }
+    }
+}
+
+/// The runtime namespace whose `len` gives the length, in elements, of a value of `ty`, where it
+/// is a slice or text.
+fn unsized_namespace(ty: &Type) -> Option<RuntimeValue> {
+    match ty {
+        Type::Slice(_) => Some(RuntimeValue::Vec),
+        Type::Str => Some(RuntimeValue::Str),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_) => None,
     }
 }

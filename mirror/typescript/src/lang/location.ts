@@ -4,7 +4,7 @@ import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../fmt/builder
 import { type FmtResult, type Formatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { Debug as DebugU32 } from "../num/integer/namespaces/u32.ts";
 import { DebugStr } from "../str/records.ts";
-import type { Debug, Display } from "./traits.ts";
+import type { Clone, Debug, Display } from "./traits.ts";
 
 /** A source file, a line and a column, each counted from one. */
 export class Location {
@@ -38,11 +38,14 @@ export const DisplayLocation: Display<Location> = {
 		writeStrFormatter(formatter, `${location.file}:${location.line}:${location.column}`),
 };
 
-/** Rust's derived `Debug`, which names the column `col`. */
+/** Rust's `Debug`. */
 export const DebugLocation: Debug<Location> = {
 	fmt: (location: Location, formatter: Formatter): FmtResult => {
 		let builder = fieldDebugStruct(debugStruct(formatter, "Location"), "file", location.file, DebugStr);
 		builder = fieldDebugStruct(builder, "line", location.line, DebugU32);
-		return finishDebugStruct(fieldDebugStruct(builder, "col", location.column, DebugU32));
+		return finishDebugStruct(fieldDebugStruct(builder, "column", location.column, DebugU32));
 	},
 };
+
+export const CloneLocation: Clone<Location> = { clone: (value) => value };
+export const CopyLocation = CloneLocation;

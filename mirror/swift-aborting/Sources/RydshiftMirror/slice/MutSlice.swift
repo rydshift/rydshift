@@ -10,6 +10,7 @@ public struct MutSlice<T> {
         case deque(VecDeque<T>)
         case boxed(Box<ArraySlice<T>>)
         case array(MutRef<[T]>)
+        case slice(MutRef<ArraySlice<T>>)
     }
 
     let storage: Storage
@@ -32,7 +33,7 @@ public struct MutSlice<T> {
         self.init(.deque(deque), 0, deque.count)
     }
 
-    /// A boxed slice's `DerefMut`: every element it holds.
+    /// A boxed slice's owned elements.
     public init(boxed: Box<ArraySlice<T>>) {
         self.init(.boxed(boxed), 0, boxed.value.count)
     }
@@ -42,14 +43,32 @@ public struct MutSlice<T> {
         self.init(.array(array), 0, array.value.count)
     }
 
+    /// A mutable slice stored in a generic place.
+    public init(slice: MutRef<ArraySlice<T>>) {
+        self.init(.slice(slice), 0, slice.value.count)
+    }
+
+    /// `Default` of `&mut [T]`: an empty mutable slice.
+    public enum Default: DefaultWitness {
+        public typealias Value = MutSlice<T>
+
+        public static func `default`() -> MutSlice<T> {
+            var empty: [T] = []
+            return MutSlice(array: MutRef(
+                get: { empty },
+                set: { (written: [T]) in empty = written }))
+        }
+    }
+
     /// Every element of what holds them.
     var elements: [T] {
         SharedElements.guarded { () -> [T] in
             switch storage {
             case .vector(let vector): vector.elements
             case .deque(let deque): deque.elements
-            case .boxed(let boxed): Array(boxed.value)
+            case .boxed(let boxed): Swift.Array(boxed.value)
             case .array(let array): array.value
+            case .slice(let slice): Swift.Array(slice.value)
             }
         }
     }
@@ -69,12 +88,16 @@ public struct MutSlice<T> {
                 defer { deque.replaceElements(held) }
                 return try change(&held)
             case .boxed(let boxed):
-                var held = Array(boxed.value)
-                defer { boxed.value = held[...] }
+                var held = Swift.Array(boxed.value)
+                defer { boxed.value = Swift.ArraySlice(held) }
                 return try change(&held)
             case .array(let array):
                 var held = array.value
                 defer { array.value = held }
+                return try change(&held)
+            case .slice(let slice):
+                var held = Swift.Array(slice.value)
+                defer { slice.value = ArraySlice(held) }
                 return try change(&held)
             }
         }
@@ -117,6 +140,30 @@ public struct MutSlice<T> {
     /// `&*slice`: its elements, borrowed to read.
     public var shared: ArraySlice<T> {
         elements[start..<(start + count)]
+    }
+
+    /// This window as the generic mutable place a trait requirement lends.
+    public var lent: MutRef<ArraySlice<T>> {
+        MutRef(
+            get: { self.shared },
+            set: { (written: ArraySlice<T>) in
+                let bounds = self.start..<(self.start + self.count)
+                self.update { (all: inout [T]) in
+                    all.replaceSubrange(bounds, with: written)
+                }
+            }
+        )
+    }
+
+    /// This slice as the place a generic `&mut U` parameter takes when `U` is `[T]`.
+    public var genericPlace: MutRef<ArraySlice<T>> {
+        MutRef(
+            get: { shared },
+            set: { (written: ArraySlice<T>) in
+                let bounds = start..<(start + count)
+                update { (all: inout [T]) in all.replaceSubrange(bounds, with: written) }
+            }
+        )
     }
 
     /// The elements at `bounds`, positions of this slice.

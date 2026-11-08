@@ -152,7 +152,7 @@ extension Formatter {
 
 /// `fmt::DebugStruct`.
 public final class DebugStruct {
-    let formatter: Formatter
+    var formatter: Formatter
     var result: FmtResult
     var hasFields = false
 
@@ -163,6 +163,18 @@ public final class DebugStruct {
 
     convenience init(_ formatter: Formatter, _ name: StaticString) {
         self.init(formatter, Str(name))
+    }
+
+    public func replace(with other: DebugStruct) -> DebugStruct {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: DebugStruct) {
+        if self === other { return }
+        Swift.swap(&formatter, &other.formatter)
+        Swift.swap(&result, &other.result)
+        Swift.swap(&hasFields, &other.hasFields)
     }
 
     @discardableResult
@@ -219,10 +231,10 @@ public final class DebugStruct {
 
 /// `fmt::DebugTuple`.
 public final class DebugTuple {
-    let formatter: Formatter
+    var formatter: Formatter
     var result: FmtResult
     var fields = 0
-    let emptyName: Bool
+    var emptyName: Bool
 
     init(_ formatter: Formatter, _ name: Str) {
         self.formatter = formatter
@@ -232,6 +244,19 @@ public final class DebugTuple {
 
     convenience init(_ formatter: Formatter, _ name: StaticString) {
         self.init(formatter, Str(name))
+    }
+
+    public func replace(with other: DebugTuple) -> DebugTuple {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: DebugTuple) {
+        if self === other { return }
+        Swift.swap(&formatter, &other.formatter)
+        Swift.swap(&result, &other.result)
+        Swift.swap(&fields, &other.fields)
+        Swift.swap(&emptyName, &other.emptyName)
     }
 
     @discardableResult
@@ -286,15 +311,28 @@ public final class DebugTuple {
 /// `fmt::DebugList` and `fmt::DebugSet`: entries between brackets, as Rust's `DebugInner` writes
 /// them.
 public final class DebugList {
-    let formatter: Formatter
+    var formatter: Formatter
     var result: FmtResult
     var hasFields = false
-    let close: Swift.String
+    var close: Swift.String
 
     init(_ formatter: Formatter, open: Swift.String, close: Swift.String) {
         self.formatter = formatter
         self.close = close
         result = formatter.written(open)
+    }
+
+    public func replace(with other: DebugList) -> DebugList {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: DebugList) {
+        if self === other { return }
+        Swift.swap(&formatter, &other.formatter)
+        Swift.swap(&result, &other.result)
+        Swift.swap(&hasFields, &other.hasFields)
+        Swift.swap(&close, &other.close)
     }
 
     @discardableResult

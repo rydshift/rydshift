@@ -2,7 +2,42 @@
 
 use rydshift_ir::std_item::char::CharFunction;
 
-use super::{CharMethod, RangeMethod};
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum RangeMethod {
+    New,
+    Chars,
+    Bounds,
+    ContainsWith,
+    IsEmptyWith,
+    Start,
+    End,
+    IntoInner,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CharMethod {
+    ToU32,
+    IsAlphabetic,
+    IsNumeric,
+    IsAlphanumeric,
+    IsWhitespace,
+    IsUppercase,
+    IsLowercase,
+    IsAsciiDigit,
+    IsAsciiAlphabetic,
+    IsAsciiUppercase,
+    IsAsciiLowercase,
+    EqIgnoreAsciiCase,
+    ToLowercase,
+    ToUppercase,
+    IsAsciiPunctuation,
+    ToDigit,
+    FromDigit,
+    LenUtf8,
+    FromU8,
+    TryFromU32,
+    TryIntoInteger,
+}
 
 impl CharMethod {
     /// The runtime function a method of `char` is.
@@ -51,9 +86,6 @@ impl CharMethod {
             Self::FromU8 => "fromU8",
             Self::TryFromU32 => "tryFromU32",
             Self::TryIntoInteger => "tryIntoInteger",
-            Self::TryIntoU8 => "tryIntoU8",
-            Self::TryIntoU16 => "tryIntoU16",
-            Self::TryIntoUsize => "tryIntoUsize",
         }
     }
 }

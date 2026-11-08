@@ -2,7 +2,7 @@
 
 mod copied;
 pub(crate) use copied::holds_remade;
-mod iterators;
+pub(crate) mod iterators;
 mod passed;
 mod plain;
 mod threads;
@@ -314,6 +314,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::RefMut
         | StdType::MaybeUninit
         | StdType::ManuallyDrop
+        | StdType::UnsafeCell
         | StdType::Assume
         | StdType::ExitCode
         | StdType::FmtArguments
@@ -326,7 +327,6 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::TryFromIntError
         | StdType::TryFromCharError
         | StdType::CharTryFromError
-        | StdType::TryFromCharError
         | StdType::Duration
         | StdType::ParseFloatError
         | StdType::ParseBoolError
@@ -464,6 +464,7 @@ pub(crate) fn replaceable(ty: &Type) -> bool {
                 | StdType::BTreeSet
                 | StdType::BinaryHeap
                 | StdType::PeekMut
+                | StdType::Future
                 | StdType::Context
                 | StdType::Waker
                 | StdType::Rc

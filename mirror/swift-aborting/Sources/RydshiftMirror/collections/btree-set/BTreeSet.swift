@@ -41,10 +41,52 @@ public final class BTreeSet<T> {
     /// Whether the value was not there; one equal to an element leaves the element.
     public func insert(_ value: T) -> Swift.Bool { map.insert(value, ()) == nil }
     public func get(_ value: T) -> T? { map.getKeyValue(value).map { (pair: (T, ())) in pair.0 } }
+    public func getBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ value: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) -> T?
+    where Borrowing.Value == T, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        map.getKeyValueBorrowed(value, borrowing, ordered).map { (pair: (T, ())) in pair.0 }
+    }
+
+    /// The stored element equal to `value`, or one made from `value` and inserted at its edge. One
+    /// made that is not equal to `value` panics, and is dropped, as one whose comparison panics is.
+    public func getOrInsertWith<Equal: PartialEqWitness>(
+        _ value: T, _ make: (T) -> T, _ equal: Equal.Type
+    ) -> T where Equal.Value == T, Equal.Other == T {
+        let found = map.search(value)
+        let edge: TreeHandle<T, ()>?
+        switch found {
+        case .kv(let stored): return stored.key
+        case .edge(let foundEdge): edge = foundEdge
+        case nil: edge = nil
+        }
+        let made = make(value)
+        do {
+            let location = StdLocations.current.collections.btreeSetGetOrInsertWithEq
+            if !Equal.eq(made, value, at: location) {
+                Panics.raise(Str("new value is not equal"), at: .libraryCall)
+            }
+        }
+        map.insert(at: edge, made, ())
+        return made
+    }
+
     /// Removes the element equal to `value`, and drops it.
     public func remove(_ value: T) -> Swift.Bool { map.remove(value) != nil }
+    public func removeBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ value: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) -> Swift.Bool
+    where Borrowing.Value == T, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        map.removeBorrowed(value, borrowing, ordered) != nil
+    }
     public func take(_ value: T) -> T? { map.removeEntry(value).map { (pair: (T, ())) in pair.0 } }
     public func contains(_ value: T) -> Swift.Bool { map.containsKey(value) }
+    public func containsBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ value: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) -> Swift.Bool
+    where Borrowing.Value == T, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        map.containsKeyBorrowed(value, borrowing, ordered)
+    }
     public var len: Swift.UInt { map.len }
     public var isEmpty: Swift.Bool { map.isEmpty }
     public func clear() { map.clear() }

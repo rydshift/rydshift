@@ -2,9 +2,11 @@
 //! code calls as Swift calls them. Names are Swift's: a type by its module and the names in it
 //! (`Foundation.NSString`), a member by its base name, its labels apart.
 
+pub mod availability;
 pub mod conformance;
 pub mod isolation;
 
+use self::availability::{Availability, Version};
 use super::CallbackKind;
 use crate::strategies;
 use crate::symbol::SymbolId;
@@ -61,115 +63,6 @@ impl ApplePlatform {
             (Self::Ios | Self::Catalyst, "AppKit") | (Self::Macos, "UIKit") => false,
             (Self::Macos | Self::Ios | Self::Catalyst, _) => true,
         }
-    }
-}
-
-/// A version of one of Apple's platforms: `26.0`.
-#[derive(
-    serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug,
-)]
-pub struct Version {
-    pub major: u32,
-    pub minor: u32,
-}
-
-impl Version {
-    /// `26` or `26.0`.
-    pub fn parse(text: &str) -> Option<Version> {
-        let (major, minor) = text.split_once('.').unwrap_or((text, "0"));
-        Some(Version {
-            major: major.parse().ok()?,
-            minor: minor.parse().ok()?,
-        })
-    }
-}
-
-impl std::fmt::Display for Version {
-    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(formatter, "{}.{}", self.major, self.minor)
-    }
-}
-
-/// Since when one platform has something.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum Since {
-    /// Since before the oldest version the runtime supports.
-    Always,
-    Version(Version),
-    /// The platform does not have it.
-    Never,
-}
-
-/// Since when each of Apple's platforms has something: a type, a member, or what a token proves.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct Availability {
-    pub macos: Since,
-    pub ios: Since,
-    pub catalyst: Since,
-}
-
-impl Availability {
-    /// What every platform has always had.
-    pub const ALWAYS: Availability = Availability {
-        macos: Since::Always,
-        ios: Since::Always,
-        catalyst: Since::Always,
-    };
-
-    pub const fn on(self, platform: ApplePlatform) -> Since {
-        match platform {
-            ApplePlatform::Macos => self.macos,
-            ApplePlatform::Ios => self.ios,
-            ApplePlatform::Catalyst => self.catalyst,
-        }
-    }
-
-    /// `macOS 26.0, iOS 26.0`, as an attribute writes it: each platform named has it since its
-    /// version, and each not named does not have it.
-    pub fn parse(text: &str) -> Option<Availability> {
-        let mut availability = Availability {
-            macos: Since::Never,
-            ios: Since::Never,
-            catalyst: Since::Never,
-        };
-        for part in text.split(',') {
-            let (name, version) = part.trim().split_once(' ')?;
-            let platform = ApplePlatform::ALL
-                .iter()
-                .copied()
-                .find(|platform| platform.swift_name() == name)?;
-            let since = Since::Version(Version::parse(version.trim())?);
-            let slot = match platform {
-                ApplePlatform::Macos => &mut availability.macos,
-                ApplePlatform::Ios => &mut availability.ios,
-                ApplePlatform::Catalyst => &mut availability.catalyst,
-            };
-            if *slot != Since::Never {
-                return None;
-            }
-            *slot = since;
-        }
-        Some(availability)
-    }
-
-    /// Whether what this proves is there wherever what `other` needs is, and since then.
-    pub fn covers(self, other: Availability) -> bool {
-        ApplePlatform::ALL
-            .iter()
-            .all(|platform| match (self.on(*platform), other.on(*platform)) {
-                (_, Since::Always | Since::Never) => true,
-                (_, Since::Version(needed)) if needed <= platform.baseline() => true,
-                (Since::Version(proved), Since::Version(needed)) => proved >= needed,
-                (Since::Always | Since::Never, Since::Version(_)) => false,
-            })
-    }
-
-    /// Whether something with this availability is newer, on some platform, than the oldest
-    /// version the runtime supports, so that only a proof of it reaches it.
-    pub fn needs_proof(self) -> bool {
-        ApplePlatform::ALL.iter().any(|platform| {
-            matches!(self.on(*platform), Since::Version(version) if version > platform.baseline())
-        })
     }
 }
 
@@ -393,6 +286,8 @@ pub enum Conversion {
     /// The representation is Swift's own: a handle, `bool`, an integer or a float as wide as
     /// Swift's type of it.
     Same,
+    /// A concrete Rust value moved into the reference box of its direct Swift protocol impl.
+    Conformer { trait_id: SymbolId },
     /// A Rust `char` as Swift's `Character`, containing exactly one Unicode scalar.
     Char,
     /// `()`: Swift's `Void`.
@@ -431,7 +326,8 @@ pub enum Conversion {
         platform: SwiftPath,
         members: Vec<RecordMember>,
     },
-    /// A tuple of two or more parts: Swift's tuple of what each part crosses as.
+    /// A tuple: Swift's tuple of what each part crosses as, and of one part what it crosses as,
+    /// which is all Swift's tuple of one part is.
     Tuple(Vec<Conversion>),
     /// `Result<T, Error>` of a binding that throws: what it gives, or what it threw.
     Throws(Box<Conversion>),
@@ -441,6 +337,9 @@ pub enum Conversion {
     /// A Rust future, of a type parameter `Future` bounds: handed as the runtime's future of what
     /// it gives, which drops it once it is ready.
     Future,
+    /// A value the platform hands on another thread, retained without access until Rust's main
+    /// thread receives it.
+    MainBound(Box<Conversion>),
     /// A closure the platform calls, `Box<dyn FnMut(A) -> R>`: how each argument comes to Rust
     /// and what it gives goes back, and when the platform calls it.
     Callback {

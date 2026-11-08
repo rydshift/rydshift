@@ -199,6 +199,9 @@ export function PartialOrd<T, E>(okRecord: PartialOrd<T>, errorRecord: PartialOr
 
 export function Debug<T, E>(okRecord: Debug<T>, errorRecord: Debug<E>): Debug<Result<T, E>> { return { fmt: (value, formatter) => { if (value.ok) finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Ok"), value.value, okRecord)); else finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Err"), value.error, errorRecord)); } }; }
 
+/** The `Debug` of a `ControlFlow`, held as the result of what it continues with and what it breaks with. */
+export function DebugControlFlow<C, B>(continueRecord: Debug<C>, breakRecord: Debug<B>): Debug<Result<C, B>> { return { fmt: (value, formatter) => { if (value.ok) finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Continue"), value.value, continueRecord)); else finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Break"), value.error, breakRecord)); } }; }
+
 export function Clone<T, E>(okRecord: Clone<T>, errorRecord: Clone<E>): Clone<Result<T, E>> { return { clone: (value) => value.ok ? { ok: true, value: okRecord.clone(value.value, stdLocations().library.resultCloneOk) } : { ok: false, error: errorRecord.clone(value.error, stdLocations().library.resultCloneErr) } }; }
 
 export function Hash<T, E>(okRecord: Hash<T>, errorRecord: Hash<E>): Hash<Result<T, E>> { return { hash: (value, state: Hasher) => { writeIsizeHasher(state, value.ok ? 0 : 1); if (value.ok) okRecord.hash(value.value, state); else errorRecord.hash(value.error, state); return undefined; } }; }

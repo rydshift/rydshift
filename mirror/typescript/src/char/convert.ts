@@ -64,21 +64,6 @@ export const DebugCharTryFromError: Debug<CharTryFromError> = {
   fmt: (_value, formatter) => finishDebugTuple(fieldDebugTuple(debugTuple(formatter, "CharTryFromError"), undefined, DebugUnit)),
 };
 
-export class TryFromCharError extends Error {
-  constructor() {
-    super("unicode code point out of range");
-    this.name = "TryFromCharError";
-  }
-}
-
-export const DisplayTryFromCharError: Display<TryFromCharError> = {
-  fmt: (_value, formatter) => pad(formatter, "unicode code point out of range"),
-};
-
-export const DebugTryFromCharError: Debug<TryFromCharError> = {
-  fmt: (_value, formatter) => finishDebugTuple(fieldDebugTuple(debugTuple(formatter, "TryFromCharError"), undefined, DebugUnit)),
-};
-
 /** `str::parse::<char>`: the one character `value` is. */
 export function fromStr(value: string): Result<string, ParseCharError> {
   const characters = Array.from(value);
@@ -106,27 +91,10 @@ export function tryFromU32(value: number): Result<string, CharTryFromError> {
   return { ok: false, error: new CharTryFromError() };
 }
 
+/** `TryFrom<char>` of an integer: the integer cast of its scalar, or the error where it fails. */
 export function tryIntoInteger<T>(converted: Result<T, unknown>): Result<T, TryFromCharError> {
   if (converted.ok) return converted;
   return { ok: false, error: new TryFromCharError() };
-}
-
-function tryIntoAtMost(value: string, maximum: number): Result<number, TryFromCharError> {
-  const scalar = value.codePointAt(0);
-  if (scalar !== undefined && scalar <= maximum) return { ok: true, value: scalar };
-  return { ok: false, error: new TryFromCharError() };
-}
-
-export function tryIntoU8(value: string): Result<number, TryFromCharError> {
-  return tryIntoAtMost(value, 0xff);
-}
-
-export function tryIntoU16(value: string): Result<number, TryFromCharError> {
-  return tryIntoAtMost(value, 0xffff);
-}
-
-export function tryIntoUsize(value: string): Result<number, TryFromCharError> {
-  return tryIntoAtMost(value, Number.MAX_SAFE_INTEGER);
 }
 
 export const FromStrChar: FromStr<string, ParseCharError> = { fromStr };

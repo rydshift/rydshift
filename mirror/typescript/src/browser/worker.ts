@@ -23,11 +23,26 @@ export class SpawnedWorker<In, Out> extends Side<Worker, In, Out> {}
 /** The worker's own side: its global, sending `Out` and sent `In`. */
 export class WorkerScope<In, Out> extends Side<DedicatedWorkerGlobalScope, Out, In> {}
 
+/** The function that makes each function's worker, `new Worker(..)` of the module written for it. */
+const workerModules = new WeakMap<object, () => object>();
+
 /**
- * A worker generated code made, `new Worker(..)` of whatever declares the constructor where it
- * is compiled, with the codecs of its messages.
+ * `run`, a function a worker can run, made a value: registered with what makes its worker, which
+ * the place it became a value names, so a bundler finds its module.
  */
-export function spawnWorker<In, Out>(worker: object, sending: Wire<In>, receiving: Wire<Out>): SpawnedWorker<In, Out> {
+export function workerEntry<Run extends object>(run: Run, making: () => object): Run {
+	workerModules.set(run, making);
+	return run;
+}
+
+/**
+ * A worker of `run`, a function value registered where it became one, made of the module
+ * written for it, with the codecs of its messages.
+ */
+export function spawnWorker<In, Out>(run: object, sending: Wire<In>, receiving: Wire<Out>): SpawnedWorker<In, Out> {
+	const making = workerModules.get(run);
+	if (making === undefined) return panic("rydshift: a worker spawned with a function no module was written for");
+	const worker = making();
 	if (!isInstance(worker, "Worker")) return panic("`new Worker(..)` made no worker");
 	return new SpawnedWorker(worker, sending, receiving);
 }

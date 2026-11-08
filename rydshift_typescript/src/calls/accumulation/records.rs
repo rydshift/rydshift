@@ -3,6 +3,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::vec::VecFunction;
@@ -14,7 +15,8 @@ use super::super::super::TsCodegen;
 use super::super::super::format::StdCall;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
-use super::super::super::runtime::iterator::IteratorMethod;
+use super::super::super::runtime::iterator::{IterMethod, IteratorMethod};
+use super::super::super::runtime::javascript::AdtField;
 use super::super::super::runtime::ordering::TraitMethod;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::numeric::Numeric;
@@ -104,6 +106,39 @@ impl<'a> TsCodegen<'_, 'a> {
             type_operand(Type::Std(StdType::Iterator, vec![element.clone()]), span),
         ];
         let body = self.collect(|| {
+            if let Type::Tuple(fields) = extended {
+                let records = bound
+                    .nested
+                    .iter()
+                    .filter(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Extend))
+                    .filter_map(|proof| self.trait_record(proof, span))
+                    .collect::<Vec<_>>();
+                if records.len() != fields.len() {
+                    self.error(
+                        span,
+                        "rydshift: a tuple's `Extend` without each field's impl",
+                    );
+                    return;
+                }
+                let extended = self.js.call(
+                    self.runtime_member(RuntimeValue::Iter, IterMethod::ExtendTuple.as_str()),
+                    [iterated, target_value, self.js.array(records)],
+                );
+                self.push(self.js.expr_stmt(extended));
+                return;
+            }
+            // `()` takes each item and keeps none, as `for_each(drop)` does.
+            if *extended == Type::Unit {
+                let visited = self.js.call(
+                    self.runtime_member(RuntimeValue::Iter, IterMethod::ForEach.as_str()),
+                    [
+                        iterated,
+                        self.js.arrow_expr(Vec::new(), self.js.undefined()),
+                    ],
+                );
+                self.push(self.js.expr_stmt(visited));
+                return;
+            }
             let extending = self.std_call_with(
                 StdCall {
                     item: StdItem::Vec(VecFunction::Extend),
@@ -158,6 +193,9 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Option<JsExpression<'a>> {
         let collected = &bound.trait_ref.self_ty;
         let element = bound.trait_ref.arguments.first()?;
+        if let Type::Tuple(fields) = collected {
+            return self.tuple_collection_record(bound, fields, element, span);
+        }
         let Some(item) = from_iterator_item(collected) else {
             self.error(
                 span,
@@ -181,6 +219,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 span,
                 vec![iterated],
             );
+            let gathered = if matches!(collected, Type::Std(StdType::Cow, _)) {
+                self.js.object([
+                    (
+                        AdtField::Tag.as_str().to_string(),
+                        self.js.string(TaggedVariant::CowOwned.tag()),
+                    ),
+                    ("0".to_string(), gathered),
+                ])
+            } else {
+                gathered
+            };
             self.push(self.js.ret(Some(gathered)));
         });
         let params = vec![
@@ -202,6 +251,69 @@ impl<'a> TsCodegen<'_, 'a> {
                 &[TAKEN.to_string(), MADE.to_string()],
                 params,
                 self.compile_type(collected),
+                body,
+            ),
+        )]))
+    }
+
+    /// The record of a tuple's `FromIterator`: each field's default extended by the matching
+    /// field of every item tuple.
+    fn tuple_collection_record(
+        &self,
+        bound: &Proof,
+        fields: &[Type],
+        element: &Type,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let defaults: Vec<_> = bound
+            .nested
+            .iter()
+            .filter(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Default))
+            .filter_map(|proof| self.trait_record(proof, span))
+            .collect();
+        let extensions: Vec<_> = bound
+            .nested
+            .iter()
+            .filter(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Extend))
+            .filter_map(|proof| self.trait_record(proof, span))
+            .collect();
+        if defaults.len() != fields.len() || extensions.len() != fields.len() {
+            self.error(
+                span,
+                "rydshift: a tuple's `FromIterator` without each field's impl",
+            );
+            return None;
+        }
+        let initial = self.js.array(defaults.into_iter().map(|record| {
+            self.js
+                .call(self.js.member(record, TraitMethod::Default.as_str()), [])
+        }));
+        let iterated = self.stepped_iterable()?;
+        let gathered = self.js.call_typed(
+            self.runtime_member(RuntimeValue::Iter, IterMethod::CollectTuple.as_str()),
+            vec![self.compile_type(&bound.trait_ref.self_ty)],
+            [iterated, initial, self.js.array(extensions)],
+        );
+        let body = self.collect(|| self.push(self.js.ret(Some(gathered))));
+        let params = vec![
+            JsParam {
+                name: RecordParameter::Iterator.as_str().to_string(),
+                ty: Some(self.js.ty_ref(TAKEN, Vec::new())),
+                optional: false,
+            },
+            JsParam {
+                name: TAKEN_RECORD.to_string(),
+                ty: Some(self.iterable_dictionary(element)),
+                optional: false,
+            },
+            self.taken_glue(),
+        ];
+        Some(self.js.object([(
+            TraitMethod::FromIter.as_str().to_string(),
+            self.js.generic_arrow(
+                &[TAKEN.to_string(), MADE.to_string()],
+                params,
+                self.compile_type(&bound.trait_ref.self_ty),
                 body,
             ),
         )]))

@@ -14,8 +14,6 @@ use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{ArrayLength, Type};
 
-
-
 use super::Lowering;
 use super::expressions::tuple_field;
 use crate::drops::drop_each;

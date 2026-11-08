@@ -43,14 +43,19 @@ values and auto traits of a trait object. A
 trait's method needs those built from its own type parameters that its default or a local
 impl's method sorts by of each call through the trait (`Layouts::requirements`,
 `resolve/layouts/requirements.rs`), as a generic function needs its callers to hand them, and
-the member that meets it reads them from what the call handed. A back end that composes layouts
+the member that meets it reads them from what the call handed. A trait other crates may
+implement has every call of a method hand the identities of the method's own type parameters,
+whatever an impl of another crate's needs. A back end that composes layouts
 (`LayoutHanding::Composed`, both in the repository) is handed only those of atoms, the
 parameters and projections a type holds, and composes the rest of them
-(`ArgumentLayout::Composed`, `resolve/layouts/composed.rs`), so one built from an impl's
-parameters and the method's own both, or a function that calls itself at ever larger types,
-needs nothing more. A type's identity is no function of its parts': one generic code names is
-handed whole, and those are errors where nothing hands them, as are any layouts a destructor
-needs. A hash map reads the size of its entries only to grow
+(`ArgumentLayout::Composed`, `resolve/layouts/composed.rs`), so a function that calls itself at
+ever larger types needs nothing more. An atom no one site knows whole, a projection built of an
+impl's parameters and the method's own both, is looked up in the program's table
+(`ArgumentLayout::Tabled`): rustc's layout of each instance the program monomorphizes, keyed by
+the atom as its item writes it and its parameters' identities, which the record and the call
+each hand (`resolve/layouts/records.rs`, `identities.rs`). A type's identity is no function of
+its parts': one generic code names is handed whole, and those are errors where nothing hands
+them, as are any layouts a destructor needs. A hash map reads the size of its entries only to grow
 as std's does, so where nothing can hand it that need is `Unknown`, as is one composed of atoms
 where any atom's is, and the map grows as for entries of four bytes or more.
 

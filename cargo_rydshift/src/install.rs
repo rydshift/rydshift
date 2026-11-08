@@ -7,10 +7,9 @@ use std::process::Command;
 
 use rydshift_ir::plugin::{
     Answer, Envelope, INSTALLED_FILE, IR_VERSION, Installed, InstalledPlugin, Islands, Options,
-    Request, ask,
+    Request, ask, home,
 };
 
-use crate::driver::home;
 use crate::toolchain::CHANNEL;
 
 /// What `install` is told: the crate, from crates.io at a version or from a directory.

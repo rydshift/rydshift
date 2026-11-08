@@ -1,0 +1,237 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground_islands.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, Range, RangeFrom, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/islands/src/decisions.rs", 65, 13);
+const panicSite1 = Location.at("tooling/testground/islands/src/decisions.rs", 66, 13);
+const panicSite2 = Location.at("tooling/testground/islands/src/decisions.rs", 67, 13);
+const panicSite3 = Location.at("tooling/testground/islands/src/decisions.rs", 75, 9);
+const panicSite4 = Location.at("tooling/testground/islands/src/decisions.rs", 77, 35);
+const panicSite5 = Location.at("tooling/testground/islands/src/decisions.rs", 97, 17);
+const panicSite6 = Location.at("tooling/testground/islands/src/decisions.rs", 103, 17);
+const panicSite7 = Location.at("tooling/testground/islands/src/decisions.rs", 107, 17);
+const panicSite8 = Location.at("tooling/testground/islands/src/decisions.rs", 123, 9);
+function scaled(values: number[] | SliceMut<number>, factor: number): number {
+	let total: number = 0;
+	let index: number | bigint = 0;
+	loop: while (true) {
+		if (Cmp.lt(Usize.PartialOrd, index, IntegerCrossing.wideHybrid(Vec.len(values)))) {
+			const index2 = Vec.indexMutUnchecked(values, IntegerCrossing.narrowHybrid(index));
+			index2.v = U32.mul(index2.v, factor, panicSite0);
+			total = U32.add(total, Vec.indexUnchecked(values, IntegerCrossing.narrowHybrid(index)), panicSite1);
+			index = Usize.add(index, 1, panicSite2);
+		} else {
+			break loop;
+		}
+	}
+	return total;
+}
+function picked(index: number | bigint): [number, number, number, number | bigint] {
+	const array: number[] = [
+		3,
+		5,
+		7,
+		11
+	] satisfies number[];
+	let nested: number[][] = [Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([
+		3,
+		4,
+		5
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][];
+	const place: Ref<number> = Vec.indexMutUnchecked(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(1)), 2);
+	place.v = U32.add(place.v, 10, panicSite3);
+	Vec.push(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(index)), 6);
+	const slice: number[] | SliceMut<number> = Vec.indexRange(array, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite4);
+	return [
+		Vec.indexUnchecked(array, IntegerCrossing.narrowHybrid(index)),
+		Vec.indexUnchecked(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(1)), 2),
+		Vec.indexUnchecked(slice, IntegerCrossing.narrowHybrid(index)),
+		IntegerCrossing.wideHybrid(Vec.len(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(index))))
+	] satisfies [number, number, number, number | bigint];
+}
+function unwrapped(nested: Option<Option<number>>, present: Option<number>, parsed: Result<number, string>, failed: Result<number, string>): [number, number, string, string, number, number] {
+	let asked: number = 0;
+	const s: Option<number> = Option.unwrapUnchecked(nested);
+	let v!: string;
+	asked = U32.add(asked, 1, panicSite5);
+	v = "the inner option is there";
+	const s3: number = Option.expectUnchecked(s, v);
+	const s4: number = Option.unwrapUnchecked(present);
+	const s5: string = Result.unwrapErrUnchecked(Result.Clone(U32.Clone, Str.Clone).clone(failed));
+	const s2: Result<number, string> = failed;
+	let v2!: string;
+	asked = U32.add(asked, 1, panicSite6);
+	v2 = "the error is there";
+	const s7: number = s3;
+	const s8: number = s4;
+	const s9: string = s5;
+	const s10: string = Result.expectErrUnchecked(s2, v2);
+	const s6: Result<number, string> = parsed;
+	let v3!: string;
+	asked = U32.add(asked, 1, panicSite7);
+	v3 = "the parse is there";
+	const unwrapped2: [number, number, string, string, number] = [
+		s7,
+		s8,
+		s9,
+		s10,
+		Result.expectUnchecked(s6, v3)
+	] satisfies [number, number, string, string, number];
+	return [
+		unwrapped2[0],
+		unwrapped2[1],
+		unwrapped2[2],
+		unwrapped2[3],
+		unwrapped2[4],
+		asked
+	] satisfies [number, number, string, string, number, number];
+}
+export function checkedAgain(values: number[] | SliceMut<number>, index: number | bigint): number {
+	return Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite8);
+}
+export function run(): undefined {
+	let values: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[];
+	let v!: Arguments;
+	const slice: number[] = values;
+	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	const args: [number, number, number[]] = [
+		scaled(Vec.sliceMut(slice2, 0, Vec.len(slice2)), 2),
+		scaled(Vec.indexMutRange(values, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, 4))), 3),
+		values
+	] satisfies [number, number, number[]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], U32.Display.fmt),
+		Fmt.arg(args[2], Vec.Debug(U32.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[number, number, number, number | bigint], [number, number, string, string, number, number], number] = [
+		picked(1),
+		unwrapped(some(some(4)), some(9), ok(12), err("no number")),
+		checkedAgain(values, 4)
+	] satisfies [[number, number, number, number | bigint], [number, number, string, string, number, number], number];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Tuple.Debug<[number, number, number, number | bigint]>([
+			U32.Debug,
+			U32.Debug,
+			U32.Debug,
+			Usize.Debug
+		]).fmt),
+		Fmt.arg(args3[1], Tuple.Debug<[number, number, string, string, number, number]>([
+			U32.Debug,
+			U32.Debug,
+			Str.Debug,
+			Str.Debug,
+			U32.Debug,
+			U32.Debug
+		]).fmt),
+		Fmt.arg(args3[2], U32.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	return;
+}

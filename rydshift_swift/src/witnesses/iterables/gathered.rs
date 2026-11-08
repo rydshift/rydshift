@@ -13,7 +13,7 @@ use crate::swift::Type as SwiftType;
 
 /// A table of hashes, by where its state is among its type's arguments.
 #[derive(Clone, Copy)]
-pub(super) enum Table {
+pub(in crate::witnesses) enum Table {
     Set,
     Map,
 }
@@ -21,7 +21,7 @@ pub(super) enum Table {
 impl SwiftCodegen<'_> {
     /// The witness of `FromIterator` of `collection`, a map or a set of a tree whose type's
     /// arguments are `parts`.
-    pub(super) fn tree_from_iterator(
+    pub(in crate::witnesses) fn tree_from_iterator(
         &self,
         collection: &Type,
         parts: &[Type],
@@ -44,9 +44,8 @@ impl SwiftCodegen<'_> {
     }
 
     /// The witness of `FromIterator` of `collection`, a hash map or set whose type's arguments
-    /// are `parts`: one whose state has a destructor is refused, as nothing drops it where making
-    /// the iterator panics.
-    pub(super) fn table_from_iterator(
+    /// are `parts`, including the glue that drops its state while construction unwinds.
+    pub(in crate::witnesses) fn table_from_iterator(
         &self,
         table: Table,
         collection: &Type,
@@ -62,12 +61,6 @@ impl SwiftCodegen<'_> {
             self.error(span, "rydshift: a collection without its parameters");
             return None;
         };
-        if self.has_glue(state, span)? {
-            return self.unsupported(
-                Some(span),
-                "the standard library's `FromIterator` of a hash table whose state has a destructor handed on as a witness",
-            );
-        }
         let mut witnesses = Vec::new();
         for (trait_id, part) in [
             (StdTrait::Hash, key),
@@ -77,6 +70,7 @@ impl SwiftCodegen<'_> {
         ] {
             witnesses.push(self.nested_witness(proof, trait_id, part, span)?);
         }
+        witnesses.push(self.drop_glue_type(state, span)?);
         witnesses.push(self.table_group_kind());
         witnesses.push(self.table_items_kind(proof, span)?);
         Some(

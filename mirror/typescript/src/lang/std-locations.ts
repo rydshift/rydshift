@@ -52,6 +52,7 @@ export interface SlicesLocations {
 	readonly sortOrderViolation: Location;
 	readonly rotateLeft: Location;
 	readonly arrayCloneElement: Location;
+	readonly arrayIntoIterCloneElement: Location;
 	readonly sliceNeElement: Location;
 	readonly sliceContainsCompare: Location;
 	readonly slicePartialCompareElement: Location;
@@ -232,6 +233,8 @@ export interface LibraryLocations {
 	readonly ordClampDefault: Location;
 	readonly futurePollAfterEnd: Location;
 	readonly futurePinPoll: Location;
+	readonly tryIntoTryFrom: Location;
+	readonly tryFromInto: Location;
 	readonly atomicReleaseLoad: Location;
 	readonly atomicAcqRelLoad: Location;
 	readonly atomicAcquireStore: Location;

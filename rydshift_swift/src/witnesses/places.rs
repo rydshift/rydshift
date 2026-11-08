@@ -5,8 +5,8 @@
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::{ProjectionEquality, TraitRef};
 use rydshift_ir::item::Impl;
-use rydshift_ir::std_item::traits::place_projection;
 use rydshift_ir::std_item::traits::ViewTrait;
+use rydshift_ir::std_item::traits::place_projection;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -39,8 +39,7 @@ fn mutable(place: &Type) -> Type {
 
 fn nested_standard<'a>(proof: &'a Proof, wanted: StdTrait, self_ty: &Type) -> Option<&'a Proof> {
     proof.nested.iter().find_map(|nested| {
-        if nested.trait_ref.trait_id == TraitId::Std(wanted)
-            && nested.trait_ref.self_ty == *self_ty
+        if nested.trait_ref.trait_id == TraitId::Std(wanted) && nested.trait_ref.self_ty == *self_ty
         {
             Some(nested)
         } else {
@@ -50,34 +49,6 @@ fn nested_standard<'a>(proof: &'a Proof, wanted: StdTrait, self_ty: &Type) -> Op
 }
 
 impl SwiftCodegen<'_> {
-    /// The `Index` supertrait witness paired with a mutable slice's `IndexMut` witness. Its Swift
-    /// `Value` is `MutSlice`, as the generic `Self` passed to both witnesses is the mutable view.
-    pub(crate) fn mutable_slice_index_witness(
-        &self,
-        proof: &Proof,
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        let Type::Slice(element) = &proof.trait_ref.self_ty else {
-            self.error(
-                span,
-                "rydshift: a mutable slice's paired `Index` witness without a slice",
-            );
-            return None;
-        };
-        let position = self.library_argument(proof, span)?;
-        let bounds = self.std_range_bounds(position, &Type::Int(IntType::Usize), span)?;
-        Some(runtime_type(
-            Runtime::IndexRange,
-            vec![
-                runtime_type(
-                    Runtime::SliceMutRangeAccess,
-                    vec![self.swift_type(element, Some(span))?],
-                ),
-                bounds,
-            ],
-        ))
-    }
-
     /// The `&mut` a bound by `DerefMut` or `IndexMut` lends, where `projections` fix what it
     /// borrows. Without an equality its witness's unconstrained `Lent` carries the representation.
     pub(super) fn lent_place(
@@ -177,21 +148,12 @@ impl SwiftCodegen<'_> {
                 ),
                 &**element,
             ),
+            // Generic code holds a slice as its elements, a `&mut` of one as their place.
             Type::Slice(element) => {
                 let element_type = self.swift_type(element, Some(span))?;
-                let container = if library == Library::IndexMut {
-                    runtime_type(Runtime::MutSlice, vec![element_type.clone()])
-                } else {
-                    runtime_type(Runtime::Slices, vec![element_type.clone()])
-                };
-                let access = if library == Library::IndexMut {
-                    Runtime::SliceMutRangeAccess
-                } else {
-                    Runtime::SliceRangeAccess
-                };
                 (
-                    container,
-                    runtime_type(access, vec![element_type]),
+                    runtime_type(Runtime::Slices, vec![element_type.clone()]),
+                    runtime_type(Runtime::SliceRangeAccess, vec![element_type]),
                     &**element,
                 )
             }
@@ -216,7 +178,10 @@ impl SwiftCodegen<'_> {
             }
             Type::Std(StdType::HashMap, arguments) if library == Library::Index => {
                 let [key, value, state] = arguments.as_slice() else {
-                    self.error(span, "rydshift: a hash map's `Index` impl without its types");
+                    self.error(
+                        span,
+                        "rydshift: a hash map's `Index` impl without its types",
+                    );
                     return None;
                 };
                 let Type::Reference {
@@ -224,7 +189,10 @@ impl SwiftCodegen<'_> {
                     pointee: query,
                 } = position
                 else {
-                    self.error(span, "rydshift: a hash map's `Index` impl without a borrowed key");
+                    self.error(
+                        span,
+                        "rydshift: a hash map's `Index` impl without a borrowed key",
+                    );
                     return None;
                 };
                 let required = |witnessed, ty: &Type, what| {
@@ -266,7 +234,10 @@ impl SwiftCodegen<'_> {
             }
             Type::Std(StdType::BTreeMap, arguments) if library == Library::Index => {
                 let [key, value] = arguments.as_slice() else {
-                    self.error(span, "rydshift: a tree map's `Index` impl without its types");
+                    self.error(
+                        span,
+                        "rydshift: a tree map's `Index` impl without its types",
+                    );
                     return None;
                 };
                 let Type::Reference {
@@ -274,14 +245,15 @@ impl SwiftCodegen<'_> {
                     pointee: query,
                 } = position
                 else {
-                    self.error(span, "rydshift: a tree map's `Index` impl without a borrowed key");
+                    self.error(
+                        span,
+                        "rydshift: a tree map's `Index` impl without a borrowed key",
+                    );
                     return None;
                 };
-                let Some(borrowing) = nested_standard(
-                    proof,
-                    StdTrait::View(ViewTrait::Borrow),
-                    key,
-                ) else {
+                let Some(borrowing) =
+                    nested_standard(proof, StdTrait::View(ViewTrait::Borrow), key)
+                else {
                     self.error(
                         span,
                         "rydshift: a tree map's `Index` impl without its key's `Borrow` proof",

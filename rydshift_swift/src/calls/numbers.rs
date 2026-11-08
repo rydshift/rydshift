@@ -115,8 +115,6 @@ impl<'ir> Lowering<'ir, '_> {
             Runtime::Integer.ty(vec![integer(*int)])
         } else if let (Type::Int(IntType::U32), Type::Char) = pair {
             Runtime::Char.ty(Vec::new())
-        } else if let (Type::Char, Type::Int(_)) = pair {
-            Runtime::Char.ty(Vec::new())
         } else {
             self.module.error(
                 span,
@@ -126,11 +124,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         Some(
             SwiftExpression::TypeName(namespace)
-                .member(if matches!(pair, (Type::Char, Type::Int(_))) {
-                    "tryIntoInteger"
-                } else {
-                    "tryFrom"
-                })
+                .member("tryFrom")
                 .call(vec![value]),
         )
     }
@@ -188,60 +182,6 @@ impl Lowering<'_, '_> {
                 .member("fromStr")
                 .call(vec![text]),
         )
-    }
-}
-
-/// The variant of a `Cow` that `From` makes of `value`, of `source`, and what it holds: a borrow
-/// of a slice, an array or a vector borrows its elements, one of text or a `String` its text, and
-/// a vector or a `String` is owned.
-fn cow_of(source: &Type, value: SwiftExpression) -> Option<(&'static str, SwiftExpression)> {
-    match source {
-        Type::Std(StdType::Vec | StdType::String, _) => Some(("Owned", value)),
-        Type::Reference {
-            mutable: false,
-            pointee,
-        } => match pointee.as_ref() {
-            Type::Slice(_) | Type::Str => Some(("Borrowed", value)),
-            Type::Std(StdType::String, _) => Some(("Borrowed", value.member("str"))),
-            Type::Array { .. } => Some(("Borrowed", SwiftExpression::Whole(Box::new(value)))),
-            Type::Std(StdType::Vec, _) => Some((
-                "Borrowed",
-                SwiftExpression::Whole(Box::new(value.member("elements"))),
-            )),
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Reference { .. }
-            | Type::Tuple(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Adt(..)
-            | Type::Std(..)
-            | Type::Parameter(_)
-            | Type::Projection { .. }
-            | Type::Host(_) => None,
-        },
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Reference { .. }
-        | Type::Tuple(_)
-        | Type::Array { .. }
-        | Type::Slice(_)
-        | Type::Function { .. }
-        | Type::TraitObject(_)
-        | Type::Adt(..)
-        | Type::Std(..)
-        | Type::Parameter(_)
-        | Type::Projection { .. }
-        | Type::Host(_) => None,
     }
 }
 

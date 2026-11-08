@@ -22,55 +22,72 @@ impl<'a> TsCodegen<'_, 'a> {
         iterator: &Type,
         item: Type,
     ) -> Vec<TSSignature<'a>> {
-        let taking_iterator = |output: TSType<'a>| {
-            self.js.ty_function(
-                vec![JsParam {
-                    name: RecordParameter::Iterator.as_str().to_string(),
-                    ty: Some(self.compile_type(iterator)),
-                    optional: false,
-                }],
-                output,
-            )
+        let iterator_param = || JsParam {
+            name: RecordParameter::Iterator.as_str().to_string(),
+            ty: Some(self.compile_type(iterator)),
+            optional: false,
         };
+        // Where the vtable erases the iterator's type, each member is a method, which checks
+        // its iterator bivariantly and so holds the record of whatever type the object was made
+        // of; elsewhere a member is a function of the iterator's own type.
+        let erased = self.erase_dyn.get();
+        let member =
+            |name: &str, params: Vec<JsParam<'a>>, output: TSType<'a>, optional: bool| match (
+                erased, optional,
+            ) {
+                (true, true) => self
+                    .js
+                    .optional_method_signature(name, Vec::new(), params, output),
+                (true, false) => self.js.method_signature(name, Vec::new(), params, output),
+                (false, true) => self
+                    .js
+                    .optional_property_signature(name, self.js.ty_function(params, output)),
+                (false, false) => {
+                    self.js
+                        .property_signature(name, self.js.ty_function(params, output), true)
+                }
+            };
         let item_type = item.clone();
         let optional_item = Type::Std(StdType::Option, vec![item]);
         let usize_type = Type::Int(IntType::Usize);
         vec![
-            self.js.property_signature(
+            member(
                 IteratorRecordMethod::Next.as_str(),
-                taking_iterator(self.compile_type(&optional_item)),
+                vec![iterator_param()],
+                self.compile_type(&optional_item),
+                false,
+            ),
+            member(
+                IteratorRecordMethod::SizeHint.as_str(),
+                vec![iterator_param()],
+                self.compile_type(&size_hint_type()),
                 true,
             ),
-            self.js.optional_property_signature(
-                IteratorRecordMethod::SizeHint.as_str(),
-                taking_iterator(self.compile_type(&size_hint_type())),
-            ),
             // What the impl writes its own of, which generic code calls in place of Rust's.
-            self.js.optional_property_signature(
+            member(
                 IteratorOverride::Count.as_str(),
-                taking_iterator(self.compile_type(&usize_type)),
+                vec![iterator_param()],
+                self.compile_type(&usize_type),
+                true,
             ),
-            self.js.optional_property_signature(
+            member(
                 IteratorOverride::Last.as_str(),
-                taking_iterator(self.compile_type(&optional_item)),
+                vec![iterator_param()],
+                self.compile_type(&optional_item),
+                true,
             ),
-            self.js.optional_property_signature(
+            member(
                 IteratorOverride::Nth.as_str(),
-                self.js.ty_function(
-                    vec![
-                        JsParam {
-                            name: RecordParameter::Iterator.as_str().to_string(),
-                            ty: Some(self.compile_type(iterator)),
-                            optional: false,
-                        },
-                        JsParam {
-                            name: RecordParameter::Index.as_str().to_string(),
-                            ty: Some(self.compile_type(&usize_type)),
-                            optional: false,
-                        },
-                    ],
-                    self.compile_type(&optional_item),
-                ),
+                vec![
+                    iterator_param(),
+                    JsParam {
+                        name: RecordParameter::Index.as_str().to_string(),
+                        ty: Some(self.compile_type(&usize_type)),
+                        optional: false,
+                    },
+                ],
+                self.compile_type(&optional_item),
+                true,
             ),
             self.fold_signature(iterator, &item_type),
         ]

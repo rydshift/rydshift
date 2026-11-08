@@ -108,6 +108,7 @@ enum PatternShape {
     CharSlice,
     Closure,
     MutClosure,
+    Owned,
 }
 
 impl PatternShape {
@@ -120,9 +121,28 @@ impl PatternShape {
             Self::CharSlice => ("chars", value),
             Self::Closure => ("predicate", value),
             Self::MutClosure => ("predicate", value.member("value")),
+            Self::Owned => ("owned", value),
         };
         SwiftExpression::Implicit(case.to_owned()).call(vec![held])
     }
+}
+
+/// Whether the searcher of `searched` owns its pattern, of `arguments`: a closure whose clone
+/// copies what it holds, which a clone of the iterator that steps the search clones, as Rust's
+/// clone of its searcher does.
+pub(in crate::calls) fn searcher_owns(searched: Searched, arguments: &[Expression]) -> bool {
+    searched.stepped()
+        && arguments
+            .get(searched.pattern_position())
+            .is_some_and(|pattern| {
+                matches!(
+                    pattern.ty,
+                    Type::Function {
+                        cloning: Cloning::Remakes,
+                        ..
+                    }
+                )
+            })
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -142,24 +162,11 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let shape = self.pattern_shape(&pattern.ty, span)?;
-        // A split's clone shares its searcher's closure, where Rust's copies what it holds: a
-        // closure that holds such values is owning, which `std_call` refuses to hand the library.
-        if matches!(searched, Searched::Split)
-            && matches!(
-                pattern.ty,
-                Type::Function {
-                    cloning: Cloning::Remakes,
-                    ..
-                }
-            )
-        {
-            self.module.error(
-                span,
-                "rydshift: a split by a closure that holds values a clone copies, which no owning closure handed to the standard library reaches",
-            );
-            return None;
-        }
+        let shape = if searcher_owns(searched, arguments) {
+            PatternShape::Owned
+        } else {
+            self.pattern_shape(&pattern.ty, span)?
+        };
         let mut values = values.into_iter();
         let Some(text) = values.next() else {
             self.module
@@ -196,8 +203,11 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let mut values = self.operands(arguments.iter(), out)?;
-        let owned =
-            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
+        let owned = if searcher_owns(searched, arguments) {
+            Vec::new()
+        } else {
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?
+        };
         let made = self.searched(searched, values, arguments, span)?;
         self.patterns_released(made, owned, searched.stepped(), output, span)
     }

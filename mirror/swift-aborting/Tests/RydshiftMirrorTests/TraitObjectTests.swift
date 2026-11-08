@@ -5,34 +5,34 @@ import Testing
 
 @Test(.stdLocations) func anRcOfATraitObjectSharesItsAllocationsCounts() throws {
     let concrete = Rc(Int32(4))
-    let object = try Rc<Int32>.Clone.clone(concrete, at: testPanicLocation).unsized { (place: MutRef<Int32>) -> () -> Int32 in
+    let object = Rc<Int32>.Clone.clone(concrete, at: testPanicLocation).unsized { (place: MutRef<Int32>) -> () -> Int32 in
         { place.value * 2 }
     }
     #expect(object.value() == 8)
     #expect(Rc.strongCount(concrete) == 2)
-    let again = try Rc<() -> Int32>.Clone.clone(object, at: testPanicLocation)
+    let again = Rc<() -> Int32>.Clone.clone(object, at: testPanicLocation)
     #expect(Rc.strongCount(concrete) == 3)
-    let other = try Rc<Int32>.Clone.clone(concrete, at: testPanicLocation).unsized { (place: MutRef<Int32>) -> () -> Int32 in
+    let other = Rc<Int32>.Clone.clone(concrete, at: testPanicLocation).unsized { (place: MutRef<Int32>) -> () -> Int32 in
         { place.value }
     }
     #expect(Rc.ptrEq(object, other))
     var dropped: [Int32] = []
-    try concrete.release { (value: Int32) in dropped.append(value) }
-    try other.release { (read: () -> Int32) in dropped.append(read()) }
-    try again.release { (read: () -> Int32) in dropped.append(read()) }
+    concrete.release { (value: Int32) in dropped.append(value) }
+    other.release { (read: () -> Int32) in dropped.append(read()) }
+    again.release { (read: () -> Int32) in dropped.append(read()) }
     #expect(dropped.isEmpty)
     #expect(Rc.strongCount(object) == 1)
-    try object.release { (read: () -> Int32) in dropped.append(read()) }
+    object.release { (read: () -> Int32) in dropped.append(read()) }
     #expect(dropped == [8])
 }
 
 @Test(.stdLocations) func anRcOfACellOfATraitObjectWritesTheSourceCell() throws {
     let concrete = Rc(RefCell(Int32(3)))
-    let object = try Rc<RefCell<Int32>>.Clone.clone(concrete, at: testPanicLocation).unsized {
+    let object = Rc<RefCell<Int32>>.Clone.clone(concrete, at: testPanicLocation).unsized {
         (cell: MutRef<RefCell<Int32>>) -> RefCell<() -> Void> in
         cell.value.unsized { (place: MutRef<Int32>) -> () -> Void in { place.value *= 2 } }
     }
-    let guarded = try object.value.borrowMut(at: testPanicLocation)
+    let guarded = object.value.borrowMut(at: testPanicLocation)
     guarded.value()
     guarded.drop()
     #expect(concrete.value.value == 6)

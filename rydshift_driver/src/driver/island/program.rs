@@ -1,9 +1,10 @@
 //! Which islands the crates of a package get, and what each holds: a library's its own island
 //! functions and those of the dependencies it reaches, a binary's the program's.
 
-use std::collections::BTreeSet;
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
+use rydshift_ir::backend::IslandTarget;
 use rydshift_ir::island::manifest::{Injection, Manifest, Position, Unit, held_target};
 
 use super::build::{Built, Cargo, build_or_leave_out, clean_dependencies};
@@ -96,13 +97,13 @@ pub(in crate::driver) fn build_islands(
     }
     // What is written into a dependency is compiled once for each target an island is
     // compiled for, by the first island of that target.
-    let triples: BTreeSet<&str> = islands
+    let targets: BTreeMap<&str, &IslandTarget> = islands
         .iter()
         .filter_map(|(_, held)| held_target(held))
-        .map(|target| target.triple.as_str())
+        .map(|target| (target.triple.as_str(), target))
         .collect();
-    for triple in triples {
-        clean_dependencies(cargo, triple)?;
+    for target in targets.values() {
+        clean_dependencies(cargo, target)?;
     }
     for (built, held) in &islands {
         build_or_leave_out(cargo, manifests, built, held, out)?;

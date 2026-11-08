@@ -41,10 +41,10 @@ final class SplitPieces {
     }
 
     /// A clone's, as `SplitInternal` derives it: where `original` is, with a clone of its searcher.
-    init(as original: SplitPieces) {
+    init(as original: SplitPieces) throws(Panic) {
         start = original.start
         end = original.end
-        matcher = original.matcher.clone()
+        matcher = try original.matcher.clone()
         allowTrailingEmpty = original.allowTrailingEmpty
         finished = original.finished
     }
@@ -112,7 +112,7 @@ public final class StrSplit: Iter<Str> {
     }
 
     /// `SplitNInternal::next` where it has a limit: the last piece is the rest of the text.
-    override public func next() throws(Panic) -> Str? {
+    override func nextImpl() throws(Panic) -> Str? {
         if let limit {
             switch limit {
             case 0: return nil
@@ -126,13 +126,14 @@ public final class StrSplit: Iter<Str> {
         return try step(from)
     }
 
-    override public func nextBack() throws(Panic) -> Str? {
+    override func nextBackImpl() throws(Panic) -> Str? {
         try step(from.opposite)
     }
 
     /// The drop: the closure its pattern is, where that owns a value with a destructor.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         try dropClosure()
+        try pieces.matcher.dropPattern()
     }
 
     /// `Clone` of a split, which its pattern's searcher being `Clone` makes it: where it is, with
@@ -141,13 +142,13 @@ public final class StrSplit: Iter<Str> {
         public typealias Value = StrSplit
 
         public static func clone(_ value: StrSplit, at location: Location) throws(Panic) -> StrSplit {
-            value.cloned()
+            try value.cloned()
         }
     }
 
-    /// A clone, which copies where the split is and runs no code of the program's.
-    func cloned() -> StrSplit {
-        StrSplit(SplitPieces(as: pieces), from: from, piecing, limit: limit).dropsAs(self)
+    /// A clone: where the split is, with a clone of its searcher, which clones the closure it owns.
+    func cloned() throws(Panic) -> StrSplit {
+        StrSplit(try SplitPieces(as: pieces), from: from, piecing, limit: limit).dropsAs(self)
     }
 }
 
@@ -159,21 +160,21 @@ public final class SplitWhitespace: Iter<Str> {
         self.split = split
     }
 
-    override public func next() throws(Panic) -> Str? {
+    override func nextImpl() throws(Panic) -> Str? {
         while let piece = try split.next() {
             if !piece.isEmpty { return piece }
         }
         return nil
     }
 
-    override public func nextBack() throws(Panic) -> Str? {
+    override func nextBackImpl() throws(Panic) -> Str? {
         while let piece = try split.nextBack() {
             if !piece.isEmpty { return piece }
         }
         return nil
     }
 
-    override public func last() throws(Panic) -> Str? {
+    override func lastImpl() throws(Panic) -> Str? {
         try nextBack()
     }
 
@@ -184,7 +185,7 @@ public final class SplitWhitespace: Iter<Str> {
         public static func clone(
             _ value: SplitWhitespace, at location: Location
         ) throws(Panic) -> SplitWhitespace {
-            SplitWhitespace(value.split.cloned()).dropsAs(value)
+            SplitWhitespace(try value.split.cloned()).dropsAs(value)
         }
     }
 }
@@ -208,12 +209,21 @@ public final class StrMatches: Iter<Str> {
         return found.map { (bounds: (Swift.Int, Swift.Int)) in matcher.piece(bounds.0, bounds.1) }
     }
 
-    override public func next() throws(Panic) -> Str? { try step(from) }
-    override public func nextBack() throws(Panic) -> Str? { try step(from.opposite) }
+    override func nextImpl() throws(Panic) -> Str? { try step(from) }
+    override func nextBackImpl() throws(Panic) -> Str? { try step(from.opposite) }
 
     /// The drop: the closure its pattern is, where that owns a value with a destructor.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         try dropClosure()
+        try matcher.dropPattern()
+    }
+
+    public enum Clone: CloneWitness {
+        public typealias Value = StrMatches
+
+        public static func clone(_ value: Value, at location: Location) throws(Panic) -> Value {
+            StrMatches(try value.matcher.clone(), from: value.from).dropsAs(value)
+        }
     }
 }
 
@@ -231,11 +241,21 @@ public final class StrMatchIndices: Iter<(Swift.UInt, Str)> {
         }
     }
 
-    override public func next() throws(Panic) -> (Swift.UInt, Str)? { located(try matches.next()) }
-    override public func nextBack() throws(Panic) -> (Swift.UInt, Str)? { located(try matches.nextBack()) }
+    override func nextImpl() throws(Panic) -> (Swift.UInt, Str)? { located(try matches.next()) }
+    override func nextBackImpl() throws(Panic) -> (Swift.UInt, Str)? { located(try matches.nextBack()) }
 
     /// The drop: the closure its pattern is, where that owns a value with a destructor.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         try dropClosure()
+        try matches.matcher.dropPattern()
+    }
+
+    public enum Clone: CloneWitness {
+        public typealias Value = StrMatchIndices
+
+        public static func clone(_ value: Value, at location: Location) throws(Panic) -> Value {
+            let matches = try StrMatches.Clone.clone(value.matches, at: location)
+            return StrMatchIndices(matches).dropsAs(value)
+        }
     }
 }

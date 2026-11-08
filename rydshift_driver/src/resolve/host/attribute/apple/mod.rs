@@ -4,9 +4,10 @@
 pub(super) mod binding;
 
 use rustc_span::Span;
+use rydshift_ir::host::swift::availability::{Availability, Since};
 use rydshift_ir::host::swift::conformance::{BuilderTypes, ConformanceKind, RequirementAccess};
 use rydshift_ir::host::swift::{
-    ApplePlatform, Availability, Isolation, RawKind, Since, SwiftHostType, SwiftPath, is_identifier,
+    ApplePlatform, Isolation, RawKind, SwiftHostType, SwiftPath, is_identifier,
 };
 use rydshift_ir::types::Type;
 

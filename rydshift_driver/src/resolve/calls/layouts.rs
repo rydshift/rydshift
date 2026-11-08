@@ -50,11 +50,27 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     | LayoutFunction::AlignOfVal
                     | LayoutFunction::OffsetOf
                     | LayoutFunction::New
+                    | LayoutFunction::Array
             )
         ) {
+            // A slice's or text's size is its length times its element's, whose layout is
+            // handed in its place.
+            let unsized_element = |ty: Ty<'tcx>| match ty.kind() {
+                TyKind::Slice(element) => *element,
+                TyKind::Str => tcx.types.u8,
+                _ => ty,
+            };
             return generic_args.types().next().map(|ty| {
+                let laid = if matches!(
+                    item,
+                    StdItem::Layout(LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal)
+                ) {
+                    unsized_element(ty)
+                } else {
+                    ty
+                };
                 self.resolver
-                    .layout_site(self.owner, span, DemandKind::Standard(vec![ty]))
+                    .layout_site(self.owner, span, DemandKind::Standard(vec![laid]))
             });
         }
         // A hash map or a set made empty reads the size of its entries, to grow as Rust's does.

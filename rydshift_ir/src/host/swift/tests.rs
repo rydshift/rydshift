@@ -1,4 +1,4 @@
-use super::{Availability, Since, Version};
+use super::availability::{Availability, Since, Version};
 
 #[test]
 fn an_availability_is_read_as_an_attribute_writes_it() {

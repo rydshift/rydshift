@@ -3,6 +3,8 @@
 //! bounded by the protocol, a generic view conforms where what it holds does, a view runs a Rust
 //! future while it is shown, and an app is made by the platform of its scenes.
 
+use std::cell::Cell;
+
 use rydshift::apple::either::Either;
 use rydshift::apple::foundation::SwiftString;
 use rydshift::apple::host::{MainThread, Platform};
@@ -52,6 +54,36 @@ impl<V: View + Copy> View for Boxed<V> {
     fn body(&self, main: MainThread) -> impl View {
         let _ = main;
         framed(self.platform, self.inner)
+    }
+}
+
+/// A direct conformance selected for one specialization uses a nominal conformer.
+pub struct Specialized<T> {
+    platform: Platform,
+    value: T,
+}
+
+impl View for Specialized<u32> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        Text::with_verbatim(self.platform, &format!("Specialized: {}", self.value))
+    }
+}
+
+trait Shown {}
+
+impl Shown for u32 {}
+
+/// A Rust-only bound is carried by the nominal conformer's witness.
+pub struct RustBound<T> {
+    platform: Platform,
+    value: T,
+}
+
+impl<T: Shown + Copy> View for RustBound<T> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (main, self.value);
+        Text::with_verbatim(self.platform, "Rust bound")
     }
 }
 
@@ -106,6 +138,38 @@ impl View for Counter {
             label,
         );
         stacked(self.platform, (shown, add))
+    }
+}
+
+/// A view whose Rust value changes through a shared reference. Its Swift conformance holds the
+/// value in one reference box, so every platform copy observes the same count.
+pub struct SharedCount {
+    platform: Platform,
+    count: Cell<u32>,
+}
+
+impl View for SharedCount {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        Text::with_verbatim(self.platform, &format!("Shared: {}", self.count.get()))
+    }
+}
+
+/// A view whose final platform release runs its Rust destructor once.
+pub struct Dropping {
+    platform: Platform,
+}
+
+impl Drop for Dropping {
+    fn drop(&mut self) {
+        println!("dropped the view");
+    }
+}
+
+impl View for Dropping {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        Text::with_verbatim(self.platform, "dropping")
     }
 }
 
@@ -262,6 +326,18 @@ pub fn main() {
     };
     let _boxed = boxed.body(main);
     println!("made the boxed view");
+    let specialized = Specialized {
+        platform,
+        value: 7_u32,
+    };
+    let _specialized = specialized.padding_f64(platform, 1.0);
+    println!("made the specialized conformer");
+    let rust_bound = RustBound {
+        platform,
+        value: 9_u32,
+    };
+    let _rust_bound = rust_bound.padding_f64(platform, 1.0);
+    println!("made the Rust-bound conformer");
     let card = Card {
         platform,
         title: "Title",
@@ -277,6 +353,32 @@ pub fn main() {
     };
     let _counter = counter.body(main);
     println!("made the counter");
+    let shared_count = SharedCount {
+        platform,
+        count: Cell::new(1),
+    };
+    shared_count.count.set(2);
+    let shared_view = shared_count.padding_f64(platform, 1.0);
+    let keeps_opaque = |made| {
+        let _ = made;
+        true
+    };
+    println!("boxed the shared view: {}", keeps_opaque(shared_view));
+    let branched_count = SharedCount {
+        platform,
+        count: Cell::new(2),
+    };
+    let use_small_padding = branched_count.count.get() == 2;
+    let branched_view = if use_small_padding {
+        branched_count.padding_f64(platform, 2.0)
+    } else {
+        branched_count.padding_f64(platform, 3.0)
+    };
+    let _ = branched_view;
+    println!("made the branched shared view");
+    let dropping = Dropping { platform };
+    let _dropping = dropping.padding_f64(platform, 1.0);
+    println!("boxed the dropping view");
     let settings = Settings {
         platform,
         on: State::with_initial_value(platform, false),

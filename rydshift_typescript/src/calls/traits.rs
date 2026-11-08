@@ -1,17 +1,23 @@
 //! Runtime records assembled from nested implementation proofs.
 
+mod namespaces;
+
+use self::namespaces::nested_std_namespace;
+
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{EqCapability, Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::std_sites::{CollectionsSite, LibrarySite, SlicesSite};
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
+use crate::index_number;
 use crate::js::Param as JsParam;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -22,7 +28,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let ty = &bound.trait_ref.self_ty;
-        let nested = bound.nested.as_slice();
+        let nested = bound.nested.as_ref();
         if member == TraitRecordMember::BuildHasher
             && matches!(
                 ty.peel_references(),
@@ -30,6 +36,13 @@ impl<'a> TsCodegen<'_, 'a> {
             )
         {
             return self.build_hasher_default_record(bound, span);
+        }
+        if member == TraitRecordMember::Default && default_iterator(ty) {
+            return Some(self.js.call_typed(
+                self.runtime_member(RuntimeValue::Iter, member.as_str()),
+                vec![self.iterated(ty)?],
+                [],
+            ));
         }
         // A collection is empty by default whatever it holds; any other record is built from
         // the records of its parts.
@@ -67,6 +80,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitId::Std(StdTrait::Copy | StdTrait::Clone)
             )
         };
+        let cloning = member == TraitRecordMember::Clone;
         let records: Option<Vec<_>> = nested
             .iter()
             .filter(|proof| !(identity && proof.trait_ref.trait_id == TraitId::Std(StdTrait::Eq)))
@@ -76,6 +90,15 @@ impl<'a> TsCodegen<'_, 'a> {
             .filter(|proof| !cell || member == TraitRecordMember::Clone || !copied(proof))
             .filter(|proof| {
                 !atomic || proof.trait_ref.trait_id != TraitId::Std(StdTrait::AtomicPrimitive)
+            })
+            // A clone is made by the parts' clones, and a `Cow`'s by the `ToOwned` it is bounded
+            // by.
+            .filter(|proof| {
+                !cloning
+                    || matches!(
+                        proof.trait_ref.trait_id,
+                        TraitId::Std(StdTrait::Clone | StdTrait::ToOwned)
+                    )
             })
             .take(if cell && member == TraitRecordMember::Clone {
                 1
@@ -153,7 +176,6 @@ impl<'a> TsCodegen<'_, 'a> {
             .collect();
         let records = records?;
         // A clone that panics drops the clones already made, with their glue.
-        let cloning = member == TraitRecordMember::Clone;
         let glue = |part: Option<&Type>| part.and_then(|part| self.drop_function(part));
         match ty.peel_references() {
             Type::Tuple(parts) => {
@@ -171,6 +193,28 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(self.js.call_typed(
                     self.runtime_member(RuntimeValue::Tuple, member.as_str()),
                     vec![self.compile_type(ty.peel_references())],
+                    arguments,
+                ))
+            }
+            Type::Array { element, length } if member == TraitRecordMember::Default => {
+                let record = records.into_iter().next()?;
+                let count = match length {
+                    ArrayLength::Constant(count) => match usize::try_from(*count) {
+                        Ok(count) => self.js.number(index_number(count)),
+                        Err(_) => {
+                            self.error(span, "rydshift: an array length does not fit an index");
+                            return None;
+                        }
+                    },
+                    ArrayLength::Parameter(parameter) => self.runtime_index(
+                        self.js.ident(&self.const_parameter(parameter)),
+                        &Type::Int(IntType::Usize),
+                    ),
+                };
+                let mut arguments = vec![record, count];
+                arguments.extend(glue(Some(element)));
+                Some(self.js.call(
+                    self.runtime_member(RuntimeValue::Vec, "ArrayDefault"),
                     arguments,
                 ))
             }
@@ -192,6 +236,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 cloning.then(|| glue(arguments.first())).flatten(),
                 cloning.then_some(StdPanicSite::Collections(CollectionsSite::VecCloneElement)),
             ),
+            Type::Std(StdType::Box, arguments)
+                if cloning && matches!(arguments.first(), Some(Type::Slice(_))) =>
+            {
+                let element = match arguments.first() {
+                    Some(Type::Slice(element)) => Some(element.as_ref()),
+                    Some(_) | None => None,
+                };
+                // A boxed slice's clone is its `to_vec`, which clones each element as a vector's
+                // clone does.
+                self.sequence_record(
+                    member,
+                    records,
+                    element.and_then(|element| self.drop_function(element)),
+                    Some(StdPanicSite::Collections(CollectionsSite::VecCloneElement)),
+                )
+            }
             Type::Std(StdType::Box, _) if cloning => {
                 let record = records.into_iter().next()?;
                 let value = RecordParameter::Value.as_str();
@@ -215,9 +275,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 )]))
             }
             Type::Std(StdType::Box, _) => records.into_iter().next(),
-            // The value it holds, whose impls its derived ones are, but for `Debug`.
-            Type::Std(StdType::ManuallyDrop, _) if member != TraitRecordMember::Debug => {
+            // The value it holds, whose impls its derived ones are, but for `Debug`, as an
+            // `UnsafeCell`'s default is its value's.
+            Type::Std(StdType::ManuallyDrop | StdType::UnsafeCell, _)
+                if member != TraitRecordMember::Debug =>
+            {
                 records.into_iter().next()
+            }
+            // Its `Debug` writes none of what it holds, the same record whatever that is.
+            Type::Std(StdType::UnsafeCell, _) => {
+                Some(self.runtime_member(RuntimeValue::UnsafeCell, member.as_str()))
+            }
+            Type::Std(StdType::Waker, _)
+                if !matches!(member, TraitRecordMember::Clone | TraitRecordMember::Debug) =>
+            {
+                None
             }
             Type::Std(std_type, arguments) => {
                 let namespace = nested_std_namespace(*std_type)?;
@@ -230,8 +302,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     Vec::new()
                 };
-                // An empty hash map grows by the size of its entries, in groups of the target's.
+                // A `ControlFlow` is held as the result of what it continues and breaks with, and
+                // its type orders them so: its parts' records, in its impls' order, go the other
+                // way round.
                 let mut records = records;
+                if *std_type == StdType::ControlFlow {
+                    records.reverse();
+                }
+                // An empty hash map grows by the size of its entries, in groups of the target's.
                 records.extend(self.site_layouts(bound.layouts, span));
                 if member == TraitRecordMember::Default
                     && *std_type == StdType::Atomic
@@ -265,6 +343,15 @@ impl<'a> TsCodegen<'_, 'a> {
                         .is_some_and(|argument| argument == &Type::Bool)
                 {
                     "DefaultBool"
+                } else if member == TraitRecordMember::Debug && *std_type == StdType::ControlFlow {
+                    "DebugControlFlow"
+                } else if member == TraitRecordMember::Display
+                    && *std_type == StdType::Cow
+                    && arguments.first() == Some(&Type::Str)
+                {
+                    // `to_string` of a `Cow<str>` is a copy of its text, as the standard
+                    // library specializes it.
+                    "DisplayText"
                 } else {
                     member.as_str()
                 };
@@ -317,150 +404,13 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 }
 
-fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
-    Some(match std_type {
-        StdType::Option => RuntimeValue::Option,
-        StdType::Result | StdType::ControlFlow => RuntimeValue::Result,
-        StdType::Reverse => RuntimeValue::Reverse,
-        StdType::AssertUnwindSafe => RuntimeValue::AssertUnwindSafe,
-        StdType::Poll => RuntimeValue::Poll,
-        StdType::Bound => RuntimeValue::Bound,
-        StdType::Cow => RuntimeValue::Cow,
-        StdType::HashMap => RuntimeValue::HashMap,
-        StdType::HashSet => RuntimeValue::HashSet,
-        StdType::BTreeMap => RuntimeValue::BTreeMap,
-        StdType::BTreeSet => RuntimeValue::BTreeSet,
-        StdType::VecDeque => RuntimeValue::VecDeque,
-        StdType::BinaryHeap => RuntimeValue::BinaryHeap,
-        StdType::Range => RuntimeValue::Range,
-        StdType::RangeInclusive => RuntimeValue::RangeInclusive,
-        StdType::RangeFrom => RuntimeValue::RangeFrom,
-        StdType::RangeTo => RuntimeValue::RangeTo,
-        StdType::RangeToInclusive => RuntimeValue::RangeToInclusive,
-        StdType::Rc => RuntimeValue::Rc,
-        StdType::Cell => RuntimeValue::Cell,
-        StdType::Atomic => RuntimeValue::Atomic,
-        StdType::RefCell => RuntimeValue::RefCell,
-        StdType::Ref => RuntimeValue::BorrowRef,
-        StdType::RefMut => RuntimeValue::BorrowRefMut,
-        StdType::Mutex => RuntimeValue::Mutex,
-        StdType::MutexGuard => RuntimeValue::MutexGuard,
-        StdType::PeekMut => RuntimeValue::PeekMut,
-        StdType::RwLock => RuntimeValue::RwLock,
-        StdType::RwLockReadGuard => RuntimeValue::RwLockReadGuard,
-        StdType::RwLockWriteGuard => RuntimeValue::RwLockWriteGuard,
-        StdType::ManuallyDrop => RuntimeValue::ManuallyDrop,
-        StdType::String
-        | StdType::Vec
-        | StdType::SliceIter
-        | StdType::SliceIterMut
-        | StdType::OptionIter
-        | StdType::Box
-        | StdType::Weak
-        | StdType::Duration
-        | StdType::PoisonError
-        | StdType::TryLockError
-        | StdType::IpAddr
-        | StdType::Ipv4Addr
-        | StdType::Ipv6Addr
-        | StdType::Stdout
-        | StdType::StdoutLock
-        | StdType::Stderr
-        | StdType::StderrLock
-        | StdType::Instant
-        | StdType::SystemTime
-        | StdType::SystemTimeError
-        | StdType::DefaultHasher
-        | StdType::RandomState
-        | StdType::BuildHasherDefault
-        | StdType::MaybeUninit
-        | StdType::Assume
-        | StdType::ExitCode
-        | StdType::FmtArguments
-        | StdType::FmtArgument
-        | StdType::ParseIntError
-        | StdType::Utf8Error
-        | StdType::FromUtf8Error
-        | StdType::TryFromIntError
-        | StdType::TryFromCharError
-        | StdType::CharTryFromError
-        | StdType::TryFromCharError
-        | StdType::ParseFloatError
-        | StdType::ParseBoolError
-        | StdType::ParseCharError
-        | StdType::FpCategory
-        | StdType::Ordering
-        | StdType::TypeId
-        | StdType::Discriminant
-        | StdType::NonZero
-        | StdType::Alignment
-        | StdType::AssertKind
-        | StdType::Chars
-        | StdType::CharToLowercase
-        | StdType::CharToUppercase
-        | StdType::RangeFull
-        | StdType::PhantomData
-        | StdType::Future
-        | StdType::Context
-        | StdType::Waker
-        | StdType::RangeView
-        | StdType::Pin
-        | StdType::VecSplice
-        | StdType::Windows
-        | StdType::Chunks
-        | StdType::CharIndices
-        | StdType::Bytes
-        | StdType::StrSplit
-        | StdType::SplitWhitespace
-        | StdType::Lines
-        | StdType::FmtError
-        | StdType::Formatter
-        | StdType::Layout
-        | StdType::DebugStruct
-        | StdType::DebugTuple
-        | StdType::DebugList
-        | StdType::DebugSet
-        | StdType::DebugMap
-        | StdType::HashMapIntoIter
-        | StdType::HashMapIter
-        | StdType::MapValues
-        | StdType::MapKeys
-        | StdType::MapIntoKeys
-        | StdType::MapIntoValues
-        | StdType::Iterated(_)
-        | StdType::BTreeMapRange
-        | StdType::HashEntry(_)
-        | StdType::BTreeEntry(_)
-        | StdType::Peekable
-        | StdType::Iterator
-        | StdType::Wrapping
-        | StdType::Saturating
-        | StdType::JoinHandle
-        | StdType::ScopedJoinHandle
-        | StdType::ThreadScope
-        | StdType::ThreadBuilder
-        | StdType::Thread
-        | StdType::ThreadId
-        | StdType::LocalKey
-        | StdType::Condvar
-        | StdType::WaitTimeoutResult
-        | StdType::Barrier
-        | StdType::BarrierWaitResult
-        | StdType::Sender
-        | StdType::SyncSender
-        | StdType::Receiver
-        | StdType::SendError
-        | StdType::TrySendError
-        | StdType::RecvError
-        | StdType::BorrowError
-        | StdType::BorrowMutError
-        | StdType::TryRecvError
-        | StdType::RecvTimeoutError
-        | StdType::AtomicOrdering
-        | StdType::IoError
-        | StdType::IoErrorKind
-        | StdType::AccessError
-        | StdType::PanicHookInfo
-        | StdType::PanicLocation => return None,
-    })
+fn default_iterator(ty: &Type) -> bool {
+    matches!(
+        ty.peel_references(),
+        Type::Std(StdType::SliceIter | StdType::SliceIterMut, _)
+            | Type::Std(
+                StdType::Iterated(StdIterator::Owning(Owner::Vec) | StdIterator::Empty),
+                _,
+            )
+    )
 }

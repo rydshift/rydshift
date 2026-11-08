@@ -2,11 +2,13 @@
 //! runtime's, at the witnesses of what its impl is bounded by, found by trait and type.
 
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::iterables::Table;
 use super::{Witnessed, runtime_type};
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -20,6 +22,53 @@ struct Parts<'proof> {
 }
 
 impl SwiftCodegen<'_> {
+    /// The operator witness for two borrowed sets: the lazy set operation, cloned and gathered
+    /// into its owned output as the standard library's implementation does.
+    pub(super) fn set_operator_witness(
+        &self,
+        op: BinaryOp,
+        ty: &Type,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let collection = ty.peel_references();
+        let Type::Std(kind @ (StdType::HashSet | StdType::BTreeSet), parts) = collection else {
+            return None;
+        };
+        let Some(element) = parts.first() else {
+            self.error(span, "rydshift: a collection without its parameters");
+            return None;
+        };
+        let name = match op {
+            BinaryOp::BitAnd => "BitAnd",
+            BinaryOp::BitOr => "BitOr",
+            BinaryOp::BitXor => "BitXor",
+            BinaryOp::Sub => "Sub",
+            BinaryOp::Add
+            | BinaryOp::Mul
+            | BinaryOp::Div
+            | BinaryOp::Rem
+            | BinaryOp::Shl
+            | BinaryOp::Shr
+            | BinaryOp::Eq
+            | BinaryOp::Ne
+            | BinaryOp::Lt
+            | BinaryOp::Le
+            | BinaryOp::Gt
+            | BinaryOp::Ge => return None,
+        };
+        let cloning = self.nested_witness(proof, StdTrait::Clone, element, span)?;
+        let gathering = if *kind == StdType::HashSet {
+            self.table_from_iterator(Table::Set, collection, parts, proof, span)?
+        } else {
+            self.tree_from_iterator(collection, parts, proof, span)?
+        };
+        Some(
+            self.swift_type(collection, Some(span))?
+                .member(name, vec![cloning, gathering]),
+        )
+    }
+
     /// The witness of the nested proof of `trait_id` for `ty` of `proof`.
     pub(super) fn nested_witness(
         &self,
@@ -54,11 +103,12 @@ impl SwiftCodegen<'_> {
         self.nested_witness(parts.proof, trait_id, part, parts.span)
     }
 
-    fn unsupported_witness(&self, witnessed: Witnessed, span: SpanId) -> Option<SwiftType> {
-        self.unsupported(
-            Some(span),
-            &format!("the standard library's `{}` of this type", witnessed.name()),
-        )
+    fn absent_witness(&self, span: SpanId) -> Option<SwiftType> {
+        self.error(
+            span,
+            "rydshift: rustc selected a standard witness for a trait the type does not implement",
+        );
+        None
     }
 
     /// The witness of `witnessed` for `ty`, a hash map.
@@ -94,7 +144,7 @@ impl SwiftCodegen<'_> {
             | Witnessed::PartialOrd
             | Witnessed::Ord
             | Witnessed::Hash
-            | Witnessed::Hasher => return self.unsupported_witness(witnessed, span),
+            | Witnessed::Hasher => return self.absent_witness(span),
         };
         Some(
             self.swift_type(ty, Some(span))?
@@ -131,7 +181,7 @@ impl SwiftCodegen<'_> {
             | Witnessed::PartialOrd
             | Witnessed::Ord
             | Witnessed::Hash
-            | Witnessed::Hasher => return self.unsupported_witness(witnessed, span),
+            | Witnessed::Hasher => return self.absent_witness(span),
         };
         Some(
             self.swift_type(ty, Some(span))?
@@ -167,7 +217,7 @@ impl SwiftCodegen<'_> {
             Witnessed::Hash => both(StdTrait::Hash)?,
             Witnessed::Clone => both(StdTrait::Clone)?,
             Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => {
-                return self.unsupported_witness(witnessed, span);
+                return self.absent_witness(span);
             }
         };
         Some(
@@ -192,11 +242,6 @@ impl SwiftCodegen<'_> {
             span,
         };
         let heap = matches!(ty, Type::Std(StdType::BinaryHeap, _));
-        // A heap's clone is its vector's, which drops the clones made where one panics, and a
-        // witness, a type, cannot carry the drop.
-        if heap && matches!(witnessed, Witnessed::Clone) && self.has_glue(ty, span)? {
-            return self.unsupported(Some(span), "a clone of a heap of values with a destructor");
-        }
         let trait_id = match witnessed {
             Witnessed::Format(FmtTrait::Debug) => StdTrait::Fmt(FmtTrait::Debug),
             Witnessed::Clone => StdTrait::Clone,
@@ -210,12 +255,21 @@ impl SwiftCodegen<'_> {
             | Witnessed::PartialOrd
             | Witnessed::Ord
             | Witnessed::Hash
-            | Witnessed::Hasher => return self.unsupported_witness(witnessed, span),
+            | Witnessed::Hasher => return self.absent_witness(span),
         };
         let element = self.part_witness(&parts, trait_id, 0)?;
+        let witnesses = if heap && matches!(witnessed, Witnessed::Clone) {
+            let Some(held) = arguments.first() else {
+                self.error(span, "rydshift: a collection without its parameters");
+                return None;
+            };
+            vec![element, self.drop_glue_type(held, span)?]
+        } else {
+            vec![element]
+        };
         Some(
             self.swift_type(ty, Some(span))?
-                .member(witnessed.name(), vec![element]),
+                .member(witnessed.name(), witnesses),
         )
     }
 
@@ -229,21 +283,19 @@ impl SwiftCodegen<'_> {
         proof: &Proof,
         span: SpanId,
     ) -> Option<SwiftType> {
-        if self.has_glue(ty, span)? {
-            return self.unsupported(
-                Some(span),
-                "the standard library's `Default` of a tree that holds values with a destructor",
-            );
-        }
         let parts = Parts {
             proof,
             arguments,
             span,
         };
         let ordered = self.part_witness(&parts, StdTrait::Ord, 0)?;
+        let drops = arguments
+            .iter()
+            .map(|part| self.drop_glue_type(part, span))
+            .collect::<Option<Vec<_>>>()?;
         Some(
             self.swift_type(ty, Some(span))?
-                .member("Default", vec![ordered]),
+                .member("Default", std::iter::once(ordered).chain(drops).collect()),
         )
     }
 
@@ -256,6 +308,9 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<SwiftType> {
         match witnessed {
+            Witnessed::Format(FmtTrait::Debug) => {
+                Some(self.swift_type(ty, Some(span))?.member("Debug", Vec::new()))
+            }
             Witnessed::Clone => Some(self.swift_type(ty, Some(span))?.member("Clone", Vec::new())),
             Witnessed::Format(_)
             | Witnessed::Copy
@@ -263,7 +318,7 @@ impl SwiftCodegen<'_> {
             | Witnessed::PartialOrd
             | Witnessed::Ord
             | Witnessed::Hash
-            | Witnessed::Hasher => self.unsupported_witness(witnessed, span),
+            | Witnessed::Hasher => self.absent_witness(span),
         }
     }
 
@@ -275,11 +330,12 @@ impl SwiftCodegen<'_> {
         proof: &Proof,
         span: SpanId,
     ) -> Option<SwiftType> {
-        let unsupported = || {
-            self.unsupported(
-                Some(span),
-                "the standard library's `BuildHasher` of this type",
-            )
+        let absent = || {
+            self.error(
+                span,
+                "rydshift: rustc selected a standard witness for a trait the type does not implement",
+            );
+            None
         };
         match ty {
             Type::Std(StdType::RandomState, _) => Some(
@@ -297,10 +353,7 @@ impl SwiftCodegen<'_> {
                         .member("BuildHasher", vec![hashing, making]),
                 )
             }
-            Type::Std(other, _) => self.unsupported(
-                Some(span),
-                &format!("the standard library's `BuildHasher` of `{other:?}`"),
-            ),
+            Type::Std(_, _) => absent(),
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -317,7 +370,7 @@ impl SwiftCodegen<'_> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Adt(..)
-            | Type::Host(_) => unsupported(),
+            | Type::Host(_) => absent(),
         }
     }
 }

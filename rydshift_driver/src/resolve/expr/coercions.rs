@@ -50,13 +50,28 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Result<(Ty<'tcx>, Ty<'tcx>, bool), Ty<'tcx>> {
         let tcx = self.resolver.tcx;
         let (mut source, mut target) = (source, target);
-        // The outermost pointer decides: a reference borrows, anything else owns.
+        // The outermost pointer decides: a reference borrows, anything else owns. A value in a
+        // `ManuallyDrop` is never dropped, whatever holds it.
         let mut owning = None;
+        let mut undropped = false;
         loop {
             if matches!(target.kind(), TyKind::Dynamic(..)) {
-                return Ok((source, target, owning == Some(true)));
+                return Ok((source, target, owning == Some(true) && !undropped));
             }
             match (source.kind(), target.kind()) {
+                (TyKind::Adt(source_adt, source_args), TyKind::Adt(target_adt, target_args))
+                    if source_adt.did() == target_adt.did()
+                        && StdType::parse(&std_path(tcx, target_adt.did()))
+                            == Some(StdType::ManuallyDrop) =>
+                {
+                    undropped = true;
+                    let (Some(inner_source), Some(inner_target)) =
+                        (source_args.types().next(), target_args.types().next())
+                    else {
+                        return Err(target);
+                    };
+                    (source, target) = (inner_source, inner_target);
+                }
                 (TyKind::Ref(_, inner_source, _), TyKind::Ref(_, inner_target, _)) => {
                     owning.get_or_insert(false);
                     (source, target) = (*inner_source, *inner_target);
@@ -68,20 +83,24 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             Some(
                                 StdType::Box
                                     | StdType::Pin
+                                    | StdType::UnsafeCell
                                     | StdType::Rc
                                     | StdType::Weak
                                     | StdType::Cell
                                     | StdType::RefCell
+                                    | StdType::Ref
+                                    | StdType::RefMut
                                     | StdType::Mutex
                                     | StdType::RwLock
                             )
                         ) =>
                 {
-                    let weak = matches!(
+                    // A `Weak` and a borrow of a cell own nothing.
+                    let borrows = matches!(
                         StdType::parse(&std_path(tcx, target_adt.did())),
-                        Some(StdType::Weak)
+                        Some(StdType::Weak | StdType::Ref | StdType::RefMut)
                     );
-                    owning.get_or_insert(!weak);
+                    owning.get_or_insert(!borrows);
                     let (Some(inner_source), Some(inner_target)) =
                         (source_args.types().next(), target_args.types().next())
                     else {
@@ -89,14 +108,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     };
                     (source, target) = (inner_source, inner_target);
                 }
-                // A struct of the crate whose last field is unsized is unsized through the one
-                // type argument its source differs in, which that field holds. Its destructor
-                // would be handed the pair of the struct and the vtable in place of the struct.
+                // A raw pointer borrows, as a reference does.
+                (TyKind::RawPtr(inner_source, _), TyKind::RawPtr(inner_target, _)) => {
+                    owning.get_or_insert(false);
+                    (source, target) = (*inner_source, *inner_target);
+                }
+                // Any other struct whose last field is unsized, the crate's or the standard
+                // library's, is unsized through the one type argument its source differs in,
+                // which that field holds, as rustc unsizes it.
                 (TyKind::Adt(source_adt, source_args), TyKind::Adt(target_adt, target_args))
-                    if source_adt.did() == target_adt.did()
-                        && source_adt.is_struct()
-                        && self.resolver.is_user(target_adt.did())
-                        && source_adt.destructor(tcx).is_none() =>
+                    if source_adt.did() == target_adt.did() && source_adt.is_struct() =>
                 {
                     let mut differing = source_args
                         .types()
@@ -114,49 +135,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
-    /// Whether an iterator object in `ty` is behind a holder the Swift runtime preserves as its
-    /// iterator: boxes, pins, references, an `Rc`, or an `Rc` of a `RefCell`.
-    fn iterator_holder(&self, ty: Ty<'tcx>) -> bool {
-        match ty.kind() {
-            TyKind::Dynamic(..) => true,
-            TyKind::Ref(_, pointee, _) => self.iterator_holder(*pointee),
-            TyKind::Adt(adt, arguments)
-                if matches!(
-                    StdType::parse(&std_path(self.resolver.tcx, adt.did())),
-                    Some(StdType::Box | StdType::Pin | StdType::Weak)
-                ) =>
-            {
-                arguments
-                    .types()
-                    .next()
-                    .is_some_and(|inner| self.iterator_holder(inner))
-            }
-            TyKind::Adt(adt, arguments)
-                if matches!(
-                    StdType::parse(&std_path(self.resolver.tcx, adt.did())),
-                    Some(StdType::Rc)
-                ) =>
-            {
-                arguments.types().next().is_some_and(|inner| {
-                    if matches!(inner.kind(), TyKind::Dynamic(..)) {
-                        return true;
-                    }
-                    let TyKind::Adt(inner_adt, inner_arguments) = inner.kind() else {
-                        return false;
-                    };
-                    matches!(
-                        StdType::parse(&std_path(self.resolver.tcx, inner_adt.did())),
-                        Some(StdType::RefCell)
-                    ) && inner_arguments
-                        .types()
-                        .next()
-                        .is_some_and(|held| matches!(held.kind(), TyKind::Dynamic(..)))
-                })
-            }
-            _ => false,
-        }
-    }
-
     pub(super) fn trait_object_coercion(
         &self,
         source: Ty<'tcx>,
@@ -168,7 +146,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             Err(holder) => {
                 self.resolver.error(
                     span,
-                    format!("rydshift: a trait object held in `{holder}` is not supported"),
+                    format!(
+                        "rydshift: a coercion to a trait object through `{holder}`, which rustc unsizes through no pointer or struct"
+                    ),
                 );
                 return CoercionKind::Unsize;
             }
@@ -266,15 +246,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             };
         }
         if !self.resolver.is_user(principal.def_id) {
-            // An object of an iterator trait is the iterator, which a wrapper of the runtime's
-            // would hold as it is: such a wrapper of one of the program's could not wrap it.
-            if iterating(principal.def_id) && !self.iterator_holder(target) {
-                self.resolver.error(
-                    span,
-                    format!("rydshift: a `dyn Iterator` held in `{target}` is not supported"),
-                );
-                return CoercionKind::Unsize;
-            }
             if iterating(principal.def_id)
                 || matches!(
                     StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),

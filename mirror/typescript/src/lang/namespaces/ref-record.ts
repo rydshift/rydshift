@@ -1,5 +1,6 @@
 // The `RefRecord` namespace: exactly the functions and records generated code reaches through it.
 export {
+	defaultStr,
 	fmt,
 	partialEq,
 	partialOrd,

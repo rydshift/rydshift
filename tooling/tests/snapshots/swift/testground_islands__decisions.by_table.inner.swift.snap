@@ -1,0 +1,12 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.decisions.by_table {
+    public enum inner {
+        public static func multiply(_ left: Swift.Int32, _ right: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(left, right, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/decisions.rs", line: (221 as Swift.UInt32), column: (13 as Swift.UInt32)))
+        }
+    }
+}

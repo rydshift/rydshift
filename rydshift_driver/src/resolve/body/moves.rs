@@ -105,7 +105,9 @@ fn record_taken<'pattern>(
         }
     }
     moves.partial.extend(taken);
-    visit_place(scrutinee, locals, moves);
+    // What the patterns leave of the place stays there: the place is read, not moved, through
+    // the scopes around it.
+    visit_place(scoped_value(scrutinee), locals, moves);
     true
 }
 

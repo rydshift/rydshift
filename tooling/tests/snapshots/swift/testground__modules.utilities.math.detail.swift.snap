@@ -1,0 +1,24 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.modules.utilities.math {
+    public enum detail {
+        public struct Label {
+            public var _0: RydshiftMirror.RustString
+
+            public init(_ _0: RydshiftMirror.RustString) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DisplayWitness {
+            public typealias Value = crate.modules.utilities.math.detail.Label
+
+            public static func fmt(_ this: crate.modules.utilities.math.detail.Label, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                return try RydshiftMirror.RustString.Display.fmt(this._0, formatter)
+            }
+        }
+    }
+}

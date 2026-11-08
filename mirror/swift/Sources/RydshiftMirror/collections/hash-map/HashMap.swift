@@ -65,6 +65,7 @@ public final class HashMap<K, V, S> {
 
     /// `mem::swap` of two maps.
     public func swap(with other: HashMap<K, V, S>) {
+        if self === other { return }
         let held = replace(with: other)
         _ = other.replace(with: held)
     }

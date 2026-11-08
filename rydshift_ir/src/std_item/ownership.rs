@@ -127,7 +127,9 @@ impl CellFunction {
             | Self::RefCellReplaceWith
             | Self::RefCellTake
             | Self::RefMutMap
+            | Self::CellGetMut
             | Self::MutexGetMut
+            | Self::RwLockGetMut
             | Self::RefDeref
             | Self::RefMutDeref => true,
         }
@@ -424,6 +426,7 @@ impl VecFunction {
             | Self::IsEmpty
             | Self::ToVec
             | Self::AsSlice
+            | Self::IntoBoxedSlice
             | Self::Insert
             | Self::Remove
             | Self::SwapRemove

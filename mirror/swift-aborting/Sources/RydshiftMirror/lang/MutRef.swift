@@ -5,16 +5,50 @@
 public struct MutRef<T> {
     let read: () -> T
     let write: (T) -> Void
+    /// Where the place is an object of the runtime's, which keeps its identity as it changes:
+    /// what makes it take a value in place and gives back its old contents as an object of their
+    /// own, which reading it cannot.
+    let exchange: ((T) -> T)?
 
     public init(get read: @escaping () -> T, set write: @escaping (T) -> Void) {
         self.read = read
         self.write = write
+        self.exchange = nil
+    }
+
+    /// A `&mut` of an object of the runtime's, which `exchange` makes take a value in place.
+    public init(
+        get read: @escaping () -> T, set write: @escaping (T) -> Void,
+        exchange: @escaping (T) -> T
+    ) {
+        self.read = read
+        self.write = write
+        self.exchange = exchange
     }
 
     /// The value in the place, which assigning to replaces.
     public var value: T {
         get { read() }
         nonmutating set { write(newValue) }
+    }
+
+    /// `mem::replace` through the reference: the place holds `other`, and what it held is given
+    /// back.
+    public func replace(with other: T) -> T {
+        if let exchange { return exchange(other) }
+        let previous = value
+        value = other
+        return previous
+    }
+
+    /// `mem::swap` of two referred-to places.
+    public func swap(with other: MutRef<T>) {
+        let given = other.value
+        let previous = replace(with: given)
+        // An object that exchanges its contents with the one it takes gives that one back,
+        // holding what it held: the other place holds it already.
+        if exchange != nil, (previous as AnyObject) === (given as AnyObject) { return }
+        _ = other.replace(with: previous)
     }
 }
 
@@ -42,6 +76,18 @@ extension MutRef {
         }
     }
 
+    /// An independent place holding the default of `T`.
+    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
+        public typealias Value = MutRef<T>
+
+        public static func `default`() -> MutRef<T> {
+            var held = Held.default()
+            return MutRef(get: { held }, set: { (written: T) in held = written })
+        }
+    }
+}
+
+extension MutRef {
     /// A `&mut` of an unsized place made from one of a sized place, `&mut dyn FnMut()` of
     /// `&mut F`: it reads what `read` makes of the place. Rust assigns no value to an unsized
     /// place, so nothing writes through it.
@@ -63,6 +109,54 @@ extension MutRef {
     }
 
     public enum Display<Held: DisplayWitness>: DisplayWitness where Held.Value == T {
+        public typealias Value = MutRef<T>
+
+        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) -> FmtResult {
+            Held.fmt(value.value, formatter)
+        }
+    }
+
+    public enum Octal<Held: OctalWitness>: OctalWitness where Held.Value == T {
+        public typealias Value = MutRef<T>
+
+        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) -> FmtResult {
+            Held.fmt(value.value, formatter)
+        }
+    }
+
+    public enum LowerHex<Held: LowerHexWitness>: LowerHexWitness where Held.Value == T {
+        public typealias Value = MutRef<T>
+
+        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) -> FmtResult {
+            Held.fmt(value.value, formatter)
+        }
+    }
+
+    public enum UpperHex<Held: UpperHexWitness>: UpperHexWitness where Held.Value == T {
+        public typealias Value = MutRef<T>
+
+        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) -> FmtResult {
+            Held.fmt(value.value, formatter)
+        }
+    }
+
+    public enum Binary<Held: BinaryWitness>: BinaryWitness where Held.Value == T {
+        public typealias Value = MutRef<T>
+
+        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) -> FmtResult {
+            Held.fmt(value.value, formatter)
+        }
+    }
+
+    public enum LowerExp<Held: LowerExpWitness>: LowerExpWitness where Held.Value == T {
+        public typealias Value = MutRef<T>
+
+        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) -> FmtResult {
+            Held.fmt(value.value, formatter)
+        }
+    }
+
+    public enum UpperExp<Held: UpperExpWitness>: UpperExpWitness where Held.Value == T {
         public typealias Value = MutRef<T>
 
         public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) -> FmtResult {

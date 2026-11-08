@@ -1,7 +1,9 @@
 import Synchronization
 
-/// What the program's build placed of the standard library that the runtime reads: its untracked
-/// panic locations, and the identities of the types a panic's payload is made of.
+/// What the program's build hands the runtime: the standard library's untracked panic locations,
+/// the identities of the types a panic's payload is made of, rustc's identity of each instance of
+/// a composed type generic code reads the identity of, and the layout of each it is handed from
+/// the table.
 public struct StdLocations: Sendable {
     public let collections: CollectionsLocations
     public let slices: SlicesLocations
@@ -9,6 +11,8 @@ public struct StdLocations: Sendable {
     public let text: TextLocations
     public let library: LibraryLocations
     public let payloads: PayloadIdentities
+    public let identities: ComposedIdentities
+    public let layouts: TabledLayouts
 
     public init(
         collections: CollectionsLocations,
@@ -16,7 +20,9 @@ public struct StdLocations: Sendable {
         iterators: IteratorsLocations,
         text: TextLocations,
         library: LibraryLocations,
-        payloads: PayloadIdentities = .apart
+        payloads: PayloadIdentities = .apart,
+        identities: ComposedIdentities = .none,
+        layouts: TabledLayouts = .none
     ) {
         self.collections = collections
         self.slices = slices
@@ -24,6 +30,8 @@ public struct StdLocations: Sendable {
         self.text = text
         self.library = library
         self.payloads = payloads
+        self.identities = identities
+        self.layouts = layouts
     }
 
     private static let storage = Synchronization.Mutex<StdLocations?>(nil)

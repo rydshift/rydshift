@@ -7,7 +7,7 @@ import type { Option } from "../option/index.ts";
 import type { Ref } from "../lang/ref.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import { cloneEach } from "../vec/element.ts";
-import { cloneShared } from "../lang/closure.ts";
+import { cloned, cloneShared } from "../lang/closure.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
 import {
@@ -85,7 +85,7 @@ export function cloneVecArray<T>(element: Clone<T>): Clone<ArrayIter<T>> {
 }
 
 export function cloneRustArray<T>(element: Clone<T>): Clone<ArrayIter<T>> {
-  return cloneArrayAt(element, stdLocations().slices.arrayCloneElement);
+  return cloneArrayAt(element, stdLocations().slices.arrayIntoIterCloneElement);
 }
 
 export function cloneOptionArray<T>(element: Clone<T>): Clone<ArrayIter<T>> {
@@ -96,11 +96,18 @@ export function cloneVecDequeArray<T>(element: Clone<T>): Clone<ArrayIter<T>> {
   return cloneArrayAt(element, stdLocations().iterators.clonedOptionClone);
 }
 
-/** What is left of the pieces of a string, or of a tree's range: borrowed, and shared. */
+/**
+ * What is left of the pieces of a string, or of a tree's range: borrowed, and shared, with a clone
+ * of the closure a search owns.
+ */
 export function cloneUncounted<T>(): Clone<UncountedIter<T>> {
   return {
     clone: (iterator) =>
-      new UncountedIter(iterator.values.slice(iterator.front, iterator.back).map((entry) => entry.value), iterator.dropValue),
+      new UncountedIter(
+        iterator.values.slice(iterator.front, iterator.back).map((entry) => entry.value),
+        iterator.dropValue,
+        iterator.pattern === undefined ? undefined : cloned(iterator.pattern),
+      ),
   };
 }
 
@@ -110,6 +117,33 @@ export function cloneText<T>(): Clone<TextIter<T>> {
     clone: (iterator) =>
       new TextIter(iterator.items.slice(iterator.front, iterator.back), iterator.widths.slice(iterator.front, iterator.back)),
   };
+}
+
+/** A text iterator whose pointer-sized item field is mapped into the program's representation. */
+export function cloneCrossedText<T, U>(): Clone<MapIter<T, U>> {
+  const source: Clone<Iter<T>> = {
+    clone: (iterator) => {
+      if (!(iterator instanceof TextIter)) throw new TypeError("a crossed text iterator lost its source");
+      return cloneText<T>().clone(iterator);
+    },
+  };
+  return cloneMap(source, { clone: (mapper) => mapper });
+}
+
+/** A number-counted enumerator whose index is mapped into the program's representation. */
+export function cloneCrossedEnumerate<T, U>(source: Clone<Iter<T>>): Clone<MapIter<[number, T], U>> {
+  return cloneMap(cloneEnumerate<T>(source), { clone: (mapper) => mapper });
+}
+
+/** An uncounted iterator whose pointer-sized item field is mapped into the program's representation. */
+export function cloneCrossedUncounted<T, U>(): Clone<MapIter<T, U>> {
+  const source: Clone<Iter<T>> = {
+    clone: (iterator) => {
+      if (!(iterator instanceof UncountedIter)) throw new TypeError("a crossed uncounted iterator lost its source");
+      return cloneUncounted<T>().clone(iterator);
+    },
+  };
+  return cloneMap(source, { clone: (mapper) => mapper });
 }
 
 /** An iterator of the program's, cloned by its own `Clone`. */
@@ -161,6 +195,7 @@ export function cloneZip<T, U>(left: Clone<Iter<T>>, right: Clone<Iter<U>>): Clo
       const made = new ZipIter(
         left.clone(iterator.left, stdLocations().iterators.zipClone),
         right.clone(iterator.right, stdLocations().iterators.zipCloneB),
+        iterator.dropLeft,
       );
       made.index = iterator.index;
       made.length = iterator.length;
@@ -283,17 +318,24 @@ export function cloneFlatten<S, T>(source: Clone<Iter<S>>, inner: Clone<Iter<T>>
 }
 
 /** `Scan<I, St, F>`: `I: Clone, St: Clone, F: Clone`. */
-export function cloneScan<T, S, U>(
+export function cloneScan<T, S, U, B>(
   source: Clone<Iter<T>>,
   state: Clone<S>,
-  mapper: Clone<(state: Ref<S>, value: T) => Option<U>>,
-): Clone<ScanIter<T, S, U>> {
+  mapper: Clone<(state: B, value: T) => Option<U>>,
+): Clone<ScanIter<T, S, U, B>> {
   return {
-    clone: (iterator) => new ScanIter(
-      source.clone(iterator.source, stdLocations().iterators.scanClone),
-      state.clone(iterator.state.v, stdLocations().iterators.scanCloneState),
-      mapper.clone(iterator.mapper, stdLocations().iterators.scanClone),
-    ),
+    clone: (iterator) => {
+      // Rust's derived clone clones the fields in order: what it adapts, the closure, the state.
+      const clonedSource = source.clone(iterator.source, stdLocations().iterators.scanClone);
+      const clonedMapper = mapper.clone(iterator.mapper, stdLocations().iterators.scanClone);
+      return new ScanIter(
+        clonedSource,
+        state.clone(iterator.state.v, stdLocations().iterators.scanCloneState),
+        clonedMapper,
+        iterator.borrow,
+        iterator.dropState,
+      );
+    },
   };
 }
 

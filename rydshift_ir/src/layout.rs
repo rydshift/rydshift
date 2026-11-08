@@ -52,10 +52,50 @@ pub enum ArgumentLayout {
     /// the method's own type parameters, which only the call knows.
     Requirement(usize),
     /// A layout composed of what the item knows and is handed (`recipe.rs`).
-    Composed(Box<LayoutRecipe>),
+    Composed(Box<ComposedLayout>),
+    /// A layout looked up in the program's table (`IdentityEntry::layout`) by what the identity
+    /// of its type is looked up by: that of a type built of parameters that neither one site nor
+    /// another knows all of, a method's of an impl's and its own both, which no layout of its
+    /// parts composes, as that of a projection.
+    Tabled(Box<ComposedIdentity>),
     /// A layout nothing can hand on: only a hash map reads one there, to grow, and it grows as
     /// for entries of four bytes or more.
     Unknown,
+}
+
+/// A layout composed of what the item knows and is handed, and where generic code may read the
+/// identity of the type it is of, what that identity is looked up by.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
+pub struct ComposedLayout {
+    pub recipe: LayoutRecipe,
+    pub identity: Option<ComposedIdentity>,
+}
+
+/// What the identity of a composed type is looked up by in the program's table
+/// (`IdentityEntry`): rustc's hash of the type as the item writes it, of its parameters, and the
+/// identities of the atoms its instances differ by, which the item is handed.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
+pub struct ComposedIdentity {
+    pub template: super::call::TypeIdentity,
+    pub atoms: Vec<ArgumentLayout>,
+}
+
+/// rustc's identity of one instance of a composed type the program's code reads the identity
+/// of: the instance's template and its atoms' identities, which key it, and its own, with its
+/// layout where generic code is handed that from the table (`ArgumentLayout::Tabled`).
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct IdentityEntry {
+    pub template: super::call::TypeIdentity,
+    pub atoms: Vec<super::call::TypeIdentity>,
+    pub identity: super::call::TypeIdentity,
+    pub layout: Option<TypeLayout>,
+}
+
+impl IdentityEntry {
+    /// What the entry is looked up by.
+    pub fn key(&self) -> (super::call::TypeIdentity, &[super::call::TypeIdentity]) {
+        (self.template, &self.atoms)
+    }
 }
 
 /// Where the layouts a call, a proof or a record's member hands on are kept: in the table of

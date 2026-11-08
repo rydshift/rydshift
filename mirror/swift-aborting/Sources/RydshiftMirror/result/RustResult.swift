@@ -40,6 +40,28 @@ public enum RustResult<T, E> {
 }
 
 extension RustResult {
+    /// A `ControlFlow` this result holds: `Continue` or `Break` and what it holds, as a tuple
+    /// struct, its first case `Continue` as the type's first variant.
+    public enum ControlFlowDebug<Held: DebugWitness, Failure: DebugWitness>: DebugWitness
+    where Held.Value == T, Failure.Value == E {
+        public typealias Value = RustResult<T, E>
+
+        public static func fmt(_ value: RustResult<T, E>, _ formatter: Formatter)
+            -> FmtResult
+        {
+            switch value {
+            case .ok(let held):
+                return Formatter.debugTuple(
+                    formatter, Str("Continue"),
+                    [DynDebug { (inner: Formatter) in Held.fmt(held, inner) }])
+            case .err(let failure):
+                return Formatter.debugTuple(
+                    formatter, Str("Break"),
+                    [DynDebug { (inner: Formatter) in Failure.fmt(failure, inner) }])
+            }
+        }
+    }
+
     /// `Ok` or `Err` and what it holds, as a tuple struct.
     public enum Debug<Held: DebugWitness, Failure: DebugWitness>: DebugWitness
     where Held.Value == T, Failure.Value == E {
@@ -80,6 +102,13 @@ extension RustResult {
     public enum Copy<Held: CopyWitness, Failure: CopyWitness>: CopyWitness
     where Held.Value == T, Failure.Value == E {
         public typealias Value = RustResult<T, E>
+
+        public static func copy(_ value: RustResult<T, E>) -> RustResult<T, E> {
+            switch value {
+            case .ok(let held): .ok(Held.copy(held))
+            case .err(let failure): .err(Failure.copy(failure))
+            }
+        }
     }
 
     /// Equal where both are `Ok` of equal values, or both `Err` of equal errors.
@@ -100,9 +129,9 @@ extension RustResult {
     }
 
     public enum PartialOrd<Held: PartialOrdWitness, Failure: PartialOrdWitness>: PartialOrdWitness
-    where Held.Value == T, Held.Other == T, Failure.Value == E, Failure.Other == E {
+    where Held.Value == T, Failure.Value == E {
         public typealias Value = RustResult<T, E>
-        public typealias Other = RustResult<T, E>
+        public typealias Other = RustResult<Held.Other, Failure.Other>
 
         public static func partialCmp(
             _ value: Value, _ other: Other, at location: Location
@@ -114,6 +143,21 @@ extension RustResult {
             case (.err(let left), .err(let right)):
                 return Failure.partialCmp(
                     left, right, at: StdLocations.current.library.resultPartialCmpErr)
+            case (.ok, .err): return .Less
+            case (.err, .ok): return .Greater
+            }
+        }
+    }
+
+    public enum Ord<Held: OrdWitness, Failure: OrdWitness>: OrdWitness
+    where Held.Value == T, Failure.Value == E {
+        public typealias Value = RustResult<T, E>
+        public typealias Comparing = PartialOrd<Held.Comparing, Failure.Comparing>
+
+        public static func cmp(_ value: Value, _ other: Value) -> Ordering {
+            switch (value, other) {
+            case (.ok(let left), .ok(let right)): return Held.cmp(left, right)
+            case (.err(let left), .err(let right)): return Failure.cmp(left, right)
             case (.ok, .err): return .Less
             case (.err, .ok): return .Greater
             }

@@ -10,6 +10,7 @@ mod library_calls;
 mod operators;
 mod option_deref;
 mod option_result;
+mod paired;
 mod ranges;
 mod records;
 mod released;
@@ -46,7 +47,8 @@ use super::runtime::fmt::FmtMethod;
 use super::runtime::methods::member_case;
 use super::runtime::ordering::TraitMethod;
 use super::runtime::process::ProcessMethod;
-use super::runtime::{CharMethod, DurationMethod, RuntimeValue};
+use super::runtime::scalars::CharMethod;
+use super::runtime::{DurationMethod, RuntimeValue};
 use super::untranslated::Untranslated;
 use helpers::wrapper_method;
 
@@ -138,7 +140,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 if Some(argument.ty.peel_references()) != receiver_ty {
                     return value;
                 }
-                let name = self.spill("fat", value, &argument.ty);
+                // A `&mut` of the pair may be a reference object to the place that holds it,
+                // which a write through it replaces whole: the pair is what that holds.
+                let (value, held_ty) = if let Type::Reference {
+                    mutable: true,
+                    pointee,
+                } = &argument.ty
+                {
+                    (
+                        js.call(self.runtime(RuntimeValue::Deref), [value]),
+                        pointee.as_ref(),
+                    )
+                } else {
+                    (value, &argument.ty)
+                };
+                let name = self.spill("fat", value, held_ty);
                 vtable.get_or_insert_with(|| name.clone());
                 js.member(js.ident(&name), DynField::Data.as_str())
             })
@@ -147,19 +163,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let made = self.std_call_with(call, arguments, output, span, values);
         let result = self.closures_released(made, &released, output);
         self.erase_dyn.set(outer);
-        match (self.dyn_tail(output), vtable) {
-            (Some(_), Some(holder)) => js.object([
-                (DynField::Data.as_str().to_string(), result),
-                (
-                    DynField::Layout.as_str().to_string(),
-                    js.member(js.ident(&holder), DynField::Layout.as_str()),
-                ),
-                (
-                    DynField::Vtable.as_str().to_string(),
-                    js.member(js.ident(&holder), DynField::Vtable.as_str()),
-                ),
-            ]),
-            (None, _) | (_, None) => result,
+        match vtable {
+            Some(holder) => self.paired_fat(result, output, &holder),
+            None => result,
         }
     }
 

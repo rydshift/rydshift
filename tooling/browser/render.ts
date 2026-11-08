@@ -128,7 +128,6 @@ export function renderEnumeration(idlName: string, values: readonly string[], to
 export function renderUnion(union: Union, variantType: (variant: Union["variants"][number]) => string, boxed: (variant: Union["variants"][number]) => boolean): string {
 	let text = `/// One of the platform's types the union \`${union.name}\` holds.\n${host("union")}\n#[derive(Clone)]\npub enum ${union.name} {\n`;
 	for (const variant of union.variants) {
-		if (variant.test !== null) text += `    ${host(variant.test)}\n`;
 		text += `    ${variant.name}(${boxed(variant) ? `Box<${variantType(variant)}>` : variantType(variant)}),\n`;
 	}
 	text += "}\n\n";

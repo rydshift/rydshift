@@ -8,8 +8,6 @@ use crate::call::TraitId;
 use crate::call::{Call, CallItem, Proof, ProofSource};
 use crate::coercion::CoercionKind;
 use crate::expression::{Expression, ExpressionKind, MatchArm};
-use crate::host::HostCall;
-use crate::host::web::Conversion;
 use crate::item::{Code, Item};
 use crate::symbol::SymbolId;
 
@@ -22,6 +20,12 @@ pub trait References {
     fn symbol(&mut self, symbol: SymbolId);
 
     fn call(&mut self, _call: &Call) {}
+
+    /// `operand`, a function or a closure, made the function pointer `pointer`.
+    fn reified(&mut self, _operand: &Expression, _pointer: &crate::types::Type) {}
+
+    /// The walk enters the function `symbol`, whose body declares the locals of what follows.
+    fn function(&mut self, _symbol: SymbolId) {}
 }
 
 impl References for BTreeSet<SymbolId> {
@@ -92,6 +96,7 @@ pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
 }
 
 pub fn function_symbols(function: &crate::item::Function, symbols: &mut dyn References) {
+    symbols.function(function.symbol);
     type_symbols(&function.output, symbols);
     match &function.code {
         Code::Body { params, body } => {
@@ -142,7 +147,7 @@ fn block_symbols(block: &Block, symbols: &mut dyn References) {
     }
 }
 
-pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn References) {
+pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References) {
     type_symbols(&expression.ty, symbols);
     match &expression.kind {
         ExpressionKind::Literal(_) | ExpressionKind::Local(_) => {}
@@ -190,6 +195,12 @@ pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn Refe
         ExpressionKind::Coerce { kind, operand } => {
             expression_symbols(operand, symbols);
             coercion_symbols(kind, symbols);
+            if matches!(
+                kind,
+                CoercionKind::ReifyFunctionPointer | CoercionKind::ClosureFunctionPointer
+            ) {
+                symbols.reified(operand, &expression.ty);
+            }
         }
         ExpressionKind::Copy {
             operand,
@@ -451,21 +462,11 @@ fn expressions_symbols(expressions: &[Expression], symbols: &mut dyn References)
     }
 }
 
-/// What a call's item names: the function it calls, and the function a worker it spawns runs.
+/// What a call's item names: the function it calls. A worker it spawns runs the function value
+/// it is handed, which names its function where it became a value.
 fn call_item_symbols(item: &CallItem, symbols: &mut dyn References) {
     match item {
         CallItem::Function(symbol) => symbols.symbol(*symbol),
-        CallItem::Host(host) => match host.as_ref() {
-            HostCall::Web(web) => {
-                for operand in &web.operands {
-                    if let Conversion::Entry(entry) = operand {
-                        symbols.symbol(entry.entry);
-                    }
-                }
-            }
-            // A Swift call names nothing of the crate's but the types its values are of.
-            HostCall::Swift(_) => {}
-        },
-        CallItem::TraitMethod { .. } | CallItem::Std(_) => {}
+        CallItem::TraitMethod { .. } | CallItem::Std(_) | CallItem::Host(_) => {}
     }
 }

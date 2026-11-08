@@ -28,15 +28,15 @@ private final class DefaultElementDrops {
 @Test(.stdLocations) func aStandardIteratorCountedThroughABoundIsDropped() throws {
     let drops = DefaultElementDrops()
     let taken = Elements<Int32>([1, 2, 3], .sequential).dropping(drops.element).take(1).dropping(drops.element)
-    #expect(try IteratingAs<Int32, TakeIter<Int32>>.count(taken) == 1)
+    #expect(IteratingAs<Int32, TakeIter<Int32>>.count(taken) == 1)
     #expect(drops.log == ["element 1", "element 2", "element 3"])
 }
 
 @Test(.stdLocations) func aBorrowedStandardIteratorCountedThroughABoundIsLeftToItsOwner() throws {
     let drops = DefaultElementDrops()
     let taken = Elements<Int32>([1, 2, 3], .sequential).dropping(drops.element).take(1).dropping(drops.element)
-    #expect(try IteratingThrough<Int32, TakeIter<Int32>>.count(taken) == 1)
+    #expect(IteratingThrough<Int32, TakeIter<Int32>>.count(taken) == 1)
     #expect(drops.log == ["element 1"])
-    try taken.drop()
+    taken.drop()
     #expect(drops.log == ["element 1", "element 2", "element 3"])
 }

@@ -5,7 +5,7 @@ import Testing
 
 private func debugged(_ mutex: Mutex<Int32>, alternate: Bool = false) throws -> Swift.String {
     let argument = Argument { formatter in
-        try Mutex<Int32>.Debug<Integer<Int32>.Debug>.fmt(mutex, formatter)
+        Mutex<Int32>.Debug<Integer<Int32>.Debug>.fmt(mutex, formatter)
     }
     return try text(Arguments([placeholder(0, alternate: alternate)], [argument]))
 }
@@ -14,17 +14,17 @@ private func debugged(_ mutex: Mutex<Int32>, alternate: Bool = false) throws -> 
     let mutex = Mutex(Int32(7))
     #expect(try debugged(mutex) == "Mutex { data: 7, poisoned: false, .. }")
     #expect(try debugged(mutex, alternate: true) == "Mutex {\n    data: 7,\n    poisoned: false,\n    ..\n}")
-    let guarded = try mutex.lock().okValue
+    let guarded = mutex.lock().okValue
     #expect(try debugged(mutex) == "Mutex { data: \"<locked>\", poisoned: false, .. }")
     guard case .err(let error) = mutex.tryLock() else {
         Issue.record("a held mutex was locked again")
         return
     }
     let written = Argument { formatter in
-        try TryLockError<MutexGuard<Int32>>.Debug.fmt(error, formatter)
+        TryLockError<MutexGuard<Int32>>.Debug.fmt(error, formatter)
     }
     let shown = Argument { formatter in
-        try TryLockError<MutexGuard<Int32>>.Display.fmt(error, formatter)
+        TryLockError<MutexGuard<Int32>>.Display.fmt(error, formatter)
     }
     #expect(try text(Arguments([placeholder(0)], [written])) == "\"WouldBlock\"")
     #expect(try text(Arguments([placeholder(0)], [shown])) == "try_lock failed because the operation would block")
@@ -32,13 +32,13 @@ private func debugged(_ mutex: Mutex<Int32>, alternate: Bool = false) throws -> 
     #expect(!error.isPoisoned)
     guarded.place.value = 8
     guarded.drop()
-    #expect(try mutex.lock().okValue.value == 8)
+    #expect(mutex.lock().okValue.value == 8)
 }
 
 @Test(.stdLocations) func aGuardGivenAsAPanicUnwindsPoisonsNothing() throws {
     let mutex = Mutex(Int32(1))
     Panics.unwinding(Panic("boom", at: testPanicLocation)) { () in
-        let guarded = try mutex.lock().okValue
+        let guarded = mutex.lock().okValue
         guarded.drop()
     }
     #expect(mutex.intoInner().isOk)
@@ -49,16 +49,16 @@ private func debugged(_ mutex: Mutex<Int32>, alternate: Bool = false) throws -> 
     let lock = RwLock(Int32(3))
     let debugged = { () throws -> Swift.String in
         let argument = Argument { formatter in
-            try RwLock<Int32>.Debug<Integer<Int32>.Debug>.fmt(lock, formatter)
+            RwLock<Int32>.Debug<Integer<Int32>.Debug>.fmt(lock, formatter)
         }
         return try text(Arguments([placeholder(0)], [argument]))
     }
-    let first = try lock.read().okValue
-    let second = try lock.read().okValue
+    let first = lock.read().okValue
+    let second = lock.read().okValue
     #expect(try debugged() == "RwLock { data: 3, poisoned: false, .. }")
     first.drop()
     second.drop()
-    let writing = try lock.write().okValue
+    let writing = lock.write().okValue
     #expect(try debugged() == "RwLock { data: <locked>, poisoned: false, .. }")
     writing.place.value = 5
     Panics.unwinding(Panic("boom", at: testPanicLocation)) { () in writing.drop() }
@@ -67,7 +67,7 @@ private func debugged(_ mutex: Mutex<Int32>, alternate: Bool = false) throws -> 
 
 @Test(.stdLocations) func aStructOfNoFieldsEndsNonExhaustively() throws {
     let argument = Argument { formatter in
-        try DebugStruct(formatter, Str("Empty")).finishNonExhaustive()
+        DebugStruct(formatter, Str("Empty")).finishNonExhaustive()
     }
     #expect(try text(Arguments([placeholder(0)], [argument])) == "Empty { .. }")
     #expect(try text(Arguments([placeholder(0, alternate: true)], [argument])) == "Empty { .. }")

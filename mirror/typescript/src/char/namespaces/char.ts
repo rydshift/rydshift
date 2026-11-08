@@ -50,7 +50,4 @@ export {
 	fromU8,
 	tryIntoInteger,
 	tryFromU32,
-	tryIntoU8,
-	tryIntoU16,
-	tryIntoUsize,
 } from "../convert.ts";

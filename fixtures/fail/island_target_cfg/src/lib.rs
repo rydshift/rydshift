@@ -3,5 +3,5 @@
 // island is the crate compiled for that target, and there the function does not exist.
 //~? ERROR rydshift: the island of `island_target_cfg` has no export `
 
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(not(target_family = "wasm"))]
 pub mod native;

@@ -71,7 +71,8 @@ impl<'a> TsCodegen<'_, 'a> {
         bound_parts: &[Proof],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        let adt = self.built_fields(self.index.adt(symbol)?)?;
+        let declaration = self.index.adt(symbol)?;
+        let adt = self.built_fields(declaration)?;
         let name = self.spill("copyEnum", value, ty);
         let mut copied = None;
         for (variant_index, variant) in adt.variants.iter().enumerate().rev() {
@@ -91,7 +92,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.error(span, "rydshift: copied enum field has no output name");
                         return;
                     };
-                    let field_ty = instantiate_type(&field.ty, arguments);
+                    let field_ty = instantiate_type(&field.ty, &declaration.generics, arguments);
                     let narrowed = JsExpression::new_ts_as_expression(
                         SPAN,
                         self.js.ident(&name),

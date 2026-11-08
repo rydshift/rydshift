@@ -88,7 +88,8 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::Ref
                     | StdType::RefMut
                     | StdType::MaybeUninit
-                    | StdType::ManuallyDrop => 1,
+                    | StdType::ManuallyDrop
+                    | StdType::UnsafeCell => 1,
                     StdType::String
                     | StdType::FmtArguments
                     | StdType::FmtArgument
@@ -103,7 +104,6 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::TryFromIntError
                     | StdType::TryFromCharError
                     | StdType::CharTryFromError
-                    | StdType::TryFromCharError
                     | StdType::Duration
                     | StdType::ParseFloatError
                     | StdType::ParseBoolError
@@ -134,9 +134,10 @@ impl<'tcx> Resolver<'tcx> {
                     StdType::Pin => 1,
                     StdType::CharIndices
                     | StdType::Bytes
-                    | StdType::StrSplit
                     | StdType::SplitWhitespace
                     | StdType::Lines => 0,
+                    // A split keeps the pattern it searches by, which it owns.
+                    StdType::StrSplit => 1,
                     StdType::FmtError
                     | StdType::Formatter
                     | StdType::Layout

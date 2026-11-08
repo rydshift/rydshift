@@ -171,7 +171,8 @@ pub(super) enum Compilation {
     WholeModule,
     /// A module of many files, optimized file by file in batches on every core. A whole-module
     /// build runs the SIL optimizer on one thread, which a suite's library outgrows the build's
-    /// time on; the code behaves the same and draws the same diagnostics.
+    /// time on; the code behaves the same and draws the same diagnostics. Every batch runs
+    /// when one fails, so one build reports each file that does not compile.
     Batched,
 }
 
@@ -189,9 +190,11 @@ pub(super) fn swiftc(runtime: &Path, deployment: &str, compilation: Compilation)
             command.arg("-wmo");
         }
         (Compilation::Batched, Some(threads)) => {
-            command.args(["-j", &threads]);
+            command.args(["-j", &threads, "-continue-building-after-errors"]);
         }
-        (Compilation::Batched, None) => {}
+        (Compilation::Batched, None) => {
+            command.arg("-continue-building-after-errors");
+        }
     }
     command
         .args(["-swift-version", "6"])

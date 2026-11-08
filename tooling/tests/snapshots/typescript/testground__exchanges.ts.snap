@@ -1,0 +1,1361 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U32, Usize, IntegerCrossing, Atomic, AtomicOrdering, Str, RustString, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, print, Vec, Mem, err, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, ref, deref, asRef, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Iter, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, FmtError, AtomicType, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/exchanges.rs", 92, 33);
+const panicSite1 = Location.at("tooling/testground/src/exchanges.rs", 92, 50);
+const panicSite2 = Location.at("tooling/testground/src/exchanges.rs", 132, 9);
+const panicSite3 = Location.at("tooling/testground/src/exchanges.rs", 133, 9);
+const panicSite4 = Location.at("tooling/testground/src/exchanges.rs", 143, 33);
+const panicSite5 = Location.at("tooling/testground/src/exchanges.rs", 144, 32);
+function dropGlue0(value: Rc<RustString>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: PoisonError<MutexGuard<number>>): void {
+	MutexGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue1(value: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>>): void {
+	if (value.ok) {
+		MutexGuard.drop(value.value);
+	} else {
+		dropGlue2(value.error);
+	}
+}
+function dropGlue3(value: Result<number, PoisonError<MutexGuard<number>>>): void {
+	if (value.ok) {} else {
+		dropGlue2(value.error);
+	}
+}
+function dropGlue5(value: PoisonError<RwLockReadGuard<RustString>>): void {
+	RwLockReadGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue4(value: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>>): void {
+	if (value.ok) {
+		RwLockReadGuard.drop(value.value);
+	} else {
+		dropGlue5(value.error);
+	}
+}
+function dropGlue6(value: Result<RustString, PoisonError<RwLockReadGuard<RustString>>>): void {
+	if (value.ok) {} else {
+		dropGlue5(value.error);
+	}
+}
+function dropGlue7(value: Rc<AtomicType<number>>): void {
+	Rc.drop(value);
+}
+function dropGlue8(value: Option<PeekMut<number>>): void {
+	if (value !== null) {
+		PeekMut.drop(value);
+	}
+}
+function swapped<T>(left: T | Ref<T>, right: T | Ref<T>, drop0?: (value: T) => void): undefined {
+	Mem.swapThrough(left, right);
+	return;
+}
+function overwritten<T>(place: T | Ref<T>, value: T, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: T | Ref<T> = place;
+			live = false;
+			return Mem.replaceThrough(s, value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function lent<T>(value: T | Ref<T>, drop0?: (value: T) => void): T | Ref<T> {
+	let v!: T | Ref<T>;
+	v = value;
+	return v;
+}
+export function swapWakers(first: Waker, second: Waker): undefined {
+	swapped<Waker>(deref(lent<Waker>(first)), deref(lent<Waker>(second)));
+	return;
+}
+export function swapFormatters(first: Formatter, second: Formatter): undefined {
+	swapped<Formatter>(deref(lent<Formatter>(first)), deref(lent<Formatter>(second)));
+	return;
+}
+export function swapBuilders(structs: [DebugStruct, DebugStruct], tuples: [DebugTuple, DebugTuple], lists: [DebugList, DebugList], sets: [DebugList, DebugList], maps: [DebugMap, DebugMap]): undefined {
+	Mem.swapObjects(deref(lent<DebugStruct>(structs[0])), deref(lent<DebugStruct>(structs[1])));
+	Mem.swapObjects(deref(lent<DebugTuple>(tuples[0])), deref(lent<DebugTuple>(tuples[1])));
+	Mem.swapObjects(deref(lent<DebugList>(lists[0])), deref(lent<DebugList>(lists[1])));
+	Mem.swapObjects(deref(lent<DebugList>(sets[0])), deref(lent<DebugList>(sets[1])));
+	Mem.swapObjects(deref(lent<DebugMap>(maps[0])), deref(lent<DebugMap>(maps[1])));
+	return;
+}
+type Built = {};
+export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtError> {
+	deref(lent<Formatter>(formatter));
+	let structure: DebugStruct = Formatter.debugStruct(formatter, "Built");
+	deref(lent<DebugStruct>(structure));
+	const s: DebugStruct = structure;
+	const vt = I32.Debug;
+	const try_: Result<undefined, FmtError> = DebugStruct.finish(DebugStruct.field(s, "number", {
+		data: 1,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Debug: vt
+		}
+	}));
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	let tuple: DebugTuple = Formatter.debugTuple(formatter, "Tuple");
+	deref(lent<DebugTuple>(tuple));
+	const s2: DebugTuple = tuple;
+	const vt2 = I32.Debug;
+	const try_2: Result<undefined, FmtError> = DebugTuple.finish(DebugTuple.field(s2, {
+		data: 2,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Debug: vt2
+		}
+	}));
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	try_2.value;
+	let list: DebugList = Formatter.debugList(formatter);
+	deref(lent<DebugList>(list));
+	const s3: DebugList = list;
+	const vt3 = I32.Debug;
+	const try_3: Result<undefined, FmtError> = DebugList.finish(DebugList.entry(s3, {
+		data: 3,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt3,
+			Debug: vt3
+		}
+	}));
+	if (!try_3.ok) {
+		return err(try_3.error);
+	}
+	try_3.value;
+	let set: DebugList = Formatter.debugSet(formatter);
+	deref(lent<DebugList>(set));
+	const s4: DebugList = set;
+	const vt4 = I32.Debug;
+	const try_4: Result<undefined, FmtError> = DebugList.finish(DebugList.entry(s4, {
+		data: 4,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt4,
+			Debug: vt4
+		}
+	}));
+	if (!try_4.ok) {
+		return err(try_4.error);
+	}
+	try_4.value;
+	let map: DebugMap = Formatter.debugMap(formatter);
+	deref(lent<DebugMap>(map));
+	const s5: DebugMap = map;
+	const vt5 = Str.Debug;
+	const s6: DebugMap = s5;
+	const s7: unknown = {
+		data: "key",
+		layout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt5,
+			Debug: vt5
+		}
+	};
+	const vt6 = I32.Debug;
+	return DebugMap.finish(DebugMap.entry(s6, s7, {
+		data: 5,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt6,
+			Debug: vt6
+		}
+	}));
+}
+function shared(): undefined {
+	let first: Rc<RustString> = Rc.new(RustString.from("first"));
+	{
+		let unwound17 = false;
+		try {
+			let second: Rc<RustString> = Rc.new(RustString.from("second"));
+			{
+				let unwound16 = false;
+				try {
+					const kept: Rc<RustString> = Rc.Clone<RustString>().clone(first);
+					{
+						let unwound15 = false;
+						try {
+							Mem.swapObjects(first, second);
+							let v!: Arguments;
+							const args: [number | bigint, Rc<RustString>, Rc<RustString>] = [
+								IntegerCrossing.wideHybrid(Rc.strongCount(kept)),
+								first,
+								second
+							] satisfies [number | bigint, Rc<RustString>, Rc<RustString>];
+							const args2: Argument[] = [
+								Fmt.arg(args[1], Rc.Display(RustString.Display).fmt),
+								Fmt.arg(args[2], Rc.Display(RustString.Display).fmt),
+								Fmt.arg(args[0], Usize.Display.fmt)
+							] satisfies Argument[];
+							v = Fmt.compose([
+								"",
+								" ",
+								" ",
+								"\n"
+							], args2, [
+								{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 2,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}
+							]);
+							print(v);
+							swapped<Rc<RustString>>(first, second, dropGlue0);
+							const old: Rc<RustString> = overwritten<Rc<RustString>>(first, Rc.new(RustString.from("third")), dropGlue0);
+							let live = true;
+							{
+								let unwound14 = false;
+								try {
+									let v2!: Arguments;
+									const args3: [number | bigint, Rc<RustString>, Rc<RustString>] = [
+										IntegerCrossing.wideHybrid(Rc.strongCount(old)),
+										old,
+										first
+									] satisfies [number | bigint, Rc<RustString>, Rc<RustString>];
+									const args4: Argument[] = [
+										Fmt.arg(args3[1], Rc.Display(RustString.Display).fmt),
+										Fmt.arg(args3[2], Rc.Display(RustString.Display).fmt),
+										Fmt.arg(args3[0], Usize.Display.fmt)
+									] satisfies Argument[];
+									v2 = Fmt.compose([
+										"",
+										" ",
+										" ",
+										"\n"
+									], args4, [
+										{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 2,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}
+									]);
+									print(v2);
+									live = false;
+									dropGlue0(old);
+									let v3!: Arguments;
+									const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(kept))] satisfies [number | bigint];
+									const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+									v3 = Fmt.compose(["", "\n"], args6, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v3);
+									let cell: Cell<number> = Cell.new(1);
+									const previous: Cell<number> = Mem.replace(ref(() => {
+										return cell;
+									}, (value: Cell<number>) => {
+										cell = value;
+									}), Cell.new(5));
+									let other: Cell<number> = Cell.new(9);
+									Mem.swap(ref(() => {
+										return cell;
+									}, (value2: Cell<number>) => {
+										cell = value2;
+									}), ref(() => {
+										return other;
+									}, (value3: Cell<number>) => {
+										other = value3;
+									}));
+									let v4!: Arguments;
+									const args7: [number, number, number] = [
+										Cell.get(previous),
+										Cell.get(cell),
+										Cell.get(other)
+									] satisfies [number, number, number];
+									const args8: Argument[] = [
+										Fmt.arg(args7[0], I32.Display.fmt),
+										Fmt.arg(args7[1], I32.Display.fmt),
+										Fmt.arg(args7[2], I32.Display.fmt)
+									] satisfies Argument[];
+									v4 = Fmt.compose([
+										"",
+										" ",
+										" ",
+										"\n"
+									], args8, [
+										{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 2,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}
+									]);
+									print(v4);
+									let shared2: RefCell<number[]> = RefCell.new(Vec.made([1, 2] satisfies number[], {
+										size: 4,
+										align: 4,
+										copy: true,
+										freeze: true,
+										name: "i32",
+										identity: "a77070c6165673104bf2e9da707ee6e0",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}));
+									const taken: RefCell<number[]> = Mem.replaceObject(shared2, RefCell.Default<number[]>(Vec.Default<number>({
+										size: 4,
+										align: 4,
+										copy: true,
+										freeze: true,
+										name: "i32",
+										identity: "a77070c6165673104bf2e9da707ee6e0",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									})).default());
+									let tmp!: BorrowRef<number[]> | undefined;
+									let tmp2!: BorrowRef<number[]> | undefined;
+									{
+										let unwound = false;
+										try {
+											let v5!: Arguments;
+											const t: BorrowRef<number[]> = RefCell.borrow(taken, panicSite0);
+											tmp = t;
+											const s: BorrowRef<number[]> = t;
+											const t2: BorrowRef<number[]> = RefCell.borrow(shared2, panicSite1);
+											tmp2 = t2;
+											const args9: [BorrowRef<number[]>, BorrowRef<number[]>] = [s, t2] satisfies [BorrowRef<number[]>, BorrowRef<number[]>];
+											const args10: Argument[] = [Fmt.arg(args9[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args9[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+											v5 = Fmt.compose([
+												"",
+												" ",
+												"\n"
+											], args10, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v5);
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												let failure!: unknown;
+												try {
+													if (tmp2 !== void 0) {
+														BorrowRef.drop(tmp2);
+													}
+												} catch (error) {
+													failure = continued(failure, error);
+												}
+												try {
+													if (tmp !== void 0) {
+														BorrowRef.drop(tmp);
+													}
+												} catch (error2) {
+													failure = continued(failure, error2);
+												}
+												if (failure !== void 0) {
+													throw continueUnwinding(failure);
+												}
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												let failure!: unknown;
+												try {
+													if (tmp2 !== void 0) {
+														BorrowRef.drop(tmp2);
+													}
+												} catch (error) {
+													failure = continued(failure, error);
+												}
+												try {
+													if (tmp !== void 0) {
+														BorrowRef.drop(tmp);
+													}
+												} catch (error2) {
+													failure = continued(failure, error2);
+												}
+												if (failure !== void 0) {
+													throw continueUnwinding(failure);
+												}
+											}
+										}
+									}
+									let lock: Mutex<number> = Mutex.new(3);
+									const unlocked: Mutex<number> = Mem.replaceObject(lock, Mutex.new(4));
+									let tmp3!: Result<number, PoisonError<MutexGuard<number>>> | undefined;
+									let tmp4!: Result<number, PoisonError<MutexGuard<number>>> | undefined;
+									{
+										let unwound6 = false;
+										try {
+											let v6!: Arguments;
+											const held: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(unlocked);
+											let s2!: {
+												"call"(arg0: MutexGuard<number>, caller0?: Location, traitCaller?: Location): number;
+											}["call"];
+											let live2 = true;
+											{
+												let unwound3 = false;
+												try {
+													s2 = (guard: MutexGuard<number>): number => {
+														{
+															let unwound2 = false;
+															try {
+																return guard.v;
+															} catch (thrown2) {
+																unwound2 = true;
+																unwinding(thrown2, () => {
+																	MutexGuard.drop(guard);
+																});
+																throw thrown2;
+															} finally {
+																if (!unwound2) {
+																	MutexGuard.drop(guard);
+																}
+															}
+														}
+													};
+													live2 = false;
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
+														if (live2) {
+															dropGlue1(held);
+														}
+													});
+													throw thrown3;
+												} finally {
+													if (!unwound3) {
+														if (live2) {
+															dropGlue1(held);
+														}
+													}
+												}
+											}
+											const t3: Result<number, PoisonError<MutexGuard<number>>> = Result.map(held, s2);
+											tmp3 = t3;
+											const s4: Result<number, PoisonError<MutexGuard<number>>> = t3;
+											const held2: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(lock);
+											let s3!: {
+												"call"(arg0: MutexGuard<number>, caller0?: Location, traitCaller?: Location): number;
+											}["call"];
+											let live3 = true;
+											{
+												let unwound5 = false;
+												try {
+													s3 = (guard2: MutexGuard<number>): number => {
+														{
+															let unwound4 = false;
+															try {
+																return guard2.v;
+															} catch (thrown4) {
+																unwound4 = true;
+																unwinding(thrown4, () => {
+																	MutexGuard.drop(guard2);
+																});
+																throw thrown4;
+															} finally {
+																if (!unwound4) {
+																	MutexGuard.drop(guard2);
+																}
+															}
+														}
+													};
+													live3 = false;
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														if (live3) {
+															dropGlue1(held2);
+														}
+													});
+													throw thrown5;
+												} finally {
+													if (!unwound5) {
+														if (live3) {
+															dropGlue1(held2);
+														}
+													}
+												}
+											}
+											const t4: Result<number, PoisonError<MutexGuard<number>>> = Result.map(held2, s3);
+											tmp4 = t4;
+											const args11: [Result<number, PoisonError<MutexGuard<number>>>, Result<number, PoisonError<MutexGuard<number>>>] = [s4, t4] satisfies [Result<number, PoisonError<MutexGuard<number>>>, Result<number, PoisonError<MutexGuard<number>>>];
+											const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(I32.Debug, PoisonError.Debug).fmt), Fmt.arg(args11[1], Result.Debug(I32.Debug, PoisonError.Debug).fmt)] satisfies Argument[];
+											v6 = Fmt.compose([
+												"",
+												" ",
+												"\n"
+											], args12, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v6);
+										} catch (thrown6) {
+											unwound6 = true;
+											unwinding(thrown6, () => {
+												let failure2!: unknown;
+												try {
+													if (tmp4 !== void 0) {
+														dropGlue3(tmp4);
+													}
+												} catch (error3) {
+													failure2 = continued(failure2, error3);
+												}
+												try {
+													if (tmp3 !== void 0) {
+														dropGlue3(tmp3);
+													}
+												} catch (error4) {
+													failure2 = continued(failure2, error4);
+												}
+												if (failure2 !== void 0) {
+													throw continueUnwinding(failure2);
+												}
+											});
+											throw thrown6;
+										} finally {
+											if (!unwound6) {
+												let failure2!: unknown;
+												try {
+													if (tmp4 !== void 0) {
+														dropGlue3(tmp4);
+													}
+												} catch (error3) {
+													failure2 = continued(failure2, error3);
+												}
+												try {
+													if (tmp3 !== void 0) {
+														dropGlue3(tmp3);
+													}
+												} catch (error4) {
+													failure2 = continued(failure2, error4);
+												}
+												if (failure2 !== void 0) {
+													throw continueUnwinding(failure2);
+												}
+											}
+										}
+									}
+									let readWrite: RwLock<RustString> = RwLock.new(RustString.from("read"));
+									let written: RwLock<RustString> = RwLock.new(RustString.from("write"));
+									swapped<RwLock<RustString>>(readWrite, written);
+									let tmp5!: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> | undefined;
+									let tmp6!: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> | undefined;
+									{
+										let unwound11 = false;
+										try {
+											let v7!: Arguments;
+											const held3: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>> = RwLock.read(readWrite);
+											let s5!: {
+												"call"(arg0: RwLockReadGuard<RustString>, caller0?: Location, traitCaller?: Location): RustString;
+											}["call"];
+											let live4 = true;
+											{
+												let unwound8 = false;
+												try {
+													s5 = (guard3: RwLockReadGuard<RustString>): RustString => {
+														{
+															let unwound7 = false;
+															try {
+																return RustString.Clone.clone(guard3.v);
+															} catch (thrown7) {
+																unwound7 = true;
+																unwinding(thrown7, () => {
+																	RwLockReadGuard.drop(guard3);
+																});
+																throw thrown7;
+															} finally {
+																if (!unwound7) {
+																	RwLockReadGuard.drop(guard3);
+																}
+															}
+														}
+													};
+													live4 = false;
+												} catch (thrown8) {
+													unwound8 = true;
+													unwinding(thrown8, () => {
+														if (live4) {
+															dropGlue4(held3);
+														}
+													});
+													throw thrown8;
+												} finally {
+													if (!unwound8) {
+														if (live4) {
+															dropGlue4(held3);
+														}
+													}
+												}
+											}
+											const t5: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> = Result.map(held3, s5);
+											tmp5 = t5;
+											const s7: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> = t5;
+											const held4: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>> = RwLock.read(written);
+											let s6!: {
+												"call"(arg0: RwLockReadGuard<RustString>, caller0?: Location, traitCaller?: Location): RustString;
+											}["call"];
+											let live5 = true;
+											{
+												let unwound10 = false;
+												try {
+													s6 = (guard4: RwLockReadGuard<RustString>): RustString => {
+														{
+															let unwound9 = false;
+															try {
+																return RustString.Clone.clone(guard4.v);
+															} catch (thrown9) {
+																unwound9 = true;
+																unwinding(thrown9, () => {
+																	RwLockReadGuard.drop(guard4);
+																});
+																throw thrown9;
+															} finally {
+																if (!unwound9) {
+																	RwLockReadGuard.drop(guard4);
+																}
+															}
+														}
+													};
+													live5 = false;
+												} catch (thrown10) {
+													unwound10 = true;
+													unwinding(thrown10, () => {
+														if (live5) {
+															dropGlue4(held4);
+														}
+													});
+													throw thrown10;
+												} finally {
+													if (!unwound10) {
+														if (live5) {
+															dropGlue4(held4);
+														}
+													}
+												}
+											}
+											const t6: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> = Result.map(held4, s6);
+											tmp6 = t6;
+											const args13: [Result<RustString, PoisonError<RwLockReadGuard<RustString>>>, Result<RustString, PoisonError<RwLockReadGuard<RustString>>>] = [s7, t6] satisfies [Result<RustString, PoisonError<RwLockReadGuard<RustString>>>, Result<RustString, PoisonError<RwLockReadGuard<RustString>>>];
+											const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(RustString.Debug, PoisonError.Debug).fmt), Fmt.arg(args13[1], Result.Debug(RustString.Debug, PoisonError.Debug).fmt)] satisfies Argument[];
+											v7 = Fmt.compose([
+												"",
+												" ",
+												"\n"
+											], args14, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v7);
+										} catch (thrown11) {
+											unwound11 = true;
+											unwinding(thrown11, () => {
+												let failure3!: unknown;
+												try {
+													if (tmp6 !== void 0) {
+														dropGlue6(tmp6);
+													}
+												} catch (error5) {
+													failure3 = continued(failure3, error5);
+												}
+												try {
+													if (tmp5 !== void 0) {
+														dropGlue6(tmp5);
+													}
+												} catch (error6) {
+													failure3 = continued(failure3, error6);
+												}
+												if (failure3 !== void 0) {
+													throw continueUnwinding(failure3);
+												}
+											});
+											throw thrown11;
+										} finally {
+											if (!unwound11) {
+												let failure3!: unknown;
+												try {
+													if (tmp6 !== void 0) {
+														dropGlue6(tmp6);
+													}
+												} catch (error5) {
+													failure3 = continued(failure3, error5);
+												}
+												try {
+													if (tmp5 !== void 0) {
+														dropGlue6(tmp5);
+													}
+												} catch (error6) {
+													failure3 = continued(failure3, error6);
+												}
+												if (failure3 !== void 0) {
+													throw continueUnwinding(failure3);
+												}
+											}
+										}
+									}
+									let count: AtomicType<number> = Atomic.new(7, U32);
+									const counted: AtomicType<number> = Mem.replaceObject(count, Atomic.new(8, U32));
+									let atomicShared: Rc<AtomicType<number>> = Rc.new(Atomic.new(1, U32));
+									{
+										let unwound13 = false;
+										try {
+											let atomicOther: Rc<AtomicType<number>> = Rc.new(Atomic.new(2, U32));
+											{
+												let unwound12 = false;
+												try {
+													Mem.swapObjects(atomicShared, atomicOther);
+													let v8!: Arguments;
+													const args15: [number, number, number, number] = [
+														Atomic.load(counted, AtomicOrdering.Relaxed),
+														Atomic.load(count, AtomicOrdering.Relaxed),
+														Atomic.load(atomicShared.value, AtomicOrdering.Relaxed),
+														Atomic.load(atomicOther.value, AtomicOrdering.Relaxed)
+													] satisfies [number, number, number, number];
+													const args16: Argument[] = [
+														Fmt.arg(args15[0], U32.Display.fmt),
+														Fmt.arg(args15[1], U32.Display.fmt),
+														Fmt.arg(args15[2], U32.Display.fmt),
+														Fmt.arg(args15[3], U32.Display.fmt)
+													] satisfies Argument[];
+													v8 = Fmt.compose([
+														"",
+														" ",
+														" ",
+														" ",
+														"\n"
+													], args16, [
+														{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 1,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 2,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 3,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}
+													]);
+													print(v8);
+													return;
+												} catch (thrown12) {
+													unwound12 = true;
+													unwinding(thrown12, () => {
+														dropGlue7(atomicOther);
+													});
+													throw thrown12;
+												} finally {
+													if (!unwound12) {
+														dropGlue7(atomicOther);
+													}
+												}
+											}
+										} catch (thrown13) {
+											unwound13 = true;
+											unwinding(thrown13, () => {
+												dropGlue7(atomicShared);
+											});
+											throw thrown13;
+										} finally {
+											if (!unwound13) {
+												dropGlue7(atomicShared);
+											}
+										}
+									}
+								} catch (thrown14) {
+									unwound14 = true;
+									unwinding(thrown14, () => {
+										if (live) {
+											dropGlue0(old);
+										}
+									});
+									throw thrown14;
+								} finally {
+									if (!unwound14) {
+										if (live) {
+											dropGlue0(old);
+										}
+									}
+								}
+							}
+						} catch (thrown15) {
+							unwound15 = true;
+							unwinding(thrown15, () => {
+								dropGlue0(kept);
+							});
+							throw thrown15;
+						} finally {
+							if (!unwound15) {
+								dropGlue0(kept);
+							}
+						}
+					}
+				} catch (thrown16) {
+					unwound16 = true;
+					unwinding(thrown16, () => {
+						dropGlue0(second);
+					});
+					throw thrown16;
+				} finally {
+					if (!unwound16) {
+						dropGlue0(second);
+					}
+				}
+			}
+		} catch (thrown17) {
+			unwound17 = true;
+			unwinding(thrown17, () => {
+				dropGlue0(first);
+			});
+			throw thrown17;
+		} finally {
+			if (!unwound17) {
+				dropGlue0(first);
+			}
+		}
+	}
+}
+function runtimeObjects(): undefined {
+	let current: ArrayIter<number> = Vec.intoIter<number>(Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional");
+	let previous: ArrayIter<number> = Mem.replaceObject(deref(lent<ArrayIter<number>>(current)), Vec.intoIter<number>(Vec.made([7, 8] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"));
+	let v!: Arguments;
+	const args: [Option<number>, Option<number>] = [Iter.next(previous), Iter.next(current)] satisfies [Option<number>, Option<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	Mem.swapObjects(deref(lent<ArrayIter<number>>(current)), deref(lent<ArrayIter<number>>(previous)));
+	let v2!: Arguments;
+	const args3: [Option<number>, Option<number>] = [Iter.next(previous), Iter.next(current)] satisfies [Option<number>, Option<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args3[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let left: BinaryHeap<number> = BinaryHeap.from([1, 7] satisfies number[], I32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let right: BinaryHeap<number> = BinaryHeap.from([2, 8] satisfies number[], I32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let leftPeak!: PeekMut<number>;
+	let rightPeak!: PeekMut<number>;
+	const held: Option<PeekMut<number>> = BinaryHeap.peekMut(left);
+	let s!: Option<PeekMut<number>>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = BinaryHeap.peekMut(right);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue8(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue8(held);
+				}
+			}
+		}
+	}
+	let patternValue: [Option<PeekMut<number>>, Option<PeekMut<number>>] = [held, s] satisfies [Option<PeekMut<number>>, Option<PeekMut<number>>];
+	if (true && true && patternValue[0] !== null && (leftPeak = unwrapSome<PeekMut<number>>(patternValue[0]), true) && true && patternValue[1] !== null && (rightPeak = unwrapSome<PeekMut<number>>(patternValue[1]), true)) {
+		{
+			let unwound2 = false;
+			try {
+				Mem.swapObjects(lent<PeekMut<number>>(leftPeak, (value: PeekMut<number>): void => {
+					PeekMut.drop(value);
+				}), lent<PeekMut<number>>(rightPeak, (value: PeekMut<number>): void => {
+					PeekMut.drop(value);
+				}));
+				const place: Ref<number> = PeekMut.place(leftPeak);
+				place.v = I32.add(place.v, 10, panicSite2);
+				const place2: Ref<number> = PeekMut.place(rightPeak);
+				place2.v = I32.add(place2.v, 20, panicSite3);
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					let failure!: unknown;
+					try {
+						PeekMut.drop(rightPeak);
+					} catch (error) {
+						failure = continued(failure, error);
+					}
+					try {
+						PeekMut.drop(leftPeak);
+					} catch (error2) {
+						failure = continued(failure, error2);
+					}
+					if (failure !== void 0) {
+						throw continueUnwinding(failure);
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					let failure!: unknown;
+					try {
+						PeekMut.drop(rightPeak);
+					} catch (error) {
+						failure = continued(failure, error);
+					}
+					try {
+						PeekMut.drop(leftPeak);
+					} catch (error2) {
+						failure = continued(failure, error2);
+					}
+					if (failure !== void 0) {
+						throw continueUnwinding(failure);
+					}
+				}
+			}
+		}
+	}
+	let v3!: Arguments;
+	const args5: [number[], number[]] = [BinaryHeap.intoSortedVec(left), BinaryHeap.intoSortedVec(right)] satisfies [number[], number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args5[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let current2: Future<number> = Future.ready(11);
+	let previous2: Future<number> = Mem.replace(asRef(lent<Future<number>>(ref(() => {
+		return current2;
+	}, (value: Future<number>) => {
+		current2 = value;
+	}))), Future.ready(22));
+	let firstContext: Context = Context.fromWaker(Waker.noop());
+	let secondContext: Context = Context.fromWaker(Waker.noop());
+	Mem.swapObjects(deref(lent<Context>(firstContext)), deref(lent<Context>(secondContext)));
+	let v4!: Arguments;
+	const args7: [Poll<number>, Poll<number>] = [{ poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
+	} }.poll(ref(() => {
+		return previous2;
+	}, (value2: Future<number>) => {
+		previous2 = value2;
+	}), firstContext, panicSite4), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
+	} }.poll(ref(() => {
+		return current2;
+	}, (value3: Future<number>) => {
+		current2 = value3;
+	}), secondContext, panicSite5)] satisfies [Poll<number>, Poll<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Poll.Debug(I32.Debug).fmt), Fmt.arg(args7[1], Poll.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Built] = [{} satisfies Built] satisfies [Built];
+	const args10: Argument[] = [Fmt.arg(args9[0], impl0.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["builders ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export function main(): undefined {
+	const _local: number = 5;
+	const boxed: RustString = RustString.from("boxed");
+	let v!: Arguments;
+	const args: [RustString] = [boxed] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	shared();
+	runtimeObjects();
+	return;
+}
+export const impl0 = { fmt: (arg0: Built, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };

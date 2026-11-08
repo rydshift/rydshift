@@ -131,9 +131,11 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let compared = SwiftExpression::Metatype(self.module.witness_type(proof, span)?);
         match function {
-            RangeFunction::IsEmpty(_) => Some(range.member("isEmpty").call(vec![compared]).tried()),
+            RangeFunction::IsEmpty(_) => {
+                let compared = SwiftExpression::Metatype(self.module.witness_type(proof, span)?);
+                Some(range.member("isEmpty").call(vec![compared]).tried())
+            }
             RangeFunction::Contains(_) => {
                 let end = if let Type::Std(_, ends) = ranged {
                     ends.first()
@@ -153,12 +155,13 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 let bounds = self.module.std_range_bounds(ranged, end, span)?;
-                let item_compared =
-                    SwiftExpression::Metatype(self.module.witness_type(item_proof, span)?);
+                let mut values = vec![range, item];
+                values.extend(self.module.contains_comparison(proof, span)?);
+                values.extend(self.module.contains_comparison(item_proof, span)?);
                 Some(
                     SwiftExpression::TypeName(bounds)
                         .member("contains")
-                        .call(vec![range, item, compared, item_compared])
+                        .call(values)
                         .tried(),
                 )
             }

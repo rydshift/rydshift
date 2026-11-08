@@ -184,6 +184,10 @@ pub enum Conversion {
     /// A 64-bit integer, which the platform holds as a number: exact up to 2^53, a panic past
     /// it.
     Wide { signed: bool },
+    /// A 128-bit integer, which the platform holds as a `bigint`: one past the width a panic.
+    Bigint { signed: bool },
+    /// A tuple: an array of its parts on the platform, each converted as its type is.
+    Tuple(Vec<Conversion>),
     /// `Option<T>`: `None` is the platform's `null`.
     Optional(Box<Conversion>),
     /// A sequence: `Vec<T>` or a slice, an array on the platform. One the platform gives is
@@ -221,6 +225,13 @@ pub enum Conversion {
         adt: SymbolId,
         members: Vec<DictionaryMember>,
     },
+    /// A conversion whose `value` refers back to this named root through `Recurse`.
+    Recursive {
+        adt: SymbolId,
+        value: Box<Conversion>,
+    },
+    /// A reference to the enclosing `Recursive` conversion named by this type.
+    Recurse(SymbolId),
     /// A union: each variant of the enum holds one of the types the platform's value may be.
     Union {
         adt: SymbolId,
@@ -251,21 +262,53 @@ pub enum Conversion {
     Future,
     /// A feature's token: what rustc checks the caller has, which nothing on the platform
     /// takes. It is not handed over.
-    Token,
+    Token(TokenShape),
     /// The function of the crate a worker runs, written into a module of its own that the
     /// worker loads: not a value handed over.
     Entry(WorkerEntry),
 }
 
-/// A function of the crate a worker runs, and the types of the messages it is sent and sends,
-/// each crossing as bytes.
+/// The types of the messages a worker is sent and sends, each crossing as bytes. The function it
+/// runs is the value handed, whose worker module the place it became that value wrote and
+/// registered for it.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct WorkerEntry {
-    pub entry: SymbolId,
     /// What the program sends the worker.
     pub sent: Type,
     /// What the worker sends back.
     pub answered: Type,
+}
+
+impl WorkerEntry {
+    /// The function of the crate's a worker runs, which the module written for it imports, where
+    /// `operand`, made the function pointer `pointer`, names one as a value and `pointer` is what
+    /// a worker is spawned with.
+    pub fn named(operand: &crate::expression::Expression, pointer: &Type) -> Option<SymbolId> {
+        Self::messages(pointer)?;
+        let crate::expression::ExpressionKind::Item(symbol) = &operand.kind else {
+            return None;
+        };
+        Some(*symbol)
+    }
+
+    /// The types of the messages of a worker spawned with a function of the type `pointer`,
+    /// where it is the type a worker is spawned with.
+    pub fn messages(pointer: &Type) -> Option<&[Type]> {
+        let Type::Function { params, .. } = pointer else {
+            return None;
+        };
+        let [Type::Host(host)] = params.as_slice() else {
+            return None;
+        };
+        let super::HostType::Web(WebType::Runtime {
+            class: WebClass::WorkerScope,
+            arguments,
+        }) = host.as_ref()
+        else {
+            return None;
+        };
+        Some(arguments)
+    }
 }
 
 /// Whether every engine gives the promise an operation's specification says it gives.
@@ -294,20 +337,83 @@ pub struct DictionaryMember {
     pub optional: bool,
 }
 
-/// A variant of a union: how a value of the platform is told to be of it, where it can be.
-/// A union with a variant that cannot be told is only handed to the platform.
+/// A variant of a union: how a value of the platform is told to be of it.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct UnionVariant {
-    pub test: Option<UnionTest>,
+    /// A value any of these tests holds for is of this variant. A variant holds several where
+    /// it is nullable or itself a union, whose members WebIDL flattens into the outer one.
+    pub tests: Vec<UnionTest>,
     pub conversion: Conversion,
 }
 
-#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+/// What WebIDL's conversion of an ECMAScript value to a union checks, declared in the order it
+/// checks them.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub enum UnionTest {
+    /// `undefined`, for an `undefined` member.
+    Undefined,
+    /// `null` or `undefined`, for a nullable member.
+    Nullish,
     /// An object of an interface.
     InstanceOf(String),
+    /// An `ArrayBuffer` or one of its views.
+    Buffer,
+    /// A callable object.
+    Callable,
+    /// An object with a `Symbol.iterator` method.
+    Iterable,
+    /// Any other object, for a dictionary or record.
+    Object,
     /// A primitive, by what `typeof` gives for it.
-    TypeOf(String),
+    TypeOf(Primitive),
+    /// Any value at all: the member is `any` or a promise, which WebIDL tells apart from
+    /// nothing else.
+    Any,
+}
+
+impl UnionTest {
+    /// Whether a value can pass both tests, so a union holding both in different variants has
+    /// members WebIDL calls indistinguishable. An object passes `Object` and the tests before
+    /// it, but WebIDL checks those first.
+    pub fn overlaps(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Any, _) | (_, Self::Any) => true,
+            (Self::Undefined | Self::Nullish, Self::Undefined | Self::Nullish) => true,
+            (first, second) => first == second,
+        }
+    }
+}
+
+/// A primitive of ECMAScript a union member may be, named as `typeof` names it.
+#[derive(
+    serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug,
+)]
+pub enum Primitive {
+    Bigint,
+    Boolean,
+    Number,
+    String,
+}
+
+impl Primitive {
+    pub fn parse(name: &str) -> Option<Self> {
+        match name {
+            "bigint" => Some(Self::Bigint),
+            "boolean" => Some(Self::Boolean),
+            "number" => Some(Self::Number),
+            "string" => Some(Self::String),
+            _ => None,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Bigint => "bigint",
+            Self::Boolean => "boolean",
+            Self::Number => "number",
+            Self::String => "string",
+        }
+    }
 }
 
 /// What a binding that may throw gives for what it throws. An exception none of it matches is

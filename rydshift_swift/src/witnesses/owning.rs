@@ -34,31 +34,22 @@ impl SwiftCodegen<'_> {
         ))
     }
 
-    /// The witness of the standard library's `ToOwned` that `proof` selects: a `str`'s makes a
-    /// `String`, and any other's is the runtime's of its `Clone`. A call of the witness is handed
-    /// the drop of the owned value, which a slice uses for clones made before a later one panics.
-    pub(super) fn witness_to_owned(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
-        let held = &proof.trait_ref.self_ty;
-        if *held == Type::Str {
-            return Some(runtime_type(Runtime::Str, Vec::new()).member("ToOwned", Vec::new()));
-        }
-        self.owned_witness(proof, span)
-    }
-
     /// The compiler's own `Clone` or `Copy`, `witnessed`, of the closure or function `ty`: the
     /// runtime's `OwningClone` or `OwningCopy`, which makes one a clone copies what it holds of
     /// again from clones or copies of them, and otherwise a copy, which holds nothing a clone
     /// copies.
-    pub(super) fn closure_clone_witness(
+    pub(crate) fn closure_clone_witness(
         &self,
         witnessed: Witnessed,
         ty: &Type,
+        located: bool,
         span: SpanId,
     ) -> Option<SwiftType> {
         let Type::Function {
             params,
             output,
             cloning,
+            caller,
             ..
         } = ty
         else {
@@ -73,6 +64,10 @@ impl SwiftCodegen<'_> {
                 let mut parts = Vec::new();
                 for param in params {
                     parts.push(self.swift_type(param, Some(span))?);
+                }
+                if located || caller.tracks() {
+                    parts.push(Runtime::Location.ty(Vec::new()));
+                    parts.push(Runtime::Location.ty(Vec::new()));
                 }
                 parts.push(self.swift_type(output, Some(span))?);
                 let remade = if witnessed == Witnessed::Copy {

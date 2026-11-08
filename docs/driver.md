@@ -20,7 +20,7 @@ another `rydshift_ir`, and lists it in `$RYDSHIFT_HOME/plugins.toml` by the back
 
 The compiler, a rustc driver and a pipeline of stages. Its binary is
 `rydshift-driver`, which the launcher runs.
-  - `src/driver/`: the command line (`build`, `compile`, `package`) in `mod.rs`; the build
+  - `src/driver/`: the command line (`build`, `compile`, `package`, `island-toolchain`) in `mod.rs`; the build
     of a package in `build.rs`; the cargo wrapper mode, which tells a crate of the package
     from a dependency, in `wrapper.rs`, and the rustc callbacks that run the compiler after
     analysis in `callbacks.rs`. `dependencies.rs` generates what the package reaches of its
@@ -30,13 +30,17 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     analysis when the compiler or the build's configuration changes. `island/` builds a
     crate's island: `build.rs` is the second cargo run and the checks on what it produced,
     `session.rs` the rustc session inside it, whose file loader writes the exports into the
-    source as it is read, `file.rs` the package written around a file `compile` is given.
+    source as it is read, `file.rs` the package written around a file `compile` is given,
+    `target.rs` the target as cargo is told it, and `toolchain/` what an island of a target
+    rustc lacks is compiled with, made the first time a build needs it and kept under the
+    launcher's home (`RYDSHIFT_ISLAND_TOOLCHAIN` moves it), which `rydshift island-toolchain`
+    makes and lists (`docs/building.md`).
     `link.rs` keeps each crate's IR for the crates that link it and finds it for one, and
     keeps what each crate of the package reaches of its dependencies. `back_end.rs` is the
     plugin as a `Codegen`: the build names it (`--backend`, or `backend =` in rydshift.toml,
     which has no default), finds it (`RYDSHIFT_PLUGIN`, else `rydshift-<name>` in
     `RYDSHIFT_PLUGIN_DIR`, else the one listed under the launcher's home), holds its capabilities to the driver's
-    `rydshift_ir` and to rustc's targets, and hands every session the plugin and what it can
+    `rydshift_ir` and to rustc's targets, or to a target the driver makes of one of rustc's, and hands every session the plugin and what it can
     do (`RYDSHIFT_CAPABILITIES`); a session asks it to generate. The driver is built of no back
     end, which `tooling/tests/back_ends.rs` holds it to.
   - `src/pipeline.rs`: the stages as types, each consumed to make the next:
@@ -48,7 +52,9 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     wrappers before assigning every partial move to its local or synthetic temporary, and it treats
     the hidden local that owns a temporary like an ordinary local, so a pattern's partial moves
     identify exactly which parts its scope still drops. A never pattern remains an explicit
-    pattern that cannot match. The pinned compiler lowers an experimental guard-pattern node as
+    pattern that cannot match. Standard constructors resolve to the same IR constructors used
+    to build their values; the one-value `RangeFull` therefore matches unconditionally. The pinned
+    compiler lowers an experimental guard-pattern node as
     irrefutable without evaluating its subpattern or condition, which resolution preserves.
     A standard `?`, including `ControlFlow`, becomes the compact try expression; a user-defined
     `Try` preserves rustc's desugared match and its selected `branch` and `from_residual` impl
@@ -57,8 +63,18 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     Explicit `Freeze`, `Tuple`, `FusedIterator`, and `TrustedLen` bounds are retained as standard
     marker traits and hand generic code no runtime records; iterator specialization is still
     selected from rustc's impl facts and the iterator value carries its trusted-length behavior.
-    Const arguments retain scalar and string literals directly and build aggregate values from
-    their parts, including the standard library's `mem::Assume` record. A module walk resolves only HIR
+    Const arguments retain scalar and string literals directly, lower anonymous generic const
+    expression bodies at their call sites, and build aggregate values from their parts, including
+    references and the standard library's `mem::Assume` record. Concrete opaque types are revealed
+    in the environment of the layout site that needs them. A coroutine coerced to the target
+    runtime's future object may omit its suspended Rust generator layout for soft capacity
+    growth; a hard use such as type identity receives the concrete layout known at its caller.
+    Where the back end composes layouts, a composed type whose identity generic code reads is a
+    template, rustc's hash of the type in its item's generics and the atoms it is built of; each
+    crate tabulates rustc's identity of every instance its own monomorphization reaches, and the
+    crate that builds the program hands the runtime every crate's (`layouts/identities.rs`).
+    Iterator objects nested in a boxed `RefCell` preserve the cell's value and borrow flag, as
+    counted cells do. `Layout::array` retains its checked `Result`. A module walk resolves only HIR
     free-item owners. A `PartialEq` proof also records whether `Eq` holds, or whether the caller
     hands that fact to generic code. A `Debug` proof likewise carries an iterator's trusted
     random-access marker, so standard-library specialization remains observable.
@@ -67,11 +83,22 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     Associated items and body-owned definitions are reached through their owner
     instead. Precise closure captures contain fields and `Box` dereferences only: rustc stops a
     capture before an index, another dereference, a union field or a packed field.
+    Whether a closure's clone makes it again is decided where the closure is made, in that
+    item's environment: a closure of a generic function is not `Clone` of a type parameter the
+    function does not bound by `Clone`, whatever it is instantiated with.
+    A call of `RangeBounds::contains` hands the `PartialOrd` of the end with the item and of
+    the item with the end, then the `PartialEq` each is bound by: an impl's own `contains` takes
+    every record the trait's declares.
     `classify/` runs first, before
     anything is resolved: it reads each item's needs (`rydshift_ir`'s `need.rs`) off rustc's
     types and THIR. Selection tells the resolver which needs the back end expresses
     (`host::Reach`, from its `Capabilities`), and a call of the standard library with one of
-    those is resolved as any other is (`calls/mod.rs`). Library calls include the checked and
+    those is resolved as any other is (`calls/mod.rs`). A standard `FromIterator` proof keeps
+    the bounds of non-collection outputs and records the element-growth layout for vectors,
+    boxed slices and cows of slices. A borrowed set operator likewise records the construction
+    proofs and layout of the owned set it returns (`body/proofs/collections.rs`). Each proof
+    records the selecting item's overflow decision, so a standard operator record does not
+    infer one decision for a whole module. Library calls include the checked and
     unchecked UTF-8 constructors and exact mutable chunks, whose target operation preserves a
     vector's buffer or a slice's in-place windows. A processor spin hint resolves to an empty
     target operation because Rust assigns it no semantic effect. Layout queries record a hard layout
@@ -94,11 +121,15 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     trait-bound proof list retains an empty place for each concrete bound that needs no
     dictionary, so it remains aligned with the trait declaration. A direct call of a trait impl
     records the layouts needed by its impl record first, then its selected function and the
-    trait method's requirements, so both back ends can hand each generated layer its part.
-    `expr/coercions.rs` retains
-    iterator objects in boxes, pins, references, `Rc`, and `Rc<RefCell<_>>`, including an
-    upcast from a user trait object with `Iterator` as a supertrait; the latter two preserve
-    the source allocation.
+    trait method's requirements, so both back ends can hand each generated layer its part. A
+    requirement that an impl method writes using both its specialized trait arguments and its
+    own parameters is rebased to the trait declaration's arguments; the call can then compute
+    the whole projected layout from its concrete `Self` and method arguments.
+    `expr/coercions.rs` unsizes
+    trait objects, iterator objects among them, through every pointer and struct rustc does,
+    including an upcast from a user trait object with `Iterator` as a supertrait; the shared
+    pointers, cells and locks preserve the source allocation, and an object in a
+    `ManuallyDrop` drops nothing.
     An impl of nightly `Iterator::try_fold` is the one standard generic
     method whose `Try` bound is represented by the iterator runtimes instead of a trait record:
     `generics.rs` omits that bound and its `Output` equality, and `types/mod.rs` normalizes the

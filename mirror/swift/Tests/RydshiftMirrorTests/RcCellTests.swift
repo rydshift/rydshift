@@ -113,3 +113,17 @@ import Testing
     #expect(Array(boxed.value) == [1, 9])
     #expect(window.elements == [1, 9])
 }
+
+@Test(.stdLocations) func cellsUseTheirValuesOrdering() throws {
+    let small = Cell(Int32(2))
+    let large = Cell(Int32(5))
+    #expect(try Cell<Int32>.PartialOrd<Integer<Int32>.PartialOrd>.lt(
+        small, large, at: testPanicLocation))
+    #expect(try Cell<Int32>.Ord<Integer<Int32>.Ord>.cmp(small, large) == .Less)
+
+    let left = RefCell(Int32(8))
+    let right = RefCell(Int32(3))
+    #expect(try RefCell<Int32>.PartialOrd<Integer<Int32>.PartialOrd>.gt(
+        left, right, at: testPanicLocation))
+    #expect(try RefCell<Int32>.Ord<Integer<Int32>.Ord>.cmp(left, right) == .Greater)
+}

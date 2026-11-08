@@ -12,6 +12,13 @@ use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::{float, integer};
 
+pub(super) fn function_address(value: SwiftExpression) -> SwiftExpression {
+    Runtime::Memory
+        .value()
+        .member("functionAddress")
+        .call(vec![value])
+}
+
 impl<'ir> Lowering<'ir, '_> {
     /// `operand as target`.
     pub(crate) fn cast(
@@ -42,10 +49,7 @@ impl<'ir> Lowering<'ir, '_> {
         Some(match &operand.ty {
             Type::Int(_) => truncated(*to, value),
             Type::Function { .. } => {
-                let address = Runtime::Memory
-                    .value()
-                    .member("functionAddress")
-                    .call(vec![value]);
+                let address = function_address(value);
                 truncated(*to, address)
             }
             Type::Float(from) => {

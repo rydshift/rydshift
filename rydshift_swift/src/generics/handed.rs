@@ -12,7 +12,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
-use super::callables::{ErasedOf, erased, owning_params};
+use super::callables::{ErasedAs, ErasedOf, erased};
 use super::crossed::{GivenBack, Instantiation, Toward, owns_owning, tracks};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
@@ -86,7 +86,8 @@ impl SwiftCodegen<'_> {
             } => {
                 let changed = match captures {
                     Captures::Owned(held) => {
-                        held.iter().any(|part| owns_owning(part, &instantiation.owning))
+                        held.iter()
+                            .any(|part| owns_owning(part, &instantiation.owning))
                             && !self.owning_closure(
                                 &Captures::Owned(held.iter().map(instantiated).collect()),
                                 *cloning,
@@ -118,9 +119,9 @@ impl SwiftCodegen<'_> {
     /// reference to one, as Rust's impls of the function traits for each reach the function.
     fn called_signature(&self, ty: &Type) -> Option<(Vec<Type>, Type)> {
         match ty {
-            Type::Std(StdType::Box, held) => held
-                .first()
-                .and_then(|inner| self.called_signature(inner)),
+            Type::Std(StdType::Box, held) => {
+                held.first().and_then(|inner| self.called_signature(inner))
+            }
             Type::Reference { pointee, .. } => self.called_signature(pointee),
             Type::Unit
             | Type::Never
@@ -173,7 +174,22 @@ impl<'ir> Lowering<'ir, '_> {
             .map(|generics| erased(generics, ErasedOf::Parent))
             .unwrap_or_default();
         functions.extend(erased(callee.own, ErasedOf::Function));
-        let owning = owning_params(callee.own);
+        // A closure handed where the callee holds a generic type is held in a constant first,
+        // as `closure_held` says; one handed as a function it erases crosses as its `Owning`.
+        let erased_params: Vec<&GenericParamId> =
+            functions.iter().map(|function| &function.param).collect();
+        for ((value, argument), declared) in
+            values.iter_mut().zip(argument_types).zip(&callee.params)
+        {
+            if generic_position(declared, &erased_params) {
+                *value = self.closure_held(value.clone(), argument, span, out)?;
+            }
+        }
+        let owning: Vec<GenericParamId> = functions
+            .iter()
+            .filter(|function| function.held == ErasedAs::Owning)
+            .map(|function| function.param.clone())
+            .collect();
         if functions.is_empty() {
             return Some(Handed::default());
         }
@@ -309,12 +325,16 @@ impl<'ir> Lowering<'ir, '_> {
             ))],
         };
         let owning = self.module.owning_type(&params, &output, span)?;
-        Some(target.member("adapted").call(vec![SwiftExpression::Closure {
-            params: vec![(adapted, owning)],
-            throws: None,
-            output: signature,
-            body: vec![Statement::Return(Some(function))],
-        }]))
+        Some(
+            target
+                .member("adapted")
+                .call(vec![SwiftExpression::Closure {
+                    params: vec![(adapted, owning)],
+                    throws: None,
+                    output: signature,
+                    body: vec![Statement::Return(Some(function))],
+                }]),
+        )
     }
 
     /// `value`, of `ty`, as the `Owning` a parameter taken as one is handed, which the callee
@@ -360,7 +380,7 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             self.owning_moved_in(value, held, span, out)?
         };
-        if tracks(held) {
+        if self.module.takes_locations(held) {
             return Some(owned);
         }
         self.located_callable(owned, held, span, out)
@@ -428,5 +448,31 @@ impl<'ir> Lowering<'ir, '_> {
                 target.member("call").call(handed).tried(),
             ))],
         }))
+    }
+}
+
+/// Whether a parameter of `declared` type is where Swift holds a value as a generic type: a type
+/// parameter other than one of `erased`, which the callee takes as a function, or a projection,
+/// or a borrow of one.
+fn generic_position(declared: &Type, erased: &[&GenericParamId]) -> bool {
+    match declared {
+        Type::Parameter(param) => !erased.contains(&param),
+        Type::Projection { .. } => true,
+        Type::Reference { pointee, .. } => generic_position(pointee, erased),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Function { .. }
+        | Type::Host(_) => false,
     }
 }

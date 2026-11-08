@@ -12,6 +12,9 @@ pub enum CloneFunction {
     VecDequeArray,
     Uncounted,
     Text,
+    CrossedUncounted,
+    CrossedText,
+    CrossedEnumerate,
     Record,
     Map,
     Filter,
@@ -75,6 +78,9 @@ impl CloneFunction {
             | Self::VecDequeArray
             | Self::Uncounted
             | Self::Text
+            | Self::CrossedUncounted
+            | Self::CrossedText
+            | Self::CrossedEnumerate
             | Self::Record
             | Self::Map
             | Self::Filter
@@ -118,6 +124,9 @@ impl CloneFunction {
             Self::VecDequeArray => "cloneVecDequeArray",
             Self::Uncounted => "cloneUncounted",
             Self::Text => "cloneText",
+            Self::CrossedUncounted => "cloneCrossedUncounted",
+            Self::CrossedText => "cloneCrossedText",
+            Self::CrossedEnumerate => "cloneCrossedEnumerate",
             Self::Record => "cloneRecord",
             Self::Map => "cloneMap",
             Self::Filter => "cloneFilter",

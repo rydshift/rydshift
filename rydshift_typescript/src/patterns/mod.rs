@@ -56,6 +56,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 if let Some(pattern) = patterns.first() {
                     self.declare_pattern_bindings(pattern);
                 }
+                for pattern in patterns.iter().skip(1) {
+                    self.declare_deref_operands(pattern);
+                }
             }
             Pattern::Binding { local, .. } | Pattern::BindingAt { local, .. } => {
                 let Some(declared) = self.body.get().and_then(|body| body.local(*local)) else {
@@ -112,6 +115,61 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.declare_pattern_bindings(&rest.pattern);
                 }
             }
+        }
+    }
+
+    /// Declares the private operands of deref patterns in later alternatives. User bindings
+    /// are shared with the first alternative, but each deref call has an operand of its own.
+    fn declare_deref_operands(&self, pattern: &Pattern) {
+        match pattern {
+            Pattern::DerefCall {
+                operand, pattern, ..
+            } => {
+                if let Some(declared) = self.body.get().and_then(|body| body.local(*operand)) {
+                    let name = self.bind_local(*operand, &value_case(&declared.name));
+                    self.push(self.js.let_decl(
+                        &name,
+                        Some(self.compile_type(&declared.ty)),
+                        None,
+                        false,
+                    ));
+                }
+                self.declare_deref_operands(pattern);
+            }
+            Pattern::Or { alternatives, .. } => {
+                for alternative in alternatives {
+                    self.declare_deref_operands(alternative);
+                }
+            }
+            Pattern::Tuple(fields)
+            | Pattern::Adt { fields, .. }
+            | Pattern::StdAdt { fields, .. } => {
+                for (_, field) in fields {
+                    self.declare_deref_operands(field);
+                }
+            }
+            Pattern::Slice {
+                prefix,
+                rest,
+                suffix,
+                ..
+            } => {
+                for nested in prefix
+                    .iter()
+                    .chain(rest.iter().map(|rest| rest.pattern.as_ref()))
+                    .chain(suffix)
+                {
+                    self.declare_deref_operands(nested);
+                }
+            }
+            Pattern::Deref { pattern, .. } | Pattern::BindingAt { pattern, .. } => {
+                self.declare_deref_operands(pattern);
+            }
+            Pattern::Wildcard
+            | Pattern::Never
+            | Pattern::Binding { .. }
+            | Pattern::Literal { .. }
+            | Pattern::Range { .. } => {}
         }
     }
 }

@@ -3,7 +3,7 @@
 
 use std::collections::BinaryHeap;
 use std::fmt::{self, Debug, Formatter};
-use std::future::{ready, Future};
+use std::future::{Future, ready};
 use std::pin::Pin;
 use std::task::{Context, Waker};
 

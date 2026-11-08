@@ -19,7 +19,11 @@ pub fn count_words(scope: WorkerScope<String, u32>) {
 pub fn wire(page: &Page) -> Result<(), PageError> {
     let input: HtmlInputElement = page.get("worker-text", "an <input>")?;
     let result = page.element("worker-result")?;
-    let worker: Worker<String, u32> = match Worker::spawn(page.scope(), count_words) {
+    // A closure a worker runs is written into the worker's module.
+    let spawned = Worker::spawn(page.scope(), |scope: WorkerScope<String, u32>| {
+        count_words(scope);
+    });
+    let worker: Worker<String, u32> = match spawned {
         Ok(worker) => worker,
         Err(error) => {
             show(

@@ -1237,6 +1237,12 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Library(LibrarySite::FuturePinPoll) => {
             (File::Library("library/core/src/future/future.rs"), 133, 9)
         }
+        StdPanicSite::Library(LibrarySite::TryIntoTryFrom) => {
+            (File::Library("library/core/src/convert/mod.rs"), 806, 9)
+        }
+        StdPanicSite::Library(LibrarySite::TryFromInto) => {
+            (File::Library("library/core/src/convert/mod.rs"), 822, 12)
+        }
         StdPanicSite::Library(LibrarySite::FnCall) => {
             (File::Library("library/core/src/ops/function.rs"), 79, 5)
         }
@@ -1306,6 +1312,11 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Slices(SlicesSite::ArrayCloneElement) => {
             (File::Library("library/core/src/array/mod.rs"), 486, 21)
         }
+        StdPanicSite::Slices(SlicesSite::ArrayIntoIterCloneElement) => (
+            File::Library("library/core/src/array/iter/iter_inner.rs"),
+            132,
+            31,
+        ),
         StdPanicSite::Slices(SlicesSite::SliceNeElement) => {
             (File::Library("library/core/src/slice/cmp.rs"), 123, 25)
         }

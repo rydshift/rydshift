@@ -1,0 +1,75 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_browser.std-locations.ts";
+import { Closure, unwinding, Browser } from "@rydshift/mirror";
+import type { Host, HostFunction, Location } from "@rydshift/mirror";
+export type Absent = never;
+export type Proof = {
+	detected: undefined;
+};
+export function clone(self: Proof): Proof {
+	const copy: Proof = self;
+	return { detected: copy.detected } satisfies Proof;
+}
+export type Proven = {
+	proof: Proof;
+};
+export function proven(self: Host.RTCPeerConnection): Proven {
+	return Browser.mapped(self.getConfiguration(), (dictionary) => {
+		return { proof: { detected: void 0 } };
+	});
+}
+export function prove(self: Host.RTCPeerConnection, proven2: Proven): undefined {
+	return Browser.mapped(self, (object_) => {
+		return Browser.gated(object_, "setConfiguration").call(object_, Browser.mapped(proven2, (dictionary) => {
+			return {};
+		}));
+	}), void 0;
+}
+export function callback(self: Host.RTCPeerConnection, closure: {
+	"call"(arg0: Proven, caller0?: Location, traitCaller?: Location): undefined;
+}["call"]): HostFunction {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Host.RTCPeerConnection = self;
+			live = false;
+			return Browser.callback(closure, (closure2: {
+				"call"(arg0: Proven, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]) => {
+				return (argument: {}) => {
+					return closure2(Browser.mapped(argument, (dictionary) => {
+						return { proof: { detected: void 0 } };
+					}));
+				};
+			}, "exclusive");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Closure.drop(closure);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Closure.drop(closure);
+				}
+			}
+		}
+	}
+}
+export function isProven(proven2: Proven): boolean {
+	true && true;
+	return true;
+}
+export const impl1 = { clone: (arg0: Proof, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Proof): Proof => {
+	const copy: Proof = value;
+	return { detected: copy.detected } satisfies Proof;
+} };

@@ -1,0 +1,88 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground_islands.std-locations.ts";
+import { I16, U8, U32, Fmt, print, Vec, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/islands/src/decisions.rs", 198, 17);
+export function power(base: number, exponent: number): number {
+	return U32.pow(base, exponent);
+}
+export function summed(values: number[] | SliceMut<number>): number {
+	return Iter.sum(Vec.iter(values), U8);
+}
+export function stepped(start: number, step: number, count: number | bigint): number[] {
+	let current: number = start;
+	return Iter.collectVec(Iter.map(Range.new<number | bigint>(0, count), (_: number | bigint): number => {
+		const value: number = current;
+		current = I16.add(current, step, panicSite0);
+		return value;
+	}), void 0, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "i16",
+		identity: "1b80297ea72f839f33ba72221f9a393f",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function run(): undefined {
+	let v!: Arguments;
+	const args: [number, number, number[]] = [
+		power(2, 31),
+		summed([
+			100,
+			100,
+			55
+		] satisfies number[]),
+		stepped(32e3, 300, 3)
+	] satisfies [number, number, number[]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], U8.Display.fmt),
+		Fmt.arg(args[2], Vec.Debug(I16.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}

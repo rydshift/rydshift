@@ -1,0 +1,65 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.modules {
+    public enum elsewhere {
+        public enum Level {
+            case Low
+            case High(Swift.Int64)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Low = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .High = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Low = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .High = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _High_0: Swift.Int64 {
+                get {
+                    if case .High(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .High(_) = self {
+                        self = .High(newValue)
+                    }
+                }
+            }
+        }
+
+        public static func area() throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
+            return RydshiftMirror.Str("elsewhere area")
+        }
+    }
+}
+
+extension crate.modules.shapes.Meter {
+    public static func level(_ this: crate.modules.shapes.Meter) throws(RydshiftMirror.Panic) -> crate.modules.elsewhere.Level {
+        if this.reading > (10 as Swift.Int64) {
+            return crate.modules.elsewhere.Level.High(try RydshiftMirror.Integer<Swift.Int64>.sub(this.reading, (10 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (93 as Swift.UInt32), column: (29 as Swift.UInt32))))
+        } else {
+            return crate.modules.elsewhere.Level.Low
+        }
+    }
+}

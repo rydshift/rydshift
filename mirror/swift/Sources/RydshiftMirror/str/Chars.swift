@@ -1,6 +1,6 @@
 /// `str::chars`: the characters of UTF-8 text, from either end.
 public final class Chars: Iter<Unicode.Scalar> {
-    let bytes: ArraySlice<UInt8>
+    var bytes: ArraySlice<UInt8>
     var front: Swift.Int
     var back: Swift.Int
 
@@ -44,14 +44,14 @@ public final class Chars: Iter<Unicode.Scalar> {
         return character
     }
 
-    override public func next() throws(Panic) -> Unicode.Scalar? {
+    override func nextImpl() throws(Panic) -> Unicode.Scalar? {
         guard front < back else { return nil }
         let width = Chars.width(bytes[front])
         defer { front += width }
         return Chars.scalar(bytes, front, width)
     }
 
-    override public func nextBack() throws(Panic) -> Unicode.Scalar? {
+    override func nextBackImpl() throws(Panic) -> Unicode.Scalar? {
         guard front < back else { return nil }
         var start = back - 1
         while bytes[start] & 0xC0 == 0x80 { start -= 1 }
@@ -64,7 +64,7 @@ public final class Chars: Iter<Unicode.Scalar> {
     var remaining: Swift.UInt { Swift.UInt(back - front) }
 
     /// As Rust's: from the bytes left, of which a character is at least one and at most four.
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         ((remaining + 3) / 4, remaining)
     }
 

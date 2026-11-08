@@ -28,10 +28,10 @@ the tests of both halves of the codec read it, so a change to the bytes is a cha
 
 A crate with islands written by hand, the support source included
 as a module of it the way an injected crate has it. `pixi run build:island-probe` builds
-it for `wasm32-wasip1` with a standard library compiled to unwind, which is how an island
-is built. Unwinding must be asked of the compiler by flag (`-C panic=unwind`) and needs
-`-Zbuild-std`: a cargo profile cannot ask for it on a target whose default is to abort,
-and a build without it succeeds and aborts on a panic.
+it for `wasm64-wasip1` against the sysroot whose standard library unwinds, which is how an
+island is built (`tooling/island-probe.ts`, through `rydshift island-toolchain`). Unwinding must
+be asked of the compiler by flag (`-C panic=unwind`): a cargo profile cannot ask for it on a
+target whose default is to abort, and a build without it succeeds and aborts on a panic.
 
 ## An island function is exactly the function
 
@@ -46,6 +46,11 @@ there are, in a function all of whose values cross as themselves: the export bor
 program's own elements (`shim.rs`), and what it changes is changed in place, also before a
 panic. A WebAssembly island has a memory of its own, so a slice crosses to it as bytes, and so
 does every value of a function that has any other. Otherwise everything crosses as bytes:
+
+A generic set-aside function whose only callers are local items stays inside the island with
+those callers. A monomorphic caller becomes the export, so rustc instantiates the generic code
+inside the island and no generic value crosses the boundary. A generic function reachable from
+outside the crate or directly from a module still cannot be an island function.
 those, 128-bit integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`, and
 a struct or an enum of the crate that is not generic, has no destructor and is made of
 the same. A parameter may borrow: `&T`, `&str`, `&[T]`, and those under options and
@@ -59,9 +64,10 @@ generated code holds each by a handle (`Representation::Opaque`, `Island.handle`
 island drops it through a drop export when the generated code lets go of it (`Island.release`),
 running its destructor there. This remains true when translated code in another crate holds the
 value: the declaring dependency's manifest hosts the drop export, and the program's one island
-includes that manifest. Whatever reads or builds its fields or tells its variants apart is set
-aside with it (`representations`), including code outside the declaring crate; a handle crosses
-as `T`, `&T` or `&mut T`,
+includes that manifest. Within the declaring crate, whatever reads or builds its fields or tells
+its variants apart is set aside with it (`representations`). Code outside that crate cannot be
+moved into the declaring crate's island and is refused when it reaches the representation. A
+handle crosses as `T`, `&T` or `&mut T`,
 and comes back as `T`, `&T`, or inside an `Option` or a `Result`. A `&mut Formatter`
 crosses as its options (`wire/format.rs`, `Island.formatter`): the island formats with a
 formatter made from them, which the standard library offers only with the
@@ -86,8 +92,11 @@ code calls, so the type it is an impl for is set aside with it: its values stay 
 where the method runs, and translated code holds them by handles. A thread drops its
 `thread_local!` values in one list, the last made first, so once the island holds one whose value
 has a destructor it holds every such key of the crate, and what names them runs there too. A
-set-aside item is never silently absent otherwise. `usize` and `isize` do not cross while the island's pointers are not as
-wide as the ones the crate was analysed with. A layout query whose answer in the island
+set-aside item is never silently absent otherwise. An island's pointers are as wide as those the
+crate was analysed with, so `usize` and `isize` cross as the 64-bit values they are, and what the
+island computes of a pointer's width, a zero-sized vector's capacity among it, is what the
+program would; a back end whose island's pointers are narrower refuses an island function that
+takes or gives one. A layout query whose answer in the island
 is not the answer of the analysis stops the island's build at the query: both sessions
 gather what each query learns (`resolve/classify/layout.rs`) and the island's compares.
 What is written into the crate never moves a line of it: an export goes at the end of a

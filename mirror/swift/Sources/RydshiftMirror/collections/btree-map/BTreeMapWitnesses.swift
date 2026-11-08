@@ -157,9 +157,13 @@ extension BTreeMap {
         }
     }
 
-    public enum Default<Ordered: OrdWitness>: DefaultWitness where Ordered.Value == K {
+    public enum Default<Ordered: OrdWitness, KeyGlue: DropGlue, ValueGlue: DropGlue>: DefaultWitness
+    where Ordered.Value == K, KeyGlue.Value == K, ValueGlue.Value == V {
         public typealias Value = BTreeMap<K, V>
 
-        public static func `default`() throws(Panic) -> BTreeMap<K, V> { BTreeMap.new(Ordered.self) }
+        public static func `default`() throws(Panic) -> BTreeMap<K, V> {
+            BTreeMap.new(
+                Ordered.self, EntryDrops(key: KeyGlue.drop, value: ValueGlue.drop))
+        }
     }
 }

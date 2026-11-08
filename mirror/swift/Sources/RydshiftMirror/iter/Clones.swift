@@ -2,7 +2,6 @@
 // makes, at the witnesses of what the bounds of its `Clone` impl clone, in their order. Most
 // derive it, which clones each field in order and drops those cloned as a later one's clone
 // panics. A closure an adapter calls holds nothing a clone copies, so its clone is itself.
-
 /// `Clone` of a standard iterator Swift holds as an `Iter` of its items, by the witness of the
 /// class its Rust type makes it, which the back end names from that type.
 public enum IterClone<Item, Class: CloneWitness>: CloneWitness where Class.Value: Iter<Item> {
@@ -80,13 +79,14 @@ extension Elements {
         }
     }
 
-    /// `Clone` of `array::IntoIter`: each remaining element cloned by the array's clone.
+    /// `Clone` of `array::IntoIter`: each remaining element cloned where its inner iterator
+    /// clones them.
     public enum ArrayCloneEach<Element: CloneWitness>: CloneWitness where Element.Value == Item {
         public typealias Value = Elements<Item>
 
         public static func clone(_ value: Elements<Item>, at location: Location) throws(Panic) -> Elements<Item> {
             try value.clonedEach(
-                Element.self, at: StdLocations.current.slices.arrayCloneElement)
+                Element.self, at: StdLocations.current.slices.arrayIntoIterCloneElement)
         }
     }
 
@@ -496,22 +496,6 @@ extension FlattenIter {
                 throw panic
             }
             return FlattenIter(source, front, back, as: value).dropsAs(value)
-        }
-    }
-}
-
-extension RepeatN {
-    /// `RepeatN<A>` derives `Clone`: a clone of its value while it holds one, as many times left.
-    public enum Clone<ValueClone: CloneWitness>: CloneWitness where ValueClone.Value == Item {
-        public typealias Value = RepeatN<Item>
-
-        public static func clone(_ value: RepeatN<Item>, at location: Location) throws(Panic) -> RepeatN<Item> {
-            var held: Item? = nil
-            if let kept = value.value {
-                held = try ValueClone.clone(
-                    kept, at: StdLocations.current.iterators.repeatNInnerCloneElement)
-            }
-            return RepeatN(holding: held, as: value).dropsAs(value)
         }
     }
 }

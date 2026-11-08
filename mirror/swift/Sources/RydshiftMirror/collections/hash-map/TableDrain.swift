@@ -13,18 +13,18 @@ public final class TableDrain<Item>: Iter<Item> {
         self.forsaken = forsaken
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         guard front < items.count else { return nil }
         defer { front += 1 }
         return items[front]
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         let left = Swift.UInt(items.count - front)
         return (left, left)
     }
 
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         while front < items.count {
             let item = items[front]
             front += 1

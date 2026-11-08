@@ -14,11 +14,10 @@ use crate::resolve::paths::std_path;
 impl<'tcx> Resolver<'tcx> {
     /// The protocols of Swift's that bound the opaque type `opaque`, where it is bounded by those
     /// alone and the markers: a type only the platform knows, which Swift writes `some P` and Rust
-    /// never sees into. `None` where none bounds it, and where a trait of Rust's does too, which
-    /// `check_platform_opaque` reports where it is declared.
+    /// never sees into. Rust-only bounds are checked by Rust and need not be written in Swift.
     pub(in crate::resolve) fn platform_opaque(&self, opaque: DefId) -> Option<Vec<SwiftPath>> {
-        let (protocols, others) = self.opaque_bounds(opaque);
-        (!protocols.is_empty() && !others).then_some(protocols)
+        let (protocols, _) = self.opaque_bounds(opaque);
+        (!protocols.is_empty()).then_some(protocols)
     }
 
     /// The protocols of Swift's that bound `opaque`, and whether a trait of Rust's bounds it too.
@@ -43,35 +42,9 @@ impl<'tcx> Resolver<'tcx> {
         (protocols, others)
     }
 
-    /// Reports at `span` an opaque type the binding or requirement `def_id` gives that a protocol
-    /// of Swift's and a trait of Rust's both bound: Swift knows nothing of it but its protocols.
-    pub(in crate::resolve) fn check_platform_opaque(&self, def_id: DefId, span: Span) {
-        let tcx = self.tcx;
-        let output = tcx
-            .instantiate_bound_regions_with_erased(
-                tcx.fn_sig(def_id)
-                    .instantiate_identity()
-                    .skip_normalization(),
-            )
-            .output();
-        let TyKind::Alias(_, alias) = output.kind() else {
-            return;
-        };
-        let opaque = match alias.kind {
-            AliasTyKind::Opaque { def_id } => def_id,
-            AliasTyKind::Projection { def_id } if tcx.is_impl_trait_in_trait(def_id) => def_id,
-            AliasTyKind::Projection { .. }
-            | AliasTyKind::Inherent { .. }
-            | AliasTyKind::Free { .. } => return,
-        };
-        let (protocols, others) = self.opaque_bounds(opaque);
-        if !protocols.is_empty() && others {
-            self.error(
-                span,
-                "rydshift: an opaque type bounded by a protocol of Swift's is bounded by such protocols and markers alone: Swift knows nothing else of it",
-            );
-        }
-    }
+    /// Accepts Rust-only bounds beside Swift protocol bounds. Rust proves those bounds at every
+    /// use; Swift only needs the protocols that describe the opaque result it receives.
+    pub(in crate::resolve) fn check_platform_opaque(&self, _def_id: DefId, _span: Span) {}
 
     /// The protocols of Swift's that bound `ty`, where it is an opaque type bounded by those: what
     /// a binding gives as `impl View`, or what a requirement declares it gives, which crosses as

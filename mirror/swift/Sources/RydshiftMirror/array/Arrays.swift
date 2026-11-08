@@ -1,5 +1,34 @@
 /// The standard library's impls for `[T; N]`, which Swift holds as an `Array` of `N` elements.
 public enum Arrays<T> {
+    /// `Default` of an array: each element's default in order, as the array expression Rust's is
+    /// makes them, which drops those already made, last first, if a later one panics.
+    public enum Default<
+        Element: DefaultWitness, Glue: DropGlue, Length: ConstValue
+    >: DefaultWitness where Element.Value == T, Glue.Value == T, Length.Value == Swift.UInt {
+        public typealias Value = [T]
+
+        public static func `default`() throws(Panic) -> [T] {
+            var made: [T] = []
+            made.reserveCapacity(Swift.Int(clamping: Length.value()))
+            do {
+                for _ in 0..<Length.value() { made.append(try Element.default()) }
+            } catch let panic {
+                Panics.unwinding(panic) { () throws(Panic) in
+                    try Panics.dropAll(made.reversed(), Glue.drop)
+                }
+                throw panic
+            }
+            return made
+        }
+    }
+
+    /// `Default` of `[T; 0]`, which Rust asks of no element.
+    public enum DefaultEmpty: DefaultWitness {
+        public typealias Value = [T]
+
+        public static func `default`() throws(Panic) -> [T] { [] }
+    }
+
     /// A list of its elements' `Debug`.
     public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
         public typealias Value = [T]

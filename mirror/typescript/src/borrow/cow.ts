@@ -6,9 +6,11 @@ import type { Ordering } from "../cmp/index.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
 import type { RustLayout } from "../slice/sort/rust-layout.ts";
+import type { SliceMut } from "../vec/slice-mut.ts";
 import { made } from "../vec/capacity.ts";
 import { toVec } from "../vec/basics.ts";
 import { RustString } from "../string/rust-string.ts";
+import { from as fromRustString } from "../string/basics.ts";
 
 /**
  * `alloc::borrow::Cow`: a borrow of `B`, or the value that owns one, which the `ToOwned` of `B`
@@ -22,22 +24,22 @@ export type Cow<B, O> = { tag: "Borrowed"; 0: B } | { tag: "Owned"; 0: O };
  */
 export interface ToOwned<B, O> {
 	toOwned(value: B): O;
-	borrow(owned: O): B;
+	readonly owned_0: { borrow(owned: O): B };
 	readonly Owned_drop?: ((value: O) => void) | undefined;
 }
 
 /** `Deref`: what the `Cow` borrows, or the borrow of what it owns. */
-export function deref<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): B {
+export function deref<B, O>(self: Cow<B, NoInfer<O>>, owned: ToOwned<B, O>): B {
 	return borrowed(self, owned);
 }
 
 /** `to_mut`: what the `Cow` owns, made by `to_owned` of what it borrows first where it borrows. */
-export function toMut<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): O {
+export function toMut<B, O>(self: Cow<B, NoInfer<O>>, owned: ToOwned<B, O>): O {
 	return own(self, owned);
 }
 
 /** `to_mut` of a `Cow` whose owned value is changed through a reference object, which writes it back. */
-export function toMutRef<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): Ref<O> {
+export function toMutRef<B, O>(self: Cow<B, NoInfer<O>>, owned: ToOwned<B, O>): Ref<O> {
 	let current = own(self, owned);
 	return ref(() => current, (value: O) => {
 		current = value;
@@ -46,7 +48,7 @@ export function toMutRef<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): Ref<O> {
 }
 
 /** What the `Cow` owns, made by `to_owned` of what it borrows first where it borrows. */
-function own<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): O {
+function own<B, O>(self: Cow<B, NoInfer<O>>, owned: ToOwned<B, O>): O {
 	if (self.tag === "Owned") return self[0];
 	const made = owned.toOwned(self[0]);
 	Object.assign(self, { tag: "Owned", 0: made });
@@ -54,7 +56,7 @@ function own<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): O {
 }
 
 /** `into_owned`: what it owns, or `to_owned` of what it borrows. */
-export function intoOwned<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): O {
+export function intoOwned<B, O>(self: Cow<B, NoInfer<O>>, owned: ToOwned<B, O>): O {
 	return self.tag === "Owned" ? self[0] : owned.toOwned(self[0]);
 }
 
@@ -62,7 +64,7 @@ export function intoOwned<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): O {
  * The vector a `Cow` of a slice converts to: the one it owns, or `to_vec` of what it borrows,
  * made with room for exactly its elements.
  */
-export function intoVec<T>(self: Cow<T[], T[]>, clone: Clone<T>, dropValue?: (value: T) => void, layout?: RustLayout): T[] {
+export function intoVec<T, L extends RustLayout>(self: Cow<T[] | SliceMut<T>, T[]>, clone: Clone<T>, dropValue?: (value: T) => void, layout?: L): T[] {
 	return self.tag === "Owned" ? self[0] : made(toVec(self[0], clone, dropValue), layout);
 }
 
@@ -70,7 +72,7 @@ export function intoVec<T>(self: Cow<T[], T[]>, clone: Clone<T>, dropValue?: (va
  * The elements a boxed or shared slice made of a `Cow` of a slice holds: those of the vector it
  * owns, or a clone of each it borrows, each called at `site`.
  */
-export function intoElements<T>(self: Cow<T[], T[]>, clone: Clone<T>, dropValue: ((value: T) => void) | undefined, site: Location): T[] {
+export function intoElements<T>(self: Cow<T[] | SliceMut<T>, T[]>, clone: Clone<T>, dropValue: ((value: T) => void) | undefined, site: Location): T[] {
 	return self.tag === "Owned" ? self[0] : toVec(self[0], clone, dropValue, site);
 }
 
@@ -83,8 +85,8 @@ export function isOwned<B, O>(self: Cow<B, O>): boolean {
 }
 
 /** A borrow of what the `Cow` holds: what it borrows, or the `Borrow` of what it owns. */
-function borrowed<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): B {
-	return self.tag === "Borrowed" ? self[0] : owned.borrow(self[0]);
+function borrowed<B, O>(self: Cow<B, NoInfer<O>>, owned: ToOwned<B, O>): B {
+	return self.tag === "Borrowed" ? self[0] : owned.owned_0.borrow(self[0]);
 }
 
 /** `Clone`: a borrow stays the borrow; an owned value is `to_owned` of its borrow. */
@@ -142,6 +144,26 @@ function textOf(value: Text): string {
 	if (typeof value === "string") return value;
 	if (value instanceof RustString) return value.text;
 	return textOf(value[0]);
+}
+
+/** The text a `Cow<str>` owns or borrows, moved into an owning text representation. */
+export function intoText(value: Cow<string, string | RustString>): string {
+	return textOf(value);
+}
+
+/**
+ * `Display` of a `Cow` of `str`, whose `to_string` the standard library specializes to a copy of
+ * its text.
+ */
+export function DisplayText(
+	borrowedDisplay: Display<string>,
+	owned: ToOwned<string, string | RustString>,
+	ownedDisplay: Display<string | RustString>,
+): Display<Cow<string, string | RustString>> {
+	return {
+		...Display(borrowedDisplay, owned, ownedDisplay),
+		specToString: (value) => fromRustString(textOf(value)),
+	};
 }
 
 /**

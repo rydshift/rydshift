@@ -154,6 +154,17 @@ public struct MutSlice<T> {
         )
     }
 
+    /// This slice as the place a generic `&mut U` parameter takes when `U` is `[T]`.
+    public var genericPlace: MutRef<ArraySlice<T>> {
+        MutRef(
+            get: { shared },
+            set: { (written: ArraySlice<T>) in
+                let bounds = start..<(start + count)
+                update { (all: inout [T]) in all.replaceSubrange(bounds, with: written) }
+            }
+        )
+    }
+
     /// The elements at `bounds`, positions of this slice.
     func window(_ bounds: Swift.Range<Swift.Int>) -> MutSlice<T> {
         MutSlice(storage, start + bounds.lowerBound, bounds.count)

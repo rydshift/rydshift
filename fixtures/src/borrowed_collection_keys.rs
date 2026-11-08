@@ -18,7 +18,11 @@ type Stable = BuildHasherDefault<DefaultHasher>;
 pub fn main() {
     let mut hash_map: HashMap<Key, i32, Stable> = HashMap::default();
     hash_map.insert(Key("alpha".to_string()), 10);
-    println!("{:?} {}", hash_map.get("alpha"), hash_map.contains_key("beta"));
+    println!(
+        "{:?} {}",
+        hash_map.get("alpha"),
+        hash_map.contains_key("beta")
+    );
     if let Some(value) = hash_map.get_mut("alpha") {
         *value += 2;
     }
@@ -31,7 +35,11 @@ pub fn main() {
 
     let mut tree_map = BTreeMap::new();
     tree_map.insert(Key("gamma".to_string()), 20);
-    println!("{:?} {}", tree_map.get("gamma"), tree_map.contains_key("delta"));
+    println!(
+        "{:?} {}",
+        tree_map.get("gamma"),
+        tree_map.contains_key("delta")
+    );
     if let Some(value) = tree_map.get_mut("gamma") {
         *value += 3;
     }

@@ -12,7 +12,8 @@ impl<'a> TsCodegen<'_, 'a> {
         if let CrateKind::Binary { entry: Some(entry) } = &self.krate.kind {
             body.extend(self.entry_statement(entry));
         }
-        let mut glue = self.locations.take().statements;
+        let mut glue = self.recursive_statements.take();
+        glue.append(&mut self.locations.take().statements);
         glue.append(&mut self.drop_glue_statements.take());
         glue.append(&mut body);
         body = glue;

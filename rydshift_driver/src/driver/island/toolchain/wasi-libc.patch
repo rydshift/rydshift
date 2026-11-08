@@ -1,0 +1,89 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b0378ae..cfc26c9 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -56,6 +56,7 @@ if(TARGET_TRIPLE MATCHES "^wasi32-")
+   set(ARCH wasm32)
+ elseif(TARGET_TRIPLE MATCHES "^wasm64-")
+   set(ARCH wasm64)
++  set(WASI_THREAD_START_SUFFIX 64)
+ else()
+   message(FATAL_ERROR "Unknown WASI target triple: ${TARGET_TRIPLE}")
+ endif()
+diff --git a/libc-bottom-half/sources/__wasilibc_real.c b/libc-bottom-half/sources/__wasilibc_real.c
+index b008418..58d0132 100644
+--- a/libc-bottom-half/sources/__wasilibc_real.c
++++ b/libc-bottom-half/sources/__wasilibc_real.c
+@@ -954,11 +954,11 @@ __wasi_errno_t __wasi_sock_shutdown(__wasi_fd_t fd, __wasi_sdflags_t how) {
+ }
+ 
+ #ifdef _REENTRANT
+-int32_t __imported_wasi_thread_spawn(int32_t arg0)
++int32_t __imported_wasi_thread_spawn(__wasi_size_t arg0)
+     __attribute__((__import_module__("wasi"), __import_name__("thread-spawn")));
+ 
+ int32_t __wasi_thread_spawn(void *start_arg) {
+-  return __imported_wasi_thread_spawn((int32_t)start_arg);
++  return __imported_wasi_thread_spawn((__wasi_size_t)start_arg);
+ }
+ #endif
+ 
+diff --git a/libc-top-half/CMakeLists.txt b/libc-top-half/CMakeLists.txt
+index 716a6ff..d1d67df 100644
+--- a/libc-top-half/CMakeLists.txt
++++ b/libc-top-half/CMakeLists.txt
+@@ -446,7 +446,7 @@ if (THREADS)
+     musl/src/thread/wasi-threads/sem_timedwait.c
+     musl/src/thread/wasi-threads/sem_trywait.c
+     musl/src/thread/wasi-threads/sem_wait.c
+-    musl/src/thread/wasi-threads/wasi_thread_start.s
++    musl/src/thread/wasi-threads/wasi_thread_start${WASI_THREAD_START_SUFFIX}.s
+     musl/src/thread/wasi-threads/__wasilibc_busywait.c
+   )
+ else()
+diff --git a/libc-top-half/musl/src/thread/wasi-threads/wasi_thread_start64.s b/libc-top-half/musl/src/thread/wasi-threads/wasi_thread_start64.s
+new file mode 100644
+index 0000000..abe4012
+--- /dev/null
++++ b/libc-top-half/musl/src/thread/wasi-threads/wasi_thread_start64.s
+@@ -0,0 +1,40 @@
++	.text
++
++	.export_name	wasi_thread_start, wasi_thread_start
++
++	.globaltype	__stack_pointer, i64
++	.globaltype	__tls_base, i64
++	.functype	__wasi_thread_start_C (i32, i64) -> ()
++
++	.hidden	wasi_thread_start
++	.globl	wasi_thread_start
++	.type	wasi_thread_start,@function
++
++wasi_thread_start:
++	.functype	wasi_thread_start (i32, i64) -> ()
++
++	# Set up the minimum C environment.
++	# Note: offsetof(start_arg, stack) == 0, offsetof(start_arg, tls_base) == 8
++	local.get   1  # start_arg
++	i64.load    0  # stack
++	global.set  __stack_pointer
++
++	local.get   1  # start_arg
++	i64.load    8  # tls_base
++	global.set  __tls_base
++
++	# Make the C function do the rest of work.
++	local.get   0  # tid
++	local.get   1  # start_arg
++	call __wasi_thread_start_C
++
++	# Unlock thread list. (as CLONE_CHILD_CLEARTID would do for Linux)
++	i64.const   __thread_list_lock
++	i32.const   0
++	i32.atomic.store 0
++	i64.const   __thread_list_lock
++	i32.const   1
++	memory.atomic.notify 0
++	drop
++
++	end_function

@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { some, unwrapSome } from "../src/option/option.ts";
 import { cell } from "../src/lang/ref.ts";
-import { err, intoIter as intoIterResult, ok } from "../src/result/result.ts";
+import { DebugControlFlow, err, intoIter as intoIterResult, ok } from "../src/result/result.ts";
+import { arg, compose, type PlaceholderSpec } from "../src/fmt/arguments.ts";
+import { format } from "../src/fmt/text.ts";
+import { Debug as DebugU8 } from "../src/num/integer/namespaces/u8.ts";
 import { Result, type ResultType, Str } from "../src/index.ts";
 import { collectVec } from "../src/iter/collect.ts";
 
@@ -75,4 +78,16 @@ describe("Result", () => {
     held.drop();
     expect(dropped).toEqual(["e", "v"]);
   });
+});
+
+describe("ControlFlow", () => {
+	const placeholder: PlaceholderSpec = {
+		arg: 0, fill: " ", align: null, sign: null, alternate: false, zeroPad: false,
+		width: null, precision: null, debugHex: null,
+	};
+	it("writes the variant it continues or breaks with, held as a result", () => {
+		const record = DebugControlFlow(DebugU8, Str.Debug);
+		expect(format(compose(["", ""], [arg(ok(5), record.fmt)], [placeholder]))).toBe("Continue(5)");
+		expect(format(compose(["", ""], [arg(err("stop"), record.fmt)], [placeholder]))).toBe('Break("stop")');
+	});
 });

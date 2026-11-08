@@ -1,0 +1,1301 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I8, I32, U8, U16, U32, U128, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, deref, ParseIntError, Ordering, Location, Poll } from "@rydshift/mirror";
+import type { Arguments, Argument, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/tries.rs", 28, 9);
+const panicSite1 = Location.at("tooling/testground/src/tries.rs", 37, 8);
+const panicSite2 = Location.at("tooling/testground/src/tries.rs", 46, 8);
+const panicSite3 = Location.at("tooling/testground/src/tries.rs", 50, 10);
+const panicSite4 = Location.at("tooling/testground/src/tries.rs", 65, 9);
+const panicSite5 = Location.at("tooling/testground/src/tries.rs", 73, 9);
+const panicSite6 = Location.at("tooling/testground/src/tries.rs", 98, 8);
+const panicSite7 = Location.at("tooling/testground/src/tries.rs", 104, 9);
+const panicSite8 = Location.at("tooling/testground/src/tries.rs", 102, 8);
+const panicSite9 = Location.at("tooling/testground/src/tries.rs", 136, 26);
+const panicSite10 = Location.at("tooling/testground/src/tries.rs", 140, 27);
+const panicSite11 = Location.at("tooling/testground/src/tries.rs", 154, 26);
+const panicSite12 = Location.at("tooling/testground/src/tries.rs", 159, 41);
+const panicSite13 = Location.at("tooling/testground/src/tries.rs", 167, 20);
+const panicSite14 = Location.at("tooling/testground/src/tries.rs", 171, 25);
+const panicSite15 = Location.at("tooling/testground/src/tries.rs", 177, 36);
+const panicSite16 = Location.at("tooling/testground/src/tries.rs", 178, 41);
+const panicSite17 = Location.at("tooling/testground/src/tries.rs", 190, 47);
+const panicSite18 = Location.at("tooling/testground/src/tries.rs", 198, 29);
+function dropGlue1<T>(value: Result<T, number>, drop0?: (value: T) => void): void {
+	if (value.ok) {
+		if (drop0 !== void 0) {
+			drop0(value.value);
+		}
+	} else {}
+}
+function dropGlue0<T>(value: Outcome<T>, drop0?: (value: T) => void): void {
+	dropGlue1(value[0], drop0);
+}
+type Failure = "Parse" | "Negative";
+export function fmt(self: Failure, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Parse") {
+		matched = true;
+		v = "Parse";
+	}
+	if (!matched && self === "Negative") {
+		matched = true;
+		v = "Negative";
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export function from(_error: ParseIntError): Failure {
+	return ("Parse" satisfies Failure) as Failure;
+}
+type Number_ = {
+	0: number;
+};
+const Number_ = { doubled: function(self: Number_): number {
+	return I32.Mul.mul(self[0], 2, panicSite0);
+} };
+function makeNumber(source: string): Result<Number_, ParseIntError> {
+	const try_: Result<number, ParseIntError> = I32.fromStr(source);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	return ok({ 0: try_.value } satisfies Number_);
+}
+function plusOne(source: string): Result<number, ParseIntError> {
+	const try_: Result<Number_, ParseIntError> = makeNumber(source);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	return ok(I32.Add.add(Number_.doubled(try_.value), 1, panicSite1));
+}
+function check(value: number): Result<undefined, string> {
+	if (Cmp.ge(I32.PartialOrd, value, 0)) {
+		return ok(void 0);
+	} else {
+		return err("negative");
+	}
+}
+function statement(value: number): Result<number, string> {
+	const try_: Result<undefined, string> = check(value);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	return ok(I32.Add.add(value, 10, panicSite2));
+}
+function half(value: Option<number>): Option<number> {
+	const try_: Option<number> = value;
+	if (try_ === null) {
+		return null;
+	}
+	return some(I32.div(unwrapSome<number>(try_), 2, panicSite3));
+}
+function trimmed(value: Option<RustString>): Option<number | bigint> {
+	const try_: Option<RustString> = value;
+	if (try_ === null) {
+		return null;
+	}
+	return some(IntegerCrossing.wideHybrid(Str.len(Str.trim(unwrapSome<RustString>(try_).text))));
+}
+function continued(value: Option<undefined>): Option<string> {
+	const try_: Option<undefined> = value;
+	if (try_ === null) {
+		return null;
+	}
+	unwrapSome<undefined>(try_);
+	return some("continued");
+}
+function optionTotal(values: Option<number>[] | SliceMut<Option<number>>): Option<number> {
+	let total: number = 0;
+	loop: for (const item of values) {
+		const value: Option<number> = item;
+		const try_: Option<number> = value;
+		if (try_ === null) {
+			return null;
+		}
+		total = I32.add(total, unwrapSome<number>(try_), panicSite4);
+	}
+	return some(total);
+}
+function resultTotal(values: string[] | SliceMut<string>): Result<number, ParseIntError> {
+	let total: number = 0;
+	loop: for (const item of values) {
+		const value: string = item;
+		const try_: Result<number, ParseIntError> = I32.fromStr(value);
+		if (!try_.ok) {
+			return err(try_.error);
+		}
+		total = I32.add(total, try_.value, panicSite5);
+	}
+	return ok(total);
+}
+function converted(source: string): Result<number, Failure> {
+	const try_: Result<number, ParseIntError> = I32.fromStr(source);
+	if (!try_.ok) {
+		return err(impl1.from(try_.error));
+	}
+	const value: number = try_.value;
+	if (Cmp.lt(I32.PartialOrd, value, 0)) {
+		return err(("Negative" satisfies Failure) as Failure);
+	} else {
+		return ok(value);
+	}
+}
+function widened(value: Result<number, number>): Result<number, number> {
+	const try_: Result<number, number> = value;
+	if (!try_.ok) {
+		return err({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }.from(try_.error));
+	}
+	return ok(U16.cast(try_.value, "u8"));
+}
+function twoMapped(left: string, right: string): Result<number, RustString> {
+	const try_: Result<number, RustString> = Result.mapErr(I32.fromStr(left), (error: ParseIntError): RustString => {
+		let v!: RustString;
+		let v2!: Arguments;
+		const args: [ParseIntError] = [error] satisfies [ParseIntError];
+		const args2: Argument[] = [Fmt.arg(args[0], ParseIntError.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["left: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = RustString.format(v2);
+		return v;
+	});
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const first: number = try_.value;
+	const try_2: Result<number, RustString> = Result.mapErr(I32.fromStr(right), (error2: ParseIntError): RustString => {
+		let v3!: RustString;
+		let v4!: Arguments;
+		const args3: [ParseIntError] = [error2] satisfies [ParseIntError];
+		const args4: Argument[] = [Fmt.arg(args3[0], ParseIntError.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["right: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = RustString.format(v4);
+		return v3;
+	});
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	const second: number = try_2.value;
+	return ok(I32.Add.add(first, second, panicSite6));
+}
+function nested(source: string): Result<number, ParseIntError> {
+	let v!: number;
+	const try_: Result<number, ParseIntError> = I32.fromStr(source);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const parsed: number = try_.value;
+	v = I32.Add.add(parsed, 1, panicSite7);
+	return ok(I32.Mul.mul(3, v, panicSite8));
+}
+type Outcome<T> = {
+	0: Result<T, number>;
+};
+export function fromOutput<T>(output: T, drop0?: (value: T) => void): Outcome<T> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return { 0: ok(output) } satisfies Outcome<T>;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(output);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(output);
+					}
+				}
+			}
+		}
+	}
+}
+export function branch<T>(self: Outcome<T>, drop0?: (value: T) => void): Result<T, Result<never, number>> {
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			let matched: boolean = false;
+			let value!: T;
+			let live = false;
+			if (!matched && true && self[0].ok && (value = self[0].value, live = true, true)) {
+				{
+					let unwound = false;
+					try {
+						matched = true;
+						moved = true;
+						live = false;
+						return ok(value);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live) {
+								if (drop0 !== void 0) {
+									drop0(value);
+								}
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live) {
+								if (drop0 !== void 0) {
+									drop0(value);
+								}
+							}
+						}
+					}
+				}
+			}
+			let error!: number;
+			if (!matched && true && !self[0].ok && (error = self[0].error, true)) {
+				matched = true;
+				return err(err(error));
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (self[0].ok) {
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(self[0].value);
+						}
+					}
+				} else {
+					dropGlue1(self[0], drop0);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (self[0].ok) {
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(self[0].value);
+						}
+					}
+				} else {
+					dropGlue1(self[0], drop0);
+				}
+			}
+		}
+	}
+}
+export function fromResidual<T>(residual: Result<never, number>, drop0?: (value: T) => void): Outcome<T> {
+	let matched: boolean = false;
+	let never_!: never;
+	if (!matched && true && residual.ok && (never_ = residual.value, true)) {
+		matched = true;
+		let matched2: boolean = false;
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let error!: number;
+	if (!matched && true && !residual.ok && (error = residual.error, true)) {
+		matched = true;
+		return { 0: err(error) } satisfies Outcome<T>;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function addOne(value: Outcome<number>): Outcome<number> {
+	let v!: number;
+	let patternValue: Result<number, Result<never, number>> = branch<number>(value);
+	let matched: boolean = false;
+	let residual!: Result<never, number>;
+	if (!matched && true && !patternValue.ok && (residual = { ...patternValue.error }, true)) {
+		matched = true;
+		return fromResidual<number>(residual);
+	}
+	let val!: number;
+	if (!matched && true && patternValue.ok && (val = patternValue.value, true)) {
+		matched = true;
+		v = val;
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return fromOutput<number>(I32.Add.add(v, 1, panicSite9));
+}
+function increment(value: Result<number, number>): Result<number, number> {
+	const try_: Result<number, number> = { ...value };
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	return ok(U8.Add.add(try_.value, 1, panicSite10));
+}
+type Code = {
+	0: number;
+};
+export function fmt2(self: Code, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Code", [self[0]], [U8.Debug]);
+}
+export function from2(code: number): Code {
+	return { 0: code } satisfies Code;
+}
+function readyValue(polled: Poll<Result<number, number>>): Poll<Result<number, Code>> {
+	const try_: Poll<Result<number, number>> = polled;
+	const failure: Option<number> = Poll.resultError(try_);
+	if (failure !== null) {
+		return Poll.readyErr(impl6.from(unwrapSome<number>(failure)));
+	}
+	const value: Poll<number> = Poll.resultOutput(try_);
+	return Poll.map(value, (value2: number): Result<number, Code> => {
+		return ok(U16.Mul.mul(U16.cast(value2, "u8"), 10, panicSite11));
+	});
+}
+function streamed(polled: Poll<Option<Result<number, RustString>>>): Poll<Option<Result<number | bigint, RustString>>> {
+	const try_: Poll<Option<Result<number, RustString>>> = polled;
+	const failure: Option<RustString> = Poll.optionResultError(try_);
+	if (failure !== null) {
+		return Poll.readySomeErr(unwrapSome<RustString>(failure));
+	}
+	const value: Poll<Option<number>> = Poll.optionResultOutput(try_);
+	return Poll.map(value, (item: Option<number>): Option<Result<number | bigint, RustString>> => {
+		return Option.map(item, (byte: number): Result<number | bigint, RustString> => {
+			return ok(Usize.Add.add(Usize.cast(byte, "u8"), 1, panicSite12));
+		});
+	});
+}
+function inResult(polled: Poll<Result<number, RustString>>): Result<boolean, RustString> {
+	const try_: Poll<Result<number, RustString>> = polled;
+	const failure: Option<RustString> = Poll.resultError(try_);
+	if (failure !== null) {
+		return err(unwrapSome<RustString>(failure));
+	}
+	return ok(deref(Poll.resultOutput(try_)).tag === "Ready");
+}
+function resultInPoll(value: Result<number, number>): Poll<Result<number, Code>> {
+	const try_: Result<number, number> = value;
+	if (!try_.ok) {
+		return Poll.readyErr(impl6.from(try_.error));
+	}
+	const variant: Poll<Result<number, Code>> = {
+		tag: "Ready",
+		0: ok(U8.Add.add(try_.value, 1, panicSite13))
+	};
+	return variant;
+}
+function resultInStream(value: Result<number, RustString>): Poll<Option<Result<number, RustString>>> {
+	const try_: Result<number, RustString> = value;
+	if (!try_.ok) {
+		return Poll.readySomeErr(try_.error);
+	}
+	const variant: Poll<Option<Result<number, RustString>>> = {
+		tag: "Ready",
+		0: some(ok(U8.Mul.mul(try_.value, 2, panicSite14)))
+	};
+	return variant;
+}
+function polls(): undefined {
+	let v!: Arguments;
+	const variant: Poll<number> = {
+		tag: "Ready",
+		0: 3
+	};
+	const s: Poll<number> = Poll.map(variant, (value: number): number => {
+		return I32.Mul.mul(value, 2, panicSite15);
+	});
+	const s2: Poll<number> = Poll.map({ tag: "Pending" }, (value2: number): number => {
+		return U8.Mul.mul(value2, 2, panicSite16);
+	});
+	const variant2: Poll<[number, string]> = {
+		tag: "Ready",
+		0: [1, "x"] satisfies [number, string]
+	};
+	const args: [Poll<number>, Poll<number>, Poll<[number, string]>] = [
+		s,
+		s2,
+		variant2
+	] satisfies [Poll<number>, Poll<number>, Poll<[number, string]>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Poll.Debug(I32.Debug).fmt),
+		Fmt.arg(args[1], Poll.Debug(U8.Debug).fmt),
+		Fmt.arg(args[2], Poll.Debug(Tuple.Debug<[number, string]>([I32.Debug, Char.Debug])).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const variant3: Poll<number> = {
+		tag: "Ready",
+		0: 1
+	};
+	const s4: boolean = Cmp.lt(Poll.PartialOrd(I32.PartialOrd), variant3, { tag: "Pending" });
+	const variant4: Poll<number> = {
+		tag: "Ready",
+		0: 2
+	};
+	const s3: Poll<number> = variant4;
+	const variant5: Poll<number> = {
+		tag: "Ready",
+		0: 2
+	};
+	const s6: boolean = s4;
+	const s7: boolean = {
+		...Poll.PartialEq({
+			...I32.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}.eq(s3, variant5);
+	const variant6: Poll<number> = {
+		tag: "Ready",
+		0: 3
+	};
+	const s5: Poll<number> = variant6;
+	const variant7: Poll<number> = {
+		tag: "Ready",
+		0: 1
+	};
+	const args3: [boolean, boolean, OrderingType] = [
+		s6,
+		s7,
+		Poll.Ord(I32.Ord).cmp(s5, variant7)
+	] satisfies [boolean, boolean, OrderingType];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Bool.Display.fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[2], Ordering.Debug.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const variant8: Poll<Result<number, RustString>> = {
+		tag: "Ready",
+		0: ok(4)
+	};
+	const s8: Poll<Result<number, RustString>> = variant8;
+	const variant9: Poll<Result<number, RustString>> = {
+		tag: "Ready",
+		0: err(RustString.from("bad"))
+	};
+	loop: for (const item of [s8, variant9] satisfies Poll<Result<number, RustString>>[]) {
+		const polled: Poll<Result<number, RustString>> = item;
+		let v3!: Arguments;
+		const args5: [Poll<Result<number, RustString>>, Poll<Result<number, number | bigint>>] = [Poll.mapOk(Poll.Clone(Result.Clone(U8.Clone, RustString.Clone)).clone(polled), (value3: number): number => {
+			return U8.Add.add(value3, 1, panicSite17);
+		}), Poll.mapErr(polled, (error: RustString): number | bigint => {
+			return IntegerCrossing.wideHybrid(RustString.len(error));
+		})] satisfies [Poll<Result<number, RustString>>, Poll<Result<number, number | bigint>>];
+		const args6: Argument[] = [Fmt.arg(args5[0], Poll.Debug(Result.Debug(U8.Debug, RustString.Debug)).fmt), Fmt.arg(args5[1], Poll.Debug(Result.Debug(U8.Debug, Usize.Debug)).fmt)] satisfies Argument[];
+		v3 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	const variant10: Poll<Option<Result<number, RustString>>> = {
+		tag: "Ready",
+		0: some(ok(7))
+	};
+	const item2: Poll<Option<Result<number, RustString>>> = variant10;
+	const variant11: Poll<Option<Result<number, RustString>>> = {
+		tag: "Ready",
+		0: null
+	};
+	const ended: Poll<Option<Result<number, RustString>>> = variant11;
+	let v4!: Arguments;
+	const args7: [Poll<Option<Result<number, RustString>>>, Poll<Option<Result<number, number | bigint>>>] = [Poll.mapOkOption(item2, (value4: number): number => {
+		return U32.Mul.mul(U32.cast(value4, "u8"), 3, panicSite18);
+	}), Poll.mapErrOption(ended, (error2: RustString): number | bigint => {
+		return IntegerCrossing.wideHybrid(RustString.len(error2));
+	})] satisfies [Poll<Option<Result<number, RustString>>>, Poll<Option<Result<number, number | bigint>>>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Poll.Debug(Option.Debug(Result.Debug(U32.Debug, RustString.Debug))).fmt), Fmt.arg(args7[1], Poll.Debug(Option.Debug(Result.Debug(U8.Debug, Usize.Debug))).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const variant12: Poll<Result<number, number>> = {
+		tag: "Ready",
+		0: ok(5)
+	};
+	const s9: Poll<Result<number, number>> = variant12;
+	const variant13: Poll<Result<number, number>> = {
+		tag: "Ready",
+		0: err(9)
+	};
+	const args9: [Poll<Result<number, Code>>[]] = [Vec.map([
+		s9,
+		variant13,
+		{ tag: "Pending" }
+	] satisfies Poll<Result<number, number>>[], readyValue)] satisfies [Poll<Result<number, Code>>[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Poll.Debug(Result.Debug(U16.Debug, impl5))).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const variant14: Poll<Option<Result<number, RustString>>> = {
+		tag: "Ready",
+		0: some(ok(1))
+	};
+	const s10: Poll<Option<Result<number, RustString>>> = variant14;
+	const variant15: Poll<Option<Result<number, RustString>>> = {
+		tag: "Ready",
+		0: some(err(RustString.from("no")))
+	};
+	const s11: Poll<Option<Result<number, RustString>>> = s10;
+	const s12: Poll<Option<Result<number, RustString>>> = variant15;
+	const variant16: Poll<Option<Result<number, RustString>>> = {
+		tag: "Ready",
+		0: null
+	};
+	const args11: [Poll<Option<Result<number | bigint, RustString>>>[]] = [Vec.map([
+		s11,
+		s12,
+		variant16,
+		{ tag: "Pending" }
+	] satisfies Poll<Option<Result<number, RustString>>>[], streamed)] satisfies [Poll<Option<Result<number | bigint, RustString>>>[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Poll.Debug(Option.Debug(Result.Debug(Usize.Debug, RustString.Debug)))).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const variant17: Poll<Result<number, RustString>> = {
+		tag: "Ready",
+		0: ok(1)
+	};
+	const s13: Poll<Result<number, RustString>> = variant17;
+	const variant18: Poll<Result<number, RustString>> = {
+		tag: "Ready",
+		0: err(RustString.from("x"))
+	};
+	const args13: [Result<boolean, RustString>[]] = [Vec.map([
+		s13,
+		variant18,
+		{ tag: "Pending" }
+	] satisfies Poll<Result<number, RustString>>[], inResult)] satisfies [Result<boolean, RustString>[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Result.Debug(Bool.Debug, RustString.Debug)).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let code!: number;
+	const variant19: Poll<Result<number, number>> = {
+		tag: "Ready",
+		0: err(42)
+	};
+	let patternValue: Poll<Result<number, Code>> = readyValue(variant19);
+	if (true && patternValue.tag === "Ready" && true && !patternValue[0].ok && true && (code = patternValue[0].error[0], true)) {
+		let v8!: Arguments;
+		const args15: [number] = [code] satisfies [number];
+		const args16: Argument[] = [Fmt.arg(args15[0], U8.Display.fmt)] satisfies Argument[];
+		v8 = Fmt.compose(["code ", "\n"], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+	}
+	let v9!: Arguments;
+	const args17: [Poll<Result<number, Code>>, Poll<Result<number, Code>>, Poll<Option<Result<number, RustString>>>, Poll<Option<Result<number, RustString>>>] = [
+		resultInPoll(ok(1)),
+		resultInPoll(err(2)),
+		resultInStream(ok(3)),
+		resultInStream(err(RustString.from("stop")))
+	] satisfies [Poll<Result<number, Code>>, Poll<Result<number, Code>>, Poll<Option<Result<number, RustString>>>, Poll<Option<Result<number, RustString>>>];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Poll.Debug(Result.Debug(U8.Debug, impl5)).fmt),
+		Fmt.arg(args17[1], Poll.Debug(Result.Debug(U8.Debug, impl5)).fmt),
+		Fmt.arg(args17[2], Poll.Debug(Option.Debug(Result.Debug(U8.Debug, RustString.Debug))).fmt),
+		Fmt.arg(args17[3], Poll.Debug(Option.Debug(Result.Debug(U8.Debug, RustString.Debug))).fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	return;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Result<number, ParseIntError>[]] = [Vec.map([
+		"0",
+		"41",
+		"-2",
+		"bad"
+	] satisfies string[], plusOne)] satisfies [Result<number, ParseIntError>[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Result<number, string>[], Option<number>[], Option<number | bigint>[], Option<string>[]] = [
+		Vec.map([-1, 7] satisfies number[], statement),
+		Vec.map([
+			null,
+			some(0),
+			some(9)
+		] satisfies Option<number>[], half),
+		Vec.map([some(RustString.from(" hi ")), null] satisfies Option<RustString>[], trimmed),
+		Vec.map([some(void 0), null] satisfies Option<undefined>[], continued)
+	] satisfies [Result<number, string>[], Option<number>[], Option<number | bigint>[], Option<string>[]];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Vec.Debug(Result.Debug(I32.Debug, Str.Debug)).fmt),
+		Fmt.arg(args3[1], Vec.Debug(Option.Debug(I32.Debug)).fmt),
+		Fmt.arg(args3[2], Vec.Debug(Option.Debug(Usize.Debug)).fmt),
+		Fmt.arg(args3[3], Vec.Debug(Option.Debug(Str.Debug)).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<number>, Option<number>, Option<number>] = [
+		optionTotal([some(1), some(2)] satisfies Option<number>[]),
+		optionTotal([
+			some(1),
+			null,
+			some(3)
+		] satisfies Option<number>[]),
+		optionTotal([] satisfies Option<number>[])
+	] satisfies [Option<number>, Option<number>, Option<number>];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args5[1], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args5[2], Option.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
+		resultTotal(["1", "2"] satisfies string[]),
+		resultTotal([
+			"1",
+			"x",
+			"3"
+		] satisfies string[]),
+		resultTotal([] satisfies string[])
+	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt),
+		Fmt.arg(args7[1], Result.Debug(I32.Debug, ParseIntError.Debug).fmt),
+		Fmt.arg(args7[2], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Result<number, Failure>[], Result<number, number>, Result<number, number>] = [
+		Vec.map([
+			"7",
+			"-1",
+			"bad"
+		] satisfies string[], converted),
+		widened(ok(7)),
+		widened(err(9))
+	] satisfies [Result<number, Failure>[], Result<number, number>, Result<number, number>];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Vec.Debug(Result.Debug(I32.Debug, impl0)).fmt),
+		Fmt.arg(args9[1], Result.Debug(U16.Debug, U16.Debug).fmt),
+		Fmt.arg(args9[2], Result.Debug(U16.Debug, U16.Debug).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Result<number, RustString>[], Result<number, ParseIntError>[]] = [Vec.map([
+		["2", "3"] satisfies [string, string],
+		["x", "3"] satisfies [string, string],
+		["2", "x"] satisfies [string, string]
+	] satisfies [string, string][], (parameter: [string, string]): Result<number, RustString> => {
+		let left!: string;
+		let right!: string;
+		const patternValue = parameter;
+		true && (left = patternValue[0], true) && (right = patternValue[1], true);
+		return twoMapped(left, right);
+	}), Vec.map(["2", "x"] satisfies string[], nested)] satisfies [Result<number, RustString>[], Result<number, ParseIntError>[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Result.Debug(I32.Debug, RustString.Debug)).fmt), Fmt.arg(args11[1], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Result<number, number>, Result<number, number>, Result<number, number>, Result<number, number>] = [
+		addOne({ 0: ok(4) } satisfies Outcome<number>)[0],
+		addOne({ 0: err(7) } satisfies Outcome<number>)[0],
+		increment(ok(4)),
+		increment(err(7))
+	] satisfies [Result<number, number>, Result<number, number>, Result<number, number>, Result<number, number>];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Result.Debug(I32.Debug, U8.Debug).fmt),
+		Fmt.arg(args13[1], Result.Debug(I32.Debug, U8.Debug).fmt),
+		Fmt.arg(args13[2], Result.DebugControlFlow(U8.Debug, U8.Debug).fmt),
+		Fmt.arg(args13[3], Result.DebugControlFlow(U8.Debug, U8.Debug).fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Result<number, ParseIntError>[]] = [Vec.map([
+		"",
+		" 12 ",
+		"1e3",
+		"12.5",
+		"-0",
+		"+5",
+		"2147483648",
+		"-2147483649"
+	] satisfies string[], (argument0_: string): Result<number, ParseIntError> => {
+		return I32.fromStr(argument0_);
+	})] satisfies [Result<number, ParseIntError>[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<bigint, ParseIntError>] = [
+		I8.fromStr("128"),
+		U8.fromStr("-1"),
+		U128.fromStr(RustString.toString(340282366920938463463374607431768211455n, U128.Display).text)
+	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<bigint, ParseIntError>];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Result.Debug(I8.Debug, ParseIntError.Debug).fmt),
+		Fmt.arg(args17[1], Result.Debug(U8.Debug, ParseIntError.Debug).fmt),
+		Fmt.arg(args17[2], Result.Debug(U128.Debug, ParseIntError.Debug).fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	polls();
+	return;
+}
+export const impl0 = { fmt: (arg0: Failure, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { from: (arg0: ParseIntError, _at?: Location) => {
+	return from(arg0);
+} };
+export const impl5 = { fmt: (arg0: Code, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl6 = { from: (arg0: number, _at?: Location) => {
+	return from2(arg0);
+} };

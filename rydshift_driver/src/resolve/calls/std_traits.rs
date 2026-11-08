@@ -201,7 +201,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
-    fn binding_initializer(&self, var: LocalVarId) -> Option<ExprId> {
+    pub(crate) fn binding_initializer(&self, var: LocalVarId) -> Option<ExprId> {
         self.thir.stmts.iter().find_map(|statement| {
             let StmtKind::Let {
                 pattern,

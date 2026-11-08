@@ -1,0 +1,16 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { I32, Location } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/programs_generics.rs", 183, 9);
+const panicSite1 = Location.at("tooling/testground/src/programs_generics.rs", 187, 9);
+export function add(left: number, right: number): number {
+	return I32.Add.add(left, right, panicSite0);
+}
+export function isEven(number_: number): boolean {
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(I32.rem(number_, 2, panicSite1), 0);
+}

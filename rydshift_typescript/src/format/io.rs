@@ -7,6 +7,7 @@ use rydshift_ir::std_item::io::{IoFunction, IoStream, IoWriteMethod};
 use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;
+use super::super::expressions::properties::is_inert;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::ordering::TraitMethod;
 
@@ -30,7 +31,13 @@ impl<'a> TsCodegen<'_, 'a> {
             IoFunction::Lock(_) => {
                 return values.next().map_or_else(
                     || self.js.undefined(),
-                    |writer| self.js.sequence([writer, self.js.undefined()]),
+                    |writer| {
+                        if is_inert(&writer) {
+                            self.js.undefined()
+                        } else {
+                            self.js.sequence([writer, self.js.undefined()])
+                        }
+                    },
                 );
             }
             IoFunction::Write(stream, written) => {

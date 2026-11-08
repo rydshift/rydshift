@@ -2,6 +2,10 @@ import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import { deref, type Ref } from "../lang/ref.ts";
+import type { Clone, Debug } from "../lang/traits.ts";
+import { address } from "../lang/address.ts";
+import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../fmt/builders.ts";
+import { pointer } from "../fmt/pointer.ts";
 
 /** `std::task::Poll<T>`, shaped like any other Rust enum with a payload. */
 export type Poll<T> = { readonly tag: "Ready"; readonly 0: T } | { readonly tag: "Pending" };
@@ -12,11 +16,18 @@ export type Poll<T> = { readonly tag: "Ready"; readonly 0: T } | { readonly tag:
  */
 export class Waker {
 	readonly wakeup: (() => void) | undefined;
+	/** What stands for the waker's vtable, whose address is the vtable's. */
+	readonly vtable: object;
 
-	constructor(wakeup?: () => void) {
+	constructor(wakeup?: () => void, vtable: object = wakeup === undefined ? NOOP_VTABLE : WAKING_VTABLE) {
 		this.wakeup = wakeup;
+		this.vtable = vtable;
 	}
 }
+
+const NOOP_VTABLE = {};
+const NOOP_CLONE_VTABLE = {};
+const WAKING_VTABLE = {};
 
 export function noop(): Waker {
 	return NOOP_WAKER;
@@ -27,6 +38,26 @@ export function wake(waker: Waker): undefined {
 }
 
 const NOOP_WAKER = new Waker();
+const NOOP_CLONE = new Waker(undefined, NOOP_CLONE_VTABLE);
+
+/**
+ * A clone shares the waker's data, as Rust's does: the waker itself, which nothing changes. The
+ * no-op waker's clone function returns a waker whose vtable is the library's own promoted
+ * constant, another allocation than the one `Waker::noop` gives a program built as cargo builds it.
+ */
+export const CloneWaker: Clone<Waker> = { clone: (value) => value.wakeup === undefined ? NOOP_CLONE : value };
+
+/** Rust's `Debug`, the addresses of its data and its vtable: no data for a waker that does nothing. */
+export const DebugWaker: Debug<Waker> = {
+	fmt: (waker, formatter) => {
+		const data = waker.wakeup === undefined ? 0n : address(waker);
+		let builder = fieldDebugStruct(debugStruct(formatter, "Waker"), "data", data, DebugPointer);
+		builder = fieldDebugStruct(builder, "vtable", address(waker.vtable), DebugPointer);
+		return finishDebugStruct(builder);
+	},
+};
+
+const DebugPointer: Debug<bigint> = { fmt: (value, formatter) => pointer(formatter, value) };
 
 /** `std::task::Context`. */
 export class Context {
@@ -36,6 +67,12 @@ export class Context {
 		this.waker = waker;
 	}
 }
+
+/** Rust's `Debug`, of its waker. */
+export const DebugContext: Debug<Context> = {
+	fmt: (context, formatter) =>
+		finishDebugStruct(fieldDebugStruct(debugStruct(formatter, "Context"), "waker", context.waker, DebugWaker)),
+};
 
 export function fromWaker(waker: Waker): Context {
 	return new Context(waker);

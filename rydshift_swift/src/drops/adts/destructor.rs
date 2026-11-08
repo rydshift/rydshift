@@ -8,6 +8,7 @@ use rydshift_ir::types::Type;
 use super::super::KEPT_DESTRUCTOR;
 use crate::SwiftCodegen;
 use crate::body::references::mut_ref;
+use crate::generics::callables::erased_by;
 use crate::generics::type_params;
 use crate::items::inout::member_place;
 use crate::swift::{Expression, Statement, Type as SwiftType};
@@ -63,7 +64,10 @@ impl SwiftCodegen<'_> {
             ));
         }
         let mut arguments = Vec::new();
-        for param in type_params(&implementation.generics).filter(|param| !param.id.is_self) {
+        for param in type_params(&implementation.generics)
+            .filter(|param| !param.id.is_self)
+            .filter(|param| !erased_by(param, implementation.generics.bounds.iter()))
+        {
             arguments.push(self.swift_type(&of_type(&param.id)?, Some(span))?);
         }
         for param in implementation

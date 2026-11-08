@@ -17,7 +17,7 @@ private enum InPlaceFutureWitness: FutureWitness {
         value.polls += 1
         future.value = value
         if value.polls == 2 {
-            throw Panic("in-place panic", at: testPanicLocation)
+            fatalError("rydshift: a panic that unwinds, in a program that aborts on one: \(Panic("in-place panic", at: testPanicLocation))")
         }
         return .ready(value.polls)
     }
@@ -28,6 +28,6 @@ private enum InPlaceFutureWitness: FutureWitness {
         var value = future.value
         value.location = location
         future.value = value
-        return try poll(future, context)
+        return poll(future, context)
     }
 }

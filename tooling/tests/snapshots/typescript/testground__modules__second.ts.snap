@@ -1,0 +1,63 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { U32, RustString, Fmt, Vec, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { BASE, DOUBLED } from "./first.ts";
+const panicSite0 = Location.at("tooling/testground/src/modules.rs", 254, 29);
+var OFFSETCell: {
+	v: number;
+} | undefined;
+export function OFFSET(): number {
+	if (OFFSETCell === void 0) {
+		OFFSETCell = { v: U32.Add.add(BASE(), 1, panicSite0) };
+	}
+	return OFFSETCell.v;
+}
+var TABLECell: {
+	v: number[];
+} | undefined;
+export function TABLE(): number[] {
+	if (TABLECell === void 0) {
+		TABLECell = { v: [
+			BASE(),
+			OFFSET(),
+			DOUBLED()
+		] satisfies number[] };
+	}
+	return TABLECell.v;
+}
+export function describe(): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number, number] = [Iter.sum(Vec.iter(TABLE()), U32), OFFSET()] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[1], U32.Display.fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"second ",
+		" ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}

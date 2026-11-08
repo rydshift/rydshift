@@ -2,6 +2,13 @@
 export {
 	read,
 	write,
+	tryRead,
+	tryWrite,
+	isPoisonedRwLock as isPoisoned,
+	clearPoisonRwLock as clearPoison,
+	intoInnerRwLock as intoInner,
+	getMutRwLock as getMut,
+	getMutRefRwLock as getMutRef,
 	readValueRwLock as readValue,
 	newRwLock as new,
 	DebugRwLock as Debug,

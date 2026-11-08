@@ -20,6 +20,31 @@ private enum FourBytes: SortLayoutKind {
     static var rust: RustLayout { RustLayout(size: 4, align: 4) }
 }
 
+private enum Three: ConstValue {
+    static func value() -> Swift.UInt { 3 }
+}
+
+nonisolated(unsafe) private var defaultCount: Int32 = 0
+nonisolated(unsafe) private var defaultDrops: [Int32] = []
+
+private enum FailingDefault: DefaultWitness {
+    typealias Value = Int32
+
+    static func `default`() throws(Panic) -> Int32 {
+        let value = defaultCount
+        defaultCount += 1
+        if value == 2 { try Panics.raise("default failed", at: testPanicLocation) }
+        return value
+    }
+}
+
+private enum DefaultGlue: DropGlue {
+    typealias Value = Int32
+
+    static func drop(_ value: Int32) throws(Panic) { defaultDrops.append(value) }
+}
+
+
 // Each capacity is what Rust's table gives once it holds one entry, on x86-64 for a wide group
 // and on AArch64 for NEON.
 @Test(.stdLocations) func aDefaultMapGrowsAsOneWithTheHasherOfItsState() throws {
@@ -68,10 +93,46 @@ private enum FourBytes: SortLayoutKind {
     #expect(set.capacity == 14)
 }
 
+@Test(.stdLocations) func defaultTreesKeepTheDropGlueTheyAreHanded() throws {
+    typealias MapDefault = BTreeMap<Int32, Int32>.Default<
+        Ordered<Int32>, NoGlue<Int32>, NoGlue<Int32>>
+    let map = try MapDefault.default()
+    #expect(map.isEmpty)
+    _ = try map.insert(1, 10)
+    #expect(map.len == 1)
+
+    typealias SetDefault = BTreeSet<Int32>.Default<Ordered<Int32>, NoGlue<Int32>>
+    let set = try SetDefault.default()
+    #expect(set.isEmpty)
+    #expect(try set.insert(2))
+}
+
 @Test(.stdLocations) func emptyTextAndSlicesAreTheDefaults() throws {
     #expect(try Str.Default.default() == Str(""))
     #expect(try Slices<Int32>.Default.default().isEmpty)
     #expect(try Tuple1<RustString>.Default<RustString.Default>.default()._0.bytes.isEmpty)
+}
+
+@Test func defaultIteratorsAreEmpty() throws {
+    let iterator = try Elements<Int32>.Default.default()
+    #expect(try iterator.next() == nil)
+    #expect(try iterator.sizeHint() == (0, 0))
+}
+
+@Test func mutableViewsDefaultToIndependentEmptyPlaces() throws {
+    let text = try MutRef<Str>.Default<Str.Default>.default()
+    let slice = try MutSlice<Int32>.Default.default()
+    #expect(text.value.isEmpty)
+    #expect(slice.count == 0)
+}
+
+@Test(.stdLocations) func anArrayDefaultPanicDropsTheElementsAlreadyMade() throws {
+    defaultCount = 0
+    defaultDrops = []
+    typealias Made = Arrays<Int32>.Default<FailingDefault, DefaultGlue, Three>
+    #expect(panicked { () throws(Panic) in _ = try Made.default() } == "default failed")
+    // As Rust's, what was made drops in the reverse of the order it was made.
+    #expect(defaultDrops == [1, 0])
 }
 
 @Test(.stdLocations) func aDefaultRangeIsEmptyAtZero() throws {

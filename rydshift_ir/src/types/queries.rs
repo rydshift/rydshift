@@ -109,10 +109,14 @@ impl Type {
     /// What an iterator or a future of the standard library owns, which is dropped with it:
     /// the types after what it yields and what names it.
     pub fn owned_by_iterator(std_type: StdType, arguments: &[Type]) -> &[Type] {
-        // A map's iterators by value own each key and value, which are all their arguments.
+        // A map's iterators by value own each key and value, which are all their arguments, and
+        // a split the pattern it searches by, its one argument.
         if matches!(
             std_type,
-            StdType::HashMapIntoIter | StdType::MapIntoKeys | StdType::MapIntoValues
+            StdType::HashMapIntoIter
+                | StdType::MapIntoKeys
+                | StdType::MapIntoValues
+                | StdType::StrSplit
         ) {
             return arguments;
         }
@@ -150,6 +154,7 @@ impl Type {
             | StdType::RefMut
             | StdType::MaybeUninit
             | StdType::ManuallyDrop
+            | StdType::UnsafeCell
             | StdType::Assume
             | StdType::ExitCode
             | StdType::FmtArguments
@@ -160,7 +165,6 @@ impl Type {
             | StdType::TryFromIntError
             | StdType::TryFromCharError
             | StdType::CharTryFromError
-            | StdType::TryFromCharError
             | StdType::Duration
             | StdType::ParseFloatError
             | StdType::ParseBoolError

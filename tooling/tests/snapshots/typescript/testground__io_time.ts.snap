@@ -1,0 +1,1788 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, U16, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Io, IpAddr, Ipv4Addr, Ipv6Addr, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, RangeInclusive, ref, SystemTime, Duration, TryFromCharError, Discriminant, Iter, Location, Waker, Context } from "@rydshift/mirror";
+import type { ErrorVtable, ErrorKind, IoError, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/io_time.rs", 27, 34);
+const panicSite1 = Location.at("tooling/testground/src/io_time.rs", 29, 31);
+const panicSite2 = Location.at("tooling/testground/src/io_time.rs", 32, 43);
+const panicSite3 = Location.at("tooling/testground/src/io_time.rs", 33, 31);
+const panicSite4 = Location.at("tooling/testground/src/io_time.rs", 36, 42);
+const panicSite5 = Location.at("tooling/testground/src/io_time.rs", 37, 50);
+const panicSite6 = Location.at("tooling/testground/src/io_time.rs", 160, 63);
+const panicSite7 = Location.at("tooling/testground/src/io_time.rs", 182, 9);
+function dropGlue0(value: Option<Dyn<ErrorVtable>>): void {
+	if (value !== null) {
+		Dyn.drop(value);
+	}
+}
+function report(out: Ref<undefined>, value: number): boolean {
+	const s: Ref<undefined> = out;
+	let v!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["value ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 4,
+		precision: null,
+		debugHex: null
+	}]);
+	return Result.isOk(Io.writeFmt(s, v, false));
+}
+function streams(): undefined {
+	const stdout: undefined = void 0;
+	let out: undefined = void 0;
+	Result.unwrap(Io.writeFmt(ref(() => {
+		return out;
+	}, (value: undefined) => {
+		out = value;
+	}), Fmt.compose(["hello 1\n"], [], []), false), Io.Debug, panicSite0);
+	let v!: Arguments;
+	const args: [boolean] = [report(ref(() => {
+		return out;
+	}, (value2: undefined) => {
+		out = value2;
+	}), 42)] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	Result.unwrap(Io.writeBytes(ref(() => {
+		return out;
+	}, (value3: undefined) => {
+		out = value3;
+	}), [
+		98,
+		121,
+		116,
+		101,
+		115,
+		10
+	], false), Io.Debug, panicSite1);
+	let v2!: Arguments;
+	const args3: [boolean] = [Result.isOk(Io.flush(ref(() => {
+		return out;
+	}, (value4: undefined) => {
+		out = value4;
+	}), false))] satisfies [boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let borrow: undefined = void 0;
+	Result.unwrap(Io.writeFmt(ref(() => {
+		return borrow;
+	}, (value5: undefined) => {
+		borrow = value5;
+	}), Fmt.compose(["partial "], [], []), false), Io.Debug, panicSite2);
+	let borrow2: undefined = void 0;
+	Result.unwrap(Io.flush(ref(() => {
+		return borrow2;
+	}, (value6: undefined) => {
+		borrow2 = value6;
+	}), false), Io.Debug, panicSite3);
+	print(Fmt.compose(["line\n"], [], []));
+	const stderr: undefined = void 0;
+	let borrow3: undefined = void 0;
+	Result.unwrap(Io.writeFmt(ref(() => {
+		return borrow3;
+	}, (value7: undefined) => {
+		borrow3 = value7;
+	}), Fmt.compose(["to stderr\n"], [], []), true), Io.Debug, panicSite4);
+	let borrow4: undefined = void 0;
+	Result.unwrap(Io.writeBytes(ref(() => {
+		return borrow4;
+	}, (value8: undefined) => {
+		borrow4 = value8;
+	}), [
+		114,
+		97,
+		119,
+		32,
+		115,
+		116,
+		100,
+		101,
+		114,
+		114,
+		10
+	], true), Io.Debug, panicSite5);
+	let v3!: Arguments;
+	let borrow5: undefined = void 0;
+	const args5: [boolean] = [Result.isOk(Io.flush(ref(() => {
+		return borrow5;
+	}, (value9: undefined) => {
+		borrow5 = value9;
+	}), true))] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+type Root = {};
+export function fmt(self: Root, f: Formatter): Result<undefined, FmtError> {
+	return Formatter.writeStr(f, "Root");
+}
+export function fmt2(self: Root, formatter: Formatter): Result<undefined, FmtError> {
+	return Formatter.writeStr(formatter, "root");
+}
+type Outer = {};
+export function fmt3(self: Outer, f: Formatter): Result<undefined, FmtError> {
+	return Formatter.writeStr(f, "Outer");
+}
+export function fmt4(self: Outer, formatter: Formatter): Result<undefined, FmtError> {
+	return Formatter.writeStr(formatter, "outer");
+}
+export function source(self: Outer): Option<Dyn<ErrorVtable>> {
+	const vt = impl2;
+	return some({
+		data: {} satisfies Root,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "testground::io_time::Root",
+			identity: "9edec47ca90e6ab3110cbf8849229a15",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Error: vt,
+			Debug: impl0,
+			Display: impl1
+		}
+	});
+}
+function kindFailure(): Result<undefined, ErrorKind> {
+	return err("PermissionDenied");
+}
+function converted(): Result<undefined, IoError> {
+	const try_: Result<undefined, ErrorKind> = kindFailure();
+	if (!try_.ok) {
+		return err({ from: (value: ErrorKind) => {
+			return Io.fromKind(value);
+		} }.from(try_.error));
+	}
+	try_.value;
+	return ok(void 0);
+}
+function errors(): undefined {
+	const kind: IoError = Io.fromKind("NotFound");
+	let v!: Arguments;
+	const args: [IoError, IoError, boolean] = [
+		kind,
+		kind,
+		{
+			...Str.PartialEq,
+			isEq: true
+		}.eq(Io.kind(kind), "NotFound")
+	] satisfies [IoError, IoError, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Io.Debug.fmt),
+		Fmt.arg(args[1], Io.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"kind ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const other: IoError = Io.other({ from: (value: string) => {
+		return {
+			data: value,
+			layout: void 0,
+			vtable: {
+				source: (value: string) => {
+					return null;
+				},
+				Error: { source: (value: string) => {
+					return null;
+				} },
+				Debug: Str.Debug,
+				Display: Str.Display
+			}
+		};
+	} }.from("plain"));
+	let v2!: Arguments;
+	const args3: [IoError, IoError, Option<RustString>] = [
+		other,
+		other,
+		Option.map(Io.getRef(other), (argument0_: Dyn<ErrorVtable>): RustString => {
+			return RustString.toString(argument0_, Dyn.Display as {
+				"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+			});
+		})
+	] satisfies [IoError, IoError, Option<RustString>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Io.Debug.fmt),
+		Fmt.arg(args3[1], Io.Display.fmt),
+		Fmt.arg(args3[2], Option.Debug(RustString.Debug).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"other ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const vt = impl5;
+	const custom: IoError = Io.newError("InvalidData", { from: (value: Outer) => {
+		return {
+			data: value,
+			layout: void 0,
+			vtable: {
+				...vt,
+				Error: vt,
+				Debug: impl3,
+				Display: impl4
+			}
+		};
+	} }.from({} satisfies Outer));
+	let v3!: Arguments;
+	const args5: [IoError, IoError] = [custom, custom] satisfies [IoError, IoError];
+	const args6: Argument[] = [Fmt.arg(args5[0], Io.Debug.fmt), Fmt.arg(args5[1], Io.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"custom ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<RustString>, Option<RustString>] = [Option.map(Io.getRef(custom), (argument0_2: Dyn<ErrorVtable>): RustString => {
+		return RustString.toString(argument0_2, Dyn.Display as {
+			"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+		});
+	}), Option.map({ source: (value: IoError) => {
+		return Io.source(value);
+	} }.source(custom), (argument0_3: Dyn<ErrorVtable>): RustString => {
+		return RustString.toString(argument0_3, Dyn.Display as {
+			"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+		});
+	})] satisfies [Option<RustString>, Option<RustString>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args7[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"inner ",
+		" source ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const held: Option<Dyn<ErrorVtable>> = Io.intoInner(custom);
+	let s!: {
+		"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
+	}["call"];
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			s = (error: Dyn<ErrorVtable>): RustString => {
+				{
+					let unwound = false;
+					try {
+						return RustString.toString(error, Dyn.Display as {
+							"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+						});
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							Dyn.drop(error);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							Dyn.drop(error);
+						}
+					}
+				}
+			};
+			live = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const args9: [Option<RustString>] = [Option.map(held, s)] satisfies [Option<RustString>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["owned ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let patternValue: Result<undefined, IoError> = converted();
+	let matched: boolean = false;
+	if (!matched && true && patternValue.ok) {
+		matched = true;
+		print(Fmt.compose(["converted ok\n"], [], []));
+		return;
+	}
+	let error2!: IoError;
+	if (!matched && true && !patternValue.ok && (error2 = patternValue.error, true)) {
+		matched = true;
+		let v6!: Arguments;
+		const args11: [ErrorKind, IoError] = [Io.kind(error2), error2] satisfies [ErrorKind, IoError];
+		const args12: Argument[] = [Fmt.arg(args11[0], Io.ErrorKindDebug.fmt), Fmt.arg(args11[1], Io.Display.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"converted ",
+			" ",
+			"\n"
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+		return;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function version(address: IpAddr): number {
+	let matched: boolean = false;
+	if (!matched && true && address.tag === "V4" && true) {
+		matched = true;
+		return 4;
+	}
+	if (!matched && true && address.tag === "V6" && true) {
+		matched = true;
+		return 6;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function fourOf(address: IpAddr): Option<Ipv4Addr> {
+	let four!: Ipv4Addr;
+	if (true && address.tag === "V4" && (four = address[0], true)) {
+		return some(four);
+	} else {
+		return null;
+	}
+}
+function addresses(): undefined {
+	const variant: IpAddr = {
+		tag: "V4",
+		0: Ipv4Addr.LOCALHOST
+	};
+	const four: IpAddr = variant;
+	const variant2: IpAddr = {
+		tag: "V6",
+		0: Ipv6Addr.LOCALHOST
+	};
+	const six: IpAddr = variant2;
+	let v!: Arguments;
+	const args: [number, number] = [version({ ...four }), version({ ...six })] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean, boolean] = [IpAddr.isIpv4(four), IpAddr.isIpv6(four)] satisfies [boolean, boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, boolean] = [IpAddr.isIpv4(six), IpAddr.isIpv6(six)] satisfies [boolean, boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [boolean, boolean] = [Option.isSome(fourOf({ ...four })), Option.isSome(fourOf({ ...six }))] satisfies [boolean, boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	let v6!: boolean;
+	let matched: boolean = false;
+	if (!matched && true && six.tag === "V6" && true) {
+		matched = true;
+		v6 = true;
+	}
+	if (!matched && true) {
+		matched = true;
+		v6 = false;
+	}
+	if (!matched) {
+		v6 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const args9: [boolean] = [v6] satisfies [boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+function times(): undefined {
+	let v!: Arguments;
+	const args: [Duration, Duration, boolean] = [
+		Duration.ZERO,
+		Duration.MAX,
+		Duration.isZero(Duration.ZERO)
+	] satisfies [Duration, Duration, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Duration.Debug.fmt),
+		Fmt.arg(args[1], Duration.Debug.fmt),
+		Fmt.arg(args[2], Bool.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const parts: Duration[] = [
+		Duration.fromMillis(1500n),
+		Duration.fromSecs(2n),
+		Duration.fromMicros(250n)
+	] satisfies Duration[];
+	const total: Duration = Duration.sum(Vec.iter(parts));
+	const owned: Duration = Duration.sum(Vec.intoIter<Duration>(parts.map((element: Duration): Duration => {
+		return element;
+	})));
+	let v2!: Arguments;
+	const args3: [Duration, Duration] = [total, owned] satisfies [Duration, Duration];
+	const args4: Argument[] = [Fmt.arg(args3[0], Duration.Debug.fmt), Fmt.arg(args3[1], Duration.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<bigint>] = [Result.ok(Result.map(SystemTime.durationSince(SystemTime.UNIX_EPOCH, SystemTime.UNIX_EPOCH), (elapsed: Duration): bigint => {
+		return Duration.asSecs(elapsed);
+	}))] satisfies [Option<bigint>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U64.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [boolean] = [Result.isOk(SystemTime.durationSince(SystemTime.now(), SystemTime.UNIX_EPOCH))] satisfies [boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Duration, Duration] = [Duration.Add.add(total, Duration.fromSecs(1n)), Duration.Mul.mul(total, 2)] satisfies [Duration, Duration];
+	const args10: Argument[] = [Fmt.arg(args9[0], Duration.Debug.fmt), Fmt.arg(args9[1], Duration.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Duration, Duration] = [Duration.Sub.sub(total, Duration.fromMillis(500n)), Duration.Div.div(total, 4, panicSite6)] satisfies [Duration, Duration];
+	const args12: Argument[] = [Fmt.arg(args11[0], Duration.Debug.fmt), Fmt.arg(args11[1], Duration.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let running: Duration = Duration.fromSecs(1n);
+	const target: Ref<Duration> = ref(() => {
+		return running;
+	}, (value: Duration) => {
+		running = value;
+	});
+	target.v = Duration.Add.add(target.v, Duration.fromMillis(250n));
+	const target2: Ref<Duration> = ref(() => {
+		return running;
+	}, (value2: Duration) => {
+		running = value2;
+	});
+	target2.v = Duration.Sub.sub(target2.v, Duration.fromMillis(50n));
+	const target3: Ref<Duration> = ref(() => {
+		return running;
+	}, (value3: Duration) => {
+		running = value3;
+	});
+	target3.v = Duration.Mul.mul(target3.v, 3);
+	const target4: Ref<Duration> = ref(() => {
+		return running;
+	}, (value4: Duration) => {
+		running = value4;
+	});
+	target4.v = Duration.Div.div(target4.v, 2);
+	let v7!: Arguments;
+	const args13: [boolean, Duration] = [Cmp.gt(Duration.PartialOrd, running, total), running] satisfies [boolean, Duration];
+	const args14: Argument[] = [Fmt.arg(args13[1], Duration.Debug.fmt), Fmt.arg(args13[0], Bool.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+function durations(): undefined {
+	const second: Duration = Duration.fromSecs(1n);
+	const half: Duration = Duration.fromMillis(500n);
+	const tiny: Duration = Duration.fromNanos(1n);
+	let v!: Arguments;
+	const args: [Duration, Duration, Duration] = [
+		Duration.Add.add(second, half),
+		Duration.Sub.sub(second, half),
+		Duration.Add.add(second, tiny)
+	] satisfies [Duration, Duration, Duration];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Duration.Debug.fmt),
+		Fmt.arg(args[1], Duration.Debug.fmt),
+		Fmt.arg(args[2], Duration.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Duration, Duration, Duration] = [
+		Duration.Mul.mul(half, 3),
+		Duration.Div.div(second, 4, panicSite7),
+		Duration.fromMicros(1500n)
+	] satisfies [Duration, Duration, Duration];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Duration.Debug.fmt),
+		Fmt.arg(args3[1], Duration.Debug.fmt),
+		Fmt.arg(args3[2], Duration.Debug.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<Duration>, Option<Duration>] = [Duration.checkedSub(half, second), Duration.checkedSub(second, half)] satisfies [Option<Duration>, Option<Duration>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Duration.Debug).fmt), Fmt.arg(args5[1], Option.Debug(Duration.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Duration, Option<Duration>] = [Duration.saturatingSub(half, second), Duration.checkedAdd(Duration.MAX, tiny)] satisfies [Duration, Option<Duration>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Duration.Debug.fmt), Fmt.arg(args7[1], Option.Debug(Duration.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number, bigint, bigint, bigint] = [
+		Duration.asSecsF64(Duration.Add.add(second, half)),
+		Duration.asMillis(half),
+		Duration.asMicros(half),
+		Duration.asNanos(tiny)
+	] satisfies [number, bigint, bigint, bigint];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], F64.Display.fmt),
+		Fmt.arg(args9[1], U128.Display.fmt),
+		Fmt.arg(args9[2], U128.Display.fmt),
+		Fmt.arg(args9[3], U128.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [bigint, number] = [Duration.asSecs(Duration.Add.add(second, half)), Duration.subsecMillis(Duration.Add.add(second, half))] satisfies [bigint, number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U64.Display.fmt), Fmt.arg(args11[1], U32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Duration, Duration, Duration] = [
+		Duration.fromSecsF64(2.25),
+		Duration.ZERO,
+		Duration.fromSecs(3725n)
+	] satisfies [Duration, Duration, Duration];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Duration.Debug.fmt),
+		Fmt.arg(args13[1], Duration.Debug.fmt),
+		Fmt.arg(args13[2], Duration.Debug.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Duration, Duration, Duration] = [
+		Duration.Add.add(half, tiny),
+		Duration.fromNanos(1234567n),
+		half
+	] satisfies [Duration, Duration, Duration];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Duration.Debug.fmt),
+		Fmt.arg(args15[1], Duration.Debug.fmt),
+		Fmt.arg(args15[2], Duration.Debug.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"|\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: 1,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: 3,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 10,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [boolean, boolean] = [Cmp.gt(Duration.PartialOrd, second, half), {
+		...Duration.PartialEq,
+		isEq: true
+	}.eq(Duration.fromMillis(1000n), second)] satisfies [boolean, boolean];
+	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt), Fmt.arg(args17[1], Bool.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let total: Duration = Duration.ZERO;
+	loop: for (const item of [
+		half,
+		half,
+		tiny
+	] satisfies Duration[]) {
+		const step: Duration = item;
+		const target: Ref<Duration> = ref(() => {
+			return total;
+		}, (value: Duration) => {
+			total = value;
+		});
+		target.v = Duration.Add.add(target.v, step);
+	}
+	let v10!: Arguments;
+	const args19: [boolean, Duration] = [Duration.isZero(total), total] satisfies [boolean, Duration];
+	const args20: Argument[] = [Fmt.arg(args19[1], Duration.Debug.fmt), Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}
+export function panicCaseSubtractionOverflow(): undefined {
+	Duration.Sub.sub(Duration.fromMillis(1n), Duration.fromSecs(1n));
+	return;
+}
+function shown<T>(value: T, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): RustString {
+	{
+		let unwound = false;
+		try {
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [T] = [value] satisfies [T];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function pointer(text: string): boolean {
+	return Option.isSomeAnd(Str.stripPrefix(text, "0x"), (digits: string): boolean => {
+		return !Str.isEmpty(digits) && Iter.all(Str.chars(digits), (digit: string): boolean => {
+			return Char.isAsciiDigit(digit) || RangeInclusive.containsWith(RangeInclusive.chars("a", "f"), digit, Char.PartialOrd);
+		});
+	});
+}
+function wakers(): undefined {
+	const waker: Waker = Waker.noop();
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Waker] = [waker] satisfies [Waker];
+	const args2: Argument[] = [Fmt.arg(args[0], Waker.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	const text: RustString = v;
+	let patternValue: Option<[string, string]> = Str.splitOnce(text.text, ", vtable: ");
+	let matched: boolean = false;
+	let data!: string;
+	let rest!: string;
+	if (!matched && true && patternValue !== null && true && (data = patternValue[0], true) && (rest = patternValue[1], true)) {
+		matched = true;
+		let v3!: Arguments;
+		const args3: [string] = [data] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+		let v4!: Arguments;
+		const args5: [boolean] = [Option.isSomeAnd(Str.stripSuffix(rest, " }"), pointer)] satisfies [boolean];
+		const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+	}
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		let v5!: Arguments;
+		const args7: [RustString] = [text] satisfies [RustString];
+		const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["no vtable in ", "\n"], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	if (!matched) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let v6!: RustString;
+	let v7!: Arguments;
+	const args9: [Waker] = [waker] satisfies [Waker];
+	const args10: Argument[] = [Fmt.arg(args9[0], Waker.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", ""], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v6 = RustString.format(v7);
+	const pretty: RustString = v6;
+	loop: for (const item of Str.lines(pretty.text)) {
+		const line: string = item;
+		let patternValue2: Option<string> = Str.stripPrefix(Str.trim(line), "vtable: ");
+		let matched2: boolean = false;
+		let vtable!: string;
+		if (!matched2 && true && patternValue2 !== null && (vtable = patternValue2, true)) {
+			matched2 = true;
+			let v8!: Arguments;
+			const args11: [number | bigint, boolean] = [IntegerCrossing.wideHybrid(Str.len(vtable)), Option.isSomeAnd(Str.stripSuffix(vtable, ","), pointer)] satisfies [number | bigint, boolean];
+			const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt), Fmt.arg(args11[1], Bool.Display.fmt)] satisfies Argument[];
+			v8 = Fmt.compose([
+				"vtable ",
+				" ",
+				"\n"
+			], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+		}
+		if (!matched2 && true && patternValue2 === null) {
+			matched2 = true;
+			let v9!: Arguments;
+			const args13: [string] = [line] satisfies [string];
+			const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+			v9 = Fmt.compose(["", "\n"], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v9);
+		}
+		if (!matched2) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	let v10!: RustString;
+	let v11!: Arguments;
+	const args15: [Waker] = [waker] satisfies [Waker];
+	const args16: Argument[] = [Fmt.arg(args15[0], Waker.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", ""], args16, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 8,
+		precision: null,
+		debugHex: null
+	}]);
+	v10 = RustString.format(v11);
+	const padded: RustString = v10;
+	let v12!: Arguments;
+	const args17: [boolean] = [Str.startsWith(padded.text, "Waker { data:      0x0, vtable: ")] satisfies [boolean];
+	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args19: [boolean] = [{
+		...RustString.PartialEq,
+		isEq: true
+	}.eq(shown<Waker>(Waker.Clone.clone(waker), Waker.Debug), text)] satisfies [boolean];
+	const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	const context: Context = Context.fromWaker(waker);
+	let v14!: Arguments;
+	let v15!: RustString;
+	let v16!: Arguments;
+	const args21: [Context] = [context] satisfies [Context];
+	const args22: Argument[] = [Fmt.arg(args21[0], Context.Debug.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["", ""], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v15 = RustString.format(v16);
+	const s: RustString = v15;
+	let v17!: RustString;
+	let v18!: Arguments;
+	const args23: [RustString] = [text] satisfies [RustString];
+	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Display.fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["Context { waker: ", " }"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v17 = RustString.format(v18);
+	const args25: [boolean] = [{
+		...RustString.PartialEq,
+		isEq: true
+	}.eq(s, v17)] satisfies [boolean];
+	const args26: Argument[] = [Fmt.arg(args25[0], Bool.Display.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	return;
+}
+function charConversions(): undefined {
+	let v!: Arguments;
+	const args: [Result<number, TryFromCharError>] = [Char.tryIntoInteger(U8.tryCast("A", "char"))] satisfies [Result<number, TryFromCharError>];
+	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U8.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Result<number, TryFromCharError>] = [Char.tryIntoInteger(U8.tryCast("€", "char"))] satisfies [Result<number, TryFromCharError>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U8.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Result<number, TryFromCharError>] = [Char.tryIntoInteger(U16.tryCast("⚧", "char"))] satisfies [Result<number, TryFromCharError>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(U16.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Result<number, TryFromCharError>] = [Char.tryIntoInteger(U16.tryCast("🥷", "char"))] satisfies [Result<number, TryFromCharError>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(U16.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Result<number | bigint, TryFromCharError>] = [Char.tryIntoInteger(Usize.tryCast("􏿿", "char"))] satisfies [Result<number | bigint, TryFromCharError>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Usize.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export function main(): undefined {
+	streams();
+	errors();
+	addresses();
+	times();
+	durations();
+	wakers();
+	charConversions();
+	return;
+}
+export const impl0 = { fmt: (arg0: Root, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Root, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = { source: (value: Root) => {
+	return null;
+} };
+export const impl3 = { fmt: (arg0: Outer, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl4 = { fmt: (arg0: Outer, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl5 = { source: (arg0: Outer) => {
+	return source(arg0);
+} };

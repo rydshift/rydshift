@@ -4,6 +4,7 @@
 
 pub mod available;
 mod bound;
+pub mod callback_borrows;
 pub mod callbacks;
 pub mod cases;
 pub mod chars;
@@ -18,6 +19,7 @@ pub mod host_protocols;
 pub mod notifications;
 pub mod platforms;
 pub mod proofs;
+pub mod protocol_defaults;
 pub mod scoped;
 pub mod spawned;
 pub mod statics;
@@ -28,3 +30,4 @@ pub mod tuples;
 pub mod undo;
 pub mod urls;
 pub mod values;
+pub mod wide_values;

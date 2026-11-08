@@ -34,11 +34,12 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<SwiftType> {
         let name = witnessed.name();
-        let unsupported = || {
-            self.unsupported(
-                Some(span),
-                &format!("the standard library's `{name}` of this type"),
-            )
+        let absent = || {
+            self.error(
+                span,
+                "rydshift: rustc selected a standard witness for a trait the type does not implement",
+            );
+            None
         };
         // What each bound of the impl holds, by the impl's witness of it, in the order the impl
         // lists them, which is the order the runtime's witness takes them in.
@@ -72,7 +73,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash => made(),
-                Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
+                Witnessed::Format(_) | Witnessed::Hasher => absent(),
             },
             // The wrapper's only derived value operation writes its name and held value.
             Valued::AssertUnwindSafe => match witnessed {
@@ -84,7 +85,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash
-                | Witnessed::Hasher => unsupported(),
+                | Witnessed::Hasher => absent(),
             },
             Valued::Bound => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
@@ -95,7 +96,7 @@ impl SwiftCodegen<'_> {
                 Witnessed::Format(_)
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
-                | Witnessed::Hasher => unsupported(),
+                | Witnessed::Hasher => absent(),
             },
             Valued::Cow => match witnessed {
                 Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
@@ -104,7 +105,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash => made(),
-                Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => unsupported(),
+                Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => absent(),
             },
             // A heap's guard writes its name and the greatest element, by the element's `Debug`
             // alone of the `Ord` and the `Debug` its impl is bounded by.
@@ -131,7 +132,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash
-                | Witnessed::Hasher => unsupported(),
+                | Witnessed::Hasher => absent(),
             },
             // A marker holds nothing its impls read.
             Valued::PhantomData => match witnessed {
@@ -143,7 +144,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Hash => {
                     Some(Runtime::PhantomData.ty(Vec::new()).member(name, Vec::new()))
                 }
-                Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
+                Witnessed::Format(_) | Witnessed::Hasher => absent(),
             },
         }
     }

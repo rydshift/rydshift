@@ -14,8 +14,13 @@ pub enum MemFunction {
     ManuallyDrop,
     /// `MaybeUninit::new`: the value is stored without acquiring drop glue.
     MaybeUninitNew,
+    /// `UnsafeCell::new`, `into_inner`, `get_mut` and `from_mut`: the same value, or the same
+    /// place, with or without the cell around it.
+    UnsafeCell,
     /// `mem::discriminant`: the discriminant of the variant a value is of.
     Discriminant,
+    /// `ptr::fn_addr_eq`: equality of the code addresses of two function pointers.
+    FunctionAddressEq,
 }
 
 impl MemFunction {
@@ -27,9 +32,14 @@ impl MemFunction {
             "core::mem::drop" => Self::Drop,
             "core::mem::forget" => Self::Forget,
             "core::mem::discriminant" => Self::Discriminant,
+            "core::ptr::fn_addr_eq" => Self::FunctionAddressEq,
             "core::mem::manually_drop::ManuallyDrop::new"
             | "core::mem::manually_drop::ManuallyDrop::into_inner" => Self::ManuallyDrop,
             "core::mem::maybe_uninit::MaybeUninit::new" => Self::MaybeUninitNew,
+            "core::cell::UnsafeCell::new"
+            | "core::cell::UnsafeCell::into_inner"
+            | "core::cell::UnsafeCell::get_mut"
+            | "core::cell::UnsafeCell::from_mut" => Self::UnsafeCell,
             _ => return None,
         })
     }

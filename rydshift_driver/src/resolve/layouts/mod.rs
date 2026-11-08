@@ -5,8 +5,10 @@
 //! known, and one of what its item needs otherwise.
 
 mod composed;
+mod concrete;
 mod demands;
 mod discriminant;
+mod identities;
 mod portable;
 mod records;
 mod requirements;
@@ -18,12 +20,13 @@ use rustc_middle::ty::{
 };
 use rustc_span::Span;
 use rydshift_ir::backend::LayoutHanding;
-use rydshift_ir::call::TypeIdentity;
-use rydshift_ir::layout::{ArgumentLayout, Layouts, TypeLayout};
+use rydshift_ir::layout::{ArgumentLayout, ComposedLayout, Layouts};
 use rydshift_ir::link::{NeedKind, PortableNeed};
 use rydshift_ir::symbol::SymbolId;
 
 use super::Resolver;
+use identities::composed_whole;
+pub(in crate::resolve) use identities::{Template, add_entry};
 
 /// How many layouts one item may need. An item that would need more needs ever more, as one
 /// that calls itself at ever larger types does.
@@ -120,7 +123,7 @@ impl<'tcx> Resolver<'tcx> {
             }
             for record in &records {
                 for member in &record.members {
-                    for need in self.member_needs(record, member, &needs) {
+                    for need in self.member_needs(record, member, (&needs, &requirements)) {
                         for need in self.needed(record.implementation, need) {
                             changed |=
                                 add_need(&mut needs, &mut overgrown, record.implementation, need);
@@ -222,6 +225,9 @@ impl<'tcx> Resolver<'tcx> {
     /// the atoms it is built of, each needed as `need` is. What only a hash map's growth reads is
     /// composed of atoms that may be missing, and is missing where one is.
     fn needed(&self, owner: DefId, need: LayoutNeed<'tcx>) -> Vec<LayoutNeed<'tcx>> {
+        if composed_whole(need) {
+            return vec![need];
+        }
         match self.reach.layouts {
             LayoutHanding::Composed => self
                 .atoms(owner, need.ty)
@@ -361,15 +367,30 @@ impl<'tcx> Resolver<'tcx> {
         needs: &Needs<'tcx>,
         span: Span,
     ) -> Option<ArgumentLayout> {
-        let ty = need.ty;
+        let ty = super::selection::reveal_opaque(self.tcx, need.ty);
+        // A coroutine becomes the target runtime's future object. Its storage layout is absent
+        // where only collection growth asks, but identity and other hard uses need the concrete
+        // layout the caller knows.
+        if need.kind == NeedKind::Soft
+            && matches!(ty.kind(), rustc_middle::ty::TyKind::Coroutine(..))
+        {
+            return Some(ArgumentLayout::Unknown);
+        }
         if ty.has_param() {
             // A back end that composes layouts is handed atoms and composes the rest of them.
             if self.reach.layouts == LayoutHanding::Composed
+                && !composed_whole(need)
                 && self.atoms(owner, ty) != [ty]
             {
-                return self
-                    .recipe(owner, ty, needs, span)
-                    .map(|recipe| ArgumentLayout::Composed(Box::new(recipe)));
+                let recipe = self.recipe(owner, ty, needs, span)?;
+                let identity = match need.kind {
+                    NeedKind::Whole => Some(self.composed_identity(owner, ty, needs, span)?),
+                    NeedKind::Soft | NeedKind::Hard => None,
+                };
+                return Some(ArgumentLayout::Composed(Box::new(ComposedLayout {
+                    recipe,
+                    identity,
+                })));
             }
             let position = needs
                 .get(&owner)
@@ -380,23 +401,14 @@ impl<'tcx> Resolver<'tcx> {
             return position.map(ArgumentLayout::Need);
         }
         let tcx = self.tcx;
-        let typing_env = TypingEnv::fully_monomorphized();
-        let Ok(layout) = tcx.layout_of(typing_env.as_query_input(ty)) else {
-            self.error_in(
-                owner,
-                span,
-                format!("rydshift: no layout of `{ty}` to hand on"),
-            );
-            return None;
+        // An opaque result at a concrete call site was revealed above. A rebuilt coroutine from
+        // another crate is concrete here and is laid out in a fully monomorphized environment.
+        let typing_env = match ty.kind() {
+            rustc_middle::ty::TyKind::Coroutine(..) => TypingEnv::fully_monomorphized(),
+            _ => TypingEnv::post_analysis(tcx, owner),
         };
-        Some(ArgumentLayout::Known(TypeLayout {
-            memory: composed::memory_layout(tcx, &layout),
-            copy: tcx.type_is_copy_modulo_regions(typing_env, ty),
-            freeze: ty.is_freeze(tcx, typing_env),
-            name: rustc_const_eval::util::type_name(tcx, ty),
-            identity: TypeIdentity(tcx.type_id_hash(ty).as_u128()),
-            discriminant: discriminant::layout(self, ty, span),
-        }))
+        self.type_layout(owner, typing_env, ty, span)
+            .map(ArgumentLayout::Known)
     }
 }
 
@@ -445,11 +457,6 @@ fn add_need<'tcx>(
 /// Whether every parameter `ty` is built from is one of the first `count` of its item's.
 fn below(ty: Ty<'_>, count: usize) -> bool {
     parameter_indexes(ty).all(|index| index < count)
-}
-
-/// Whether any parameter `ty` is built from is one of the first `count` of its item's.
-fn mentions_below(ty: Ty<'_>, count: usize) -> bool {
-    parameter_indexes(ty).any(|index| index < count)
 }
 
 /// The index of each parameter `ty` is built from, among its item's, as it meets them.

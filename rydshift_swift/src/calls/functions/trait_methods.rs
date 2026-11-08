@@ -11,7 +11,9 @@ use crate::body::Lowering;
 use crate::generics::handed::Callee;
 use crate::generics::type_params;
 use crate::items::objects::calls::ObjectCallSite;
+use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::mutable_reference_is_object;
 
 impl<'ir> Lowering<'ir, '_> {
     /// A call of the method `method` of a trait of the crate's, on the witness of the impl the
@@ -49,11 +51,62 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let name = self.symbol_name(method, span)?;
         let witness = self.module.witness_type(proof, span)?;
-        let passed: Vec<bool> = (0..arguments.len())
-            .map(|position| crate::items::inout::requirement_place(declared, position).is_some())
+        let places: Vec<Option<&Type>> = (0..arguments.len())
+            .map(|position| crate::items::inout::requirement_place(declared, position))
             .collect();
-        let mut passed_arguments = self.passed_arguments(&passed, arguments, span, out)?;
+        let passed: Vec<bool> = places.iter().map(Option::is_some).collect();
+        let generic_slices: Vec<bool> = places
+            .iter()
+            .map(|place| {
+                place.is_some_and(|ty| matches!(ty, Type::Parameter(_) | Type::Projection { .. }))
+            })
+            .collect();
+        let mut passed_arguments =
+            self.passed_arguments(&passed, &generic_slices, arguments, span, out)?;
         let values = &mut passed_arguments.values;
+        for (position, ((value, argument), param)) in values
+            .iter_mut()
+            .zip(arguments)
+            .zip(&declared.params)
+            .enumerate()
+        {
+            if passed.get(position) == Some(&true) {
+                continue;
+            }
+            let (
+                Type::Reference {
+                    mutable: true,
+                    pointee: declared_pointee,
+                },
+                Type::Reference {
+                    mutable: true,
+                    pointee: argument_pointee,
+                },
+            ) = (param, &argument.ty)
+            else {
+                continue;
+            };
+            if !matches!(
+                &**declared_pointee,
+                Type::Parameter(_) | Type::Projection { .. }
+            ) {
+                continue;
+            }
+            // A mutable slice is lent to generic code as the place of its elements.
+            if matches!(&**argument_pointee, Type::Slice(_)) {
+                *value = value.clone().member("genericPlace");
+                continue;
+            }
+            if !mutable_reference_is_object(argument_pointee) {
+                continue;
+            }
+            let object = if self.settled(value) {
+                value.clone()
+            } else {
+                self.spill(value.clone(), out)
+            };
+            *value = self.lent_object_reference(object, argument_pointee, span)?;
+        }
         let trait_item = match &call.item {
             CallItem::TraitMethod {
                 trait_id: TraitId::User(trait_symbol),
@@ -115,6 +168,25 @@ impl<'ir> Lowering<'ir, '_> {
             .call(std::mem::take(values))
             .tried();
         let called = self.given_back(called, given, span, out)?;
+        let projected_slice = matches!(
+            (&declared.output, output),
+            (
+                Type::Reference {
+                    mutable: true,
+                    pointee: declared,
+                },
+                Type::Reference {
+                    mutable: true,
+                    pointee: returned,
+                },
+            ) if matches!(declared.as_ref(), Type::Projection { .. })
+                && matches!(returned.as_ref(), Type::Slice(_))
+        );
+        let called = if projected_slice {
+            Runtime::MutSlice.value().call_labelled("slice", called)
+        } else {
+            called
+        };
         self.finish_passed(passed_arguments.deferred, called, output, span, out)
     }
 }

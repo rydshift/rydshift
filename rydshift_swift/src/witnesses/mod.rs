@@ -12,6 +12,7 @@ mod conversions;
 mod defaults;
 mod forwarded;
 mod identity;
+mod impls;
 mod iterables;
 mod iterators;
 pub(crate) mod names;
@@ -31,7 +32,6 @@ mod writers;
 use rydshift_ir::call::{
     ConstArgument, EqCapability, Proof, ProofSource, TraitId, TrustedCapability,
 };
-use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -40,14 +40,13 @@ use rydshift_ir::types::Type;
 use conversions::Library;
 
 use crate::SwiftCodegen;
-use crate::generics::callables::{ErasedOf, erased};
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
 
 /// A trait of the standard library that has a witness in the runtime.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(super) enum Witnessed {
+pub(crate) enum Witnessed {
     Format(FmtTrait),
     Clone,
     Copy,
@@ -59,7 +58,7 @@ pub(super) enum Witnessed {
 }
 
 impl Witnessed {
-    fn of(trait_id: TraitId) -> Option<Witnessed> {
+    pub(crate) fn of(trait_id: TraitId) -> Option<Witnessed> {
         match trait_id {
             TraitId::Std(StdTrait::Fmt(format)) => Some(Witnessed::Format(format)),
             TraitId::Std(StdTrait::Clone) => Some(Witnessed::Clone),
@@ -189,27 +188,35 @@ impl SwiftCodegen<'_> {
             ProofSource::Standard
                 if let TraitId::Std(StdTrait::Binary(op)) = proof.trait_ref.trait_id =>
             {
-                self.operator_witness(
+                if matches!(
+                    proof.trait_ref.self_ty.peel_references(),
+                    Type::Std(StdType::HashSet | StdType::BTreeSet, _)
+                ) {
+                    return self.set_operator_witness(op, &proof.trait_ref.self_ty, proof, span);
+                }
+                self.operator_witness_decided(
                     op,
                     &proof.trait_ref.self_ty,
                     proof.trait_ref.arguments.first(),
+                    proof.overflow,
                     span,
                 )
             }
             ProofSource::Standard
                 if let TraitId::Std(StdTrait::Assign(op)) = proof.trait_ref.trait_id =>
             {
-                self.assign_witness(
+                self.assign_witness_decided(
                     op,
                     &proof.trait_ref.self_ty,
                     proof.trait_ref.arguments.first(),
+                    proof.overflow,
                     span,
                 )
             }
             ProofSource::Standard
                 if let TraitId::Std(StdTrait::Unary(op)) = proof.trait_ref.trait_id =>
             {
-                self.unary_witness(op, &proof.trait_ref.self_ty, span)
+                self.unary_witness_decided(op, &proof.trait_ref.self_ty, proof.overflow, span)
             }
             ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher) =>
@@ -331,6 +338,29 @@ impl SwiftCodegen<'_> {
                             ),
                     );
                 }
+                // A boxed slice's `Clone` is `to_vec` of its elements, boxed.
+                if witnessed == Witnessed::Clone
+                    && let Type::Std(StdType::Box, arguments) = &proof.trait_ref.self_ty
+                    && let Some(Type::Slice(element)) = arguments.first()
+                {
+                    let Some(cloning) = proof.nested.first() else {
+                        self.error(
+                            span,
+                            "rydshift: a boxed slice's Clone proof lacks its element's",
+                        );
+                        return None;
+                    };
+                    let boxed = self.swift_type(&proof.trait_ref.self_ty, Some(span))?;
+                    let cloning = self.witness_type(cloning, span)?;
+                    return Some(if self.has_glue(element, span)? {
+                        boxed.member(
+                            "SliceCloneDropping",
+                            vec![cloning, self.drop_glue_type(element, span)?],
+                        )
+                    } else {
+                        boxed.member("SliceClone", vec![cloning])
+                    });
+                }
                 self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span)
             }
             ProofSource::EnclosingBound { index, supertraits } => {
@@ -358,7 +388,7 @@ impl SwiftCodegen<'_> {
                 if let Some(kind @ (Witnessed::Clone | Witnessed::Copy)) = witnessed
                     && matches!(proof.trait_ref.self_ty, Type::Function { .. })
                 {
-                    return self.closure_clone_witness(kind, &proof.trait_ref.self_ty, span);
+                    return self.closure_clone_witness(kind, &proof.trait_ref.self_ty, false, span);
                 }
                 if matches!(
                     (witnessed, &proof.trait_ref.self_ty),
@@ -437,88 +467,5 @@ impl SwiftCodegen<'_> {
                     .member("OpaqueDebug", Vec::new()),
             ),
         }
-    }
-
-    /// The witness generated for the impl `implementation` of the crate's, at `type_arguments`
-    /// and the witnesses `proofs` select for its bounds, where its record is handed no layouts
-    /// and it is generic over no constants.
-    pub(crate) fn impl_witness(
-        &self,
-        implementation: &Impl,
-        type_arguments: &[Type],
-        proofs: &[Proof],
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        let layouts = self.witness_layouts(implementation.symbol, None, span)?;
-        let instantiated = Instantiated {
-            types: type_arguments,
-            proofs,
-            consts: &[],
-            self_type: None,
-        };
-        self.laid_witness(implementation, instantiated, layouts, span)
-    }
-
-    /// The witness generated for the impl `implementation` at what `instantiated` names it at,
-    /// and the layouts `layouts` its record is handed.
-    pub(crate) fn laid_witness(
-        &self,
-        implementation: &Impl,
-        instantiated: Instantiated<'_>,
-        layouts: Vec<SwiftType>,
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        let Instantiated {
-            types: type_arguments,
-            proofs,
-            consts,
-            self_type,
-        } = instantiated;
-        let Some(path) = self
-            .context
-            .index
-            .witness(self.context.krate, implementation.symbol)
-        else {
-            self.error(span, "rydshift: a trait impl the crate does not have");
-            return None;
-        };
-        let parameters = crate::generics::type_params(&implementation.generics).count();
-        let bounds = implementation
-            .generics
-            .bounds
-            .iter()
-            .filter(|bound| self.witnessed(bound))
-            .count();
-        let (Some(types), Some(witnesses)) =
-            (type_arguments.get(..parameters), proofs.get(..bounds))
-        else {
-            self.error(
-                span,
-                "rydshift: an impl of a trait without its parameters or the proofs of its bounds",
-            );
-            return None;
-        };
-        let glues = self.handed_glues(implementation, types, span)?;
-        let erased = erased(&implementation.generics, ErasedOf::Parent);
-        let mut arguments = Vec::new();
-        for (param, ty) in crate::generics::type_params(&implementation.generics).zip(types) {
-            if !erased.iter().any(|known| known.param == param.id) {
-                arguments.push(self.swift_type(ty, Some(span))?);
-            }
-        }
-        for witness in witnesses {
-            arguments.push(self.witness_type(witness, span)?);
-        }
-        arguments.extend(self.witness_const_kinds(implementation, consts, span)?);
-        arguments.extend(layouts);
-        arguments.extend(glues);
-        arguments.extend(self.projected_glue_types(
-            implementation.generics.bounds.iter(),
-            &implementation.generics.projections,
-            witnesses,
-            span,
-        )?);
-        arguments.extend(self.witness_projection_arguments(implementation, self_type, span)?);
-        Some(SwiftType::Named { path, arguments })
     }
 }

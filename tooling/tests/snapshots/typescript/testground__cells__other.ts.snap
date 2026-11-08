@@ -1,0 +1,21 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { I64, Location } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/cells.rs", 225, 13);
+var SHAREDCell: {
+	v: bigint;
+} | undefined;
+export function SHARED(): {
+	v: bigint;
+} {
+	if (SHAREDCell === void 0) {
+		SHAREDCell = { v: -1n };
+	}
+	return SHAREDCell;
+}
+export function bump(): bigint {
+	SHARED().v = I64.add(SHARED().v, 10n, panicSite0);
+	return SHARED().v;
+}

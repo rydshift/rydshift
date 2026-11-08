@@ -93,9 +93,7 @@ mod tests {
 
     use super::super::wasm::{Declarations, HostImport};
     use super::check;
-    use crate::capabilities::wasm_target;
-
-    const TRIPLE: &str = "wasm32-wasip1";
+    use crate::capabilities::{WASM, wasm_target};
 
     fn import(name: &str) -> HostImport {
         HostImport {
@@ -112,7 +110,7 @@ mod tests {
         Manifest {
             crate_name: "codec".to_owned(),
             unit: Unit::Library,
-            target: wasm_target(TRIPLE),
+            target: wasm_target(WASM),
             threads: false,
             overflow_checks: true,
             debug_assertions: true,
@@ -144,7 +142,7 @@ mod tests {
     #[test]
     fn the_island_asked_for_passes() {
         assert_eq!(
-            check(&[&manifest()], TRIPLE, &provided(), &island()),
+            check(&[&manifest()], WASM.triple, &provided(), &island()),
             Ok(())
         );
     }
@@ -156,8 +154,8 @@ mod tests {
             .exports
             .retain(|export| export != "rydshift:lib:codec:island:4");
         assert_eq!(
-            check(&[&manifest()], TRIPLE, &provided(), &declared),
-            Err("rydshift: the island of `codec` has no export `rydshift:lib:codec:island:4`: what it reaches is not compiled for wasm32-wasip1".to_owned())
+            check(&[&manifest()], WASM.triple, &provided(), &declared),
+            Err("rydshift: the island of `codec` has no export `rydshift:lib:codec:island:4`: what it reaches is not compiled for wasm64-wasip1".to_owned())
         );
     }
 
@@ -168,9 +166,9 @@ mod tests {
             .exports
             .retain(|export| export != "rydshift:lib:codec:message");
         assert!(
-            check(&[&manifest()], TRIPLE, &provided(), &declared).is_err_and(
-                |message| message.contains("has no export `rydshift:lib:codec:message`")
-            )
+            check(&[&manifest()], WASM.triple, &provided(), &declared).is_err_and(|message| {
+                message.contains("has no export `rydshift:lib:codec:message`")
+            })
         );
     }
 
@@ -188,7 +186,7 @@ mod tests {
             .push("rydshift:bin:tool:island:2".to_owned());
         declared.exports.extend(entry_exports("bin:tool"));
         assert_eq!(
-            check(&[&manifest(), &binary], TRIPLE, &provided(), &declared),
+            check(&[&manifest(), &binary], WASM.triple, &provided(), &declared),
             Ok(())
         );
         // The binary's island without the library's island functions.
@@ -196,8 +194,8 @@ mod tests {
             .exports
             .retain(|export| export != "rydshift:lib:codec:island:4");
         assert_eq!(
-            check(&[&manifest(), &binary], TRIPLE, &provided(), &declared),
-            Err("rydshift: the island of `tool` has no export `rydshift:lib:codec:island:4`: what it reaches is not compiled for wasm32-wasip1".to_owned())
+            check(&[&manifest(), &binary], WASM.triple, &provided(), &declared),
+            Err("rydshift: the island of `tool` has no export `rydshift:lib:codec:island:4`: what it reaches is not compiled for wasm64-wasip1".to_owned())
         );
     }
 
@@ -206,7 +204,7 @@ mod tests {
         let mut declared = island();
         declared.imports.push(import("random_get"));
         assert_eq!(
-            check(&[&manifest()], TRIPLE, &provided(), &declared),
+            check(&[&manifest()], WASM.triple, &provided(), &declared),
             Err("rydshift: the island of `codec` takes `random_get` from `host`, which its host does not provide".to_owned())
         );
     }
@@ -216,7 +214,7 @@ mod tests {
         let mut declared = island();
         declared.tags = false;
         assert!(
-            check(&[&manifest()], TRIPLE, &provided(), &declared)
+            check(&[&manifest()], WASM.triple, &provided(), &declared)
                 .is_err_and(|message| message.contains("aborts where it should unwind"))
         );
     }
@@ -229,6 +227,9 @@ mod tests {
             panics: Panics::Abort,
             ..manifest()
         };
-        assert_eq!(check(&[&aborting], TRIPLE, &provided(), &declared), Ok(()));
+        assert_eq!(
+            check(&[&aborting], WASM.triple, &provided(), &declared),
+            Ok(())
+        );
     }
 }

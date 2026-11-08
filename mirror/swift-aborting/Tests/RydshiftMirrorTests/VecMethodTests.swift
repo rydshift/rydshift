@@ -4,8 +4,8 @@ import Testing
 @testable import RydshiftMirror
 
 @Test(.stdLocations) func aChoiceTakesTheValueRustsDoes() throws {
-    #expect(try Cmp.maxByKey(Int32(-3), 2, { (value: Int32) in abs(value) }, Integer<Int32>.PartialOrd.self) == -3)
-    #expect(try Cmp.minBy(Int32(1), 1, { (left: Int32, right: Int32) in Ordering.of(left, right) }) == 1)
+    #expect(Cmp.maxByKey(Int32(-3), 2, { (value: Int32) in abs(value) }, Integer<Int32>.PartialOrd.self) == -3)
+    #expect(Cmp.minBy(Int32(1), 1, { (left: Int32, right: Int32) in Ordering.of(left, right) }) == 1)
     let present: RustResult<Int32, Swift.String>? = .ok(3)
     #expect(present.transpose() == .ok(3))
     let absent: RustResult<Int32?, Swift.String> = .ok(nil)

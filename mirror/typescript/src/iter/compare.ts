@@ -1,4 +1,4 @@
-import type { Ord, PartialOrd } from "../lang/traits.ts";
+import type { Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import { unwrapSome } from "../option/option.ts";
 import type { Ordering } from "../cmp/index.ts";
@@ -55,7 +55,7 @@ function walk<T, U, R>(self: Iter<T>, other: Iter<U>, decide: (left: T, right: U
 }
 
 /** `eq`. Of two that are `TrustedLen`, Rust's compares no item where their hints say their lengths differ. */
-export function eq<T, U>(self: Iter<T>, against: Iterable<U>, eq: { eq(left: T, right: U, at?: Location): boolean }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
+export function eq<T, U>(self: Iter<T>, against: Iterable<U>, eq: PartialEq<T, U>, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
   const other = otherOf(against, dropOther);
   if (self.trustedLen && other.trustedLen) {
     const own = self.sizeHint()[1];
@@ -105,7 +105,7 @@ export function ge<T>(self: Iter<T>, other: Iterable<T>, ord: Ord<T>): boolean {
   return cmp(self, other, ord) !== "Less";
 }
 
-export function ne<T, U>(self: Iter<T>, other: Iterable<U>, equality: { eq(left: T, right: U, at?: Location): boolean }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
+export function ne<T, U>(self: Iter<T>, other: Iterable<U>, equality: PartialEq<T, U>, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
   return !eq(self, other, equality, dropItem, dropOther);
 }
 

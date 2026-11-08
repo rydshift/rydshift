@@ -1,0 +1,520 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./uses_library.std-locations.ts";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Process, Vec, panicLiteral, unwinding, Mutex, MutexGuard, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, PoisonError } from "@rydshift/mirror";
+import { LIMIT, GREETINGS, VISITS, Point, impl0 as impl0_2, impl1 as impl1_2, eq, impl5, impl9, describe, impl12, area as area2, totalArea, drop, open, clampToLimit, visit, produceAll, applyTwice, next } from "../library.ts";
+import type { Shape, Logger, Countdown } from "../library.ts";
+const panicSite0 = Location.at("tooling/testground/src/bin/uses_library.rs", 18, 9);
+const panicSite1 = Location.at("tooling/testground/src/bin/uses_library.rs", 49, 9);
+const panicSite2 = Location.at("tooling/testground/src/bin/uses_library.rs", 54, 9);
+const panicSite3 = Location.at("tooling/testground/src/bin/uses_library.rs", 60, 29);
+const panicSite4 = Location.at("tooling/testground/src/bin/uses_library.rs", 67, 9);
+function dropGlue0(value: Logger): void {
+	drop(value);
+}
+type Plot = {
+	width: number;
+	depth: number;
+};
+export function area(self: Plot): number {
+	return U32.Mul.mul(self.width, self.depth, panicSite0);
+}
+type Word = {
+	0: string;
+};
+export function produce(self: Word): number | bigint {
+	return IntegerCrossing.wideHybrid(Str.len(self[0]));
+}
+function main(): undefined {
+	const point: Point = Point.make(-2, 5);
+	const copy: Point = impl0_2.clone(point);
+	let v!: Arguments;
+	const args: [boolean, number, Point, Point] = [
+		eq(point, copy),
+		Point.manhattan(point),
+		point,
+		copy
+	] satisfies [boolean, number, Point, Point];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], impl5.fmt),
+		Fmt.arg(args[3], impl1_2.fmt),
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], I32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const shapes: Shape[] = [
+		({
+			tag: "Square",
+			0: 3
+		} satisfies Shape) as Shape,
+		({
+			tag: "Circle",
+			radius: 2
+		} satisfies Shape) as Shape,
+		({ tag: "Empty" } satisfies Shape) as Shape
+	] satisfies Shape[];
+	loop: for (const item of shapes.map((element: Shape): Shape => {
+		const copyEnum: Shape = element;
+		return copyEnum.tag === "Circle" ? {
+			tag: "Circle",
+			radius: (copyEnum as {
+				readonly radius: number;
+			}).radius
+		} satisfies Shape : copyEnum.tag === "Square" ? {
+			tag: "Square",
+			0: (copyEnum as {
+				readonly 0: number;
+			})[0]
+		} satisfies Shape : { tag: "Empty" } satisfies Shape;
+	})) {
+		const shape: Shape = item;
+		let matched: boolean = false;
+		let radius!: number;
+		if (!matched && true && shape.tag === "Circle" && (radius = shape.radius, true)) {
+			matched = true;
+			let v2!: Arguments;
+			const args3: [RustString, number] = [describe<Shape>(shape, impl12), radius] satisfies [RustString, number];
+			const args4: Argument[] = [Fmt.arg(args3[1], U32.Display.fmt), Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"circle of ",
+				": ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+		}
+		let side!: number;
+		if (!matched && true && shape.tag === "Square" && (side = shape[0], true)) {
+			matched = true;
+			let v3!: Arguments;
+			const args5: [number, number] = [area2(shape), side] satisfies [number, number];
+			const args6: Argument[] = [Fmt.arg(args5[1], U32.Display.fmt), Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose([
+				"square of ",
+				": ",
+				"\n"
+			], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+		}
+		if (!matched && true && shape.tag === "Empty") {
+			matched = true;
+			let v4!: Arguments;
+			const args7: [Shape] = [shape] satisfies [Shape];
+			const args8: Argument[] = [Fmt.arg(args7[0], impl9.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["empty: ", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	const plots: Plot[] = [{
+		width: 2,
+		depth: 3
+	} satisfies Plot, {
+		width: 4,
+		depth: 1
+	} satisfies Plot] satisfies Plot[];
+	let v5!: Arguments;
+	const args9: [number, number, RustString] = [
+		totalArea<Shape>(shapes, impl12),
+		totalArea<Plot>(plots, impl0),
+		describe<Plot>(Vec.index(plots, IntegerCrossing.narrowHybrid(0), panicSite1), impl0)
+	] satisfies [number, number, RustString];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], U32.Display.fmt),
+		Fmt.arg(args9[1], U32.Display.fmt),
+		Fmt.arg(args9[2], RustString.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number, string, number] = [
+		clampToLimit(10),
+		Vec.index(GREETINGS(), IntegerCrossing.narrowHybrid(1), panicSite2),
+		LIMIT()
+	] satisfies [number, string, number];
+	const args12: Argument[] = [
+		Fmt.arg(args11[2], U32.Display.fmt),
+		Fmt.arg(args11[0], U32.Display.fmt),
+		Fmt.arg(args11[1], Str.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"limit ",
+		" clamped ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	const offset: number = 5;
+	let v7!: Arguments;
+	const args13: [(number | bigint)[], number] = [produceAll<Word, number | bigint>([{ 0: "one" } satisfies Word, { 0: "three" } satisfies Word] satisfies Word[], impl1, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), applyTwice<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>((value: number): number => {
+		return U32.Add.add(value, offset, panicSite3);
+	}, 1)] satisfies [(number | bigint)[], number];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args13[1], U32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const iterator: Countdown = { from: 3 } satisfies Countdown;
+	loop2: for (const item2 of Iter.fromRecordHybrid(iterator, { next: (iterator: Countdown) => {
+		return next(iterator);
+	} })) {
+		const left: number = item2;
+		let v8!: Arguments;
+		const args15: [number] = [left] satisfies [number];
+		const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+		v8 = Fmt.compose(["countdown ", "\n"], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+	}
+	let v9!: Arguments;
+	const args17: [number, number] = [visit(), visit()] satisfies [number, number];
+	const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt), Fmt.arg(args17[1], U32.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"visits ",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let visits!: MutexGuard<number>;
+	let patternValue: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(VISITS());
+	if (true && patternValue.ok && (visits = patternValue.value, true)) {
+		{
+			let unwound = false;
+			try {
+				visits.v = U32.add(visits.v, 10, panicSite4);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					MutexGuard.drop(visits);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					MutexGuard.drop(visits);
+				}
+			}
+		}
+	}
+	let v10!: Arguments;
+	const args19: [number] = [visit()] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["visits after the binary's ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const logger: Logger = open("binary");
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let v11!: Arguments;
+			const args21: [RustString] = [logger.name] satisfies [RustString];
+			const args22: Argument[] = [Fmt.arg(args21[0], RustString.Display.fmt)] satisfies Argument[];
+			v11 = Fmt.compose(["logging to ", "\n"], args22, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v11);
+			live = false;
+			dropGlue0(logger);
+			const _kept: Logger = open("kept");
+			{
+				let unwound2 = false;
+				try {
+					print(Fmt.compose(["end of main\n"], [], []));
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue0(_kept);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue0(_kept);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue0(logger);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue0(logger);
+				}
+			}
+		}
+	}
+}
+const impl0 = {
+	area: (arg0: Plot, caller0?: Location) => {
+		return area(arg0);
+	},
+	describe: (arg0: Plot, caller0?: Location) => {
+		return describe<Plot>(arg0, impl0);
+	}
+};
+const impl1 = { produce: (arg0: Word, caller0?: Location) => {
+	return produce(arg0);
+} };
+Process.run(main);

@@ -147,12 +147,12 @@ fn shim_members(
         // definition location rustc's shim supplies.
         (RequirementCaller::Own, CallerKind::Tracked { definition }) => {
             let mut params = function.params.clone();
-            params.pop();
+            let caller = params.pop()?;
             let mut arguments = forwarded(&params);
-            arguments.push(Argument::unlabelled(location_literal(
-                source_files,
-                definition,
-            )?));
+            arguments.push(Argument {
+                label: caller.label,
+                value: location_literal(source_files, definition)?,
+            });
             Some(vec![wrapped(forwarding(
                 function,
                 function.name.clone(),
@@ -167,12 +167,12 @@ fn shim_members(
         // It takes the location last: the shim hands it its own definition.
         (RequirementCaller::ImplTracked, CallerKind::Tracked { definition }) => {
             let mut params = function.params.clone();
-            params.pop();
+            let caller = params.pop()?;
             let mut arguments = forwarded(&params);
-            arguments.push(Argument::unlabelled(location_literal(
-                source_files,
-                definition,
-            )?));
+            arguments.push(Argument {
+                label: caller.label,
+                value: location_literal(source_files, definition)?,
+            });
             Some(vec![wrapped(forwarding(
                 function,
                 shim_name(&function.name),

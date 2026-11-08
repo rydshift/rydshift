@@ -1,13 +1,16 @@
 //! The arguments of a call of a function that takes some `&mut` `inout`: each such argument is the
 //! place the borrow names, which Swift's access to it reaches through the call.
 
+use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::LocalId;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::body::references::without_copy;
+use crate::items::inout::passed_directly;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::mutable_reference_is_object;
 
@@ -39,7 +42,38 @@ fn settled_place(expression: &Expression) -> bool {
     {
         return settled_root(without_copy(place));
     }
+    if let Some(place) = object_place(expression) {
+        return settled_root(place);
+    }
     matches!(expression.kind, ExpressionKind::Local(_))
+}
+
+/// The place of the trait object a `&mut dyn` reborrow names, which the IR writes as the object
+/// itself: a borrow of a trait object is the object, and so is a dereference of one.
+fn object_place(expression: &Expression) -> Option<&Expression> {
+    let ExpressionKind::Coerce {
+        kind: CoercionKind::Unsize,
+        operand,
+    } = &expression.kind
+    else {
+        return None;
+    };
+    if !matches!(operand.ty, Type::TraitObject(_)) {
+        return None;
+    }
+    let mut place = &**operand;
+    while let ExpressionKind::Deref(inner) = &place.kind
+        && matches!(inner.ty, Type::TraitObject(_))
+    {
+        place = inner;
+    }
+    Some(place)
+}
+
+/// Whether the `&mut` `argument` is the object or slice view it refers to.
+fn handed_directly(argument: &Expression) -> bool {
+    matches!(&argument.ty, Type::Reference { pointee, .. } if passed_directly(pointee))
+        || passed_directly(&argument.ty)
 }
 
 fn settled_root(place: &Expression) -> bool {
@@ -52,10 +86,18 @@ fn settled_root(place: &Expression) -> bool {
         return settled_root(base);
     }
     if let ExpressionKind::Deref(inner) = &place.kind {
-        return matches!(inner.kind, ExpressionKind::Local(_))
-            && matches!(inner.ty, Type::Reference { mutable: true, .. });
+        return matches!(inner.kind, ExpressionKind::Local(_)) && reaches_place(&inner.ty);
     }
     false
+}
+
+/// Whether a dereference of a local of `ty` is a place the local reaches: what a mutable
+/// reference refers to, or what a box holds.
+fn reaches_place(ty: &Type) -> bool {
+    matches!(
+        ty,
+        Type::Reference { mutable: true, .. } | Type::Std(StdType::Box, _)
+    )
 }
 
 /// The local at the root of a settled borrowed place. Two accesses rooted here may be dynamically
@@ -63,6 +105,9 @@ fn settled_root(place: &Expression) -> bool {
 fn local_root(expression: &Expression) -> Option<LocalId> {
     if let ExpressionKind::Scope { value, .. } = &expression.kind {
         return local_root(value);
+    }
+    if let Some(place) = object_place(expression) {
+        return projected_root(place);
     }
     let ExpressionKind::Borrow {
         mutable: true,
@@ -80,9 +125,7 @@ fn projected_root(place: &Expression) -> Option<LocalId> {
         ExpressionKind::Field { base, .. } | ExpressionKind::TupleField { base, .. } => {
             projected_root(base)
         }
-        ExpressionKind::Deref(inner)
-            if matches!(inner.ty, Type::Reference { mutable: true, .. }) =>
-        {
+        ExpressionKind::Deref(inner) if reaches_place(&inner.ty) => {
             if let ExpressionKind::Local(local) = &inner.kind {
                 Some(*local)
             } else {
@@ -145,6 +188,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn passed_arguments(
         &mut self,
         passed: &[bool],
+        generic_slices: &[bool],
         arguments: &'ir [Expression],
         span: SpanId,
         out: &mut Vec<Statement>,
@@ -154,7 +198,7 @@ impl<'ir> Lowering<'ir, '_> {
             .iter()
             .zip(passed)
             .map(|(argument, passed)| {
-                if !*passed || !settled_place(argument) {
+                if !*passed || !settled_place(argument) || handed_directly(argument) {
                     return (false, false);
                 }
                 let direct = local_root(argument).is_none_or(|root| roots.insert(root));
@@ -187,18 +231,32 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             };
             if *passed {
-                let passed_directly = matches!(argument.ty, Type::Reference { ref pointee, .. }
-                    if mutable_reference_is_object(pointee) || matches!(**pointee, Type::Slice(_)));
-                if passed_directly {
-                    let name = self.fresh("value");
-                    self.passed_objects.insert(name.clone());
+                if handed_directly(argument) {
+                    if generic_slices.get(position) == Some(&true)
+                        && matches!(&argument.ty, Type::Reference { pointee, .. } if matches!(&**pointee, Type::Slice(_)))
+                    {
+                        let place = self.fresh("inout_slice");
+                        out.push(Statement::Let {
+                            name: place.clone(),
+                            ty: None,
+                            value: Some(value.member("genericPlace")),
+                        });
+                        values.push(SwiftExpression::InOut(Box::new(
+                            SwiftExpression::Name(place).member("value"),
+                        )));
+                        continue;
+                    }
+                    // The object or view is the value handed, from a variable `inout` takes: the
+                    // function changes it in place and never rebinds it.
+                    let held = self.fresh("inout");
+                    self.passed_objects.insert(held.clone());
                     out.push(Statement::Var {
-                        name: name.clone(),
+                        name: held.clone(),
                         ty: None,
                         value: Some(value),
                     });
                     values.push(SwiftExpression::InOut(Box::new(SwiftExpression::Name(
-                        name,
+                        held,
                     ))));
                     continue;
                 }
@@ -284,6 +342,12 @@ impl<'ir> Lowering<'ir, '_> {
         if let ExpressionKind::Scope { value, .. } = &argument.kind {
             return self.named_place(value, span, out);
         }
+        if let Some(place) = object_place(argument) {
+            if let ExpressionKind::Deref(inner) = &place.kind {
+                return self.dereferenced_place(inner, span, out);
+            }
+            return self.place(place, out);
+        }
         let ExpressionKind::Borrow { place, .. } = &argument.kind else {
             // A local reference handed on: the place it reaches.
             if let ExpressionKind::Local(local) = argument.kind {
@@ -295,7 +359,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             }
             if matches!(&argument.ty, Type::Reference { mutable: true, pointee }
-                if changed_in_place(pointee))
+                if mutable_reference_is_object(pointee))
             {
                 return self.value(argument, out);
             }

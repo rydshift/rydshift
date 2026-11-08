@@ -25,7 +25,7 @@ export type Mapped = {
 /** A union of the platform's types, as an enum of Rust's. */
 export type Union = {
 	readonly name: string;
-	readonly variants: readonly { readonly name: string; readonly type: IdlType; readonly test: string | null; readonly position: Position }[];
+	readonly variants: readonly { readonly name: string; readonly type: IdlType; readonly told: boolean; readonly position: Position }[];
 };
 
 const STRINGS = new Set(["DOMString", "USVString", "ByteString", "CSSOMString"]);
@@ -230,7 +230,7 @@ export class TypeMapper {
 			if (inner === null || inner.rust === "JsValue") return inner;
 			return { rust: inner.rust.startsWith("Option<") ? inner.rust : `Option<${inner.rust}>`, ts: `${inner.ts} | undefined` };
 		}
-		const variants: { name: string; type: IdlType; test: string | null; position: Position }[] = [];
+		const variants: { name: string; type: IdlType; told: boolean; position: Position }[] = [];
 		const held = handedOnly(position) ? "handed" : "field";
 		for (const member of members) {
 			const mapped = this.map({ ...member, nullable: false }, held);
@@ -238,10 +238,10 @@ export class TypeMapper {
 			// What the platform gives is told apart by what it is; one with what the compiler
 			// has no conversion for is any value.
 			if (!handedOnly(position) && mapped.rust === "JsValue") return value(position);
-			variants.push({ name: variantOf(member), type: member, test: this.test(member), position: held });
+			variants.push({ name: variantOf(member), type: member, told: this.told(member), position: held });
 		}
-		// Told apart where the platform gives one: each variant needs a test.
-		if (!handedOnly(position) && variants.some((variant) => variant.test === null)) return value(position);
+		// Told apart where the platform gives one: the compiler tests each variant by its type.
+		if (!handedOnly(position) && variants.some((variant) => !variant.told)) return value(position);
 		const name = named ?? variants.map((variant) => variant.name).join("Or");
 		// One the platform gives too holds what it gives: its variants are written as fields.
 		const known = this.unions.get(name);
@@ -251,18 +251,15 @@ export class TypeMapper {
 		return members.some((member) => member.nullable) ? { rust: `Option<${name}>`, ts: `${ts} | null` } : mapped;
 	}
 
-	/** How a value of the platform is told to be of `type`, where it can be. */
-	private test(type: IdlType): string | null {
-		if (type.generic !== "") return type.generic === "sequence" || type.generic === "FrozenArray" ? "instance_of = \"Array\"" : null;
+	/** Whether a value of the platform is told to be of `type`. */
+	private told(type: IdlType): boolean {
+		if (type.generic !== "") return type.generic === "sequence" || type.generic === "FrozenArray";
 		const name = type.name;
-		if (name === null) return null;
-		if (STRINGS.has(name)) return "type_of = \"string\"";
-		if (name === "boolean") return "type_of = \"boolean\"";
-		if (NUMBERS.has(name)) return "type_of = \"number\"";
+		if (name === null) return false;
+		if (STRINGS.has(name) || name === "boolean" || NUMBERS.has(name)) return true;
 		const typedef = this.model.typedefs.get(name);
-		if (typedef !== undefined) return this.test(typedef);
-		if (this.interfaces.has(name) && this.model.interfaces.get(name)?.withoutObject !== true) return `instance_of = "${name}"`;
-		return null;
+		if (typedef !== undefined) return this.told(typedef);
+		return this.interfaces.has(name) && this.model.interfaces.get(name)?.withoutObject !== true;
 	}
 }
 

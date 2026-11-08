@@ -5,9 +5,9 @@ public final class TakeWhileIter<Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
     override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Item>
-    let predicate: (Item) throws(Panic) -> Swift.Bool
-    let remaking: Owning<Item, Swift.Bool>?
+    var source: Iter<Item>
+    var predicate: (Item) throws(Panic) -> Swift.Bool
+    var remaking: Owning<Item, Swift.Bool>?
     var finished = false
 
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) {
@@ -69,9 +69,9 @@ public final class SkipWhileIter<Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
     override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Item>
-    let predicate: (Item) throws(Panic) -> Swift.Bool
-    let remaking: Owning<Item, Swift.Bool>?
+    var source: Iter<Item>
+    var predicate: (Item) throws(Panic) -> Swift.Bool
+    var remaking: Owning<Item, Swift.Bool>?
     var skipped = false
 
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) {

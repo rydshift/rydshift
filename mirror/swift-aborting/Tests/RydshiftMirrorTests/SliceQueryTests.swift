@@ -44,26 +44,26 @@ private func lefts(_ log: ProbeLog) -> [Int32] {
 
 @Test(.stdLocations) func anAffixIsComparedWithTheNeedleOnTheLeft() throws {
     let log = ProbeLog()
-    #expect(try Slices<Probe>.startsWith(probes([1, 2, 3], log), probes([10, 20], log), ProbeEq.self) == false)
+    #expect(Slices<Probe>.startsWith(probes([1, 2, 3], log), probes([10, 20], log), ProbeEq.self) == false)
     #expect(lefts(log) == [10])
     let ends = ProbeLog()
-    #expect(try Slices<Probe>.endsWith(probes([1, 2, 3], ends), probes([2, 3], ends), ProbeEq.self))
+    #expect(Slices<Probe>.endsWith(probes([1, 2, 3], ends), probes([2, 3], ends), ProbeEq.self))
     #expect(lefts(ends) == [2, 3])
     let longer = ProbeLog()
-    #expect(try Slices<Probe>.startsWith(probes([1], longer), probes([1, 2], longer), ProbeEq.self) == false)
+    #expect(Slices<Probe>.startsWith(probes([1], longer), probes([1, 2], longer), ProbeEq.self) == false)
     #expect(longer.asked.isEmpty)
 }
 
 @Test(.stdLocations) func aSortedCheckAsksEveryPairOfAChunkBeforeItStops() throws {
     let log = ProbeLog()
     let values = (Int32(0)..<40).map { (index: Int32) in index == 3 ? 0 : index }
-    #expect(try Slices<Probe>.isSorted(probes(values, log), ProbeOrder.self) == false)
+    #expect(Slices<Probe>.isSorted(probes(values, log), ProbeOrder.self) == false)
     #expect(log.asked.count == 32)
     let short = ProbeLog()
-    #expect(try Slices<Probe>.isSorted(probes([0, 1, 2, 0, 4, 5], short), ProbeOrder.self) == false)
+    #expect(Slices<Probe>.isSorted(probes([0, 1, 2, 0, 4, 5], short), ProbeOrder.self) == false)
     #expect(short.asked.count == 3)
     let whole = ProbeLog()
-    #expect(try Slices<Probe>.isSorted(probes(Array(Int32(0)..<70), whole), ProbeOrder.self))
+    #expect(Slices<Probe>.isSorted(probes(Array(Int32(0)..<70), whole), ProbeOrder.self))
     #expect(whole.asked.count == 69)
-    #expect(try Slices<Int32>.isSortedBy([1, 2, 2, 5]) { (left: Int32, right: Int32) in left < right } == false)
+    #expect(Slices<Int32>.isSortedBy([1, 2, 2, 5]) { (left: Int32, right: Int32) in left < right } == false)
 }

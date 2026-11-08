@@ -2,69 +2,69 @@
 /// An adapter whose operation is represented by `source`, while its own type and `Debug` remain
 /// distinct from that source's.
 public class CopyingIter<Item>: Iter<Item> {
-    let source: Iter<Item>
+    var source: Iter<Item>
 
     init(_ source: Iter<Item>) {
         self.source = source
     }
 
-    override func discard(_ item: Item) { source.discard(item) }
-    override public func next() -> Item? { source.next() }
-    override public func nextBack() -> Item? { source.nextBack() }
-    override public func nextBack(at location: Location) -> Item? {
+    override func discardImpl(_ item: Item) { source.discard(item) }
+    override func nextImpl() -> Item? { source.next() }
+    override func nextBackImpl() -> Item? { source.nextBack() }
+    override func nextBackImpl(at location: Location) -> Item? {
         source.nextBack(at: location)
     }
-    override public func sizeHint() -> SizeHint { source.sizeHint() }
-    override public func drop() { source.drop() }
-    override public func len() -> Swift.UInt { source.len() }
-    override public var trustedLen: Swift.Bool { source.trustedLen }
-    override public var access: Access { source.access }
-    override public var sideEffects: Swift.Bool { source.sideEffects }
+    override func sizeHintImpl() -> SizeHint { source.sizeHint() }
+    override func dropImpl() { source.drop() }
+    override func lenImpl() -> Swift.UInt { source.len() }
+    override var trustedLenImpl: Swift.Bool { source.trustedLen }
+    override var accessImpl: Access { source.access }
+    override var sideEffectsImpl: Swift.Bool { source.sideEffects }
     /// `InPlaceIterable`, as `Copied` and `Cloned` are of what they adapt.
-    override var inPlace: VecBuffer? { source.inPlace }
-    override public func item(at index: Swift.UInt) -> Item {
+    override var inPlaceImpl: VecBuffer? { source.inPlace }
+    override func itemImpl(at index: Swift.UInt) -> Item {
         source.item(at: index)
     }
-    override public func advanceBy(_ count: Swift.UInt) -> Swift.UInt {
+    override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt {
         source.advanceBy(count)
     }
-    override public func advanceBackBy(_ count: Swift.UInt) -> Swift.UInt {
+    override func advanceBackByImpl(_ count: Swift.UInt) -> Swift.UInt {
         source.advanceBackBy(count)
     }
-    override public func advanceBackBy(_ count: Swift.UInt, at location: Location)
+    override func advanceBackByImpl(_ count: Swift.UInt, at location: Location)
         -> Swift.UInt
     {
         source.advanceBackBy(count, at: location)
     }
-    override public func nth(_ index: Swift.UInt) -> Item? { source.nth(index) }
-    override public func nthBack(_ index: Swift.UInt) -> Item? {
+    override func nthImpl(_ index: Swift.UInt) -> Item? { source.nth(index) }
+    override func nthBackImpl(_ index: Swift.UInt) -> Item? {
         source.nthBack(index)
     }
-    override public func count() -> Swift.UInt { source.count() }
-    override public func count(at location: Location) -> Swift.UInt {
+    override func countImpl() -> Swift.UInt { source.count() }
+    override func countImpl(at location: Location) -> Swift.UInt {
         source.count(at: location)
     }
-    override public func last() -> Item? { source.last() }
-    override public func last(at location: Location) -> Item? {
+    override func lastImpl() -> Item? { source.last() }
+    override func lastImpl(at location: Location) -> Item? {
         source.last(at: location)
     }
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         source.fold(initial, folder)
     }
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         source.rfold(initial, folder)
     }
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         source.tryFold(initial, folder)
     }
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
@@ -75,7 +75,7 @@ public class CopyingIter<Item>: Iter<Item> {
 public final class CopiedIter<Item>: CopyingIter<Item> {}
 
 public final class ClonedIter<Item>: CopyingIter<Item> {
-    let mapped: MapIter<Item, Item>
+    var mapped: MapIter<Item, Item>
 
     init(_ mapped: MapIter<Item, Item>) {
         self.mapped = mapped

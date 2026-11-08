@@ -15,13 +15,14 @@ use crate::runtime::Runtime;
 use crate::swift::{Expression, Generic, Param, Type};
 use known::known_layout;
 
-pub(crate) use kinds::ComposedLayout;
+pub(crate) use kinds::ComposedKind;
 
 mod composer;
 mod held;
 mod kinds;
 mod known;
 mod required;
+mod tabled;
 
 /// What a layout that may be missing is read as where one must be: the driver hands none there.
 const MAY_MISS: &str = "rydshift: a layout that may be missing handed where one must be";

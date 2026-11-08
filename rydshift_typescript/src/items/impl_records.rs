@@ -1,20 +1,22 @@
 //! Runtime dictionary declarations for local trait implementations.
 
 mod defaults;
+mod member_bounds;
 mod value;
 mod writes;
 
 use oxc_ast::ast::Statement;
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::{ProofSource, TraitId};
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::Impl;
 use rydshift_ir::types::Type;
 
+use super::super::calls::instantiate::instantiate_type;
 use super::super::calls::records::members::runtime_bound;
 use super::super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
 use super::super::names::Positional;
 use super::super::{BoundDictionary, TsCodegen};
-use super::substitutions::substitute_trait_ref;
+use super::substitutions::{substitute_trait_ref, substitute_trait_type};
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn generate_impl_record(&self, implementation: &Impl) -> Option<Statement<'a>> {
@@ -46,6 +48,56 @@ impl<'a> TsCodegen<'_, 'a> {
                     associated.ty.clone(),
                 )
             }));
+        if let Some(declaration) = self.index.user_trait(trait_ref.trait_id) {
+            self.projections
+                .borrow_mut()
+                .extend(declaration.generics.projections.iter().map(|equality| {
+                    (
+                        substitute_trait_type(&equality.projection, declaration, trait_ref),
+                        substitute_trait_type(&equality.value, declaration, trait_ref),
+                    )
+                }));
+        }
+        // What the impls of the trait's own bounds, its supertraits among them, fix their
+        // associated types at, so the records of those bounds name the types they hold.
+        self.projections.borrow_mut().extend(
+            implementation
+                .trait_bounds
+                .iter()
+                .flatten()
+                .filter_map(|proof| match proof.source {
+                    ProofSource::Local(symbol) => {
+                        Some((proof, self.index.implementation_of(symbol)?))
+                    }
+                    // Only an impl of the crate's lists what it fixes them at; a bound of the
+                    // impl's own parameters is fixed by its own projections.
+                    ProofSource::Standard
+                    | ProofSource::Builtin
+                    | ProofSource::EnclosingBound { .. }
+                    | ProofSource::AssociatedTypeBound { .. }
+                    | ProofSource::Vtable { .. }
+                    | ProofSource::TypeName(_)
+                    | ProofSource::HandedTypeName(_)
+                    | ProofSource::TypeIdentity(_)
+                    | ProofSource::HandedTypeIdentity(_)
+                    | ProofSource::OpaqueZip => None,
+                })
+                .flat_map(|(proof, bound_impl)| {
+                    bound_impl.associated_types.iter().map(|associated| {
+                        (
+                            Type::Projection {
+                                trait_ref: Box::new(proof.trait_ref.clone()),
+                                associated: associated.id.clone(),
+                            },
+                            instantiate_type(
+                                &associated.ty,
+                                &bound_impl.generics,
+                                &proof.type_arguments,
+                            ),
+                        )
+                    })
+                }),
+        );
         // Each associated type of its own parameters that the records of its bounds or the type
         // it is for name is a type parameter of the record's factory, as of a generic function.
         let (before, associated) = self.bind_own_projections(
@@ -175,17 +227,24 @@ impl<'a> TsCodegen<'_, 'a> {
                     Visibility::Local
                 },
                 JsFunction {
-                    type_params: implementation
-                        .generics
-                        .params
-                        .iter()
-                        .filter_map(|param| match param.kind {
-                            GenericParamKind::Type => Some(TypeParam {
-                                name: self.generic_parameter(&param.id),
-                                constraint: None,
-                            }),
-                            GenericParamKind::Const(_) => None,
-                        })
+                    type_params: self
+                        .callable_type_params(
+                            &implementation
+                                .generics
+                                .params
+                                .iter()
+                                .filter_map(|param| match param.kind {
+                                    GenericParamKind::Type => {
+                                        Some(self.generic_parameter(&param.id))
+                                    }
+                                    GenericParamKind::Const(_) => None,
+                                })
+                                .collect::<Vec<_>>(),
+                            None,
+                            &implementation.generics,
+                            Type::clone,
+                        )
+                        .into_iter()
                         .chain(associated.iter().map(|name| TypeParam {
                             name: name.clone(),
                             constraint: None,

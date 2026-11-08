@@ -39,7 +39,7 @@ fn description() -> Description {
         strategies: vec![
             // `isize` and `usize` as bigints, which hold every value of them exactly.
             Strategy {
-                package: "fixtures".to_owned(),
+                packages: vec!["testground".to_owned(), "fixtures".to_owned()],
                 suffix: "bigint".to_owned(),
                 settings: "[translation]\nholding = \"bigint\"\n".to_owned(),
                 options: Vec::new(),
@@ -50,7 +50,7 @@ fn description() -> Description {
             // Modules that name one another by the `.js` files they are compiled to, which Deno
             // finds only with sloppy imports, and the runtime by a name of the program's.
             Strategy {
-                package: "fixtures".to_owned(),
+                packages: vec!["testground".to_owned(), "fixtures".to_owned()],
                 suffix: "js-imports".to_owned(),
                 settings: "[translation]\nimports = \"js\"\nruntime = \"rydshift-runtime\"\n"
                     .to_owned(),

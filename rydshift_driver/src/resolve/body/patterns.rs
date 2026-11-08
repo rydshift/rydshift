@@ -124,16 +124,17 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::AssertEq
                             | StdConstructor::AssertNe
                             | StdConstructor::AssertMatch
+                            | StdConstructor::RangeFull
                             | StdConstructor::FpCategory(_)),
                         ) => Pattern::StdAdt {
                             constructor,
                             fields,
                             ty: self.ty(pattern.ty, pattern.span),
                         },
-                        Some(StdConstructor::RangeFull) | None => {
+                        None => {
                             self.resolver.error(
                                 pattern.span,
-                                "rydshift: this standard-library pattern is not supported",
+                                "rydshift: a resolved standard-library pattern has no constructor",
                             );
                             Pattern::Wildcard
                         }
@@ -172,6 +173,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::Wrapping
                             | StdConstructor::Saturating
                             | StdConstructor::AssertUnwindSafe
+                            | StdConstructor::RangeFull
                             | StdConstructor::PhantomData
                             | StdConstructor::FmtError),
                         ) => Pattern::StdAdt {
@@ -194,7 +196,6 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::AssertEq
                             | StdConstructor::AssertNe
                             | StdConstructor::AssertMatch
-                            | StdConstructor::RangeFull
                             | StdConstructor::Tagged(_)
                             | StdConstructor::EntryOccupied(_)
                             | StdConstructor::EntryVacant(_)

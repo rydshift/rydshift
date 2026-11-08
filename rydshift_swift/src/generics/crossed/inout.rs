@@ -107,17 +107,9 @@ impl Lowering<'_, '_> {
                 span,
                 &mut written,
             )?;
-            // Swift's compiler crashes on a closure that throws `Panic` written straight to a
-            // place of a generic type: it is held in a constant of its type first.
-            let held = self.fresh("crossed_back");
-            written.push(Statement::Let {
-                name: held.clone(),
-                ty: Some(self.ty(&instantiation.instantiated(declared), span)?),
-                value: Some(back),
-            });
             written.push(Statement::Assign {
                 target: place,
-                value: SwiftExpression::name(&held),
+                value: back,
             });
         }
         // Swift's compiler crashes on a closure made in a `defer`: what writes the place back,

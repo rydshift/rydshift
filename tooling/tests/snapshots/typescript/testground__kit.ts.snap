@@ -1,0 +1,688 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Cmp, some, panicArguments, panicLiteral, unwinding, RefRecord, deref, Ordering, Discriminant, Reverse, Iter, Location } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, Range, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/kit.rs", 77, 13);
+const panicSite1 = Location.at("tooling/testground/src/kit.rs", 132, 13);
+const panicSite2 = Location.at("tooling/testground/src/kit.rs", 135, 16);
+function dropGlue0(value: Tick): void {
+	drop_4(value);
+}
+function dropGlue1(value: Loud): void {
+	drop(value);
+}
+function dropGlue2(value: [Reverse<Loud>, number]): void {
+	dropGlue1(value[0][0]);
+}
+export type Loud = {
+	0: string;
+};
+export const Loud = {
+	name: function(self: Loud): string {
+		return self[0];
+	},
+	checked: function(self: Loud, present: boolean): Option<string> {
+		let v!: Arguments;
+		const args: [string] = [self[0]] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["check ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return present ? some(self[0]) : null;
+	},
+	longer: function(self: Loud, than: number | bigint): boolean {
+		let v!: Arguments;
+		const args: [string] = [self[0]] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["compare ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(self[0])), than);
+	}
+};
+export function clone(self: Loud): Loud {
+	return { 0: RefRecord.cloneShared<string>().clone(self[0]) } satisfies Loud;
+}
+export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [Str.Debug]);
+}
+export function assertFieldsAreEq(self: Loud): undefined {
+	return;
+}
+export function hash<__H>(self: Loud, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	return Str.Hash.hash(self[0], state);
+}
+export function cmp(self: Loud, other: Loud): OrderingType {
+	return Str.Ord.cmp(self[0], other[0]);
+}
+export function eq(self: Loud, other: Loud): boolean {
+	return {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}.eq(self[0], other[0]);
+}
+export function partialCmp(self: Loud, other: Loud): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function made(name: string): Loud {
+	let v!: Arguments;
+	const args: [string] = [name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["make ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: name } satisfies Loud;
+}
+export type Brittle = {
+	name: string;
+	panics: boolean;
+};
+export const Brittle = {
+	quiet: function(name: string): Brittle {
+		return {
+			name,
+			panics: false
+		} satisfies Brittle;
+	},
+	panicking: function(name: string): Brittle {
+		return {
+			name,
+			panics: true
+		} satisfies Brittle;
+	}
+};
+export function fmt2(self: Brittle, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Brittle", ["name", "panics"], [self.name, self.panics], [Str.Debug, Bool.Debug]);
+}
+export function assertFieldsAreEq2(self: Brittle): undefined {
+	return;
+}
+export function hash2<__H>(self: Brittle, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	Str.Hash.hash(self.name, state);
+	return Bool.Hash.hash(self.panics, state);
+}
+export function cmp2(self: Brittle, other: Brittle): OrderingType {
+	let patternValue: OrderingType = Str.Ord.cmp(self.name, other.name);
+	let matched: boolean = false;
+	if (!matched && true && patternValue === Ordering.Equal) {
+		matched = true;
+		return Bool.Ord.cmp(self.panics, other.panics);
+	}
+	let cmp5!: OrderingType;
+	if (!matched && (cmp5 = patternValue, true)) {
+		matched = true;
+		return cmp5;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function eq2(self: Brittle, other: Brittle): boolean {
+	return {
+		...Bool.PartialEq,
+		isEq: true
+	}.eq(self.panics, other.panics) && {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}.eq(self.name, other.name);
+}
+export function partialCmp2(self: Brittle, other: Brittle): Option<OrderingType> {
+	return some(cmp2(self, other));
+}
+export function default_(): Brittle {
+	print(Fmt.compose(["make default\n"], [], []));
+	return Brittle.quiet("default value");
+}
+export function clone2(self: Brittle): Brittle {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["clone ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return Brittle.quiet(self.name);
+}
+export function drop_2(self: Brittle): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (self.panics) {
+		let v2!: Arguments;
+		const args3: [string] = [self.name] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["drop ", " panics"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2, panicSite0);
+	}
+}
+var PANIC_ONCell: {
+	v: number;
+} | undefined;
+export function PANIC_ON(): {
+	v: number;
+} {
+	if (PANIC_ONCell === void 0) {
+		PANIC_ONCell = { v: 0 };
+	}
+	return PANIC_ONCell;
+}
+export type Cloned = {
+	0: number;
+};
+export function fmt3(self: Cloned, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Cloned", [self[0]], [U32.Debug]);
+}
+export function assertFieldsAreEq3(self: Cloned): undefined {
+	return;
+}
+export function hash3<__H>(self: Cloned, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	return U32.Hash.hash(self[0], state);
+}
+export function cmp3(self: Cloned, other: Cloned): OrderingType {
+	return U32.Ord.cmp(self[0], other[0]);
+}
+export function eq3(self: Cloned, other: Cloned): boolean {
+	return {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
+}
+export function partialCmp3(self: Cloned, other: Cloned): Option<OrderingType> {
+	return some(cmp3(self, other));
+}
+export function panicOn(value: number): undefined {
+	PANIC_ON().v = value;
+	return;
+}
+export function clone3(self: Cloned): Cloned {
+	const s: number = self[0];
+	let v!: number;
+	v = PANIC_ON().v;
+	if ({
+		...U32.PartialEq,
+		isEq: true
+	}.eq(s, v)) {
+		let v2!: Arguments;
+		const args: [number] = [self[0]] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["clone of ", " panics"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2, panicSite1);
+	}
+	let v3!: Arguments;
+	const args3: [number] = [self[0]] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["clone ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return { 0: U32.Add.add(self[0], 100, panicSite2) } satisfies Cloned;
+}
+export function drop_3(self: Cloned): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop cloned ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Tick = {
+	0: number;
+};
+export function fmt4(self: Tick, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Tick", [self[0]], [U8.Debug]);
+}
+export function assertFieldsAreEq4(self: Tick): undefined {
+	return;
+}
+export function hash4<__H>(self: Tick, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+	return U8.Hash.hash(self[0], state);
+}
+export function cmp4(self: Tick, other: Tick): OrderingType {
+	return U8.Ord.cmp(self[0], other[0]);
+}
+export function eq4(self: Tick, other: Tick): boolean {
+	return {
+		...U8.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
+}
+export function partialCmp4(self: Tick, other: Tick): Option<OrderingType> {
+	return some(cmp4(self, other));
+}
+export function drop_4(self: Tick): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function ticks(range: Range<number>): Tick[] {
+	return Iter.collectVec(Iter.map(range, (argument0) => {
+		return { 0: argument0 };
+	}), dropGlue0, {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Tick",
+		identity: "0bfd127cc32dd230684238183f76b188",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function mark(step: string): undefined {
+	let v!: Arguments;
+	const args: [string] = [step] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["after ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function get(self: Loud): string {
+	return self[0];
+}
+function later(): number {
+	print(Fmt.compose(["later\n"], [], []));
+	return 3;
+}
+export function main(): undefined {
+	let tmp!: Reverse<Loud> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const t: Reverse<Loud> = Reverse.new({ 0: "reverse temporary" } satisfies Loud);
+			tmp = t;
+			const args: [string] = [t[0][0]] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["temporary ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue1(tmp[0]);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue1(tmp[0]);
+				}
+			}
+		}
+	}
+	const _kept: Reverse<Loud> = Reverse.new({ 0: "reverse scoped" } satisfies Loud);
+	{
+		let unwound2 = false;
+		try {
+			mark("reverse scope");
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue1(_kept[0]);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue1(_kept[0]);
+			}
+		}
+	}
+	const held: Reverse<Loud> = Reverse.new({ 0: "reverse in tuple" } satisfies Loud);
+	let s!: number;
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			s = later();
+			live = false;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue1(held[0]);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue1(held[0]);
+				}
+			}
+		}
+	}
+	const pair: [Reverse<Loud>, number] = [held, s] satisfies [Reverse<Loud>, number];
+	let live2 = true;
+	{
+		let unwound5 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [number] = [pair[1]] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["pair ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			live2 = false;
+			dropGlue2(pair);
+			const vt = impl38;
+			const boxed: Dyn<{
+				"get"(arg0: unknown): string;
+			} & {
+				readonly drop_glue: {
+					"get"(arg0: unknown): string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+			}> = {
+				data: { 0: "boxed" } satisfies Loud,
+				layout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: false,
+					freeze: true,
+					name: "testground::kit::Loud",
+					identity: "9a9c959339e2d14ff422fa11ae43a275",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt,
+					drop_glue: vt,
+					[Dyn.DROP_GLUE]: dropGlue1
+				}
+			};
+			let live3 = true;
+			{
+				let unwound4 = false;
+				try {
+					let v3!: Arguments;
+					const dyn: Dyn<{
+						"get"(arg0: unknown): string;
+					} & {
+						readonly drop_glue: {
+							"get"(arg0: unknown): string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+					}> = deref(boxed);
+					const args5: [string] = [dyn.vtable.get(dyn.data)] satisfies [string];
+					const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["boxed ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					live3 = false;
+					Dyn.drop(boxed);
+					return;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live3) {
+							Dyn.drop(boxed);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live3) {
+							Dyn.drop(boxed);
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live2) {
+					dropGlue2(pair);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live2) {
+					dropGlue2(pair);
+				}
+			}
+		}
+	}
+}
+export const impl0 = { clone: (arg0: Loud, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl1 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl6 = { eq: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl3 = { hash: <__H>(arg0: Loud, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export const impl7 = { partialCmp: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl4 = { cmp: (arg0: Loud, arg1: Loud) => {
+	return cmp(arg0, arg1);
+} };
+export const impl10 = { fmt: (arg0: Brittle, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl15 = { eq: (arg0: Brittle, arg1: Brittle, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl12 = { hash: <__H>(arg0: Brittle, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash2(arg0, arg1, drop0);
+} };
+export const impl16 = { partialCmp: (arg0: Brittle, arg1: Brittle, _at?: Location) => {
+	return partialCmp2(arg0, arg1);
+} };
+export const impl13 = { cmp: (arg0: Brittle, arg1: Brittle) => {
+	return cmp2(arg0, arg1);
+} };
+export const impl18 = { default: () => {
+	return default_();
+} };
+export const impl19 = { clone: (arg0: Brittle, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl21 = { fmt: (arg0: Cloned, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl26 = { eq: (arg0: Cloned, arg1: Cloned, _at?: Location) => {
+	return eq3(arg0, arg1);
+} };
+export const impl23 = { hash: <__H>(arg0: Cloned, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash3(arg0, arg1, drop0);
+} };
+export const impl27 = { partialCmp: (arg0: Cloned, arg1: Cloned, _at?: Location) => {
+	return partialCmp3(arg0, arg1);
+} };
+export const impl24 = { cmp: (arg0: Cloned, arg1: Cloned) => {
+	return cmp3(arg0, arg1);
+} };
+export const impl28 = { clone: (arg0: Cloned, _at?: Location) => {
+	return clone3(arg0);
+} };
+export const impl30 = { fmt: (arg0: Tick, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl35 = { eq: (arg0: Tick, arg1: Tick, _at?: Location) => {
+	return eq4(arg0, arg1);
+} };
+export const impl32 = { hash: <__H>(arg0: Tick, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+	return hash4(arg0, arg1, drop0);
+} };
+export const impl36 = { partialCmp: (arg0: Tick, arg1: Tick, _at?: Location) => {
+	return partialCmp4(arg0, arg1);
+} };
+export const impl33 = { cmp: (arg0: Tick, arg1: Tick) => {
+	return cmp4(arg0, arg1);
+} };
+export const impl38 = { get: (arg0: Loud, caller0?: Location) => {
+	return get(arg0);
+} };

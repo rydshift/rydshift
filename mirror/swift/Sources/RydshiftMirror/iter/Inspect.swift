@@ -3,9 +3,9 @@ public final class InspectIter<Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
     override var inPlaceImpl: VecBuffer? { source.inPlace }
 
-    let source: Iter<Item>
-    let inspector: (Item) throws(Panic) -> Void
-    let remaking: Owning<Item, Void>?
+    var source: Iter<Item>
+    var inspector: (Item) throws(Panic) -> Void
+    var remaking: Owning<Item, Void>?
 
     init(_ source: Iter<Item>, _ inspector: @escaping (Item) throws(Panic) -> Void) {
         self.source = source

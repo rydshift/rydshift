@@ -164,7 +164,7 @@ fn held_text(value: SwiftExpression, source: &Type) -> Option<SwiftExpression> {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => None,

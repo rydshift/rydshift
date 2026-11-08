@@ -9,7 +9,10 @@ function counting(): { copies: number[]; owned: ToOwned<number[], number[]> } {
 	const copies: number[] = [];
 	return {
 		copies,
-		owned: { toOwned: (value) => { copies.push(value.length); return [...value]; }, borrow: (owned) => owned },
+		owned: {
+			toOwned: (value) => { copies.push(value.length); return [...value]; },
+			owned_0: { borrow: (owned) => owned },
+		},
 	};
 }
 

@@ -2,12 +2,12 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::TableGroup;
-use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
+use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -19,6 +19,10 @@ use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::iterator::IterMethod;
 use super::super::types::boxed_mutable_reference;
 use crate::index::CrateIndex;
+
+mod proofs;
+
+use proofs::collection_proofs;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The glue a keyed collection `output` built from values drops the values with that an
@@ -248,7 +252,10 @@ impl<'a> TsCodegen<'_, 'a> {
             // A map by value drops what it still holds as it drops.
             CollectionFunction::IntoIter(
                 kind @ (CollectionKind::HashMap | CollectionKind::BTreeMap),
-            ) => {
+            ) if arguments
+                .first()
+                .is_some_and(|held| !matches!(held.ty, Type::Reference { .. })) =>
+            {
                 if let Some(table) = arguments.first() {
                     values.extend(self.map_by_value_glue(kind, &table.ty));
                 }
@@ -257,11 +264,29 @@ impl<'a> TsCodegen<'_, 'a> {
             // A deque or a heap by value gives up an iterator that holds its buffer.
             CollectionFunction::IntoIter(
                 kind @ (CollectionKind::VecDeque | CollectionKind::BinaryHeap),
+            ) if matches!(
+                output,
+                Type::Std(StdType::Iterated(StdIterator::Owning(owner)), _)
+                    if (*owner == Owner::VecDeque && kind == CollectionKind::VecDeque)
+                        || (*owner == Owner::BinaryHeap && kind == CollectionKind::BinaryHeap)
+            ) =>
+            {
+                values.extend(
+                    output
+                        .iterator_item()
+                        .and_then(|item| self.drop_function(item)),
+                );
+                (kind, CollectionMethod::IntoIter)
+            }
+            CollectionFunction::IntoIter(
+                kind @ (CollectionKind::HashMap
+                | CollectionKind::BTreeMap
+                | CollectionKind::VecDeque),
             ) if arguments
                 .first()
-                .is_some_and(|held| !matches!(held.ty, Type::Reference { .. })) =>
+                .is_some_and(|held| matches!(held.ty, Type::Reference { mutable: true, .. })) =>
             {
-                (kind, CollectionMethod::IntoIter)
+                (kind, CollectionMethod::IterMut)
             }
             CollectionFunction::IntoIter(kind) => match arguments
                 .first()
@@ -274,7 +299,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 None => (kind, CollectionMethod::Iter),
             },
-            // A deque reads the position it is indexed at as a number.
+            // A deque reads the position it is indexed at as the program holds it.
             CollectionFunction::Index(kind) => {
                 values = self.indexed_operands(std::mem::take(&mut values), arguments);
                 values = self.borrowed_keys(values, arguments);
@@ -361,31 +386,6 @@ impl<'a> TsCodegen<'_, 'a> {
             values,
         )
     }
-}
-
-/// The records a hash map or set is built with: its keys' `Hash`, then their `PartialEq`, then
-/// what makes its hasher's state and its hashers, whatever order the impl's bounds name them in.
-fn collection_proofs(function: CollectionFunction, proofs: &[Proof]) -> Vec<&Proof> {
-    if matches!(
-        function,
-        CollectionFunction::From(CollectionKind::HashMap | CollectionKind::HashSet)
-            | CollectionFunction::Collect(CollectionKind::HashMap | CollectionKind::HashSet)
-    ) {
-        return [
-            StdTrait::Hash,
-            StdTrait::PartialEq,
-            StdTrait::Default,
-            StdTrait::BuildHasher,
-        ]
-        .into_iter()
-        .flat_map(|trait_id| {
-            proofs
-                .iter()
-                .filter(move |proof| proof.trait_ref.trait_id == TraitId::Std(trait_id))
-        })
-        .collect();
-    }
-    proofs.iter().collect()
 }
 
 fn boxed_output(output: &Type, index: &CrateIndex<'_>) -> bool {

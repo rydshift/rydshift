@@ -4,7 +4,7 @@ use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
-use super::{ERASED_UNBOUND, Instantiation, Toward, tracks};
+use super::{ERASED_UNBOUND, Instantiation, Toward};
 use crate::body::Lowering;
 use crate::body::locations::std_location;
 use crate::runtime::{Runtime, owning_of, panics};
@@ -85,8 +85,9 @@ impl Lowering<'_, '_> {
             );
         }
         // The caller's side of an erased parameter takes the locations only where it tracks.
-        let source_located = located && (toward == Toward::Caller || tracks(instantiated));
-        let target_located = located && (toward == Toward::Callee || tracks(instantiated));
+        let instantiated_located = self.module.takes_locations(instantiated);
+        let source_located = located && (toward == Toward::Caller || instantiated_located);
+        let target_located = located && (toward == Toward::Callee || instantiated_located);
         let mut taken = Vec::new();
         let mut body = Vec::new();
         let mut handed = Vec::new();
@@ -149,12 +150,16 @@ impl Lowering<'_, '_> {
             return Some(owning_of(function));
         };
         let (from, _) = self.sides(declared, instantiation, toward, span)?;
-        Some(target.member("adapted").call(vec![SwiftExpression::Closure {
-            params: vec![(adapted, from)],
-            throws: None,
-            output: signature,
-            body: vec![Statement::Return(Some(function))],
-        }]))
+        Some(
+            target
+                .member("adapted")
+                .call(vec![SwiftExpression::Closure {
+                    params: vec![(adapted, from)],
+                    throws: None,
+                    output: signature,
+                    body: vec![Statement::Return(Some(function))],
+                }]),
+        )
     }
 
     /// `value`, a `&mut` of a place of `declared`, as one of the side `toward`: a `MutRef` that

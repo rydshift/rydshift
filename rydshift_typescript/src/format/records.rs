@@ -34,21 +34,22 @@ impl<'a> TsCodegen<'_, 'a> {
         bound: &Proof,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        let mut record = self.fmt_record_of(bound, span)?;
-        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) {
-            record = match bound.trusted {
-                TrustedCapability::Yes => self.js.object_with_spread(
+        let record = self.fmt_record_of(bound, span)?;
+        let record = self.unspecialized_display(bound, record);
+        // The `Debug` of an iterator Rust's `Zip` reads by position says so, for the `Zip` generic
+        // code makes of it; one a bound hands says what its caller handed.
+        Some(
+            if matches!(bound.trusted, TrustedCapability::Yes)
+                && bound.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug))
+            {
+                self.js.object_with_spread(
                     record,
                     [("trustedRandomAccess".to_string(), self.js.bool(true))],
-                ),
-                TrustedCapability::No => self.js.object_with_spread(
-                    record,
-                    [("trustedRandomAccess".to_string(), self.js.bool(false))],
-                ),
-                TrustedCapability::Handed => record,
-            };
-        }
-        Some(self.unspecialized_display(bound, record))
+                )
+            } else {
+                record
+            },
+        )
     }
 
     /// `record`, the record `bound` proves, without the `to_string` of its referent's or its
@@ -124,7 +125,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.trait_record(bound, span);
         }
         if let Type::Reference { mutable, pointee } = &bound.trait_ref.self_ty
-            && let [nested] = bound.nested.as_slice()
+            && let [nested] = bound.nested.as_ref()
             && nested.trait_ref.trait_id == bound.trait_ref.trait_id
         {
             let record = self.fmt_record_for_bound(nested, span)?;

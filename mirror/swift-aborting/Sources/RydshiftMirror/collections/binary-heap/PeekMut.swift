@@ -4,13 +4,24 @@
 /// them until the guard drops, so a guard that never drops leaves the heap holding the greatest
 /// alone. Its drop puts them back and sifts the greatest down, where it was lent mutably.
 public final class PeekMut<T> {
-    let heap: BinaryHeap<T>
+    var heap: BinaryHeap<T>
     /// The heap's whole array, set aside while the greatest is lent mutably: the heap holds a
     /// copy of the greatest alone, and nothing is copied either way.
     var setAside: [T]?
 
     init(_ heap: BinaryHeap<T>) {
         self.heap = heap
+    }
+
+    public func replace(with other: PeekMut<T>) -> PeekMut<T> {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: PeekMut<T>) {
+        if self === other { return }
+        Swift.swap(&heap, &other.heap)
+        Swift.swap(&setAside, &other.setAside)
     }
 
     /// `Deref`: the greatest element.

@@ -10,13 +10,23 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::ordering::TraitMethod;
 
+/// A range a standard call takes by value, held where the call drops it once it returns: the
+/// local that holds it, the flag set once it does, and its type.
+pub(crate) struct ConsumedRange {
+    held: String,
+    live: String,
+    ty: Type,
+}
+
 impl<'a> TsCodegen<'_, 'a> {
     /// A call of a method of `RangeBounds` through the record of the impl `proofs` begins with.
-    /// `contains` is the trait's own, handed the `PartialOrd` of the start with the item and of
-    /// the item with the end, which follow.
+    /// `contains` is handed the `PartialOrd` of the start with the item and of the item with the
+    /// end, then the `PartialEq` of each, which follow: the trait's own reads the first two, and
+    /// an impl's own takes them all.
     pub(super) fn range_bounds_call(
         &self,
         method: RangeBoundsMethod,
@@ -41,20 +51,18 @@ impl<'a> TsCodegen<'_, 'a> {
             RangeBoundsMethod::StartBound => TraitMethod::StartBound,
             RangeBoundsMethod::EndBound => TraitMethod::EndBound,
             RangeBoundsMethod::Contains => {
-                let (Some(item), Some(start), Some(end)) = (
-                    values.next(),
-                    proofs
-                        .get(1)
-                        .and_then(|proof| self.trait_record(proof, span)),
-                    proofs
-                        .get(2)
-                        .and_then(|proof| self.trait_record(proof, span)),
-                ) else {
+                let comparisons: Option<Vec<_>> = proofs.get(1..5).and_then(|compared| {
+                    compared
+                        .iter()
+                        .map(|proof| self.trait_record(proof, span))
+                        .collect()
+                });
+                let (Some(item), Some(comparisons)) = (values.next(), comparisons) else {
                     return self.rejected(span, "rydshift: `contains` without its comparisons");
                 };
                 return self.js.call(
                     self.runtime_member(RuntimeValue::Bound, "contains"),
-                    [range, record, item, start, end],
+                    [range, record, item].into_iter().chain(comparisons),
                 );
             }
         };
@@ -130,5 +138,69 @@ impl<'a> TsCodegen<'_, 'a> {
         let ends = proof.trait_ref.arguments.first().cloned();
         let ty = Type::Std(StdType::Range, ends.into_iter().collect());
         self.runtime_index(range, &ty)
+    }
+
+    /// `value`, of `ty`, a range the standard call being lowered takes by value: one with glue is
+    /// held in a local the call drops once it returns, as Rust's drops it at the end of the call.
+    pub(crate) fn consumed_range(&self, value: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
+        if !self.needs_drop(ty) || self.consumed_ranges.borrow().is_none() {
+            return value;
+        }
+        let held = self.temp("consumed");
+        let live = self.temp("consumedLive");
+        self.push(
+            self.js
+                .let_decl(&held, Some(self.compile_type(ty)), None, false),
+        );
+        self.push(
+            self.js
+                .let_decl(&live, None, Some(self.js.bool(false)), false),
+        );
+        let made = self.js.sequence([
+            self.js.assign(self.js.target_ident(&held), value),
+            self.js
+                .assign(self.js.target_ident(&live), self.js.bool(true)),
+            self.js.ident(&held),
+        ]);
+        if let Some(open) = self.consumed_ranges.borrow_mut().as_mut() {
+            open.push(ConsumedRange {
+                held,
+                live,
+                ty: ty.clone(),
+            });
+        }
+        made
+    }
+
+    /// `lower`, which lowers a standard call, with the ranges it takes by value dropped once
+    /// the call returns, or as a panic of it unwinds.
+    pub(crate) fn consuming_ranges(
+        &self,
+        lower: impl FnOnce() -> JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        let outer = self.consumed_ranges.replace(Some(Vec::new()));
+        let called = lower();
+        let consumed = self.consumed_ranges.replace(outer).unwrap_or_default();
+        let releases: Vec<_> = consumed
+            .iter()
+            .rev()
+            .filter_map(|range| {
+                let drop = self.drop_statement(&range.ty, self.js.ident(&range.held))?;
+                Some(
+                    self.js
+                        .if_stmt(self.js.ident(&range.live), vec![drop], None),
+                )
+            })
+            .collect();
+        if releases.is_empty() {
+            return called;
+        }
+        self.js.call(
+            self.runtime_member(RuntimeValue::Bound, "consuming"),
+            [
+                self.js.arrow_expr(Vec::<JsParam<'a>>::new(), called),
+                self.js.arrow(Vec::new(), None, releases),
+            ],
+        )
     }
 }

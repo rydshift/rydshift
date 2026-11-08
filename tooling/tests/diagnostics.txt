@@ -18,6 +18,24 @@ environment: rydshift: cannot write {}: {error}
 environment: rydshift: cargo compiles the binary `{}` of an island as no `bin`
 environment: rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}
 environment: rydshift: the Swift back end hosts islands on macOS on x86_64 and aarch64, and this is {os} on {arch}
+environment: rydshift: rustc does not know the island's target `{triple}`: {error}
+environment: rydshift: rustc's specification of `{triple}` is not an object
+environment: rydshift: RUSTFLAGS is not text, which cargo reads it as
+environment: rydshift: cannot run cargo to build the island's standard library: {error}
+environment: rydshift: cannot run {what}: {error}
+environment: rydshift: cargo said of the island's standard library what is no message of its: {error}
+environment: rydshift: the WASI import `{name}` takes a pointer, and wasi-libc declares no width for it
+environment: rydshift: the back end `{name}` has no islands
+environment: rydshift: the standard library calls the WASI import `{name}` with {} arguments, and wasi-libc declares {}
+environment: rydshift: the standard library declares a parameter of the WASI import `{name}` as `{other}`, and wasi-libc as {}
+environment: rydshift: the standard library declares the WASI import `{name}` with {} parameters, and wasi-libc with {}
+environment: rydshift: the standard library of {triple} could not be built to panic as `{}`
+environment: rydshift: the standard library passes `{part}` to the WASI import `{name}` as other than an `i32`
+environment: rydshift: the standard library vendors {} versions of the `wasip1` crate, where the island's bindings widen one
+environment: rydshift: the standard library's `wasip1` crate has no imports of `{MODULE}`
+environment: rydshift: the standard library's `wasip1` crate narrows a pointer the island's bindings do not widen
+environment: rydshift: wasi-libc declares an argument of WASI as `{declaration}`, which the island's bindings have no width for
+environment: rydshift: wasi-libc's `__wasilibc_real.c` declares no import of `{MODULE}`
 environment: rydshift: no plugin of the back end `{name}` is installed: install it with `cargo rydshift install <crate>`
 environment: rydshift: no plugin of the back end `{name}` is in {} ({PLUGIN_DIR_ENV}): it is looked for at {}
 environment: rydshift: the back end `{}` {} is built against rydshift_ir {}, and the driver against {IR_VERSION}
@@ -25,7 +43,6 @@ environment: rydshift: the back end at {} cannot be waited on: {error}
 environment: rydshift: the back end at {} failed ({}): {}
 environment: rydshift: the back end compiles islands for `{}`, which rustc does not know: {error}
 environment: rydshift: the build names no back end: set `backend = "<name>"` in rydshift.toml, or pass `--backend <name>`
-environment: rydshift: the driver was run without the home the launcher keeps its plugins in: run it through `cargo rydshift`, or name the plugin of `{name}` with {PLUGIN_ENV}
 environment: rydshift: the driver {VERSION} could not be installed into {}
 environment: rydshift: the island at {} cannot be read: {malformed}
 environment: rydshift: the island is not compiled with the overflow checks and debug assertions the crate was analysed with
@@ -51,21 +68,26 @@ internal: rydshift: `Location::caller` without its caller location
 internal: rydshift: `Ord::clamp` without its caller location
 internal: rydshift: `deref` of a `Cow` without the `ToOwned` it borrows by
 internal: rydshift: a `#[track_caller]` function as a value without its caller location
+internal: rydshift: a `NonZero` operator the standard library does not have
 internal: rydshift: a `NonZero` without the integer it holds
 internal: rydshift: a `Zip` iterator's `Debug` without its pair of item types
 internal: rydshift: a `Zip` iterator's `Debug` without both item types
 internal: rydshift: a method of `Cow` called on no `Cow`
-internal: rydshift: a mutable borrow of an object of the runtime's that takes nothing back in place was lent to an island
 internal: rydshift: a value with a kept destructor has no captured values
+internal: rydshift: a `Sum` or `Product` of a type the standard library has none for
+internal: rydshift: a resolved standard-library pattern has no constructor
+internal: rydshift: a resolved standard `io::Write` impl has no runtime record
 internal: rydshift: a collection made without the layout it grows by
+internal: rydshift: a comparison came as an operator trait
 internal: rydshift: a hash map built without the layout it grows by
 internal: rydshift: a dynamic layout query without its value
 internal: rydshift: a layout query without its type layout
+internal: rydshift: a layout query without its value
+internal: rydshift: a read of a field its variant does not declare
+internal: rydshift: Layout::array without its element count
 internal: rydshift: a Layout query without its layout
 internal: rydshift: a mismatched Layout query
 internal: rydshift: a mismatched type layout query
-internal: rydshift: a mutable asserted field of another type
-internal: rydshift: a mutable asserted field of nothing
 internal: rydshift: a shared pin made of what is no pin
 internal: rydshift: a trait object made as a type that holds none
 internal: rydshift: a conversion that clones without the `Clone` it clones by
@@ -101,6 +123,8 @@ internal: rydshift: a panic without its caller location
 internal: rydshift: an `AssertUnwindSafe` future without its held future's impl
 internal: rydshift: an async body that is no coroutine
 internal: rydshift: an object of a trait of the standard library's as one of the crate's
+internal: rydshift: an integer's shift by what is not an integer
+internal: rydshift: an operator's protocol asked of a trait that overloads no operator
 internal: rydshift: the witness of a reference of what is no reference
 internal: rydshift: an async body keeps `{local}` across a suspension with no Swift type to save it as
 internal: rydshift: a flag of what an async body owns with no value
@@ -126,7 +150,6 @@ internal: rydshift: Into::into without its proof
 internal: rydshift: IntoFuture::into_future without a value
 internal: rydshift: IntoIterator call without a value
 internal: rydshift: Iterator::try_fold and try_for_each support Option and Result residuals
-internal: rydshift: ManuallyDrop without a value
 internal: rydshift: Option without a payload type
 internal: rydshift: Option::unzip takes a pair
 internal: rydshift: `black_box` without a value
@@ -170,6 +193,8 @@ internal: rydshift: a comparison of handles was handed one
 internal: rydshift: a compound assignment of a comparison
 internal: rydshift: a compound assignment of other than two operands
 internal: rydshift: a conversion without what it converts or to what
+internal: rydshift: a conversion lowered for another method
+internal: rydshift: a type parameter taken as `Owning` is no named type
 internal: rydshift: a crate that links others was handed over without where they are kept
 internal: rydshift: a destructor the crate does not have
 internal: rydshift: a displayed panic without its `Display` impl
@@ -267,6 +292,7 @@ internal: rydshift: a trait without its bound of `Self`
 internal: rydshift: a tuple pattern of a field the tuple lacks
 internal: rydshift: a tuple pattern of what is no tuple
 internal: rydshift: a type of the crate's the Swift back end cannot name
+internal: rydshift: a type of the crate's the Swift back end cannot find
 internal: rydshift: a type the symbol table does not name
 internal: rydshift: a union is translated only where its values stay in an island
 internal: rydshift: a value of a type the crate does not declare
@@ -311,7 +337,6 @@ internal: rydshift: an iterator's `Debug` without its source type
 internal: rydshift: an iterator method generated as a source of iterators
 internal: rydshift: an iterator method without its iterator
 internal: rydshift: an iterator method without the impl it handles its items by
-internal: rydshift: an iterator object without its Iterator proof
 internal: rydshift: an operation on a value was handed none
 internal: rydshift: an operator trait without its method
 internal: rydshift: an operator with other than two operands
@@ -406,6 +431,7 @@ internal: rydshift: scoped value is missing
 internal: rydshift: selected enclosing bound is not declared
 internal: rydshift: selected impl has no identity
 internal: rydshift: selected standard trait proof has no runtime record
+internal: rydshift: a selected standard array `Default` has a generic length
 internal: rydshift: standard trait method without its proof
 internal: rydshift: str::parse has no FromStr proof
 internal: rydshift: str::parse into a type with no FromStr
@@ -417,6 +443,8 @@ internal: rydshift: the back end answered a request for {asked} with something e
 internal: rydshift: the back end at {} answered what is not an answer: {error}
 internal: rydshift: the back end declares no `{value}` for `{key}`, which a scope set it to
 internal: rydshift: the back end says a pointer is {} bits on `{}`, where rustc says it is {}
+internal: rydshift: the back end compiles islands for `{}` as `{base}` with {}-bit pointers, which the driver cannot make: {why}
+internal: rydshift: a flag of the island cannot be written as cargo's configuration: {error}
 internal: rydshift: the back end's input was not opened
 internal: rydshift: the build named no plugin in {PLUGIN_ENV}
 internal: rydshift: the discriminant of this type is not an integer
@@ -459,7 +487,6 @@ internal: rydshift: a `BuildHasher` whose hasher has no proof of `Hasher`
 internal: rydshift: a method `BuildHasher` does not declare
 internal: rydshift: this method dispatches before its impl
 internal: rydshift: `ToOwned` has no `Owned`
-internal: rydshift: `to_mut` without its `Cow`
 internal: rydshift: `deref` without its `Cow`
 internal: rydshift: `Cow::from` without its value
 internal: rydshift: a method of `RangeBounds` without its range
@@ -498,7 +525,6 @@ internal: rydshift: {} were not classified before resolution; this is a bug in r
 internal: rydshift: a binding that throws gives no `Result`
 internal: rydshift: a callback argument the resolver never hands on
 internal: rydshift: a callback that is not a function
-internal: rydshift: a feature's token is handed to the platform
 internal: rydshift: a field of a type whose fields are not named
 internal: rydshift: a host call without its operands
 internal: rydshift: a host operation on an object without it
@@ -510,11 +536,9 @@ internal: rydshift: a union without variants
 internal: rydshift: a value the platform gives that has no conversion here
 internal: rydshift: an enumeration without its variants
 internal: rydshift: exceptions without their variants
-internal: rydshift: the platform gives a union with a variant that cannot be told apart
 internal: rydshift: what only a binding gives is handed to the platform
 internal: rydshift: an operation's arguments are handed other than as a call's last operand
 internal: rydshift: a worker spawned without its function
-internal: rydshift: a worker's function is in no module of the crate
 internal: rydshift: the arguments of a template are not the array `format_args!` makes
 internal: rydshift: a placeholder of a template names no argument
 internal: rydshift: an argument of a template is not one `format_args!` makes
@@ -602,16 +626,7 @@ internal: rydshift: a call of a value that is no call of a value
 internal: rydshift: a callable type parameter reached body lowering without being erased
 internal: rydshift: a float literal reached Swift lowering with a non-float type
 internal: rydshift: a scalar literal reached Swift lowering with a mismatched type
-internal: rydshift: the Swift back end does not translate a compound assignment of this type
-internal: rydshift: the Swift back end does not translate an operator of this type
-internal: rydshift: the Swift back end does not translate arithmetic of this type
-internal: rydshift: the Swift back end does not translate this operator
-internal: rydshift: the Swift back end does not translate this operator of `bool`
-internal: rydshift: the Swift back end does not translate this operator of floats
 internal: rydshift: an `if let` condition reached value lowering after pattern lowering
-internal: rydshift: the Swift back end does not translate the rest of a slice pattern that is no binding
-internal: rydshift: a `yield` outside a coroutine body is not supported
-internal: rydshift: the Swift back end does not translate a pattern that moves a part with a destructor out of this place
 internal: rydshift: a direct mutable slice borrow reached value lowering after lending
 internal: rydshift: mutable slice lowering received a type other than a vector, array or slice
 internal: rydshift: built-in dereference lowering received neither a reference, box nor trait object
@@ -729,7 +744,6 @@ internal: rydshift: a binary entry the crate does not declare
 internal: rydshift: a pattern that reads no value had no spilled value
 internal: rydshift: a binding's call without its caller location
 internal: rydshift: a binding by mutable reference was not lowered as a pattern
-internal: rydshift: an unwitnessed bound `{}` reached witness generation
 internal: rydshift: a droppable callable parameter was not classified as owning
 internal: rydshift: a type declares a destructor that is in no impl of the crate's
 internal: rydshift: a generic type's concrete glue runs when its declared glue does not
@@ -753,10 +767,8 @@ internal: rydshift: `Option::as_deref_mut` without its `DerefMut` impl
 internal: rydshift: `Option::iter_mut` without an option
 internal: rydshift: `Result::as_mut` without a result
 internal: rydshift: a result without both of its parts
-internal: rydshift: a `Cow` dereference without its `ToOwned`
 internal: rydshift: an iterator capability without the proof of its impl
 internal: rydshift: a heterogeneous range comparison without both impls
-internal: rydshift: a `ToOwned` impl without its owned type's `Borrow` impl
 internal: rydshift: a gathering iterator method without two outputs
 internal: rydshift: a gathering iterator method without its item
 internal: rydshift: an unzip without a pair item
@@ -775,12 +787,15 @@ internal: rydshift: a layout a call of a trait's method hands, read where nothin
 internal: rydshift: what this calls is handed whole the layout of a type with `{written}` in it, which a crate that calls it cannot rebuild to hand on
 internal: rydshift: `mem::discriminant` without its type layout
 internal: rydshift: the TypeScript back end does not translate {}
-internal: rydshift: the Swift back end does not translate a cast of this type
 internal: rydshift: io::Error constructor without its error
 internal: rydshift: io::Error constructor without its Into proof
 internal: rydshift: a call of `std::panic` without its argument
 internal: rydshift: a caught panic in a crate that reaches no `String`
 internal: rydshift: `deref` without its `AssertUnwindSafe`
+internal: rydshift: `deref_mut` without its `AssertUnwindSafe`
+internal: rydshift: `as_deref_mut` without its `DerefMut` proof
+internal: rydshift: the selected `DerefMut` impl is unavailable
+internal: rydshift: an iterator partition without an item type
 internal: rydshift: a panic without its message
 internal: rydshift: `type_id` without its trait object
 internal: rydshift: a map by value without the types of its keys and values
@@ -797,14 +812,9 @@ internal: rydshift: a function value reached Swift lowering without its indexed 
 internal: rydshift: a trait function value reached generic function lowering
 internal: rydshift: an erased callable argument reached Swift lowering without a callable signature
 internal: rydshift: borrowed callable lowering received a non-reference
-internal: rydshift: a function-trait-object coercion reached Swift lowering without a callable signature
-internal: rydshift: a function-trait-object coercion named a non-function trait
 internal: rydshift: an array unsized to a slice behind other than a pointer or a cell
-internal: rydshift: a function-object coercion reached Swift lowering outside its box, reference, Rc or pinned-box representation
 internal: rydshift: a lent future reached owned future construction
 internal: rydshift: a borrowed future object without a mutable-reference target
-internal: rydshift: a future-object coercion outside a box, `Rc` or reference
-internal: rydshift: an `Rc` of a future coerced to other than an `Rc` of an object
 internal: rydshift: a parameter taken as a function without the bound that erases it
 internal: rydshift: a function value crossing generic code that is no function
 internal: rydshift: function trait object has no function trait
@@ -862,7 +872,6 @@ internal: rydshift: a struct crossing generic code that is no struct
 internal: rydshift: a function value handed to the library without what it takes
 internal: rydshift: a box of a function that is no `Owning` of the runtime's
 internal: rydshift: a copied closure has no clone
-internal: rydshift: a closure that owns a value with a destructor, handed to an impl or a trait whose parameter it is
 internal: rydshift: a non-primitive binary operator without its trait proof
 internal: rydshift: a non-primitive unary operator without its trait proof
 internal: rydshift: a direct compound assignment was not primitive
@@ -883,11 +892,15 @@ internal: rydshift: a standard trait-object supertrait traversal is not Error fo
 internal: rydshift: a ToOwned impl's Owned type lacks its Borrow proof
 internal: rydshift: a standard FromStr proof has a self type outside rustc's supported primitives, String and NonZero integers
 internal: rydshift: a vector's Clone proof lacks its element's
+internal: rydshift: a trait object of the crate's made without its value's layout
+internal: rydshift: a trait object's type that is no existential of its protocol
+internal: rydshift: a boxed slice's Clone proof lacks its element's
+internal: rydshift: a comparison of `contains` without the equality it extends
 internal: rydshift: a standard Into proof lacks its nested From proof
 internal: rydshift: a standard TryInto proof lacks its nested TryFrom proof
 internal: rydshift: rustc produced a trait-object upcast outside a box, an Rc, a reference or Pin wrappers
 internal: rydshift: a projection has no proof among the item's bounds
-internal: rydshift: a fielded trait-object coercion passed the resolver without a local destructor-free struct
+internal: rydshift: a fielded trait-object coercion passed the resolver without a local struct
 internal: rydshift: a standard associated-type bound is not one of the runtime's declared bounds
 internal: rydshift: a parsed standard trait unexpectedly declares an associated constant
 internal: rydshift: a trait-object coercion passed the resolver with an unsupported principal
@@ -904,8 +917,67 @@ internal: rydshift: a `yield` outside the body of a coroutine, which every corou
 internal: rydshift: a loop over an iterator of the crate's without the impl that steps it
 internal: rydshift: the standard library's iterator of an iterator of the crate's that is no `&mut` or box of one
 internal: rydshift: the standard library's iterator of an iterator of the crate's without the impl it steps
-internal: rydshift: a split by a closure that holds values a clone copies, which no owning closure handed to the standard library reaches
 internal: rydshift: an associated constant of an impl of a trait that declares none
 internal: rydshift: `Try::from_output` without one value
 internal: rydshift: an `Any::type_id` call reached Swift without its proof
 internal: rydshift: a selected standard `From` impl reached no conversion lowering
+internal: rydshift: `Result::unwrap_or_default` called on no result
+internal: rydshift: a `Pin` comparison without its other pointer
+internal: rydshift: a `Pin` impl without the proof of its bound
+internal: rydshift: a borrowed collection query without its key
+internal: rydshift: a borrowed collection query without its trait record
+internal: rydshift: a borrowed tree query without its key
+internal: rydshift: a boxed direct conformer without the proof of its impl
+internal: rydshift: a compared `Pin` without its pinned type
+internal: rydshift: a copied enum with no variant
+internal: rydshift: a copied struct with no variant
+internal: rydshift: a copied type the crate does not declare
+internal: rydshift: a copied type whose fields the crate does not hold
+internal: rydshift: a deque's `Index` impl without its element
+internal: rydshift: a derived Copy impl without its field's proof
+internal: rydshift: a destructor's const argument has no kind
+internal: rydshift: a destructor's impl of a const parameter its type does not take
+internal: rydshift: a direct protocol conformer converted outside a binding operand
+internal: rydshift: a direct protocol conformer was given as a binding output
+internal: rydshift: a function-object coercion reached Swift lowering outside its box, reference, shared pointer or pinned-box representation
+internal: rydshift: a future-object coercion outside a box, shared pointer or reference
+internal: rydshift: a hash map's `Index` impl without a borrowed key
+internal: rydshift: a hash map's `Index` impl without its key's `Borrow` proof
+internal: rydshift: a hash map's `Index` impl without its query's `Hash` proof
+internal: rydshift: a hash map's `Index` impl without its query's equality proof
+internal: rydshift: a hash map's `Index` impl without its state's `BuildHasher` proof
+internal: rydshift: a hash map's `Index` impl without its types
+internal: rydshift: a hashed call of another collection
+internal: rydshift: a map's `Index` impl without a borrowed key
+internal: rydshift: a proof without the proof of a supertrait its bound declares
+internal: rydshift: a recursive web conversion without its root
+internal: rydshift: a recursive web type without its root
+internal: rydshift: reserved drop glue has no declaration slot
+internal: rydshift: a shared pointer to a future coerced to another kind of pointer
+internal: rydshift: a shared pointer to a future object without its object type
+internal: rydshift: a tree map's `Index` impl without a borrowed key
+internal: rydshift: a tree map's `Index` impl without its key's `Borrow` proof
+internal: rydshift: a tree map's `Index` impl without its query's `Ord` proof
+internal: rydshift: a tree map's `Index` impl without its types
+internal: rydshift: a tuple extended by a non-tuple item
+internal: rydshift: a tuple extension without its operands
+internal: rydshift: a tuple's `Extend` without each field's impl
+internal: rydshift: a tuple's `FromIterator` without each field's impl
+internal: rydshift: a value lacks a const argument of its destructor impl
+internal: rydshift: a worker's function has no output name
+internal: rydshift: an array length does not fit an index
+internal: rydshift: an iterator supertrait that is not one of the trait's bounds
+internal: rydshift: an option or result accumulation without its payload's accumulation
+internal: rydshift: an unwitnessed bound `{trait_id:?}` reached witness generation
+internal: rydshift: memory wrapper without a value
+internal: rydshift: `ptr::fn_addr_eq` without two function pointers
+internal: rydshift: a method every impl tracks, as a value without where it is called
+internal: rydshift: a trait object of a trait with a generic associated type, which rustc rejects
+internal: rydshift: the closure `{ty}` is not a closure where it is made
+internal: rydshift: the identity of a type with `{written}` in it, which a crate this one links reads in generic code that this one instantiates, cannot be rebuilt here
+internal: rydshift: the identity of a composed type read of layouts that may be missing
+internal: rydshift: the identity of a composed type no generic code reads
+internal: rydshift: this method is handed the layout of `{}`, which neither its impl's record nor a call through its trait hands
+internal: rydshift: what keys the layout of `{ty}` in the program's table is not handed
+environment: rydshift: a `{}` is {} in the island and {} where the crate is analysed: what is asked of its layout here has two answers
+internal: rydshift: a coercion to a trait object through `{holder}`, which rustc unsizes through no pointer or struct

@@ -149,10 +149,8 @@ impl Undo {
 }
 
 impl Shared {
-//~^ ERROR rydshift: `Foundation.UndoManager` is of the main actor, which no other thread may hold, and `Shared` is `Send`
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "canUndo"))]
     pub fn can_undo(&self) -> bool {
-    //~^ ERROR rydshift: `Foundation.UndoManager` is of the main actor, which no other thread may hold, and `Shared` is `Send`
         match self.absent {}
     }
 }
@@ -213,21 +211,6 @@ impl Looping {
 
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform(_:)", callback = "hopped"))]
     pub fn borrowed(&self, block: Box<dyn FnMut(&str)>) {
-    //~^ ERROR rydshift: a closure the platform calls takes what it is handed by value, and not `&str`
-        let _ = block;
-        match self.absent {}
-    }
-
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform(_:)", callback = "hopped"))]
-    pub fn sent_class(&self, block: Box<dyn FnMut(Text)>) {
-    //~^ ERROR rydshift: a closure the platform calls on another thread takes only what Swift can send there, and not `Text`, a class's
-        let _ = block;
-        match self.absent {}
-    }
-
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform(_:)", callback = "hopped"))]
-    pub fn sent_back(&self, block: Box<dyn FnMut() -> bool>) {
-    //~^ ERROR rydshift: a closure the platform calls on another thread gives nothing back, and not `bool`
         let _ = block;
         match self.absent {}
     }

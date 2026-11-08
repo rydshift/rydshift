@@ -5,6 +5,7 @@ sites! {
         SortOrderViolation,
         RotateLeft,
         ArrayCloneElement,
+        ArrayIntoIterCloneElement,
         SliceNeElement,
         SliceContainsCompare,
         SlicePartialCompareElement,

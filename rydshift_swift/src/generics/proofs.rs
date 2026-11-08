@@ -1,0 +1,91 @@
+//! The witness metatypes a generic call is handed for its proof-bearing bounds.
+
+use rydshift_ir::call::{Call, Proof};
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::callables::callable;
+use crate::SwiftCodegen;
+use crate::runtime::Runtime;
+use crate::swift::Expression;
+use crate::witnesses::Witnessed;
+
+impl SwiftCodegen<'_> {
+    /// The witnesses a call of a function with `bounds` passes, from the call's proofs.
+    pub(crate) fn call_witnesses<'bound>(
+        &self,
+        bounds: impl Iterator<Item = &'bound TraitRef>,
+        call: &Call,
+        span: SpanId,
+    ) -> Option<Vec<Expression>> {
+        self.proof_witnesses(bounds, &call.proofs, span)
+    }
+
+    /// The witness of each of `bounds` a call hands on, by `proofs`, one of each bound.
+    pub(crate) fn proof_witnesses<'bound>(
+        &self,
+        bounds: impl Iterator<Item = &'bound TraitRef>,
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<Vec<Expression>> {
+        let all_bounds: Vec<&TraitRef> = bounds.collect();
+        let proof_bounds: Vec<&TraitRef> = all_bounds
+            .iter()
+            .copied()
+            .filter(|bound| self.proof_bearing(bound))
+            .collect();
+        if proof_bounds.len() != proofs.len() {
+            self.error(
+                span,
+                "rydshift: a call with other than a proof of each of its bounds",
+            );
+            return None;
+        }
+        let mut witnesses = Vec::new();
+        for (bound, proof) in proof_bounds.into_iter().zip(proofs) {
+            if !self.witnessed(bound) {
+                continue;
+            }
+            let located_callable = matches!(&bound.self_ty, Type::Parameter(param)
+            if all_bounds.iter().any(|candidate| {
+                candidate.self_ty == Type::Parameter(param.clone())
+                    && callable(candidate.trait_id)
+            }));
+            let callable_clone = Witnessed::of(proof.trait_ref.trait_id).filter(|kind| {
+                matches!(kind, Witnessed::Clone | Witnessed::Copy)
+                    && matches!(proof.trait_ref.self_ty, Type::Function { .. })
+            });
+            let asserted_callable = if all_bounds
+                .iter()
+                .any(|candidate| callable(candidate.trait_id))
+                && let Type::Std(StdType::AssertUnwindSafe, arguments) = &proof.trait_ref.self_ty
+                && let Some(function @ Type::Function { .. }) = arguments.first()
+            {
+                Some(function)
+            } else {
+                None
+            };
+            let asserted_wrapper = match proof.trait_ref.trait_id {
+                rydshift_ir::call::TraitId::Std(StdTrait::Deref) => {
+                    Some(Runtime::AssertUnwindSafeFunctionDeref)
+                }
+                rydshift_ir::call::TraitId::Std(StdTrait::DerefMut) => {
+                    Some(Runtime::AssertUnwindSafeFunctionDerefMut)
+                }
+                rydshift_ir::call::TraitId::Std(_) | rydshift_ir::call::TraitId::User(_) => None,
+            };
+            let witness =
+                if let (Some(function), Some(wrapper)) = (asserted_callable, asserted_wrapper) {
+                    self.located_callable_wrapper_type(wrapper, function, Some(span))?
+                } else if located_callable && let Some(kind) = callable_clone {
+                    self.closure_clone_witness(kind, &proof.trait_ref.self_ty, true, span)?
+                } else {
+                    self.witness_type(proof, span)?
+                };
+            witnesses.push(Expression::Metatype(witness));
+        }
+        Some(witnesses)
+    }
+}

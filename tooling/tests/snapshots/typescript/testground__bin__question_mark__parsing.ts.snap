@@ -1,0 +1,19 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../question_mark.std-locations.ts";
+import { I32, ok, err, Location } from "@rydshift/mirror";
+import type { Result, ParseIntError, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/bin/question_mark.rs", 12, 13);
+export function total(parts: string[] | SliceMut<string>): Result<number, ParseIntError> {
+	let sum: number = 0;
+	loop: for (const item of parts) {
+		const part: string = item;
+		const try_: Result<number, ParseIntError> = I32.fromStr(part);
+		if (!try_.ok) {
+			return err(try_.error);
+		}
+		sum = I32.add(sum, try_.value, panicSite0);
+	}
+	return ok(sum);
+}

@@ -40,7 +40,7 @@ export async function persistentSpawner(shared: Shared): Promise<Spawner> {
 }
 
 /** Starts a thread at `argument` for the program's own thread, and gives its id. */
-export function spawnFromProgram(spawner: Spawner, argument: number): number {
+export function spawnFromProgram(spawner: Spawner, argument: bigint): number {
 	const id = nextId(spawner.shared.control);
 	if (id === undefined) return -AGAIN;
 	for (;;) {

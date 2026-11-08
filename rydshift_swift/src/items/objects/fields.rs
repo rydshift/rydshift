@@ -11,7 +11,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
-use super::made::{Made, Pointer};
+use super::made::{Made, ObjectImpl, Pointer};
 use super::standard::Principal;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
@@ -73,12 +73,14 @@ struct Fielded<'ir> {
     concrete: Type,
     object: TraitObject,
     principal: Principal,
+    /// The layout of the value the object is made of.
+    layout: SwiftExpression,
 }
 
 impl<'ir> SwiftCodegen<'ir> {
     /// The structs from `source` to the value of its last field that `target` makes a trait
     /// object of, each a struct of the crate's with no destructor, and that value's type and the
-    /// object.
+    /// object. A destructor receives the rebuilt target struct, then its fields are dropped.
     fn fielded_levels(
         &self,
         source: &Type,
@@ -106,13 +108,13 @@ impl<'ir> SwiftCodegen<'ir> {
                 .context
                 .index
                 .adt(*symbol)
-                .filter(|adt| symbol == target_symbol && adt.destructor.is_none())
+                .filter(|candidate| candidate.symbol == *target_symbol)
                 .and_then(|adt| Some((adt, adt.fields()?)))
                 .filter(|(_, fields)| fields.kind == AdtKind::Struct);
             let Some((adt, fields)) = found else {
                 self.error(
                     span,
-                    "rydshift: a fielded trait-object coercion passed the resolver without a local destructor-free struct",
+                    "rydshift: a fielded trait-object coercion passed the resolver without a local struct",
                 );
                 return None;
             };
@@ -140,17 +142,21 @@ impl<'ir> SwiftCodegen<'ir> {
 
 impl<'ir> Lowering<'ir, '_> {
     /// `operand`, a box of, a shared reference to or an `Rc` of a struct whose last field holds a
-    /// value whose impl of `principal` `proof` selects, as the pointer `ty` of the struct made
-    /// again around the trait object of that value.
+    /// value whose impl `implementation` is, as the pointer `ty` of the struct made again around
+    /// the trait object of that value.
     pub(super) fn fielded_object(
         &mut self,
-        principal: Principal,
+        implementation: ObjectImpl<'_>,
         operand: &'ir Expression,
-        proof: &Proof,
         ty: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let ObjectImpl {
+            principal,
+            proof,
+            layout,
+        } = implementation;
         let Some((holder, source, target)) = holder_of(&operand.ty, ty) else {
             return self.module.unsupported(
                 Some(span),
@@ -163,6 +169,7 @@ impl<'ir> Lowering<'ir, '_> {
             concrete,
             object,
             principal,
+            layout,
         };
         let value = self.value(operand, out)?;
         let value = self.spill_typed(value, &operand.ty, span, out)?;
@@ -236,7 +243,7 @@ impl<'ir> Lowering<'ir, '_> {
             concrete,
             pointer,
             held,
-            layout: None,
+            layout: Some(fielded.layout.clone()),
             glue,
         };
         let mut value = self.made_object(fielded.principal, proof, &made, &fielded.object, span)?;

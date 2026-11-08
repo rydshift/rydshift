@@ -5,14 +5,22 @@ import { bigintValue, bounded, checked, divGuard, exactNumberProduct, numberPani
 import type { IntegerState } from "./state.ts";
 import type { Location } from "../../lang/location.ts";
 
+/**
+ * Whether `values` of `spec` are computed as numbers: those of a type held as numbers, and of an
+ * `isize` or a `usize`, which holds a value past 2^53 as a bigint, only where none is one.
+ */
+function heldAsNumbers<T extends Integer>(spec: IntegerState<T>, ...values: T[]): boolean {
+  return !spec.useBigInt && values.every((value) => typeof value === "number");
+}
+
 export function add<T extends Integer>(spec: IntegerState<T>, left: T, right: T, at?: Location): T {
-  return spec.useBigInt
+  return !heldAsNumbers(spec, left, right)
     ? panicking(spec, bigintValue(spec, left) + bigintValue(spec, right), "add", at)
     : numberPanicking(spec, Number(left) + Number(right), "add", () => bigintValue(spec, left) + bigintValue(spec, right), at);
 }
 
 export function sub<T extends Integer>(spec: IntegerState<T>, left: T, right: T, at?: Location): T {
-  return spec.useBigInt
+  return !heldAsNumbers(spec, left, right)
     ? panicking(spec, bigintValue(spec, left) - bigintValue(spec, right), "subtract", at)
     : numberPanicking(spec, Number(left) - Number(right), "subtract", () => bigintValue(spec, left) - bigintValue(spec, right), at);
 }
@@ -60,7 +68,7 @@ export function rem<T extends Integer>(spec: IntegerState<T>, left: T, right: T,
 }
 
 export function neg<T extends Integer>(spec: IntegerState<T>, value: T, at?: Location): T {
-  return spec.useBigInt
+  return !heldAsNumbers(spec, value)
     ? panicking(spec, -bigintValue(spec, value), "negate", at)
     : numberPanicking(spec, -Number(value), "negate", () => -bigintValue(spec, value), at);
 }

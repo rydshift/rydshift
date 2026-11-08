@@ -143,6 +143,23 @@ impl Drop for Announced {
     }
 }
 
+#[derive(Default)]
+struct CollectedState;
+
+impl BuildHasher for CollectedState {
+    type Hasher = DefaultHasher;
+
+    fn build_hasher(&self) -> DefaultHasher {
+        DefaultHasher::new()
+    }
+}
+
+impl Drop for CollectedState {
+    fn drop(&mut self) {
+        println!("drop collected state");
+    }
+}
+
 /// A key hashed to `at`, which counts its hashes and comparisons and says when it is dropped.
 #[derive(Debug)]
 struct Placed {
@@ -366,6 +383,10 @@ fn made<S: BuildHasher + Default>() -> HashMap<u32, u32, S> {
     map
 }
 
+fn gathered<Collection: FromIterator<u8>>() -> Collection {
+    [3, 1, 2].into_iter().collect()
+}
+
 /// A long run of inserts and removals by a generator, whose order and room are folded.
 fn long_run() {
     let mut map: HashMap<u32, u32, Sipping> = HashMap::default();
@@ -403,6 +424,10 @@ pub fn main() {
     tombstones();
     empty_lookups();
     announced();
+    {
+        let collected: HashSet<u8, CollectedState> = gathered();
+        println!("collected {}", collected.len());
+    }
     println!("{}", made::<RandomState>().len());
     println!("{:?}", order(&made::<Sipping>()));
     long_run();

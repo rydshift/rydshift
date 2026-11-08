@@ -59,6 +59,51 @@ extension Mutex {
     }
 }
 
+extension Cell {
+    /// `Cell<T>` as a cell of the trait object `making` makes of its value, which it reaches in
+    /// this cell. Rust writes no value to an unsized place.
+    public func unsized<Object>(_ making: (MutRef<T>) -> Object) -> Cell<Object> {
+        let object = making(MutRef(get: { self.value }, set: { (written: T) in self.value = written }))
+        return Cell<Object>(placed: MutRef(get: { object }, set: { _ in }))
+    }
+}
+
+extension Ref {
+    /// `Ref<T>` as a borrow of the trait object `making` makes of the borrowed value, which keeps
+    /// the cell's borrow. Rust writes nothing through a `Ref`.
+    public func unsized<Object>(_ making: (MutRef<T>) -> Object) -> Ref<Object> {
+        let object = making(MutRef(get: read, set: { _ in }))
+        return Ref<Object>(read: { object }, retain: retain, release: release)
+    }
+}
+
+extension RefMut {
+    /// `RefMut<T>` as a borrow of the trait object `making` makes of the borrowed place, which
+    /// keeps the cell's borrow. Rust writes no value to an unsized place.
+    public func unsized<Object>(_ making: (MutRef<T>) -> Object) -> RefMut<Object> {
+        let object = making(place)
+        return RefMut<Object>(place: MutRef(get: { object }, set: { _ in }), release: release)
+    }
+}
+
+extension Mutex {
+    /// `Mutex<T>` as a mutex of the trait object `making` makes of its value, whose lock and
+    /// poison flag are this mutex's. Rust writes no value to an unsized place.
+    public func unsized<Object>(_ making: (MutRef<T>) -> Object) -> Mutex<Object> {
+        let object = making(MutRef(get: { self.value }, set: { (written: T) in self.value = written }))
+        return Mutex<Object>(placed: MutRef(get: { object }, set: { _ in }), state: state)
+    }
+}
+
+extension RwLock {
+    /// `RwLock<T>` as an RwLock of the trait object `making` makes of its value, whose lock and
+    /// poison flag are this lock's. Rust writes no value to an unsized place.
+    public func unsized<Object>(_ making: (MutRef<T>) -> Object) -> RwLock<Object> {
+        let object = making(MutRef(get: { self.value }, set: { (written: T) in self.value = written }))
+        return RwLock<Object>(placed: MutRef(get: { object }, set: { _ in }), state: state)
+    }
+}
+
 extension RwLock {
     /// `RwLock<[T; N]>` as an RwLock of `[T]`, sharing its elements and lock state.
     public func sliced<Element>() -> RwLock<ArraySlice<Element>> where T == [Element] {

@@ -18,6 +18,24 @@ extension VecDeque {
     }
 }
 
+extension BinaryHeap {
+    /// `FromIterator<T>` of a heap: a vector gathered from the items, then rebuilt as a heap.
+    public enum FromIterator<
+        Ordered: PartialOrdWitness, Items: TableItemsKind, Glue: DropGlue
+    >: FromIteratorWitness
+    where Ordered.Value == T, Ordered.Other == T, Glue.Value == T {
+        public typealias Value = BinaryHeap<T>
+        public typealias A = T
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(
+            _ iterable: I, _ witness0: Witness0.Type
+        ) -> BinaryHeap<T> where Witness0.Value == I, Witness0.Item == T {
+            BinaryHeap.from(
+                madeIterator(iterable, witness0), Ordered.self, VecGrowth(Items.self), Glue.drop)
+        }
+    }
+}
+
 extension BTreeSet {
     /// `FromIterator<T>` of a set of a tree: the items sorted by the layout `Layout` is.
     public enum FromIterator<Ordered: OrdWitness, Comparing: PartialEqWitness, Layout: SortLayoutKind>:
@@ -54,11 +72,12 @@ extension HashSet {
     /// is made an iterator, as `with_hasher` then `extend` make it.
     public enum FromIterator<
         Hashing: HashWitness, Comparing: PartialEqWitness, Making: DefaultWitness,
-        Building: BuildHasherWitness, Group: TableGroupKind, Items: TableItemsKind
+        Building: BuildHasherWitness, StateGlue: DropGlue, Group: TableGroupKind,
+        Items: TableItemsKind
     >: FromIteratorWitness
     where
         Hashing.Value == T, Comparing.Value == T, Comparing.Other == T, Making.Value == S,
-        Building.Value == S
+        Building.Value == S, StateGlue.Value == S
     {
         public typealias Value = HashSet<T, S>
         public typealias A = T
@@ -66,10 +85,13 @@ extension HashSet {
         public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> HashSet<T, S> where Witness0.Value == I, Witness0.Item == T
         {
             let state = Making.default()
-            let items = madeIterator(iterable, witness0)
+            let items: Iter<T>
+            do {
+                items = madeIterator(iterable, witness0)
+            }
             return HashSet<T, S>.gathered(
                 items, { () -> S in state }, Hashing.self, Comparing.self, Building.self,
-                Items.itemSize, Group.group)
+                Items.itemSize, Group.group, .none, StateGlue.drop)
         }
     }
 }
@@ -78,11 +100,12 @@ extension HashMap {
     /// `FromIterator<(K, V)>` of a hash map, made as a hash set's is.
     public enum FromIterator<
         Hashing: HashWitness, Comparing: PartialEqWitness, Making: DefaultWitness,
-        Building: BuildHasherWitness, Group: TableGroupKind, Items: TableItemsKind
+        Building: BuildHasherWitness, StateGlue: DropGlue, Group: TableGroupKind,
+        Items: TableItemsKind
     >: FromIteratorWitness
     where
         Hashing.Value == K, Comparing.Value == K, Comparing.Other == K, Making.Value == S,
-        Building.Value == S
+        Building.Value == S, StateGlue.Value == S
     {
         public typealias Value = HashMap<K, V, S>
         public typealias A = (K, V)
@@ -90,10 +113,13 @@ extension HashMap {
         public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> HashMap<K, V, S> where Witness0.Value == I, Witness0.Item == (K, V)
         {
             let state = Making.default()
-            let items = madeIterator(iterable, witness0)
+            let items: Iter<(K, V)>
+            do {
+                items = madeIterator(iterable, witness0)
+            }
             return HashMap<K, V, S>.gathered(
                 items, { () -> S in state }, Hashing.self, Comparing.self, Building.self,
-                Items.itemSize, Group.group)
+                Items.itemSize, Group.group, .none, StateGlue.drop)
         }
     }
 }

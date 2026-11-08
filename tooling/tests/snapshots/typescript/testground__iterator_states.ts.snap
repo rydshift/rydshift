@@ -1,0 +1,773 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, IntegerCrossing, Str, RustString, Fmt, print, Vec, Cmp, some, unwrapSome, unwinding, Option, Range, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/iterator_states.rs", 40, 49);
+const panicSite1 = Location.at("tooling/testground/src/iterator_states.rs", 47, 34);
+const panicSite2 = Location.at("tooling/testground/src/iterator_states.rs", 56, 36);
+const panicSite3 = Location.at("tooling/testground/src/iterator_states.rs", 84, 36);
+function dropGlue0<
+	I,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as Associated0);
+		}
+	}
+}
+export type Holder<I> = {
+	items: I;
+};
+export function fmt<I>(self: Holder<I>, f: Formatter, dictionary1: {
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: I) => void): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Holder", ["items"], [self.items], [dictionary1]);
+}
+function show<I>(name: string, value: I, dictionary1: {
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: I) => void): undefined {
+	let v!: Arguments;
+	const args: [string, I] = [name, value] satisfies [string, I];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], dictionary1.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		": ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string, I] = [name, value] satisfies [string, I];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" pretty: ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+function stepped<
+	I,
+	Associated0
+>(name: string, iterator: I, steps: number | bigint, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: I) => void): undefined {
+	{
+		let unwound2 = false;
+		try {
+			show<I>(name, iterator, dictionary2, drop0);
+			loop: for (const item of Range.new<number | bigint>(0, steps)) {
+				const _: number | bigint = item;
+				let tmp!: Option<Associated0> | undefined;
+				{
+					let unwound = false;
+					try {
+						const t: Option<Associated0> = Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
+						tmp = t;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (tmp !== void 0) {
+								dropGlue0(tmp, dictionary1.Item_drop);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (tmp !== void 0) {
+								dropGlue0(tmp, dictionary1.Item_drop);
+							}
+						}
+					}
+				}
+			}
+			show<I>(name, iterator, dictionary2, drop0);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop0 !== void 0) {
+					drop0(iterator);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop0 !== void 0) {
+					drop0(iterator);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const values: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	stepped("slice", Vec.iter(values), 1, {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}, {
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	});
+	let mutableValues: number[] = [4, 5] satisfies number[];
+	const slice: number[] = mutableValues;
+	stepped("slice mut", Vec.iterMut(Vec.sliceMut(slice, 0, Vec.len(slice))), 1, {
+		next: (iterator: ArrayIter<Ref<number>>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Ref<number>>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		}
+	}, {
+		...IterDebug.sliceIterMut(I32.Debug),
+		trustedRandomAccess: true
+	});
+	let owned: ArrayIter<string> = Vec.intoIter<string>(Vec.made(["one", "two"] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional");
+	Iter.next(owned);
+	const holder: Holder<ArrayIter<string>> = { items: owned } satisfies Holder<ArrayIter<string>>;
+	let v!: Arguments;
+	const args: [Holder<ArrayIter<string>>] = [holder] satisfies [Holder<ArrayIter<string>>];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0<ArrayIter<string>>({
+		...IterDebug.vecIntoIter(Str.Debug),
+		trustedRandomAccess: true
+	}, {
+		...IterDebug.vecIntoIter(Str.Debug),
+		trustedRandomAccess: true
+	}).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Holder<ArrayIter<string>>] = [holder] satisfies [Holder<ArrayIter<string>>];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0<ArrayIter<string>>({
+		...IterDebug.vecIntoIter(Str.Debug),
+		trustedRandomAccess: true
+	}, {
+		...IterDebug.vecIntoIter(Str.Debug),
+		trustedRandomAccess: true
+	}).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	stepped("map", Iter.map(Vec.iter([
+		1,
+		2,
+		3
+	] satisfies number[]), (value: number): number => {
+		return I32.mul(value, 2, panicSite0);
+	}), 1, {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
+		}
+	}, {
+		...IterDebug.map({
+			...IterDebug.sliceIter(I32.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
+	show<MapIter<string, string>>("map chars", Iter.map(Str.chars("ab"), (character: string): string => {
+		return character;
+	}), IterDebug.map(IterDebug.chars));
+	stepped("filter", Iter.filter(Vec.iter([
+		1,
+		2,
+		3
+	] satisfies number[]), (value2: number): boolean => {
+		return Cmp.gt(I32.PartialOrd, value2, 1);
+	}), 1, {
+		next: (iterator: FilterIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FilterIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+				return IntegerCrossing.wideHybrid(crossed10);
+			}, (crossed11) => {
+				return Option.map(crossed11, (crossed12) => {
+					return IntegerCrossing.wideHybrid(crossed12);
+				});
+			});
+		}
+	}, IterDebug.filter({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
+	stepped("filter_map", Iter.filterMap(Vec.iter([
+		1,
+		2,
+		3
+	] satisfies number[]), (value3: number): Option<number> => {
+		return {
+			...I32.PartialEq,
+			isEq: true
+		}.eq(I32.rem(value3, 2, panicSite1), 0) ? some(value3) : null;
+	}), 1, {
+		next: (iterator: FilterMapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FilterMapIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+				return IntegerCrossing.wideHybrid(crossed13);
+			}, (crossed14) => {
+				return Option.map(crossed14, (crossed15) => {
+					return IntegerCrossing.wideHybrid(crossed15);
+				});
+			});
+		}
+	}, IterDebug.filterMap({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
+	stepped("chars", Str.chars("aé"), 1, {
+		next: (iterator: TextIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TextIter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+				return IntegerCrossing.wideHybrid(crossed16);
+			}, (crossed17) => {
+				return Option.map(crossed17, (crossed18) => {
+					return IntegerCrossing.wideHybrid(crossed18);
+				});
+			});
+		}
+	}, IterDebug.chars);
+	stepped("bytes", Str.bytes("aé"), 1, {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+				return IntegerCrossing.wideHybrid(crossed19);
+			}, (crossed20) => {
+				return Option.map(crossed20, (crossed21) => {
+					return IntegerCrossing.wideHybrid(crossed21);
+				});
+			});
+		}
+	}, {
+		...IterDebug.bytes,
+		trustedRandomAccess: true
+	});
+	stepped("indices", IntegerCrossing.iterator(Str.charIndices("aé"), (crossed22) => {
+		return IntegerCrossing.pair(crossed22, (crossed23) => {
+			return IntegerCrossing.wideHybrid(crossed23);
+		}, IntegerCrossing.same);
+	}), 1, {
+		next: (iterator: MapIter<[number, string], [number | bigint, string]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number, string], [number | bigint, string]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed24) => {
+				return IntegerCrossing.wideHybrid(crossed24);
+			}, (crossed25) => {
+				return Option.map(crossed25, (crossed26) => {
+					return IntegerCrossing.wideHybrid(crossed26);
+				});
+			});
+		}
+	}, IterDebug.crossed(IterDebug.charIndices));
+	stepped("enumerate", IntegerCrossing.iterator(Iter.enumerate(Str.chars("ab")), (crossed27) => {
+		return IntegerCrossing.pair(crossed27, (crossed28) => {
+			return IntegerCrossing.wideHybrid(crossed28);
+		}, IntegerCrossing.same);
+	}), 1, {
+		next: (iterator: MapIter<[number, string], [number | bigint, string]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number, string], [number | bigint, string]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed29) => {
+				return IntegerCrossing.wideHybrid(crossed29);
+			}, (crossed30) => {
+				return Option.map(crossed30, (crossed31) => {
+					return IntegerCrossing.wideHybrid(crossed31);
+				});
+			});
+		}
+	}, IterDebug.crossed(IterDebug.enumerate(IterDebug.chars)));
+	show<MapIter<[number, number], [number | bigint, number]>>("enumerate map", IntegerCrossing.iterator(Iter.enumerate(Iter.map(Vec.iter([1, 2] satisfies number[]), (value4: number): number => {
+		return I32.mul(value4, 2, panicSite2);
+	})), (crossed32) => {
+		return IntegerCrossing.pair(crossed32, (crossed33) => {
+			return IntegerCrossing.wideHybrid(crossed33);
+		}, IntegerCrossing.same);
+	}), {
+		...IterDebug.crossed(IterDebug.enumerate({
+			...IterDebug.map({
+				...IterDebug.sliceIter(I32.Debug),
+				trustedRandomAccess: true
+			}),
+			trustedRandomAccess: true
+		})),
+		trustedRandomAccess: true
+	});
+	show<ArrayIter<number>>("array", Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"), {
+		...IterDebug.arrayIntoIter(I32.Debug),
+		trustedRandomAccess: true
+	});
+	show<ArrayIter<number>>("option", Option.intoIter<number>(some(4)), IterDebug.optionIntoIter(I32.Debug));
+	show<ArrayIter<number>>("option iter", Option.iter<number>(some(4)), IterDebug.optionIter(I32.Debug));
+	show<ArrayIter<number>>("once", Iter.once(5), IterDebug.once(I32.Debug));
+	show<ArrayIter<number>>("empty", Iter.empty<number>() satisfies ArrayIter<number>, IterDebug.empty);
+	stepped("take", Iter.take(Vec.iter([
+		1,
+		2,
+		3
+	] satisfies number[]), IntegerCrossing.narrowHybrid(2)), 1, {
+		next: (iterator: TakeIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TakeIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed34) => {
+				return IntegerCrossing.wideHybrid(crossed34);
+			}, (crossed35) => {
+				return Option.map(crossed35, (crossed36) => {
+					return IntegerCrossing.wideHybrid(crossed36);
+				});
+			});
+		}
+	}, IterDebug.take({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
+	stepped("skip", Iter.skip(Vec.iter([
+		1,
+		2,
+		3
+	] satisfies number[]), IntegerCrossing.narrowHybrid(2)), 1, {
+		next: (iterator: SkipIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: SkipIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed37) => {
+				return IntegerCrossing.wideHybrid(crossed37);
+			}, (crossed38) => {
+				return Option.map(crossed38, (crossed39) => {
+					return IntegerCrossing.wideHybrid(crossed39);
+				});
+			});
+		}
+	}, {
+		...IterDebug.skip({
+			...IterDebug.sliceIter(I32.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
+	stepped("take_while", Iter.takeWhile(Vec.iter([
+		1,
+		2,
+		3
+	] satisfies number[]), (value5: number): boolean => {
+		return Cmp.lt(I32.PartialOrd, value5, 2);
+	}), 2, {
+		next: (iterator: TakeWhileIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TakeWhileIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed40) => {
+				return IntegerCrossing.wideHybrid(crossed40);
+			}, (crossed41) => {
+				return Option.map(crossed41, (crossed42) => {
+					return IntegerCrossing.wideHybrid(crossed42);
+				});
+			});
+		}
+	}, IterDebug.takeWhile({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
+	stepped("skip_while", Iter.skipWhile(Vec.iter([
+		1,
+		2,
+		3
+	] satisfies number[]), (value6: number): boolean => {
+		return Cmp.lt(I32.PartialOrd, value6, 2);
+	}), 1, {
+		next: (iterator: SkipWhileIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: SkipWhileIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed43) => {
+				return IntegerCrossing.wideHybrid(crossed43);
+			}, (crossed44) => {
+				return Option.map(crossed44, (crossed45) => {
+					return IntegerCrossing.wideHybrid(crossed45);
+				});
+			});
+		}
+	}, IterDebug.skipWhile({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
+	stepped("rev", Iter.rev(Vec.iter([
+		1,
+		2,
+		3
+	] satisfies number[])), 1, {
+		next: (iterator: RevIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RevIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed46) => {
+				return IntegerCrossing.wideHybrid(crossed46);
+			}, (crossed47) => {
+				return Option.map(crossed47, (crossed48) => {
+					return IntegerCrossing.wideHybrid(crossed48);
+				});
+			});
+		}
+	}, IterDebug.rev({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
+	stepped("step_by", Iter.stepBy(Vec.iter([
+		1,
+		2,
+		3,
+		4
+	] satisfies number[]), IntegerCrossing.narrowHybrid(2)), 1, {
+		next: (iterator: StepByIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: StepByIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed49) => {
+				return IntegerCrossing.wideHybrid(crossed49);
+			}, (crossed50) => {
+				return Option.map(crossed50, (crossed51) => {
+					return IntegerCrossing.wideHybrid(crossed51);
+				});
+			});
+		}
+	}, IterDebug.stepBy({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
+	show<RepeatIter<number>>("repeat", Iter.repeat(8, I32.Clone), IterDebug.repeat(I32.Debug));
+	stepped("repeat_n", Iter.repeatN(9, IntegerCrossing.narrowHybrid(2), I32.Clone), 1, {
+		next: (iterator: RepeatNIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RepeatNIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed52) => {
+				return IntegerCrossing.wideHybrid(crossed52);
+			}, (crossed53) => {
+				return Option.map(crossed53, (crossed54) => {
+					return IntegerCrossing.wideHybrid(crossed54);
+				});
+			});
+		}
+	}, IterDebug.repeatN(I32.Debug));
+	show<InspectIter<number>>("inspect", Iter.inspect(Vec.iter([1, 2] satisfies number[]), (_: number): undefined => {
+		return;
+	}), IterDebug.inspect({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
+	stepped("zip", Iter.zip(Vec.iter([1, 2] satisfies number[]), Vec.iter([3, 4] satisfies number[])), 1, {
+		next: (iterator: ZipIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ZipIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed55) => {
+				return IntegerCrossing.wideHybrid(crossed55);
+			}, (crossed56) => {
+				return Option.map(crossed56, (crossed57) => {
+					return IntegerCrossing.wideHybrid(crossed57);
+				});
+			});
+		}
+	}, {
+		...IterDebug.opaqueZip,
+		trustedRandomAccess: true
+	});
+	stepped("zip of chars", Iter.zip(Str.chars("ab"), Vec.iter([3, 4] satisfies number[])), 1, {
+		next: (iterator: ZipIter<string, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ZipIter<string, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed58) => {
+				return IntegerCrossing.wideHybrid(crossed58);
+			}, (crossed59) => {
+				return Option.map(crossed59, (crossed60) => {
+					return IntegerCrossing.wideHybrid(crossed60);
+				});
+			});
+		}
+	}, IterDebug.zip(IterDebug.chars, {
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
+	show<ZipIter<number, number>>("zip of maps", Iter.zip(Iter.map(Vec.iter([1, 2] satisfies number[]), (value7: number): number => {
+		return I32.add(value7, 1, panicSite3);
+	}), Range.new<number>(0, 2)), {
+		...IterDebug.opaqueZip,
+		trustedRandomAccess: true
+	});
+	stepped("chain first ended", Iter.chain(Vec.iter([1] satisfies number[]), Vec.iter([2] satisfies number[])), 1, {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed61) => {
+				return IntegerCrossing.wideHybrid(crossed61);
+			}, (crossed62) => {
+				return Option.map(crossed62, (crossed63) => {
+					return IntegerCrossing.wideHybrid(crossed63);
+				});
+			});
+		}
+	}, IterDebug.chain({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}, {
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
+	stepped("chain ended", Iter.chain(Vec.iter([1] satisfies number[]), Vec.iter([2] satisfies number[])), 3, {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed64) => {
+				return IntegerCrossing.wideHybrid(crossed64);
+			}, (crossed65) => {
+				return Option.map(crossed65, (crossed66) => {
+					return IntegerCrossing.wideHybrid(crossed66);
+				});
+			});
+		}
+	}, IterDebug.chain({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}, {
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}));
+	let peekable: Peekable<number> = Iter.peekable(Vec.iter([1] satisfies number[]));
+	Iter.peek(peekable);
+	show<Peekable<number>>("peekable peeked", peekable, IterDebug.peekable({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}, I32.Debug));
+	stepped("peekable ended", peekable, 2, {
+		next: (iterator: Peekable<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Peekable<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed67) => {
+				return IntegerCrossing.wideHybrid(crossed67);
+			}, (crossed68) => {
+				return Option.map(crossed68, (crossed69) => {
+					return IntegerCrossing.wideHybrid(crossed69);
+				});
+			});
+		}
+	}, IterDebug.peekable({
+		...IterDebug.sliceIter(I32.Debug),
+		trustedRandomAccess: true
+	}, I32.Debug));
+	stepped("fuse ended", Iter.fuseFused(Vec.iter([1] satisfies number[])), 2, {
+		next: (iterator: FuseIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FuseIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed70) => {
+				return IntegerCrossing.wideHybrid(crossed70);
+			}, (crossed71) => {
+				return Option.map(crossed71, (crossed72) => {
+					return IntegerCrossing.wideHybrid(crossed72);
+				});
+			});
+		}
+	}, {
+		...IterDebug.fuse({
+			...IterDebug.sliceIter(I32.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
+	stepped("copied", Iter.copied(Vec.iter([1, 2] satisfies number[])), 1, {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed73) => {
+				return IntegerCrossing.wideHybrid(crossed73);
+			}, (crossed74) => {
+				return Option.map(crossed74, (crossed75) => {
+					return IntegerCrossing.wideHybrid(crossed75);
+				});
+			});
+		}
+	}, {
+		...IterDebug.copied({
+			...IterDebug.sliceIter(I32.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
+	const strings: RustString[] = [RustString.from("one"), RustString.from("two")] satisfies RustString[];
+	stepped("cloned", Iter.cloned(Vec.iter(strings), RustString.Clone), 1, {
+		next: (iterator: MapIter<RustString, RustString>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<RustString, RustString>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed76) => {
+				return IntegerCrossing.wideHybrid(crossed76);
+			}, (crossed77) => {
+				return Option.map(crossed77, (crossed78) => {
+					return IntegerCrossing.wideHybrid(crossed78);
+				});
+			});
+		}
+	}, {
+		...IterDebug.cloned({
+			...IterDebug.sliceIter(RustString.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	});
+	return;
+}
+export function impl0<I>(dictionary1: {
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: I) => void): {
+	"fmt"(value: Holder<I>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record = { fmt: (arg0: Holder<I>, arg1: Formatter) => {
+		return fmt<I>(arg0, arg1, dictionary1, dictionary2, drop0);
+	} };
+	return record;
+}

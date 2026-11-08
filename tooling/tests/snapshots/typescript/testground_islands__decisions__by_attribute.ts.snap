@@ -1,0 +1,104 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground_islands.std-locations.ts";
+import { I8, U16, Fmt, print, Vec, Iter, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/islands/src/decisions.rs", 159, 20);
+const panicSite1 = Location.at("tooling/testground/islands/src/decisions.rs", 153, 20);
+const panicSite2 = Location.at("tooling/testground/islands/src/decisions.rs", 168, 9);
+export type Meters = {
+	0: number;
+};
+export const Meters = { doubled: function(self: Meters): Meters {
+	return { 0: U16.Mul.mul(self[0], 2, panicSite0) } satisfies Meters;
+} };
+export function clone(self: Meters): Meters {
+	const copy: Meters = self;
+	return { 0: copy[0] } satisfies Meters;
+}
+export function fmt(self: Meters, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [U16.Debug]);
+}
+export function add(self: Meters, other: Meters): Meters {
+	return { 0: U16.Add.add(self[0], other[0], panicSite1) } satisfies Meters;
+}
+export function total(parts: Meters[] | SliceMut<Meters>): Meters {
+	return Iter.fold(Iter.copied(Vec.iter(parts), (value: Meters): Meters => {
+		const copy: Meters = value;
+		return { 0: copy[0] } satisfies Meters;
+	}), { 0: 0 } satisfies Meters, (argument0_: Meters, argument1_: Meters): Meters => {
+		return add(argument0_, argument1_);
+	});
+}
+export function negated(value: number): number {
+	return I8.neg(value, panicSite2);
+}
+export function run(): undefined {
+	let v!: Arguments;
+	const args: [Meters, Meters, number] = [
+		total([{ 0: 6e4 } satisfies Meters, { 0: 5535 } satisfies Meters] satisfies Meters[]),
+		Meters.doubled({ 0: 32767 } satisfies Meters),
+		negated(-127)
+	] satisfies [Meters, Meters, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], impl3.fmt),
+		Fmt.arg(args[1], impl3.fmt),
+		Fmt.arg(args[2], I8.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+export const impl1 = { clone: (arg0: Meters, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Meters): Meters => {
+	const copy: Meters = value;
+	return { 0: copy[0] } satisfies Meters;
+} };
+export const impl3 = { fmt: (arg0: Meters, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl4 = { add: (arg0: Meters, arg1: Meters) => {
+	return add(arg0, arg1);
+} };

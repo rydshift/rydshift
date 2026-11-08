@@ -10,7 +10,7 @@ private enum AskedDebug: DebugWitness {
     typealias Value = Asked
 
     static func fmt(_ value: Asked, _ formatter: Formatter) -> FmtResult {
-        try formatter.pad(Array("Asked".utf8))
+        formatter.pad(Array("Asked".utf8))
     }
 }
 
@@ -18,6 +18,6 @@ private enum AskedDisplay: DisplayWitness {
     typealias Value = Asked
 
     static func fmt(_ value: Asked, _ formatter: Formatter) -> FmtResult {
-        try formatter.pad(Array("asked".utf8))
+        formatter.pad(Array("asked".utf8))
     }
 }

@@ -1,0 +1,726 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { I32, U8, U32, Str, Fmt, print, Island, unwinding, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { width } from "./island_reach/inner.ts";
+import { width as width2, shown } from "./island_reach/inner/deeper.ts";
+import { width as width3 } from "./island_reach/of_one_line.ts";
+import { island } from "./testground_islands.island.ts";
+const panicSite0 = Location.at("tooling/testground/islands/src/island_reach.rs", 131, 5);
+const panicSite1 = Location.at("tooling/testground/islands/src/island_reach.rs", 139, 13);
+const panicSite2 = Location.at("tooling/testground/islands/src/island_reach.rs", 147, 5);
+const panicSite3 = Location.at("tooling/testground/islands/src/island_reach.rs", 154, 5);
+const panicSite4 = Location.at("tooling/testground/islands/src/island_reach.rs", 158, 5);
+const panicSite5 = Location.at("tooling/testground/islands/src/island_reach.rs", 163, 9);
+const panicSite6 = Location.at("tooling/testground/islands/src/island_reach.rs", 170, 5);
+const panicSite7 = Location.at("tooling/testground/islands/src/island_reach.rs", 181, 5);
+function dropGlue0(value: Guard): void {
+	drop(value);
+}
+type Guard = {
+	0: string;
+};
+export function drop(self: Guard): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function checked(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:416", Island.u32.lower(value)));
+}
+function incremented(value: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:417", Island.u8.lower(value)));
+}
+function divided(dividend: number, divisor: number): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:418", Island.i32.lower(dividend), Island.i32.lower(divisor)));
+}
+function indexed(index: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:419", Island.u32.lower(index)));
+}
+function unwrapped(present: boolean): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:420", Island.bool.lower(present)));
+}
+function parsed(valid: boolean): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:421", Island.bool.lower(valid)));
+}
+function guarded(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:422", Island.u32.lower(value)));
+}
+function plain(panics: boolean): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:423", Island.bool.lower(panics));
+}
+function withAPayload(panics: boolean): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:424", Island.bool.lower(panics));
+}
+function withText(panics: boolean): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:425", Island.bool.lower(panics));
+}
+function halfALine(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:426", Island.u32.lower(value)));
+}
+function caught(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:427", Island.u32.lower(value)));
+}
+function fromAMacro(): number {
+	return U32.cast({
+		size: 10,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "[u16; 5]",
+		identity: "92d7b61364be8cd201d8f85a97ae5ba4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize");
+}
+function aroundAFunction(): number {
+	return U32.Add.add(within(), 100, panicSite0);
+}
+function within(): number {
+	return U32.cast({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize");
+}
+function aroundAType(scale: number): number {
+	return Within.measured({ 0: scale } satisfies Within);
+}
+type Within = {
+	0: number;
+};
+const Within = { measured: function(self: Within): number {
+	return U32.Mul.mul(self[0], U32.cast({
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize"), panicSite1);
+} };
+function aroundAClosure(scale: number): number {
+	const measure: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"] = (): number => {
+		return U32.cast({
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.align, "usize");
+	};
+	return U32.Mul.mul(measure(), scale, panicSite2);
+}
+export function unchecked(value: number): number {
+	return U32.Add.add(value, U32.cast({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize"), panicSite3);
+}
+function loop(type: number): number {
+	return U32.Add.add(type, U32.cast({
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize"), panicSite4);
+}
+export function exported(value: number, flag: boolean): number {
+	if (flag) {
+		return I32.sub(value, I32.cast({
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.size, "usize"), panicSite5);
+	} else {
+		return value;
+	}
+}
+function withTheCConvention(value: number): number {
+	return U32.Mul.mul(value, U32.cast({
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.align, "usize"), panicSite6);
+}
+function withAttributes(): number {
+	return U32.cast({
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize");
+}
+function constant(value: number): number {
+	return U32.Add.add(value, U32.cast({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}.size, "usize"), panicSite7);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number, number, number, number, number, number] = [
+		checked(9),
+		incremented(254),
+		divided(7, 2),
+		divided(-7, 2),
+		indexed(2),
+		unwrapped(true)
+	] satisfies [number, number, number, number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], U8.Display.fmt),
+		Fmt.arg(args[2], I32.Display.fmt),
+		Fmt.arg(args[3], I32.Display.fmt),
+		Fmt.arg(args[4], U8.Display.fmt),
+		Fmt.arg(args[5], U32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, number] = [parsed(true), guarded(3)] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	plain(false);
+	withAPayload(false);
+	withText(false);
+	let v3!: Arguments;
+	const args5: [number] = [halfALine(1)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number, number, number] = [
+		caught(4),
+		caught(40),
+		checked(5)
+	] satisfies [number, number, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], U32.Display.fmt),
+		Fmt.arg(args7[1], U32.Display.fmt),
+		Fmt.arg(args7[2], U32.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number, number, number, number, number] = [
+		width(),
+		width2(),
+		width3(),
+		shown(),
+		fromAMacro()
+	] satisfies [number, number, number, number, number];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], U32.Display.fmt),
+		Fmt.arg(args9[1], U32.Display.fmt),
+		Fmt.arg(args9[2], U32.Display.fmt),
+		Fmt.arg(args9[3], U32.Display.fmt),
+		Fmt.arg(args9[4], U32.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: number;
+	v6 = unchecked(41);
+	const uncheckedValue: number = v6;
+	let v7!: Arguments;
+	const args11: [number, number, number, number, number, number, number, number, number] = [
+		exported(46, true),
+		aroundAFunction(),
+		aroundAClosure(21),
+		aroundAType(9),
+		loop(40),
+		withTheCConvention(5),
+		withAttributes(),
+		constant(38),
+		uncheckedValue
+	] satisfies [number, number, number, number, number, number, number, number, number];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], I32.Display.fmt),
+		Fmt.arg(args11[1], U32.Display.fmt),
+		Fmt.arg(args11[2], U32.Display.fmt),
+		Fmt.arg(args11[3], U32.Display.fmt),
+		Fmt.arg(args11[8], U32.Display.fmt),
+		Fmt.arg(args11[4], U32.Display.fmt),
+		Fmt.arg(args11[5], U32.Display.fmt),
+		Fmt.arg(args11[6], U32.Display.fmt),
+		Fmt.arg(args11[7], U32.Display.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 7,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 8,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	return;
+}
+export function panicCaseMessage(): undefined {
+	checked(12);
+	return;
+}
+export function panicCaseOverflow(): undefined {
+	incremented(255);
+	return;
+}
+export function panicCaseDivisionByZero(): undefined {
+	divided(1, 0);
+	return;
+}
+export function panicCaseDivisionOverflow(): undefined {
+	divided(-2147483648, -1);
+	return;
+}
+export function panicCaseIndex(): undefined {
+	indexed(7);
+	return;
+}
+export function panicCaseUnwrap(): undefined {
+	unwrapped(false);
+	return;
+}
+export function panicCaseExpect(): undefined {
+	parsed(false);
+	return;
+}
+export function panicCaseExplicit(): undefined {
+	plain(true);
+	return;
+}
+export function panicCasePayload(): undefined {
+	withAPayload(true);
+	return;
+}
+export function panicCaseText(): undefined {
+	withText(true);
+	return;
+}
+export function panicCaseIslandDestructors(): undefined {
+	print(Fmt.compose(["before\n"], [], []));
+	guarded(11);
+	print(Fmt.compose(["never printed\n"], [], []));
+	return;
+}
+export function panicCaseProgramDestructors(): undefined {
+	const _guard: Guard = { 0: "the guard of the program" } satisfies Guard;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["calling\n"], [], []));
+			checked(13);
+			print(Fmt.compose(["never printed\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(_guard);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(_guard);
+			}
+		}
+	}
+}
+export function panicCaseAfterCallsThatReturned(): undefined {
+	let v!: Arguments;
+	const args: [number, number] = [checked(1), guarded(2)] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"first: ",
+		" second: ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	checked(14);
+	return;
+}
+export function panicCaseAfterHalfALine(): undefined {
+	halfALine(15);
+	return;
+}

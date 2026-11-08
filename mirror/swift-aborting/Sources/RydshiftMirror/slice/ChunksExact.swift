@@ -19,19 +19,19 @@ public final class ChunksExact<T>: Iter<ArraySlice<T>> {
 
     var left: Swift.UInt { Swift.UInt(slice.count / size) }
 
-    override public func next() -> ArraySlice<T>? {
+    override func nextImpl() -> ArraySlice<T>? {
         guard slice.count >= size else { return nil }
         let chunk = part(0, size)
         slice = slice.dropFirst(size)
         return chunk
     }
 
-    override public func sizeHint() -> SizeHint { (left, left) }
-    override public func len() -> Swift.UInt { left }
-    override public func count() -> Swift.UInt { left }
+    override func sizeHintImpl() -> SizeHint { (left, left) }
+    override func lenImpl() -> Swift.UInt { left }
+    override func countImpl() -> Swift.UInt { left }
 
     /// The run `index` runs on, its elements before it passed over.
-    override public func nth(_ index: Swift.UInt) -> ArraySlice<T>? {
+    override func nthImpl(_ index: Swift.UInt) -> ArraySlice<T>? {
         let (start, overflowed) = index.multipliedReportingOverflow(by: Swift.UInt(size))
         guard !overflowed, start < Swift.UInt(slice.count) else {
             slice = slice.prefix(0)
@@ -41,16 +41,16 @@ public final class ChunksExact<T>: Iter<ArraySlice<T>> {
         return next()
     }
 
-    override public func last() -> ArraySlice<T>? { nextBack() }
+    override func lastImpl() -> ArraySlice<T>? { nextBack() }
 
-    override public func nextBack() -> ArraySlice<T>? {
+    override func nextBackImpl() -> ArraySlice<T>? {
         guard slice.count >= size else { return nil }
         let chunk = part(slice.count - size, slice.count)
         slice = slice.prefix(slice.count - size)
         return chunk
     }
 
-    override public func nthBack(_ index: Swift.UInt) -> ArraySlice<T>? {
+    override func nthBackImpl(_ index: Swift.UInt) -> ArraySlice<T>? {
         let length = left
         guard index < length else {
             slice = slice.prefix(0)
@@ -62,13 +62,22 @@ public final class ChunksExact<T>: Iter<ArraySlice<T>> {
         return chunk
     }
 
-    override public var trustedLen: Swift.Bool { true }
-    override public var access: Access { .coercible }
-    override public var sideEffects: Swift.Bool { false }
+    override var trustedLenImpl: Swift.Bool { true }
+    override var accessImpl: Access { .coercible }
+    override var sideEffectsImpl: Swift.Bool { false }
 
-    override public func item(at index: Swift.UInt) -> ArraySlice<T> {
+    override func itemImpl(at index: Swift.UInt) -> ArraySlice<T> {
         let start = Swift.Int(index) * size
         return part(start, start + size)
+    }
+
+    /// A clone lends the same slice from the same position and keeps the same chunk size.
+    public enum Clone: CloneWitness {
+        public typealias Value = ChunksExact<T>
+
+        public static func clone(_ value: Value, at location: Location) -> Value {
+            ChunksExact(value.slice, value.size).dropsAs(value)
+        }
     }
 }
 

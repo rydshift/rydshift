@@ -148,22 +148,14 @@ pub(super) fn canonical(recipe: &LayoutRecipe, atoms: &mut Vec<ArgumentLayout>) 
             .collect()
     };
     match recipe {
-        LayoutRecipe::Part(ArgumentLayout::Composed(inner)) => canonical(inner, atoms),
+        LayoutRecipe::Part(ArgumentLayout::Composed(inner)) => canonical(&inner.recipe, atoms),
         LayoutRecipe::Part(
             layout @ (ArgumentLayout::Known(_)
             | ArgumentLayout::Need(_)
             | ArgumentLayout::Requirement(_)
+            | ArgumentLayout::Tabled(_)
             | ArgumentLayout::Unknown),
-        ) => {
-            let position = atoms
-                .iter()
-                .position(|atom| atom == layout)
-                .unwrap_or_else(|| {
-                    atoms.push(layout.clone());
-                    atoms.len().saturating_sub(1)
-                });
-            LayoutRecipe::Part(ArgumentLayout::Need(position))
-        }
+        ) => LayoutRecipe::Part(ArgumentLayout::Need(atom_position(layout, atoms))),
         LayoutRecipe::Laid {
             memory,
             copy,
@@ -197,6 +189,17 @@ pub(super) fn canonical(recipe: &LayoutRecipe, atoms: &mut Vec<ArgumentLayout>) 
             name: named(&aggregate.name, atoms),
         })),
     }
+}
+
+/// The position of `layout` among `atoms`, where it is added when it is not one yet.
+pub(super) fn atom_position(layout: &ArgumentLayout, atoms: &mut Vec<ArgumentLayout>) -> usize {
+    atoms
+        .iter()
+        .position(|atom| atom == layout)
+        .unwrap_or_else(|| {
+            atoms.push(layout.clone());
+            atoms.len().saturating_sub(1)
+        })
 }
 
 /// What of a composed layout an expression reads.
@@ -264,6 +267,7 @@ impl Composer<'_, '_> {
                 ArgumentLayout::Known(_)
                 | ArgumentLayout::Requirement(_)
                 | ArgumentLayout::Composed(_)
+                | ArgumentLayout::Tabled(_)
                 | ArgumentLayout::Unknown,
             ) => {
                 self.codegen.error(

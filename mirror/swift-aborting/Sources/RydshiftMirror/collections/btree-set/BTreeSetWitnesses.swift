@@ -77,9 +77,12 @@ extension BTreeSet {
         }
     }
 
-    public enum Default<Ordered: OrdWitness>: DefaultWitness where Ordered.Value == T {
+    public enum Default<Ordered: OrdWitness, Glue: DropGlue>: DefaultWitness
+    where Ordered.Value == T, Glue.Value == T {
         public typealias Value = BTreeSet<T>
 
-        public static func `default`() -> BTreeSet<T> { BTreeSet.new(Ordered.self) }
+        public static func `default`() -> BTreeSet<T> {
+            BTreeSet.new(Ordered.self, EntryDrops(key: Glue.drop, value: nil))
+        }
     }
 }

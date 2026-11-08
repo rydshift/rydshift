@@ -71,6 +71,23 @@ pub(crate) fn scalar_literal(value: &Literal, ty: &Type) -> Option<SwiftExpressi
                 ty: integer(*int),
             })
         }
+        Literal::Str(text)
+            if matches!(
+                ty,
+                Type::Reference {
+                    mutable: false,
+                    pointee
+                } if **pointee == Type::Str
+            ) =>
+        {
+            Some(
+                Runtime::Str
+                    .value()
+                    .call(vec![SwiftExpression::Literal(SwiftLiteral::String(
+                        text.clone(),
+                    ))]),
+            )
+        }
         Literal::Unit
         | Literal::Bool(_)
         | Literal::Char(_)
@@ -329,6 +346,11 @@ impl SwiftCodegen<'_> {
                     .map(|part| self.structural_const_expression(part, span))
                     .collect::<Option<Vec<_>>>()?,
             ));
+        }
+        if let ExpressionKind::Borrow { place, .. }
+        | ExpressionKind::Coerce { operand: place, .. } = &expression.kind
+        {
+            return self.structural_const_expression(place, span);
         }
         if let ExpressionKind::Adt {
             symbol,

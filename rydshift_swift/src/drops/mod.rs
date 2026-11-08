@@ -191,6 +191,19 @@ impl SwiftCodegen<'_> {
         })
     }
 
+    /// The glue of what a pointer owns of `parts`: each of them, but each element of a slice,
+    /// which the pointer owns as a whole.
+    fn owned_glue(&self, parts: &[Type], visiting: &mut Vec<Type>) -> Glue {
+        parts.iter().fold(Glue::Nothing, |glue, part| {
+            let owned = if let Type::Slice(element) = part {
+                element
+            } else {
+                part
+            };
+            glue.and(self.glue_within(owned, visiting))
+        })
+    }
+
     /// Whether a value of `ty` has glue to run, reporting at `span` glue that is not generated.
     pub(crate) fn has_glue(&self, ty: &Type, _span: SpanId) -> Option<bool> {
         Some(self.glue(ty) == Glue::Runs)

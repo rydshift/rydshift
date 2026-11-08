@@ -80,8 +80,8 @@ export function from<T>(values: Iterable<T>, layout?: SortLayout, dropValue?: (v
 }
 
 /** `into_iter`: an iterator that holds the deque's buffer, which a deque collected from it keeps. */
-export function intoIter<T>(deque: VecDeque<T>): ArrayIter<T> {
-  const iterator = of(deque.values.splice(0));
+export function intoIter<T>(deque: VecDeque<T>, dropValue?: (value: T) => void): ArrayIter<T> {
+  const iterator = of(deque.values.splice(0), dropValue);
   iterator.dequeBuffer = bufferOf(deque.values);
   return iterator;
 }
@@ -151,19 +151,22 @@ export function get<T>(self: VecDeque<T>, index: number): Option<T> {
     : some(indexVecDeque(self, index));
 }
 
-export function indexVecDeque<T>(self: VecDeque<T>, index: number, at?: Location): T {
-  const value = self.values[index];
-  if (hasElement(self.values, index, value)) return value;
+/** The element at `index`, an exact `usize` the program may hold past 2^53, which no deque reaches. */
+export function indexVecDeque<T>(self: VecDeque<T>, index: number | bigint, at?: Location): T {
+  const position = Number(index);
+  const value = self.values[position];
+  if (hasElement(self.values, position, value)) return value;
   return panic("out of bounds access", LITERAL, "report", at);
 }
 
 /** The element at `index` as a place to write, which panics where there is none. */
-export function indexMutVecDeque<T>(self: VecDeque<T>, index: number, at?: Location): Ref<T> {
+export function indexMutVecDeque<T>(self: VecDeque<T>, index: number | bigint, at?: Location): Ref<T> {
   indexVecDeque(self, index, at);
+  const position = Number(index);
   return ref(
-    () => indexVecDeque(self, index),
+    () => indexVecDeque(self, position),
     (value: T) => {
-      self.values[index] = value;
+      self.values[position] = value;
     },
   );
 }
@@ -323,8 +326,15 @@ export function HashVecDeque<T>(element: Hash<T>): Hash<VecDeque<T>> {
 
 /** Each element cloned in order; a clone that panics drops the clones already made. */
 export function CloneVecDeque<T>(element: Clone<T>, dropElement?: (value: T) => void): Clone<VecDeque<T>> {
+  const cloned = (value: T) => element.clone(value, stdLocations().collections.clonedIteratorElement);
   return {
-    clone: (source) => new VecDeque(made(cloneEach(source.values, (value) => element.clone(value, stdLocations().collections.clonedIteratorElement), dropElement), layoutOf(source.values))),
+    clone: (source) => new VecDeque(made(cloneEach(source.values, cloned, dropElement), layoutOf(source.values))),
+    /** Rust's: the deque cleared, then extended by a clone of each of the source's, its buffer kept. */
+    cloneFrom: (target: VecDeque<T>, source: VecDeque<T>) => {
+      clear(target, dropElement);
+      for (const value of source.values) pushBack(target, cloned(value));
+      return undefined;
+    },
   };
 }
 

@@ -413,6 +413,10 @@ fn main() -> io::Result<()> {
     library::record_sites()?;
     for (name, operation) in [
         ("arrayCloneElement", slices::array_clone_element as fn()),
+        (
+            "arrayIntoIterCloneElement",
+            slices::array_into_iter_clone_element,
+        ),
         ("sliceNeElement", slices::slice_ne_element),
         ("sliceContainsCompare", slices::slice_contains_compare),
         (

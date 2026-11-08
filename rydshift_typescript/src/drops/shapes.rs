@@ -60,7 +60,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::RwLockWriteGuard
         | StdType::PeekMut => StdDrop::Releases,
         StdType::Rc => StdDrop::Shared,
-        StdType::Box | StdType::Pin => StdDrop::Boxed,
+        StdType::Box | StdType::Pin | StdType::UnsafeCell => StdDrop::Boxed,
         StdType::Reverse | StdType::AssertUnwindSafe => StdDrop::Field,
         StdType::Poll | StdType::Bound | StdType::Cow => StdDrop::Tagged,
         StdType::Option => StdDrop::Payload,
@@ -88,7 +88,6 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::TryFromIntError
         | StdType::TryFromCharError
         | StdType::CharTryFromError
-        | StdType::TryFromCharError
         | StdType::Duration
         | StdType::ParseFloatError
         | StdType::ParseBoolError
@@ -113,7 +112,6 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::Chunks
         | StdType::CharIndices
         | StdType::Bytes
-        | StdType::StrSplit
         | StdType::SplitWhitespace
         | StdType::Lines
         | StdType::FmtError
@@ -185,7 +183,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::Future
         | StdType::HashMapIntoIter
         | StdType::MapIntoKeys
-        | StdType::MapIntoValues => StdDrop::Iterator,
+        | StdType::MapIntoValues
+        | StdType::StrSplit => StdDrop::Iterator,
         StdType::VecSplice => StdDrop::Splices,
         StdType::Mutex | StdType::RwLock => StdDrop::Lock,
     }

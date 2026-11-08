@@ -19,6 +19,7 @@ public final class DebugMap {
     }
 
     public func swap(with other: DebugMap) {
+        if self === other { return }
         Swift.swap(&formatter, &other.formatter)
         Swift.swap(&result, &other.result)
         Swift.swap(&hasFields, &other.hasFields)

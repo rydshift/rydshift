@@ -12,11 +12,11 @@ import Testing
 
 @Test(.stdLocations) func aClonedBoxHoldsAValueOfItsOwn() throws {
     let original = Box(Vec(elements: [Int32(1), 2]))
-    let cloned = try Box<Vec<Int32>>.Clone<Vec<Int32>.Clone<Copied<Int32>>>.clone(original, at: testPanicLocation)
-    try cloned.value.push(3)
+    let cloned = Box<Vec<Int32>>.Clone<Vec<Int32>.Clone<Copied<Int32>>>.clone(original, at: testPanicLocation)
+    cloned.value.push(3)
     #expect(original.value.elements == [1, 2])
     #expect(cloned.value.elements == [1, 2, 3])
-    #expect(try Box<Int32>.Default<Integer<Int32>.Default>.default().value == 0)
+    #expect(Box<Int32>.Default<Integer<Int32>.Default>.default().value == 0)
 }
 
 extension Comparisons {
@@ -24,12 +24,12 @@ extension Comparisons {
     @Test(.stdLocations) func aBoxComparesByItsValuesMethods() throws {
         comparisons = []
         typealias Boxed = Box<Int32>.PartialOrd<Counted>
-        #expect(try Boxed.lt(Box(1), Box(2), at: testPanicLocation))
-        #expect(try Boxed.partialCmp(Box(2), Box(2), at: testPanicLocation) == .Equal)
+        #expect(Boxed.lt(Box(1), Box(2), at: testPanicLocation))
+        #expect(Boxed.partialCmp(Box(2), Box(2), at: testPanicLocation) == .Equal)
         #expect(comparisons == ["lt", "partial_cmp"])
         typealias Ordered32 = Box<Int32>.Ord<Ordered<Int32>>
-        #expect(try Ordered32.cmp(Box(3), Box(1)) == .Greater)
-        #expect(try Ordered32.max(Box(4), Box(4)).value == 4)
-        #expect(try Box<Int32>.PartialEq<Primitive<Int32>>.ne(Box(1), Box(2)))
+        #expect(Ordered32.cmp(Box(3), Box(1)) == .Greater)
+        #expect(Ordered32.max(Box(4), Box(4)).value == 4)
+        #expect(Box<Int32>.PartialEq<Primitive<Int32>>.ne(Box(1), Box(2)))
     }
 }

@@ -30,4 +30,34 @@ public final class Owning<each Argument, Output> {
         self.glue = nil
         glue()
     }
+
+    /// `mem::replace` through a `&mut` of it, which is the object: it takes what `other` holds in
+    /// place, and its old contents leave as `other`.
+    public func replace(
+        with other: Owning<repeat each Argument, Output>
+    ) -> Owning<repeat each Argument, Output> {
+        swap(with: other)
+        return other
+    }
+
+    /// `mem::swap` of two `&mut`s of function values, each the object.
+    public func swap(with other: Owning<repeat each Argument, Output>) {
+        if self === other { return }
+        // Swift's generic `swap` cannot abstract a function over a type pack.
+        let held = function
+        function = other.function
+        other.function = held
+        Swift.swap(&glue, &other.glue)
+        Swift.swap(&remaking, &other.remaking)
+    }
+}
+
+/// The drop glue generic code uses where a callable is the runtime's `Owning` itself. A struct,
+/// as Swift gives no enum a type pack.
+public struct OwningGlue<each Argument, Output>: DropGlue {
+    public typealias Value = Owning<repeat each Argument, Output>
+
+    public static func drop(_ value: Value) {
+        value.drop()
+    }
 }

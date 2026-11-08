@@ -68,6 +68,7 @@ export { IoError } from "./io/index.ts";
 export type { ErrorKind, IoWriteRecord } from "./io/index.ts";
 export { Mem } from "./mem/index.ts";
 export { ManuallyDrop } from "./mem/manually-drop/index.ts";
+export { UnsafeCell } from "./cell/unsafe-cell/index.ts";
 export { Discriminant } from "./mem/discriminant/index.ts";
 export type { DiscriminantObject } from "./mem/discriminant/index.ts";
 export {
@@ -76,7 +77,7 @@ export {
   Hasher,
   RandomState,
 } from "./hash/index.ts";
-export { Cow } from "./borrow/index.ts";
+export { Cow, Pin } from "./borrow/index.ts";
 export type { ToOwned } from "./borrow/index.ts";
 export type { BuildHasher, HasherRecord } from "./hash/index.ts";
 export {
@@ -159,6 +160,7 @@ export type {
   ControlFlow,
   CycleIter,
   DoubleEndedIter,
+  ErasedIteratorRecord,
   EnumerateIter,
   FilterIter,
   FilterMapIter,
@@ -167,6 +169,7 @@ export type {
   FromFnIter,
   FuseIter,
   InspectIter,
+  IteratorRecord,
   MapIter,
   MapWhileIter,
   RecordIter,
@@ -230,6 +233,11 @@ export {
   RwLockReadGuard,
   RwLockWriteGuard,
   TryLockError,
+  SendError,
+  TrySendError,
+  RecvError,
+  TryRecvError,
+  RecvTimeoutError,
 } from "./sync/index.ts";
 export { Atomic, AtomicOrdering } from "./sync/atomic/index.ts";
 export type {
@@ -261,4 +269,4 @@ export { IpAddr, Ipv4Addr, Ipv6Addr } from "./net/index.ts";
 export { Island } from "./island/index.ts";
 export type { Handle } from "./island/index.ts";
 export { Layouts } from "./slice/index.ts";
-export type { SortLayout } from "./slice/index.ts";
+export type { RustLayout, SortLayout } from "./slice/index.ts";

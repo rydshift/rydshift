@@ -5,23 +5,30 @@ import Testing
 
 private let intLayout = SortLayout(size: 4, copy: true, freeze: true)
 
+@Test func aMutableSlicesDefaultIsEmptyAndIndependent() throws {
+    let original = Vec<Int32>(elements: [1, 2])
+    let empty = MutSlice<Int32>.Default.default()
+    #expect(empty.count == 0)
+    #expect(original.elements == [1, 2])
+}
+
 @Test(.stdLocations) func aVectorsSliceWritesItsElementsInPlace() throws {
     let vector = Vec<Int32>(elements: [1, 2, 3, 4])
     let slice = MutSlice(vector: vector)
     slice[1] = 20
-    let tail = try slice.from(2, at: testPanicLocation)
+    let tail = slice.from(2, at: testPanicLocation)
     tail[0] = 30
-    try tail.swap(0, 1, at: testPanicLocation)
+    tail.swap(0, 1, at: testPanicLocation)
     #expect(vector.elements == [1, 20, 4, 30])
     #expect(Array(tail.shared) == [4, 30])
-    #expect(try Bounds.checked(3, slice.count, at: testPanicLocation) == 3)
+    #expect(Bounds.checked(3, slice.count, at: testPanicLocation) == 3)
 }
 
 @Test(.stdLocations) func anArraysSliceWritesThroughThePlaceItBorrows() throws {
     var array: [Int32] = [5, 6, 7]
     let slice = MutSlice(array: MutRef(get: { array }, set: { (written: [Int32]) in array = written }))
     slice.place(2).value = 70
-    let (front, back) = try slice.splitAtMut(1, at: testPanicLocation)
+    let (front, back) = slice.splitAtMut(1, at: testPanicLocation)
     front[0] = 50
     back.reverse()
     #expect(array == [50, 70, 6])

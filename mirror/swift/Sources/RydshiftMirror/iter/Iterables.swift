@@ -25,6 +25,13 @@ public enum IntoIteratedGlue<Witness: IntoIteratorWitness>: DropGlue {
     }
 }
 
+/// The glue of the iterator an iterable witness makes.
+public enum IntoIteratorGlue<Witness: IntoIteratorWitness>: DropGlue {
+    public static func drop(_ value: Witness.IntoIter) throws(Panic) {
+        try Witness._dropIntoIter(value)
+    }
+}
+
 /// What `into_iter` makes of a collection of the standard library's is one of the runtime's
 /// iterators, which drops what it still holds.
 extension IntoIteratorWitness where IntoIter: Iter<Item> {
@@ -329,23 +336,6 @@ extension Arrays {
     }
 }
 
-extension Option {
-    /// `IntoIterator` of an option: its payload, where it has one.
-    public enum IntoIterator: IntoIteratorWitness {
-        public typealias Value = T?
-        public typealias Item = T
-        public typealias IntoIter = Elements<T>
-        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
-
-        public static func intoIter(_ value: T?) throws(Panic) -> Elements<T> {
-            Elements(optional: value)
-        }
-
-        /// Its elements have no glue.
-        public static func _dropValue(_ iterable: T?) throws(Panic) {}
-    }
-}
-
 /// An iterator of the program's, or one a bound hands in, that an adapter of the standard library
 /// owns: stepped by its impl, and dropped by `dropIterator` as the adapter drops, unless `count`
 /// or `last` of its impl took it, which drop it themselves.
@@ -359,6 +349,8 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
         self.iterator = iterator
         self.dropIterator = dropIterator
     }
+
+    override var programIterator: Any? { iterator }
 
     var place: MutRef<Witness.Value> {
         MutRef(get: { self.iterator }, set: { (written: Witness.Value) in self.iterator = written })
@@ -432,6 +424,8 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
         self.iterator = iterator
         self.dropIterator = dropIterator
     }
+
+    override var programIterator: Any? { iterator }
 
     var place: MutRef<Witness.Value> {
         MutRef(get: { self.iterator }, set: { (written: Witness.Value) in self.iterator = written })

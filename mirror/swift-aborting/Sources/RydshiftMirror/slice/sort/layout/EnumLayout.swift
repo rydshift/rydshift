@@ -57,7 +57,8 @@ extension RustLayout {
             size: size, align: align,
             niche: LayoutNiche.of(
                 offset: niche.offset, bytes: niche.bytes, start: reserved.start, end: reserved.end),
-            uninhabited: laid.allSatisfy { (variant: LaidVariant) in variant.layout.uninhabited })
+            uninhabited: laid.allSatisfy { (variant: LaidVariant) in variant.layout.uninhabited },
+            fieldOffsets: laid.map(\.offsets))
     }
 
     /// The enum tagged by an integer of its own before each variant's fields.
@@ -92,8 +93,10 @@ extension RustLayout {
         var size = 0
         var align = 1
         var startAlign = 256
+        var fieldOffsets: [[Int]] = []
         for fields in variants {
             let laid = laidOut(fields, repr, .prefixed(size: minimal.bytes, align: prefixAlign))
+            fieldOffsets.append(laid.offsets)
             if let firstField = laid.order.first(where: { (index: Int) in !fields[index].isOneZeroSized }) {
                 startAlign = Swift.min(startAlign, fields[firstField].align)
             }
@@ -112,7 +115,7 @@ extension RustLayout {
             niche: LayoutNiche.of(offset: 0, bytes: tag.bytes, start: range.start, end: range.end),
             uninhabited: variants.allSatisfy { (fields: [RustLayout]) in
                 fields.contains { (field: RustLayout) in field.uninhabited }
-            })
+            }, fieldOffsets: fieldOffsets)
     }
 
     /// `discr_range_of_repr`: the smallest integer that holds every discriminant, at least a

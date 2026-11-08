@@ -1,6 +1,7 @@
 //! `std::mem`: a value forgotten or dropped where the call is, and places replaced and swapped
 //! through Swift `inout`. A mutable reference to an object of the runtime's is the object,
-//! whose contents are what is replaced.
+//! whose contents are what is replaced, and one generic code holds is a `MutRef`, which replaces
+//! what it reaches.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -12,7 +13,7 @@ use crate::body::Lowering;
 use crate::items::adts::DISCRIMINANT;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::{changed_in_place, mutable_reference_is_object, replaceable};
+use crate::types::{mutable_reference_is_object, replaceable};
 
 /// What a place is replaced with: the value given, or the default of its type.
 #[derive(Clone, Copy)]
@@ -25,7 +26,8 @@ enum Replacement<'ir> {
 enum Referred<'ir> {
     /// A Swift place handed to the runtime `inout`.
     Place(&'ir Type),
-    /// An object of the runtime's that replaces and swaps its own contents.
+    /// What replaces and swaps its own contents: an object of the runtime's, or the `MutRef`
+    /// generic code holds a `&mut` of a type parameter as, which may reach one.
     Object,
 }
 
@@ -72,7 +74,13 @@ impl<'ir> Lowering<'ir, '_> {
                 match self.referred(&target.ty, span)? {
                     // Each place is handed to the runtime's swap `inout`.
                     Referred::Place(_) => {
-                        let passed = self.passed_arguments(&[true, true], arguments, span, out)?;
+                        let passed = self.passed_arguments(
+                            &[true, true],
+                            &[false, false],
+                            arguments,
+                            span,
+                            out,
+                        )?;
                         let called = Runtime::Memory
                             .value()
                             .member("swap")
@@ -127,8 +135,30 @@ impl<'ir> Lowering<'ir, '_> {
                         .call(vec![value.member(DISCRIMINANT)]),
                 )
             }
-            // A `ManuallyDrop` is the value it holds, whose glue its type keeps from running.
-            MemFunction::ManuallyDrop | MemFunction::MaybeUninitNew => {
+            MemFunction::FunctionAddressEq => {
+                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let (Some(left), Some(right)) = (values.next(), values.next()) else {
+                    self.module.error(
+                        span,
+                        "rydshift: `ptr::fn_addr_eq` without two function pointers",
+                    );
+                    return None;
+                };
+                let address = |value| {
+                    Runtime::Memory
+                        .value()
+                        .member("functionAddress")
+                        .call(vec![value])
+                };
+                Some(crate::body::operators::infix(
+                    "==",
+                    address(left),
+                    address(right),
+                ))
+            }
+            // A `ManuallyDrop` is the value it holds, whose glue its type keeps from running, and
+            // an `UnsafeCell` and a borrow of one are the value and the borrow of it.
+            MemFunction::ManuallyDrop | MemFunction::UnsafeCell | MemFunction::MaybeUninitNew => {
                 self.one(arguments, span, out)
             }
         }
@@ -151,7 +181,8 @@ impl<'ir> Lowering<'ir, '_> {
             // The place is handed to the runtime `inout`, and what replaces it after: given, or
             // made by the witness of `Default`, which may panic.
             Referred::Place(pointee) => {
-                let passed = self.passed_arguments(&[true, false], arguments, span, out)?;
+                let passed =
+                    self.passed_arguments(&[true, false], &[false, false], arguments, span, out)?;
                 let mut values = passed.values.clone();
                 let called = match replacement {
                     Replacement::Given => Runtime::Memory.value().member("replace").call(values),
@@ -169,7 +200,7 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 self.finish_passed(passed.deferred, called, pointee, span, out)
             }
-            // A vector, a string or a box replaces its own contents.
+            // A vector, a string, a box or a generic place replaces its own contents.
             Referred::Object => {
                 let mut values = self.operands(arguments.iter(), out)?.into_iter();
                 let Some(place) = values.next() else {
@@ -216,6 +247,11 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        // What a type parameter's value is, generic code does not know: its `MutRef`, which a
+        // `&mut` of one always is, replaces it as the place it reaches does.
+        if matches!(&**pointee, Type::Parameter(_)) {
+            return Some(Referred::Object);
+        }
         if !mutable_reference_is_object(pointee) {
             return Some(Referred::Place(pointee));
         }

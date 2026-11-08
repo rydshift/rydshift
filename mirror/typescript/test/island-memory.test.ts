@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buffer, importedMemory } from "../src/island/memory.ts";
+import { buffer, importedMemory, place, wideSharedMemory } from "../src/island/memory.ts";
 
 const HEADER = [0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00];
 
@@ -22,8 +22,11 @@ function module(imports: number[][]): Uint8Array {
 const FUNCTION_IMPORT = [...name("wasi_snapshot_preview1"), ...name("fd_write"), 0, 0];
 const TABLE_IMPORT = [...name("env"), ...name("table"), 1, 0x70, 0, 1];
 const GLOBAL_IMPORT = [...name("env"), ...name("stack"), 3, 0x7f, 1];
-// 17 pages at first, at most 16384, shared: 16384 is three bytes of LEB128.
-const SHARED_MEMORY = [...name("env"), ...name("memory"), 2, 3, 17, 0x80, 0x80, 0x01];
+// 17 pages at first, at most 16384, shared and addressed by 64 bits: 16384 is three bytes of
+// LEB128.
+const SHARED_MEMORY = [...name("env"), ...name("memory"), 2, 7, 17, 0x80, 0x80, 0x01];
+// The same, addressed by 32 bits.
+const NARROW_MEMORY = [...name("env"), ...name("memory"), 2, 3, 17, 0x80, 0x80, 0x01];
 
 describe("the memory an island compiled for threads imports", () => {
 	it("is read from the import section, past the imports of every other kind", () => {
@@ -31,7 +34,14 @@ describe("the memory an island compiled for threads imports", () => {
 			initial: 17,
 			maximum: 16384,
 			shared: true,
+			wide: true,
 		});
+		expect(importedMemory(module([NARROW_MEMORY]))?.wide).toBe(false);
+	});
+
+	it("reads a limit of a memory addressed by 64 bits written in more bytes than it needs", () => {
+		const padded = [...name("env"), ...name("memory"), 2, 7, 0x91, 0x80, 0x80, 0x80, 0x80, 0x80, 0x00, 0x80, 0x80, 0x01];
+		expect(importedMemory(module([padded]))).toStrictEqual({ initial: 17, maximum: 16384, shared: true, wide: true });
 	});
 
 	it("is nothing for an island that exports its memory", () => {
@@ -52,11 +62,23 @@ describe("the memory an island compiled for threads imports", () => {
 	});
 });
 
-describe("the buffer of a memory", () => {
+describe("the buffer of a memory addressed by 64 bits", () => {
 	it("holds every byte asked for", () => {
-		const memory = new WebAssembly.Memory({ initial: 1, maximum: 2, shared: true });
+		const memory = wideSharedMemory(1, 2);
 		expect(buffer(memory, 100).byteLength).toBe(65536);
-		memory.grow(1);
+		memory.grow(1n);
 		expect(buffer(memory, 65537).byteLength).toBe(131072);
+	});
+});
+
+describe("a place in an island's memory", () => {
+	it("is the number its big integer is", () => {
+		expect(place(0n)).toBe(0);
+		expect(place(BigInt(Number.MAX_SAFE_INTEGER))).toBe(Number.MAX_SAFE_INTEGER);
+	});
+
+	it("is refused past what a number holds exactly, or below nothing", () => {
+		expect(() => place(BigInt(Number.MAX_SAFE_INTEGER) + 1n)).toThrow(RangeError);
+		expect(() => place(-1n)).toThrow(RangeError);
 	});
 });

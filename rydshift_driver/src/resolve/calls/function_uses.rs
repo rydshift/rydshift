@@ -4,10 +4,11 @@
 //! local holding one is the function again, made for that use, and reified there if it is.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::thir::ExprId;
-use rustc_middle::ty::{TraitRef as RustTraitRef, Ty, TyKind};
+use rustc_middle::thir::{ExprId, ExprKind};
+use rustc_middle::ty::{GenericArgs, TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::Span;
-use rydshift_ir::expression::ExpressionKind;
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::host::web::WorkerEntry;
 
 use super::super::body::{BodyResolver, FnTrait};
 use super::super::paths::std_key;
@@ -32,7 +33,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     pub(in crate::resolve) fn tracked_function(&self, ty: Ty<'tcx>) -> bool {
         match ty.kind() {
             TyKind::FnDef(def_id, arguments) => {
-                self.requires_caller(*def_id, arguments.skip_binder())
+                self.resolver
+                    .requires_caller(*def_id, arguments.skip_binder(), self.typing_env)
             }
             _ => false,
         }
@@ -40,9 +42,65 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
 
     /// Notes the function value `source` reifies to a function pointer, whose shim reports the
     /// function's definition.
+    /// The closure `source` is, made the function pointer `pointer`: where it is one a worker
+    /// is spawned with and `source` reads a binding of a closure, that closure, which takes
+    /// nothing, so the module written for the worker is written of it.
+    pub(in crate::resolve) fn closure_pointer_operand(
+        &mut self,
+        source: ExprId,
+        pointer: Ty<'tcx>,
+        span: Span,
+    ) -> Expression {
+        let value = self.strip_scopes(source);
+        if let ExprKind::VarRef { id } = &self.thir[value].kind
+            && let Some(initializer) = self.binding_initializer(*id)
+            && let ExprKind::Closure(_) = &self.thir[self.strip_scopes(initializer)].kind
+            && WorkerEntry::messages(&self.ty(pointer, span)).is_some()
+        {
+            return self.expr(initializer);
+        }
+        self.expr(source)
+    }
+
     pub(in crate::resolve) fn note_reified(&mut self, source: ExprId) {
         let value = self.strip_scopes(source);
         self.reified.insert(value);
+    }
+
+    /// Notes each function value of `args` that the standard library's `def_id` calls through
+    /// a bound of the `Fn` family, which reports the line of that trait's method.
+    pub(in crate::resolve) fn note_std_called(&mut self, def_id: DefId, args: &[ExprId]) {
+        for (index, argument) in args.iter().enumerate() {
+            if let TyKind::FnDef(..) = self.thir[*argument].ty.kind()
+                && let Some(through) = self.std_parameter_fn_trait(def_id, index)
+            {
+                let value = self.strip_scopes(*argument);
+                self.std_called.insert(value, through);
+            }
+        }
+    }
+
+    /// The trait of the `Fn` family the parameter `index` of `def_id` is bounded by, where its
+    /// type is one of the function's generic parameters.
+    fn std_parameter_fn_trait(&self, def_id: DefId, index: usize) -> Option<FnTrait> {
+        let tcx = self.resolver.tcx;
+        let signature = tcx.fn_sig(def_id).instantiate_identity().skip_binder();
+        let TyKind::Param(parameter) = signature.inputs().get(index)?.kind() else {
+            return None;
+        };
+        let identity = GenericArgs::identity_for_item(tcx, def_id);
+        self.resolver
+            .clauses(def_id, identity)
+            .into_iter()
+            .find_map(|clause| {
+                let trait_clause = clause.as_trait_clause()?;
+                let TyKind::Param(bounded) = trait_clause.self_ty().skip_binder().kind() else {
+                    return None;
+                };
+                (bounded.index == parameter.index)
+                    .then(|| self.fn_trait(trait_clause.def_id()))
+                    .flatten()
+            })
     }
 
     /// The function `ty` names, as a value made where `id` is: its context says where a
@@ -85,7 +143,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             self.reified_function_call(id, symbol, *def_id, arguments, span),
                         )
                     }
-                    Some(symbol) if self.requires_caller(*def_id, arguments.skip_binder()) => {
+                    Some(symbol)
+                        if self.resolver.requires_caller(
+                            *def_id,
+                            arguments.skip_binder(),
+                            self.typing_env,
+                        ) =>
+                    {
                         ExpressionKind::Function(self.reified_function_call(
                             id,
                             symbol,
@@ -123,6 +187,24 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 match self.constructor_function(&path, ty, span) {
                     Some(constructor) => constructor,
                     None => self.function_value(id, *def_id, arguments.skip_binder()),
+                }
+            }
+            // THIR represents a unit struct's value as the same zero-sized literal node it uses
+            // for a function item. It is the constructed value, not its constructor function.
+            TyKind::Adt(adt, arguments)
+                if self.resolver.is_user(adt.did()) && adt.non_enum_variant().fields.is_empty() =>
+            {
+                let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
+                    return self.unresolved(id, "a local unit struct value").kind;
+                };
+                ExpressionKind::Adt {
+                    symbol,
+                    variant: 0,
+                    destructor: self.destructor(adt.did(), arguments, span),
+                    fields: Vec::new(),
+                    base: None,
+                    copied_base_fields: Vec::new(),
+                    bound_parts: Vec::new(),
                 }
             }
             _ => self.unresolved(id, "this zero-sized value").kind,

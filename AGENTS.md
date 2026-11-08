@@ -41,8 +41,10 @@ runtime is a SwiftPM package tested with Swift Testing, on the Swift `.swift-ver
 - `mirror/kernel/`, `mirror/runtime_kernels/`: Rust's own standard library as the oracle the
   runtimes are held to, and the kernels the TypeScript runtime calls (`docs/testing.md`,
   `docs/typescript.md`, `docs/panic-locations.md`).
-- `fixtures/`: the parity fixtures, reject fixtures, layout crates and suites
-  (`docs/testing.md`).
+- `tooling/testground/`: the parity suite, every fixture package's behavior in the fewest
+  packages, which a run runs unless it names a suite or module (`docs/testing.md`).
+- `fixtures/`: the fixture packages, each behavior on its own and run when named, the reject
+  fixtures and the layout crates (`docs/testing.md`).
 - `tooling/`: the conformance runner, the fixture probe, the generators and `measure/`
   (`docs/testing.md`, `docs/platforms.md`).
 - `playground/`: the SvelteKit and vanilla web demos and the Apple apps (`docs/testing.md`,
@@ -90,10 +92,10 @@ pixi run test:generator # the bindings generators' rules
 ./target/debug/test-runner --resume | [-v] [--no-run] [--jobs <count>] [--backend <name>] [--variant <plain|published|strategy>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> ...]]
 ```
 
-The runner builds every fixture package with each back end, runs every entry natively and
-through the back end, and compares output, exit status and panic message byte for byte. With no
-modules named it also checks reject fixtures, layouts, binaries, island identity and published
-builds. `fixtures/landed/<back end>.txt` lists what a back end that is still landing is held to.
+The runner builds the testground's packages, or the suites and modules named, with each back
+end, runs every entry natively and through the back end, and compares output, exit status and
+panic message byte for byte. With no modules named it also checks reject fixtures, layouts,
+binaries, island identity and published builds. `fixtures/landed/<back end>.txt` lists what a back end that is still landing is held to.
 Each run records what failed, and `--failed` runs exactly that again (`docs/testing.md`).
 How the runner works, how fixtures are written and what each suite is for is `docs/testing.md`.
 

@@ -129,14 +129,15 @@ impl Lending {
 /// Whether a call of a trait's method hands the caller's location.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum RequirementCaller {
-    /// Neither the method nor any impl of it in the crate tracks its caller.
+    /// Neither the method nor any impl that can exist outside the crate tracks its caller.
     Own,
     /// The method is declared `#[track_caller]`, so every impl tracks, and every call hands the
     /// location, a call through a trait object too.
     Tracked,
-    /// An impl of it in the crate tracks. A call through a bound hands the location, which an
-    /// impl that does not track ignores; a trait object hands none, and its entry for a tracked
-    /// impl hands the impl method's definition, as Rust's shim does.
+    /// An impl of it tracks, or another crate may add a tracked impl of a public user trait. A
+    /// call through a bound hands the location, which an impl that does not track ignores; a
+    /// trait object hands none, and its entry for a tracked impl hands the impl method's
+    /// definition, as Rust's shim does.
     ImplTracked,
 }
 
@@ -203,7 +204,7 @@ pub struct Trait {
     pub associated_constants: Vec<AssociatedConstantDeclaration>,
     pub reachable: bool,
     /// The platform's protocol the trait stands for, where it is one: its methods are the
-    /// protocol's requirements, which only the platform calls where an impl leaves one out.
+    /// protocol's requirements. An omitted adapter method leaves its platform default in place.
     pub host: Option<HostProtocol>,
 }
 
@@ -222,6 +223,9 @@ pub struct TraitMethod {
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct AssociatedTypeDeclaration {
     pub id: AssociatedTypeId,
+    /// Whether this associated type is generic over a type or a constant of its own, whose value
+    /// cannot be a record-level member.
+    pub has_own_generics: bool,
     /// Whether this declaration is unavailable through a trait object because it requires
     /// `Self: Sized`.
     pub requires_sized_self: bool,
@@ -244,6 +248,8 @@ pub struct Impl {
     pub symbol: SymbolId,
     pub trait_ref: Option<TraitRef>,
     pub self_ty: Type,
+    /// Whether a direct Swift protocol conformance moves its value into a shared reference box.
+    pub boxed_conformer: bool,
     pub generics: Generics,
     pub functions: Vec<Function>,
     pub associated_types: Vec<AssociatedTypeValue>,
@@ -271,6 +277,8 @@ impl Impl {
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct AssociatedTypeValue {
     pub id: AssociatedTypeId,
+    /// Whether the declaration is generic over a type or a constant of its own.
+    pub has_own_generics: bool,
     pub ty: Type,
     pub proofs: Vec<Proof>,
 }

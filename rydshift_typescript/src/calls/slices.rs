@@ -34,6 +34,9 @@ impl<'a> TsCodegen<'_, 'a> {
             proof.trait_ref.trait_id == TraitId::Std(StdTrait::View(ViewTrait::Borrow))
         });
         let borrowed = borrowing.and_then(|proof| proof.trait_ref.arguments.first());
+        let slice_separator = arguments
+            .get(1)
+            .is_some_and(|separator| matches!(separator.ty.peel_references(), Type::Slice(_)));
         // A slice of text is concatenated and joined into text.
         if matches!(function, SliceFunction::Concat | SliceFunction::Join)
             && (borrowed == Some(&Type::Str)
@@ -61,32 +64,64 @@ impl<'a> TsCodegen<'_, 'a> {
                 values,
             );
         }
-        if matches!(
-            function,
+        let handed_trait = match function {
             SliceFunction::Sort
-                | SliceFunction::SortByKey
-                | SliceFunction::SortUnstable
-                | SliceFunction::SortUnstableByKey
-                | SliceFunction::SortByCachedKey
-                | SliceFunction::SelectNthUnstable
-                | SliceFunction::SelectNthUnstableByKey
-                | SliceFunction::IsSorted
-                | SliceFunction::IsSortedByKey
-                | SliceFunction::BinarySearch
-                | SliceFunction::BinarySearchByKey
-                | SliceFunction::Contains
-                | SliceFunction::StartsWith
-                | SliceFunction::EndsWith
-                | SliceFunction::Concat
-                | SliceFunction::Join
-                | SliceFunction::Fill
-                | SliceFunction::Repeat
-                | SliceFunction::CloneFromSlice
-        ) && let Some(record) = impls
-            .iter()
-            .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Clone))
-            .and_then(|bound| self.trait_record(bound, span))
-        {
+            | SliceFunction::SortByKey
+            | SliceFunction::SortUnstable
+            | SliceFunction::SortUnstableByKey
+            | SliceFunction::SortByCachedKey
+            | SliceFunction::SelectNthUnstable
+            | SliceFunction::SelectNthUnstableByKey
+            | SliceFunction::IsSorted
+            | SliceFunction::IsSortedByKey => Some(StdTrait::PartialOrd),
+            SliceFunction::BinarySearch | SliceFunction::BinarySearchByKey => Some(StdTrait::Ord),
+            SliceFunction::Contains | SliceFunction::StartsWith | SliceFunction::EndsWith => {
+                Some(StdTrait::PartialEq)
+            }
+            SliceFunction::Concat
+            | SliceFunction::Join
+            | SliceFunction::Fill
+            | SliceFunction::Repeat
+            | SliceFunction::CloneFromSlice => Some(StdTrait::Clone),
+            SliceFunction::Len
+            | SliceFunction::SplitAtMut
+            | SliceFunction::SplitAt
+            | SliceFunction::IterMut
+            | SliceFunction::SortBy
+            | SliceFunction::SortUnstableBy
+            | SliceFunction::SelectNthUnstableBy
+            | SliceFunction::IsSortedBy
+            | SliceFunction::BinarySearchBy
+            | SliceFunction::PartitionPoint
+            | SliceFunction::RotateLeft
+            | SliceFunction::Reverse
+            | SliceFunction::Swap
+            | SliceFunction::Last
+            | SliceFunction::FirstMut
+            | SliceFunction::LastMut
+            | SliceFunction::SplitFirstMut
+            | SliceFunction::SplitLastMut
+            | SliceFunction::Get
+            | SliceFunction::GetMut
+            | SliceFunction::Windows
+            | SliceFunction::Chunks => None,
+        };
+        let cloned = borrowed
+            .and_then(|ty| match ty {
+                Type::Slice(part) => Some(part.as_ref()),
+                _ => None,
+            })
+            .or_else(|| element.and_then(element_of));
+        if let Some(record) = handed_trait.and_then(|wanted| {
+            impls
+                .iter()
+                .find(|proof| {
+                    proof.trait_ref.trait_id == TraitId::Std(wanted)
+                        && (wanted != StdTrait::Clone
+                            || cloned.is_none_or(|ty| proof.trait_ref.self_ty == *ty))
+                })
+                .and_then(|bound| self.trait_record(bound, span))
+        }) {
             let borrowed_parts =
                 matches!(borrowed, Some(Type::Slice(_))) && element.and_then(element_of).is_none();
             if borrowed_parts
@@ -123,6 +158,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 | SliceFunction::IsSortedByKey
         ) {
             values.extend(self.key_glue(impls, StdTrait::PartialOrd));
+        }
+        if function == SliceFunction::BinarySearchByKey {
+            values.extend(self.key_glue(impls, StdTrait::Ord));
         }
         // A mutable borrow of an element that is an object is the object itself; any other
         // is a reference to its place in the slice.
@@ -174,8 +212,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 if matches!(borrowed, Some(Type::Slice(_)))
                     && element.and_then(element_of).is_none() =>
             {
-                VecMethod::JoinBorrowed
+                if slice_separator {
+                    VecMethod::JoinBorrowedSlice
+                } else {
+                    VecMethod::JoinBorrowed
+                }
             }
+            SliceFunction::Join if slice_separator => VecMethod::JoinSlice,
             SliceFunction::Concat => VecMethod::Concat,
             SliceFunction::Join => VecMethod::Join,
             SliceFunction::Reverse => VecMethod::Reverse,

@@ -48,6 +48,7 @@ impl SwiftCodegen<'_> {
                         is_static: true,
                         generics: Vec::new(),
                         params: vec![Param {
+                            escaping: true,
                             label: None,
                             name: "param0".to_owned(),
                             ty: value,
@@ -110,6 +111,7 @@ impl SwiftCodegen<'_> {
                                 is_static: true,
                                 generics: Vec::new(),
                                 params: vec![Param {
+                                    escaping: true,
                                     label: None,
                                     name: "value".to_owned(),
                                     ty: value,

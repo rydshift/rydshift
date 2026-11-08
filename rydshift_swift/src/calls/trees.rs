@@ -3,15 +3,16 @@
 //! methods drop it by; a heap's method that drops its values is handed their drop. A tree's
 //! `range` is searched between the ends of a range (`range.rs`).
 
+mod functions;
 mod ordered;
 mod range;
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::traits::ViewTrait;
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -143,7 +144,9 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let borrowed = |lowering: &Self, value: Option<SwiftExpression>| {
             let Some(value) = value else {
-                lowering.module.error(span, "rydshift: a borrowed tree query without its key");
+                lowering
+                    .module
+                    .error(span, "rydshift: a borrowed tree query without its key");
                 return None;
             };
             let mut handed = vec![value];
@@ -197,18 +200,30 @@ impl<'ir> Lowering<'ir, '_> {
             (Ordered::Map, CollectionOperation::Get) | (Ordered::Set, CollectionOperation::Get) => {
                 called("getBorrowed", borrowed(self, values.next())?).tried()
             }
-            (Ordered::Map, CollectionOperation::GetMut) => {
-                called(
-                    if objects { "getBorrowed" } else { "getMutBorrowed" },
-                    borrowed(self, values.next())?,
-                )
-                .tried()
-            }
+            (Ordered::Map, CollectionOperation::GetMut) => called(
+                if objects {
+                    "getBorrowed"
+                } else {
+                    "getMutBorrowed"
+                },
+                borrowed(self, values.next())?,
+            )
+            .tried(),
             (Ordered::Map, CollectionOperation::ContainsKey) => {
                 called("containsKeyBorrowed", borrowed(self, values.next())?).tried()
             }
             (Ordered::Set, CollectionOperation::Contains) => {
                 called("containsBorrowed", borrowed(self, values.next())?).tried()
+            }
+            // The value made is compared with the one sought by `==`.
+            (Ordered::Set, CollectionOperation::GetOrInsertWith) => {
+                let mut handed: Vec<SwiftExpression> = values.collect();
+                handed.extend(
+                    self.handed_witnesses(&call.proofs, &[StdTrait::PartialEq], span)?
+                        .into_iter()
+                        .map(SwiftExpression::Metatype),
+                );
+                called("getOrInsertWith", handed).tried()
             }
             (Ordered::Map | Ordered::Set, CollectionOperation::Remove) => {
                 called("removeBorrowed", borrowed(self, values.next())?).tried()
@@ -361,149 +376,6 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::IntoSortedVec
                 | CollectionOperation::IntoVec,
             ) => return unsupported(self),
-        };
-        self.dropping_owned_after_made(made, owned, output, span)
-    }
-
-    /// A function of one of the three that is not its own method: made from values, given up as
-    /// an iterator, indexed by a key, and the methods of a map's entry.
-    pub(super) fn ordered_function(
-        &mut self,
-        function: CollectionFunction,
-        call: &'ir Call,
-        arguments: &'ir [Expression],
-        output: &'ir Type,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let unsupported = |lowering: &Self| {
-            lowering.module.unsupported(
-                Some(span),
-                &format!("the standard library's `{function:?}`"),
-            )
-        };
-        let mut values = self.operands(arguments.iter(), out)?;
-        let owned =
-            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
-        let mut values = values.into_iter();
-        let Some(receiver) = values.next() else {
-            self.module.error(
-                span,
-                "rydshift: a function of a collection without what it is called on",
-            );
-            return None;
-        };
-        // A `&mut` of an entry's value is the value where that is an object.
-        let objects = || match arguments.first().map(|entry| entry.ty.peel_references()) {
-            Some(Type::Std(StdType::BTreeEntry(_), parts)) => {
-                parts.get(1).is_some_and(changed_in_place)
-            }
-            Some(_) | None => false,
-        };
-        let place = |value: SwiftExpression| {
-            if objects() {
-                value.member("value")
-            } else {
-                value
-            }
-        };
-        let made = match function {
-            CollectionFunction::From(_) | CollectionFunction::Collect(_) => {
-                let iterable = arguments.first().map(|iterable| &iterable.ty)?;
-                let iterator = self.iterator_of(receiver, iterable, &call.proofs, span)?;
-                self.gathered_collection(iterator, output, &call.proofs, call.layouts, span)?
-            }
-            // A tree's iterator drops what it holds with the tree's drops; a heap's is handed
-            // the drop of its values.
-            CollectionFunction::IntoIter(kind) => {
-                let given_up = receiver.member("intoIter").call(Vec::new());
-                match (
-                    kind,
-                    arguments.first().map(|heap| heap.ty.peel_references()),
-                ) {
-                    (CollectionKind::BinaryHeap, Some(Type::Std(_, parts)))
-                        if let Some(element) = parts.first() =>
-                    {
-                        self.module.items_dropped(given_up, element, span)?
-                    }
-                    (
-                        CollectionKind::BinaryHeap
-                        | CollectionKind::BTreeMap
-                        | CollectionKind::BTreeSet
-                        | CollectionKind::HashMap
-                        | CollectionKind::HashSet
-                        | CollectionKind::VecDeque,
-                        Some(_) | None,
-                    ) => given_up,
-                }
-            }
-            CollectionFunction::Index(_) => {
-                let parts = match arguments.first().map(|map| map.ty.peel_references()) {
-                    Some(Type::Std(_, parts)) => parts.as_slice(),
-                    Some(_) | None => &[],
-                };
-                let key = self.key_argument(values.next(), arguments, parts, span)?;
-                receiver.member("index").call(vec![key]).tried()
-            }
-            CollectionFunction::EntryKey(_) => receiver.member("key"),
-            CollectionFunction::OrInsert(_) => {
-                place(receiver.member("orInsert").call(values.collect()).tried())
-            }
-            CollectionFunction::OrInsertWith(_) => place(
-                receiver
-                    .member("orInsertWith")
-                    .call(values.collect())
-                    .tried(),
-            ),
-            CollectionFunction::OrInsertWithKey(_) => place(
-                receiver
-                    .member("orInsertWithKey")
-                    .call(values.collect())
-                    .tried(),
-            ),
-            CollectionFunction::OrDefault(_) => {
-                let making = self.handed(call, StdTrait::Default, span)?;
-                place(receiver.member("orDefault").call(vec![making]).tried())
-            }
-            CollectionFunction::AndModify(_) => {
-                let name = if objects() {
-                    "andModifyObject"
-                } else {
-                    "andModify"
-                };
-                receiver.member(name).call(values.collect()).tried()
-            }
-            CollectionFunction::InsertEntry(_)
-            | CollectionFunction::OccupiedGet(_)
-            | CollectionFunction::OccupiedGetMut(_)
-            | CollectionFunction::OccupiedInsert(_)
-            | CollectionFunction::OccupiedRemove(_)
-            | CollectionFunction::OccupiedRemoveEntry(_)
-            | CollectionFunction::VacantIntoKey(_) => {
-                self.entry_variant_function(function, receiver, values.collect(), arguments, span)?
-            }
-            // A heap's guard: its greatest taken out, which a comparison that panics drops by the
-            // heap's drop of its values, or sifted down.
-            CollectionFunction::PeekMutPop => {
-                let element = match arguments.first().map(|guard| guard.ty.peel_references()) {
-                    Some(Type::Std(_, parts)) => parts.first(),
-                    Some(_) | None => None,
-                };
-                let handed = match element {
-                    Some(element) => self.glue_drop(element, span)?.into_iter().collect(),
-                    None => Vec::new(),
-                };
-                receiver.member("pop").call(handed).tried()
-            }
-            CollectionFunction::PeekMutRefresh => {
-                receiver.member("refresh").call(Vec::new()).tried()
-            }
-            CollectionFunction::CollectOption(_)
-            | CollectionFunction::CollectResult(_)
-            | CollectionFunction::ReverseNew
-            | CollectionFunction::WrappingNew
-            | CollectionFunction::SaturatingNew
-            | CollectionFunction::AssertUnwindSafeNew => return unsupported(self),
         };
         self.dropping_owned_after_made(made, owned, output, span)
     }

@@ -1,0 +1,127 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./quiet.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Str, Fmt, print, Process, Vec, unwinding, abortOnPanic, Discriminant, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+abortOnPanic();
+function dropGlue0(value: Guard): void {
+	drop(value);
+}
+function dropGlue1(value: Guard[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+type Guard = {
+	0: string;
+};
+export function drop(self: Guard): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function main(): undefined {
+	const _first: Guard = { 0: "first" } satisfies Guard;
+	{
+		let unwound3 = false;
+		try {
+			const values: Guard[] = Iter.collectVec(Iter.map(Vec.intoIter<string>(["second", "third"] satisfies string[], void 0, "positional"), (argument0) => {
+				return { 0: argument0 };
+			}), dropGlue0, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "quiet::Guard",
+				identity: "b60ad80d6e8ceedadc58041ad7af75ec",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					let v!: Arguments;
+					const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["holding ", " guards\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live = false;
+					dropGlue1(values);
+					const _last: Guard = { 0: "last" } satisfies Guard;
+					{
+						let unwound = false;
+						try {
+							print(Fmt.compose(["a line never ended"], [], []));
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue0(_last);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue0(_last);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue1(values);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue1(values);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(_first);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(_first);
+			}
+		}
+	}
+}
+Process.run(main);

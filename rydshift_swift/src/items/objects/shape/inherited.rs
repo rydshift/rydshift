@@ -12,6 +12,7 @@ pub(crate) fn inherited_object(
     inherited: &ObjectShape<'_>,
     trait_ref: &TraitRef,
     projections: &[ProjectionEquality],
+    fixed_by: &[ProjectionEquality],
 ) -> TraitObject {
     opened_object(inherited.symbol, &inherited.associated, |_, member| {
         let inherited_ty = match &member.id {
@@ -25,9 +26,23 @@ pub(crate) fn inherited_object(
                     trait_ref: Box::new(trait_ref.clone()),
                     associated: associated.clone(),
                 };
+                // What the subtrait fixes it at, or the supertrait itself, through the trait
+                // that declares the type, of the same `Self`.
                 projections
                     .iter()
                     .find(|equality| equality.projection == projection)
+                    .or_else(|| {
+                        fixed_by.iter().find(|equality| {
+                            matches!(
+                                &equality.projection,
+                                Type::Projection {
+                                    trait_ref: declaring,
+                                    associated: fixed,
+                                } if fixed == associated
+                                    && matches!(declaring.self_ty, Type::Parameter(ref id) if id.is_self)
+                            )
+                        })
+                    })
                     .map_or(projection, |equality| equality.value.clone())
             }
         };

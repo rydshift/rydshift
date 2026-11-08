@@ -22,6 +22,16 @@ export function fromSequence<T, U>(values: Iterable<T> | ArrayLike<T>, f?: (valu
 	return f === undefined ? Array.from(values) : Array.from(values, f);
 }
 
+/** Whether a value the platform gives is a buffer: an `ArrayBuffer` or a view of one. */
+export function isBuffer(value: unknown): value is ArrayBuffer | ArrayBufferView {
+	return value instanceof ArrayBuffer || ArrayBuffer.isView(value);
+}
+
+/** Whether a value the platform gives is a sequence's: an object with `Symbol.iterator`. */
+export function isSequence(value: unknown): value is object & Iterable<unknown> {
+	return typeof value === "object" && value !== null && Symbol.iterator in value;
+}
+
 /** Bytes as the platform takes them: a `Uint8Array` of a copy, which any buffer parameter takes. */
 export function toBytes(values: readonly number[]): Uint8Array<ArrayBuffer> {
 	return Uint8Array.from(values);
@@ -62,6 +72,15 @@ export function toNumber(value: bigint): number {
 		return panic(`${value} is past what the platform holds exactly`);
 	}
 	return number;
+}
+
+/** A `bigint` the platform gives as a 128-bit integer: a panic past what the width holds. */
+export function fromBigint(value: bigint, signed: boolean): bigint {
+	const held = signed ? BigInt.asIntN(128, value) : BigInt.asUintN(128, value);
+	if (held !== value) {
+		return panic(`the platform gave ${value}, which is past what a ${signed ? "i" : "u"}128 holds`);
+	}
+	return value;
 }
 
 /** A number the platform gives as a 64-bit integer. */

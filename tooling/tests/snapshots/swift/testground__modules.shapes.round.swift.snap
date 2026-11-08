@@ -1,0 +1,48 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.modules.shapes {
+    public enum round {
+        nonisolated(unsafe) public static var FACTOR: Swift.Int64 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.Int64 in
+            return (3 as Swift.Int64)
+        })
+
+        public static func bounded(_ value: Swift.Int64) throws(RydshiftMirror.Panic) -> Swift.Int64 {
+            return try RydshiftMirror.Integer<Swift.Int64>.Ord.clamp(value, (-100 as Swift.Int64), (100 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (44 as Swift.UInt32), column: (19 as Swift.UInt32)))
+        }
+
+        public static func area(_ radius: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            return try RydshiftMirror.Integer<Swift.UInt32>.mul(try RydshiftMirror.Integer<Swift.UInt32>.mul((3 as Swift.UInt32), radius, at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (59 as Swift.UInt32), column: (13 as Swift.UInt32))), radius, at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (59 as Swift.UInt32), column: (13 as Swift.UInt32)))
+        }
+
+        public static func describe() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            var value: RydshiftMirror.RustString
+            var value_1: RydshiftMirror.Arguments
+            let args: (Swift.UInt32, Swift.UInt32) = (try crate.modules.shapes.round.area((2 as Swift.UInt32)), try crate.modules.shapes.area((2 as Swift.UInt32), (3 as Swift.UInt32)))
+            let value_2: Swift.UInt32 = args.0
+            let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter)
+            })
+            let value_3: Swift.UInt32 = args.1
+            let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_3, formatter_1)
+            })]
+            value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("round "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+            value = try RydshiftMirror.RustString.format(value_1)
+            return value
+        }
+    }
+}
+
+extension crate.modules.shapes.Meter {
+    public static func scaled(_ this: crate.modules.shapes.Meter) throws(RydshiftMirror.Panic) -> Swift.Int64 {
+        return try RydshiftMirror.Integer<Swift.Int64>.add(try crate.modules.shapes.round.bounded(try RydshiftMirror.Integer<Swift.Int64>.mul(this.reading, crate.modules.shapes.round.FACTOR, at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (49 as Swift.UInt32), column: (25 as Swift.UInt32)))), Swift.Int64(this.calls), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (49 as Swift.UInt32), column: (17 as Swift.UInt32)))
+    }
+
+    public static func read(_ this: inout crate.modules.shapes.Meter) throws(RydshiftMirror.Panic) -> Swift.Int64 {
+        this.calls = try RydshiftMirror.Integer<Swift.UInt32>.add(this.calls, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (53 as Swift.UInt32), column: (17 as Swift.UInt32)))
+        return this.reading
+    }
+}

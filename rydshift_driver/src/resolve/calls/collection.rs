@@ -224,27 +224,33 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             let (Some(key), Some(query)) = (key, query) else {
                 return Vec::new();
             };
-            let mut proofs = vec![self.prove(
-                StdTrait::View(ViewTrait::Borrow),
-                key,
-                &[query],
-                span,
-            )];
+            let mut proofs =
+                vec![self.prove(StdTrait::View(ViewTrait::Borrow), key, &[query], span)];
             if matches!(call.kind, CollectionKind::HashMap | CollectionKind::HashSet) {
                 proofs.push(self.prove(StdTrait::Hash, query, &[], span));
                 proofs.push(self.prove(StdTrait::PartialEq, query, &[], span));
                 proofs.push(self.prove(StdTrait::Eq, query, &[], span));
                 if let Some(collection) = receiver {
-                    proofs.extend(self.hasher_proofs(
-                        collection,
-                        &[StdTrait::BuildHasher],
-                        span,
-                    ));
+                    proofs.extend(self.hasher_proofs(collection, &[StdTrait::BuildHasher], span));
                 }
             } else {
                 proofs.push(self.prove(StdTrait::Ord, query, &[], span));
             }
             return proofs;
+        }
+        // A set's `get_or_insert_with` asserts the value made equals the one sought, by the
+        // `PartialEq` of what it is sought by.
+        if call.kind == CollectionKind::BTreeSet
+            && call.operation == CollectionOperation::GetOrInsertWith
+        {
+            return site
+                .underlying
+                .get(1)
+                .copied()
+                .map(Ty::peel_refs)
+                .map(|query| self.prove(StdTrait::PartialEq, query, &[], span))
+                .into_iter()
+                .collect();
         }
         // A deque is searched by comparing its elements.
         if call.kind == CollectionKind::VecDeque && call.operation == CollectionOperation::Contains

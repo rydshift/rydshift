@@ -5,6 +5,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "sortOrderViolation" => Some("slices.sortOrderViolation"),
         "sliceRotateLeft" => Some("slices.rotateLeft"),
         "arrayCloneElement" => Some("slices.arrayCloneElement"),
+        "arrayIntoIterCloneElement" => Some("slices.arrayIntoIterCloneElement"),
         "sliceNeElement" => Some("slices.sliceNeElement"),
         "sliceContainsCompare" => Some("slices.sliceContainsCompare"),
         "slicePartialCompareElement" => Some("slices.slicePartialCompareElement"),
@@ -28,6 +29,15 @@ pub(super) fn array_clone_element() {
     let values = [std::cell::RefCell::new(0_u8)];
     let _borrow = values.first().map(std::cell::RefCell::borrow_mut);
     let _cloned = values.clone();
+}
+
+pub(super) fn array_into_iter_clone_element() {
+    let iterator = [std::cell::RefCell::new(0_u8)].into_iter();
+    let _borrow = iterator
+        .as_slice()
+        .first()
+        .map(std::cell::RefCell::borrow_mut);
+    let _cloned = iterator.clone();
 }
 
 struct SliceEqProbe(std::cell::RefCell<u8>);

@@ -12,6 +12,7 @@ use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 use crate::SwiftCodegen;
 use crate::drops::glues::drops_trait_parameter;
 use crate::generics::own_bound;
+use crate::items::inout::requirement_place;
 use crate::runtime::Runtime;
 use crate::types::parameter;
 use crate::witnesses::associated::copied;
@@ -25,7 +26,10 @@ pub(crate) use fixed::{fixing, opened_object};
 #[derive(Clone, Copy)]
 pub(crate) enum Receiver {
     Shared,
+    /// `&mut self` the method keeps beyond the call: a `MutRef` of the value.
     Mutable,
+    /// `&mut self` whose borrow ends with the call: the value's place, `inout`.
+    Passed,
     /// `self: Box<Self>`: the box, which the call consumes.
     Boxed,
     /// `self: Rc<Self>` or `self: Arc<Self>`: the `Rc` of the object, which the call consumes,
@@ -230,7 +234,14 @@ impl<'ir> SwiftCodegen<'ir> {
         if generic || handed || !mentioned.is_empty() {
             return None;
         }
-        receiver_of(receiver)
+        match receiver_of(receiver)? {
+            Receiver::Mutable if requirement_place(method, 0).is_some() => Some(Receiver::Passed),
+            kind @ (Receiver::Shared
+            | Receiver::Mutable
+            | Receiver::Passed
+            | Receiver::Boxed
+            | Receiver::Counted) => Some(kind),
+        }
     }
 
     /// What a trait object of the trait `symbol` holds, or why it is not translated.
@@ -250,6 +261,17 @@ impl<'ir> SwiftCodegen<'ir> {
         if !trait_item.associated_constants.is_empty() {
             return Err(Internal(
                 "rydshift: a trait object of a trait with associated constants, which rustc rejects",
+            ));
+        }
+        // rustc rejects an object of a trait with an associated type generic over parameters of
+        // its own that it does not set aside for `Self: Sized` (E0038).
+        if trait_item
+            .associated_types
+            .iter()
+            .any(|declared| declared.has_own_generics && !declared.requires_sized_self)
+        {
+            return Err(Internal(
+                "rydshift: a trait object of a trait with a generic associated type, which rustc rejects",
             ));
         }
         // Each type parameter is fixed by the object as an associated type is; no type keeps a

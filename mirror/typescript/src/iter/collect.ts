@@ -30,7 +30,7 @@ import { LITERAL, panic, unwinding, withCleanup } from "../lang/panic.ts";
  * vector fills. When the iterator panics, it is dropped, then what was gathered, in order, as
  * Rust unwinds out of `Vec::from_iter`.
  */
-export function collectVec<T>(self: Iter<T>, dropValue?: (value: T) => void, layout?: RustLayout): T[] {
+export function collectVec<T, L extends RustLayout>(self: Iter<T>, dropValue?: (value: T) => void, layout?: L): T[] {
   if (self instanceof ArrayIter && self.direct && self.buffer !== undefined) {
     return collectedBack(self, self.buffer, layout);
   }

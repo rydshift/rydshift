@@ -33,6 +33,17 @@ impl Drop for Loud {
 
 pub struct Wrap<T: ?Sized>(pub T);
 
+pub struct DroppingWrap<T: ?Sized> {
+    pub label: &'static str,
+    pub value: T,
+}
+
+impl<T: ?Sized> Drop for DroppingWrap<T> {
+    fn drop(&mut self) {
+        println!("drop wrapper {}", self.label);
+    }
+}
+
 pub struct Labelled<T: ?Sized> {
     pub label: String,
     pub count: u32,
@@ -94,6 +105,13 @@ pub fn main() {
     let loud: Box<Wrap<dyn Show>> = Box::new(Wrap(Loud("boxed")));
     println!("{}", loud.0.show());
     drop(loud);
+
+    let dropping: Box<DroppingWrap<dyn Show>> = Box::new(DroppingWrap {
+        label: "owned",
+        value: Loud("wrapped"),
+    });
+    println!("{} {}", dropping.label, dropping.value.show());
+    drop(dropping);
 
     let borrowed = Wrap(7u8);
     let viewed: &Wrap<dyn Show> = &borrowed;

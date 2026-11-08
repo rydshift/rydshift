@@ -300,7 +300,9 @@ impl<'ir> Lowering<'ir, '_> {
         let mut layers = Vec::new();
         for param in params {
             let bound = self.bound_param(param)?;
-            swift_params.push((bound.name, self.named_ty(&param.ty, param.span)?));
+            // Swift infers the hidden concrete type of an opaque result when the closure leaves
+            // its parameter annotation out.
+            swift_params.push((bound.name, self.ty(&param.ty, param.span)?));
             statements.extend(bound.statements);
             layers.push(Layer::parameter(
                 param.local,

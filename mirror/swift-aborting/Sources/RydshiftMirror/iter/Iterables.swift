@@ -26,6 +26,13 @@ public enum IntoIteratedGlue<Witness: IntoIteratorWitness>: DropGlue {
     }
 }
 
+/// The glue of the iterator an iterable witness makes.
+public enum IntoIteratorGlue<Witness: IntoIteratorWitness>: DropGlue {
+    public static func drop(_ value: Witness.IntoIter) {
+        Witness._dropIntoIter(value)
+    }
+}
+
 /// What `into_iter` makes of a collection of the standard library's is one of the runtime's
 /// iterators, which drops what it still holds.
 extension IntoIteratorWitness where IntoIter: Iter<Item> {
@@ -330,23 +337,6 @@ extension Arrays {
     }
 }
 
-extension Option {
-    /// `IntoIterator` of an option: its payload, where it has one.
-    public enum IntoIterator: IntoIteratorWitness {
-        public typealias Value = T?
-        public typealias Item = T
-        public typealias IntoIter = Elements<T>
-        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
-
-        public static func intoIter(_ value: T?) -> Elements<T> {
-            Elements(optional: value)
-        }
-
-        /// Its elements have no glue.
-        public static func _dropValue(_ iterable: T?) {}
-    }
-}
-
 /// An iterator of the program's, or one a bound hands in, that an adapter of the standard library
 /// owns: stepped by its impl, and dropped by `dropIterator` as the adapter drops, unless `count`
 /// or `last` of its impl took it, which drop it themselves.
@@ -361,39 +351,41 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
         self.dropIterator = dropIterator
     }
 
+    override var programIterator: Any? { iterator }
+
     var place: MutRef<Witness.Value> {
         MutRef(get: { self.iterator }, set: { (written: Witness.Value) in self.iterator = written })
     }
 
-    override public func drop() {
+    override func dropImpl() {
         guard !taken else { return }
         dropIterator(iterator)
     }
 
-    override public func next() -> Witness.Item? { Witness.next(place) }
-    override public func sizeHint() -> SizeHint { Witness.sizeHint(iterator) }
-    override public func nth(_ index: Swift.UInt) -> Witness.Item? { Witness.nth(place, index) }
+    override func nextImpl() -> Witness.Item? { Witness.next(place) }
+    override func sizeHintImpl() -> SizeHint { Witness.sizeHint(iterator) }
+    override func nthImpl(_ index: Swift.UInt) -> Witness.Item? { Witness.nth(place, index) }
 
-    override public func count() -> Swift.UInt {
+    override func countImpl() -> Swift.UInt {
         taken = true
         return Witness.count(iterator)
     }
 
-    override public func last() -> Witness.Item? {
+    override func lastImpl() -> Witness.Item? {
         taken = true
         return Witness.last(iterator)
     }
 
-    override public func count(at location: Location) -> Swift.UInt {
+    override func countImpl(at location: Location) -> Swift.UInt {
         taken = true
         return Witness.count(iterator, at: location)
     }
 
-    override public func last(at location: Location) -> Witness.Item? {
+    override func lastImpl(at location: Location) -> Witness.Item? {
         taken = true
         return Witness.last(iterator, at: location)
     }
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Item) -> Accumulated
     ) -> Accumulated {
@@ -404,14 +396,14 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
         }
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         Witness.tryFold(place, initial, folder)
     }
 
-    override public func forEach(_ visitor: (Witness.Item) -> Void) {
+    override func forEachImpl(_ visitor: (Witness.Item) -> Void) {
         taken = true
         withoutActuallyEscaping(visitor) {
             (escaped: @escaping (Witness.Item) -> Void) -> Void in
@@ -434,37 +426,39 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
         self.dropIterator = dropIterator
     }
 
+    override var programIterator: Any? { iterator }
+
     var place: MutRef<Witness.Value> {
         MutRef(get: { self.iterator }, set: { (written: Witness.Value) in self.iterator = written })
     }
 
-    override public func drop() {
+    override func dropImpl() {
         guard !taken else { return }
         dropIterator(iterator)
     }
 
-    override public func next() -> Witness.Bound0.Item? { Witness.Bound0.next(place) }
-    override public func nextBack() -> Witness.Bound0.Item? { Witness.nextBack(place) }
-    override public func sizeHint() -> SizeHint { Witness.Bound0.sizeHint(iterator) }
+    override func nextImpl() -> Witness.Bound0.Item? { Witness.Bound0.next(place) }
+    override func nextBackImpl() -> Witness.Bound0.Item? { Witness.nextBack(place) }
+    override func sizeHintImpl() -> SizeHint { Witness.Bound0.sizeHint(iterator) }
 
-    override public func count() -> Swift.UInt {
+    override func countImpl() -> Swift.UInt {
         taken = true
         return Witness.Bound0.count(iterator)
     }
 
-    override public func last() -> Witness.Bound0.Item? {
+    override func lastImpl() -> Witness.Bound0.Item? {
         taken = true
         return Witness.Bound0.last(iterator)
     }
 
-    override public func nth(_ index: Swift.UInt) -> Witness.Bound0.Item? {
+    override func nthImpl(_ index: Swift.UInt) -> Witness.Bound0.Item? {
         Witness.Bound0.nth(place, index)
     }
 
-    override public func nthBack(_ index: Swift.UInt) -> Witness.Bound0.Item? {
+    override func nthBackImpl(_ index: Swift.UInt) -> Witness.Bound0.Item? {
         Witness.nthBack(place, index)
     }
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Bound0.Item) -> Accumulated
     ) -> Accumulated {
@@ -475,14 +469,14 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
         }
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Bound0.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         Witness.Bound0.tryFold(place, initial, folder)
     }
 
-    override public func forEach(_ visitor: (Witness.Bound0.Item) -> Void) {
+    override func forEachImpl(_ visitor: (Witness.Bound0.Item) -> Void) {
         taken = true
         withoutActuallyEscaping(visitor) {
             (escaped: @escaping (Witness.Bound0.Item) -> Void) -> Void in

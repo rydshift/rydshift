@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 
 use super::plain::{Holds, plain};
 use super::threads::threaded;
-use super::{changed_in_place, float, integer, parameter, runtime_future_output, stepped, yielded};
+use super::{float, integer, parameter, runtime_future_output, stepped, yielded};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 impl SwiftCodegen<'_> {
@@ -53,6 +53,12 @@ impl SwiftCodegen<'_> {
             Type::Reference {
                 mutable: true,
                 pointee,
+            } if let Some(Type::Slice(element)) = self.pinned_projection(pointee) => {
+                Runtime::MutSlice.ty(vec![self.swift_type(&element, span)?])
+            }
+            Type::Reference {
+                mutable: true,
+                pointee,
             } if let Some(lent) = self.lent_projection_type(pointee) => lent,
             Type::Reference {
                 mutable: true,
@@ -62,7 +68,7 @@ impl SwiftCodegen<'_> {
                 mutable: true,
                 pointee,
             } => Runtime::MutRef.ty(vec![self.swift_type(pointee, span)?]),
-            Type::Adt(_, arguments, _) => {
+            Type::Adt(symbol, arguments, _) => {
                 let Some(path) = self.context.index.type_path(self.context.krate, ty) else {
                     self.error_at(
                         span,
@@ -70,12 +76,28 @@ impl SwiftCodegen<'_> {
                     );
                     return None;
                 };
+                let Some(adt) = self.context.index.adt(*symbol) else {
+                    self.error_at(
+                        span,
+                        "rydshift: a type of the crate's the Swift back end cannot find",
+                    );
+                    return None;
+                };
+                let type_count = adt.type_argument_count();
+                let mut swift_arguments = Vec::new();
+                for (param, argument) in crate::generics::type_params(&adt.generics)
+                    .zip(arguments.iter().take(type_count))
+                {
+                    if !crate::generics::callables::erased_by(param, adt.generics.bounds.iter()) {
+                        swift_arguments.push(self.swift_type(argument, span)?);
+                    }
+                }
+                for argument in arguments.iter().skip(type_count) {
+                    swift_arguments.push(self.swift_type(argument, span)?);
+                }
                 SwiftType::Named {
                     path,
-                    arguments: arguments
-                        .iter()
-                        .map(|argument| self.swift_type(argument, span))
-                        .collect::<Option<_>>()?,
+                    arguments: swift_arguments,
                 }
             }
             Type::Parameter(id) => {
@@ -140,13 +162,11 @@ impl SwiftCodegen<'_> {
             // A box of a function is the runtime's `Owning`, an object as a box is: Swift does not
             // compile a closure that throws `Panic` held in a value of a generic class.
             Type::Std(StdType::Box, arguments)
-                if let Some((params, output)) = arguments
+                if let Some(held) = arguments
                     .first()
-                    .and_then(|held| self.callable_signature(held)) =>
+                    .filter(|held| self.callable_signature(held).is_some()) =>
             {
-                let mut parts = self.swift_types(&params, span)?;
-                parts.push(self.swift_type(&output, span)?);
-                Runtime::Owning.ty(parts)
+                self.callable_wrapper_type(Runtime::Owning, held, span)?
             }
             // A box's second parameter is its allocator, which only an unstable feature names.
             Type::Std(StdType::Box, arguments) => Runtime::Box.ty(arguments
@@ -197,8 +217,9 @@ impl SwiftCodegen<'_> {
                     return None;
                 }
             },
-            // A `ManuallyDrop` is the value it holds, which nothing drops unless the program does.
-            Type::Std(StdType::ManuallyDrop, held) => match held.first() {
+            // A `ManuallyDrop` is the value it holds, which nothing drops unless the program does,
+            // and an `UnsafeCell` the value it holds, which only an island changes in place.
+            Type::Std(StdType::ManuallyDrop | StdType::UnsafeCell, held) => match held.first() {
                 Some(inner) => self.swift_type(inner, span)?,
                 None => {
                     self.error_at(

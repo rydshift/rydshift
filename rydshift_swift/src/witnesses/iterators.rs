@@ -113,8 +113,8 @@ impl SwiftCodegen<'_> {
             .iter()
             .filter(|part| part.trait_ref.trait_id == TraitId::Std(StdTrait::Clone))
             .collect();
-        if let Type::Std(StdType::Iterated(kind), _) = ty {
-            return self.iterated_clone(*kind, item, &parts, span);
+        if let Type::Std(StdType::Iterated(kind), arguments) = ty {
+            return self.iterated_clone(*kind, arguments, item, &parts, span);
         }
         if matches!(ty, Type::Std(StdType::Peekable, _)) {
             let (Some(source), Some(peeked)) = (parts.first(), parts.get(1)) else {
@@ -211,6 +211,7 @@ impl SwiftCodegen<'_> {
     fn iterated_clone(
         &self,
         kind: StdIterator,
+        arguments: &[Type],
         item: SwiftType,
         parts: &[&Proof],
         span: SpanId,
@@ -269,6 +270,10 @@ impl SwiftCodegen<'_> {
         };
         let class = |runtime: Runtime, arguments: Vec<SwiftType>, witnesses: Vec<SwiftType>| {
             Some(runtime_type(runtime, arguments).member("Clone", witnesses))
+        };
+        let named = |name: &str, arguments: Vec<SwiftType>| SwiftType::Named {
+            path: vec![MODULE.to_owned(), name.to_owned()],
+            arguments,
         };
         match kind {
             StdIterator::Zip => class(
@@ -333,7 +338,8 @@ impl SwiftCodegen<'_> {
                 runtime_type(Runtime::Elements, vec![item])
                     .member("ArrayCloneEach", vec![value(0)?]),
             ),
-            StdIterator::Owning(Owner::Option) | StdIterator::Once => Some(
+            // `result::IntoIter` holds an `Option` of the `Ok` value, which its clone clones.
+            StdIterator::Owning(Owner::Option | Owner::Result) | StdIterator::Once => Some(
                 runtime_type(Runtime::Elements, vec![item])
                     .member("OptionCloneEach", vec![value(0)?]),
             ),
@@ -393,26 +399,82 @@ impl SwiftCodegen<'_> {
             StdIterator::StrEscapeDebug => {
                 Some(runtime_type(Runtime::StrEscapeDebug, Vec::new()).member("Clone", Vec::new()))
             }
-            StdIterator::Owning(Owner::Result | Owner::BinaryHeap)
-            | StdIterator::Borrowing(
-                Lender::Result
-                | Lender::VecDeque
-                | Lender::BinaryHeap
-                | Lender::BTreeSet
-                | Lender::HashSet
-                | Lender::ChunksExact,
-            )
-            | StdIterator::BTreeSetRange
-            | StdIterator::StrPieces
-            | StdIterator::HashSetDifference
-            | StdIterator::HashSetIntersection
-            | StdIterator::HashSetUnion
-            | StdIterator::HashSetSymmetricDifference
-            | StdIterator::BTreeSetDifference
-            | StdIterator::BTreeSetIntersection
-            | StdIterator::BTreeSetUnion
-            | StdIterator::BTreeSetSymmetricDifference
-            | StdIterator::HashDrain => self.unsupported(
+            // A heap's `IntoIter` is its vector's, which clones each element it has left.
+            StdIterator::Owning(Owner::BinaryHeap) => Some(
+                runtime_type(Runtime::Elements, vec![item]).member("VecCloneEach", vec![value(0)?]),
+            ),
+            // A deque's and a heap's borrows are lent again, as are a tree's and a hash set's
+            // listed snapshots, at the same position.
+            StdIterator::Borrowing(Lender::VecDeque | Lender::BinaryHeap) => {
+                Some(runtime_type(Runtime::Elements, vec![item]).member("Clone", Vec::new()))
+            }
+            StdIterator::Borrowing(Lender::BTreeSet | Lender::HashSet)
+            | StdIterator::BTreeSetRange => Some(
+                SwiftType::Named {
+                    path: vec![MODULE.to_owned(), "Listed".to_owned()],
+                    arguments: vec![item],
+                }
+                .member("Clone", Vec::new()),
+            ),
+            StdIterator::Borrowing(Lender::Result) => {
+                Some(runtime_type(Runtime::Elements, vec![item]).member("Clone", Vec::new()))
+            }
+            StdIterator::Borrowing(Lender::ChunksExact) => {
+                let element = match arguments.first().map(Type::peel_references) {
+                    Some(Type::Slice(element)) => self.swift_type(element, Some(span))?,
+                    Some(
+                        Type::Unit
+                        | Type::Never
+                        | Type::Bool
+                        | Type::Char
+                        | Type::Str
+                        | Type::Int(_)
+                        | Type::Float(_)
+                        | Type::Parameter(_)
+                        | Type::Projection { .. }
+                        | Type::Reference { .. }
+                        | Type::Tuple(_)
+                        | Type::Array { .. }
+                        | Type::Function { .. }
+                        | Type::TraitObject(_)
+                        | Type::Adt(..)
+                        | Type::Std(..)
+                        | Type::Host(_),
+                    )
+                    | None => return self.unsupported(Some(span), "a clone of this iterator"),
+                };
+                Some(named("ChunksExact", vec![element]).member("Clone", Vec::new()))
+            }
+            StdIterator::StrPieces => {
+                let name = if matches!(arguments.first(), Some(Type::Tuple(_))) {
+                    "StrMatchIndices"
+                } else {
+                    "StrMatches"
+                };
+                Some(named(name, Vec::new()).member("Clone", Vec::new()))
+            }
+            StdIterator::HashSetDifference | StdIterator::HashSetIntersection => {
+                let listed = named("Listed", vec![item.clone()]).member("Clone", Vec::new());
+                let source = runtime_type(Runtime::IterClone, vec![item.clone(), listed]);
+                class(Runtime::FilterIter, vec![item], vec![source])
+            }
+            StdIterator::HashSetUnion | StdIterator::HashSetSymmetricDifference => {
+                let part = named("HashSetPartClone", vec![item.clone()]);
+                class(Runtime::ChainIter, vec![item], vec![part.clone(), part])
+            }
+            StdIterator::BTreeSetDifference => {
+                Some(named("SetDifference", vec![item]).member("Clone", Vec::new()))
+            }
+            StdIterator::BTreeSetIntersection => {
+                Some(named("SetIntersection", vec![item]).member("Clone", Vec::new()))
+            }
+            StdIterator::BTreeSetUnion => {
+                Some(named("SetUnion", vec![item]).member("Clone", Vec::new()))
+            }
+            StdIterator::BTreeSetSymmetricDifference => {
+                Some(named("SetSymmetricDifference", vec![item]).member("Clone", Vec::new()))
+            }
+            StdIterator::HashDrain => self.unsupported(
                 Some(span),
                 "a clone of this iterator of the standard library's",
             ),

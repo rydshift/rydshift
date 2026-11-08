@@ -1,7 +1,9 @@
 extension Panics {
     /// Drops each of `values` in order with `glue`, as a slice's elements are dropped: after
     /// one panics, the rest are dropped as the panic unwinds, and the panic goes on.
-    public static func dropAll<T>(_ values: [T], _ glue: (T) throws(Panic) -> Void) throws(Panic) {
+    public static func dropAll<Values: Collection>(
+        _ values: Values, _ glue: (Values.Element) throws(Panic) -> Void
+    ) throws(Panic) {
         for (index, value) in values.enumerated() {
             do {
                 try glue(value)

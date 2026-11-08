@@ -3,7 +3,7 @@
 //! caseless enum of the operator's method named for its trait in the namespace of its type.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::operator::{BinaryOp, UnaryOp};
+use rydshift_ir::operator::{BinaryOp, Overflow, UnaryOp};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -130,10 +130,11 @@ impl SwiftCodegen<'_> {
     /// The protocol the witnesses of the operator's trait `trait_id` conform to: `AddWitness`.
     pub(crate) fn operator_protocol(&self, trait_id: TraitId, span: SpanId) -> Option<SwiftType> {
         let Some(name) = Operation::of(trait_id).and_then(Operation::name) else {
-            return self.unsupported(
-                Some(span),
-                &format!("a bound by the standard library's `{trait_id:?}`"),
+            self.error(
+                span,
+                "rydshift: an operator's protocol asked of a trait that overloads no operator",
             );
+            return None;
         };
         Some(SwiftType::Named {
             path: vec![MODULE.to_owned(), format!("{name}Witness")],
@@ -150,24 +151,42 @@ impl SwiftCodegen<'_> {
         other: Option<&Type>,
         span: SpanId,
     ) -> Option<SwiftType> {
-        self.operation_witness(Operation::Binary(op), ty, other, span)
+        self.operation_witness(Operation::Binary(op), ty, other, None, span)
     }
 
-    /// The witness of the impl of `op`'s compound assignment the standard library has for `ty`
-    /// with `other` on its right: `Integer<Swift.Int32>.AddAssign`.
-    pub(crate) fn assign_witness(
+    /// An operator witness selected in an item whose overflow decision is carried by its proof.
+    pub(crate) fn operator_witness_decided(
         &self,
         op: BinaryOp,
         ty: &Type,
         other: Option<&Type>,
+        overflow: Option<Overflow>,
         span: SpanId,
     ) -> Option<SwiftType> {
-        self.operation_witness(Operation::Assign(op), ty, other, span)
+        self.operation_witness(Operation::Binary(op), ty, other, overflow, span)
     }
 
-    /// The witness of the impl of `op` the standard library has for `ty`: `Integer<Swift.Int32>.Neg`.
-    pub(crate) fn unary_witness(&self, op: UnaryOp, ty: &Type, span: SpanId) -> Option<SwiftType> {
-        self.operation_witness(Operation::Unary(op), ty, None, span)
+    /// The witness of the impl of `op`'s compound assignment the standard library has for `ty`
+    /// with `other` on its right: `Integer<Swift.Int32>.AddAssign`.
+    pub(crate) fn assign_witness_decided(
+        &self,
+        op: BinaryOp,
+        ty: &Type,
+        other: Option<&Type>,
+        overflow: Option<Overflow>,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        self.operation_witness(Operation::Assign(op), ty, other, overflow, span)
+    }
+
+    pub(crate) fn unary_witness_decided(
+        &self,
+        op: UnaryOp,
+        ty: &Type,
+        overflow: Option<Overflow>,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        self.operation_witness(Operation::Unary(op), ty, None, overflow, span)
     }
 
     fn operation_witness(
@@ -175,13 +194,13 @@ impl SwiftCodegen<'_> {
         operation: Operation,
         ty: &Type,
         other: Option<&Type>,
+        overflow: Option<Overflow>,
         span: SpanId,
     ) -> Option<SwiftType> {
+        // The driver parses only the arithmetic and bitwise traits into operator traits.
         let Some(name) = operation.name() else {
-            return self.unsupported(
-                Some(span),
-                &format!("the standard library's `{operation:?}`"),
-            );
+            self.error(span, "rydshift: a comparison came as an operator trait");
+            return None;
         };
         let ty = referred(ty);
         let other = other.map(referred);
@@ -203,9 +222,11 @@ impl SwiftCodegen<'_> {
                     runtime_type(Runtime::RustDuration, Vec::new()).member("MulScalar", Vec::new()),
                 );
             }
-            Type::Int(int) => return self.integer_witness(operation, *int, other, &name, span),
+            Type::Int(int) => {
+                return self.integer_witness(operation, *int, other, &name, overflow, span);
+            }
             Type::Std(StdType::NonZero, held) => {
-                return self.non_zero_witness(operation, held, other, &name, span);
+                return self.non_zero_witness(operation, held, other, &name, overflow, span);
             }
             Type::Std(StdType::Wrapping, held) => {
                 return self.wrapper_witness(Runtime::Wrapping, held, &name, span);
@@ -269,19 +290,22 @@ impl SwiftCodegen<'_> {
         int: IntType,
         other: Option<&Type>,
         name: &str,
+        overflow: Option<Overflow>,
         span: SpanId,
     ) -> Option<SwiftType> {
-        let named = if operation.overflows() && !self.witness_checks(span)? {
+        let named = if operation.overflows() && !self.witness_checks(overflow, span)? {
             format!("Wrapping{name}")
         } else {
             name.to_owned()
         };
         let arguments = if matches!(operation.binary(), Some(BinaryOp::Shl | BinaryOp::Shr)) {
+            // The standard library shifts an integer by integers alone.
             let Some(Type::Int(amount)) = other else {
-                return self.unsupported(
-                    Some(span),
-                    &format!("the standard library's `{name}` of this type"),
+                self.error(
+                    span,
+                    "rydshift: an integer's shift by what is not an integer",
                 );
+                return None;
             };
             vec![types::integer(*amount)]
         } else {
@@ -300,6 +324,7 @@ impl SwiftCodegen<'_> {
         held: &[Type],
         other: Option<&Type>,
         name: &str,
+        overflow: Option<Overflow>,
         span: SpanId,
     ) -> Option<SwiftType> {
         let Some(Type::Int(int)) = held.first() else {
@@ -307,21 +332,23 @@ impl SwiftCodegen<'_> {
             return None;
         };
         if operation.binary() == Some(BinaryOp::BitOr) {
-            return self.integer_witness(operation, *int, other, name, span);
+            return self.integer_witness(operation, *int, other, name, overflow, span);
         }
         if operation == Operation::Unary(UnaryOp::Neg) && int.is_signed() {
-            if !self.witness_checks(span)? {
-                return self.integer_witness(operation, *int, other, name, span);
+            if !self.witness_checks(overflow, span)? {
+                return self.integer_witness(operation, *int, other, name, overflow, span);
             }
             return Some(
                 runtime_type(Runtime::Integer, vec![types::integer(*int)])
                     .member("NonZeroNeg", Vec::new()),
             );
         }
-        self.unsupported(
-            Some(span),
-            &format!("the standard library's `{name}` of this type"),
-        )
+        // `|`, `|=` and a signed `-` are every operator `NonZero` has on its left.
+        self.error(
+            span,
+            "rydshift: a `NonZero` operator the standard library does not have",
+        );
+        None
     }
 
     /// The witness named `name` of `wrapper`, the runtime's operators of a `Wrapping` or a
@@ -347,7 +374,10 @@ impl SwiftCodegen<'_> {
     /// Whether an integer's operator handed on as a witness checks for overflow: as the crate
     /// does, where every item of the module does alike, since a witness is chosen without the
     /// item it is in.
-    fn witness_checks(&self, span: SpanId) -> Option<bool> {
+    fn witness_checks(&self, selected: Option<Overflow>, span: SpanId) -> Option<bool> {
+        if let Some(overflow) = selected {
+            return Some(overflow.checks());
+        }
         let krate = self.context.krate;
         let checks = krate.decisions.crate_wide().overflow.checks();
         let differs = krate.decisions.items().any(|(symbol, decided)| {

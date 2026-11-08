@@ -151,9 +151,9 @@ func panicked<Value>(_ body: () throws(Panic) -> Value) -> Swift.String? {
     #expect(try text(Arguments([placeholder(0, alternate: true)], [debugged])) == "TryFromIntError(\n    PosOverflow,\n)")
     let character = Argument { (formatter: Formatter) throws(Panic) in try CharTryFromError.Debug.fmt(CharTryFromError(), formatter) }
     #expect(try text(Arguments([placeholder(0)], [character])) == "CharTryFromError(())")
-    let byte: RustResult<UInt8, TryFromCharError> = Char.tryIntoInteger("ÿ")
-    let largeByte: RustResult<UInt8, TryFromCharError> = Char.tryIntoInteger("Ā")
-    let short: RustResult<UInt16, TryFromCharError> = Char.tryIntoInteger("⚧")
+    let byte = Integer<UInt8>.tryFrom("ÿ")
+    let largeByte = Integer<UInt8>.tryFrom("Ā")
+    let short = Integer<UInt16>.tryFrom("⚧")
     #expect(byte == .ok(255))
     #expect(!largeByte.isOk)
     #expect(short == .ok(0x26A7))

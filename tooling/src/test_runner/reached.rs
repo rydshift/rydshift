@@ -1,5 +1,6 @@
-//! The fixture modules a run's modules reach through `crate::` paths, which a build of only some
-//! of a suite has to hold beside them, as it holds the private modules they share.
+//! The fixture modules a run's modules reach through `crate::` paths, and those the suite's
+//! `rydshift.toml` names, which a build of only some of a suite has to hold beside them, as it
+//! holds the private modules they share.
 
 use std::collections::BTreeSet;
 use std::fs;
@@ -17,6 +18,26 @@ fn leading_identifier(text: &str) -> Option<String> {
         .take_while(|character| character.is_alphanumeric() || *character == '_')
         .collect();
     (!segment.is_empty()).then_some(segment)
+}
+
+/// The first segment of each path `settings` names after `<krate>::`, as `[island]` and
+/// `[translation.modules]` name the crate's items and modules.
+fn configured_paths(settings: &str, krate: &str) -> BTreeSet<String> {
+    let prefix = format!("{krate}::");
+    settings
+        .match_indices(&prefix)
+        .filter(|(found, _)| {
+            settings
+                .get(..*found)
+                .and_then(|before| before.chars().last())
+                .is_none_or(|character| !character.is_alphanumeric() && character != '_')
+        })
+        .filter_map(|(found, _)| {
+            settings
+                .get(found.saturating_add(prefix.len())..)
+                .and_then(leading_identifier)
+        })
+        .collect()
 }
 
 /// The first segment of each path `source` names after `crate::`, of a `use crate::{..}` group's
@@ -85,8 +106,9 @@ fn module_sources(source: &Path, module: &str) -> Result<Vec<String>, RunnerErro
     Ok(sources)
 }
 
-/// The fixture modules of `suite` that `modules` reach through `crate::` paths, each module they
-/// reach reaching on in turn, none of `modules` themselves.
+/// The fixture modules of `suite` that `modules` reach through `crate::` paths, and those its
+/// settings name, which a build without them rejects, each module reached reaching on in turn,
+/// none of `modules` themselves.
 pub(super) fn reached_modules(
     root: &Path,
     suite: &Suite,
@@ -99,15 +121,27 @@ pub(super) fn reached_modules(
     let source = root.join(suite.directory).join("src");
     let mut reached: BTreeSet<String> = BTreeSet::new();
     let mut pending: Vec<String> = modules.to_vec();
+    let mut reach = |named: String, pending: &mut Vec<String>| {
+        if declared.contains_key(&named)
+            && !modules.contains(&named)
+            && reached.insert(named.clone())
+        {
+            pending.push(named);
+        }
+    };
+    let settings = root.join(suite.directory).join("rydshift.toml");
+    if settings.is_file() {
+        let text = fs::read_to_string(&settings).map_err(|error| {
+            RunnerError::io(format!("failed to read {}", settings.display()), error)
+        })?;
+        for named in configured_paths(&text, &suite.package.replace('-', "_")) {
+            reach(named, &mut pending);
+        }
+    }
     while let Some(module) = pending.pop() {
         for text in module_sources(&source, &module)? {
             for named in crate_paths(&text) {
-                if declared.contains_key(&named)
-                    && !modules.contains(&named)
-                    && reached.insert(named.clone())
-                {
-                    pending.push(named);
-                }
+                reach(named, &mut pending);
             }
         }
     }
@@ -116,7 +150,7 @@ pub(super) fn reached_modules(
 
 #[cfg(test)]
 mod tests {
-    use super::crate_paths;
+    use super::{configured_paths, crate_paths};
 
     fn named(source: &str) -> Vec<String> {
         crate_paths(source).into_iter().collect()
@@ -133,6 +167,17 @@ mod tests {
         assert_eq!(
             named("use crate::{hashers::recorded, shapes, values::{one, two}};"),
             ["hashers", "shapes", "values"]
+        );
+    }
+
+    #[test]
+    fn settings_name_the_first_segment_of_the_crate_paths() {
+        let settings = "[island]\nfunctions = [\"held::aside::checksum\", \"other_held::kept\"]\n\n[translation.modules.\"held::decisions::bounds\"]\n";
+        assert_eq!(
+            configured_paths(settings, "held")
+                .into_iter()
+                .collect::<Vec<_>>(),
+            ["aside", "decisions"]
         );
     }
 

@@ -14,13 +14,13 @@ public final class DequeDrain<Item>: Iter<Item> {
         deque.replaceAll(Array(elements[..<positions.lowerBound]))
     }
 
-    override public func next() -> Item? { drained.next() }
-    override public func nextBack() -> Item? { drained.nextBack() }
-    override public func sizeHint() -> SizeHint { drained.sizeHint() }
-    override public func len() -> Swift.UInt { drained.len() }
-    override public var trustedLen: Swift.Bool { true }
+    override func nextImpl() -> Item? { drained.next() }
+    override func nextBackImpl() -> Item? { drained.nextBack() }
+    override func sizeHintImpl() -> SizeHint { drained.sizeHint() }
+    override func lenImpl() -> Swift.UInt { drained.len() }
+    override var trustedLenImpl: Swift.Bool { true }
 
-    override public func drop() {
+    override func dropImpl() {
         drained.dropItem = dropItem
         Panics.withCleanup({ () in drained.drop() }) { () in
             deque.replaceAll(deque.elements + tail)

@@ -1,4 +1,5 @@
 import { Hasher } from "./hash.ts";
+import type { Slice } from "../vec/indexing.ts";
 
 /** How the program holds an `isize` or a `usize`, made from its 64 bits. */
 export interface PointerSized<P> {
@@ -36,7 +37,7 @@ export const HYBRIDS: PointerSized<number | bigint> = {
  * `usize`.
  */
 export interface HasherRecord<T, P extends number | bigint = number> {
-	write(target: T, bytes: readonly number[]): undefined;
+	write(target: T, bytes: Slice<number>): undefined;
 	finish(target: T): bigint;
 	writeU8?(target: T, value: number): undefined;
 	writeU16?(target: T, value: number): undefined;
@@ -64,7 +65,7 @@ class ForwardingHasher<T, P extends number | bigint> extends Hasher {
 		super();
 	}
 
-	write(bytes: readonly number[]): undefined {
+	write(bytes: Slice<number>): undefined {
 		return this.record.write(this.target, bytes);
 	}
 

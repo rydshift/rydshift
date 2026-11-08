@@ -1,0 +1,4787 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Discriminant, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, Peekable, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, InspectIter, FuseIter } from "@rydshift/mirror";
+import { drop_4, ticks } from "./kit.ts";
+import type { Tick } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/iterated_drops.rs", 19, 38);
+const panicSite1 = Location.at("tooling/testground/src/iterated_drops.rs", 35, 45);
+const panicSite2 = Location.at("tooling/testground/src/iterated_drops.rs", 35, 63);
+const panicSite3 = Location.at("tooling/testground/src/iterated_drops.rs", 52, 13);
+const panicSite4 = Location.at("tooling/testground/src/iterated_drops.rs", 125, 24);
+const panicSite5 = Location.at("tooling/testground/src/iterated_drops.rs", 131, 36);
+const panicSite6 = Location.at("tooling/testground/src/iterated_drops.rs", 134, 35);
+const panicSite7 = Location.at("tooling/testground/src/iterated_drops.rs", 151, 32);
+const panicSite8 = Location.at("tooling/testground/src/iterated_drops.rs", 157, 66);
+const panicSite9 = Location.at("tooling/testground/src/iterated_drops.rs", 172, 46);
+const panicSite10 = Location.at("tooling/testground/src/iterated_drops.rs", 187, 24);
+const panicSite11 = Location.at("tooling/testground/src/iterated_drops.rs", 194, 13);
+const panicSite12 = Location.at("tooling/testground/src/iterated_drops.rs", 208, 55);
+const panicSite13 = Location.at("tooling/testground/src/iterated_drops.rs", 218, 59);
+const panicSite14 = Location.at("tooling/testground/src/iterated_drops.rs", 228, 59);
+const panicSite15 = Location.at("tooling/testground/src/iterated_drops.rs", 238, 17);
+const panicSite16 = Location.at("tooling/testground/src/iterated_drops.rs", 248, 49);
+const panicSite17 = Location.at("tooling/testground/src/iterated_drops.rs", 255, 13);
+const panicSite18 = Location.at("tooling/testground/src/iterated_drops.rs", 263, 13);
+const panicSite19 = Location.at("tooling/testground/src/iterated_drops.rs", 265, 9);
+const panicSite20 = Location.at("tooling/testground/src/iterated_drops.rs", 273, 13);
+const panicSite21 = Location.at("tooling/testground/src/iterated_drops.rs", 283, 13);
+const panicSite22 = Location.at("tooling/testground/src/iterated_drops.rs", 293, 13);
+const panicSite23 = Location.at("tooling/testground/src/iterated_drops.rs", 295, 9);
+const panicSite24 = Location.at("tooling/testground/src/iterated_drops.rs", 305, 68);
+function dropGlue0(value: Tick): void {
+	drop_4(value);
+}
+function dropGlue1(value: [Tick, Tick]): void {
+	let failure2!: unknown;
+	try {
+		dropGlue0(value[0]);
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		dropGlue0(value[1]);
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue2(value: [number | bigint, Tick]): void {
+	dropGlue0(value[1]);
+}
+function dropGlue3(value: Tick[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue4(value: [number, Tick]): void {
+	dropGlue0(value[1]);
+}
+function dropGlue5(value: BTreeMap<number, Tick>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		dropGlue0(entry[1]);
+	});
+}
+function dropGlue6(value: HashMap<number, Tick, RandomState>): void {
+	for (const entry of value) {
+		dropGlue0(entry[1]);
+	}
+}
+function dropGlue7(value: [number, Tick]): void {
+	dropGlue0(value[1]);
+}
+function dropGlue8(value: [Tick[], Tick[]]): void {
+	let failure!: unknown;
+	try {
+		dropGlue3(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue3(value[1]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue9(value: Option<Tick>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue10(value: Rc<number>): void {
+	Rc.drop(value);
+}
+function dropGlue11(value: Option<Rc<number>>): void {
+	if (value !== null) {
+		dropGlue10(value);
+	}
+}
+function dropGlue12(value: Rc<number>[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue10(element);
+	});
+}
+function adapters(): undefined {
+	loop: for (const item of Iter.map(Range.new<number>(0, 3), (argument0) => {
+		return { 0: argument0 };
+	})) {
+		const item2: Tick = item;
+		{
+			let unwound = false;
+			try {
+				if ({
+					...U8.PartialEq,
+					isEq: true
+				}.eq(item2[0], 9)) {
+					let v!: Arguments;
+					const args: [number] = [item2[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["mapped break at ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					break loop;
+				}
+				let v2!: Arguments;
+				const args3: [number] = [item2[0]] satisfies [number];
+				const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+				v2 = Fmt.compose(["mapped ", "\n"], args4, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v2);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(item2);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(item2);
+				}
+			}
+		}
+	}
+	print(Fmt.compose(["after mapped\n"], [], []));
+	loop2: for (const item3 of Iter.map(Range.new<number>(10, 15), (argument0) => {
+		return { 0: argument0 };
+	})) {
+		const item4: Tick = item3;
+		{
+			let unwound2 = false;
+			try {
+				if ({
+					...U8.PartialEq,
+					isEq: true
+				}.eq(item4[0], 12)) {
+					let v3!: Arguments;
+					const args5: [number] = [item4[0]] satisfies [number];
+					const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["mapped until break at ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					break loop2;
+				}
+				let v4!: Arguments;
+				const args7: [number] = [item4[0]] satisfies [number];
+				const args8: Argument[] = [Fmt.arg(args7[0], U8.Display.fmt)] satisfies Argument[];
+				v4 = Fmt.compose(["mapped until ", "\n"], args8, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v4);
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					dropGlue0(item4);
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					dropGlue0(item4);
+				}
+			}
+		}
+	}
+	print(Fmt.compose(["after mapped until\n"], [], []));
+	loop3: for (const item5 of Iter.filterMap(Range.new<number>(20, 26), (value: number): Option<Tick> => {
+		const operand: boolean = {
+			...U8.PartialEq,
+			isEq: true
+		}.eq(U8.rem(value, 2, panicSite0), 0);
+		const operand2: Tick = { 0: value } satisfies Tick;
+		const unused: boolean = !operand;
+		let v5!: Option<Tick>;
+		{
+			let unwound3 = false;
+			try {
+				v5 = operand ? some(operand2) : null;
+			} catch (thrown3) {
+				unwound3 = true;
+				unwinding(thrown3, () => {
+					if (unused) {
+						dropGlue0(operand2);
+					}
+				});
+				throw thrown3;
+			} finally {
+				if (!unwound3) {
+					if (unused) {
+						dropGlue0(operand2);
+					}
+				}
+			}
+		}
+		return v5;
+	})) {
+		const item6: Tick = item5;
+		{
+			let unwound4 = false;
+			try {
+				if ({
+					...U8.PartialEq,
+					isEq: true
+				}.eq(item6[0], 9)) {
+					let v6!: Arguments;
+					const args9: [number] = [item6[0]] satisfies [number];
+					const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
+					v6 = Fmt.compose(["filter mapped break at ", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+					break loop3;
+				}
+				let v7!: Arguments;
+				const args11: [number] = [item6[0]] satisfies [number];
+				const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt)] satisfies Argument[];
+				v7 = Fmt.compose(["filter mapped ", "\n"], args12, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v7);
+			} catch (thrown4) {
+				unwound4 = true;
+				unwinding(thrown4, () => {
+					dropGlue0(item6);
+				});
+				throw thrown4;
+			} finally {
+				if (!unwound4) {
+					dropGlue0(item6);
+				}
+			}
+		}
+	}
+	print(Fmt.compose(["after filter mapped\n"], [], []));
+	const iterator: ZipIter<Tick, Tick> = Iter.zip(Iter.map(Range.new<number>(30, 34), (argument0) => {
+		return { 0: argument0 };
+	}), ticks(Range.new<number>(40, 42)), dropGlue0, void 0, dropGlue0);
+	{
+		let unwound7 = false;
+		try {
+			loop4: for (const item7 of iterator) {
+				const item8: [Tick, Tick] = item7;
+				let moved = false;
+				let moved2 = false;
+				{
+					let unwound6 = false;
+					try {
+						moved = true;
+						moved2 = true;
+						let left!: Tick;
+						let right!: Tick;
+						const patternValue = item8;
+						true && (left = patternValue[0], true) && (right = patternValue[1], true);
+						{
+							let unwound5 = false;
+							try {
+								let v8!: Arguments;
+								const args13: [number, number] = [left[0], right[0]] satisfies [number, number];
+								const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt), Fmt.arg(args13[1], U8.Display.fmt)] satisfies Argument[];
+								v8 = Fmt.compose([
+									"zipped ",
+									" ",
+									"\n"
+								], args14, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}, {
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v8);
+							} catch (thrown5) {
+								unwound5 = true;
+								unwinding(thrown5, () => {
+									let failure!: unknown;
+									try {
+										dropGlue0(right);
+									} catch (error) {
+										failure = continued(failure, error);
+									}
+									try {
+										dropGlue0(left);
+									} catch (error2) {
+										failure = continued(failure, error2);
+									}
+									if (failure !== void 0) {
+										throw continueUnwinding(failure);
+									}
+								});
+								throw thrown5;
+							} finally {
+								if (!unwound5) {
+									let failure!: unknown;
+									try {
+										dropGlue0(right);
+									} catch (error) {
+										failure = continued(failure, error);
+									}
+									try {
+										dropGlue0(left);
+									} catch (error2) {
+										failure = continued(failure, error2);
+									}
+									if (failure !== void 0) {
+										throw continueUnwinding(failure);
+									}
+								}
+							}
+						}
+					} catch (thrown6) {
+						unwound6 = true;
+						unwinding(thrown6, () => {
+							{
+								if (!moved) {
+									dropGlue0(item8[0]);
+								}
+								if (!moved2) {
+									dropGlue0(item8[1]);
+								}
+							}
+						});
+						throw thrown6;
+					} finally {
+						if (!unwound6) {
+							{
+								if (!moved) {
+									dropGlue0(item8[0]);
+								}
+								if (!moved2) {
+									dropGlue0(item8[1]);
+								}
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				Iter.drop(iterator);
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				Iter.drop(iterator);
+			}
+		}
+	}
+	let peeked: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(70, 74), (argument0) => {
+		return { 0: argument0 };
+	}), dropGlue0);
+	let live = true;
+	{
+		let unwound48 = false;
+		try {
+			let next!: Tick;
+			let patternValue2: Option<Tick> = Iter.peek(peeked);
+			if (true && patternValue2 !== null && (next = patternValue2, true)) {
+				let v9!: Arguments;
+				const args15: [number] = [next[0]] satisfies [number];
+				const args16: Argument[] = [Fmt.arg(args15[0], U8.Display.fmt)] satisfies Argument[];
+				v9 = Fmt.compose(["peeked ", "\n"], args16, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v9);
+			}
+			live = false;
+			const iterator2: Peekable<Tick> = peeked;
+			{
+				let unwound9 = false;
+				try {
+					loop5: for (const item9 of iterator2) {
+						const item10: Tick = item9;
+						{
+							let unwound8 = false;
+							try {
+								if ({
+									...U8.PartialEq,
+									isEq: true
+								}.eq(item10[0], 71)) {
+									let v10!: Arguments;
+									const args17: [number] = [item10[0]] satisfies [number];
+									const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt)] satisfies Argument[];
+									v10 = Fmt.compose(["peekable break at ", "\n"], args18, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v10);
+									break loop5;
+								}
+								let v11!: Arguments;
+								const args19: [number] = [item10[0]] satisfies [number];
+								const args20: Argument[] = [Fmt.arg(args19[0], U8.Display.fmt)] satisfies Argument[];
+								v11 = Fmt.compose(["peekable ", "\n"], args20, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v11);
+							} catch (thrown8) {
+								unwound8 = true;
+								unwinding(thrown8, () => {
+									dropGlue0(item10);
+								});
+								throw thrown8;
+							} finally {
+								if (!unwound8) {
+									dropGlue0(item10);
+								}
+							}
+						}
+					}
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
+						Iter.drop(iterator2);
+					});
+					throw thrown9;
+				} finally {
+					if (!unwound9) {
+						Iter.drop(iterator2);
+					}
+				}
+			}
+			print(Fmt.compose(["after peekable\n"], [], []));
+			let peeked2: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(80, 83), (argument0) => {
+				return { 0: argument0 };
+			}), dropGlue0);
+			let live2 = true;
+			{
+				let unwound47 = false;
+				try {
+					let v12!: Arguments;
+					const args21: [Option<number>] = [Option.map(Iter.peek(peeked2), (next2: Tick): number => {
+						return next2[0];
+					})] satisfies [Option<number>];
+					const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+					v12 = Fmt.compose(["peeked ", "\n"], args22, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v12);
+					live2 = false;
+					Iter.drop(peeked2);
+					const iterator3: FlatMapIter<number, Tick[], Tick> = Iter.flatMap<number, Tick[], Tick>(Range.new<number>(0, 3), (value2: number): Tick[] => {
+						const s2: unknown = Vec.new() satisfies unknown;
+						const held: Tick = { 0: U8.Add.add(90, value2, panicSite1) } satisfies Tick;
+						let s!: Tick;
+						let live3 = true;
+						{
+							let unwound10 = false;
+							try {
+								s = { 0: U8.Add.add(100, value2, panicSite2) } satisfies Tick;
+								live3 = false;
+							} catch (thrown10) {
+								unwound10 = true;
+								unwinding(thrown10, () => {
+									if (live3) {
+										dropGlue0(held);
+									}
+								});
+								throw thrown10;
+							} finally {
+								if (!unwound10) {
+									if (live3) {
+										dropGlue0(held);
+									}
+								}
+							}
+						}
+						return Vec.made([held, s] satisfies Tick[], {
+							size: 1,
+							align: 1,
+							copy: false,
+							freeze: true,
+							name: "testground::kit::Tick",
+							identity: "0bfd127cc32dd230684238183f76b188",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						});
+					}, "keeps", dropGlue0);
+					{
+						let unwound12 = false;
+						try {
+							loop6: for (const item11 of iterator3) {
+								const item12: Tick = item11;
+								{
+									let unwound11 = false;
+									try {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(item12[0], 91)) {
+											let v13!: Arguments;
+											const args23: [number] = [item12[0]] satisfies [number];
+											const args24: Argument[] = [Fmt.arg(args23[0], U8.Display.fmt)] satisfies Argument[];
+											v13 = Fmt.compose(["flat mapped break at ", "\n"], args24, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v13);
+											break loop6;
+										}
+										let v14!: Arguments;
+										const args25: [number] = [item12[0]] satisfies [number];
+										const args26: Argument[] = [Fmt.arg(args25[0], U8.Display.fmt)] satisfies Argument[];
+										v14 = Fmt.compose(["flat mapped ", "\n"], args26, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v14);
+									} catch (thrown11) {
+										unwound11 = true;
+										unwinding(thrown11, () => {
+											dropGlue0(item12);
+										});
+										throw thrown11;
+									} finally {
+										if (!unwound11) {
+											dropGlue0(item12);
+										}
+									}
+								}
+							}
+						} catch (thrown12) {
+							unwound12 = true;
+							unwinding(thrown12, () => {
+								Iter.drop(iterator3);
+							});
+							throw thrown12;
+						} finally {
+							if (!unwound12) {
+								Iter.drop(iterator3);
+							}
+						}
+					}
+					print(Fmt.compose(["after flat mapped\n"], [], []));
+					const iterator4: ChainIter<Tick> = Iter.chain(Iter.map(Range.new<number>(110, 112), (argument0) => {
+						return { 0: argument0 };
+					}), ticks(Range.new<number>(120, 122)), dropGlue0);
+					{
+						let unwound14 = false;
+						try {
+							loop7: for (const item13 of iterator4) {
+								const item14: Tick = item13;
+								{
+									let unwound13 = false;
+									try {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(item14[0], 120)) {
+											let v15!: Arguments;
+											const args27: [number] = [item14[0]] satisfies [number];
+											const args28: Argument[] = [Fmt.arg(args27[0], U8.Display.fmt)] satisfies Argument[];
+											v15 = Fmt.compose(["chained break at ", "\n"], args28, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v15);
+											break loop7;
+										}
+										let v16!: Arguments;
+										const args29: [number] = [item14[0]] satisfies [number];
+										const args30: Argument[] = [Fmt.arg(args29[0], U8.Display.fmt)] satisfies Argument[];
+										v16 = Fmt.compose(["chained ", "\n"], args30, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v16);
+									} catch (thrown13) {
+										unwound13 = true;
+										unwinding(thrown13, () => {
+											dropGlue0(item14);
+										});
+										throw thrown13;
+									} finally {
+										if (!unwound13) {
+											dropGlue0(item14);
+										}
+									}
+								}
+							}
+						} catch (thrown14) {
+							unwound14 = true;
+							unwinding(thrown14, () => {
+								Iter.drop(iterator4);
+							});
+							throw thrown14;
+						} finally {
+							if (!unwound14) {
+								Iter.drop(iterator4);
+							}
+						}
+					}
+					print(Fmt.compose(["after chained\n"], [], []));
+					loop8: for (const item15 of IntegerCrossing.iterator(Iter.enumerate(Iter.take(Iter.skip(Iter.map(Range.new<number>(130, 137), (argument0) => {
+						return { 0: argument0 };
+					}), IntegerCrossing.narrowHybrid(2), dropGlue0), IntegerCrossing.narrowHybrid(3))), (crossed) => {
+						return IntegerCrossing.pair(crossed, (crossed2) => {
+							return IntegerCrossing.wideHybrid(crossed2);
+						}, IntegerCrossing.same);
+					})) {
+						const item16: [number | bigint, Tick] = item15;
+						let moved3 = false;
+						{
+							let unwound16 = false;
+							try {
+								moved3 = true;
+								let index!: number | bigint;
+								let tick!: Tick;
+								const patternValue3 = item16;
+								true && (index = patternValue3[0], true) && (tick = patternValue3[1], true);
+								{
+									let unwound15 = false;
+									try {
+										let v17!: Arguments;
+										const args31: [number, number | bigint] = [tick[0], index] satisfies [number, number | bigint];
+										const args32: Argument[] = [Fmt.arg(args31[1], Usize.Display.fmt), Fmt.arg(args31[0], U8.Display.fmt)] satisfies Argument[];
+										v17 = Fmt.compose([
+											"enumerated ",
+											" ",
+											"\n"
+										], args32, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}, {
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v17);
+									} catch (thrown15) {
+										unwound15 = true;
+										unwinding(thrown15, () => {
+											dropGlue0(tick);
+										});
+										throw thrown15;
+									} finally {
+										if (!unwound15) {
+											dropGlue0(tick);
+										}
+									}
+								}
+							} catch (thrown16) {
+								unwound16 = true;
+								unwinding(thrown16, () => {
+									if (!moved3) {
+										dropGlue0(item16[1]);
+									}
+								});
+								throw thrown16;
+							} finally {
+								if (!unwound16) {
+									if (!moved3) {
+										dropGlue0(item16[1]);
+									}
+								}
+							}
+						}
+					}
+					const s4: unknown = Vec.new() satisfies unknown;
+					const held2: Tick[] = ticks(Range.new<number>(140, 142));
+					let s3!: Tick[];
+					let live4 = true;
+					{
+						let unwound17 = false;
+						try {
+							s3 = ticks(Range.new<number>(142, 144));
+							live4 = false;
+						} catch (thrown17) {
+							unwound17 = true;
+							unwinding(thrown17, () => {
+								if (live4) {
+									dropGlue3(held2);
+								}
+							});
+							throw thrown17;
+						} finally {
+							if (!unwound17) {
+								if (live4) {
+									dropGlue3(held2);
+								}
+							}
+						}
+					}
+					const iterator5: FlattenIter<Tick[], Tick> = Iter.flatten<Tick[], Tick>(Vec.intoIter<Tick[]>(Vec.made([held2, s3] satisfies Tick[][], {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 0n,
+							end: 9223372036854775807n
+						},
+						copy: false,
+						freeze: true,
+						name: "alloc::vec::Vec<testground::kit::Tick>",
+						identity: "ea3e63c7bab7d26572ab97f610c5a4c1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), dropGlue3), "keeps", dropGlue0);
+					{
+						let unwound19 = false;
+						try {
+							loop9: for (const item17 of iterator5) {
+								const item18: Tick = item17;
+								{
+									let unwound18 = false;
+									try {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(item18[0], 140)) {
+											let v18!: Arguments;
+											const args33: [number] = [item18[0]] satisfies [number];
+											const args34: Argument[] = [Fmt.arg(args33[0], U8.Display.fmt)] satisfies Argument[];
+											v18 = Fmt.compose(["flattened break at ", "\n"], args34, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v18);
+											break loop9;
+										}
+										let v19!: Arguments;
+										const args35: [number] = [item18[0]] satisfies [number];
+										const args36: Argument[] = [Fmt.arg(args35[0], U8.Display.fmt)] satisfies Argument[];
+										v19 = Fmt.compose(["flattened ", "\n"], args36, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v19);
+									} catch (thrown18) {
+										unwound18 = true;
+										unwinding(thrown18, () => {
+											dropGlue0(item18);
+										});
+										throw thrown18;
+									} finally {
+										if (!unwound18) {
+											dropGlue0(item18);
+										}
+									}
+								}
+							}
+						} catch (thrown19) {
+							unwound19 = true;
+							unwinding(thrown19, () => {
+								Iter.drop(iterator5);
+							});
+							throw thrown19;
+						} finally {
+							if (!unwound19) {
+								Iter.drop(iterator5);
+							}
+						}
+					}
+					print(Fmt.compose(["after flattened\n"], [], []));
+					const iterator6: RevIter<Tick> = Iter.rev(Vec.intoIter<Tick>(ticks(Range.new<number>(150, 154)), dropGlue0));
+					{
+						let unwound21 = false;
+						try {
+							loop10: for (const item19 of iterator6) {
+								const item20: Tick = item19;
+								{
+									let unwound20 = false;
+									try {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(item20[0], 152)) {
+											let v20!: Arguments;
+											const args37: [number] = [item20[0]] satisfies [number];
+											const args38: Argument[] = [Fmt.arg(args37[0], U8.Display.fmt)] satisfies Argument[];
+											v20 = Fmt.compose(["reversed break at ", "\n"], args38, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v20);
+											break loop10;
+										}
+										let v21!: Arguments;
+										const args39: [number] = [item20[0]] satisfies [number];
+										const args40: Argument[] = [Fmt.arg(args39[0], U8.Display.fmt)] satisfies Argument[];
+										v21 = Fmt.compose(["reversed ", "\n"], args40, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v21);
+									} catch (thrown20) {
+										unwound20 = true;
+										unwinding(thrown20, () => {
+											dropGlue0(item20);
+										});
+										throw thrown20;
+									} finally {
+										if (!unwound20) {
+											dropGlue0(item20);
+										}
+									}
+								}
+							}
+						} catch (thrown21) {
+							unwound21 = true;
+							unwinding(thrown21, () => {
+								Iter.drop(iterator6);
+							});
+							throw thrown21;
+						} finally {
+							if (!unwound21) {
+								Iter.drop(iterator6);
+							}
+						}
+					}
+					print(Fmt.compose(["after reversed\n"], [], []));
+					const held3: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(160, 167)), dropGlue0);
+					let s5!: number;
+					let live5 = true;
+					{
+						let unwound22 = false;
+						try {
+							s5 = IntegerCrossing.narrowHybrid(2);
+							live5 = false;
+						} catch (thrown22) {
+							unwound22 = true;
+							unwinding(thrown22, () => {
+								if (live5) {
+									Iter.drop(held3);
+								}
+							});
+							throw thrown22;
+						} finally {
+							if (!unwound22) {
+								if (live5) {
+									Iter.drop(held3);
+								}
+							}
+						}
+					}
+					const iterator7: StepByIter<Tick> = Iter.stepBy(held3, s5, dropGlue0);
+					{
+						let unwound24 = false;
+						try {
+							loop11: for (const item21 of iterator7) {
+								const item22: Tick = item21;
+								{
+									let unwound23 = false;
+									try {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(item22[0], 164)) {
+											let v22!: Arguments;
+											const args41: [number] = [item22[0]] satisfies [number];
+											const args42: Argument[] = [Fmt.arg(args41[0], U8.Display.fmt)] satisfies Argument[];
+											v22 = Fmt.compose(["stepped break at ", "\n"], args42, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v22);
+											break loop11;
+										}
+										let v23!: Arguments;
+										const args43: [number] = [item22[0]] satisfies [number];
+										const args44: Argument[] = [Fmt.arg(args43[0], U8.Display.fmt)] satisfies Argument[];
+										v23 = Fmt.compose(["stepped ", "\n"], args44, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v23);
+									} catch (thrown23) {
+										unwound23 = true;
+										unwinding(thrown23, () => {
+											dropGlue0(item22);
+										});
+										throw thrown23;
+									} finally {
+										if (!unwound23) {
+											dropGlue0(item22);
+										}
+									}
+								}
+							}
+						} catch (thrown24) {
+							unwound24 = true;
+							unwinding(thrown24, () => {
+								Iter.drop(iterator7);
+							});
+							throw thrown24;
+						} finally {
+							if (!unwound24) {
+								Iter.drop(iterator7);
+							}
+						}
+					}
+					print(Fmt.compose(["after stepped\n"], [], []));
+					loop12: for (const item23 of Iter.scanRef<number, number, Tick>(Range.new<number>(170, 175), 0, (count: Ref<number>, value3: number): Option<Tick> => {
+						count.v = U8.add(count.v, 1, panicSite3);
+						return Option.boolThen(Cmp.lt(U8.PartialOrd, count.v, 3), (): Tick => {
+							return { 0: value3 } satisfies Tick;
+						});
+					})) {
+						const item24: Tick = item23;
+						{
+							let unwound25 = false;
+							try {
+								if ({
+									...U8.PartialEq,
+									isEq: true
+								}.eq(item24[0], 0)) {
+									let v24!: Arguments;
+									const args45: [number] = [item24[0]] satisfies [number];
+									const args46: Argument[] = [Fmt.arg(args45[0], U8.Display.fmt)] satisfies Argument[];
+									v24 = Fmt.compose(["scanned break at ", "\n"], args46, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v24);
+									break loop12;
+								}
+								let v25!: Arguments;
+								const args47: [number] = [item24[0]] satisfies [number];
+								const args48: Argument[] = [Fmt.arg(args47[0], U8.Display.fmt)] satisfies Argument[];
+								v25 = Fmt.compose(["scanned ", "\n"], args48, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v25);
+							} catch (thrown25) {
+								unwound25 = true;
+								unwinding(thrown25, () => {
+									dropGlue0(item24);
+								});
+								throw thrown25;
+							} finally {
+								if (!unwound25) {
+									dropGlue0(item24);
+								}
+							}
+						}
+					}
+					print(Fmt.compose(["after scanned\n"], [], []));
+					const held4: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(180, 183)), dropGlue0);
+					let s6!: {
+						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): undefined;
+					}["call"];
+					let live6 = true;
+					{
+						let unwound26 = false;
+						try {
+							s6 = (tick2: Tick): undefined => {
+								let v26!: Arguments;
+								const args49: [number] = [tick2[0]] satisfies [number];
+								const args50: Argument[] = [Fmt.arg(args49[0], U8.Display.fmt)] satisfies Argument[];
+								v26 = Fmt.compose(["inspect ", "\n"], args50, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v26);
+								return;
+							};
+							live6 = false;
+						} catch (thrown26) {
+							unwound26 = true;
+							unwinding(thrown26, () => {
+								if (live6) {
+									Iter.drop(held4);
+								}
+							});
+							throw thrown26;
+						} finally {
+							if (!unwound26) {
+								if (live6) {
+									Iter.drop(held4);
+								}
+							}
+						}
+					}
+					const iterator8: FuseIter<Tick> = Iter.fuseFused(Iter.inspect(held4, s6));
+					{
+						let unwound28 = false;
+						try {
+							loop13: for (const item25 of iterator8) {
+								const item26: Tick = item25;
+								{
+									let unwound27 = false;
+									try {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(item26[0], 181)) {
+											let v27!: Arguments;
+											const args51: [number] = [item26[0]] satisfies [number];
+											const args52: Argument[] = [Fmt.arg(args51[0], U8.Display.fmt)] satisfies Argument[];
+											v27 = Fmt.compose(["inspected break at ", "\n"], args52, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v27);
+											break loop13;
+										}
+										let v28!: Arguments;
+										const args53: [number] = [item26[0]] satisfies [number];
+										const args54: Argument[] = [Fmt.arg(args53[0], U8.Display.fmt)] satisfies Argument[];
+										v28 = Fmt.compose(["inspected ", "\n"], args54, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v28);
+									} catch (thrown27) {
+										unwound27 = true;
+										unwinding(thrown27, () => {
+											dropGlue0(item26);
+										});
+										throw thrown27;
+									} finally {
+										if (!unwound27) {
+											dropGlue0(item26);
+										}
+									}
+								}
+							}
+						} catch (thrown28) {
+							unwound28 = true;
+							unwinding(thrown28, () => {
+								Iter.drop(iterator8);
+							});
+							throw thrown28;
+						} finally {
+							if (!unwound28) {
+								Iter.drop(iterator8);
+							}
+						}
+					}
+					print(Fmt.compose(["after inspected\n"], [], []));
+					const held5: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(190, 195)), dropGlue0);
+					let s7!: {
+						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"];
+					let live7 = true;
+					{
+						let unwound29 = false;
+						try {
+							s7 = (tick3: Tick): boolean => {
+								return Cmp.lt(U8.PartialOrd, tick3[0], 192);
+							};
+							live7 = false;
+						} catch (thrown29) {
+							unwound29 = true;
+							unwinding(thrown29, () => {
+								if (live7) {
+									Iter.drop(held5);
+								}
+							});
+							throw thrown29;
+						} finally {
+							if (!unwound29) {
+								if (live7) {
+									Iter.drop(held5);
+								}
+							}
+						}
+					}
+					const iterator9: TakeWhileIter<Tick> = Iter.takeWhile(held5, s7, dropGlue0);
+					{
+						let unwound31 = false;
+						try {
+							loop14: for (const item27 of iterator9) {
+								const item28: Tick = item27;
+								{
+									let unwound30 = false;
+									try {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(item28[0], 0)) {
+											let v29!: Arguments;
+											const args55: [number] = [item28[0]] satisfies [number];
+											const args56: Argument[] = [Fmt.arg(args55[0], U8.Display.fmt)] satisfies Argument[];
+											v29 = Fmt.compose(["taken while break at ", "\n"], args56, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v29);
+											break loop14;
+										}
+										let v30!: Arguments;
+										const args57: [number] = [item28[0]] satisfies [number];
+										const args58: Argument[] = [Fmt.arg(args57[0], U8.Display.fmt)] satisfies Argument[];
+										v30 = Fmt.compose(["taken while ", "\n"], args58, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v30);
+									} catch (thrown30) {
+										unwound30 = true;
+										unwinding(thrown30, () => {
+											dropGlue0(item28);
+										});
+										throw thrown30;
+									} finally {
+										if (!unwound30) {
+											dropGlue0(item28);
+										}
+									}
+								}
+							}
+						} catch (thrown31) {
+							unwound31 = true;
+							unwinding(thrown31, () => {
+								Iter.drop(iterator9);
+							});
+							throw thrown31;
+						} finally {
+							if (!unwound31) {
+								Iter.drop(iterator9);
+							}
+						}
+					}
+					print(Fmt.compose(["after taken while\n"], [], []));
+					const held6: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(200, 206)), dropGlue0);
+					let s8!: {
+						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"];
+					let live8 = true;
+					{
+						let unwound32 = false;
+						try {
+							s8 = (tick4: Tick): boolean => {
+								return Cmp.lt(U8.PartialOrd, tick4[0], 202);
+							};
+							live8 = false;
+						} catch (thrown32) {
+							unwound32 = true;
+							unwinding(thrown32, () => {
+								if (live8) {
+									Iter.drop(held6);
+								}
+							});
+							throw thrown32;
+						} finally {
+							if (!unwound32) {
+								if (live8) {
+									Iter.drop(held6);
+								}
+							}
+						}
+					}
+					const iterator10: SkipWhileIter<Tick> = Iter.skipWhile(held6, s8, dropGlue0);
+					{
+						let unwound34 = false;
+						try {
+							loop15: for (const item29 of iterator10) {
+								const item30: Tick = item29;
+								{
+									let unwound33 = false;
+									try {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(item30[0], 203)) {
+											let v31!: Arguments;
+											const args59: [number] = [item30[0]] satisfies [number];
+											const args60: Argument[] = [Fmt.arg(args59[0], U8.Display.fmt)] satisfies Argument[];
+											v31 = Fmt.compose(["skipped while break at ", "\n"], args60, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v31);
+											break loop15;
+										}
+										let v32!: Arguments;
+										const args61: [number] = [item30[0]] satisfies [number];
+										const args62: Argument[] = [Fmt.arg(args61[0], U8.Display.fmt)] satisfies Argument[];
+										v32 = Fmt.compose(["skipped while ", "\n"], args62, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v32);
+									} catch (thrown33) {
+										unwound33 = true;
+										unwinding(thrown33, () => {
+											dropGlue0(item30);
+										});
+										throw thrown33;
+									} finally {
+										if (!unwound33) {
+											dropGlue0(item30);
+										}
+									}
+								}
+							}
+						} catch (thrown34) {
+							unwound34 = true;
+							unwinding(thrown34, () => {
+								Iter.drop(iterator10);
+							});
+							throw thrown34;
+						} finally {
+							if (!unwound34) {
+								Iter.drop(iterator10);
+							}
+						}
+					}
+					print(Fmt.compose(["after skipped while\n"], [], []));
+					const held7: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(210, 215)), dropGlue0);
+					let s10!: {
+						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Option<Tick>;
+					}["call"];
+					let live10 = true;
+					{
+						let unwound37 = false;
+						try {
+							s10 = (tick5: Tick): Option<Tick> => {
+								let live9 = true;
+								{
+									let unwound36 = false;
+									try {
+										const s9: boolean = Cmp.lt(U8.PartialOrd, tick5[0], 212);
+										live9 = false;
+										const operand3: boolean = s9;
+										const operand4: Tick = tick5;
+										const unused2: boolean = !operand3;
+										let v33!: Option<Tick>;
+										{
+											let unwound35 = false;
+											try {
+												v33 = operand3 ? some(operand4) : null;
+											} catch (thrown35) {
+												unwound35 = true;
+												unwinding(thrown35, () => {
+													if (unused2) {
+														dropGlue0(operand4);
+													}
+												});
+												throw thrown35;
+											} finally {
+												if (!unwound35) {
+													if (unused2) {
+														dropGlue0(operand4);
+													}
+												}
+											}
+										}
+										return v33;
+									} catch (thrown36) {
+										unwound36 = true;
+										unwinding(thrown36, () => {
+											if (live9) {
+												dropGlue0(tick5);
+											}
+										});
+										throw thrown36;
+									} finally {
+										if (!unwound36) {
+											if (live9) {
+												dropGlue0(tick5);
+											}
+										}
+									}
+								}
+							};
+							live10 = false;
+						} catch (thrown37) {
+							unwound37 = true;
+							unwinding(thrown37, () => {
+								if (live10) {
+									Iter.drop(held7);
+								}
+							});
+							throw thrown37;
+						} finally {
+							if (!unwound37) {
+								if (live10) {
+									Iter.drop(held7);
+								}
+							}
+						}
+					}
+					const iterator11: MapWhileIter<Tick, Tick> = Iter.mapWhile(held7, s10);
+					{
+						let unwound39 = false;
+						try {
+							loop16: for (const item31 of iterator11) {
+								const item32: Tick = item31;
+								{
+									let unwound38 = false;
+									try {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(item32[0], 0)) {
+											let v34!: Arguments;
+											const args63: [number] = [item32[0]] satisfies [number];
+											const args64: Argument[] = [Fmt.arg(args63[0], U8.Display.fmt)] satisfies Argument[];
+											v34 = Fmt.compose(["mapped while break at ", "\n"], args64, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v34);
+											break loop16;
+										}
+										let v35!: Arguments;
+										const args65: [number] = [item32[0]] satisfies [number];
+										const args66: Argument[] = [Fmt.arg(args65[0], U8.Display.fmt)] satisfies Argument[];
+										v35 = Fmt.compose(["mapped while ", "\n"], args66, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v35);
+									} catch (thrown38) {
+										unwound38 = true;
+										unwinding(thrown38, () => {
+											dropGlue0(item32);
+										});
+										throw thrown38;
+									} finally {
+										if (!unwound38) {
+											dropGlue0(item32);
+										}
+									}
+								}
+							}
+						} catch (thrown39) {
+							unwound39 = true;
+							unwinding(thrown39, () => {
+								Iter.drop(iterator11);
+							});
+							throw thrown39;
+						} finally {
+							if (!unwound39) {
+								Iter.drop(iterator11);
+							}
+						}
+					}
+					print(Fmt.compose(["after mapped while\n"], [], []));
+					let values: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(220, 225)), dropGlue0);
+					let live11 = true;
+					{
+						let unwound46 = false;
+						try {
+							loop17: for (const item33 of Iter.byRef(values)) {
+								const item34: Tick = item33;
+								{
+									let unwound40 = false;
+									try {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(item34[0], 221)) {
+											let v36!: Arguments;
+											const args67: [number] = [item34[0]] satisfies [number];
+											const args68: Argument[] = [Fmt.arg(args67[0], U8.Display.fmt)] satisfies Argument[];
+											v36 = Fmt.compose(["by ref break at ", "\n"], args68, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v36);
+											break loop17;
+										}
+										let v37!: Arguments;
+										const args69: [number] = [item34[0]] satisfies [number];
+										const args70: Argument[] = [Fmt.arg(args69[0], U8.Display.fmt)] satisfies Argument[];
+										v37 = Fmt.compose(["by ref ", "\n"], args70, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v37);
+									} catch (thrown40) {
+										unwound40 = true;
+										unwinding(thrown40, () => {
+											dropGlue0(item34);
+										});
+										throw thrown40;
+									} finally {
+										if (!unwound40) {
+											dropGlue0(item34);
+										}
+									}
+								}
+							}
+							print(Fmt.compose(["after by ref\n"], [], []));
+							let v38!: Arguments;
+							const args71: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.len(values))] satisfies [number | bigint];
+							const args72: Argument[] = [Fmt.arg(args71[0], Usize.Display.fmt)] satisfies Argument[];
+							v38 = Fmt.compose(["left ", "\n"], args72, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v38);
+							live11 = false;
+							const iterator12: ArrayIter<Tick> = values;
+							{
+								let unwound42 = false;
+								try {
+									loop18: for (const item35 of iterator12) {
+										const item36: Tick = item35;
+										{
+											let unwound41 = false;
+											try {
+												if ({
+													...U8.PartialEq,
+													isEq: true
+												}.eq(item36[0], 0)) {
+													let v39!: Arguments;
+													const args73: [number] = [item36[0]] satisfies [number];
+													const args74: Argument[] = [Fmt.arg(args73[0], U8.Display.fmt)] satisfies Argument[];
+													v39 = Fmt.compose(["rest break at ", "\n"], args74, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v39);
+													break loop18;
+												}
+												let v40!: Arguments;
+												const args75: [number] = [item36[0]] satisfies [number];
+												const args76: Argument[] = [Fmt.arg(args75[0], U8.Display.fmt)] satisfies Argument[];
+												v40 = Fmt.compose(["rest ", "\n"], args76, [{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}]);
+												print(v40);
+											} catch (thrown41) {
+												unwound41 = true;
+												unwinding(thrown41, () => {
+													dropGlue0(item36);
+												});
+												throw thrown41;
+											} finally {
+												if (!unwound41) {
+													dropGlue0(item36);
+												}
+											}
+										}
+									}
+								} catch (thrown42) {
+									unwound42 = true;
+									unwinding(thrown42, () => {
+										Iter.drop(iterator12);
+									});
+									throw thrown42;
+								} finally {
+									if (!unwound42) {
+										Iter.drop(iterator12);
+									}
+								}
+							}
+							print(Fmt.compose(["after rest\n"], [], []));
+							let values2: Tick[] = ticks(Range.new<number>(230, 236));
+							{
+								let unwound45 = false;
+								try {
+									const iterator13: Iter<Tick> = Vec.drain(values2, IntegerCrossing.range(Range.new<number | bigint>(1, 4), (crossed3) => {
+										return IntegerCrossing.narrowHybrid(crossed3);
+									}), dropGlue0);
+									{
+										let unwound44 = false;
+										try {
+											loop19: for (const item37 of iterator13) {
+												const item38: Tick = item37;
+												{
+													let unwound43 = false;
+													try {
+														if ({
+															...U8.PartialEq,
+															isEq: true
+														}.eq(item38[0], 232)) {
+															let v41!: Arguments;
+															const args77: [number] = [item38[0]] satisfies [number];
+															const args78: Argument[] = [Fmt.arg(args77[0], U8.Display.fmt)] satisfies Argument[];
+															v41 = Fmt.compose(["drained break at ", "\n"], args78, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v41);
+															break loop19;
+														}
+														let v42!: Arguments;
+														const args79: [number] = [item38[0]] satisfies [number];
+														const args80: Argument[] = [Fmt.arg(args79[0], U8.Display.fmt)] satisfies Argument[];
+														v42 = Fmt.compose(["drained ", "\n"], args80, [{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}]);
+														print(v42);
+													} catch (thrown43) {
+														unwound43 = true;
+														unwinding(thrown43, () => {
+															dropGlue0(item38);
+														});
+														throw thrown43;
+													} finally {
+														if (!unwound43) {
+															dropGlue0(item38);
+														}
+													}
+												}
+											}
+										} catch (thrown44) {
+											unwound44 = true;
+											unwinding(thrown44, () => {
+												Iter.drop(iterator13);
+											});
+											throw thrown44;
+										} finally {
+											if (!unwound44) {
+												Iter.drop(iterator13);
+											}
+										}
+									}
+									print(Fmt.compose(["after drained\n"], [], []));
+									let v43!: Arguments;
+									const args81: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values2))] satisfies [number | bigint];
+									const args82: Argument[] = [Fmt.arg(args81[0], Usize.Display.fmt)] satisfies Argument[];
+									v43 = Fmt.compose(["left ", "\n"], args82, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v43);
+									return;
+								} catch (thrown45) {
+									unwound45 = true;
+									unwinding(thrown45, () => {
+										dropGlue3(values2);
+									});
+									throw thrown45;
+								} finally {
+									if (!unwound45) {
+										dropGlue3(values2);
+									}
+								}
+							}
+						} catch (thrown46) {
+							unwound46 = true;
+							unwinding(thrown46, () => {
+								if (live11) {
+									Iter.drop(values);
+								}
+							});
+							throw thrown46;
+						} finally {
+							if (!unwound46) {
+								if (live11) {
+									Iter.drop(values);
+								}
+							}
+						}
+					}
+				} catch (thrown47) {
+					unwound47 = true;
+					unwinding(thrown47, () => {
+						if (live2) {
+							Iter.drop(peeked2);
+						}
+					});
+					throw thrown47;
+				} finally {
+					if (!unwound47) {
+						if (live2) {
+							Iter.drop(peeked2);
+						}
+					}
+				}
+			}
+		} catch (thrown48) {
+			unwound48 = true;
+			unwinding(thrown48, () => {
+				if (live) {
+					Iter.drop(peeked);
+				}
+			});
+			throw thrown48;
+		} finally {
+			if (!unwound48) {
+				if (live) {
+					Iter.drop(peeked);
+				}
+			}
+		}
+	}
+}
+function collections(): undefined {
+	const items: Tick[] = Array.from(Iter.collectVecDeque(Vec.intoIter<Tick>(ticks(Range.new<number>(240, 243)), dropGlue0), {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Tick",
+		identity: "0bfd127cc32dd230684238183f76b188",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue0));
+	let taken = 0;
+	{
+		let unwound2 = false;
+		try {
+			loop: for (const item of items) {
+				taken = taken + 1;
+				const item2: Tick = item;
+				{
+					let unwound = false;
+					try {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(item2[0], 241)) {
+							let v!: Arguments;
+							const args: [number] = [item2[0]] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["queue break at ", "\n"], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v);
+							break loop;
+						}
+						let v2!: Arguments;
+						const args3: [number] = [item2[0]] satisfies [number];
+						const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+						v2 = Fmt.compose(["queue ", "\n"], args4, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v2);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue0(item2);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue0(item2);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Vec.dropEach(items.slice(taken), (rest) => {
+					dropGlue0(rest);
+				});
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Vec.dropEach(items.slice(taken), (rest) => {
+					dropGlue0(rest);
+				});
+			}
+		}
+	}
+	print(Fmt.compose(["after queue\n"], [], []));
+	const ordered: BTreeMap<number, Tick> = Iter.collectBTreeMap(Iter.map(Range.new<number>(244, 248), (key: number): [number, Tick] => {
+		return [key, { 0: key } satisfies Tick] satisfies [number, Tick];
+	}), U8.Ord, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
+		size: 2,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "(u8, testground::kit::Tick)",
+		identity: "959ba4145ab1e5dff09d8d4e3017a2b4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, { value: dropGlue0 });
+	let live = true;
+	{
+		let unwound12 = false;
+		try {
+			live = false;
+			const items2: [number, Tick][] = Array.from(ordered);
+			let taken2 = 0;
+			{
+				let unwound5 = false;
+				try {
+					loop2: for (const item3 of items2) {
+						taken2 = taken2 + 1;
+						const item4: [number, Tick] = item3;
+						let moved = false;
+						{
+							let unwound4 = false;
+							try {
+								moved = true;
+								let key2!: number;
+								let tick!: Tick;
+								const patternValue = item4;
+								true && (key2 = patternValue[0], true) && (tick = patternValue[1], true);
+								{
+									let unwound3 = false;
+									try {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(key2, 245)) {
+											let v3!: Arguments;
+											const args5: [number] = [tick[0]] satisfies [number];
+											const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+											v3 = Fmt.compose(["ordered break at ", "\n"], args6, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v3);
+											break loop2;
+										}
+									} catch (thrown3) {
+										unwound3 = true;
+										unwinding(thrown3, () => {
+											dropGlue0(tick);
+										});
+										throw thrown3;
+									} finally {
+										if (!unwound3) {
+											dropGlue0(tick);
+										}
+									}
+								}
+							} catch (thrown4) {
+								unwound4 = true;
+								unwinding(thrown4, () => {
+									if (!moved) {
+										dropGlue0(item4[1]);
+									}
+								});
+								throw thrown4;
+							} finally {
+								if (!unwound4) {
+									if (!moved) {
+										dropGlue0(item4[1]);
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						Vec.dropEach(items2.slice(taken2), (rest2) => {
+							dropGlue4(rest2);
+						});
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						Vec.dropEach(items2.slice(taken2), (rest2) => {
+							dropGlue4(rest2);
+						});
+					}
+				}
+			}
+			const duplicated: BTreeMap<number, Tick> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<[number, number]>([
+				[1, 1] satisfies [number, number],
+				[2, 2] satisfies [number, number],
+				[1, 3] satisfies [number, number]
+			] satisfies [number, number][], void 0, "positional"), (parameter: [number, number]): [number, Tick] => {
+				let key3!: number;
+				let value!: number;
+				const patternValue2 = parameter;
+				true && (key3 = patternValue2[0], true) && (value = patternValue2[1], true);
+				return [key3, { 0: value } satisfies Tick] satisfies [number, Tick];
+			}), U8.Ord, {
+				...U8.PartialEq,
+				isEq: true
+			}, {
+				size: 2,
+				align: 1,
+				copy: false,
+				freeze: true,
+				name: "(u8, testground::kit::Tick)",
+				identity: "959ba4145ab1e5dff09d8d4e3017a2b4",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, { value: dropGlue0 });
+			let live2 = true;
+			{
+				let unwound11 = false;
+				try {
+					let v4!: Arguments;
+					const args7: [number | bigint] = [IntegerCrossing.wideHybrid(BTreeMap.len(duplicated))] satisfies [number | bigint];
+					const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["duplicated ", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					live2 = false;
+					dropGlue5(duplicated);
+					const hashed: HashMap<number, Tick, RandomState> = Iter.collectHashMap(Iter.map(Vec.intoIter<[number, number]>([[1, 4] satisfies [number, number], [1, 5] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), (parameter2: [number, number]): [number, Tick] => {
+						let key4!: number;
+						let value2!: number;
+						const patternValue3 = parameter2;
+						true && (key4 = patternValue3[0], true) && (value2 = patternValue3[1], true);
+						return [key4, { 0: value2 } satisfies Tick] satisfies [number, Tick];
+					}), U8.Hash, {
+						...U8.PartialEq,
+						isEq: true
+					}, RandomState.Default, RandomState.BuildHasher, {
+						size: 2,
+						align: 1,
+						copy: false,
+						freeze: true,
+						name: "(u8, testground::kit::Tick)",
+						identity: "959ba4145ab1e5dff09d8d4e3017a2b4",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, HashMap.WIDE, { value: dropGlue0 });
+					let live3 = true;
+					{
+						let unwound10 = false;
+						try {
+							let v5!: Arguments;
+							const args9: [number | bigint] = [IntegerCrossing.wideHybrid(HashMap.len(hashed))] satisfies [number | bigint];
+							const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+							v5 = Fmt.compose(["hashed ", "\n"], args10, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v5);
+							live3 = false;
+							dropGlue6(hashed);
+							const items3: [number, Tick][] = Array.from(HashMap.from([[1, { 0: 250 } satisfies Tick] satisfies [number, Tick]] satisfies [number, Tick][], I32.Hash, {
+								...I32.PartialEq,
+								isEq: true
+							}, {
+								size: 8,
+								align: 4,
+								copy: false,
+								freeze: true,
+								name: "(i32, testground::kit::Tick)",
+								identity: "c8b4c01aebe8b2ca0d06c638869c6b03",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}, HashMap.WIDE, { value: dropGlue0 }));
+							let taken3 = 0;
+							{
+								let unwound8 = false;
+								try {
+									loop3: for (const item5 of items3) {
+										taken3 = taken3 + 1;
+										const item6: [number, Tick] = item5;
+										let moved2 = false;
+										{
+											let unwound7 = false;
+											try {
+												moved2 = true;
+												let key5!: number;
+												let tick2!: Tick;
+												const patternValue4 = item6;
+												true && (key5 = patternValue4[0], true) && (tick2 = patternValue4[1], true);
+												{
+													let unwound6 = false;
+													try {
+														let v6!: Arguments;
+														const args11: [number, number] = [tick2[0], key5] satisfies [number, number];
+														const args12: Argument[] = [Fmt.arg(args11[1], I32.Display.fmt), Fmt.arg(args11[0], U8.Display.fmt)] satisfies Argument[];
+														v6 = Fmt.compose([
+															"hashed ",
+															" ",
+															"\n"
+														], args12, [{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}, {
+															arg: 1,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}]);
+														print(v6);
+													} catch (thrown6) {
+														unwound6 = true;
+														unwinding(thrown6, () => {
+															dropGlue0(tick2);
+														});
+														throw thrown6;
+													} finally {
+														if (!unwound6) {
+															dropGlue0(tick2);
+														}
+													}
+												}
+											} catch (thrown7) {
+												unwound7 = true;
+												unwinding(thrown7, () => {
+													if (!moved2) {
+														dropGlue0(item6[1]);
+													}
+												});
+												throw thrown7;
+											} finally {
+												if (!unwound7) {
+													if (!moved2) {
+														dropGlue0(item6[1]);
+													}
+												}
+											}
+										}
+									}
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										for (const rest3 of items3.slice(taken3)) {
+											dropGlue7(rest3);
+										}
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										for (const rest3 of items3.slice(taken3)) {
+											dropGlue7(rest3);
+										}
+									}
+								}
+							}
+							loop4: for (const item7 of Option.intoIter(some({ 0: 252 } satisfies Tick))) {
+								const item8: Tick = item7;
+								{
+									let unwound9 = false;
+									try {
+										if ({
+											...U8.PartialEq,
+											isEq: true
+										}.eq(item8[0], 0)) {
+											let v7!: Arguments;
+											const args13: [number] = [item8[0]] satisfies [number];
+											const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt)] satisfies Argument[];
+											v7 = Fmt.compose(["optional break at ", "\n"], args14, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v7);
+											break loop4;
+										}
+										let v8!: Arguments;
+										const args15: [number] = [item8[0]] satisfies [number];
+										const args16: Argument[] = [Fmt.arg(args15[0], U8.Display.fmt)] satisfies Argument[];
+										v8 = Fmt.compose(["optional ", "\n"], args16, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v8);
+									} catch (thrown9) {
+										unwound9 = true;
+										unwinding(thrown9, () => {
+											dropGlue0(item8);
+										});
+										throw thrown9;
+									} finally {
+										if (!unwound9) {
+											dropGlue0(item8);
+										}
+									}
+								}
+							}
+							print(Fmt.compose(["after optional\n"], [], []));
+							return;
+						} catch (thrown10) {
+							unwound10 = true;
+							unwinding(thrown10, () => {
+								if (live3) {
+									dropGlue6(hashed);
+								}
+							});
+							throw thrown10;
+						} finally {
+							if (!unwound10) {
+								if (live3) {
+									dropGlue6(hashed);
+								}
+							}
+						}
+					}
+				} catch (thrown11) {
+					unwound11 = true;
+					unwinding(thrown11, () => {
+						if (live2) {
+							dropGlue5(duplicated);
+						}
+					});
+					throw thrown11;
+				} finally {
+					if (!unwound11) {
+						if (live2) {
+							dropGlue5(duplicated);
+						}
+					}
+				}
+			}
+		} catch (thrown12) {
+			unwound12 = true;
+			unwinding(thrown12, () => {
+				if (live) {
+					dropGlue5(ordered);
+				}
+			});
+			throw thrown12;
+		} finally {
+			if (!unwound12) {
+				if (live) {
+					dropGlue5(ordered);
+				}
+			}
+		}
+	}
+}
+function consumers(): undefined {
+	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(0, 5)), dropGlue0);
+	let s!: {
+		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (item: Tick): boolean => {
+				return {
+					...U8.PartialEq,
+					isEq: true
+				}.eq(U8.rem(item[0], 2, panicSite4), 0);
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const kept: Tick[] = Iter.collectVec(Iter.filter(held, s, dropGlue0), dropGlue0, {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Tick",
+		identity: "0bfd127cc32dd230684238183f76b188",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let live2 = true;
+	{
+		let unwound30 = false;
+		try {
+			const held2: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(10, 16)), dropGlue0);
+			let s2!: number;
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = IntegerCrossing.narrowHybrid(2);
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							Iter.drop(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							Iter.drop(held2);
+						}
+					}
+				}
+			}
+			const held3: SkipIter<Tick> = Iter.skip(held2, s2, dropGlue0);
+			let s3!: number;
+			let live4 = true;
+			{
+				let unwound3 = false;
+				try {
+					s3 = IntegerCrossing.narrowHybrid(2);
+					live4 = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live4) {
+							Iter.drop(held3);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live4) {
+							Iter.drop(held3);
+						}
+					}
+				}
+			}
+			const middle: Tick[] = Iter.collectVec(Iter.take(held3, s3), dropGlue0, {
+				size: 1,
+				align: 1,
+				copy: false,
+				freeze: true,
+				name: "testground::kit::Tick",
+				identity: "0bfd127cc32dd230684238183f76b188",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let live5 = true;
+			{
+				let unwound29 = false;
+				try {
+					let v!: Arguments;
+					const args: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(kept)), IntegerCrossing.wideHybrid(Vec.len(middle))] satisfies [number | bigint, number | bigint];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose([
+						"kept ",
+						" middle ",
+						"\n"
+					], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live2 = false;
+					const s4: Tick[] = kept;
+					live5 = false;
+					dropGlue8([s4, middle] satisfies [Tick[], Tick[]]);
+					const counted: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(20, 23)), dropGlue0);
+					let live6 = true;
+					{
+						let unwound28 = false;
+						try {
+							let v2!: Arguments;
+							live6 = false;
+							const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(counted, dropGlue0, panicSite5))] satisfies [number | bigint];
+							const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["counted ", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							let v3!: Arguments;
+							const held4: Option<Tick> = Iter.last(Vec.intoIter<Tick>(ticks(Range.new<number>(30, 33)), dropGlue0), dropGlue0, panicSite6);
+							let s5!: {
+								"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+							let live7 = true;
+							{
+								let unwound5 = false;
+								try {
+									s5 = (item2: Tick): number => {
+										{
+											let unwound4 = false;
+											try {
+												return item2[0];
+											} catch (thrown4) {
+												unwound4 = true;
+												unwinding(thrown4, () => {
+													dropGlue0(item2);
+												});
+												throw thrown4;
+											} finally {
+												if (!unwound4) {
+													dropGlue0(item2);
+												}
+											}
+										}
+									};
+									live7 = false;
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live7) {
+											dropGlue9(held4);
+										}
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										if (live7) {
+											dropGlue9(held4);
+										}
+									}
+								}
+							}
+							const args5: [Option<number>] = [Option.map(held4, s5)] satisfies [Option<number>];
+							const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["last ", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							let tmp!: ArrayIter<Tick> | undefined;
+							{
+								let unwound8 = false;
+								try {
+									let v4!: Arguments;
+									const t: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(40, 45)), dropGlue0);
+									tmp = t;
+									const held5: Option<Tick> = Iter.nth(t, IntegerCrossing.narrowHybrid(2), dropGlue0);
+									let s6!: {
+										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+									}["call"];
+									let live8 = true;
+									{
+										let unwound7 = false;
+										try {
+											s6 = (item3: Tick): number => {
+												{
+													let unwound6 = false;
+													try {
+														return item3[0];
+													} catch (thrown6) {
+														unwound6 = true;
+														unwinding(thrown6, () => {
+															dropGlue0(item3);
+														});
+														throw thrown6;
+													} finally {
+														if (!unwound6) {
+															dropGlue0(item3);
+														}
+													}
+												}
+											};
+											live8 = false;
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
+												if (live8) {
+													dropGlue9(held5);
+												}
+											});
+											throw thrown7;
+										} finally {
+											if (!unwound7) {
+												if (live8) {
+													dropGlue9(held5);
+												}
+											}
+										}
+									}
+									const args7: [Option<number>] = [Option.map(held5, s6)] satisfies [Option<number>];
+									const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+									v4 = Fmt.compose(["nth ", "\n"], args8, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v4);
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										if (tmp !== void 0) {
+											Iter.drop(tmp);
+										}
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										if (tmp !== void 0) {
+											Iter.drop(tmp);
+										}
+									}
+								}
+							}
+							let tmp2!: ArrayIter<Tick> | undefined;
+							{
+								let unwound11 = false;
+								try {
+									let v5!: Arguments;
+									const t2: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(50, 55)), dropGlue0);
+									tmp2 = t2;
+									const held6: Option<Tick> = Iter.find(t2, (item4: Tick): boolean => {
+										return {
+											...U8.PartialEq,
+											isEq: true
+										}.eq(item4[0], 52);
+									}, dropGlue0);
+									let s7!: {
+										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+									}["call"];
+									let live9 = true;
+									{
+										let unwound10 = false;
+										try {
+											s7 = (item5: Tick): number => {
+												{
+													let unwound9 = false;
+													try {
+														return item5[0];
+													} catch (thrown9) {
+														unwound9 = true;
+														unwinding(thrown9, () => {
+															dropGlue0(item5);
+														});
+														throw thrown9;
+													} finally {
+														if (!unwound9) {
+															dropGlue0(item5);
+														}
+													}
+												}
+											};
+											live9 = false;
+										} catch (thrown10) {
+											unwound10 = true;
+											unwinding(thrown10, () => {
+												if (live9) {
+													dropGlue9(held6);
+												}
+											});
+											throw thrown10;
+										} finally {
+											if (!unwound10) {
+												if (live9) {
+													dropGlue9(held6);
+												}
+											}
+										}
+									}
+									const args9: [Option<number>] = [Option.map(held6, s7)] satisfies [Option<number>];
+									const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+									v5 = Fmt.compose(["found ", "\n"], args10, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v5);
+								} catch (thrown11) {
+									unwound11 = true;
+									unwinding(thrown11, () => {
+										if (tmp2 !== void 0) {
+											Iter.drop(tmp2);
+										}
+									});
+									throw thrown11;
+								} finally {
+									if (!unwound11) {
+										if (tmp2 !== void 0) {
+											Iter.drop(tmp2);
+										}
+									}
+								}
+							}
+							let v6!: Arguments;
+							const held7: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(60, 64)), dropGlue0);
+							let s8!: {
+								"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+							let live10 = true;
+							{
+								let unwound12 = false;
+								try {
+									s8 = (item6: Tick): number => {
+										return U8.rem(item6[0], 3, panicSite7);
+									};
+									live10 = false;
+								} catch (thrown12) {
+									unwound12 = true;
+									unwinding(thrown12, () => {
+										if (live10) {
+											Iter.drop(held7);
+										}
+									});
+									throw thrown12;
+								} finally {
+									if (!unwound12) {
+										if (live10) {
+											Iter.drop(held7);
+										}
+									}
+								}
+							}
+							const held8: Option<Tick> = Iter.maxByKey(held7, s8, U8.Ord, U8.PartialOrd, dropGlue0);
+							let s9!: {
+								"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+							let live11 = true;
+							{
+								let unwound14 = false;
+								try {
+									s9 = (item7: Tick): number => {
+										{
+											let unwound13 = false;
+											try {
+												return item7[0];
+											} catch (thrown13) {
+												unwound13 = true;
+												unwinding(thrown13, () => {
+													dropGlue0(item7);
+												});
+												throw thrown13;
+											} finally {
+												if (!unwound13) {
+													dropGlue0(item7);
+												}
+											}
+										}
+									};
+									live11 = false;
+								} catch (thrown14) {
+									unwound14 = true;
+									unwinding(thrown14, () => {
+										if (live11) {
+											dropGlue9(held8);
+										}
+									});
+									throw thrown14;
+								} finally {
+									if (!unwound14) {
+										if (live11) {
+											dropGlue9(held8);
+										}
+									}
+								}
+							}
+							const args11: [Option<number>] = [Option.map(held8, s9)] satisfies [Option<number>];
+							const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+							v6 = Fmt.compose(["largest ", "\n"], args12, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v6);
+							const mapped: Tick[] = Iter.collectVec(Iter.filter(Iter.map(Range.new<number>(0, 4), (argument0) => {
+								return { 0: argument0 };
+							}), (item8: Tick): boolean => {
+								return Cmp.ne({
+									...U8.PartialEq,
+									isEq: true
+								}, item8[0], 1);
+							}, dropGlue0), dropGlue0, {
+								size: 1,
+								align: 1,
+								copy: false,
+								freeze: true,
+								name: "testground::kit::Tick",
+								identity: "0bfd127cc32dd230684238183f76b188",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							let live12 = true;
+							{
+								let unwound27 = false;
+								try {
+									let v7!: Arguments;
+									const args13: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(mapped))] satisfies [number | bigint];
+									const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+									v7 = Fmt.compose(["mapped ", "\n"], args14, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v7);
+									live12 = false;
+									dropGlue3(mapped);
+									const held9: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(70, 74)), dropGlue0);
+									let s10!: {
+										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Tick;
+									}["call"];
+									let live13 = true;
+									{
+										let unwound16 = false;
+										try {
+											s10 = (item9: Tick): Tick => {
+												{
+													let unwound15 = false;
+													try {
+														return { 0: U8.Add.add(item9[0], 100, panicSite8) } satisfies Tick;
+													} catch (thrown15) {
+														unwound15 = true;
+														unwinding(thrown15, () => {
+															dropGlue0(item9);
+														});
+														throw thrown15;
+													} finally {
+														if (!unwound15) {
+															dropGlue0(item9);
+														}
+													}
+												}
+											};
+											live13 = false;
+										} catch (thrown16) {
+											unwound16 = true;
+											unwinding(thrown16, () => {
+												if (live13) {
+													Iter.drop(held9);
+												}
+											});
+											throw thrown16;
+										} finally {
+											if (!unwound16) {
+												if (live13) {
+													Iter.drop(held9);
+												}
+											}
+										}
+									}
+									let iterator: MapIter<Tick, Tick> = Iter.map(held9, s10);
+									let live14 = true;
+									{
+										let unwound26 = false;
+										try {
+											const first: Option<Tick> = Iter.next(iterator);
+											let live15 = true;
+											{
+												let unwound25 = false;
+												try {
+													live14 = false;
+													Iter.drop(iterator);
+													let v8!: Arguments;
+													const args15: [Option<number>] = [Option.map(Option.asRef(first), (item10: Tick): number => {
+														return item10[0];
+													})] satisfies [Option<number>];
+													const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+													v8 = Fmt.compose(["first ", "\n"], args16, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v8);
+													live15 = false;
+													dropGlue9(first);
+													const held10: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(80, 86)), dropGlue0);
+													let s11!: number;
+													let live16 = true;
+													{
+														let unwound17 = false;
+														try {
+															s11 = IntegerCrossing.narrowHybrid(2);
+															live16 = false;
+														} catch (thrown17) {
+															unwound17 = true;
+															unwinding(thrown17, () => {
+																if (live16) {
+																	Iter.drop(held10);
+																}
+															});
+															throw thrown17;
+														} finally {
+															if (!unwound17) {
+																if (live16) {
+																	Iter.drop(held10);
+																}
+															}
+														}
+													}
+													const stepped: Tick[] = Iter.collectVec(Iter.stepBy(held10, s11, dropGlue0), dropGlue0, {
+														size: 1,
+														align: 1,
+														copy: false,
+														freeze: true,
+														name: "testground::kit::Tick",
+														identity: "0bfd127cc32dd230684238183f76b188",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													});
+													let live17 = true;
+													{
+														let unwound24 = false;
+														try {
+															const held11: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(90, 95)), dropGlue0);
+															let s12!: {
+																"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+															}["call"];
+															let live18 = true;
+															{
+																let unwound18 = false;
+																try {
+																	s12 = (item11: Tick): boolean => {
+																		return Cmp.lt(U8.PartialOrd, item11[0], 92);
+																	};
+																	live18 = false;
+																} catch (thrown18) {
+																	unwound18 = true;
+																	unwinding(thrown18, () => {
+																		if (live18) {
+																			Iter.drop(held11);
+																		}
+																	});
+																	throw thrown18;
+																} finally {
+																	if (!unwound18) {
+																		if (live18) {
+																			Iter.drop(held11);
+																		}
+																	}
+																}
+															}
+															const prefix: Tick[] = Iter.collectVec(Iter.takeWhile(held11, s12, dropGlue0), dropGlue0, {
+																size: 1,
+																align: 1,
+																copy: false,
+																freeze: true,
+																name: "testground::kit::Tick",
+																identity: "0bfd127cc32dd230684238183f76b188",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															});
+															let live19 = true;
+															{
+																let unwound23 = false;
+																try {
+																	let v9!: Arguments;
+																	const args17: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(stepped)), IntegerCrossing.wideHybrid(Vec.len(prefix))] satisfies [number | bigint, number | bigint];
+																	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
+																	v9 = Fmt.compose([
+																		"stepped ",
+																		" prefix ",
+																		"\n"
+																	], args18, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}, {
+																		arg: 1,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v9);
+																	live17 = false;
+																	const s13: Tick[] = stepped;
+																	live19 = false;
+																	dropGlue8([s13, prefix] satisfies [Tick[], Tick[]]);
+																	const shared: Rc<number> = Rc.new(5);
+																	{
+																		let unwound22 = false;
+																		try {
+																			const clones: Rc<number>[] = Iter.collectVec(Iter.map(Range.new<number>(0, 3), (_: number): Rc<number> => {
+																				return Rc.Clone<number>().clone(shared);
+																			}), dropGlue10, {
+																				size: 8,
+																				align: 8,
+																				niche: {
+																					offset: 0,
+																					bytes: 8,
+																					start: 1n,
+																					end: 18446744073709551615n
+																				},
+																				copy: false,
+																				freeze: true,
+																				name: "alloc::rcs::rc::Rc<i32>",
+																				identity: "8e82a361439388aa821633b02acbab01",
+																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																			});
+																			let live20 = true;
+																			{
+																				let unwound21 = false;
+																				try {
+																					let v10!: Arguments;
+																					const args19: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
+																					const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
+																					v10 = Fmt.compose(["count ", "\n"], args20, [{
+																						arg: 0,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}]);
+																					print(v10);
+																					live20 = false;
+																					const held12: ArrayIter<Rc<number>> = Vec.intoIter<Rc<number>>(clones, dropGlue10);
+																					let s14!: number;
+																					let live21 = true;
+																					{
+																						let unwound19 = false;
+																						try {
+																							s14 = IntegerCrossing.narrowHybrid(1);
+																							live21 = false;
+																						} catch (thrown19) {
+																							unwound19 = true;
+																							unwinding(thrown19, () => {
+																								if (live21) {
+																									Iter.drop(held12);
+																								}
+																							});
+																							throw thrown19;
+																						} finally {
+																							if (!unwound19) {
+																								if (live21) {
+																									Iter.drop(held12);
+																								}
+																							}
+																						}
+																					}
+																					const skipped: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Iter.skip(held12, s14, dropGlue10), dropGlue10, panicSite9));
+																					let v11!: Arguments;
+																					const args21: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared)), skipped] satisfies [number | bigint, number | bigint];
+																					const args22: Argument[] = [Fmt.arg(args21[1], Usize.Display.fmt), Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
+																					v11 = Fmt.compose([
+																						"skipped ",
+																						" count ",
+																						"\n"
+																					], args22, [{
+																						arg: 0,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}, {
+																						arg: 1,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}]);
+																					print(v11);
+																					let tmp3!: Weak<number> | undefined;
+																					let tmp4!: Option<Rc<number>> | undefined;
+																					{
+																						let unwound20 = false;
+																						try {
+																							let v12!: Arguments;
+																							const t3: Weak<number> = Rc.downgrade(shared);
+																							tmp3 = t3;
+																							const t4: Option<Rc<number>> = Weak.upgrade(t3);
+																							tmp4 = t4;
+																							const args23: [boolean] = [Option.isSome(t4)] satisfies [boolean];
+																							const args24: Argument[] = [Fmt.arg(args23[0], Bool.Display.fmt)] satisfies Argument[];
+																							v12 = Fmt.compose(["upgrade ", "\n"], args24, [{
+																								arg: 0,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}]);
+																							print(v12);
+																						} catch (thrown20) {
+																							unwound20 = true;
+																							unwinding(thrown20, () => {
+																								let failure2!: unknown;
+																								try {
+																									if (tmp4 !== void 0) {
+																										dropGlue11(tmp4);
+																									}
+																								} catch (error3) {
+																									failure2 = continued(failure2, error3);
+																								}
+																								try {
+																									if (tmp3 !== void 0) {
+																										Weak.drop(tmp3);
+																									}
+																								} catch (error4) {
+																									failure2 = continued(failure2, error4);
+																								}
+																								if (failure2 !== void 0) {
+																									throw continueUnwinding(failure2);
+																								}
+																							});
+																							throw thrown20;
+																						} finally {
+																							if (!unwound20) {
+																								let failure2!: unknown;
+																								try {
+																									if (tmp4 !== void 0) {
+																										dropGlue11(tmp4);
+																									}
+																								} catch (error3) {
+																									failure2 = continued(failure2, error3);
+																								}
+																								try {
+																									if (tmp3 !== void 0) {
+																										Weak.drop(tmp3);
+																									}
+																								} catch (error4) {
+																									failure2 = continued(failure2, error4);
+																								}
+																								if (failure2 !== void 0) {
+																									throw continueUnwinding(failure2);
+																								}
+																							}
+																						}
+																					}
+																					return;
+																				} catch (thrown21) {
+																					unwound21 = true;
+																					unwinding(thrown21, () => {
+																						if (live20) {
+																							dropGlue12(clones);
+																						}
+																					});
+																					throw thrown21;
+																				} finally {
+																					if (!unwound21) {
+																						if (live20) {
+																							dropGlue12(clones);
+																						}
+																					}
+																				}
+																			}
+																		} catch (thrown22) {
+																			unwound22 = true;
+																			unwinding(thrown22, () => {
+																				dropGlue10(shared);
+																			});
+																			throw thrown22;
+																		} finally {
+																			if (!unwound22) {
+																				dropGlue10(shared);
+																			}
+																		}
+																	}
+																} catch (thrown23) {
+																	unwound23 = true;
+																	unwinding(thrown23, () => {
+																		if (live19) {
+																			dropGlue3(prefix);
+																		}
+																	});
+																	throw thrown23;
+																} finally {
+																	if (!unwound23) {
+																		if (live19) {
+																			dropGlue3(prefix);
+																		}
+																	}
+																}
+															}
+														} catch (thrown24) {
+															unwound24 = true;
+															unwinding(thrown24, () => {
+																if (live17) {
+																	dropGlue3(stepped);
+																}
+															});
+															throw thrown24;
+														} finally {
+															if (!unwound24) {
+																if (live17) {
+																	dropGlue3(stepped);
+																}
+															}
+														}
+													}
+												} catch (thrown25) {
+													unwound25 = true;
+													unwinding(thrown25, () => {
+														if (live15) {
+															dropGlue9(first);
+														}
+													});
+													throw thrown25;
+												} finally {
+													if (!unwound25) {
+														if (live15) {
+															dropGlue9(first);
+														}
+													}
+												}
+											}
+										} catch (thrown26) {
+											unwound26 = true;
+											unwinding(thrown26, () => {
+												if (live14) {
+													Iter.drop(iterator);
+												}
+											});
+											throw thrown26;
+										} finally {
+											if (!unwound26) {
+												if (live14) {
+													Iter.drop(iterator);
+												}
+											}
+										}
+									}
+								} catch (thrown27) {
+									unwound27 = true;
+									unwinding(thrown27, () => {
+										if (live12) {
+											dropGlue3(mapped);
+										}
+									});
+									throw thrown27;
+								} finally {
+									if (!unwound27) {
+										if (live12) {
+											dropGlue3(mapped);
+										}
+									}
+								}
+							}
+						} catch (thrown28) {
+							unwound28 = true;
+							unwinding(thrown28, () => {
+								if (live6) {
+									Iter.drop(counted);
+								}
+							});
+							throw thrown28;
+						} finally {
+							if (!unwound28) {
+								if (live6) {
+									Iter.drop(counted);
+								}
+							}
+						}
+					}
+				} catch (thrown29) {
+					unwound29 = true;
+					unwinding(thrown29, () => {
+						if (live5) {
+							dropGlue3(middle);
+						}
+					});
+					throw thrown29;
+				} finally {
+					if (!unwound29) {
+						if (live5) {
+							dropGlue3(middle);
+						}
+					}
+				}
+			}
+		} catch (thrown30) {
+			unwound30 = true;
+			unwinding(thrown30, () => {
+				if (live2) {
+					dropGlue3(kept);
+				}
+			});
+			throw thrown30;
+		} finally {
+			if (!unwound30) {
+				if (live2) {
+					dropGlue3(kept);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	adapters();
+	collections();
+	consumers();
+	print(Fmt.compose(["end\n"], [], []));
+	return;
+}
+export function panicCaseLoopBody(): undefined {
+	const values: number[] = [1, 2] satisfies number[];
+	loop: for (const item of Iter.map(Range.new<number>(0, 3), (argument0) => {
+		return { 0: argument0 };
+	})) {
+		const tick: Tick = item;
+		{
+			let unwound = false;
+			try {
+				let v!: Arguments;
+				const args: [number] = [Vec.index(values, IntegerCrossing.narrowHybrid(Usize.cast(tick[0], "u8")), panicSite10)] satisfies [number];
+				const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+				v = Fmt.compose(["", "\n"], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(tick);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(tick);
+				}
+			}
+		}
+	}
+	return;
+}
+export function panicCaseMapClosure(): undefined {
+	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(0, 4)), dropGlue0);
+	let s2!: {
+		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): [number, Tick];
+	}["call"];
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			s2 = (tick: Tick): [number, Tick] => {
+				let live = true;
+				{
+					let unwound = false;
+					try {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(tick[0], 2)) {
+							let v!: Arguments;
+							const args: [number] = [tick[0]] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["mapped ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite11);
+						}
+						const s: number = tick[0];
+						live = false;
+						return [s, tick] satisfies [number, Tick];
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live) {
+								dropGlue0(tick);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live) {
+								dropGlue0(tick);
+							}
+						}
+					}
+				}
+			};
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const mapped: MapIter<Tick, [number, Tick]> = Iter.map(held, s2);
+	let live3 = true;
+	{
+		let unwound6 = false;
+		try {
+			live3 = false;
+			const iterator: MapIter<Tick, [number, Tick]> = mapped;
+			{
+				let unwound5 = false;
+				try {
+					loop: for (const item of iterator) {
+						const item2: [number, Tick] = item;
+						let moved = false;
+						{
+							let unwound4 = false;
+							try {
+								moved = true;
+								let value!: number;
+								let tick2!: Tick;
+								const patternValue = item2;
+								true && (value = patternValue[0], true) && (tick2 = patternValue[1], true);
+								{
+									let unwound3 = false;
+									try {
+										let v2!: Arguments;
+										const args3: [number, number] = [tick2[0], value] satisfies [number, number];
+										const args4: Argument[] = [Fmt.arg(args3[1], U8.Display.fmt), Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+										v2 = Fmt.compose([
+											"mapped ",
+											" ",
+											"\n"
+										], args4, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}, {
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v2);
+									} catch (thrown3) {
+										unwound3 = true;
+										unwinding(thrown3, () => {
+											dropGlue0(tick2);
+										});
+										throw thrown3;
+									} finally {
+										if (!unwound3) {
+											dropGlue0(tick2);
+										}
+									}
+								}
+							} catch (thrown4) {
+								unwound4 = true;
+								unwinding(thrown4, () => {
+									if (!moved) {
+										dropGlue0(item2[1]);
+									}
+								});
+								throw thrown4;
+							} finally {
+								if (!unwound4) {
+									if (!moved) {
+										dropGlue0(item2[1]);
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						Iter.drop(iterator);
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						Iter.drop(iterator);
+					}
+				}
+			}
+			return;
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (live3) {
+					Iter.drop(mapped);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (live3) {
+					Iter.drop(mapped);
+				}
+			}
+		}
+	}
+}
+export function panicCaseFilterClosure(): undefined {
+	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(10, 14)), dropGlue0);
+	let s!: {
+		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (tick: Tick): boolean => {
+				let b: boolean = Cmp.ne({
+					...U8.PartialEq,
+					isEq: true
+				}, tick[0], 12);
+				let v!: Arguments;
+				if (!b) {
+					const args: [number] = [tick[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["filtered ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panicArguments(v, panicSite12);
+				}
+				return b;
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const iterator: FilterIter<Tick> = Iter.filter(held, s, dropGlue0);
+	{
+		let unwound3 = false;
+		try {
+			loop: for (const item of iterator) {
+				const item2: Tick = item;
+				{
+					let unwound2 = false;
+					try {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(item2[0], 0)) {
+							let v2!: Arguments;
+							const args3: [number] = [item2[0]] satisfies [number];
+							const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["filtered break at ", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							break loop;
+						}
+						let v3!: Arguments;
+						const args5: [number] = [item2[0]] satisfies [number];
+						const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+						v3 = Fmt.compose(["filtered ", "\n"], args6, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v3);
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							dropGlue0(item2);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							dropGlue0(item2);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Iter.drop(iterator);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Iter.drop(iterator);
+			}
+		}
+	}
+	print(Fmt.compose(["after filtered\n"], [], []));
+	return;
+}
+export function panicCaseTakeWhileClosure(): undefined {
+	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(20, 24)), dropGlue0);
+	let s!: {
+		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (tick: Tick): boolean => {
+				let b: boolean = Cmp.ne({
+					...U8.PartialEq,
+					isEq: true
+				}, tick[0], 21);
+				let v!: Arguments;
+				if (!b) {
+					const args: [number] = [tick[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["take_while ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panicArguments(v, panicSite13);
+				}
+				return b;
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const iterator: TakeWhileIter<Tick> = Iter.takeWhile(held, s, dropGlue0);
+	{
+		let unwound3 = false;
+		try {
+			loop: for (const item of iterator) {
+				const item2: Tick = item;
+				{
+					let unwound2 = false;
+					try {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(item2[0], 0)) {
+							let v2!: Arguments;
+							const args3: [number] = [item2[0]] satisfies [number];
+							const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["taken break at ", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							break loop;
+						}
+						let v3!: Arguments;
+						const args5: [number] = [item2[0]] satisfies [number];
+						const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+						v3 = Fmt.compose(["taken ", "\n"], args6, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v3);
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							dropGlue0(item2);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							dropGlue0(item2);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Iter.drop(iterator);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Iter.drop(iterator);
+			}
+		}
+	}
+	print(Fmt.compose(["after taken\n"], [], []));
+	return;
+}
+export function panicCaseSkipWhileClosure(): undefined {
+	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(30, 34)), dropGlue0);
+	let s!: {
+		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (tick: Tick): boolean => {
+				let b: boolean = Cmp.ne({
+					...U8.PartialEq,
+					isEq: true
+				}, tick[0], 31);
+				let v!: Arguments;
+				if (!b) {
+					const args: [number] = [tick[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["skip_while ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panicArguments(v, panicSite14);
+				}
+				return b;
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const iterator: SkipWhileIter<Tick> = Iter.skipWhile(held, s, dropGlue0);
+	{
+		let unwound3 = false;
+		try {
+			loop: for (const item of iterator) {
+				const item2: Tick = item;
+				{
+					let unwound2 = false;
+					try {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(item2[0], 0)) {
+							let v2!: Arguments;
+							const args3: [number] = [item2[0]] satisfies [number];
+							const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["skipped break at ", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							break loop;
+						}
+						let v3!: Arguments;
+						const args5: [number] = [item2[0]] satisfies [number];
+						const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+						v3 = Fmt.compose(["skipped ", "\n"], args6, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v3);
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							dropGlue0(item2);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							dropGlue0(item2);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Iter.drop(iterator);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Iter.drop(iterator);
+			}
+		}
+	}
+	print(Fmt.compose(["after skipped\n"], [], []));
+	return;
+}
+export function panicCaseInspectClosure(): undefined {
+	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(40, 44)), dropGlue0);
+	let s!: {
+		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (tick: Tick): undefined => {
+				if ({
+					...U8.PartialEq,
+					isEq: true
+				}.eq(tick[0], 41)) {
+					let v!: Arguments;
+					const args: [number] = [tick[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["inspected ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panicArguments(v, panicSite15);
+				}
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const iterator: InspectIter<Tick> = Iter.inspect(held, s);
+	{
+		let unwound3 = false;
+		try {
+			loop: for (const item of iterator) {
+				const item2: Tick = item;
+				{
+					let unwound2 = false;
+					try {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(item2[0], 0)) {
+							let v2!: Arguments;
+							const args3: [number] = [item2[0]] satisfies [number];
+							const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["inspected break at ", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							break loop;
+						}
+						let v3!: Arguments;
+						const args5: [number] = [item2[0]] satisfies [number];
+						const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+						v3 = Fmt.compose(["inspected ", "\n"], args6, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v3);
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							dropGlue0(item2);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							dropGlue0(item2);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Iter.drop(iterator);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Iter.drop(iterator);
+			}
+		}
+	}
+	print(Fmt.compose(["after inspected\n"], [], []));
+	return;
+}
+export function panicCaseFindClosure(): undefined {
+	let v2!: Option<Tick>;
+	let tmp!: ArrayIter<Tick> | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(50, 54)), dropGlue0);
+			tmp = t;
+			v2 = Iter.find(t, (tick: Tick): boolean => {
+				let b: boolean = {
+					...U8.PartialEq,
+					isEq: true
+				}.eq(tick[0], 51);
+				let v!: Arguments;
+				if (b) {
+					const args: [number] = [tick[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["found ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panicArguments(v, panicSite16);
+				}
+				return b;
+			}, dropGlue0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					Iter.drop(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					Iter.drop(tmp);
+				}
+			}
+		}
+	}
+	const found: Option<Tick> = v2;
+	{
+		let unwound2 = false;
+		try {
+			let v3!: Arguments;
+			const args3: [boolean] = [Option.isSome(found)] satisfies [boolean];
+			const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue9(found);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue9(found);
+			}
+		}
+	}
+}
+export function panicCaseForEachClosure(): undefined {
+	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(60, 64)), dropGlue0);
+	let s!: {
+		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"];
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			s = (tick: Tick): undefined => {
+				{
+					let unwound = false;
+					try {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(tick[0], 61)) {
+							let v!: Arguments;
+							const args: [number] = [tick[0]] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["visited ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite17);
+						}
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue0(tick);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue0(tick);
+						}
+					}
+				}
+			};
+			live = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	Iter.forEach(held, s);
+	return;
+}
+export function panicCaseFoldClosure(): undefined {
+	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(70, 74)), dropGlue0);
+	let s!: {
+		"call"(arg0: number, arg1: Tick, caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			s = (total: number, tick: Tick): number => {
+				{
+					let unwound = false;
+					try {
+						if ({
+							...U8.PartialEq,
+							isEq: true
+						}.eq(tick[0], 71)) {
+							let v!: Arguments;
+							const args: [number] = [tick[0]] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["folded ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite18);
+						}
+						return U8.Add.add(total, tick[0], panicSite19);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue0(tick);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue0(tick);
+						}
+					}
+				}
+			};
+			live = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const total2: number = Iter.fold(held, 0, s);
+	let v2!: Arguments;
+	const args3: [number] = [total2] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function panicCaseMaxByClosure(): undefined {
+	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(80, 84)), dropGlue0);
+	let s!: {
+		"call"(arg0: Tick, arg1: Tick, caller0?: Location, traitCaller?: Location): OrderingType;
+	}["call"];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (left: Tick, right: Tick): OrderingType => {
+				if ({
+					...U8.PartialEq,
+					isEq: true
+				}.eq(right[0], 82)) {
+					let v!: Arguments;
+					const args: [number, number] = [left[0], right[0]] satisfies [number, number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose([
+						"compared ",
+						" ",
+						""
+					], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panicArguments(v, panicSite20);
+				}
+				return U8.Ord.cmp(left[0], right[0]);
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const largest: Option<Tick> = Iter.maxBy(held, s, dropGlue0);
+	{
+		let unwound2 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [boolean] = [Option.isSome(largest)] satisfies [boolean];
+			const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue9(largest);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue9(largest);
+			}
+		}
+	}
+}
+export function panicCaseMaxByKeyClosure(): undefined {
+	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(90, 94)), dropGlue0);
+	let s!: {
+		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (tick: Tick): number => {
+				if ({
+					...U8.PartialEq,
+					isEq: true
+				}.eq(tick[0], 92)) {
+					let v!: Arguments;
+					const args: [number] = [tick[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["keyed ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panicArguments(v, panicSite21);
+				}
+				return tick[0];
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const largest: Option<Tick> = Iter.maxByKey(held, s, U8.Ord, U8.PartialOrd, dropGlue0);
+	{
+		let unwound2 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [boolean] = [Option.isSome(largest)] satisfies [boolean];
+			const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue9(largest);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue9(largest);
+			}
+		}
+	}
+}
+export function panicCasePartitionClosure(): undefined {
+	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(100, 105)), dropGlue0);
+	let s!: {
+		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (tick: Tick): boolean => {
+				if ({
+					...U8.PartialEq,
+					isEq: true
+				}.eq(tick[0], 103)) {
+					let v!: Arguments;
+					const args: [number] = [tick[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["partitioned ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panicArguments(v, panicSite22);
+				}
+				return {
+					...U8.PartialEq,
+					isEq: true
+				}.eq(U8.rem(tick[0], 2, panicSite23), 0);
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	let low!: Tick[];
+	let high!: Tick[];
+	const patternValue = Iter.partition(held, s, dropGlue0, {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Tick",
+		identity: "0bfd127cc32dd230684238183f76b188",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	true && (low = patternValue[0], true) && (high = patternValue[1], true);
+	{
+		let unwound2 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(low)), IntegerCrossing.wideHybrid(Vec.len(high))] satisfies [number | bigint, number | bigint];
+			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"unreachable ",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				let failure!: unknown;
+				try {
+					dropGlue3(high);
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					dropGlue3(low);
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				let failure!: unknown;
+				try {
+					dropGlue3(high);
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					dropGlue3(low);
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
+		}
+	}
+}
+export function panicCaseNextIfClosure(): undefined {
+	let values: Peekable<Tick> = Iter.peekable(Vec.intoIter<Tick>(ticks(Range.new<number>(110, 113)), dropGlue0), dropGlue0);
+	{
+		let unwound3 = false;
+		try {
+			const first: Option<Tick> = Iter.nextIf(values, (tick: Tick): boolean => {
+				return {
+					...U8.PartialEq,
+					isEq: true
+				}.eq(tick[0], 110);
+			});
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					let v!: Arguments;
+					const args: [boolean] = [Option.isSome(first)] satisfies [boolean];
+					const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["first ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live = false;
+					dropGlue9(first);
+					const second: Option<Tick> = Iter.nextIf(values, (tick2: Tick): boolean => {
+						let b: boolean = {
+							...U8.PartialEq,
+							isEq: true
+						}.eq(tick2[0], 111);
+						let v2!: Arguments;
+						if (b) {
+							const args3: [number] = [tick2[0]] satisfies [number];
+							const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["next_if ", ""], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v2, panicSite24);
+						}
+						return b;
+					});
+					{
+						let unwound = false;
+						try {
+							let v3!: Arguments;
+							const args5: [boolean] = [Option.isSome(second)] satisfies [boolean];
+							const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["unreachable ", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue9(second);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue9(second);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue9(first);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue9(first);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Iter.drop(values);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Iter.drop(values);
+			}
+		}
+	}
+}

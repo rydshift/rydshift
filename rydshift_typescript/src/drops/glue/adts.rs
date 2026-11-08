@@ -8,6 +8,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use crate::calls::records::members::runtime_dictionary;
+use crate::js::{Accessor, Param as JsParam};
 use crate::runtime::RuntimeValue;
 use crate::runtime::dynamic::{DestructorMember, DynField};
 use crate::runtime::island::IslandMember;
@@ -51,13 +52,33 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(destructor) = adt.destructor
             && let Some(span) = self.symbol_span(destructor)
         {
-            let mut values = vec![self.js.ident(value)];
+            // A struct that holds a trait object is the data of its pair with the vtable. Its
+            // destructor, generic over what that field holds, takes a view of the struct, and the
+            // records it keeps are the data's.
+            let unsized_struct = match fields.kind {
+                AdtKind::Struct => self
+                    .unsized_field(&Type::Adt(adt.symbol, arguments.to_vec(), Box::default()))
+                    .and(fields.variants.first()),
+                AdtKind::Enum => None,
+            };
+            let holder = || match unsized_struct {
+                Some(_) => self
+                    .js
+                    .member(self.js.ident(value), DynField::Data.as_str()),
+                None => self.js.ident(value),
+            };
+            let mut values = vec![match unsized_struct {
+                Some(variant) => {
+                    self.unsized_view(adt, arguments, variant, &|| self.js.ident(value))
+                }
+                None => self.js.ident(value),
+            }];
             values.extend(
                 const_arguments
                     .iter()
                     .map(|argument| self.js.ident(argument)),
             );
-            values.extend(self.destructor_arguments(adt, destructor, arguments, value));
+            values.extend(self.destructor_arguments(adt, destructor, arguments, &holder));
             let call = self.js.call(self.symbol(destructor, span), values);
             body.push(self.js.expr_stmt(call));
         }
@@ -177,18 +198,18 @@ impl<'a> TsCodegen<'_, 'a> {
             .collect()
     }
 
-    /// What a destructor is handed for its impl: the records `value` keeps of the impl's
+    /// What a destructor is handed for its impl: the records `holder` keeps of the impl's
     /// bounds, then the glue of the arguments the dropped type gives its parameters.
     fn destructor_arguments(
         &self,
         adt: &Adt,
         destructor: SymbolId,
         arguments: &[Type],
-        value: &str,
+        holder: &dyn Fn() -> JsExpression<'a>,
     ) -> Vec<JsExpression<'a>> {
         let kept = || {
             self.js.index(
-                self.js.ident(value),
+                holder(),
                 self.runtime_member(RuntimeValue::Destructor, DestructorMember::Records.as_str()),
             )
         };
@@ -197,7 +218,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .collect();
         let layouts = || {
             self.js.index(
-                self.js.ident(value),
+                holder(),
                 self.runtime_member(RuntimeValue::Destructor, DestructorMember::Layouts.as_str()),
             )
         };
@@ -246,6 +267,83 @@ impl<'a> TsCodegen<'_, 'a> {
             &declaration.function.generics,
             &selected,
         )
+    }
+
+    /// `fat`, the pair of a struct whose last field holds a trait object with its vtable, as the
+    /// struct its destructor takes: each sized field read and written in the pair's data, and the
+    /// last, which nothing assigns, the pair of what it holds with the vtable, or the view of
+    /// such a struct in turn.
+    fn unsized_view(
+        &self,
+        adt: &Adt,
+        arguments: &[Type],
+        variant: &Variant,
+        fat: &dyn Fn() -> JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let data = || js.member(fat(), DynField::Data.as_str());
+        let last = variant.fields.len().saturating_sub(1);
+        let accessors = variant
+            .fields
+            .iter()
+            .enumerate()
+            .filter_map(|(field_index, field)| {
+                let key = self
+                    .naming
+                    .fields
+                    .get(&(adt.symbol, 0, field_index))?
+                    .clone();
+                let ty = adt.field_type(&field.ty, arguments);
+                if field_index != last {
+                    let written = "written";
+                    return Some(Accessor {
+                        read: js.member(data(), &key),
+                        write: Some((
+                            JsParam {
+                                name: written.to_string(),
+                                ty: Some(self.compile_type(&ty)),
+                                optional: false,
+                            },
+                            js.assign(js.target_member(data(), &key), js.ident(written)),
+                        )),
+                        key,
+                    });
+                }
+                let pair = || {
+                    js.object([
+                        (DynField::Data.as_str().to_string(), js.member(data(), &key)),
+                        (
+                            DynField::Layout.as_str().to_string(),
+                            js.member(fat(), DynField::Layout.as_str()),
+                        ),
+                        (
+                            DynField::Vtable.as_str().to_string(),
+                            js.member(fat(), DynField::Vtable.as_str()),
+                        ),
+                    ])
+                };
+                let nested = match &ty {
+                    Type::Adt(symbol, held, _) => self
+                        .index
+                        .adt(*symbol)
+                        .and_then(|inner| Some((inner, inner.fields()?.variants.first()?)))
+                        .map(|(inner, inner_variant)| (inner, held, inner_variant)),
+                    _ => None,
+                };
+                let read = match nested {
+                    Some((inner, held, inner_variant)) => {
+                        self.unsized_view(inner, held, inner_variant, &pair)
+                    }
+                    None => pair(),
+                };
+                Some(Accessor {
+                    key,
+                    read,
+                    write: None,
+                })
+            })
+            .collect();
+        js.accessor_object(accessors)
     }
 
     fn variant_field_drops(

@@ -45,10 +45,16 @@ impl<'a> TsCodegen<'_, 'a> {
             site,
         } = call;
         // `Index` and `IndexMut` are handed where they are called, which an impl that tracks its
-        // caller reports.
-        let indexing = matches!(
+        // caller reports, and so is a conversion through a bound
+        // (`rydshift_ir::located::bound_hands_location`).
+        let located = matches!(
             method,
-            StdTraitMethodName::Index | StdTraitMethodName::IndexMut
+            StdTraitMethodName::Index
+                | StdTraitMethodName::IndexMut
+                | StdTraitMethodName::From
+                | StdTraitMethodName::Into
+                | StdTraitMethodName::TryFrom
+                | StdTraitMethodName::TryInto
         );
         let Some(proof) = proofs.first() else {
             return self.rejected(span, "rydshift: standard trait method without its proof");
@@ -103,6 +109,22 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 return self.accumulation_call(method, proofs, arguments, span);
             }
+            // The library's `try_from` of what is `Into` the type is its record, which calls that
+            // `into` and hands it the library's line.
+            StdTraitMethodName::TryFrom
+                if proof
+                    .nested
+                    .iter()
+                    .any(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Into)) =>
+            {
+                let Some(record) = self.trait_record(proof, span) else {
+                    return self.js.undefined();
+                };
+                return self.js.call(
+                    self.js.member(record, TraitMethod::TryFrom.as_str()),
+                    self.operands(arguments),
+                );
+            }
             StdTraitMethodName::From
             | StdTraitMethodName::Into
             | StdTraitMethodName::Deref
@@ -153,7 +175,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             };
             let mut values = self.operands(arguments);
-            if indexing {
+            // An impl's method that tracks its caller takes the location the call hands, where
+            // the record's method takes one.
+            if located {
                 values.extend(self.handed_caller(self.record_caller(proof, caller, site), span));
             }
             return self.js.call(self.js.member(record, member), values);
@@ -169,7 +193,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.js.undefined();
             };
             let mut values = self.operands(arguments);
-            if indexing {
+            // An impl's method that tracks its caller takes the location the call hands, where
+            // the record's method takes one.
+            if located {
                 values.extend(self.handed_caller(self.record_caller(proof, caller, site), span));
             }
             return self
@@ -227,13 +253,21 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         }
         // An `AssertUnwindSafe` holds its value at `0`.
-        if let Type::Std(StdType::AssertUnwindSafe, _) = proof.trait_ref.self_ty.peel_references()
-            && method == StdTraitMethodName::Deref
-        {
-            return match self.operands(arguments).into_iter().next() {
-                Some(wrapper) => self.js.member(wrapper, "0"),
-                None => self.rejected(span, "rydshift: `deref` without its `AssertUnwindSafe`"),
-            };
+        if let Type::Std(StdType::AssertUnwindSafe, _) = proof.trait_ref.self_ty.peel_references() {
+            if method == StdTraitMethodName::Deref {
+                return match self.operands(arguments).into_iter().next() {
+                    Some(wrapper) => self.js.member(wrapper, "0"),
+                    None => self.rejected(span, "rydshift: `deref` without its `AssertUnwindSafe`"),
+                };
+            }
+            if method == StdTraitMethodName::DerefMut {
+                return match self.operands(arguments).into_iter().next() {
+                    Some(wrapper) => self.deref_mut(arguments.first().copied(), wrapper, output),
+                    None => {
+                        self.rejected(span, "rydshift: `deref_mut` without its `AssertUnwindSafe`")
+                    }
+                };
+            }
         }
         let item = match method {
             StdTraitMethodName::From => from_item(&proof.trait_ref.self_ty),
@@ -276,8 +310,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     item,
                     impls: proofs,
                     layouts,
-                    caller: None,
-                    site: None,
+                    caller: caller.filter(|_| located),
+                    site: site.filter(|_| located),
                 },
                 arguments,
                 output,
@@ -296,8 +330,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 item,
                 impls: &implementations,
                 layouts,
-                caller: caller.filter(|_| indexing),
-                site: site.filter(|_| indexing),
+                caller: caller.filter(|_| located),
+                site: site.filter(|_| located),
             },
             arguments,
             output,

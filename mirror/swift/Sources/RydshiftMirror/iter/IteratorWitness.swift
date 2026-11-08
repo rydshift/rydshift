@@ -147,6 +147,8 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
         self.iterator = iterator
     }
 
+    override var programIterator: Any? { iterator }
+
     var place: MutRef<Witness.Value> {
         MutRef(get: { self.iterator }, set: { written in self.iterator = written })
     }
@@ -192,6 +194,8 @@ public final class Borrowed<Witness: IteratorWitness>: Iter<Witness.Item> {
     public init(_ place: MutRef<Witness.Value>) {
         self.place = place
     }
+
+    override var programIterator: Any? { place }
 
     override func nextImpl() throws(Panic) -> Witness.Item? { try Witness.next(place) }
     override func sizeHintImpl() throws(Panic) -> SizeHint { try Witness.sizeHint(place.value) }

@@ -11,21 +11,21 @@ public final class RustRangeFrom<T: RustStep>: Iter<T> {
         self.checks = checks
     }
 
-    override public func next() -> T? {
+    override func nextImpl() -> T? {
         let after = T.forward(start, 1, checks)
         defer { start = after }
         return start
     }
 
-    override public func nth(_ index: Swift.UInt) -> T? {
+    override func nthImpl(_ index: Swift.UInt) -> T? {
         let reached = T.forward(start, index, checks)
         start = T.forward(reached, 1, checks)
         return reached
     }
 
-    override public func sizeHint() -> SizeHint { (Swift.UInt.max, nil) }
+    override func sizeHintImpl() -> SizeHint { (Swift.UInt.max, nil) }
 
-    override public var trustedLen: Swift.Bool { true }
+    override var trustedLenImpl: Swift.Bool { true }
 
     /// `RangeFrom` derives `Clone`: where it is, stepped on as the program checks overflow.
     public enum Clone: CloneWitness {

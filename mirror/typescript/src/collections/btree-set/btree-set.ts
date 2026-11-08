@@ -11,7 +11,7 @@ import type { Option } from "../../option/index.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import type { ArrayIter, DoubleEndedIter, Iter, UncountedIter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";
-import { panic, withCleanup } from "../../lang/panic.ts";
+import { panic, unwinding, withCleanup } from "../../lang/panic.ts";
 import { stdLocations } from "../../lang/std-locations.ts";
 import {
   BTreeMap,
@@ -100,21 +100,27 @@ export function getBorrowed<T, Q>(
 
 /**
  * The element equal to `value`, or `producer`'s, inserted where `value` would go. One the
- * producer makes that is not equal to `value` panics, and is dropped.
+ * producer makes that is not equal to `value` panics, and is dropped, as one whose comparison
+ * panics is.
  */
 export function getOrInsertWith<T>(
   self: BTreeSet<T>,
   value: T,
   producer: (value: T) => T,
-  eq?: PartialEq<T>,
+  eq: PartialEq<T>,
   dropValue?: (value: T) => void,
 ): T {
   const result = search(self.map, value);
   if (result.found) return keyAt(result.kv);
   const made = producer(value);
-  if (eq !== undefined && !eq.eq(made, value, stdLocations().collections.btreeSetGetOrInsertWithEq)) {
-    withCleanup(() => panic("new value is not equal"), () => dropValue?.(made));
+  let equal: boolean;
+  try {
+    equal = eq.eq(made, value, stdLocations().collections.btreeSetGetOrInsertWithEq);
+  } catch (error) {
+    unwinding(error, () => dropValue?.(made));
+    throw error;
   }
+  if (!equal) withCleanup(() => panic("new value is not equal"), () => dropValue?.(made));
   insertAtEdge(self.map, result.edge, made, true);
   return made;
 }

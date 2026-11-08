@@ -115,6 +115,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 RuntimeValue::Mutex,
                 by_reference(CellMember::GetMutRef, CellMember::GetMut),
             ),
+            CellFunction::CellGetMut => (
+                RuntimeValue::Cell,
+                by_reference(CellMember::GetMutRef, CellMember::GetMut),
+            ),
+            CellFunction::RwLockGetMut => (
+                RuntimeValue::RwLock,
+                by_reference(CellMember::GetMutRef, CellMember::GetMut),
+            ),
             CellFunction::RcDeref => {
                 let Some(value) = values.next() else {
                     return self.rejected(span, "rydshift: dereference without a value");

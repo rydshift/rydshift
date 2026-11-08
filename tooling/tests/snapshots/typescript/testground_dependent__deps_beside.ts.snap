@@ -1,0 +1,25 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_dependent.std-locations.ts";
+import { Str, Fmt, print } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { GREETING } from "./deps/fixtures_dependency_base-0.1.0-072d527803dfa23c/index.ts";
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [string] = [GREETING()] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["deps ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

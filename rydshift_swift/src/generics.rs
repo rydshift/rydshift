@@ -8,9 +8,10 @@ pub(crate) mod callables;
 pub(crate) mod crossed;
 pub(crate) mod handed;
 mod methods;
+mod proofs;
 pub(crate) mod values;
 
-use rydshift_ir::call::{Call, Proof, TraitId};
+use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::host::HostProtocol;
 use rydshift_ir::host::swift::SwiftPath;
@@ -29,6 +30,7 @@ use crate::drops::glues::{drop_glue_generic, drop_glue_name};
 use crate::runtime::Runtime;
 use crate::swift::{Expression, Generic, Param, Relation, Requirement, Type as SwiftType};
 use crate::types::parameter;
+use crate::witnesses::associated::{bound_member, supertrait_bounds};
 
 /// The type parameters of `generics`, which Swift declares: a const parameter is none of Swift's
 /// (`items/consts.rs`).
@@ -95,12 +97,13 @@ pub(crate) struct Witnesses {
 
 impl Witnesses {
     /// Declares the glue type of `param`, once, and constrains it to values of the parameter.
-    pub(crate) fn add_drop_glue(&mut self, param: &GenericParamId) {
+    pub(crate) fn add_drop_glue(&mut self, param: &GenericParamId, value_name: String) {
         let name = drop_glue_name(param);
         if self.generics.iter().any(|generic| generic.name == name) {
             return;
         }
-        let (generic, requirement) = drop_glue_generic(param);
+        let (generic, mut requirement) = drop_glue_generic(param);
+        requirement.right = SwiftType::named(&value_name, &[]);
         self.generics.push(generic);
         self.requirements.push(requirement);
     }
@@ -117,13 +120,14 @@ impl SwiftCodegen<'_> {
             && self.direct_protocol(bound.trait_id).is_none()
     }
 
-    /// Whether the driver hands a proof slot for `bound`, including callable and concrete bounds
-    /// that emit no Swift witness.
+    /// Whether the driver hands a proof slot for `bound`, including callable bounds that emit no
+    /// Swift witness. A concrete bound is proved where it is declared and occupies no slot.
     pub(crate) fn proof_bearing(&self, bound: &TraitRef) -> bool {
-        match bound.trait_id {
-            TraitId::Std(trait_id) => !trait_id.is_marker(),
-            TraitId::User(_) => self.direct_protocol(bound.trait_id).is_none(),
-        }
+        bound.mentions_parameters()
+            && match bound.trait_id {
+                TraitId::Std(trait_id) => !trait_id.is_marker(),
+                TraitId::User(_) => self.direct_protocol(bound.trait_id).is_none(),
+            }
     }
 
     /// What the builder makes of content of `ty`, a type parameter one of `bounds` holds to a
@@ -279,6 +283,27 @@ impl SwiftCodegen<'_> {
                 &generics.projections,
                 span,
             )?);
+            // A supertrait the item is bound by too is the one the bound's witness names, so the
+            // two witnesses agree on what the supertrait gives.
+            for (member, supertrait) in supertrait_bounds(bound.trait_id).iter().enumerate() {
+                let Some(other) = generics.bounds.iter().position(|other| {
+                    other.trait_id == *supertrait
+                        && other.self_ty == bound.self_ty
+                        && other.arguments == bound.arguments
+                        && self.direct_protocol(other.trait_id).is_none()
+                        && self.witnessed(other)
+                }) else {
+                    continue;
+                };
+                witnesses.requirements.push(Requirement {
+                    left: witness.clone().member(&bound_member(member), Vec::new()),
+                    relation: Relation::Same,
+                    right: SwiftType::Named {
+                        path: vec![witness_parameter(offset.saturating_add(other))],
+                        arguments: Vec::new(),
+                    },
+                });
+            }
             witnesses.generics.push(Generic {
                 name: name.clone(),
                 conforms: Some(protocol),
@@ -392,18 +417,7 @@ impl SwiftCodegen<'_> {
                 }
                 continue;
             }
-            let mutable_slice = matches!(argument, Type::Slice(_))
-                && bounds.clone().any(|bound| {
-                    bound.trait_id == TraitId::Std(StdTrait::IndexMut)
-                        && bound.self_ty == Type::Parameter(param.id.clone())
-                });
-            let represented = mutable_slice.then(|| Type::Reference {
-                mutable: true,
-                pointee: Box::new(argument.clone()),
-            });
-            glues.push(Expression::Metatype(
-                self.drop_glue_type(represented.as_ref().unwrap_or(argument), span)?,
-            ));
+            glues.push(Expression::Metatype(self.drop_glue_type(argument, span)?));
         }
         Some(glues)
     }
@@ -433,53 +447,5 @@ impl SwiftCodegen<'_> {
             }
         }
         Some(())
-    }
-
-    /// The witnesses a call of a function with `bounds` passes, from the call's proofs.
-    pub(crate) fn call_witnesses<'bound>(
-        &self,
-        bounds: impl Iterator<Item = &'bound TraitRef>,
-        call: &Call,
-        span: SpanId,
-    ) -> Option<Vec<Expression>> {
-        self.proof_witnesses(bounds, &call.proofs, span)
-    }
-
-    /// The witness of each of `bounds` a call hands on, by `proofs`, one of each bound.
-    pub(crate) fn proof_witnesses<'bound>(
-        &self,
-        bounds: impl Iterator<Item = &'bound TraitRef>,
-        proofs: &[Proof],
-        span: SpanId,
-    ) -> Option<Vec<Expression>> {
-        let bounds: Vec<&TraitRef> = bounds.filter(|bound| self.proof_bearing(bound)).collect();
-        if bounds.len() != proofs.len() {
-            self.error(
-                span,
-                "rydshift: a call with other than a proof of each of its bounds",
-            );
-            return None;
-        }
-        let mut witnesses = Vec::new();
-        for (bound, proof) in bounds.into_iter().zip(proofs) {
-            if !self.witnessed(bound) {
-                continue;
-            }
-            // A slice's `Index` beside its `IndexMut` is the mutable view's supertrait.
-            let mutable_slice_supertrait = proof.trait_ref.trait_id
-                == TraitId::Std(StdTrait::Index)
-                && matches!(proof.trait_ref.self_ty, Type::Slice(_))
-                && proofs.iter().any(|candidate| {
-                    candidate.trait_ref.trait_id == TraitId::Std(StdTrait::IndexMut)
-                        && candidate.trait_ref.self_ty == proof.trait_ref.self_ty
-                });
-            let witness = if mutable_slice_supertrait {
-                self.mutable_slice_index_witness(proof, span)?
-            } else {
-                self.witness_type(proof, span)?
-            };
-            witnesses.push(Expression::Metatype(witness));
-        }
-        Some(witnesses)
     }
 }

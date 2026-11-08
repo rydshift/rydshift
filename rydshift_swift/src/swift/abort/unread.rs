@@ -3,13 +3,16 @@
 
 use std::collections::BTreeSet;
 
+use super::super::bodies::rewrite_bodies;
 use super::super::names::{Access, Locals, statement_names};
 use super::super::{Expression, Statement};
 
 /// `body` with each binding it declares and nothing in it reads written to `_`: a `let` binds
 /// `_`, a `var` becomes a `let _` of what it is made with, each write of it is one to `_`, and a
-/// declaration with no value goes. The values are still made where Rust makes them.
-pub(super) fn unread(body: Vec<Statement>) -> Vec<Statement> {
+/// declaration with no value goes. The values are still made where Rust makes them. The body of
+/// each closure and local function in it is rewritten as its own.
+pub(super) fn unread(mut body: Vec<Statement>) -> Vec<Statement> {
+    rewrite_bodies(&mut body, &mut unread);
     let mut read = BTreeSet::new();
     statement_names(&body, Locals::Walked, &mut |name, access| {
         if access == Access::Read {

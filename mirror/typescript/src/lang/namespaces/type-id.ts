@@ -6,4 +6,5 @@ export {
 	HashTypeId as Hash,
 	CloneTypeId as Clone,
 	DebugTypeId as Debug,
+	setComposedIdentities as setComposed,
 } from "../type-id.ts";

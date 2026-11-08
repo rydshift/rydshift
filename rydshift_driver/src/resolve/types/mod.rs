@@ -110,8 +110,10 @@ impl<'tcx> Resolver<'tcx> {
                 let signature = self
                     .tcx
                     .instantiate_bound_regions_with_erased(ty.fn_sig(self.tcx));
-                let caller = if let TyKind::FnDef(definition, ..) = ty.kind()
-                    && self.tracks(*definition)
+                // A function item tracks its caller as a call of it does, which for a trait's
+                // method is the impl's.
+                let caller = if let TyKind::FnDef(definition, arguments) = ty.kind()
+                    && self.requires_caller(*definition, arguments.skip_binder(), self.typing_env())
                 {
                     CallerTracking::Tracked
                 } else {
@@ -158,7 +160,7 @@ impl<'tcx> Resolver<'tcx> {
                     } else {
                         Captures::Owned(owned)
                     },
-                    cloning: self.closure_cloning(ty, *definition, closure_args.as_closure()),
+                    cloning: self.closure_cloning(*definition, span),
                     caller: self.caller_tracking(*definition),
                 }
             }
@@ -287,6 +289,14 @@ impl<'tcx> Resolver<'tcx> {
             TyKind::Adt(adt, args) if self.is_user(adt.did()) => {
                 self.user_adt_type(*adt, args, ty, span)
             }
+            // `LayoutError` is a private-field zero-sized error. Its only observable value is
+            // represented exactly by unit inside the translated `Result`.
+            TyKind::Adt(adt, _)
+                if super::paths::std_path(self.tcx, adt.did())
+                    == "core::alloc::layout::LayoutError" =>
+            {
+                Type::Unit
+            }
             TyKind::Adt(adt, args) if !self.is_user(adt.did()) => {
                 self.std_adt_type(adt, args, ty, span)
             }
@@ -368,19 +378,28 @@ impl<'tcx> Resolver<'tcx> {
         }
     }
 
-    /// How a clone of the closure `definition`, of type `ty`, is made: from clones of what it
-    /// holds where it is `Clone` and holds what a clone must copy, because it is not `Copy`
-    /// or the closure may change it; and as the closure itself otherwise. A closure's kind
-    /// follows what it is handed to, so whether it changes what it holds is read from its
-    /// captures where they are known.
-    fn closure_cloning(
-        &self,
-        ty: Ty<'tcx>,
-        definition: DefId,
-        closure: ty::ClosureArgs<ty::TyCtxt<'tcx>>,
-    ) -> Cloning {
+    /// How a clone of the closure `definition` is made: from clones of what it holds where it
+    /// is `Clone` and holds what a clone must copy, because it is not `Copy` or the closure may
+    /// change it; and as the closure itself otherwise. A closure's kind follows what it is
+    /// handed to, so whether it changes what it holds is read from its captures where they are
+    /// known. Each is judged where the closure is made, as its value is made there: a closure
+    /// of a generic function is not `Clone` of a `T` the function does not bound by it, however
+    /// it is instantiated.
+    fn closure_cloning(&self, definition: DefId, span: Span) -> Cloning {
         let tcx = self.tcx;
-        let typing_env = self.typing_env();
+        let typing_env = TypingEnv::post_analysis(tcx, tcx.typeck_root_def_id(definition));
+        let ty = tcx
+            .type_of(definition)
+            .instantiate_identity()
+            .skip_normalization();
+        let TyKind::Closure(_, arguments) = ty.kind() else {
+            self.error(
+                span,
+                format!("rydshift: the closure `{ty}` is not a closure where it is made"),
+            );
+            return Cloning::Shares;
+        };
+        let closure = arguments.as_closure();
         let cloned = tcx.lang_items().clone_trait().is_some_and(|clone| {
             select_impl(tcx, typing_env, ty::TraitRef::new(tcx, clone, [ty])).is_some()
         });

@@ -1,0 +1,233 @@
+//! Covers: fixtures::iterator_opaque_adapter, fixtures::default_iterators,
+//! fixtures::fused_iterator_bound, fixtures::trusted_len_bound, fixtures::loop_option_result,
+//! fixtures::from_iterator_kinds, fixtures::iterator_protocol, fixtures::iterator_try_fold,
+//! fixtures::counted_iterator_objects, fixtures::zip_debug, fixtures::into_iter_refs.
+//! The iterator protocol: an iterator of the crate's looped over, borrowed, adapted and consumed
+//! through its own `next` and its own `try_fold`; one hidden by `impl Iterator`; marker bounds
+//! that carry no record; `Result` and `&mut Option` iterated; standard `FromIterator`s chosen
+//! through a bound; iterator trait objects shared in an `Rc` or a cell; `Zip`'s `Debug`.
+
+use std::borrow::Cow;
+use std::cell::RefCell;
+use std::collections::BinaryHeap;
+use std::fmt::Debug;
+use std::iter::{FusedIterator, TrustedLen, Zip};
+use std::marker::{Freeze, Tuple};
+use std::rc::Rc;
+
+#[derive(Debug)]
+struct Countdown(u32);
+
+impl Iterator for Countdown {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<u32> {
+        self.0 = self.0.checked_sub(1)?;
+        Some(self.0)
+    }
+}
+
+/// Short-circuiting defaults dispatch through this impl's own `try_fold`.
+struct Folding(u32);
+
+impl Iterator for Folding {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        println!("next {}", self.0);
+        let value = self.0;
+        self.0 = self.0.checked_sub(1)?;
+        Some(value)
+    }
+
+    fn try_fold<Accumulated, Folder, Result>(
+        &mut self,
+        initial: Accumulated,
+        _folder: Folder,
+    ) -> Result
+    where
+        Folder: FnMut(Accumulated, Self::Item) -> Result,
+        Result: std::ops::Try<Output = Accumulated>,
+    {
+        println!("own try_fold {}", self.0);
+        Result::from_output(initial)
+    }
+}
+
+fn hidden() -> impl Iterator<Item = i32> {
+    [10, 20, 30].into_iter()
+}
+
+fn fused_total<I: Iterator<Item = u8> + FusedIterator>(iterator: I) -> u32 {
+    iterator.map(u32::from).sum()
+}
+
+fn trusted_count<Items: Iterator + TrustedLen>(items: Items) -> usize {
+    items.count()
+}
+
+fn frozen<Value: Freeze + Copy>(value: Value) -> (Value, Value) {
+    (value, value)
+}
+
+fn tuple_bound<Value: Tuple>(_value: Value) -> &'static str {
+    "tuple"
+}
+
+fn gathered<Item, Collection: FromIterator<Item>>(values: Vec<Item>) -> Collection {
+    values.into_iter().collect()
+}
+
+fn zipped<Left: Iterator + Debug, Right: Iterator + Debug>(zipped: &Zip<Left, Right>) -> String {
+    format!("{zipped:?}")
+}
+
+fn total(values: &Vec<i32>) -> i32 {
+    let mut iterator = IntoIterator::into_iter(values);
+    let first = iterator.next().copied().unwrap_or(0);
+    first + iterator.sum::<i32>()
+}
+
+fn bump(values: &mut Vec<i32>) {
+    for value in IntoIterator::into_iter(values) {
+        *value += 1;
+    }
+}
+
+fn protocol() {
+    for left in Countdown(3) {
+        println!("left {left}");
+    }
+    let mut manual = Countdown(5);
+    for value in &mut manual {
+        if value == 3 {
+            break;
+        }
+    }
+    println!("still there {:?}", manual.next());
+    let doubled: Vec<u32> = Countdown(4).map(|value| value * 2).collect();
+    println!("{doubled:?} total {}", Countdown(5).sum::<u32>());
+    let mut any = Folding(3);
+    println!("any {} left {:?}", any.any(|value| value == 2), any.next());
+    let mut found = Folding(4);
+    println!(
+        "find {:?} left {:?}",
+        found.find(|value| *value == 2),
+        found.next()
+    );
+    for (index, value) in hidden().enumerate() {
+        println!("{index} {value}");
+    }
+    let mut values = vec![1, 2, 3];
+    bump(&mut values);
+    println!("{} {values:?}", total(&values));
+}
+
+fn defaults_and_bounds() {
+    let slice: &mut [i32] = Default::default();
+    let text: &mut str = Default::default();
+    let mut iter: std::slice::Iter<'static, i32> = Default::default();
+    let mut iter_mut: std::slice::IterMut<'static, i32> = Default::default();
+    let mut into_iter: std::vec::IntoIter<i32> = Default::default();
+    let mut empty: std::iter::Empty<i32> = Default::default();
+    println!(
+        "defaults {} {} {:?} {:?} {:?} {:?}",
+        slice.len(),
+        text.len(),
+        iter.next(),
+        iter_mut.next(),
+        into_iter.next(),
+        empty.next()
+    );
+    println!(
+        "fused {} {}",
+        fused_total([1_u8, 2, 3].into_iter()),
+        fused_total([].into_iter())
+    );
+    println!(
+        "markers {} {} {:?} {} {}",
+        trusted_count(2_u8..7),
+        trusted_count(std::iter::empty::<u16>()),
+        frozen(7_u8),
+        tuple_bound(()),
+        tuple_bound((1_u8, true))
+    );
+}
+
+#[expect(
+    for_loops_over_fallibles,
+    reason = "iteration over `Result` and `&mut Option`"
+)]
+fn fallible_loops() {
+    for value in Ok::<i32, &str>(3) {
+        println!("result {value}");
+    }
+    for value in Err::<i32, &str>("no value") {
+        println!("unreached {value}");
+    }
+    let mut optional = Some(4);
+    for value in &mut optional {
+        *value += 1;
+    }
+    println!("after {optional:?}");
+}
+
+fn collected() {
+    let text: Box<str> = gathered(vec!["ab", "cd"]);
+    let heap: BinaryHeap<i32> = gathered(vec![3, 1, 2]);
+    let pair: (Vec<i32>, Vec<i32>) = gathered(vec![(1, 2), (3, 4)]);
+    let cow: Cow<'static, [i32]> = gathered(vec![5, 6]);
+    let string: String = gathered(vec![Box::<str>::from("hi"), Box::<str>::from("!")]);
+    let boxed: Box<[i32]> = gathered(vec![7, 8]);
+    println!(
+        "{text} {:?} {pair:?} {cow:?} {string} {boxed:?}",
+        heap.into_sorted_vec()
+    );
+    let left = [1u8, 2];
+    let right = [3u8, 4];
+    println!("{}", zipped(&left.iter().zip(right.iter())));
+    println!("{}", zipped(&Countdown(2).zip(Countdown(3))));
+}
+
+fn objects() {
+    let range: Rc<dyn Iterator<Item = u32>> = Rc::new(0_u32..3);
+    let range_copy = Rc::clone(&range);
+    println!("range {} {:?}", Rc::strong_count(&range), range.size_hint());
+    drop(range_copy);
+    let custom: Rc<dyn Iterator<Item = u32>> = Rc::new(Countdown(2));
+    println!(
+        "range left {} custom {:?}",
+        Rc::strong_count(&range),
+        custom.size_hint()
+    );
+    let concrete = Rc::new(RefCell::new(Countdown(3)));
+    let cell: Rc<RefCell<dyn Iterator<Item = u32>>> = concrete.clone();
+    println!(
+        "cell {} {:?} {:?}",
+        Rc::strong_count(&cell),
+        cell.borrow_mut().next(),
+        concrete.borrow_mut().next()
+    );
+    let boxed: Box<RefCell<dyn Iterator<Item = u32>>> = Box::new(RefCell::new(Countdown(2)));
+    println!(
+        "boxed {:?} {:?}",
+        boxed.borrow_mut().next(),
+        boxed.borrow_mut().next()
+    );
+    let ended: Box<RefCell<dyn DoubleEndedIterator<Item = u32>>> = Box::new(RefCell::new(0_u32..4));
+    println!(
+        "ended {:?} {:?}",
+        ended.borrow_mut().next_back(),
+        ended.borrow_mut().next()
+    );
+    let exact: Box<RefCell<dyn ExactSizeIterator<Item = u32>>> = Box::new(RefCell::new(2_u32..7));
+    println!("exact {}", exact.borrow().len());
+}
+
+pub fn main() {
+    protocol();
+    defaults_and_bounds();
+    fallible_loops();
+    collected();
+    objects();
+}

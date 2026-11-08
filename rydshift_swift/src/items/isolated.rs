@@ -2,9 +2,7 @@
 //! the main actor is marked so, a witness's conformances with it, and everything else runs on any
 //! thread, which a thread's closure calls.
 
-use rydshift_ir::call::TraitId;
 use rydshift_ir::item::Impl;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
 
 use super::Placed;
@@ -21,6 +19,15 @@ impl<'ir> SwiftCodegen<'ir> {
     /// item runs there.
     pub(crate) fn isolated(&self, symbol: SymbolId, declaration: Declaration) -> Declaration {
         if self.context.main_actor.runs_on_main(symbol) {
+            on_main_actor(declaration)
+        } else {
+            declaration
+        }
+    }
+
+    /// `declaration`, of a static or shared constant whose initializer runs on the main actor.
+    pub(crate) fn isolated_made(&self, symbol: SymbolId, declaration: Declaration) -> Declaration {
+        if self.context.main_actor.made_on_main(symbol) {
             on_main_actor(declaration)
         } else {
             declaration
@@ -56,22 +63,10 @@ impl<'ir> SwiftCodegen<'ir> {
             .collect()
     }
 
-    /// Refuses an impl that makes a value bound to the main thread `Send` or `Sync`: another
-    /// thread would run what Swift runs only on the main actor.
+    /// Accepts marker impls for values bound to the main actor. Swift may send their handles, but
+    /// every operation that touches the value remains isolated to the actor.
     pub(crate) fn unbound_impl(&self, implementation: &Impl) -> Option<()> {
-        let Some(trait_ref) = &implementation.trait_ref else {
-            return Some(());
-        };
-        if matches!(
-            trait_ref.trait_id,
-            TraitId::Std(StdTrait::Send | StdTrait::Sync)
-        ) && self.context.main_actor.is_bound(&implementation.self_ty)
-        {
-            return self.unsupported(
-                self.symbol_span(implementation.symbol),
-                "`Send` or `Sync` of a value bound to the main thread, which Swift touches only there",
-            );
-        }
+        let _ = implementation;
         Some(())
     }
 
@@ -81,6 +76,7 @@ impl<'ir> SwiftCodegen<'ir> {
         self.drop_glues
             .take()
             .into_iter()
+            .filter_map(|(ty, declaration)| declaration.map(|declaration| (ty, declaration)))
             .map(|(ty, declaration)| {
                 if self.context.main_actor.glue_on_main(&ty) {
                     on_main_actor(declaration)

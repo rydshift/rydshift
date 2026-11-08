@@ -7,12 +7,12 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
 
     public typealias Item = (Left, Right)
 
-    let left: Iter<Left>
-    let right: Iter<Right>
+    var left: Iter<Left>
+    var right: Iter<Right>
     /// How far it has read by position, and how far it reads.
     var index: Swift.UInt = 0
     var length: Swift.UInt = 0
-    let positional: Swift.Bool
+    var positional: Swift.Bool
 
     init(_ left: Iter<Left>, _ right: Iter<Right>) throws(Panic) {
         self.left = left
@@ -159,7 +159,7 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
 public final class ChainIter<Item>: Iter<Item> {
     var first: Iter<Item>?
     var second: Iter<Item>?
-    let trusted: Swift.Bool
+    var trusted: Swift.Bool
 
     init(_ first: Iter<Item>, _ second: Iter<Item>) {
         self.first = first

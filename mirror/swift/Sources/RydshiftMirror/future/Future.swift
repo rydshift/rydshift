@@ -113,16 +113,29 @@ open class Future<Output> {
         return previous
     }
 
-    private func usingOriginal<Result>(
-        _ body: (Future<Output>) throws(Panic) -> Result
-    ) throws(Panic) -> Result {
+    /// The original this proxy stands for, with no exchange of its own while the proxy reaches it.
+    private func reachingOriginal() -> (Future<Output>, Future<Output>?) {
         guard let original else {
             fatalError("rydshift: a future proxy without its original")
         }
         let exchange = original.exchange
         original.exchange = nil
+        return (original, exchange)
+    }
+
+    /// `poll` of the original this proxy stands for, at `location` where Rust code hands one.
+    private func pollOriginal(_ context: Context, at location: Location?) throws(Panic) -> Poll<Output> {
+        let (original, exchange) = reachingOriginal()
         defer { original.exchange = exchange }
-        return try body(original)
+        guard let location else { return try original.poll(context) }
+        return try original.poll(context, at: location)
+    }
+
+    /// Drops the original this proxy stands for.
+    private func dropOriginal() throws(Panic) {
+        let (original, exchange) = reachingOriginal()
+        defer { original.exchange = exchange }
+        try original.drop()
     }
 
     /// A future of `body`. A body that took values by move drops them itself once it runs;
@@ -300,16 +313,16 @@ open class Future<Output> {
 
     /// `Future::poll` as the platform's executor calls it, which hands no location.
     public func poll(_ context: Context) throws(Panic) -> Poll<Output> {
-        if original != nil { return try usingOriginal { try $0.poll(context) } }
+        if original != nil { return try pollOriginal(context, at: nil) }
         if let exchange { return try exchange.poll(context) }
-        try resume(.polled(context, nil))
+        return try resume(.polled(context, nil))
     }
 
     /// `Future::poll` as Rust code calls it, handing `location`.
     public func poll(_ context: Context, at location: Location) throws(Panic) -> Poll<Output> {
-        if original != nil { return try usingOriginal { try $0.poll(context, at: location) } }
+        if original != nil { return try pollOriginal(context, at: location) }
         if let exchange { return try exchange.poll(context, at: location) }
-        try resume(.polled(context, location))
+        return try resume(.polled(context, location))
     }
 
     /// Steps a generated async state machine from its saved state. A subclass overrides this one
@@ -353,7 +366,7 @@ open class Future<Output> {
     /// there: a destructor that panics there panics out of the drop.
     public func drop() throws(Panic) {
         if original != nil {
-            try usingOriginal { try $0.drop() }
+            try dropOriginal()
             return
         }
         if let exchange {

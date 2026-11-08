@@ -1,0 +1,1136 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_testground_islands
+
+extension crate {
+    public enum island_reports {
+        public struct Record {
+            public var tag: Swift.UInt8
+
+            public var count: Swift.UInt32
+
+            public var total: Swift.UInt64
+
+            public var flag: Swift.Bool
+
+            public init(tag: Swift.UInt8, count: Swift.UInt32, total: Swift.UInt64, flag: Swift.Bool) {
+                self.tag = tag
+                self.count = count
+                self.total = total
+                self.flag = flag
+            }
+        }
+
+        public struct Reordered {
+            public var first: Swift.UInt8
+
+            public var second: Swift.UInt64
+
+            public var third: Swift.UInt16
+
+            public init(first: Swift.UInt8, second: Swift.UInt64, third: Swift.UInt16) {
+                self.first = first
+                self.second = second
+                self.third = third
+            }
+        }
+
+        public struct Nested {
+            public var lead: Swift.UInt16
+
+            public var record: crate.island_reports.Record
+
+            public init(lead: Swift.UInt16, record: crate.island_reports.Record) {
+                self.lead = lead
+                self.record = record
+            }
+        }
+
+        public enum Shape {
+            case Empty
+            case Circle(Swift.Double)
+            case Rectangle(width: Swift.Float, height: Swift.Float)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Empty = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Circle = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .Rectangle = self {
+                        return (2 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Empty = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Circle = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .Rectangle = self {
+                        return (2 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _Circle_0: Swift.Double {
+                get {
+                    if case .Circle(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Circle(_) = self {
+                        self = .Circle(newValue)
+                    }
+                }
+            }
+
+            public var _Rectangle_width: Swift.Float {
+                get {
+                    if case .Rectangle(let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Rectangle(_, let field1) = self {
+                        self = .Rectangle(width: newValue, height: field1)
+                    }
+                }
+            }
+
+            public var _Rectangle_height: Swift.Float {
+                get {
+                    if case .Rectangle(_, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Rectangle(let field0, _) = self {
+                        self = .Rectangle(width: field0, height: newValue)
+                    }
+                }
+            }
+        }
+
+        public static func size(_ kind: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            var value: Swift.UInt
+            let value_1: Swift.UInt8 = kind
+            block: do {
+                block_1: do {
+                    if !(value_1 == (0 as Swift.UInt8)) {
+                        break block_1
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout0.rust.size)
+                    break block
+                }
+                block_2: do {
+                    if !(value_1 == (1 as Swift.UInt8)) {
+                        break block_2
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout1.rust.size)
+                    break block
+                }
+                block_3: do {
+                    if !(value_1 == (2 as Swift.UInt8)) {
+                        break block_3
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout2.rust.size)
+                    break block
+                }
+                block_4: do {
+                    if !(value_1 == (3 as Swift.UInt8)) {
+                        break block_4
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout3.rust.size)
+                    break block
+                }
+                block_5: do {
+                    if !(value_1 == (4 as Swift.UInt8)) {
+                        break block_5
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout4.rust.size)
+                    break block
+                }
+                block_6: do {
+                    if !(value_1 == (5 as Swift.UInt8)) {
+                        break block_6
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout5.rust.size)
+                    break block
+                }
+                block_7: do {
+                    if !(value_1 == (6 as Swift.UInt8)) {
+                        break block_7
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout6.rust.size)
+                    break block
+                }
+                block_8: do {
+                    if !(value_1 == (7 as Swift.UInt8)) {
+                        break block_8
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout7.rust.size)
+                    break block
+                }
+                block_9: do {
+                    if !(value_1 == (8 as Swift.UInt8)) {
+                        break block_9
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout8.rust.size)
+                    break block
+                }
+                block_10: do {
+                    if !(value_1 == (9 as Swift.UInt8)) {
+                        break block_10
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout9.rust.size)
+                    break block
+                }
+                block_11: do {
+                    if !(value_1 == (10 as Swift.UInt8)) {
+                        break block_11
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout10.rust.size)
+                    break block
+                }
+                block_12: do {
+                    if !(value_1 == (11 as Swift.UInt8)) {
+                        break block_12
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout11.rust.size)
+                    break block
+                }
+                block_13: do {
+                    if !(value_1 == (12 as Swift.UInt8)) {
+                        break block_13
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout12.rust.size)
+                    break block
+                }
+                block_14: do {
+                    if !(value_1 == (13 as Swift.UInt8)) {
+                        break block_14
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout13.rust.size)
+                    break block
+                }
+                block_15: do {
+                    if !(value_1 == (14 as Swift.UInt8)) {
+                        break block_15
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout14.rust.size)
+                    break block
+                }
+                block_16: do {
+                    if !(value_1 == (15 as Swift.UInt8)) {
+                        break block_16
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout15.rust.size)
+                    break block
+                }
+                block_17: do {
+                    if !(value_1 == (16 as Swift.UInt8)) {
+                        break block_17
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout16.rust.size)
+                    break block
+                }
+                block_18: do {
+                    if !(value_1 == (17 as Swift.UInt8)) {
+                        break block_18
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout17.rust.size)
+                    break block
+                }
+                block_19: do {
+                    if !(value_1 == (18 as Swift.UInt8)) {
+                        break block_19
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout18.rust.size)
+                    break block
+                }
+                block_20: do {
+                    value = (0 as Swift.UInt)
+                    break block
+                }
+            }
+            let bytes: Swift.UInt = value
+            return Swift.UInt32(truncatingIfNeeded: bytes)
+        }
+
+        public static func alignment(_ kind: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            var value: Swift.UInt
+            let value_1: Swift.UInt8 = kind
+            block: do {
+                block_1: do {
+                    if !(value_1 == (0 as Swift.UInt8)) {
+                        break block_1
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout19.rust.align)
+                    break block
+                }
+                block_2: do {
+                    if !(value_1 == (1 as Swift.UInt8)) {
+                        break block_2
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout1.rust.align)
+                    break block
+                }
+                block_3: do {
+                    if !(value_1 == (2 as Swift.UInt8)) {
+                        break block_3
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout2.rust.align)
+                    break block
+                }
+                block_4: do {
+                    if !(value_1 == (3 as Swift.UInt8)) {
+                        break block_4
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout20.rust.align)
+                    break block
+                }
+                block_5: do {
+                    if !(value_1 == (4 as Swift.UInt8)) {
+                        break block_5
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout10.rust.align)
+                    break block
+                }
+                block_6: do {
+                    if !(value_1 == (5 as Swift.UInt8)) {
+                        break block_6
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout11.rust.align)
+                    break block
+                }
+                block_7: do {
+                    if !(value_1 == (6 as Swift.UInt8)) {
+                        break block_7
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout13.rust.align)
+                    break block
+                }
+                block_8: do {
+                    if !(value_1 == (7 as Swift.UInt8)) {
+                        break block_8
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout7.rust.align)
+                    break block
+                }
+                block_9: do {
+                    if !(value_1 == (8 as Swift.UInt8)) {
+                        break block_9
+                    }
+                    value = Swift.UInt(crate.island_reports._Layout21.rust.align)
+                    break block
+                }
+                block_10: do {
+                    value = (0 as Swift.UInt)
+                    break block
+                }
+            }
+            let bytes: Swift.UInt = value
+            return Swift.UInt32(truncatingIfNeeded: bytes)
+        }
+
+        public static func field(_ index: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            var value: Swift.UInt
+            let value_1: Swift.UInt8 = index
+            block: do {
+                block_1: do {
+                    if !(value_1 == (0 as Swift.UInt8)) {
+                        break block_1
+                    }
+                    value = (0 as Swift.UInt)
+                    break block
+                }
+                block_2: do {
+                    if !(value_1 == (1 as Swift.UInt8)) {
+                        break block_2
+                    }
+                    value = (4 as Swift.UInt)
+                    break block
+                }
+                block_3: do {
+                    if !(value_1 == (2 as Swift.UInt8)) {
+                        break block_3
+                    }
+                    value = (8 as Swift.UInt)
+                    break block
+                }
+                block_4: do {
+                    if !(value_1 == (3 as Swift.UInt8)) {
+                        break block_4
+                    }
+                    value = (16 as Swift.UInt)
+                    break block
+                }
+                block_5: do {
+                    if !(value_1 == (4 as Swift.UInt8)) {
+                        break block_5
+                    }
+                    value = (8 as Swift.UInt)
+                    break block
+                }
+                block_6: do {
+                    if !(value_1 == (5 as Swift.UInt8)) {
+                        break block_6
+                    }
+                    value = (16 as Swift.UInt)
+                    break block
+                }
+                block_7: do {
+                    if !(value_1 == (6 as Swift.UInt8)) {
+                        break block_7
+                    }
+                    value = (8 as Swift.UInt)
+                    break block
+                }
+                block_8: do {
+                    value = (0 as Swift.UInt)
+                    break block
+                }
+            }
+            let bytes: Swift.UInt = value
+            return Swift.UInt32(truncatingIfNeeded: bytes)
+        }
+
+        public static func of_values(_ count: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            let value: Swift.UInt16 = (7 as Swift.UInt16)
+            let numbers: Swift.Array<Swift.UInt16> = Swift.Array<Swift.UInt16>(repeating: value, count: (9 as Swift.Int))
+            let part: Swift.ArraySlice<Swift.UInt16> = try RydshiftMirror.Slices<Swift.UInt16>.to(numbers[...], try RydshiftMirror.Integer<Swift.UInt>.Ord.min(Swift.UInt(count), (9 as Swift.UInt)), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (98 as Swift.UInt32), column: (24 as Swift.UInt32)))
+            let text: RydshiftMirror.Str = RydshiftMirror.Str("caf\u{e9}")
+            let _: crate.island_reports.Record = crate.island_reports.Record(tag: (1 as Swift.UInt8), count: (2 as Swift.UInt32), total: (3 as Swift.UInt64), flag: true)
+            let sizes: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.add(try RydshiftMirror.Integer<Swift.UInt>.add(Swift.UInt(crate.island_reports._Layout19.rust.size) * Swift.UInt(part.count), Swift.UInt(crate.island_reports._Layout0.rust.size) * text.len, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (106 as Swift.UInt32), column: (17 as Swift.UInt32))), Swift.UInt(crate.island_reports._Layout10.rust.size), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (106 as Swift.UInt32), column: (17 as Swift.UInt32)))
+            let alignments: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.add(try RydshiftMirror.Integer<Swift.UInt>.add(Swift.UInt(crate.island_reports._Layout19.rust.align), Swift.UInt(crate.island_reports._Layout0.rust.align), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (107 as Swift.UInt32), column: (22 as Swift.UInt32))), Swift.UInt(crate.island_reports._Layout10.rust.align), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (107 as Swift.UInt32), column: (22 as Swift.UInt32)))
+            return Swift.UInt32(truncatingIfNeeded: try RydshiftMirror.Integer<Swift.UInt>.add(try RydshiftMirror.Integer<Swift.UInt>.mul(sizes, (100 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (108 as Swift.UInt32), column: (6 as Swift.UInt32))), alignments, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (108 as Swift.UInt32), column: (5 as Swift.UInt32))))
+        }
+
+        public static func as_a_layout(_ elements: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            let one: RydshiftMirror.RustLayout = crate.island_reports._Layout10.rust
+            let several: Swift.UInt = try RydshiftMirror.RustLayout.queriedArray(crate.island_reports._Layout22.rust, Swift.UInt(elements)).mapOr((0 as Swift.UInt), { (layout: RydshiftMirror.RustLayout) throws(RydshiftMirror.Panic) -> Swift.UInt in
+                return Swift.UInt(layout.size)
+            })
+            return Swift.UInt32(truncatingIfNeeded: try RydshiftMirror.Integer<Swift.UInt>.add(try RydshiftMirror.Integer<Swift.UInt>.add(try RydshiftMirror.Integer<Swift.UInt>.mul(Swift.UInt(one.size), (10000 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (114 as Swift.UInt32), column: (6 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt>.mul(Swift.UInt(one.align), (1000 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (114 as Swift.UInt32), column: (28 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (114 as Swift.UInt32), column: (6 as Swift.UInt32))), several, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (114 as Swift.UInt32), column: (5 as Swift.UInt32))))
+        }
+
+        public static func held() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            let reordered: crate.island_reports.Reordered = crate.island_reports.Reordered(first: (1 as Swift.UInt8), second: (2 as Swift.UInt64), third: (3 as Swift.UInt16))
+            let nested: crate.island_reports.Nested = crate.island_reports.Nested(lead: (4 as Swift.UInt16), record: crate.island_reports.Record(tag: (5 as Swift.UInt8), count: (6 as Swift.UInt32), total: (7 as Swift.UInt64), flag: false))
+            var area: Swift.Double = (0.0 as Swift.Double)
+            block: for shape: crate.island_reports.Shape in [crate.island_reports.Shape.Empty, crate.island_reports.Shape.Circle((1.5 as Swift.Double)), crate.island_reports.Shape.Rectangle(width: (2.0 as Swift.Float), height: (4.0 as Swift.Float))] {
+                do {
+                    var value: Swift.Double
+                    let value_1: crate.island_reports.Shape = shape
+                    block_1: do {
+                        block_2: do {
+                            if !(value_1._variant == (0 as Swift.Int)) {
+                                break block_2
+                            }
+                            value = (0.0 as Swift.Double)
+                            break block_1
+                        }
+                        block_3: do {
+                            if !(value_1._variant == (1 as Swift.Int)) {
+                                break block_3
+                            }
+                            let radius: Swift.Double = value_1._Circle_0
+                            value = radius * radius
+                            break block_1
+                        }
+                        block_4: do {
+                            if !(value_1._variant == (2 as Swift.Int)) {
+                                break block_4
+                            }
+                            let width: Swift.Float = value_1._Rectangle_width
+                            let height: Swift.Float = value_1._Rectangle_height
+                            value = Swift.Double(width * height)
+                            break block_1
+                        }
+                        RydshiftMirror.Panics.unmatched()
+                    }
+                    let value_2 = value
+                    area = area + value_2
+                }
+            }
+            let record: crate.island_reports.Record = nested.record
+            let fields: Swift.UInt64 = try RydshiftMirror.Integer<Swift.UInt64>.add(try RydshiftMirror.Integer<Swift.UInt64>.add(try RydshiftMirror.Integer<Swift.UInt64>.add(try RydshiftMirror.Integer<Swift.UInt64>.add(try RydshiftMirror.Integer<Swift.UInt64>.add(try RydshiftMirror.Integer<Swift.UInt64>.add(try RydshiftMirror.Integer<Swift.UInt64>.add(Swift.UInt64(reordered.first), reordered.second, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (149 as Swift.UInt32), column: (18 as Swift.UInt32))), Swift.UInt64(reordered.third), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (149 as Swift.UInt32), column: (18 as Swift.UInt32))), Swift.UInt64(nested.lead), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (149 as Swift.UInt32), column: (18 as Swift.UInt32))), Swift.UInt64(record.tag), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (149 as Swift.UInt32), column: (18 as Swift.UInt32))), Swift.UInt64(record.count), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (149 as Swift.UInt32), column: (18 as Swift.UInt32))), record.total, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (149 as Swift.UInt32), column: (18 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt64>.of(record.flag), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (149 as Swift.UInt32), column: (18 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Integer<Swift.UInt32>.mul(Swift.UInt32(truncatingIfNeeded: fields), Swift.UInt32(truncatingIfNeeded: Swift.UInt(crate.island_reports._Layout0.rust.size)), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (157 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Floating<Swift.Double>.saturated(area, Swift.UInt32.self), at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reports.rs", line: (157 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func line(_ count: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), { () -> () in
+                rydshift_lib_testground_islands_island_472(count)
+            })
+        }
+
+        public static func `open`(_ count: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), { () -> () in
+                rydshift_lib_testground_islands_island_473(count)
+            })
+        }
+
+        public static func close(_ count: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), { () -> () in
+                rydshift_lib_testground_islands_island_474(count)
+            })
+        }
+
+        public static func warn(_ code: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), { () -> () in
+                rydshift_lib_testground_islands_island_475(code)
+            })
+        }
+
+        public static func open_warning(_ code: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), { () -> () in
+                rydshift_lib_testground_islands_island_476(code)
+            })
+        }
+
+        public static func rows(_ count: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), { () -> () in
+                rydshift_lib_testground_islands_island_477(count)
+            })
+        }
+
+        public static func long_line(_ length: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), { () -> () in
+                rydshift_lib_testground_islands_island_478(length)
+            })
+        }
+
+        public static func wide_text(_ times: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), { () -> () in
+                rydshift_lib_testground_islands_island_479(times)
+            })
+        }
+
+        public static func split_character(_ times: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), { () -> Swift.UInt32 in
+                return rydshift_lib_testground_islands_island_480(times)
+            })
+        }
+
+        public static func both(_ count: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), { () -> () in
+                rydshift_lib_testground_islands_island_481(count)
+            })
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.RustRange<Swift.UInt8>((0 as Swift.UInt8), (20 as Swift.UInt8)).map(crate.island_reports.size).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary)
+                let value_1: RydshiftMirror.Vec<Swift.UInt32> = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let temporary_1: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.RustRange<Swift.UInt8>((0 as Swift.UInt8), (10 as Swift.UInt8)).map(crate.island_reports.alignment).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                let value_3: RydshiftMirror.Vec<Swift.UInt32> = temporary_1
+                let temporary_2: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.RustRange<Swift.UInt8>((0 as Swift.UInt8), (8 as Swift.UInt8)).map(crate.island_reports.field).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                let args_2: (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) = (value_3, temporary_2)
+                let value_4: RydshiftMirror.Vec<Swift.UInt32> = args_2.0
+                let value_6: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_4, formatter_1)
+                })
+                let value_5: RydshiftMirror.Vec<Swift.UInt32> = args_2.1
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_6, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_5, formatter_2)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            do {
+                var value_7: RydshiftMirror.Arguments
+                let args_4: (Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt32) = (try crate.island_reports.of_values((0 as Swift.UInt8)), try crate.island_reports.of_values((4 as Swift.UInt8)), try crate.island_reports.of_values((200 as Swift.UInt8)), try crate.island_reports.as_a_layout((0 as Swift.UInt8)), try crate.island_reports.as_a_layout((5 as Swift.UInt8)), try crate.island_reports.held())
+                let value_8: Swift.UInt32 = args_4.0
+                let value_10: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_8, formatter_3)
+                })
+                let value_9: Swift.UInt32 = args_4.1
+                let value_12: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_9, formatter_4)
+                })
+                let value_11: Swift.UInt32 = args_4.2
+                let value_14: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_11, formatter_5)
+                })
+                let value_13: Swift.UInt32 = args_4.3
+                let value_16: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_13, formatter_6)
+                })
+                let value_15: Swift.UInt32 = args_4.4
+                let value_18: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_15, formatter_7)
+                })
+                let value_17: Swift.UInt32 = args_4.5
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [value_10, value_12, value_14, value_16, value_18, RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_17, formatter_8)
+                })]
+                value_7 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (4 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (5 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_7)
+            }
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("program line\n")))
+            try crate.island_reports.line((1 as Swift.UInt32))
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("program start ")))
+            try crate.island_reports.`open`((2 as Swift.UInt32))
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("program middle ")))
+            try crate.island_reports.close((2 as Swift.UInt32))
+            try crate.island_reports.`open`((3 as Swift.UInt32))
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("closed by the program\n")))
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("opened by the program, ")))
+            try crate.island_reports.line((4 as Swift.UInt32))
+            try crate.island_reports.warn((5 as Swift.UInt32))
+            try RydshiftMirror.Io.eprint(RydshiftMirror.Arguments(text: RydshiftMirror.Str("program warning\n")))
+            try crate.island_reports.open_warning((6 as Swift.UInt32))
+            try RydshiftMirror.Io.eprint(RydshiftMirror.Arguments(text: RydshiftMirror.Str("closed by the program\n")))
+            try RydshiftMirror.Io.eprint(RydshiftMirror.Arguments(text: RydshiftMirror.Str("opened by the program, ")))
+            try crate.island_reports.warn((7 as Swift.UInt32))
+            try crate.island_reports.both((8 as Swift.UInt32))
+            try crate.island_reports.rows((1500 as Swift.UInt32))
+            try crate.island_reports.long_line((100000 as Swift.UInt32))
+            try crate.island_reports.wide_text((3 as Swift.UInt32))
+            do {
+                var value_19: RydshiftMirror.Arguments
+                let args_6: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.island_reports.split_character((2 as Swift.UInt32)))
+                let value_20: Swift.UInt32 = args_6._0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_20, formatter_9)
+                })]
+                value_19 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("split characters failed: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_19)
+            }
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("left open by the program, ")))
+            try crate.island_reports.`open`((9 as Swift.UInt32))
+            return
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u8")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2823067676338150437, high: 14965850988436846767)
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u64")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 15722555938753352277, high: 10453070263357365569)
+            }
+        }
+
+        public enum _Layout2: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (16 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("i128")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 4887146041531202790, high: 5300232511803403288)
+            }
+        }
+
+        public enum _Layout3: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("f32")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 12863164877762641638, high: 2270179187501376594)
+            }
+        }
+
+        public enum _Layout4: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (1 as Swift.Int), start: (0 as Swift.UInt128), end: (1 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("bool")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 1403214430506635041, high: 4037831115624982270)
+            }
+        }
+
+        public enum _Layout5: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (4 as Swift.Int), start: (0 as Swift.UInt128), end: (1114111 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("char")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 10186741650551946464, high: 16746273583362969591)
+            }
+        }
+
+        public enum _Layout6: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (0 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("()")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 16113321044538944252, high: 431221041097205709)
+            }
+        }
+
+        public enum _Layout7: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (14 as Swift.Int), align: (2 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("[u16; 7]")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2915048242990702643, high: 16913644683604793049)
+            }
+        }
+
+        public enum _Layout8: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("(u8, u32)")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 3417506261405587023, high: 1407519395504021229)
+            }
+        }
+
+        public enum _Layout9: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("(u64, u8)")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2712238755207941790, high: 15818496805787124853)
+            }
+        }
+
+        public enum _Layout10: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (24 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (16 as Swift.Int), bytes: (1 as Swift.Int), start: (0 as Swift.UInt128), end: (1 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground_islands::island_reports::Record")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 16280218333707802962, high: 762928648444216851)
+            }
+        }
+
+        public enum _Layout11: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground_islands::island_reports::Reordered")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 4981609326676546823, high: 9022421752035335124)
+            }
+        }
+
+        public enum _Layout12: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (32 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (24 as Swift.Int), bytes: (1 as Swift.Int), start: (0 as Swift.UInt128), end: (1 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground_islands::island_reports::Nested")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 16690405637618169694, high: 12734410504961805426)
+            }
+        }
+
+        public enum _Layout13: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (4 as Swift.Int), start: (0 as Swift.UInt128), end: (2 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "isize", names: ["Empty", "Circle", "Rectangle"], magnitudes: [(0 as Swift.UInt128), (1 as Swift.UInt128), (2 as Swift.UInt128)], negatives: [false, false, false])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground_islands::island_reports::Shape")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 10350130005773735016, high: 3374163992164809163)
+            }
+        }
+
+        public enum _Layout14: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (4 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (4 as Swift.Int), start: (0 as Swift.UInt128), end: (1 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "isize", names: ["None", "Some"], magnitudes: [(0 as Swift.UInt128), (1 as Swift.UInt128)], negatives: [false, false])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("core::option::Option<u32>")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 4676770293768186763, high: 9105480980311545223)
+            }
+        }
+
+        public enum _Layout15: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (1 as Swift.Int), start: (0 as Swift.UInt128), end: (2 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "isize", names: ["None", "Some"], magnitudes: [(0 as Swift.UInt128), (1 as Swift.UInt128)], negatives: [false, false])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("core::option::Option<bool>")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 7619263804832522971, high: 17558178894666807367)
+            }
+        }
+
+        public enum _Layout16: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (4 as Swift.Int), start: (4294967295 as Swift.UInt128), end: (1114111 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "isize", names: ["None", "Some"], magnitudes: [(0 as Swift.UInt128), (1 as Swift.UInt128)], negatives: [false, false])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("core::option::Option<char>")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 7480176049668068858, high: 12562896795642246495)
+            }
+        }
+
+        public enum _Layout17: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "isize", names: ["None", "Some"], magnitudes: [(0 as Swift.UInt128), (1 as Swift.UInt128)], negatives: [false, false])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("core::option::Option<core::num::nonzero::NonZero<u32>>")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2085796859827513551, high: 9256593113511869202)
+            }
+        }
+
+        public enum _Layout18: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (72 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (16 as Swift.Int), bytes: (1 as Swift.Int), start: (0 as Swift.UInt128), end: (1 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("[testground_islands::island_reports::Record; 3]")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 17489264747973668928, high: 8077024694131317147)
+            }
+        }
+
+        public enum _Layout19: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (2 as Swift.Int), align: (2 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u16")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 5548080034166361108, high: 2373380214358320825)
+            }
+        }
+
+        public enum _Layout20: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("f64")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 1732910167314529199, high: 12412487920475798756)
+            }
+        }
+
+        public enum _Layout21: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (0 as Swift.UInt128), end: (1 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "isize", names: ["None", "Some"], magnitudes: [(0 as Swift.UInt128), (1 as Swift.UInt128)], negatives: [false, false])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("core::option::Option<u64>")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 8685058570571568616, high: 2115881622110843367)
+            }
+        }
+
+        public enum _Layout22: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u32")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 9631121814072264945, high: 8786967495329273992)
+            }
+        }
+    }
+}

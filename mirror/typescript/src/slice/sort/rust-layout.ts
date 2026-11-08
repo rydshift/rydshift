@@ -113,15 +113,42 @@ export function rustLayout(
 }
 
 /** The offset of `field` in `variant`, as supplied by the `offset_of` intrinsic. */
-export function fieldOffset(layout: RustLayout, variant: number, field: number): LayoutSize {
+export function fieldOffset<L extends RustLayout>(layout: L, variant: number, field: number): LayoutSize {
 	const offsets = layout.fieldOffsets?.[variant];
 	const offset = offsets?.[field];
 	if (offset === undefined) throw new Error("rydshift: an offset query outside its type's fields");
 	return offset;
 }
 
+/** `Layout::new`: the size and alignment of a type's layout, which is all a `Layout` holds. */
+export function queriedLayout<L extends RustLayout>(layout: L): RustLayout {
+	return { size: layout.size, align: layout.align };
+}
+
+/** `size_of_val` of a slice or text: `length` elements of `element`'s layout. */
+export function unsizedSize<L extends RustLayout>(element: L, length: number): LayoutSize {
+	return layoutSize(exactSize(element.size) * BigInt(length));
+}
+
+/**
+ * `Layout::array`: the size and alignment of the repeated layout, which is all a `Layout` holds,
+ * or its zero-sized error past `isize::MAX`. The element is any layout, a type's whole one too.
+ */
+export function queriedArray<L extends RustLayout>(
+	element: L,
+	count: number | bigint,
+): { readonly ok: true; readonly value: RustLayout } | { readonly ok: false; readonly error: undefined } {
+	const usizeMax = (1n << 64n) - 1n;
+	const rawCount = typeof count === "bigint" ? count : BigInt(count);
+	const exactCount = rawCount > usizeMax ? usizeMax : rawCount;
+	const bytes = exactCount * exactSize(element.size);
+	const limit = (1n << 63n) - 1n - BigInt(element.align - 1);
+	if (bytes > limit) return { ok: false, error: undefined };
+	return { ok: true, value: { size: layoutSize(bytes), align: element.align } };
+}
+
 /** `[element; count]`. */
-export function arrayLayout(element: RustLayout, count: LayoutSize): RustLayout {
+export function arrayLayout<L extends RustLayout>(element: L, count: LayoutSize): RustLayout {
 	return rustLayout(
 		layoutSize(exactSize(element.size) * exactSize(count)),
 		element.align,
@@ -134,7 +161,7 @@ export function arrayLayout(element: RustLayout, count: LayoutSize): RustLayout 
  * The same, its niche hidden: what an `UnsafeCell` holds, which may change behind a shared
  * reference, so no enum may tag itself in it.
  */
-export function withoutNiche(layout: RustLayout): RustLayout {
+export function withoutNiche<L extends RustLayout>(layout: L): RustLayout {
 	return rustLayout(layout.size, layout.align, undefined, layout.uninhabited === true, layout.fieldOffsets);
 }
 

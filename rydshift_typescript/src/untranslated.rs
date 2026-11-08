@@ -211,6 +211,7 @@ impl Untranslated {
             | StdType::RefMut
             | StdType::MaybeUninit
             | StdType::ManuallyDrop
+            | StdType::UnsafeCell
             | StdType::Assume
             | StdType::ExitCode
             | StdType::FmtArguments
@@ -221,7 +222,6 @@ impl Untranslated {
             | StdType::TryFromIntError
             | StdType::TryFromCharError
             | StdType::CharTryFromError
-            | StdType::TryFromCharError
             | StdType::Duration
             | StdType::ParseFloatError
             | StdType::ParseBoolError

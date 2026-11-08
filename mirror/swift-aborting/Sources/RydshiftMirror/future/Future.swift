@@ -39,6 +39,10 @@ private let asyncResumedAfterPanicking = Array("`async fn` resumed after panicki
 /// A Rust future backed by a closure or by a generated subclass overriding `step(_:)`. Poll and
 /// drop stage transitions, completion checks and panic poisoning belong to this base class.
 open class Future<Output> {
+    /// Another future moved into this object's stable place.
+    private var exchange: Future<Output>?
+    /// The old contents of a future whose stable object now holds another.
+    private var original: Future<Output>?
     /// Where a future is: not yet polled, polled and not ended, ended, after which a poll panics
     /// with the message it holds and its drop drops nothing, or dropped.
     private enum Stage {
@@ -81,6 +85,58 @@ open class Future<Output> {
         dropUnstarted = nil
         afterCompletion = Ended(message: asyncResumedAfterCompletion, payload: .literal)
         afterPanic = Ended(message: asyncResumedAfterPanicking, payload: .literal)
+    }
+
+    public func replace(with other: Future<Output>) -> Future<Output> {
+        let previous: Future<Output>
+        if let exchange {
+            previous = exchange
+        } else {
+            previous = Future<Output>()
+            previous.original = self
+        }
+        exchange = other
+        return previous
+    }
+
+    public func swap(with other: Future<Output>) {
+        if self === other { return }
+        let previous = replaceableContents()
+        let otherPrevious = other.replaceableContents()
+        exchange = otherPrevious
+        other.exchange = previous
+    }
+
+    private func replaceableContents() -> Future<Output> {
+        if let exchange { return exchange }
+        let previous = Future<Output>()
+        previous.original = self
+        return previous
+    }
+
+    /// The original this proxy stands for, with no exchange of its own while the proxy reaches it.
+    private func reachingOriginal() -> (Future<Output>, Future<Output>?) {
+        guard let original else {
+            fatalError("rydshift: a future proxy without its original")
+        }
+        let exchange = original.exchange
+        original.exchange = nil
+        return (original, exchange)
+    }
+
+    /// `poll` of the original this proxy stands for, at `location` where Rust code hands one.
+    private func pollOriginal(_ context: Context, at location: Location?) -> Poll<Output> {
+        let (original, exchange) = reachingOriginal()
+        defer { original.exchange = exchange }
+        guard let location else { return original.poll(context) }
+        return original.poll(context, at: location)
+    }
+
+    /// Drops the original this proxy stands for.
+    private func dropOriginal() {
+        let (original, exchange) = reachingOriginal()
+        defer { original.exchange = exchange }
+        original.drop()
     }
 
     /// A future of `body`. A body that took values by move drops them itself once it runs;
@@ -256,12 +312,16 @@ open class Future<Output> {
 
     /// `Future::poll` as the platform's executor calls it, which hands no location.
     public func poll(_ context: Context) -> Poll<Output> {
-        try! resume(.polled(context, nil))
+        if original != nil { return pollOriginal(context, at: nil) }
+        if let exchange { return exchange.poll(context) }
+        return try! resume(.polled(context, nil))
     }
 
     /// `Future::poll` as Rust code calls it, handing `location`.
     public func poll(_ context: Context, at location: Location) -> Poll<Output> {
-        try! resume(.polled(context, location))
+        if original != nil { return pollOriginal(context, at: location) }
+        if let exchange { return exchange.poll(context, at: location) }
+        return try! resume(.polled(context, location))
     }
 
     /// Steps a generated async state machine from its saved state. A subclass overrides this one
@@ -304,6 +364,15 @@ open class Future<Output> {
     /// took, and one that is started unwinds from where it stopped, which drops what was alive
     /// there: a destructor that panics there panics out of the drop.
     public func drop() {
+        if original != nil {
+            dropOriginal()
+            return
+        }
+        if let exchange {
+            self.exchange = nil
+            exchange.drop()
+            return
+        }
         switch stage {
         case .ended, .dropped:
             stage = .dropped

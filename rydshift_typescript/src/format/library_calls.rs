@@ -6,6 +6,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::calls::collection_methods::hands_drop_glue;
@@ -49,6 +50,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 return js.undefined();
             };
             operands.push(record);
+        }
+        // `array::map` drops, when its closure panics, what it made and what it had not reached.
+        if function == LibraryFunction::ArrayMap {
+            operands.extend(self.trailing_optional(vec![
+                arguments
+                    .first()
+                    .and_then(|array| element_of(&array.ty))
+                    .and_then(|element| self.drop_function(element)),
+                arguments.get(1).and_then(|mapper| {
+                    let Type::Function { output, .. } = &mapper.ty else {
+                        return None;
+                    };
+                    self.drop_function(output)
+                }),
+            ]));
+            return js.call(self.runtime_member(namespace, member), operands);
         }
         // `fill_with` drops each element it writes over.
         if function == LibraryFunction::SliceFillWith {

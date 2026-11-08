@@ -23,7 +23,7 @@ pub(super) fn forwarding_iterator(proof: &Proof) -> Option<&Proof> {
         mutable: true,
         pointee,
     } = &proof.trait_ref.self_ty
-        && !types::changed_in_place(pointee)
+        && !types::mutable_reference_is_object(pointee)
     {
         &**pointee
     } else {
@@ -72,7 +72,7 @@ impl SwiftCodegen<'_> {
             Type::Reference {
                 mutable: true,
                 pointee,
-            } if !types::changed_in_place(pointee) => self.reached_item(pointee),
+            } if !types::mutable_reference_is_object(pointee) => self.reached_item(pointee),
             Type::Unit
             | Type::Never
             | Type::Bool

@@ -82,12 +82,17 @@ public struct RustLayout: Equatable, Sendable {
     public let align: Int
     public let niche: LayoutNiche?
     public let uninhabited: Bool
+    public let fieldOffsets: [[Int]]
 
-    public init(size: Int, align: Int, niche: LayoutNiche? = nil, uninhabited: Bool = false) {
+    public init(
+        size: Int, align: Int, niche: LayoutNiche? = nil, uninhabited: Bool = false,
+        fieldOffsets: [[Int]] = []
+    ) {
         self.size = size
         self.align = align
         self.niche = niche
         self.uninhabited = uninhabited
+        self.fieldOffsets = fieldOffsets
     }
 
     var isZeroSized: Bool { size == 0 }
@@ -103,10 +108,26 @@ public struct RustLayout: Equatable, Sendable {
             niche: count == 0 ? nil : element.niche, uninhabited: element.uninhabited && count != 0)
     }
 
+    /// `Layout::array`, including its checked size limit.
+    public static func queriedArray(_ element: RustLayout, _ count: Swift.UInt) -> RustResult<RustLayout, Void> {
+        let limit = Swift.UInt(Swift.Int.max) - Swift.UInt(element.align - 1)
+        let (bytes, overflow) = count.multipliedReportingOverflow(by: Swift.UInt(element.size))
+        guard !overflow && bytes <= limit else { return .err(()) }
+        return .ok(RustLayout(
+            size: Swift.Int(bytes), align: element.align,
+            niche: count == 0 ? nil : element.niche,
+            uninhabited: element.uninhabited && count != 0))
+    }
+
     /// The same, its niche hidden: what an `UnsafeCell` holds, which may change behind a shared
     /// reference, so no enum may tag itself in it.
     public var withoutNiche: RustLayout {
-        RustLayout(size: size, align: align, uninhabited: uninhabited)
+        RustLayout(size: size, align: align, uninhabited: uninhabited, fieldOffsets: fieldOffsets)
+    }
+
+    /// The offset of `field` in `variant`, as supplied by the `offset_of` intrinsic.
+    public func fieldOffset(_ variant: UInt32, _ field: UInt32) -> Int {
+        fieldOffsets[Int(variant)][Int(field)]
     }
 }
 

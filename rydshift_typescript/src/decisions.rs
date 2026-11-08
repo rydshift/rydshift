@@ -46,7 +46,7 @@ impl IntegerHolding {
     /// standard function whose own signature has it.
     pub const fn crosses(self, int: IntType) -> bool {
         match int {
-            IntType::Isize | IntType::Usize => matches!(self, Self::Bigint),
+            IntType::Isize | IntType::Usize => matches!(self, Self::Exact | Self::Bigint),
             IntType::I64 | IntType::U64 | IntType::I128 | IntType::U128 => {
                 matches!(self, Self::Number)
             }

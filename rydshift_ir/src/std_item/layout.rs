@@ -9,6 +9,7 @@ parsed_items! {
         AlignOfVal = "core::mem::align_of_val",
         OffsetOf = "core::intrinsics::offset_of",
         New = "core::alloc::layout::Layout::new",
+        Array = "core::alloc::layout::Layout::array",
         Size = "core::alloc::layout::Layout::size",
         Align = "core::alloc::layout::Layout::align",
     }

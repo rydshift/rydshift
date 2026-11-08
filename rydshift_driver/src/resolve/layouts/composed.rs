@@ -257,7 +257,7 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// The need of `owner` that holds the atom `atom`.
-    fn atom_need(
+    pub(super) fn atom_need(
         &self,
         owner: DefId,
         atom: Ty<'tcx>,
@@ -397,6 +397,13 @@ fn marker(tcx: TyCtxt<'_>, position: u64) -> Ty<'_> {
 }
 
 /// The type parameters and projections `ty` mentions, each whole, in the order it meets them.
+/// Whether `ty`'s identity is no function of its atoms' and the type its item writes: a const
+/// parameter it holds, or a constant computed of one, is no atom.
+pub(super) fn holds_const_parameter(ty: Ty<'_>) -> bool {
+    ty.walk()
+        .any(|part| matches!(part.kind(), GenericArgKind::Const(constant) if constant.has_param()))
+}
+
 fn mentioned_atoms(ty: Ty<'_>) -> Vec<Ty<'_>> {
     let mut atoms = Vec::new();
     let mut walker = ty.walk();

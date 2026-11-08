@@ -7,4 +7,5 @@ export {
 	PartialOrdNever as PartialOrd,
 	OrdNever as Ord,
 	HashNever as Hash,
+	unreachable,
 } from "../never.ts";

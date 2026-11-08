@@ -8,6 +8,8 @@ export { Peekable, proceed } from "./iter.ts";
 export type {
 	ControlFlow,
 	DoubleEndedIter,
+	ErasedIteratorRecord,
+	IteratorRecord,
 	ArrayIter,
 	UncountedIter,
 	TextIter,

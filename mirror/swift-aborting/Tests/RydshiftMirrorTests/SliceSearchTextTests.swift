@@ -5,19 +5,19 @@ import Testing
 
 @Test(.stdLocations) func aBinarySearchFindsTheEqualElementRustsDoes() throws {
     let values: ArraySlice<Int32> = [1, 2, 3, 3, 3, 3, 3, 8, 9]
-    #expect(try Slices<Int32>.binarySearch(values, 3, Integer<Int32>.Ord.self) == .ok(6))
-    #expect(try Slices<Int32>.binarySearch(values, 4, Integer<Int32>.Ord.self) == .err(7))
-    #expect(try Slices<Int32>.binarySearch(values, 0, Integer<Int32>.Ord.self) == .err(0))
-    #expect(try Slices<Int32>.binarySearch(values, 10, Integer<Int32>.Ord.self) == .err(9))
-    #expect(try Slices<Int32>.binarySearch([], 1, Integer<Int32>.Ord.self) == .err(0))
+    #expect(Slices<Int32>.binarySearch(values, 3, Integer<Int32>.Ord.self) == .ok(6))
+    #expect(Slices<Int32>.binarySearch(values, 4, Integer<Int32>.Ord.self) == .err(7))
+    #expect(Slices<Int32>.binarySearch(values, 0, Integer<Int32>.Ord.self) == .err(0))
+    #expect(Slices<Int32>.binarySearch(values, 10, Integer<Int32>.Ord.self) == .err(9))
+    #expect(Slices<Int32>.binarySearch([], 1, Integer<Int32>.Ord.self) == .err(0))
     var probed: [Int32] = []
-    let found = try Slices<Int32>.binarySearchBy(values[2...]) { (element: Int32) in
+    let found = Slices<Int32>.binarySearchBy(values[2...]) { (element: Int32) in
         probed.append(element)
         return Ordering.of(element, 8)
     }
     #expect(found == .ok(5))
     #expect(probed == [3, 8, 9, 8])
-    let keyed = try Slices<(Int32, Int32)>.binarySearchByKey(
+    let keyed = Slices<(Int32, Int32)>.binarySearchByKey(
         [(0, 1), (0, 4), (0, 9)][...], 5, { (pair: (Int32, Int32)) in pair.1 },
         Integer<Int32>.Ord.self)
     #expect(keyed == .err(2))
@@ -111,35 +111,35 @@ func noteDrop(_ value: Noted) {
 }
 
 @Test(.stdLocations) func boolsAndArraysAreOrderedAsRustOrdersThem() throws {
-    #expect(try Boolean.Ord.cmp(false, true) == .Less)
-    #expect(try Boolean.Ord.max(true, false) == true)
-    #expect(try Boolean.PartialOrd.chainingLess(true, true) == nil)
+    #expect(Boolean.Ord.cmp(false, true) == .Less)
+    #expect(Boolean.Ord.max(true, false) == true)
+    #expect(Boolean.PartialOrd.chainingLess(true, true) == nil)
     typealias Wide = Arrays<UInt64>
-    #expect(try Wide.Ord<Integer<UInt64>.Ord>.cmp([1, 2], [1, 3]) == .Less)
-    #expect(try Wide.PartialOrd<Integer<UInt64>.PartialOrd>.ge([2, 0], [1, 9], at: testPanicLocation))
+    #expect(Wide.Ord<Integer<UInt64>.Ord>.cmp([1, 2], [1, 3]) == .Less)
+    #expect(Wide.PartialOrd<Integer<UInt64>.PartialOrd>.ge([2, 0], [1, 9], at: testPanicLocation))
 }
 
 @Test(.stdLocations) func discriminantsAndPollsAreWrittenAsTheirDerivesWriteThem() throws {
     #expect(try debugged(Discriminant(Swift.Int(2)), Discriminant.Debug.self) == "Discriminant(2)")
-    #expect(try Discriminant.PartialEq.eq(Discriminant(1), Discriminant(1), at: testPanicLocation))
+    #expect(Discriminant.PartialEq.eq(Discriminant(1), Discriminant(1), at: testPanicLocation))
     typealias Polled = Poll<Int32>
     #expect(try debugged(.ready(3), Polled.Debug<Integer<Int32>.Debug>.self) == "Ready(3)")
     #expect(try debugged(.pending, Polled.Debug<Integer<Int32>.Debug>.self) == "Pending")
-    #expect(try Polled.PartialOrd<Integer<Int32>.PartialOrd>.lt(.ready(1), .pending, at: testPanicLocation))
-    #expect(try Polled.Ord<Integer<Int32>.Ord>.cmp(.ready(3), .ready(1)) == .Greater)
-    #expect(try Polled.PartialEq<Integer<Int32>.PartialEq>.eq(.ready(2), .ready(2), at: testPanicLocation))
+    #expect(Polled.PartialOrd<Integer<Int32>.PartialOrd>.lt(.ready(1), .pending, at: testPanicLocation))
+    #expect(Polled.Ord<Integer<Int32>.Ord>.cmp(.ready(3), .ready(1)) == .Greater)
+    #expect(Polled.PartialEq<Integer<Int32>.PartialEq>.eq(.ready(2), .ready(2), at: testPanicLocation))
 }
 
 @Test(.stdLocations) func runsOfASliceAndIndicesOfTextAreClonedWhereTheyAre() throws {
     let windows = Windows([Int32(1), 2, 3][...], 2)
-    _ = try windows.next()
-    let copy = try Windows<Int32>.Clone.clone(windows, at: testPanicLocation)
+    _ = windows.next()
+    let copy = Windows<Int32>.Clone.clone(windows, at: testPanicLocation)
     let whole = { (window: ArraySlice<Int32>) in Swift.Array(window) }
-    #expect(try copy.next().map(whole) == [2, 3])
-    #expect(try windows.next().map(whole) == [2, 3])
+    #expect(copy.next().map(whole) == [2, 3])
+    #expect(windows.next().map(whole) == [2, 3])
     let indices = CharIndices(Str("héllo"))
-    _ = try indices.next()
-    _ = try indices.next()
-    let cloned = try CharIndices.Clone.clone(indices, at: testPanicLocation)
-    #expect(try cloned.next()?.0 == 3)
+    _ = indices.next()
+    _ = indices.next()
+    let cloned = CharIndices.Clone.clone(indices, at: testPanicLocation)
+    #expect(cloned.next()?.0 == 3)
 }

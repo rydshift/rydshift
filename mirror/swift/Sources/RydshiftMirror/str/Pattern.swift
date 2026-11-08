@@ -1,10 +1,14 @@
 /// What text is searched by, as Rust's `Pattern` impls: a `char`, any of several `char`s, text, or
-/// a closure handed each `char` the search reaches, which a clone of its searcher shares.
+/// a closure handed each `char` the search reaches, which a clone of its searcher shares, or, where
+/// the closure's clone copies what it holds, owns and clones.
 public enum StrPattern {
     case char(Unicode.Scalar)
     case chars(ArraySlice<Unicode.Scalar>)
     case text(Str)
     case predicate((Unicode.Scalar) throws(Panic) -> Swift.Bool)
+    /// A closure whose clone copies what it holds: the searcher owns it, a clone of the searcher a
+    /// clone of it, and the iterator that steps the search drops it.
+    case owned(Owning<Unicode.Scalar, Swift.Bool>)
 
     /// The length of what `Pattern::as_utf8_pattern` gives: a `char`'s UTF-8 or the text; nothing
     /// for any other pattern.
@@ -12,7 +16,7 @@ public enum StrPattern {
         switch self {
         case .char(let needle): Char.utf8(needle).count
         case .text(let needle): needle.bytes.count
-        case .chars, .predicate: nil
+        case .chars, .predicate, .owned: nil
         }
     }
 
@@ -21,7 +25,7 @@ public enum StrPattern {
         switch self {
         case .char(let needle): needle.isASCII ? UInt8(truncatingIfNeeded: needle.value) : nil
         case .text(let needle): needle.bytes.count == 1 ? needle.bytes.first : nil
-        case .chars, .predicate: nil
+        case .chars, .predicate, .owned: nil
         }
     }
 
@@ -40,6 +44,8 @@ public enum StrPattern {
             return TextSearcher(haystack, needle)
         case .predicate(let predicate):
             return CharwiseSearcher(haystack, predicate)
+        case .owned(let owner):
+            return CharwiseSearcher(haystack, owner: owner)
         }
     }
 }
@@ -59,7 +65,9 @@ protocol Searcher: AnyObject {
     var haystack: Str { get }
     func next() throws(Panic) -> SearchStep
     func nextBack() throws(Panic) -> SearchStep
-    func clone() -> any Searcher
+    func clone() throws(Panic) -> any Searcher
+    /// Drops the closure it owns, where it owns one.
+    func dropPattern() throws(Panic)
 }
 
 extension Searcher {
@@ -115,22 +123,38 @@ final class CharwiseSearcher: Searcher {
     let haystack: Str
     let indices: CharIndices
     let matches: (Unicode.Scalar) throws(Panic) -> Swift.Bool
+    /// The closure it owns, which its clone clones.
+    let owner: Owning<Unicode.Scalar, Swift.Bool>?
 
     init(_ haystack: Str, _ matches: @escaping (Unicode.Scalar) throws(Panic) -> Swift.Bool) {
         self.haystack = haystack
         indices = CharIndices(haystack)
         self.matches = matches
+        owner = nil
     }
 
-    /// A clone's: as far from each end as `original`, matching by what it matches by.
-    init(as original: CharwiseSearcher) {
+    init(_ haystack: Str, owner: Owning<Unicode.Scalar, Swift.Bool>) {
+        self.haystack = haystack
+        indices = CharIndices(haystack)
+        matches = owner.function
+        self.owner = owner
+    }
+
+    /// A clone's: as far from each end as `original`, matching by what it matches by, or by
+    /// `owner`, the clone of the closure it owns.
+    init(as original: CharwiseSearcher, owner: Owning<Unicode.Scalar, Swift.Bool>?) {
         haystack = original.haystack
         indices = CharIndices(as: original.indices)
-        matches = original.matches
+        matches = owner?.function ?? original.matches
+        self.owner = owner
     }
 
-    func clone() -> any Searcher {
-        CharwiseSearcher(as: self)
+    func clone() throws(Panic) -> any Searcher {
+        CharwiseSearcher(as: self, owner: try owner?.cloned())
+    }
+
+    func dropPattern() throws(Panic) {
+        try owner?.drop()
     }
 
     func step(_ entry: (Swift.UInt, Unicode.Scalar)?) throws(Panic) -> SearchStep {
@@ -178,9 +202,11 @@ final class TextSearcher: Searcher {
         finished = original.finished
     }
 
-    func clone() -> any Searcher {
+    func clone() throws(Panic) -> any Searcher {
         TextSearcher(as: self)
     }
+
+    func dropPattern() throws(Panic) {}
 
     var length: Swift.Int { haystack.bytes.count }
 

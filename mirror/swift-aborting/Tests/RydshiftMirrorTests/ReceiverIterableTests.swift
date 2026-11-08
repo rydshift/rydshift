@@ -27,13 +27,13 @@ private enum ReceivedMarkGlue: DropGlue {
 @Test(.stdLocations) func aReceiverGivenUpDropsWhatItsConsumerPassesOverThenItself() throws {
     let log = ReceivedLog()
     let (sender, receiver) = Receiver<ReceivedMark>.channel { (message: ReceivedMark) in
-        try ReceivedMarkGlue.drop(message)
+        ReceivedMarkGlue.drop(message)
     }
     for value in Int32(1)...3 { #expect(sender.send(ReceivedMark(value, log)).isOk) }
-    try sender.drop()
+    sender.drop()
     typealias Made = Receiver<ReceivedMark>.IntoIterator<ReceivedMarkGlue>
-    let iterator = try Made.intoIter(receiver)
-    #expect(try Made.IntoIterBound0.count(iterator) == 3)
+    let iterator = Made.intoIter(receiver)
+    #expect(Made.IntoIterBound0.count(iterator) == 3)
     #expect(log.dropped == [1, 2, 3])
 }
 
@@ -45,12 +45,12 @@ private enum ReceivedMarkGlue: DropGlue {
     #expect(sender.send(1).isOk)
     #expect(sender.send(2).isOk)
     typealias Made = Receiver<Int32>.IntoIterator<NoGlue<Int32>>
-    let iterator = try Made.intoIter(receiver)
-    #expect(try iterator.next() == 1)
-    try Made._dropIntoIter(iterator)
+    let iterator = Made.intoIter(receiver)
+    #expect(iterator.next() == 1)
+    Made._dropIntoIter(iterator)
     #expect(log.dropped == [2])
     #expect(sender.send(3).isErr)
-    try sender.drop()
+    sender.drop()
 }
 
 @Test(.stdLocations) func aBorrowedReceiverLeavesItsChannelToItsOwner() throws {
@@ -58,14 +58,14 @@ private enum ReceivedMarkGlue: DropGlue {
     #expect(sender.send(4).isOk)
     #expect(sender.send(5).isOk)
     typealias Lent = Receiver<Int32>.IntoIteratorShared<NoGlue<Int32>>
-    let iterator = try Lent.intoIter(receiver)
-    #expect(try iterator.next() == 4)
-    try Lent._dropIntoIter(iterator)
+    let iterator = Lent.intoIter(receiver)
+    #expect(iterator.next() == 4)
+    Lent._dropIntoIter(iterator)
     #expect(sender.send(6).isOk)
-    try sender.drop()
-    let rest = try Lent.intoIter(receiver)
-    #expect(try rest.next() == 5)
-    #expect(try rest.next() == 6)
-    #expect(try rest.next() == nil)
-    try receiver.drop()
+    sender.drop()
+    let rest = Lent.intoIter(receiver)
+    #expect(rest.next() == 5)
+    #expect(rest.next() == 6)
+    #expect(rest.next() == nil)
+    receiver.drop()
 }

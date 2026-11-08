@@ -1,18 +1,15 @@
 //! Resolved calls.
 
-use oxc_ast::ast::{Expression as JsExpression, TSType};
+mod type_arguments;
+
+use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::call::{
     Call, CallItem, ConstArgument, ProofSource, StdTraitMethodName, TraitId, TraitMethodId,
 };
-use rydshift_ir::crossing::StdCallee;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::host::HostCall;
-use rydshift_ir::std_item::iter::IterFunction;
-use rydshift_ir::std_item::library::LibraryFunction;
-use rydshift_ir::std_item::string::StringFunction;
-use rydshift_ir::std_item::{StdItem, StdTrait};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -64,7 +61,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                     .collect();
                 values.extend(self.generic_arguments(call, *symbol, span));
-                let type_arguments = self.explicit_type_arguments(call, *symbol);
+                let type_arguments = self.explicit_type_arguments(
+                    call,
+                    *symbol,
+                    arguments.iter().map(|argument| &argument.ty),
+                    output,
+                );
                 let called = self
                     .js
                     .call_typed(self.symbol(*symbol, span), type_arguments, values);
@@ -84,11 +86,24 @@ impl<'a> TsCodegen<'_, 'a> {
                             Type::Parameter(_) | Type::Projection { .. }
                         ) =>
                         {
-                            Some(if self.reference_is_boxed(pointee) {
-                                RuntimeValue::AsRef
+                            if self.reference_is_boxed(pointee) {
+                                Some(RuntimeValue::AsRef)
+                            } else if matches!(
+                                pointee.peel_references(),
+                                Type::Std(
+                                    StdType::Ref
+                                        | StdType::RefMut
+                                        | StdType::MutexGuard
+                                        | StdType::RwLockReadGuard
+                                        | StdType::RwLockWriteGuard
+                                        | StdType::PeekMut,
+                                    _
+                                )
+                            ) {
+                                None
                             } else {
-                                RuntimeValue::Deref
-                            })
+                                Some(RuntimeValue::Deref)
+                            }
                         }
                         Type::Reference { .. }
                         | Type::Unit
@@ -113,39 +128,27 @@ impl<'a> TsCodegen<'_, 'a> {
                     Some(adapter) => self.js.call(self.runtime(adapter), [called]),
                     None => called,
                 };
-                if call.proofs.iter().any(|proof| {
-                    proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher)
-                        && proof.trait_ref.self_ty == *output
-                }) {
-                    self.js.call_typed(
-                        self.runtime_member(
-                            RuntimeValue::Hasher,
-                            crate::runtime::records::HasherForwarding::Original.as_str(),
-                        ),
-                        vec![self.compile_type(output)],
-                        [called],
-                    )
-                } else {
-                    called
-                }
+                self.hasher_result(called, call, callee.as_ref(), output)
             }
             CallItem::Host(host) => match host.as_ref() {
                 HostCall::Web(web) => self.host_call(web, &call.proofs, &arguments, output, span),
                 HostCall::Swift(_) => self.rejected(span, "rydshift: a binding of Apple's platforms came to the TypeScript back end, which does not reach them"),
             },
             CallItem::Std(item) => {
-                let called = self.std_call(
-                    StdCall {
-                        item: *item,
-                        impls: &call.proofs,
-                        layouts: call.layouts,
-                        caller: call.caller,
-                        site: call.site,
-                    },
-                    &arguments,
-                    output,
-                    span,
-                );
+                let called = self.consuming_ranges(|| {
+                    self.std_call(
+                        StdCall {
+                            item: *item,
+                            impls: &call.proofs,
+                            layouts: call.layouts,
+                            caller: call.caller,
+                            site: call.site,
+                        },
+                        &arguments,
+                        output,
+                        span,
+                    )
+                });
                 // A call given nothing, such as `Vec::new()`, learns what it holds from the
                 // type it makes wherever nothing around it says.
                 if arguments.is_empty()
@@ -221,10 +224,15 @@ impl<'a> TsCodegen<'_, 'a> {
                         let Some(record) = self.trait_record(proof, span) else {
                             return self.js.undefined();
                         };
-                        return self.js.call(
-                            self.js.member(record, TraitMethod::Into.as_str()),
-                            self.operands(&arguments),
-                        );
+                        // An impl that tracks its caller takes the location the call hands.
+                        let mut values = self.operands(&arguments);
+                        values.extend(self.handed_caller(
+                            self.record_caller(proof, call.caller, call.site),
+                            span,
+                        ));
+                        return self
+                            .js
+                            .call(self.js.member(record, TraitMethod::Into.as_str()), values);
                     }
                     let Some(from) = proof
                         .nested
@@ -251,10 +259,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     let Some(record) = self.trait_record(from, span) else {
                         return self.js.undefined();
                     };
-                    self.js.call(
-                        self.js.member(record, TraitMethod::From.as_str()),
-                        self.operands(&arguments),
-                    )
+                    // `into` tracks its caller and hands its location to the `from` it calls.
+                    let mut values = self.operands(&arguments);
+                    values.extend(self.handed_caller(call.caller, span));
+                    self.js
+                        .call(self.js.member(record, TraitMethod::From.as_str()), values)
                 }
                 StdTraitMethodName::From
                 | StdTraitMethodName::Deref
@@ -351,38 +360,6 @@ impl<'a> TsCodegen<'_, 'a> {
         values
     }
 
-    /// The type arguments a call of a function of the crate writes out. One whose signature
-    /// names an associated type leaves them all to be inferred.
-    fn explicit_type_arguments(&self, call: &Call, symbol: SymbolId) -> Vec<TSType<'a>> {
-        let Some(declaration) = self.index.function(symbol) else {
-            return call
-                .type_arguments
-                .iter()
-                .map(|argument| self.compile_type(argument))
-                .collect();
-        };
-        let function = declaration.function;
-        if function_has_projection(function)
-            || !self
-                .bound_projections(declaration.parent_generics, &function.generics)
-                .is_empty()
-        {
-            return Vec::new();
-        }
-        let type_params = declaration
-            .parent_generics
-            .into_iter()
-            .flat_map(|generics| &generics.params)
-            .chain(&function.generics.params)
-            .filter(|param| matches!(param.kind, GenericParamKind::Type))
-            .count();
-        call.type_arguments
-            .iter()
-            .take(type_params)
-            .map(|argument| self.compile_type(argument))
-            .collect()
-    }
-
     /// A generic function of the crate as a value. One that is handed nothing for its generics
     /// is the function itself; any other is a function that hands them over.
     pub(super) fn function_value(&self, call: &Call, ty: &Type, span: SpanId) -> JsExpression<'a> {
@@ -390,7 +367,16 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.rejected(span, "rydshift: a function value that is not a function");
         };
         let handed = self.generic_arguments(call, *symbol, span);
-        if handed.is_empty() && call.caller != Some(CallerLocation::Handed) {
+        let has_glue_parameters = self.index.function(*symbol).is_some_and(|declaration| {
+            declaration
+                .parent_generics
+                .map(Self::glue_parameter_count)
+                .unwrap_or_default()
+                .saturating_add(Self::glue_parameter_count(&declaration.function.generics))
+                > 0
+        });
+        if handed.is_empty() && !has_glue_parameters && call.caller != Some(CallerLocation::Handed)
+        {
             return self.symbol(*symbol, span);
         }
         let Type::Function { params, output, .. } = ty else {
@@ -416,14 +402,10 @@ impl<'a> TsCodegen<'_, 'a> {
             .take(params.len())
             .map(|parameter| self.js.ident(&parameter.name))
             .chain(handed)
-            .chain(
-                (call.caller == Some(CallerLocation::Handed))
-                    .then(|| self.js.ident(&crate::locations::caller_parameter())),
-            )
             .collect();
         let called = self.js.call_typed(
             self.symbol(*symbol, span),
-            self.explicit_type_arguments(call, *symbol),
+            self.explicit_type_arguments(call, *symbol, params, output),
             values,
         );
         self.js.arrow(
@@ -445,36 +427,3 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 }
-
-fn function_has_projection(function: &rydshift_ir::item::Function) -> bool {
-    function
-        .parameter_types()
-        .iter()
-        .any(|ty| has_projection(ty))
-        || has_projection(&function.output)
-}
-
-fn has_projection(ty: &Type) -> bool {
-    match ty {
-        Type::Projection { .. } => true,
-        Type::Reference { pointee, .. } | Type::Slice(pointee) => has_projection(pointee),
-        Type::Tuple(types) | Type::Adt(_, types, _) | Type::Std(_, types) => {
-            types.iter().any(has_projection)
-        }
-        Type::Array { element, .. } => has_projection(element),
-        Type::Function { params, output, .. } => {
-            params.iter().any(has_projection) || has_projection(output)
-        }
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::TraitObject(_)
-        | Type::Host(_)
-        | Type::Parameter(_) => false,
-    }
-}
-

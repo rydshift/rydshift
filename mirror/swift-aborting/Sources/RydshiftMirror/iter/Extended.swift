@@ -11,6 +11,16 @@ public protocol ExtendWitness {
 }
 
 extension ExtendWitness {
+    /// Extends an object-backed value passed as its mutable reference. The object changes in
+    /// place; the local cell gives the protocol its uniform mutable-reference shape.
+    public static func extendObject<I, Witness0: IntoIteratorWitness>(
+        _ value: Value, _ iterable: I, _ witness0: Witness0.Type
+    ) where Witness0.Value == I, Witness0.Item == A {
+        var held = value
+        let place = MutRef(get: { held }, set: { held = $0 })
+        extend(place, iterable, witness0)
+    }
+
     /// Extends by one item through the impl's generic method. The temporary iterator owns the
     /// item until the impl takes it and drops it if the impl returns without taking it.
     public static func extendOne(

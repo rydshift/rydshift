@@ -15,14 +15,15 @@ const USAGE: &str = "usage:
   cargo rydshift package [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
                          [--backend <name>] [--islands] --name <name> [--specifier <specifier>]
                          --out <dir>
+  cargo rydshift island-toolchain --backend <name> --out <file.json>
   cargo rydshift install <crate> [--version <version> | --path <dir>]
 
-  `build`, `compile` and `package` run the driver; `rydshift-driver` without arguments says
-  what each does. `install` builds a back end's plugin with the driver's toolchain and lists
+  `build`, `compile`, `package` and `island-toolchain` run the driver; `rydshift-driver`
+  without arguments says what each does. `install` builds a back end's plugin with the driver's toolchain and lists
   it under RYDSHIFT_HOME, refusing one built against another rydshift_ir.";
 
 /// The commands the driver runs.
-const COMMANDS: [&str; 3] = ["build", "compile", "package"];
+const COMMANDS: [&str; 4] = ["build", "compile", "package", "island-toolchain"];
 
 fn main() -> ExitCode {
     let mut arguments: Vec<String> = std::env::args().skip(1).collect();

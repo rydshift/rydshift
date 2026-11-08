@@ -43,6 +43,9 @@ pub struct BodyResolver<'r, 'tcx> {
     pub(in crate::resolve) captured_places: Vec<CapturedPlace>,
     /// Each function value reified to a function pointer, whose shim reports the definition.
     pub(in crate::resolve) reified: FxHashSet<ExprId>,
+    /// Each function value handed to the standard library's function, and the trait of the `Fn`
+    /// family that function's bound calls it through.
+    pub(in crate::resolve) std_called: FxHashMap<ExprId, FnTrait>,
     /// Each place an assignment writes, which stays the place it names.
     pub(in crate::resolve) assigned: FxHashSet<ExprId>,
 }
@@ -92,6 +95,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             temporary_scopes: FxHashMap::default(),
             captured_places: Vec::new(),
             reified: FxHashSet::default(),
+            std_called: FxHashMap::default(),
             assigned: FxHashSet::default(),
         }
     }

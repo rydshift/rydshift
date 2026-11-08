@@ -2,6 +2,7 @@
 
 mod build;
 mod kept;
+mod promote;
 mod report;
 mod shared;
 
@@ -18,7 +19,8 @@ use crate::need::NeedSite;
 use crate::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 use build::build;
 use kept::{internal_methods, visible_types};
-use report::reported;
+use promote::promote_generic_callers;
+use report::{Refused, reported};
 use shared::{share_state, shared_state};
 
 /// Something in the crate the back end can neither express nor set aside.
@@ -326,6 +328,9 @@ pub fn select(
             );
         }
     }
+    if matches!(capabilities.islands, IslandSupport::Enabled(_)) {
+        promote_generic_callers(classification, &mut selection.set_aside);
+    }
     // A type that is set aside keeps its values in the island when there is one, and
     // translated code holds them by handles: whatever reaches the representation of one is
     // set aside with it. A static that holds state, once island code names it, takes what
@@ -350,6 +355,12 @@ pub fn select(
                 .collect();
             for owner in opaque
                 .iter()
+                .filter(|adt| {
+                    matches!(
+                        classification.handles.get(adt),
+                        Some(Ok(handle)) if matches!(&handle.hosting, HandleHosting::Local(_))
+                    )
+                })
                 .filter_map(|adt| classification.representations.get(adt))
                 .flat_map(BTreeMap::keys)
             {
@@ -379,6 +390,8 @@ pub fn select(
     };
     // Why each outermost item cannot be an island, for those that cannot.
     let mut refused: BTreeMap<SymbolId, CannotCross> = BTreeMap::new();
+    // The refused items another rejection already says why of.
+    let mut explained: BTreeSet<SymbolId> = BTreeSet::new();
     if let IslandSupport::Enabled(host) = &capabilities.islands {
         // Translated code sees a type that stays in the island when something translated has
         // a value of it or an island function gives one: until then, the methods of its
@@ -430,13 +443,15 @@ pub fn select(
             })
             .collect();
         follow(classification, &mut selection.set_aside);
-        selection.rejections.extend(shared_state(
+        let (shared, sharing) = shared_state(
             classification,
             &selection.set_aside,
             &refused,
             root_of,
             symbols,
-        ));
+        );
+        selection.rejections.extend(shared);
+        explained.extend(sharing);
         selection.rejections.extend(platform_calls(
             classification,
             &selection.set_aside,
@@ -463,7 +478,10 @@ pub fn select(
         capabilities,
         symbols,
         &unexpressed,
-        &refused,
+        &Refused {
+            reasons: &refused,
+            explained: &explained,
+        },
         &opaque,
         root_of,
     ));

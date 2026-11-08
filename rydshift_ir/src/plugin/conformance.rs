@@ -117,7 +117,8 @@ impl EntryNames {
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct Strategy {
-    pub package: String,
+    /// The suites built with it, by package.
+    pub packages: Vec<String>,
     /// What the build's output and reports are named for.
     pub suffix: String,
     pub settings: String,

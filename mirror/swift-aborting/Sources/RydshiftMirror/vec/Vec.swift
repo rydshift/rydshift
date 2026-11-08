@@ -36,6 +36,7 @@ public final class Vec<T> {
 
     /// `mem::swap` of two vectors.
     public func swap(with other: Vec<T>) {
+        if self === other { return }
         Swift.swap(&elements, &other.elements)
         Swift.swap(&growth, &other.growth)
         Swift.swap(&cap, &other.cap)

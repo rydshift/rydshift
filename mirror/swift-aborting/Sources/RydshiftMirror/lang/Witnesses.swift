@@ -108,6 +108,7 @@ public protocol CloneWitness {
     associatedtype Value
     static func clone(_ value: Value, at location: Location) -> Value
     static func cloneFrom(_ value: inout Value, _ source: Value, at location: Location)
+    static func cloneFrom(_ value: MutRef<Value>, _ source: Value, at location: Location)
 }
 
 extension CloneWitness {
@@ -118,6 +119,18 @@ extension CloneWitness {
         at location: Location
     ) {
         value = clone(source, at: location)
+    }
+
+    /// Calls an overridden `clone_from` through a Rust mutable reference, writing back even when
+    /// the override panics after changing the target.
+    public static func cloneFrom(
+        _ value: MutRef<Value>,
+        _ source: Value,
+        at location: Location
+    ) {
+        var held = value.value
+        defer { value.value = held }
+        cloneFrom(&held, source, at: location)
     }
 }
 

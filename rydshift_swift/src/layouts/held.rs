@@ -36,10 +36,18 @@ impl SwiftCodegen<'_> {
     pub(super) fn held(&self, layout: &ArgumentLayout, span: SpanId) -> Option<Held> {
         let index = match layout {
             ArgumentLayout::Known(known) => return Some(Held::Known(known.clone())),
-            ArgumentLayout::Composed(recipe) => {
+            ArgumentLayout::Composed(composed) => {
                 return self
-                    .composed_layout_kind(recipe, span)
+                    .composed_layout_kind(composed, span)
                     .map(|(kind, wanted)| Held::Composed { kind, wanted });
+            }
+            ArgumentLayout::Tabled(key) => {
+                return self
+                    .tabled_layout_kind(key, span)
+                    .map(|kind| Held::Composed {
+                        kind,
+                        wanted: Wanted::Always,
+                    });
             }
             ArgumentLayout::Unknown => return Some(Held::Unknown),
             ArgumentLayout::Requirement(position) => {

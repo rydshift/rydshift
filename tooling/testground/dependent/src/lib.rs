@@ -1,0 +1,6 @@
+//! The parity suite's cases that reach into crates the package depends on: two crates one of
+//! which depends on the other, a derive that runs on the host, a crate from crates.io beside a
+//! later version of it, and two crates of one name and version from different sources.
+
+pub mod deps_beside;
+pub mod reached;

@@ -10,7 +10,7 @@ use std::num::{NonZero, Saturating, Wrapping};
 use std::pin::Pin;
 use std::task::{Context, Waker};
 
-use probes::{DefaultProbe, NonEqProbe, Probe, site, tracked_body, tracked_value};
+use probes::{Converted, DefaultProbe, NonEqProbe, Probe, site, tracked_body, tracked_value};
 
 use super::record_caught;
 
@@ -113,6 +113,18 @@ fn non_zero_sites() -> io::Result<()> {
         let mut boxed = Box::pin(tracked_body());
         let mut context = Context::from_waker(Waker::noop());
         let _polled = Future::poll(Pin::new(&mut boxed), &mut context);
+    })?;
+    // `try_into` tracks no caller, so the `try_from` it calls reports the library's line; the
+    // infallible `try_from` calls `into`, which tracks, and hands its line to `from`.
+    site("tryIntoTryFrom", 11, 1, || {
+        let _converted: Result<Converted, ()> = NonEqProbe(0).try_into();
+    })?;
+    site("tryFromInto", 10, 1, || {
+        #[expect(
+            clippy::unnecessary_fallible_conversions,
+            reason = "the infallible `try_from` is the site whose location is recorded"
+        )]
+        let _converted = <Converted as TryFrom<Probe>>::try_from(Probe(0));
     })?;
     site("fnCall", 8, 1, || called_by_fn(tracked_value))?;
     site("fnMutCallMut", 8, 1, || called_by_fn_mut(tracked_value))?;
@@ -227,7 +239,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "boundClonedValue", "boundCloneValue", "boundEqValue", "nonZeroNegI8Overflow",
         "nonZeroNegI16Overflow", "nonZeroNegI32Overflow", "nonZeroNegI64Overflow",
         "nonZeroNegI128Overflow", "nonZeroNegIsizeOverflow", "floatClampF32", "floatClampF64",
-        "closureCloneCapture", "boolClamp", "futurePinPoll", "fnCall", "fnMutCallMut", "fnOnceCallOnce",
+        "closureCloneCapture", "boolClamp", "futurePinPoll", "tryIntoTryFrom", "tryFromInto", "fnCall", "fnMutCallMut", "fnOnceCallOnce",
         "iteratorMaxByKeyCompare", "iteratorMinByKeyCompare", "integerFromStrRadixI8",
         "integerFromStrRadixI16", "integerFromStrRadixI32", "integerFromStrRadixI64",
         "integerFromStrRadixI128", "integerFromStrRadixIsize", "integerFromStrRadixU8",

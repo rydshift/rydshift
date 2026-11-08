@@ -3,7 +3,7 @@ import { atMainThreadEnd } from "../process/main-thread-end.ts";
 import { FORMATTED, panic, panicReport, RustPanic } from "../lang/panic.ts";
 import { at, type Location } from "../lang/location.ts";
 import { CANNOT_BLOCK, canBlock } from "./blocking.ts";
-import { buffer, bytes, bytesOf, importedMemory, type MemoryLimits } from "./memory.ts";
+import { buffer, bytes, bytesOf, importedMemory, type MemoryLimits, place, wideSharedMemory } from "./memory.ts";
 import { persistentSpawner, Spawner, spawnFromProgram } from "./spawning.ts";
 import { control } from "./threads.ts";
 import { type Host, refuseToWait, wasiHost } from "./wasi.ts";
@@ -105,11 +105,12 @@ export async function instantiate(bytes: BufferSource): Promise<Instance> {
 /** The memory the threads of an island share, as large as `limits` asks, where they can run. */
 function sharedMemory(limits: MemoryLimits): WebAssembly.Memory {
 	if (!limits.shared || limits.maximum === undefined) throw new Error("the island imports a memory its threads cannot share");
+	if (!limits.wide) throw new Error("the island addresses its memory by 32 bits, and an island is compiled to address it by 64");
 	if (typeof SharedArrayBuffer === "undefined") {
 		throw new Error("an island that runs threads needs memory its threads share, which a page has only when it is cross-origin isolated: serve it with `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`");
 	}
 	if (typeof Worker === "undefined") throw new Error("an island that runs threads runs each in a worker, and there are no workers here");
-	return new WebAssembly.Memory({ initial: limits.initial, maximum: limits.maximum, shared: true });
+	return wideSharedMemory(limits.initial, limits.maximum);
 }
 
 /**
@@ -124,7 +125,7 @@ async function instantiateThreaded(module: WebAssembly.Module, limits: MemoryLim
 	// A thread that may not wait starts no thread: nothing of the island then waits on it.
 	const waits = canBlock();
 	const spawner = inProcess() || !waits ? new Spawner(shared, false) : await persistentSpawner(shared);
-	const spawn = (argument: number): number => {
+	const spawn = (argument: bigint): number => {
 		if (waits) return spawnFromProgram(spawner, argument);
 		refuseToWait(host);
 		return -NOT_SUPPORTED;
@@ -202,10 +203,10 @@ export async function claim(location: URL, key: string): Promise<Island> {
 function message(island: Island): string {
 	const length: unknown = entry(island, MESSAGE_LENGTH)();
 	const pointer: unknown = entry(island, MESSAGE)();
-	if (typeof length !== "number" || typeof pointer !== "number") {
+	if (typeof length !== "bigint" || typeof pointer !== "bigint") {
 		throw new Error("the island gave no message for a call that did not return");
 	}
-	return new TextDecoder("utf-8", { fatal: true }).decode(bytes(island.instance.memory, pointer, length));
+	return new TextDecoder("utf-8", { fatal: true }).decode(bytes(island.instance.memory, place(pointer), place(length)));
 }
 
 /** Where the island's last panic began, as its hook kept it: nothing where Rust gave none. */
@@ -214,11 +215,11 @@ function panicLocation(island: Island): Location | undefined {
 	const length: unknown = entry(island, LOCATION_FILE_LENGTH)();
 	const line: unknown = entry(island, LOCATION_LINE)();
 	const column: unknown = entry(island, LOCATION_COLUMN)();
-	if (typeof pointer !== "number" || typeof length !== "number" || typeof line !== "number" || typeof column !== "number") {
+	if (typeof pointer !== "bigint" || typeof length !== "bigint" || typeof line !== "number" || typeof column !== "number") {
 		throw new Error("the island gave no location for a call that panicked");
 	}
-	if (pointer === 0) return undefined;
-	const file = new TextDecoder("utf-8", { fatal: true }).decode(bytes(island.instance.memory, pointer, length));
+	if (pointer === 0n) return undefined;
+	const file = new TextDecoder("utf-8", { fatal: true }).decode(bytes(island.instance.memory, place(pointer), place(length)));
 	return at(file, line, column);
 }
 
@@ -274,11 +275,11 @@ function stopped(island: Island): never {
 	return abort();
 }
 
-/** A number the island gave for a place in its memory or a count of bytes there. */
+/** What the island gave for a place in its memory or a count of bytes there. */
 function address(island: Island, name: string, ...values: Scalar[]): number {
 	const answer: unknown = entry(island, name)(...values);
-	if (typeof answer !== "number") throw new Error(`the island's \`${name}\` gave ${typeof answer} where a number is`);
-	return answer >>> 0;
+	if (typeof answer !== "bigint") throw new Error(`the island's \`${name}\` gave ${typeof answer} where a big integer is`);
+	return place(answer);
 }
 
 /** What the arguments of a call that crosses as bytes are written into. */
@@ -300,7 +301,7 @@ export function send(island: Island, name: string, writer: Writer): Reader {
 /** Writes the bytes of a call's arguments where the island makes room for them. */
 function hand(island: Island, writer: Writer): undefined {
 	const bytes = written(writer);
-	const input = address(island, INPUT, bytes.length);
+	const input = address(island, INPUT, BigInt(bytes.length));
 	if (input === 0) throw new Error(`the island has no room for the ${bytes.length} bytes of a call's arguments`);
 	// The island may have grown its memory to make the room: the buffer is asked for now.
 	new Uint8Array(buffer(island.instance.memory, input + bytes.length), input, bytes.length).set(bytes);

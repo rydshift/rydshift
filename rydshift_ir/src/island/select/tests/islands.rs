@@ -389,13 +389,21 @@ fn what_is_written_in_an_item_only_island_code_names_goes_with_it() {
 #[test]
 fn what_translated_code_names_has_to_be_reached_through_an_export() {
     let refusal = "rydshift: raw pointers need an island, and `item9` cannot be one: it is generic";
-    // Item 5 is not set aside.
+    // Named only by items, its callers join the island and export it at their own types.
     let named = BTreeSet::from([Owner::Item(symbol_id(3)), Owner::Item(symbol_id(5))]);
-    let selection = select(&helper(Reach::Named(named)), &enabled(), &symbols());
-    assert_eq!(
-        selection.rejections,
-        vec![refused(Owner::Item(symbol_id(9)), 31, refusal)]
+    let mut promoted = helper(Reach::Named(named));
+    promoted.candidates.insert(
+        symbol_id(5),
+        Ok(declared(
+            takes(Scalar::Int(IntType::I32)),
+            "a.rs",
+            Position::End,
+        )),
     );
+    let selection = select(&promoted, &enabled(), &symbols());
+    assert_eq!(selection.rejections, Vec::new());
+    assert!(selection.set_aside.contains(&symbol_id(5)));
+    assert!(selection.islands.contains_key(&symbol_id(5)));
     // What a module names outside any item is translated with the module.
     let by_a_module = BTreeSet::from([Owner::Module(module_id(1))]);
     let selection = select(&helper(Reach::Named(by_a_module)), &enabled(), &symbols());

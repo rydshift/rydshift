@@ -2,6 +2,7 @@
 //! owns text or elements, or moves values into another shape.
 
 use oxc_ast::ast::Expression as JsExpression;
+use oxc_span::SPAN;
 use rydshift_ir::call::Proof;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
@@ -9,11 +10,11 @@ use rydshift_ir::std_sites::{CollectionsSite, LibrarySite};
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
-use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::option_result::OptionResultMethod;
 use super::super::runtime::vec::VecMethod;
+use super::super::{TsCodegen, index_number};
 use crate::types::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -35,13 +36,40 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(element) = cow_element(from, to) {
             return Ok(self.owned_cow(value, element, to, impls, layouts, span));
         }
-        // A tuple and an array of its parts are each an array of the same values.
-        if let (Type::Tuple(parts), Type::Array { element, .. })
-        | (Type::Array { element, .. }, Type::Tuple(parts)) = (from, to)
+        // Owned text takes the text a `Cow<str>` owns or borrows.
+        if matches!(from, Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str))
+            && (matches!(to, Type::Std(StdType::Box, held) if held.first() == Some(&Type::Str))
+                || matches!(to, Type::Std(StdType::String, _)))
+        {
+            return Ok(self
+                .js
+                .call(self.runtime_member(RuntimeValue::Cow, "intoText"), [value]));
+        }
+        // A tuple and an array of its parts contain the same values.
+        if let (Type::Tuple(parts), Type::Array { element, .. }) = (from, to)
             && !parts.is_empty()
             && parts.iter().all(|part| part == &**element)
         {
             return Ok(value);
+        }
+        if let (Type::Array { element, .. }, Type::Tuple(parts)) = (from, to)
+            && !parts.is_empty()
+            && parts.iter().all(|part| part == &**element)
+        {
+            // Each element is there, as the array's length says: read as its element's type.
+            let held = self.spill("array", value, from);
+            let fields = (0..parts.len()).map(|index| {
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Vec, VecMethod::IndexUnchecked.as_str()),
+                    [self.js.ident(&held), self.js.number(index_number(index))],
+                )
+            });
+            return Ok(JsExpression::new_ts_satisfies_expression(
+                SPAN,
+                self.js.array(fields),
+                self.compile_type(to),
+                &self.js,
+            ));
         }
         if let Type::Std(StdType::Rc, held) = to
             && held.first().is_some_and(|held| shares_owned(from, held))
@@ -168,7 +196,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Parameter(_)
             | Type::Projection { .. } => {
@@ -202,7 +230,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Parameter(_)
             | Type::Projection { .. } => clones,
@@ -275,7 +303,7 @@ fn shares_owned(from: &Type, held: &Type) -> bool {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => false,

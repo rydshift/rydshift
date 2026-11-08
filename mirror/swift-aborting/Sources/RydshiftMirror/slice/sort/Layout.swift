@@ -23,8 +23,7 @@ public protocol SortLayoutKind {
 
 /// The layout of a type generic code is handed, as a type: what its sorts read, the type's name,
 /// which `PhantomData`'s `Debug` writes, and its identity, which `Any` gives. The generated code
-/// declares one for each type it knows, and one for each it composes of what it is handed, which
-/// has no identity: a type whose identity is handed is handed whole.
+/// declares one for each type it knows and one for each it composes from what it is handed.
 public protocol TypeLayoutKind: SortLayoutKind, TypeName, TypeIdentity {
     static var discriminant: DiscriminantLayout { get }
 }

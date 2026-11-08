@@ -49,8 +49,8 @@ mod sides {
     }
 
     impl<In: 'static, Out: 'static> Worker<In, Out> {
-        /// Runs `entry` in a worker of its own, a public function of the crate named where the
-        /// worker is spawned. The build writes the worker's module beside the module of `entry`.
+        /// Runs `entry` in a worker of its own. The build writes a worker module beside the
+        /// spawning module for every named function this value can hold.
         #[cfg_attr(rydshift, rydshift_tool::web(runtime = "spawn_worker", throws))]
         pub fn spawn(
             scope: &Global,

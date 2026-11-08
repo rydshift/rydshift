@@ -5,7 +5,8 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
-use super::super::runtime::{RangeMethod, RuntimeValue};
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::scalars::RangeMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn range(&self, start: &Expression, end: &Expression) -> JsExpression<'a> {
@@ -31,8 +32,14 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Projection { .. }
             | Type::Std(_, _) => RangeMethod::Bounds,
         };
-        self.js.call(
+        let type_arguments = if method == RangeMethod::Chars {
+            Vec::new()
+        } else {
+            vec![self.compile_type(&start.ty)]
+        };
+        self.js.call_typed(
             self.runtime_member(RuntimeValue::Range, method.as_str()),
+            type_arguments,
             values,
         )
     }

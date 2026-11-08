@@ -1,6 +1,6 @@
 /// `Peekable`: the item `peek` took from the source, which `next` gives before the source's.
 public final class Peekable<Item>: Iter<Item> {
-    let source: Iter<Item>
+    var source: Iter<Item>
     /// What was peeked at: none where nothing was, and none inside where the source had ended.
     var peeked: Item??
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { describe as describeThrown } from "../src/browser/boundary.ts";
 import { callback, revoke } from "../src/browser/callback.ts";
-import { fromBytes, fromChar, fromEnumeration, fromRecord, fromSequence, optional, toBigint, toBytes, toNumber, toRecord } from "../src/browser/convert.ts";
+import { fromBigint, fromBytes, fromChar, fromEnumeration, fromRecord, fromSequence, isBuffer, isSequence, optional, toBigint, toBytes, toNumber, toRecord } from "../src/browser/convert.ts";
 import { detectGlobal, detectMember, detectStatic } from "../src/browser/detect.ts";
 import { detectArguments, type ProbedCall, type ProbeLevel } from "../src/browser/probe.ts";
 import { attempt, isDomException, isInstance } from "../src/browser/exceptions.ts";
@@ -51,6 +51,28 @@ describe("optional", () => {
 		expect(fromOptional(null)).toBeNull();
 		expect(fromOptional(undefined)).toBeNull();
 		expect(fromOptional(0)).toBe(1);
+	});
+});
+
+describe("isBuffer", () => {
+	it("tells a buffer and each view of one from any other value", () => {
+		const buffer = new ArrayBuffer(4);
+		expect(isBuffer(buffer)).toBe(true);
+		expect(isBuffer(new Uint8Array(buffer))).toBe(true);
+		expect(isBuffer(new DataView(buffer))).toBe(true);
+		expect(isBuffer([1, 2])).toBe(false);
+		expect(isBuffer({ byteLength: 4 })).toBe(false);
+		expect(isBuffer(null)).toBe(false);
+	});
+});
+
+describe("isSequence", () => {
+	it("tells an object a sequence is read from, and no primitive", () => {
+		expect(isSequence([1, 2])).toBe(true);
+		expect(isSequence(new Set([1]))).toBe(true);
+		expect(isSequence({ label: "a" })).toBe(false);
+		expect(isSequence("text")).toBe(false);
+		expect(isSequence(null)).toBe(false);
 	});
 });
 
@@ -118,6 +140,10 @@ describe("conversions", () => {
 		expect(toNumber(9_007_199_254_740_991n)).toBe(9_007_199_254_740_991);
 		expect(thrownBy(() => toNumber(9_007_199_254_740_993n))).toMatchObject({ message: "9007199254740993 is past what the platform holds exactly" });
 		expect(toBigint(42)).toBe(42n);
+		expect(fromBigint(-(2n ** 127n), true)).toBe(-(2n ** 127n));
+		expect(fromBigint(2n ** 128n - 1n, false)).toBe(2n ** 128n - 1n);
+		expect(thrownBy(() => fromBigint(2n ** 127n, true))).toMatchObject({ message: "the platform gave 170141183460469231731687303715884105728, which is past what a i128 holds" });
+		expect(thrownBy(() => fromBigint(-1n, false))).toMatchObject({ message: "the platform gave -1, which is past what a u128 holds" });
 		expect(thrownBy(() => toBigint(1.5))).toMatchObject({ message: "the platform gave 1.5, which is no integer" });
 	});
 

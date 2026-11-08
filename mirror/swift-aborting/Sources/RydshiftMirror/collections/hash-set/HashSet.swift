@@ -32,6 +32,7 @@ public final class HashSet<T, S> {
 
     /// `mem::swap` of two sets.
     public func swap(with other: HashSet<T, S>) {
+        if self === other { return }
         map.swap(with: other.map)
     }
 
@@ -67,13 +68,54 @@ public final class HashSet<T, S> {
         map.containsKey(value)
     }
 
+    public func containsBorrowed<
+        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ value: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type
+    ) -> Swift.Bool
+    where Borrowing.Value == T, Borrowing.Borrowed == Q, Hashing.Value == Q,
+        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    {
+        map.containsKeyBorrowed(value, borrowing, hashing, comparing, building)
+    }
+
     public func get(_ value: T) -> T? {
         map.getKeyValue(value).map { (entry: (T, ())) in entry.0 }
+    }
+
+    public func getBorrowed<
+        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ value: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type
+    ) -> T?
+    where Borrowing.Value == T, Borrowing.Borrowed == Q, Hashing.Value == Q,
+        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    {
+        map.getKeyValueBorrowed(value, borrowing, hashing, comparing, building)
+            .map { (entry: (T, ())) in entry.0 }
     }
 
     /// Whether the value was in the set, which drops the one it held.
     public func remove(_ value: T, _ drops: EntryDrops<T, ()> = .none) -> Swift.Bool {
         map.remove(value, drops) != nil
+    }
+
+    public func removeBorrowed<
+        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ value: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type,
+        _ drops: EntryDrops<T, ()> = .none
+    ) -> Swift.Bool
+    where Borrowing.Value == T, Borrowing.Borrowed == Q, Hashing.Value == Q,
+        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    {
+        map.removeBorrowed(value, borrowing, hashing, comparing, building, drops) != nil
     }
 
     public func take(_ value: T) -> T? {

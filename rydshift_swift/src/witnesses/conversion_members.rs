@@ -30,12 +30,14 @@ fn to_owned_adapter(value: SwiftType, owned: SwiftType) -> Declaration {
         generics: Vec::new(),
         params: vec![
             Param {
+                escaping: true,
                 label: None,
                 name: "value".to_owned(),
                 ty: value,
                 inout: false,
             },
             Param {
+                escaping: true,
                 label: None,
                 name: "_dropping".to_owned(),
                 ty: SwiftType::Named {
@@ -160,6 +162,7 @@ impl SwiftCodegen<'_> {
                     is_static: true,
                     generics: Vec::new(),
                     params: vec![Param {
+                        escaping: true,
                         label: None,
                         name: "owned".to_owned(),
                         ty: owned_ty,

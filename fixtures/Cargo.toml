@@ -7,6 +7,9 @@ publish = false
 [lib]
 
 # A fixture is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(rydshift)"] }
+
 [lints.clippy]
 allow_attributes = "deny"
 allow_attributes_without_reason = "deny"

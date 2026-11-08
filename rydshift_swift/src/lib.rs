@@ -194,7 +194,7 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// type's declaration and its inherent impls (`items/projected.rs`).
     pub(crate) held_projections: RefCell<Vec<(rydshift_ir::types::Type, swift::Type)>>,
     /// The glue of each type the module hands a witness, with the enum that drops a value of it.
-    pub(crate) drop_glues: RefCell<Vec<(rydshift_ir::types::Type, Declaration)>>,
+    pub(crate) drop_glues: RefCell<Vec<(rydshift_ir::types::Type, Option<Declaration>)>>,
     /// What the layouts the code being generated hands on are read in (`layouts.rs`).
     pub(crate) layouts: RefCell<layouts::LayoutScope>,
     /// The layouts a call of the trait method being met hands the member or the default that
@@ -212,7 +212,10 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The layouts the module hands on whole and composes, each a type of its own
     /// (`layouts/kinds.rs`).
     pub(crate) known_layouts: RefCell<Vec<rydshift_ir::layout::TypeLayout>>,
-    pub(crate) composed_layouts: RefCell<Vec<layouts::ComposedLayout>>,
+    pub(crate) composed_layouts: RefCell<Vec<layouts::ComposedKind>>,
+    /// The template and the number of atoms of each layout the module looks up in the program's
+    /// table (`ArgumentLayout::Tabled`), whose enum it declares once.
+    pub(crate) tabled_layouts: RefCell<Vec<(rydshift_ir::call::TypeIdentity, usize)>>,
     /// The modules the file names beside the runtime: frameworks, and what stands between
     /// them and the runtime.
     pub(crate) imports: RefCell<BTreeSet<String>>,
@@ -249,6 +252,7 @@ impl<'ir> SwiftCodegen<'ir> {
             type_identities: RefCell::new(Vec::new()),
             known_layouts: RefCell::new(Vec::new()),
             composed_layouts: RefCell::new(Vec::new()),
+            tabled_layouts: RefCell::new(Vec::new()),
             imports: RefCell::new(BTreeSet::new()),
             machines: RefCell::new(Vec::new()),
             machines_named: Cell::new(0),
@@ -278,12 +282,17 @@ impl<'ir> SwiftCodegen<'ir> {
         members.extend(self.const_value_declarations());
         members.extend(self.type_name_declarations());
         members.extend(self.type_identity_declarations());
+        let namespace = paths::namespace(self.module);
+        // The program's table names the layouts of the module's enums, which follow it.
+        let std_locations = match namespace.split_last() {
+            Some((_, [])) => self.std_locations_declaration(),
+            Some(_) | None => None,
+        };
         members.extend(self.layout_declarations());
         members.extend(self.machines.take());
-        let namespace = paths::namespace(self.module);
         let declaration = match namespace.split_last() {
             Some((name, [])) => {
-                members.extend(self.std_locations_declaration());
+                members.extend(std_locations);
                 Declaration::Namespace {
                     name: name.clone(),
                     members,
@@ -318,11 +327,13 @@ impl<'ir> SwiftCodegen<'ir> {
                 .chain(entry)
                 .collect(),
         };
+        let file = swift::holding_assigned_closures(file);
         // A program that aborts on a panic links the runtime that throws none.
         let file = match self.context.krate.program.panics {
             Panics::Throw => file,
             Panics::Abort | Panics::ImmediateAbort => swift::aborting(file),
         };
+        let file = swift::removing_unread(file);
         Some(OutputFile {
             path: paths::module_file(self.context.krate, self.module),
             code: swift::print_file(&file),

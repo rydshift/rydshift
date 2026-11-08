@@ -1,5 +1,16 @@
 // The memory an island compiled for threads imports: every thread's instance shares it, so
-// the host makes it, as large as the island asks, before any instance exists.
+// the host makes it, as large as the island asks, before any instance exists. An island's memory
+// is addressed by 64 bits, as a pointer is where its crate was analysed, so its places and sizes
+// are big integers wherever they cross into JavaScript.
+
+declare global {
+	namespace WebAssembly {
+		interface Memory {
+			/** A memory addressed by 64 bits grows by a count of pages given and said as big integers. */
+			grow(delta: bigint): bigint;
+		}
+	}
+}
 
 const HEADER = [0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00];
 const IMPORT_SECTION = 2;
@@ -10,16 +21,34 @@ const GLOBAL = 3;
 const TAG = 4;
 const HAS_MAXIMUM = 1;
 const SHARED = 2;
+const ADDRESSED_BY_64_BITS = 4;
 
 /** Where the memory an island imports comes from, as the island names it. */
 const MEMORY_MODULE = "env";
 const MEMORY_NAME = "memory";
 
-/** The size of a memory an island imports, in pages, and whether its threads share it. */
+/** The size of a memory an island imports, in pages, whether its threads share it, and whether it is addressed by 64 bits. */
 export interface MemoryLimits {
 	initial: number;
 	maximum: number | undefined;
 	shared: boolean;
+	wide: boolean;
+}
+
+/** What makes a memory addressed by 64 bits, which the platform's declarations do not know. */
+interface WideMemoryDescriptor {
+	initial: bigint;
+	maximum: bigint;
+	shared: boolean;
+	address: "i64";
+}
+
+/** The memory the threads of an island share, addressed by 64 bits, of `initial` pages and at most `maximum`. */
+export function wideSharedMemory(initial: number, maximum: number): WebAssembly.Memory {
+	const descriptor: WideMemoryDescriptor = { initial: BigInt(initial), maximum: BigInt(maximum), shared: true, address: "i64" };
+	const made: unknown = Reflect.construct(WebAssembly.Memory, [descriptor]);
+	if (!(made instanceof WebAssembly.Memory)) throw new Error("the platform made no memory of 64-bit addresses");
+	return made;
 }
 
 /** Reads a module's bytes from the start, trusting no length they give. */
@@ -35,12 +64,16 @@ class Cursor {
 		return value;
 	}
 
-	/** An unsigned LEB128 number of at most 32 bits. */
+	/**
+	 * An unsigned LEB128 number of at most 64 bits, as the limits of a memory addressed by 64
+	 * bits are, which is exact as a number only while it is safe.
+	 */
 	number(): number {
 		let value = 0;
-		for (let shift = 0; shift < 35; shift += 7) {
+		for (let shift = 0; shift < 70; shift += 7) {
 			const byte = this.byte();
 			value += (byte & 0x7f) * 2 ** shift;
+			if (!Number.isSafeInteger(value)) throw new Error("a number in the island's bytes is larger than the host reads exactly");
 			if ((byte & 0x80) === 0) return value;
 		}
 		throw new Error("a number in the island's bytes takes more bytes than any number does");
@@ -62,7 +95,7 @@ class Cursor {
 		const flags = this.byte();
 		const initial = this.number();
 		const maximum = (flags & HAS_MAXIMUM) === 0 ? undefined : this.number();
-		return { initial, maximum, shared: (flags & SHARED) !== 0 };
+		return { initial, maximum, shared: (flags & SHARED) !== 0, wide: (flags & ADDRESSED_BY_64_BITS) !== 0 };
 	}
 }
 
@@ -113,8 +146,14 @@ export function importedMemory(bytes: Uint8Array): MemoryLimits | undefined {
  * length: growing it by nothing gives the buffer as large as the memory is.
  */
 export function buffer(memory: WebAssembly.Memory, end: number): ArrayBuffer {
-	if (memory.buffer.byteLength < end) memory.grow(0);
+	if (memory.buffer.byteLength < end) memory.grow(0n);
 	return memory.buffer;
+}
+
+/** A place or a size in an island's memory, which it gives as a big integer, as a number. */
+export function place(value: bigint): number {
+	if (value < 0n || value > BigInt(Number.MAX_SAFE_INTEGER)) throw new RangeError(`the island gave ${value} for a place in its memory`);
+	return Number(value);
 }
 
 /**

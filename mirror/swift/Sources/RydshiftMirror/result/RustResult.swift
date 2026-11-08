@@ -39,6 +39,28 @@ public enum RustResult<T, E> {
 }
 
 extension RustResult {
+    /// A `ControlFlow` this result holds: `Continue` or `Break` and what it holds, as a tuple
+    /// struct, its first case `Continue` as the type's first variant.
+    public enum ControlFlowDebug<Held: DebugWitness, Failure: DebugWitness>: DebugWitness
+    where Held.Value == T, Failure.Value == E {
+        public typealias Value = RustResult<T, E>
+
+        public static func fmt(_ value: RustResult<T, E>, _ formatter: Formatter) throws(Panic)
+            -> FmtResult
+        {
+            switch value {
+            case .ok(let held):
+                return try Formatter.debugTuple(
+                    formatter, Str("Continue"),
+                    [DynDebug { (inner: Formatter) throws(Panic) in try Held.fmt(held, inner) }])
+            case .err(let failure):
+                return try Formatter.debugTuple(
+                    formatter, Str("Break"),
+                    [DynDebug { (inner: Formatter) throws(Panic) in try Failure.fmt(failure, inner) }])
+            }
+        }
+    }
+
     /// `Ok` or `Err` and what it holds, as a tuple struct.
     public enum Debug<Held: DebugWitness, Failure: DebugWitness>: DebugWitness
     where Held.Value == T, Failure.Value == E {

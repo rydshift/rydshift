@@ -22,14 +22,22 @@ Threads are islands (`whitepaper.md` §5.16). Anything of `std::thread` but a th
 statics, `yield_now` and `panicking`, and anything of the channels of `std::sync::mpsc`,
 `Condvar` and `Barrier`, which only block on one thread, is a need of its own, so a function that spawns, joins,
 sleeps or asks which thread it is on is set aside, as is a type that holds a `JoinHandle`. An
-island with any of them is compiled for `wasm32-wasip1-threads`: atomics, and a memory the
+island with any of them is compiled for `wasm64-wasip1-threads`: atomics, and a memory the
 island imports instead of exporting. Every `Arc`, `Mutex`, channel and atomic is then the one
 value Rust says it is, in the one memory every thread has, and a crate built on them, Rayon
 included, runs as itself. A program's island holds what its crates set aside, so one crate
 with threads compiles the program's island for them.
 
+rustc's WebAssembly targets have no atomics of 128 bits, so the target an island is compiled for
+declares them (`driver/island/toolchain/spec.rs`, and `driver/island/target.rs` for a target of
+rustc's own). LLVM makes each operation of an
+`AtomicU128` or `AtomicI128` a call of an `__atomic_*_16` function, which the island's support
+implements behind one lock in the shared memory (`mirror/island/src/wide_atomics.rs`), each
+crate of the island writing them weakly. An operation behind a lock is as indivisible and as
+ordered as Rust says an atomic's is.
+
 The runtime reads the size of that memory from the island's import section and makes it
-shared, before any instance exists. A thread is `wasi-threads`' `thread-spawn`: a worker of
+shared and addressed by 64 bits, before any instance exists. A thread is `wasi-threads`' `thread-spawn`: a worker of
 the runtime's (`island/thread.ts`) instantiates the same module over the same memory and calls
 `wasi_thread_start` with the thread's id. Only the program's instance runs `_initialize`. A
 memory one thread grew is not yet as large in another's view of it, so every read the host

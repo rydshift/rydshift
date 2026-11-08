@@ -1,13 +1,14 @@
 //! The witnesses of the standard library's impls: the runtime's, by the type they are of.
 
-use rydshift_ir::call::Proof;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use self::plain::Plain;
+use self::runtime_values::RuntimeValueKind;
 use super::shared::Shared;
 use super::values::Valued;
 use super::{Witnessed, runtime_type};
@@ -18,8 +19,13 @@ use crate::types;
 
 mod errors;
 mod iterator_debug;
+mod pin;
 mod plain;
 mod references;
+mod runtime_values;
+mod sequences;
+
+use self::sequences::{cow_text_equality, sequence_witness};
 
 impl SwiftCodegen<'_> {
     /// The witness of the impl of `witnessed` the standard library has for `ty`, whose nested
@@ -72,6 +78,18 @@ impl SwiftCodegen<'_> {
             return Some(iterator);
         }
         Some(match ty {
+            Type::Std(StdType::FmtArguments, _) => {
+                return self.runtime_value_witness(RuntimeValueKind::Arguments, witnessed, span);
+            }
+            Type::Std(StdType::PanicLocation, _) => {
+                return self.runtime_value_witness(RuntimeValueKind::Location, witnessed, span);
+            }
+            Type::Std(StdType::Waker, _) => {
+                return self.runtime_value_witness(RuntimeValueKind::Waker, witnessed, span);
+            }
+            Type::Std(StdType::Context, _) => {
+                return self.runtime_value_witness(RuntimeValueKind::Context, witnessed, span);
+            }
             Type::Reference { .. } => return self.reference_witness(witnessed, ty, proof, span),
             Type::Int(_) if witnessed == Witnessed::Hasher => return absent(),
             Type::Int(int) => SwiftType::Named {
@@ -84,6 +102,12 @@ impl SwiftCodegen<'_> {
             Type::Str => self.primitive_witness(Runtime::Str, ty, witnessed, span)?,
             Type::Unit => self.primitive_witness(Runtime::Unit, ty, witnessed, span)?,
             Type::Never => return plain(Plain::Never),
+            Type::TraitObject(object)
+                if object.trait_id == TraitId::Std(StdTrait::Any)
+                    && witnessed == Witnessed::Format(FmtTrait::Debug) =>
+            {
+                runtime_type(Runtime::DynAny, Vec::new()).member("Debug", Vec::new())
+            }
             Type::TraitObject(_) => {
                 self.error(
                     span,
@@ -213,6 +237,32 @@ impl SwiftCodegen<'_> {
                 Witnessed::Format(_) | Witnessed::Ord | Witnessed::Hash | Witnessed::Hasher => {
                     return absent();
                 }
+            },
+            // A `ControlFlow` is held as a result, whose derives it shares but its `Debug`'s names.
+            Type::Std(StdType::ControlFlow, arguments) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::Hash => {
+                    let mut parts = Vec::new();
+                    for part in arguments {
+                        parts.push(self.swift_type(part, Some(span))?);
+                    }
+                    let member = if witnessed == Witnessed::Format(FmtTrait::Debug) {
+                        "ControlFlowDebug"
+                    } else {
+                        name
+                    };
+                    // The type holds `Continue`'s argument first; the impl's proofs name `Break`'s.
+                    Runtime::RustResult
+                        .ty(parts)
+                        .member(member, vec![nested(1)?, nested(0)?])
+                }
+                Witnessed::Format(_)
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hasher => return absent(),
             },
             Type::Std(StdType::Result, arguments) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
@@ -387,6 +437,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Cow, _) => {
                 return self.value_witness(Valued::Cow, witnessed, ty, proof, span);
             }
+            Type::Std(StdType::Pin, arguments) => {
+                return self.pin_witness(witnessed, arguments, proof, span);
+            }
             // A plain value's: of time, an error's, an ordering's, a thread's and what threads
             // wait on and hand each other.
             Type::Std(std_type, _) if let Some(kind) = Plain::of(*std_type) => return plain(kind),
@@ -417,17 +470,41 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::PoisonError | StdType::TryLockError, _) => {
                 return shared(Shared::LockError);
             }
-            // A `ManuallyDrop` is the value it holds, written inside its name.
-            Type::Std(StdType::ManuallyDrop, held)
-                if witnessed == Witnessed::Format(FmtTrait::Debug)
-                    && let Some(inner) = held.first() =>
-            {
-                runtime_type(
-                    Runtime::ManuallyDrop,
-                    vec![self.swift_type(inner, Some(span))?],
-                )
-                .member(name, vec![nested(0)?])
-            }
+            // A `ManuallyDrop` is the value it holds. Only `Debug` writes the wrapper.
+            Type::Std(StdType::ManuallyDrop, held) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug) if let Some(inner) = held.first() => {
+                    runtime_type(
+                        Runtime::ManuallyDrop,
+                        vec![self.swift_type(inner, Some(span))?],
+                    )
+                    .member(name, vec![nested(0)?])
+                }
+                Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash => nested(0)?,
+                Witnessed::Format(_) | Witnessed::Hasher => return absent(),
+            },
+            // An `UnsafeCell` is the value it holds, and shows none of it.
+            Type::Std(StdType::UnsafeCell, held) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug) if let Some(inner) = held.first() => {
+                    runtime_type(
+                        Runtime::UnsafeCell,
+                        vec![self.swift_type(inner, Some(span))?],
+                    )
+                    .member(name, Vec::new())
+                }
+                Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash
+                | Witnessed::Format(_)
+                | Witnessed::Hasher => return absent(),
+            },
             Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Tuple(_)
@@ -436,43 +513,5 @@ impl SwiftCodegen<'_> {
             | Type::Std(..)
             | Type::Host(_) => return unsupported(),
         })
-    }
-}
-
-/// The runtime's witness of `PartialEq` between a `Cow` of `str` and text of another type, `str`
-/// or a `String`, either side first, where `proof` is one.
-fn cow_text_equality(proof: &Proof) -> Option<&'static str> {
-    let own = proof.trait_ref.self_ty.peel_references();
-    let other = proof.trait_ref.arguments.first()?.peel_references();
-    let text_cow = |ty: &Type| matches!(ty, Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str));
-    let string = |ty: &Type| matches!(ty, Type::Std(StdType::String, _));
-    if text_cow(own) && *other == Type::Str {
-        Some("EqStr")
-    } else if text_cow(own) && string(other) {
-        Some("EqString")
-    } else if *own == Type::Str && text_cow(other) {
-        Some("StrEq")
-    } else if string(own) && text_cow(other) {
-        Some("StringEq")
-    } else {
-        None
-    }
-}
-
-/// The name of the witness of `witnessed` of a sequence: one of `PartialEq` by the shape of what
-/// it is compared with, which is a vector, an array or a slice of the same shape otherwise.
-fn sequence_witness(witnessed: Witnessed, proof: &Proof) -> &'static str {
-    if witnessed != Witnessed::PartialEq {
-        return witnessed.name();
-    }
-    let compared = proof.trait_ref.arguments.first().map(Type::peel_references);
-    let own = proof.trait_ref.self_ty.peel_references();
-    match compared {
-        Some(Type::Array { .. }) if !matches!(own, Type::Array { .. }) => "PartialEqArray",
-        Some(Type::Slice(_)) if !matches!(own, Type::Slice(_)) => "PartialEqSlice",
-        Some(Type::Std(StdType::Vec, _)) if !matches!(own, Type::Std(StdType::Vec, _)) => {
-            "PartialEqVec"
-        }
-        Some(_) | None => "PartialEq",
     }
 }

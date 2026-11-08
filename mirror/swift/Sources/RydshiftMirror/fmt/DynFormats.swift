@@ -1,5 +1,5 @@
 /// A trait object of a formatting trait other than `Debug` or `Display`.
-private protocol DynFormat {
+public protocol DynFormat {
     var render: (Formatter) throws(Panic) -> FmtResult { get }
     var glue: () throws(Panic) -> Void { get }
 }
@@ -9,8 +9,8 @@ extension DynFormat {
 }
 
 public struct DynOctal: DynFormat {
-    let render: (Formatter) throws(Panic) -> FmtResult
-    let glue: () throws(Panic) -> Void
+    public let render: (Formatter) throws(Panic) -> FmtResult
+    public let glue: () throws(Panic) -> Void
     public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
         self.render = render
         self.glue = glue
@@ -24,8 +24,8 @@ public struct DynOctal: DynFormat {
 }
 
 public struct DynLowerHex: DynFormat {
-    let render: (Formatter) throws(Panic) -> FmtResult
-    let glue: () throws(Panic) -> Void
+    public let render: (Formatter) throws(Panic) -> FmtResult
+    public let glue: () throws(Panic) -> Void
     public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
         self.render = render
         self.glue = glue
@@ -39,8 +39,8 @@ public struct DynLowerHex: DynFormat {
 }
 
 public struct DynUpperHex: DynFormat {
-    let render: (Formatter) throws(Panic) -> FmtResult
-    let glue: () throws(Panic) -> Void
+    public let render: (Formatter) throws(Panic) -> FmtResult
+    public let glue: () throws(Panic) -> Void
     public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
         self.render = render
         self.glue = glue
@@ -54,8 +54,8 @@ public struct DynUpperHex: DynFormat {
 }
 
 public struct DynBinary: DynFormat {
-    let render: (Formatter) throws(Panic) -> FmtResult
-    let glue: () throws(Panic) -> Void
+    public let render: (Formatter) throws(Panic) -> FmtResult
+    public let glue: () throws(Panic) -> Void
     public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
         self.render = render
         self.glue = glue
@@ -69,8 +69,8 @@ public struct DynBinary: DynFormat {
 }
 
 public struct DynLowerExp: DynFormat {
-    let render: (Formatter) throws(Panic) -> FmtResult
-    let glue: () throws(Panic) -> Void
+    public let render: (Formatter) throws(Panic) -> FmtResult
+    public let glue: () throws(Panic) -> Void
     public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
         self.render = render
         self.glue = glue
@@ -84,14 +84,29 @@ public struct DynLowerExp: DynFormat {
 }
 
 public struct DynUpperExp: DynFormat {
-    let render: (Formatter) throws(Panic) -> FmtResult
-    let glue: () throws(Panic) -> Void
+    public let render: (Formatter) throws(Panic) -> FmtResult
+    public let glue: () throws(Panic) -> Void
     public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
         self.render = render
         self.glue = glue
     }
     public enum UpperExp: UpperExpWitness {
         public typealias Value = DynUpperExp
+        public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try value.render(formatter)
+        }
+    }
+}
+
+public struct DynPointer: DynFormat {
+    public let render: (Formatter) throws(Panic) -> FmtResult
+    public let glue: () throws(Panic) -> Void
+    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
+        self.render = render
+        self.glue = glue
+    }
+    public enum Pointer: PointerWitness {
+        public typealias Value = DynPointer
         public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try value.render(formatter)
         }

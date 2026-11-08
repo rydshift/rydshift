@@ -55,15 +55,17 @@ pub(super) fn share_state(classification: &Classification, set_aside: &mut BTree
 
 /// A static that holds state, and that both set-aside items and translated code name: code of
 /// a module, which cannot be set aside, or an item that cannot be an island function. Each
-/// side would hold a copy of its own, where the program has one.
+/// side would hold a copy of its own, where the program has one. Gives the rejections, and the
+/// refused items they say why of.
 pub(super) fn shared_state(
     classification: &Classification,
     set_aside: &BTreeSet<SymbolId>,
     refused: &BTreeMap<SymbolId, CannotCross>,
     root_of: impl Fn(SymbolId) -> SymbolId,
     symbols: &SymbolTable,
-) -> Vec<Rejection> {
+) -> (Vec<Rejection>, BTreeSet<SymbolId>) {
     let mut rejections = Vec::new();
+    let mut explained = BTreeSet::new();
     for (static_item, named) in &classification.stateful {
         let in_island = set_aside.contains(static_item)
             || named
@@ -79,7 +81,10 @@ pub(super) fn shared_state(
             let reason = match by {
                 Owner::Module(_) => None,
                 Owner::Item(item) => match refused.get(&root_of(*item)) {
-                    Some(reason) => Some((*item, reason)),
+                    Some(reason) => {
+                        explained.insert(root_of(*item));
+                        Some((*item, reason))
+                    }
                     None => continue,
                 },
             };
@@ -106,5 +111,5 @@ pub(super) fn shared_state(
             });
         }
     }
-    rejections
+    (rejections, explained)
 }

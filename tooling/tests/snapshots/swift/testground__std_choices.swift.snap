@@ -1,0 +1,2412 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum std_choices {
+        public struct Ranked {
+            public var held: crate.kit.Brittle
+
+            public var rank: Swift.UInt8
+
+            public init(held: crate.kit.Brittle, rank: Swift.UInt8) {
+                self.held = held
+                self.rank = rank
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                try crate.kit.Brittle._drop(value.held)
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.std_choices.Ranked
+
+            public static func fmt(_ this: crate.std_choices.Ranked, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.kit.Brittle = this.held
+                let value_1: Swift.UInt8 = this.rank
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Ranked"), [(RydshiftMirror.Str("held"), RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.kit.impl10.fmt(value, formatter)
+                })), (RydshiftMirror.Str("rank"), RydshiftMirror.DynDebug({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Debug.fmt(value_1, formatter_1)
+                }))])
+            }
+        }
+
+        public static func quiet(_ name: RydshiftMirror.Str, _ rank: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.std_choices.Ranked {
+            let operand: Swift.Optional<crate.kit.Brittle> = .`some`(try crate.kit.Brittle.quiet(name))
+            return crate.std_choices.Ranked(held: operand!, rank: rank)
+        }
+
+        public static func panicking(_ name: RydshiftMirror.Str, _ rank: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.std_choices.Ranked {
+            let operand: Swift.Optional<crate.kit.Brittle> = .`some`(try crate.kit.Brittle.panicking(name))
+            return crate.std_choices.Ranked(held: operand!, rank: rank)
+        }
+
+        public enum impl1: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.std_choices.Ranked
+
+            public typealias Other = crate.std_choices.Ranked
+
+            public static func eq(_ this: crate.std_choices.Ranked, _ other: crate.std_choices.Ranked, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.std_choices.Ranked, _ other: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return this.rank == other.rank
+            }
+        }
+
+        public enum impl3: RydshiftMirror.PartialOrdWitness {
+            public typealias Value = crate.std_choices.Ranked
+
+            public typealias Other = crate.std_choices.Ranked
+
+            public static func partialCmp(_ this: crate.std_choices.Ranked, _ other: crate.std_choices.Ranked, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
+                return try Self.partialCmp(this, other)
+            }
+
+            public static func partialCmp(_ this: crate.std_choices.Ranked, _ other: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
+                return Swift.Optional<RydshiftMirror.Ordering>.`some`(try crate.std_choices.impl4.cmp(this, other))
+            }
+        }
+
+        public enum impl4: RydshiftMirror.OrdWitness {
+            public typealias Value = crate.std_choices.Ranked
+
+            public typealias Comparing = crate.std_choices.impl3
+
+            public static func cmp(_ this: crate.std_choices.Ranked, _ other: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.Str, RydshiftMirror.Str) = (this.held.name, other.held.name)
+                    let value_1: RydshiftMirror.Str = args.0
+                    let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    })
+                    let value_2: RydshiftMirror.Str = args.1
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_2, formatter_1)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("compare "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" with "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                if (this.rank == (99 as Swift.UInt8)) || (other.rank == (99 as Swift.UInt8)) {
+                    do {
+                        var value_4: RydshiftMirror.Arguments
+                        let args_2: (RydshiftMirror.Str, RydshiftMirror.Str) = (this.held.name, other.held.name)
+                        let value_5: RydshiftMirror.Str = args_2.0
+                        let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Str.Display.fmt(value_5, formatter_2)
+                        })
+                        let value_6: RydshiftMirror.Str = args_2.1
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [value_7, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Str.Display.fmt(value_6, formatter_3)
+                        })]
+                        value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("comparing "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" with "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_3)
+                        try RydshiftMirror.Panics.raise(value_4, at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (51 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    }
+                }
+                return try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp(this.rank, other.rank)
+            }
+        }
+
+        public struct Holder {
+            public var _0: crate.kit.Brittle
+
+            public init(_ _0: crate.kit.Brittle) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                try crate.kit.Brittle._drop(value._0)
+            }
+        }
+
+        public enum impl5: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.std_choices.Holder
+
+            public static func clone(_ this: crate.std_choices.Holder, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.std_choices.Holder {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.std_choices.Holder) throws(RydshiftMirror.Panic) -> crate.std_choices.Holder {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.std_choices.Holder, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.std_choices.Holder {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.std_choices.Holder) throws(RydshiftMirror.Panic) -> crate.std_choices.Holder {
+                return crate.std_choices.Holder(try crate.kit.impl19.clone(this._0))
+            }
+        }
+
+        public static func choices() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var temporary: Swift.Optional<crate.std_choices.Ranked> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value: RydshiftMirror.Arguments
+                    var operand: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("max low"), (1 as Swift.UInt8)))
+                    var value_1: crate.std_choices.Ranked
+                    do throws(RydshiftMirror.Panic) {
+                        value_1 = try crate.std_choices.quiet(RydshiftMirror.Str("max high"), (2 as Swift.UInt8))
+                    } catch let panic {
+                        RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped) = operand {
+                                operand = nil
+                                try crate.std_choices.Ranked._drop(dropped)
+                            }
+                        })
+                        throw panic
+                    }
+                    let value_2 = operand!
+                    let value_3 = value_1
+                    let less: Swift.Bool
+                    do throws(RydshiftMirror.Panic) {
+                        less = try crate.std_choices.impl4.Comparing.lt(value_3, value_2, at: RydshiftMirror.StdLocations.current.library.ordMaxCompare)
+                    } catch let panic_1 {
+                        RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.std_choices.Ranked._drop(value_3)
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.std_choices.Ranked._drop(value_2)
+                                })
+                                throw dropping
+                            }
+                            try crate.std_choices.Ranked._drop(value_2)
+                        })
+                        throw panic_1
+                    }
+                    let chosen: crate.std_choices.Ranked
+                    if less {
+                        try crate.std_choices.Ranked._drop(value_3)
+                        chosen = value_2
+                    } else {
+                        try crate.std_choices.Ranked._drop(value_2)
+                        chosen = value_3
+                    }
+                    temporary = .`some`(chosen)
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary!.held.name)
+                    let value_4: RydshiftMirror.Str = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_4, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("max gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                } catch let panic_2 {
+                    RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_1) = temporary {
+                            temporary = nil
+                            try crate.std_choices.Ranked._drop(dropped_1)
+                        }
+                    })
+                    throw panic_2
+                }
+                if case .`some`(let dropped_1) = temporary {
+                    temporary = nil
+                    try crate.std_choices.Ranked._drop(dropped_1)
+                }
+            }
+            do {
+                var temporary_1: Swift.Optional<crate.std_choices.Ranked> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_5: RydshiftMirror.Arguments
+                    var operand_2: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("max first"), (1 as Swift.UInt8)))
+                    var value_6: crate.std_choices.Ranked
+                    do throws(RydshiftMirror.Panic) {
+                        value_6 = try crate.std_choices.quiet(RydshiftMirror.Str("max second"), (1 as Swift.UInt8))
+                    } catch let panic_3 {
+                        RydshiftMirror.Panics.unwinding(panic_3, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_2) = operand_2 {
+                                operand_2 = nil
+                                try crate.std_choices.Ranked._drop(dropped_2)
+                            }
+                        })
+                        throw panic_3
+                    }
+                    let value_7 = operand_2!
+                    let value_8 = value_6
+                    let less_1: Swift.Bool
+                    do throws(RydshiftMirror.Panic) {
+                        less_1 = try crate.std_choices.impl4.Comparing.lt(value_8, value_7, at: RydshiftMirror.StdLocations.current.library.ordMaxCompare)
+                    } catch let panic_4 {
+                        RydshiftMirror.Panics.unwinding(panic_4, { () throws(RydshiftMirror.Panic) -> () in
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.std_choices.Ranked._drop(value_8)
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.std_choices.Ranked._drop(value_7)
+                                })
+                                throw dropping
+                            }
+                            try crate.std_choices.Ranked._drop(value_7)
+                        })
+                        throw panic_4
+                    }
+                    let chosen_1: crate.std_choices.Ranked
+                    if less_1 {
+                        try crate.std_choices.Ranked._drop(value_8)
+                        chosen_1 = value_7
+                    } else {
+                        try crate.std_choices.Ranked._drop(value_7)
+                        chosen_1 = value_8
+                    }
+                    temporary_1 = .`some`(chosen_1)
+                    let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_1!.held.name)
+                    let value_9: RydshiftMirror.Str = args_2._0
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_9, formatter_1)
+                    })]
+                    value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("max of equals gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                    try RydshiftMirror.Io.print(value_5)
+                } catch let panic_5 {
+                    RydshiftMirror.Panics.unwinding(panic_5, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_3) = temporary_1 {
+                            temporary_1 = nil
+                            try crate.std_choices.Ranked._drop(dropped_3)
+                        }
+                    })
+                    throw panic_5
+                }
+                if case .`some`(let dropped_3) = temporary_1 {
+                    temporary_1 = nil
+                    try crate.std_choices.Ranked._drop(dropped_3)
+                }
+            }
+            do {
+                var temporary_2: Swift.Optional<crate.std_choices.Ranked> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_10: RydshiftMirror.Arguments
+                    var operand_4: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("min low"), (1 as Swift.UInt8)))
+                    var value_11: crate.std_choices.Ranked
+                    do throws(RydshiftMirror.Panic) {
+                        value_11 = try crate.std_choices.quiet(RydshiftMirror.Str("min high"), (2 as Swift.UInt8))
+                    } catch let panic_6 {
+                        RydshiftMirror.Panics.unwinding(panic_6, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_4) = operand_4 {
+                                operand_4 = nil
+                                try crate.std_choices.Ranked._drop(dropped_4)
+                            }
+                        })
+                        throw panic_6
+                    }
+                    let value_12 = operand_4!
+                    let value_13 = value_11
+                    let less_2: Swift.Bool
+                    do throws(RydshiftMirror.Panic) {
+                        less_2 = try crate.std_choices.impl4.Comparing.lt(value_13, value_12, at: RydshiftMirror.StdLocations.current.library.ordMinCompare)
+                    } catch let panic_7 {
+                        RydshiftMirror.Panics.unwinding(panic_7, { () throws(RydshiftMirror.Panic) -> () in
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.std_choices.Ranked._drop(value_13)
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.std_choices.Ranked._drop(value_12)
+                                })
+                                throw dropping
+                            }
+                            try crate.std_choices.Ranked._drop(value_12)
+                        })
+                        throw panic_7
+                    }
+                    let chosen_2: crate.std_choices.Ranked
+                    if less_2 {
+                        try crate.std_choices.Ranked._drop(value_12)
+                        chosen_2 = value_13
+                    } else {
+                        try crate.std_choices.Ranked._drop(value_13)
+                        chosen_2 = value_12
+                    }
+                    temporary_2 = .`some`(chosen_2)
+                    let args_4: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_2!.held.name)
+                    let value_14: RydshiftMirror.Str = args_4._0
+                    let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_14, formatter_2)
+                    })]
+                    value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("min gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                    try RydshiftMirror.Io.print(value_10)
+                } catch let panic_8 {
+                    RydshiftMirror.Panics.unwinding(panic_8, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_5) = temporary_2 {
+                            temporary_2 = nil
+                            try crate.std_choices.Ranked._drop(dropped_5)
+                        }
+                    })
+                    throw panic_8
+                }
+                if case .`some`(let dropped_5) = temporary_2 {
+                    temporary_2 = nil
+                    try crate.std_choices.Ranked._drop(dropped_5)
+                }
+            }
+            do {
+                var temporary_3: Swift.Optional<crate.std_choices.Ranked> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_15: RydshiftMirror.Arguments
+                    var operand_6: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("min first"), (1 as Swift.UInt8)))
+                    var value_16: crate.std_choices.Ranked
+                    do throws(RydshiftMirror.Panic) {
+                        value_16 = try crate.std_choices.quiet(RydshiftMirror.Str("min second"), (1 as Swift.UInt8))
+                    } catch let panic_9 {
+                        RydshiftMirror.Panics.unwinding(panic_9, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_6) = operand_6 {
+                                operand_6 = nil
+                                try crate.std_choices.Ranked._drop(dropped_6)
+                            }
+                        })
+                        throw panic_9
+                    }
+                    let value_17 = operand_6!
+                    let value_18 = value_16
+                    let less_3: Swift.Bool
+                    do throws(RydshiftMirror.Panic) {
+                        less_3 = try crate.std_choices.impl4.Comparing.lt(value_18, value_17, at: RydshiftMirror.StdLocations.current.library.ordMinCompare)
+                    } catch let panic_10 {
+                        RydshiftMirror.Panics.unwinding(panic_10, { () throws(RydshiftMirror.Panic) -> () in
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.std_choices.Ranked._drop(value_18)
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.std_choices.Ranked._drop(value_17)
+                                })
+                                throw dropping
+                            }
+                            try crate.std_choices.Ranked._drop(value_17)
+                        })
+                        throw panic_10
+                    }
+                    let chosen_3: crate.std_choices.Ranked
+                    if less_3 {
+                        try crate.std_choices.Ranked._drop(value_17)
+                        chosen_3 = value_18
+                    } else {
+                        try crate.std_choices.Ranked._drop(value_18)
+                        chosen_3 = value_17
+                    }
+                    temporary_3 = .`some`(chosen_3)
+                    let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_3!.held.name)
+                    let value_19: RydshiftMirror.Str = args_6._0
+                    let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_19, formatter_3)
+                    })]
+                    value_15 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("min of equals gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                    try RydshiftMirror.Io.print(value_15)
+                } catch let panic_11 {
+                    RydshiftMirror.Panics.unwinding(panic_11, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_7) = temporary_3 {
+                            temporary_3 = nil
+                            try crate.std_choices.Ranked._drop(dropped_7)
+                        }
+                    })
+                    throw panic_11
+                }
+                if case .`some`(let dropped_7) = temporary_3 {
+                    temporary_3 = nil
+                    try crate.std_choices.Ranked._drop(dropped_7)
+                }
+            }
+            do {
+                var temporary_4: Swift.Optional<crate.std_choices.Ranked> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_20: RydshiftMirror.Arguments
+                    var operand_8: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("method max low"), (1 as Swift.UInt8)))
+                    var value_21: crate.std_choices.Ranked
+                    do throws(RydshiftMirror.Panic) {
+                        value_21 = try crate.std_choices.quiet(RydshiftMirror.Str("method max high"), (2 as Swift.UInt8))
+                    } catch let panic_12 {
+                        RydshiftMirror.Panics.unwinding(panic_12, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_8) = operand_8 {
+                                operand_8 = nil
+                                try crate.std_choices.Ranked._drop(dropped_8)
+                            }
+                        })
+                        throw panic_12
+                    }
+                    let value_22 = operand_8!
+                    let value_23 = value_21
+                    let less_4: Swift.Bool
+                    do throws(RydshiftMirror.Panic) {
+                        less_4 = try crate.std_choices.impl4.Comparing.lt(value_23, value_22, at: RydshiftMirror.StdLocations.current.library.ordMaxCompare)
+                    } catch let panic_13 {
+                        RydshiftMirror.Panics.unwinding(panic_13, { () throws(RydshiftMirror.Panic) -> () in
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.std_choices.Ranked._drop(value_23)
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.std_choices.Ranked._drop(value_22)
+                                })
+                                throw dropping
+                            }
+                            try crate.std_choices.Ranked._drop(value_22)
+                        })
+                        throw panic_13
+                    }
+                    let chosen_4: crate.std_choices.Ranked
+                    if less_4 {
+                        try crate.std_choices.Ranked._drop(value_23)
+                        chosen_4 = value_22
+                    } else {
+                        try crate.std_choices.Ranked._drop(value_22)
+                        chosen_4 = value_23
+                    }
+                    temporary_4 = .`some`(chosen_4)
+                    let args_8: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_4!.held.name)
+                    let value_24: RydshiftMirror.Str = args_8._0
+                    let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_24, formatter_4)
+                    })]
+                    value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("method max gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                    try RydshiftMirror.Io.print(value_20)
+                } catch let panic_14 {
+                    RydshiftMirror.Panics.unwinding(panic_14, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_9) = temporary_4 {
+                            temporary_4 = nil
+                            try crate.std_choices.Ranked._drop(dropped_9)
+                        }
+                    })
+                    throw panic_14
+                }
+                if case .`some`(let dropped_9) = temporary_4 {
+                    temporary_4 = nil
+                    try crate.std_choices.Ranked._drop(dropped_9)
+                }
+            }
+            do {
+                var temporary_5: Swift.Optional<crate.std_choices.Ranked> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_25: RydshiftMirror.Arguments
+                    var operand_10: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("method min high"), (2 as Swift.UInt8)))
+                    var value_26: crate.std_choices.Ranked
+                    do throws(RydshiftMirror.Panic) {
+                        value_26 = try crate.std_choices.quiet(RydshiftMirror.Str("method min low"), (1 as Swift.UInt8))
+                    } catch let panic_15 {
+                        RydshiftMirror.Panics.unwinding(panic_15, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_10) = operand_10 {
+                                operand_10 = nil
+                                try crate.std_choices.Ranked._drop(dropped_10)
+                            }
+                        })
+                        throw panic_15
+                    }
+                    let value_27 = operand_10!
+                    let value_28 = value_26
+                    let less_5: Swift.Bool
+                    do throws(RydshiftMirror.Panic) {
+                        less_5 = try crate.std_choices.impl4.Comparing.lt(value_28, value_27, at: RydshiftMirror.StdLocations.current.library.ordMinCompare)
+                    } catch let panic_16 {
+                        RydshiftMirror.Panics.unwinding(panic_16, { () throws(RydshiftMirror.Panic) -> () in
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.std_choices.Ranked._drop(value_28)
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.std_choices.Ranked._drop(value_27)
+                                })
+                                throw dropping
+                            }
+                            try crate.std_choices.Ranked._drop(value_27)
+                        })
+                        throw panic_16
+                    }
+                    let chosen_5: crate.std_choices.Ranked
+                    if less_5 {
+                        try crate.std_choices.Ranked._drop(value_27)
+                        chosen_5 = value_28
+                    } else {
+                        try crate.std_choices.Ranked._drop(value_28)
+                        chosen_5 = value_27
+                    }
+                    temporary_5 = .`some`(chosen_5)
+                    let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_5!.held.name)
+                    let value_29: RydshiftMirror.Str = args_10._0
+                    let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_29, formatter_5)
+                    })]
+                    value_25 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("method min gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                    try RydshiftMirror.Io.print(value_25)
+                } catch let panic_17 {
+                    RydshiftMirror.Panics.unwinding(panic_17, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_11) = temporary_5 {
+                            temporary_5 = nil
+                            try crate.std_choices.Ranked._drop(dropped_11)
+                        }
+                    })
+                    throw panic_17
+                }
+                if case .`some`(let dropped_11) = temporary_5 {
+                    temporary_5 = nil
+                    try crate.std_choices.Ranked._drop(dropped_11)
+                }
+            }
+            var operand_12: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("clamp inside"), (2 as Swift.UInt8)))
+            var value_30: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value_30 = try crate.std_choices.quiet(RydshiftMirror.Str("clamp low bound"), (1 as Swift.UInt8))
+            } catch let panic_18 {
+                RydshiftMirror.Panics.unwinding(panic_18, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped_12) = operand_12 {
+                        operand_12 = nil
+                        try crate.std_choices.Ranked._drop(dropped_12)
+                    }
+                })
+                throw panic_18
+            }
+            var operand_13: Swift.Optional<crate.std_choices.Ranked> = .`some`(value_30)
+            var value_31: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value_31 = try crate.std_choices.quiet(RydshiftMirror.Str("clamp high bound"), (3 as Swift.UInt8))
+            } catch let panic_19 {
+                RydshiftMirror.Panics.unwinding(panic_19, { () throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        if case .`some`(let dropped_13) = operand_13 {
+                            operand_13 = nil
+                            try crate.std_choices.Ranked._drop(dropped_13)
+                        }
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_14) = operand_12 {
+                                operand_12 = nil
+                                try crate.std_choices.Ranked._drop(dropped_14)
+                            }
+                        })
+                        throw dropping
+                    }
+                    if case .`some`(let dropped_14) = operand_12 {
+                        operand_12 = nil
+                        try crate.std_choices.Ranked._drop(dropped_14)
+                    }
+                })
+                throw panic_19
+            }
+            var operand_15: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.impl4.clampDropping(operand_12!, operand_13!, value_31, crate.std_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (103 as Swift.UInt32), column: (34 as Swift.UInt32))))
+            var value_34: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                var operand_16: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("clamp under"), (0 as Swift.UInt8)))
+                var value_32: crate.std_choices.Ranked
+                do throws(RydshiftMirror.Panic) {
+                    value_32 = try crate.std_choices.quiet(RydshiftMirror.Str("clamp raising bound"), (1 as Swift.UInt8))
+                } catch let panic_20 {
+                    RydshiftMirror.Panics.unwinding(panic_20, { () throws(RydshiftMirror.Panic) -> () in
+                        do throws(RydshiftMirror.Panic) {
+                            if case .`some`(let dropped_15) = operand_16 {
+                                operand_16 = nil
+                                try crate.std_choices.Ranked._drop(dropped_15)
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped_16) = operand_15 {
+                                    operand_15 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_16)
+                                }
+                            })
+                            throw dropping
+                        }
+                        if case .`some`(let dropped_16) = operand_15 {
+                            operand_15 = nil
+                            try crate.std_choices.Ranked._drop(dropped_16)
+                        }
+                    })
+                    throw panic_20
+                }
+                var operand_17: Swift.Optional<crate.std_choices.Ranked> = .`some`(value_32)
+                var value_33: crate.std_choices.Ranked
+                do throws(RydshiftMirror.Panic) {
+                    value_33 = try crate.std_choices.quiet(RydshiftMirror.Str("clamp unused high"), (3 as Swift.UInt8))
+                } catch let panic_21 {
+                    RydshiftMirror.Panics.unwinding(panic_21, { () throws(RydshiftMirror.Panic) -> () in
+                        do throws(RydshiftMirror.Panic) {
+                            if case .`some`(let dropped_17) = operand_17 {
+                                operand_17 = nil
+                                try crate.std_choices.Ranked._drop(dropped_17)
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped_18) = operand_16 {
+                                    operand_16 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_18)
+                                }
+                                if case .`some`(let dropped_19) = operand_15 {
+                                    operand_15 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_19)
+                                }
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            if case .`some`(let dropped_18) = operand_16 {
+                                operand_16 = nil
+                                try crate.std_choices.Ranked._drop(dropped_18)
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped_19) = operand_15 {
+                                    operand_15 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_19)
+                                }
+                            })
+                            throw dropping
+                        }
+                        if case .`some`(let dropped_19) = operand_15 {
+                            operand_15 = nil
+                            try crate.std_choices.Ranked._drop(dropped_19)
+                        }
+                    })
+                    throw panic_21
+                }
+                value_34 = try crate.std_choices.impl4.clampDropping(operand_16!, operand_17!, value_33, crate.std_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (104 as Swift.UInt32), column: (33 as Swift.UInt32)))
+            } catch let panic_22 {
+                RydshiftMirror.Panics.unwinding(panic_22, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped_20) = operand_15 {
+                        operand_15 = nil
+                        try crate.std_choices.Ranked._drop(dropped_20)
+                    }
+                })
+                throw panic_22
+            }
+            var operand_19: Swift.Optional<crate.std_choices.Ranked> = .`some`(value_34)
+            var value_37: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                var operand_20: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("clamp over"), (5 as Swift.UInt8)))
+                var value_35: crate.std_choices.Ranked
+                do throws(RydshiftMirror.Panic) {
+                    value_35 = try crate.std_choices.quiet(RydshiftMirror.Str("clamp unused low"), (1 as Swift.UInt8))
+                } catch let panic_23 {
+                    RydshiftMirror.Panics.unwinding(panic_23, { () throws(RydshiftMirror.Panic) -> () in
+                        do throws(RydshiftMirror.Panic) {
+                            if case .`some`(let dropped_21) = operand_20 {
+                                operand_20 = nil
+                                try crate.std_choices.Ranked._drop(dropped_21)
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped_22) = operand_19 {
+                                    operand_19 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_22)
+                                }
+                                if case .`some`(let dropped_23) = operand_15 {
+                                    operand_15 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_23)
+                                }
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            if case .`some`(let dropped_22) = operand_19 {
+                                operand_19 = nil
+                                try crate.std_choices.Ranked._drop(dropped_22)
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped_23) = operand_15 {
+                                    operand_15 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_23)
+                                }
+                            })
+                            throw dropping
+                        }
+                        if case .`some`(let dropped_23) = operand_15 {
+                            operand_15 = nil
+                            try crate.std_choices.Ranked._drop(dropped_23)
+                        }
+                    })
+                    throw panic_23
+                }
+                var operand_21: Swift.Optional<crate.std_choices.Ranked> = .`some`(value_35)
+                var value_36: crate.std_choices.Ranked
+                do throws(RydshiftMirror.Panic) {
+                    value_36 = try crate.std_choices.quiet(RydshiftMirror.Str("clamp lowering bound"), (3 as Swift.UInt8))
+                } catch let panic_24 {
+                    RydshiftMirror.Panics.unwinding(panic_24, { () throws(RydshiftMirror.Panic) -> () in
+                        do throws(RydshiftMirror.Panic) {
+                            if case .`some`(let dropped_24) = operand_21 {
+                                operand_21 = nil
+                                try crate.std_choices.Ranked._drop(dropped_24)
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped_25) = operand_20 {
+                                    operand_20 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_25)
+                                }
+                                if case .`some`(let dropped_26) = operand_19 {
+                                    operand_19 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_26)
+                                }
+                                if case .`some`(let dropped_27) = operand_15 {
+                                    operand_15 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_27)
+                                }
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            if case .`some`(let dropped_25) = operand_20 {
+                                operand_20 = nil
+                                try crate.std_choices.Ranked._drop(dropped_25)
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped_26) = operand_19 {
+                                    operand_19 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_26)
+                                }
+                                if case .`some`(let dropped_27) = operand_15 {
+                                    operand_15 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_27)
+                                }
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            if case .`some`(let dropped_26) = operand_19 {
+                                operand_19 = nil
+                                try crate.std_choices.Ranked._drop(dropped_26)
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped_27) = operand_15 {
+                                    operand_15 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_27)
+                                }
+                            })
+                            throw dropping
+                        }
+                        if case .`some`(let dropped_27) = operand_15 {
+                            operand_15 = nil
+                            try crate.std_choices.Ranked._drop(dropped_27)
+                        }
+                    })
+                    throw panic_24
+                }
+                value_37 = try crate.std_choices.impl4.clampDropping(operand_20!, operand_21!, value_36, crate.std_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (108 as Swift.UInt32), column: (32 as Swift.UInt32)))
+            } catch let panic_25 {
+                RydshiftMirror.Panics.unwinding(panic_25, { () throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        if case .`some`(let dropped_28) = operand_19 {
+                            operand_19 = nil
+                            try crate.std_choices.Ranked._drop(dropped_28)
+                        }
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_29) = operand_15 {
+                                operand_15 = nil
+                                try crate.std_choices.Ranked._drop(dropped_29)
+                            }
+                        })
+                        throw dropping
+                    }
+                    if case .`some`(let dropped_29) = operand_15 {
+                        operand_15 = nil
+                        try crate.std_choices.Ranked._drop(dropped_29)
+                    }
+                })
+                throw panic_25
+            }
+            let clamped: Swift.Array<crate.std_choices.Ranked> = [operand_15!, operand_19!, value_37]
+            var live_clamped: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var value_38: RydshiftMirror.Arguments
+                    let temporary_6: RydshiftMirror.Vec<RydshiftMirror.Str> = try RydshiftMirror.Elements(clamped[...], .coercible).map({ (value_39: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                        return value_39.held.name
+                    }).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                    let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(temporary_6)
+                    let value_40: RydshiftMirror.Vec<RydshiftMirror.Str> = args_12._0
+                    let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Vec<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_40, formatter_6)
+                    })]
+                    value_38 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("clamps gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                    try RydshiftMirror.Io.print(value_38)
+                }
+                var operand_24: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("max_by low"), (1 as Swift.UInt8)))
+                var value_41: crate.std_choices.Ranked
+                do throws(RydshiftMirror.Panic) {
+                    value_41 = try crate.std_choices.quiet(RydshiftMirror.Str("max_by high"), (2 as Swift.UInt8))
+                } catch let panic_26 {
+                    RydshiftMirror.Panics.unwinding(panic_26, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_30) = operand_24 {
+                            operand_24 = nil
+                            try crate.std_choices.Ranked._drop(dropped_30)
+                        }
+                    })
+                    throw panic_26
+                }
+                var operand_25: Swift.Optional<crate.std_choices.Ranked> = .`some`(value_41)
+                var value_43: RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering>
+                do throws(RydshiftMirror.Panic) {
+                    var value_42: RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering>
+                    let capture: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("max_by"))
+                    var live_capture: Swift.Bool = true
+                    live_capture = false
+                    func make(_ taken: crate.kit.Loud) -> RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering> {
+                        let capture_1: crate.kit.Loud = taken
+                        var owned_capture_1: Swift.Bool = true
+                        return RydshiftMirror.Owning({ (left: crate.std_choices.Ranked, right: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
+                            _ = capture_1
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp(left.rank, right.rank)
+                        }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(owned_capture_1) {
+                                owned_capture_1 = false
+                                try crate.kit.Loud._drop(capture_1)
+                            }
+                        }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering> in
+                            let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                            return make(cloned)
+                        }, copied: { () -> RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering> in
+                            return make(capture_1)
+                        })
+                    }
+                    value_42 = make(capture)
+                    if RydshiftMirror.Live.holds(live_capture) {
+                        try crate.kit.Loud._drop(capture)
+                    }
+                    value_43 = value_42
+                } catch let panic_27 {
+                    RydshiftMirror.Panics.unwinding(panic_27, { () throws(RydshiftMirror.Panic) -> () in
+                        do throws(RydshiftMirror.Panic) {
+                            if case .`some`(let dropped_31) = operand_25 {
+                                operand_25 = nil
+                                try crate.std_choices.Ranked._drop(dropped_31)
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped_32) = operand_24 {
+                                    operand_24 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_32)
+                                }
+                            })
+                            throw dropping
+                        }
+                        if case .`some`(let dropped_32) = operand_24 {
+                            operand_24 = nil
+                            try crate.std_choices.Ranked._drop(dropped_32)
+                        }
+                    })
+                    throw panic_27
+                }
+                let value_44 = operand_24!
+                let value_45 = operand_25!
+                let value_46 = value_43
+                let by: crate.std_choices.Ranked = try RydshiftMirror.Cmp.maxBy(value_44, value_45, { (argument: crate.std_choices.Ranked, argument_1: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
+                    return try value_46.call(argument, argument_1)
+                }, { (dropped: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> () in
+                    try crate.std_choices.Ranked._drop(dropped)
+                }, { () throws(RydshiftMirror.Panic) -> () in
+                    try value_46.drop()
+                })
+                var live_by: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_47: RydshiftMirror.Arguments
+                        let args_14: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(by.held.name)
+                        let value_48: RydshiftMirror.Str = args_14._0
+                        let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Str.Display.fmt(value_48, formatter_7)
+                        })]
+                        value_47 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("max_by gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                        try RydshiftMirror.Io.print(value_47)
+                    }
+                    var operand_28: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("min_by low"), (1 as Swift.UInt8)))
+                    var value_49: crate.std_choices.Ranked
+                    do throws(RydshiftMirror.Panic) {
+                        value_49 = try crate.std_choices.quiet(RydshiftMirror.Str("min_by high"), (2 as Swift.UInt8))
+                    } catch let panic_28 {
+                        RydshiftMirror.Panics.unwinding(panic_28, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_33) = operand_28 {
+                                operand_28 = nil
+                                try crate.std_choices.Ranked._drop(dropped_33)
+                            }
+                        })
+                        throw panic_28
+                    }
+                    var operand_29: Swift.Optional<crate.std_choices.Ranked> = .`some`(value_49)
+                    var value_51: RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering>
+                    do throws(RydshiftMirror.Panic) {
+                        var value_50: RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering>
+                        let capture_2: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("min_by"))
+                        var live_capture_2: Swift.Bool = true
+                        live_capture_2 = false
+                        func make_1(_ taken_1: crate.kit.Loud) -> RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering> {
+                            let capture_3: crate.kit.Loud = taken_1
+                            var owned_capture_3: Swift.Bool = true
+                            return RydshiftMirror.Owning({ (left_1: crate.std_choices.Ranked, right_1: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
+                                _ = capture_3
+                                return try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp(left_1.rank, right_1.rank)
+                            }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(owned_capture_3) {
+                                    owned_capture_3 = false
+                                    try crate.kit.Loud._drop(capture_3)
+                                }
+                            }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering> in
+                                let cloned_1: crate.kit.Loud = try crate.kit.impl0.clone(capture_3, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                return make_1(cloned_1)
+                            }, copied: { () -> RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering> in
+                                return make_1(capture_3)
+                            })
+                        }
+                        value_50 = make_1(capture_2)
+                        if RydshiftMirror.Live.holds(live_capture_2) {
+                            try crate.kit.Loud._drop(capture_2)
+                        }
+                        value_51 = value_50
+                    } catch let panic_29 {
+                        RydshiftMirror.Panics.unwinding(panic_29, { () throws(RydshiftMirror.Panic) -> () in
+                            do throws(RydshiftMirror.Panic) {
+                                if case .`some`(let dropped_34) = operand_29 {
+                                    operand_29 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_34)
+                                }
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    if case .`some`(let dropped_35) = operand_28 {
+                                        operand_28 = nil
+                                        try crate.std_choices.Ranked._drop(dropped_35)
+                                    }
+                                })
+                                throw dropping
+                            }
+                            if case .`some`(let dropped_35) = operand_28 {
+                                operand_28 = nil
+                                try crate.std_choices.Ranked._drop(dropped_35)
+                            }
+                        })
+                        throw panic_29
+                    }
+                    let value_52 = operand_28!
+                    let value_53 = operand_29!
+                    let value_54 = value_51
+                    let by_1: crate.std_choices.Ranked = try RydshiftMirror.Cmp.minBy(value_52, value_53, { (argument_2: crate.std_choices.Ranked, argument_3: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
+                        return try value_54.call(argument_2, argument_3)
+                    }, { (dropped: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> () in
+                        try crate.std_choices.Ranked._drop(dropped)
+                    }, { () throws(RydshiftMirror.Panic) -> () in
+                        try value_54.drop()
+                    })
+                    var live_by_1: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var value_55: RydshiftMirror.Arguments
+                            let args_16: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(by_1.held.name)
+                            let value_56: RydshiftMirror.Str = args_16._0
+                            let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Str.Display.fmt(value_56, formatter_8)
+                            })]
+                            value_55 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("min_by gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                            try RydshiftMirror.Io.print(value_55)
+                        }
+                        var operand_32: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("max_by_key low"), (1 as Swift.UInt8)))
+                        var value_57: crate.std_choices.Ranked
+                        do throws(RydshiftMirror.Panic) {
+                            value_57 = try crate.std_choices.quiet(RydshiftMirror.Str("max_by_key high"), (2 as Swift.UInt8))
+                        } catch let panic_30 {
+                            RydshiftMirror.Panics.unwinding(panic_30, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped_36) = operand_32 {
+                                    operand_32 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_36)
+                                }
+                            })
+                            throw panic_30
+                        }
+                        var operand_33: Swift.Optional<crate.std_choices.Ranked> = .`some`(value_57)
+                        var value_60: RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8>
+                        do throws(RydshiftMirror.Panic) {
+                            var value_58: RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8>
+                            let capture_4: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("max_by_key"))
+                            var live_capture_4: Swift.Bool = true
+                            live_capture_4 = false
+                            func make_2(_ taken_2: crate.kit.Loud) -> RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8> {
+                                let capture_5: crate.kit.Loud = taken_2
+                                var owned_capture_5: Swift.Bool = true
+                                return RydshiftMirror.Owning({ (value_59: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                    _ = capture_5
+                                    return value_59.rank
+                                }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(owned_capture_5) {
+                                        owned_capture_5 = false
+                                        try crate.kit.Loud._drop(capture_5)
+                                    }
+                                }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8> in
+                                    let cloned_2: crate.kit.Loud = try crate.kit.impl0.clone(capture_5, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                    return make_2(cloned_2)
+                                }, copied: { () -> RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8> in
+                                    return make_2(capture_5)
+                                })
+                            }
+                            value_58 = make_2(capture_4)
+                            if RydshiftMirror.Live.holds(live_capture_4) {
+                                try crate.kit.Loud._drop(capture_4)
+                            }
+                            value_60 = value_58
+                        } catch let panic_31 {
+                            RydshiftMirror.Panics.unwinding(panic_31, { () throws(RydshiftMirror.Panic) -> () in
+                                do throws(RydshiftMirror.Panic) {
+                                    if case .`some`(let dropped_37) = operand_33 {
+                                        operand_33 = nil
+                                        try crate.std_choices.Ranked._drop(dropped_37)
+                                    }
+                                } catch let dropping {
+                                    RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                        if case .`some`(let dropped_38) = operand_32 {
+                                            operand_32 = nil
+                                            try crate.std_choices.Ranked._drop(dropped_38)
+                                        }
+                                    })
+                                    throw dropping
+                                }
+                                if case .`some`(let dropped_38) = operand_32 {
+                                    operand_32 = nil
+                                    try crate.std_choices.Ranked._drop(dropped_38)
+                                }
+                            })
+                            throw panic_31
+                        }
+                        let value_61 = operand_32!
+                        let value_62 = operand_33!
+                        let value_63 = value_60
+                        let keyed: crate.std_choices.Ranked = try RydshiftMirror.Cmp.maxByKey(value_61, value_62, { (argument_4: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try value_63.call(argument_4)
+                        }, RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, nil, { (dropped: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> () in
+                            try crate.std_choices.Ranked._drop(dropped)
+                        }, { () throws(RydshiftMirror.Panic) -> () in
+                            try value_63.drop()
+                        })
+                        var live_keyed: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            do {
+                                var value_64: RydshiftMirror.Arguments
+                                let args_18: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(keyed.held.name)
+                                let value_65: RydshiftMirror.Str = args_18._0
+                                let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Str.Display.fmt(value_65, formatter_9)
+                                })]
+                                value_64 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("max_by_key gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                                try RydshiftMirror.Io.print(value_64)
+                            }
+                            var operand_36: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("min_by_key low"), (1 as Swift.UInt8)))
+                            var value_66: crate.std_choices.Ranked
+                            do throws(RydshiftMirror.Panic) {
+                                value_66 = try crate.std_choices.quiet(RydshiftMirror.Str("min_by_key high"), (2 as Swift.UInt8))
+                            } catch let panic_32 {
+                                RydshiftMirror.Panics.unwinding(panic_32, { () throws(RydshiftMirror.Panic) -> () in
+                                    if case .`some`(let dropped_39) = operand_36 {
+                                        operand_36 = nil
+                                        try crate.std_choices.Ranked._drop(dropped_39)
+                                    }
+                                })
+                                throw panic_32
+                            }
+                            var operand_37: Swift.Optional<crate.std_choices.Ranked> = .`some`(value_66)
+                            var value_69: RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8>
+                            do throws(RydshiftMirror.Panic) {
+                                var value_67: RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8>
+                                let capture_6: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("min_by_key"))
+                                var live_capture_6: Swift.Bool = true
+                                live_capture_6 = false
+                                func make_3(_ taken_3: crate.kit.Loud) -> RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8> {
+                                    let capture_7: crate.kit.Loud = taken_3
+                                    var owned_capture_7: Swift.Bool = true
+                                    return RydshiftMirror.Owning({ (value_68: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                        _ = capture_7
+                                        return value_68.rank
+                                    }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(owned_capture_7) {
+                                            owned_capture_7 = false
+                                            try crate.kit.Loud._drop(capture_7)
+                                        }
+                                    }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8> in
+                                        let cloned_3: crate.kit.Loud = try crate.kit.impl0.clone(capture_7, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                        return make_3(cloned_3)
+                                    }, copied: { () -> RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8> in
+                                        return make_3(capture_7)
+                                    })
+                                }
+                                value_67 = make_3(capture_6)
+                                if RydshiftMirror.Live.holds(live_capture_6) {
+                                    try crate.kit.Loud._drop(capture_6)
+                                }
+                                value_69 = value_67
+                            } catch let panic_33 {
+                                RydshiftMirror.Panics.unwinding(panic_33, { () throws(RydshiftMirror.Panic) -> () in
+                                    do throws(RydshiftMirror.Panic) {
+                                        if case .`some`(let dropped_40) = operand_37 {
+                                            operand_37 = nil
+                                            try crate.std_choices.Ranked._drop(dropped_40)
+                                        }
+                                    } catch let dropping {
+                                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                            if case .`some`(let dropped_41) = operand_36 {
+                                                operand_36 = nil
+                                                try crate.std_choices.Ranked._drop(dropped_41)
+                                            }
+                                        })
+                                        throw dropping
+                                    }
+                                    if case .`some`(let dropped_41) = operand_36 {
+                                        operand_36 = nil
+                                        try crate.std_choices.Ranked._drop(dropped_41)
+                                    }
+                                })
+                                throw panic_33
+                            }
+                            let value_70 = operand_36!
+                            let value_71 = operand_37!
+                            let value_72 = value_69
+                            let keyed_1: crate.std_choices.Ranked = try RydshiftMirror.Cmp.minByKey(value_70, value_71, { (argument_5: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                return try value_72.call(argument_5)
+                            }, RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, nil, { (dropped: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> () in
+                                try crate.std_choices.Ranked._drop(dropped)
+                            }, { () throws(RydshiftMirror.Panic) -> () in
+                                try value_72.drop()
+                            })
+                            var live_keyed_1: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                do {
+                                    var value_73: RydshiftMirror.Arguments
+                                    let args_20: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(keyed_1.held.name)
+                                    let value_74: RydshiftMirror.Str = args_20._0
+                                    let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Str.Display.fmt(value_74, formatter_10)
+                                    })]
+                                    value_73 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("min_by_key gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                                    try RydshiftMirror.Io.print(value_73)
+                                }
+                                var operand_40: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("keyed by value low"), (1 as Swift.UInt8)))
+                                var value_75: crate.std_choices.Ranked
+                                do throws(RydshiftMirror.Panic) {
+                                    value_75 = try crate.std_choices.quiet(RydshiftMirror.Str("keyed by value high"), (2 as Swift.UInt8))
+                                } catch let panic_34 {
+                                    RydshiftMirror.Panics.unwinding(panic_34, { () throws(RydshiftMirror.Panic) -> () in
+                                        if case .`some`(let dropped_42) = operand_40 {
+                                            operand_40 = nil
+                                            try crate.std_choices.Ranked._drop(dropped_42)
+                                        }
+                                    })
+                                    throw panic_34
+                                }
+                                let operand_41: Swift.Optional<crate.std_choices.Ranked> = .`some`(value_75)
+                                let keyed_2: crate.std_choices.Ranked = try RydshiftMirror.Cmp.maxByKey(operand_40!, operand_41!, { (value_76: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> crate.std_choices.Ranked in
+                                    var value_77: RydshiftMirror.Str
+                                    if value_76.rank == (1 as Swift.UInt8) {
+                                        value_77 = RydshiftMirror.Str("key one")
+                                    } else {
+                                        value_77 = RydshiftMirror.Str("key two")
+                                    }
+                                    return try crate.std_choices.quiet(value_77, value_76.rank)
+                                }, crate.std_choices.impl3.self, { (dropped: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.std_choices.Ranked._drop(dropped)
+                                }, { (dropped: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.std_choices.Ranked._drop(dropped)
+                                })
+                                var live_keyed_2: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    do {
+                                        var value_78: RydshiftMirror.Arguments
+                                        let args_22: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(keyed_2.held.name)
+                                        let value_79: RydshiftMirror.Str = args_22._0
+                                        let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                            return try RydshiftMirror.Str.Display.fmt(value_79, formatter_11)
+                                        })]
+                                        value_78 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("max_by_key by value gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
+                                        try RydshiftMirror.Io.print(value_78)
+                                    }
+                                    if RydshiftMirror.Live.holds(live_keyed_2) {
+                                        live_keyed_2 = false
+                                        try crate.std_choices.Ranked._drop(keyed_2)
+                                    }
+                                    if RydshiftMirror.Live.holds(live_keyed_1) {
+                                        live_keyed_1 = false
+                                        try crate.std_choices.Ranked._drop(keyed_1)
+                                    }
+                                    if RydshiftMirror.Live.holds(live_keyed) {
+                                        live_keyed = false
+                                        try crate.std_choices.Ranked._drop(keyed)
+                                    }
+                                    if RydshiftMirror.Live.holds(live_by_1) {
+                                        live_by_1 = false
+                                        try crate.std_choices.Ranked._drop(by_1)
+                                    }
+                                    if RydshiftMirror.Live.holds(live_by) {
+                                        live_by = false
+                                        try crate.std_choices.Ranked._drop(by)
+                                    }
+                                    if RydshiftMirror.Live.holds(live_clamped) {
+                                        live_clamped = false
+                                        try RydshiftMirror.Panics.dropAll(clamped, { (element: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.std_choices.Ranked._drop(element)
+                                        })
+                                    }
+                                    return
+                                } catch let panic_35 {
+                                    RydshiftMirror.Panics.unwinding(panic_35, { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live_keyed_2) {
+                                            try crate.std_choices.Ranked._drop(keyed_2)
+                                        }
+                                    })
+                                    throw panic_35
+                                }
+                            } catch let panic_36 {
+                                RydshiftMirror.Panics.unwinding(panic_36, { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_keyed_1) {
+                                        try crate.std_choices.Ranked._drop(keyed_1)
+                                    }
+                                })
+                                throw panic_36
+                            }
+                        } catch let panic_37 {
+                            RydshiftMirror.Panics.unwinding(panic_37, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_keyed) {
+                                    try crate.std_choices.Ranked._drop(keyed)
+                                }
+                            })
+                            throw panic_37
+                        }
+                    } catch let panic_38 {
+                        RydshiftMirror.Panics.unwinding(panic_38, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_by_1) {
+                                try crate.std_choices.Ranked._drop(by_1)
+                            }
+                        })
+                        throw panic_38
+                    }
+                } catch let panic_39 {
+                    RydshiftMirror.Panics.unwinding(panic_39, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_by) {
+                            try crate.std_choices.Ranked._drop(by)
+                        }
+                    })
+                    throw panic_39
+                }
+            } catch let panic_40 {
+                RydshiftMirror.Panics.unwinding(panic_40, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_clamped) {
+                        try RydshiftMirror.Panics.dropAll(clamped, { (element: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> () in
+                            try crate.std_choices.Ranked._drop(element)
+                        })
+                    }
+                })
+                throw panic_40
+            }
+        }
+
+        public static func replacements() throws(RydshiftMirror.Panic) -> () {
+            let value: RydshiftMirror.Cell<crate.kit.Brittle> = RydshiftMirror.Cell<crate.kit.Brittle>(try crate.kit.Brittle.quiet(RydshiftMirror.Str("old")))
+            var live_value: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                try value.set(try crate.kit.Brittle.quiet(RydshiftMirror.Str("new")), { (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
+                    try crate.kit.Brittle._drop(dropped)
+                })
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("set done\n")))
+                let value_1: RydshiftMirror.RefCell<Swift.UInt8> = RydshiftMirror.RefCell<Swift.UInt8>((3 as Swift.UInt8))
+                let value_3: RydshiftMirror.RefCell<Swift.UInt8> = value_1
+                var value_2: RydshiftMirror.Owning<RydshiftMirror.MutRef<Swift.UInt8>, Swift.UInt8>
+                let capture: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("replace_with closure"))
+                var live_capture: Swift.Bool = true
+                live_capture = false
+                func make(_ taken: crate.kit.Loud) -> RydshiftMirror.Owning<RydshiftMirror.MutRef<Swift.UInt8>, Swift.UInt8> {
+                    let capture_1: crate.kit.Loud = taken
+                    var owned_capture_1: Swift.Bool = true
+                    return RydshiftMirror.Owning({ (held: RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        _ = capture_1
+                        return RydshiftMirror.Integer<Swift.UInt8>.saturatingAdd(held.value, (1 as Swift.UInt8))
+                    }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_capture_1) {
+                            owned_capture_1 = false
+                            try crate.kit.Loud._drop(capture_1)
+                        }
+                    }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<RydshiftMirror.MutRef<Swift.UInt8>, Swift.UInt8> in
+                        let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                        return make(cloned)
+                    }, copied: { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<Swift.UInt8>, Swift.UInt8> in
+                        return make(capture_1)
+                    })
+                }
+                value_2 = make(capture)
+                if RydshiftMirror.Live.holds(live_capture) {
+                    try crate.kit.Loud._drop(capture)
+                }
+                let value_4 = value_2
+                let previous: Swift.UInt8 = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                    return try value_3.replaceWith({ (argument: RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        return try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try value_4.call(argument)
+                        }, { () throws(RydshiftMirror.Panic) -> () in
+                            try value_4.drop()
+                        })
+                    }, at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (167 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                }, { () throws(RydshiftMirror.Panic) -> () in
+                    try value_4.drop()
+                })
+                do {
+                    var temporary: Swift.Optional<RydshiftMirror.Ref<Swift.UInt8>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value_5: RydshiftMirror.Arguments
+                        temporary = .`some`(try value_1.borrow(at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (168 as Swift.UInt32), column: (51 as Swift.UInt32))))
+                        let args: (RydshiftMirror.Ref<Swift.UInt8>, Swift.UInt8) = (temporary!, previous)
+                        let value_6: Swift.UInt8 = args.1
+                        let value_8: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_6, formatter)
+                        })
+                        let value_7: RydshiftMirror.Ref<Swift.UInt8> = args.0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_8, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Ref<Swift.UInt8>.Display<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_7, formatter_1)
+                        })]
+                        value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("replaced "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" with "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_5)
+                    } catch let panic {
+                        RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped) = temporary {
+                                temporary = nil
+                                dropped.drop()
+                            }
+                        })
+                        throw panic
+                    }
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        dropped.drop()
+                    }
+                }
+                let value_9: RydshiftMirror.RefCell<(Swift.UInt8, Swift.UInt8)> = RydshiftMirror.RefCell<(Swift.UInt8, Swift.UInt8)>(((5 as Swift.UInt8), (6 as Swift.UInt8)))
+                var operand_4: Swift.Optional<RydshiftMirror.RefMut<(Swift.UInt8, Swift.UInt8)>> = .`some`(try value_9.borrowMut(at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (171 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                var value_13: RydshiftMirror.Owning<RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>, RydshiftMirror.MutRef<Swift.UInt8>>
+                do throws(RydshiftMirror.Panic) {
+                    var value_10: RydshiftMirror.Owning<RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>, RydshiftMirror.MutRef<Swift.UInt8>>
+                    let capture_2: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("ref mut map closure"))
+                    var live_capture_2: Swift.Bool = true
+                    live_capture_2 = false
+                    func make_1(_ taken_1: crate.kit.Loud) -> RydshiftMirror.Owning<RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>, RydshiftMirror.MutRef<Swift.UInt8>> {
+                        let capture_3: crate.kit.Loud = taken_1
+                        var owned_capture_3: Swift.Bool = true
+                        return RydshiftMirror.Owning({ (held_1: RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Swift.UInt8> in
+                            var value_11: RydshiftMirror.MutRef<Swift.UInt8>
+                            _ = capture_3
+                            let value_12 = held_1
+                            value_11 = RydshiftMirror.MutRef(get: { () -> Swift.UInt8 in
+                                return value_12.value.1
+                            }, set: { (written: Swift.UInt8) -> () in
+                                value_12.value.1 = written
+                            })
+                            return value_11
+                        }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(owned_capture_3) {
+                                owned_capture_3 = false
+                                try crate.kit.Loud._drop(capture_3)
+                            }
+                        }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>, RydshiftMirror.MutRef<Swift.UInt8>> in
+                            let cloned_1: crate.kit.Loud = try crate.kit.impl0.clone(capture_3, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                            return make_1(cloned_1)
+                        }, copied: { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>, RydshiftMirror.MutRef<Swift.UInt8>> in
+                            return make_1(capture_3)
+                        })
+                    }
+                    value_10 = make_1(capture_2)
+                    if RydshiftMirror.Live.holds(live_capture_2) {
+                        try crate.kit.Loud._drop(capture_2)
+                    }
+                    value_13 = value_10
+                } catch let panic_1 {
+                    RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_1) = operand_4 {
+                            operand_4 = nil
+                            dropped_1.drop()
+                        }
+                    })
+                    throw panic_1
+                }
+                let value_14 = operand_4!
+                let value_15 = value_13
+                let mapped: RydshiftMirror.RefMut<Swift.UInt8> = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.RefMut<Swift.UInt8> in
+                    return try RydshiftMirror.RefMut<(Swift.UInt8, Swift.UInt8)>.map(value_14, { (argument_1: RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Swift.UInt8> in
+                        return try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Swift.UInt8> in
+                            return try value_15.call(argument_1)
+                        }, { () throws(RydshiftMirror.Panic) -> () in
+                            try value_15.drop()
+                        })
+                    })
+                }, { () throws(RydshiftMirror.Panic) -> () in
+                    try value_15.drop()
+                })
+                var live_mapped: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_16: RydshiftMirror.Arguments
+                        let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RefMut<Swift.UInt8>> = RydshiftMirror.Tuple1(mapped)
+                        let value_17: RydshiftMirror.RefMut<Swift.UInt8> = args_2._0
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RefMut<Swift.UInt8>.Display<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_17, formatter_2)
+                        })]
+                        value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("mapped "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                        try RydshiftMirror.Io.print(value_16)
+                    }
+                    do {
+                        live_mapped = false
+                        let value_18: RydshiftMirror.RefMut<Swift.UInt8> = mapped
+                        value_18.drop()
+                    }
+                    let source: crate.std_choices.Holder = crate.std_choices.Holder(try crate.kit.Brittle.quiet(RydshiftMirror.Str("source")))
+                    var live_source: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        var target: crate.std_choices.Holder = crate.std_choices.Holder(try crate.kit.Brittle.quiet(RydshiftMirror.Str("target old")))
+                        var live_target: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            do {
+                                let value_19 = RydshiftMirror.MutRef(get: { () -> crate.std_choices.Holder in
+                                    return target
+                                }, set: { (written_1: crate.std_choices.Holder) -> () in
+                                    target = written_1
+                                })
+                                let cloned_2: crate.std_choices.Holder = try crate.std_choices.impl5.clone(source, at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (178 as Swift.UInt32), column: (12 as Swift.UInt32)))
+                                let replaced: crate.std_choices.Holder = value_19.value
+                                value_19.value = cloned_2
+                                try crate.std_choices.Holder._drop(replaced)
+                            }
+                            do {
+                                var value_20: RydshiftMirror.Arguments
+                                let args_4: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(target._0.name)
+                                let value_21: RydshiftMirror.Str = args_4._0
+                                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Str.Display.fmt(value_21, formatter_3)
+                                })]
+                                value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("clone_from done "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                                try RydshiftMirror.Io.print(value_20)
+                            }
+                            if RydshiftMirror.Live.holds(live_target) {
+                                live_target = false
+                                try crate.std_choices.Holder._drop(target)
+                            }
+                            if RydshiftMirror.Live.holds(live_source) {
+                                live_source = false
+                                try crate.std_choices.Holder._drop(source)
+                            }
+                            if RydshiftMirror.Live.holds(live_mapped) {
+                                live_mapped = false
+                                mapped.drop()
+                            }
+                            if RydshiftMirror.Live.holds(live_value) {
+                                live_value = false
+                                try crate.kit.Brittle._drop(value.value)
+                            }
+                            return
+                        } catch let panic_2 {
+                            RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_target) {
+                                    try crate.std_choices.Holder._drop(target)
+                                }
+                            })
+                            throw panic_2
+                        }
+                    } catch let panic_3 {
+                        RydshiftMirror.Panics.unwinding(panic_3, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_source) {
+                                try crate.std_choices.Holder._drop(source)
+                            }
+                        })
+                        throw panic_3
+                    }
+                } catch let panic_4 {
+                    RydshiftMirror.Panics.unwinding(panic_4, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_mapped) {
+                            mapped.drop()
+                        }
+                    })
+                    throw panic_4
+                }
+            } catch let panic_5 {
+                RydshiftMirror.Panics.unwinding(panic_5, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_value) {
+                        try crate.kit.Brittle._drop(value.value)
+                    }
+                })
+                throw panic_5
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.std_choices.choices()
+            try crate.std_choices.replacements()
+            return
+        }
+
+        public static func panic_case_max_unreturned_drop() throws(RydshiftMirror.Panic) -> () {
+            var operand: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.panicking(RydshiftMirror.Str("max low panics"), (1 as Swift.UInt8)))
+            var value: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value = try crate.std_choices.quiet(RydshiftMirror.Str("max high returned"), (2 as Swift.UInt8))
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped)
+                    }
+                })
+                throw panic
+            }
+            let value_1 = operand!
+            let value_2 = value
+            let less: Swift.Bool
+            do throws(RydshiftMirror.Panic) {
+                less = try crate.std_choices.impl4.Comparing.lt(value_2, value_1, at: RydshiftMirror.StdLocations.current.library.ordMaxCompare)
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        try crate.std_choices.Ranked._drop(value_2)
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            try crate.std_choices.Ranked._drop(value_1)
+                        })
+                        throw dropping
+                    }
+                    try crate.std_choices.Ranked._drop(value_1)
+                })
+                throw panic_1
+            }
+            let chosen: crate.std_choices.Ranked
+            if less {
+                try crate.std_choices.Ranked._drop(value_2)
+                chosen = value_1
+            } else {
+                try crate.std_choices.Ranked._drop(value_1)
+                chosen = value_2
+            }
+            let _larger: crate.std_choices.Ranked = chosen
+            var live__larger: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                if RydshiftMirror.Live.holds(live__larger) {
+                    live__larger = false
+                    try crate.std_choices.Ranked._drop(_larger)
+                }
+                return
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__larger) {
+                        try crate.std_choices.Ranked._drop(_larger)
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public static func panic_case_min_unreturned_drop() throws(RydshiftMirror.Panic) -> () {
+            var operand: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("min low returned"), (1 as Swift.UInt8)))
+            var value: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value = try crate.std_choices.panicking(RydshiftMirror.Str("min high panics"), (2 as Swift.UInt8))
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped)
+                    }
+                })
+                throw panic
+            }
+            let value_1 = operand!
+            let value_2 = value
+            let less: Swift.Bool
+            do throws(RydshiftMirror.Panic) {
+                less = try crate.std_choices.impl4.Comparing.lt(value_2, value_1, at: RydshiftMirror.StdLocations.current.library.ordMinCompare)
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        try crate.std_choices.Ranked._drop(value_2)
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            try crate.std_choices.Ranked._drop(value_1)
+                        })
+                        throw dropping
+                    }
+                    try crate.std_choices.Ranked._drop(value_1)
+                })
+                throw panic_1
+            }
+            let chosen: crate.std_choices.Ranked
+            if less {
+                try crate.std_choices.Ranked._drop(value_1)
+                chosen = value_2
+            } else {
+                try crate.std_choices.Ranked._drop(value_2)
+                chosen = value_1
+            }
+            let _smaller: crate.std_choices.Ranked = chosen
+            var live__smaller: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                if RydshiftMirror.Live.holds(live__smaller) {
+                    live__smaller = false
+                    try crate.std_choices.Ranked._drop(_smaller)
+                }
+                return
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__smaller) {
+                        try crate.std_choices.Ranked._drop(_smaller)
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public static func panic_case_max_comparison() throws(RydshiftMirror.Panic) -> () {
+            var operand: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("max left"), (1 as Swift.UInt8)))
+            var value: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value = try crate.std_choices.quiet(RydshiftMirror.Str("max right"), (99 as Swift.UInt8))
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped)
+                    }
+                })
+                throw panic
+            }
+            let value_1 = operand!
+            let value_2 = value
+            let less: Swift.Bool
+            do throws(RydshiftMirror.Panic) {
+                less = try crate.std_choices.impl4.Comparing.lt(value_2, value_1, at: RydshiftMirror.StdLocations.current.library.ordMaxCompare)
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        try crate.std_choices.Ranked._drop(value_2)
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            try crate.std_choices.Ranked._drop(value_1)
+                        })
+                        throw dropping
+                    }
+                    try crate.std_choices.Ranked._drop(value_1)
+                })
+                throw panic_1
+            }
+            let chosen: crate.std_choices.Ranked
+            if less {
+                try crate.std_choices.Ranked._drop(value_2)
+                chosen = value_1
+            } else {
+                try crate.std_choices.Ranked._drop(value_1)
+                chosen = value_2
+            }
+            let _larger: crate.std_choices.Ranked = chosen
+            var live__larger: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                if RydshiftMirror.Live.holds(live__larger) {
+                    live__larger = false
+                    try crate.std_choices.Ranked._drop(_larger)
+                }
+                return
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__larger) {
+                        try crate.std_choices.Ranked._drop(_larger)
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public static func panic_case_method_min_comparison() throws(RydshiftMirror.Panic) -> () {
+            var operand: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("method min left"), (99 as Swift.UInt8)))
+            var value: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value = try crate.std_choices.quiet(RydshiftMirror.Str("method min right"), (1 as Swift.UInt8))
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped)
+                    }
+                })
+                throw panic
+            }
+            let value_1 = operand!
+            let value_2 = value
+            let less: Swift.Bool
+            do throws(RydshiftMirror.Panic) {
+                less = try crate.std_choices.impl4.Comparing.lt(value_2, value_1, at: RydshiftMirror.StdLocations.current.library.ordMinCompare)
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        try crate.std_choices.Ranked._drop(value_2)
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            try crate.std_choices.Ranked._drop(value_1)
+                        })
+                        throw dropping
+                    }
+                    try crate.std_choices.Ranked._drop(value_1)
+                })
+                throw panic_1
+            }
+            let chosen: crate.std_choices.Ranked
+            if less {
+                try crate.std_choices.Ranked._drop(value_1)
+                chosen = value_2
+            } else {
+                try crate.std_choices.Ranked._drop(value_2)
+                chosen = value_1
+            }
+            let _smaller: crate.std_choices.Ranked = chosen
+            var live__smaller: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                if RydshiftMirror.Live.holds(live__smaller) {
+                    live__smaller = false
+                    try crate.std_choices.Ranked._drop(_smaller)
+                }
+                return
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__smaller) {
+                        try crate.std_choices.Ranked._drop(_smaller)
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public static func panic_case_clamp_bounds_out_of_order() throws(RydshiftMirror.Panic) -> () {
+            var operand: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("clamp value"), (2 as Swift.UInt8)))
+            var value: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value = try crate.std_choices.quiet(RydshiftMirror.Str("clamp high first"), (3 as Swift.UInt8))
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped)
+                    }
+                })
+                throw panic
+            }
+            var operand_1: Swift.Optional<crate.std_choices.Ranked> = .`some`(value)
+            var value_1: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value_1 = try crate.std_choices.quiet(RydshiftMirror.Str("clamp low second"), (1 as Swift.UInt8))
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        if case .`some`(let dropped_1) = operand_1 {
+                            operand_1 = nil
+                            try crate.std_choices.Ranked._drop(dropped_1)
+                        }
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_2) = operand {
+                                operand = nil
+                                try crate.std_choices.Ranked._drop(dropped_2)
+                            }
+                        })
+                        throw dropping
+                    }
+                    if case .`some`(let dropped_2) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped_2)
+                    }
+                })
+                throw panic_1
+            }
+            let _kept: crate.std_choices.Ranked = try crate.std_choices.impl4.clampDropping(operand!, operand_1!, value_1, crate.std_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (211 as Swift.UInt32), column: (33 as Swift.UInt32)))
+            var live__kept: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                if RydshiftMirror.Live.holds(live__kept) {
+                    live__kept = false
+                    try crate.std_choices.Ranked._drop(_kept)
+                }
+                return
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__kept) {
+                        try crate.std_choices.Ranked._drop(_kept)
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public static func panic_case_clamp_unreturned_drop() throws(RydshiftMirror.Panic) -> () {
+            var operand: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("clamp value kept"), (2 as Swift.UInt8)))
+            var value: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value = try crate.std_choices.panicking(RydshiftMirror.Str("clamp low panics"), (1 as Swift.UInt8))
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped)
+                    }
+                })
+                throw panic
+            }
+            var operand_1: Swift.Optional<crate.std_choices.Ranked> = .`some`(value)
+            var value_1: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value_1 = try crate.std_choices.quiet(RydshiftMirror.Str("clamp high dropped"), (3 as Swift.UInt8))
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        if case .`some`(let dropped_1) = operand_1 {
+                            operand_1 = nil
+                            try crate.std_choices.Ranked._drop(dropped_1)
+                        }
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_2) = operand {
+                                operand = nil
+                                try crate.std_choices.Ranked._drop(dropped_2)
+                            }
+                        })
+                        throw dropping
+                    }
+                    if case .`some`(let dropped_2) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped_2)
+                    }
+                })
+                throw panic_1
+            }
+            let _kept: crate.std_choices.Ranked = try crate.std_choices.impl4.clampDropping(operand!, operand_1!, value_1, crate.std_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (215 as Swift.UInt32), column: (46 as Swift.UInt32)))
+            var live__kept: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                if RydshiftMirror.Live.holds(live__kept) {
+                    live__kept = false
+                    try crate.std_choices.Ranked._drop(_kept)
+                }
+                return
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__kept) {
+                        try crate.std_choices.Ranked._drop(_kept)
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public static func panic_case_clamp_comparison() throws(RydshiftMirror.Panic) -> () {
+            var operand: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("clamp compared"), (99 as Swift.UInt8)))
+            var value: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value = try crate.std_choices.quiet(RydshiftMirror.Str("clamp low held"), (1 as Swift.UInt8))
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped)
+                    }
+                })
+                throw panic
+            }
+            var operand_1: Swift.Optional<crate.std_choices.Ranked> = .`some`(value)
+            var value_1: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value_1 = try crate.std_choices.quiet(RydshiftMirror.Str("clamp high held"), (3 as Swift.UInt8))
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        if case .`some`(let dropped_1) = operand_1 {
+                            operand_1 = nil
+                            try crate.std_choices.Ranked._drop(dropped_1)
+                        }
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_2) = operand {
+                                operand = nil
+                                try crate.std_choices.Ranked._drop(dropped_2)
+                            }
+                        })
+                        throw dropping
+                    }
+                    if case .`some`(let dropped_2) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped_2)
+                    }
+                })
+                throw panic_1
+            }
+            let _kept: crate.std_choices.Ranked = try crate.std_choices.impl4.clampDropping(operand!, operand_1!, value_1, crate.std_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (223 as Swift.UInt32), column: (37 as Swift.UInt32)))
+            var live__kept: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                if RydshiftMirror.Live.holds(live__kept) {
+                    live__kept = false
+                    try crate.std_choices.Ranked._drop(_kept)
+                }
+                return
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__kept) {
+                        try crate.std_choices.Ranked._drop(_kept)
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public static func panic_case_max_by_closure() throws(RydshiftMirror.Panic) -> () {
+            var operand: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("max_by left"), (1 as Swift.UInt8)))
+            var value: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value = try crate.std_choices.quiet(RydshiftMirror.Str("max_by right"), (2 as Swift.UInt8))
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped)
+                    }
+                })
+                throw panic
+            }
+            var operand_1: Swift.Optional<crate.std_choices.Ranked> = .`some`(value)
+            var value_2: RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering>
+            do throws(RydshiftMirror.Panic) {
+                var value_1: RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering>
+                let capture: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("max_by panicking"))
+                var live_capture: Swift.Bool = true
+                live_capture = false
+                func make(_ taken: crate.kit.Loud) -> RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering> {
+                    let capture_1: crate.kit.Loud = taken
+                    var owned_capture_1: Swift.Bool = true
+                    return RydshiftMirror.Owning({ (_left: crate.std_choices.Ranked, _right: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
+                        _ = capture_1
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("max_by compare panics")), at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (230 as Swift.UInt32), column: (53 as Swift.UInt32)))
+                    }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_capture_1) {
+                            owned_capture_1 = false
+                            try crate.kit.Loud._drop(capture_1)
+                        }
+                    }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering> in
+                        let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                        return make(cloned)
+                    }, copied: { () -> RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering> in
+                        return make(capture_1)
+                    })
+                }
+                value_1 = make(capture)
+                if RydshiftMirror.Live.holds(live_capture) {
+                    try crate.kit.Loud._drop(capture)
+                }
+                value_2 = value_1
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        if case .`some`(let dropped_1) = operand_1 {
+                            operand_1 = nil
+                            try crate.std_choices.Ranked._drop(dropped_1)
+                        }
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_2) = operand {
+                                operand = nil
+                                try crate.std_choices.Ranked._drop(dropped_2)
+                            }
+                        })
+                        throw dropping
+                    }
+                    if case .`some`(let dropped_2) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped_2)
+                    }
+                })
+                throw panic_1
+            }
+            let value_3 = operand!
+            let value_4 = operand_1!
+            let value_5 = value_2
+            let _larger: crate.std_choices.Ranked = try RydshiftMirror.Cmp.maxBy(value_3, value_4, { (argument: crate.std_choices.Ranked, argument_1: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
+                return try value_5.call(argument, argument_1)
+            }, { (dropped: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> () in
+                try crate.std_choices.Ranked._drop(dropped)
+            }, { () throws(RydshiftMirror.Panic) -> () in
+                try value_5.drop()
+            })
+            var live__larger: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                if RydshiftMirror.Live.holds(live__larger) {
+                    live__larger = false
+                    try crate.std_choices.Ranked._drop(_larger)
+                }
+                return
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__larger) {
+                        try crate.std_choices.Ranked._drop(_larger)
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public static func panic_case_min_by_key_key() throws(RydshiftMirror.Panic) -> () {
+            var operand: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.quiet(RydshiftMirror.Str("min_by_key left"), (1 as Swift.UInt8)))
+            var value: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value = try crate.std_choices.quiet(RydshiftMirror.Str("min_by_key right"), (2 as Swift.UInt8))
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped)
+                    }
+                })
+                throw panic
+            }
+            var operand_1: Swift.Optional<crate.std_choices.Ranked> = .`some`(value)
+            var value_3: RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8>
+            do throws(RydshiftMirror.Panic) {
+                var value_1: RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8>
+                let capture: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("min_by_key panicking"))
+                var live_capture: Swift.Bool = true
+                live_capture = false
+                func make(_ taken: crate.kit.Loud) -> RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8> {
+                    let capture_1: crate.kit.Loud = taken
+                    var owned_capture_1: Swift.Bool = true
+                    return RydshiftMirror.Owning({ (value_2: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        _ = capture_1
+                        if value_2.rank == (2 as Swift.UInt8) {
+                            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("min_by_key key panics")), at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (242 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                        }
+                        return value_2.rank
+                    }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_capture_1) {
+                            owned_capture_1 = false
+                            try crate.kit.Loud._drop(capture_1)
+                        }
+                    }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8> in
+                        let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                        return make(cloned)
+                    }, copied: { () -> RydshiftMirror.Owning<crate.std_choices.Ranked, Swift.UInt8> in
+                        return make(capture_1)
+                    })
+                }
+                value_1 = make(capture)
+                if RydshiftMirror.Live.holds(live_capture) {
+                    try crate.kit.Loud._drop(capture)
+                }
+                value_3 = value_1
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        if case .`some`(let dropped_1) = operand_1 {
+                            operand_1 = nil
+                            try crate.std_choices.Ranked._drop(dropped_1)
+                        }
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_2) = operand {
+                                operand = nil
+                                try crate.std_choices.Ranked._drop(dropped_2)
+                            }
+                        })
+                        throw dropping
+                    }
+                    if case .`some`(let dropped_2) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped_2)
+                    }
+                })
+                throw panic_1
+            }
+            let value_4 = operand!
+            let value_5 = operand_1!
+            let value_6 = value_3
+            let _smaller: crate.std_choices.Ranked = try RydshiftMirror.Cmp.minByKey(value_4, value_5, { (argument: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                return try value_6.call(argument)
+            }, RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, nil, { (dropped: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> () in
+                try crate.std_choices.Ranked._drop(dropped)
+            }, { () throws(RydshiftMirror.Panic) -> () in
+                try value_6.drop()
+            })
+            var live__smaller: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                if RydshiftMirror.Live.holds(live__smaller) {
+                    live__smaller = false
+                    try crate.std_choices.Ranked._drop(_smaller)
+                }
+                return
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__smaller) {
+                        try crate.std_choices.Ranked._drop(_smaller)
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public static func panic_case_max_by_unreturned_drop() throws(RydshiftMirror.Panic) -> () {
+            var operand: Swift.Optional<crate.std_choices.Ranked> = .`some`(try crate.std_choices.panicking(RydshiftMirror.Str("max_by low panics"), (1 as Swift.UInt8)))
+            var value: crate.std_choices.Ranked
+            do throws(RydshiftMirror.Panic) {
+                value = try crate.std_choices.quiet(RydshiftMirror.Str("max_by high returned"), (2 as Swift.UInt8))
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped)
+                    }
+                })
+                throw panic
+            }
+            var operand_1: Swift.Optional<crate.std_choices.Ranked> = .`some`(value)
+            var value_2: RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering>
+            do throws(RydshiftMirror.Panic) {
+                var value_1: RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering>
+                let capture: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("max_by dropping"))
+                var live_capture: Swift.Bool = true
+                live_capture = false
+                func make(_ taken: crate.kit.Loud) -> RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering> {
+                    let capture_1: crate.kit.Loud = taken
+                    var owned_capture_1: Swift.Bool = true
+                    return RydshiftMirror.Owning({ (left: crate.std_choices.Ranked, right: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
+                        _ = capture_1
+                        return try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp(left.rank, right.rank)
+                    }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_capture_1) {
+                            owned_capture_1 = false
+                            try crate.kit.Loud._drop(capture_1)
+                        }
+                    }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering> in
+                        let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                        return make(cloned)
+                    }, copied: { () -> RydshiftMirror.Owning<crate.std_choices.Ranked, crate.std_choices.Ranked, RydshiftMirror.Ordering> in
+                        return make(capture_1)
+                    })
+                }
+                value_1 = make(capture)
+                if RydshiftMirror.Live.holds(live_capture) {
+                    try crate.kit.Loud._drop(capture)
+                }
+                value_2 = value_1
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        if case .`some`(let dropped_1) = operand_1 {
+                            operand_1 = nil
+                            try crate.std_choices.Ranked._drop(dropped_1)
+                        }
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_2) = operand {
+                                operand = nil
+                                try crate.std_choices.Ranked._drop(dropped_2)
+                            }
+                        })
+                        throw dropping
+                    }
+                    if case .`some`(let dropped_2) = operand {
+                        operand = nil
+                        try crate.std_choices.Ranked._drop(dropped_2)
+                    }
+                })
+                throw panic_1
+            }
+            let value_3 = operand!
+            let value_4 = operand_1!
+            let value_5 = value_2
+            let _larger: crate.std_choices.Ranked = try RydshiftMirror.Cmp.maxBy(value_3, value_4, { (argument: crate.std_choices.Ranked, argument_1: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
+                return try value_5.call(argument, argument_1)
+            }, { (dropped: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> () in
+                try crate.std_choices.Ranked._drop(dropped)
+            }, { () throws(RydshiftMirror.Panic) -> () in
+                try value_5.drop()
+            })
+            var live__larger: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                if RydshiftMirror.Live.holds(live__larger) {
+                    live__larger = false
+                    try crate.std_choices.Ranked._drop(_larger)
+                }
+                return
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__larger) {
+                        try crate.std_choices.Ranked._drop(_larger)
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public static func panic_case_cell_set_as_old_unwinds() throws(RydshiftMirror.Panic) -> () {
+            let value: RydshiftMirror.Cell<crate.kit.Brittle> = RydshiftMirror.Cell<crate.kit.Brittle>(try crate.kit.Brittle.panicking(RydshiftMirror.Str("old panic")))
+            var live_value: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                try value.set(try crate.kit.Brittle.quiet(RydshiftMirror.Str("new unwind")), { (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
+                    try crate.kit.Brittle._drop(dropped)
+                })
+                if RydshiftMirror.Live.holds(live_value) {
+                    live_value = false
+                    try crate.kit.Brittle._drop(value.value)
+                }
+                return
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_value) {
+                        try crate.kit.Brittle._drop(value.value)
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func panic_case_replace_with_closure() throws(RydshiftMirror.Panic) -> () {
+            let value: RydshiftMirror.RefCell<Swift.UInt8> = RydshiftMirror.RefCell<Swift.UInt8>((7 as Swift.UInt8))
+            let value_2: RydshiftMirror.RefCell<Swift.UInt8> = value
+            var value_1: RydshiftMirror.Owning<RydshiftMirror.MutRef<Swift.UInt8>, Swift.UInt8>
+            let capture: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("replace_with panic closure"))
+            var live_capture: Swift.Bool = true
+            live_capture = false
+            func make(_ taken: crate.kit.Loud) -> RydshiftMirror.Owning<RydshiftMirror.MutRef<Swift.UInt8>, Swift.UInt8> {
+                let capture_1: crate.kit.Loud = taken
+                var owned_capture_1: Swift.Bool = true
+                return RydshiftMirror.Owning({ (_held: RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                    _ = capture_1
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("replace_with closure panics")), at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (264 as Swift.UInt32), column: (86 as Swift.UInt32)))
+                }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(owned_capture_1) {
+                        owned_capture_1 = false
+                        try crate.kit.Loud._drop(capture_1)
+                    }
+                }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<RydshiftMirror.MutRef<Swift.UInt8>, Swift.UInt8> in
+                    let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                    return make(cloned)
+                }, copied: { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<Swift.UInt8>, Swift.UInt8> in
+                    return make(capture_1)
+                })
+            }
+            value_1 = make(capture)
+            if RydshiftMirror.Live.holds(live_capture) {
+                try crate.kit.Loud._drop(capture)
+            }
+            let value_3 = value_1
+            _ = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                return try value_2.replaceWith({ (argument: RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                    return try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        return try value_3.call(argument)
+                    }, { () throws(RydshiftMirror.Panic) -> () in
+                        try value_3.drop()
+                    })
+                }, at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (264 as Swift.UInt32), column: (27 as Swift.UInt32)))
+            }, { () throws(RydshiftMirror.Panic) -> () in
+                try value_3.drop()
+            })
+            return
+        }
+
+        public static func panic_case_ref_mut_map_closure() throws(RydshiftMirror.Panic) -> () {
+            let value: RydshiftMirror.RefCell<(Swift.UInt8, Swift.UInt8)> = RydshiftMirror.RefCell<(Swift.UInt8, Swift.UInt8)>(((8 as Swift.UInt8), (9 as Swift.UInt8)))
+            var operand: Swift.Optional<RydshiftMirror.RefMut<(Swift.UInt8, Swift.UInt8)>> = .`some`(try value.borrowMut(at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (272 as Swift.UInt32), column: (15 as Swift.UInt32))))
+            var value_3: RydshiftMirror.Owning<RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>, RydshiftMirror.MutRef<Swift.UInt8>>
+            do throws(RydshiftMirror.Panic) {
+                var value_1: RydshiftMirror.Owning<RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>, RydshiftMirror.MutRef<Swift.UInt8>>
+                let capture: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("ref mut map panic closure"))
+                var live_capture: Swift.Bool = true
+                live_capture = false
+                func make(_ taken: crate.kit.Loud) -> RydshiftMirror.Owning<RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>, RydshiftMirror.MutRef<Swift.UInt8>> {
+                    let capture_1: crate.kit.Loud = taken
+                    var owned_capture_1: Swift.Bool = true
+                    return RydshiftMirror.Owning({ (_held: RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Swift.UInt8> in
+                        _ = capture_1
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("ref mut map closure panics")), at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (273 as Swift.UInt32), column: (54 as Swift.UInt32)))
+                    }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_capture_1) {
+                            owned_capture_1 = false
+                            try crate.kit.Loud._drop(capture_1)
+                        }
+                    }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>, RydshiftMirror.MutRef<Swift.UInt8>> in
+                        let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                        return make(cloned)
+                    }, copied: { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>, RydshiftMirror.MutRef<Swift.UInt8>> in
+                        return make(capture_1)
+                    })
+                }
+                value_1 = make(capture)
+                if RydshiftMirror.Live.holds(live_capture) {
+                    try crate.kit.Loud._drop(capture)
+                }
+                value_3 = value_1
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = operand {
+                        operand = nil
+                        dropped.drop()
+                    }
+                })
+                throw panic
+            }
+            let value_4 = operand!
+            let value_5 = value_3
+            let _mapped: RydshiftMirror.RefMut<Swift.UInt8> = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.RefMut<Swift.UInt8> in
+                return try RydshiftMirror.RefMut<(Swift.UInt8, Swift.UInt8)>.map(value_4, { (argument: RydshiftMirror.MutRef<(Swift.UInt8, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Swift.UInt8> in
+                    return try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Swift.UInt8> in
+                        return try value_5.call(argument)
+                    }, { () throws(RydshiftMirror.Panic) -> () in
+                        try value_5.drop()
+                    })
+                })
+            }, { () throws(RydshiftMirror.Panic) -> () in
+                try value_5.drop()
+            })
+            var live__mapped: Swift.Bool = true
+            if RydshiftMirror.Live.holds(live__mapped) {
+                live__mapped = false
+                _mapped.drop()
+            }
+            return
+        }
+
+        public static func panic_case_clone_from_as_old_unwinds() throws(RydshiftMirror.Panic) -> () {
+            let source: crate.std_choices.Holder = crate.std_choices.Holder(try crate.kit.Brittle.quiet(RydshiftMirror.Str("source unwind")))
+            var live_source: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                var target: crate.std_choices.Holder = crate.std_choices.Holder(try crate.kit.Brittle.panicking(RydshiftMirror.Str("old panic")))
+                var live_target: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        let value = RydshiftMirror.MutRef(get: { () -> crate.std_choices.Holder in
+                            return target
+                        }, set: { (written: crate.std_choices.Holder) -> () in
+                            target = written
+                        })
+                        let cloned: crate.std_choices.Holder = try crate.std_choices.impl5.clone(source, at: RydshiftMirror.Location(file: "tooling/testground/src/std_choices.rs", line: (282 as Swift.UInt32), column: (12 as Swift.UInt32)))
+                        let replaced: crate.std_choices.Holder = value.value
+                        value.value = cloned
+                        try crate.std_choices.Holder._drop(replaced)
+                    }
+                    if RydshiftMirror.Live.holds(live_target) {
+                        live_target = false
+                        try crate.std_choices.Holder._drop(target)
+                    }
+                    if RydshiftMirror.Live.holds(live_source) {
+                        live_source = false
+                        try crate.std_choices.Holder._drop(source)
+                    }
+                    return
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_target) {
+                            try crate.std_choices.Holder._drop(target)
+                        }
+                    })
+                    throw panic
+                }
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_source) {
+                        try crate.std_choices.Holder._drop(source)
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public enum drop_glue_0: RydshiftMirror.DropGlue {
+            public typealias Value = crate.std_choices.Ranked
+
+            public static func drop(_ value: crate.std_choices.Ranked) throws(RydshiftMirror.Panic) -> () {
+                try crate.std_choices.Ranked._drop(value)
+            }
+        }
+    }
+}

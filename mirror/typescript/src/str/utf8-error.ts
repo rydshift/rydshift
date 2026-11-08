@@ -10,6 +10,8 @@ import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
 import { Debug as DebugU8 } from "../num/integer/namespaces/u8.ts";
 import type { Result } from "../result/index.ts";
 import { err, ok } from "../result/result.ts";
+import type { Slice } from "../vec/indexing.ts";
+import { SliceMut } from "../vec/slice-mut.ts";
 
 /** `str::Utf8Error`: how many bytes are UTF-8, and how many after them are not, when known. */
 export class Utf8Error {
@@ -29,10 +31,14 @@ export class FromUtf8Error {
 }
 
 /** Where `bytes` stop being UTF-8, as `str::from_utf8` reports it, or `null` when they are. */
-function utf8Error(bytes: readonly number[]): Utf8Error | null {
+function byteAt(bytes: Slice<number>, index: number): number | undefined {
+	return bytes instanceof SliceMut ? bytes.array[bytes.start + index] : bytes[index];
+}
+
+function utf8Error(bytes: Slice<number>): Utf8Error | null {
 	let index = 0;
 	while (index < bytes.length) {
-		const first = bytes[index] ?? 0;
+		const first = byteAt(bytes, index) ?? 0;
 		if (first <= 0x7f) {
 			index += 1;
 			continue;
@@ -42,7 +48,7 @@ function utf8Error(bytes: readonly number[]): Utf8Error | null {
 		// Each byte present is checked before the sequence is found short: one that cannot
 		// continue it ends the valid bytes there.
 		for (let offset = 1; offset < width; offset += 1) {
-			const byte = bytes[index + offset];
+			const byte = byteAt(bytes, index + offset);
 			if (byte === undefined) return new Utf8Error(index, null);
 			const low = offset === 1 ? (first === 0xe0 ? 0xa0 : first === 0xf0 ? 0x90 : 0x80) : 0x80;
 			const high = offset === 1 ? (first === 0xed ? 0x9f : first === 0xf4 ? 0x8f : 0xbf) : 0xbf;
@@ -54,7 +60,7 @@ function utf8Error(bytes: readonly number[]): Utf8Error | null {
 }
 
 /** UTF-8 to text, keeping a leading byte order mark as the character it is. */
-function decode(bytes: readonly number[], fatal: boolean): string {
+function decode(bytes: Slice<number>, fatal: boolean): string {
 	return new TextDecoder("utf-8", { fatal, ignoreBOM: true }).decode(Uint8Array.from(bytes));
 }
 
@@ -65,13 +71,13 @@ export function fromUtf8(bytes: number[]): Result<string, FromUtf8Error> {
 }
 
 /** `str::from_utf8`. */
-export function fromUtf8Str(bytes: readonly number[]): Result<string, Utf8Error> {
+export function fromUtf8Str(bytes: Slice<number>): Result<string, Utf8Error> {
 	const error = utf8Error(bytes);
 	return error === null ? ok(decode(bytes, true)) : err(error);
 }
 
 /** `str::from_utf8_unchecked`, whose caller guarantees valid UTF-8. */
-export function fromUtf8Unchecked(bytes: readonly number[]): string {
+export function fromUtf8Unchecked(bytes: Slice<number>): string {
 	return decode(bytes, true);
 }
 
@@ -79,7 +85,7 @@ export function fromUtf8Unchecked(bytes: readonly number[]): string {
  * `String::from_utf8_lossy`: each longest piece that cannot begin a character becomes U+FFFD,
  * as both Rust and the WHATWG decoder replace it. Text that is all valid is borrowed.
  */
-export function fromUtf8Lossy(bytes: readonly number[]): Cow<string, string> {
+export function fromUtf8Lossy(bytes: Slice<number>): Cow<string, string> {
 	return utf8Error(bytes) === null
 		? { tag: "Borrowed", 0: decode(bytes, true) }
 		: { tag: "Owned", 0: decode(bytes, false) };

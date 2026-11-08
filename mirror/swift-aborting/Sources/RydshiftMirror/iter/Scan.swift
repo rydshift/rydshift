@@ -14,7 +14,7 @@ final class ScanState<State> {
 /// gives `None`, as `map_while` stops.
 public final class ScanIter<Source, State, Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlace: VecBuffer? { mapped.inPlace }
+    override var inPlaceImpl: VecBuffer? { mapped.inPlace }
 
     let held: ScanState<State>
     let step: (MutRef<State>, Source) -> Item?
@@ -51,7 +51,7 @@ public final class ScanIter<Source, State, Item>: Iter<Item> {
     }
 
     /// The drop: what it adapts, then the closure, then its state, as its Rust fields drop.
-    override public func drop() {
+    override func dropImpl() {
         Panics.withCleanup({ () in mapped.source.drop() }) { () in
             Panics.withCleanup({ () in
                 if let remaking { remaking.drop() } else { dropClosure() }
@@ -61,16 +61,16 @@ public final class ScanIter<Source, State, Item>: Iter<Item> {
         }
     }
 
-    override public func next() -> Item? { mapped.next() }
-    override public func sizeHint() -> SizeHint { mapped.sizeHint() }
+    override func nextImpl() -> Item? { mapped.next() }
+    override func sizeHintImpl() -> SizeHint { mapped.sizeHint() }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         mapped.tryFold(initial, folder)
     }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
         mapped.fold(initial, folder)

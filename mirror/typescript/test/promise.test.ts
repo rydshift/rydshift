@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { type Context, fromCoroutine, wake } from "../src/future/future.ts";
-import { promise } from "../src/future/promise.ts";
+import { type Context, drive, fromCoroutine, wake } from "../src/future/future.ts";
+import { promise, promisedFuture } from "../src/future/promise.ts";
 import { RustPanic, panic } from "../src/lang/panic.ts";
 
 describe("a future as the promise a JavaScript caller awaits", () => {
@@ -50,5 +50,27 @@ describe("a future as the promise a JavaScript caller awaits", () => {
 			return panic("no value");
 		});
 		await expect(promise(future)).rejects.toEqual(new RustPanic("no value"));
+	});
+});
+
+describe("a promised future taken back", () => {
+	it("is polled by its taker alone, though nothing wakes it", async () => {
+		let polls = 0;
+		const future = fromCoroutine(function* () {
+			while (polls < 3) {
+				polls += 1;
+				yield undefined;
+			}
+			return "ready";
+		});
+		const settled = promise(future);
+		const taken = promisedFuture(settled);
+		expect(taken).toBe(future);
+		expect(drive(taken)).toBe("ready");
+		expect(polls).toBe(3);
+		await Promise.resolve();
+		expect(polls).toBe(3);
+		expect(promisedFuture(settled)).toBeNull();
+		expect(promisedFuture("not a promise")).toBeNull();
 	});
 });

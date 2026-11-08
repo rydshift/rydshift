@@ -18,6 +18,7 @@ use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{Protocol, type_params};
+use crate::host::direct::DirectConformance;
 use crate::items::projected::{projected_drop_parameter, projected_parameter};
 use crate::layouts::LayoutScope;
 use crate::runtime::Runtime;
@@ -195,6 +196,14 @@ impl<'ir> SwiftCodegen<'ir> {
                 && std_trait != StdTrait::Drop
                 && let Some(adapter) = self.standard_inout_adapter(function, &declared)
             {
+                if self
+                    .context
+                    .index
+                    .item_name(self.context.krate, function.symbol)
+                    .is_some_and(|name| tracked_requirement(trait_id, &name))
+                {
+                    members.extend(located_overload(&adapter));
+                }
                 members.push(adapter);
             }
             members.push(declared);
@@ -217,7 +226,10 @@ impl<'ir> SwiftCodegen<'ir> {
                     members.extend(self.adapter_members(implementation, conformance, place)?);
                 }
                 ConformanceKind::Direct => {
-                    placed.push(self.direct_conformance(implementation, conformance, place)?);
+                    match self.direct_conformance(implementation, conformance, place)? {
+                        DirectConformance::Placed(conformance) => placed.push(conformance),
+                        DirectConformance::Member(conformance) => members.push(conformance),
+                    }
                 }
             }
         }

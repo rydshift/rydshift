@@ -34,7 +34,7 @@ impl<'ir> Lowering<'ir, '_> {
     /// A copy of `value`, of `ty`: the value, which Swift copies, but for each closure in it that
     /// a clone makes again, which is made again from copies of what it holds, and each part of a
     /// type `bound` names, which the witness of its bound copies.
-    fn copy_of(
+    pub(in crate::body) fn copy_of(
         &mut self,
         value: SwiftExpression,
         ty: &Type,
@@ -50,7 +50,11 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(vec![value]),
             );
         }
-        if !holds_remade(ty) && !bound.iter().any(|proof| holds(ty, &proof.trait_ref.self_ty)) {
+        if !holds_remade(ty)
+            && !bound
+                .iter()
+                .any(|proof| holds(ty, &proof.trait_ref.self_ty))
+        {
             return Some(value);
         }
         match ty {
@@ -94,7 +98,7 @@ impl<'ir> Lowering<'ir, '_> {
             Type::Std(StdType::ManuallyDrop, parts) if let Some(held) = parts.first() => {
                 self.copy_of(value, held, bound, span, out)
             }
-            Type::Adt(symbol, arguments) => {
+            Type::Adt(symbol, arguments, _) => {
                 self.copied_adt(value, (*symbol, arguments), ty, bound, span, out)
             }
             // What holds a closure a copy makes again only through a bound is copied as Swift
@@ -121,7 +125,11 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `value` as a constant the copies of its parts read.
-    fn settle_copied(&mut self, value: SwiftExpression, out: &mut Vec<Statement>) -> SwiftExpression {
+    fn settle_copied(
+        &mut self,
+        value: SwiftExpression,
+        out: &mut Vec<Statement>,
+    ) -> SwiftExpression {
         if self.settled(&value) {
             value
         } else {
@@ -157,7 +165,10 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let context = self.module.context;
         let Some(adt) = context.index.adt(symbol) else {
-            self.module.error(span, "rydshift: a copy of a type the crate does not declare");
+            self.module.error(
+                span,
+                "rydshift: a copy of a type the crate does not declare",
+            );
             return None;
         };
         let Some(fields) = adt.fields() else {
@@ -171,7 +182,8 @@ impl<'ir> Lowering<'ir, '_> {
         let source = self.settle_copied(value, out);
         if fields.kind == AdtKind::Struct {
             let Some(variant) = fields.variants.first() else {
-                self.module.error(span, "rydshift: a struct with no variant");
+                self.module
+                    .error(span, "rydshift: a struct with no variant");
                 return None;
             };
             let mut copies = Vec::new();
@@ -191,7 +203,10 @@ impl<'ir> Lowering<'ir, '_> {
             for (index, field) in variant.fields.iter().enumerate() {
                 let read = source.clone().member(&accessor(variant, index));
                 let field_type = adt.field_type(&field.ty, arguments);
-                copies.push((index, self.copy_of(read, &field_type, bound, span, &mut body)?));
+                copies.push((
+                    index,
+                    self.copy_of(read, &field_type, bound, span, &mut body)?,
+                ));
             }
             body.push(Statement::Assign {
                 target: SwiftExpression::name(&copy),
@@ -200,7 +215,8 @@ impl<'ir> Lowering<'ir, '_> {
             arms.push(body);
         }
         let Some(last) = arms.pop() else {
-            self.module.error(span, "rydshift: a copy of an enum with no variant");
+            self.module
+                .error(span, "rydshift: a copy of an enum with no variant");
             return None;
         };
         out.push(Statement::Let {
@@ -239,7 +255,7 @@ fn holds(ty: &Type, part: &Type) -> bool {
         return true;
     }
     match ty {
-        Type::Tuple(parts) | Type::Adt(_, parts) | Type::Std(_, parts) => {
+        Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
             parts.iter().any(|held| holds(held, part))
         }
         Type::Array { element, .. } => holds(element, part),

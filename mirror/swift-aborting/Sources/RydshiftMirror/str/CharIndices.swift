@@ -3,7 +3,7 @@
 /// either end. As Rust's, the offset of the front and the `Chars` it steps.
 public final class CharIndices: Iter<(Swift.UInt, Unicode.Scalar)> {
     var frontOffset: Swift.UInt = 0
-    let chars: Chars
+    var chars: Chars
 
     public init(_ text: Str) {
         chars = Chars(text)
@@ -18,7 +18,7 @@ public final class CharIndices: Iter<(Swift.UInt, Unicode.Scalar)> {
     public typealias Item = (Swift.UInt, Unicode.Scalar)
 
     /// As Rust's: the front moves on by the bytes the character took.
-    override public func next() -> Item? {
+    override func nextImpl() -> Item? {
         let before = chars.remaining
         guard let character = chars.next() else { return nil }
         let index = frontOffset
@@ -27,21 +27,21 @@ public final class CharIndices: Iter<(Swift.UInt, Unicode.Scalar)> {
     }
 
     /// As Rust's: the character starts where the bytes left before it end.
-    override public func nextBack() -> Item? {
+    override func nextBackImpl() -> Item? {
         guard let character = chars.nextBack() else { return nil }
         return (frontOffset + chars.remaining, character)
     }
 
-    override public func sizeHint() -> SizeHint {
+    override func sizeHintImpl() -> SizeHint {
         chars.sizeHint()
     }
 
-    override public func count() -> Swift.UInt {
+    override func countImpl() -> Swift.UInt {
         chars.count()
     }
 
     /// As Rust's, which takes the last from the back rather than walking the text.
-    override public func last() -> Item? {
+    override func lastImpl() -> Item? {
         nextBack()
     }
 

@@ -4,10 +4,15 @@
 //! call of a generic function demands its callee's needs, and the member of a record that meets
 //! the method reads them from what the call handed.
 
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{EarlyBinder, GenericArgs, Ty};
+use rustc_middle::ty::{
+    self, Const, GenericArgKind, GenericArgs, Ty, TyCtxt, TypeFoldable, TypeFolder,
+    TypeSuperFoldable,
+};
+use rydshift_ir::link::NeedKind;
 
-use super::{LayoutNeed, Needs, below, mentions_below, portable};
+use super::{LayoutNeed, Needs, below, portable};
 use crate::resolve::Resolver;
 
 impl<'tcx> Resolver<'tcx> {
@@ -32,9 +37,6 @@ impl<'tcx> Resolver<'tcx> {
         // Any function but a method of an impl meets no trait's method.
         tcx.impl_of_assoc(function)?;
         let method = tcx.associated_item(function).trait_item_def_id()?;
-        if !own_only(need.ty, parent) {
-            return None;
-        }
         // The impl's method's own parameters stand for the method's by position.
         let declared = GenericArgs::identity_for_item(tcx, method);
         let declared_parent = tcx.generics_of(method).parent_count;
@@ -42,14 +44,21 @@ impl<'tcx> Resolver<'tcx> {
         if own.len().checked_sub(parent) != declared.len().checked_sub(declared_parent) {
             return None;
         }
-        let arguments = tcx.mk_args_from_iter(
-            own.iter()
-                .take(parent)
-                .chain(declared.iter().skip(declared_parent)),
-        );
-        let ty = EarlyBinder::bind(tcx, need.ty)
-            .instantiate(tcx, arguments)
+        let implementation = tcx.impl_of_assoc(function)?;
+        let trait_ref = tcx
+            .impl_opt_trait_ref(implementation)?
+            .instantiate_identity()
             .skip_normalization();
+        let mut rebasing = Rebasing::new(tcx, parent);
+        rebasing.extend(trait_ref.args.iter(), declared.iter().take(declared_parent));
+        rebasing.extend(
+            own.iter().skip(parent),
+            declared.iter().skip(declared_parent),
+        );
+        let ty = need.ty.fold_with(&mut rebasing);
+        if rebasing.unexpressed_parent {
+            return None;
+        }
         Some((
             method,
             LayoutNeed {
@@ -60,18 +69,67 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// What each call of each of the crate's traits' methods hands it, from what the defaults and
-    /// the impls' methods need so far.
+    /// the impls' methods need so far: what they build of the method's own type parameters, and,
+    /// of a need handed from the table (`tabled_parameters`), the identities of the own type
+    /// parameters it is keyed by.
     pub(super) fn settled_requirements(&self, needs: &Needs<'tcx>) -> Needs<'tcx> {
-        let mut requirements: Needs<'tcx> = Needs::default();
+        let mut requirements = self.exported_requirements();
+        let empty = Needs::default();
         for (function, needed) in needs {
+            let parent = self.tcx.generics_of(*function).parent_count;
             for need in needed {
-                let Some((method, need)) = self.requirement_of(*function, *need) else {
+                let required: Vec<LayoutNeed<'tcx>> =
+                    match self.tabled_parameters(*function, *need, &empty) {
+                        Some(parameters) => parameters
+                            .into_iter()
+                            .filter(|parameter| !below(*parameter, parent))
+                            .map(|ty| LayoutNeed {
+                                ty,
+                                kind: NeedKind::Whole,
+                            })
+                            .collect(),
+                        None => vec![*need],
+                    };
+                for need in required {
+                    if let Some((method, need)) = self.requirement_of(*function, need) {
+                        require(&mut requirements, method, need);
+                    }
+                }
+            }
+        }
+        requirements
+    }
+
+    /// What every call of a method of a trait of the crate's that other crates may implement
+    /// hands it: the identity of each of the method's own type parameters, which an impl of
+    /// another crate's keys what it is handed from the table by.
+    fn exported_requirements(&self) -> Needs<'tcx> {
+        let tcx = self.tcx;
+        let visibilities = tcx.effective_visibilities(());
+        let mut requirements = Needs::default();
+        for local in tcx.hir_crate_items(()).definitions() {
+            if tcx.def_kind(local) != DefKind::Trait || !visibilities.is_exported(local) {
+                continue;
+            }
+            for item in tcx.associated_items(local).in_definition_order() {
+                if tcx.def_kind(item.def_id) != DefKind::AssocFn {
                     continue;
-                };
-                let required = requirements.entry(method).or_default();
-                match required.iter_mut().find(|known| known.ty == need.ty) {
-                    Some(known) => known.kind = known.kind.max(need.kind),
-                    None => required.push(need),
+                }
+                let parent = tcx.generics_of(item.def_id).parent_count;
+                for argument in GenericArgs::identity_for_item(tcx, item.def_id)
+                    .iter()
+                    .skip(parent)
+                {
+                    if let GenericArgKind::Type(ty) = argument.kind() {
+                        require(
+                            &mut requirements,
+                            item.def_id,
+                            LayoutNeed {
+                                ty,
+                                kind: NeedKind::Whole,
+                            },
+                        );
+                    }
                 }
             }
         }
@@ -115,7 +173,85 @@ impl<'tcx> Resolver<'tcx> {
     }
 }
 
-/// Whether every parameter `ty` is built from is one at or after `count`, an item's own.
-fn own_only(ty: Ty<'_>, count: usize) -> bool {
-    !mentions_below(ty, count)
+/// Adds `need` to what each call of `method` hands it.
+fn require<'tcx>(requirements: &mut Needs<'tcx>, method: DefId, need: LayoutNeed<'tcx>) {
+    let required = requirements.entry(method).or_default();
+    match required.iter_mut().find(|known| known.ty == need.ty) {
+        Some(known) => known.kind = known.kind.max(need.kind),
+        None => required.push(need),
+    }
+}
+
+/// Rewrites an impl method's trait arguments and own arguments as the declaration's. A parent
+/// parameter left outside a trait argument cannot be named by a call through the trait.
+struct Rebasing<'tcx> {
+    tcx: TyCtxt<'tcx>,
+    parent: u32,
+    types: Vec<(Ty<'tcx>, Ty<'tcx>)>,
+    constants: Vec<(Const<'tcx>, Const<'tcx>)>,
+    unexpressed_parent: bool,
+}
+
+impl<'tcx> Rebasing<'tcx> {
+    fn new(tcx: TyCtxt<'tcx>, parent: usize) -> Self {
+        Self {
+            tcx,
+            parent: u32::try_from(parent).unwrap_or(u32::MAX),
+            types: Vec::new(),
+            constants: Vec::new(),
+            unexpressed_parent: false,
+        }
+    }
+
+    fn extend(
+        &mut self,
+        sources: impl Iterator<Item = ty::GenericArg<'tcx>>,
+        targets: impl Iterator<Item = ty::GenericArg<'tcx>>,
+    ) {
+        for (source, target) in sources.zip(targets) {
+            match (source.kind(), target.kind()) {
+                (GenericArgKind::Type(source), GenericArgKind::Type(target)) => {
+                    self.types.push((source, target));
+                }
+                (GenericArgKind::Const(source), GenericArgKind::Const(target)) => {
+                    self.constants.push((source, target));
+                }
+                (GenericArgKind::Lifetime(_), GenericArgKind::Lifetime(_)) => {}
+                _ => self.unexpressed_parent = true,
+            }
+        }
+    }
+}
+
+impl<'tcx> TypeFolder<TyCtxt<'tcx>> for Rebasing<'tcx> {
+    fn cx(&self) -> TyCtxt<'tcx> {
+        self.tcx
+    }
+
+    fn fold_ty(&mut self, ty: Ty<'tcx>) -> Ty<'tcx> {
+        if let Some((_, target)) = self.types.iter().find(|(source, _)| *source == ty) {
+            return *target;
+        }
+        if matches!(ty.kind(), ty::TyKind::Param(parameter) if parameter.index < self.parent) {
+            self.unexpressed_parent = true;
+            return ty;
+        }
+        ty.super_fold_with(self)
+    }
+
+    fn fold_const(&mut self, constant: Const<'tcx>) -> Const<'tcx> {
+        if let Some((_, target)) = self
+            .constants
+            .iter()
+            .find(|(source, _)| *source == constant)
+        {
+            return *target;
+        }
+        if matches!(constant.kind(), ty::ConstKind::Param(parameter) if parameter.index < self.parent)
+        {
+            self.unexpressed_parent = true;
+            return constant;
+        }
+        constant.super_fold_with(self)
+    }
 }

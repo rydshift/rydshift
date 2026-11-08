@@ -111,8 +111,20 @@ pub enum StdTraitMethodName {
 pub enum RangeBoundsMethod {
     StartBound,
     EndBound,
-    /// The trait's own, which compares the item with each end.
+    /// `contains`, which the trait gives as comparing the item with each end.
     Contains,
+}
+
+impl RangeBoundsMethod {
+    /// The method of `RangeBounds` named `name`.
+    pub fn parse(name: &str) -> Option<Self> {
+        match name {
+            "start_bound" => Some(Self::StartBound),
+            "end_bound" => Some(Self::EndBound),
+            "contains" => Some(Self::Contains),
+            _ => None,
+        }
+    }
 }
 
 impl StdTraitMethod {
@@ -203,18 +215,15 @@ impl StdTraitMethod {
                 trait_id: StdTrait::FmtWrite,
                 method: StdTraitMethodName::Write(Written::Char),
             },
-            "core::ops::range::RangeBounds::start_bound" => Self {
-                trait_id: StdTrait::RangeBounds,
-                method: StdTraitMethodName::RangeBounds(RangeBoundsMethod::StartBound),
-            },
-            "core::ops::range::RangeBounds::end_bound" => Self {
-                trait_id: StdTrait::RangeBounds,
-                method: StdTraitMethodName::RangeBounds(RangeBoundsMethod::EndBound),
-            },
-            "core::ops::range::RangeBounds::contains" => Self {
-                trait_id: StdTrait::RangeBounds,
-                method: StdTraitMethodName::RangeBounds(RangeBoundsMethod::Contains),
-            },
+            _ if let Some(method) = path
+                .strip_prefix("core::ops::range::RangeBounds::")
+                .and_then(RangeBoundsMethod::parse) =>
+            {
+                Self {
+                    trait_id: StdTrait::RangeBounds,
+                    method: StdTraitMethodName::RangeBounds(method),
+                }
+            }
             _ if let Some(method) = IoWriteMethod::parse(path) => Self {
                 trait_id: StdTrait::IoWrite,
                 method: StdTraitMethodName::IoWrite(method),
@@ -237,11 +246,18 @@ impl StdTraitMethod {
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Proof {
     pub trait_ref: TraitRef,
+    /// The same bound before a callee's type arguments are substituted, where this proof is
+    /// handed to that callee. A back end uses its parameter forms to preserve representations
+    /// fixed by the callee's generic signature.
+    pub declared_trait_ref: Option<Box<TraitRef>>,
     pub source: ProofSource,
     pub type_arguments: Vec<Type>,
     pub const_arguments: Vec<ConstArgument>,
-    pub nested: Vec<Proof>,
+    pub nested: Box<[Proof]>,
     pub supertraits: Vec<Proof>,
+    /// The overflow behavior of the item that selected this proof. Standard operator witnesses
+    /// use it because two items of one module may make different choices.
+    pub overflow: Option<super::operator::Overflow>,
     /// What the record of a local impl is handed for the layouts its methods need.
     pub layouts: Option<LayoutSite>,
     /// Whether this `PartialEq` implementation also satisfies `Eq`. Generic evidence carries the
@@ -266,6 +282,44 @@ pub enum TrustedCapability {
 }
 
 impl Proof {
+    /// A proof by the standard library's own impl of `trait_ref`, standing on `nested`.
+    pub fn standard(trait_ref: TraitRef, nested: Vec<Proof>) -> Self {
+        Self {
+            trait_ref,
+            declared_trait_ref: None,
+            source: ProofSource::Standard,
+            type_arguments: Vec::new(),
+            const_arguments: Vec::new(),
+            nested: nested.into_boxed_slice(),
+            supertraits: Vec::new(),
+            overflow: None,
+            layouts: None,
+            eq: EqCapability::No,
+            trusted: TrustedCapability::No,
+        }
+    }
+
+    /// The standard library's `Extend` of `extended` by `item`: a tuple's extends each of its
+    /// collections by the matching part of each item, as Rust's impl for tuples does.
+    pub fn standard_extend(extended: Type, item: Type) -> Self {
+        let nested = match (&extended, &item) {
+            (Type::Tuple(fields), Type::Tuple(items)) => fields
+                .iter()
+                .zip(items)
+                .map(|(field, item)| Self::standard_extend(field.clone(), item.clone()))
+                .collect(),
+            _ => Vec::new(),
+        };
+        Self::standard(
+            TraitRef {
+                trait_id: TraitId::Std(StdTrait::Extend),
+                self_ty: extended,
+                arguments: vec![item],
+            },
+            nested,
+        )
+    }
+
     /// The `Clone` a conversion of the standard library's this proves clones what it borrows by:
     /// a bound of the `From` impl it selects, of the `From` an `Into` holds, or of the `ToOwned`
     /// by which a `Cow` owns what it borrows.
@@ -320,7 +374,9 @@ pub enum ProofSource {
 
 /// What rustc's `TypeId` of a type holds: a hash of the type, the same in every crate and every
 /// build, which tells each type of the program apart.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(
+    serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug,
+)]
 pub struct TypeIdentity(pub u128);
 
 impl std::fmt::Display for TypeIdentity {
@@ -364,6 +420,19 @@ pub enum ConstArgument {
         /// rustc's canonical spelling, which identifies this structural constant.
         key: String,
     },
+}
+
+impl ConstArgument {
+    /// Whether `constants` are each a parameter, no two the same: the arguments of a type that
+    /// stands for it at every value of its own const parameters.
+    pub fn distinct_parameters(constants: &[ConstArgument]) -> bool {
+        constants.iter().enumerate().all(|(position, constant)| {
+            matches!(constant, ConstArgument::Parameter(id)
+            if !constants.iter().take(position).any(|earlier| {
+                matches!(earlier, ConstArgument::Parameter(other) if other == id)
+            }))
+        })
+    }
 }
 
 impl PartialEq for ConstArgument {

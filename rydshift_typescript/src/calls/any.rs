@@ -10,7 +10,6 @@ use rydshift_ir::symbol::SpanId;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{AnyMember, DynField};
-use super::super::runtime::vec::SortLayoutField;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of `Any` for a type a call names: its identity.
@@ -123,7 +122,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // Generic code is handed the layout of the whole type, which holds its identity.
             ProofSource::HandedTypeIdentity(site) => {
                 let handed = self.site_layouts(Some(site), span).into_iter().next()?;
-                Some(self.js.member(handed, SortLayoutField::Identity.as_str()))
+                Some(self.layout_identity(handed))
             }
             ProofSource::Standard | ProofSource::Builtin | ProofSource::OpaqueZip => {
                 self.error(span, "rydshift: an `Any` proof without its type's identity");

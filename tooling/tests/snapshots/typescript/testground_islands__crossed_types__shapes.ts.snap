@@ -1,0 +1,141 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground_islands.std-locations.ts";
+import { U32, Fmt, Island } from "@rydshift/mirror";
+import type { Result, Formatter, FmtError } from "@rydshift/mirror";
+import { impl14 } from "../crossed_types.ts";
+import type { Point } from "../crossed_types.ts";
+import { island } from "../testground_islands.island.ts";
+export type Circle = {
+	centre: Point;
+	radius: number;
+};
+export const Circle = { make: function(centre: Point, radius2: number): Circle {
+	return {
+		centre,
+		radius: radius2
+	} satisfies Circle;
+} };
+export function fmt(self: Circle, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Circle", ["centre", "radius"], [self.centre, self.radius], [impl14, U32.Debug]);
+}
+export function grown(circle: Circle, by: number): Circle {
+	const call = Island.begin();
+	Island.of<Circle>({
+		encode: (writer, value) => {
+			Island.of<Point>({
+				encode: (writer2, value2) => {
+					Island.i32.encode(writer2, value2.x);
+					Island.i32.encode(writer2, value2.y);
+				},
+				decode: (reader2) => {
+					return {
+						x: Island.i32.decode(reader2),
+						y: Island.i32.decode(reader2)
+					};
+				}
+			}).encode(writer, value.centre);
+			Island.u32.encode(writer, value.radius);
+		},
+		decode: (reader) => {
+			return {
+				centre: Island.of<Point>({
+					encode: (writer3, value3) => {
+						Island.i32.encode(writer3, value3.x);
+						Island.i32.encode(writer3, value3.y);
+					},
+					decode: (reader3) => {
+						return {
+							x: Island.i32.decode(reader3),
+							y: Island.i32.decode(reader3)
+						};
+					}
+				}).decode(reader),
+				radius: Island.u32.decode(reader)
+			};
+		}
+	}).encode(call, circle);
+	Island.u32.encode(call, by);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:216", call);
+	const value4 = Island.of<Circle>({
+		encode: (writer4, value5) => {
+			Island.of<Point>({
+				encode: (writer5, value6) => {
+					Island.i32.encode(writer5, value6.x);
+					Island.i32.encode(writer5, value6.y);
+				},
+				decode: (reader5) => {
+					return {
+						x: Island.i32.decode(reader5),
+						y: Island.i32.decode(reader5)
+					};
+				}
+			}).encode(writer4, value5.centre);
+			Island.u32.encode(writer4, value5.radius);
+		},
+		decode: (reader4) => {
+			return {
+				centre: Island.of<Point>({
+					encode: (writer6, value7) => {
+						Island.i32.encode(writer6, value7.x);
+						Island.i32.encode(writer6, value7.y);
+					},
+					decode: (reader6) => {
+						return {
+							x: Island.i32.decode(reader6),
+							y: Island.i32.decode(reader6)
+						};
+					}
+				}).decode(reader4),
+				radius: Island.u32.decode(reader4)
+			};
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value4;
+}
+export function radius(circle: Circle): number {
+	const call = Island.begin();
+	Island.of<Circle>({
+		encode: (writer, value) => {
+			Island.of<Point>({
+				encode: (writer2, value2) => {
+					Island.i32.encode(writer2, value2.x);
+					Island.i32.encode(writer2, value2.y);
+				},
+				decode: (reader2) => {
+					return {
+						x: Island.i32.decode(reader2),
+						y: Island.i32.decode(reader2)
+					};
+				}
+			}).encode(writer, value.centre);
+			Island.u32.encode(writer, value.radius);
+		},
+		decode: (reader) => {
+			return {
+				centre: Island.of<Point>({
+					encode: (writer3, value3) => {
+						Island.i32.encode(writer3, value3.x);
+						Island.i32.encode(writer3, value3.y);
+					},
+					decode: (reader3) => {
+						return {
+							x: Island.i32.decode(reader3),
+							y: Island.i32.decode(reader3)
+						};
+					}
+				}).decode(reader),
+				radius: Island.u32.decode(reader)
+			};
+		}
+	}).encode(call, circle);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:217", call);
+	const value4 = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value4;
+}
+export const impl0 = { fmt: (arg0: Circle, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };

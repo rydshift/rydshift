@@ -14,8 +14,10 @@ impl SwiftCodegen<'_> {
         proof: &Proof,
         associated: StdAssociatedType,
     ) -> Option<Type> {
-        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Deref)
-            && associated == StdAssociatedType::Target
+        if matches!(
+            proof.trait_ref.trait_id,
+            TraitId::Std(StdTrait::Deref | StdTrait::DerefMut)
+        ) && associated == StdAssociatedType::Target
         {
             return deref_target(&proof.trait_ref.self_ty);
         }
@@ -24,8 +26,10 @@ impl SwiftCodegen<'_> {
         {
             return owned_type(proof);
         }
-        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Index)
-            && associated == StdAssociatedType::Output
+        if matches!(
+            proof.trait_ref.trait_id,
+            TraitId::Std(StdTrait::Index | StdTrait::IndexMut)
+        ) && associated == StdAssociatedType::Output
         {
             return indexed_type(&proof.trait_ref.self_ty);
         }
@@ -104,10 +108,26 @@ fn owned_type(proof: &Proof) -> Option<Type> {
 
 /// The element a supported standard `Index` impl lends.
 fn indexed_type(ty: &Type) -> Option<Type> {
-    let Type::Std(StdType::Vec, arguments) = ty else {
-        return None;
-    };
-    arguments.first().cloned()
+    match ty {
+        Type::Std(StdType::Vec | StdType::VecDeque, arguments) => arguments.first().cloned(),
+        Type::Array { element, .. } | Type::Slice(element) => Some((**element).clone()),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Host(_) => None,
+    }
 }
 
 /// The hasher a supported standard `BuildHasher` impl makes.

@@ -1,0 +1,2472 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U16, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, ref, fieldRef, RefRecord, deref as mirrorDeref, Rc, RangeFull, Discriminant, HashMap, BTreeMap, RangeTo, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Entry, BTreeEntry } from "@rydshift/mirror";
+import { Loud, impl1 as impl1_2, impl3 as impl3_2, impl4 as impl4_2, impl6, drop } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/pattern_places.rs", 32, 13);
+const panicSite1 = Location.at("tooling/testground/src/pattern_places.rs", 33, 13);
+const panicSite2 = Location.at("tooling/testground/src/pattern_places.rs", 37, 13);
+const panicSite3 = Location.at("tooling/testground/src/pattern_places.rs", 47, 13);
+const panicSite4 = Location.at("tooling/testground/src/pattern_places.rs", 48, 13);
+const panicSite5 = Location.at("tooling/testground/src/pattern_places.rs", 51, 13);
+const panicSite6 = Location.at("tooling/testground/src/pattern_places.rs", 52, 13);
+const panicSite7 = Location.at("tooling/testground/src/pattern_places.rs", 60, 9);
+const panicSite8 = Location.at("tooling/testground/src/pattern_places.rs", 61, 9);
+const panicSite9 = Location.at("tooling/testground/src/pattern_places.rs", 67, 9);
+const panicSite10 = Location.at("tooling/testground/src/pattern_places.rs", 74, 32);
+const panicSite11 = Location.at("tooling/testground/src/pattern_places.rs", 81, 9);
+const panicSite12 = Location.at("tooling/testground/src/pattern_places.rs", 82, 9);
+const panicSite13 = Location.at("tooling/testground/src/pattern_places.rs", 90, 9);
+const panicSite14 = Location.at("tooling/testground/src/pattern_places.rs", 91, 9);
+const panicSite15 = Location.at("tooling/testground/src/pattern_places.rs", 98, 17);
+const panicSite16 = Location.at("tooling/testground/src/pattern_places.rs", 98, 9);
+const panicSite17 = Location.at("tooling/testground/src/pattern_places.rs", 98, 32);
+const panicSite18 = Location.at("tooling/testground/src/pattern_places.rs", 98, 48);
+const panicSite19 = Location.at("tooling/testground/src/pattern_places.rs", 107, 13);
+const panicSite20 = Location.at("tooling/testground/src/pattern_places.rs", 109, 17);
+const panicSite21 = Location.at("tooling/testground/src/pattern_places.rs", 111, 13);
+const panicSite22 = Location.at("tooling/testground/src/pattern_places.rs", 115, 21);
+const panicSite23 = Location.at("tooling/testground/src/pattern_places.rs", 125, 9);
+const panicSite24 = Location.at("tooling/testground/src/pattern_places.rs", 134, 13);
+const panicSite25 = Location.at("tooling/testground/src/pattern_places.rs", 138, 25);
+const panicSite26 = Location.at("tooling/testground/src/pattern_places.rs", 151, 5);
+const panicSite27 = Location.at("tooling/testground/src/pattern_places.rs", 153, 9);
+const panicSite28 = Location.at("tooling/testground/src/pattern_places.rs", 155, 12);
+const panicSite29 = Location.at("tooling/testground/src/pattern_places.rs", 161, 21);
+const panicSite30 = Location.at("tooling/testground/src/pattern_places.rs", 161, 13);
+const panicSite31 = Location.at("tooling/testground/src/pattern_places.rs", 195, 42);
+const panicSite32 = Location.at("tooling/testground/src/pattern_places.rs", 196, 32);
+const panicSite33 = Location.at("tooling/testground/src/pattern_places.rs", 197, 32);
+const panicSite34 = Location.at("tooling/testground/src/pattern_places.rs", 203, 31);
+const panicSite35 = Location.at("tooling/testground/src/pattern_places.rs", 218, 5);
+const panicSite36 = Location.at("tooling/testground/src/pattern_places.rs", 219, 5);
+const panicSite37 = Location.at("tooling/testground/src/pattern_places.rs", 222, 5);
+const panicSite38 = Location.at("tooling/testground/src/pattern_places.rs", 229, 5);
+const panicSite39 = Location.at("tooling/testground/src/pattern_places.rs", 237, 46);
+const panicSite40 = Location.at("tooling/testground/src/pattern_places.rs", 277, 50);
+const panicSite41 = Location.at("tooling/testground/src/pattern_places.rs", 278, 42);
+const panicSite42 = Location.at("tooling/testground/src/pattern_places.rs", 324, 13);
+const panicSite43 = Location.at("tooling/testground/src/pattern_places.rs", 346, 38);
+function dropGlue1(value: Loud): void {
+	drop(value);
+}
+function dropGlue0(value: [Loud, number]): void {
+	dropGlue1(value[0]);
+}
+function dropGlue2(value: Entry<Loud, RustString>): void {
+	HashMap.dropVacant(value, (key: Loud): void => {
+		dropGlue1(key);
+	});
+}
+function dropGlue3(value: Entry<Loud, RustString>): void {
+	HashMap.dropVacant(value, (key: Loud): void => {
+		dropGlue1(key);
+	});
+}
+function dropGlue4(value: Entry<Loud, RustString>): void {
+	HashMap.dropVacant(value, (key: Loud): void => {
+		dropGlue1(key);
+	});
+}
+function dropGlue5(value: HashMap<Loud, RustString, RandomState>): void {
+	for (const entry of value) {
+		dropGlue1(entry[0]);
+	}
+}
+function dropGlue6(value: BTreeEntry<Loud, number>): void {
+	BTreeMap.dropVacant(value, (key: Loud): void => {
+		dropGlue1(key);
+	});
+}
+function dropGlue7(value: BTreeEntry<Loud, number>): void {
+	BTreeMap.dropVacant(value, (key: Loud): void => {
+		dropGlue1(key);
+	});
+}
+function dropGlue8(value: BTreeMap<Loud, number>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		dropGlue1(entry[0]);
+	});
+}
+function dropGlue9(value: Rc<[number, RustString]>): void {
+	Rc.drop(value);
+}
+type Point = {
+	across: number;
+	down: number;
+};
+export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["across", "down"], [self.across, self.down], [I32.Debug, I32.Debug]);
+}
+type Shape = {
+	readonly tag: "Dot";
+	0: Point;
+} | {
+	readonly tag: "Line";
+	0: Point;
+	1: Point;
+};
+export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: Point;
+	if (!matched && true && self.tag === "Dot" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Dot", [__self0], [impl0]);
+	}
+	let __self0_2!: Point;
+	let __self1!: Point;
+	if (!matched && true && self.tag === "Line" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Line", [__self0_2, __self1], [impl0, impl0]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function bumpMixed(held: Ref<Option<[number, Option<number>]>>): string {
+	let matched: boolean = false;
+	let count!: Ref<number>;
+	let inner!: Ref<number>;
+	if (!matched && true && held.v !== null && true && (count = ref(() => {
+		return unwrapSome<[number, Option<number>]>(held.v)[0];
+	}, (value: number) => {
+		return unwrapSome<[number, Option<number>]>(held.v)[0] = value;
+	}), true) && true && held.v[1] !== null && (inner = ref(() => {
+		return unwrapSome<number>(unwrapSome<[number, Option<number>]>(held.v)[1]);
+	}, (value2: number) => {
+		return unwrapSome<[number, Option<number>]>(held.v)[1] = some(value2);
+	}), true)) {
+		matched = true;
+		count.v = I32.add(count.v, 1, panicSite0);
+		inner.v = I32.add(inner.v, count.v, panicSite1);
+		return "inner";
+	}
+	let count2!: Ref<number>;
+	if (!matched && true && held.v !== null && true && (count2 = ref(() => {
+		return unwrapSome<[number, Option<number>]>(held.v)[0];
+	}, (value3: number) => {
+		return unwrapSome<[number, Option<number>]>(held.v)[0] = value3;
+	}), true) && true && held.v[1] === null) {
+		matched = true;
+		count2.v = I32.sub(count2.v, 1, panicSite2);
+		return "empty";
+	}
+	if (!matched && true && held.v === null) {
+		matched = true;
+		return "none";
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function bumpShape(held: Ref<Option<Shape>>): undefined {
+	let matched: boolean = false;
+	let across!: Ref<number>;
+	let down!: Ref<number>;
+	if (!matched && true && held.v !== null && true && held.v.tag === "Dot" && true && (across = fieldRef(held.v[0], "across"), true) && (down = fieldRef(held.v[0], "down"), true)) {
+		matched = true;
+		across.v = I32.add(across.v, 10, panicSite3);
+		down.v = I32.sub(down.v, 1, panicSite4);
+		return;
+	}
+	let start!: Point;
+	let down2!: Ref<number>;
+	if (!matched && true && held.v !== null && true && held.v.tag === "Line" && (start = held.v[0], true) && true && (down2 = fieldRef(held.v[1], "down"), true)) {
+		matched = true;
+		start.down = I32.add(start.down, 1, panicSite5);
+		down2.v = I32.add(down2.v, 5, panicSite6);
+		return;
+	}
+	if (!matched && true && held.v === null) {
+		matched = true;
+		return;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function bumpEnds(held: Ref<Option<number[]>>): undefined {
+	let first!: Ref<number>;
+	let last!: Ref<number>;
+	if (true && held.v !== null && true && held.v.length >= 2 && (first = ref(() => {
+		return Vec.index(unwrapSome<number[]>(held.v), 0);
+	}, (value: number) => {
+		return Vec.setIndex(unwrapSome<number[]>(held.v), 0, value);
+	}), true) && (last = ref(() => {
+		return Vec.index(unwrapSome<number[]>(held.v), unwrapSome<number[]>(held.v).length - 1);
+	}, (value2: number) => {
+		return Vec.setIndex(unwrapSome<number[]>(held.v), unwrapSome<number[]>(held.v).length - 1, value2);
+	}), true)) {
+		first.v = I32.add(first.v, 100, panicSite7);
+		last.v = I32.add(last.v, 200, panicSite8);
+		return;
+	}
+}
+function bumpWhole(held: Ref<Option<[number, number]>>): undefined {
+	let pair!: Ref<[number, number]>;
+	if (true && held.v !== null && (pair = ref(() => {
+		return unwrapSome<[number, number]>(held.v);
+	}, (value: [number, number]) => {
+		return held.v = some(value);
+	}), true)) {
+		const place: [number, number] = pair.v;
+		place[0] = I32.add(place[0], 1, panicSite9);
+		const value2: [number, number] = [pair.v[1], pair.v[0]] satisfies [number, number];
+		pair.v = value2;
+		return;
+	}
+}
+function firstSum(pairs: [number, number][] | SliceMut<[number, number]>): number {
+	let patternValue: Option<[number, number]> = Vec.first(pairs);
+	let matched: boolean = false;
+	let left!: number;
+	let right!: number;
+	if (!matched && true && patternValue !== null && true && (left = patternValue[0], true) && (right = patternValue[1], true)) {
+		matched = true;
+		return I32.add(left, right, panicSite10);
+	}
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		return 0;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function drain(stack: [number, number][]): number {
+	let left!: Ref<number>;
+	let right!: Ref<number>;
+	let patternValue: Option<Ref<[number, number]>> = Vec.firstMut(stack);
+	if (true && patternValue !== null && true && (left = ref(() => {
+		return unwrapSome<Ref<[number, number]>>(patternValue).v[0];
+	}, (value: number) => {
+		return unwrapSome<Ref<[number, number]>>(patternValue).v[0] = value;
+	}), true) && (right = ref(() => {
+		return unwrapSome<Ref<[number, number]>>(patternValue).v[1];
+	}, (value2: number) => {
+		return unwrapSome<Ref<[number, number]>>(patternValue).v[1] = value2;
+	}), true)) {
+		left.v = I32.add(left.v, 7, panicSite11);
+		right.v = I32.add(right.v, 8, panicSite12);
+	}
+	let total: number = 0;
+	loop: while (true) {
+		let remaining!: Ref<number>;
+		let weight!: Ref<number>;
+		let patternValue2: Option<Ref<[number, number]>> = Vec.lastMut(stack);
+		if (true && patternValue2 !== null && true && (remaining = ref(() => {
+			return unwrapSome<Ref<[number, number]>>(patternValue2).v[0];
+		}, (value3: number) => {
+			return unwrapSome<Ref<[number, number]>>(patternValue2).v[0] = value3;
+		}), true) && (weight = ref(() => {
+			return unwrapSome<Ref<[number, number]>>(patternValue2).v[1];
+		}, (value4: number) => {
+			return unwrapSome<Ref<[number, number]>>(patternValue2).v[1] = value4;
+		}), true)) {
+			if ({
+				...I32.PartialEq,
+				isEq: true
+			}.eq(remaining.v, 0)) {
+				Vec.pop(stack);
+				continue loop;
+			}
+			remaining.v = I32.sub(remaining.v, 1, panicSite13);
+			total = I32.add(total, weight.v, panicSite14);
+		} else {
+			break loop;
+		}
+	}
+	return total;
+}
+function sharedRest(held: Option<number[]>): number {
+	let first!: number;
+	let last!: number;
+	let rest!: number[];
+	let rest2!: number[];
+	if (true && held !== null && true && held.length >= 2 && (first = Vec.index(held, 0), true) && (last = Vec.index(held, held.length - 1), true) && (rest2 = Vec.slice(held, 1, held.length - 1), true) && true && (rest = rest2, true) && true) {
+		return I32.Add.add(I32.Add.add(I32.add(first, I32.Mul.mul(Vec.index(rest, IntegerCrossing.narrowHybrid(0), panicSite15), 10, panicSite15), panicSite16), I32.Mul.mul(Vec.index(rest, IntegerCrossing.narrowHybrid(1), panicSite17), 100, panicSite17), panicSite16), I32.mul(last, 1e3, panicSite18), panicSite16);
+	} else {
+		return -1;
+	}
+}
+function vecRest(held: Ref<Option<number[]>>): number {
+	let patternValue: Option<number[] | SliceMut<number>> = Option.asMut(held, false);
+	let matched: boolean = false;
+	let first!: Ref<number>;
+	let last!: Ref<number>;
+	let rest!: number[] | SliceMut<number>;
+	let rest2!: number[] | SliceMut<number>;
+	if (!matched && true && patternValue !== null && true && patternValue.length >= 2 && (first = ref(() => {
+		return Vec.index(unwrapSome<number[] | SliceMut<number>>(patternValue), 0);
+	}, (value: number) => {
+		return Vec.setIndex(unwrapSome<number[] | SliceMut<number>>(patternValue), 0, value);
+	}), true) && (last = ref(() => {
+		return Vec.index(unwrapSome<number[] | SliceMut<number>>(patternValue), unwrapSome<number[] | SliceMut<number>>(patternValue).length - 1);
+	}, (value2: number) => {
+		return Vec.setIndex(unwrapSome<number[] | SliceMut<number>>(patternValue), unwrapSome<number[] | SliceMut<number>>(patternValue).length - 1, value2);
+	}), true) && (rest2 = Vec.sliceMut(patternValue, 1, patternValue.length - 1), true) && true && (rest = rest2, true) && true) {
+		matched = true;
+		first.v = I32.add(first.v, 1, panicSite19);
+		loop: for (const item of Vec.iterMut(rest)) {
+			const value3: Ref<number> = item;
+			value3.v = I32.mul(value3.v, 2, panicSite20);
+		}
+		last.v = I32.add(last.v, 1, panicSite21);
+		return Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Vec.len(rest)), "usize"), -1);
+	}
+	let only!: Ref<number>;
+	if (!matched && true && patternValue !== null && true && patternValue.length === 1 && (only = ref(() => {
+		return Vec.index(unwrapSome<number[] | SliceMut<number>>(patternValue), 0);
+	}, (value4: number) => {
+		return Vec.setIndex(unwrapSome<number[] | SliceMut<number>>(patternValue), 0, value4);
+	}), true)) {
+		matched = true;
+		const value5: number = I32.neg(only.v, panicSite22);
+		only.v = value5;
+		return -1;
+	}
+	if (!matched && true && patternValue !== null && true && patternValue.length === 0) {
+		matched = true;
+		return -2;
+	}
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		return -3;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function sharedRestOfMutable(values: number[] | SliceMut<number>): number | bigint {
+	let first!: number;
+	let rest!: number[] | SliceMut<number>;
+	let rest2!: number[];
+	if (true && values.length >= 1 && (first = Vec.index(values, 0), true) && (rest2 = Vec.slice(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
+		return Usize.Add.add(Result.unwrapOr(Usize.tryCast(first, "i32"), 0), IntegerCrossing.wideHybrid(Vec.len(rest)), panicSite23);
+	} else {
+		return 0;
+	}
+}
+function tailOfTail(values: number[] | SliceMut<number>): number {
+	let matched: boolean = false;
+	let first!: Ref<number>;
+	let middle!: number[] | SliceMut<number>;
+	let rest!: number[] | SliceMut<number>;
+	if (!matched && true && values.length >= 2 && (first = ref(() => {
+		return Vec.index(values, 0);
+	}, (value: number) => {
+		return Vec.setIndex(values, 0, value);
+	}), true) && true && (rest = Vec.sliceMut(values, 1, values.length - 1), true) && true && (middle = rest, true) && true) {
+		matched = true;
+		first.v = I32.add(first.v, 1, panicSite24);
+		let matched2: boolean = false;
+		let inner!: number[] | SliceMut<number>;
+		let rest2!: number[] | SliceMut<number>;
+		if (!matched2 && true && middle.length >= 1 && true && (rest2 = Vec.sliceMut(middle, 1, middle.length - 0), true) && true && (inner = rest2, true) && true) {
+			matched2 = true;
+			loop: for (const item of Vec.iterMut(inner)) {
+				const value2: Ref<number> = item;
+				value2.v = I32.add(value2.v, 1e3, panicSite25);
+			}
+			return Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Vec.len(inner)), "usize"), -1);
+		}
+		if (!matched2 && true && middle.length === 0) {
+			matched2 = true;
+			return -1;
+		}
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	if (!matched && true) {
+		matched = true;
+		return -2;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function arrays(held: number[]): number {
+	let first!: Ref<number>;
+	let last!: Ref<number>;
+	let middle!: number[];
+	let rest!: number[];
+	true && held.length >= 2 && (first = ref(() => {
+		return Vec.index(held, 0);
+	}, (value: number) => {
+		return Vec.setIndex(held, 0, value);
+	}), true) && (last = ref(() => {
+		return Vec.index(held, held.length - 1);
+	}, (value2: number) => {
+		return Vec.setIndex(held, held.length - 1, value2);
+	}), true) && (rest = Vec.arrayViewMut(held, 1, held.length - 1), true) && true && (middle = rest, true) && true;
+	first.v = I32.add(first.v, 1, panicSite26);
+	const slice: number[] = middle;
+	loop: for (const item of Vec.iterMut(Vec.sliceMut(slice, 0, Vec.len(slice)))) {
+		const value3: Ref<number> = item;
+		value3.v = I32.mul(value3.v, 2, panicSite27);
+	}
+	const slice2: number[] = middle;
+	Vec.swap(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(2), panicSite28);
+	last.v = 0;
+	let matched: boolean = false;
+	let head!: Ref<number>;
+	let tail!: number[];
+	let rest2!: number[];
+	if (!matched && true && held.length >= 1 && (head = ref(() => {
+		return Vec.index(held, 0);
+	}, (value4: number) => {
+		return Vec.setIndex(held, 0, value4);
+	}), true) && (rest2 = Vec.arrayViewMut(held, 1, held.length - 0), true) && true && (tail = rest2, true) && true) {
+		if ({
+			...Usize.PartialEq,
+			isEq: true
+		}.eq(IntegerCrossing.wideHybrid(Vec.len(tail)), 4)) {
+			matched = true;
+			const slice3: number[] = tail;
+			Vec.sort(Vec.sliceMut(slice3, 0, Vec.len(slice3)), I32.PartialOrd, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			const slice4: number[] = tail;
+			Vec.reverse(Vec.sliceMut(slice4, 0, Vec.len(slice4)));
+			return I32.Add.add(head.v, Vec.index(tail, IntegerCrossing.narrowHybrid(0), panicSite29), panicSite30);
+		}
+	}
+	if (!matched && true && held.length >= 0) {
+		matched = true;
+		return 0;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function places(): undefined {
+	let mixed: Option<[number, Option<number>]>[] = [
+		some([1, some(10)] satisfies [number, Option<number>]),
+		some([1, null] satisfies [number, Option<number>]),
+		null
+	] satisfies Option<[number, Option<number>]>[];
+	const slice: Option<[number, Option<number>]>[] = mixed;
+	const outcomes: string[] = Iter.collectVec(Iter.map(Vec.iterMut(Vec.sliceMut(slice, 0, Vec.len(slice))), bumpMixed), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [Option<[number, Option<number>]>[], string[]] = [mixed, outcomes] satisfies [Option<[number, Option<number>]>[], string[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Option.Debug(Tuple.Debug<[number, Option<number>]>([I32.Debug, Option.Debug(I32.Debug)]))).fmt), Fmt.arg(args[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let shapes: Option<Shape>[] = [
+		some(({
+			tag: "Dot",
+			0: {
+				across: 0,
+				down: 0
+			} satisfies Point
+		} satisfies Shape) as Shape),
+		some(({
+			tag: "Line",
+			0: {
+				across: 1,
+				down: 1
+			} satisfies Point,
+			1: {
+				across: 2,
+				down: 2
+			} satisfies Point
+		} satisfies Shape) as Shape),
+		null
+	] satisfies Option<Shape>[];
+	const slice2: Option<Shape>[] = shapes;
+	Iter.forEach(Vec.iterMut(Vec.sliceMut(slice2, 0, Vec.len(slice2))), bumpShape);
+	let row: Option<number[]> = some([
+		1,
+		2,
+		3
+	] satisfies number[]);
+	bumpEnds(ref(() => {
+		return row;
+	}, (value: Option<number[]>) => {
+		row = value;
+	}));
+	let whole: Option<[number, number]> = some([1, 5] satisfies [number, number]);
+	bumpWhole(ref(() => {
+		return whole;
+	}, (value2: Option<[number, number]>) => {
+		whole = value2;
+	}));
+	let v2!: Arguments;
+	const args3: [Option<Shape>[], Option<number[]>, Option<[number, number]>] = [
+		shapes,
+		row,
+		whole
+	] satisfies [Option<Shape>[], Option<number[]>, Option<[number, number]>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Vec.Debug(Option.Debug(impl1)).fmt),
+		Fmt.arg(args3[1], Option.Debug(Vec.Debug(I32.Debug)).fmt),
+		Fmt.arg(args3[2], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let stack: [number, number][] = Vec.made([[2, 10] satisfies [number, number], [1, 100] satisfies [number, number]] satisfies [number, number][], {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [number, number, number, [number, number][]] = [
+		firstSum([[1, 2] satisfies [number, number]] satisfies [number, number][]),
+		firstSum([] satisfies [number, number][]),
+		drain(stack),
+		stack
+	] satisfies [number, number, number, [number, number][]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], I32.Display.fmt),
+		Fmt.arg(args5[1], I32.Display.fmt),
+		Fmt.arg(args5[2], I32.Display.fmt),
+		Fmt.arg(args5[3], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let whole2: number[] = Vec.made([
+		1,
+		2,
+		3,
+		4
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [number | bigint, number, number] = [
+		sharedRestOfMutable(Vec.indexMutRange(whole2, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite31)),
+		tailOfTail(Vec.indexMutRange(whole2, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite32)),
+		tailOfTail(Vec.indexMutRange(whole2, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(4, Usize.MAX)), panicSite33))
+	] satisfies [number | bigint, number, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Usize.Display.fmt),
+		Fmt.arg(args7[1], I32.Display.fmt),
+		Fmt.arg(args7[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let wide: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5,
+		6
+	] satisfies number[];
+	let v5!: Arguments;
+	const slice3: number[] = wide;
+	const slice4: number[] | SliceMut<number> = Vec.sliceMut(slice3, 0, Vec.len(slice3));
+	const args9: [number, number, number, number[], number[]] = [
+		tailOfTail(Vec.sliceMut(slice4, 0, Vec.len(slice4))),
+		tailOfTail(Vec.indexMutRange(wide, IntegerCrossing.narrowRangeHybrid(RangeTo.new(2)), panicSite34)),
+		sharedRest(null),
+		whole2,
+		wide
+	] satisfies [number, number, number, number[], number[]];
+	const args10: Argument[] = [
+		Fmt.arg(args9[3], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args9[0], I32.Display.fmt),
+		Fmt.arg(args9[1], I32.Display.fmt),
+		Fmt.arg(args9[2], I32.Display.fmt),
+		Fmt.arg(args9[4], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let held: Option<number[]>[] = [
+		some(Vec.made([
+			1,
+			2,
+			3,
+			4,
+			5
+		] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		some(Vec.made([7] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		some(Vec.made(Vec.new(), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[]),
+		null
+	] satisfies Option<number[]>[];
+	const slice5: Option<number[]>[] = held;
+	const lengths: number[] = Iter.collectVec(Iter.map(Vec.iterMut(Vec.sliceMut(slice5, 0, Vec.len(slice5))), vecRest), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v6!: Arguments;
+	const args11: [number, number[], Option<number[]>[]] = [
+		sharedRest(some([
+			1,
+			2,
+			3,
+			4
+		] satisfies number[])),
+		lengths,
+		held
+	] satisfies [number, number[], Option<number[]>[]];
+	const args12: Argument[] = [
+		Fmt.arg(args11[1], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args11[2], Vec.Debug(Option.Debug(Vec.Debug(I32.Debug))).fmt),
+		Fmt.arg(args11[0], I32.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let five: number[] = [
+		5,
+		3,
+		9,
+		1,
+		7
+	] satisfies number[];
+	let v7!: Arguments;
+	const args13: [number, number[]] = [arrays(five), five] satisfies [number, number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt), Fmt.arg(args13[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let owned: number[] = [
+		10,
+		20,
+		30
+	] satisfies number[];
+	let head!: Ref<number>;
+	let tail!: number[];
+	let rest!: number[];
+	true && owned.length >= 1 && (head = ref(() => {
+		return Vec.index(owned, 0);
+	}, (value3: number) => {
+		return Vec.setIndex(owned, 0, value3);
+	}), true) && (rest = Vec.arrayViewMut(owned, 1, owned.length - 0), true) && true && (tail = rest, true) && true;
+	head.v = I32.add(head.v, 1, panicSite35);
+	Vec.indexMut(tail, IntegerCrossing.narrowHybrid(1), panicSite36).v = 99;
+	let pair: [number, number] = [1, 2] satisfies [number, number];
+	let first!: Ref<number>;
+	let second!: number;
+	true && (first = ref(() => {
+		return pair[0];
+	}, (value4: number) => {
+		return pair[0] = value4;
+	}), true) && (second = pair[1], true);
+	first.v = I32.add(first.v, second, panicSite37);
+	const keyed: [Loud, number] = [{ 0: "held" } satisfies Loud, 5] satisfies [Loud, number];
+	{
+		let unwound = false;
+		try {
+			let key!: Loud;
+			let count!: number;
+			true && (key = keyed[0], true) && (count = keyed[1], true);
+			let v8!: Arguments;
+			const args15: [Loud, number[], [number, number], Loud, number] = [
+				keyed[0],
+				owned,
+				pair,
+				key,
+				count
+			] satisfies [Loud, number[], [number, number], Loud, number];
+			const args16: Argument[] = [
+				Fmt.arg(args15[1], Vec.Debug(I32.Debug).fmt),
+				Fmt.arg(args15[2], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt),
+				Fmt.arg(args15[3], impl1_2.fmt),
+				Fmt.arg(args15[4], I32.Display.fmt),
+				Fmt.arg(args15[0], impl1_2.fmt)
+			] satisfies Argument[];
+			v8 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				" ",
+				" ",
+				"\n"
+			], args16, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 4,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v8);
+			let grid: number[][] = [[
+				1,
+				2,
+				3
+			] satisfies number[], [
+				4,
+				5,
+				6
+			] satisfies number[]] satisfies number[][];
+			let corner!: Ref<number>;
+			let row2!: number[];
+			let patternValue: number[][] = grid;
+			let rest2!: number[];
+			true && patternValue.length >= 1 && true && Vec.index(patternValue, 0).length >= 1 && (corner = ref(() => {
+				return Vec.index(Vec.index(patternValue, 0), 0);
+			}, (value5: number) => {
+				return Vec.setIndex(Vec.index(patternValue, 0), 0, value5);
+			}), true) && (rest2 = Vec.arrayViewMut(Vec.index(patternValue, 0), 1, Vec.index(patternValue, 0).length - 0), true) && true && (row2 = rest2, true) && true;
+			corner.v = 0;
+			Vec.indexMut(row2, IntegerCrossing.narrowHybrid(1), panicSite38).v = 7;
+			let v9!: Arguments;
+			const args17: [number[][]] = [grid] satisfies [number[][]];
+			const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+			v9 = Fmt.compose(["", "\n"], args18, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v9);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(keyed);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(keyed);
+			}
+		}
+	}
+}
+function hashEntries(): undefined {
+	let counts: HashMap<string, number | bigint, RandomState> = HashMap.new(Str.Hash, {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, usize)",
+		identity: "a50841467abcb5670c8abe4e3b89b2e2",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<string, number | bigint, RandomState>;
+	loop: for (const item of [
+		"a",
+		"b",
+		"a"
+	] satisfies string[]) {
+		const word: string = item;
+		let patternValue: Entry<string, number | bigint> = HashMap.entry(counts, word);
+		let matched: boolean = false;
+		let occupied!: Entry<string, number | bigint>;
+		if (!matched && true && HashMap.isOccupied(patternValue) && (occupied = patternValue, true)) {
+			matched = true;
+			const place: Ref<number | bigint> = HashMap.occupiedGetMut(occupied);
+			place.v = Usize.add(place.v, 1, panicSite39);
+		}
+		let vacant!: Entry<string, number | bigint>;
+		if (!matched && true && !HashMap.isOccupied(patternValue) && (vacant = patternValue, true)) {
+			matched = true;
+			HashMap.orInsert(vacant, 1);
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	let v!: Arguments;
+	const args: [Option<number | bigint>, Option<number | bigint>] = [HashMap.getBorrowed(counts, "a", { borrow: (value: string) => {
+		return value;
+	} }, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher), HashMap.getBorrowed(counts, "b", { borrow: (value: string) => {
+		return value;
+	} }, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [Option<number | bigint>, Option<number | bigint>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Usize.Debug).fmt), Fmt.arg(args[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let map: HashMap<Loud, RustString, RandomState> = HashMap.new(impl3_2, {
+		...impl6,
+		isEq: true
+	}, {
+		size: 40,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(testground::kit::Loud, alloc::string::String)",
+		identity: "b20f7d33fec82055e892511c9afa646b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<Loud, RustString, RandomState>;
+	{
+		let unwound13 = false;
+		try {
+			const s: HashMap<Loud, RustString, RandomState> = map;
+			const held: Loud = { 0: "kept" } satisfies Loud;
+			let s2!: RustString;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s2 = RustString.from("first");
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue1(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue1(held);
+						}
+					}
+				}
+			}
+			HashMap.insert(s, held, s2, { key: dropGlue1 });
+			let occupied2!: Entry<Loud, RustString>;
+			let live2 = false;
+			let patternValue2: Entry<Loud, RustString> = HashMap.entry(map, { 0: "kept" } satisfies Loud, { key: dropGlue1 });
+			if (true && HashMap.isOccupied(patternValue2) && (occupied2 = patternValue2, live2 = true, true)) {
+				{
+					let unwound2 = false;
+					try {
+						let v2!: Arguments;
+						const args3: [Loud, RustString] = [HashMap.entryKey(occupied2), HashMap.occupiedGet(occupied2)] satisfies [Loud, RustString];
+						const args4: Argument[] = [Fmt.arg(args3[0], impl1_2.fmt), Fmt.arg(args3[1], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
+						v2 = Fmt.compose([
+							"occupied ",
+							" ",
+							"\n"
+						], args4, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}, {
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v2);
+						live2 = false;
+						const string_: Ref<RustString> = HashMap.occupiedGetMut(occupied2);
+						string_.v = RustString.pushStr(string_.v, " and more");
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live2) {
+								dropGlue2(occupied2);
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live2) {
+								dropGlue2(occupied2);
+							}
+						}
+					}
+				}
+			}
+			let vacant2!: Entry<Loud, RustString>;
+			let live3 = false;
+			let patternValue3: Entry<Loud, RustString> = HashMap.entry(map, { 0: "new" } satisfies Loud, { key: dropGlue1 });
+			if (true && !HashMap.isOccupied(patternValue3) && (vacant2 = patternValue3, live3 = true, true)) {
+				{
+					let unwound5 = false;
+					try {
+						let v3!: Arguments;
+						const args5: [Loud] = [HashMap.entryKey(vacant2)] satisfies [Loud];
+						const args6: Argument[] = [Fmt.arg(args5[0], impl1_2.fmt)] satisfies Argument[];
+						v3 = Fmt.compose(["vacant ", "\n"], args6, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v3);
+						live3 = false;
+						const held2: Entry<Loud, RustString> = vacant2;
+						let s3!: RustString;
+						let live4 = true;
+						{
+							let unwound3 = false;
+							try {
+								s3 = RustString.from("made");
+								live4 = false;
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
+									if (live4) {
+										dropGlue3(held2);
+									}
+								});
+								throw thrown3;
+							} finally {
+								if (!unwound3) {
+									if (live4) {
+										dropGlue3(held2);
+									}
+								}
+							}
+						}
+						const occupied3: Entry<Loud, RustString> = HashMap.insertEntry(held2, s3);
+						{
+							let unwound4 = false;
+							try {
+								let v4!: Arguments;
+								const args7: [Loud, RustString] = [HashMap.entryKey(occupied3), HashMap.occupiedGet(occupied3)] satisfies [Loud, RustString];
+								const args8: Argument[] = [Fmt.arg(args7[0], impl1_2.fmt), Fmt.arg(args7[1], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
+								v4 = Fmt.compose([
+									"inserted ",
+									" ",
+									"\n"
+								], args8, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}, {
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v4);
+							} catch (thrown4) {
+								unwound4 = true;
+								unwinding(thrown4, () => {
+									dropGlue2(occupied3);
+								});
+								throw thrown4;
+							} finally {
+								if (!unwound4) {
+									dropGlue2(occupied3);
+								}
+							}
+						}
+					} catch (thrown5) {
+						unwound5 = true;
+						unwinding(thrown5, () => {
+							if (live3) {
+								dropGlue3(vacant2);
+							}
+						});
+						throw thrown5;
+					} finally {
+						if (!unwound5) {
+							if (live3) {
+								dropGlue3(vacant2);
+							}
+						}
+					}
+				}
+			}
+			let occupied4!: Entry<Loud, RustString>;
+			let live5 = false;
+			let patternValue4: Entry<Loud, RustString> = HashMap.entry(map, { 0: "kept" } satisfies Loud, { key: dropGlue1 });
+			if (true && HashMap.isOccupied(patternValue4) && (occupied4 = patternValue4, live5 = true, true)) {
+				{
+					let unwound7 = false;
+					try {
+						let v5!: Arguments;
+						const args9: [RustString] = [HashMap.occupiedInsert(occupied4, RustString.from("replaced"))] satisfies [RustString];
+						const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+						v5 = Fmt.compose(["replaced ", "\n"], args10, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v5);
+						live5 = false;
+						let key!: Loud;
+						let value!: RustString;
+						const patternValue5 = HashMap.occupiedRemoveEntry(occupied4);
+						true && (key = patternValue5[0], true) && (value = patternValue5[1], true);
+						{
+							let unwound6 = false;
+							try {
+								let v6!: Arguments;
+								const args11: [Loud, RustString] = [key, value] satisfies [Loud, RustString];
+								const args12: Argument[] = [Fmt.arg(args11[0], impl1_2.fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
+								v6 = Fmt.compose([
+									"removed ",
+									" ",
+									"\n"
+								], args12, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}, {
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v6);
+							} catch (thrown6) {
+								unwound6 = true;
+								unwinding(thrown6, () => {
+									dropGlue1(key);
+								});
+								throw thrown6;
+							} finally {
+								if (!unwound6) {
+									dropGlue1(key);
+								}
+							}
+						}
+					} catch (thrown7) {
+						unwound7 = true;
+						unwinding(thrown7, () => {
+							if (live5) {
+								dropGlue2(occupied4);
+							}
+						});
+						throw thrown7;
+					} finally {
+						if (!unwound7) {
+							if (live5) {
+								dropGlue2(occupied4);
+							}
+						}
+					}
+				}
+			}
+			let vacant3!: Entry<Loud, RustString>;
+			let live6 = false;
+			let patternValue6: Entry<Loud, RustString> = HashMap.entry(map, { 0: "absent" } satisfies Loud, { key: dropGlue1 });
+			if (true && !HashMap.isOccupied(patternValue6) && (vacant3 = patternValue6, live6 = true, true)) {
+				{
+					let unwound9 = false;
+					try {
+						let tmp!: Loud | undefined;
+						{
+							let unwound8 = false;
+							try {
+								let v7!: Arguments;
+								live6 = false;
+								const t: Loud = HashMap.vacantIntoKey(vacant3);
+								tmp = t;
+								const args13: [Loud] = [t] satisfies [Loud];
+								const args14: Argument[] = [Fmt.arg(args13[0], impl1_2.fmt)] satisfies Argument[];
+								v7 = Fmt.compose(["taken back ", "\n"], args14, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v7);
+							} catch (thrown8) {
+								unwound8 = true;
+								unwinding(thrown8, () => {
+									if (tmp !== void 0) {
+										dropGlue1(tmp);
+									}
+								});
+								throw thrown8;
+							} finally {
+								if (!unwound8) {
+									if (tmp !== void 0) {
+										dropGlue1(tmp);
+									}
+								}
+							}
+						}
+					} catch (thrown9) {
+						unwound9 = true;
+						unwinding(thrown9, () => {
+							if (live6) {
+								dropGlue3(vacant3);
+							}
+						});
+						throw thrown9;
+					} finally {
+						if (!unwound9) {
+							if (live6) {
+								dropGlue3(vacant3);
+							}
+						}
+					}
+				}
+			}
+			let vacant4!: Entry<Loud, RustString>;
+			let patternValue7: Entry<Loud, RustString> = HashMap.entry(map, { 0: "unused" } satisfies Loud, { key: dropGlue1 });
+			if (true && !HashMap.isOccupied(patternValue7) && (vacant4 = patternValue7, true)) {
+				{
+					let unwound10 = false;
+					try {
+						let v8!: Arguments;
+						const args15: [Loud] = [HashMap.entryKey(vacant4)] satisfies [Loud];
+						const args16: Argument[] = [Fmt.arg(args15[0], impl1_2.fmt)] satisfies Argument[];
+						v8 = Fmt.compose(["left ", "\n"], args16, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v8);
+					} catch (thrown10) {
+						unwound10 = true;
+						unwinding(thrown10, () => {
+							dropGlue3(vacant4);
+						});
+						throw thrown10;
+					} finally {
+						if (!unwound10) {
+							dropGlue3(vacant4);
+						}
+					}
+				}
+			}
+			let v10!: Option<RustString>;
+			let temporary!: Entry<Loud, RustString>;
+			let live7 = false;
+			let moved = false;
+			{
+				let unwound12 = false;
+				try {
+					let v9!: Option<RustString>;
+					temporary = HashMap.entry(map, { 0: "new" } satisfies Loud, { key: dropGlue1 });
+					live7 = true;
+					let patternValue8: Entry<Loud, RustString> = temporary;
+					let matched2: boolean = false;
+					let occupied5!: Entry<Loud, RustString>;
+					let live8 = false;
+					if (!matched2 && true && HashMap.isOccupied(patternValue8) && (occupied5 = patternValue8, live8 = true, true)) {
+						{
+							let unwound11 = false;
+							try {
+								matched2 = true;
+								moved = true;
+								live8 = false;
+								v9 = some(HashMap.occupiedRemove(occupied5, dropGlue1));
+							} catch (thrown11) {
+								unwound11 = true;
+								unwinding(thrown11, () => {
+									if (live8) {
+										dropGlue2(occupied5);
+									}
+								});
+								throw thrown11;
+							} finally {
+								if (!unwound11) {
+									if (live8) {
+										dropGlue2(occupied5);
+									}
+								}
+							}
+						}
+					}
+					if (!matched2 && true && !HashMap.isOccupied(patternValue8) && true) {
+						matched2 = true;
+						v9 = null;
+					}
+					if (!matched2) {
+						v9 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+					}
+					v10 = v9;
+				} catch (thrown12) {
+					unwound12 = true;
+					unwinding(thrown12, () => {
+						if (live7) {
+							if (HashMap.isOccupied(temporary)) {
+								if (!moved) {
+									dropGlue2(temporary);
+								}
+							} else {
+								dropGlue4(temporary);
+							}
+						}
+					});
+					throw thrown12;
+				} finally {
+					if (!unwound12) {
+						if (live7) {
+							if (HashMap.isOccupied(temporary)) {
+								if (!moved) {
+									dropGlue2(temporary);
+								}
+							} else {
+								dropGlue4(temporary);
+							}
+						}
+					}
+				}
+			}
+			const removed: Option<RustString> = v10;
+			let v11!: Arguments;
+			const args17: [number | bigint, Option<RustString>] = [IntegerCrossing.wideHybrid(HashMap.len(map)), removed] satisfies [number | bigint, Option<RustString>];
+			const args18: Argument[] = [Fmt.arg(args17[1], Option.Debug(RustString.Debug).fmt), Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
+			v11 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args18, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v11);
+			return;
+		} catch (thrown13) {
+			unwound13 = true;
+			unwinding(thrown13, () => {
+				dropGlue5(map);
+			});
+			throw thrown13;
+		} finally {
+			if (!unwound13) {
+				dropGlue5(map);
+			}
+		}
+	}
+}
+function treeEntries(): undefined {
+	let map: BTreeMap<Loud, number> = BTreeMap.new(impl4_2) satisfies BTreeMap<Loud, number>;
+	{
+		let unwound7 = false;
+		try {
+			loop: for (const item of [
+				"b",
+				"a",
+				"b",
+				"c"
+			] satisfies string[]) {
+				const name: string = item;
+				let patternValue: BTreeEntry<Loud, number> = BTreeMap.entry(map, { 0: name } satisfies Loud, dropGlue1);
+				let matched: boolean = false;
+				let occupied!: BTreeEntry<Loud, number>;
+				if (!matched && true && BTreeMap.isOccupied(patternValue) && (occupied = patternValue, true)) {
+					{
+						let unwound = false;
+						try {
+							matched = true;
+							const place: Ref<number> = BTreeMap.occupiedGetMut(occupied);
+							place.v = U32.add(place.v, 1, panicSite40);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue6(occupied);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue6(occupied);
+							}
+						}
+					}
+				}
+				let vacant!: BTreeEntry<Loud, number>;
+				let live = false;
+				if (!matched && true && !BTreeMap.isOccupied(patternValue) && (vacant = patternValue, live = true, true)) {
+					{
+						let unwound2 = false;
+						try {
+							matched = true;
+							live = false;
+							const place2: Ref<number> = BTreeMap.orInsert(vacant, 1);
+							place2.v = U32.add(place2.v, 10, panicSite41);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live) {
+									dropGlue7(vacant);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live) {
+									dropGlue7(vacant);
+								}
+							}
+						}
+					}
+				}
+				if (!matched) {
+					panicLiteral("internal error: entered unreachable code: no match arm matched");
+				}
+			}
+			let v!: Arguments;
+			const args: [BTreeMap<Loud, number>] = [map] satisfies [BTreeMap<Loud, number>];
+			const args2: Argument[] = [Fmt.arg(args[0], BTreeMap.Debug(impl1_2, U32.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let occupied2!: BTreeEntry<Loud, number>;
+			let live2 = false;
+			let patternValue2: BTreeEntry<Loud, number> = BTreeMap.entry(map, { 0: "c" } satisfies Loud, dropGlue1);
+			if (true && BTreeMap.isOccupied(patternValue2) && (occupied2 = patternValue2, live2 = true, true)) {
+				{
+					let unwound4 = false;
+					try {
+						live2 = false;
+						let key!: Loud;
+						let value!: number;
+						const patternValue3 = BTreeMap.occupiedRemoveEntry(occupied2);
+						true && (key = patternValue3[0], true) && (value = patternValue3[1], true);
+						{
+							let unwound3 = false;
+							try {
+								let v2!: Arguments;
+								const args3: [Loud, number] = [key, value] satisfies [Loud, number];
+								const args4: Argument[] = [Fmt.arg(args3[0], impl1_2.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
+								v2 = Fmt.compose([
+									"removed ",
+									" ",
+									"\n"
+								], args4, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}, {
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v2);
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
+									dropGlue1(key);
+								});
+								throw thrown3;
+							} finally {
+								if (!unwound3) {
+									dropGlue1(key);
+								}
+							}
+						}
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							if (live2) {
+								dropGlue6(occupied2);
+							}
+						});
+						throw thrown4;
+					} finally {
+						if (!unwound4) {
+							if (live2) {
+								dropGlue6(occupied2);
+							}
+						}
+					}
+				}
+			}
+			let vacant2!: BTreeEntry<Loud, number>;
+			let live3 = false;
+			let patternValue4: BTreeEntry<Loud, number> = BTreeMap.entry(map, { 0: "z" } satisfies Loud, dropGlue1);
+			if (true && !BTreeMap.isOccupied(patternValue4) && (vacant2 = patternValue4, live3 = true, true)) {
+				{
+					let unwound6 = false;
+					try {
+						let v3!: Arguments;
+						const args5: [Loud] = [BTreeMap.entryKey(vacant2)] satisfies [Loud];
+						const args6: Argument[] = [Fmt.arg(args5[0], impl1_2.fmt)] satisfies Argument[];
+						v3 = Fmt.compose(["vacant ", "\n"], args6, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v3);
+						let tmp!: Loud | undefined;
+						{
+							let unwound5 = false;
+							try {
+								let v4!: Arguments;
+								live3 = false;
+								const t: Loud = BTreeMap.vacantIntoKey(vacant2);
+								tmp = t;
+								const args7: [string] = [Loud.name(t)] satisfies [string];
+								const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+								v4 = Fmt.compose(["taken back ", "\n"], args8, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v4);
+							} catch (thrown5) {
+								unwound5 = true;
+								unwinding(thrown5, () => {
+									if (tmp !== void 0) {
+										dropGlue1(tmp);
+									}
+								});
+								throw thrown5;
+							} finally {
+								if (!unwound5) {
+									if (tmp !== void 0) {
+										dropGlue1(tmp);
+									}
+								}
+							}
+						}
+					} catch (thrown6) {
+						unwound6 = true;
+						unwinding(thrown6, () => {
+							if (live3) {
+								dropGlue7(vacant2);
+							}
+						});
+						throw thrown6;
+					} finally {
+						if (!unwound6) {
+							if (live3) {
+								dropGlue7(vacant2);
+							}
+						}
+					}
+				}
+			}
+			let v5!: Arguments;
+			const args9: [BTreeMap<Loud, number>] = [map] satisfies [BTreeMap<Loud, number>];
+			const args10: Argument[] = [Fmt.arg(args9[0], BTreeMap.Debug(impl1_2, U32.Debug).fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			return;
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				dropGlue8(map);
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				dropGlue8(map);
+			}
+		}
+	}
+}
+type Stack = {
+	0: number[];
+};
+export function deref(self: Stack): number[] {
+	return self[0];
+}
+export function derefMut(self: Stack): number[] {
+	let v!: number[];
+	v = self[0];
+	return v;
+}
+function greeting(text: RustString): string {
+	let matched: boolean = false;
+	let derefed!: RustString;
+	let derefed2!: string;
+	if (!matched && true && (derefed = text, derefed2 = derefed.text, true) && derefed2 === "hello") {
+		matched = true;
+		return "greeted";
+	}
+	let derefed3!: RustString;
+	let derefed4!: RustString;
+	let derefed5!: string;
+	let derefed6!: string;
+	if (!matched && (false || true && (derefed3 = text, derefed5 = derefed3.text, true) && derefed5 === "alpha" || true && (derefed4 = text, derefed6 = derefed4.text, true) && derefed6 === "beta")) {
+		matched = true;
+		return "letter";
+	}
+	let derefed7!: RustString;
+	let derefed8!: string;
+	if (!matched && true && (derefed7 = text, derefed8 = derefed7.text, true) && derefed8 === "") {
+		matched = true;
+		return "empty";
+	}
+	if (!matched && true) {
+		matched = true;
+		return "other";
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function bytes(value: number[]): number {
+	let matched: boolean = false;
+	let derefed!: number[];
+	let first!: number;
+	let second!: number;
+	let derefed2!: number[];
+	let derefed3!: number[] | SliceMut<number>;
+	let derefed4!: number[] | SliceMut<number>;
+	if (!matched && (false || true && (derefed = value, derefed3 = derefed, true) && true && derefed3.length >= 3 && Vec.index(derefed3, 0) === 0 && (first = Vec.index(derefed3, 1), true) && (second = Vec.index(derefed3, 2), true) || true && (derefed2 = value, derefed4 = derefed2, true) && true && derefed4.length >= 3 && (first = Vec.index(derefed4, derefed4.length - 3), true) && (second = Vec.index(derefed4, derefed4.length - 2), true) && Vec.index(derefed4, derefed4.length - 1) === 0)) {
+		matched = true;
+		return U16.Add.add(U16.Mul.mul(U16.cast(first, "u8"), 10, panicSite42), U16.cast(second, "u8"), panicSite42);
+	}
+	let derefed5!: number[];
+	let first2!: number;
+	let derefed6!: number[] | SliceMut<number>;
+	if (!matched && true && (derefed5 = value, derefed6 = derefed5, true) && true && derefed6.length >= 1 && (first2 = Vec.index(derefed6, 0), true)) {
+		matched = true;
+		return U16.cast(first2, "u8");
+	}
+	let derefed7!: number[];
+	let derefed8!: number[] | SliceMut<number>;
+	if (!matched && true && (derefed7 = value, derefed8 = derefed7, true) && true && derefed8.length === 0) {
+		matched = true;
+		return 0;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+type Parcel = {
+	contents: Option<RustString>;
+};
+function unboxed(parcel: Parcel): RustString {
+	let matched: boolean = false;
+	let text!: RustString;
+	if (!matched && true && parcel.contents !== null && (text = parcel.contents, true)) {
+		matched = true;
+		return text;
+	}
+	if (!matched && true && parcel.contents === null) {
+		matched = true;
+		return RustString.from("none");
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function shared(value: Rc<[number, RustString]>): number | bigint {
+	{
+		let unwound = false;
+		try {
+			let matched: boolean = false;
+			let derefed!: Rc<[number, RustString]>;
+			let derefed2!: [number, RustString];
+			if (!matched && true && (derefed = value, derefed2 = derefed.value, true) && true && derefed2[0] === 0 && true) {
+				matched = true;
+				return 0;
+			}
+			let derefed3!: Rc<[number, RustString]>;
+			let count!: number;
+			let text!: RustString;
+			let derefed4!: [number, RustString];
+			if (!matched && true && (derefed3 = value, derefed4 = derefed3.value, true) && true && (count = derefed4[0], true) && (text = derefed4[1], true)) {
+				matched = true;
+				return Usize.Add.add(Usize.cast(count, "u8"), IntegerCrossing.wideHybrid(RustString.len(text)), panicSite43);
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue9(value);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue9(value);
+			}
+		}
+	}
+}
+function stacked(stack: Stack): number | bigint {
+	let matched: boolean = false;
+	let derefed!: Stack;
+	let derefed2!: number[];
+	let derefed3!: number[];
+	let derefed4!: number[] | SliceMut<number>;
+	if (!matched && true && (derefed = stack, derefed3 = deref(derefed), true) && true && (derefed2 = derefed3, derefed4 = derefed2, true) && true && derefed4.length === 0) {
+		matched = true;
+		return 0;
+	}
+	let derefed5!: Stack;
+	let values!: number[];
+	let derefed6!: number[];
+	if (!matched && true && (derefed5 = stack, derefed6 = derefMut(derefed5), true) && (values = derefed6, true)) {
+		matched = true;
+		Vec.push(values, 4);
+		return IntegerCrossing.wideHybrid(Vec.len(values));
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function top(stack: Stack): Option<number> {
+	let matched: boolean = false;
+	let derefed!: Stack;
+	let derefed2!: number[];
+	let last!: number;
+	let derefed3!: number[];
+	let derefed4!: number[] | SliceMut<number>;
+	if (!matched && true && (derefed = stack, derefed3 = deref(derefed), true) && true && (derefed2 = derefed3, derefed4 = derefed2, true) && true && derefed4.length >= 1 && (last = Vec.index(derefed4, derefed4.length - 1), true)) {
+		matched = true;
+		return some(last);
+	}
+	if (!matched && true) {
+		matched = true;
+		return null;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function assertion(kind: "Eq" | "Ne" | "Match"): string {
+	let matched: boolean = false;
+	if (!matched && true && kind === "Eq") {
+		matched = true;
+		return "equal";
+	}
+	if (!matched && true && kind === "Ne") {
+		matched = true;
+		return "not equal";
+	}
+	if (!matched && true && kind === "Match") {
+		matched = true;
+		return "matches";
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function full(value: RangeFull): string {
+	let matched: boolean = false;
+	if (!matched && true && true) {
+		matched = true;
+		return "full";
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function derefs(): undefined {
+	let v!: Arguments;
+	const args: [string[]] = [Vec.map([
+		"hello",
+		"beta",
+		"",
+		"hi"
+	] satisfies string[], (text: string): string => {
+		return greeting(RustString.from(text));
+	})] satisfies [string[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[]] = [Vec.map([
+		Vec.made([
+			0,
+			1,
+			2
+		] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made([
+			9,
+			7,
+			8,
+			0
+		] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made([5, 2] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made(Vec.new(), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[]
+	] satisfies number[][], bytes)] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [RustString, RustString] = [unboxed({ contents: some(RustString.from("boxed")) } satisfies Parcel), unboxed({ contents: null } satisfies Parcel)] satisfies [RustString, RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number | bigint, number | bigint] = [shared(Rc.new([0, RustString.from("zero")] satisfies [number, RustString])), shared(Rc.new([3, RustString.from("four")] satisfies [number, RustString]))] satisfies [number | bigint, number | bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let stack: Stack = { 0: Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Stack;
+	let empty: Stack = { 0: Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[] } satisfies Stack;
+	let v5!: Arguments;
+	const args9: [number | bigint, Option<number>, number | bigint, Option<number>, number[]] = [
+		stacked(stack),
+		top(stack),
+		stacked(empty),
+		top(empty),
+		empty[0]
+	] satisfies [number | bigint, Option<number>, number | bigint, Option<number>, number[]];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Usize.Display.fmt),
+		Fmt.arg(args9[1], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args9[2], Usize.Display.fmt),
+		Fmt.arg(args9[3], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args9[4], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string, string, string, string] = [
+		assertion("Eq"),
+		assertion("Ne"),
+		assertion("Match"),
+		full(RangeFull.new())
+	] satisfies [string, string, string, string];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Str.Display.fmt),
+		Fmt.arg(args11[1], Str.Display.fmt),
+		Fmt.arg(args11[2], Str.Display.fmt),
+		Fmt.arg(args11[3], Str.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	return;
+}
+export function main(): undefined {
+	places();
+	hashEntries();
+	treeEntries();
+	derefs();
+	return;
+}
+export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Shape, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = { deref: (arg0: Stack) => {
+	return deref(arg0);
+} };
+export const impl3 = { derefMut: (arg0: Stack | Ref<Stack>) => {
+	return derefMut(mirrorDeref(arg0));
+} };

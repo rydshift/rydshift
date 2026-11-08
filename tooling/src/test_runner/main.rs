@@ -179,7 +179,7 @@ fn run_back_end(
         let Some(suite_entries) = entries.get(suite.package) else {
             continue;
         };
-        let binaries = if config.names_suite(suite.package) {
+        let binaries = if config.names_suite(suite) {
             landed_binaries(suite, tools)?
         } else {
             Vec::new()

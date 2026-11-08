@@ -14,6 +14,7 @@ use rydshift_ir::symbol::SpanId;
 use super::requirement::{Conformer, apple};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
+use crate::generics::type_params;
 use crate::runtime::panics;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
@@ -97,8 +98,11 @@ impl<'ir> SwiftCodegen<'ir> {
             },
             Some(place),
         )?;
+        let type_arguments: Vec<_> = type_params(&implementation.generics)
+            .map(|param| rydshift_ir::types::Type::Parameter(param.id.clone()))
+            .collect();
         let conformer = Conformer {
-            witness: self.impl_witness(implementation, &[], &[], place)?,
+            witness: self.impl_witness(implementation, &type_arguments, &[], place)?,
             value: held(),
             builder: None,
         };

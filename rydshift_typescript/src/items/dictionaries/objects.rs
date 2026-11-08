@@ -5,7 +5,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::Trait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{AssociatedTypeId, Type};
+use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::calls::records::members::runtime_bound;
@@ -64,7 +64,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitId::Std(_) => {
                     let bound = TraitRef {
                         trait_id: supertrait.trait_id,
-                        self_ty: Type::Never,
+                        self_ty: Type::TraitObject(Box::new(TraitObject {
+                            trait_id: TraitId::User(trait_item.symbol),
+                            arguments: arguments.to_vec(),
+                            associated: associated.to_vec(),
+                        })),
                         arguments: inherited.clone(),
                     };
                     let before = self.projections.borrow().clone();
@@ -81,7 +85,9 @@ impl<'a> TsCodegen<'_, 'a> {
                                 .insert(projection, value.clone());
                         }
                     }
+                    let outer = self.erase_dyn.replace(true);
                     let record = self.std_dictionary_type(&bound);
+                    self.erase_dyn.set(outer);
                     *self.projections.borrow_mut() = before;
                     record
                 }
@@ -222,7 +228,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
             vec![JsParam {
                 name: RecordParameter::Value.as_str().to_string(),
-                ty: Some(self.js.ty_never()),
+                ty: Some(self.js.ty_unknown()),
                 optional: false,
             }],
             self.js.ty_void(),

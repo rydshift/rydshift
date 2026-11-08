@@ -75,6 +75,12 @@ pub(super) struct Callbacks {
 /// Runs rustc with `callbacks`, which are told what it analyses.
 pub(super) fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> ExitCode {
     args.push("-Zno-steal-thir".to_string());
+    // The identities of composed types are tabulated from rustc's monomorphization
+    // (`resolve/layouts/identities.rs`), which a session that only checks gives no roots of a
+    // library and no bodies of the crates it links: every function is a root, and every crate
+    // keeps every body.
+    args.push("-Clink-dead-code".to_string());
+    args.push("-Zalways-encode-mir".to_string());
     let platforms = match back_end::capabilities(&callbacks.back_end) {
         Ok(capabilities) => capabilities.hosts,
         Err(message) => {

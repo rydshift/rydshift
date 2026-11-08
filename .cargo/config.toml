@@ -40,6 +40,10 @@ codegen-backend = "llvm"
 [profile.dev.package.either]
 codegen-backend = "llvm"
 
+# A crate of the registry that `fixtures_dependency_same_version` depends on.
+[profile.dev.package.base16ct]
+codegen-backend = "llvm"
+
 [profile.dev.package.fixtures]
 codegen-backend = "llvm"
 
@@ -55,10 +59,16 @@ codegen-backend = "llvm"
 [profile.dev.package.fixtures_decided]
 codegen-backend = "llvm"
 
+[profile.dev.package.fixtures_deferred_supported]
+codegen-backend = "llvm"
+
 [profile.dev.package.fixtures_dependency]
 codegen-backend = "llvm"
 
 [profile.dev.package.fixtures_dependency_base]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_dependency_same_version]
 codegen-backend = "llvm"
 
 [profile.dev.package.fixtures_dependent]
@@ -71,6 +81,9 @@ codegen-backend = "llvm"
 codegen-backend = "llvm"
 
 [profile.dev.package.fixtures_islands_dependency]
+codegen-backend = "llvm"
+
+[profile.dev.package.fixtures_islands_handle_dependency]
 codegen-backend = "llvm"
 
 [profile.dev.package.fixtures_numbers]
@@ -89,6 +102,30 @@ codegen-backend = "llvm"
 codegen-backend = "llvm"
 
 [profile.dev.package.fixtures_wrapping]
+codegen-backend = "llvm"
+
+[profile.dev.package.testground]
+codegen-backend = "llvm"
+
+[profile.dev.package.testground_capacity_binary]
+codegen-backend = "llvm"
+
+[profile.dev.package.testground_decided]
+codegen-backend = "llvm"
+
+[profile.dev.package.testground_dependent]
+codegen-backend = "llvm"
+
+[profile.dev.package.testground_islands]
+codegen-backend = "llvm"
+
+[profile.dev.package.testground_wide_atomics]
+codegen-backend = "llvm"
+
+[profile.dev.package.testground_numbers]
+codegen-backend = "llvm"
+
+[profile.dev.package.testground_wrapping]
 codegen-backend = "llvm"
 
 [profile.dev.package.tooling]

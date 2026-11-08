@@ -153,8 +153,9 @@ A binding says what it is in Swift with `#[cfg_attr(rydshift, rydshift_tool::app
   member of a record is called on the value its fields make.
 - **Values.** A value crosses as itself where Rust's representation is Swift's (handles,
   `bool`, integers and floats of Swift's width); text and bytes are copied each way, as Swift's
-  `String` and `Data`; a `usize` is a framework's `Int` count; an option is Swift's optional, a vector or slice an array, and a tuple Swift's tuple
-  of what each part crosses as. What a binding gives is a value, never a borrow, and is made once
+  `String` and `Data`; a `usize` is a framework's `Int` count; an option is Swift's optional, a vector or slice an array, a 128-bit integer Swift's `Int128` or
+  `UInt128`, and a tuple Swift's tuple of what each part crosses as (of one part, the part, which
+  is all Swift's tuple of one part is). What a binding gives is a value, never a borrow, and is made once
   before its parts are read. A value the program hands that the platform cannot hold (a count
   past `Int`, a raw value of no case) panics where the binding is called; one Rust gives back to
   the platform calling into it, and one the platform gives that Rust's type cannot hold (a
@@ -162,15 +163,16 @@ A binding says what it is in Swift with `#[cfg_attr(rydshift, rydshift_tool::app
 
 A closure the platform calls is a parameter `Box<dyn FnMut(A) -> R>` (or `Fn`, or `FnOnce`), and
 the binding says when it is called with `callback = ".."`, which the generator reads off Swift's
-type of it:
+type of it. A shared borrow is of the converted callback parameter and lasts for that invocation:
 
 - `during`: during the call and not after, a closure that does not escape. It is dropped once
   the call ends.
 - `main`: later, where it was handed from, a closure that escapes and is not `Sendable`. Only a
   binding of the main actor hands one, so that is the main thread.
 - `hopped`: later, on whatever thread the platform likes, a `Sendable` closure. Each call hops to
-  the main thread before Rust runs, in the order the platform made them, so it takes only what
-  Swift can send (no class's value) and gives nothing back.
+  the main thread before Rust runs, in the order the platform made them. A class argument is
+  retained without access while it crosses and is opened only on the main thread. The closure
+  returns from the main thread synchronously when Swift's callback gives a value.
 
 A call is an entry into the program (`RydshiftApple`'s `Boundary`): a panic there has no Rust frame
 to unwind into and ends the process as one that leaves `main` does. The runtime's `Callback`
@@ -184,6 +186,8 @@ keeps is dropped when the platform lets go of it, on the main thread.
 A delegate, a data source, or anything else the platform calls by a protocol is a Rust value
 whose type implements the protocol's trait: `impl NsWindowDelegate for Closer`, writing the
 requirements it answers. `AnyNsWindowDelegate::new(main, value)` makes its adapter, an object of
+the platform protocol. The trait's absent ordinary translation is not a dependency failure for
+such an impl because the protocol adapter is its translation.
 a class the Swift back end writes for the impl, `NSObject`'s subclass, that holds the value and
 has a method for each requirement the impl writes and none other: the platform asks a delegate
 whether it responds to a requirement, and does what it does without one where it does not. Each
@@ -197,10 +201,11 @@ The attribute of the trait is `adapter = "AppKit.NSWindowDelegate"`, of each met
 function of `MainThread` and a value of its type parameter bounded by the trait, which gives the
 handle (`protocol = "AppKit.NSWindowDelegate"`). A requirement takes `&self`, since the platform
 may call the adapter again while a method runs, then its proofs, then the arguments its name
-labels. Only the platform calls a requirement an impl leaves out, so Rust calls one only where
-the impl that writes it is known; a call through a bound, or of one the impl does not write, is an
-error. An impl of the trait is of one type of the crate's and not generic, since an adapter is one
-class, and an adapter is the main actor's, and so is the impl's witness.
+labels. When Rust calls a requirement an impl leaves out, ordinary trait dispatch runs the
+requirement's Rust default body. The adapter still omits that requirement, so the platform uses
+its own default. Each impl has a nominal adapter class nested in its witness, including a generic
+impl whose adapter carries its type and witness parameters. An adapter is the main actor's, and
+so is the impl's witness.
 
 ### Swift's protocols, and what only the platform knows
 
@@ -212,11 +217,12 @@ protocol of its own, and generic code is bounded by the protocol itself, handed 
 (`func framed<V>(..) where V: SwiftUI.View`). A generic type conforms where what bounds it holds
 (`extension Boxed: SwiftUI.View where V: SwiftUI.View`), handed no witness of a trait of Rust's
 but `Copy`'s, which copies as Swift does: its witness is the runtime's `Copied`, which is a `Copy`
-type's `Clone` too, as Rust's standard library copies where it clones one. Swift holds and copies
-a value of a conforming type as it likes, neither dropping it as Rust does nor cloning it, so a
-type with drop glue, or one that changes behind a shared reference, is refused; a type parameter
-bounded by the protocol is held to that where it conforms itself. The platform's own conformances,
-which native code needs to type-check, are not translated.
+type's `Clone` too, as Rust's standard library copies where it clones one. A specialized impl or
+one under a Rust-only bound uses a nominal conformer nested in its witness. So does a value with
+drop glue or shared interior mutation: Swift copies the reference, its final release runs Rust
+drop once, and every copy reaches the same Rust value. A type parameter bounded by the protocol
+is held to that where it conforms itself. The platform's own conformances, which native code
+needs to type-check, are not translated.
 
 A structure of the platform's may be generic (`VStack<Content>`): the struct that stands for it
 is generic at its parameters, in their order, and Swift's type is at the same arguments. Content a
@@ -255,9 +261,9 @@ What a binding gives as `impl View` is a type only SwiftUI knows: a struct with 
 "SwiftUI.View"` (`SomeView`), which the binding gives natively and which every opaque type of the
 platform's reveals, is Swift's `some SwiftUI.View`. A function that gives one gives `some View`, a
 local bound to one is inferred, and where Swift must be told a value's type, a closure's parameter
-or a value declared before it is made, one is an error: only the declaration that gives an opaque
-type names it. An opaque type a binding gives is bounded by protocols of Swift's and markers
-alone.
+or a value declared before it is made, one is inferred without an annotation: only the
+declaration that gives an opaque type can spell it. Rust-only bounds beside its Swift protocols
+are proved by Rust and do not appear in Swift.
 
 ### Actions, timers and notifications
 
@@ -339,15 +345,16 @@ actor's or one Swift awaits, names such an item, or uses an isolated conformance
 such a trait impl is an isolated conformance (`@MainActor DebugWitness`, SE-0470), which the
 runtime's nonisolated generic functions take as they take any other. Everything else runs on any
 thread, so a thread code of the main actor's starts calls it, and a thread's closure keeps the
-isolation of the code it is written in: Rust's `Send` keeps anything bound to the main thread out
-of it.
+isolation of the code it is written in. A static whose initializer runs there is a main-actor
+static, so its lazy first read and initialization also run there.
 
 Rust has no actors, so which code may touch a main-actor binding is a value: `MainThread`, a
 platform type no native code has. `MainThread::detect()` is `Thread.isMainThread`, and the
 platform hands one to what it calls on main: an app's construction, a view's `body`, a delegate
 method, a callback it delivers on main. A binding to a main-actor member whose receiver is not
-itself main-actor takes one. A class of the main actor is not `Send`: the struct that stands
-for it holds what is not, so only the thread that made it, the main thread, holds one.
+itself main-actor takes one. A main-actor class is a sendable handle in Swift: Rust may mark the
+struct that stands for it `Send`, while every operation that touches the object remains isolated
+to the actor.
 
 A view is a struct of the crate's that conforms to `View`. Its `body` is the impl's, a static
 function of the witness, called through the runtime's boundary, where a panic ends the process

@@ -3,7 +3,7 @@
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::body::{Block, MoveSite, Statement as IrStatement};
 use rydshift_ir::expression::{Expression, ExpressionKind, LoopSource};
-use rydshift_ir::pattern::Pattern;
+use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::symbol::LocalId;
 use rydshift_ir::types::Type;
 
@@ -49,6 +49,13 @@ impl<'a> TsCodegen<'_, 'a> {
             .js
             .let_decl(&name, Some(self.compile_type(ty)), Some(value), true);
         self.push(declaration);
+        name
+    }
+
+    /// Spills `value` into a fresh constant whose type TypeScript infers from it.
+    pub fn spill_inferred(&self, hint: &str, value: JsExpression<'a>) -> String {
+        let name = self.temp(hint);
+        self.push(self.js.let_decl(&name, None, Some(value), true));
         name
     }
 
@@ -287,6 +294,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 initializer,
                 otherwise: None,
             } => match pattern {
+                Pattern::Binding {
+                    read: BindingRead::Mutable,
+                    ..
+                } => {
+                    if let Some(initializer) = initializer {
+                        self.bind_pattern_initializer(pattern, initializer);
+                    } else {
+                        self.declare_pattern_bindings(pattern);
+                    }
+                }
                 Pattern::Binding { local, .. }
                     if self.keeps_template_arguments(*local, initializer.as_deref()) => {}
                 Pattern::Binding { local, .. } => {

@@ -19,15 +19,79 @@ use super::super::js::Param as JsParam;
 use super::super::names::value_case;
 use super::super::naming::associated_bound_member;
 use super::super::runtime::dynamic::{AnyMember, DynDrop};
-use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::iterator::IteratorRecordMethod;
+use super::super::runtime::ordering::{IteratorSupertrait, TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::{RuntimeType, RuntimeValue};
 use super::substitutions::{renamed, renamed_apart, substitute_trait_ref, substitute_trait_type};
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The type of a trait object's vtable. `None` for a standard trait whose objects are only
-    /// handed to the runtime.
+    /// handed to the runtime. Its records are the program's own wherever the object is held, so
+    /// it counts and holds its items as the program does.
     pub(crate) fn dyn_vtable_type(&self, object: &TraitObject) -> Option<TSType<'a>> {
+        self.as_program(|| self.program_vtable_type(object))
+    }
+
+    fn program_vtable_type(&self, object: &TraitObject) -> Option<TSType<'a>> {
+        if let Some(item) = object.iterator_item() {
+            // The vtable's members are the program's, which count in its own `usize`.
+            let record = || {
+                self.runtime_type_with_arguments(
+                    RuntimeType::ErasedIteratorRecord,
+                    vec![
+                        self.compile_type(item),
+                        self.compile_type(&Type::Int(IntType::Usize)),
+                    ],
+                )
+            };
+            let mut named = vec![(
+                IteratorSupertrait::Iterator.as_str().to_string(),
+                record(),
+                true,
+            )];
+            // A double-ended or exact-size object's vtable also holds its principal's record by
+            // name: that trait's own method alone, of the value the vtable erases.
+            let principal = match object.trait_id {
+                TraitId::Std(StdTrait::DoubleEndedIterator) => Some((
+                    IteratorSupertrait::DoubleEnded,
+                    IteratorRecordMethod::NextBack,
+                    Type::Std(StdType::Option, vec![item.clone()]),
+                )),
+                TraitId::Std(StdTrait::ExactSizeIterator) => Some((
+                    IteratorSupertrait::ExactSize,
+                    IteratorRecordMethod::Len,
+                    Type::Int(IntType::Usize),
+                )),
+                TraitId::Std(_) | TraitId::User(_) => None,
+            };
+            // The vtable spreads its principal's record: `Iterator`'s, or the double-ended or
+            // exact-size trait's own method.
+            let spread = match principal {
+                Some((principal, method, output)) => {
+                    let own = || {
+                        self.js.ty_literal(vec![self.js.method_signature(
+                            method.as_str(),
+                            Vec::new(),
+                            vec![JsParam {
+                                name: RecordParameter::Iterator.as_str().to_string(),
+                                ty: Some(self.js.ty_unknown()),
+                                optional: false,
+                            }],
+                            self.compile_type(&output),
+                        )])
+                    };
+                    named.push((principal.as_str().to_string(), own(), true));
+                    own()
+                }
+                None => record(),
+            };
+            return Some(self.js.ty_intersection(vec![
+                spread,
+                self.js.ty_object(named),
+                self.js.ty_literal(vec![self.dyn_drop_signature()]),
+            ]));
+        }
         match object.trait_id {
             TraitId::User(symbol) => {
                 Some(self.user_dyn_vtable_type(symbol, &object.arguments, &object.associated))
@@ -136,9 +200,47 @@ impl<'a> TsCodegen<'_, 'a> {
         if self.expanding_records.borrow().contains(&trait_id) {
             return self.js.ty_object_keyword();
         }
+        let before = self.projections.borrow().clone();
+        if let Some(declaration) = self.index.user_trait(TraitId::User(trait_id)) {
+            self.projections
+                .borrow_mut()
+                .extend(declaration.generics.projections.iter().map(|equality| {
+                    (
+                        substitute_trait_type(&equality.projection, declaration, bound),
+                        substitute_trait_type(&equality.value, declaration, bound),
+                    )
+                }));
+        }
         self.expanding_records.borrow_mut().push(trait_id);
         let record = self.expanded_dictionary_type(trait_id, bound, false);
-        let record = if matches!(bound.self_ty, Type::Parameter(_) | Type::Projection { .. }) {
+        let known_sized = self.bounds.borrow().iter().any(|candidate| {
+            candidate.trait_id == TraitId::Std(StdTrait::Sized)
+                && candidate.self_ty == bound.self_ty
+        });
+        let dyn_compatible = self
+            .index
+            .user_trait(TraitId::User(trait_id))
+            .is_some_and(|item| {
+                item.methods.iter().all(|method| {
+                    let generic_method = method
+                        .generics
+                        .params
+                        .iter()
+                        .any(|parameter| matches!(parameter.kind, GenericParamKind::Type));
+                    !generic_method
+                        || method.generics.bounds.iter().any(|candidate| {
+                            candidate.trait_id == TraitId::Std(StdTrait::Sized)
+                                && matches!(
+                                    &candidate.self_ty,
+                                    Type::Parameter(parameter) if parameter.is_self
+                                )
+                        })
+                })
+            });
+        let record = if matches!(bound.self_ty, Type::Parameter(_) | Type::Projection { .. })
+            && !known_sized
+            && dyn_compatible
+        {
             let object = self.expanded_dictionary_type(trait_id, bound, true);
             self.runtime_type_with_arguments(
                 RuntimeType::DynBound,
@@ -150,6 +252,7 @@ impl<'a> TsCodegen<'_, 'a> {
             record
         };
         let _expanded = self.expanding_records.borrow_mut().pop();
+        *self.projections.borrow_mut() = before;
         record
     }
 
@@ -299,6 +402,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let associated_drops = trait_item
             .associated_types
             .iter()
+            .filter(|associated| !associated.has_own_generics)
             .filter_map(|associated| self.associated_drop_signature(bound, &associated.id));
         self.js.ty_literal(
             methods

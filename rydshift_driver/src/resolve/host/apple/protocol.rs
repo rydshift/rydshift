@@ -5,12 +5,14 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{GenericArgs, Ty, TyKind, TypeVisitableExt, TypingEnv};
 use rustc_span::Span;
+use rydshift_ir::call::ConstArgument;
 use rydshift_ir::host::swift::conformance::{
     BuilderTypes, ConformanceKind, RequirementAccess, SwiftConformance, SwiftRequirement,
 };
 use rydshift_ir::host::swift::{Conversion, Operand, SwiftHostType, SwiftPath};
 use rydshift_ir::host::{HostPlatform, HostProtocol};
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::types::Type;
 
 use crate::resolve::Resolver;
 use crate::resolve::host::attribute::{AppleItem, HostItem};
@@ -69,7 +71,11 @@ impl<'tcx> Resolver<'tcx> {
     /// Whether the parameter at `index` of the binding `def_id` is declared of a type parameter
     /// bounded by a trait that stands for a protocol a type conforms to itself: any value that
     /// conforms, which Swift takes as itself.
-    pub(in crate::resolve) fn conforms_directly(&self, def_id: DefId, index: usize) -> bool {
+    pub(in crate::resolve) fn conforms_directly(
+        &self,
+        def_id: DefId,
+        index: usize,
+    ) -> Option<(DefId, rydshift_ir::symbol::SymbolId)> {
         let tcx = self.tcx;
         let declared = tcx
             .instantiate_bound_regions_with_erased(
@@ -81,19 +87,78 @@ impl<'tcx> Resolver<'tcx> {
             .get(index)
             .map(|input| input.peel_refs());
         let Some(TyKind::Param(param)) = declared.map(|declared| *declared.kind()) else {
-            return false;
+            return None;
         };
         tcx.param_env(def_id)
             .caller_bounds()
             .filter_map(|clause| clause.as_trait_clause())
             .map(|clause| tcx.instantiate_bound_regions_with_erased(clause))
             .filter(|clause| matches!(clause.self_ty().kind(), TyKind::Param(bounded) if *bounded == param))
-            .any(|clause| {
-                matches!(
+            .find_map(|clause| {
+                let direct = matches!(
                     self.conformance_of(clause.def_id()),
                     Some((_, ConformanceKind::Direct))
-                )
+                );
+                direct
+                    .then(|| self.symbol_of(clause.def_id()).map(|symbol| (clause.def_id(), symbol)))
+                    .flatten()
             })
+    }
+
+    /// Whether the direct Swift conformer of `impl_id` needs reference identity because its Rust
+    /// value has drop glue or can change behind a shared reference.
+    pub(in crate::resolve) fn boxed_conformer(&self, impl_id: LocalDefId) -> bool {
+        let tcx = self.tcx;
+        let direct = tcx.impl_opt_trait_ref(impl_id).is_some_and(|trait_ref| {
+            matches!(
+                self.conformance_of(trait_ref.skip_binder().def_id),
+                Some((_, ConformanceKind::Direct))
+            )
+        });
+        if !direct || self.is_platform_conformance(impl_id) {
+            return false;
+        }
+        let typing_env = TypingEnv::post_analysis(tcx, impl_id);
+        let self_ty = self.with_conformers_met(impl_id);
+        let generics = self.generics(impl_id.to_def_id());
+        let resolved = self.resolve_type(
+            tcx.type_of(impl_id)
+                .instantiate_identity()
+                .skip_normalization(),
+            tcx.def_span(impl_id),
+        );
+        // The type itself, for every value of each of its parameters: its type arguments are the
+        // impl's own in order, and its const arguments distinct parameters.
+        let own = matches!(&resolved, Type::Adt(_, arguments, constants)
+            if arguments.len() == generics.params.len()
+                && generics.params.iter().zip(arguments).all(|(declared, given)| {
+                    matches!(given, Type::Parameter(id) if *id == declared.id)
+                })
+                && ConstArgument::distinct_parameters(constants));
+        let implemented = tcx
+            .impl_opt_trait_ref(impl_id)
+            .map(|trait_ref| trait_ref.skip_binder().def_id);
+        let boxed_for_bound = tcx
+            .param_env(impl_id)
+            .caller_bounds()
+            .filter_map(|clause| clause.as_trait_clause())
+            .map(|clause| tcx.instantiate_bound_regions_with_erased(clause))
+            .any(|clause| {
+                if Some(clause.def_id()) == implemented
+                    || matches!(
+                        self.conformance_of(clause.def_id()),
+                        Some((_, ConformanceKind::Direct))
+                    )
+                {
+                    return false;
+                }
+                !StdTrait::parse(&std_path(tcx, clause.def_id()))
+                    .is_some_and(|std_trait| std_trait.is_marker())
+            });
+        self_ty.needs_drop(tcx, typing_env)
+            || !self_ty.is_freeze(tcx, typing_env)
+            || !own
+            || boxed_for_bound
     }
 
     /// Whether the impl `impl_id` is the platform's own conformance of one of its types to a
@@ -198,7 +263,7 @@ impl<'tcx> Resolver<'tcx> {
 
     /// The protocol of Swift's the trait `def_id` stands for, where an impl conforms to it
     /// through an adapter.
-    pub(super) fn adapter_of(&self, def_id: DefId) -> Option<SwiftPath> {
+    pub(in crate::resolve) fn adapter_of(&self, def_id: DefId) -> Option<SwiftPath> {
         match self.conformance_of(def_id)? {
             (protocol, ConformanceKind::Adapter) => Some(protocol),
             (_, ConformanceKind::Direct) => None,
@@ -415,11 +480,11 @@ impl<'tcx> Resolver<'tcx> {
         let trait_name = tcx.def_path_str(trait_def);
         match kind {
             ConformanceKind::Adapter => {
-                if tcx.generics_of(impl_id).count() != 0 || !of_crate {
+                if !of_crate {
                     self.error(
                         span,
                         format!(
-                            "rydshift: an impl of `{trait_name}`, which stands for a protocol of Swift's, is of one type of the crate's, and not generic"
+                            "rydshift: an impl of `{trait_name}`, which stands for a protocol of Swift's, is of one type of the crate's"
                         ),
                     );
                 }
@@ -428,36 +493,7 @@ impl<'tcx> Resolver<'tcx> {
                 if self.is_platform_conformance(impl_id) {
                     return;
                 }
-                if !of_crate {
-                    self.error(
-                        span,
-                        format!(
-                            "rydshift: an impl of `{trait_name}`, which stands for a protocol of Swift's, is of a type of the crate's"
-                        ),
-                    );
-                    return;
-                }
-                let typing_env = TypingEnv::post_analysis(tcx, impl_id);
-                let protocol = protocol.written();
-                // A type parameter bounded by a protocol a type conforms to itself is held to
-                // this where it conforms, so it stands for a type that meets it.
-                let self_ty = self.with_conformers_met(impl_id);
-                if self_ty.needs_drop(tcx, typing_env) {
-                    self.error(
-                        span,
-                        format!(
-                            "rydshift: `{self_ty}` conforms to `{protocol}`, whose values Swift copies as it likes, and runs code as it is dropped, which no copy runs"
-                        ),
-                    );
-                }
-                if !self_ty.is_freeze(tcx, typing_env) {
-                    self.error(
-                        span,
-                        format!(
-                            "rydshift: `{self_ty}` conforms to `{protocol}`, whose values Swift copies as it likes, and changes behind a shared reference, which each copy would do apart"
-                        ),
-                    );
-                }
+                let _ = protocol;
             }
         }
     }

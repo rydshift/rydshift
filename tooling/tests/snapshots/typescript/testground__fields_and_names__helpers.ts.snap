@@ -1,0 +1,12 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { I32, Location } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/fields_and_names.rs", 179, 9);
+export function helper(): number {
+	return 7;
+}
+export function scale(value: number): number {
+	return I32.Mul.mul(value, 3, panicSite0);
+}

@@ -18,16 +18,16 @@ private func atomicThread(_ body: @escaping @Sendable () -> Void) -> DispatchGro
 
 /// What `write` writes, as text.
 private func atomicText(_ write: @escaping (Formatter) -> FmtResult) throws -> Swift.String {
-    try text(Arguments([placeholder(0)], [Argument { formatter in try write(formatter) }]))
+    try text(Arguments([placeholder(0)], [Argument { formatter in write(formatter) }]))
 }
 
 @Test(.stdLocations) func anAtomicsArithmeticWraps() throws {
     let atomic = RustAtomic<UInt8>(255)
     #expect(atomic.fetchAdd(1, .Relaxed) == 255)
-    #expect(try atomic.load(.SeqCst) == 0)
+    #expect(atomic.load(.SeqCst) == 0)
     #expect(atomic.fetchSub(1, .AcqRel) == 0)
     #expect(atomic.fetchNand(0b0000_1010, .Release) == 255)
-    #expect(try atomic.load(.Acquire) == 0b1111_0101)
+    #expect(atomic.load(.Acquire) == 0b1111_0101)
     #expect(atomic.fetchAnd(0b0000_1111, .SeqCst) == 0b1111_0101)
     #expect(atomic.fetchOr(0b1000_0000, .SeqCst) == 0b0000_0101)
     #expect(atomic.fetchXor(0b1000_0001, .SeqCst) == 0b1000_0101)
@@ -39,7 +39,7 @@ private func atomicText(_ write: @escaping (Formatter) -> FmtResult) throws -> S
     let signed = RustAtomic<Int16>(-3)
     #expect(signed.fetchMax(2, .Relaxed) == -3)
     #expect(signed.fetchMin(-7, .Relaxed) == 2)
-    #expect(try signed.load(.Relaxed) == -7)
+    #expect(signed.load(.Relaxed) == -7)
     let unsigned = RustAtomic<UInt>(3)
     #expect(unsigned.fetchMax(UInt.max, .SeqCst) == 3)
     #expect(unsigned.intoInner() == UInt.max)
@@ -47,31 +47,31 @@ private func atomicText(_ write: @escaping (Formatter) -> FmtResult) throws -> S
 
 @Test(.stdLocations) func aCompareExchangeGivesThePreviousValueOrTheCurrentOne() throws {
     let atomic = RustAtomic<Int32>(5)
-    #expect(try atomic.compareExchange(5, 7, .AcqRel, .Acquire).okValue == 5)
-    guard case .err(let current) = try atomic.compareExchangeWeak(5, 9, .Relaxed, .SeqCst) else {
+    #expect(atomic.compareExchange(5, 7, .AcqRel, .Acquire).okValue == 5)
+    guard case .err(let current) = atomic.compareExchangeWeak(5, 9, .Relaxed, .SeqCst) else {
         Issue.record("a compare-exchange of another value exchanged it")
         return
     }
     #expect(current == 7)
-    #expect(try atomic.load(.SeqCst) == 7)
+    #expect(atomic.load(.SeqCst) == 7)
 }
 
 @Test(.stdLocations) func anUpdateAsksItsClosureUntilItGivesNothing() throws {
     let atomic = RustAtomic<UInt64>(3)
-    let raised = try atomic.fetchUpdate(.SeqCst, .SeqCst) { (value: UInt64) -> UInt64? in
+    let raised = atomic.fetchUpdate(.SeqCst, .SeqCst) { (value: UInt64) -> UInt64? in
         value < 5 ? value + 1 : nil
     }
     #expect(raised.okValue == 3)
-    let refused = try atomic.tryUpdate(.Release, .Relaxed) { (value: UInt64) -> UInt64? in nil }
+    let refused = atomic.tryUpdate(.Release, .Relaxed) { (value: UInt64) -> UInt64? in nil }
     #expect(refused.errValue == 4)
-    #expect(try atomic.update(.AcqRel, .Acquire) { (value: UInt64) -> UInt64 in value * 2 } == 4)
-    #expect(try atomic.load(.Relaxed) == 8)
+    #expect(atomic.update(.AcqRel, .Acquire) { (value: UInt64) -> UInt64 in value * 2 } == 4)
+    #expect(atomic.load(.Relaxed) == 8)
 }
 
 @Test(.stdLocations) func anAtomicBoolsOperationsAreLogical() throws {
     let flag = RustAtomic<Bool>(true)
     #expect(flag.fetchNand(true, .SeqCst))
-    #expect(try !flag.load(.SeqCst))
+    #expect(!flag.load(.SeqCst))
     #expect(!flag.fetchNot(.SeqCst))
     #expect(flag.fetchXor(true, .Relaxed))
     #expect(!flag.fetchOr(true, .Relaxed))
@@ -97,7 +97,7 @@ private func atomicText(_ write: @escaping (Formatter) -> FmtResult) throws -> S
     let atomic = RustAtomic<Int32>(-4)
     #expect(
         try atomicText { formatter in
-            try RustAtomic<Int32>.Debug<Integer<Int32>.Debug>.fmt(atomic, formatter)
+            RustAtomic<Int32>.Debug<Integer<Int32>.Debug>.fmt(atomic, formatter)
         } == "-4")
-    #expect(try atomicText { formatter in try AtomicOrdering.Debug.fmt(.AcqRel, formatter) } == "AcqRel")
+    #expect(try atomicText { formatter in AtomicOrdering.Debug.fmt(.AcqRel, formatter) } == "AcqRel")
 }

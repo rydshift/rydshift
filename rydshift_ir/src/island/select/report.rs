@@ -24,14 +24,20 @@ fn unshown(others: usize, owner: Owner) -> Option<String> {
     }
 }
 
-/// Every error of what was set aside and could not be reached through an island: `refused`
-/// says why each outermost item that translated code reaches cannot be an island function.
+/// Why each outermost item that translated code reaches cannot be an island function, and which
+/// of those another error explains already.
+pub(super) struct Refused<'s> {
+    pub reasons: &'s BTreeMap<SymbolId, CannotCross>,
+    pub explained: &'s BTreeSet<SymbolId>,
+}
+
+/// Every error of what was set aside and could not be reached through an island.
 pub(super) fn reported(
     classification: &Classification,
     capabilities: &Capabilities,
     symbols: &SymbolTable,
     unexpressed: &[(&ItemNeeds, Vec<&NeedSite>)],
-    refused: &BTreeMap<SymbolId, CannotCross>,
+    refused: &Refused<'_>,
     opaque: &BTreeSet<SymbolId>,
     root_of: impl Fn(SymbolId) -> SymbolId,
 ) -> Vec<Rejection> {
@@ -48,7 +54,7 @@ pub(super) fn reported(
                 (IslandSupport::Enabled(_), Owner::Module(_)) => None,
                 (IslandSupport::Enabled(_), Owner::Item(symbol)) => {
                     let root = root_of(symbol);
-                    let reason = refused.get(&root)?;
+                    let reason = refused.reasons.get(&root)?;
                     let name = symbols.get(root).map_or_else(
                         || "this item".to_owned(),
                         |symbol| format!("`{}`", symbol.name),
@@ -97,7 +103,7 @@ pub(super) fn reported(
         })
         .collect();
     for root in classification.forced.iter().map(|symbol| root_of(*symbol)) {
-        let (Some(reason), Some(item)) = (refused.get(&root), symbols.get(root)) else {
+        let (Some(reason), Some(item)) = (refused.reasons.get(&root), symbols.get(root)) else {
             continue;
         };
         if reported.insert(root) {
@@ -114,13 +120,42 @@ pub(super) fn reported(
             });
         }
     }
-    rejections.extend(representation_rejections(
+    let representations = representation_rejections(
         classification,
         opaque,
-        refused,
+        refused.reasons,
         &reported,
-        root_of,
+        &root_of,
         symbols,
-    ));
+    );
+    reported.extend(
+        representations
+            .iter()
+            .filter_map(|rejection| match rejection.owner {
+                Owner::Item(symbol) => Some(symbol),
+                Owner::Module(_) => None,
+            }),
+    );
+    rejections.extend(representations);
+    // Anything else translated code reaches is set aside with what it calls or names that needs
+    // an island, and has no need of its own: that it cannot be an island function is its error.
+    for (root, reason) in refused.reasons {
+        let Some(item) = symbols.get(*root) else {
+            continue;
+        };
+        if !refused.explained.contains(root) && reported.insert(*root) {
+            rejections.push(Rejection {
+                owner: Owner::Item(*root),
+                span: item.span,
+                module: item.module,
+                message: format!(
+                    "rydshift: `{}` is set aside with what it calls, which needs an island, and it cannot be an island function: {reason}",
+                    item.name
+                ),
+                help: None,
+                note: None,
+            });
+        }
+    }
     rejections
 }

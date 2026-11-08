@@ -1,0 +1,3109 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, Closure, print, Vec, Mem, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, ref, deref, Rc, Discriminant, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, Ref, Formatter, Poll, ArrayIter } from "@rydshift/mirror";
+import { drop as drop_2 } from "./kit.ts";
+import type { Loud } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/owned_generics.rs", 170, 5);
+const panicSite1 = Location.at("tooling/testground/src/owned_generics.rs", 234, 9);
+const panicSite2 = Location.at("tooling/testground/src/owned_generics.rs", 271, 16);
+const panicSite3 = Location.at("tooling/testground/src/owned_generics.rs", 279, 53);
+const panicSite4 = Location.at("tooling/testground/src/owned_generics.rs", 297, 9);
+const panicSite5 = Location.at("tooling/testground/src/owned_generics.rs", 367, 5);
+function dropGlue0<
+	A,
+	B
+>(value: [A, B], drop0?: (value: A) => void, drop1?: (value: B) => void): void {
+	let failure!: unknown;
+	try {
+		if (drop0 !== void 0) {
+			drop0(value[0]);
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		if (drop1 !== void 0) {
+			drop1(value[1]);
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue1<T>(value: Holder<T>, drop0?: (value: T) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value.value);
+	}
+}
+function dropGlue3<T>(value: Guard<T>, drop0?: (value: T) => void): void {
+	let failure!: unknown;
+	try {
+		drop(value, drop0);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		if (drop0 !== void 0) {
+			drop0(value.held);
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue2<T>(value: Holder<Guard<T>>, drop0?: (value: T) => void): void {
+	dropGlue3(value.value, drop0);
+}
+function dropGlue4(value: Loud): void {
+	drop_2(value);
+}
+function dropGlue5<
+	M,
+	Associated0
+>(value: [Associated0, number], drop0?: (value: Associated0) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[0]);
+	}
+}
+function dropGlue6<
+	I,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as Associated0);
+		}
+	}
+}
+function dropGlue7<T>(value: Rc<T>, drop0?: (value: T) => void): void {
+	if (Dyn.isWrappedRc(value)) {
+		Dyn.dropWrappedRc(value);
+	} else if (Rc.drop(value)) {
+		if (drop0 !== void 0) {
+			drop0(value.value);
+		}
+	}
+}
+function dropGlue8(value: Option<Loud>): void {
+	if (value !== null) {
+		dropGlue4(value);
+	}
+}
+function dropGlue9(value: Loud[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue4(element);
+	});
+}
+function dropGlue10(value: Guard<Loud>): void {
+	let failure2!: unknown;
+	try {
+		drop(value, dropGlue4);
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		dropGlue4(value.held);
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue11(value: Holder<Loud>): void {
+	dropGlue4(value.value);
+}
+function dropGlue12(value: Rc<Loud>): void {
+	if (Rc.drop(value)) {
+		dropGlue4(value.value);
+	}
+}
+function dropGlue13(value: [Loud, Loud]): void {
+	let failure3!: unknown;
+	try {
+		dropGlue4(value[0]);
+	} catch (error5) {
+		failure3 = continued(failure3, error5);
+	}
+	try {
+		dropGlue4(value[1]);
+	} catch (error6) {
+		failure3 = continued(failure3, error6);
+	}
+	if (failure3 !== void 0) {
+		throw continueUnwinding(failure3);
+	}
+}
+function consume<T>(_value: T, drop0?: (value: T) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["in consume\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(_value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(_value);
+				}
+			}
+		}
+	}
+}
+function keepFirst<T>(first: T, _second: T, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					return first;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop0 !== void 0) {
+							drop0(_second);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop0 !== void 0) {
+							drop0(_second);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(first);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(first);
+					}
+				}
+			}
+		}
+	}
+}
+function keepIf<T>(value: T, keep: boolean, drop0?: (value: T) => void): Option<T> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			if (keep) {
+				live = false;
+				return some(value);
+			} else {
+				return null;
+			}
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function forward<T>(value: T, drop0?: (value: T) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["forwarding\n"], [], []));
+			live = false;
+			consume<T>(value, drop0);
+			print(Fmt.compose(["forwarded\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function clear<T>(values: T[], drop0?: (value: T) => void): number | bigint {
+	const count: number | bigint = IntegerCrossing.wideHybrid(Vec.len(values));
+	Vec.clear(values, drop0);
+	return count;
+}
+function overwrite<T>(slot: T, value: T, drop0?: (value: T) => void): T {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					const _seen: T = slot;
+					live2 = false;
+					const old: T = slot;
+					const was = live;
+					slot = value;
+					live = true;
+					if (was) {
+						if (drop0 !== void 0) {
+							drop0(old);
+						}
+					}
+					print(Fmt.compose(["overwritten\n"], [], []));
+					live = false;
+					return slot;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(value);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(value);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(slot);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(slot);
+					}
+				}
+			}
+		}
+	}
+}
+function replaceWith<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const old: T = Mem.replaceThrough(slot, value);
+			if (drop0 !== void 0) {
+				drop0(old);
+			}
+			print(Fmt.compose(["replaced\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function firstOf<T>(pair: Ref<[T, T]>, drop0?: (value: T) => void): T | Ref<T> {
+	let v!: T | Ref<T>;
+	const place: [T, T] = pair.v;
+	v = ref(() => {
+		return place[0];
+	}, (value: T) => {
+		place[0] = value;
+	});
+	return v;
+}
+function pairFirst<
+	A,
+	B
+>(pair: [A, B], drop0?: (value: A) => void, drop1?: (value: B) => void): A {
+	let moved = false;
+	{
+		let unwound = false;
+		try {
+			moved = true;
+			return pair[0];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				{
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(pair[0]);
+						}
+					}
+					if (drop1 !== void 0) {
+						drop1(pair[1]);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				{
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(pair[0]);
+						}
+					}
+					if (drop1 !== void 0) {
+						drop1(pair[1]);
+					}
+				}
+			}
+		}
+	}
+}
+type Holder<T> = {
+	value: T;
+};
+const Holder = {
+	intoValue: function<T>(self: Holder<T>, drop0?: (value: T) => void): T {
+		let moved = false;
+		{
+			let unwound = false;
+			try {
+				moved = true;
+				return self.value;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(self.value);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(self.value);
+						}
+					}
+				}
+			}
+		}
+	},
+	discard: function<T>(self: Holder<T>, drop0?: (value: T) => void): undefined {
+		{
+			let unwound = false;
+			try {
+				print(Fmt.compose(["discarding a holder\n"], [], []));
+				return;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue1(self, drop0);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue1(self, drop0);
+				}
+			}
+		}
+	},
+	replace: function<T>(self: Holder<T>, value: T, drop0?: (value: T) => void): T {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				const place: Holder<T> = self;
+				const s: T | Ref<T> = ref(() => {
+					return place.value;
+				}, (value2: T) => {
+					place.value = value2;
+				});
+				live = false;
+				return Mem.replaceThrough(s, value);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(value);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(value);
+						}
+					}
+				}
+			}
+		}
+	}
+};
+type Guard<T> = {
+	label: string;
+	held: T;
+};
+export function drop<T>(self: Guard<T>, drop0?: (value: T) => void): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.label] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["guard ", " lets go\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function guarded<T>(held: T, drop0?: (value: T) => void): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const _holder: Holder<Guard<T>> = { value: {
+				label: "generic",
+				held
+			} satisfies Guard<T> } satisfies Holder<Guard<T>>;
+			{
+				let unwound = false;
+				try {
+					print(Fmt.compose(["guarded\n"], [], []));
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue2(_holder, drop0);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue2(_holder, drop0);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+}
+export function abandon<Self>(self: Self, dictionary1: {
+	"finish"(arg0: Self): undefined;
+	"abandon"(arg0: Self): undefined;
+}, drop0?: (value: Self) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["abandoned\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(self);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(self);
+				}
+			}
+		}
+	}
+}
+export function finish<T>(self: Holder<T>, drop0?: (value: T) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["finishing a holder\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(self, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(self, drop0);
+			}
+		}
+	}
+}
+export function finish2(self: Loud): undefined {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [string] = [self[0]] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["finishing ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue4(self);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue4(self);
+			}
+		}
+	}
+}
+function finishThenAbandon<F>(first: F, second: F, dictionary1: {
+	"finish"(arg0: F): undefined;
+	"abandon"(arg0: F): undefined;
+}, drop0?: (value: F) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					dictionary1.finish(first);
+					live2 = false;
+					dictionary1.abandon(second);
+					print(Fmt.compose(["after abandon\n"], [], []));
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(second);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(second);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(first);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(first);
+					}
+				}
+			}
+		}
+	}
+}
+function callLater<T>(value: T, drop0?: (value: T) => void): {
+	"call"(caller0?: Location, traitCaller?: Location): undefined;
+}["call"] {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const value2: T = value;
+			let owned = true;
+			return Closure.owning((): undefined => {
+				owned = false;
+				const _held: T = value2;
+				{
+					let unwound = false;
+					try {
+						print(Fmt.compose(["called\n"], [], []));
+						return;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(_held);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(_held);
+							}
+						}
+					}
+				}
+			}, (): void => {
+				if (owned) {
+					if (drop0 !== void 0) {
+						drop0(value2);
+					}
+				}
+			});
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function acceptTwice<
+	Self,
+	U
+>(self: Self, first: U, second: U, dictionary1: {
+	"accept"<U>(arg0: Self, arg1: U, drop1?: (value: U) => void): undefined;
+	"describe"<U>(arg0: Self, arg1: U, dictionary3: {
+		"fmt"(value: U, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, drop1?: (value: U) => void): RustString;
+	"acceptTwice"<U>(arg0: Self, arg1: U, arg2: U, drop1?: (value: U) => void): undefined;
+}, drop0?: (value: Self) => void, drop1?: (value: U) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					print(Fmt.compose(["accepting two\n"], [], []));
+					const s: Self = self;
+					live = false;
+					dictionary1.accept(s, first, drop1);
+					const s2: Self = self;
+					live2 = false;
+					dictionary1.accept(s2, second, drop1);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(second);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(second);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(first);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(first);
+					}
+				}
+			}
+		}
+	}
+}
+type Quiet = {};
+export function accept<U>(self: Quiet, _value: U, drop0?: (value: U) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["accepted\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(_value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(_value);
+				}
+			}
+		}
+	}
+}
+export function describe<U>(self: Quiet, value: U, dictionary1: {
+	"fmt"(value: U, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: U) => void): RustString {
+	{
+		let unwound = false;
+		try {
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [U] = [value] satisfies [U];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["described ", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function feed<S>(sink: S, dictionary1: {
+	"accept"<U>(arg0: S, arg1: U, drop1?: (value: U) => void): undefined;
+	"describe"<U>(arg0: S, arg1: U, dictionary3: {
+		"fmt"(value: U, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, drop1?: (value: U) => void): RustString;
+	"acceptTwice"<U>(arg0: S, arg1: U, arg2: U, drop1?: (value: U) => void): undefined;
+}, drop0?: (value: S) => void): undefined {
+	dictionary1.accept(sink, { 0: "sink one" } satisfies Loud, dropGlue4);
+	let v!: Arguments;
+	const args: [RustString, RustString] = [dictionary1.describe(sink, 7, I32.Debug), dictionary1.describe(sink, "text", Str.Debug)] satisfies [RustString, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const s: S = sink;
+	const held: Loud = { 0: "sink two" } satisfies Loud;
+	let s2!: Loud;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s2 = { 0: "sink three" } satisfies Loud;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue4(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue4(held);
+				}
+			}
+		}
+	}
+	dictionary1.acceptTwice(s, held, s2, dropGlue4);
+	return;
+}
+function apply<T>(value: T, function_: {
+	"call"(arg0: T, caller0?: Location, traitCaller?: Location): undefined;
+}["call"], drop0?: (value: T) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			function_(value);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function applyOnce<
+	T,
+	F extends {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"]
+>(value: T, function_: F, drop0?: (value: T) => void, drop1?: (value: F) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					live2 = false;
+					const once: F = function_;
+					live = false;
+					{
+						let unwound = false;
+						try {
+							once(value, panicSite0, Location.std().library.fnOnceCallOnce);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (drop1 !== void 0) {
+									drop1(once);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (drop1 !== void 0) {
+									drop1(once);
+								}
+							}
+						}
+					}
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(function_);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(function_);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function applyTo<
+	S,
+	T
+>(sink: S, value: T, function_: {
+	"call"(arg0: S, arg1: T, caller0?: Location, traitCaller?: Location): undefined;
+}["call"], drop0?: (value: S) => void, drop1?: (value: T) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: S = sink;
+			live = false;
+			function_(s, value);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(value);
+					}
+				}
+			}
+		}
+	}
+}
+type LoudMaker = {
+	0: string;
+};
+export function make(self: LoudMaker): Loud {
+	return { 0: self[0] } satisfies Loud;
+}
+type NumberMaker = {};
+export function make2(self: NumberMaker): number {
+	return 7;
+}
+function makePair<
+	M,
+	Associated0
+>(maker: M, dictionary1: {
+	"make"(arg0: M): Associated0;
+	readonly Made_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: M) => void): Associated0 {
+	const first: Associated0 = dictionary1.make(maker);
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const _second: [Associated0, number] = [dictionary1.make(maker), 1] satisfies [Associated0, number];
+			{
+				let unwound = false;
+				try {
+					print(Fmt.compose(["made a pair\n"], [], []));
+					live = false;
+					return first;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue5(_second, dictionary1.Made_drop);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue5(_second, dictionary1.Made_drop);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (dictionary1.Made_drop !== void 0) {
+						dictionary1.Made_drop(first);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (dictionary1.Made_drop !== void 0) {
+						dictionary1.Made_drop(first);
+					}
+				}
+			}
+		}
+	}
+}
+type LoudFactory = {};
+export function line(self: LoudFactory): LoudMaker {
+	return { 0: "lined" } satisfies LoudMaker;
+}
+function throughFactory<
+	F,
+	Associated0,
+	Associated1
+>(factory: F, dictionary1: {
+	"line"(arg0: F): Associated1;
+	readonly line_0: DynBound<Associated1, {
+		"make"(arg0: Associated1): Associated0;
+		readonly Made_drop?: ((value: Associated0) => void) | undefined;
+	}, {
+		"make"(arg0: Associated1): Associated0;
+		readonly Made_drop?: ((value: Associated0) => void) | undefined;
+	}>;
+	readonly Line_drop?: ((value: Associated1) => void) | undefined;
+}, drop0?: (value: F) => void): undefined {
+	let v!: Associated0;
+	let tmp!: Associated1 | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: Associated1 = dictionary1.line(factory);
+			tmp = t;
+			v = dictionary1.line_0.make(t);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					if (dictionary1.Line_drop !== void 0) {
+						dictionary1.Line_drop(tmp);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					if (dictionary1.Line_drop !== void 0) {
+						dictionary1.Line_drop(tmp);
+					}
+				}
+			}
+		}
+	}
+	const _made: Associated0 = v;
+	{
+		let unwound2 = false;
+		try {
+			print(Fmt.compose(["through the factory\n"], [], []));
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (dictionary1.line_0.Made_drop !== void 0) {
+					dictionary1.line_0.Made_drop(_made);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (dictionary1.line_0.Made_drop !== void 0) {
+					dictionary1.line_0.Made_drop(_made);
+				}
+			}
+		}
+	}
+}
+function drain<
+	I,
+	Associated0
+>(items: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): number | bigint {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let count: number | bigint = 0;
+			live = false;
+			const iterator: I = items;
+			{
+				let unwound2 = false;
+				try {
+					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1)) {
+						const _item: Associated0 = item;
+						{
+							let unwound = false;
+							try {
+								count = Usize.add(count, 1, panicSite1);
+								let v!: Arguments;
+								const args: [number | bigint] = [count] satisfies [number | bigint];
+								const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+								v = Fmt.compose(["item ", "\n"], args2, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (dictionary1.Item_drop !== void 0) {
+										dictionary1.Item_drop(_item);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (dictionary1.Item_drop !== void 0) {
+										dictionary1.Item_drop(_item);
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (drop0 !== void 0) {
+							drop0(iterator);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (drop0 !== void 0) {
+							drop0(iterator);
+						}
+					}
+				}
+			}
+			return count;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function firstItem<
+	I,
+	Associated0
+>(items: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Option<Associated0> {
+	{
+		let unwound3 = false;
+		try {
+			const first: Option<Associated0> = Iter.next(Iter.fromRecordHybrid(items, dictionary1));
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const _second: Option<Associated0> = Iter.next(Iter.fromRecordHybrid(items, dictionary1));
+					{
+						let unwound = false;
+						try {
+							print(Fmt.compose(["took two\n"], [], []));
+							live = false;
+							return first;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue6(_second, dictionary1.Item_drop);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue6(_second, dictionary1.Item_drop);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue6(first, dictionary1.Item_drop);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue6(first, dictionary1.Item_drop);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (drop0 !== void 0) {
+					drop0(items);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (drop0 !== void 0) {
+					drop0(items);
+				}
+			}
+		}
+	}
+}
+type Countdown = {
+	0: number;
+};
+export function next(self: Countdown): Option<Loud> {
+	const try_: Option<number> = U32.checkedSub(self[0], 1);
+	if (try_ === null) {
+		return null;
+	}
+	const value: number = unwrapSome<number>(try_);
+	self[0] = value;
+	const c: boolean = {
+		...U32.PartialEq,
+		isEq: true
+	}.eq(self[0], 0);
+	let v3!: string;
+	if (c) {
+		v3 = "last";
+	} else {
+		v3 = "counted";
+	}
+	return some({ 0: v3 } satisfies Loud);
+}
+type Tag = {
+	0: string;
+};
+export function add(self: Tag, other: Tag): Loud {
+	let v!: Arguments;
+	const args: [string, string] = [self[0], other[0]] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"adding ",
+		" and ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: "sum" } satisfies Loud;
+}
+function addAndDrop<
+	T,
+	Associated0
+>(left: T, right: T, dictionary1: {
+	readonly add: (left: T, right: T, at?: Location) => Associated0;
+} & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: T) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const s: T = left;
+					live2 = false;
+					const _sum: Associated0 = dictionary1.add(s, right, panicSite2);
+					{
+						let unwound = false;
+						try {
+							print(Fmt.compose(["added\n"], [], []));
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (dictionary1.Output_drop !== void 0) {
+									dictionary1.Output_drop(_sum);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (dictionary1.Output_drop !== void 0) {
+									dictionary1.Output_drop(_sum);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			}
+		}
+	}
+}
+function runAndDrop<
+	F,
+	Associated0
+>(future: F, dictionary1: {
+	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
+} & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: F) => void): undefined {
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			let pinned!: F;
+			let live2 = false;
+			{
+				let unwound3 = false;
+				try {
+					let v!: F | Ref<F>;
+					live = false;
+					pinned = future;
+					live2 = true;
+					v = ref(() => {
+						return pinned;
+					}, (value: F) => {
+						pinned = value;
+					});
+					let future2: F | Ref<F> = v;
+					let context: Context = Context.fromWaker(Waker.noop());
+					let v2!: Associated0;
+					loop: while (true) {
+						let value2!: Associated0;
+						let live3 = false;
+						let patternValue: Poll<Associated0> = dictionary1.poll(future2, context, panicSite3);
+						if (true && patternValue.tag === "Ready" && (value2 = patternValue[0], live3 = true, true)) {
+							{
+								let unwound = false;
+								try {
+									live3 = false;
+									v2 = value2;
+									break loop;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live3) {
+											if (dictionary1.Output_drop !== void 0) {
+												dictionary1.Output_drop(value2);
+											}
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live3) {
+											if (dictionary1.Output_drop !== void 0) {
+												dictionary1.Output_drop(value2);
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+					const _output: Associated0 = v2;
+					{
+						let unwound2 = false;
+						try {
+							print(Fmt.compose(["ran\n"], [], []));
+							return;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (dictionary1.Output_drop !== void 0) {
+									dictionary1.Output_drop(_output);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (dictionary1.Output_drop !== void 0) {
+									dictionary1.Output_drop(_output);
+								}
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(pinned);
+							}
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(pinned);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(future);
+					}
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(future);
+					}
+				}
+			}
+		}
+	}
+}
+function countOwners<T>(shared: Rc<T>, drop0?: (value: T) => void): number | bigint {
+	{
+		let unwound = false;
+		try {
+			return IntegerCrossing.wideHybrid(Rc.strongCount(shared));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue7(shared, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue7(shared, drop0);
+			}
+		}
+	}
+}
+function explicitlyDrop<T>(value: T, panicFirst: boolean, drop0?: (value: T) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["explicit Drop bound\n"], [], []));
+			if (panicFirst) {
+				panicArguments(Fmt.compose(["explicit Drop bound panic"], [], []), panicSite4);
+			}
+			live = false;
+			if (drop0 !== void 0) {
+				drop0(value);
+			}
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	consume<Loud>({ 0: "consumed" } satisfies Loud, dropGlue4);
+	let tmp!: Loud | undefined;
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const held: Loud = { 0: "first" } satisfies Loud;
+			let s!: Loud;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = { 0: "second" } satisfies Loud;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue4(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue4(held);
+						}
+					}
+				}
+			}
+			const t: Loud = keepFirst<Loud>(held, s, dropGlue4);
+			tmp = t;
+			const args: [string] = [t[0]] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["kept ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					dropGlue4(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					dropGlue4(tmp);
+				}
+			}
+		}
+	}
+	let tmp2!: Option<Loud> | undefined;
+	let tmp3!: Option<Loud> | undefined;
+	{
+		let unwound3 = false;
+		try {
+			let v2!: Arguments;
+			const t2: Option<Loud> = keepIf<Loud>({ 0: "some" } satisfies Loud, true, dropGlue4);
+			tmp2 = t2;
+			const s2: boolean = Option.isSome(t2);
+			const t3: Option<Loud> = keepIf<Loud>({ 0: "none" } satisfies Loud, false, dropGlue4);
+			tmp3 = t3;
+			const args3: [boolean, boolean] = [s2, Option.isNone(t3)] satisfies [boolean, boolean];
+			const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"kept ",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				let failure!: unknown;
+				try {
+					if (tmp3 !== void 0) {
+						dropGlue8(tmp3);
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (tmp2 !== void 0) {
+						dropGlue8(tmp2);
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				let failure!: unknown;
+				try {
+					if (tmp3 !== void 0) {
+						dropGlue8(tmp3);
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (tmp2 !== void 0) {
+						dropGlue8(tmp2);
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
+		}
+	}
+	forward<Loud>({ 0: "forwarded" } satisfies Loud, dropGlue4);
+	let tmp4!: Loud[] | undefined;
+	{
+		let unwound5 = false;
+		try {
+			let v3!: Arguments;
+			const s4: unknown = Vec.new() satisfies unknown;
+			const held2: Loud = { 0: "clear one" } satisfies Loud;
+			let s3!: Loud;
+			let live2 = true;
+			{
+				let unwound4 = false;
+				try {
+					s3 = { 0: "clear two" } satisfies Loud;
+					live2 = false;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live2) {
+							dropGlue4(held2);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live2) {
+							dropGlue4(held2);
+						}
+					}
+				}
+			}
+			const t4: Loud[] = Vec.made([held2, s3] satisfies Loud[], {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "testground::kit::Loud",
+				identity: "9a9c959339e2d14ff422fa11ae43a275",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			tmp4 = t4;
+			const args5: [number | bigint] = [clear<Loud>(t4, dropGlue4)] satisfies [number | bigint];
+			const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["cleared ", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (tmp4 !== void 0) {
+					dropGlue9(tmp4);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (tmp4 !== void 0) {
+					dropGlue9(tmp4);
+				}
+			}
+		}
+	}
+	let tmp5!: Loud | undefined;
+	{
+		let unwound7 = false;
+		try {
+			let v4!: Arguments;
+			const held3: Loud = { 0: "slot old" } satisfies Loud;
+			let s5!: Loud;
+			let live3 = true;
+			{
+				let unwound6 = false;
+				try {
+					s5 = { 0: "slot new" } satisfies Loud;
+					live3 = false;
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (live3) {
+							dropGlue4(held3);
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (live3) {
+							dropGlue4(held3);
+						}
+					}
+				}
+			}
+			const t5: Loud = overwrite<Loud>(held3, s5, dropGlue4);
+			tmp5 = t5;
+			const args7: [string] = [t5[0]] satisfies [string];
+			const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["slot holds ", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (tmp5 !== void 0) {
+					dropGlue4(tmp5);
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (tmp5 !== void 0) {
+					dropGlue4(tmp5);
+				}
+			}
+		}
+	}
+	let replaced: Loud = { 0: "replace old" } satisfies Loud;
+	{
+		let unwound33 = false;
+		try {
+			replaceWith<Loud>(replaced, { 0: "replace new" } satisfies Loud, dropGlue4);
+			let number_: number = 1;
+			replaceWith<number>(ref(() => {
+				return number_;
+			}, (value: number) => {
+				number_ = value;
+			}), 2);
+			const held4: Loud = { 0: "pair first" } satisfies Loud;
+			let s6!: Loud;
+			let live4 = true;
+			{
+				let unwound8 = false;
+				try {
+					s6 = { 0: "pair second" } satisfies Loud;
+					live4 = false;
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
+						if (live4) {
+							dropGlue4(held4);
+						}
+					});
+					throw thrown8;
+				} finally {
+					if (!unwound8) {
+						if (live4) {
+							dropGlue4(held4);
+						}
+					}
+				}
+			}
+			let pair: [Loud, Loud] = [held4, s6] satisfies [Loud, Loud];
+			{
+				let unwound32 = false;
+				try {
+					deref(firstOf<Loud>(ref(() => {
+						return pair;
+					}, (value2: [Loud, Loud]) => {
+						pair = value2;
+					}), dropGlue4))[0] = "pair renamed";
+					let v5!: Arguments;
+					const args9: [string, string, string, number] = [
+						replaced[0],
+						pair[0][0],
+						pair[1][0],
+						number_
+					] satisfies [string, string, string, number];
+					const args10: Argument[] = [
+						Fmt.arg(args9[0], Str.Display.fmt),
+						Fmt.arg(args9[3], I32.Display.fmt),
+						Fmt.arg(args9[1], Str.Display.fmt),
+						Fmt.arg(args9[2], Str.Display.fmt)
+					] satisfies Argument[];
+					v5 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						" ",
+						"\n"
+					], args10, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v5);
+					let tmp6!: Loud | undefined;
+					{
+						let unwound10 = false;
+						try {
+							let v6!: Arguments;
+							const held5: Loud = { 0: "tuple one" } satisfies Loud;
+							let s7!: Loud;
+							let live5 = true;
+							{
+								let unwound9 = false;
+								try {
+									s7 = { 0: "tuple two" } satisfies Loud;
+									live5 = false;
+								} catch (thrown9) {
+									unwound9 = true;
+									unwinding(thrown9, () => {
+										if (live5) {
+											dropGlue4(held5);
+										}
+									});
+									throw thrown9;
+								} finally {
+									if (!unwound9) {
+										if (live5) {
+											dropGlue4(held5);
+										}
+									}
+								}
+							}
+							const t6: Loud = pairFirst<Loud, Loud>([held5, s7] satisfies [Loud, Loud], dropGlue4, dropGlue4);
+							tmp6 = t6;
+							const args11: [string] = [t6[0]] satisfies [string];
+							const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+							v6 = Fmt.compose(["pair first ", "\n"], args12, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v6);
+						} catch (thrown10) {
+							unwound10 = true;
+							unwinding(thrown10, () => {
+								if (tmp6 !== void 0) {
+									dropGlue4(tmp6);
+								}
+							});
+							throw thrown10;
+						} finally {
+							if (!unwound10) {
+								if (tmp6 !== void 0) {
+									dropGlue4(tmp6);
+								}
+							}
+						}
+					}
+					consume<number>(41);
+					consume<RustString>(RustString.from("text"));
+					let tmp7!: Loud | undefined;
+					{
+						let unwound11 = false;
+						try {
+							let v7!: Arguments;
+							const t7: Loud = Holder.intoValue<Loud>({ value: { 0: "held" } satisfies Loud } satisfies Holder<Loud>, dropGlue4);
+							tmp7 = t7;
+							const args13: [string] = [t7[0]] satisfies [string];
+							const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+							v7 = Fmt.compose(["out of the holder ", "\n"], args14, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v7);
+						} catch (thrown11) {
+							unwound11 = true;
+							unwinding(thrown11, () => {
+								if (tmp7 !== void 0) {
+									dropGlue4(tmp7);
+								}
+							});
+							throw thrown11;
+						} finally {
+							if (!unwound11) {
+								if (tmp7 !== void 0) {
+									dropGlue4(tmp7);
+								}
+							}
+						}
+					}
+					Holder.discard<Loud>({ value: { 0: "discarded" } satisfies Loud } satisfies Holder<Loud>, dropGlue4);
+					let holder: Holder<Loud> = { value: { 0: "holder old" } satisfies Loud } satisfies Holder<Loud>;
+					{
+						let unwound31 = false;
+						try {
+							dropGlue4(Holder.replace<Loud>(holder, { 0: "holder new" } satisfies Loud, dropGlue4));
+							let v8!: Arguments;
+							const args15: [string] = [holder.value[0]] satisfies [string];
+							const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+							v8 = Fmt.compose(["holder keeps ", "\n"], args16, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+							guarded<Loud>({ 0: "guarded" } satisfies Loud, dropGlue4);
+							const guard: Guard<Loud> = {
+								label: "concrete",
+								held: { 0: "concrete held" } satisfies Loud
+							} satisfies Guard<Loud>;
+							let live6 = true;
+							{
+								let unwound30 = false;
+								try {
+									let v9!: Arguments;
+									const args17: [string] = [guard.held[0]] satisfies [string];
+									const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+									v9 = Fmt.compose(["guard holds ", "\n"], args18, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v9);
+									live6 = false;
+									dropGlue10(guard);
+									const held6: Holder<Loud> = { value: { 0: "finished" } satisfies Loud } satisfies Holder<Loud>;
+									let s8!: Holder<Loud>;
+									let live7 = true;
+									{
+										let unwound12 = false;
+										try {
+											s8 = { value: { 0: "abandoned" } satisfies Loud } satisfies Holder<Loud>;
+											live7 = false;
+										} catch (thrown12) {
+											unwound12 = true;
+											unwinding(thrown12, () => {
+												if (live7) {
+													dropGlue11(held6);
+												}
+											});
+											throw thrown12;
+										} finally {
+											if (!unwound12) {
+												if (live7) {
+													dropGlue11(held6);
+												}
+											}
+										}
+									}
+									finishThenAbandon<Holder<Loud>>(held6, s8, impl2<Loud>(dropGlue4), dropGlue11);
+									const held7: Loud = { 0: "finished loud" } satisfies Loud;
+									let s9!: Loud;
+									let live8 = true;
+									{
+										let unwound13 = false;
+										try {
+											s9 = { 0: "abandoned loud" } satisfies Loud;
+											live8 = false;
+										} catch (thrown13) {
+											unwound13 = true;
+											unwinding(thrown13, () => {
+												if (live8) {
+													dropGlue4(held7);
+												}
+											});
+											throw thrown13;
+										} finally {
+											if (!unwound13) {
+												if (live8) {
+													dropGlue4(held7);
+												}
+											}
+										}
+									}
+									finishThenAbandon<Loud>(held7, s9, impl3, dropGlue4);
+									const later: {
+										"call"(caller0?: Location, traitCaller?: Location): undefined;
+									}["call"] = callLater<Loud>({ 0: "called later" } satisfies Loud, dropGlue4);
+									let live9 = true;
+									{
+										let unwound29 = false;
+										try {
+											print(Fmt.compose(["made the closure\n"], [], []));
+											live9 = false;
+											const once: {
+												"call"(caller0?: Location, traitCaller?: Location): undefined;
+											}["call"] = later;
+											{
+												let unwound14 = false;
+												try {
+													once(panicSite5, Location.std().library.fnOnceCallOnce);
+												} catch (thrown14) {
+													unwound14 = true;
+													unwinding(thrown14, () => {
+														Closure.drop(once);
+													});
+													throw thrown14;
+												} finally {
+													if (!unwound14) {
+														Closure.drop(once);
+													}
+												}
+											}
+											const closure: {
+												"call"(caller0?: Location, traitCaller?: Location): undefined;
+											}["call"] = callLater<Loud>({ 0: "never called" } satisfies Loud, dropGlue4);
+											Closure.drop(closure);
+											let v10!: undefined;
+											{
+												let unwound15 = false;
+												try {
+													v10 = void 0;
+												} catch (thrown15) {
+													unwound15 = true;
+													unwinding(thrown15, () => {
+														Closure.drop(closure);
+													});
+													throw thrown15;
+												} finally {
+													if (!unwound15) {
+														Closure.drop(closure);
+													}
+												}
+											}
+											const shared: Rc<Loud> = Rc.new({ 0: "shared" } satisfies Loud);
+											{
+												let unwound28 = false;
+												try {
+													let v11!: Arguments;
+													const args19: [number | bigint, number | bigint] = [countOwners<Loud>(Rc.Clone<Loud>().clone(shared), dropGlue4), IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint, number | bigint];
+													const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt), Fmt.arg(args19[1], Usize.Display.fmt)] satisfies Argument[];
+													v11 = Fmt.compose([
+														"owners ",
+														" ",
+														"\n"
+													], args20, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}, {
+														arg: 1,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v11);
+													feed<Quiet>({} satisfies Quiet, impl4);
+													acceptTwice<Quiet, number>({} satisfies Quiet, 1, 2, impl4);
+													const held8: Loud = { 0: "pointer" } satisfies Loud;
+													let s10!: {
+														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+													}["call"];
+													let live10 = true;
+													{
+														let unwound16 = false;
+														try {
+															s10 = (argument0: Loud): undefined => {
+																return consume<Loud>(argument0, dropGlue4);
+															};
+															live10 = false;
+														} catch (thrown16) {
+															unwound16 = true;
+															unwinding(thrown16, () => {
+																if (live10) {
+																	dropGlue4(held8);
+																}
+															});
+															throw thrown16;
+														} finally {
+															if (!unwound16) {
+																if (live10) {
+																	dropGlue4(held8);
+																}
+															}
+														}
+													}
+													apply<Loud>(held8, s10, dropGlue4);
+													const held9: Loud = { 0: "once" } satisfies Loud;
+													let s11!: {
+														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+													}["call"];
+													let live11 = true;
+													{
+														let unwound17 = false;
+														try {
+															s11 = (argument0: Loud): undefined => {
+																return consume<Loud>(argument0, dropGlue4);
+															};
+															live11 = false;
+														} catch (thrown17) {
+															unwound17 = true;
+															unwinding(thrown17, () => {
+																if (live11) {
+																	dropGlue4(held9);
+																}
+															});
+															throw thrown17;
+														} finally {
+															if (!unwound17) {
+																if (live11) {
+																	dropGlue4(held9);
+																}
+															}
+														}
+													}
+													applyOnce<Loud, {
+														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+													}["call"]>(held9, s11, dropGlue4);
+													const named: {
+														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+													}["call"] = (argument0: Loud): undefined => {
+														return consume<Loud>(argument0, dropGlue4);
+													};
+													named({ 0: "named" } satisfies Loud);
+													const s13: unknown = Vec.new() satisfies unknown;
+													const held10: Loud = { 0: "each one" } satisfies Loud;
+													let s12!: Loud;
+													let live12 = true;
+													{
+														let unwound18 = false;
+														try {
+															s12 = { 0: "each two" } satisfies Loud;
+															live12 = false;
+														} catch (thrown18) {
+															unwound18 = true;
+															unwinding(thrown18, () => {
+																if (live12) {
+																	dropGlue4(held10);
+																}
+															});
+															throw thrown18;
+														} finally {
+															if (!unwound18) {
+																if (live12) {
+																	dropGlue4(held10);
+																}
+															}
+														}
+													}
+													const held11: ArrayIter<Loud> = Vec.intoIter<Loud>(Vec.made([held10, s12] satisfies Loud[], {
+														size: 16,
+														align: 8,
+														niche: {
+															offset: 0,
+															bytes: 8,
+															start: 1n,
+															end: 18446744073709551615n
+														},
+														copy: false,
+														freeze: true,
+														name: "testground::kit::Loud",
+														identity: "9a9c959339e2d14ff422fa11ae43a275",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}), dropGlue4);
+													let s14!: {
+														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+													}["call"];
+													let live13 = true;
+													{
+														let unwound19 = false;
+														try {
+															s14 = (argument0: Loud): undefined => {
+																return consume<Loud>(argument0, dropGlue4);
+															};
+															live13 = false;
+														} catch (thrown19) {
+															unwound19 = true;
+															unwinding(thrown19, () => {
+																if (live13) {
+																	Iter.drop(held11);
+																}
+															});
+															throw thrown19;
+														} finally {
+															if (!unwound19) {
+																if (live13) {
+																	Iter.drop(held11);
+																}
+															}
+														}
+													}
+													Iter.forEach(held11, s14);
+													const s15: Quiet = {} satisfies Quiet;
+													const held12: Loud = { 0: "method pointer" } satisfies Loud;
+													let s16!: {
+														"call"(arg0: Quiet, arg1: Loud, caller0?: Location, traitCaller?: Location): undefined;
+													}["call"];
+													let live14 = true;
+													{
+														let unwound20 = false;
+														try {
+															s16 = (argument0: Quiet, argument1: Loud): undefined => {
+																return impl4.accept(argument0, argument1, dropGlue4);
+															};
+															live14 = false;
+														} catch (thrown20) {
+															unwound20 = true;
+															unwinding(thrown20, () => {
+																if (live14) {
+																	dropGlue4(held12);
+																}
+															});
+															throw thrown20;
+														} finally {
+															if (!unwound20) {
+																if (live14) {
+																	dropGlue4(held12);
+																}
+															}
+														}
+													}
+													applyTo<Quiet, Loud>(s15, held12, s16, void 0, dropGlue4);
+													const held13: Loud = { 0: "closure" } satisfies Loud;
+													let s18!: {
+														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+													}["call"];
+													let live16 = true;
+													{
+														let unwound22 = false;
+														try {
+															s18 = (value3: Loud): undefined => {
+																let live15 = true;
+																{
+																	let unwound21 = false;
+																	try {
+																		const s17: Quiet = {} satisfies Quiet;
+																		live15 = false;
+																		return accept<Loud>(s17, value3, dropGlue4);
+																	} catch (thrown21) {
+																		unwound21 = true;
+																		unwinding(thrown21, () => {
+																			if (live15) {
+																				dropGlue4(value3);
+																			}
+																		});
+																		throw thrown21;
+																	} finally {
+																		if (!unwound21) {
+																			if (live15) {
+																				dropGlue4(value3);
+																			}
+																		}
+																	}
+																}
+															};
+															live16 = false;
+														} catch (thrown22) {
+															unwound22 = true;
+															unwinding(thrown22, () => {
+																if (live16) {
+																	dropGlue4(held13);
+																}
+															});
+															throw thrown22;
+														} finally {
+															if (!unwound22) {
+																if (live16) {
+																	dropGlue4(held13);
+																}
+															}
+														}
+													}
+													applyOnce<Loud, {
+														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+													}["call"]>(held13, s18, dropGlue4);
+													apply<number>(5, (argument0: number): undefined => {
+														return consume<number>(argument0);
+													});
+													let tmp8!: Loud | undefined;
+													{
+														let unwound23 = false;
+														try {
+															let v12!: Arguments;
+															const t8: Loud = makePair<LoudMaker, Loud>({ 0: "made" } satisfies LoudMaker, impl5);
+															tmp8 = t8;
+															const args21: [string, number] = [t8[0], makePair<NumberMaker, number>({} satisfies NumberMaker, impl6)] satisfies [string, number];
+															const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt), Fmt.arg(args21[1], I32.Display.fmt)] satisfies Argument[];
+															v12 = Fmt.compose([
+																"kept ",
+																" ",
+																"\n"
+															], args22, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}, {
+																arg: 1,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v12);
+														} catch (thrown23) {
+															unwound23 = true;
+															unwinding(thrown23, () => {
+																if (tmp8 !== void 0) {
+																	dropGlue4(tmp8);
+																}
+															});
+															throw thrown23;
+														} finally {
+															if (!unwound23) {
+																if (tmp8 !== void 0) {
+																	dropGlue4(tmp8);
+																}
+															}
+														}
+													}
+													throughFactory({} satisfies LoudFactory, impl7);
+													let v13!: Arguments;
+													const s20: unknown = Vec.new() satisfies unknown;
+													const held14: Loud = { 0: "drained one" } satisfies Loud;
+													let s19!: Loud;
+													let live17 = true;
+													{
+														let unwound24 = false;
+														try {
+															s19 = { 0: "drained two" } satisfies Loud;
+															live17 = false;
+														} catch (thrown24) {
+															unwound24 = true;
+															unwinding(thrown24, () => {
+																if (live17) {
+																	dropGlue4(held14);
+																}
+															});
+															throw thrown24;
+														} finally {
+															if (!unwound24) {
+																if (live17) {
+																	dropGlue4(held14);
+																}
+															}
+														}
+													}
+													const args23: [number | bigint] = [drain(Vec.intoIter<Loud>(Vec.made([held14, s19] satisfies Loud[], {
+														size: 16,
+														align: 8,
+														niche: {
+															offset: 0,
+															bytes: 8,
+															start: 1n,
+															end: 18446744073709551615n
+														},
+														copy: false,
+														freeze: true,
+														name: "testground::kit::Loud",
+														identity: "9a9c959339e2d14ff422fa11ae43a275",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}), dropGlue4), {
+														next: (iterator: ArrayIter<Loud>) => {
+															return Iter.next(iterator);
+														},
+														sizeHint: (iterator: ArrayIter<Loud>) => {
+															return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+																return IntegerCrossing.wideHybrid(crossed);
+															}, (crossed2) => {
+																return Option.map(crossed2, (crossed3) => {
+																	return IntegerCrossing.wideHybrid(crossed3);
+																});
+															});
+														},
+														Item_drop: dropGlue4
+													}, (value: ArrayIter<Loud>): void => {
+														Iter.drop(value);
+													})] satisfies [number | bigint];
+													const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
+													v13 = Fmt.compose(["drained ", "\n"], args24, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v13);
+													let v14!: Arguments;
+													const args25: [number | bigint, number | bigint] = [drain({ 0: 2 } satisfies Countdown, impl8), drain(Vec.intoIter<number>([
+														1,
+														2,
+														3
+													] satisfies number[], void 0, "positional"), {
+														next: (iterator: ArrayIter<number>) => {
+															return Iter.next(iterator);
+														},
+														sizeHint: (iterator: ArrayIter<number>) => {
+															return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+																return IntegerCrossing.wideHybrid(crossed4);
+															}, (crossed5) => {
+																return Option.map(crossed5, (crossed6) => {
+																	return IntegerCrossing.wideHybrid(crossed6);
+																});
+															});
+														}
+													})] satisfies [number | bigint, number | bigint];
+													const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt), Fmt.arg(args25[1], Usize.Display.fmt)] satisfies Argument[];
+													v14 = Fmt.compose([
+														"drained ",
+														" ",
+														"\n"
+													], args26, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}, {
+														arg: 1,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v14);
+													const s24: unknown = Vec.new() satisfies unknown;
+													const held16: Loud = { 0: "item one" } satisfies Loud;
+													let s22!: Loud;
+													let s23!: Loud;
+													let live19 = true;
+													{
+														let unwound26 = false;
+														try {
+															const held15: Loud = { 0: "item two" } satisfies Loud;
+															let s21!: Loud;
+															let live18 = true;
+															{
+																let unwound25 = false;
+																try {
+																	s21 = { 0: "item three" } satisfies Loud;
+																	live18 = false;
+																} catch (thrown25) {
+																	unwound25 = true;
+																	unwinding(thrown25, () => {
+																		if (live18) {
+																			dropGlue4(held15);
+																		}
+																	});
+																	throw thrown25;
+																} finally {
+																	if (!unwound25) {
+																		if (live18) {
+																			dropGlue4(held15);
+																		}
+																	}
+																}
+															}
+															s22 = held15;
+															s23 = s21;
+															live19 = false;
+														} catch (thrown26) {
+															unwound26 = true;
+															unwinding(thrown26, () => {
+																if (live19) {
+																	dropGlue4(held16);
+																}
+															});
+															throw thrown26;
+														} finally {
+															if (!unwound26) {
+																if (live19) {
+																	dropGlue4(held16);
+																}
+															}
+														}
+													}
+													const first: Option<Loud> = firstItem<ArrayIter<Loud>, Loud>(Vec.intoIter<Loud>(Vec.made([
+														held16,
+														s22,
+														s23
+													] satisfies Loud[], {
+														size: 16,
+														align: 8,
+														niche: {
+															offset: 0,
+															bytes: 8,
+															start: 1n,
+															end: 18446744073709551615n
+														},
+														copy: false,
+														freeze: true,
+														name: "testground::kit::Loud",
+														identity: "9a9c959339e2d14ff422fa11ae43a275",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}), dropGlue4), {
+														next: (iterator: ArrayIter<Loud>) => {
+															return Iter.next(iterator);
+														},
+														sizeHint: (iterator: ArrayIter<Loud>) => {
+															return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+																return IntegerCrossing.wideHybrid(crossed7);
+															}, (crossed8) => {
+																return Option.map(crossed8, (crossed9) => {
+																	return IntegerCrossing.wideHybrid(crossed9);
+																});
+															});
+														},
+														Item_drop: dropGlue4
+													}, (value: ArrayIter<Loud>): void => {
+														Iter.drop(value);
+													});
+													let live20 = true;
+													{
+														let unwound27 = false;
+														try {
+															let v15!: Arguments;
+															const args27: [boolean] = [Option.isSome(first)] satisfies [boolean];
+															const args28: Argument[] = [Fmt.arg(args27[0], Bool.Display.fmt)] satisfies Argument[];
+															v15 = Fmt.compose(["first is some ", "\n"], args28, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v15);
+															live20 = false;
+															dropGlue8(first);
+															addAndDrop({ 0: "left" } satisfies Tag, { 0: "right" } satisfies Tag, impl9);
+															addAndDrop(1, 2, I32.Add);
+															runAndDrop(Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, Loud, Context> {
+																return { 0: "output" } satisfies Loud;
+															}), {
+																...{ poll: (value: Future<Loud> | Ref<Future<Loud>>, right: Context, at?: Location) => {
+																	return Future.Future.poll(value, deref(right), at);
+																} },
+																Output_drop: dropGlue4
+															});
+															runAndDrop(Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, number, Context> {
+																return 5;
+															}), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+																return Future.Future.poll(value, deref(right), at);
+															} });
+															explicitlyDrop<Loud>({ 0: "explicit" } satisfies Loud, false, dropGlue4);
+															print(Fmt.compose(["end of main\n"], [], []));
+															return;
+														} catch (thrown27) {
+															unwound27 = true;
+															unwinding(thrown27, () => {
+																if (live20) {
+																	dropGlue8(first);
+																}
+															});
+															throw thrown27;
+														} finally {
+															if (!unwound27) {
+																if (live20) {
+																	dropGlue8(first);
+																}
+															}
+														}
+													}
+												} catch (thrown28) {
+													unwound28 = true;
+													unwinding(thrown28, () => {
+														dropGlue12(shared);
+													});
+													throw thrown28;
+												} finally {
+													if (!unwound28) {
+														dropGlue12(shared);
+													}
+												}
+											}
+										} catch (thrown29) {
+											unwound29 = true;
+											unwinding(thrown29, () => {
+												if (live9) {
+													Closure.drop(later);
+												}
+											});
+											throw thrown29;
+										} finally {
+											if (!unwound29) {
+												if (live9) {
+													Closure.drop(later);
+												}
+											}
+										}
+									}
+								} catch (thrown30) {
+									unwound30 = true;
+									unwinding(thrown30, () => {
+										if (live6) {
+											dropGlue10(guard);
+										}
+									});
+									throw thrown30;
+								} finally {
+									if (!unwound30) {
+										if (live6) {
+											dropGlue10(guard);
+										}
+									}
+								}
+							}
+						} catch (thrown31) {
+							unwound31 = true;
+							unwinding(thrown31, () => {
+								dropGlue11(holder);
+							});
+							throw thrown31;
+						} finally {
+							if (!unwound31) {
+								dropGlue11(holder);
+							}
+						}
+					}
+				} catch (thrown32) {
+					unwound32 = true;
+					unwinding(thrown32, () => {
+						dropGlue13(pair);
+					});
+					throw thrown32;
+				} finally {
+					if (!unwound32) {
+						dropGlue13(pair);
+					}
+				}
+			}
+		} catch (thrown33) {
+			unwound33 = true;
+			unwinding(thrown33, () => {
+				dropGlue4(replaced);
+			});
+			throw thrown33;
+		} finally {
+			if (!unwound33) {
+				dropGlue4(replaced);
+			}
+		}
+	}
+}
+export function panicCaseExplicitDropBound(): undefined {
+	explicitlyDrop<Loud>({ 0: "explicit panic" } satisfies Loud, true, dropGlue4);
+	return;
+}
+export function impl2<T>(drop0?: (value: T) => void): {
+	"finish"(arg0: Holder<T>): undefined;
+	"abandon"(arg0: Holder<T>): undefined;
+} {
+	const record = {
+		finish: (arg0: Holder<T>) => {
+			return finish<T>(arg0, drop0);
+		},
+		abandon: (arg0: Holder<T>) => {
+			return abandon<Holder<T>>(arg0, record, (value: Holder<T>): void => {
+				dropGlue1(value, drop0);
+			});
+		}
+	};
+	return record;
+}
+export const impl3 = {
+	finish: (arg0: Loud) => {
+		return finish2(arg0);
+	},
+	abandon: (arg0: Loud) => {
+		return abandon<Loud>(arg0, impl3, dropGlue4);
+	}
+};
+export const impl4 = {
+	accept: <U>(arg0: Quiet, arg1: U, drop0?: (value: U) => void): undefined => {
+		return accept(arg0, arg1, drop0);
+	},
+	describe: <U>(arg0: Quiet, arg1: U, dictionary1: {
+		"fmt"(value: U, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, drop0?: (value: U) => void): RustString => {
+		return describe(arg0, arg1, dictionary1, drop0);
+	},
+	acceptTwice: <U>(arg0: Quiet, arg1: U, arg2: U, drop0?: (value: U) => void): undefined => {
+		return acceptTwice<Quiet, U>(arg0, arg1, arg2, impl4, void 0, drop0);
+	}
+};
+export const impl5 = {
+	make: (arg0: LoudMaker) => {
+		return make(arg0);
+	},
+	Made_drop: dropGlue4
+};
+export const impl6 = { make: (arg0: NumberMaker) => {
+	return make2(arg0);
+} };
+export const impl7 = {
+	line: (arg0: LoudFactory) => {
+		return line(arg0);
+	},
+	line_0: impl5
+};
+export const impl8 = {
+	next: (arg0: Countdown | Ref<Countdown>) => {
+		return next(deref(arg0));
+	},
+	Item_drop: dropGlue4
+};
+export const impl9 = {
+	add: (arg0: Tag, arg1: Tag) => {
+		return add(arg0, arg1);
+	},
+	Output_drop: dropGlue4
+};

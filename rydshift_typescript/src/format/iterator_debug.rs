@@ -12,7 +12,7 @@ use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 
 /// A record of the runtime's `IterDebug` namespace.
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 enum IterDebugRecord {
     SliceIter,
     SliceIterMut,
@@ -46,6 +46,10 @@ enum IterDebugRecord {
     Peekable,
     Repeat,
     RepeatN,
+    /// The `Debug` of a program's iterator, as an adapter holding it writes it.
+    Program,
+    /// The `Debug` of a standard iterator the program holds as a mapping of the runtime's own.
+    Crossed,
 }
 
 impl IterDebugRecord {
@@ -83,6 +87,8 @@ impl IterDebugRecord {
             Self::Peekable => "peekable",
             Self::Repeat => "repeat",
             Self::RepeatN => "repeatN",
+            Self::Program => "program",
+            Self::Crossed => "crossed",
         }
     }
 }
@@ -203,16 +209,48 @@ impl<'a> TsCodegen<'_, 'a> {
                 );
                 return Some(None);
             };
-            let Some(made) = self.fmt_record_for_bound(proof, span) else {
+            let Some(mut made) = self.fmt_record_for_bound(proof, span) else {
                 return Some(None);
             };
+            // An adapter holds a program's iterator as the runtime steps it, by its record: the
+            // iterator's `Debug` writes the value the record steps.
+            if matches!(
+                proof.trait_ref.self_ty.peel_references(),
+                Type::Parameter(_) | Type::Projection { .. } | Type::Adt(..)
+            ) {
+                made = self.js.call(
+                    self.runtime_member(RuntimeValue::IterDebug, IterDebugRecord::Program.as_str()),
+                    [made],
+                );
+            }
+            if record == IterDebugRecord::AdaptiveZip {
+                made = match proof.trusted {
+                    TrustedCapability::Yes => self.js.object_with_spread(
+                        made,
+                        [("trustedRandomAccess".to_string(), self.js.bool(true))],
+                    ),
+                    TrustedCapability::No => self.js.object_with_spread(
+                        made,
+                        [("trustedRandomAccess".to_string(), self.js.bool(false))],
+                    ),
+                    TrustedCapability::Handed => made,
+                };
+            }
             records.push(made);
         }
         let member = self.runtime_member(RuntimeValue::IterDebug, record.as_str());
-        Some(Some(if nested.is_empty() {
+        let made = if nested.is_empty() {
             member
         } else {
             self.js.call(member, records)
+        };
+        Some(Some(if self.crossed_iterator(&bound.trait_ref.self_ty) {
+            self.js.call(
+                self.runtime_member(RuntimeValue::IterDebug, IterDebugRecord::Crossed.as_str()),
+                [made],
+            )
+        } else {
+            made
         }))
     }
 }

@@ -1,0 +1,3424 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, ref, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Ordering, RangeFull, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+import { impl0 as impl0_2, impl1 as impl1_2, drop } from "./kit.ts";
+import type { Loud } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/pointers.rs", 33, 40);
+const panicSite1 = Location.at("tooling/testground/src/pointers.rs", 50, 39);
+const panicSite2 = Location.at("tooling/testground/src/pointers.rs", 51, 44);
+const panicSite3 = Location.at("tooling/testground/src/pointers.rs", 119, 12);
+const panicSite4 = Location.at("tooling/testground/src/pointers.rs", 119, 5);
+const panicSite5 = Location.at("tooling/testground/src/pointers.rs", 120, 25);
+const panicSite6 = Location.at("tooling/testground/src/pointers.rs", 159, 5);
+const panicSite7 = Location.at("tooling/testground/src/pointers.rs", 160, 16);
+const panicSite8 = Location.at("tooling/testground/src/pointers.rs", 181, 9);
+const panicSite9 = Location.at("tooling/testground/src/pointers.rs", 212, 14);
+const panicSite10 = Location.at("tooling/testground/src/pointers.rs", 218, 18);
+const panicSite11 = Location.at("tooling/testground/src/pointers.rs", 323, 9);
+const panicSite12 = Location.at("tooling/testground/src/pointers.rs", 331, 28);
+const panicSite13 = Location.at("tooling/testground/src/pointers.rs", 429, 24);
+const panicSite14 = Location.at("tooling/testground/src/pointers.rs", 430, 25);
+const panicSite15 = Location.at("tooling/testground/src/pointers.rs", 437, 9);
+function dropGlue1(value: Loud): void {
+	drop(value);
+}
+function dropGlue0(value: Holder): void {
+	dropGlue1(value.held);
+}
+function dropGlue2(value: Rc<RefCell<number>>): void {
+	Rc.drop(value);
+}
+function dropGlue4(value: Rc<number>): void {
+	Rc.drop(value);
+}
+function dropGlue3(value: Option<Rc<number>>): void {
+	if (value !== null) {
+		dropGlue4(value);
+	}
+}
+function dropGlue5(value: [Loud, Loud]): void {
+	let failure!: unknown;
+	try {
+		dropGlue1(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue1(value[1]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue6(value: Rc<RustString>): void {
+	Rc.drop(value);
+}
+function dropGlue7(value: Rc<number[]>): void {
+	Rc.drop(value);
+}
+function dropGlue8(value: Loud[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+function dropGlue9(value: Loud[] | SliceMut<Loud>): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+function dropGlue10(value: Cow<Loud[] | SliceMut<Loud>, Loud[]>): void {
+	if (value.tag === "Owned") {
+		dropGlue8(value[0]);
+	}
+}
+function dropGlue11(value: Loud[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+type List = {
+	readonly tag: "Cons";
+	0: number;
+	1: List;
+} | {
+	readonly tag: "Nil";
+};
+const List = { sum: function(self: List): number {
+	let matched: boolean = false;
+	let value!: number;
+	let rest!: List;
+	if (!matched && true && self.tag === "Cons" && (value = self[0], true) && (rest = self[1], true)) {
+		matched = true;
+		return I32.add(value, List.sum(rest), panicSite0);
+	}
+	if (!matched && true && self.tag === "Nil") {
+		matched = true;
+		return 0;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+} };
+export function fmt(self: List, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: number;
+	let __self1!: List;
+	if (!matched && true && self.tag === "Cons" && (__self0 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Cons", [__self0, __self1], [I32.Debug, impl0]);
+	}
+	if (!matched && true && self.tag === "Nil") {
+		matched = true;
+		return Formatter.writeStr(f, "Nil");
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function list(values: number[] | SliceMut<number>): List {
+	return Iter.fold(Iter.rev(Vec.iter(values)), ({ tag: "Nil" } satisfies List) as List, (built: List, value: number): List => {
+		return ({
+			tag: "Cons",
+			0: value,
+			1: built
+		} satisfies List) as List;
+	});
+}
+type Expression = {
+	readonly tag: "Value";
+	0: number;
+} | {
+	readonly tag: "Add";
+	0: Expression;
+	1: Expression;
+} | {
+	readonly tag: "Multiply";
+	0: Expression;
+	1: Expression;
+};
+const Expression = { eval_: function(self: Expression): number {
+	let matched: boolean = false;
+	let value!: number;
+	if (!matched && true && self.tag === "Value" && (value = self[0], true)) {
+		matched = true;
+		return value;
+	}
+	let left!: Expression;
+	let right!: Expression;
+	if (!matched && true && self.tag === "Add" && (left = self[0], true) && (right = self[1], true)) {
+		matched = true;
+		return I32.Add.add(Expression.eval_(left), Expression.eval_(right), panicSite1);
+	}
+	let left2!: Expression;
+	let right2!: Expression;
+	if (!matched && true && self.tag === "Multiply" && (left2 = self[0], true) && (right2 = self[1], true)) {
+		matched = true;
+		return I32.Mul.mul(Expression.eval_(left2), Expression.eval_(right2), panicSite2);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+} };
+export function fmt2(self: Expression, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: number;
+	if (!matched && true && self.tag === "Value" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Value", [__self0], [I32.Debug]);
+	}
+	let __self0_2!: Expression;
+	let __self1!: Expression;
+	if (!matched && true && self.tag === "Add" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Add", [__self0_2, __self1], [impl2, impl2]);
+	}
+	let __self0_3!: Expression;
+	let __self1_2!: Expression;
+	if (!matched && true && self.tag === "Multiply" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Multiply", [__self0_3, __self1_2], [impl2, impl2]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+type Tree = {
+	value: number;
+	left: Option<Tree>;
+	right: Option<Tree>;
+};
+export function clone(self: Tree): Tree {
+	return {
+		value: I32.Clone.clone(self.value),
+		left: Option.Clone({ clone: (value: Tree) => {
+			return impl4.clone(value, Location.std().library.boxCloneValue);
+		} }).clone(self.left),
+		right: Option.Clone({ clone: (value: Tree) => {
+			return impl4.clone(value, Location.std().library.boxCloneValue);
+		} }).clone(self.right)
+	} satisfies Tree;
+}
+export function fmt3(self: Tree, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Tree", [
+		"value",
+		"left",
+		"right"
+	], [
+		self.value,
+		self.left,
+		self.right
+	], [
+		I32.Debug,
+		Option.Debug(impl5),
+		Option.Debug(impl5)
+	]);
+}
+export function eq(self: Tree, other: Tree): boolean {
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.value, other.value) && {
+		...Option.PartialEq({
+			...{
+				...impl7,
+				isEq: false
+			},
+			isEq: false
+		}),
+		isEq: false
+	}.eq(self.left, other.left) && {
+		...Option.PartialEq({
+			...{
+				...impl7,
+				isEq: false
+			},
+			isEq: false
+		}),
+		isEq: false
+	}.eq(self.right, other.right);
+}
+function insert(tree: Option<Tree>, value: number): Option<Tree> {
+	let matched: boolean = false;
+	if (!matched && true && tree === null) {
+		matched = true;
+		return some({
+			value,
+			left: null,
+			right: null
+		} satisfies Tree);
+	}
+	let node!: Tree;
+	if (!matched && true && tree !== null && (node = tree, true)) {
+		matched = true;
+		let here!: number;
+		let left!: Option<Tree>;
+		let right!: Option<Tree>;
+		const patternValue = node;
+		true && (here = patternValue.value, true) && (left = patternValue.left, true) && (right = patternValue.right, true);
+		const c: boolean = Cmp.lt(I32.PartialOrd, value, here);
+		let v3!: [Option<Tree>, Option<Tree>];
+		if (c) {
+			v3 = [insert(left, value), right] satisfies [Option<Tree>, Option<Tree>];
+		} else {
+			v3 = [left, insert(right, value)] satisfies [Option<Tree>, Option<Tree>];
+		}
+		let left2!: Option<Tree>;
+		let right2!: Option<Tree>;
+		const patternValue2 = v3;
+		true && (left2 = patternValue2[0], true) && (right2 = patternValue2[1], true);
+		return some({
+			value: here,
+			left: left2,
+			right: right2
+		} satisfies Tree);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function inOrder(tree: Option<Tree>, into: number[]): undefined {
+	let node!: Tree;
+	if (true && tree !== null && (node = tree, true)) {
+		inOrder(node.left, into);
+		Vec.push(into, node.value);
+		inOrder(node.right, into);
+		return;
+	}
+}
+type Name = {
+	0: RustString;
+};
+export function deref(self: Name): string {
+	return self[0].text;
+}
+type Holder = {
+	held: Loud;
+};
+function consume(holder: Holder): undefined {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [string] = [holder.held[0]] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["consume ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(holder);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(holder);
+			}
+		}
+	}
+}
+function sharedMutation(): [number, number | bigint] {
+	const shared: Rc<RefCell<number>> = Rc.new(RefCell.new(1));
+	{
+		let unwound4 = false;
+		try {
+			const clone3: Rc<RefCell<number>> = Rc.Clone<RefCell<number>>().clone(shared);
+			{
+				let unwound3 = false;
+				try {
+					let tmp!: BorrowRefMut<number> | undefined;
+					{
+						let unwound = false;
+						try {
+							const t: BorrowRefMut<number> = RefCell.borrowMut(clone3.value, panicSite3);
+							tmp = t;
+							t.v = I32.add(t.v, 4, panicSite4);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									BorrowRefMut.drop(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									BorrowRefMut.drop(tmp);
+								}
+							}
+						}
+					}
+					let v!: number;
+					let tmp2!: BorrowRef<number> | undefined;
+					{
+						let unwound2 = false;
+						try {
+							const t2: BorrowRef<number> = RefCell.borrow(shared.value, panicSite5);
+							tmp2 = t2;
+							v = t2.v;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (tmp2 !== void 0) {
+									BorrowRef.drop(tmp2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (tmp2 !== void 0) {
+									BorrowRef.drop(tmp2);
+								}
+							}
+						}
+					}
+					const value: number = v;
+					return [value, IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number, number | bigint];
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue2(clone3);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue2(clone3);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue2(shared);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue2(shared);
+			}
+		}
+	}
+}
+function weakLifecycle(): [boolean, boolean] {
+	let weak!: Weak<number>;
+	let live = false;
+	{
+		let unwound4 = false;
+		try {
+			let before!: boolean;
+			const strong: Rc<number> = Rc.new(7);
+			{
+				let unwound2 = false;
+				try {
+					const old: Weak<number> = weak;
+					const was = live;
+					weak = Rc.downgrade(strong);
+					live = true;
+					if (was) {
+						Weak.drop(old);
+					}
+					let tmp!: Option<Rc<number>> | undefined;
+					{
+						let unwound = false;
+						try {
+							const t: Option<Rc<number>> = Weak.upgrade(weak);
+							tmp = t;
+							before = Option.isSome(t);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									dropGlue3(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									dropGlue3(tmp);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue4(strong);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue4(strong);
+					}
+				}
+			}
+			let tmp2!: Option<Rc<number>> | undefined;
+			{
+				let unwound3 = false;
+				try {
+					const s: boolean = before;
+					const t2: Option<Rc<number>> = Weak.upgrade(weak);
+					tmp2 = t2;
+					return [s, Option.isSome(t2)] satisfies [boolean, boolean];
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp2 !== void 0) {
+							dropGlue3(tmp2);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp2 !== void 0) {
+							dropGlue3(tmp2);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					Weak.drop(weak);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					Weak.drop(weak);
+				}
+			}
+		}
+	}
+}
+function boxes(): undefined {
+	loop: for (const item of [
+		0,
+		3,
+		5
+	] satisfies number[]) {
+		const length: number = item;
+		let v!: Arguments;
+		const args: [number, number] = [List.sum(list(Iter.collectVec(RangeInclusive.new<number>(1, length, I32), void 0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}))), length] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[1], I32.Display.fmt), Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"list sum ",
+			" = ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	let v2!: Arguments;
+	const args3: [List] = [list([1, 2] satisfies number[])] satisfies [List];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const expression: Expression = ({
+		tag: "Multiply",
+		0: ({
+			tag: "Add",
+			0: ({
+				tag: "Value",
+				0: 1
+			} satisfies Expression) as Expression,
+			1: ({
+				tag: "Value",
+				0: 2
+			} satisfies Expression) as Expression
+		} satisfies Expression) as Expression,
+		1: ({
+			tag: "Value",
+			0: 4
+		} satisfies Expression) as Expression
+	} satisfies Expression) as Expression;
+	let v3!: Arguments;
+	const args5: [number, Expression] = [Expression.eval_(expression), expression] satisfies [number, Expression];
+	const args6: Argument[] = [Fmt.arg(args5[1], impl2.fmt), Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" = ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let tree: Option<Tree> = null;
+	loop2: for (const item2 of [
+		5,
+		2,
+		8,
+		1,
+		9,
+		3
+	] satisfies number[]) {
+		const value: number = item2;
+		tree = insert(tree, value);
+	}
+	let ordered: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	inOrder(tree, ordered);
+	let v4!: Arguments;
+	const args7: [boolean, number[]] = [{
+		...Option.PartialEq({
+			...{
+				...impl7,
+				isEq: false
+			},
+			isEq: false
+		}),
+		isEq: false
+	}.eq(Option.Clone({ clone: (value: Tree) => {
+		return impl4.clone(value, Location.std().library.boxCloneValue);
+	} }).clone(tree), tree), ordered] satisfies [boolean, number[]];
+	const args8: Argument[] = [Fmt.arg(args7[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"in order ",
+		" clone equal ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let counter: number = 5;
+	counter = I32.add(counter, 10, panicSite6);
+	const value2: number = I32.neg(counter, panicSite7);
+	counter = value2;
+	const original: number[] = Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let cloned: number[] = { clone: (value: number[]) => {
+		return Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement).clone(value, Location.std().library.boxCloneValue);
+	} }.clone(original);
+	Vec.push(cloned, 3);
+	let v5!: Arguments;
+	const args9: [number, number[], number[]] = [
+		counter,
+		original,
+		cloned
+	] satisfies [number, number[], number[]];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], I32.Display.fmt),
+		Fmt.arg(args9[1], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args9[2], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Option<number>, number, [number, string]] = [
+		some(3),
+		7,
+		[1, "a"] satisfies [number, string]
+	] satisfies [Option<number>, number, [number, string]];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args11[1], I32.Display.fmt),
+		Fmt.arg(args11[2], Tuple.Debug<[number, string]>([I32.Debug, Char.Debug]).fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [boolean, boolean, OrderingType] = [
+		Cmp.lt(I32.PartialOrd, 1, 2),
+		{
+			...{
+				...I32.PartialEq,
+				isEq: true
+			},
+			isEq: true
+		}.eq(4, 4),
+		I32.Ord.cmp(3, 9)
+	] satisfies [boolean, boolean, OrderingType];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Bool.Display.fmt),
+		Fmt.arg(args13[1], Bool.Display.fmt),
+		Fmt.arg(args13[2], Ordering.Debug.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	const nested: number = -1;
+	const boxed: RustString = RustString.from("hello");
+	let v8!: Arguments;
+	const args15: [number, number | bigint, boolean, number] = [
+		I32.Add.add(nested, 1, panicSite8),
+		IntegerCrossing.wideHybrid(RustString.len(boxed)),
+		Str.startsWith(boxed.text, "h"),
+		nested
+	] satisfies [number, number | bigint, boolean, number];
+	const args16: Argument[] = [
+		Fmt.arg(args15[3], I32.Display.fmt),
+		Fmt.arg(args15[0], I32.Display.fmt),
+		Fmt.arg(args15[1], Usize.Display.fmt),
+		Fmt.arg(args15[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"nested ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	const first: Loud = { 0: "box first" } satisfies Loud;
+	{
+		let unwound4 = false;
+		try {
+			const _inner: Loud = { 0: "box inner" } satisfies Loud;
+			{
+				let unwound = false;
+				try {} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue1(_inner);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue1(_inner);
+					}
+				}
+			}
+			consume({ held: { 0: "box consumed" } satisfies Loud } satisfies Holder);
+			const held: Loud = { 0: "box left" } satisfies Loud;
+			let s!: Loud;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					s = { 0: "box right" } satisfies Loud;
+					live = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue1(held);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue1(held);
+						}
+					}
+				}
+			}
+			const pair: [Loud, Loud] = [held, s] satisfies [Loud, Loud];
+			{
+				let unwound3 = false;
+				try {
+					let v9!: Arguments;
+					const args17: [string, string, string] = [
+						first[0],
+						pair[0][0],
+						pair[1][0]
+					] satisfies [string, string, string];
+					const args18: Argument[] = [
+						Fmt.arg(args17[0], Str.Display.fmt),
+						Fmt.arg(args17[1], Str.Display.fmt),
+						Fmt.arg(args17[2], Str.Display.fmt)
+					] satisfies Argument[];
+					v9 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args18, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v9);
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue5(pair);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue5(pair);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue1(first);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue1(first);
+			}
+		}
+	}
+}
+function counted(): undefined {
+	loop: for (const item of Range.new<number>(0, 2)) {
+		const _: number = item;
+		let v!: Arguments;
+		const args: [[number, number | bigint]] = [sharedMutation()] satisfies [[number, number | bigint]];
+		const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number | bigint]>([I32.Debug, Usize.Debug]).fmt)] satisfies Argument[];
+		v = Fmt.compose(["shared mutation ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	const shared: Rc<number> = Rc.new(10);
+	{
+		let unwound11 = false;
+		try {
+			const clone3: Rc<number> = Rc.Clone<number>().clone(shared);
+			let live = true;
+			{
+				let unwound10 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["strong ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					live = false;
+					dropGlue4(clone3);
+					let v3!: Arguments;
+					const args5: [number | bigint, [boolean, boolean]] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared)), weakLifecycle()] satisfies [number | bigint, [boolean, boolean]];
+					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Tuple.Debug<[boolean, boolean]>([Bool.Debug, Bool.Debug]).fmt)] satisfies Argument[];
+					v3 = Fmt.compose([
+						"strong ",
+						" weak lifecycle ",
+						"\n"
+					], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					const cell: Cell<number> = Cell.new(3);
+					Cell.set(cell, 8);
+					const borrowed: RefCell<number[]> = RefCell.new(Vec.made([1, 2] satisfies number[], {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "i32",
+						identity: "a77070c6165673104bf2e9da707ee6e0",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}));
+					let tmp!: BorrowRefMut<number[]> | undefined;
+					{
+						let unwound = false;
+						try {
+							const t: BorrowRefMut<number[]> = RefCell.borrowMut(borrowed, panicSite9);
+							tmp = t;
+							Vec.push(t.v, 3);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									BorrowRefMut.drop(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									BorrowRefMut.drop(tmp);
+								}
+							}
+						}
+					}
+					const vector: Rc<number[]> = Rc.new(Vec.made([
+						1,
+						2,
+						3
+					] satisfies number[], {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "i32",
+						identity: "a77070c6165673104bf2e9da707ee6e0",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}));
+					{
+						let unwound9 = false;
+						try {
+							const name: Name = { 0: RustString.from("Rydshift") } satisfies Name;
+							let tmp2!: BorrowRef<number[]> | undefined;
+							{
+								let unwound2 = false;
+								try {
+									let v4!: Arguments;
+									const s: number = Cell.get(cell);
+									const t2: BorrowRef<number[]> = RefCell.borrow(borrowed, panicSite10);
+									tmp2 = t2;
+									const args7: [number, BorrowRef<number[]>, number | bigint, boolean, number | bigint, RustString] = [
+										s,
+										t2,
+										IntegerCrossing.wideHybrid(Vec.len(vector.value)),
+										Vec.contains(vector.value, 2, {
+											...I32.PartialEq,
+											isEq: true
+										}),
+										IntegerCrossing.wideHybrid(Str.len(deref(name))),
+										RustString.toUppercase(deref(name))
+									] satisfies [number, BorrowRef<number[]>, number | bigint, boolean, number | bigint, RustString];
+									const args8: Argument[] = [
+										Fmt.arg(args7[0], I32.Display.fmt),
+										Fmt.arg(args7[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt),
+										Fmt.arg(args7[2], Usize.Display.fmt),
+										Fmt.arg(args7[3], Bool.Display.fmt),
+										Fmt.arg(args7[4], Usize.Display.fmt),
+										Fmt.arg(args7[5], RustString.Display.fmt)
+									] satisfies Argument[];
+									v4 = Fmt.compose([
+										"",
+										" ",
+										" ",
+										" ",
+										" ",
+										" ",
+										"\n"
+									], args8, [
+										{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 2,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 3,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 4,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 5,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}
+									]);
+									print(v4);
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (tmp2 !== void 0) {
+											BorrowRef.drop(tmp2);
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (tmp2 !== void 0) {
+											BorrowRef.drop(tmp2);
+										}
+									}
+								}
+							}
+							const first: Rc<number> = Rc.new(5);
+							{
+								let unwound8 = false;
+								try {
+									const same: Rc<number> = Rc.Clone<number>().clone(first);
+									{
+										let unwound7 = false;
+										try {
+											const equal: Rc<number> = Rc.new(5);
+											{
+												let unwound6 = false;
+												try {
+													const atomic: Rc<RustString> = Rc.new(RustString.from("text"));
+													{
+														let unwound5 = false;
+														try {
+															const copy: Rc<RustString> = Rc.Clone<RustString>().clone(atomic);
+															let live2 = true;
+															{
+																let unwound4 = false;
+																try {
+																	let tmp3!: Rc<RustString> | undefined;
+																	{
+																		let unwound3 = false;
+																		try {
+																			let v5!: Arguments;
+																			const s3: boolean = Rc.ptrEq(first, same);
+																			const s4: boolean = Rc.ptrEq(first, equal);
+																			const s5: boolean = {
+																				...Rc.PartialEqIdentity({
+																					...I32.PartialEq,
+																					isEq: true
+																				}),
+																				isEq: true
+																			}.eq(first, equal);
+																			const s6: boolean = Rc.ptrEq(atomic, copy);
+																			const s2: Rc<RustString> = atomic;
+																			const t3: Rc<RustString> = Rc.new(RustString.from("text"));
+																			tmp3 = t3;
+																			const args9: [boolean, boolean, boolean, boolean, boolean] = [
+																				s3,
+																				s4,
+																				s5,
+																				s6,
+																				Rc.ptrEq(s2, t3)
+																			] satisfies [boolean, boolean, boolean, boolean, boolean];
+																			const args10: Argument[] = [
+																				Fmt.arg(args9[0], Bool.Display.fmt),
+																				Fmt.arg(args9[1], Bool.Display.fmt),
+																				Fmt.arg(args9[2], Bool.Display.fmt),
+																				Fmt.arg(args9[3], Bool.Display.fmt),
+																				Fmt.arg(args9[4], Bool.Display.fmt)
+																			] satisfies Argument[];
+																			v5 = Fmt.compose([
+																				"",
+																				" ",
+																				" ",
+																				" ",
+																				" ",
+																				"\n"
+																			], args10, [
+																				{
+																					arg: 0,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				},
+																				{
+																					arg: 1,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				},
+																				{
+																					arg: 2,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				},
+																				{
+																					arg: 3,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				},
+																				{
+																					arg: 4,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				}
+																			]);
+																			print(v5);
+																		} catch (thrown3) {
+																			unwound3 = true;
+																			unwinding(thrown3, () => {
+																				if (tmp3 !== void 0) {
+																					dropGlue6(tmp3);
+																				}
+																			});
+																			throw thrown3;
+																		} finally {
+																			if (!unwound3) {
+																				if (tmp3 !== void 0) {
+																					dropGlue6(tmp3);
+																				}
+																			}
+																		}
+																	}
+																	live2 = false;
+																	dropGlue6(copy);
+																	let v6!: Arguments;
+																	const args11: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(atomic))] satisfies [number | bigint];
+																	const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+																	v6 = Fmt.compose(["", "\n"], args12, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v6);
+																	return;
+																} catch (thrown4) {
+																	unwound4 = true;
+																	unwinding(thrown4, () => {
+																		if (live2) {
+																			dropGlue6(copy);
+																		}
+																	});
+																	throw thrown4;
+																} finally {
+																	if (!unwound4) {
+																		if (live2) {
+																			dropGlue6(copy);
+																		}
+																	}
+																}
+															}
+														} catch (thrown5) {
+															unwound5 = true;
+															unwinding(thrown5, () => {
+																dropGlue6(atomic);
+															});
+															throw thrown5;
+														} finally {
+															if (!unwound5) {
+																dropGlue6(atomic);
+															}
+														}
+													}
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
+														dropGlue4(equal);
+													});
+													throw thrown6;
+												} finally {
+													if (!unwound6) {
+														dropGlue4(equal);
+													}
+												}
+											}
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
+												dropGlue4(same);
+											});
+											throw thrown7;
+										} finally {
+											if (!unwound7) {
+												dropGlue4(same);
+											}
+										}
+									}
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										dropGlue4(first);
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										dropGlue4(first);
+									}
+								}
+							}
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								dropGlue7(vector);
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								dropGlue7(vector);
+							}
+						}
+					}
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						if (live) {
+							dropGlue4(clone3);
+						}
+					});
+					throw thrown10;
+				} finally {
+					if (!unwound10) {
+						if (live) {
+							dropGlue4(clone3);
+						}
+					}
+				}
+			}
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
+				dropGlue4(shared);
+			});
+			throw thrown11;
+		} finally {
+			if (!unwound11) {
+				dropGlue4(shared);
+			}
+		}
+	}
+}
+type Point = {
+	x: number;
+	y: number;
+};
+export function clone2(self: Point): Point {
+	return {
+		x: I32.Clone.clone(self.x),
+		y: I32.Clone.clone(self.y)
+	} satisfies Point;
+}
+export function fmt4(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+export function eq2(self: Point, other: Point): boolean {
+	return {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.x, other.x) && {
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.y, other.y);
+}
+export function fmt5(self: Point, formatter: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [number, number] = [self.x, self.y] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"(",
+		", ",
+		")"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+type Label = {
+	0: RustString;
+};
+export function fmt6(self: Label, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Label", [self[0]], [RustString.Debug]);
+}
+export function eq3(self: Label, other: Label): boolean {
+	return {
+		...RustString.PartialEq,
+		isEq: true
+	}.eq(self[0], other[0]);
+}
+type OwnedLabel = {
+	0: Label;
+};
+export function fmt7(self: OwnedLabel, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "OwnedLabel", [self[0]], [impl14]);
+}
+export function eq4(self: OwnedLabel, other: OwnedLabel): boolean {
+	return eq3(self[0], other[0]);
+}
+export function toOwned(self: Label): OwnedLabel {
+	let v!: Arguments;
+	const args: [RustString] = [self[0]] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["own ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: { 0: RustString.Clone.clone(self[0]) } satisfies Label } satisfies OwnedLabel;
+}
+export function borrow(self: OwnedLabel): Label {
+	let v!: Arguments;
+	const args: [RustString] = [self[0][0]] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["borrow ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return self[0];
+}
+export function kind<
+	B,
+	Associated0
+>(self: Cow<B, Associated0>, dictionary1: ({
+	readonly toOwned: (value: B) => Associated0;
+} & {
+	readonly owned_0: {
+		"borrow"(value: Associated0): B;
+	};
+}) & {
+	readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	"fmt"(value: B, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary3: {
+	"fmt"(value: Associated0, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: B) => void): string {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Borrowed" && true) {
+		matched = true;
+		return "borrowed";
+	}
+	if (!matched && true && self.tag === "Owned" && true) {
+		matched = true;
+		return "owned";
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function shown<
+	B,
+	Associated0
+>(self: Cow<B, Associated0>, dictionary1: ({
+	readonly toOwned: (value: B) => Associated0;
+} & {
+	readonly owned_0: {
+		"borrow"(value: Associated0): B;
+	};
+}) & {
+	readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	"fmt"(value: B, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary3: {
+	"fmt"(value: Associated0, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: B) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [string, Cow<B, Associated0>] = [kind<B, Associated0>(self, dictionary1, dictionary2, dictionary3, drop0), self] satisfies [string, Cow<B, Associated0>];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Cow.Debug(dictionary2, dictionary1, dictionary3).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function room(text: Cow<string, RustString>): number | bigint {
+	let matched: boolean = false;
+	let borrowed!: string;
+	if (!matched && true && text.tag === "Borrowed" && (borrowed = text[0], true)) {
+		matched = true;
+		return IntegerCrossing.wideHybrid(Str.len(borrowed));
+	}
+	let owned!: RustString;
+	if (!matched && true && text.tag === "Owned" && (owned = text[0], true)) {
+		matched = true;
+		return IntegerCrossing.wideHybrid(RustString.capacity(owned));
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function cows(): undefined {
+	const listed: RustString[] = Vec.made([RustString.from("a"), RustString.from("b")] satisfies RustString[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const variant: Cow<RustString[] | SliceMut<RustString>, RustString[]> = {
+		tag: "Borrowed",
+		0: listed
+	};
+	const borrowed: Cow<RustString[] | SliceMut<RustString>, RustString[]> = variant;
+	const variant2: Cow<RustString[] | SliceMut<RustString>, RustString[]> = {
+		tag: "Owned",
+		0: Vec.made([RustString.from("c")] satisfies RustString[], {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	};
+	const owned: Cow<RustString[] | SliceMut<RustString>, RustString[]> = variant2;
+	let v!: Arguments;
+	const s2: RustString = shown<RustString[] | SliceMut<RustString>, RustString[]>(borrowed, {
+		toOwned: (value: RustString[] | SliceMut<RustString>) => {
+			return Vec.toVec(value, RustString.Clone);
+		},
+		owned_0: { borrow: (value: RustString[]) => {
+			return value;
+		} }
+	}, Vec.Debug(RustString.Debug), Vec.Debug(RustString.Debug));
+	const s3: RustString = shown<RustString[] | SliceMut<RustString>, RustString[]>(owned, {
+		toOwned: (value: RustString[] | SliceMut<RustString>) => {
+			return Vec.toVec(value, RustString.Clone);
+		},
+		owned_0: { borrow: (value: RustString[]) => {
+			return value;
+		} }
+	}, Vec.Debug(RustString.Debug), Vec.Debug(RustString.Debug));
+	const s: Cow<RustString[] | SliceMut<RustString>, RustString[]> = borrowed;
+	const variant3: Cow<RustString[] | SliceMut<RustString>, RustString[]> = {
+		tag: "Owned",
+		0: Vec.Clone(RustString.Clone, void 0, Location.std().collections.vecCloneElement).clone(listed)
+	};
+	const args: [RustString, RustString, boolean] = [
+		s2,
+		s3,
+		{
+			...Cow.PartialEq({
+				...Vec.PartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}, Location.std().slices.sliceNeElement),
+				isEq: true
+			}, {
+				toOwned: (value: RustString[] | SliceMut<RustString>) => {
+					return Vec.toVec(value, RustString.Clone);
+				},
+				owned_0: { borrow: (value: RustString[]) => {
+					return value;
+				} }
+			}, {
+				toOwned: (value: RustString[] | SliceMut<RustString>) => {
+					return Vec.toVec(value, RustString.Clone);
+				},
+				owned_0: { borrow: (value: RustString[]) => {
+					return value;
+				} }
+			}),
+			isEq: true
+		}.eq(s, variant3)
+	] satisfies [RustString, RustString, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], RustString.Display.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let changed: Cow<RustString[] | SliceMut<RustString>, RustString[]> = Cow.Clone({
+		toOwned: (value: RustString[] | SliceMut<RustString>) => {
+			return Vec.toVec(value, RustString.Clone);
+		},
+		owned_0: { borrow: (value: RustString[]) => {
+			return value;
+		} }
+	}).clone(borrowed);
+	Vec.push(Cow.toMut(changed, {
+		toOwned: (value: RustString[] | SliceMut<RustString>) => {
+			return Vec.toVec(value, RustString.Clone);
+		},
+		owned_0: { borrow: (value: RustString[]) => {
+			return value;
+		} }
+	}), RustString.from("z"));
+	let v2!: Arguments;
+	const args3: [string, Cow<RustString[] | SliceMut<RustString>, RustString[]>, RustString[]] = [
+		kind<RustString[] | SliceMut<RustString>, RustString[]>(changed, {
+			toOwned: (value: RustString[] | SliceMut<RustString>) => {
+				return Vec.toVec(value, RustString.Clone);
+			},
+			owned_0: { borrow: (value: RustString[]) => {
+				return value;
+			} }
+		}, Vec.Debug(RustString.Debug), Vec.Debug(RustString.Debug)),
+		changed,
+		listed
+	] satisfies [string, Cow<RustString[] | SliceMut<RustString>, RustString[]>, RustString[]];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Str.Display.fmt),
+		Fmt.arg(args3[1], Cow.Debug(Vec.Debug(RustString.Debug), {
+			toOwned: (value: RustString[] | SliceMut<RustString>) => {
+				return Vec.toVec(value, RustString.Clone);
+			},
+			owned_0: { borrow: (value: RustString[]) => {
+				return value;
+			} }
+		}, Vec.Debug(RustString.Debug)).fmt),
+		Fmt.arg(args3[2], Vec.Debug(RustString.Debug).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const point: Point = {
+		x: 1,
+		y: 2
+	} satisfies Point;
+	const variant4: Cow<Point, Point> = {
+		tag: "Borrowed",
+		0: point
+	};
+	const cow: Cow<Point, Point> = variant4;
+	let moved: Cow<Point, Point> = Cow.Clone({
+		toOwned: (value: Point) => {
+			return impl9.clone(value);
+		},
+		owned_0: { borrow: (value: Point) => {
+			return value;
+		} }
+	}).clone(cow);
+	Cow.toMut(moved, {
+		toOwned: (value: Point) => {
+			return impl9.clone(value);
+		},
+		owned_0: { borrow: (value: Point) => {
+			return value;
+		} }
+	}).x = 10;
+	let v3!: Arguments;
+	const args5: [number, string, Point, Cow<Point, Point>, Cow<Point, Point>, Point] = [
+		I32.Add.add(Cow.deref(cow, {
+			toOwned: (value: Point) => {
+				return impl9.clone(value);
+			},
+			owned_0: { borrow: (value: Point) => {
+				return value;
+			} }
+		}).x, Cow.deref(cow, {
+			toOwned: (value: Point) => {
+				return impl9.clone(value);
+			},
+			owned_0: { borrow: (value: Point) => {
+				return value;
+			} }
+		}).y, panicSite11),
+		kind<Point, Point>(moved, {
+			toOwned: (value: Point) => {
+				return impl9.clone(value);
+			},
+			owned_0: { borrow: (value: Point) => {
+				return value;
+			} }
+		}, impl10, impl10),
+		Cow.intoOwned(Cow.Clone({
+			toOwned: (value: Point) => {
+				return impl9.clone(value);
+			},
+			owned_0: { borrow: (value: Point) => {
+				return value;
+			} }
+		}).clone(cow), {
+			toOwned: (value: Point) => {
+				return impl9.clone(value);
+			},
+			owned_0: { borrow: (value: Point) => {
+				return value;
+			} }
+		}),
+		cow,
+		moved,
+		point
+	] satisfies [number, string, Point, Cow<Point, Point>, Cow<Point, Point>, Point];
+	const args6: Argument[] = [
+		Fmt.arg(args5[3], Cow.Display(impl13, {
+			toOwned: (value: Point) => {
+				return impl9.clone(value);
+			},
+			owned_0: { borrow: (value: Point) => {
+				return value;
+			} }
+		}, impl13).fmt),
+		Fmt.arg(args5[3], Cow.Debug(impl10, {
+			toOwned: (value: Point) => {
+				return impl9.clone(value);
+			},
+			owned_0: { borrow: (value: Point) => {
+				return value;
+			} }
+		}, impl10).fmt),
+		Fmt.arg(args5[0], I32.Display.fmt),
+		Fmt.arg(args5[4], Cow.Display(impl13, {
+			toOwned: (value: Point) => {
+				return impl9.clone(value);
+			},
+			owned_0: { borrow: (value: Point) => {
+				return value;
+			} }
+		}, impl13).fmt),
+		Fmt.arg(args5[5], impl13.fmt),
+		Fmt.arg(args5[1], Str.Display.fmt),
+		Fmt.arg(args5[2], impl10.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	const kept: number[] = Vec.made([4] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const empty: Cow<number[] | SliceMut<number>, number[]> = Cow.Default<number[], number[]>({
+		toOwned: (value: number[] | SliceMut<number>) => {
+			return Vec.toVec(value, U8.Clone);
+		},
+		owned_0: { borrow: (value: number[]) => {
+			return value;
+		} }
+	}, Vec.Default<number>({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})).default() satisfies Cow<number[] | SliceMut<number>, number[]>;
+	let v4!: Arguments;
+	const args7: [string, string, string, string, Cow<number[] | SliceMut<number>, number[]>] = [
+		kind<number[] | SliceMut<number>, number[]>({
+			tag: "Borrowed",
+			0: Vec.indexRange([1, 2] satisfies number[], RangeFull.new(), panicSite12)
+		}, {
+			toOwned: (value: number[] | SliceMut<number>) => {
+				return Vec.toVec(value, U8.Clone);
+			},
+			owned_0: { borrow: (value: number[]) => {
+				return value;
+			} }
+		}, Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)),
+		kind<number[] | SliceMut<number>, number[]>({
+			tag: "Owned",
+			0: Vec.made([3] satisfies number[], {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "cfb1622e7734f8af272d8d182905dc25",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			})
+		}, {
+			toOwned: (value: number[] | SliceMut<number>) => {
+				return Vec.toVec(value, U8.Clone);
+			},
+			owned_0: { borrow: (value: number[]) => {
+				return value;
+			} }
+		}, Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)),
+		kind<number[] | SliceMut<number>, number[]>({
+			tag: "Borrowed",
+			0: kept
+		}, {
+			toOwned: (value: number[] | SliceMut<number>) => {
+				return Vec.toVec(value, U8.Clone);
+			},
+			owned_0: { borrow: (value: number[]) => {
+				return value;
+			} }
+		}, Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)),
+		kind<number[] | SliceMut<number>, number[]>(empty, {
+			toOwned: (value: number[] | SliceMut<number>) => {
+				return Vec.toVec(value, U8.Clone);
+			},
+			owned_0: { borrow: (value: number[]) => {
+				return value;
+			} }
+		}, Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)),
+		empty
+	] satisfies [string, string, string, string, Cow<number[] | SliceMut<number>, number[]>];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Str.Display.fmt),
+		Fmt.arg(args7[1], Str.Display.fmt),
+		Fmt.arg(args7[2], Str.Display.fmt),
+		Fmt.arg(args7[3], Str.Display.fmt),
+		Fmt.arg(args7[4], Cow.Debug(Vec.Debug(U8.Debug), {
+			toOwned: (value: number[] | SliceMut<number>) => {
+				return Vec.toVec(value, U8.Clone);
+			},
+			owned_0: { borrow: (value: number[]) => {
+				return value;
+			} }
+		}, Vec.Debug(U8.Debug)).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	const held: Loud[] = [{ 0: "cow kept" } satisfies Loud] satisfies Loud[];
+	{
+		let unwound3 = false;
+		try {
+			const variant5: Cow<Loud[] | SliceMut<Loud>, Loud[]> = {
+				tag: "Borrowed",
+				0: held
+			};
+			const made: Loud[] = Cow.intoOwned(variant5, {
+				toOwned: (value: Loud[] | SliceMut<Loud>) => {
+					return Vec.toVec(value, impl0_2, dropGlue1);
+				},
+				Owned_drop: dropGlue8,
+				owned_0: { borrow: (value: Loud[]) => {
+					return value;
+				} }
+			});
+			{
+				let unwound = false;
+				try {
+					let v5!: Arguments;
+					const args9: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(made))] satisfies [number | bigint];
+					const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["made ", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue8(made);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue8(made);
+					}
+				}
+			}
+			const variant6: Cow<Loud[] | SliceMut<Loud>, Loud[]> = {
+				tag: "Borrowed",
+				0: held
+			};
+			let owning: Cow<Loud[] | SliceMut<Loud>, Loud[]> = variant6;
+			{
+				let unwound2 = false;
+				try {
+					Cow.toMut(owning, {
+						toOwned: (value: Loud[] | SliceMut<Loud>) => {
+							return Vec.toVec(value, impl0_2, dropGlue1);
+						},
+						Owned_drop: dropGlue8,
+						owned_0: { borrow: (value: Loud[]) => {
+							return value;
+						} }
+					});
+					Cow.toMut(owning, {
+						toOwned: (value: Loud[] | SliceMut<Loud>) => {
+							return Vec.toVec(value, impl0_2, dropGlue1);
+						},
+						Owned_drop: dropGlue8,
+						owned_0: { borrow: (value: Loud[]) => {
+							return value;
+						} }
+					});
+					let v6!: Arguments;
+					const args11: [string] = [kind<Loud[] | SliceMut<Loud>, Loud[]>(owning, {
+						toOwned: (value: Loud[] | SliceMut<Loud>) => {
+							return Vec.toVec(value, impl0_2, dropGlue1);
+						},
+						Owned_drop: dropGlue8,
+						owned_0: { borrow: (value: Loud[]) => {
+							return value;
+						} }
+					}, Vec.Debug(impl1_2), Vec.Debug(impl1_2), dropGlue9)] satisfies [string];
+					const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+					v6 = Fmt.compose(["owning ", "\n"], args12, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue10(owning);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue10(owning);
+					}
+				}
+			}
+			const label: Label = { 0: RustString.from("lent") } satisfies Label;
+			const variant7: Cow<Label, OwnedLabel> = {
+				tag: "Borrowed",
+				0: label
+			};
+			let custom: Cow<Label, OwnedLabel> = variant7;
+			const place: Label = Cow.toMut(custom, impl20)[0];
+			const string_: Ref<RustString> = ref(() => {
+				return place[0];
+			}, (value: RustString) => {
+				place[0] = value;
+			});
+			string_.v = RustString.push(string_.v, "!");
+			let v7!: Arguments;
+			const s4: RustString = Cow.deref(custom, impl20)[0];
+			const variant8: Cow<Label, OwnedLabel> = {
+				tag: "Borrowed",
+				0: label
+			};
+			const args13: [RustString, OwnedLabel, Cow<Label, OwnedLabel>] = [
+				s4,
+				Cow.intoOwned(variant8, impl20),
+				custom
+			] satisfies [RustString, OwnedLabel, Cow<Label, OwnedLabel>];
+			const args14: Argument[] = [
+				Fmt.arg(args13[0], RustString.Display.fmt),
+				Fmt.arg(args13[2], Cow.Debug(impl14, impl20, impl17).fmt),
+				Fmt.arg(args13[1], impl17.fmt)
+			] satisfies Argument[];
+			v7 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args14, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v7);
+			const variant9: Cow<Label, OwnedLabel> = {
+				tag: "Owned",
+				0: { 0: { 0: RustString.from("held") } satisfies Label } satisfies OwnedLabel
+			};
+			const heldLabel: Cow<Label, OwnedLabel> = variant9;
+			let v8!: Arguments;
+			const args15: [RustString] = [Cow.deref(heldLabel, impl20)[0]] satisfies [RustString];
+			const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
+			v8 = Fmt.compose(["", "\n"], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue11(held);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue11(held);
+			}
+		}
+	}
+}
+function cowText(): undefined {
+	const clean: Cow<string, RustString> = RustString.fromUtf8Lossy([
+		99,
+		108,
+		101,
+		97,
+		110
+	]);
+	const lossy: Cow<string, RustString> = RustString.fromUtf8Lossy([
+		97,
+		255,
+		98
+	] satisfies number[]);
+	let v!: Arguments;
+	const args: [string, string, Cow<string, RustString>, Cow<string, RustString>] = [
+		kind<string, RustString>(clean, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, Str.Debug, RustString.Debug),
+		kind<string, RustString>(lossy, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, Str.Debug, RustString.Debug),
+		clean,
+		lossy
+	] satisfies [string, string, Cow<string, RustString>, Cow<string, RustString>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], Str.Display.fmt),
+		Fmt.arg(args[2], Cow.DisplayText(Str.Display, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, RustString.Display).fmt),
+		Fmt.arg(args[3], Cow.DisplayText(Str.Display, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, RustString.Display).fmt),
+		Fmt.arg(args[2], Cow.Debug(Str.Debug, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, RustString.Debug).fmt),
+		Fmt.arg(args[3], Cow.Debug(Str.Debug, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, RustString.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const variant: Cow<string, RustString> = {
+		tag: "Borrowed",
+		0: "abc"
+	};
+	let text: Cow<string, RustString> = variant;
+	let v2!: Arguments;
+	const args3: [string, number | bigint, boolean, boolean] = [
+		kind<string, RustString>(text, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, Str.Debug, RustString.Debug),
+		IntegerCrossing.wideHybrid(Str.len(Cow.deref(text, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}))),
+		{
+			...Cow.PartialEqText,
+			isEq: true
+		}.eq(text, "abc"),
+		{
+			...Cow.PartialEqText,
+			isEq: true
+		}.eq("abc", text)
+	] satisfies [string, number | bigint, boolean, boolean];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Str.Display.fmt),
+		Fmt.arg(args3[1], Usize.Display.fmt),
+		Fmt.arg(args3[2], Bool.Display.fmt),
+		Fmt.arg(args3[3], Bool.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const string_: Ref<RustString> = Cow.toMutRef(text, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	});
+	string_.v = RustString.pushStr(string_.v, "def");
+	const named: RustString = RustString.from("abcdef");
+	let v3!: Arguments;
+	const args5: [string, RustString, boolean, boolean, Cow<string, RustString>] = [
+		kind<string, RustString>(text, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, Str.Debug, RustString.Debug),
+		RustString.toUppercase(Cow.deref(text, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		})),
+		{
+			...Cow.PartialEqText,
+			isEq: true
+		}.eq(Cow.Clone({
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}).clone(text), named),
+		{
+			...Cow.PartialEqText,
+			isEq: true
+		}.eq(named, text),
+		text
+	] satisfies [string, RustString, boolean, boolean, Cow<string, RustString>];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Str.Display.fmt),
+		Fmt.arg(args5[4], Cow.DisplayText(Str.Display, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, RustString.Display).fmt),
+		Fmt.arg(args5[1], RustString.Display.fmt),
+		Fmt.arg(args5[2], Bool.Display.fmt),
+		Fmt.arg(args5[3], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const variant2: Cow<string, RustString> = {
+		tag: "Owned",
+		0: RustString.withCapacity(IntegerCrossing.narrowHybrid(10))
+	};
+	const s: number | bigint = room(variant2);
+	const variant3: Cow<string, RustString> = {
+		tag: "Borrowed",
+		0: "xyz"
+	};
+	const args7: [number | bigint, number | bigint] = [s, room(variant3)] satisfies [number | bigint, number | bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const variant4: Cow<string, RustString> = {
+		tag: "Borrowed",
+		0: "maybe"
+	};
+	const maybe: Option<Cow<string, RustString>> = some(variant4);
+	const missing: Option<Cow<string, RustString>> = null;
+	const variant5: Cow<string, RustString> = {
+		tag: "Borrowed",
+		0: "made"
+	};
+	const made: RustString = Cow.intoOwned(variant5, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	});
+	let v5!: Arguments;
+	const args9: [Option<string>, Option<string>, number | bigint, RustString] = [
+		Option.map(maybe, (held: Cow<string, RustString>) => {
+			return Cow.deref(held, {
+				toOwned: (value: string) => {
+					return RustString.from(value);
+				},
+				owned_0: { borrow: (value: RustString) => {
+					return value.text;
+				} }
+			});
+		}),
+		Option.map(missing, (held2: Cow<string, RustString>) => {
+			return Cow.deref(held2, {
+				toOwned: (value: string) => {
+					return RustString.from(value);
+				},
+				owned_0: { borrow: (value: RustString) => {
+					return value.text;
+				} }
+			});
+		}),
+		IntegerCrossing.wideHybrid(RustString.capacity(made)),
+		made
+	] satisfies [Option<string>, Option<string>, number | bigint, RustString];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Option.Debug(Str.Debug).fmt),
+		Fmt.arg(args9[1], Option.Debug(Str.Debug).fmt),
+		Fmt.arg(args9[3], RustString.Display.fmt),
+		Fmt.arg(args9[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	const words: Cow<string, RustString>[] = Iter.collectVec(Iter.map(Vec.intoIter<string>(["a", "bc"] satisfies string[], void 0, "positional"), (value: string): Cow<string, RustString> => {
+		const variant6: Cow<string, RustString> = {
+			tag: "Borrowed",
+			0: value
+		};
+		return variant6;
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 18446744073709551615n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::borrow::Cow<'_, str>",
+		identity: "33c00501c7dfc3daae93a624c76caa8f",
+		discriminant: Discriminant.reader([{
+			name: "Borrowed",
+			value: 0
+		}, {
+			name: "Owned",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	const ownedWords: Cow<string, RustString>[] = Iter.collectVec(Iter.map(Vec.intoIter<RustString>(Vec.made([RustString.from("def")] satisfies RustString[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), (value2: RustString): Cow<string, RustString> => {
+		const variant7: Cow<string, RustString> = {
+			tag: "Owned",
+			0: value2
+		};
+		return variant7;
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 18446744073709551615n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::borrow::Cow<'_, str>",
+		identity: "33c00501c7dfc3daae93a624c76caa8f",
+		discriminant: Discriminant.reader([{
+			name: "Borrowed",
+			value: 0
+		}, {
+			name: "Owned",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	let v6!: Arguments;
+	const args11: [number | bigint, Cow<string, RustString>[], Cow<string, RustString>[]] = [
+		Iter.sum(Iter.map(Iter.chain(Vec.iter(words), ownedWords, void 0, "coercible"), (word: Cow<string, RustString>): number | bigint => {
+			return IntegerCrossing.wideHybrid(Str.len(Cow.deref(word, {
+				toOwned: (value: string) => {
+					return RustString.from(value);
+				},
+				owned_0: { borrow: (value: RustString) => {
+					return value.text;
+				} }
+			})));
+		}), Usize),
+		words,
+		ownedWords
+	] satisfies [number | bigint, Cow<string, RustString>[], Cow<string, RustString>[]];
+	const args12: Argument[] = [
+		Fmt.arg(args11[1], Vec.Debug(Cow.Debug(Str.Debug, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, RustString.Debug)).fmt),
+		Fmt.arg(args11[2], Vec.Debug(Cow.Debug(Str.Debug, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, RustString.Debug)).fmt),
+		Fmt.arg(args11[0], Usize.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	const kept: RustString = RustString.from("kept");
+	let v7!: Arguments;
+	const args13: [string, string, string] = [
+		kind<string, RustString>({
+			tag: "Borrowed",
+			0: "from"
+		}, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, Str.Debug, RustString.Debug),
+		kind<string, RustString>({
+			tag: "Owned",
+			0: RustString.from("string")
+		}, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, Str.Debug, RustString.Debug),
+		kind<string, RustString>({
+			tag: "Borrowed",
+			0: kept.text
+		}, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, Str.Debug, RustString.Debug)
+	] satisfies [string, string, string];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Str.Display.fmt),
+		Fmt.arg(args13[1], Str.Display.fmt),
+		Fmt.arg(args13[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	return;
+}
+export function main(): undefined {
+	boxes();
+	counted();
+	cows();
+	cowText();
+	return;
+}
+export function panicCaseRefcellDoubleBorrow(): undefined {
+	const value: RefCell<number> = RefCell.new(1);
+	const _first: BorrowRefMut<number> = RefCell.borrowMut(value, panicSite13);
+	{
+		let unwound2 = false;
+		try {
+			const _second: BorrowRefMut<number> = RefCell.borrowMut(value, panicSite14);
+			{
+				let unwound = false;
+				try {
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						BorrowRefMut.drop(_second);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						BorrowRefMut.drop(_second);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				BorrowRefMut.drop(_first);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				BorrowRefMut.drop(_first);
+			}
+		}
+	}
+}
+export function panicCaseBoxedValueWhileUnwinding(): undefined {
+	const _guard: Loud = { 0: "guard" } satisfies Loud;
+	{
+		let unwound = false;
+		try {
+			const boxed: number = 3;
+			if ({
+				...I32.PartialEq,
+				isEq: true
+			}.eq(boxed, 3)) {
+				let v!: Arguments;
+				const args: [number] = [boxed] satisfies [number];
+				const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+				v = Fmt.compose(["boxed ", ""], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				panicArguments(v, panicSite15);
+			}
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(_guard);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(_guard);
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: List, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { fmt: (arg0: Expression, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl4 = { clone: (arg0: Tree, _at?: Location) => {
+	return clone(arg0);
+} };
+export const impl5 = { fmt: (arg0: Tree, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl7 = { eq: (arg0: Tree, arg1: Tree, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl8 = { deref: (arg0: Name) => {
+	return deref(arg0);
+} };
+export const impl9 = { clone: (arg0: Point, _at?: Location) => {
+	return clone2(arg0);
+} };
+export const impl10 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export const impl12 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+	return eq2(arg0, arg1);
+} };
+export const impl13 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export const impl14 = { fmt: (arg0: Label, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };
+export const impl16 = { eq: (arg0: Label, arg1: Label, _at?: Location) => {
+	return eq3(arg0, arg1);
+} };
+export const impl17 = { fmt: (arg0: OwnedLabel, arg1: Formatter) => {
+	return fmt7(arg0, arg1);
+} };
+export const impl19 = { eq: (arg0: OwnedLabel, arg1: OwnedLabel, _at?: Location) => {
+	return eq4(arg0, arg1);
+} };
+export const impl21 = { borrow: (arg0: OwnedLabel) => {
+	return borrow(arg0);
+} };
+export const impl20 = {
+	toOwned: (arg0: Label) => {
+		return toOwned(arg0);
+	},
+	owned_0: impl21
+};
+export function impl22<
+	B,
+	Associated0
+>(dictionary1: ({
+	readonly toOwned: (value: B) => Associated0;
+} & {
+	readonly owned_0: {
+		"borrow"(value: Associated0): B;
+	};
+}) & {
+	readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	"fmt"(value: B, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary3: {
+	"fmt"(value: Associated0, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: B) => void): {
+	"kind"(arg0: Cow<B, Associated0>): string;
+	"shown"(arg0: Cow<B, Associated0>): RustString;
+} {
+	const record = {
+		kind: (arg0: Cow<B, Associated0>) => {
+			return kind(arg0, dictionary1, dictionary2, dictionary3, drop0);
+		},
+		shown: (arg0: Cow<B, Associated0>) => {
+			return shown(arg0, dictionary1, dictionary2, dictionary3, drop0);
+		}
+	};
+	return record;
+}

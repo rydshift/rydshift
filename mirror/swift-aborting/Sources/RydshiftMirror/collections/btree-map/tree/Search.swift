@@ -4,9 +4,13 @@
 
 /// How a key sought compares with a stored one: `compare(sought, stored)`.
 typealias TreeCompare<K> = (K, K) -> Ordering
+typealias BorrowedTreeCompare<Q, K> = (Q, K) -> Ordering
 
 /// How a range bound compares with a stored key after the key is borrowed.
 typealias TreeRangeCompare<Q, K> = (Q, K) -> Ordering
+
+/// How a borrowed query compares with a stored key.
+typealias TreeQueryCompare<Q, K> = (Q, K) -> Ordering
 
 /// Where a search ends: at the pair of the key, or at the edge to go down.
 enum TreeFound<K, V> {
@@ -15,6 +19,39 @@ enum TreeFound<K, V> {
 }
 
 extension TreeNode {
+    func findBorrowedKeyIndex<Q>(
+        _ key: Q, _ compare: BorrowedTreeCompare<Q, K>, _ start: Swift.Int
+    ) -> (Swift.Bool, Swift.Int) {
+        var index = start
+        while index < len {
+            switch compare(key, keys[index]) {
+            case .Equal: return (true, index)
+            case .Less: return (false, index)
+            case .Greater: index += 1
+            }
+        }
+        return (false, len)
+    }
+
+    func searchBorrowedNode<Q>(
+        _ key: Q, _ compare: BorrowedTreeCompare<Q, K>
+    ) -> TreeFound<K, V> {
+        let (found, index) = findBorrowedKeyIndex(key, compare, 0)
+        let handle = TreeHandle(node: self, index: index)
+        return found ? .kv(handle) : .edge(handle)
+    }
+
+    func searchBorrowedTree<Q>(
+        _ key: Q, _ compare: BorrowedTreeCompare<Q, K>
+    ) -> TreeFound<K, V> {
+        var current = self
+        while true {
+            let result = current.searchBorrowedNode(key, compare)
+            guard case .edge(let edge) = result, current.edges != nil else { return result }
+            current = current.child(edge.index)
+        }
+    }
+
     func findBoundIndex<Q>(
         _ key: Q, _ compare: TreeRangeCompare<Q, K>, _ start: Swift.Int
     ) -> (Swift.Bool, Swift.Int) {
@@ -53,6 +90,18 @@ extension TreeNode {
         var current = self
         while true {
             let result = current.searchNode(key, compare)
+            guard case .edge(let edge) = result, current.edges != nil else { return result }
+            current = current.child(edge.index)
+        }
+    }
+
+    func searchTree<Q>(_ key: Q, _ compare: TreeQueryCompare<Q, K>) -> TreeFound<K, V> {
+        var current = self
+        while true {
+            let (found, index) = current.findBoundIndex(key, compare, 0)
+            let result: TreeFound<K, V> = found
+                ? .kv(TreeHandle(node: current, index: index))
+                : .edge(TreeHandle(node: current, index: index))
             guard case .edge(let edge) = result, current.edges != nil else { return result }
             current = current.child(edge.index)
         }

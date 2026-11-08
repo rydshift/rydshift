@@ -97,6 +97,23 @@ fn is_of_threads(path: &str) -> bool {
             .any(|module| path.starts_with(module))
 }
 
+/// Whether a standard type itself requires threads. Error values report failed access or
+/// channel operations but neither start, wait for, nor communicate with a thread by themselves.
+fn is_thread_type(path: &str) -> bool {
+    const THREADLESS_ERRORS: [&str; 6] = [
+        "AccessError",
+        "RecvError",
+        "RecvTimeoutError",
+        "SendError",
+        "TryRecvError",
+        "TrySendError",
+    ];
+    is_of_threads(path)
+        && !THREADLESS_ERRORS
+            .iter()
+            .any(|name| path.rsplit("::").next() == Some(*name))
+}
+
 /// The standard modules whose functions are SIMD: the architecture intrinsics and the
 /// portable vectors over them.
 const SIMD_MODULES: [&str; 3] = [
@@ -137,7 +154,7 @@ impl Need {
 
     /// The need of having a value of the standard type at `path`, when it has one.
     pub fn of_std_type(path: &str) -> Option<Need> {
-        is_of_threads(path).then_some(Need::Threads)
+        is_thread_type(path).then_some(Need::Threads)
     }
 }
 

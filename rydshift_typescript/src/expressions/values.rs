@@ -11,6 +11,7 @@ use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use super::super::js::Param as JsParam;
 use super::super::names::Positional;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::atomic::AtomicOrderingMember;
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::fmt::FmtMethod;
@@ -18,7 +19,7 @@ use super::super::runtime::format_spec::AlignmentName;
 use super::super::runtime::javascript::{AdtField, ArrayMember, JavaScriptGlobal};
 use super::super::runtime::ordering::OrderingMember;
 use super::super::runtime::records::AssertKind;
-use super::super::runtime::{RangeMethod, RuntimeValue};
+use super::super::runtime::scalars::RangeMethod;
 use super::super::{TsCodegen, index_number};
 use super::construction::AdtLiteral;
 
@@ -206,6 +207,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         constructor: &StdConstructor,
         fields: &[Expression],
+        ty: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
@@ -298,7 +300,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(value) = values.into_iter().next() else {
                     return self.rejected(span, "rydshift: a tagged variant without its value");
                 };
-                js.object([tag, ("0".to_string(), value)])
+                // A variant holds one of its type's parameters: the value is held as all of its
+                // type, so a generic function it is handed infers the rest.
+                let made = js.object([tag, ("0".to_string(), value)]);
+                js.ident(&self.spill("variant", made, ty))
             }
             // An entry's variant holds the entry, which is the value of both.
             StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => {

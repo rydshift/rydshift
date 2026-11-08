@@ -6,6 +6,7 @@ use rydshift_ir::layout::recipe::{
     Aggregate, AggregateKind, AggregateRepr, IntegerWidth, LayoutFlag, LayoutNiche, LayoutRecipe,
     MemoryLayout, NamePiece,
 };
+use rydshift_ir::layout::{ComposedIdentity, ComposedLayout, IdentityEntry};
 use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;
@@ -15,7 +16,7 @@ use super::super::runtime::vec::SortLayoutField;
 /// The largest integer a JavaScript number holds exactly, and every one below it.
 const EXACT_NUMBERS: u64 = 1 << 53;
 
-/// A member of the runtime's `Layouts` namespace.
+/// A member of the runtime's `Layouts` namespace that composes a layout or reads one.
 #[derive(Clone, Copy)]
 enum Composer {
     Tuple,
@@ -23,6 +24,10 @@ enum Composer {
     Laid,
     Structure,
     Enumeration,
+    Identified,
+    IdentityOf,
+    Tabled,
+    SetTabled,
 }
 
 impl Composer {
@@ -33,6 +38,10 @@ impl Composer {
             Self::Laid => "laid",
             Self::Structure => "structure",
             Self::Enumeration => "enumeration",
+            Self::Identified => "identified",
+            Self::IdentityOf => "identityOf",
+            Self::Tabled => "tabled",
+            Self::SetTabled => "setTabled",
         }
     }
 }
@@ -135,6 +144,80 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Layouts, composer.as_str()),
             arguments,
         )
+    }
+
+    /// The identity of the type of `layout`, a layout generic code is handed whole.
+    pub(crate) fn layout_identity(&self, layout: JsExpression<'a>) -> JsExpression<'a> {
+        self.compose(Composer::IdentityOf, vec![layout])
+    }
+
+    /// The layout `key` looks up in the program's table, of what the code it is looked up in
+    /// holds of the atoms that key it.
+    pub(super) fn tabled_layout(
+        &self,
+        key: &ComposedIdentity,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let atoms = key
+            .atoms
+            .iter()
+            .map(|atom| self.layout_value(atom, span))
+            .collect::<Option<Vec<_>>>()?;
+        Some(self.compose(
+            Composer::Tabled,
+            vec![
+                self.js.string(&key.template.to_string()),
+                self.js.array(atoms),
+            ],
+        ))
+    }
+
+    /// `Layouts.setTabled([[template, atoms, layout], ..])`: the program's table of the layout
+    /// of each instance generic code is handed from it, of `entries`.
+    pub(crate) fn set_tabled_layouts(
+        &self,
+        entries: &[IdentityEntry],
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let js = &self.js;
+        let mut rows = Vec::new();
+        for entry in entries {
+            let Some(layout) = &entry.layout else {
+                continue;
+            };
+            rows.push(js.array([
+                js.string(&entry.template.to_string()),
+                js.array(entry.atoms.iter().map(|atom| js.string(&atom.to_string()))),
+                self.known_layout(layout, span)?,
+            ]));
+        }
+        Some(self.compose(Composer::SetTabled, vec![js.array(rows)]))
+    }
+
+    /// The layout `composed` composes, of what the code it is composed in holds, its identity
+    /// the program's table's where generic code reads it.
+    pub(super) fn identified_layout(
+        &self,
+        composed: &ComposedLayout,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let layout = self.composed_layout(&composed.recipe, span)?;
+        let Some(identity) = &composed.identity else {
+            return Some(layout);
+        };
+        let atoms = identity
+            .atoms
+            .iter()
+            .map(|atom| self.layout_value(atom, span))
+            .collect::<Option<Vec<_>>>()?;
+        Some(self.compose(
+            Composer::Identified,
+            vec![
+                layout,
+                self.js.string(&identity.template.to_string()),
+                self.js.array(atoms),
+            ],
+        ))
     }
 
     /// The layout `recipe` composes, of what the code it is composed in holds.

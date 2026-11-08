@@ -2,13 +2,15 @@ import { describe, expect, it } from "vitest";
 import { of } from "../src/hash/forwarding.ts";
 import type { Hasher } from "../src/hash/hash.ts";
 import { CloneRandomState, newRandomState } from "../src/hash/random.ts";
-import { cloneDefaultHasher, DefaultHasher, keyedDefaultHasher } from "../src/hash/sip.ts";
+import { cloneDefaultHasher, DebugDefaultHasher, DefaultHasher, keyedDefaultHasher } from "../src/hash/sip.ts";
+import { shown } from "../src/fmt/text.ts";
+import { arrayOf } from "../src/vec/indexing.ts";
 
 /** A hasher that records each `write` and each `write_u32`, as the fixtures' `Recorder` does. */
 function recorder(): { calls: string[]; hasher: Hasher } {
 	const calls: string[] = [];
 	const hasher = of(calls, {
-		write: (target, bytes) => { target.push(`[${bytes.join(", ")}]`); return undefined; },
+		write: (target, bytes) => { target.push(`[${arrayOf(bytes).join(", ")}]`); return undefined; },
 		finish: (target) => BigInt(target.length),
 		writeU32: (target, value) => { target.push(`u32 ${value}`); return undefined; },
 	});
@@ -19,6 +21,10 @@ describe("DefaultHasher", () => {
 	// Each value is what Rust's `DefaultHasher` gives for the same writes.
 	it("hashes nothing as Rust's does", () => {
 		expect(new DefaultHasher().finish()).toBe(15130871412783076140n);
+	});
+
+	it("debugs its private SipHash state as Rust exposes it", () => {
+		expect(shown(new DefaultHasher(), DebugDefaultHasher.fmt)).toBe("DefaultHasher(SipHasher13 { hasher: Hasher { k0: 0, k1: 0, length: 0, state: State { v0: 8317987319222330741, v2: 7816392313619706465, v1: 7237128888997146477, v3: 8387220255154660723 }, tail: 0, ntail: 0, _marker: PhantomData<core::hash::sip::Sip13Rounds> } })");
 	});
 
 	it("hashes integers as their bytes", () => {

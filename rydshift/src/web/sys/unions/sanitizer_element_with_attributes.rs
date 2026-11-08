@@ -7,7 +7,6 @@
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum SanitizerElementWithAttributes {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
     SanitizerElementNamespaceWithAttributes(Box<SanitizerElementNamespaceWithAttributes>),
 }
@@ -34,7 +33,6 @@ impl From<SanitizerElementNamespaceWithAttributes> for SanitizerElementWithAttri
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum SanitizerElement {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
     SanitizerElementNamespace(Box<SanitizerElementNamespace>),
 }
@@ -61,7 +59,6 @@ impl From<SanitizerElementNamespace> for SanitizerElement {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum SanitizerPi {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
     SanitizerProcessingInstruction(Box<SanitizerProcessingInstruction>),
 }
@@ -88,7 +85,6 @@ impl From<SanitizerProcessingInstruction> for SanitizerPi {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum SanitizerAttribute {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
     SanitizerAttributeNamespace(Box<SanitizerAttributeNamespace>),
 }
@@ -115,9 +111,7 @@ impl From<SanitizerAttributeNamespace> for SanitizerAttribute {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum UrnOrConfig {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "FencedFrameConfig"))]
     FencedFrameConfig(FencedFrameConfig),
 }
 
@@ -143,9 +137,7 @@ impl From<FencedFrameConfig> for UrnOrConfig {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum VibratePattern {
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "number"))]
     UnsignedLong(u32),
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "Array"))]
     UnsignedLongSequence(Vec<u32>),
 }
 
@@ -173,9 +165,7 @@ pub enum ImageDataArray {
 #[cfg_attr(rydshift, rydshift_tool::web(union))]
 #[derive(Clone)]
 pub enum TrustedScriptUrlOrString {
-    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "TrustedScriptURL"))]
     TrustedScriptUrl(TrustedScriptUrl),
-    #[cfg_attr(rydshift, rydshift_tool::web(type_of = "string"))]
     String(String),
 }
 
@@ -194,5 +184,31 @@ impl From<String> for TrustedScriptUrlOrString {
 impl From<&str> for TrustedScriptUrlOrString {
     fn from(value: &str) -> Self {
         TrustedScriptUrlOrString::String(value.to_string())
+    }
+}
+
+/// One of the platform's types the union `StringOrSharedWorkerOptions` holds.
+#[cfg_attr(rydshift, rydshift_tool::web(union))]
+#[derive(Clone)]
+pub enum StringOrSharedWorkerOptions {
+    String(String),
+    SharedWorkerOptions(Box<SharedWorkerOptions>),
+}
+
+impl From<String> for StringOrSharedWorkerOptions {
+    fn from(value: String) -> Self {
+        StringOrSharedWorkerOptions::String(value)
+    }
+}
+
+impl From<&str> for StringOrSharedWorkerOptions {
+    fn from(value: &str) -> Self {
+        StringOrSharedWorkerOptions::String(value.to_string())
+    }
+}
+
+impl From<SharedWorkerOptions> for StringOrSharedWorkerOptions {
+    fn from(value: SharedWorkerOptions) -> Self {
+        StringOrSharedWorkerOptions::SharedWorkerOptions(Box::new(value))
     }
 }

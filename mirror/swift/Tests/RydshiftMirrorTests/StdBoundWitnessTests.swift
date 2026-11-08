@@ -25,7 +25,9 @@ private func ends<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ witness
 private func holds<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ item: UInt8, _ witness: Witness.Type)
     throws(Panic) -> Swift.Bool where Witness.Bounded == UInt8
 {
-    try Witness.contains(range, item, Ordered<UInt8>.self, Ordered<UInt8>.self)
+    try Witness.contains(
+        range, item, Ordered<UInt8>.self, Primitive<UInt8>.self, Ordered<UInt8>.self,
+        Primitive<UInt8>.self)
 }
 
 private enum IntListDefault: DefaultWitness {

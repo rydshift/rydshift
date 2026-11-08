@@ -40,7 +40,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 _,
             ) => js.ty_undefined(),
             Type::Std(StdType::Discriminant, _) => self.runtime_type(RuntimeType::Discriminant),
-            Type::Std(StdType::Layout, _) => self.runtime_type(RuntimeType::SortLayout),
+            Type::Std(StdType::Layout, _) => self.runtime_type(RuntimeType::RustLayout),
             Type::Std(StdType::IoError, _) => self.runtime_type(RuntimeType::IoError),
             Type::Std(StdType::IoErrorKind, _) => self.runtime_type(RuntimeType::ErrorKind),
             Type::Std(StdType::IpAddr, _) => self.runtime_type(RuntimeType::IpAddr),
@@ -141,11 +141,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_type_with_arguments(RuntimeType::Range, vec![argument])
             }
             // Each is the value it holds: a `NonZero`, a `Wrapping` and a `Saturating` are their
-            // integer.
+            // integer, and an `UnsafeCell` what only an island changes in place.
+            Type::Std(StdType::Box, arguments)
+                if matches!(arguments.first(), Some(Type::Std(StdType::MaybeUninit, _))) =>
+            {
+                js.ty_unknown()
+            }
             Type::Std(
                 StdType::Box
                 | StdType::MaybeUninit
                 | StdType::ManuallyDrop
+                | StdType::UnsafeCell
                 | StdType::NonZero
                 | StdType::Wrapping
                 | StdType::Saturating,
@@ -214,9 +220,6 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Std(StdType::CharTryFromError, _) => {
                 self.runtime_type(RuntimeType::CharTryFromError)
-            }
-            Type::Std(StdType::TryFromCharError, _) => {
-                self.runtime_type(RuntimeType::TryFromCharError)
             }
             Type::Std(StdType::Duration, _) => self.runtime_type(RuntimeType::Duration),
             Type::Std(StdType::ExitCode, _) => js.ty_number(),
@@ -290,7 +293,10 @@ impl<'a> TsCodegen<'_, 'a> {
             // A shared pointer of a type parameter may hold a trait object, whose vtable
             // travels beside the pointer.
             Type::Std(StdType::Rc, arguments) => {
-                if matches!(arguments.first(), Some(Type::Parameter(_))) {
+                if arguments
+                    .first()
+                    .is_some_and(|argument| self.parameter_maybe_unsized(argument))
+                {
                     self.wrapper_type(RuntimeType::RcValue, arguments)
                 } else {
                     self.wrapper_type(RuntimeType::Rc, arguments)

@@ -1,0 +1,3200 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, Cmp, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter, Remade } from "@rydshift/mirror";
+import { impl0 as impl0_2, drop as drop_2 } from "./kit.ts";
+import type { Loud } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/consumed.rs", 23, 30);
+const panicSite1 = Location.at("tooling/testground/src/consumed.rs", 47, 20);
+const panicSite2 = Location.at("tooling/testground/src/consumed.rs", 59, 17);
+const panicSite3 = Location.at("tooling/testground/src/consumed.rs", 61, 13);
+const panicSite4 = Location.at("tooling/testground/src/consumed.rs", 103, 5);
+const panicSite5 = Location.at("tooling/testground/src/consumed.rs", 129, 51);
+const panicSite6 = Location.at("tooling/testground/src/consumed.rs", 130, 52);
+const panicSite7 = Location.at("tooling/testground/src/consumed.rs", 148, 16);
+const panicSite8 = Location.at("tooling/testground/src/consumed.rs", 149, 17);
+const panicSite9 = Location.at("tooling/testground/src/consumed.rs", 154, 53);
+const panicSite10 = Location.at("tooling/testground/src/consumed.rs", 172, 46);
+const panicSite11 = Location.at("tooling/testground/src/consumed.rs", 179, 48);
+const panicSite12 = Location.at("tooling/testground/src/consumed.rs", 184, 49);
+const panicSite13 = Location.at("tooling/testground/src/consumed.rs", 185, 61);
+const panicSite14 = Location.at("tooling/testground/src/consumed.rs", 232, 13);
+const panicSite15 = Location.at("tooling/testground/src/consumed.rs", 243, 17);
+function dropGlue0(value: Loud): void {
+	drop_2(value);
+}
+function dropGlue1(value: Loud[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue2(value: Names): void {
+	drop(value);
+}
+type Names = {
+	0: string[];
+};
+export function next(self: Names): Option<Loud> {
+	if (Vec.isEmpty(self[0])) {
+		return null;
+	} else {
+		return mirrorSome({ 0: Vec.remove(self[0], IntegerCrossing.narrowHybrid(0), panicSite0) } satisfies Loud);
+	}
+}
+export function drop(self: Names): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(self[0]))] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop names, ", " left\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type First = {
+	0: number | bigint;
+};
+export function sum<I>(iter: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number | bigint>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number | bigint>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number | bigint>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
+}, drop0?: (value: I) => void): First {
+	{
+		let unwound = false;
+		try {
+			const first: number | bigint = Option.unwrapOr(Iter.next(Iter.fromRecordHybrid(iter, dictionary1)), 0);
+			let v!: Arguments;
+			const args: [number | bigint] = [first] satisfies [number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["took ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return { 0: first } satisfies First;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(iter);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(iter);
+				}
+			}
+		}
+	}
+}
+export function sum2<I>(iter: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Loud>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Loud>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Loud>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Loud) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Loud) => void) | undefined;
+}, drop0?: (value: I) => void): First {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return { 0: IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(iter, dictionary1, drop0), dictionary1.Item_drop, panicSite1)) } satisfies First;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			}
+		}
+	}
+}
+type Checked = {
+	0: number | bigint;
+};
+export function product<I>(iter: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number | bigint>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number | bigint>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number | bigint>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
+}, drop0?: (value: I) => void): Checked {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let total: number | bigint = 1;
+			live = false;
+			const iterator: I = iter;
+			{
+				let unwound = false;
+				try {
+					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1)) {
+						const item2: number | bigint = item;
+						if ({
+							...Usize.PartialEq,
+							isEq: true
+						}.eq(item2, 0)) {
+							panicArguments(Fmt.compose(["a zero"], [], []), panicSite2);
+						}
+						total = Usize.mul(total, item2, panicSite3);
+					}
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop0 !== void 0) {
+							drop0(iterator);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop0 !== void 0) {
+							drop0(iterator);
+						}
+					}
+				}
+			}
+			return { 0: total } satisfies Checked;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			}
+		}
+	}
+}
+function louds(names: string[] | SliceMut<string>): Loud[] {
+	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Loud => {
+		return { 0: name } satisfies Loud;
+	}), dropGlue0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Loud",
+		identity: "9a9c959339e2d14ff422fa11ae43a275",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const held: ArrayIter<Loud> = Vec.intoIter<Loud>(names, dropGlue0);
+			let s!: {
+				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = (loud: Loud): number | bigint => {
+						{
+							let unwound = false;
+							try {
+								return IntegerCrossing.wideHybrid(Str.len(loud[0]));
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									dropGlue0(loud);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									dropGlue0(loud);
+								}
+							}
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							Iter.drop(held);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							Iter.drop(held);
+						}
+					}
+				}
+			}
+			return Iter.map(held, s);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue1(names);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue1(names);
+				}
+			}
+		}
+	}
+}
+function summed<S>(names: Loud[], dictionary1: {
+	"sum"<Taken>(iterator: Taken, takenRecord: {
+		readonly next: (iterator: Taken) => Option<number | bigint>;
+		readonly sizeHint?: ((iterator: Taken) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): S;
+}, drop0?: (value: S) => void): S {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary1.sum(lengths(names), {
+				next: (iterator: MapIter<Loud, number | bigint>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: MapIter<Loud, number | bigint>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					});
+				}
+			}, (value: MapIter<Loud, number | bigint>): void => {
+				Iter.drop(value);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(names);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(names);
+				}
+			}
+		}
+	}
+}
+function multiplied<P>(names: Loud[], dictionary1: {
+	"product"<Taken>(iterator: Taken, takenRecord: {
+		readonly next: (iterator: Taken) => Option<number | bigint>;
+		readonly sizeHint?: ((iterator: Taken) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): P;
+}, drop0?: (value: P) => void): P {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary1.product(lengths(names), {
+				next: (iterator: MapIter<Loud, number | bigint>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: MapIter<Loud, number | bigint>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					});
+				}
+			}, (value: MapIter<Loud, number | bigint>): void => {
+				Iter.drop(value);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(names);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(names);
+				}
+			}
+		}
+	}
+}
+function sums(): undefined {
+	const total: number | bigint = Iter.sum(Iter.fromRecordHybrid(lengths(louds(["ab", "cde"] satisfies string[])), {
+		next: (iterator: MapIter<Loud, number | bigint>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<Loud, number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}, (value: MapIter<Loud, number | bigint>): void => {
+		Iter.drop(value);
+	}), Usize);
+	const first: First = impl2.sum(lengths(louds([
+		"xy",
+		"z",
+		"uvw"
+	] satisfies string[])), {
+		next: (iterator: MapIter<Loud, number | bigint>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<Loud, number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		}
+	}, (value: MapIter<Loud, number | bigint>): void => {
+		Iter.drop(value);
+	});
+	const bound: First = summed<First>(louds([
+		"p",
+		"qr",
+		"s"
+	] satisfies string[]), impl2);
+	const stdBound: number | bigint = summed<number | bigint>(louds(["k", "lm"] satisfies string[]), { sum: <Taken>(iterator: Taken, takenRecord: {
+		readonly next: (iterator: Taken) => Option<number | bigint>;
+		readonly sizeHint?: ((iterator: Taken) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): number | bigint => {
+		return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), Usize);
+	} });
+	let v!: Arguments;
+	const args: [number | bigint, number | bigint, number | bigint, number | bigint] = [
+		first[0],
+		bound[0],
+		total,
+		stdBound
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], Usize.Display.fmt),
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Usize.Display.fmt),
+		Fmt.arg(args[3], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"sums ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const product2: Checked = multiplied<Checked>(louds(["ab", "cde"] satisfies string[]), impl4);
+	const stdProduct: number | bigint = multiplied<number | bigint>(louds(["ab", "c"] satisfies string[]), { product: <Taken>(iterator: Taken, takenRecord: {
+		readonly next: (iterator: Taken) => Option<number | bigint>;
+		readonly sizeHint?: ((iterator: Taken) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): number | bigint => {
+		return Iter.product(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), Usize);
+	} });
+	const held: Names = { 0: Vec.made([
+		"m",
+		"no",
+		"pqr"
+	] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Names;
+	let s!: {
+		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
+	}["call"];
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			s = (loud: Loud): number | bigint => {
+				{
+					let unwound = false;
+					try {
+						return IntegerCrossing.wideHybrid(Str.len(loud[0]));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue0(loud);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue0(loud);
+						}
+					}
+				}
+			};
+			live = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue2(held);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue2(held);
+				}
+			}
+		}
+	}
+	const names: First = impl2.sum(Iter.map(Iter.fromRecordHybrid(held, {
+		next: (iterator: Names) => {
+			return next(iterator);
+		},
+		Item_drop: dropGlue0
+	}, dropGlue2), s), {
+		next: (iterator: MapIter<Loud, number | bigint>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<Loud, number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
+		}
+	}, (value: MapIter<Loud, number | bigint>): void => {
+		Iter.drop(value);
+	});
+	const held2: Loud[] = louds(["one", "two"] satisfies string[]);
+	{
+		let unwound3 = false;
+		try {
+			const counted: First = impl3.sum(Vec.iter(held2), {
+				next: (iterator: ArrayIter<Loud>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<Loud>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+						return IntegerCrossing.wideHybrid(crossed10);
+					}, (crossed11) => {
+						return Option.map(crossed11, (crossed12) => {
+							return IntegerCrossing.wideHybrid(crossed12);
+						});
+					});
+				}
+			});
+			let v2!: Arguments;
+			const args3: [number | bigint, number | bigint, number | bigint, number | bigint] = [
+				product2[0],
+				names[0],
+				counted[0],
+				stdProduct
+			] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
+			const args4: Argument[] = [
+				Fmt.arg(args3[0], Usize.Display.fmt),
+				Fmt.arg(args3[3], Usize.Display.fmt),
+				Fmt.arg(args3[1], Usize.Display.fmt),
+				Fmt.arg(args3[2], Usize.Display.fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"products ",
+				" ",
+				" ",
+				" ",
+				"\n"
+			], args4, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v2);
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue1(held2);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue1(held2);
+			}
+		}
+	}
+}
+function kept(loud: Loud, value: number): number {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [string] = [loud[0]] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["kept ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return U32.Add.add(value, 1, panicSite4);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(loud);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(loud);
+			}
+		}
+	}
+}
+function some(value: number): Option<number> {
+	return mirrorSome(value);
+}
+function none(): Option<number> {
+	return null;
+}
+function ok(value: number): Result<number, string> {
+	return mirrorOk(value);
+}
+function err(error: string): Result<number, string> {
+	return mirrorErr(error);
+}
+function closures(): undefined {
+	let v!: Arguments;
+	const s: Option<number> = some(1);
+	let v2!: Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	const capture: Loud = { 0: "map called" } satisfies Loud;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const make = (capture2: Loud): Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((value: number): number => {
+					return U32.Add.add(value, 1, panicSite5);
+				}, (): void => {
+					if (owned) {
+						dropGlue0(capture2);
+					}
+				}), (): Remade<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]> => {
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture2]);
+					return make(made[0]);
+				});
+			};
+			v2 = make(capture);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(capture);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(capture);
+				}
+			}
+		}
+	}
+	const closure: Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = v2;
+	let v3!: Option<number>;
+	{
+		let unwound2 = false;
+		try {
+			v3 = Option.map(s, closure);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Closure.drop(closure);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Closure.drop(closure);
+			}
+		}
+	}
+	const s3: Option<number> = v3;
+	const s2: Option<number> = none();
+	let v4!: Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	const capture3: Loud = { 0: "map uncalled" } satisfies Loud;
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			live2 = false;
+			const make2 = (capture4: Loud): Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> => {
+				let owned2 = true;
+				return Closure.remade(Closure.owning((value2: number): number => {
+					return U32.Add.add(value2, 1, panicSite6);
+				}, (): void => {
+					if (owned2) {
+						dropGlue0(capture4);
+					}
+				}), (): Remade<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]> => {
+					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture4]);
+					return make2(made2[0]);
+				});
+			};
+			v4 = make2(capture3);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live2) {
+					dropGlue0(capture3);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live2) {
+					dropGlue0(capture3);
+				}
+			}
+		}
+	}
+	const closure2: Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = v4;
+	let v5!: Option<number>;
+	{
+		let unwound4 = false;
+		try {
+			v5 = Option.map(s2, closure2);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				Closure.drop(closure2);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				Closure.drop(closure2);
+			}
+		}
+	}
+	const args: [Option<number>, Option<number>] = [s3, v5] satisfies [Option<number>, Option<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const held: Loud = { 0: "and_then moved" } satisfies Loud;
+	let live3 = true;
+	{
+		let unwound50 = false;
+		try {
+			let v6!: Arguments;
+			const s4: Option<number> = some(2);
+			live3 = false;
+			const make3 = (held2: Loud): Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"]> => {
+				let owned3 = true;
+				return Closure.remade(Closure.owning((value3: number): Option<number> => {
+					owned3 = false;
+					return mirrorSome(kept(held2, value3));
+				}, (): void => {
+					if (owned3) {
+						dropGlue0(held2);
+					}
+				}), (): Remade<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+				}["call"]> => {
+					const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([held2]);
+					return make3(made3[0]);
+				});
+			};
+			const closure3: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"]> = make3(held);
+			let v7!: Option<number>;
+			{
+				let unwound5 = false;
+				try {
+					v7 = Option.andThen(s4, closure3);
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						Closure.drop(closure3);
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						Closure.drop(closure3);
+					}
+				}
+			}
+			const args3: [Option<number>] = [v7] satisfies [Option<number>];
+			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+			let v8!: Arguments;
+			const s5: Option<number> = none();
+			let v9!: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"]>;
+			const capture5: Loud = { 0: "or_else called" } satisfies Loud;
+			let live4 = true;
+			{
+				let unwound6 = false;
+				try {
+					live4 = false;
+					const make4 = (capture6: Loud): Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+					}["call"]> => {
+						let owned4 = true;
+						return Closure.remade(Closure.owning((): Option<number> => {
+							return mirrorSome(0);
+						}, (): void => {
+							if (owned4) {
+								dropGlue0(capture6);
+							}
+						}), (): Remade<{
+							"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+						}["call"]> => {
+							const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture6]);
+							return make4(made4[0]);
+						});
+					};
+					v9 = make4(capture5);
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (live4) {
+							dropGlue0(capture5);
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (live4) {
+							dropGlue0(capture5);
+						}
+					}
+				}
+			}
+			const closure4: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"]> = v9;
+			let v10!: Option<number>;
+			{
+				let unwound7 = false;
+				try {
+					v10 = Option.orElse(s5, closure4);
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						Closure.drop(closure4);
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						Closure.drop(closure4);
+					}
+				}
+			}
+			const s7: Option<number> = v10;
+			const s6: Option<number> = some(3);
+			let v11!: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"]>;
+			const capture7: Loud = { 0: "or_else uncalled" } satisfies Loud;
+			let live5 = true;
+			{
+				let unwound8 = false;
+				try {
+					live5 = false;
+					const make5 = (capture8: Loud): Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+					}["call"]> => {
+						let owned5 = true;
+						return Closure.remade(Closure.owning((): Option<number> => {
+							return mirrorSome(0);
+						}, (): void => {
+							if (owned5) {
+								dropGlue0(capture8);
+							}
+						}), (): Remade<{
+							"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+						}["call"]> => {
+							const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture8]);
+							return make5(made5[0]);
+						});
+					};
+					v11 = make5(capture7);
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
+						if (live5) {
+							dropGlue0(capture7);
+						}
+					});
+					throw thrown8;
+				} finally {
+					if (!unwound8) {
+						if (live5) {
+							dropGlue0(capture7);
+						}
+					}
+				}
+			}
+			const closure5: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+			}["call"]> = v11;
+			let v12!: Option<number>;
+			{
+				let unwound9 = false;
+				try {
+					v12 = Option.orElse(s6, closure5);
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
+						Closure.drop(closure5);
+					});
+					throw thrown9;
+				} finally {
+					if (!unwound9) {
+						Closure.drop(closure5);
+					}
+				}
+			}
+			const args5: [Option<number>, Option<number>] = [s7, v12] satisfies [Option<number>, Option<number>];
+			const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args5[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v8 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+			let v13!: Arguments;
+			const s8: Option<number> = some(4);
+			let v14!: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]>;
+			const capture9: Loud = { 0: "filter" } satisfies Loud;
+			let live6 = true;
+			{
+				let unwound10 = false;
+				try {
+					live6 = false;
+					const make6 = (capture10: Loud): Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"]> => {
+						let owned6 = true;
+						return Closure.remade(Closure.owning((value4: number): boolean => {
+							return Cmp.gt(U32.PartialOrd, value4, 1);
+						}, (): void => {
+							if (owned6) {
+								dropGlue0(capture10);
+							}
+						}), (): Remade<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+						}["call"]> => {
+							const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture10]);
+							return make6(made6[0]);
+						});
+					};
+					v14 = make6(capture9);
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						if (live6) {
+							dropGlue0(capture9);
+						}
+					});
+					throw thrown10;
+				} finally {
+					if (!unwound10) {
+						if (live6) {
+							dropGlue0(capture9);
+						}
+					}
+				}
+			}
+			const closure6: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]> = v14;
+			let v15!: Option<number>;
+			{
+				let unwound11 = false;
+				try {
+					v15 = Option.filter(s8, closure6);
+				} catch (thrown11) {
+					unwound11 = true;
+					unwinding(thrown11, () => {
+						Closure.drop(closure6);
+					});
+					throw thrown11;
+				} finally {
+					if (!unwound11) {
+						Closure.drop(closure6);
+					}
+				}
+			}
+			const args7: [Option<number>] = [v15] satisfies [Option<number>];
+			const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v13 = Fmt.compose(["", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v13);
+			let v16!: Arguments;
+			const s9: Option<number> = none();
+			let v17!: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			const capture11: Loud = { 0: "unwrap_or_else called" } satisfies Loud;
+			let live7 = true;
+			{
+				let unwound12 = false;
+				try {
+					live7 = false;
+					const make7 = (capture12: Loud): Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]> => {
+						let owned7 = true;
+						return Closure.remade(Closure.owning((): number => {
+							return 0;
+						}, (): void => {
+							if (owned7) {
+								dropGlue0(capture12);
+							}
+						}), (): Remade<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]> => {
+							const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture12]);
+							return make7(made7[0]);
+						});
+					};
+					v17 = make7(capture11);
+				} catch (thrown12) {
+					unwound12 = true;
+					unwinding(thrown12, () => {
+						if (live7) {
+							dropGlue0(capture11);
+						}
+					});
+					throw thrown12;
+				} finally {
+					if (!unwound12) {
+						if (live7) {
+							dropGlue0(capture11);
+						}
+					}
+				}
+			}
+			const closure7: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = v17;
+			let v18!: number;
+			{
+				let unwound13 = false;
+				try {
+					v18 = Option.unwrapOrElse(s9, closure7, panicSite7);
+				} catch (thrown13) {
+					unwound13 = true;
+					unwinding(thrown13, () => {
+						Closure.drop(closure7);
+					});
+					throw thrown13;
+				} finally {
+					if (!unwound13) {
+						Closure.drop(closure7);
+					}
+				}
+			}
+			const s11: number = v18;
+			const s10: Option<number> = some(5);
+			let v19!: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			const capture13: Loud = { 0: "unwrap_or_else uncalled" } satisfies Loud;
+			let live8 = true;
+			{
+				let unwound14 = false;
+				try {
+					live8 = false;
+					const make8 = (capture14: Loud): Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]> => {
+						let owned8 = true;
+						return Closure.remade(Closure.owning((): number => {
+							return 0;
+						}, (): void => {
+							if (owned8) {
+								dropGlue0(capture14);
+							}
+						}), (): Remade<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]> => {
+							const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture14]);
+							return make8(made8[0]);
+						});
+					};
+					v19 = make8(capture13);
+				} catch (thrown14) {
+					unwound14 = true;
+					unwinding(thrown14, () => {
+						if (live8) {
+							dropGlue0(capture13);
+						}
+					});
+					throw thrown14;
+				} finally {
+					if (!unwound14) {
+						if (live8) {
+							dropGlue0(capture13);
+						}
+					}
+				}
+			}
+			const closure8: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = v19;
+			let v20!: number;
+			{
+				let unwound15 = false;
+				try {
+					v20 = Option.unwrapOrElse(s10, closure8, panicSite8);
+				} catch (thrown15) {
+					unwound15 = true;
+					unwinding(thrown15, () => {
+						Closure.drop(closure8);
+					});
+					throw thrown15;
+				} finally {
+					if (!unwound15) {
+						Closure.drop(closure8);
+					}
+				}
+			}
+			const args9: [number, number] = [s11, v20] satisfies [number, number];
+			const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt), Fmt.arg(args9[1], U32.Display.fmt)] satisfies Argument[];
+			v16 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v16);
+			let v21!: Arguments;
+			const s12: Option<number> = none();
+			let v22!: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			const capture15: Loud = { 0: "ok_or_else" } satisfies Loud;
+			let live9 = true;
+			{
+				let unwound16 = false;
+				try {
+					live9 = false;
+					const make9 = (capture16: Loud): Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]> => {
+						let owned9 = true;
+						return Closure.remade(Closure.owning((): number => {
+							return 1;
+						}, (): void => {
+							if (owned9) {
+								dropGlue0(capture16);
+							}
+						}), (): Remade<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]> => {
+							const made9: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture16]);
+							return make9(made9[0]);
+						});
+					};
+					v22 = make9(capture15);
+				} catch (thrown16) {
+					unwound16 = true;
+					unwinding(thrown16, () => {
+						if (live9) {
+							dropGlue0(capture15);
+						}
+					});
+					throw thrown16;
+				} finally {
+					if (!unwound16) {
+						if (live9) {
+							dropGlue0(capture15);
+						}
+					}
+				}
+			}
+			const closure9: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = v22;
+			let v23!: Result<number, number>;
+			{
+				let unwound17 = false;
+				try {
+					v23 = Option.okOrElse(s12, closure9);
+				} catch (thrown17) {
+					unwound17 = true;
+					unwinding(thrown17, () => {
+						Closure.drop(closure9);
+					});
+					throw thrown17;
+				} finally {
+					if (!unwound17) {
+						Closure.drop(closure9);
+					}
+				}
+			}
+			const args11: [Result<number, number>] = [v23] satisfies [Result<number, number>];
+			const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(U32.Debug, I32.Debug).fmt)] satisfies Argument[];
+			v21 = Fmt.compose(["", "\n"], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v21);
+			let v24!: Arguments;
+			const s13: Option<number> = some(6);
+			let v25!: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			const capture17: Loud = { 0: "map_or" } satisfies Loud;
+			let live10 = true;
+			{
+				let unwound18 = false;
+				try {
+					live10 = false;
+					const make10 = (capture18: Loud): Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]> => {
+						let owned10 = true;
+						return Closure.remade(Closure.owning((value5: number): number => {
+							return U32.Add.add(value5, 1, panicSite9);
+						}, (): void => {
+							if (owned10) {
+								dropGlue0(capture18);
+							}
+						}), (): Remade<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]> => {
+							const made10: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture18]);
+							return make10(made10[0]);
+						});
+					};
+					v25 = make10(capture17);
+				} catch (thrown18) {
+					unwound18 = true;
+					unwinding(thrown18, () => {
+						if (live10) {
+							dropGlue0(capture17);
+						}
+					});
+					throw thrown18;
+				} finally {
+					if (!unwound18) {
+						if (live10) {
+							dropGlue0(capture17);
+						}
+					}
+				}
+			}
+			const closure10: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = v25;
+			let v26!: number;
+			{
+				let unwound19 = false;
+				try {
+					v26 = Option.mapOr(s13, 0, closure10);
+				} catch (thrown19) {
+					unwound19 = true;
+					unwinding(thrown19, () => {
+						Closure.drop(closure10);
+					});
+					throw thrown19;
+				} finally {
+					if (!unwound19) {
+						Closure.drop(closure10);
+					}
+				}
+			}
+			const args13: [number] = [v26] satisfies [number];
+			const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
+			v24 = Fmt.compose(["", "\n"], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v24);
+			let v27!: Arguments;
+			const s14: Option<number> = some(7);
+			let v28!: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]>;
+			const capture19: Loud = { 0: "is_some_and" } satisfies Loud;
+			let live11 = true;
+			{
+				let unwound20 = false;
+				try {
+					live11 = false;
+					const make11 = (capture20: Loud): Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"]> => {
+						let owned11 = true;
+						return Closure.remade(Closure.owning((value6: number): boolean => {
+							return Cmp.gt(U32.PartialOrd, value6, 1);
+						}, (): void => {
+							if (owned11) {
+								dropGlue0(capture20);
+							}
+						}), (): Remade<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+						}["call"]> => {
+							const made11: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture20]);
+							return make11(made11[0]);
+						});
+					};
+					v28 = make11(capture19);
+				} catch (thrown20) {
+					unwound20 = true;
+					unwinding(thrown20, () => {
+						if (live11) {
+							dropGlue0(capture19);
+						}
+					});
+					throw thrown20;
+				} finally {
+					if (!unwound20) {
+						if (live11) {
+							dropGlue0(capture19);
+						}
+					}
+				}
+			}
+			const closure11: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]> = v28;
+			let v29!: boolean;
+			{
+				let unwound21 = false;
+				try {
+					v29 = Option.isSomeAnd(s14, closure11);
+				} catch (thrown21) {
+					unwound21 = true;
+					unwinding(thrown21, () => {
+						Closure.drop(closure11);
+					});
+					throw thrown21;
+				} finally {
+					if (!unwound21) {
+						Closure.drop(closure11);
+					}
+				}
+			}
+			const s16: boolean = v29;
+			const s15: Option<number> = none();
+			let v30!: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]>;
+			const capture21: Loud = { 0: "is_none_or" } satisfies Loud;
+			let live12 = true;
+			{
+				let unwound22 = false;
+				try {
+					live12 = false;
+					const make12 = (capture22: Loud): Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"]> => {
+						let owned12 = true;
+						return Closure.remade(Closure.owning((value7: number): boolean => {
+							return Cmp.gt(U32.PartialOrd, value7, 1);
+						}, (): void => {
+							if (owned12) {
+								dropGlue0(capture22);
+							}
+						}), (): Remade<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+						}["call"]> => {
+							const made12: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture22]);
+							return make12(made12[0]);
+						});
+					};
+					v30 = make12(capture21);
+				} catch (thrown22) {
+					unwound22 = true;
+					unwinding(thrown22, () => {
+						if (live12) {
+							dropGlue0(capture21);
+						}
+					});
+					throw thrown22;
+				} finally {
+					if (!unwound22) {
+						if (live12) {
+							dropGlue0(capture21);
+						}
+					}
+				}
+			}
+			const closure12: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]> = v30;
+			let v31!: boolean;
+			{
+				let unwound23 = false;
+				try {
+					v31 = Option.isNoneOr(s15, closure12);
+				} catch (thrown23) {
+					unwound23 = true;
+					unwinding(thrown23, () => {
+						Closure.drop(closure12);
+					});
+					throw thrown23;
+				} finally {
+					if (!unwound23) {
+						Closure.drop(closure12);
+					}
+				}
+			}
+			const args15: [boolean, boolean] = [s16, v31] satisfies [boolean, boolean];
+			const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt), Fmt.arg(args15[1], Bool.Display.fmt)] satisfies Argument[];
+			v27 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v27);
+			let slot: Option<number> = null;
+			let v32!: Arguments;
+			const s17: Ref<Option<number>> = ref(() => {
+				return slot;
+			}, (value8: Option<number>) => {
+				slot = value8;
+			});
+			let v33!: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			const capture23: Loud = { 0: "get_or_insert_with" } satisfies Loud;
+			let live13 = true;
+			{
+				let unwound24 = false;
+				try {
+					live13 = false;
+					const make13 = (capture24: Loud): Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]> => {
+						let owned13 = true;
+						return Closure.remade(Closure.owning((): number => {
+							return 0;
+						}, (): void => {
+							if (owned13) {
+								dropGlue0(capture24);
+							}
+						}), (): Remade<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]> => {
+							const made13: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture24]);
+							return make13(made13[0]);
+						});
+					};
+					v33 = make13(capture23);
+				} catch (thrown24) {
+					unwound24 = true;
+					unwinding(thrown24, () => {
+						if (live13) {
+							dropGlue0(capture23);
+						}
+					});
+					throw thrown24;
+				} finally {
+					if (!unwound24) {
+						if (live13) {
+							dropGlue0(capture23);
+						}
+					}
+				}
+			}
+			const closure13: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = v33;
+			let v34!: Ref<number>;
+			{
+				let unwound25 = false;
+				try {
+					v34 = Option.getOrInsertWith(s17, closure13, true);
+				} catch (thrown25) {
+					unwound25 = true;
+					unwinding(thrown25, () => {
+						Closure.drop(closure13);
+					});
+					throw thrown25;
+				} finally {
+					if (!unwound25) {
+						Closure.drop(closure13);
+					}
+				}
+			}
+			const args17: [Ref<number>] = [v34] satisfies [Ref<number>];
+			const args18: Argument[] = [Fmt.arg(args17[0], RustString.unspecialized(RefRecord.fmt(U32.Display)).fmt)] satisfies Argument[];
+			v32 = Fmt.compose(["", "\n"], args18, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v32);
+			let slot2: Option<number> = mirrorSome(8);
+			let v35!: Arguments;
+			const s18: Ref<Option<number>> = ref(() => {
+				return slot2;
+			}, (value9: Option<number>) => {
+				slot2 = value9;
+			});
+			let v36!: Remade<{
+				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]>;
+			const capture25: Loud = { 0: "take_if" } satisfies Loud;
+			let live14 = true;
+			{
+				let unwound26 = false;
+				try {
+					live14 = false;
+					const make14 = (capture26: Loud): Remade<{
+						"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
+					}["call"]> => {
+						let owned14 = true;
+						return Closure.remade(Closure.owning((value10: Ref<number>): boolean => {
+							return Cmp.gt(U32.PartialOrd, value10.v, 1);
+						}, (): void => {
+							if (owned14) {
+								dropGlue0(capture26);
+							}
+						}), (): Remade<{
+							"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
+						}["call"]> => {
+							const made14: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture26]);
+							return make14(made14[0]);
+						});
+					};
+					v36 = make14(capture25);
+				} catch (thrown26) {
+					unwound26 = true;
+					unwinding(thrown26, () => {
+						if (live14) {
+							dropGlue0(capture25);
+						}
+					});
+					throw thrown26;
+				} finally {
+					if (!unwound26) {
+						if (live14) {
+							dropGlue0(capture25);
+						}
+					}
+				}
+			}
+			const closure14: Remade<{
+				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
+			}["call"]> = v36;
+			let v37!: Option<number>;
+			{
+				let unwound27 = false;
+				try {
+					v37 = Option.takeIf(s18, closure14, true);
+				} catch (thrown27) {
+					unwound27 = true;
+					unwinding(thrown27, () => {
+						Closure.drop(closure14);
+					});
+					throw thrown27;
+				} finally {
+					if (!unwound27) {
+						Closure.drop(closure14);
+					}
+				}
+			}
+			const args19: [Option<number>] = [v37] satisfies [Option<number>];
+			const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v35 = Fmt.compose(["", "\n"], args20, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v35);
+			let v38!: Arguments;
+			const s19: Option<number> = some(9);
+			let v39!: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			const capture27: Loud = { 0: "default uncalled" } satisfies Loud;
+			let live15 = true;
+			{
+				let unwound28 = false;
+				try {
+					live15 = false;
+					const make15 = (capture28: Loud): Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]> => {
+						let owned15 = true;
+						return Closure.remade(Closure.owning((): number => {
+							return 0;
+						}, (): void => {
+							if (owned15) {
+								dropGlue0(capture28);
+							}
+						}), (): Remade<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]> => {
+							const made15: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture28]);
+							return make15(made15[0]);
+						});
+					};
+					v39 = make15(capture27);
+				} catch (thrown28) {
+					unwound28 = true;
+					unwinding(thrown28, () => {
+						if (live15) {
+							dropGlue0(capture27);
+						}
+					});
+					throw thrown28;
+				} finally {
+					if (!unwound28) {
+						if (live15) {
+							dropGlue0(capture27);
+						}
+					}
+				}
+			}
+			const s20: Option<number> = s19;
+			const held3: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = v39;
+			let s21!: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			let live17 = true;
+			{
+				let unwound30 = false;
+				try {
+					let v40!: Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>;
+					const capture29: Loud = { 0: "mapped called" } satisfies Loud;
+					let live16 = true;
+					{
+						let unwound29 = false;
+						try {
+							live16 = false;
+							const make16 = (capture30: Loud): Remade<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]> => {
+								let owned16 = true;
+								return Closure.remade(Closure.owning((value11: number): number => {
+									return U32.Add.add(value11, 1, panicSite10);
+								}, (): void => {
+									if (owned16) {
+										dropGlue0(capture30);
+									}
+								}), (): Remade<{
+									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								}["call"]> => {
+									const made16: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture30]);
+									return make16(made16[0]);
+								});
+							};
+							v40 = make16(capture29);
+						} catch (thrown29) {
+							unwound29 = true;
+							unwinding(thrown29, () => {
+								if (live16) {
+									dropGlue0(capture29);
+								}
+							});
+							throw thrown29;
+						} finally {
+							if (!unwound29) {
+								if (live16) {
+									dropGlue0(capture29);
+								}
+							}
+						}
+					}
+					s21 = v40;
+					live17 = false;
+				} catch (thrown30) {
+					unwound30 = true;
+					unwinding(thrown30, () => {
+						if (live17) {
+							Closure.drop(held3);
+						}
+					});
+					throw thrown30;
+				} finally {
+					if (!unwound30) {
+						if (live17) {
+							Closure.drop(held3);
+						}
+					}
+				}
+			}
+			const closure15: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = held3;
+			const closure16: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = s21;
+			let v41!: number;
+			{
+				let unwound31 = false;
+				try {
+					v41 = Option.mapOrElse(s20, closure15, closure16);
+				} catch (thrown31) {
+					unwound31 = true;
+					unwinding(thrown31, () => {
+						let failure!: unknown;
+						try {
+							Closure.drop(closure15);
+						} catch (error) {
+							failure = continued(failure, error);
+						}
+						try {
+							Closure.drop(closure16);
+						} catch (error2) {
+							failure = continued(failure, error2);
+						}
+						if (failure !== void 0) {
+							throw continueUnwinding(failure);
+						}
+					});
+					throw thrown31;
+				} finally {
+					if (!unwound31) {
+						let failure!: unknown;
+						try {
+							Closure.drop(closure15);
+						} catch (error) {
+							failure = continued(failure, error);
+						}
+						try {
+							Closure.drop(closure16);
+						} catch (error2) {
+							failure = continued(failure, error2);
+						}
+						if (failure !== void 0) {
+							throw continueUnwinding(failure);
+						}
+					}
+				}
+			}
+			const args21: [number] = [v41] satisfies [number];
+			const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt)] satisfies Argument[];
+			v38 = Fmt.compose(["", "\n"], args22, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v38);
+			let v42!: Arguments;
+			const s22: Option<number> = none();
+			let v43!: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			const capture31: Loud = { 0: "default called" } satisfies Loud;
+			let live18 = true;
+			{
+				let unwound32 = false;
+				try {
+					live18 = false;
+					const make17 = (capture32: Loud): Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]> => {
+						let owned17 = true;
+						return Closure.remade(Closure.owning((): number => {
+							return 0;
+						}, (): void => {
+							if (owned17) {
+								dropGlue0(capture32);
+							}
+						}), (): Remade<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]> => {
+							const made17: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture32]);
+							return make17(made17[0]);
+						});
+					};
+					v43 = make17(capture31);
+				} catch (thrown32) {
+					unwound32 = true;
+					unwinding(thrown32, () => {
+						if (live18) {
+							dropGlue0(capture31);
+						}
+					});
+					throw thrown32;
+				} finally {
+					if (!unwound32) {
+						if (live18) {
+							dropGlue0(capture31);
+						}
+					}
+				}
+			}
+			const s23: Option<number> = s22;
+			const held4: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = v43;
+			let s24!: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			let live20 = true;
+			{
+				let unwound34 = false;
+				try {
+					let v44!: Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>;
+					const capture33: Loud = { 0: "mapped uncalled" } satisfies Loud;
+					let live19 = true;
+					{
+						let unwound33 = false;
+						try {
+							live19 = false;
+							const make18 = (capture34: Loud): Remade<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]> => {
+								let owned18 = true;
+								return Closure.remade(Closure.owning((value12: number): number => {
+									return U32.Add.add(value12, 1, panicSite11);
+								}, (): void => {
+									if (owned18) {
+										dropGlue0(capture34);
+									}
+								}), (): Remade<{
+									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								}["call"]> => {
+									const made18: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture34]);
+									return make18(made18[0]);
+								});
+							};
+							v44 = make18(capture33);
+						} catch (thrown33) {
+							unwound33 = true;
+							unwinding(thrown33, () => {
+								if (live19) {
+									dropGlue0(capture33);
+								}
+							});
+							throw thrown33;
+						} finally {
+							if (!unwound33) {
+								if (live19) {
+									dropGlue0(capture33);
+								}
+							}
+						}
+					}
+					s24 = v44;
+					live20 = false;
+				} catch (thrown34) {
+					unwound34 = true;
+					unwinding(thrown34, () => {
+						if (live20) {
+							Closure.drop(held4);
+						}
+					});
+					throw thrown34;
+				} finally {
+					if (!unwound34) {
+						if (live20) {
+							Closure.drop(held4);
+						}
+					}
+				}
+			}
+			const closure17: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = held4;
+			const closure18: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = s24;
+			let v45!: number;
+			{
+				let unwound35 = false;
+				try {
+					v45 = Option.mapOrElse(s23, closure17, closure18);
+				} catch (thrown35) {
+					unwound35 = true;
+					unwinding(thrown35, () => {
+						let failure2!: unknown;
+						try {
+							Closure.drop(closure17);
+						} catch (error3) {
+							failure2 = continued(failure2, error3);
+						}
+						try {
+							Closure.drop(closure18);
+						} catch (error4) {
+							failure2 = continued(failure2, error4);
+						}
+						if (failure2 !== void 0) {
+							throw continueUnwinding(failure2);
+						}
+					});
+					throw thrown35;
+				} finally {
+					if (!unwound35) {
+						let failure2!: unknown;
+						try {
+							Closure.drop(closure17);
+						} catch (error3) {
+							failure2 = continued(failure2, error3);
+						}
+						try {
+							Closure.drop(closure18);
+						} catch (error4) {
+							failure2 = continued(failure2, error4);
+						}
+						if (failure2 !== void 0) {
+							throw continueUnwinding(failure2);
+						}
+					}
+				}
+			}
+			const args23: [number] = [v45] satisfies [number];
+			const args24: Argument[] = [Fmt.arg(args23[0], U32.Display.fmt)] satisfies Argument[];
+			v42 = Fmt.compose(["", "\n"], args24, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v42);
+			let v46!: Arguments;
+			const s25: Result<number, string> = ok(1);
+			let v47!: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			const capture35: Loud = { 0: "result map" } satisfies Loud;
+			let live21 = true;
+			{
+				let unwound36 = false;
+				try {
+					live21 = false;
+					const make19 = (capture36: Loud): Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]> => {
+						let owned19 = true;
+						return Closure.remade(Closure.owning((value13: number): number => {
+							return U32.Add.add(value13, 1, panicSite12);
+						}, (): void => {
+							if (owned19) {
+								dropGlue0(capture36);
+							}
+						}), (): Remade<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]> => {
+							const made19: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture36]);
+							return make19(made19[0]);
+						});
+					};
+					v47 = make19(capture35);
+				} catch (thrown36) {
+					unwound36 = true;
+					unwinding(thrown36, () => {
+						if (live21) {
+							dropGlue0(capture35);
+						}
+					});
+					throw thrown36;
+				} finally {
+					if (!unwound36) {
+						if (live21) {
+							dropGlue0(capture35);
+						}
+					}
+				}
+			}
+			const closure19: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = v47;
+			let v48!: Result<number, string>;
+			{
+				let unwound37 = false;
+				try {
+					v48 = Result.map(s25, closure19);
+				} catch (thrown37) {
+					unwound37 = true;
+					unwinding(thrown37, () => {
+						Closure.drop(closure19);
+					});
+					throw thrown37;
+				} finally {
+					if (!unwound37) {
+						Closure.drop(closure19);
+					}
+				}
+			}
+			const s27: Result<number, string> = v48;
+			const s26: Result<number, string> = err("e");
+			let v49!: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			const capture37: Loud = { 0: "result map uncalled" } satisfies Loud;
+			let live22 = true;
+			{
+				let unwound38 = false;
+				try {
+					live22 = false;
+					const make20 = (capture38: Loud): Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]> => {
+						let owned20 = true;
+						return Closure.remade(Closure.owning((value14: number): number => {
+							return U32.Add.add(value14, 1, panicSite13);
+						}, (): void => {
+							if (owned20) {
+								dropGlue0(capture38);
+							}
+						}), (): Remade<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]> => {
+							const made20: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture38]);
+							return make20(made20[0]);
+						});
+					};
+					v49 = make20(capture37);
+				} catch (thrown38) {
+					unwound38 = true;
+					unwinding(thrown38, () => {
+						if (live22) {
+							dropGlue0(capture37);
+						}
+					});
+					throw thrown38;
+				} finally {
+					if (!unwound38) {
+						if (live22) {
+							dropGlue0(capture37);
+						}
+					}
+				}
+			}
+			const closure20: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = v49;
+			let v50!: Result<number, string>;
+			{
+				let unwound39 = false;
+				try {
+					v50 = Result.map(s26, closure20);
+				} catch (thrown39) {
+					unwound39 = true;
+					unwinding(thrown39, () => {
+						Closure.drop(closure20);
+					});
+					throw thrown39;
+				} finally {
+					if (!unwound39) {
+						Closure.drop(closure20);
+					}
+				}
+			}
+			const args25: [Result<number, string>, Result<number, string>] = [s27, v50] satisfies [Result<number, string>, Result<number, string>];
+			const args26: Argument[] = [Fmt.arg(args25[0], Result.Debug(U32.Debug, Str.Debug).fmt), Fmt.arg(args25[1], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
+			v46 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args26, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v46);
+			let v51!: Arguments;
+			const s28: Result<number, string> = err("e");
+			let v52!: Remade<{
+				"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+			}["call"]>;
+			const capture39: Loud = { 0: "map_err" } satisfies Loud;
+			let live23 = true;
+			{
+				let unwound40 = false;
+				try {
+					live23 = false;
+					const make21 = (capture40: Loud): Remade<{
+						"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+					}["call"]> => {
+						let owned21 = true;
+						return Closure.remade(Closure.owning((error5: string): number | bigint => {
+							return IntegerCrossing.wideHybrid(Str.len(error5));
+						}, (): void => {
+							if (owned21) {
+								dropGlue0(capture40);
+							}
+						}), (): Remade<{
+							"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+						}["call"]> => {
+							const made21: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture40]);
+							return make21(made21[0]);
+						});
+					};
+					v52 = make21(capture39);
+				} catch (thrown40) {
+					unwound40 = true;
+					unwinding(thrown40, () => {
+						if (live23) {
+							dropGlue0(capture39);
+						}
+					});
+					throw thrown40;
+				} finally {
+					if (!unwound40) {
+						if (live23) {
+							dropGlue0(capture39);
+						}
+					}
+				}
+			}
+			const closure21: Remade<{
+				"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+			}["call"]> = v52;
+			let v53!: Result<number, number | bigint>;
+			{
+				let unwound41 = false;
+				try {
+					v53 = Result.mapErr(s28, closure21);
+				} catch (thrown41) {
+					unwound41 = true;
+					unwinding(thrown41, () => {
+						Closure.drop(closure21);
+					});
+					throw thrown41;
+				} finally {
+					if (!unwound41) {
+						Closure.drop(closure21);
+					}
+				}
+			}
+			const args27: [Result<number, number | bigint>] = [v53] satisfies [Result<number, number | bigint>];
+			const args28: Argument[] = [Fmt.arg(args27[0], Result.Debug(U32.Debug, Usize.Debug).fmt)] satisfies Argument[];
+			v51 = Fmt.compose(["", "\n"], args28, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v51);
+			const held5: Loud = { 0: "result and_then moved" } satisfies Loud;
+			let live24 = true;
+			{
+				let unwound49 = false;
+				try {
+					let v54!: Arguments;
+					const s29: Result<number, string> = ok(2);
+					live24 = false;
+					const make22 = (held6: Loud): Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): Result<number, string>;
+					}["call"]> => {
+						let owned22 = true;
+						return Closure.remade(Closure.owning((value15: number): Result<number, string> => {
+							owned22 = false;
+							return mirrorOk(kept(held6, value15));
+						}, (): void => {
+							if (owned22) {
+								dropGlue0(held6);
+							}
+						}), (): Remade<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): Result<number, string>;
+						}["call"]> => {
+							const made22: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([held6]);
+							return make22(made22[0]);
+						});
+					};
+					const closure22: Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): Result<number, string>;
+					}["call"]> = make22(held5);
+					let v55!: Result<number, string>;
+					{
+						let unwound42 = false;
+						try {
+							v55 = Result.andThen(s29, closure22);
+						} catch (thrown42) {
+							unwound42 = true;
+							unwinding(thrown42, () => {
+								Closure.drop(closure22);
+							});
+							throw thrown42;
+						} finally {
+							if (!unwound42) {
+								Closure.drop(closure22);
+							}
+						}
+					}
+					const args29: [Result<number, string>] = [v55] satisfies [Result<number, string>];
+					const args30: Argument[] = [Fmt.arg(args29[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
+					v54 = Fmt.compose(["", "\n"], args30, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v54);
+					let v56!: Arguments;
+					const s30: Result<number, string> = err("e");
+					let v57!: Remade<{
+						"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, string>;
+					}["call"]>;
+					const capture41: Loud = { 0: "result or_else" } satisfies Loud;
+					let live25 = true;
+					{
+						let unwound43 = false;
+						try {
+							live25 = false;
+							const make23 = (capture42: Loud): Remade<{
+								"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, string>;
+							}["call"]> => {
+								let owned23 = true;
+								return Closure.remade(Closure.owning((_error: string): Result<number, string> => {
+									return mirrorOk(0);
+								}, (): void => {
+									if (owned23) {
+										dropGlue0(capture42);
+									}
+								}), (): Remade<{
+									"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, string>;
+								}["call"]> => {
+									const made23: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture42]);
+									return make23(made23[0]);
+								});
+							};
+							v57 = make23(capture41);
+						} catch (thrown43) {
+							unwound43 = true;
+							unwinding(thrown43, () => {
+								if (live25) {
+									dropGlue0(capture41);
+								}
+							});
+							throw thrown43;
+						} finally {
+							if (!unwound43) {
+								if (live25) {
+									dropGlue0(capture41);
+								}
+							}
+						}
+					}
+					const closure23: Remade<{
+						"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, string>;
+					}["call"]> = v57;
+					let v58!: Result<number, string>;
+					{
+						let unwound44 = false;
+						try {
+							v58 = Result.orElse(s30, closure23);
+						} catch (thrown44) {
+							unwound44 = true;
+							unwinding(thrown44, () => {
+								Closure.drop(closure23);
+							});
+							throw thrown44;
+						} finally {
+							if (!unwound44) {
+								Closure.drop(closure23);
+							}
+						}
+					}
+					const args31: [Result<number, string>] = [v58] satisfies [Result<number, string>];
+					const args32: Argument[] = [Fmt.arg(args31[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
+					v56 = Fmt.compose(["", "\n"], args32, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v56);
+					let v59!: Arguments;
+					let v60!: Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>;
+					const capture43: Loud = { 0: "then" } satisfies Loud;
+					let live26 = true;
+					{
+						let unwound45 = false;
+						try {
+							live26 = false;
+							const make24 = (capture44: Loud): Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]> => {
+								let owned24 = true;
+								return Closure.remade(Closure.owning((): number => {
+									return 1;
+								}, (): void => {
+									if (owned24) {
+										dropGlue0(capture44);
+									}
+								}), (): Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]> => {
+									const made24: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture44]);
+									return make24(made24[0]);
+								});
+							};
+							v60 = make24(capture43);
+						} catch (thrown45) {
+							unwound45 = true;
+							unwinding(thrown45, () => {
+								if (live26) {
+									dropGlue0(capture43);
+								}
+							});
+							throw thrown45;
+						} finally {
+							if (!unwound45) {
+								if (live26) {
+									dropGlue0(capture43);
+								}
+							}
+						}
+					}
+					const closure24: Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]> = v60;
+					let v61!: Option<number>;
+					{
+						let unwound46 = false;
+						try {
+							v61 = Option.boolThen(true, closure24);
+						} catch (thrown46) {
+							unwound46 = true;
+							unwinding(thrown46, () => {
+								Closure.drop(closure24);
+							});
+							throw thrown46;
+						} finally {
+							if (!unwound46) {
+								Closure.drop(closure24);
+							}
+						}
+					}
+					const s31: Option<number> = v61;
+					let v62!: Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>;
+					const capture45: Loud = { 0: "then uncalled" } satisfies Loud;
+					let live27 = true;
+					{
+						let unwound47 = false;
+						try {
+							live27 = false;
+							const make25 = (capture46: Loud): Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]> => {
+								let owned25 = true;
+								return Closure.remade(Closure.owning((): number => {
+									return 1;
+								}, (): void => {
+									if (owned25) {
+										dropGlue0(capture46);
+									}
+								}), (): Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]> => {
+									const made25: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture46]);
+									return make25(made25[0]);
+								});
+							};
+							v62 = make25(capture45);
+						} catch (thrown47) {
+							unwound47 = true;
+							unwinding(thrown47, () => {
+								if (live27) {
+									dropGlue0(capture45);
+								}
+							});
+							throw thrown47;
+						} finally {
+							if (!unwound47) {
+								if (live27) {
+									dropGlue0(capture45);
+								}
+							}
+						}
+					}
+					const closure25: Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]> = v62;
+					let v63!: Option<number>;
+					{
+						let unwound48 = false;
+						try {
+							v63 = Option.boolThen(false, closure25);
+						} catch (thrown48) {
+							unwound48 = true;
+							unwinding(thrown48, () => {
+								Closure.drop(closure25);
+							});
+							throw thrown48;
+						} finally {
+							if (!unwound48) {
+								Closure.drop(closure25);
+							}
+						}
+					}
+					const args33: [Option<number>, Option<number>] = [s31, v63] satisfies [Option<number>, Option<number>];
+					const args34: Argument[] = [Fmt.arg(args33[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args33[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+					v59 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args34, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v59);
+					return;
+				} catch (thrown49) {
+					unwound49 = true;
+					unwinding(thrown49, () => {
+						if (live24) {
+							dropGlue0(held5);
+						}
+					});
+					throw thrown49;
+				} finally {
+					if (!unwound49) {
+						if (live24) {
+							dropGlue0(held5);
+						}
+					}
+				}
+			}
+		} catch (thrown50) {
+			unwound50 = true;
+			unwinding(thrown50, () => {
+				if (live3) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown50;
+		} finally {
+			if (!unwound50) {
+				if (live3) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+}
+export function consume<
+	Self,
+	Value
+>(value: Value, dictionary2: DynBound<Self, {
+	"consume"(arg0: Value): undefined;
+}, {
+	"consume"(arg0: Value): undefined;
+}>, drop0?: (value: Self) => void, drop1?: (value: Value) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			if (drop1 !== void 0) {
+				drop1(value);
+			}
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	sums();
+	closures();
+	consume<undefined, Loud>({ 0: "parameter" } satisfies Loud, impl5, void 0, dropGlue0);
+	print(Fmt.compose(["done\n"], [], []));
+	return;
+}
+export function panicCaseProductHoldingIterator(): undefined {
+	const held: Names = { 0: Vec.made([
+		"ab",
+		"",
+		"cd"
+	] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Names;
+	let s!: {
+		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
+	}["call"];
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			s = (loud: Loud): number | bigint => {
+				{
+					let unwound = false;
+					try {
+						return IntegerCrossing.wideHybrid(Str.len(loud[0]));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue0(loud);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue0(loud);
+						}
+					}
+				}
+			};
+			live = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue2(held);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue2(held);
+				}
+			}
+		}
+	}
+	const product2: Checked = impl4.product(Iter.map(Iter.fromRecordHybrid(held, {
+		next: (iterator: Names) => {
+			return next(iterator);
+		},
+		Item_drop: dropGlue0
+	}, dropGlue2), s), {
+		next: (iterator: MapIter<Loud, number | bigint>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<Loud, number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}, (value: MapIter<Loud, number | bigint>): void => {
+		Iter.drop(value);
+	});
+	let v!: Arguments;
+	const args: [number | bigint] = [product2[0]] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["product ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseMapClosure(): undefined {
+	const s: Option<number> = some(1);
+	let v!: Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	const capture: Loud = { 0: "panicking map" } satisfies Loud;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const make = (capture2: Loud): Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((value: number): number => {
+					if (Cmp.gt(U32.PartialOrd, value, 0)) {
+						panicArguments(Fmt.compose(["map panics"], [], []), panicSite14);
+					}
+					return value;
+				}, (): void => {
+					if (owned) {
+						dropGlue0(capture2);
+					}
+				}), (): Remade<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]> => {
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture2]);
+					return make(made[0]);
+				});
+			};
+			v = make(capture);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(capture);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(capture);
+				}
+			}
+		}
+	}
+	const closure: Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = v;
+	let v2!: Option<number>;
+	{
+		let unwound2 = false;
+		try {
+			v2 = Option.map(s, closure);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Closure.drop(closure);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Closure.drop(closure);
+			}
+		}
+	}
+	return;
+}
+export function panicCaseUncalledClosureThenPanic(): undefined {
+	const s: Option<number> = some(1);
+	let v!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	const capture: Loud = { 0: "left uncalled" } satisfies Loud;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const make = (capture2: Loud): Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((): number => {
+					return 0;
+				}, (): void => {
+					if (owned) {
+						dropGlue0(capture2);
+					}
+				}), (): Remade<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]> => {
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture2]);
+					return make(made[0]);
+				});
+			};
+			v = make(capture);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(capture);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(capture);
+				}
+			}
+		}
+	}
+	const s2: Option<number> = s;
+	const held: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = v;
+	let s3!: Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let live3 = true;
+	{
+		let unwound3 = false;
+		try {
+			let v2!: Remade<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			const capture3: Loud = { 0: "panics" } satisfies Loud;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					live2 = false;
+					const make2 = (capture4: Loud): Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]> => {
+						let owned2 = true;
+						return Closure.remade(Closure.owning((value: number): number => {
+							if (Cmp.gt(U32.PartialOrd, value, 0)) {
+								panicArguments(Fmt.compose(["mapped panics"], [], []), panicSite15);
+							}
+							return value;
+						}, (): void => {
+							if (owned2) {
+								dropGlue0(capture4);
+							}
+						}), (): Remade<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]> => {
+							const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture4]);
+							return make2(made2[0]);
+						});
+					};
+					v2 = make2(capture3);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(capture3);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(capture3);
+						}
+					}
+				}
+			}
+			s3 = v2;
+			live3 = false;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live3) {
+					Closure.drop(held);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live3) {
+					Closure.drop(held);
+				}
+			}
+		}
+	}
+	const closure: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = held;
+	const closure2: Remade<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = s3;
+	let v3!: number;
+	{
+		let unwound4 = false;
+		try {
+			v3 = Option.mapOrElse(s2, closure, closure2);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				let failure!: unknown;
+				try {
+					Closure.drop(closure);
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					Closure.drop(closure2);
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				let failure!: unknown;
+				try {
+					Closure.drop(closure);
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					Closure.drop(closure2);
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
+		}
+	}
+	return;
+}
+export const impl0 = {
+	next: (arg0: Names | Ref<Names>) => {
+		return next(deref(arg0));
+	},
+	Item_drop: dropGlue0
+};
+export const impl2 = { sum: <I>(arg0: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number | bigint>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number | bigint>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number | bigint>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
+}, drop0?: (value: I) => void): First => {
+	return sum(arg0, dictionary1, drop0);
+} };
+export const impl3 = { sum: <I>(arg0: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Loud>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Loud>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Loud>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Loud) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Loud) => void) | undefined;
+}, drop0?: (value: I) => void): First => {
+	return sum2(arg0, dictionary1, drop0);
+} };
+export const impl4 = { product: <I>(arg0: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number | bigint>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<number | bigint>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<number | bigint>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
+}, drop0?: (value: I) => void): Checked => {
+	return product(arg0, dictionary1, drop0);
+} };
+export const impl5 = { consume: (arg0: Loud) => {
+	return consume<undefined, Loud>(arg0, impl5, void 0, dropGlue0);
+} };

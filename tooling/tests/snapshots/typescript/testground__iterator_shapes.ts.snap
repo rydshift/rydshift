@@ -1,0 +1,2955 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, deref, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, SliceMut, Peekable, ArrayIter, UncountedIter, TextIter, SpliceIter, FromFnIter, RepeatIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter, CycleIter } from "@rydshift/mirror";
+import { drop_4 } from "./kit.ts";
+import type { Tick } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/iterator_shapes.rs", 24, 44);
+const panicSite1 = Location.at("tooling/testground/src/iterator_shapes.rs", 28, 53);
+const panicSite2 = Location.at("tooling/testground/src/iterator_shapes.rs", 42, 52);
+const panicSite3 = Location.at("tooling/testground/src/iterator_shapes.rs", 46, 42);
+const panicSite4 = Location.at("tooling/testground/src/iterator_shapes.rs", 49, 35);
+const panicSite5 = Location.at("tooling/testground/src/iterator_shapes.rs", 49, 52);
+const panicSite6 = Location.at("tooling/testground/src/iterator_shapes.rs", 53, 23);
+const panicSite7 = Location.at("tooling/testground/src/iterator_shapes.rs", 55, 51);
+const panicSite8 = Location.at("tooling/testground/src/iterator_shapes.rs", 66, 77);
+const panicSite9 = Location.at("tooling/testground/src/iterator_shapes.rs", 70, 31);
+const panicSite10 = Location.at("tooling/testground/src/iterator_shapes.rs", 139, 54);
+const panicSite11 = Location.at("tooling/testground/src/iterator_shapes.rs", 143, 29);
+const panicSite12 = Location.at("tooling/testground/src/iterator_shapes.rs", 144, 28);
+const panicSite13 = Location.at("tooling/testground/src/iterator_shapes.rs", 145, 47);
+const panicSite14 = Location.at("tooling/testground/src/iterator_shapes.rs", 145, 34);
+const panicSite15 = Location.at("tooling/testground/src/iterator_shapes.rs", 164, 26);
+const panicSite16 = Location.at("tooling/testground/src/iterator_shapes.rs", 183, 44);
+const panicSite17 = Location.at("tooling/testground/src/iterator_shapes.rs", 192, 43);
+const panicSite18 = Location.at("tooling/testground/src/iterator_shapes.rs", 195, 43);
+const panicSite19 = Location.at("tooling/testground/src/iterator_shapes.rs", 248, 9);
+const panicSite20 = Location.at("tooling/testground/src/iterator_shapes.rs", 249, 14);
+const panicSite21 = Location.at("tooling/testground/src/iterator_shapes.rs", 300, 26);
+const panicSite22 = Location.at("tooling/testground/src/iterator_shapes.rs", 319, 13);
+const panicSite23 = Location.at("tooling/testground/src/iterator_shapes.rs", 320, 13);
+function dropGlue0(value: Tick): void {
+	drop_4(value);
+}
+function dropGlue1(value: Option<Tick>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue2(value: Tick[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function extremes<T>(values: T[] | SliceMut<T>, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, dictionary4: {
+	readonly clone: (value: T) => T;
+}, dictionary5: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): [Option<T>, Option<T>, Option<T>] {
+	return [
+		Iter.max(Iter.copied(Vec.iter(values), (value: T): T => {
+			return dictionary4.clone(value);
+		}), dictionary1, dictionary2),
+		Iter.min(Vec.iter(values), dictionary1, RefRecord.sharedPartialOrd(dictionary2)),
+		Iter.min(Iter.cloned(Vec.iter(values), dictionary5), dictionary1, dictionary2)
+	] satisfies [Option<T>, Option<T>, Option<T>];
+}
+function consumers(): undefined {
+	const values: number[] = [
+		3,
+		1,
+		4,
+		1,
+		5,
+		9,
+		2,
+		6
+	] satisfies number[];
+	let v!: Arguments;
+	const args: [number] = [Iter.fold(Vec.iter(values), 0, (sum: number, value: number): number => {
+		return I32.add(I32.Mul.mul(sum, 2, panicSite0), value, panicSite0);
+	})] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["fold ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const checked: Option<number> = Iter.tryFoldOption(Vec.iter(values), 0, (sum2: number, value2: number): Option<number> => {
+		return U8.checkedAdd(sum2, U8.Mul.mul(U8.cast(value2, "i32"), 20, panicSite1));
+	});
+	let v2!: Arguments;
+	const args3: [Option<number>, Option<number>] = [Iter.reduce(Iter.copied(Vec.iter(values)), (left: number, right: number): number => {
+		return I32.max(left, right);
+	}), checked] satisfies [Option<number>, Option<number>];
+	const args4: Argument[] = [Fmt.arg(args3[1], Option.Debug(U8.Debug).fmt), Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"try_fold ",
+		" reduce ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<number | bigint>, Option<number | bigint>] = [Option.map(Iter.position(Vec.iter(values), (value4: number): boolean => {
+		return {
+			...I32.PartialEq,
+			isEq: true
+		}.eq(value4, 1);
+	}), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	}), Option.map(Iter.rposition(Vec.iter(values), (value5: number): boolean => {
+		return {
+			...I32.PartialEq,
+			isEq: true
+		}.eq(value5, 1);
+	}), (crossed2) => {
+		return IntegerCrossing.wideHybrid(crossed2);
+	})] satisfies [Option<number | bigint>, Option<number | bigint>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Usize.Debug).fmt), Fmt.arg(args5[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"position ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<number>] = [Iter.findMap(Vec.iter(values), (value6: number): Option<number> => {
+		return Option.boolThen(Cmp.gt(I32.PartialOrd, value6, 4), (): number => {
+			return I32.mul(value6, 10, panicSite2);
+		});
+	})] satisfies [Option<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["find_map ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Option<number>, Option<number>] = [Iter.maxByKey(Vec.iter(values), (value7: number): number => {
+		return I32.rem(value7, 5, panicSite3);
+	}, I32.Ord, I32.PartialOrd), Iter.minBy(Vec.iter(values), (left2: number, right2: number): OrderingType => {
+		return I32.Ord.cmp(I32.rem(left2, 3, panicSite4), I32.rem(right2, 3, panicSite5));
+	})] satisfies [Option<number>, Option<number>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args9[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Option<number>, Option<number>, number | bigint] = [
+		Iter.last(Vec.iter(values), void 0, panicSite6),
+		Iter.nth(Iter.filter(Vec.iter(values), (value8: number): boolean => {
+			return Cmp.gt(I32.PartialOrd, value8, 1);
+		}), IntegerCrossing.narrowHybrid(3)),
+		IntegerCrossing.wideHybrid(Iter.count(Iter.filter(Vec.iter(values), (value9: number): boolean => {
+			return Cmp.gt(I32.PartialOrd, value9, 2);
+		}), void 0, panicSite7))
+	] satisfies [Option<number>, Option<number>, number | bigint];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args11[1], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args11[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let visited: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	const all: boolean = Iter.all(Vec.iter(values), (value10: number): boolean => {
+		Vec.push(visited, value10);
+		return Cmp.lt(I32.PartialOrd, value10, 5);
+	});
+	let v7!: Arguments;
+	const args13: [number, boolean, number[]] = [
+		Iter.product(Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(4)), I32),
+		all,
+		visited
+	] satisfies [number, boolean, number[]];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], I32.Display.fmt),
+		Fmt.arg(args13[1], Bool.Display.fmt),
+		Fmt.arg(args13[2], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"product ",
+		" all ",
+		" after ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let even!: number[];
+	let odd!: number[];
+	const patternValue = Iter.partition(Vec.iter(values), (value11: number): boolean => {
+		return {
+			...I32.PartialEq,
+			isEq: true
+		}.eq(I32.rem(value11, 2, panicSite8), 0);
+	}, void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	true && (even = patternValue[0], true) && (odd = patternValue[1], true);
+	let left3!: number[];
+	let right3!: string[];
+	const patternValue2 = Iter.unzip(Iter.map(Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(3)), (value12: number): [number, string] => {
+		return [value12, Char.fromU8(U8.Add.add(97, U8.cast(value12, "i32"), panicSite9))] satisfies [number, string];
+	}), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	true && (left3 = patternValue2[0], true) && (right3 = patternValue2[1], true);
+	let v8!: Arguments;
+	const args15: [number[], number[], number[], string[]] = [
+		even,
+		odd,
+		left3,
+		right3
+	] satisfies [number[], number[], number[], string[]];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args15[1], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args15[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args15[3], Vec.Debug(Char.Debug).fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"partition ",
+		" ",
+		" unzip ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	const running: number[] = Iter.collectVec(Iter.scanRef<number, number, number>(Vec.iter(values), 0, (total: Ref<number>, value13: number): Option<number> => {
+		const target: Ref<number> = total;
+		target.v = I32.add(target.v, value13);
+		return Cmp.lt(I32.PartialOrd, total.v, 20) ? some(total.v) : null;
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const taken: number[] = Iter.collectVec(Iter.takeWhile(Vec.iter(values), (value14: number): boolean => {
+		return Cmp.lt(I32.PartialOrd, value14, 5);
+	}), void 0, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&i32",
+		identity: "bf167484bafeec4d8f7a3485d060b148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const skipped: number[] = Iter.collectVec(Iter.skipWhile(Vec.iter(values), (value15: number): boolean => {
+		return Cmp.lt(I32.PartialOrd, value15, 5);
+	}), void 0, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&i32",
+		identity: "bf167484bafeec4d8f7a3485d060b148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v9!: Arguments;
+	const args17: [number[], number[], number[], number[]] = [
+		Iter.collectVec(Iter.stepBy(Vec.iter(values), IntegerCrossing.narrowHybrid(3)), void 0, {
+			size: 8,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&i32",
+			identity: "bf167484bafeec4d8f7a3485d060b148",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		running,
+		taken,
+		skipped
+	] satisfies [number[], number[], number[], number[]];
+	const args18: Argument[] = [
+		Fmt.arg(args17[1], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args17[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args17[3], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args17[0], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [[number, string][]] = [Iter.collectVec(Iter.zip(Iter.chain(Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(2)), Iter.take(Iter.rev(Vec.iter(values)), IntegerCrossing.narrowHybrid(2))), Str.chars("wxyz")), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&i32, char)",
+		identity: "bf3e7f4cf68fad95dd5309dab427d424",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number, string][]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(Tuple.Debug<[number, string]>([I32.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let peeking: Peekable<number> = Iter.peekable(Vec.iter(values));
+	let groups: number[][] = Vec.made(Vec.new(), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<i32>",
+		identity: "ca650de849f027f2ad95d75d5febea64",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[][];
+	loop: while (true) {
+		let value16!: number;
+		let patternValue3: Option<number> = Iter.next(peeking);
+		if (true && patternValue3 !== null && (value16 = patternValue3, true)) {
+			let group: number[] = Vec.made([value16] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			loop2: while (true) {
+				let next2!: number;
+				let patternValue4: Option<number> = Iter.nextIf(peeking, (next3: number): boolean => {
+					return Cmp.gt(I32.PartialOrd, next3, value16);
+				});
+				if (true && patternValue4 !== null && (next2 = patternValue4, true)) {
+					Vec.push(group, next2);
+				} else {
+					break loop2;
+				}
+			}
+			Vec.push(groups, group);
+		} else {
+			break loop;
+		}
+	}
+	let v11!: Arguments;
+	const args21: [Option<number>, Option<number>, number[][]] = [
+		Iter.min(Vec.iter(values), I32.Ord, RefRecord.sharedPartialOrd(I32.PartialOrd)),
+		Iter.max(Vec.iter(values), I32.Ord, RefRecord.sharedPartialOrd(I32.PartialOrd)),
+		groups
+	] satisfies [Option<number>, Option<number>, number[][]];
+	const args22: Argument[] = [
+		Fmt.arg(args21[2], Vec.Debug(Vec.Debug(I32.Debug)).fmt),
+		Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args21[1], Option.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v11 = Fmt.compose([
+		"peekable ",
+		" ",
+		" ",
+		"\n"
+	], args22, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [bigint, [number | bigint, number][]] = [Iter.sum(Vec.intoIter<bigint>(Vec.made(Vec.new(), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies bigint[], void 0, "positional"), U64), Iter.collectVec(Iter.take(IntegerCrossing.iterator(Iter.enumerate(Iter.rev(Vec.iter(values))), (crossed3) => {
+		return IntegerCrossing.pair(crossed3, (crossed4) => {
+			return IntegerCrossing.wideHybrid(crossed4);
+		}, IntegerCrossing.same);
+	}), IntegerCrossing.narrowHybrid(2)), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(usize, &i32)",
+		identity: "43caee6a4040bc02c80266d1d6c9b548",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [bigint, [number | bigint, number][]];
+	const args24: Argument[] = [Fmt.arg(args23[0], U64.Display.fmt), Fmt.arg(args23[1], Vec.Debug(Tuple.Debug<[number | bigint, number]>([Usize.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [[Option<number>, Option<number>, Option<number>], [Option<string>, Option<string>, Option<string>]] = [extremes<number>(values, I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}, I32.Clone, I32.Clone), extremes<string>([] satisfies string[], Char.Ord, Char.PartialOrd, {
+		...Char.PartialEq,
+		isEq: true
+	}, Char.Clone, Char.Clone)] satisfies [[Option<number>, Option<number>, Option<number>], [Option<string>, Option<string>, Option<string>]];
+	const args26: Argument[] = [Fmt.arg(args25[0], Tuple.Debug<[Option<number>, Option<number>, Option<number>]>([
+		Option.Debug(I32.Debug),
+		Option.Debug(I32.Debug),
+		Option.Debug(I32.Debug)
+	]).fmt), Fmt.arg(args25[1], Tuple.Debug<[Option<string>, Option<string>, Option<string>]>([
+		Option.Debug(Char.Debug),
+		Option.Debug(Char.Debug),
+		Option.Debug(Char.Debug)
+	]).fmt)] satisfies Argument[];
+	v13 = Fmt.compose([
+		"generic ",
+		" ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	return;
+}
+function show<
+	I,
+	Associated0
+>(label: string, iterator: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I) => number | bigint) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): undefined {
+	let v!: Arguments;
+	const args: [[number | bigint, Option<number | bigint>], string] = [IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(iterator, dictionary1)), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	}, (crossed2) => {
+		return Option.map(crossed2, (crossed3) => {
+			return IntegerCrossing.wideHybrid(crossed3);
+		});
+	}), label] satisfies [[number | bigint, Option<number | bigint>], string];
+	const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		": ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function hints(): undefined {
+	const values: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5,
+		6,
+		7,
+		8
+	] satisfies number[];
+	show("slice", Vec.iter(values), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	});
+	show("range", Range.new<number>(0, 10), {
+		next: (iterator: Range<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Range<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		}
+	});
+	show("range inclusive", RangeInclusive.new<number>(0, 10, I32), {
+		next: (iterator: RangeInclusive<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RangeInclusive<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
+		}
+	});
+	show("range from", RangeFrom.new<number>(5, I32.MAX), {
+		next: (iterator: RangeFrom<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RangeFrom<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+				return IntegerCrossing.wideHybrid(crossed10);
+			}, (crossed11) => {
+				return Option.map(crossed11, (crossed12) => {
+					return IntegerCrossing.wideHybrid(crossed12);
+				});
+			});
+		}
+	});
+	show("empty range", Range.new<number | bigint>(IntegerCrossing.wideHybrid(Vec.len(values)), 2), {
+		next: (iterator: Range<number | bigint>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Range<number | bigint>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+				return IntegerCrossing.wideHybrid(crossed13);
+			}, (crossed14) => {
+				return Option.map(crossed14, (crossed15) => {
+					return IntegerCrossing.wideHybrid(crossed15);
+				});
+			});
+		}
+	});
+	show("once", Iter.once(1), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+				return IntegerCrossing.wideHybrid(crossed16);
+			}, (crossed17) => {
+				return Option.map(crossed17, (crossed18) => {
+					return IntegerCrossing.wideHybrid(crossed18);
+				});
+			});
+		}
+	});
+	show("empty", Iter.empty<number>() satisfies ArrayIter<number>, {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+				return IntegerCrossing.wideHybrid(crossed19);
+			}, (crossed20) => {
+				return Option.map(crossed20, (crossed21) => {
+					return IntegerCrossing.wideHybrid(crossed21);
+				});
+			});
+		}
+	});
+	show("repeat", Iter.repeat(1, I32.Clone), {
+		next: (iterator: RepeatIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RepeatIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed22) => {
+				return IntegerCrossing.wideHybrid(crossed22);
+			}, (crossed23) => {
+				return Option.map(crossed23, (crossed24) => {
+					return IntegerCrossing.wideHybrid(crossed24);
+				});
+			});
+		}
+	});
+	show("repeat n", Iter.repeatN(1, IntegerCrossing.narrowHybrid(4), I32.Clone), {
+		next: (iterator: RepeatNIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RepeatNIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed25) => {
+				return IntegerCrossing.wideHybrid(crossed25);
+			}, (crossed26) => {
+				return Option.map(crossed26, (crossed27) => {
+					return IntegerCrossing.wideHybrid(crossed27);
+				});
+			});
+		}
+	});
+	show("from fn", Iter.fromFn((): Option<number> => {
+		return some(1);
+	}), {
+		next: (iterator: FromFnIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FromFnIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed28) => {
+				return IntegerCrossing.wideHybrid(crossed28);
+			}, (crossed29) => {
+				return Option.map(crossed29, (crossed30) => {
+					return IntegerCrossing.wideHybrid(crossed30);
+				});
+			});
+		}
+	});
+	show("successors", Iter.successors(some(1), (value: number): Option<number> => {
+		return some(I32.add(value, 1, panicSite10));
+	}), {
+		next: (iterator: SuccessorsIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: SuccessorsIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed31) => {
+				return IntegerCrossing.wideHybrid(crossed31);
+			}, (crossed32) => {
+				return Option.map(crossed32, (crossed33) => {
+					return IntegerCrossing.wideHybrid(crossed33);
+				});
+			});
+		}
+	});
+	show("option", Option.intoIter<number>(some(1)), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed34) => {
+				return IntegerCrossing.wideHybrid(crossed34);
+			}, (crossed35) => {
+				return Option.map(crossed35, (crossed36) => {
+					return IntegerCrossing.wideHybrid(crossed36);
+				});
+			});
+		}
+	});
+	show("none", Option.intoIter<number>(null), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed37) => {
+				return IntegerCrossing.wideHybrid(crossed37);
+			}, (crossed38) => {
+				return Option.map(crossed38, (crossed39) => {
+					return IntegerCrossing.wideHybrid(crossed39);
+				});
+			});
+		}
+	});
+	show("windows", Vec.windows(values, IntegerCrossing.narrowHybrid(2), panicSite11), {
+		next: (iterator: ArrayIter<number[]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number[]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed40) => {
+				return IntegerCrossing.wideHybrid(crossed40);
+			}, (crossed41) => {
+				return Option.map(crossed41, (crossed42) => {
+					return IntegerCrossing.wideHybrid(crossed42);
+				});
+			});
+		}
+	});
+	show("chunks", Vec.chunks(values, IntegerCrossing.narrowHybrid(4), panicSite12), {
+		next: (iterator: ArrayIter<number[]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number[]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed43) => {
+				return IntegerCrossing.wideHybrid(crossed43);
+			}, (crossed44) => {
+				return Option.map(crossed44, (crossed45) => {
+					return IntegerCrossing.wideHybrid(crossed45);
+				});
+			});
+		}
+	});
+	show("chunks exact", Vec.chunksExact(values, IntegerCrossing.narrowHybrid(Usize.sub(IntegerCrossing.wideHybrid(Vec.len(values)), 2, panicSite13)), panicSite14), {
+		next: (iterator: ArrayIter<number[] | SliceMut<number>>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number[] | SliceMut<number>>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed46) => {
+				return IntegerCrossing.wideHybrid(crossed46);
+			}, (crossed47) => {
+				return Option.map(crossed47, (crossed48) => {
+					return IntegerCrossing.wideHybrid(crossed48);
+				});
+			});
+		}
+	});
+	const text: string = "aé€😀";
+	let characters: TextIter<string> = Str.chars(text);
+	show("chars", characters, {
+		next: (iterator: TextIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TextIter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed49) => {
+				return IntegerCrossing.wideHybrid(crossed49);
+			}, (crossed50) => {
+				return Option.map(crossed50, (crossed51) => {
+					return IntegerCrossing.wideHybrid(crossed51);
+				});
+			});
+		}
+	});
+	Iter.next(characters);
+	Iter.nextBack(characters);
+	show("chars walked", characters, {
+		next: (iterator: TextIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TextIter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed52) => {
+				return IntegerCrossing.wideHybrid(crossed52);
+			}, (crossed53) => {
+				return Option.map(crossed53, (crossed54) => {
+					return IntegerCrossing.wideHybrid(crossed54);
+				});
+			});
+		}
+	});
+	show("char indices", IntegerCrossing.iterator(Str.charIndices(text), (crossed55) => {
+		return IntegerCrossing.pair(crossed55, (crossed56) => {
+			return IntegerCrossing.wideHybrid(crossed56);
+		}, IntegerCrossing.same);
+	}), {
+		next: (iterator: MapIter<[number, string], [number | bigint, string]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number, string], [number | bigint, string]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed57) => {
+				return IntegerCrossing.wideHybrid(crossed57);
+			}, (crossed58) => {
+				return Option.map(crossed58, (crossed59) => {
+					return IntegerCrossing.wideHybrid(crossed59);
+				});
+			});
+		}
+	});
+	show("bytes", Str.bytes(text), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed60) => {
+				return IntegerCrossing.wideHybrid(crossed60);
+			}, (crossed61) => {
+				return Option.map(crossed61, (crossed62) => {
+					return IntegerCrossing.wideHybrid(crossed62);
+				});
+			});
+		}
+	});
+	show("split", Str.split("a,b,c", ","), {
+		next: (iterator: UncountedIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed63) => {
+				return IntegerCrossing.wideHybrid(crossed63);
+			}, (crossed64) => {
+				return Option.map(crossed64, (crossed65) => {
+					return IntegerCrossing.wideHybrid(crossed65);
+				});
+			});
+		}
+	});
+	show("split whitespace", Str.splitWhitespace("a b"), {
+		next: (iterator: UncountedIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed66) => {
+				return IntegerCrossing.wideHybrid(crossed66);
+			}, (crossed67) => {
+				return Option.map(crossed67, (crossed68) => {
+					return IntegerCrossing.wideHybrid(crossed68);
+				});
+			});
+		}
+	});
+	show("lines", Str.lines("a\nb"), {
+		next: (iterator: UncountedIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed69) => {
+				return IntegerCrossing.wideHybrid(crossed69);
+			}, (crossed70) => {
+				return Option.map(crossed70, (crossed71) => {
+					return IntegerCrossing.wideHybrid(crossed71);
+				});
+			});
+		}
+	});
+	show("matches", Str.matches("abab", "ab"), {
+		next: (iterator: UncountedIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed72) => {
+				return IntegerCrossing.wideHybrid(crossed72);
+			}, (crossed73) => {
+				return Option.map(crossed73, (crossed74) => {
+					return IntegerCrossing.wideHybrid(crossed74);
+				});
+			});
+		}
+	});
+	let escaped: FlatMapIter<string, Iterable<string>, string> = Str.escapeDebug("a\n");
+	show("escape debug", escaped, {
+		next: (iterator: FlatMapIter<string, Iterable<string>, string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlatMapIter<string, Iterable<string>, string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed75) => {
+				return IntegerCrossing.wideHybrid(crossed75);
+			}, (crossed76) => {
+				return Option.map(crossed76, (crossed77) => {
+					return IntegerCrossing.wideHybrid(crossed77);
+				});
+			});
+		}
+	});
+	Iter.next(escaped);
+	Iter.next(escaped);
+	show("escape debug walked", escaped, {
+		next: (iterator: FlatMapIter<string, Iterable<string>, string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlatMapIter<string, Iterable<string>, string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed78) => {
+				return IntegerCrossing.wideHybrid(crossed78);
+			}, (crossed79) => {
+				return Option.map(crossed79, (crossed80) => {
+					return IntegerCrossing.wideHybrid(crossed80);
+				});
+			});
+		}
+	});
+	let owned: RustString = RustString.from("héllo");
+	const string_: Ref<RustString> = ref(() => {
+		return owned;
+	}, (value2: RustString) => {
+		owned = value2;
+	});
+	const stringMutation: [RustString, Iter<string>] = RustString.drainIterRange(string_.v, IntegerCrossing.range(Range.new<number | bigint>(1, 4), (crossed81) => {
+		return IntegerCrossing.narrowHybrid(crossed81);
+	}), panicSite15);
+	string_.v = stringMutation[0];
+	show("drain", stringMutation[1], {
+		next: (iterator: Iter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Iter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed82) => {
+				return IntegerCrossing.wideHybrid(crossed82);
+			}, (crossed83) => {
+				return Option.map(crossed83, (crossed84) => {
+					return IntegerCrossing.wideHybrid(crossed84);
+				});
+			});
+		}
+	});
+	const map: HashMap<number, number, RandomState> = Iter.collectHashMap(Iter.map(Range.new<number>(0, 5), (key: number): [number, number] => {
+		return [key, key] satisfies [number, number];
+	}), I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	show("hash map", HashMap.iter(map), {
+		next: (iterator: ArrayIter<[number, number]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<[number, number]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed85) => {
+				return IntegerCrossing.wideHybrid(crossed85);
+			}, (crossed86) => {
+				return Option.map(crossed86, (crossed87) => {
+					return IntegerCrossing.wideHybrid(crossed87);
+				});
+			});
+		}
+	});
+	show("hash map keys", HashMap.keys(map), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed88) => {
+				return IntegerCrossing.wideHybrid(crossed88);
+			}, (crossed89) => {
+				return Option.map(crossed89, (crossed90) => {
+					return IntegerCrossing.wideHybrid(crossed90);
+				});
+			});
+		}
+	});
+	const set: HashSet<number, RandomState> = Iter.collectHashSet(Range.new<number>(0, 5), I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	const other: HashSet<number, RandomState> = Iter.collectHashSet(Range.new<number>(3, 9), I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	show("hash set", HashSet.iter(set), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed91) => {
+				return IntegerCrossing.wideHybrid(crossed91);
+			}, (crossed92) => {
+				return Option.map(crossed92, (crossed93) => {
+					return IntegerCrossing.wideHybrid(crossed93);
+				});
+			});
+		}
+	});
+	show("union", HashSet.union(set, other), {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed94) => {
+				return IntegerCrossing.wideHybrid(crossed94);
+			}, (crossed95) => {
+				return Option.map(crossed95, (crossed96) => {
+					return IntegerCrossing.wideHybrid(crossed96);
+				});
+			});
+		}
+	});
+	show("intersection", HashSet.intersection(set, other), {
+		next: (iterator: FilterIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FilterIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed97) => {
+				return IntegerCrossing.wideHybrid(crossed97);
+			}, (crossed98) => {
+				return Option.map(crossed98, (crossed99) => {
+					return IntegerCrossing.wideHybrid(crossed99);
+				});
+			});
+		}
+	});
+	show("difference", HashSet.difference(set, other), {
+		next: (iterator: FilterIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FilterIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed100) => {
+				return IntegerCrossing.wideHybrid(crossed100);
+			}, (crossed101) => {
+				return Option.map(crossed101, (crossed102) => {
+					return IntegerCrossing.wideHybrid(crossed102);
+				});
+			});
+		}
+	});
+	show("symmetric difference", HashSet.symmetricDifference(set, other), {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed103) => {
+				return IntegerCrossing.wideHybrid(crossed103);
+			}, (crossed104) => {
+				return Option.map(crossed104, (crossed105) => {
+					return IntegerCrossing.wideHybrid(crossed105);
+				});
+			});
+		}
+	});
+	const tree: BTreeMap<number, number> = Iter.collectBTreeMap(Iter.map(Range.new<number>(0, 8), (key2: number): [number, number] => {
+		return [key2, key2] satisfies [number, number];
+	}), I32.Ord, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	show("btree map", BTreeMap.iter(tree), {
+		next: (iterator: ArrayIter<[number, number]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<[number, number]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed106) => {
+				return IntegerCrossing.wideHybrid(crossed106);
+			}, (crossed107) => {
+				return Option.map(crossed107, (crossed108) => {
+					return IntegerCrossing.wideHybrid(crossed108);
+				});
+			});
+		}
+	});
+	show("btree range", BTreeMap.range(tree, Range.new<number>(2, 5), I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}), {
+		next: (iterator: UncountedIter<[number, number]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<[number, number]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed109) => {
+				return IntegerCrossing.wideHybrid(crossed109);
+			}, (crossed110) => {
+				return Option.map(crossed110, (crossed111) => {
+					return IntegerCrossing.wideHybrid(crossed111);
+				});
+			});
+		}
+	});
+	show("btree set range", BTreeSet.range(Iter.collectBTreeSet(Range.new<number>(0, 8), I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), RangeFrom.new<number>(1, I32.MAX), I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	}), {
+		next: (iterator: UncountedIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed112) => {
+				return IntegerCrossing.wideHybrid(crossed112);
+			}, (crossed113) => {
+				return Option.map(crossed113, (crossed114) => {
+					return IntegerCrossing.wideHybrid(crossed114);
+				});
+			});
+		}
+	});
+	show("deque", VecDeque.iter(Iter.collectVecDeque(Range.new<number>(0, 4), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed115) => {
+				return IntegerCrossing.wideHybrid(crossed115);
+			}, (crossed116) => {
+				return Option.map(crossed116, (crossed117) => {
+					return IntegerCrossing.wideHybrid(crossed117);
+				});
+			});
+		}
+	});
+	show("map", Iter.map(Vec.iter(values), (value3: number): number => {
+		return I32.mul(value3, 2, panicSite16);
+	}), {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed118) => {
+				return IntegerCrossing.wideHybrid(crossed118);
+			}, (crossed119) => {
+				return Option.map(crossed119, (crossed120) => {
+					return IntegerCrossing.wideHybrid(crossed120);
+				});
+			});
+		}
+	});
+	show("filter", Iter.filter(Vec.iter(values), (value4: number): boolean => {
+		return Cmp.gt(I32.PartialOrd, value4, 2);
+	}), {
+		next: (iterator: FilterIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FilterIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed121) => {
+				return IntegerCrossing.wideHybrid(crossed121);
+			}, (crossed122) => {
+				return Option.map(crossed122, (crossed123) => {
+					return IntegerCrossing.wideHybrid(crossed123);
+				});
+			});
+		}
+	});
+	show("filter map", Iter.filterMap(Vec.iter(values), (value5: number): Option<number> => {
+		return U32.checkedSub(U32.cast(value5, "i32"), 3);
+	}), {
+		next: (iterator: FilterMapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FilterMapIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed124) => {
+				return IntegerCrossing.wideHybrid(crossed124);
+			}, (crossed125) => {
+				return Option.map(crossed125, (crossed126) => {
+					return IntegerCrossing.wideHybrid(crossed126);
+				});
+			});
+		}
+	});
+	show("take", Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(3)), {
+		next: (iterator: TakeIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TakeIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed127) => {
+				return IntegerCrossing.wideHybrid(crossed127);
+			}, (crossed128) => {
+				return Option.map(crossed128, (crossed129) => {
+					return IntegerCrossing.wideHybrid(crossed129);
+				});
+			});
+		}
+	});
+	show("take past", Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(Usize.Mul.mul(IntegerCrossing.wideHybrid(Vec.len(values)), 4, panicSite17))), {
+		next: (iterator: TakeIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TakeIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed130) => {
+				return IntegerCrossing.wideHybrid(crossed130);
+			}, (crossed131) => {
+				return Option.map(crossed131, (crossed132) => {
+					return IntegerCrossing.wideHybrid(crossed132);
+				});
+			});
+		}
+	});
+	show("take of infinite", Iter.take(RangeFrom.new<number>(0, I32.MAX), IntegerCrossing.narrowHybrid(5)), {
+		next: (iterator: TakeIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TakeIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed133) => {
+				return IntegerCrossing.wideHybrid(crossed133);
+			}, (crossed134) => {
+				return Option.map(crossed134, (crossed135) => {
+					return IntegerCrossing.wideHybrid(crossed135);
+				});
+			});
+		}
+	});
+	show("skip", Iter.skip(Vec.iter(values), IntegerCrossing.narrowHybrid(3)), {
+		next: (iterator: SkipIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: SkipIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed136) => {
+				return IntegerCrossing.wideHybrid(crossed136);
+			}, (crossed137) => {
+				return Option.map(crossed137, (crossed138) => {
+					return IntegerCrossing.wideHybrid(crossed138);
+				});
+			});
+		}
+	});
+	show("skip past", Iter.skip(Vec.iter(values), IntegerCrossing.narrowHybrid(Usize.Mul.mul(IntegerCrossing.wideHybrid(Vec.len(values)), 4, panicSite18))), {
+		next: (iterator: SkipIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: SkipIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed139) => {
+				return IntegerCrossing.wideHybrid(crossed139);
+			}, (crossed140) => {
+				return Option.map(crossed140, (crossed141) => {
+					return IntegerCrossing.wideHybrid(crossed141);
+				});
+			});
+		}
+	});
+	show("step by", Iter.stepBy(Vec.iter(values), IntegerCrossing.narrowHybrid(3)), {
+		next: (iterator: StepByIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: StepByIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed142) => {
+				return IntegerCrossing.wideHybrid(crossed142);
+			}, (crossed143) => {
+				return Option.map(crossed143, (crossed144) => {
+					return IntegerCrossing.wideHybrid(crossed144);
+				});
+			});
+		}
+	});
+	show("chain", Iter.chain(Vec.iter(values), Vec.iter(values)), {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed145) => {
+				return IntegerCrossing.wideHybrid(crossed145);
+			}, (crossed146) => {
+				return Option.map(crossed146, (crossed147) => {
+					return IntegerCrossing.wideHybrid(crossed147);
+				});
+			});
+		}
+	});
+	show("chain of infinite", Iter.chain(RangeFrom.new<number>(0, I32.MAX), Range.new<number>(0, 3)), {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed148) => {
+				return IntegerCrossing.wideHybrid(crossed148);
+			}, (crossed149) => {
+				return Option.map(crossed149, (crossed150) => {
+					return IntegerCrossing.wideHybrid(crossed150);
+				});
+			});
+		}
+	});
+	show("zip", Iter.zip(Vec.iter(values), Range.new<number>(0, 3)), {
+		next: (iterator: ZipIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ZipIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed151) => {
+				return IntegerCrossing.wideHybrid(crossed151);
+			}, (crossed152) => {
+				return Option.map(crossed152, (crossed153) => {
+					return IntegerCrossing.wideHybrid(crossed153);
+				});
+			});
+		}
+	});
+	show("zip of infinite", Iter.zip(RangeFrom.new<number>(0, I32.MAX), RangeFrom.new<number>(5, I32.MAX)), {
+		next: (iterator: ZipIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ZipIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed154) => {
+				return IntegerCrossing.wideHybrid(crossed154);
+			}, (crossed155) => {
+				return Option.map(crossed155, (crossed156) => {
+					return IntegerCrossing.wideHybrid(crossed156);
+				});
+			});
+		}
+	});
+	show("enumerate", IntegerCrossing.iterator(Iter.enumerate(Vec.iter(values)), (crossed157) => {
+		return IntegerCrossing.pair(crossed157, (crossed158) => {
+			return IntegerCrossing.wideHybrid(crossed158);
+		}, IntegerCrossing.same);
+	}), {
+		next: (iterator: MapIter<[number, number], [number | bigint, number]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number, number], [number | bigint, number]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed159) => {
+				return IntegerCrossing.wideHybrid(crossed159);
+			}, (crossed160) => {
+				return Option.map(crossed160, (crossed161) => {
+					return IntegerCrossing.wideHybrid(crossed161);
+				});
+			});
+		}
+	});
+	show("take while", Iter.takeWhile(Vec.iter(values), (value6: number): boolean => {
+		return Cmp.lt(I32.PartialOrd, value6, 4);
+	}), {
+		next: (iterator: TakeWhileIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TakeWhileIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed162) => {
+				return IntegerCrossing.wideHybrid(crossed162);
+			}, (crossed163) => {
+				return Option.map(crossed163, (crossed164) => {
+					return IntegerCrossing.wideHybrid(crossed164);
+				});
+			});
+		}
+	});
+	show("skip while", Iter.skipWhile(Vec.iter(values), (value7: number): boolean => {
+		return Cmp.lt(I32.PartialOrd, value7, 4);
+	}), {
+		next: (iterator: SkipWhileIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: SkipWhileIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed165) => {
+				return IntegerCrossing.wideHybrid(crossed165);
+			}, (crossed166) => {
+				return Option.map(crossed166, (crossed167) => {
+					return IntegerCrossing.wideHybrid(crossed167);
+				});
+			});
+		}
+	});
+	show("map while", Iter.mapWhile(Vec.iter(values), (value8: number): Option<number> => {
+		return some(value8);
+	}), {
+		next: (iterator: MapWhileIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapWhileIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed168) => {
+				return IntegerCrossing.wideHybrid(crossed168);
+			}, (crossed169) => {
+				return Option.map(crossed169, (crossed170) => {
+					return IntegerCrossing.wideHybrid(crossed170);
+				});
+			});
+		}
+	});
+	show("scan", Iter.scanRef<number, number, number>(Vec.iter(values), 0, (total: Ref<number>, value9: number): Option<number> => {
+		const target: Ref<number> = total;
+		target.v = I32.add(target.v, value9);
+		return some(total.v);
+	}), {
+		next: (iterator: ScanIter<number, number, number, Ref<number>>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ScanIter<number, number, number, Ref<number>>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed171) => {
+				return IntegerCrossing.wideHybrid(crossed171);
+			}, (crossed172) => {
+				return Option.map(crossed172, (crossed173) => {
+					return IntegerCrossing.wideHybrid(crossed173);
+				});
+			});
+		}
+	});
+	show("flat map", Iter.flatMap<number, number[], number>(Vec.iter(values), (value10: number): number[] => {
+		return Vec.made(Vec.fromElem(value10, IntegerCrossing.narrowHybrid(2), I32.Clone), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	}, "keeps"), {
+		next: (iterator: FlatMapIter<number, number[], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlatMapIter<number, number[], number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed174) => {
+				return IntegerCrossing.wideHybrid(crossed174);
+			}, (crossed175) => {
+				return Option.map(crossed175, (crossed176) => {
+					return IntegerCrossing.wideHybrid(crossed176);
+				});
+			});
+		}
+	});
+	show("flatten of arrays", Iter.flatten<number[], number>(Vec.intoIter<number[]>(Vec.made([[1, 2] satisfies number[], [3, 4] satisfies number[]] satisfies number[][], {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "[i32; 2]",
+		identity: "5c4ea985e5de341bf846e0a35536545c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), "keeps", void 0, {
+		kind: "fixed",
+		size: 2
+	}), {
+		next: (iterator: FlattenIter<number[], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlattenIter<number[], number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed177) => {
+				return IntegerCrossing.wideHybrid(crossed177);
+			}, (crossed178) => {
+				return Option.map(crossed178, (crossed179) => {
+					return IntegerCrossing.wideHybrid(crossed179);
+				});
+			});
+		}
+	});
+	show("cycle", Iter.cycle(Vec.iter(values), Iter.cloneArray<number>()), {
+		next: (iterator: CycleIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: CycleIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed180) => {
+				return IntegerCrossing.wideHybrid(crossed180);
+			}, (crossed181) => {
+				return Option.map(crossed181, (crossed182) => {
+					return IntegerCrossing.wideHybrid(crossed182);
+				});
+			});
+		}
+	});
+	show("cycle of empty", Iter.cycle(Vec.iter(Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[]), Iter.cloneArray<number>()), {
+		next: (iterator: CycleIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: CycleIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed183) => {
+				return IntegerCrossing.wideHybrid(crossed183);
+			}, (crossed184) => {
+				return Option.map(crossed184, (crossed185) => {
+					return IntegerCrossing.wideHybrid(crossed185);
+				});
+			});
+		}
+	});
+	show("rev", Iter.rev(Vec.iter(values)), {
+		next: (iterator: RevIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RevIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed186) => {
+				return IntegerCrossing.wideHybrid(crossed186);
+			}, (crossed187) => {
+				return Option.map(crossed187, (crossed188) => {
+					return IntegerCrossing.wideHybrid(crossed188);
+				});
+			});
+		}
+	});
+	show("fuse", Iter.fuseFused(Vec.iter(values)), {
+		next: (iterator: FuseIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FuseIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed189) => {
+				return IntegerCrossing.wideHybrid(crossed189);
+			}, (crossed190) => {
+				return Option.map(crossed190, (crossed191) => {
+					return IntegerCrossing.wideHybrid(crossed191);
+				});
+			});
+		}
+	});
+	show("inspect", Iter.inspect(Vec.iter(values), (_: number): undefined => {
+		return;
+	}), {
+		next: (iterator: InspectIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: InspectIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed192) => {
+				return IntegerCrossing.wideHybrid(crossed192);
+			}, (crossed193) => {
+				return Option.map(crossed193, (crossed194) => {
+					return IntegerCrossing.wideHybrid(crossed194);
+				});
+			});
+		}
+	});
+	let peekable: Peekable<number> = Iter.peekable(Vec.iter(values));
+	Iter.peek(peekable);
+	show("peekable peeked", peekable, {
+		next: (iterator: Peekable<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Peekable<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed195) => {
+				return IntegerCrossing.wideHybrid(crossed195);
+			}, (crossed196) => {
+				return Option.map(crossed196, (crossed197) => {
+					return IntegerCrossing.wideHybrid(crossed197);
+				});
+			});
+		}
+	});
+	let flattened: FlattenIter<number[], number> = Iter.flatten<number[], number>(Vec.intoIter<number[]>(Vec.made([Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([4] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<i32>",
+		identity: "ca650de849f027f2ad95d75d5febea64",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), "keeps");
+	Iter.next(flattened);
+	show("flatten walked", flattened, {
+		next: (iterator: FlattenIter<number[], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlattenIter<number[], number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed198) => {
+				return IntegerCrossing.wideHybrid(crossed198);
+			}, (crossed199) => {
+				return Option.map(crossed199, (crossed200) => {
+					return IntegerCrossing.wideHybrid(crossed200);
+				});
+			});
+		}
+	});
+	let taken: TakeWhileIter<number> = Iter.takeWhile(Vec.iter(values), (value11: number): boolean => {
+		return Cmp.lt(I32.PartialOrd, value11, 2);
+	});
+	Iter.next(taken);
+	Iter.next(taken);
+	show("take while done", taken, {
+		next: (iterator: TakeWhileIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TakeWhileIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed201) => {
+				return IntegerCrossing.wideHybrid(crossed201);
+			}, (crossed202) => {
+				return Option.map(crossed202, (crossed203) => {
+					return IntegerCrossing.wideHybrid(crossed203);
+				});
+			});
+		}
+	});
+	return;
+}
+type Hinted = {
+	left: number;
+	hint: number | bigint;
+};
+export function next(self: Hinted): Option<number> {
+	let v!: Arguments;
+	const args: [number] = [self.left] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["next ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if ({
+		...I32.PartialEq,
+		isEq: true
+	}.eq(self.left, 0)) {
+		return null;
+	}
+	self.left = I32.sub(self.left, 1, panicSite19);
+	return some(I32.Mul.mul(self.left, 10, panicSite20));
+}
+export function sizeHint(self: Hinted): [number | bigint, Option<number | bigint>] {
+	let v!: Arguments;
+	const args: [number | bigint] = [self.hint] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["size_hint ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return [self.hint, null] satisfies [number | bigint, Option<number | bigint>];
+}
+function splices(): undefined {
+	let values: number[] = Vec.made([
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const s: number[] = values;
+	const s2 = IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	});
+	const iterable = {
+		intoIter: (value: Hinted) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: Hinted) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Hinted) => {
+				return sizeHint(iterator);
+			}
+		}
+	};
+	const spliced: SpliceIter<number> = Vec.splice(s, s2, Iter.fromRecordHybrid(iterable.intoIter({
+		left: 4,
+		hint: 1
+	} satisfies Hinted), iterable.intoIter_0));
+	let live = true;
+	{
+		let unwound11 = false;
+		try {
+			print(Fmt.compose(["made\n"], [], []));
+			live = false;
+			const taken: number[] = Iter.collectVec(spliced, void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let v!: Arguments;
+			const args: [number | bigint, number[], number[]] = [
+				IntegerCrossing.wideHybrid(Vec.capacity(values)),
+				taken,
+				values
+			] satisfies [number | bigint, number[], number[]];
+			const args2: Argument[] = [
+				Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt),
+				Fmt.arg(args[2], Vec.Debug(I32.Debug).fmt),
+				Fmt.arg(args[0], Usize.Display.fmt)
+			] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v);
+			let exact: number[] = Vec.made([
+				1,
+				2,
+				3,
+				4,
+				5
+			] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let tmp!: SpliceIter<number> | undefined;
+			{
+				let unwound = false;
+				try {
+					const s3: number[] = exact;
+					const s4 = IntegerCrossing.range(Range.new<number | bigint>(1, 2), (crossed2) => {
+						return IntegerCrossing.narrowHybrid(crossed2);
+					});
+					const iterable2 = {
+						intoIter: (value: Hinted) => {
+							return value;
+						},
+						intoIter_0: {
+							next: (iterator: Hinted) => {
+								return next(iterator);
+							},
+							sizeHint: (iterator: Hinted) => {
+								return sizeHint(iterator);
+							}
+						}
+					};
+					const t: SpliceIter<number> = Vec.splice(s3, s4, Iter.fromRecordHybrid(iterable2.intoIter({
+						left: 5,
+						hint: 5
+					} satisfies Hinted), iterable2.intoIter_0));
+					tmp = t;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							Iter.drop(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							Iter.drop(tmp);
+						}
+					}
+				}
+			}
+			let shorter: number[] = Vec.made([
+				1,
+				2,
+				3,
+				4,
+				5
+			] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let tmp2!: SpliceIter<number> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const s5: number[] = shorter;
+					const s6 = IntegerCrossing.range(Range.new<number | bigint>(0, 4), (crossed3) => {
+						return IntegerCrossing.narrowHybrid(crossed3);
+					});
+					const iterable3 = {
+						intoIter: (value: Hinted) => {
+							return value;
+						},
+						intoIter_0: {
+							next: (iterator: Hinted) => {
+								return next(iterator);
+							},
+							sizeHint: (iterator: Hinted) => {
+								return sizeHint(iterator);
+							}
+						}
+					};
+					const t2: SpliceIter<number> = Vec.splice(s5, s6, Iter.fromRecordHybrid(iterable3.intoIter({
+						left: 2,
+						hint: 0
+					} satisfies Hinted), iterable3.intoIter_0));
+					tmp2 = t2;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp2 !== void 0) {
+							Iter.drop(tmp2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp2 !== void 0) {
+							Iter.drop(tmp2);
+						}
+					}
+				}
+			}
+			let atEnd: number[] = Vec.made([
+				1,
+				2,
+				3
+			] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let tmp3!: SpliceIter<number> | undefined;
+			{
+				let unwound3 = false;
+				try {
+					const s7: number[] = atEnd;
+					const s8 = IntegerCrossing.range(RangeFrom.new<number | bigint>(3, Usize.MAX), (crossed4) => {
+						return IntegerCrossing.narrowHybrid(crossed4);
+					});
+					const iterable4 = {
+						intoIter: (value: Hinted) => {
+							return value;
+						},
+						intoIter_0: {
+							next: (iterator: Hinted) => {
+								return next(iterator);
+							},
+							sizeHint: (iterator: Hinted) => {
+								return sizeHint(iterator);
+							}
+						}
+					};
+					const t3: SpliceIter<number> = Vec.splice(s7, s8, Iter.fromRecordHybrid(iterable4.intoIter({
+						left: 3,
+						hint: 0
+					} satisfies Hinted), iterable4.intoIter_0));
+					tmp3 = t3;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp3 !== void 0) {
+							Iter.drop(tmp3);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp3 !== void 0) {
+							Iter.drop(tmp3);
+						}
+					}
+				}
+			}
+			let v2!: Arguments;
+			const args3: [number | bigint, number | bigint, number | bigint, number[], number[], number[]] = [
+				IntegerCrossing.wideHybrid(Vec.capacity(exact)),
+				IntegerCrossing.wideHybrid(Vec.capacity(shorter)),
+				IntegerCrossing.wideHybrid(Vec.capacity(atEnd)),
+				exact,
+				shorter,
+				atEnd
+			] satisfies [number | bigint, number | bigint, number | bigint, number[], number[], number[]];
+			const args4: Argument[] = [
+				Fmt.arg(args3[3], Vec.Debug(I32.Debug).fmt),
+				Fmt.arg(args3[0], Usize.Display.fmt),
+				Fmt.arg(args3[4], Vec.Debug(I32.Debug).fmt),
+				Fmt.arg(args3[1], Usize.Display.fmt),
+				Fmt.arg(args3[5], Vec.Debug(I32.Debug).fmt),
+				Fmt.arg(args3[2], Usize.Display.fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				"\n"
+			], args4, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 4,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 5,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v2);
+			let values2: number[] = Vec.made([
+				1,
+				2,
+				3
+			] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let spliced2: SpliceIter<number> = Vec.splice(values2, IntegerCrossing.range(Range.new<number | bigint>(1, 2), (crossed5) => {
+				return IntegerCrossing.narrowHybrid(crossed5);
+			}), [
+				7,
+				8,
+				9,
+				10
+			] satisfies number[]);
+			let live2 = true;
+			{
+				let unwound10 = false;
+				try {
+					let v3!: Arguments;
+					const args5: [Option<number>] = [Iter.next(spliced2)] satisfies [Option<number>];
+					const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					live2 = false;
+					Iter.drop(spliced2);
+					let more: number[] = Vec.withCapacity(10, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "i32",
+						identity: "a77070c6165673104bf2e9da707ee6e0",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					Vec.extend(more, [
+						1,
+						2,
+						3
+					] satisfies number[]);
+					const replaced: number[] = Iter.collectVec(Vec.splice(more, RangeFull.new(), Vec.made([4, 5] satisfies number[], {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "i32",
+						identity: "a77070c6165673104bf2e9da707ee6e0",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					})), void 0, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "i32",
+						identity: "a77070c6165673104bf2e9da707ee6e0",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					let v4!: Arguments;
+					const args7: [number | bigint, number | bigint, number[], number[], number[]] = [
+						IntegerCrossing.wideHybrid(Vec.capacity(values2)),
+						IntegerCrossing.wideHybrid(Vec.capacity(more)),
+						values2,
+						replaced,
+						more
+					] satisfies [number | bigint, number | bigint, number[], number[], number[]];
+					const args8: Argument[] = [
+						Fmt.arg(args7[2], Vec.Debug(I32.Debug).fmt),
+						Fmt.arg(args7[0], Usize.Display.fmt),
+						Fmt.arg(args7[3], Vec.Debug(I32.Debug).fmt),
+						Fmt.arg(args7[4], Vec.Debug(I32.Debug).fmt),
+						Fmt.arg(args7[1], Usize.Display.fmt)
+					] satisfies Argument[];
+					v4 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						" ",
+						" ",
+						"\n"
+					], args8, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 4,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v4);
+					const s12: unknown = Vec.new() satisfies unknown;
+					const held2: Tick = { 0: 1 } satisfies Tick;
+					let s10!: Tick;
+					let s11!: Tick;
+					let live4 = true;
+					{
+						let unwound5 = false;
+						try {
+							const held: Tick = { 0: 2 } satisfies Tick;
+							let s9!: Tick;
+							let live3 = true;
+							{
+								let unwound4 = false;
+								try {
+									s9 = { 0: 3 } satisfies Tick;
+									live3 = false;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live3) {
+											dropGlue0(held);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live3) {
+											dropGlue0(held);
+										}
+									}
+								}
+							}
+							s10 = held;
+							s11 = s9;
+							live4 = false;
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (live4) {
+									dropGlue0(held2);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								if (live4) {
+									dropGlue0(held2);
+								}
+							}
+						}
+					}
+					let ticks: Tick[] = Vec.made([
+						held2,
+						s10,
+						s11
+					] satisfies Tick[], {
+						size: 1,
+						align: 1,
+						copy: false,
+						freeze: true,
+						name: "testground::kit::Tick",
+						identity: "0bfd127cc32dd230684238183f76b188",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					{
+						let unwound9 = false;
+						try {
+							let spliced3: SpliceIter<Tick> = Vec.splice(ticks, IntegerCrossing.range(Range.new<number | bigint>(0, 2), (crossed6) => {
+								return IntegerCrossing.narrowHybrid(crossed6);
+							}), [{ 0: 4 } satisfies Tick] satisfies Tick[], dropGlue0);
+							let live5 = true;
+							{
+								let unwound8 = false;
+								try {
+									const first: Option<Tick> = Iter.next(spliced3);
+									let live6 = true;
+									{
+										let unwound7 = false;
+										try {
+											live5 = false;
+											Iter.drop(spliced3);
+											let v5!: Arguments;
+											const args9: [Option<number>] = [Option.map(Option.asRef(first), (tick: Tick): number => {
+												return tick[0];
+											})] satisfies [Option<number>];
+											const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+											v5 = Fmt.compose(["spliced after ", "\n"], args10, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v5);
+											live6 = false;
+											dropGlue1(first);
+											let mapped: number[] = Vec.made([
+												1,
+												2,
+												3,
+												4
+											] satisfies number[], {
+												size: 4,
+												align: 4,
+												copy: true,
+												freeze: true,
+												name: "i32",
+												identity: "a77070c6165673104bf2e9da707ee6e0",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											});
+											const source: number[] = [
+												5,
+												6,
+												7
+											] satisfies number[];
+											let tmp4!: SpliceIter<number> | undefined;
+											{
+												let unwound6 = false;
+												try {
+													const t4: SpliceIter<number> = Vec.splice(mapped, IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed7) => {
+														return IntegerCrossing.narrowHybrid(crossed7);
+													}), Iter.filter(Iter.map(Vec.iter(source), (value: number): number => {
+														return I32.mul(value, 2, panicSite21);
+													}), (value2: number): boolean => {
+														return Cmp.gt(I32.PartialOrd, value2, 10);
+													}));
+													tmp4 = t4;
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
+														if (tmp4 !== void 0) {
+															Iter.drop(tmp4);
+														}
+													});
+													throw thrown6;
+												} finally {
+													if (!unwound6) {
+														if (tmp4 !== void 0) {
+															Iter.drop(tmp4);
+														}
+													}
+												}
+											}
+											let v6!: Arguments;
+											const args11: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.capacity(mapped)), mapped] satisfies [number | bigint, number[]];
+											const args12: Argument[] = [Fmt.arg(args11[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+											v6 = Fmt.compose([
+												"",
+												" ",
+												"\n"
+											], args12, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v6);
+											return;
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
+												if (live6) {
+													dropGlue1(first);
+												}
+											});
+											throw thrown7;
+										} finally {
+											if (!unwound7) {
+												if (live6) {
+													dropGlue1(first);
+												}
+											}
+										}
+									}
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										if (live5) {
+											Iter.drop(spliced3);
+										}
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										if (live5) {
+											Iter.drop(spliced3);
+										}
+									}
+								}
+							}
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								dropGlue2(ticks);
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								dropGlue2(ticks);
+							}
+						}
+					}
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						if (live2) {
+							Iter.drop(spliced2);
+						}
+					});
+					throw thrown10;
+				} finally {
+					if (!unwound10) {
+						if (live2) {
+							Iter.drop(spliced2);
+						}
+					}
+				}
+			}
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
+				if (live) {
+					Iter.drop(spliced);
+				}
+			});
+			throw thrown11;
+		} finally {
+			if (!unwound11) {
+				if (live) {
+					Iter.drop(spliced);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	consumers();
+	hints();
+	splices();
+	return;
+}
+export function panicCaseSpliceReplacement(): undefined {
+	const s4: unknown = Vec.new() satisfies unknown;
+	const held2: Tick = { 0: 1 } satisfies Tick;
+	let s2!: Tick;
+	let s3!: Tick;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Tick = { 0: 2 } satisfies Tick;
+			let s!: Tick;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = { 0: 3 } satisfies Tick;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	let ticks: Tick[] = Vec.made([
+		held2,
+		s2,
+		s3
+	] satisfies Tick[], {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::kit::Tick",
+		identity: "0bfd127cc32dd230684238183f76b188",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound4 = false;
+		try {
+			let made: number = 10;
+			let tmp!: SpliceIter<Tick> | undefined;
+			{
+				let unwound3 = false;
+				try {
+					const t: SpliceIter<Tick> = Vec.splice(ticks, IntegerCrossing.range(Range.new<number | bigint>(0, 1), (crossed) => {
+						return IntegerCrossing.narrowHybrid(crossed);
+					}), Iter.fromFn((): Option<Tick> => {
+						made = U8.add(made, 1, panicSite22);
+						if (!Cmp.lt(U8.PartialOrd, made, 13)) {
+							let v!: Arguments;
+							const args: [number] = [made] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["replacement ", ""], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							panicArguments(v, panicSite23);
+						}
+						return some({ 0: made } satisfies Tick);
+					}), dropGlue0);
+					tmp = t;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp !== void 0) {
+							Iter.drop(tmp);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp !== void 0) {
+							Iter.drop(tmp);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue2(ticks);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue2(ticks);
+			}
+		}
+	}
+}
+export const impl0 = {
+	next: (arg0: Hinted | Ref<Hinted>) => {
+		return next(deref(arg0));
+	},
+	sizeHint: (arg0: Hinted) => {
+		return sizeHint(arg0);
+	}
+};

@@ -3,8 +3,9 @@
 
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::host::swift::availability::Since;
 use rydshift_ir::host::swift::{
-    Access, Completion, Conversion, Detection, Operand, Since, SwiftCall, SwiftOperation,
+    Access, Completion, Conversion, Detection, Operand, SwiftCall, SwiftOperation,
 };
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Type;
@@ -91,10 +92,11 @@ impl<'ir> Lowering<'ir, '_> {
                 Operand::Token => {}
                 Operand::Conformer => conformer = Some(value),
                 Operand::Receiver(conversion) => {
-                    let value = self.platform_value(
+                    let value = self.platform_operand(
                         conversion,
                         value,
                         &argument.ty,
+                        proofs,
                         Handing::Call(&location),
                         span,
                     )?;
@@ -157,10 +159,11 @@ impl<'ir> Lowering<'ir, '_> {
                     });
                 }
                 Operand::Argument { label, conversion } => {
-                    let value = self.platform_value(
+                    let value = self.platform_operand(
                         conversion,
                         value,
                         &argument.ty,
+                        proofs,
                         Handing::Call(&location),
                         span,
                     )?;
@@ -425,6 +428,7 @@ impl<'ir> Lowering<'ir, '_> {
                 })
             }
             Conversion::Same
+            | Conversion::Conformer { .. }
             | Conversion::Char
             | Conversion::Count
             | Conversion::Text
@@ -436,7 +440,8 @@ impl<'ir> Lowering<'ir, '_> {
             | Conversion::Cases { .. }
             | Conversion::Callback { .. }
             | Conversion::Built(_)
-            | Conversion::Future => self.rust_value(output, called, ty, span),
+            | Conversion::Future
+            | Conversion::MainBound(_) => self.rust_value(output, called, ty, span),
             // What a record's members or a tuple's parts are read of is the call's value, made
             // once.
             Conversion::Record { .. } | Conversion::Tuple(_) => {

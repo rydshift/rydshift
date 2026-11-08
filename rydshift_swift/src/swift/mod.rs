@@ -1,12 +1,15 @@
 //! A small Swift syntax tree: what the back end builds, and `print` writes as source.
 
 mod abort;
+mod bodies;
 mod build;
+mod held;
 pub mod names;
 mod print;
 pub mod throws;
 
-pub use abort::aborting;
+pub use abort::{aborting, removing_unread};
+pub use held::holding_assigned_closures;
 pub use print::print_file;
 
 /// A source file of one Swift module.
@@ -106,8 +109,6 @@ pub enum Declaration {
         conforms: Vec<Type>,
         members: Vec<Declaration>,
     },
-    /// A protocol or conformance method that changes its receiver.
-    Mutating(Function),
     /// `associatedtype name: conforms where ..` of a protocol.
     AssociatedType {
         name: String,

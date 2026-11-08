@@ -36,13 +36,26 @@ export function binarySearchBy<T>(
     : { ok: false, error: base + (ordering === "Less" ? 1 : 0) };
 }
 
+/** `binary_search_by_key`: each key it makes of an element is dropped once compared, as Rust's temporary is. */
 export function binarySearchByKey<T, K>(
   values: Slice<T>,
   key: K,
   project: (value: T) => K,
   ord: Ord<K>,
+  dropKey?: (key: K) => void,
 ): { ok: true; value: number } | { ok: false; error: number } {
-  return binarySearchBy(values, (value) => ord.cmp(project(value), key));
+  return binarySearchBy(values, (value) => {
+    const made = project(value);
+    let ordering: Ordering;
+    try {
+      ordering = ord.cmp(made, key);
+    } catch (error) {
+      unwinding(error, () => dropKey?.(made));
+      throw error;
+    }
+    dropKey?.(made);
+    return ordering;
+  });
 }
 
 /** The first index whose element does not satisfy `predicate`, probing exactly as Rust does. */
@@ -137,14 +150,14 @@ export function chunks<T>(values: Slice<T>, size: number, at?: Location): ArrayI
   return of(result);
 }
 
-export function chunksExact<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<T[]> {
+export function chunksExact<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<Slice<T>> {
   if (size === 0) panic("chunk size must be non-zero", LITERAL, "report", at);
   const result: T[][] = [];
   const array = arrayOf(values);
   for (let index = 0; index + size <= array.length; index += size) {
     result.push(array.slice(index, index + size));
   }
-  return of(result);
+  return of<Slice<T>>(result);
 }
 
 /** Builds a vector by `fill`; a clone that panics drops what was built, in order. */
@@ -201,6 +214,31 @@ export function joinBorrowed<Value, T>(
   const borrowed: Slice<T>[] = [];
   for (const value of values) borrowed.push(borrowing.borrow(value));
   return join(borrowed, separator, clone, dropValue);
+}
+
+export function joinSlice<T>(
+  values: Slice<Slice<T>>,
+  separator: Slice<T>,
+  clone?: Clone<T>,
+  dropValue?: (value: T) => void,
+): T[] {
+  return building((output) => {
+    let index = 0;
+    for (const part of values) {
+      if (index !== 0) extendFromSlice(output, separator, clone);
+      extendFromSlice(output, part, clone);
+      index += 1;
+    }
+  }, dropValue);
+}
+
+export function joinBorrowedSlice<Value, T>(
+  values: Slice<Value>, separator: Slice<T>, borrowing: Borrow<Value, Slice<T>>,
+  clone?: Clone<T>, dropValue?: (value: T) => void,
+): T[] {
+  const borrowed: Slice<T>[] = [];
+  for (const value of values) borrowed.push(borrowing.borrow(value));
+  return joinSlice(borrowed, separator, clone, dropValue);
 }
 
 export function startsWith<T>(

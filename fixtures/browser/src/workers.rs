@@ -1,5 +1,7 @@
 //! A worker running a function of the crate, with typed messages both ways.
 
+use std::collections::HashMap;
+
 use rydshift::web::Error;
 use rydshift::web::events::EventListener;
 use rydshift::web::sys::Global;
@@ -8,6 +10,7 @@ use rydshift::web::worker::{Worker, WorkerScope};
 /// What the page asks the worker.
 pub enum Job {
     Sum(Vec<u32>),
+    SumMap(HashMap<String, u8>),
     Echo(String),
 }
 
@@ -17,8 +20,16 @@ pub struct Answer {
     pub text: String,
 }
 
+pub struct Envelope<Value> {
+    pub value: Value,
+}
+
+impl<Value> Drop for Envelope<Value> {
+    fn drop(&mut self) {}
+}
+
 /// Runs in the worker: answers each job, until the page stops it.
-pub fn answer(scope: WorkerScope<Job, Answer>) {
+fn answer(scope: WorkerScope<Job, Answer>) {
     let replying = scope.clone();
     let mut asked = 0_u32;
     scope
@@ -30,10 +41,26 @@ pub fn answer(scope: WorkerScope<Job, Answer>) {
                     .copied()
                     .fold(0_u32, u32::saturating_add)
                     .to_string(),
+                Job::SumMap(values) => values
+                    .values()
+                    .copied()
+                    .fold(0_u8, u8::saturating_add)
+                    .to_string(),
                 Job::Echo(text) => text,
             };
             replying.post(&Answer { asked, text });
         })
+        .forget();
+}
+
+fn answer_also(scope: WorkerScope<Job, Answer>) {
+    answer(scope);
+}
+
+fn echo_envelope(scope: WorkerScope<Envelope<String>, Envelope<String>>) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |message| replying.post(&message))
         .forget();
 }
 
@@ -42,9 +69,84 @@ pub fn ask(
     scope: &Global,
     last: std::rc::Rc<std::cell::RefCell<String>>,
 ) -> Result<(Worker<Job, Answer>, EventListener), Error> {
-    let worker = Worker::spawn(scope, answer)?;
+    let entry: fn(WorkerScope<Job, Answer>) = answer;
+    let worker = Worker::spawn(scope, entry)?;
     let listener = worker.on_message(move |answer: Answer| *last.borrow_mut() = answer.text);
     worker.post(&Job::Sum(vec![1, 2, 3]));
+    worker.post(&Job::SumMap(HashMap::from([
+        ("left".to_string(), 4),
+        ("right".to_string(), 5),
+    ])));
     worker.post(&Job::Echo("hello".to_string()));
     Ok((worker, listener))
+}
+
+/// Spawns either of two statically known worker modules from a runtime choice.
+pub fn ask_chosen(scope: &Global, first: bool) -> Result<Worker<Job, Answer>, Error> {
+    let entry: fn(WorkerScope<Job, Answer>) = if first { answer } else { answer_also };
+    Ok(Worker::spawn(scope, entry)?)
+}
+
+/// Spawns either a named worker entry or the standard drop entry.
+pub fn ask_chosen_drop(scope: &Global, discard: bool) -> Result<Worker<Job, Answer>, Error> {
+    let entry: fn(WorkerScope<Job, Answer>) = if discard { std::mem::drop } else { answer };
+    Ok(Worker::spawn(scope, entry)?)
+}
+
+pub fn ask_generic(scope: &Global) -> Result<Worker<Envelope<String>, Envelope<String>>, Error> {
+    Ok(Worker::spawn(scope, echo_envelope)?)
+}
+
+/// A standard type with a byte codec can be a worker message in either direction.
+pub fn discard_fmt_error(
+    scope: &Global,
+) -> Result<Worker<std::fmt::Error, std::fmt::Error>, Error> {
+    Ok(Worker::spawn(scope, std::mem::drop)?)
+}
+
+/// A dependency function is imported by the worker module beside this module.
+pub fn discard(scope: &Global) -> Result<Worker<Job, Answer>, Error> {
+    Ok(Worker::spawn(scope, std::mem::drop)?)
+}
+
+/// A worker's function handed in, which nothing where the worker is spawned names.
+pub fn ask_handed(
+    scope: &Global,
+    entry: fn(WorkerScope<Job, Answer>),
+) -> Result<Worker<Job, Answer>, Error> {
+    Ok(Worker::spawn(scope, entry)?)
+}
+
+/// Worker functions kept in a struct, one chosen by an index known only when it runs.
+pub struct Entries {
+    pub all: [fn(WorkerScope<Job, Answer>); 2],
+}
+
+pub fn ask_indexed(scope: &Global, index: usize) -> Result<Worker<Job, Answer>, Error> {
+    let entries = Entries {
+        all: [answer, answer_also],
+    };
+    let entry = entries.all.get(index).copied().unwrap_or(answer);
+    ask_handed(scope, entry)
+}
+
+/// A closure a worker runs, which its module is written of.
+pub fn ask_closure(scope: &Global) -> Result<Worker<u32, u32>, Error> {
+    Ok(Worker::spawn(scope, |worker: WorkerScope<u32, u32>| {
+        let replying = worker.clone();
+        worker
+            .on_message(move |value: u32| replying.post(&value.saturating_mul(2)))
+            .forget();
+    })?)
+}
+
+/// A closure a binding holds, which a worker runs.
+pub fn ask_bound_closure(scope: &Global) -> Result<Worker<u32, u32>, Error> {
+    let doubling = |worker: WorkerScope<u32, u32>| {
+        let replying = worker.clone();
+        worker
+            .on_message(move |value: u32| replying.post(&value.saturating_mul(2)))
+            .forget();
+    };
+    Ok(Worker::spawn(scope, doubling)?)
 }

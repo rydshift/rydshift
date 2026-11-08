@@ -9,7 +9,9 @@ import { extend as extendVec, retain as retainVec } from "../../vec/basics.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
 import type { Option } from "../../option/index.ts";
 import { some, unwrapSome } from "../../option/option.ts";
-import { REF_BRAND, type Ref } from "../../lang/ref.ts";
+import { indexRef, REF_BRAND, type Ref } from "../../lang/ref.ts";
+import type { Location } from "../../lang/location.ts";
+import { indexUnchecked } from "../../vec/indexing.ts";
 import { type ArrayIter, Iter } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";
 import { debugList as debugListFormatter, debugTuple as debugTupleFormatter, entriesDebugList, fieldDebugTuple, finishDebugList, finishDebugTuple } from "../../fmt/builders.ts";
@@ -65,9 +67,9 @@ export function shrinkTo<T>(heap: BinaryHeap<T>, minimum: number): undefined {
 }
 
 /** `into_iter`: its vector's own, which holds the vector's buffer. */
-export function intoIter<T>(heap: BinaryHeap<T>): ArrayIter<T> {
+export function intoIter<T>(heap: BinaryHeap<T>, dropValue?: (value: T) => void): ArrayIter<T> {
   const buffer = bufferOf(heap.values);
-  const iterator = of(heap.values.splice(0));
+  const iterator = of(heap.values.splice(0), dropValue);
   iterator.buffer = buffer;
   iterator.direct = true;
   return iterator;
@@ -371,6 +373,34 @@ export function CloneBinaryHeap<T>(element: Clone<T>, dropElement?: (value: T) =
       const heap = newBinaryHeap(source.order);
       heap.values = made(cloneEach(source.values, (value) => element.clone(value, stdLocations().collections.vecCloneElement), dropElement), layoutOf(source.values));
       return heap;
+    },
+    /**
+     * Rust's, its vector's `clone_from`: the elements both hold each cloned from the source's in place, those past the
+     * source's dropped, and a clone of each of the rest pushed.
+     */
+    cloneFrom: (target: BinaryHeap<T>, source: BinaryHeap<T>, at?: Location) => {
+      const common = Math.min(target.values.length, source.values.length);
+      for (let index = 0; index < common; index += 1) {
+        const from = indexUnchecked(source.values, index);
+        const cloneFrom = element.cloneFrom;
+        if (cloneFrom !== undefined) {
+          cloneFrom(indexRef(target.values, index), from, at);
+        } else {
+          const replaced = indexUnchecked(target.values, index);
+          target.values[index] = element.clone(from, at);
+          dropElement?.(replaced);
+        }
+      }
+      if (target.values.length > common && dropElement !== undefined) {
+        dropEach(target.values.splice(common), dropElement);
+      } else {
+        target.values.splice(common);
+      }
+      for (const value of source.values.slice(common)) {
+        grownByOne(target.values);
+        target.values.push(element.clone(value, stdLocations().collections.vecCloneElement));
+      }
+      return undefined;
     },
   };
 }

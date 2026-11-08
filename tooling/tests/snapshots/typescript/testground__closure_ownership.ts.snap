@@ -1,0 +1,2532 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Poll, Remade } from "@rydshift/mirror";
+import { impl0 as impl0_2, drop, PANIC_ON, impl28, drop_3 } from "./kit.ts";
+import type { Loud, Cloned } from "./kit.ts";
+const panicSite0 = Location.at("tooling/testground/src/closure_ownership.rs", 27, 32);
+const panicSite1 = Location.at("tooling/testground/src/closure_ownership.rs", 58, 5);
+const panicSite2 = Location.at("tooling/testground/src/closure_ownership.rs", 62, 17);
+const panicSite3 = Location.at("tooling/testground/src/closure_ownership.rs", 63, 25);
+const panicSite4 = Location.at("tooling/testground/src/closure_ownership.rs", 64, 13);
+const panicSite5 = Location.at("tooling/testground/src/closure_ownership.rs", 64, 21);
+const panicSite6 = Location.at("tooling/testground/src/closure_ownership.rs", 68, 10);
+const panicSite7 = Location.at("tooling/testground/src/closure_ownership.rs", 75, 9);
+const panicSite8 = Location.at("tooling/testground/src/closure_ownership.rs", 84, 13);
+const panicSite9 = Location.at("tooling/testground/src/closure_ownership.rs", 106, 20);
+const panicSite10 = Location.at("tooling/testground/src/closure_ownership.rs", 147, 10);
+const panicSite11 = Location.at("tooling/testground/src/closure_ownership.rs", 151, 67);
+const panicSite12 = Location.at("tooling/testground/src/closure_ownership.rs", 164, 10);
+const panicSite13 = Location.at("tooling/testground/src/closure_ownership.rs", 175, 13);
+const panicSite14 = Location.at("tooling/testground/src/closure_ownership.rs", 186, 9);
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Pair): void {
+	let failure!: unknown;
+	try {
+		dropGlue0(value.first);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value.second);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue2(value: Cloned): void {
+	drop_3(value);
+}
+function dropGlue3(value: [Cloned, Cloned, Cloned]): void {
+	let failure!: unknown;
+	try {
+		dropGlue2(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue2(value[1]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	try {
+		dropGlue2(value[2]);
+	} catch (error3) {
+		failure = continued(failure, error3);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue4(value: [Loud, Loud]): void {
+	let failure!: unknown;
+	try {
+		dropGlue0(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value[1]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+type Pair = {
+	first: Loud;
+	second: Loud;
+};
+function pair(first: string, second: string): Pair {
+	const held: Loud = { 0: first } satisfies Loud;
+	let s!: Loud;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = { 0: second } satisfies Loud;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	return {
+		first: held,
+		second: s
+	} satisfies Pair;
+}
+function parts(): undefined {
+	const handed: Pair = pair("handed first", "handed second");
+	let moved = false;
+	{
+		let unwound15 = false;
+		try {
+			moved = true;
+			const make = (handed2: Loud): Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): Loud;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((): Loud => {
+					owned = false;
+					return handed2;
+				}, (): void => {
+					if (owned) {
+						dropGlue0(handed2);
+					}
+				}), (): Remade<{
+					"call"(caller0?: Location, traitCaller?: Location): Loud;
+				}["call"]> => {
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([handed2]);
+					return make(made[0]);
+				});
+			};
+			const first: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): Loud;
+			}["call"]> = make(handed.first);
+			let live = true;
+			{
+				let unwound14 = false;
+				try {
+					let tmp!: Loud | undefined;
+					{
+						let unwound2 = false;
+						try {
+							let v!: Arguments;
+							live = false;
+							const once: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): Loud;
+							}["call"]> = first;
+							let v2!: Loud;
+							{
+								let unwound = false;
+								try {
+									v2 = once();
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										Closure.drop(once);
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										Closure.drop(once);
+									}
+								}
+							}
+							const t: Loud = v2;
+							tmp = t;
+							const args: [number | bigint] = [Usize.Add.add(IntegerCrossing.wideHybrid(Str.len(t[0])), IntegerCrossing.wideHybrid(Str.len(handed.second[0])), panicSite0)] satisfies [number | bigint];
+							const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["handed back ", "\n"], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (tmp !== void 0) {
+									dropGlue0(tmp);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (tmp !== void 0) {
+									dropGlue0(tmp);
+								}
+							}
+						}
+					}
+					const kept: Pair = pair("kept first", "kept second");
+					let moved2 = false;
+					{
+						let unwound13 = false;
+						try {
+							moved2 = true;
+							const make2 = (kept2: Loud): Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+							}["call"]> => {
+								let owned2 = true;
+								return Closure.remade(Closure.owning((): number | bigint => {
+									const first2: Loud = kept2;
+									return IntegerCrossing.wideHybrid(Str.len(first2[0]));
+								}, (): void => {
+									if (owned2) {
+										dropGlue0(kept2);
+									}
+								}), (): Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+								}["call"]> => {
+									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([kept2]);
+									return make2(made2[0]);
+								});
+							};
+							const keep: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+							}["call"]> = make2(kept.first);
+							{
+								let unwound12 = false;
+								try {
+									let v3!: Arguments;
+									const args3: [number | bigint, number | bigint, string] = [
+										keep(),
+										keep(),
+										kept.second[0]
+									] satisfies [number | bigint, number | bigint, string];
+									const args4: Argument[] = [
+										Fmt.arg(args3[0], Usize.Display.fmt),
+										Fmt.arg(args3[1], Usize.Display.fmt),
+										Fmt.arg(args3[2], Str.Display.fmt)
+									] satisfies Argument[];
+									v3 = Fmt.compose([
+										"kept ",
+										" ",
+										" still ",
+										"\n"
+									], args4, [
+										{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 2,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}
+									]);
+									print(v3);
+									const consumed: Pair = pair("consumed first", "consumed second");
+									let moved3 = false;
+									{
+										let unwound11 = false;
+										try {
+											moved3 = true;
+											const make3 = (consumed2: Loud): Remade<{
+												"call"(caller0?: Location, traitCaller?: Location): undefined;
+											}["call"]> => {
+												let owned3 = true;
+												return Closure.remade(Closure.owning((): undefined => {
+													owned3 = false;
+													dropGlue0(consumed2);
+													return;
+												}, (): void => {
+													if (owned3) {
+														dropGlue0(consumed2);
+													}
+												}), (): Remade<{
+													"call"(caller0?: Location, traitCaller?: Location): undefined;
+												}["call"]> => {
+													const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([consumed2]);
+													return make3(made3[0]);
+												});
+											};
+											const consume: Remade<{
+												"call"(caller0?: Location, traitCaller?: Location): undefined;
+											}["call"]> = make3(consumed.first);
+											let live2 = true;
+											{
+												let unwound10 = false;
+												try {
+													live2 = false;
+													const once2: Remade<{
+														"call"(caller0?: Location, traitCaller?: Location): undefined;
+													}["call"]> = consume;
+													{
+														let unwound3 = false;
+														try {
+															once2();
+														} catch (thrown3) {
+															unwound3 = true;
+															unwinding(thrown3, () => {
+																Closure.drop(once2);
+															});
+															throw thrown3;
+														} finally {
+															if (!unwound3) {
+																Closure.drop(once2);
+															}
+														}
+													}
+													let v4!: Arguments;
+													const args5: [string] = [consumed.second[0]] satisfies [string];
+													const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+													v4 = Fmt.compose(["after ", "\n"], args6, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v4);
+													const early: Pair = pair("early first", "early second");
+													let moved4 = false;
+													{
+														let unwound9 = false;
+														try {
+															moved4 = true;
+															const make4 = (early2: Loud): Remade<{
+																"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+															}["call"]> => {
+																let owned4 = true;
+																return Closure.remade(Closure.owning((): number | bigint => {
+																	const second: Loud = early2;
+																	return IntegerCrossing.wideHybrid(Str.len(second[0]));
+																}, (): void => {
+																	if (owned4) {
+																		dropGlue0(early2);
+																	}
+																}), (): Remade<{
+																	"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+																}["call"]> => {
+																	const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([early2]);
+																	return make4(made4[0]);
+																});
+															};
+															const holder: Remade<{
+																"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+															}["call"]> = make4(early.second);
+															let live3 = true;
+															{
+																let unwound8 = false;
+																try {
+																	live3 = false;
+																	const closure: Remade<{
+																		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+																	}["call"]> = holder;
+																	Closure.drop(closure);
+																	let v5!: undefined;
+																	{
+																		let unwound4 = false;
+																		try {
+																			v5 = void 0;
+																		} catch (thrown4) {
+																			unwound4 = true;
+																			unwinding(thrown4, () => {
+																				Closure.drop(closure);
+																			});
+																			throw thrown4;
+																		} finally {
+																			if (!unwound4) {
+																				Closure.drop(closure);
+																			}
+																		}
+																	}
+																	let v6!: Arguments;
+																	const args7: [string] = [early.first[0]] satisfies [string];
+																	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+																	v6 = Fmt.compose(["closure gone, first ", "\n"], args8, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v6);
+																	const both: Pair = pair("left", "right");
+																	let moved5 = false;
+																	let moved6 = false;
+																	{
+																		let unwound7 = false;
+																		try {
+																			moved5 = true;
+																			const make5 = (both2: Loud): Remade<{
+																				"call"(caller0?: Location, traitCaller?: Location): string;
+																			}["call"]> => {
+																				let owned5 = true;
+																				return Closure.remade(Closure.owning((): string => {
+																					const first3: Loud = both2;
+																					return first3[0];
+																				}, (): void => {
+																					if (owned5) {
+																						dropGlue0(both2);
+																					}
+																				}), (): Remade<{
+																					"call"(caller0?: Location, traitCaller?: Location): string;
+																				}["call"]> => {
+																					const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([both2]);
+																					return make5(made5[0]);
+																				});
+																			};
+																			const left: Remade<{
+																				"call"(caller0?: Location, traitCaller?: Location): string;
+																			}["call"]> = make5(both.first);
+																			{
+																				let unwound6 = false;
+																				try {
+																					moved6 = true;
+																					const make6 = (both3: Loud): Remade<{
+																						"call"(caller0?: Location, traitCaller?: Location): string;
+																					}["call"]> => {
+																						let owned6 = true;
+																						return Closure.remade(Closure.owning((): string => {
+																							const second2: Loud = both3;
+																							return second2[0];
+																						}, (): void => {
+																							if (owned6) {
+																								dropGlue0(both3);
+																							}
+																						}), (): Remade<{
+																							"call"(caller0?: Location, traitCaller?: Location): string;
+																						}["call"]> => {
+																							const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([both3]);
+																							return make6(made6[0]);
+																						});
+																					};
+																					const right: Remade<{
+																						"call"(caller0?: Location, traitCaller?: Location): string;
+																					}["call"]> = make6(both.second);
+																					{
+																						let unwound5 = false;
+																						try {
+																							let v7!: Arguments;
+																							const args9: [string, string] = [right(), left()] satisfies [string, string];
+																							const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], Str.Display.fmt)] satisfies Argument[];
+																							v7 = Fmt.compose([
+																								"",
+																								" ",
+																								"\n"
+																							], args10, [{
+																								arg: 0,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}, {
+																								arg: 1,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}]);
+																							print(v7);
+																							return;
+																						} catch (thrown5) {
+																							unwound5 = true;
+																							unwinding(thrown5, () => {
+																								Closure.drop(right);
+																							});
+																							throw thrown5;
+																						} finally {
+																							if (!unwound5) {
+																								Closure.drop(right);
+																							}
+																						}
+																					}
+																				} catch (thrown6) {
+																					unwound6 = true;
+																					unwinding(thrown6, () => {
+																						Closure.drop(left);
+																					});
+																					throw thrown6;
+																				} finally {
+																					if (!unwound6) {
+																						Closure.drop(left);
+																					}
+																				}
+																			}
+																		} catch (thrown7) {
+																			unwound7 = true;
+																			unwinding(thrown7, () => {
+																				{
+																					if (!moved5) {
+																						dropGlue0(both.first);
+																					}
+																					if (!moved6) {
+																						dropGlue0(both.second);
+																					}
+																				}
+																			});
+																			throw thrown7;
+																		} finally {
+																			if (!unwound7) {
+																				{
+																					if (!moved5) {
+																						dropGlue0(both.first);
+																					}
+																					if (!moved6) {
+																						dropGlue0(both.second);
+																					}
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown8) {
+																	unwound8 = true;
+																	unwinding(thrown8, () => {
+																		if (live3) {
+																			Closure.drop(holder);
+																		}
+																	});
+																	throw thrown8;
+																} finally {
+																	if (!unwound8) {
+																		if (live3) {
+																			Closure.drop(holder);
+																		}
+																	}
+																}
+															}
+														} catch (thrown9) {
+															unwound9 = true;
+															unwinding(thrown9, () => {
+																{
+																	dropGlue0(early.first);
+																	if (!moved4) {
+																		dropGlue0(early.second);
+																	}
+																}
+															});
+															throw thrown9;
+														} finally {
+															if (!unwound9) {
+																{
+																	dropGlue0(early.first);
+																	if (!moved4) {
+																		dropGlue0(early.second);
+																	}
+																}
+															}
+														}
+													}
+												} catch (thrown10) {
+													unwound10 = true;
+													unwinding(thrown10, () => {
+														if (live2) {
+															Closure.drop(consume);
+														}
+													});
+													throw thrown10;
+												} finally {
+													if (!unwound10) {
+														if (live2) {
+															Closure.drop(consume);
+														}
+													}
+												}
+											}
+										} catch (thrown11) {
+											unwound11 = true;
+											unwinding(thrown11, () => {
+												{
+													if (!moved3) {
+														dropGlue0(consumed.first);
+													}
+													dropGlue0(consumed.second);
+												}
+											});
+											throw thrown11;
+										} finally {
+											if (!unwound11) {
+												{
+													if (!moved3) {
+														dropGlue0(consumed.first);
+													}
+													dropGlue0(consumed.second);
+												}
+											}
+										}
+									}
+								} catch (thrown12) {
+									unwound12 = true;
+									unwinding(thrown12, () => {
+										Closure.drop(keep);
+									});
+									throw thrown12;
+								} finally {
+									if (!unwound12) {
+										Closure.drop(keep);
+									}
+								}
+							}
+						} catch (thrown13) {
+							unwound13 = true;
+							unwinding(thrown13, () => {
+								{
+									if (!moved2) {
+										dropGlue0(kept.first);
+									}
+									dropGlue0(kept.second);
+								}
+							});
+							throw thrown13;
+						} finally {
+							if (!unwound13) {
+								{
+									if (!moved2) {
+										dropGlue0(kept.first);
+									}
+									dropGlue0(kept.second);
+								}
+							}
+						}
+					}
+				} catch (thrown14) {
+					unwound14 = true;
+					unwinding(thrown14, () => {
+						if (live) {
+							Closure.drop(first);
+						}
+					});
+					throw thrown14;
+				} finally {
+					if (!unwound14) {
+						if (live) {
+							Closure.drop(first);
+						}
+					}
+				}
+			}
+		} catch (thrown15) {
+			unwound15 = true;
+			unwinding(thrown15, () => {
+				{
+					if (!moved) {
+						dropGlue0(handed.first);
+					}
+					dropGlue0(handed.second);
+				}
+			});
+			throw thrown15;
+		} finally {
+			if (!unwound15) {
+				{
+					if (!moved) {
+						dropGlue0(handed.first);
+					}
+					dropGlue0(handed.second);
+				}
+			}
+		}
+	}
+}
+function total(values: [Cloned, Cloned, Cloned]): number {
+	return U32.Add.add(U32.Add.add(values[0][0], values[1][0], panicSite1), values[2][0], panicSite1);
+}
+function twice<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(call: F, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): [number, number, number] {
+	{
+		let unwound2 = false;
+		try {
+			const first: number = deref(ref(() => {
+				return call;
+			}, (value: F) => {
+				call = value;
+			}))(panicSite2, Location.std().library.fnMutCallMut);
+			let copy: F = dictionary2.clone(call, panicSite3);
+			{
+				let unwound = false;
+				try {
+					return [
+						first,
+						deref(ref(() => {
+							return call;
+						}, (value2: F) => {
+							call = value2;
+						}))(panicSite4, Location.std().library.fnMutCallMut),
+						deref(ref(() => {
+							return copy;
+						}, (value3: F) => {
+							copy = value3;
+						}))(panicSite5, Location.std().library.fnMutCallMut)
+					] satisfies [number, number, number];
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop0 !== void 0) {
+							drop0(copy);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop0 !== void 0) {
+							drop0(copy);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop0 !== void 0) {
+					drop0(call);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop0 !== void 0) {
+					drop0(call);
+				}
+			}
+		}
+	}
+}
+function duplicate<F>(call: F, dictionary1: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): F {
+	return dictionary1.clone(call, panicSite6);
+}
+function clones(): undefined {
+	let count: number = 0;
+	const tag: RustString = RustString.from("n");
+	const make = (count2: number, tag2: RustString): Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]> => {
+		return Closure.remade((): RustString => {
+			count2 = U32.add(count2, 1, panicSite7);
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [RustString, number] = [tag2, count2] satisfies [RustString, number];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				"",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			return v;
+		}, (): Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): RustString;
+		}["call"]> => {
+			const made: [number, RustString] = Tuple.Clone<[number, RustString]>([U32.Clone, RustString.Clone], [void 0, void 0], Location.std().library.closureCloneCapture).clone([count2, tag2]);
+			return make(made[0], made[1]);
+		});
+	};
+	let counter: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]> = make(count, tag);
+	ref(() => {
+		return counter;
+	}, (value: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]>) => {
+		counter = value;
+	}).v();
+	let copy: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]> = duplicate<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]>>(counter, Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]>());
+	let v3!: Arguments;
+	const args3: [RustString, RustString, RustString, number] = [
+		ref(() => {
+			return counter;
+		}, (value2: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): RustString;
+		}["call"]>) => {
+			counter = value2;
+		}).v(),
+		ref(() => {
+			return copy;
+		}, (value3: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): RustString;
+		}["call"]>) => {
+			copy = value3;
+		}).v(),
+		ref(() => {
+			return copy;
+		}, (value4: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): RustString;
+		}["call"]>) => {
+			copy = value4;
+		}).v(),
+		count
+	] satisfies [RustString, RustString, RustString, number];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], RustString.Display.fmt),
+		Fmt.arg(args3[1], RustString.Display.fmt),
+		Fmt.arg(args3[2], RustString.Display.fmt),
+		Fmt.arg(args3[3], U32.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" outer ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const make2 = (count3: number): Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> => {
+		return Closure.remade((): number => {
+			count3 = U32.add(count3, 10, panicSite8);
+			return count3;
+		}, (): Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]> => {
+			const made2: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count3]);
+			return make2(made2[0]);
+		});
+	};
+	const args5: [[number, number, number]] = [twice<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>(make2(count), Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>())] satisfies [[number, number, number]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number, number, number]>([
+		U32.Debug,
+		U32.Debug,
+		U32.Debug
+	]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const label: RustString = RustString.from("label");
+	const make3 = (label2: RustString): Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]> => {
+		return Closure.remade((): RustString => {
+			let v5!: RustString;
+			let v6!: Arguments;
+			const args7: [number | bigint, RustString] = [IntegerCrossing.wideHybrid(RustString.len(label2)), label2] satisfies [number | bigint, RustString];
+			const args8: Argument[] = [Fmt.arg(args7[1], RustString.Display.fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+			v6 = Fmt.compose([
+				"",
+				":",
+				""
+			], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v5 = RustString.format(v6);
+			return v5;
+		}, (): Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): RustString;
+		}["call"]> => {
+			const made3: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.std().library.closureCloneCapture).clone([label2]);
+			return make3(made3[0]);
+		});
+	};
+	const labelled: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]> = make3(label);
+	let v7!: Arguments;
+	const args9: [RustString, RustString] = [labelled(), duplicate<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]>>(labelled, Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]>())()] satisfies [RustString, RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const owned: Cloned = { 0: 3 } satisfies Cloned;
+	let live = true;
+	{
+		let unwound10 = false;
+		try {
+			live = false;
+			const make4 = (owned2: Cloned): Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> => {
+				let owned3 = true;
+				return Closure.remade(Closure.owning((): number => {
+					const owned4: Cloned = owned2;
+					return owned4[0];
+				}, (): void => {
+					if (owned3) {
+						dropGlue2(owned2);
+					}
+				}), (): Remade<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]> => {
+					const made4: [Cloned] = Tuple.Clone<[Cloned]>([impl28], [dropGlue2], Location.std().library.closureCloneCapture).clone([owned2]);
+					return make4(made4[0]);
+				});
+			};
+			const held: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = make4(owned);
+			let live2 = true;
+			{
+				let unwound9 = false;
+				try {
+					const copy2: Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]> = duplicate<Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>>(held, Closure.cloneRemade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(), (value: Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>): void => {
+						Closure.drop(value);
+					});
+					let live3 = true;
+					{
+						let unwound8 = false;
+						try {
+							let v8!: Arguments;
+							const args11: [number, number] = [held(), copy2()] satisfies [number, number];
+							const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], U32.Display.fmt)] satisfies Argument[];
+							v8 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args12, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+							live2 = false;
+							const closure: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]> = held;
+							Closure.drop(closure);
+							let v9!: undefined;
+							{
+								let unwound = false;
+								try {
+									v9 = void 0;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										Closure.drop(closure);
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										Closure.drop(closure);
+									}
+								}
+							}
+							print(Fmt.compose(["first dropped\n"], [], []));
+							live3 = false;
+							const closure2: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]> = copy2;
+							Closure.drop(closure2);
+							let v10!: undefined;
+							{
+								let unwound2 = false;
+								try {
+									v10 = void 0;
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										Closure.drop(closure2);
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										Closure.drop(closure2);
+									}
+								}
+							}
+							const held3: Cloned = { 0: 1 } satisfies Cloned;
+							let s2!: Cloned;
+							let s3!: Cloned;
+							let live5 = true;
+							{
+								let unwound4 = false;
+								try {
+									const held2: Cloned = { 0: 2 } satisfies Cloned;
+									let s!: Cloned;
+									let live4 = true;
+									{
+										let unwound3 = false;
+										try {
+											s = { 0: 4 } satisfies Cloned;
+											live4 = false;
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
+												if (live4) {
+													dropGlue2(held2);
+												}
+											});
+											throw thrown3;
+										} finally {
+											if (!unwound3) {
+												if (live4) {
+													dropGlue2(held2);
+												}
+											}
+										}
+									}
+									s2 = held2;
+									s3 = s;
+									live5 = false;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live5) {
+											dropGlue2(held3);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live5) {
+											dropGlue2(held3);
+										}
+									}
+								}
+							}
+							const values: [Cloned, Cloned, Cloned] = [
+								held3,
+								s2,
+								s3
+							] satisfies [Cloned, Cloned, Cloned];
+							let live6 = true;
+							{
+								let unwound7 = false;
+								try {
+									live6 = false;
+									const make5 = (values2: [Cloned, Cloned, Cloned]): Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]> => {
+										let owned5 = true;
+										return Closure.remade(Closure.owning((): number => {
+											return total(values2);
+										}, (): void => {
+											if (owned5) {
+												dropGlue3(values2);
+											}
+										}), (): Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]> => {
+											const made5: [[Cloned, Cloned, Cloned]] = Tuple.Clone<[[Cloned, Cloned, Cloned]]>([Tuple.Clone<[Cloned, Cloned, Cloned]>([
+												impl28,
+												impl28,
+												impl28
+											], [
+												dropGlue2,
+												dropGlue2,
+												dropGlue2
+											])], [dropGlue3], Location.std().library.closureCloneCapture).clone([values2]);
+											return make5(made5[0]);
+										});
+									};
+									const tupled: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]> = make5(values);
+									{
+										let unwound6 = false;
+										try {
+											const copy3: Remade<{
+												"call"(caller0?: Location, traitCaller?: Location): number;
+											}["call"]> = Closure.cloneRemade<{
+												"call"(caller0?: Location, traitCaller?: Location): number;
+											}["call"]>().clone(tupled);
+											{
+												let unwound5 = false;
+												try {
+													let v11!: Arguments;
+													const args13: [number, number] = [tupled(), copy3()] satisfies [number, number];
+													const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt), Fmt.arg(args13[1], U32.Display.fmt)] satisfies Argument[];
+													v11 = Fmt.compose([
+														"totals ",
+														" ",
+														"\n"
+													], args14, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}, {
+														arg: 1,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v11);
+													const shared: number = 5;
+													const reads: {
+														"call"(caller0?: Location, traitCaller?: Location): number;
+													}["call"] = (): number => {
+														return I32.Add.add(shared, 1, panicSite9);
+													};
+													let v12!: Arguments;
+													const args15: [number, number] = [reads(), duplicate<{
+														"call"(caller0?: Location, traitCaller?: Location): number;
+													}["call"]>(reads, Closure.cloneShared<{
+														"call"(caller0?: Location, traitCaller?: Location): number;
+													}["call"]>())()] satisfies [number, number];
+													const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt), Fmt.arg(args15[1], I32.Display.fmt)] satisfies Argument[];
+													v12 = Fmt.compose([
+														"",
+														" ",
+														"\n"
+													], args16, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}, {
+														arg: 1,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v12);
+													return;
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														Closure.drop(copy3);
+													});
+													throw thrown5;
+												} finally {
+													if (!unwound5) {
+														Closure.drop(copy3);
+													}
+												}
+											}
+										} catch (thrown6) {
+											unwound6 = true;
+											unwinding(thrown6, () => {
+												Closure.drop(tupled);
+											});
+											throw thrown6;
+										} finally {
+											if (!unwound6) {
+												Closure.drop(tupled);
+											}
+										}
+									}
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										if (live6) {
+											dropGlue3(values);
+										}
+									});
+									throw thrown7;
+								} finally {
+									if (!unwound7) {
+										if (live6) {
+											dropGlue3(values);
+										}
+									}
+								}
+							}
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
+								if (live3) {
+									Closure.drop(copy2);
+								}
+							});
+							throw thrown8;
+						} finally {
+							if (!unwound8) {
+								if (live3) {
+									Closure.drop(copy2);
+								}
+							}
+						}
+					}
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
+						if (live2) {
+							Closure.drop(held);
+						}
+					});
+					throw thrown9;
+				} finally {
+					if (!unwound9) {
+						if (live2) {
+							Closure.drop(held);
+						}
+					}
+				}
+			}
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
+				if (live) {
+					dropGlue2(owned);
+				}
+			});
+			throw thrown10;
+		} finally {
+			if (!unwound10) {
+				if (live) {
+					dropGlue2(owned);
+				}
+			}
+		}
+	}
+}
+type Yield = {
+	0: boolean;
+};
+export function poll(self: Yield, context: Context): Poll<undefined> {
+	if (self[0]) {
+		const variant: Poll<undefined> = {
+			tag: "Ready",
+			0: void 0
+		};
+		return variant;
+	}
+	self[0] = true;
+	Waker.wake(deref(deref(context).waker));
+	return { tag: "Pending" };
+}
+function awaited(__arg0: [Loud, Loud], last: Loud): Future<string> {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound6 = false;
+		try {
+			{
+				let unwound5 = false;
+				try {
+					live = false;
+					live2 = false;
+					const __arg0_2: [Loud, Loud] = __arg0;
+					const last2: Loud = last;
+					let owned = true;
+					let owned2 = true;
+					return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, string, Context> {
+						{
+							let unwound4 = false;
+							try {
+								owned = false;
+								let __arg0_3: [Loud, Loud] = __arg0_2;
+								let moved = false;
+								{
+									let unwound3 = false;
+									try {
+										moved = true;
+										let left!: Loud;
+										const patternValue = __arg0_3;
+										true && (left = patternValue[0], true) && true;
+										{
+											let unwound2 = false;
+											try {
+												owned2 = false;
+												const last3: Loud = last2;
+												{
+													let unwound = false;
+													try {
+														let v!: Arguments;
+														const args: [string, string] = [left[0], last3[0]] satisfies [string, string];
+														const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+														v = Fmt.compose([
+															"awaited ",
+															" ",
+															"\n"
+														], args2, [{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}, {
+															arg: 1,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}]);
+														print(v);
+														let patternValue2: Yield = { 0: false } satisfies Yield;
+														let matched: boolean = false;
+														let __awaitee!: Yield;
+														if (!matched && (__awaitee = patternValue2, true)) {
+															matched = true;
+															let polled!: Poll<undefined>;
+															while (true) {
+																polled = poll(__awaitee, _taskContext);
+																if (polled.tag !== "Pending") {
+																	break;
+																}
+																_taskContext = yield void 0;
+															}
+															polled[0];
+														}
+														if (!matched) {
+															panicLiteral("internal error: entered unreachable code: no match arm matched");
+														}
+														let v2!: Arguments;
+														const args3: [string] = [left[0]] satisfies [string];
+														const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+														v2 = Fmt.compose(["resumed ", "\n"], args4, [{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}]);
+														print(v2);
+														return left[0];
+													} catch (thrown) {
+														unwound = true;
+														unwinding(thrown, () => {
+															dropGlue0(last3);
+														});
+														throw thrown;
+													} finally {
+														if (!unwound) {
+															dropGlue0(last3);
+														}
+													}
+												}
+											} catch (thrown2) {
+												unwound2 = true;
+												unwinding(thrown2, () => {
+													dropGlue0(left);
+												});
+												throw thrown2;
+											} finally {
+												if (!unwound2) {
+													dropGlue0(left);
+												}
+											}
+										}
+									} catch (thrown3) {
+										unwound3 = true;
+										unwinding(thrown3, () => {
+											{
+												if (!moved) {
+													dropGlue0(__arg0_3[0]);
+												}
+												dropGlue0(__arg0_3[1]);
+											}
+										});
+										throw thrown3;
+									} finally {
+										if (!unwound3) {
+											{
+												if (!moved) {
+													dropGlue0(__arg0_3[0]);
+												}
+												dropGlue0(__arg0_3[1]);
+											}
+										}
+									}
+								}
+							} catch (thrown4) {
+								unwound4 = true;
+								unwinding(thrown4, () => {
+									let failure2!: unknown;
+									try {
+										if (owned) {
+											dropGlue4(__arg0_2);
+										}
+									} catch (error3) {
+										failure2 = continued(failure2, error3);
+									}
+									try {
+										if (owned2) {
+											dropGlue0(last2);
+										}
+									} catch (error4) {
+										failure2 = continued(failure2, error4);
+									}
+									if (failure2 !== void 0) {
+										throw continueUnwinding(failure2);
+									}
+								});
+								throw thrown4;
+							} finally {
+								if (!unwound4) {
+									let failure2!: unknown;
+									try {
+										if (owned) {
+											dropGlue4(__arg0_2);
+										}
+									} catch (error3) {
+										failure2 = continued(failure2, error3);
+									}
+									try {
+										if (owned2) {
+											dropGlue0(last2);
+										}
+									} catch (error4) {
+										failure2 = continued(failure2, error4);
+									}
+									if (failure2 !== void 0) {
+										throw continueUnwinding(failure2);
+									}
+								}
+							}
+						}
+					}, (): void => {
+						if (owned) {
+							dropGlue4(__arg0_2);
+						}
+						if (owned2) {
+							dropGlue0(last2);
+						}
+					});
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live2) {
+							dropGlue0(last);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live2) {
+							dropGlue0(last);
+						}
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (live) {
+					dropGlue4(__arg0);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (live) {
+					dropGlue4(__arg0);
+				}
+			}
+		}
+	}
+}
+function structured(__arg0: Pair): Future<string> {
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			live = false;
+			const __arg0_2: Pair = __arg0;
+			let owned = true;
+			return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, string, Context> {
+				{
+					let unwound3 = false;
+					try {
+						owned = false;
+						let __arg0_3: Pair = __arg0_2;
+						let moved = false;
+						{
+							let unwound2 = false;
+							try {
+								moved = true;
+								let second!: Loud;
+								const patternValue = __arg0_3;
+								true && (second = patternValue.second, true);
+								{
+									let unwound = false;
+									try {
+										let patternValue2: Yield = { 0: false } satisfies Yield;
+										let matched: boolean = false;
+										let __awaitee!: Yield;
+										if (!matched && (__awaitee = patternValue2, true)) {
+											matched = true;
+											let polled!: Poll<undefined>;
+											while (true) {
+												polled = poll(__awaitee, _taskContext);
+												if (polled.tag !== "Pending") {
+													break;
+												}
+												_taskContext = yield void 0;
+											}
+											polled[0];
+										}
+										if (!matched) {
+											panicLiteral("internal error: entered unreachable code: no match arm matched");
+										}
+										return second[0];
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											dropGlue0(second);
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											dropGlue0(second);
+										}
+									}
+								}
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									{
+										dropGlue0(__arg0_3.first);
+										if (!moved) {
+											dropGlue0(__arg0_3.second);
+										}
+									}
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									{
+										dropGlue0(__arg0_3.first);
+										if (!moved) {
+											dropGlue0(__arg0_3.second);
+										}
+									}
+								}
+							}
+						}
+					} catch (thrown3) {
+						unwound3 = true;
+						unwinding(thrown3, () => {
+							if (owned) {
+								dropGlue1(__arg0_2);
+							}
+						});
+						throw thrown3;
+					} finally {
+						if (!unwound3) {
+							if (owned) {
+								dropGlue1(__arg0_2);
+							}
+						}
+					}
+				}
+			}, (): void => {
+				if (owned) {
+					dropGlue1(__arg0_2);
+				}
+			});
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue1(__arg0);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue1(__arg0);
+				}
+			}
+		}
+	}
+}
+export function mainFuture(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		parts();
+		clones();
+		let v!: Arguments;
+		let v2!: string;
+		const held: Loud = { 0: "polled left" } satisfies Loud;
+		let s!: Loud;
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				s = { 0: "polled right" } satisfies Loud;
+				live = false;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue0(held);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue0(held);
+					}
+				}
+			}
+		}
+		const held2: [Loud, Loud] = [held, s] satisfies [Loud, Loud];
+		let s2!: Loud;
+		let live2 = true;
+		{
+			let unwound2 = false;
+			try {
+				s2 = { 0: "polled last" } satisfies Loud;
+				live2 = false;
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (live2) {
+						dropGlue4(held2);
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (live2) {
+						dropGlue4(held2);
+					}
+				}
+			}
+		}
+		let patternValue: Future<string> = awaited(held2, s2);
+		let matched: boolean = false;
+		let __awaitee!: Future<string>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			{
+				let unwound3 = false;
+				try {
+					matched = true;
+					let polled!: Poll<string>;
+					while (true) {
+						polled = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
+						} }.poll(ref(() => {
+							return __awaitee;
+						}, (value: Future<string>) => {
+							__awaitee = value;
+						}), _taskContext, panicSite10);
+						if (polled.tag !== "Pending") {
+							break;
+						}
+						_taskContext = yield void 0;
+					}
+					v2 = polled[0];
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						Future.drop(__awaitee);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						Future.drop(__awaitee);
+					}
+				}
+			}
+		}
+		if (!matched) {
+			v2 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		const args: [string] = [v2] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["result ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		let v3!: Arguments;
+		let v4!: string;
+		let patternValue2: Future<string> = structured(pair("structured first", "structured second"));
+		let matched2: boolean = false;
+		let __awaitee2!: Future<string>;
+		if (!matched2 && (__awaitee2 = patternValue2, true)) {
+			{
+				let unwound4 = false;
+				try {
+					matched2 = true;
+					let polled2!: Poll<string>;
+					while (true) {
+						polled2 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
+						} }.poll(ref(() => {
+							return __awaitee2;
+						}, (value2: Future<string>) => {
+							__awaitee2 = value2;
+						}), _taskContext, panicSite11);
+						if (polled2.tag !== "Pending") {
+							break;
+						}
+						_taskContext = yield void 0;
+					}
+					v4 = polled2[0];
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						Future.drop(__awaitee2);
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						Future.drop(__awaitee2);
+					}
+				}
+			}
+		}
+		if (!matched2) {
+			v4 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		const args3: [string] = [v4] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["result ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+		const held3: Loud = { 0: "unpolled left" } satisfies Loud;
+		let s3!: Loud;
+		let live3 = true;
+		{
+			let unwound5 = false;
+			try {
+				s3 = { 0: "unpolled right" } satisfies Loud;
+				live3 = false;
+			} catch (thrown5) {
+				unwound5 = true;
+				unwinding(thrown5, () => {
+					if (live3) {
+						dropGlue0(held3);
+					}
+				});
+				throw thrown5;
+			} finally {
+				if (!unwound5) {
+					if (live3) {
+						dropGlue0(held3);
+					}
+				}
+			}
+		}
+		const held4: [Loud, Loud] = [held3, s3] satisfies [Loud, Loud];
+		let s4!: Loud;
+		let live4 = true;
+		{
+			let unwound6 = false;
+			try {
+				s4 = { 0: "unpolled last" } satisfies Loud;
+				live4 = false;
+			} catch (thrown6) {
+				unwound6 = true;
+				unwinding(thrown6, () => {
+					if (live4) {
+						dropGlue4(held4);
+					}
+				});
+				throw thrown6;
+			} finally {
+				if (!unwound6) {
+					if (live4) {
+						dropGlue4(held4);
+					}
+				}
+			}
+		}
+		Future.drop(awaited(held4, s4));
+		print(Fmt.compose(["suspended\n"], [], []));
+		const held5: Loud = { 0: "suspended left" } satisfies Loud;
+		let s5!: Loud;
+		let live5 = true;
+		{
+			let unwound7 = false;
+			try {
+				s5 = { 0: "suspended right" } satisfies Loud;
+				live5 = false;
+			} catch (thrown7) {
+				unwound7 = true;
+				unwinding(thrown7, () => {
+					if (live5) {
+						dropGlue0(held5);
+					}
+				});
+				throw thrown7;
+			} finally {
+				if (!unwound7) {
+					if (live5) {
+						dropGlue0(held5);
+					}
+				}
+			}
+		}
+		const held6: [Loud, Loud] = [held5, s5] satisfies [Loud, Loud];
+		let s6!: Loud;
+		let live6 = true;
+		{
+			let unwound8 = false;
+			try {
+				s6 = { 0: "suspended last" } satisfies Loud;
+				live6 = false;
+			} catch (thrown8) {
+				unwound8 = true;
+				unwinding(thrown8, () => {
+					if (live6) {
+						dropGlue4(held6);
+					}
+				});
+				throw thrown8;
+			} finally {
+				if (!unwound8) {
+					if (live6) {
+						dropGlue4(held6);
+					}
+				}
+			}
+		}
+		let future: Future<string> = awaited(held6, s6);
+		let live7 = true;
+		{
+			let unwound9 = false;
+			try {
+				const polled3: Poll<string> = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
+				} }.poll(ref(() => {
+					return future;
+				}, (value3: Future<string>) => {
+					future = value3;
+				}), Context.fromWaker(Waker.noop()), panicSite12);
+				let v5!: Arguments;
+				const args5: [boolean] = [deref(polled3).tag === "Pending"] satisfies [boolean];
+				const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+				v5 = Fmt.compose(["pending ", "\n"], args6, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v5);
+				live7 = false;
+				Future.drop(future);
+				print(Fmt.compose(["end\n"], [], []));
+				return;
+			} catch (thrown9) {
+				unwound9 = true;
+				unwinding(thrown9, () => {
+					if (live7) {
+						Future.drop(future);
+					}
+				});
+				throw thrown9;
+			} finally {
+				if (!unwound9) {
+					if (live7) {
+						Future.drop(future);
+					}
+				}
+			}
+		}
+	});
+}
+export function main(): Promise<undefined> {
+	return Future.promise(mainFuture());
+}
+export function panicCasePartUnwinds(): undefined {
+	const unwound: Pair = pair("unwound first", "unwound second");
+	let moved = false;
+	{
+		let unwound4 = false;
+		try {
+			moved = true;
+			const make = (unwound2: Loud): Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((): undefined => {
+					const first: Loud = unwound2;
+					if (!Str.isEmpty(first[0])) {
+						panicArguments(Fmt.compose(["closure panics"], [], []), panicSite13);
+					}
+				}, (): void => {
+					if (owned) {
+						dropGlue0(unwound2);
+					}
+				}), (): Remade<{
+					"call"(caller0?: Location, traitCaller?: Location): undefined;
+				}["call"]> => {
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.std().library.closureCloneCapture).clone([unwound2]);
+					return make(made[0]);
+				});
+			};
+			const fail: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): undefined;
+			}["call"]> = make(unwound.first);
+			{
+				let unwound3 = false;
+				try {
+					fail();
+					return;
+				} catch (thrown) {
+					unwound3 = true;
+					unwinding(thrown, () => {
+						Closure.drop(fail);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound3) {
+						Closure.drop(fail);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound4 = true;
+			unwinding(thrown2, () => {
+				{
+					if (!moved) {
+						dropGlue0(unwound.first);
+					}
+					dropGlue0(unwound.second);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound4) {
+				{
+					if (!moved) {
+						dropGlue0(unwound.first);
+					}
+					dropGlue0(unwound.second);
+				}
+			}
+		}
+	}
+}
+export function panicCaseClonePanics(): undefined {
+	const held2: Cloned = { 0: 1 } satisfies Cloned;
+	let s2!: Cloned;
+	let s3!: Cloned;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Cloned = { 0: 2 } satisfies Cloned;
+			let s!: Cloned;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = { 0: 3 } satisfies Cloned;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue2(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue2(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue2(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue2(held2);
+				}
+			}
+		}
+	}
+	let first!: Cloned;
+	let live3 = false;
+	let second!: Cloned;
+	let live4 = false;
+	let third!: Cloned;
+	let live5 = false;
+	const patternValue = [
+		held2,
+		s2,
+		s3
+	] satisfies [Cloned, Cloned, Cloned];
+	true && (first = patternValue[0], live3 = true, true) && (second = patternValue[1], live4 = true, true) && (third = patternValue[2], live5 = true, true);
+	{
+		let unwound5 = false;
+		try {
+			live3 = false;
+			live4 = false;
+			live5 = false;
+			const make = (first2: Cloned, second2: Cloned, third2: Cloned): Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> => {
+				let owned = true;
+				let owned2 = true;
+				let owned3 = true;
+				return Closure.remade(Closure.owning((): number => {
+					const all: [Cloned, Cloned, Cloned] = [
+						first2,
+						second2,
+						third2
+					] satisfies [Cloned, Cloned, Cloned];
+					return U32.Add.add(U32.Add.add(all[0][0], all[1][0], panicSite14), all[2][0], panicSite14);
+				}, (): void => {
+					if (owned) {
+						dropGlue2(first2);
+					}
+					if (owned2) {
+						dropGlue2(second2);
+					}
+					if (owned3) {
+						dropGlue2(third2);
+					}
+				}), (): Remade<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]> => {
+					const made: [Cloned, Cloned, Cloned] = Tuple.Clone<[Cloned, Cloned, Cloned]>([
+						impl28,
+						impl28,
+						impl28
+					], [
+						dropGlue2,
+						dropGlue2,
+						dropGlue2
+					], Location.std().library.closureCloneCapture).clone([
+						first2,
+						second2,
+						third2
+					]);
+					return make(made[0], made[1], made[2]);
+				});
+			};
+			const held3: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = make(first, second, third);
+			{
+				let unwound4 = false;
+				try {
+					PANIC_ON().v = 3;
+					const _copy: Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]> = duplicate<Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>>(held3, Closure.cloneRemade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(), (value: Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>): void => {
+						Closure.drop(value);
+					});
+					{
+						let unwound3 = false;
+						try {
+							return;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								Closure.drop(_copy);
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								Closure.drop(_copy);
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						Closure.drop(held3);
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						Closure.drop(held3);
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				let failure!: unknown;
+				try {
+					if (live5) {
+						dropGlue2(third);
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (live4) {
+						dropGlue2(second);
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				try {
+					if (live3) {
+						dropGlue2(first);
+					}
+				} catch (error3) {
+					failure = continued(failure, error3);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				let failure!: unknown;
+				try {
+					if (live5) {
+						dropGlue2(third);
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (live4) {
+						dropGlue2(second);
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				try {
+					if (live3) {
+						dropGlue2(first);
+					}
+				} catch (error3) {
+					failure = continued(failure, error3);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
+		}
+	}
+}
+export function panicCaseTupleClonePanics(): undefined {
+	const held2: Cloned = { 0: 1 } satisfies Cloned;
+	let s2!: Cloned;
+	let s3!: Cloned;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Cloned = { 0: 2 } satisfies Cloned;
+			let s!: Cloned;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = { 0: 3 } satisfies Cloned;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue2(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue2(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue2(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue2(held2);
+				}
+			}
+		}
+	}
+	const values: [Cloned, Cloned, Cloned] = [
+		held2,
+		s2,
+		s3
+	] satisfies [Cloned, Cloned, Cloned];
+	let live3 = true;
+	{
+		let unwound5 = false;
+		try {
+			live3 = false;
+			const make = (values2: [Cloned, Cloned, Cloned]): Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((): number => {
+					return total(values2);
+				}, (): void => {
+					if (owned) {
+						dropGlue3(values2);
+					}
+				}), (): Remade<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]> => {
+					const made: [[Cloned, Cloned, Cloned]] = Tuple.Clone<[[Cloned, Cloned, Cloned]]>([Tuple.Clone<[Cloned, Cloned, Cloned]>([
+						impl28,
+						impl28,
+						impl28
+					], [
+						dropGlue2,
+						dropGlue2,
+						dropGlue2
+					])], [dropGlue3], Location.std().library.closureCloneCapture).clone([values2]);
+					return make(made[0]);
+				});
+			};
+			const tupled: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = make(values);
+			{
+				let unwound4 = false;
+				try {
+					PANIC_ON().v = 3;
+					const _copy: Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]> = Closure.cloneRemade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>().clone(tupled);
+					{
+						let unwound3 = false;
+						try {
+							return;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								Closure.drop(_copy);
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								Closure.drop(_copy);
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						Closure.drop(tupled);
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						Closure.drop(tupled);
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live3) {
+					dropGlue3(values);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live3) {
+					dropGlue3(values);
+				}
+			}
+		}
+	}
+}
+export const impl0 = { poll: (arg0: Yield, arg1: Context) => {
+	return poll(arg0, arg1);
+} };

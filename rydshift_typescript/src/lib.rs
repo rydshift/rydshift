@@ -10,6 +10,7 @@ mod decisions;
 mod drops;
 pub(crate) mod expressions;
 mod format;
+mod generation;
 mod host;
 mod imports;
 mod index;
@@ -31,6 +32,7 @@ mod prologue;
 mod references;
 mod runtime;
 mod std_locations;
+mod tabled_layouts;
 mod types;
 mod untranslated;
 
@@ -50,16 +52,14 @@ use oxc_allocator::Allocator;
 use oxc_ast::ast::{Expression as JsExpression, Statement, TSType};
 use paths::module_file;
 use runtime::{RuntimeType, RuntimeValue};
-use rydshift_ir::adt::Adt;
 use rydshift_ir::backend::{
     BuiltIsland, Capabilities, Codegen, Described, Diagnostics, GeneratedCrate, Items, OutputFile,
     Package,
 };
-use rydshift_ir::body::{Block, Body, PartStep, Statement as IrStatement};
+use rydshift_ir::body::{Body, PartStep};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{GenericParamId, TraitRef};
-use rydshift_ir::item::{Constant, Function, Impl, Item, Trait, TypeAlias};
-use rydshift_ir::pattern::{AlternativesId, Pattern};
+use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::plugin::Islands;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
 use rydshift_ir::types::Type;
@@ -136,7 +136,13 @@ impl Codegen for TypeScript {
         if has_island(krate) {
             files.push(island_loader(krate, &program));
         }
-        files.extend(std_locations::std_locations_module(krate, &program)?);
+        let tabled = tabled_layouts::tabled_layouts_module(&context);
+        files.extend(std_locations::std_locations_module(
+            krate,
+            &program,
+            tabled.is_some(),
+        )?);
+        files.extend(tabled);
         files.extend(worker_modules(&context));
         context.kernels.note_ported(diagnostics);
         Ok(GeneratedCrate { files, island_file })
@@ -232,6 +238,11 @@ pub struct TsCodegen<'ir, 'a> {
     sinks: RefCell<Vec<Vec<Statement<'a>>>>,
     drop_glue_names: RefCell<HashMap<Type, String>>,
     drop_glue_statements: RefCell<Vec<Statement<'a>>>,
+    /// Named types and conversion functions for recursive values crossing the web boundary.
+    recursive_statements: RefCell<Vec<Statement<'a>>>,
+    recursive_types: RefCell<BTreeMap<SymbolId, String>>,
+    recursive_to_platform: RefCell<BTreeMap<SymbolId, String>>,
+    recursive_from_platform: RefCell<BTreeMap<SymbolId, String>>,
     next_drop_glue: Cell<usize>,
     locations: RefCell<locations::ModuleLocations<'a>>,
     /// Whether the call being lowered handed on the location Rust hands what it calls.
@@ -240,6 +251,9 @@ pub struct TsCodegen<'ir, 'a> {
     resumed_caller: Cell<bool>,
     /// The open scopes that drop temporaries, innermost last.
     temporary_frames: RefCell<Vec<TemporaryFrame>>,
+    /// The ranges the standard call being lowered takes by value and drops once it returns,
+    /// where one is being lowered.
+    consumed_ranges: RefCell<Option<Vec<calls::range_bounds::ConsumedRange>>>,
     /// Per open block statement, the temporaries it extends to the rest of its block.
     block_temporaries: RefCell<Vec<Vec<Holder>>>,
     /// One fallback scope for each function or closure body being generated, innermost last.
@@ -307,11 +321,16 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             sinks: RefCell::new(vec![Vec::new()]),
             drop_glue_names: RefCell::default(),
             drop_glue_statements: RefCell::default(),
+            recursive_statements: RefCell::default(),
+            recursive_types: RefCell::default(),
+            recursive_to_platform: RefCell::default(),
+            recursive_from_platform: RefCell::default(),
             next_drop_glue: Cell::new(0),
             locations: RefCell::default(),
             caller_consumed: Cell::new(false),
             resumed_caller: Cell::new(false),
             temporary_frames: RefCell::default(),
+            consumed_ranges: RefCell::default(),
             block_temporaries: RefCell::default(),
             root_temporary_holders: RefCell::default(),
             erase_dyn: Cell::new(false),
@@ -388,119 +407,5 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     ) -> TSType<'a> {
         self.runtime_types.borrow_mut().insert(ty);
         self.js.ty_ref(self.runtime_local(ty.as_str()), arguments)
-    }
-}
-
-impl<'ir, 'a> TsCodegen<'ir, 'a> {
-    /// Every item of the module that is transpiled, in order.
-    fn generate_items(&self) -> Vec<Vec<Statement<'a>>> {
-        self.module
-            .items
-            .iter()
-            .filter(|item| self.items.includes(item.symbol()))
-            .map(|item| self.generate_item(item))
-            .collect()
-    }
-
-    /// One item, by its kind.
-    fn generate_item(&self, item: &'ir Item) -> Vec<Statement<'a>> {
-        self.reject_untranslated_declarations(item);
-        match item {
-            Item::Adt(adt) => self.generate_adt(adt),
-            Item::TypeAlias(alias) => self.generate_type_alias(alias),
-            Item::Constant(constant) => self.generate_constant(constant),
-            Item::Function(function) => self.generate_function(function),
-            Item::Trait(trait_item) => self.generate_trait(trait_item),
-            Item::Impl(implementation) => self.generate_impl(implementation),
-        }
-    }
-
-    fn generate_adt(&self, adt: &'ir Adt) -> Vec<Statement<'a>> {
-        self.adt_declarations(adt)
-    }
-
-    fn generate_type_alias(&self, alias: &'ir TypeAlias) -> Vec<Statement<'a>> {
-        self.type_alias_declaration(alias).into_iter().collect()
-    }
-
-    fn generate_constant(&self, constant: &'ir Constant) -> Vec<Statement<'a>> {
-        self.constant_declaration(constant)
-    }
-
-    fn generate_function(&self, function: &'ir Function) -> Vec<Statement<'a>> {
-        self.function_declarations(function)
-    }
-
-    fn generate_trait(&self, trait_item: &'ir Trait) -> Vec<Statement<'a>> {
-        trait_item
-            .methods
-            .iter()
-            .filter_map(|method| method.default.as_ref())
-            .filter_map(|function| {
-                self.generate_impl_function(function, &trait_item.generics, true)
-            })
-            .collect()
-    }
-
-    fn generate_impl(&self, implementation: &'ir Impl) -> Vec<Statement<'a>> {
-        let mut statements = Vec::new();
-        if !implementation.on_its_type() {
-            // A dependency's impl of a platform type is generated as far as it is reached.
-            for function in implementation.functions.iter().filter(|function| {
-                implementation.trait_ref.is_some() || self.items.includes(function.symbol)
-            }) {
-                let located_callables = !implementation.trait_ref.as_ref().is_some_and(|bound| {
-                    bound.trait_id
-                        == rydshift_ir::call::TraitId::Std(
-                            rydshift_ir::std_item::StdTrait::Iterator,
-                        )
-                        && self
-                            .krate
-                            .symbols
-                            .get(function.symbol)
-                            .is_some_and(|symbol| {
-                                matches!(symbol.name.as_str(), "fold" | "try_fold")
-                            })
-                });
-                statements.extend(self.generate_impl_function(
-                    function,
-                    &implementation.generics,
-                    located_callables,
-                ));
-            }
-        }
-        for constant in implementation
-            .associated_constants
-            .iter()
-            .filter(|constant| self.items.includes(constant.symbol))
-        {
-            statements.extend(self.constant_declaration(constant));
-        }
-        statements.extend(self.generate_impl_record(implementation));
-        statements
-    }
-
-    pub(crate) fn compile_expr(&self, expression: &Expression) -> JsExpression<'a> {
-        self.expression(expression)
-    }
-
-    pub(crate) fn compile_type(&self, ty: &Type) -> TSType<'a> {
-        self.ts_type(ty)
-    }
-
-    pub(crate) fn compile_pattern(
-        &self,
-        pattern: &Pattern,
-        value: JsExpression<'a>,
-    ) -> JsExpression<'a> {
-        self.pattern_condition(pattern, value)
-    }
-
-    pub(crate) fn compile_block(&self, block: &Block) -> Vec<Statement<'a>> {
-        self.collect(|| self.block_into(block, &body::Dest::Discard, &Type::Unit))
-    }
-
-    pub(crate) fn compile_statement(&self, statement: &IrStatement) -> Vec<Statement<'a>> {
-        self.collect(|| self.emit_ir_statement(statement))
     }
 }

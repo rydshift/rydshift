@@ -1,0 +1,2764 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, Usize, IntegerCrossing, Bool, Str, Fmt, Closure, print, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, ref, RefRecord, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Reverse, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/callables.rs", 11, 23);
+const panicSite1 = Location.at("tooling/testground/src/callables.rs", 11, 18);
+const panicSite2 = Location.at("tooling/testground/src/callables.rs", 15, 25);
+const panicSite3 = Location.at("tooling/testground/src/callables.rs", 15, 18);
+const panicSite4 = Location.at("tooling/testground/src/callables.rs", 28, 5);
+const panicSite5 = Location.at("tooling/testground/src/callables.rs", 28, 20);
+const panicSite6 = Location.at("tooling/testground/src/callables.rs", 33, 32);
+const panicSite7 = Location.at("tooling/testground/src/callables.rs", 39, 5);
+const panicSite8 = Location.at("tooling/testground/src/callables.rs", 43, 5);
+const panicSite9 = Location.at("tooling/testground/src/callables.rs", 43, 15);
+const panicSite10 = Location.at("tooling/testground/src/callables.rs", 52, 41);
+const panicSite11 = Location.at("tooling/testground/src/callables.rs", 52, 65);
+const panicSite12 = Location.at("tooling/testground/src/callables.rs", 55, 23);
+const panicSite13 = Location.at("tooling/testground/src/callables.rs", 55, 9);
+const panicSite14 = Location.at("tooling/testground/src/callables.rs", 56, 29);
+const panicSite15 = Location.at("tooling/testground/src/callables.rs", 56, 9);
+const panicSite16 = Location.at("tooling/testground/src/callables.rs", 57, 9);
+const panicSite17 = Location.at("tooling/testground/src/callables.rs", 59, 41);
+const panicSite18 = Location.at("tooling/testground/src/callables.rs", 65, 13);
+const panicSite19 = Location.at("tooling/testground/src/callables.rs", 72, 28);
+const panicSite20 = Location.at("tooling/testground/src/callables.rs", 75, 26);
+const panicSite21 = Location.at("tooling/testground/src/callables.rs", 75, 45);
+const panicSite22 = Location.at("tooling/testground/src/callables.rs", 77, 34);
+const panicSite23 = Location.at("tooling/testground/src/callables.rs", 87, 10);
+const panicSite24 = Location.at("tooling/testground/src/callables.rs", 93, 10);
+const panicSite25 = Location.at("tooling/testground/src/callables.rs", 110, 9);
+const panicSite26 = Location.at("tooling/testground/src/callables.rs", 179, 5);
+const panicSite27 = Location.at("tooling/testground/src/callables.rs", 179, 12);
+const panicSite28 = Location.at("tooling/testground/src/callables.rs", 180, 5);
+const panicSite29 = Location.at("tooling/testground/src/callables.rs", 180, 11);
+const panicSite30 = Location.at("tooling/testground/src/callables.rs", 187, 15);
+const panicSite31 = Location.at("tooling/testground/src/callables.rs", 188, 16);
+const panicSite32 = Location.at("tooling/testground/src/callables.rs", 189, 40);
+const panicSite33 = Location.at("tooling/testground/src/callables.rs", 189, 35);
+const panicSite34 = Location.at("tooling/testground/src/callables.rs", 193, 5);
+const panicSite35 = Location.at("tooling/testground/src/callables.rs", 193, 10);
+const panicSite36 = Location.at("tooling/testground/src/callables.rs", 195, 5);
+const panicSite37 = Location.at("tooling/testground/src/callables.rs", 195, 11);
+const panicSite38 = Location.at("tooling/testground/src/callables.rs", 201, 14);
+const panicSite39 = Location.at("tooling/testground/src/callables.rs", 202, 15);
+const panicSite40 = Location.at("tooling/testground/src/callables.rs", 207, 19);
+const panicSite41 = Location.at("tooling/testground/src/callables.rs", 211, 27);
+const panicSite42 = Location.at("tooling/testground/src/callables.rs", 212, 25);
+const panicSite43 = Location.at("tooling/testground/src/callables.rs", 214, 39);
+function dropGlue1<F>(value: Option<F>, drop0?: (value: F) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as F);
+		}
+	}
+}
+function dropGlue0<F>(value: [Option<F>, number], drop0?: (value: F) => void): void {
+	dropGlue1(value[0], drop0);
+}
+function dropGlue2(value: Rc<RefCell<number[]>>): void {
+	Rc.drop(value);
+}
+function dropGlue3(value: Option<Rc<RefCell<number[]>>>): void {
+	if (value !== null) {
+		dropGlue2(value);
+	}
+}
+function dropGlue4(value: Rc<{
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>): void {
+	if (Rc.drop(value)) {
+		Closure.drop(value.value);
+	}
+}
+function dropGlue5(value: Option<Rc<{
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>>): void {
+	if (value !== null) {
+		dropGlue4(value);
+	}
+}
+function dropGlue6(value: Rc<{
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>): void {
+	Rc.drop(value);
+}
+function dropGlue8(value: RefCell<{
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>): void {
+	Closure.drop(RefCell.intoInner(value));
+}
+function dropGlue7(value: Rc<RefCell<{
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>>): void {
+	if (Rc.drop(value)) {
+		dropGlue8(value.value);
+	}
+}
+function dropGlue9(value: Rc<RefCell<number[]>>): void {
+	Rc.drop(value);
+}
+function dropGlue10(value: Rc<number[]>): void {
+	Rc.drop(value);
+}
+function twice<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, drop0?: (value: F) => void): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const step2: F = step;
+			let owned = true;
+			return Closure.owning((value: number): number => {
+				return step2(step2(value, panicSite0, Location.std().library.fnCall), panicSite1, Location.std().library.fnCall);
+			}, (): void => {
+				if (owned) {
+					if (drop0 !== void 0) {
+						drop0(step2);
+					}
+				}
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			}
+		}
+	}
+}
+function compose<
+	F extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"],
+	G extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]
+>(first: F, second: G, drop0?: (value: F) => void, drop1?: (value: G) => void): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live2 = false;
+					live = false;
+					const second2: G = second;
+					const first2: F = first;
+					let owned = true;
+					let owned2 = true;
+					return Closure.owning((value: number): number => {
+						return second2(first2(value, panicSite2, Location.std().library.fnCall), panicSite3, Location.std().library.fnCall);
+					}, (): void => {
+						if (owned) {
+							if (drop1 !== void 0) {
+								drop1(second2);
+							}
+						}
+						if (owned2) {
+							if (drop0 !== void 0) {
+								drop0(first2);
+							}
+						}
+					});
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(second);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(second);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(first);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(first);
+					}
+				}
+			}
+		}
+	}
+}
+function hold<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, drop0?: (value: F) => void): Option<F> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return some(step);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			}
+		}
+	}
+}
+function pair<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, count: number, drop0?: (value: F) => void): [F, number] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return [step, count] satisfies [F, number];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(step);
+					}
+				}
+			}
+		}
+	}
+}
+function sumAll<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(steps: F[], start: number, drop0?: (value: F) => void): number {
+	let moved = false;
+	let moved2 = false;
+	{
+		let unwound2 = false;
+		try {
+			moved = true;
+			moved2 = true;
+			let first!: F;
+			let second!: F;
+			const patternValue = steps;
+			true && patternValue.length === 2 && (first = Vec.index(patternValue, 0), true) && (second = Vec.index(patternValue, 1), true);
+			{
+				let unwound = false;
+				try {
+					return I32.Add.add(first(start, panicSite4, Location.std().library.fnCall), second(start, panicSite5, Location.std().library.fnCall), panicSite4);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						let failure!: unknown;
+						try {
+							if (drop0 !== void 0) {
+								drop0(second);
+							}
+						} catch (error) {
+							failure = continued(failure, error);
+						}
+						try {
+							if (drop0 !== void 0) {
+								drop0(first);
+							}
+						} catch (error2) {
+							failure = continued(failure, error2);
+						}
+						if (failure !== void 0) {
+							throw continueUnwinding(failure);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						let failure!: unknown;
+						try {
+							if (drop0 !== void 0) {
+								drop0(second);
+							}
+						} catch (error) {
+							failure = continued(failure, error);
+						}
+						try {
+							if (drop0 !== void 0) {
+								drop0(first);
+							}
+						} catch (error2) {
+							failure = continued(failure, error2);
+						}
+						if (failure !== void 0) {
+							throw continueUnwinding(failure);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				{
+					let failure2!: unknown;
+					try {
+						if (!moved2) {
+							if (drop0 !== void 0) {
+								drop0(Vec.index(steps, 1));
+							}
+						}
+					} catch (error3) {
+						failure2 = continued(failure2, error3);
+					}
+					try {
+						if (!moved) {
+							if (drop0 !== void 0) {
+								drop0(Vec.index(steps, 0));
+							}
+						}
+					} catch (error4) {
+						failure2 = continued(failure2, error4);
+					}
+					if (failure2 !== void 0) {
+						throw continueUnwinding(failure2);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				{
+					let failure2!: unknown;
+					try {
+						if (!moved2) {
+							if (drop0 !== void 0) {
+								drop0(Vec.index(steps, 1));
+							}
+						}
+					} catch (error3) {
+						failure2 = continued(failure2, error3);
+					}
+					try {
+						if (!moved) {
+							if (drop0 !== void 0) {
+								drop0(Vec.index(steps, 0));
+							}
+						}
+					} catch (error4) {
+						failure2 = continued(failure2, error4);
+					}
+					if (failure2 !== void 0) {
+						throw continueUnwinding(failure2);
+					}
+				}
+			}
+		}
+	}
+}
+function maybeCall<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: [Option<F>, number], drop0?: (value: F) => void): number {
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			let matched: boolean = false;
+			let step2!: F;
+			let value!: number;
+			if (!matched && true && true && step[0] !== null && (step2 = unwrapSome<F>(step[0]), true) && (value = step[1], true)) {
+				{
+					let unwound = false;
+					try {
+						matched = true;
+						moved = true;
+						return step2(value, panicSite6, Location.std().library.fnCall);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(step2);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(step2);
+							}
+						}
+					}
+				}
+			}
+			let value2!: number;
+			if (!matched && true && true && step[0] === null && (value2 = step[1], true)) {
+				matched = true;
+				return value2;
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (step[0] !== null) {
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(unwrapSome<F>(step[0]));
+						}
+					}
+				} else {
+					dropGlue1(step[0], drop0);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (step[0] !== null) {
+					if (!moved) {
+						if (drop0 !== void 0) {
+							drop0(unwrapSome<F>(step[0]));
+						}
+					}
+				} else {
+					dropGlue1(step[0], drop0);
+				}
+			}
+		}
+	}
+}
+function callRef<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, value: number, drop0?: (value: F) => void): number {
+	return step(value, panicSite7, Location.std().library.fnCall);
+}
+function callBoth<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(step: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return I32.Add.add(step(1, panicSite8, Location.std().library.fnCall), step(2, panicSite9, Location.std().library.fnCall), panicSite8);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(step);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(step);
+				}
+			}
+		}
+	}
+}
+function crossings(): undefined {
+	const offset: number = 10;
+	const offset2: number = offset;
+	const composed: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = compose<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>((value: number): number => {
+		return I32.Add.add(value, offset2, panicSite10);
+	}, (value2: number): number => {
+		return I32.Mul.mul(value2, 3, panicSite11);
+	});
+	let v!: Arguments;
+	const args: [number, number, number] = [
+		twice<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>((value3: number): number => {
+			return I32.Add.add(value3, 1, panicSite12);
+		})(3, panicSite13, Location.std().library.fnCall),
+		twice<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(twice<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>((value4: number): number => {
+			return I32.Mul.mul(value4, 2, panicSite14);
+		}))(1, panicSite15, Location.std().library.fnCall),
+		composed(2, panicSite16, Location.std().library.fnCall)
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], I32.Display.fmt),
+		Fmt.arg(args[1], I32.Display.fmt),
+		Fmt.arg(args[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let doubled!: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	let patternValue: Option<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = hold<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>((value5: number): number => {
+		return I32.Mul.mul(value5, 2, panicSite17);
+	});
+	if (true && patternValue !== null && (doubled = patternValue, true)) {
+		let v2!: Arguments;
+		const args3: [number] = [doubled(5)] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["held ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let count: number = 0;
+	let counter!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let seed!: number;
+	const make = (count2: number): Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> => {
+		return Closure.remade((): number => {
+			count2 = I32.add(count2, 1, panicSite18);
+			return count2;
+		}, (): Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]> => {
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count2]);
+			return make(made[0]);
+		});
+	};
+	let patternValue2: [Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, number] = pair<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>(make(count), 7);
+	true && (counter = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(patternValue2[0]), true) && (seed = patternValue2[1], true);
+	let v3!: Arguments;
+	const args5: [number, number, number] = [
+		ref(() => {
+			return counter;
+		}, (value6: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			counter = value6;
+		}).v(),
+		ref(() => {
+			return counter;
+		}, (value7: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			counter = value7;
+		}).v(),
+		seed
+	] satisfies [number, number, number];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], I32.Display.fmt),
+		Fmt.arg(args5[1], I32.Display.fmt),
+		Fmt.arg(args5[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"pair ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	const base: number = 5;
+	const base2: number = base;
+	const add: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = (value8: number): number => {
+		return I32.Add.add(value8, base2, panicSite19);
+	};
+	let v4!: Arguments;
+	const s: number = sumAll<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>([(value9: number): number => {
+		return I32.Add.add(value9, 1, panicSite20);
+	}, (value10: number): number => {
+		return I32.Add.add(value10, 2, panicSite21);
+	}] satisfies {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][], 10);
+	const repeat: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = add;
+	const args7: [number, number, number] = [
+		s,
+		sumAll<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(Array.from({ length: 2 }, () => {
+			return repeat;
+		}), 1),
+		maybeCall<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>([some((value11: number): number => {
+			return I32.sub(value11, 1, panicSite22);
+		}), 4] satisfies [Option<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>, number])
+	] satisfies [number, number, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], I32.Display.fmt),
+		Fmt.arg(args7[1], I32.Display.fmt),
+		Fmt.arg(args7[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number, number, number] = [
+		maybeCall<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>([null, 4] satisfies [Option<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>, number]),
+		callRef<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(add, 4),
+		callBoth<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(add)
+	] satisfies [number, number, number];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], I32.Display.fmt),
+		Fmt.arg(args9[1], I32.Display.fmt),
+		Fmt.arg(args9[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	return;
+}
+type Counted<F> = {
+	step: F;
+	label: string;
+};
+export function clone<F>(self: Counted<F>, dictionary1: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): Counted<F> {
+	const held: F = dictionary1.clone(self.step, panicSite23);
+	let s!: string;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = RefRecord.cloneShared<string>().clone(self.label);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+	return {
+		step: held,
+		label: s
+	} satisfies Counted<F>;
+}
+type Either<F> = {
+	readonly tag: "Step";
+	0: F;
+} | {
+	readonly tag: "Nothing";
+};
+export function clone2<F>(self: Either<F>, dictionary1: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): Either<F> {
+	let matched: boolean = false;
+	let __self0!: F;
+	if (!matched && true && self.tag === "Step" && (__self0 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "Step",
+			0: dictionary1.clone(__self0, panicSite24)
+		} satisfies Either<F>) as Either<F>;
+	}
+	if (!matched && true && self.tag === "Nothing") {
+		matched = true;
+		return ({ tag: "Nothing" } satisfies Either<F>) as Either<F>;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function dup<T>(value: T, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): [T, T] {
+	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
+}
+function copiedTwice<T>(value: Option<T>, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): Option<T>[] {
+	const copy: Option<T> = value;
+	const s: Option<T> = copy === null ? null : some(dictionary1.clone(unwrapSome(copy) as T));
+	const copy2: Option<T> = value;
+	return [s, copy2 === null ? null : some(dictionary1.clone(unwrapSome(copy2) as T))] satisfies Option<T>[];
+}
+function copies(): undefined {
+	let count: number = 0;
+	const make = (count2: number): Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> => {
+		return Closure.remade((): number => {
+			count2 = I32.add(count2, 1, panicSite25);
+			return count2;
+		}, (): Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]> => {
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count2]);
+			return make(made[0]);
+		});
+	};
+	const step: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = make(count);
+	const held: [Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, number] = [step, 1] satisfies [Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, number];
+	let first!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	true && (first = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(held[0]), true) && true;
+	let second!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	true && (second = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(held[0]), true) && true;
+	let left!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let right!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	const repeat: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = step;
+	let patternValue: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>[] = Array.from({ length: 2 }, () => {
+		return Closure.cloneRemade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>().clone(repeat);
+	});
+	true && patternValue.length === 2 && (left = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(Vec.index(patternValue, 0)), true) && (right = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(Vec.index(patternValue, 1)), true);
+	let v!: Arguments;
+	const args: [number, number, number, number, number, number] = [
+		ref(() => {
+			return first;
+		}, (value: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			first = value;
+		}).v(),
+		ref(() => {
+			return first;
+		}, (value2: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			first = value2;
+		}).v(),
+		ref(() => {
+			return second;
+		}, (value3: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			second = value3;
+		}).v(),
+		ref(() => {
+			return left;
+		}, (value4: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			left = value4;
+		}).v(),
+		ref(() => {
+			return left;
+		}, (value5: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			left = value5;
+		}).v(),
+		ref(() => {
+			return right;
+		}, (value6: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			right = value6;
+		}).v()
+	] satisfies [number, number, number, number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], I32.Display.fmt),
+		Fmt.arg(args[1], I32.Display.fmt),
+		Fmt.arg(args[2], I32.Display.fmt),
+		Fmt.arg(args[3], I32.Display.fmt),
+		Fmt.arg(args[4], I32.Display.fmt),
+		Fmt.arg(args[5], I32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" | ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const option: Option<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = some(step);
+	let copied: Option<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = option;
+	let one!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let other!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let patternValue2: [Option<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>, Option<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>] = [option, Option.take(ref(() => {
+		return copied;
+	}, (value7: Option<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>) => {
+		copied = value7;
+	}))] satisfies [Option<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>, Option<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>];
+	if (true && true && patternValue2[0] !== null && (one = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(unwrapSome<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>(patternValue2[0])), true) && true && patternValue2[1] !== null && (other = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(unwrapSome<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>(patternValue2[1])), true)) {
+		let v2!: Arguments;
+		const args3: [number, number, number] = [
+			ref(() => {
+				return one;
+			}, (value8: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				one = value8;
+			}).v(),
+			ref(() => {
+				return one;
+			}, (value9: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				one = value9;
+			}).v(),
+			ref(() => {
+				return other;
+			}, (value10: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				other = value10;
+			}).v()
+		] satisfies [number, number, number];
+		const args4: Argument[] = [
+			Fmt.arg(args3[0], I32.Display.fmt),
+			Fmt.arg(args3[1], I32.Display.fmt),
+			Fmt.arg(args3[2], I32.Display.fmt)
+		] satisfies Argument[];
+		v2 = Fmt.compose([
+			"option ",
+			" ",
+			" ",
+			"\n"
+		], args4, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v2);
+	}
+	const counted: Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = {
+		step,
+		label: "counted"
+	} satisfies Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>;
+	const copy: Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = counted;
+	let again: Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = {
+		step: Closure.cloneRemade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>().clone(copy.step),
+		label: copy.label
+	} satisfies Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>;
+	let countedOne!: Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>;
+	let countedTwo!: Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>;
+	const copy2: Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = counted;
+	let patternValue3: [Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>, Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>] = dup<Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>>({
+		step: Closure.cloneRemade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>().clone(copy2.step),
+		label: copy2.label
+	} satisfies Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>, impl1<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>(Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>()), impl0<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>(Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>()));
+	true && (countedOne = function(): Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> {
+		const copy4: Counted<Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>> = patternValue3[0];
+		return {
+			step: Closure.cloneRemade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>().clone(copy4.step),
+			label: copy4.label
+		} satisfies Counted<Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>>;
+	}(), true) && (countedTwo = function(): Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> {
+		const copy6: Counted<Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>> = patternValue3[1];
+		return {
+			step: Closure.cloneRemade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>().clone(copy6.step),
+			label: copy6.label
+		} satisfies Counted<Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>>;
+	}(), true);
+	let v3!: Arguments;
+	const s: string = counted.label;
+	const place: Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = again;
+	const s2: string = s;
+	const s3: number = ref(() => {
+		return place.step;
+	}, (value11: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>) => {
+		place.step = value11;
+	}).v();
+	const place2: Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = again;
+	const s4: string = s2;
+	const s5: number = s3;
+	const s6: number = ref(() => {
+		return place2.step;
+	}, (value12: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>) => {
+		place2.step = value12;
+	}).v();
+	const place3: Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = countedOne;
+	const s7: string = s4;
+	const s8: number = s5;
+	const s9: number = s6;
+	const s10: number = ref(() => {
+		return place3.step;
+	}, (value13: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>) => {
+		place3.step = value13;
+	}).v();
+	const place4: Counted<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = countedTwo;
+	const args5: [string, number, number, number, number] = [
+		s7,
+		s8,
+		s9,
+		s10,
+		ref(() => {
+			return place4.step;
+		}, (value14: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			place4.step = value14;
+		}).v()
+	] satisfies [string, number, number, number, number];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Str.Display.fmt),
+		Fmt.arg(args5[1], I32.Display.fmt),
+		Fmt.arg(args5[2], I32.Display.fmt),
+		Fmt.arg(args5[3], I32.Display.fmt),
+		Fmt.arg(args5[4], I32.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let reversedOne!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let reversedTwo!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let patternValue4: [Reverse<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>, Reverse<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>] = dup<Reverse<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>>(Reverse.new(step), Reverse.Clone(Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>()), Reverse.Clone(Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>()));
+	true && true && true && (reversedOne = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(patternValue4[0][0]), true) && true && true && (reversedTwo = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(patternValue4[1][0]), true);
+	let one2!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let two!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let patternValue5: [Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>] = dup<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>(step, Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>());
+	true && (one2 = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(patternValue5[0]), true) && (two = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(patternValue5[1]), true);
+	let v4!: Arguments;
+	const args7: [number, number, number, number, number, number] = [
+		ref(() => {
+			return reversedOne;
+		}, (value15: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			reversedOne = value15;
+		}).v(),
+		ref(() => {
+			return reversedOne;
+		}, (value16: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			reversedOne = value16;
+		}).v(),
+		ref(() => {
+			return reversedTwo;
+		}, (value17: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			reversedTwo = value17;
+		}).v(),
+		ref(() => {
+			return one2;
+		}, (value18: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			one2 = value18;
+		}).v(),
+		ref(() => {
+			return one2;
+		}, (value19: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			one2 = value19;
+		}).v(),
+		ref(() => {
+			return two;
+		}, (value20: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			two = value20;
+		}).v()
+	] satisfies [number, number, number, number, number, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], I32.Display.fmt),
+		Fmt.arg(args7[1], I32.Display.fmt),
+		Fmt.arg(args7[2], I32.Display.fmt),
+		Fmt.arg(args7[3], I32.Display.fmt),
+		Fmt.arg(args7[4], I32.Display.fmt),
+		Fmt.arg(args7[5], I32.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" | ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let firstStep!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let secondStep!: Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let patternValue6: Option<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>[] = copiedTwice<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>(some(step), Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>());
+	if (true && patternValue6.length === 2 && true && Vec.index(patternValue6, 0) !== null && (firstStep = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(unwrapSome<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>(Vec.index(patternValue6, 0))), true) && true && Vec.index(patternValue6, 1) !== null && (secondStep = Closure.cloneRemade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>().clone(unwrapSome<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>(Vec.index(patternValue6, 1))), true)) {
+		let v5!: Arguments;
+		const args9: [number, number, number] = [
+			ref(() => {
+				return firstStep;
+			}, (value21: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				firstStep = value21;
+			}).v(),
+			ref(() => {
+				return firstStep;
+			}, (value22: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				firstStep = value22;
+			}).v(),
+			ref(() => {
+				return secondStep;
+			}, (value23: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				secondStep = value23;
+			}).v()
+		] satisfies [number, number, number];
+		const args10: Argument[] = [
+			Fmt.arg(args9[0], I32.Display.fmt),
+			Fmt.arg(args9[1], I32.Display.fmt),
+			Fmt.arg(args9[2], I32.Display.fmt)
+		] satisfies Argument[];
+		v5 = Fmt.compose([
+			"generic option ",
+			" ",
+			" ",
+			"\n"
+		], args10, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v5);
+	}
+	const either: Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = ({
+		tag: "Step",
+		0: step
+	} satisfies Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>) as Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>;
+	const copyEnum: Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = either;
+	const kept: Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = copyEnum.tag === "Step" ? {
+		tag: "Step",
+		0: Closure.cloneRemade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>().clone((copyEnum as {
+			readonly 0: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+		})[0])
+	} satisfies Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> : { tag: "Nothing" } satisfies Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>;
+	const copyEnum2: Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = either;
+	const s11: Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = copyEnum2.tag === "Step" ? {
+		tag: "Step",
+		0: Closure.cloneRemade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>().clone((copyEnum2 as {
+			readonly 0: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+		})[0])
+	} satisfies Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> : { tag: "Nothing" } satisfies Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>;
+	const copyEnum3: Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = kept;
+	loop: for (const item of [
+		s11,
+		copyEnum3.tag === "Step" ? {
+			tag: "Step",
+			0: Closure.cloneRemade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>().clone((copyEnum3 as {
+				readonly 0: Remade<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>;
+			})[0])
+		} satisfies Either<Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>> : { tag: "Nothing" } satisfies Either<Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>>,
+		({ tag: "Nothing" } satisfies Either<Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>>) as Either<Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>>
+	] satisfies Either<Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>[]) {
+		const value24: Either<Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>> = item;
+		let matched: boolean = false;
+		let call!: Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>;
+		if (!matched && true && value24.tag === "Step" && (call = Closure.cloneRemade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>().clone(value24[0]), true)) {
+			matched = true;
+			let v6!: Arguments;
+			const args11: [number] = [ref(() => {
+				return call;
+			}, (value25: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				call = value25;
+			}).v()] satisfies [number];
+			const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["either ", " "], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+		}
+		if (!matched && true && value24.tag === "Nothing") {
+			matched = true;
+			print(Fmt.compose(["either nothing\n"], [], []));
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	return;
+}
+function cells(): undefined {
+	const slice: Rc<number[]> = Rc.new([
+		1,
+		2,
+		3
+	] satisfies number[]);
+	{
+		let unwound25 = false;
+		try {
+			const other: Rc<number[]> = Rc.Clone<number[]>().clone(slice);
+			{
+				let unwound24 = false;
+				try {
+					const sized: Rc<RefCell<number[]>> = Rc.new(RefCell.new([6, 7] satisfies number[]));
+					{
+						let unwound23 = false;
+						try {
+							const sliced: Rc<RefCell<number[]>> = Rc.Clone<RefCell<number[]>>().clone(sized);
+							{
+								let unwound22 = false;
+								try {
+									let tmp!: BorrowRefMut<number[]> | undefined;
+									{
+										let unwound = false;
+										try {
+											const t: BorrowRefMut<number[]> = RefCell.borrowMut(sliced.value, panicSite27);
+											tmp = t;
+											Vec.indexMut(t.v, IntegerCrossing.narrowHybrid(0), panicSite26).v = 60;
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												if (tmp !== void 0) {
+													BorrowRefMut.drop(tmp);
+												}
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												if (tmp !== void 0) {
+													BorrowRefMut.drop(tmp);
+												}
+											}
+										}
+									}
+									let tmp2!: BorrowRefMut<number[]> | undefined;
+									{
+										let unwound2 = false;
+										try {
+											const t2: BorrowRefMut<number[]> = RefCell.borrowMut(sized.value, panicSite29);
+											tmp2 = t2;
+											Vec.indexMut(t2.v, IntegerCrossing.narrowHybrid(1), panicSite28).v = 70;
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (tmp2 !== void 0) {
+													BorrowRefMut.drop(tmp2);
+												}
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												if (tmp2 !== void 0) {
+													BorrowRefMut.drop(tmp2);
+												}
+											}
+										}
+									}
+									const weakSized: Weak<RefCell<number[]>> = Rc.downgrade(sized);
+									let live = true;
+									{
+										let unwound21 = false;
+										try {
+											live = false;
+											const weak: Weak<RefCell<number[]>> = weakSized;
+											{
+												let unwound20 = false;
+												try {
+													let tmp3!: BorrowRef<number[]> | undefined;
+													let tmp4!: BorrowRef<number[]> | undefined;
+													{
+														let unwound6 = false;
+														try {
+															let v!: Arguments;
+															const s: number | bigint = IntegerCrossing.wideHybrid(Vec.len(other.value));
+															const s2: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(slice));
+															const t3: BorrowRef<number[]> = RefCell.borrow(sized.value, panicSite30);
+															tmp3 = t3;
+															const s3: number | bigint = s;
+															const s4: number | bigint = s2;
+															const s5: BorrowRef<number[]> = t3;
+															const t4: BorrowRef<number[]> = RefCell.borrow(sliced.value, panicSite31);
+															tmp4 = t4;
+															const s7: number | bigint = s3;
+															const s8: number | bigint = s4;
+															const s9: BorrowRef<number[]> = s5;
+															const s10: BorrowRef<number[]> = t4;
+															const held: Option<Rc<RefCell<number[]>>> = Weak.upgrade(weak);
+															let s6!: {
+																"call"(arg0: Rc<RefCell<number[]>>, caller0?: Location, traitCaller?: Location): number;
+															}["call"];
+															let live2 = true;
+															{
+																let unwound5 = false;
+																try {
+																	s6 = (cell: Rc<RefCell<number[]>>): number => {
+																		{
+																			let unwound4 = false;
+																			try {
+																				let tmp5!: BorrowRef<number[]> | undefined;
+																				{
+																					let unwound3 = false;
+																					try {
+																						const t5: BorrowRef<number[]> = RefCell.borrow(cell.value, panicSite32);
+																						tmp5 = t5;
+																						return Vec.index(t5.v, IntegerCrossing.narrowHybrid(1), panicSite33);
+																					} catch (thrown3) {
+																						unwound3 = true;
+																						unwinding(thrown3, () => {
+																							if (tmp5 !== void 0) {
+																								BorrowRef.drop(tmp5);
+																							}
+																						});
+																						throw thrown3;
+																					} finally {
+																						if (!unwound3) {
+																							if (tmp5 !== void 0) {
+																								BorrowRef.drop(tmp5);
+																							}
+																						}
+																					}
+																				}
+																			} catch (thrown4) {
+																				unwound4 = true;
+																				unwinding(thrown4, () => {
+																					dropGlue2(cell);
+																				});
+																				throw thrown4;
+																			} finally {
+																				if (!unwound4) {
+																					dropGlue2(cell);
+																				}
+																			}
+																		}
+																	};
+																	live2 = false;
+																} catch (thrown5) {
+																	unwound5 = true;
+																	unwinding(thrown5, () => {
+																		if (live2) {
+																			dropGlue3(held);
+																		}
+																	});
+																	throw thrown5;
+																} finally {
+																	if (!unwound5) {
+																		if (live2) {
+																			dropGlue3(held);
+																		}
+																	}
+																}
+															}
+															const args: [number | bigint, number | bigint, BorrowRef<number[]>, BorrowRef<number[]>, Option<number>, Rc<number[]>] = [
+																s7,
+																s8,
+																s9,
+																s10,
+																Option.map(held, s6),
+																slice
+															] satisfies [number | bigint, number | bigint, BorrowRef<number[]>, BorrowRef<number[]>, Option<number>, Rc<number[]>];
+															const args2: Argument[] = [
+																Fmt.arg(args[5], Rc.Debug(Vec.Debug(I32.Debug)).fmt),
+																Fmt.arg(args[0], Usize.Display.fmt),
+																Fmt.arg(args[1], Usize.Display.fmt),
+																Fmt.arg(args[2], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt),
+																Fmt.arg(args[3], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt),
+																Fmt.arg(args[4], Option.Debug(I32.Debug).fmt)
+															] satisfies Argument[];
+															v = Fmt.compose([
+																"",
+																" ",
+																" ",
+																" ",
+																" ",
+																" ",
+																"\n"
+															], args2, [
+																{
+																	arg: 0,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																},
+																{
+																	arg: 1,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																},
+																{
+																	arg: 2,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																},
+																{
+																	arg: 3,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																},
+																{
+																	arg: 4,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																},
+																{
+																	arg: 5,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																}
+															]);
+															print(v);
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
+																let failure!: unknown;
+																try {
+																	if (tmp4 !== void 0) {
+																		BorrowRef.drop(tmp4);
+																	}
+																} catch (error) {
+																	failure = continued(failure, error);
+																}
+																try {
+																	if (tmp3 !== void 0) {
+																		BorrowRef.drop(tmp3);
+																	}
+																} catch (error2) {
+																	failure = continued(failure, error2);
+																}
+																if (failure !== void 0) {
+																	throw continueUnwinding(failure);
+																}
+															});
+															throw thrown6;
+														} finally {
+															if (!unwound6) {
+																let failure!: unknown;
+																try {
+																	if (tmp4 !== void 0) {
+																		BorrowRef.drop(tmp4);
+																	}
+																} catch (error) {
+																	failure = continued(failure, error);
+																}
+																try {
+																	if (tmp3 !== void 0) {
+																		BorrowRef.drop(tmp3);
+																	}
+																} catch (error2) {
+																	failure = continued(failure, error2);
+																}
+																if (failure !== void 0) {
+																	throw continueUnwinding(failure);
+																}
+															}
+														}
+													}
+													let held2: RefCell<number[]> = RefCell.new([8, 9] satisfies number[]);
+													const lent: RefCell<number[]> = held2;
+													let tmp6!: BorrowRefMut<number[]> | undefined;
+													{
+														let unwound7 = false;
+														try {
+															const t6: BorrowRefMut<number[]> = RefCell.borrowMut(lent, panicSite35);
+															tmp6 = t6;
+															Vec.indexMut(t6.v, IntegerCrossing.narrowHybrid(1), panicSite34).v = 90;
+														} catch (thrown7) {
+															unwound7 = true;
+															unwinding(thrown7, () => {
+																if (tmp6 !== void 0) {
+																	BorrowRefMut.drop(tmp6);
+																}
+															});
+															throw thrown7;
+														} finally {
+															if (!unwound7) {
+																if (tmp6 !== void 0) {
+																	BorrowRefMut.drop(tmp6);
+																}
+															}
+														}
+													}
+													const boxed: RefCell<number[]> = RefCell.new([10, 11] satisfies number[]);
+													let tmp7!: BorrowRefMut<number[]> | undefined;
+													{
+														let unwound8 = false;
+														try {
+															const t7: BorrowRefMut<number[]> = RefCell.borrowMut(boxed, panicSite37);
+															tmp7 = t7;
+															Vec.indexMut(t7.v, IntegerCrossing.narrowHybrid(0), panicSite36).v = 100;
+														} catch (thrown8) {
+															unwound8 = true;
+															unwinding(thrown8, () => {
+																if (tmp7 !== void 0) {
+																	BorrowRefMut.drop(tmp7);
+																}
+															});
+															throw thrown8;
+														} finally {
+															if (!unwound8) {
+																if (tmp7 !== void 0) {
+																	BorrowRefMut.drop(tmp7);
+																}
+															}
+														}
+													}
+													const plain: Cell<number[]> = Cell.new([12, 13] satisfies number[]);
+													const viewed: Cell<number[]> = plain;
+													let tmp8!: BorrowRef<number[]> | undefined;
+													let tmp9!: BorrowRef<number[]> | undefined;
+													{
+														let unwound9 = false;
+														try {
+															let v2!: Arguments;
+															const t8: BorrowRef<number[]> = RefCell.borrow(held2, panicSite38);
+															tmp8 = t8;
+															const s11: BorrowRef<number[]> = t8;
+															const t9: BorrowRef<number[]> = RefCell.borrow(boxed, panicSite39);
+															tmp9 = t9;
+															const args3: [BorrowRef<number[]>, BorrowRef<number[]>, number[]] = [
+																s11,
+																t9,
+																Cell.intoInner(plain)
+															] satisfies [BorrowRef<number[]>, BorrowRef<number[]>, number[]];
+															const args4: Argument[] = [
+																Fmt.arg(args3[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt),
+																Fmt.arg(args3[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt),
+																Fmt.arg(args3[2], Vec.Debug(I32.Debug).fmt)
+															] satisfies Argument[];
+															v2 = Fmt.compose([
+																"",
+																" ",
+																" ",
+																"\n"
+															], args4, [
+																{
+																	arg: 0,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																},
+																{
+																	arg: 1,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																},
+																{
+																	arg: 2,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																}
+															]);
+															print(v2);
+														} catch (thrown9) {
+															unwound9 = true;
+															unwinding(thrown9, () => {
+																let failure2!: unknown;
+																try {
+																	if (tmp9 !== void 0) {
+																		BorrowRef.drop(tmp9);
+																	}
+																} catch (error3) {
+																	failure2 = continued(failure2, error3);
+																}
+																try {
+																	if (tmp8 !== void 0) {
+																		BorrowRef.drop(tmp8);
+																	}
+																} catch (error4) {
+																	failure2 = continued(failure2, error4);
+																}
+																if (failure2 !== void 0) {
+																	throw continueUnwinding(failure2);
+																}
+															});
+															throw thrown9;
+														} finally {
+															if (!unwound9) {
+																let failure2!: unknown;
+																try {
+																	if (tmp9 !== void 0) {
+																		BorrowRef.drop(tmp9);
+																	}
+																} catch (error3) {
+																	failure2 = continued(failure2, error3);
+																}
+																try {
+																	if (tmp8 !== void 0) {
+																		BorrowRef.drop(tmp8);
+																	}
+																} catch (error4) {
+																	failure2 = continued(failure2, error4);
+																}
+																if (failure2 !== void 0) {
+																	throw continueUnwinding(failure2);
+																}
+															}
+														}
+													}
+													const count: Cell<number> = Cell.new(0);
+													const callback: Rc<RefCell<{
+														"call"(caller0?: Location, traitCaller?: Location): number;
+													}["call"]>> = Rc.new(RefCell.new((): number => {
+														Cell.set(count, I32.Add.add(Cell.get(count), 1, panicSite40));
+														return Cell.get(count);
+													}));
+													{
+														let unwound19 = false;
+														try {
+															const again: Rc<RefCell<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>> = Rc.Clone<RefCell<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>>().clone(callback);
+															{
+																let unwound18 = false;
+																try {
+																	let v3!: number;
+																	let tmp10!: BorrowRefMut<{
+																		"call"(caller0?: Location, traitCaller?: Location): number;
+																	}["call"]> | undefined;
+																	{
+																		let unwound10 = false;
+																		try {
+																			const t10: BorrowRefMut<{
+																				"call"(caller0?: Location, traitCaller?: Location): number;
+																			}["call"]> = RefCell.borrowMut(callback.value, panicSite41);
+																			tmp10 = t10;
+																			v3 = t10.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+																		} catch (thrown10) {
+																			unwound10 = true;
+																			unwinding(thrown10, () => {
+																				if (tmp10 !== void 0) {
+																					BorrowRefMut.drop(tmp10);
+																				}
+																			});
+																			throw thrown10;
+																		} finally {
+																			if (!unwound10) {
+																				if (tmp10 !== void 0) {
+																					BorrowRefMut.drop(tmp10);
+																				}
+																			}
+																		}
+																	}
+																	const first: number = v3;
+																	let v4!: number;
+																	let tmp11!: BorrowRefMut<{
+																		"call"(caller0?: Location, traitCaller?: Location): number;
+																	}["call"]> | undefined;
+																	{
+																		let unwound11 = false;
+																		try {
+																			const t11: BorrowRefMut<{
+																				"call"(caller0?: Location, traitCaller?: Location): number;
+																			}["call"]> = RefCell.borrowMut(again.value, panicSite42);
+																			tmp11 = t11;
+																			v4 = t11.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+																		} catch (thrown11) {
+																			unwound11 = true;
+																			unwinding(thrown11, () => {
+																				if (tmp11 !== void 0) {
+																					BorrowRefMut.drop(tmp11);
+																				}
+																			});
+																			throw thrown11;
+																		} finally {
+																			if (!unwound11) {
+																				if (tmp11 !== void 0) {
+																					BorrowRefMut.drop(tmp11);
+																				}
+																			}
+																		}
+																	}
+																	const second: number = v4;
+																	let v5!: Arguments;
+																	const args5: [number | bigint, number, number] = [
+																		IntegerCrossing.wideHybrid(Rc.strongCount(callback)),
+																		first,
+																		second
+																	] satisfies [number | bigint, number, number];
+																	const args6: Argument[] = [
+																		Fmt.arg(args5[1], I32.Display.fmt),
+																		Fmt.arg(args5[2], I32.Display.fmt),
+																		Fmt.arg(args5[0], Usize.Display.fmt)
+																	] satisfies Argument[];
+																	v5 = Fmt.compose([
+																		"callback ",
+																		" ",
+																		" ",
+																		"\n"
+																	], args6, [
+																		{
+																			arg: 0,
+																			fill: " ",
+																			align: null,
+																			sign: null,
+																			alternate: false,
+																			zeroPad: false,
+																			width: null,
+																			precision: null,
+																			debugHex: null
+																		},
+																		{
+																			arg: 1,
+																			fill: " ",
+																			align: null,
+																			sign: null,
+																			alternate: false,
+																			zeroPad: false,
+																			width: null,
+																			precision: null,
+																			debugHex: null
+																		},
+																		{
+																			arg: 2,
+																			fill: " ",
+																			align: null,
+																			sign: null,
+																			alternate: false,
+																			zeroPad: false,
+																			width: null,
+																			precision: null,
+																			debugHex: null
+																		}
+																	]);
+																	print(v5);
+																	const called: Rc<{
+																		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																	}["call"]> = Rc.new((value: number): number => {
+																		return I32.Add.add(value, 1, panicSite43);
+																	});
+																	let live3 = true;
+																	{
+																		let unwound17 = false;
+																		try {
+																			const concrete: Weak<{
+																				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																			}["call"]> = Rc.downgrade(called);
+																			let live4 = true;
+																			{
+																				let unwound16 = false;
+																				try {
+																					live4 = false;
+																					const function_: Weak<{
+																						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																					}["call"]> = concrete;
+																					{
+																						let unwound15 = false;
+																						try {
+																							let v6!: Arguments;
+																							const held3: Option<Rc<{
+																								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																							}["call"]>> = Weak.upgrade(function_);
+																							let s12!: {
+																								"call"(arg0: Rc<{
+																									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																								}["call"]>, caller0?: Location, traitCaller?: Location): number;
+																							}["call"];
+																							let live5 = true;
+																							{
+																								let unwound13 = false;
+																								try {
+																									s12 = (call: Rc<{
+																										"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																									}["call"]>): number => {
+																										{
+																											let unwound12 = false;
+																											try {
+																												return call.value(6, Location.std().library.fnCall, Location.std().library.fnCall);
+																											} catch (thrown12) {
+																												unwound12 = true;
+																												unwinding(thrown12, () => {
+																													dropGlue4(call);
+																												});
+																												throw thrown12;
+																											} finally {
+																												if (!unwound12) {
+																													dropGlue4(call);
+																												}
+																											}
+																										}
+																									};
+																									live5 = false;
+																								} catch (thrown13) {
+																									unwound13 = true;
+																									unwinding(thrown13, () => {
+																										if (live5) {
+																											dropGlue5(held3);
+																										}
+																									});
+																									throw thrown13;
+																								} finally {
+																									if (!unwound13) {
+																										if (live5) {
+																											dropGlue5(held3);
+																										}
+																									}
+																								}
+																							}
+																							const args7: [Option<number>] = [Option.map(held3, s12)] satisfies [Option<number>];
+																							const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+																							v6 = Fmt.compose(["weak function ", "\n"], args8, [{
+																								arg: 0,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}]);
+																							print(v6);
+																							live3 = false;
+																							dropGlue6(called);
+																							let tmp12!: Option<Rc<{
+																								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																							}["call"]>> | undefined;
+																							{
+																								let unwound14 = false;
+																								try {
+																									let v7!: Arguments;
+																									const t12: Option<Rc<{
+																										"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																									}["call"]>> = Weak.upgrade(function_);
+																									tmp12 = t12;
+																									const args9: [boolean] = [Option.isNone(t12)] satisfies [boolean];
+																									const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+																									v7 = Fmt.compose(["weak function dropped ", "\n"], args10, [{
+																										arg: 0,
+																										fill: " ",
+																										align: null,
+																										sign: null,
+																										alternate: false,
+																										zeroPad: false,
+																										width: null,
+																										precision: null,
+																										debugHex: null
+																									}]);
+																									print(v7);
+																								} catch (thrown14) {
+																									unwound14 = true;
+																									unwinding(thrown14, () => {
+																										if (tmp12 !== void 0) {
+																											dropGlue5(tmp12);
+																										}
+																									});
+																									throw thrown14;
+																								} finally {
+																									if (!unwound14) {
+																										if (tmp12 !== void 0) {
+																											dropGlue5(tmp12);
+																										}
+																									}
+																								}
+																							}
+																							return;
+																						} catch (thrown15) {
+																							unwound15 = true;
+																							unwinding(thrown15, () => {
+																								Weak.drop(function_);
+																							});
+																							throw thrown15;
+																						} finally {
+																							if (!unwound15) {
+																								Weak.drop(function_);
+																							}
+																						}
+																					}
+																				} catch (thrown16) {
+																					unwound16 = true;
+																					unwinding(thrown16, () => {
+																						if (live4) {
+																							Weak.drop(concrete);
+																						}
+																					});
+																					throw thrown16;
+																				} finally {
+																					if (!unwound16) {
+																						if (live4) {
+																							Weak.drop(concrete);
+																						}
+																					}
+																				}
+																			}
+																		} catch (thrown17) {
+																			unwound17 = true;
+																			unwinding(thrown17, () => {
+																				if (live3) {
+																					dropGlue6(called);
+																				}
+																			});
+																			throw thrown17;
+																		} finally {
+																			if (!unwound17) {
+																				if (live3) {
+																					dropGlue6(called);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown18) {
+																	unwound18 = true;
+																	unwinding(thrown18, () => {
+																		dropGlue7(again);
+																	});
+																	throw thrown18;
+																} finally {
+																	if (!unwound18) {
+																		dropGlue7(again);
+																	}
+																}
+															}
+														} catch (thrown19) {
+															unwound19 = true;
+															unwinding(thrown19, () => {
+																dropGlue7(callback);
+															});
+															throw thrown19;
+														} finally {
+															if (!unwound19) {
+																dropGlue7(callback);
+															}
+														}
+													}
+												} catch (thrown20) {
+													unwound20 = true;
+													unwinding(thrown20, () => {
+														Weak.drop(weak);
+													});
+													throw thrown20;
+												} finally {
+													if (!unwound20) {
+														Weak.drop(weak);
+													}
+												}
+											}
+										} catch (thrown21) {
+											unwound21 = true;
+											unwinding(thrown21, () => {
+												if (live) {
+													Weak.drop(weakSized);
+												}
+											});
+											throw thrown21;
+										} finally {
+											if (!unwound21) {
+												if (live) {
+													Weak.drop(weakSized);
+												}
+											}
+										}
+									}
+								} catch (thrown22) {
+									unwound22 = true;
+									unwinding(thrown22, () => {
+										dropGlue2(sliced);
+									});
+									throw thrown22;
+								} finally {
+									if (!unwound22) {
+										dropGlue2(sliced);
+									}
+								}
+							}
+						} catch (thrown23) {
+							unwound23 = true;
+							unwinding(thrown23, () => {
+								dropGlue9(sized);
+							});
+							throw thrown23;
+						} finally {
+							if (!unwound23) {
+								dropGlue9(sized);
+							}
+						}
+					}
+				} catch (thrown24) {
+					unwound24 = true;
+					unwinding(thrown24, () => {
+						dropGlue10(other);
+					});
+					throw thrown24;
+				} finally {
+					if (!unwound24) {
+						dropGlue10(other);
+					}
+				}
+			}
+		} catch (thrown25) {
+			unwound25 = true;
+			unwinding(thrown25, () => {
+				dropGlue10(slice);
+			});
+			throw thrown25;
+		} finally {
+			if (!unwound25) {
+				dropGlue10(slice);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	crossings();
+	copies();
+	cells();
+	return;
+}
+export function impl0<F>(dictionary1: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): {
+	readonly clone: (value: Counted<F>, at?: Location) => Counted<F>;
+} & {
+	"cloneFrom"?(target: Counted<F>, source: Counted<F>, at?: Location): undefined;
+} {
+	const record = { clone: (arg0: Counted<F>, _at?: Location) => {
+		return clone<F>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl1<F>(dictionary1: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}): {
+	readonly clone: (value: Counted<F>, at?: Location) => Counted<F>;
+} & {
+	"cloneFrom"?(target: Counted<F>, source: Counted<F>, at?: Location): undefined;
+} {
+	const record2 = { clone: (value: Counted<F>): Counted<F> => {
+		const copy: Counted<F> = value;
+		return {
+			step: dictionary1.clone(copy.step),
+			label: copy.label
+		} satisfies Counted<F>;
+	} };
+	return record2;
+}
+export function impl2<F>(dictionary1: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): {
+	readonly clone: (value: Either<F>, at?: Location) => Either<F>;
+} & {
+	"cloneFrom"?(target: Either<F>, source: Either<F>, at?: Location): undefined;
+} {
+	const record3 = { clone: (arg0: Either<F>, _at?: Location) => {
+		return clone2<F>(arg0, dictionary1, drop0);
+	} };
+	return record3;
+}
+export function impl3<F>(dictionary1: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}): {
+	readonly clone: (value: Either<F>, at?: Location) => Either<F>;
+} & {
+	"cloneFrom"?(target: Either<F>, source: Either<F>, at?: Location): undefined;
+} {
+	const record4 = { clone: (value: Either<F>): Either<F> => {
+		const copyEnum: Either<F> = value;
+		return copyEnum.tag === "Step" ? {
+			tag: "Step",
+			0: dictionary1.clone((copyEnum as {
+				readonly 0: F;
+			})[0])
+		} satisfies Either<F> : { tag: "Nothing" } satisfies Either<F>;
+	} };
+	return record4;
+}

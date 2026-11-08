@@ -15,6 +15,7 @@ use self::code::{expression, statements};
 use self::machines::cancelling;
 use self::types::{generics, params, requirements, ty, types};
 use self::unread::unread;
+use super::bodies::rewrite_declaration_bodies;
 use super::{Case, Declaration, File, Function, Thrown, Throws};
 
 /// `file` as a program that aborts on a panic is written.
@@ -23,6 +24,14 @@ pub fn aborting(file: File) -> File {
         imports: file.imports,
         declarations: declarations(file.declarations),
     }
+}
+
+/// Rewrites bindings no code reads to `_`, while preserving evaluation of their values.
+pub fn removing_unread(mut file: File) -> File {
+    for declaration in &mut file.declarations {
+        rewrite_declaration_bodies(declaration, &mut unread);
+    }
+    file
 }
 
 /// Whether what a statement runs in may throw out of it.
@@ -187,7 +196,6 @@ fn declaration(declaration: Declaration) -> Declaration {
             conforms: types(conforms),
             members: declarations(members),
         },
-        Declaration::Mutating(declared) => Declaration::Mutating(function(declared)),
         Declaration::AssociatedType {
             name,
             conforms,

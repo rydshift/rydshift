@@ -1,0 +1,16 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.programs_generics {
+    public enum math_utils {
+        public static func add(_ left: Swift.Int32, _ right: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            return try RydshiftMirror.Integer<Swift.Int32>.add(left, right, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_generics.rs", line: (183 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        }
+
+        public static func is_even(_ number: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool {
+            return (try RydshiftMirror.Integer<Swift.Int32>.rem(number, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/programs_generics.rs", line: (187 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (0 as Swift.Int32)
+        }
+    }
+}

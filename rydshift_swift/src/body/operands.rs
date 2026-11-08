@@ -6,12 +6,15 @@
 
 use rydshift_ir::expression::Expression;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::translation::Panics;
 use rydshift_ir::types::Type;
 
 use super::Lowering;
 use crate::drops::drop_each;
 use crate::runtime::panic_type;
-use crate::swift::throws::{expression_throws, may_throw};
+use crate::swift::throws::{
+    Counted, expression_throws, expression_throws_counted, may_throw, throws_counted,
+};
 use crate::swift::{Catch, Expression as SwiftExpression, Statement};
 
 /// Where an operand that owns a value is: the name of the optional it would be held in, until a
@@ -94,7 +97,18 @@ impl<'ir> Lowering<'ir, '_> {
                 waiting && (may_throw(&needed) || value.as_ref().is_some_and(expression_throws));
             let suspends = waiting && self.suspending && super::resume::suspends_in(&needed);
             let holding_exit = if suspends { Exit::Leaves } else { exit };
-            if unwinds || matches!(holding_exit, Exit::Leaves) {
+            // A program that aborts on a panic never unwinds one to the cleanup that empties
+            // the holder.
+            let counted = match self.module.context.krate.program.panics {
+                Panics::Throw => Counted::Every,
+                Panics::Abort | Panics::ImmediateAbort => Counted::ButPanics,
+            };
+            let cleans_up = unwinds
+                && (throws_counted(&needed, counted)
+                    || value
+                        .as_ref()
+                        .is_some_and(|value| expression_throws_counted(value, counted)));
+            if cleans_up || matches!(holding_exit, Exit::Leaves) {
                 for earlier in &mut owned {
                     earlier.cleanup = true;
                 }
@@ -154,12 +168,10 @@ impl<'ir> Lowering<'ir, '_> {
                     entry.holding = Holding::Held(name);
                 }
             } else if !self.settled(earlier) {
-                // An async body may hold it across a suspension, in a field of its type.
+                // The operand's Rust type avoids Swift's warnings for inferred optional unit.
                 *earlier = match types.get(position) {
-                    Some((ty, span)) if self.suspending => {
-                        self.spill_typed(earlier.clone(), ty, *span, out)?
-                    }
-                    Some(_) | None => self.spill(earlier.clone(), out),
+                    Some((ty, span)) => self.spill_typed(earlier.clone(), ty, *span, out)?,
+                    None => self.spill(earlier.clone(), out),
                 };
             }
         }

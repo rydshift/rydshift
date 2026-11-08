@@ -13,9 +13,9 @@ use super::operators::BinaryOperation;
 use super::{Dest, Lowering};
 use crate::calls::indexing::Access;
 use crate::generics::values::TraitFunctionValue;
-use crate::runtime::Runtime;
+use crate::items::inout::passed_directly;
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Literal as SwiftLiteral, Statement};
-use crate::types::changed_in_place;
 
 /// Whether an expression of `ty` has a value to hold, which `()` and `!` do not.
 pub(super) fn holds_value(ty: &Type) -> bool {
@@ -39,8 +39,7 @@ impl<'ir> Lowering<'ir, '_> {
                     mutable: true,
                     pointee,
                 } = &expression.ty
-                    && !changed_in_place(pointee)
-                    && !matches!(**pointee, Type::Slice(_))
+                    && !passed_directly(pointee)
                 {
                     self.place_reference(place, pointee, span)
                 } else {
@@ -259,7 +258,17 @@ impl<'ir> Lowering<'ir, '_> {
                 let member = self.field_member(*symbol, *variant, *field, span)?;
                 let read = self.value(base, out)?.member(&member);
                 self.mark_moved_parts(MoveSite::Evaluated(span), span, out)?;
-                Some(read)
+                self.field_given_back(
+                    read,
+                    VariantOf {
+                        symbol: *symbol,
+                        variant: *variant,
+                    },
+                    *field,
+                    &base.ty,
+                    span,
+                    out,
+                )
             }
             ExpressionKind::StdField { base, field } => self.std_field(base, *field, span, out),
             ExpressionKind::Index {
@@ -312,8 +321,27 @@ impl<'ir> Lowering<'ir, '_> {
             self.lower_into(expression, &Dest::Discard, out)?;
             return Some(SwiftExpression::Tuple(Vec::new()));
         }
-        let ty = self.named_ty(&expression.ty, expression.span)?;
+        let ty = self.ty(&expression.ty, expression.span)?;
         let name = self.fresh("value");
+        if ty.holds_opaque() {
+            let mut body = Vec::new();
+            // What follows the value never runs: it returns.
+            let _ = self.lower_into(expression, &Dest::Return, &mut body);
+            let value = SwiftExpression::Closure {
+                params: Vec::new(),
+                throws: Some(panics()),
+                output: ty,
+                body,
+            }
+            .call(Vec::new())
+            .tried();
+            out.push(Statement::Let {
+                name: name.clone(),
+                ty: None,
+                value: Some(value),
+            });
+            return Some(SwiftExpression::Name(name));
+        }
         out.push(Statement::Var {
             name: name.clone(),
             ty: Some(ty),

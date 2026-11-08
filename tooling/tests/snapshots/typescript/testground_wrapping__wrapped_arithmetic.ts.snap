@@ -1,0 +1,723 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_wrapping.std-locations.ts";
+import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, Usize, Bool, Fmt, print, Vec, unwinding, Option, Tuple, RangeInclusive, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 8, 5);
+const panicSite1 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 12, 5);
+const panicSite2 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 16, 5);
+const panicSite3 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 20, 5);
+const panicSite4 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 73, 18);
+const panicSite5 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 74, 18);
+const panicSite6 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 79, 20);
+const panicSite7 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 83, 20);
+function add<T>(left: T, right: T, dictionary1: {
+	readonly add: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: T = left;
+					live2 = false;
+					return dictionary1.add(s, right, panicSite0);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			}
+		}
+	}
+}
+function sub<T>(left: T, right: T, dictionary1: {
+	readonly sub: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: T = left;
+					live2 = false;
+					return dictionary1.sub(s, right, panicSite1);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			}
+		}
+	}
+}
+function mul<T>(left: T, right: T, dictionary1: {
+	readonly mul: (left: T, right: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: T = left;
+					live2 = false;
+					return dictionary1.mul(s, right, panicSite2);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			}
+		}
+	}
+}
+function neg<T>(value: T, dictionary1: {
+	readonly neg: (value: T, at?: Location) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary1.neg(value, panicSite3);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function values(): number[] {
+	return Vec.made([
+		2147483647,
+		2147483647,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+function shl(value: number, amount: number): number {
+	return I32.wrappingShl(value, amount);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number, number, number, bigint, bigint] = [
+		add<number>(127, 1, { add: I8.wrappingAdd }),
+		add<number>(255, 1, { add: U8.wrappingAdd }),
+		add<number>(2147483647, 1, { add: I32.wrappingAdd }),
+		add<bigint>(9223372036854775807n, 1n, { add: I64.wrappingAdd }),
+		add<bigint>(340282366920938463463374607431768211455n, 1n, { add: U128.wrappingAdd })
+	] satisfies [number, number, number, bigint, bigint];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], I8.Display.fmt),
+		Fmt.arg(args[1], U8.Display.fmt),
+		Fmt.arg(args[2], I32.Display.fmt),
+		Fmt.arg(args[3], I64.Display.fmt),
+		Fmt.arg(args[4], U128.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, number, number | bigint, number, bigint, number, bigint] = [
+		sub<number>(0, 1, { sub: U16.wrappingSub }),
+		sub<number>(-32768, 1, { sub: I16.wrappingSub }),
+		sub<number | bigint>(0, 1, { sub: Usize.wrappingSub }),
+		mul<number>(2147483647, 2, { mul: I32.wrappingMul }),
+		mul<bigint>(18446744073709551615n, 3n, { mul: U64.wrappingMul }),
+		neg<number>(-2147483648, { neg: I32.wrappingNeg }),
+		neg<bigint>(-170141183460469231731687303715884105728n, { neg: I128.wrappingNeg })
+	] satisfies [number, number, number | bigint, number, bigint, number, bigint];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], U16.Display.fmt),
+		Fmt.arg(args3[1], I16.Display.fmt),
+		Fmt.arg(args3[2], Usize.Display.fmt),
+		Fmt.arg(args3[3], I32.Display.fmt),
+		Fmt.arg(args3[4], U64.Display.fmt),
+		Fmt.arg(args3[5], I32.Display.fmt),
+		Fmt.arg(args3[6], I128.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let counter: number = 255;
+	counter = U8.wrappingAdd(counter, 2);
+	let v3!: Arguments;
+	const args5: [number, number] = [shl(1, 33), counter] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[1], U8.Display.fmt), Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const values2: number[] = values();
+	let v4!: Arguments;
+	const args7: [number, number, number, bigint, number] = [
+		I32.wrappingPow(3, 21),
+		U8.wrappingPow(2, 9),
+		I32.wrappingAbs(-2147483648),
+		I64.wrappingAbs(-9223372036854775808n),
+		Iter.sum(Vec.iter(values2), {
+			sumIdentity: I32.sumIdentity,
+			add: I32.wrappingAdd
+		})
+	] satisfies [number, number, number, bigint, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], I32.Display.fmt),
+		Fmt.arg(args7[1], U8.Display.fmt),
+		Fmt.arg(args7[2], I32.Display.fmt),
+		Fmt.arg(args7[3], I64.Display.fmt),
+		Fmt.arg(args7[4], I32.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number, number, number] = [
+		Iter.product(Vec.iter(values2), {
+			productIdentity: I32.productIdentity,
+			mul: I32.wrappingMul
+		}),
+		Iter.sum(Iter.map(RangeInclusive.new<number>(1, 200, U8), (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		}), {
+			sumIdentity: U32.sumIdentity,
+			add: U32.wrappingAdd
+		}),
+		Iter.sum(RangeInclusive.new<number>(250, 255, U8), {
+			sumIdentity: U8.sumIdentity,
+			add: U8.wrappingAdd
+		})
+	] satisfies [number, number, number];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], I32.Display.fmt),
+		Fmt.arg(args9[1], U32.Display.fmt),
+		Fmt.arg(args9[2], U8.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Option<number>, Option<number>, [number, boolean], number, number] = [
+		I32.checkedPow(3, 21),
+		I32.checkedAbs(-2147483648),
+		I32.overflowingAdd(2147483647, 1),
+		I32.remEuclid(-7, 3, panicSite4),
+		I32.wrappingDiv(-2147483648, -1, panicSite5)
+	] satisfies [Option<number>, Option<number>, [number, boolean], number, number];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args11[1], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args11[2], Tuple.Debug<[number, boolean]>([I32.Debug, Bool.Debug]).fmt),
+		Fmt.arg(args11[3], I32.Display.fmt),
+		Fmt.arg(args11[4], I32.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	return;
+}
+export function panicCaseDivisionByZeroStillPanics(): undefined {
+	let v!: Arguments;
+	const args: [number] = [I32.div(7, sub<number>(1, 1, { sub: I32.wrappingSub }), panicSite6)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseMinimumOverNegativeOneStillPanics(): undefined {
+	let v!: Arguments;
+	const args: [number] = [I32.div(-2147483648, neg<number>(1, { neg: I32.wrappingNeg }), panicSite7)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

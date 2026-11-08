@@ -1,0 +1,87 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground_decided.std-locations.ts";
+import { F32, F64, Fmt, print, measureInUtf16, Range } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+measureInUtf16();
+function scaled(value: number): number {
+	return F64.Mul.mul(value, 2.5) - 1.25;
+}
+function drifted(): number {
+	let total: number = 0;
+	loop: for (const item of Range.new<number>(0, 10)) {
+		const _: number = item;
+		total = Math.fround(total + .10000000149011612);
+	}
+	return total;
+}
+export function run(): undefined {
+	let v!: Arguments;
+	const args: [number, number, number, number] = [
+		scaled(3),
+		F64.Add.add(.5, .25),
+		F64.Mul.mul(16777216, .5),
+		drifted()
+	] satisfies [number, number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], F32.Display.fmt),
+		Fmt.arg(args[1], F32.Display.fmt),
+		Fmt.arg(args[2], F32.Display.fmt),
+		Fmt.arg(args[3], F32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}

@@ -23,7 +23,7 @@ extension Char {
 /// `char::EscapeDebug`: what a `char`'s escape writes, the `char` alone where it writes as it is,
 /// and how far it has been stepped.
 public final class CharEscapeDebug: Iter<Unicode.Scalar> {
-    let written: [Unicode.Scalar]
+    var written: [Unicode.Scalar]
     var front: Swift.Int
 
     init(_ character: Unicode.Scalar) {
@@ -40,13 +40,13 @@ public final class CharEscapeDebug: Iter<Unicode.Scalar> {
     /// Whether it writes its `char` as it is: an escape is a backslash and at least one more.
     var literal: Swift.Bool { written.count == 1 }
 
-    override public func next() -> Unicode.Scalar? {
+    override func nextImpl() -> Unicode.Scalar? {
         guard front < written.count else { return nil }
         defer { front += 1 }
         return written[front]
     }
 
-    override public func sizeHint() -> SizeHint {
+    override func sizeHintImpl() -> SizeHint {
         let left = Swift.UInt(written.count - front)
         return (left, left)
     }
@@ -83,7 +83,7 @@ public final class CharEscapeDebug: Iter<Unicode.Scalar> {
 
 /// `str::EscapeDebug`: Rust's `flat_map` of the characters it has left into their escapes.
 public final class StrEscapeDebug: Iter<Unicode.Scalar> {
-    let chars: Chars
+    var chars: Chars
     var front: CharEscapeDebug?
 
     init(_ text: Str) {
@@ -96,7 +96,7 @@ public final class StrEscapeDebug: Iter<Unicode.Scalar> {
         front = original.front.map { (escape: CharEscapeDebug) in CharEscapeDebug(as: escape) }
     }
 
-    override public func next() -> Unicode.Scalar? {
+    override func nextImpl() -> Unicode.Scalar? {
         while true {
             if let escape = front {
                 if let character = escape.next() { return character }
@@ -109,7 +109,7 @@ public final class StrEscapeDebug: Iter<Unicode.Scalar> {
 
     /// Rust's flattening: what the escape part way through has left, and no upper bound while a
     /// character is left.
-    override public func sizeHint() -> SizeHint {
+    override func sizeHintImpl() -> SizeHint {
         let started = front?.sizeHint().0 ?? 0
         return (started, chars.remaining == 0 ? started : nil)
     }

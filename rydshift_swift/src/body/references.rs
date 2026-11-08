@@ -141,6 +141,19 @@ impl<'ir> Lowering<'ir, '_> {
         Some(mut_ref(target, ty, written))
     }
 
+    /// The `MutRef` of a runtime object whose state can be replaced in place. Its setter keeps
+    /// the identity Rust borrowed while installing all state from the written object.
+    pub(crate) fn object_reference(
+        &mut self,
+        target: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let ty = self.ty(ty, span)?;
+        let written = self.fresh("written");
+        Some(object_mut_ref(target, ty, written))
+    }
+
     /// `*inner`, read.
     pub(crate) fn dereference(
         &mut self,
@@ -244,7 +257,10 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match reference(&inner.ty) {
             // A mutable slice is the place of its elements.
-            Some((true, Type::Slice(_))) => self.referent(inner, out),
+            Some((true, Type::Slice(_))) => match self.inout_reference(inner, span) {
+                Some(place) => Some(place),
+                None => self.referent(inner, out),
+            },
             // A parameter declared the `inout` place is the place, which nothing rebinds.
             Some((true, pointee)) if !mutable_reference_is_object(pointee) => {
                 match self.inout_reference(inner, span) {
@@ -302,6 +318,38 @@ pub(crate) fn mut_ref(target: SwiftExpression, ty: SwiftType, written: String) -
                     body: vec![Statement::Assign {
                         target,
                         value: SwiftExpression::Name(written),
+                    }],
+                },
+            },
+        ],
+    }
+}
+
+/// The `MutRef` of an object whose complete state is replaced without changing its identity.
+fn object_mut_ref(target: SwiftExpression, ty: SwiftType, written: String) -> SwiftExpression {
+    SwiftExpression::Call {
+        callee: Box::new(Runtime::MutRef.value()),
+        arguments: vec![
+            Argument {
+                label: Some("get".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: None,
+                    output: ty.clone(),
+                    body: vec![Statement::Return(Some(target.clone()))],
+                },
+            },
+            Argument {
+                label: Some("set".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: vec![(written.clone(), ty)],
+                    throws: None,
+                    output: SwiftType::unit(),
+                    body: vec![Statement::Assign {
+                        target: SwiftExpression::name("_"),
+                        value: target
+                            .member("replace")
+                            .call_labelled("with", SwiftExpression::name(&written)),
                     }],
                 },
             },

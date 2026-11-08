@@ -2,12 +2,14 @@
 //! `host` (the platform's global object), with each value converted where its representation
 //! and the platform's differ.
 
+mod arguments;
 mod callback;
 mod conversions;
 mod detection;
 mod output;
+mod recursive;
 mod structures;
-mod worker;
+pub(crate) mod worker;
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::Proof;
@@ -37,6 +39,7 @@ pub(crate) enum BrowserFunction {
     Describe,
     SpawnLocal,
     SpawnWorker,
+    WorkerEntry,
     ServeWorker,
     PostMessage,
     ReceiveMessage,
@@ -55,6 +58,7 @@ pub(crate) enum BrowserFunction {
     ToRecord,
     FromRecord,
     FromChar,
+    FromBigint,
     ToNumber,
     ToBigint,
     ToEnumeration,
@@ -62,6 +66,8 @@ pub(crate) enum BrowserFunction {
     Unmatched,
     IsDomException,
     IsInstance,
+    IsBuffer,
+    IsSequence,
 }
 
 impl BrowserFunction {
@@ -77,6 +83,7 @@ impl BrowserFunction {
             Self::Revoke => "revoke",
             Self::Describe => "describe",
             Self::SpawnWorker => "spawnWorker",
+            Self::WorkerEntry => "workerEntry",
             Self::ServeWorker => "serveWorker",
             Self::PostMessage => "postMessage",
             Self::ReceiveMessage => "receiveMessage",
@@ -96,6 +103,7 @@ impl BrowserFunction {
             Self::ToRecord => "toRecord",
             Self::FromRecord => "fromRecord",
             Self::FromChar => "fromChar",
+            Self::FromBigint => "fromBigint",
             Self::ToNumber => "toNumber",
             Self::ToBigint => "toBigint",
             Self::ToEnumeration => "toEnumeration",
@@ -103,7 +111,46 @@ impl BrowserFunction {
             Self::Unmatched => "unmatched",
             Self::IsDomException => "isDomException",
             Self::IsInstance => "isInstance",
+            Self::IsBuffer => "isBuffer",
+            Self::IsSequence => "isSequence",
         }
+    }
+}
+
+/// Whether a conversion holds a feature proof, which makes the operation gated.
+fn holds_token(conversion: &Conversion) -> bool {
+    match conversion {
+        Conversion::Token(_) => true,
+        Conversion::Optional(inner) | Conversion::Sequence(inner) | Conversion::Record(inner) => {
+            holds_token(inner)
+        }
+        Conversion::Recursive { value, .. } => holds_token(value),
+        Conversion::Dictionary { members, .. } => {
+            members.iter().any(|member| holds_token(&member.conversion))
+        }
+        Conversion::Union { variants, .. } => variants
+            .iter()
+            .any(|variant| holds_token(&variant.conversion)),
+        Conversion::Arguments { fields, .. } | Conversion::Tuple(fields) => {
+            fields.iter().any(holds_token)
+        }
+        Conversion::Callback {
+            arguments, output, ..
+        } => arguments.iter().any(holds_token) || holds_token(output),
+        Conversion::Attempt { value, .. }
+        | Conversion::Promise { value, .. }
+        | Conversion::Detected { value, .. } => holds_token(value),
+        Conversion::Same
+        | Conversion::Char
+        | Conversion::Unit
+        | Conversion::Wide { .. }
+        | Conversion::Bigint { .. }
+        | Conversion::Bytes
+        | Conversion::Enumeration { .. }
+        | Conversion::Present { .. }
+        | Conversion::Future
+        | Conversion::Entry(_)
+        | Conversion::Recurse(_) => false,
     }
 }
 
@@ -169,7 +216,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .copied()
             .zip(&call.operands)
-            .filter(|(_, conversion)| !matches!(conversion, Conversion::Token))
+            .filter(|(_, conversion)| !matches!(conversion, Conversion::Token(_)))
             .collect();
         let compiled = self.operands(
             &handed
@@ -188,49 +235,6 @@ impl<'a> TsCodegen<'_, 'a> {
         self.received_output(operation, &call.output, &call.operation, output, span)
     }
 
-    /// Each operand as the platform takes it. A struct of the operation's arguments, the last
-    /// operand, hands each of its fields as an argument: every operand is held first, in order,
-    /// so each is evaluated once and where Rust evaluates it.
-    fn handed_values(
-        &self,
-        compiled: Vec<JsExpression<'a>>,
-        handed: &[(&Expression, &Conversion)],
-        span: SpanId,
-    ) -> Vec<JsExpression<'a>> {
-        let Some(((_, Conversion::Arguments { adt, fields }), leading)) = handed.split_last()
-        else {
-            return compiled
-                .into_iter()
-                .zip(handed)
-                .map(|(value, (argument, conversion))| {
-                    self.to_platform(value, conversion, &argument.ty, span)
-                })
-                .collect();
-        };
-        let held: Vec<String> = compiled
-            .into_iter()
-            .zip(handed)
-            .map(|(value, (argument, _))| self.spill("operand", value, &argument.ty))
-            .collect();
-        let mut values: Vec<JsExpression<'a>> = held
-            .iter()
-            .zip(leading)
-            .map(|(name, (argument, conversion))| {
-                self.to_platform(self.js.ident(name), conversion, &argument.ty, span)
-            })
-            .collect();
-        if let Some(arguments) = held.last() {
-            values.extend(fields.iter().enumerate().map(|(index, conversion)| {
-                let field = self.js.member(
-                    self.js.ident(arguments),
-                    &self.field_key(*adt, 0, index, span),
-                );
-                self.to_platform(field, conversion, &self.field_type(*adt, index), span)
-            }));
-        }
-        values
-    }
-
     /// The operation itself, on values already the platform's.
     fn host_operation(
         &self,
@@ -244,10 +248,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         // A member the call needs a feature's token for is one an engine may lack, which the
         // declarations say: it is reached through the runtime, which narrows it.
-        let gated = call
-            .operands
-            .iter()
-            .any(|conversion| matches!(conversion, Conversion::Token));
+        let gated = call.operands.iter().any(holds_token);
         let reach = |object: JsExpression<'a>, name: &str| self.reached(object, name, gated);
         let mut values = values.into_iter();
         let mut receiver = || match values.next() {
@@ -363,6 +364,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // The worker's constructor is global wherever a worker can be spawned.
             WebOperation::Runtime(RuntimeOperation::SpawnWorker) => {
                 let _scope = receiver()?;
+                let value = values.next()?;
                 let entry = call.operands.iter().find_map(|operand| {
                     if let Conversion::Entry(entry) = operand {
                         Some(entry)
@@ -374,7 +376,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.error(span, "rydshift: a worker spawned without its function");
                     return None;
                 };
-                self.spawn_worker(entry, span)
+                self.spawn_worker(entry, value, span)
             }
             WebOperation::Runtime(RuntimeOperation::PostMessage) => {
                 let side = receiver()?;
