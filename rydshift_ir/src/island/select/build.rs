@@ -4,7 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use super::super::classification::{Candidate, Classification, Place, Record};
+use super::super::classification::{Candidate, Classification, HandleHosting, Place, Record};
 use super::super::manifest::{Injection, IslandBuild, Position, crate_key};
 use super::super::shim::{
     Exported, Released, entries_module, exports_module, support_module, wire_files, wire_module,
@@ -61,10 +61,12 @@ pub(super) fn build<'selection>(
     }
     let mut released = Vec::new();
     for (symbol, export) in opaque {
-        if let (Some(export), Some(Ok(handle))) = (export, classification.handles.get(symbol)) {
+        if let (Some(export), Some(Ok(handle))) = (export, classification.handles.get(symbol))
+            && let HandleHosting::Local(place) = &handle.hosting
+        {
             released.push(export.clone());
             modules
-                .entry(&handle.place)
+                .entry(place)
                 .or_default()
                 .released
                 .push(Released {

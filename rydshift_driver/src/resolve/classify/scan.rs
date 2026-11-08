@@ -50,11 +50,11 @@ pub(super) struct Scanned {
     pub sites: Vec<(Need, Span)>,
     /// The functions, constants and statics of the crate that the body names.
     pub named: Vec<DefId>,
-    /// The structs, enums and unions of the crate whose representation the body reaches,
-    /// whose fields it reads or builds a value of, or whose variants it tells apart, each with
-    /// where it first does.
+    /// The structs, enums and unions whose representation the body reaches, whose fields it
+    /// reads or builds a value of, or whose variants it tells apart, each with where it first
+    /// does.
     pub touched: Vec<(DefId, Span)>,
-    /// The structs, enums and unions of the crate in the type of anything in the body.
+    /// The structs, enums and unions in the type of anything in the body.
     pub mentioned: Vec<DefId>,
     /// The host bindings, of any crate, that the body calls or names, each with where it first
     /// does: operations on a platform an island does not have.
@@ -78,16 +78,14 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         }
     }
 
-    /// That the body reaches the representation of `adt` at `span`, when the crate declares
-    /// it.
+    /// That the body reaches the representation of `adt` at `span`.
     fn touch(&mut self, adt: DefId, span: Span) {
-        if adt.is_local() && !self.scanned.touched.iter().any(|(known, _)| *known == adt) {
+        if !self.scanned.touched.iter().any(|(known, _)| *known == adt) {
             self.scanned.touched.push((adt, span));
         }
     }
 
-    /// That the body reaches the representation of `ty` at `span`, when it is a type of the
-    /// crate.
+    /// That the body reaches the representation of `ty` at `span`.
     fn touch_type(&mut self, ty: Ty<'tcx>, span: Span) {
         if let TyKind::Adt(adt, _) = ty.kind() {
             self.touch(adt.did(), span);
@@ -98,7 +96,6 @@ impl<'tcx> BodyScan<'_, 'tcx> {
     fn mention(&mut self, ty: Ty<'tcx>) {
         for part in ty.walk().filter_map(|argument| argument.as_type()) {
             if let TyKind::Adt(adt, _) = part.kind()
-                && adt.did().is_local()
                 && !self.scanned.mentioned.contains(&adt.did())
             {
                 self.scanned.mentioned.push(adt.did());

@@ -8,7 +8,8 @@ mod shared;
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::classification::{
-    Candidate, CannotCross, Classification, Hosting, ItemNeeds, Owner, Reach, Session,
+    Candidate, CannotCross, Classification, HandleHosting, Hosting, ItemNeeds, Owner, Reach,
+    Session,
 };
 use super::manifest::{IslandBuild, crate_key, export_name};
 use crate::backend::{Capabilities, IslandHost, IslandSupport};
@@ -334,11 +335,18 @@ pub fn select(
         loop {
             let before = selection.set_aside.len();
             share_state(classification, &mut selection.set_aside);
-            opaque = selection
-                .set_aside
+            opaque = classification
+                .handles
                 .iter()
-                .filter(|symbol| classification.handles.contains_key(symbol))
-                .copied()
+                .filter(|(symbol, handle)| {
+                    selection.set_aside.contains(symbol)
+                        || matches!(
+                            handle,
+                            Ok(handle)
+                                if matches!(&handle.hosting, HandleHosting::Dependency { .. })
+                        )
+                })
+                .map(|(symbol, _)| *symbol)
                 .collect();
             for owner in opaque
                 .iter()
@@ -409,9 +417,15 @@ pub fn select(
         selection.opaque = opaque
             .iter()
             .map(|adt| {
-                let export = given
-                    .contains(adt)
-                    .then(|| release_export(&classification.session, *adt));
+                let export = match classification.handles.get(adt) {
+                    Some(Ok(handle)) => match &handle.hosting {
+                        HandleHosting::Local(_) => given
+                            .contains(adt)
+                            .then(|| release_export(&classification.session, *adt)),
+                        HandleHosting::Dependency { release } => release.clone(),
+                    },
+                    Some(Err(_)) | None => None,
+                };
                 (*adt, export)
             })
             .collect();

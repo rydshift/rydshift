@@ -57,8 +57,11 @@ call ends, also when it ends in a panic, and read into the place that was lent b
 values in the island when it is not `Copy`, not generic and declared in a module: the
 generated code holds each by a handle (`Representation::Opaque`, `Island.handle`), and the
 island drops it through a drop export when the generated code lets go of it (`Island.release`),
-running its destructor there. Whatever reads or builds its fields or tells its variants
-apart is set aside with it (`representations`); a handle crosses as `T`, `&T` or `&mut T`,
+running its destructor there. This remains true when translated code in another crate holds the
+value: the declaring dependency's manifest hosts the drop export, and the program's one island
+includes that manifest. Whatever reads or builds its fields or tells its variants apart is set
+aside with it (`representations`), including code outside the declaring crate; a handle crosses
+as `T`, `&T` or `&mut T`,
 and comes back as `T`, `&T`, or inside an `Option` or a `Result`. A `&mut Formatter`
 crosses as its options (`wire/format.rs`, `Island.formatter`): the island formats with a
 formatter made from them, which the standard library offers only with the

@@ -47,13 +47,13 @@ pub struct Classification {
     pub thread_local_drops: BTreeSet<SymbolId>,
     /// The structs and enums of the crate that a candidate's values are made of.
     pub records: BTreeMap<SymbolId, Record>,
-    /// Each struct, enum and union of the crate that has a need: what it is when its values
-    /// stay in an island and translated code holds them by handles, or why it cannot be.
+    /// Each struct, enum and union of the crate that has a need, and each linked type whose
+    /// values stay in its crate's island: what it is as a handle, or why it cannot be one.
     pub handles: BTreeMap<SymbolId, Result<HandleType, Why>>,
-    /// For each of those, every item whose body reaches its representation, reading its
+    /// For each of those, every local item whose body reaches its representation, reading its
     /// fields, building a value of it or telling its variants apart, and where it first does.
     pub representations: BTreeMap<SymbolId, BTreeMap<Owner, SpanId>>,
-    /// For each of those, every item whose body has a value of it.
+    /// For each of those, every local item whose body has a value of it.
     pub mentions: BTreeMap<SymbolId, BTreeSet<Owner>>,
     /// For each of those, every impl of a trait for it and everything in that impl: what
     /// reaches one holds a value of the type, or names the type.
@@ -130,7 +130,7 @@ pub struct Candidate {
     pub pointer_sized: Option<String>,
     /// The structs and enums of the crate that what it takes and gives is made of.
     pub records: BTreeSet<SymbolId>,
-    /// The types of the crate whose values it takes or gives by their handles.
+    /// The types whose values it takes or gives by their handles.
     pub handles: BTreeSet<SymbolId>,
 }
 
@@ -208,16 +208,26 @@ impl Given {
     }
 }
 
-/// A struct, an enum or a union of the crate whose values stay in an island: the host holds
-/// each by a handle, and the island drops it when the host lets go.
+/// A struct, an enum or a union whose values stay in an island: the host holds each by a
+/// handle, and the island drops it when the host lets go.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct HandleType {
     /// The type as its module names it.
     pub name: String,
-    /// The end of the module the type is declared in.
-    pub place: Place,
+    /// Where the handle's release export is hosted.
+    pub hosting: HandleHosting,
     /// Whether code outside the crate can name the type.
     pub exposed: bool,
+}
+
+/// Where the release export for a type whose values stay in an island lives.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum HandleHosting {
+    /// The type belongs to this crate, so its release export is written beside it.
+    Local(Place),
+    /// The type belongs to a linked crate, whose island manifest already owns its release
+    /// export. A type no island function gives to translated code has no such export.
+    Dependency { release: Option<String> },
 }
 
 /// The end of a module, as a place in a source file: where something is written that must

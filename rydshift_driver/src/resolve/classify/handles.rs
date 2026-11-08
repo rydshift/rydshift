@@ -1,5 +1,5 @@
-//! The types of the crate whose values stay in an island: what is written there for each, or
-//! why none can be.
+//! The types whose values stay in an island: what is written there for each local type, and
+//! which linked types already have an island host.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
@@ -7,7 +7,9 @@ use std::path::PathBuf;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{TyCtxt, TypingEnv};
-use rydshift_ir::island::classification::{HandleType, Owner, Why};
+use rydshift_ir::adt::Representation;
+use rydshift_ir::island::classification::{HandleHosting, HandleType, Owner, Why};
+use rydshift_ir::item::Item;
 use rydshift_ir::symbol::SymbolId;
 
 use super::home::place;
@@ -33,9 +35,41 @@ fn handle_type(
     }
     Ok(HandleType {
         name: tcx.item_ident(def).to_string(),
-        place: place(tcx, module, shared).map_err(|reason| Why::Unplaced(Box::new(reason)))?,
+        hosting: HandleHosting::Local(
+            place(tcx, module, shared).map_err(|reason| Why::Unplaced(Box::new(reason)))?,
+        ),
         exposed: tcx.effective_visibilities(()).is_reachable(def),
     })
+}
+
+/// The types of linked crates whose values already stay in their islands.
+fn dependency_handle_types(resolver: &Resolver<'_>) -> Vec<(SymbolId, Result<HandleType, Why>)> {
+    let symbols = resolver.symbol_table();
+    resolver
+        .linked_crates
+        .iter()
+        .flat_map(|linked| &linked.modules)
+        .flat_map(|module| &module.items)
+        .filter_map(|item| {
+            let Item::Adt(adt) = item else {
+                return None;
+            };
+            let Representation::Opaque(opaque) = &adt.representation else {
+                return None;
+            };
+            let symbol = symbols.get(adt.symbol)?;
+            Some((
+                adt.symbol,
+                Ok(HandleType {
+                    name: symbol.name.clone(),
+                    hosting: HandleHosting::Dependency {
+                        release: opaque.drop.clone(),
+                    },
+                    exposed: adt.reachable,
+                }),
+            ))
+        })
+        .collect()
 }
 
 /// The struct, enum or union of the crate that each of `items` in an impl of a trait is
@@ -122,14 +156,15 @@ pub(super) fn destructors(
         .collect()
 }
 
-/// Each struct, enum and union of the crate that something in `needy` charges a need to.
+/// Each struct, enum and union of the crate that something in `needy` charges a need to, and
+/// each linked type whose values already stay in its crate's island.
 pub(super) fn handle_types(
     resolver: &Resolver<'_>,
     needy: &BTreeSet<Owner>,
     shared: &BTreeSet<PathBuf>,
 ) -> BTreeMap<SymbolId, Result<HandleType, Why>> {
     let tcx = resolver.tcx;
-    resolver
+    let local = resolver
         .symbol_ids
         .borrow()
         .iter()
@@ -142,5 +177,9 @@ pub(super) fn handle_types(
             )
             .then(|| (*symbol, handle_type(tcx, local, shared)))
         })
+        .collect::<BTreeMap<_, _>>();
+    local
+        .into_iter()
+        .chain(dependency_handle_types(resolver))
         .collect()
 }

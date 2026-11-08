@@ -5,12 +5,13 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use super::{analysed, declared, enabled, ids, item, place, site, span_id, symbol_id, symbols};
 use crate::island::classification::{
-    Access, Candidate, CannotCross, Classification, Crossing, Given, HandleType, Lend, Owner,
-    Reach, Uncrossed, Why,
+    Access, Candidate, CannotCross, Classification, Crossing, Given, HandleHosting, HandleType,
+    Lend, Owner, Reach, Uncrossed, Why,
 };
 use crate::island::manifest::Position;
 use crate::island::select::select;
 use crate::need::Need;
+use crate::symbol::{CrateKey, SymbolId};
 
 /// A crate with a type `item2` that holds a raw pointer, which `item4` reads the fields of
 /// and `item5` builds: `item4` is lent a value of it, and `item5` gives one.
@@ -49,7 +50,7 @@ fn buffers() -> Classification {
             symbol_id(2),
             Ok(HandleType {
                 name: "Buffer".to_owned(),
-                place: place("buffers.rs", Position::Brace(80)),
+                hosting: HandleHosting::Local(place("buffers.rs", Position::Brace(80))),
                 exposed: false,
             }),
         )]),
@@ -106,6 +107,56 @@ fn the_island_drops_a_kept_value_from_the_module_of_its_type() {
         )),
         "{written:?}"
     );
+}
+
+#[test]
+fn a_dependency_handle_reuses_its_dependency_release_export() {
+    let dependency = SymbolId {
+        krate: CrateKey(1),
+        index: 2,
+    };
+    let release = "rydshift:lib:dependency:drop:2".to_owned();
+    let candidate = Candidate {
+        handles: BTreeSet::from([dependency]),
+        ..declared(
+            Crossing::Bytes {
+                params: vec![Lend::Handle(Access::Moved)],
+                output: Given::Handle,
+            },
+            "lib.rs",
+            Position::End,
+        )
+    };
+    let mut crate_facts = Classification {
+        needs: vec![item(4, 1, vec![site(Need::RawPointer, 3)])],
+        candidates: BTreeMap::from([(symbol_id(4), Ok(candidate))]),
+        reach: BTreeMap::from([(symbol_id(4), Reach::Everywhere)]),
+        handles: BTreeMap::from([(
+            dependency,
+            Ok(HandleType {
+                name: "DependencyValue".to_owned(),
+                hosting: HandleHosting::Dependency {
+                    release: Some(release.clone()),
+                },
+                exposed: true,
+            }),
+        )]),
+        session: analysed(),
+        ..Classification::default()
+    };
+    crate_facts
+        .mentions
+        .insert(dependency, BTreeSet::from([Owner::Item(symbol_id(4))]));
+    let selection = select(&crate_facts, &enabled(), &symbols());
+    assert_eq!(
+        selection.opaque,
+        BTreeMap::from([(dependency, Some(release))])
+    );
+    assert_eq!(
+        selection.build.map(|build| build.exports),
+        Some(vec!["rydshift:lib:fixture:island:4".to_owned()])
+    );
+    assert!(selection.rejections.is_empty());
 }
 
 #[test]

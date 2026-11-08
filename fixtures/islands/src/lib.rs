@@ -4,6 +4,7 @@
 pub mod island_bytes;
 pub mod island_capacities;
 pub mod island_dependency;
+pub mod island_dependency_handles;
 pub mod island_enums;
 pub mod island_floats;
 pub mod island_forced;
