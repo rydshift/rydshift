@@ -58,8 +58,13 @@ fn declaration(declaration: Declaration) -> Declaration {
             name,
             members: declarations(members),
         },
-        Declaration::Extension { path, members } => Declaration::Extension {
+        Declaration::Extension {
             path,
+            requirements: required,
+            members,
+        } => Declaration::Extension {
+            path,
+            requirements: requirements(required),
             members: declarations(members),
         },
         Declaration::Conformance {
@@ -186,10 +191,12 @@ fn declaration(declaration: Declaration) -> Declaration {
         Declaration::AssociatedType {
             name,
             conforms,
+            default,
             requirements: required,
         } => Declaration::AssociatedType {
             name,
             conforms: conforms.map(ty),
+            default: default.map(ty),
             requirements: requirements(required),
         },
         Declaration::TypeAlias { name, ty: aliased } => Declaration::TypeAlias {

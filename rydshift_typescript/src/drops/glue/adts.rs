@@ -19,6 +19,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         symbol: SymbolId,
         arguments: &[Type],
+        const_arguments: &[String],
         value: &str,
     ) -> Vec<Statement<'a>> {
         let Some(adt) = self.index.adt(symbol) else {
@@ -51,6 +52,11 @@ impl<'a> TsCodegen<'_, 'a> {
             && let Some(span) = self.symbol_span(destructor)
         {
             let mut values = vec![self.js.ident(value)];
+            values.extend(
+                const_arguments
+                    .iter()
+                    .map(|argument| self.js.ident(argument)),
+            );
             values.extend(self.destructor_arguments(adt, destructor, arguments, value));
             let call = self.js.call(self.symbol(destructor, span), values);
             body.push(self.js.expr_stmt(call));
@@ -120,7 +126,7 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return Vec::new();
         };
-        let Type::Adt(_, declared) = &implementation.self_ty else {
+        let Type::Adt(_, declared, _) = &implementation.self_ty else {
             return Vec::new();
         };
         let own: Vec<Type> = adt
@@ -189,7 +195,7 @@ impl<'a> TsCodegen<'_, 'a> {
         ) else {
             return Vec::new();
         };
-        let Type::Adt(_, declared) = &implementation.self_ty else {
+        let Type::Adt(_, declared, _) = &implementation.self_ty else {
             return Vec::new();
         };
         // The impl may list its parameters in another order than the type does.
@@ -225,7 +231,8 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         // A struct that holds a trait object is the data of its pair with the vtable, and that
         // trait object a pair of its own.
-        let unsized_field = self.unsized_field(&Type::Adt(adt.symbol, arguments.to_vec()));
+        let unsized_field =
+            self.unsized_field(&Type::Adt(adt.symbol, arguments.to_vec(), Box::default()));
         variant
             .fields
             .iter()

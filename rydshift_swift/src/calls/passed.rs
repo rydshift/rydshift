@@ -294,6 +294,11 @@ impl<'ir> Lowering<'ir, '_> {
                     return Some(self.local_read(self.local(local, span)?));
                 }
             }
+            if matches!(&argument.ty, Type::Reference { mutable: true, pointee }
+                if changed_in_place(pointee))
+            {
+                return self.value(argument, out);
+            }
             return Some(self.value(argument, out)?.member("value"));
         };
         let place = without_copy(place);

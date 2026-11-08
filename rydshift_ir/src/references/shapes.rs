@@ -81,7 +81,7 @@ pub fn type_symbols(ty: &Type, symbols: &mut dyn References) {
             }
             type_symbols(output, symbols);
         }
-        Type::Adt(symbol, arguments) => {
+        Type::Adt(symbol, arguments, _) => {
             symbols.symbol(*symbol);
             for argument in arguments {
                 type_symbols(argument, symbols);
@@ -90,6 +90,9 @@ pub fn type_symbols(ty: &Type, symbols: &mut dyn References) {
         Type::TraitObject(object) => {
             if let TraitId::User(symbol) = object.trait_id {
                 symbols.symbol(symbol);
+            }
+            for argument in &object.arguments {
+                type_symbols(argument, symbols);
             }
             for (_, associated) in &object.associated {
                 type_symbols(associated, symbols);

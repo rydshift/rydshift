@@ -156,12 +156,13 @@ impl<'ir> Lowering<'ir, '_> {
         let base = self.object_base(receiver, value, span)?;
         let any = match object.trait_id {
             TraitId::Std(StdTrait::Any) if supertraits.is_empty() => base,
-            TraitId::User(_) => self.supertrait_object(base, object, supertraits, span)?,
+            TraitId::User(_) => self.supertrait_object(base, object, supertraits, None, span)?,
             TraitId::Std(_) => {
-                return self.module.unsupported(
-                    Some(span),
-                    "the identity of the type of a trait object of this trait",
+                self.module.error(
+                    span,
+                    "rydshift: `Any::type_id` dispatched through another standard trait's vtable",
                 );
+                return None;
             }
         };
         Some(any.member("typeId").call(Vec::new()))

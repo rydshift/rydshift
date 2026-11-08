@@ -88,7 +88,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .flat_map(|trait_item| &trait_item.generics.bounds)
                 .enumerate()
             {
-                if !runtime_bound(bound.trait_id) {
+                if !bound.mentions_parameters() || !runtime_bound(bound.trait_id) {
                     continue;
                 }
                 if bound.trait_id == trait_ref.trait_id {

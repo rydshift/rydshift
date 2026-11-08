@@ -12,6 +12,7 @@ use super::super::super::items::substitutions::substitute_trait_type;
 use super::super::super::js::Param as JsParam;
 use super::super::super::names::value_case;
 use super::super::super::runtime::dynamic::DynField;
+use super::super::super::runtime::iterator::{IterMethod, IteratorRecordMethod};
 use super::super::super::runtime::ordering::TraitMethod;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::{RuntimeType, RuntimeValue};
@@ -33,6 +34,18 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Fmt(_)) => self.fmt_record_for_bound(bound, span),
             TraitId::Std(StdTrait::Error) => Some(self.error_vtable_record(bound)),
             TraitId::Std(StdTrait::Future) => self.forwarding_poll(bound, steps, span),
+            // An iterator object is the runtime's iterator, whose records it has itself.
+            TraitId::Std(StdTrait::Iterator) => self.iterator_record(bound, span),
+            TraitId::Std(StdTrait::DoubleEndedIterator) => Some(self.iterator_extension_record(
+                bound,
+                IteratorRecordMethod::NextBack,
+                IterMethod::NextBack,
+            )),
+            TraitId::Std(StdTrait::ExactSizeIterator) => Some(self.iterator_extension_record(
+                bound,
+                IteratorRecordMethod::Len,
+                IterMethod::Len,
+            )),
             TraitId::Std(_) => {
                 self.error(
                     span,

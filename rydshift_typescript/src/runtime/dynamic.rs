@@ -92,12 +92,16 @@ impl AnyMember {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum DynRecord {
     Wrapped,
+    IsWrappedRc,
+    DropWrappedRc,
 }
 
 impl DynRecord {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Wrapped => "wrapped",
+            Self::IsWrappedRc => "isWrappedRc",
+            Self::DropWrappedRc => "dropWrappedRc",
         }
     }
 }

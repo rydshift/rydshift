@@ -47,6 +47,23 @@ export function fromFn<T>(next: () => Option<T>): FromFnIter<T> {
   return new FromFnIter(next);
 }
 
+/**
+ * The record of `impl Iterator for Box<I>`, of `record`, `I`'s: a box is the value it holds, and
+ * Rust's impl hands `next`, `size_hint`, `nth` and `last` to `I`'s, its other methods its
+ * defaults over them, which never reach an override of `count` or `fold` of `I`'s.
+ */
+export function boxedRecord<I, T, P extends number | bigint>(record: IteratorRecord<I, T, P>): IteratorRecord<I, T, P> {
+  return {
+    next: (iterator) => record.next(iterator),
+    sizeHint: record.sizeHint,
+    nextBack: record.nextBack,
+    len: record.len,
+    last: record.last,
+    nth: record.nth,
+    Item_drop: record.Item_drop,
+  };
+}
+
 export function fromRecord<I, T>(iterator: I, record: IteratorRecord<I, T>, dropIterator?: (iterator: I) => void): RecordIter<I, T> {
   return new RecordIter(iterator, record, dropIterator);
 }

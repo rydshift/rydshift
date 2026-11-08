@@ -59,6 +59,7 @@ pub(super) fn non_zero_function(
         call: Call {
             item: CallItem::Std(StdItem::Num(NumFunction::NonZero(function))),
             type_arguments: Vec::new(),
+            selected_self_ty: None,
             const_arguments: Vec::new(),
             proofs: Vec::new(),
             layouts: None,

@@ -17,7 +17,7 @@ impl Type {
             }
             Type::Reference { pointee, .. } => pointee.collect_parameters(found),
             Type::Slice(element) | Type::Array { element, .. } => element.collect_parameters(found),
-            Type::Tuple(parts) | Type::Adt(_, parts) | Type::Std(_, parts) => {
+            Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
                 for part in parts {
                     part.collect_parameters(found);
                 }
@@ -39,6 +39,9 @@ impl Type {
                 }
             }
             Type::TraitObject(object) => {
+                for argument in &object.arguments {
+                    argument.collect_parameters(found);
+                }
                 for (_, associated) in &object.associated {
                     associated.collect_parameters(found);
                 }
@@ -72,10 +75,13 @@ impl Type {
             Type::Parameter(_) | Type::Projection { .. } | Type::Function { .. } => false,
             Type::Reference { pointee, .. } | Type::Slice(pointee) => pointee.is_one_type(),
             Type::Array { element, .. } => element.is_one_type(),
-            Type::Tuple(parts) | Type::Adt(_, parts) | Type::Std(_, parts) => {
+            Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
                 parts.iter().all(Type::is_one_type)
             }
-            Type::TraitObject(object) => object.associated.iter().all(|(_, ty)| ty.is_one_type()),
+            Type::TraitObject(object) => {
+                object.arguments.iter().all(Type::is_one_type)
+                    && object.associated.iter().all(|(_, ty)| ty.is_one_type())
+            }
             Type::Host(host) => host.arguments().iter().all(Type::is_one_type),
             Type::Unit
             | Type::Never
@@ -151,6 +157,7 @@ impl Type {
             | StdType::Utf8Error
             | StdType::FromUtf8Error
             | StdType::TryFromIntError
+            | StdType::TryFromCharError
             | StdType::CharTryFromError
             | StdType::Duration
             | StdType::ParseFloatError
@@ -270,7 +277,7 @@ impl Type {
             Type::Function { params, output, .. } => {
                 params.iter().any(Type::contains_trait_object) || output.contains_trait_object()
             }
-            Type::Adt(_, arguments) | Type::Std(_, arguments) => {
+            Type::Adt(_, arguments, _) | Type::Std(_, arguments) => {
                 arguments.iter().any(Type::contains_trait_object)
             }
             Type::Host(host) => host.arguments().iter().any(Type::contains_trait_object),

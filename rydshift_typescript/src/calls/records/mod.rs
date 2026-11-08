@@ -101,6 +101,10 @@ impl<'a> TsCodegen<'_, 'a> {
                         *associated == AssociatedTypeId::Std(StdAssociatedType::IntoIter)
                             && bound_index == 0
                     }
+                    TraitId::Std(StdTrait::ToOwned) => {
+                        *associated == AssociatedTypeId::Std(StdAssociatedType::Owned)
+                            && bound_index == 0
+                    }
                     TraitId::Std(_) => false,
                     TraitId::User(_) => self
                         .index

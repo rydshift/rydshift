@@ -209,6 +209,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 call: Call {
                                     item: CallItem::Std(item),
                                     type_arguments: Vec::new(),
+                                    selected_self_ty: None,
                                     const_arguments: Vec::new(),
                                     proofs: Vec::new(),
                                     layouts: None,

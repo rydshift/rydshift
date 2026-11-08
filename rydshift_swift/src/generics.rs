@@ -117,6 +117,15 @@ impl SwiftCodegen<'_> {
             && self.direct_protocol(bound.trait_id).is_none()
     }
 
+    /// Whether the driver hands a proof slot for `bound`, including callable and concrete bounds
+    /// that emit no Swift witness.
+    pub(crate) fn proof_bearing(&self, bound: &TraitRef) -> bool {
+        match bound.trait_id {
+            TraitId::Std(trait_id) => !trait_id.is_marker(),
+            TraitId::User(_) => self.direct_protocol(bound.trait_id).is_none(),
+        }
+    }
+
     /// What the builder makes of content of `ty`, a type parameter one of `bounds` holds to a
     /// protocol with a builder.
     pub(crate) fn builder_holding(&self, bounds: &[&TraitRef], ty: &Type) -> Option<&BuilderTypes> {
@@ -290,7 +299,7 @@ impl SwiftCodegen<'_> {
                 .filter(|param| !param.id.is_self)
                 .filter(|param| !self.is_erased(&param.id))
                 .map(|param| Generic {
-                    name: parameter(&param.id),
+                    name: self.parameter_name(&param.id),
                     conforms: None,
                 })
                 .collect(),
@@ -440,15 +449,8 @@ impl SwiftCodegen<'_> {
         proofs: &[Proof],
         span: SpanId,
     ) -> Option<Vec<Expression>> {
-        // A proof of a marker, `Drop`, or a bound a closure meets hands on nothing.
-        let proofs: Vec<&Proof> = proofs
-            .iter()
-            .filter(|proof| {
-                !callable(proof.trait_ref.trait_id)
-                    && proof.trait_ref.trait_id != TraitId::Std(StdTrait::Drop)
-            })
-            .collect();
-        if bounds.filter(|bound| self.witnessed(bound)).count() != proofs.len() {
+        let bounds: Vec<&TraitRef> = bounds.filter(|bound| self.proof_bearing(bound)).collect();
+        if bounds.len() != proofs.len() {
             self.error(
                 span,
                 "rydshift: a call with other than a proof of each of its bounds",
@@ -456,7 +458,11 @@ impl SwiftCodegen<'_> {
             return None;
         }
         let mut witnesses = Vec::new();
-        for proof in &proofs {
+        for (bound, proof) in bounds.into_iter().zip(proofs) {
+            if !self.witnessed(bound) {
+                continue;
+            }
+            // A slice's `Index` beside its `IndexMut` is the mutable view's supertrait.
             let mutable_slice_supertrait = proof.trait_ref.trait_id
                 == TraitId::Std(StdTrait::Index)
                 && matches!(proof.trait_ref.self_ty, Type::Slice(_))

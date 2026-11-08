@@ -3,19 +3,17 @@
 //! each and has those of `From`, `Into`, `TryFrom`, `TryInto` and `FromStr`.
 
 use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::non_zero::{held_integer, integer_of};
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
+use rydshift_ir::types::{IntType, Type};
 
-use super::associated::{associated_bound_member, bound_member, supertrait_bounds};
 use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
-use crate::swift::{Declaration, Type as SwiftType};
-use crate::types::{float, integer, parameter};
+use crate::swift::Type as SwiftType;
+use crate::types::{float, integer};
 
 /// A trait of the standard library whose impls of its own have their witness here.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -173,148 +171,6 @@ impl SwiftCodegen<'_> {
         }
     }
 
-    /// What the witness of `implementation`, the crate's impl of the trait `trait_id`, names of
-    /// the runtime's protocol of a trait of the standard library's beside its `Value`: the trait's
-    /// argument and associated types, what it lends, the witness of the `Iterator` that an
-    /// `IntoIterator` makes, and the witness of each supertrait.
-    pub(crate) fn library_members(
-        &self,
-        implementation: &Impl,
-        trait_id: TraitId,
-        place: SpanId,
-    ) -> Option<Vec<Declaration>> {
-        let Some(library) = Library::of(trait_id) else {
-            return Some(Vec::new());
-        };
-        // An associated type that is the witness's own type parameter of its name is that.
-        let alias = |name: &str, ty: &Type| -> Option<Vec<Declaration>> {
-            if let Type::Parameter(id) = ty
-                && parameter(id) == name
-            {
-                return Some(Vec::new());
-            }
-            Some(vec![Declaration::TypeAlias {
-                name: name.to_owned(),
-                ty: self.swift_type(ty, Some(place))?,
-            }])
-        };
-        let associated = |id: StdAssociatedType| {
-            let found = implementation
-                .associated_types
-                .iter()
-                .find(|value| value.id == AssociatedTypeId::Std(id));
-            if found.is_none() {
-                self.error(
-                    place,
-                    "rydshift: a trait impl without an associated type its trait declares",
-                );
-            }
-            found
-        };
-        let argument = || {
-            let found = implementation
-                .trait_ref
-                .as_ref()
-                .and_then(|trait_ref| trait_ref.arguments.first());
-            if found.is_none() {
-                self.error(
-                    place,
-                    "rydshift: a bound by a generic trait of the standard library's without its argument",
-                );
-            }
-            found
-        };
-        let mut members = match library.parameter() {
-            Some((name, lending)) => alias(name, &lending.of(argument()?))?,
-            None => Vec::new(),
-        };
-        members.extend(match library {
-            Library::From
-            | Library::Into
-            | Library::ToString
-            | Library::View(
-                ViewTrait::AsRef | ViewTrait::Borrow | ViewTrait::AsMut | ViewTrait::BorrowMut,
-            )
-            | Library::FromIterator
-            | Library::DoubleEndedIterator
-            | Library::ExactSizeIterator
-            | Library::Sum
-            | Library::Product
-            | Library::Extend
-            | Library::Error
-            | Library::Any => Vec::new(),
-            // What its error is, and the member generic code drops one through.
-            Library::FromStr | Library::TryFrom | Library::TryInto => {
-                let given = if library == Library::FromStr {
-                    StdAssociatedType::Err
-                } else {
-                    StdAssociatedType::Error
-                };
-                let error = &associated(given)?.ty;
-                let mut made = alias(given.as_str(), error)?;
-                made.push(self.given_drop_member(given, error, place)?);
-                made
-            }
-            Library::Deref => alias("Target", &associated(StdAssociatedType::Target)?.ty)?,
-            Library::Index => alias("Output", &associated(StdAssociatedType::Output)?.ty)?,
-            Library::DerefMut | Library::IndexMut => vec![self.lent_member(implementation, place)?],
-            // The runtime's protocol takes what a panic leaves of a value it was making, which no
-            // impl of the crate's is handed.
-            Library::ToOwned => {
-                return self.unsupported(Some(place), "an impl of `ToOwned` of the crate's");
-            }
-            // `contains` is the trait's own, which an impl that writes its own would not be.
-            Library::RangeBounds => {
-                if implementation.functions.iter().any(|function| {
-                    self.symbol_name(function.symbol).as_deref() == Some("contains")
-                }) {
-                    return self.unsupported(
-                        Some(place),
-                        "an impl of `RangeBounds` that writes its own `contains`",
-                    );
-                }
-                Vec::new()
-            }
-            Library::IntoIterator => {
-                let made = associated(StdAssociatedType::IntoIter)?;
-                let Some(stepped) = made.proofs.first() else {
-                    self.error(
-                        place,
-                        "rydshift: a trait impl without the proof of a bound its associated type declares",
-                    );
-                    return None;
-                };
-                let mut made_members = alias("Item", &associated(StdAssociatedType::Item)?.ty)?;
-                made_members.extend(alias("IntoIter", &made.ty)?);
-                made_members.push(Declaration::TypeAlias {
-                    name: associated_bound_member(StdAssociatedType::IntoIter.as_str(), 0),
-                    ty: self.witness_type(stepped, place)?,
-                });
-                made_members
-            }
-        });
-        // The witness of the impl of each supertrait the protocol names as a bound.
-        for (position, supertrait) in supertrait_bounds(trait_id).iter().enumerate() {
-            let proved = implementation
-                .trait_bounds
-                .iter()
-                .flatten()
-                .find(|proof| proof.trait_ref.trait_id == *supertrait);
-            let Some(proved) = proved else {
-                self.error(
-                    place,
-                    "rydshift: a trait impl without the proof of a bound its trait declares",
-                );
-                return None;
-            };
-            members.push(Declaration::TypeAlias {
-                name: bound_member(position),
-                ty: self.witness_type(proved, place)?,
-            });
-        }
-        Some(members)
-    }
-
     /// What an impl of a generic trait of the standard library's, `proof`, takes as its argument.
     pub(super) fn library_argument<'proof>(
         &self,
@@ -366,6 +222,72 @@ impl SwiftCodegen<'_> {
             && **pointee == Type::Str
         {
             runtime_type(Runtime::StringFromStr, Vec::new())
+        } else if let (Type::Char, Type::Std(StdType::String, _)) = pair {
+            runtime_type(Runtime::StringFromChar, Vec::new())
+        } else if let (Type::Std(StdType::String, _), Type::Std(StdType::Vec, arguments)) = pair
+            && arguments.as_slice() == [Type::Int(IntType::U8)]
+        {
+            runtime_type(Runtime::StringIntoVec, Vec::new())
+        } else if let (
+            Type::Reference {
+                mutable: false,
+                pointee,
+            },
+            Type::Std(StdType::Box, arguments),
+        ) = pair
+            && **pointee == Type::Str
+            && arguments.as_slice() == [Type::Str]
+        {
+            runtime_type(Runtime::BoxStrFromStr, Vec::new())
+        } else if let (
+            Type::Array {
+                element: source, ..
+            },
+            Type::Std(StdType::Box, arguments),
+        ) = pair
+            && matches!(arguments.as_slice(), [Type::Slice(target)] if source == target)
+        {
+            runtime_type(
+                Runtime::BoxSliceFromArray,
+                vec![self.swift_type(source, Some(span))?],
+            )
+        } else if let (source, Type::Std(StdType::Box, arguments)) = pair
+            && arguments.first() == Some(source)
+        {
+            runtime_type(
+                Runtime::BoxFromValue,
+                vec![self.swift_type(source, Some(span))?],
+            )
+        } else if let Type::Std(StdType::Option, arguments) = &proof.trait_ref.self_ty
+            && let Some(held) = arguments.first()
+            && Some(held) == proof.trait_ref.arguments.first()
+        {
+            runtime_type(
+                Runtime::OptionFromValue,
+                vec![self.swift_type(held, Some(span))?],
+            )
+        } else if let (Type::Reference { pointee, .. }, Type::Std(StdType::String, _)) = pair
+            && matches!(**pointee, Type::Std(StdType::String, _))
+        {
+            runtime_type(Runtime::StringFromString, Vec::new())
+        } else if let (Type::Std(StdType::VecDeque, held), Type::Std(StdType::Vec, _)) = pair
+            && let Some(element) = held.first()
+        {
+            runtime_type(
+                Runtime::VecFromDeque,
+                vec![self.swift_type(element, Some(span))?],
+            )
+        } else if let (Type::Std(StdType::BinaryHeap, held), Type::Std(StdType::Vec, _)) = pair
+            && let Some(element) = held.first()
+        {
+            runtime_type(
+                Runtime::VecFromHeap,
+                vec![self.swift_type(element, Some(span))?],
+            )
+        } else if let (Type::Std(StdType::IoErrorKind, _), Type::Std(StdType::IoError, _)) = pair {
+            runtime_type(Runtime::IoErrorFromKind, Vec::new())
+        } else if let (Type::Int(IntType::U8), Type::Std(StdType::ExitCode, _)) = pair {
+            runtime_type(Runtime::ExitCodeFromByte, Vec::new())
         } else {
             return self.unsupported(
                 Some(span),
@@ -382,10 +304,11 @@ impl SwiftCodegen<'_> {
             .iter()
             .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::From))
         else {
-            return self.unsupported(
-                Some(span),
-                "the standard library's `Into` of this type handed on as a witness",
+            self.error(
+                span,
+                "rydshift: a standard Into proof lacks its nested From proof",
             );
+            return None;
         };
         Some(runtime_type(
             Runtime::IntoByFrom,
@@ -428,6 +351,10 @@ impl SwiftCodegen<'_> {
             runtime_type(Runtime::IntegerTryFrom, vec![integer(*from), integer(*to)])
         } else if let (Type::Int(IntType::U32), Type::Char) = pair {
             runtime_type(Runtime::CharTryFrom, Vec::new())
+        } else if let (Type::Std(StdType::Vec, arguments), Type::Std(StdType::String, _)) = pair
+            && arguments.as_slice() == [Type::Int(IntType::U8)]
+        {
+            runtime_type(Runtime::StringTryFromVec, Vec::new())
         } else {
             return self.unsupported(
                 Some(span),
@@ -444,10 +371,11 @@ impl SwiftCodegen<'_> {
             .iter()
             .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::TryFrom))
         else {
-            return self.unsupported(
-                Some(span),
-                "the standard library's `TryInto` of this type handed on as a witness",
+            self.error(
+                span,
+                "rydshift: a standard TryInto proof lacks its nested TryFrom proof",
             );
+            return None;
         };
         Some(runtime_type(
             Runtime::TryIntoByTryFrom,
@@ -485,10 +413,11 @@ impl SwiftCodegen<'_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Host(_) => {
-                return self.unsupported(
-                    Some(span),
-                    "the standard library's `FromStr` of this type handed on as a witness",
+                self.error(
+                    span,
+                    "rydshift: a standard FromStr proof has a self type outside rustc's supported primitives, String and NonZero integers",
                 );
+                return None;
             }
         };
         Some(namespace.member("FromStr", Vec::new()))

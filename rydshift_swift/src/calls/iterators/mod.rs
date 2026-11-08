@@ -103,6 +103,19 @@ impl<'ir> Lowering<'ir, '_> {
             && !matches!(receiver.ty.peel_references(), Type::Std(StdType::Box, parts)
                 if parts.first().and_then(yielded).is_some())
         {
+            if matches!(
+                receiver.ty.peel_references(),
+                Type::TraitObject(object) if matches!(object.trait_id, rydshift_ir::call::TraitId::User(_))
+            ) {
+                let base = self.object_base(Some(&receiver.ty), receiver_value, span)?;
+                return Some(
+                    base.member("borrowedIterator")
+                        .call(Vec::new())
+                        .member(method)
+                        .call(Vec::new())
+                        .tried(),
+                );
+            }
             let Some(proof) = trait_proof(&call.proofs, stepping, receiver.ty.peel_references())
             else {
                 return self

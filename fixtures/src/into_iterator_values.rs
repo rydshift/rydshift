@@ -77,6 +77,10 @@ fn first_of<J: IntoIterator>(values: J) -> Option<J::Item> {
     values.into_iter().next()
 }
 
+fn next_projected<J: IntoIterator>(iterator: &mut J::IntoIter) -> Option<J::Item> {
+    iterator.next()
+}
+
 fn louds<J: IntoIterator<Item = Loud>>(values: J) -> u32 {
     let mut iterator = values.into_iter();
     let first = iterator.next().map_or(0, |loud| loud.0);
@@ -125,6 +129,8 @@ pub fn main() {
     println!("{:?}", appended(None));
     println!("{:?}", first_of(Shelf { books: vec![9] }));
     println!("{:?}", first_of(vec!["a", "b"]));
+    let mut projected = Shelf { books: vec![10] }.into_iter();
+    println!("{:?}", next_projected::<Shelf>(&mut projected));
     println!(
         "{:?}",
         (0..2).chain(Shelf { books: vec![5] }).collect::<Vec<_>>()

@@ -3,16 +3,33 @@ import type { Dyn } from "./index.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import { type Ref, ref } from "./ref.ts";
+import { dropRc, Rc } from "../rc/rc.ts";
 
-interface FormatRecord { fmt(value: unknown, formatter: Formatter): unknown }
+interface FormatRecord {
+  fmt(value: unknown, formatter: Formatter): unknown;
+}
 
-type FormatTrait = "Debug" | "Display" | "LowerHex" | "UpperHex" | "Octal" | "Binary" | "LowerExp" | "UpperExp";
+type FormatTrait =
+  | "Debug"
+  | "Display"
+  | "LowerHex"
+  | "UpperHex"
+  | "Octal"
+  | "Binary"
+  | "LowerExp"
+  | "UpperExp";
 
 /** A vtable that carries the formatting record `Trait`. */
-export type DynVtable<Trait extends FormatTrait> = { readonly [Key in Trait]: FormatRecord };
+export type DynVtable<Trait extends FormatTrait> = {
+  readonly [Key in Trait]: FormatRecord;
+};
 
-function through<Trait extends FormatTrait>(trait: Trait): { fmt(value: Dyn<DynVtable<Trait>>, formatter: Formatter): unknown } {
-	return { fmt: (value, formatter) => value.vtable[trait].fmt(value.data, formatter) };
+function through<Trait extends FormatTrait>(
+  trait: Trait,
+): { fmt(value: Dyn<DynVtable<Trait>>, formatter: Formatter): unknown } {
+  return {
+    fmt: (value, formatter) => value.vtable[trait].fmt(value.data, formatter),
+  };
 }
 
 /**
@@ -21,37 +38,51 @@ function through<Trait extends FormatTrait>(trait: Trait): { fmt(value: Dyn<DynV
  * hold, which here dispatches through the vtable of the value being formatted.
  */
 export function wrapped<Trait extends FormatTrait, Data>(
-	trait: Trait,
-	build: (inner: FormatRecord) => { fmt(value: Data, formatter: Formatter): unknown },
+  trait: Trait,
+  build: (
+    inner: FormatRecord,
+  ) => { fmt(value: Data, formatter: Formatter): unknown },
 ): { fmt(value: Dyn<DynVtable<Trait>, Data>, formatter: Formatter): unknown } {
-	return {
-		fmt: (value, formatter) =>
-			build({ fmt: (concrete, inner) => value.vtable[trait].fmt(concrete, inner) }).fmt(value.data, formatter),
-	};
+  return {
+    fmt: (value, formatter) =>
+      build({
+        fmt: (concrete, inner) => value.vtable[trait].fmt(concrete, inner),
+      }).fmt(value.data, formatter),
+  };
 }
 
 /** The key a vtable holds its value's drop glue under: a symbol, which no member named by a trait can be. */
 export const DROP_GLUE: unique symbol = Symbol("rydshift.dropGlue");
 
 /** The record of `Error`: the error that caused a value's, where there is one. */
-interface ErrorRecord { source(value: unknown): Option<Dyn<ErrorVtable>> }
+interface ErrorRecord {
+  source(value: unknown): Option<Dyn<ErrorVtable>>;
+}
 
 /**
  * The vtable of `dyn Error`: the record of `Error` of the value, spread and under the trait's
  * name, beside its `Debug` and `Display` records and the glue that drops a value it owns.
  */
-export interface ErrorVtable extends ErrorRecord, DynVtable<"Debug" | "Display"> {
-	readonly Error: ErrorRecord;
-	readonly [DROP_GLUE]?: (data: never) => unknown;
+export interface ErrorVtable
+  extends ErrorRecord, DynVtable<"Debug" | "Display"> {
+  readonly Error: ErrorRecord;
+  readonly [DROP_GLUE]?: (data: never) => unknown;
 }
 
-interface Owning { readonly data: unknown; readonly vtable: { readonly [DROP_GLUE]: (data: unknown) => unknown } }
+interface Owning {
+  readonly data: unknown;
+  readonly vtable: { readonly [DROP_GLUE]: (data: unknown) => unknown };
+}
 
 /** Whether `value` is a trait object whose vtable carries drop glue for the value it owns. */
 function owns(value: unknown): value is Owning {
-	if (typeof value !== "object" || value === null || !("data" in value) || !("vtable" in value)) return false;
-	const vtable = value.vtable;
-	return typeof vtable === "object" && vtable !== null && DROP_GLUE in vtable && typeof vtable[DROP_GLUE] === "function";
+  if (
+    typeof value !== "object" || value === null || !("data" in value) ||
+    !("vtable" in value)
+  ) return false;
+  const vtable = value.vtable;
+  return typeof vtable === "object" && vtable !== null && DROP_GLUE in vtable &&
+    typeof vtable[DROP_GLUE] === "function";
 }
 
 /**
@@ -59,32 +90,56 @@ function owns(value: unknown): value is Owning {
  * `DROP_GLUE` when the concrete type has any; a trait object made from a reference never does.
  */
 export function drop(object: unknown): undefined {
-	if (owns(object)) object.vtable[DROP_GLUE](object.data);
+  if (owns(object)) object.vtable[DROP_GLUE](object.data);
+}
+
+/** Whether `value` is a trait object whose data is a shared pointer. */
+export function isWrappedRc(
+  value: unknown,
+): value is Dyn<unknown, Rc<unknown>> {
+  return typeof value === "object" && value !== null && "data" in value &&
+    "vtable" in value && value.data instanceof Rc;
+}
+
+/** Drops a trait object behind an `Rc`, including its erased value when the last owner leaves. */
+export function dropWrappedRc(value: Dyn<unknown, Rc<unknown>>): undefined {
+  if (dropRc(value.data)) {
+    drop({ data: value.data.value, vtable: value.vtable });
+  }
 }
 
 /** The vtable of `dyn Any`: the identity of the type of the value beside it. */
-export interface AnyVtable { readonly typeId: string }
+export interface AnyVtable {
+  readonly typeId: string;
+}
 
 /**
  * Whether the value of a `dyn Any`, beside `vtable`, is of the type `identity` names: then it is a
  * value of that type.
  */
-export function holds<T>(data: unknown, vtable: AnyVtable, identity: string): data is T {
-	return vtable.typeId === identity;
+export function holds<T>(
+  data: unknown,
+  vtable: AnyVtable,
+  identity: string,
+): data is T {
+  return vtable.typeId === identity;
 }
 
 /**
  * `downcast_mut` of a `dyn Any` whose value is of a value-like type, which `identity` names: a
  * reference object onto that value, which writes into the trait object.
  */
-export function downcastMut<T>(object: { data: unknown; readonly vtable: AnyVtable }, identity: string): Option<Ref<T>> {
-	const data = object.data;
-	if (!holds<T>(data, object.vtable, identity)) return null;
-	let current: T = data;
-	return some(ref(() => current, (value: T) => {
-		current = value;
-		object.data = value;
-	}));
+export function downcastMut<T>(
+  object: { data: unknown; readonly vtable: AnyVtable },
+  identity: string,
+): Option<Ref<T>> {
+  const data = object.data;
+  if (!holds<T>(data, object.vtable, identity)) return null;
+  let current: T = data;
+  return some(ref(() => current, (value: T) => {
+    current = value;
+    object.data = value;
+  }));
 }
 
 export const Debug = through("Debug");

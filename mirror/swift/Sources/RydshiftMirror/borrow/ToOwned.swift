@@ -6,7 +6,17 @@ public protocol ToOwnedWitness {
     /// `to_owned` of `value`. Where a panic leaves part of an owned value made, `dropping`
     /// drops that part, as the guard of Rust's `to_owned` leaves it to that value's drop.
     static func toOwned(_ value: Value, _ dropping: ((Owned) throws(Panic) -> Void)?) throws(Panic) -> Owned
-    static func borrow(_ owned: Owned) -> Value
+    static func borrow(_ owned: Owned) throws(Panic) -> Value
+}
+
+/// The `Borrow` of what a `ToOwned` witness makes, required by Rust's `ToOwned::Owned`.
+public enum OwnedBorrow<Owning: ToOwnedWitness>: BorrowWitness {
+    public typealias Value = Owning.Owned
+    public typealias Borrowed = Owning.Value
+
+    public static func borrow(_ value: Owning.Owned) throws(Panic) -> Owning.Value {
+        try Owning.borrow(value)
+    }
 }
 
 /// `impl<T: Clone> ToOwned for T`: a clone, which a borrow of is the value.

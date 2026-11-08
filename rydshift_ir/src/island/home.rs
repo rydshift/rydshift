@@ -85,7 +85,7 @@ impl Scalar {
             | Type::Slice(_)
             | Type::Function { .. }
             | Type::TraitObject(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Host(_) => None,
         }

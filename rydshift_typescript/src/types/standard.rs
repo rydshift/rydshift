@@ -4,9 +4,8 @@ use oxc_ast::ast::TSType;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
 
-use super::super::TsCodegen;
-use super::super::runtime::RuntimeType;
 use super::super::runtime::records::AssertKind;
+use super::super::{TsCodegen, runtime::RuntimeType};
 
 impl<'a> TsCodegen<'_, 'a> {
     /// A runtime type that wraps one value, such as a cell or a borrow guard.
@@ -192,6 +191,9 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::TryFromIntError, _) => {
                 self.runtime_type(RuntimeType::TryFromIntError)
             }
+            Type::Std(StdType::TryFromCharError, _) => {
+                self.runtime_type(RuntimeType::TryFromCharError)
+            }
             Type::Std(StdType::CharTryFromError, _) => {
                 self.runtime_type(RuntimeType::CharTryFromError)
             }
@@ -258,6 +260,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     StdType::BinaryHeap => RuntimeType::BinaryHeap,
                     StdType::Reverse => RuntimeType::Reverse,
                     StdType::AssertUnwindSafe => RuntimeType::AssertUnwindSafe,
+                    StdType::Rc if matches!(arguments.first(), Some(Type::Parameter(_))) => {
+                        RuntimeType::RcValue
+                    }
                     StdType::Rc => RuntimeType::Rc,
                     StdType::LocalKey => RuntimeType::LocalKey,
                     StdType::Option
@@ -297,6 +302,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::Utf8Error
                     | StdType::FromUtf8Error
                     | StdType::TryFromIntError
+                    | StdType::TryFromCharError
                     | StdType::CharTryFromError
                     | StdType::Duration
                     | StdType::ParseFloatError
@@ -488,7 +494,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Parameter(_)
             | Type::Projection { .. } => js.ty_never(),
         }

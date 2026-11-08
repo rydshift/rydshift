@@ -93,6 +93,16 @@ pub(crate) fn wrapped_integer(ty: &Type) -> Option<&Type> {
 }
 
 impl SwiftCodegen<'_> {
+    /// The Swift name of `id` in the current declaration.
+    pub(crate) fn parameter_name(&self, id: &GenericParamId) -> String {
+        self.renamed
+            .borrow()
+            .iter()
+            .find(|(renamed, _)| renamed == id)
+            .map(|(_, name)| name.clone())
+            .unwrap_or_else(|| parameter(id))
+    }
+
     /// The field of `value`, an `AssertUnwindSafe` of `ty`, read as its Rust held type.
     pub(crate) fn asserted_field(&self, value: SwiftExpression, ty: &Type) -> SwiftExpression {
         if let Type::Std(StdType::AssertUnwindSafe, arguments) = ty.peel_references()
@@ -303,6 +313,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::Utf8Error
         | StdType::FromUtf8Error
         | StdType::TryFromIntError
+        | StdType::TryFromCharError
         | StdType::CharTryFromError
         | StdType::Duration
         | StdType::ParseFloatError

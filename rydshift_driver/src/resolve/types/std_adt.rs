@@ -92,6 +92,7 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::Utf8Error
                     | StdType::FromUtf8Error
                     | StdType::TryFromIntError
+                    | StdType::TryFromCharError
                     | StdType::CharTryFromError
                     | StdType::Duration
                     | StdType::ParseFloatError

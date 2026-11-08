@@ -4,7 +4,7 @@
 //! trait reference and associated-item identity, so a back end never normalizes it or guesses an
 //! associated type from the receiver's concrete shape.
 
-use super::call::TraitId;
+use super::call::{ConstArgument, TraitId};
 use super::generics::{GenericParamId, TraitRef};
 use super::host::HostType;
 use super::std_item::{StdTrait, StdType};
@@ -97,10 +97,11 @@ pub enum Type {
         caller: CallerTracking,
     },
     /// A dynamically dispatched value.
-    TraitObject(TraitObject),
+    TraitObject(Box<TraitObject>),
     /// An algebraic data type declared by this crate, with its type arguments, then each of its
-    /// projections (`Adt::projections`) at them, as the code that names it normalizes it.
-    Adt(SymbolId, Vec<Type>),
+    /// projections (`Adt::projections`) at them, as the code that names it normalizes it, and
+    /// its const arguments.
+    Adt(SymbolId, Vec<Type>, Box<Vec<ConstArgument>>),
     /// A type of the standard library, with its type arguments.
     Std(StdType, Vec<Type>),
     /// A type a platform provides: boxed, since few types are one and what it says of the
@@ -131,11 +132,12 @@ pub enum AssociatedTypeId {
     Std(StdAssociatedType),
 }
 
-/// `dyn Trait<Associated = Type>`: the principal trait of a trait object's vtable, and the
-/// associated types the trait object fixes.
+/// `dyn Trait<Argument, Associated = Type>`: the principal trait of a trait object's vtable, the
+/// type arguments of that trait, after `Self`, and the associated types the trait object fixes.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct TraitObject {
     pub trait_id: TraitId,
+    pub arguments: Vec<Type>,
     pub associated: Vec<(AssociatedTypeId, Type)>,
 }
 

@@ -2,6 +2,8 @@
 //! an iterator of the crate's or one a bound hands in is stepped by its impl, and what is only
 //! `IntoIterator` is made one as its impl makes it.
 
+mod proofs;
+
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -12,29 +14,9 @@ use crate::body::Lowering;
 use crate::index::Owner;
 use crate::runtime::Runtime;
 use crate::swift::Expression as SwiftExpression;
-use crate::types::{
-    changed_in_place, mutable_reference_is_object, substituted, yielded,
-};
-
-/// The proof among `proofs`, or nested in one, that `ty` is an iterator.
-fn iterator_proof<'proof>(proofs: &'proof [Proof], ty: &Type) -> Option<&'proof Proof> {
-    trait_proof(proofs, StdTrait::Iterator, ty)
-}
-
-/// The proof among `proofs`, or nested in one, that `ty` implements `trait_id`.
-pub(super) fn trait_proof<'proof>(
-    proofs: &'proof [Proof],
-    trait_id: StdTrait,
-    ty: &Type,
-) -> Option<&'proof Proof> {
-    proofs.iter().find_map(|proof| {
-        if proof.trait_ref.trait_id == TraitId::Std(trait_id) && proof.trait_ref.self_ty == *ty {
-            Some(proof)
-        } else {
-            trait_proof(&proof.nested, trait_id, ty)
-        }
-    })
-}
+use crate::types::{changed_in_place, mutable_reference_is_object, substituted, yielded};
+pub(super) use proofs::trait_proof;
+use proofs::{has_vtable_proof, iterator_proof};
 
 /// What `iterable` yields made an iterator by its `IntoIterator`, where it is known here: an
 /// iterator's items, a collection's elements, or a borrow of each where it is borrowed.
@@ -158,6 +140,13 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "an iterator of this type");
         };
+        if matches!(proof.source, ProofSource::Vtable { .. }) || has_vtable_proof(proofs) {
+            let base = self.object_base(Some(ty), value, span)?;
+            let made = base.member("borrowedIterator").call(Vec::new());
+            let projected = bound_item(proof);
+            let item = self.fixed_projection(&projected).unwrap_or(projected);
+            return self.module.items_dropped(made, &item, span);
+        }
         // An impl of the crate's or a bound that makes it double-ended steps it from the back
         // too, and one that says its length asks it of its impl.
         let extension = |trait_id: StdTrait| {
@@ -172,7 +161,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let double_ended = extension(StdTrait::DoubleEndedIterator);
         let exact = extension(StdTrait::ExactSizeIterator);
-        if let (ProofSource::Local(_), Type::Adt(symbol, _)) = (&proof.source, iterator) {
+        if let (ProofSource::Local(_), Type::Adt(symbol, _, _)) = (&proof.source, iterator) {
             // What the runtime's adapters ask of an iterator beside its `next` is Rust's
             // default, which an impl of the crate's of these would not be where it is not handed.
             for (trait_id, handed) in [

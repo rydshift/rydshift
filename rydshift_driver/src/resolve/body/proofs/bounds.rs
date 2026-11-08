@@ -143,6 +143,16 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         if type_key(tcx, root) == type_key(tcx, target) {
             return Some(Vec::new());
         }
+        // A callable bound implies the weaker ones of the same signature, `Fn` an `FnMut` and an
+        // `FnOnce`, which hold no record a step could name: the bound is the step.
+        if let (Some(root_kind), Some(target_kind)) = (
+            tcx.fn_trait_kind_from_def_id(root.def_id),
+            tcx.fn_trait_kind_from_def_id(target.def_id),
+        ) && root_kind.extends(target_kind)
+            && root.args.iter().eq(target.args.iter())
+        {
+            return Some(vec![target]);
+        }
         self.record_supertraits(root)
             .into_iter()
             .find_map(|supertrait| {
@@ -340,6 +350,44 @@ pub(in crate::resolve) fn associated_value_proofs(
         impl_id.to_def_id(),
         trait_ref.args,
     );
+    associated_concrete_proofs(
+        resolver,
+        impl_id,
+        associated_declaration,
+        args,
+        concrete,
+        span,
+    )
+}
+
+/// Proofs of the bounds on an associated type an impl takes from its trait's default.
+pub(in crate::resolve) fn associated_default_proofs<'tcx>(
+    resolver: &Resolver<'tcx>,
+    impl_id: LocalDefId,
+    associated_declaration: DefId,
+    args: GenericArgsRef<'tcx>,
+    concrete: Ty<'tcx>,
+    span: Span,
+) -> Vec<Proof> {
+    associated_concrete_proofs(
+        resolver,
+        impl_id,
+        associated_declaration,
+        args,
+        concrete,
+        span,
+    )
+}
+
+fn associated_concrete_proofs<'tcx>(
+    resolver: &Resolver<'tcx>,
+    impl_id: LocalDefId,
+    associated_declaration: DefId,
+    args: GenericArgsRef<'tcx>,
+    concrete: Ty<'tcx>,
+    span: Span,
+) -> Vec<Proof> {
+    let tcx = resolver.tcx;
     let cx = ProofCx::new(resolver, impl_id.to_def_id());
     cx.associated_runtime_clauses(associated_declaration, args)
         .into_iter()
@@ -370,11 +418,12 @@ pub(in crate::resolve) fn trait_bound_proofs(
     // Every bound on `Self` a record is handed for is proved, but the trait itself, which the
     // impl is.
     resolver
-        .elaborated_trait_refs(trait_ref.def_id, trait_ref.args, span)
+        .declared_trait_refs(trait_ref.def_id, trait_ref.args, span)
         .into_iter()
-        .map(|bound| {
-            (type_key(tcx, bound.self_ty()) != type_key(tcx, trait_ref.self_ty())
-                || (cx.runtime_trait(bound.def_id) && bound.def_id != trait_ref.def_id))
+        .map(|(bound, dictionary)| {
+            (dictionary
+                && (type_key(tcx, bound.self_ty()) != type_key(tcx, trait_ref.self_ty())
+                    || (cx.runtime_trait(bound.def_id) && bound.def_id != trait_ref.def_id)))
                 .then(|| cx.selected_proof(bound, span))
         })
         .collect()

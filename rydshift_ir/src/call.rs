@@ -14,6 +14,8 @@ use super::types::{AssociatedTypeId, Type};
 pub struct Call {
     pub item: CallItem,
     pub type_arguments: Vec<Type>,
+    /// The self type whose trait impl a direct trait-method call selected. Other calls have none.
+    pub selected_self_ty: Option<Type>,
     pub const_arguments: Vec<ConstArgument>,
     pub proofs: Vec<Proof>,
     /// The layouts the callee is handed: what a standard sort sorts, or what a function of a
@@ -311,7 +313,47 @@ pub enum ConstArgument {
     },
     /// A value built of parts: a struct or an enum of the crate, a tuple or an array, of such
     /// values and of scalars.
-    Built(Box<super::expression::Expression>),
+    Built {
+        expression: Box<super::expression::Expression>,
+        /// rustc's canonical spelling, which identifies this structural constant.
+        key: String,
+    },
+}
+
+impl PartialEq for ConstArgument {
+    fn eq(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Parameter(left), Self::Parameter(right)) => left == right,
+            (
+                Self::Value {
+                    value: left_value,
+                    ty: left_ty,
+                },
+                Self::Value {
+                    value: right_value,
+                    ty: right_ty,
+                },
+            ) => left_value == right_value && left_ty == right_ty,
+            (Self::Built { key: left, .. }, Self::Built { key: right, .. }) => left == right,
+            (Self::Parameter(_) | Self::Value { .. } | Self::Built { .. }, _) => false,
+        }
+    }
+}
+
+impl Eq for ConstArgument {}
+
+impl std::hash::Hash for ConstArgument {
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        std::mem::discriminant(self).hash(state);
+        match self {
+            Self::Parameter(parameter) => parameter.hash(state),
+            Self::Value { value, ty } => {
+                value.hash(state);
+                ty.hash(state);
+            }
+            Self::Built { key, .. } => key.hash(state),
+        }
+    }
 }
 
 /// A trait.

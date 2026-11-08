@@ -23,9 +23,6 @@ mod kinds;
 mod known;
 mod required;
 
-/// What refuses a layout a site hands on where nothing hands it to the code the site is in.
-const UNHANDED: &str = "a sort in generic code, which is handed the layout it sorts by";
-
 /// What a layout that may be missing is read as where one must be: the driver hands none there.
 const MAY_MISS: &str = "rydshift: a layout that may be missing handed where one must be";
 
@@ -204,7 +201,10 @@ impl<'ir> SwiftCodegen<'ir> {
             return None;
         };
         match self.site_layouts(site, span)?.get(position) {
-            Some(ArgumentLayout::Unknown) => self.unsupported(Some(span), UNHANDED),
+            Some(ArgumentLayout::Unknown) => {
+                self.error(span, missing);
+                None
+            }
             Some(ArgumentLayout::Known(known)) => Some(known_layout(known)),
             Some(layout) => {
                 Some(Expression::TypeName(self.layout_kind(layout, span)?).member("layout"))
@@ -279,7 +279,6 @@ impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn called_witness_layouts(
         &self,
         implementation: SymbolId,
-        method: SymbolId,
         site: Option<LayoutSite>,
         span: SpanId,
     ) -> Option<Vec<Type>> {
@@ -287,27 +286,22 @@ impl<'ir> SwiftCodegen<'ir> {
         if needs.is_empty() {
             return Some(Vec::new());
         }
-        let member = self
-            .member_layouts(implementation, method)
-            .unwrap_or_default();
         let handed: &[ArgumentLayout] = match site {
             Some(site) => self.site_layouts(site, span)?,
             None => &[],
         };
-        let mut kinds = Vec::new();
-        for (index, must) in needs.iter().enumerate() {
-            let position = member
-                .iter()
-                .position(|layout| *layout == ArgumentLayout::Need(index));
-            let Some(layout) = position.and_then(|position| handed.get(position)) else {
-                return self.unsupported(
-                    Some(span),
-                    "a call of a method of an impl whose other methods need a layout this one is not handed",
-                );
-            };
-            kinds.push(self.wanted_kind(layout, Wanted::from(*must), span)?);
-        }
-        Some(kinds)
+        let Some(record) = handed.get(..needs.len()) else {
+            self.error(
+                span,
+                "rydshift: a proof that hands other than each layout its impl's record needs",
+            );
+            return None;
+        };
+        record
+            .iter()
+            .zip(needs)
+            .map(|(layout, must)| self.wanted_kind(layout, Wanted::from(must), span))
+            .collect()
     }
 
     /// What the site `site` hands on.

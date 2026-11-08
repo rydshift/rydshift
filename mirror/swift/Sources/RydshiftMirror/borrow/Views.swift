@@ -224,15 +224,37 @@ extension Arrays {
 }
 
 extension Box {
-    /// `AsRef<T>`, `Borrow<T>` and `Deref` of a box: what it holds.
-    public enum Contents: AsRefWitness, BorrowWitness, DerefWitness {
+    /// `AsRef<T>`, `AsMut<T>`, `Borrow<T>`, `BorrowMut<T>` and `Deref` of a box: what it holds.
+    public enum Contents: AsRefWitness, AsMutWitness, BorrowWitness, BorrowMutWitness, DerefWitness {
         public typealias Value = Box<T>
         public typealias Target = T
+        public typealias Lent = MutRef<T>
         public typealias Borrowed = T
+        public typealias Bound0 = Contents
 
         public static func asRef(_ value: Box<T>) throws(Panic) -> T { value.value }
         public static func borrow(_ value: Box<T>) throws(Panic) -> T { value.value }
         public static func deref(_ value: Box<T>) throws(Panic) -> T { value.value }
+
+        public static func asMut(_ value: Box<T>) throws(Panic) -> MutRef<T> {
+            contents(value)
+        }
+
+        public static func asMut(_ value: MutRef<Box<T>>) throws(Panic) -> MutRef<T> {
+            contents(value.value)
+        }
+
+        public static func borrowMut(_ value: Box<T>) throws(Panic) -> MutRef<T> {
+            contents(value)
+        }
+
+        public static func borrowMut(_ value: MutRef<Box<T>>) throws(Panic) -> MutRef<T> {
+            contents(value.value)
+        }
+
+        private static func contents(_ boxed: Box<T>) -> MutRef<T> {
+            return MutRef(get: { boxed.value }, set: { boxed.value = $0 })
+        }
     }
 }
 

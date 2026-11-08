@@ -8,8 +8,8 @@
 //! the trait's own bound is `Self`, so a default calls the methods of whichever impl it is the
 //! default of. A default handed the trait's constants or layouts is declared beside the
 //! requirement it meets, which each impl that takes it writes, handing it what it gives the trait
-//! and what its record holds (`defaults.rs`); where a default holds a value of `Self`, each
-//! witness drops one (`_dropValue`).
+//! and what its record holds (`defaults.rs`); where a default holds a value of `Self` or a trait
+//! type parameter, each witness drops one (`_dropValue` or `_drop<Parameter>`).
 
 use std::collections::BTreeSet;
 
@@ -24,7 +24,9 @@ use super::shims::requirement_shim;
 use super::{Member, Placed};
 use crate::SwiftCodegen;
 use crate::body::locations::CALLER;
-use crate::drops::glues::{VALUE, drop_glue_parameter, drops_parameter, drops_self};
+use crate::drops::glues::{
+    VALUE, drop_glue_parameter, drops_parameter, drops_self, drops_trait_parameter,
+};
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{drop_glue_value_name, own_bound};
 use crate::runtime::{Runtime, panics};
@@ -37,6 +39,7 @@ use crate::witnesses::associated::{
 };
 
 mod declarations;
+mod names;
 
 use declarations::{associated_type, static_requirement};
 
@@ -55,35 +58,28 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error(place, "rydshift: a trait the symbol table does not name");
             return None;
         };
-        // A trait that stands for a protocol of Swift's has only what makes an adapter, or
-        // nothing where types conform to the protocol themselves.
+        // A trait that stands for a protocol of Swift's has what witnesses its parameters and
+        // supertraits beside what makes an adapter, or nothing where types conform themselves.
         if let Some(HostProtocol::Swift(conformance)) = &trait_item.host {
-            if trait_item
-                .generics
-                .params
-                .iter()
-                .any(|param| !param.id.is_self)
-            {
-                return self.unsupported(span, "a generic trait");
-            }
             if !trait_item.associated_types.is_empty()
                 || !trait_item.associated_constants.is_empty()
             {
-                return self.unsupported(span, "a trait with associated types or constants");
-            }
-            if trait_item
-                .supertraits
-                .iter()
-                .any(|supertrait| self.witnessed(supertrait))
-            {
-                return self.unsupported(span, "a trait with supertraits");
+                self.error(
+                    place,
+                    "rydshift: a host protocol reached the Swift back end with associated types or constants the resolver rejects",
+                );
+                return None;
             }
             return Some(match conformance.kind {
-                ConformanceKind::Adapter => vec![Placed::Member(self.adapter_protocol(
-                    name,
-                    conformance,
-                    place,
-                )?)],
+                ConformanceKind::Adapter => self.trait_scoped(trait_item, own, || {
+                    let members = self.associated_declarations(trait_item, own, place)?;
+                    Some(vec![Placed::Member(self.adapter_protocol(
+                        name,
+                        conformance,
+                        place,
+                        members,
+                    )?)])
+                })?,
                 ConformanceKind::Direct => Vec::new(),
             });
         }
@@ -100,6 +96,9 @@ impl<'ir> SwiftCodegen<'ir> {
         own: usize,
         make: impl FnOnce() -> Made,
     ) -> Made {
+        let outer_renamed = self
+            .renamed
+            .replace(self.trait_parameter_renames(trait_item));
         let outer_bounds = self.bounds.replace(
             trait_item
                 .generics
@@ -117,6 +116,7 @@ impl<'ir> SwiftCodegen<'ir> {
         self.bounds.replace(outer_bounds);
         self.erased.replace(outer_erased);
         self.self_bound.set(outer_own);
+        self.renamed.replace(outer_renamed);
         made
     }
 
@@ -161,8 +161,13 @@ impl<'ir> SwiftCodegen<'ir> {
             .generics
             .params
             .iter()
-            .filter(|param| drops_parameter(trait_item, param))
-            .map(|param| SwiftCodegen::default_parameter_glue_declaration(&name, &param.id))
+            .filter(|param| !param.id.is_self && drops_trait_parameter(trait_item, &param.id))
+            .map(|param| {
+                SwiftCodegen::default_parameter_glue_declaration(
+                    &name,
+                    &self.parameter_name(&param.id),
+                )
+            })
             .collect();
         let mut associated_glues = Vec::new();
         for associated in &trait_item.associated_types {
@@ -207,6 +212,7 @@ impl<'ir> SwiftCodegen<'ir> {
             };
             placed.push(Placed::FileScope(Declaration::Extension {
                 path,
+                requirements: Vec::new(),
                 members: defaults,
             }));
         }
@@ -233,25 +239,21 @@ impl<'ir> SwiftCodegen<'ir> {
             .iter()
             .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
         {
-            if self.is_erased(&param.id) {
-                return self
-                    .unsupported(Some(place), "a trait generic over a type a closure meets");
-            }
-            let name = parameter(&param.id);
-            if drops_parameter(trait_item, param) {
+            let name = self.parameter_name(&param.id);
+            names.push(name.clone());
+            types.push(associated_type(name, None, Vec::new()));
+            if drops_trait_parameter(trait_item, &param.id) {
                 drops.push(static_requirement(
-                    associated_drop(&name),
+                    associated_drop(&self.parameter_name(&param.id)),
                     vec![Param {
                         label: None,
                         name: "param0".to_owned(),
-                        ty: SwiftType::named(&name, &[]),
+                        ty: SwiftType::named(&self.parameter_name(&param.id), &[]),
                         inout: false,
                     }],
                     SwiftType::unit(),
                 ));
             }
-            names.push(name.clone());
-            types.push(associated_type(name, Vec::new()));
         }
         for declaration in &trait_item.associated_types {
             let Some(name) = self.associated_name(&declaration.id) else {
@@ -261,9 +263,6 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            if declaration.default.is_some() {
-                return self.unsupported(Some(place), "an associated type with a default");
-            }
             let mut requirements = Vec::new();
             let mut witnesses = Vec::new();
             for (position, bound) in declaration.bounds.iter().enumerate() {
@@ -286,7 +285,11 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
             }
             names.push(name.clone());
-            types.push(associated_type(name.clone(), requirements));
+            let default = match &declaration.default {
+                Some(ty) => Some(self.swift_type(ty, Some(place))?),
+                None => None,
+            };
+            types.push(associated_type(name.clone(), default, requirements));
             types.extend(witnesses);
             if !copied(declaration) {
                 drops.push(static_requirement(
@@ -323,13 +326,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 )?);
             }
         }
-        let mut seen = BTreeSet::new();
-        if !names.iter().all(|name| seen.insert(name.as_str())) {
-            return self.unsupported(
-                Some(place),
-                "a trait with a type parameter or an associated type named as its protocol names its own",
-            );
-        }
+        debug_assert!({
+            let mut seen = BTreeSet::new();
+            names.iter().all(|name| seen.insert(name.as_str()))
+        });
         // Each impl's witness drops a value of `Self` that a default holds.
         if drops_self(trait_item) {
             drops.push(static_requirement(
@@ -346,7 +346,7 @@ impl<'ir> SwiftCodegen<'ir> {
         // And so does it what the trait's bounds on `Self` give that a default holds.
         drops.extend(Self::self_projection_requirements(trait_item));
         drops.extend(self.associated_projection_requirements(trait_item, place));
-        let mut declarations = vec![associated_type(VALUE.to_owned(), value)];
+        let mut declarations = vec![associated_type(VALUE.to_owned(), None, value)];
         declarations.extend(types);
         declarations.extend(drops);
         Some(declarations)
@@ -363,6 +363,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let witness = SwiftType::named(&member, &[]);
         Some(Declaration::AssociatedType {
             conforms: Some(self.witness_protocol(bound.trait_id, place)?),
+            default: None,
             requirements: self.bound_requirements(&witness, bound, projections, place)?,
             name: member,
         })

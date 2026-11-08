@@ -44,35 +44,30 @@ fn held() -> Expression {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// The protocol of the trait `name`, which stands for `adapter`'s: the value's type, and what
-    /// makes an adapter of one.
+    /// The protocol of the trait `name`, which stands for `adapter`'s: its associated members and
+    /// what makes an adapter of its value.
     pub(crate) fn adapter_protocol(
         &self,
         name: String,
         adapter: &SwiftConformance,
         span: SpanId,
+        mut members: Vec<Declaration>,
     ) -> Option<Declaration> {
+        members.push(Declaration::Function(SwiftFunction {
+            name: ADAPT.to_owned(),
+            is_static: true,
+            generics: Vec::new(),
+            params: vec![value_param(SwiftType::named("Value", &[]))],
+            throws: None,
+            output: self.existential(&adapter.protocol, span)?,
+            requirements: Vec::new(),
+            body: None,
+        }));
         Some(Declaration::Protocol {
             name,
             primary_associated: Vec::new(),
             conforms: Vec::new(),
-            members: vec![
-                Declaration::AssociatedType {
-                    name: "Value".to_owned(),
-                    conforms: None,
-                    requirements: Vec::new(),
-                },
-                Declaration::Function(SwiftFunction {
-                    name: ADAPT.to_owned(),
-                    is_static: true,
-                    generics: Vec::new(),
-                    params: vec![value_param(SwiftType::named("Value", &[]))],
-                    throws: None,
-                    output: self.existential(&adapter.protocol, span)?,
-                    requirements: Vec::new(),
-                    body: None,
-                }),
-            ],
+            members,
         })
     }
 

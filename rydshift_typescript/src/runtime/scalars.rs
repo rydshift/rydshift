@@ -50,6 +50,7 @@ impl CharMethod {
             Self::LenUtf8 => "lenUtf8",
             Self::FromU8 => "fromU8",
             Self::TryFromU32 => "tryFromU32",
+            Self::TryIntoInteger => "tryIntoInteger",
         }
     }
 }

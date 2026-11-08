@@ -210,6 +210,7 @@ impl Untranslated {
             | StdType::Utf8Error
             | StdType::FromUtf8Error
             | StdType::TryFromIntError
+            | StdType::TryFromCharError
             | StdType::CharTryFromError
             | StdType::Duration
             | StdType::ParseFloatError
@@ -283,7 +284,7 @@ fn untranslated_in(ty: &Type) -> Option<Untranslated> {
         Type::Std(std_type, arguments) => {
             Untranslated::of_type(*std_type).or_else(|| arguments.iter().find_map(untranslated_in))
         }
-        Type::Adt(_, parts) | Type::Tuple(parts) => parts.iter().find_map(untranslated_in),
+        Type::Adt(_, parts, _) | Type::Tuple(parts) => parts.iter().find_map(untranslated_in),
         Type::Reference { pointee, .. } | Type::Slice(pointee) => untranslated_in(pointee),
         Type::Array { element, .. } => untranslated_in(element),
         Type::Function {

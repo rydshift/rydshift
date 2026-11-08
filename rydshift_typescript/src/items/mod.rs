@@ -137,7 +137,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 | Type::Function { .. }
                 | Type::TraitObject(_)
                 | Type::Host(_)
-                | Type::Adt(_, _)
+                | Type::Adt(..)
                 | Type::Std(_, _)
                 | Type::Parameter(_)
                 | Type::Projection { .. } => None,
@@ -178,7 +178,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Projection { .. } => return false,
         };

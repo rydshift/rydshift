@@ -63,6 +63,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | FutureFunction::WakerWake
                 | FutureFunction::BoxPin
                 | FutureFunction::PinAsMut
+                | FutureFunction::PinAsRef
                 | FutureFunction::ThreadYield
                 | FutureFunction::Ready
                 | FutureFunction::PollIsReady

@@ -5,6 +5,8 @@ pub enum IteratorMethod {
     FromRecord,
     /// `fromRecord` of a record whose `usize`s are bigints.
     FromRecordWide,
+    /// The record of `impl Iterator for Box<I>`, made of `I`'s.
+    BoxedRecord,
 }
 
 impl IteratorMethod {
@@ -12,6 +14,7 @@ impl IteratorMethod {
         match self {
             Self::FromRecord => "fromRecord",
             Self::FromRecordWide => "fromRecordWide",
+            Self::BoxedRecord => "boxedRecord",
         }
     }
 

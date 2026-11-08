@@ -1,6 +1,7 @@
 //! TypeScript types for proof dictionaries passed to generic items.
 
 mod iterator_types;
+mod objects;
 mod place_records;
 mod std_records;
 
@@ -21,97 +22,16 @@ use super::super::runtime::dynamic::{AnyMember, DynDrop};
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::{RuntimeType, RuntimeValue};
-use super::substitutions::{
-    mentions_self, renamed, renamed_apart, substitute_trait_ref, substitute_trait_type,
-};
+use super::substitutions::{renamed, renamed_apart, substitute_trait_ref, substitute_trait_type};
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// The methods a trait object of `trait_id` calls through its vtable, with the associated
-    /// types the object names. What else names `Self` is the concrete type, which only the
-    /// vtable knows. A method generic of its own is bound `Self: Sized`, as Rust asks of a
-    /// trait that has objects, and is no method of an object.
-    pub(crate) fn user_dyn_dictionary_type(
-        &self,
-        trait_id: SymbolId,
-        associated: &[(AssociatedTypeId, Type)],
-    ) -> TSType<'a> {
-        let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
-            return self.js.ty_never();
-        };
-        let known = |ty: &Type| {
-            ty.replaced(&|ty| match ty {
-                Type::Projection {
-                    trait_ref,
-                    associated: id,
-                } if mentions_self(&trait_ref.self_ty) => associated
-                    .iter()
-                    .find(|(named, _)| named == id)
-                    .map(|(_, value)| value.clone()),
-                Type::Unit
-                | Type::Never
-                | Type::Bool
-                | Type::Char
-                | Type::Str
-                | Type::Int(_)
-                | Type::Float(_)
-                | Type::Reference { .. }
-                | Type::Tuple(_)
-                | Type::Array { .. }
-                | Type::Slice(_)
-                | Type::Function { .. }
-                | Type::TraitObject(_)
-                | Type::Host(_)
-                | Type::Adt(_, _)
-                | Type::Std(_, _)
-                | Type::Parameter(_)
-                | Type::Projection { .. } => None,
-            })
-        };
-        let erased = |ty: &Type| {
-            let ty = known(ty);
-            if mentions_self(&ty) {
-                self.js.ty_unknown()
-            } else {
-                self.compile_type(&ty)
-            }
-        };
-        let methods = trait_item
-            .methods
-            .iter()
-            .filter(|method| {
-                !method
-                    .generics
-                    .params
-                    .iter()
-                    .any(|param| matches!(param.kind, GenericParamKind::Type))
-            })
-            .filter_map(|method| {
-                let symbol = self.krate.symbols.get(method.symbol)?;
-                let params = method
-                    .params
-                    .iter()
-                    .enumerate()
-                    .map(|(index, ty)| JsParam {
-                        name: format!("arg{index}"),
-                        ty: Some(erased(ty)),
-                        optional: false,
-                    })
-                    .collect();
-                Some(self.js.method_signature(
-                    &value_case(&symbol.name),
-                    Vec::new(),
-                    params,
-                    erased(&method.output),
-                ))
-            });
-        self.js.ty_literal(methods.collect())
-    }
-
     /// The type of a trait object's vtable. `None` for a standard trait whose objects are only
     /// handed to the runtime.
     pub(crate) fn dyn_vtable_type(&self, object: &TraitObject) -> Option<TSType<'a>> {
         match object.trait_id {
-            TraitId::User(symbol) => Some(self.user_dyn_vtable_type(symbol, &object.associated)),
+            TraitId::User(symbol) => {
+                Some(self.user_dyn_vtable_type(symbol, &object.arguments, &object.associated))
+            }
             TraitId::Std(StdTrait::Future) => Some(self.future_vtable_type(object)),
             // The identity of the value's type, which the vtable spreads and holds by name.
             TraitId::Std(StdTrait::Any) => {
@@ -193,63 +113,6 @@ impl<'a> TsCodegen<'_, 'a> {
         ])
     }
 
-    pub(crate) fn user_dyn_vtable_type(
-        &self,
-        trait_id: SymbolId,
-        associated: &[(AssociatedTypeId, Type)],
-    ) -> TSType<'a> {
-        let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
-            return self.js.ty_never();
-        };
-        let Some(span) = self.symbol_span(trait_id) else {
-            return self.js.ty_never();
-        };
-        let own = self.krate.symbols.get(trait_id).map(|symbol| {
-            (
-                symbol.name.clone(),
-                self.user_dyn_dictionary_type(trait_id, associated),
-                true,
-            )
-        });
-        let keyed = own
-            .into_iter()
-            .chain(trait_item.supertraits.iter().filter_map(|supertrait| {
-                if !runtime_bound(supertrait.trait_id) {
-                    return None;
-                }
-                let name = self.vtable_member(supertrait.trait_id, span)?;
-                let record = match supertrait.trait_id {
-                    TraitId::User(symbol) => self.user_dyn_dictionary_type(symbol, associated),
-                    // The record of the concrete type, whose values the vtable alone knows.
-                    TraitId::Std(_) => self.std_dictionary_type(&TraitRef {
-                        trait_id: supertrait.trait_id,
-                        self_ty: Type::Never,
-                        arguments: Vec::new(),
-                    }),
-                };
-                Some((name, record, true))
-            }))
-            .collect();
-        self.js.ty_intersection(vec![
-            self.user_dyn_dictionary_type(trait_id, associated),
-            self.js.ty_object(keyed),
-            self.js.ty_literal(vec![self.dyn_drop_signature()]),
-        ])
-    }
-
-    /// The glue that drops the value, on a trait object that owns one with drop glue.
-    fn dyn_drop_signature(&self) -> TSSignature<'a> {
-        self.js.optional_computed_method_signature(
-            self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
-            vec![JsParam {
-                name: RecordParameter::Value.as_str().to_string(),
-                ty: Some(self.js.ty_never()),
-                optional: false,
-            }],
-            self.js.ty_void(),
-        )
-    }
-
     /// The type of a record of `bound`. A record of a trait met again inside its own record
     /// type, as the bound of one of the trait's generic methods, is an `object` there: the
     /// record type is otherwise endless, and a method's parameters are checked both ways, so
@@ -259,12 +122,28 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.js.ty_object_keyword();
         }
         self.expanding_records.borrow_mut().push(trait_id);
-        let record = self.expanded_dictionary_type(trait_id, bound);
+        let record = self.expanded_dictionary_type(trait_id, bound, false);
+        let record = if matches!(bound.self_ty, Type::Parameter(_) | Type::Projection { .. }) {
+            let object = self.expanded_dictionary_type(trait_id, bound, true);
+            self.runtime_type_with_arguments(
+                RuntimeType::DynBound,
+                vec![self.compile_type(&bound.self_ty), object, record],
+            )
+        } else if matches!(bound.self_ty.peel_references(), Type::TraitObject(_)) {
+            self.expanded_dictionary_type(trait_id, bound, true)
+        } else {
+            record
+        };
         let _expanded = self.expanding_records.borrow_mut().pop();
         record
     }
 
-    fn expanded_dictionary_type(&self, trait_id: SymbolId, bound: &TraitRef) -> TSType<'a> {
+    fn expanded_dictionary_type(
+        &self,
+        trait_id: SymbolId,
+        bound: &TraitRef,
+        object_safe: bool,
+    ) -> TSType<'a> {
         let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
             return self.js.ty_never();
         };
@@ -274,71 +153,82 @@ impl<'a> TsCodegen<'_, 'a> {
         for argument in &bound.arguments {
             argument.collect_parameters(&mut outer);
         }
-        let methods = trait_item.methods.iter().filter_map(|method| {
-            let symbol = self.krate.symbols.get(method.symbol)?;
-            let (generics, renaming) = renamed_apart(&method.generics, &outer);
-            // Each parameter that stands for a callable is written as its signature.
-            let callables = self.own_callables(Some(&trait_item.generics), &generics);
-            let inlined = |ty: &Type| {
-                ty.with_parameters(&|parameter| {
-                    callables
+        let methods = trait_item
+            .methods
+            .iter()
+            .filter(|method| {
+                !object_safe
+                    || !method
+                        .generics
+                        .params
                         .iter()
-                        .find(|(id, _)| id == parameter)
-                        .map(|(_, callable)| callable.clone())
-                })
-            };
-            let mut params: Vec<JsParam<'a>> = method
-                .params
-                .iter()
-                .map(|ty| inlined(&renamed(ty, &renaming)))
-                .enumerate()
-                .map(|(index, ty)| JsParam {
-                    name: format!("arg{index}"),
-                    ty: Some(
-                        self.receiver_type(&ty, &substitute_trait_type(&ty, trait_item, bound)),
-                    ),
-                    optional: false,
-                })
-                .collect();
-            // What the method takes for the generics it declares itself.
-            let mut own = self.member_generics(
-                &generics,
-                &|own_bound| substitute_trait_ref(own_bound, trait_item, bound),
-                trait_item.generics.bounds.len(),
-                Self::glue_parameter_count(&trait_item.generics),
-                &self.required_layouts(method.symbol),
-                method.caller,
-            );
-            let selected_callables: Vec<_> = callables
-                .iter()
-                .map(|(parameter, callable)| {
-                    (
-                        parameter.clone(),
-                        substitute_trait_type(callable, trait_item, bound),
-                    )
-                })
-                .collect();
-            self.inline_callables(&mut own, &selected_callables);
-            let type_params = self.callable_type_params(
-                &own.type_params,
-                Some(&trait_item.generics),
-                &generics,
-                |ty| substitute_trait_type(ty, trait_item, bound),
-            );
-            params.extend(own.into_params());
-            // A method signature checks its parameters both ways, so the record of an impl,
-            // whose `&mut Self` is one representation, fits a parameter that allows either.
-            Some(self.js.method_signature(
-                &value_case(&symbol.name),
-                type_params,
-                params,
-                self.compile_type(&substitute_trait_type(
-                    &inlined(&renamed(&method.output, &renaming)),
-                    trait_item,
-                    bound,
-                )),
-            ))
-        });
+                        .any(|param| matches!(param.kind, GenericParamKind::Type))
+            })
+            .filter_map(|method| {
+                let symbol = self.krate.symbols.get(method.symbol)?;
+                let (generics, renaming) = renamed_apart(&method.generics, &outer);
+                // Each parameter that stands for a callable is written as its signature.
+                let callables = self.own_callables(Some(&trait_item.generics), &generics);
+                let inlined = |ty: &Type| {
+                    ty.with_parameters(&|parameter| {
+                        callables
+                            .iter()
+                            .find(|(id, _)| id == parameter)
+                            .map(|(_, callable)| callable.clone())
+                    })
+                };
+                let mut params: Vec<JsParam<'a>> = method
+                    .params
+                    .iter()
+                    .map(|ty| inlined(&renamed(ty, &renaming)))
+                    .enumerate()
+                    .map(|(index, ty)| JsParam {
+                        name: format!("arg{index}"),
+                        ty: Some(
+                            self.receiver_type(&ty, &substitute_trait_type(&ty, trait_item, bound)),
+                        ),
+                        optional: false,
+                    })
+                    .collect();
+                // What the method takes for the generics it declares itself.
+                let mut own = self.member_generics(
+                    &generics,
+                    &|own_bound| substitute_trait_ref(own_bound, trait_item, bound),
+                    trait_item.generics.bounds.len(),
+                    Self::glue_parameter_count(&trait_item.generics),
+                    &self.required_layouts(method.symbol),
+                    method.caller,
+                );
+                let selected_callables: Vec<_> = callables
+                    .iter()
+                    .map(|(parameter, callable)| {
+                        (
+                            parameter.clone(),
+                            substitute_trait_type(callable, trait_item, bound),
+                        )
+                    })
+                    .collect();
+                self.inline_callables(&mut own, &selected_callables);
+                let type_params = self.callable_type_params(
+                    &own.type_params,
+                    Some(&trait_item.generics),
+                    &generics,
+                    |ty| substitute_trait_type(ty, trait_item, bound),
+                );
+                params.extend(own.into_params());
+                // A method signature checks its parameters both ways, so the record of an impl,
+                // whose `&mut Self` is one representation, fits a parameter that allows either.
+                Some(self.js.method_signature(
+                    &value_case(&symbol.name),
+                    type_params,
+                    params,
+                    self.compile_type(&substitute_trait_type(
+                        &inlined(&renamed(&method.output, &renaming)),
+                        trait_item,
+                        bound,
+                    )),
+                ))
+            });
         let constants = trait_item
             .associated_constants
             .iter()

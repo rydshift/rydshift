@@ -89,12 +89,18 @@ impl<'ir> SwiftCodegen<'ir> {
         let (mut source, mut target) = (source.clone(), target.clone());
         loop {
             if let Type::TraitObject(object) = target {
-                return Some((levels, source, object));
+                return Some((levels, source, *object));
             }
-            let (Type::Adt(symbol, source_arguments), Type::Adt(target_symbol, target_arguments)) =
-                (&source, &target)
+            let (
+                Type::Adt(symbol, source_arguments, _),
+                Type::Adt(target_symbol, target_arguments, _),
+            ) = (&source, &target)
             else {
-                return self.unsupported(Some(span), "a trait object held in this type");
+                self.error(
+                    span,
+                    "rydshift: a fielded trait-object coercion has a non-ADT level",
+                );
+                return None;
             };
             let found = self
                 .context
@@ -104,12 +110,20 @@ impl<'ir> SwiftCodegen<'ir> {
                 .and_then(|adt| Some((adt, adt.fields()?)))
                 .filter(|(_, fields)| fields.kind == AdtKind::Struct);
             let Some((adt, fields)) = found else {
-                return self.unsupported(Some(span), "a trait object held in this type");
+                self.error(
+                    span,
+                    "rydshift: a fielded trait-object coercion passed the resolver without a local destructor-free struct",
+                );
+                return None;
             };
             let Some((declared, (last, field))) = fields.variants.first().and_then(|declared| {
                 Some((declared, declared.fields.iter().enumerate().next_back()?))
             }) else {
-                return self.unsupported(Some(span), "a trait object held in this type");
+                self.error(
+                    span,
+                    "rydshift: a fielded trait-object coercion has no final field to unsize",
+                );
+                return None;
             };
             let next_source = adt.field_type(&field.ty, source_arguments);
             let next_target = adt.field_type(&field.ty, target_arguments);
@@ -143,11 +157,6 @@ impl<'ir> Lowering<'ir, '_> {
                 "a trait object held other than right behind a box, a reference or an `Rc`",
             );
         };
-        if matches!(holder, Holder::Counted) && !principal.drops() {
-            return self
-                .module
-                .unsupported(Some(span), "an `Rc` of a `dyn Debug`");
-        }
         let (levels, concrete, object) = self.module.fielded_levels(source, target, span)?;
         let fielded = Fielded {
             levels,
@@ -214,12 +223,6 @@ impl<'ir> Lowering<'ir, '_> {
             Some(owned) if self.module.has_glue(owned, span)? => Some(owned),
             Some(_) | None => None,
         };
-        if owning.is_some() && !fielded.principal.drops() {
-            return self.module.unsupported(
-                Some(span),
-                "a `dyn Debug` that owns a value with a destructor",
-            );
-        }
         let held = match pointer {
             Pointer::Mutable if !mutable_reference_is_object(concrete) => {
                 let written = self.fresh("written");
@@ -228,11 +231,7 @@ impl<'ir> Lowering<'ir, '_> {
             Pointer::Boxed | Pointer::Shared | Pointer::Mutable => leaf.clone(),
         };
         let glue = self.object_glue(owning, leaf, span)?;
-        let glue = if fielded.principal.drops() {
-            self.spill(glue, out)
-        } else {
-            glue
-        };
+        let glue = self.spill(glue, out);
         let made = Made {
             concrete,
             pointer,
@@ -240,13 +239,7 @@ impl<'ir> Lowering<'ir, '_> {
             layout: None,
             glue,
         };
-        let mut value = self.made_object(
-            fielded.principal,
-            proof,
-            &made,
-            &fielded.object.associated,
-            span,
-        )?;
+        let mut value = self.made_object(fielded.principal, proof, &made, &fielded.object, span)?;
         for (level, read) in fielded.levels.iter().zip(&reads).rev() {
             let mut fields = Vec::new();
             for (index, field) in level.declared.fields.iter().enumerate() {

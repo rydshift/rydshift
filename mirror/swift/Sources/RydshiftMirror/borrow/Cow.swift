@@ -34,11 +34,11 @@ public enum Cow<B, O> {
     }
 
     /// `Deref`: what it borrows, or the borrow of what it owns.
-    public func deref<Owning: ToOwnedWitness>(_ owning: Owning.Type) -> B
+    public func deref<Owning: ToOwnedWitness>(_ owning: Owning.Type) throws(Panic) -> B
     where Owning.Value == B, Owning.Owned == O {
         switch self {
         case .Borrowed(let borrowed): return borrowed
-        case .Owned(let owned): return Owning.borrow(owned)
+        case .Owned(let owned): return try Owning.borrow(owned)
         }
     }
 

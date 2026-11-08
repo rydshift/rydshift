@@ -228,7 +228,7 @@ impl<'ir> Lowering<'ir, '_> {
                 "a pattern of a type whose values stay in an island",
             );
         };
-        let arguments: &[Type] = if let Type::Adt(_, arguments) = ty.peel_references() {
+        let arguments: &[Type] = if let Type::Adt(_, arguments, _) = ty.peel_references() {
             arguments
         } else {
             &[]

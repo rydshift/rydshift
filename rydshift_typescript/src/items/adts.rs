@@ -156,7 +156,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 let Item::Impl(implementation) = item else {
                     return None;
                 };
-                let Type::Adt(host, _) = implementation.self_ty.peel_references() else {
+                let Type::Adt(host, _, _) = implementation.self_ty.peel_references() else {
                     return None;
                 };
                 if implementation.trait_ref.is_some() || *host != adt.symbol {

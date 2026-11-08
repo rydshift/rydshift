@@ -88,6 +88,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::Utf8Error
             | StdType::FromUtf8Error
             | StdType::TryFromIntError
+            | StdType::TryFromCharError
             | StdType::CharTryFromError
             | StdType::Duration
             | StdType::ParseFloatError
@@ -229,6 +230,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::Utf8Error
             | StdType::FromUtf8Error
             | StdType::TryFromIntError
+            | StdType::TryFromCharError
             | StdType::CharTryFromError
             | StdType::Duration
             | StdType::ParseFloatError

@@ -123,7 +123,7 @@ impl SwiftCodegen<'_> {
                 [_] => applied(Codec::Tuple1, fields),
                 _ => applied(Codec::Tuple, fields),
             },
-            Type::Adt(symbol, arguments)
+            Type::Adt(symbol, arguments, _)
                 if arguments.is_empty() && symbol.krate == self.context.krate.key =>
             {
                 Some(
@@ -146,7 +146,7 @@ impl SwiftCodegen<'_> {
             }
             | Type::Function { .. }
             | Type::TraitObject(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Host(_) => self.uncrossed(span, "a value of a type with no bytes to cross as"),
         }
@@ -190,7 +190,7 @@ impl SwiftCodegen<'_> {
     /// Adds to `found` each type of the crate's a value of `ty` is made of.
     fn crossing_types(&self, ty: &Type, found: &mut BTreeSet<SymbolId>) {
         match ty {
-            Type::Adt(symbol, arguments) => {
+            Type::Adt(symbol, arguments, _) => {
                 for argument in arguments {
                     self.crossing_types(argument, found);
                 }

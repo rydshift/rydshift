@@ -89,6 +89,10 @@ impl Plain {
                 Plain::Error(Runtime::TryFromIntError),
             ),
             (
+                StdType::TryFromCharError,
+                Plain::Error(Runtime::TryFromCharError),
+            ),
+            (
                 StdType::CharTryFromError,
                 Plain::Error(Runtime::CharTryFromError),
             ),

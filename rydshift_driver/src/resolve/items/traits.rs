@@ -2,7 +2,7 @@
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
-use rustc_middle::ty::{IsRigid, Ty, TypingEnv, Unnormalized};
+use rustc_middle::ty::{GenericArgs, IsRigid, Ty, TypingEnv, Unnormalized};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{ProjectionEquality, TraitRef};
 use rydshift_ir::item::{
@@ -14,8 +14,8 @@ use rydshift_ir::types::StdAssociatedType;
 
 use super::super::Resolver;
 use super::super::body::proofs::bounds::{
-    associated_item_bounds, associated_item_projections, associated_value_proofs,
-    trait_bound_proofs, trait_record_supertraits,
+    associated_default_proofs, associated_item_bounds, associated_item_projections,
+    associated_value_proofs, trait_bound_proofs, trait_record_supertraits,
 };
 use super::super::body::proofs::copy_impl_parts;
 use super::associated_type_id;
@@ -71,6 +71,7 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
             }
             DefKind::AssocTy => associated_types.push(AssociatedTypeDeclaration {
                 id: associated_type_id(resolver, associated.def_id)?,
+                requires_sized_self: tcx.generics_require_sized_self(associated.def_id),
                 bounds: associated_item_bounds(resolver, associated.def_id),
                 projections: associated_item_projections(resolver, associated.def_id),
                 default: associated.defaultness(tcx).has_value().then(|| {
@@ -184,6 +185,54 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
                 }
             }
             _ => {}
+        }
+    }
+    if let Some(implemented) = tcx.impl_opt_trait_ref(impl_id) {
+        let implemented = implemented.instantiate_identity().skip_normalization();
+        for associated in tcx
+            .associated_items(implemented.def_id)
+            .in_definition_order()
+        {
+            if tcx.def_kind(associated.def_id) != DefKind::AssocTy
+                || !associated.defaultness(tcx).has_value()
+            {
+                continue;
+            }
+            let Some(id) = associated_type_id(resolver, associated.def_id) else {
+                continue;
+            };
+            if associated_types.iter().any(|value| value.id == id) {
+                continue;
+            }
+            let args = GenericArgs::identity_for_item(tcx, associated.def_id).rebase_onto(
+                tcx,
+                implemented.def_id,
+                implemented.args,
+            );
+            let projection = Ty::new_projection(tcx, IsRigid::No, associated.def_id, args);
+            let span = tcx.def_span(impl_id);
+            let Ok(concrete) = tcx.try_normalize_erasing_regions(
+                TypingEnv::post_analysis(tcx, impl_id),
+                Unnormalized::new_wip(projection),
+            ) else {
+                resolver.error(
+                    span,
+                    "rydshift: an associated type default did not normalize",
+                );
+                continue;
+            };
+            associated_types.push(AssociatedTypeValue {
+                id,
+                ty: resolver.resolve_type(concrete, span),
+                proofs: associated_default_proofs(
+                    resolver,
+                    impl_id,
+                    associated.def_id,
+                    args,
+                    concrete,
+                    span,
+                ),
+            });
         }
     }
     let trait_consts = tcx

@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::item::{Function, Impl, Item, Trait, TraitMethod};
 use rydshift_ir::symbol::{CrateKey, ModuleId, SymbolId};
 use rydshift_ir::types::Type;
@@ -79,6 +80,94 @@ fn renamed_items(krate: &Crate, module: &Module) -> BTreeMap<SymbolId, String> {
     renamed
 }
 
+/// The members of const-specialized inherent impls. Swift erases a type's const arguments, so
+/// these take private unique names and each resolved Rust call names its selected impl's member.
+fn renamed_const_specialized_members(krate: &Crate) -> BTreeMap<SymbolId, String> {
+    let adts: BTreeMap<SymbolId, &Adt> = krate
+        .all_modules()
+        .flat_map(|module| &module.items)
+        .filter_map(|item| match item {
+            Item::Adt(adt) => Some((adt.symbol, adt)),
+            Item::TypeAlias(_)
+            | Item::Constant(_)
+            | Item::Function(_)
+            | Item::Impl(_)
+            | Item::Trait(_) => None,
+        })
+        .collect();
+    let impls: Vec<&Impl> = krate
+        .all_modules()
+        .flat_map(|module| &module.items)
+        .filter_map(|item| match item {
+            Item::Impl(implementation) if implementation.trait_ref.is_none() => {
+                Some(implementation)
+            }
+            Item::Adt(_)
+            | Item::TypeAlias(_)
+            | Item::Constant(_)
+            | Item::Function(_)
+            | Item::Impl(_)
+            | Item::Trait(_) => None,
+        })
+        .collect();
+    let mut occupied: BTreeSet<String> = impls
+        .iter()
+        .flat_map(|implementation| {
+            implementation
+                .functions
+                .iter()
+                .map(|function| function.symbol)
+                .chain(
+                    implementation
+                        .associated_constants
+                        .iter()
+                        .map(|constant| constant.symbol),
+                )
+        })
+        .filter_map(|symbol| krate.symbols.get(symbol).map(|named| named.name.clone()))
+        .collect();
+    let mut renamed = BTreeMap::new();
+    for implementation in impls {
+        let Type::Adt(symbol, _, _) = &implementation.self_ty else {
+            continue;
+        };
+        let Some(adt) = adts.get(symbol) else {
+            continue;
+        };
+        let const_count = |generics: &rydshift_ir::generics::Generics| {
+            generics
+                .params
+                .iter()
+                .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
+                .count()
+        };
+        if const_count(&implementation.generics) == const_count(&adt.generics) {
+            continue;
+        }
+        for member in implementation
+            .functions
+            .iter()
+            .map(|function| function.symbol)
+            .chain(
+                implementation
+                    .associated_constants
+                    .iter()
+                    .map(|constant| constant.symbol),
+            )
+        {
+            let Some(written) = krate.symbols.get(member).map(|symbol| symbol.name.as_str()) else {
+                continue;
+            };
+            let mut candidate = format!("_{written}_ConstImpl{}", implementation.symbol.index);
+            while !occupied.insert(candidate.clone()) {
+                candidate.push('_');
+            }
+            renamed.insert(member, candidate);
+        }
+    }
+    renamed
+}
+
 impl<'ir> CrateIndex<'ir> {
     pub(crate) fn of(krate: &'ir Crate) -> Result<Self, String> {
         let mut adts = BTreeMap::new();
@@ -147,6 +236,7 @@ impl<'ir> CrateIndex<'ir> {
             renamed: krate
                 .all_modules()
                 .flat_map(|module| renamed_items(krate, module))
+                .chain(renamed_const_specialized_members(krate))
                 .collect(),
             adts,
             owners,
@@ -213,7 +303,7 @@ impl<'ir> CrateIndex<'ir> {
 
     /// The Swift path of the type a type of the crate's is, without its arguments.
     pub(crate) fn type_path(&self, krate: &Crate, ty: &Type) -> Option<Vec<String>> {
-        let Type::Adt(symbol, _) = ty.peel_references() else {
+        let Type::Adt(symbol, _, _) = ty.peel_references() else {
             return None;
         };
         let mut path = self.namespace(krate, *symbol)?;
@@ -235,7 +325,7 @@ impl<'ir> CrateIndex<'ir> {
                 .trait_ref
                 .as_ref()
                 .is_some_and(|trait_ref| trait_ref.trait_id == trait_id)
-                && matches!(implementation.self_ty, Type::Adt(symbol, _) if symbol == adt)
+                && matches!(implementation.self_ty, Type::Adt(symbol, _, _) if symbol == adt)
         })
     }
 

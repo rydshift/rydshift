@@ -1,6 +1,6 @@
 //! Type parameters bound by a trait a closure meets, which generic code takes as functions. A
 //! parameter whose values may have glue is the runtime's `Owning`, which drops what the closure
-//! it was made of owns; any other one is a Swift function.
+//! it was made of owns; one whose values need no glue is a Swift function.
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId, Generics, TraitRef};
@@ -107,7 +107,16 @@ pub(crate) fn erased(generics: &Generics, of: ErasedOf) -> Vec<Erased> {
 
 /// The type parameters of a function's own `generics` it takes as the runtime's `Owning`.
 pub(crate) fn owning_params(generics: &Generics) -> Vec<GenericParamId> {
-    erased(generics, ErasedOf::Function)
+    owning_params_of(generics, ErasedOf::Function)
+}
+
+/// The type parameters of an impl's or trait's `generics` it takes as `Owning`.
+pub(crate) fn parent_owning_params(generics: &Generics) -> Vec<GenericParamId> {
+    owning_params_of(generics, ErasedOf::Parent)
+}
+
+fn owning_params_of(generics: &Generics, of: ErasedOf) -> Vec<GenericParamId> {
+    erased(generics, of)
         .into_iter()
         .filter(|erased| erased.held == ErasedAs::Owning)
         .map(|erased| erased.param)

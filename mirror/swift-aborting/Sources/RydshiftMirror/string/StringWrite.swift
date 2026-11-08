@@ -17,3 +17,26 @@ extension RustString: FormatSink {
         arguments.write(to: self)
     }
 }
+
+extension RustString {
+    /// `impl fmt::Write for String`, named as a witness when a generic call uses the impl.
+    public enum FmtWrite: FmtWriteWitness {
+        public typealias Value = RustString
+
+        public static func writeStr(_ writer: MutRef<RustString>, _ text: Str) -> FmtResult {
+            writer.value.writeStr(text)
+        }
+
+        public static func writeChar(
+            _ writer: MutRef<RustString>, _ character: Unicode.Scalar
+        ) -> FmtResult {
+            writer.value.writeChar(character)
+        }
+
+        public static func writeFmt(
+            _ writer: MutRef<RustString>, _ arguments: Arguments
+        ) -> FmtResult {
+            writer.value.writeFmt(arguments)
+        }
+    }
+}

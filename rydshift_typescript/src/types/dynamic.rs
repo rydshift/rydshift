@@ -62,7 +62,7 @@ impl TsCodegen<'_, '_> {
     /// The type of the last field of `ty`, a struct of the crate, where that is unsized: a trait
     /// object, or a struct whose own last field is.
     pub(crate) fn unsized_field(&self, ty: &Type) -> Option<Type> {
-        let Type::Adt(symbol, arguments) = ty else {
+        let Type::Adt(symbol, arguments, _) = ty else {
             return None;
         };
         let adt = self.index.adt(*symbol)?;

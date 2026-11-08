@@ -373,7 +373,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Parameter(_)
             | Type::Projection { .. } => None,
@@ -409,7 +409,7 @@ fn indexed_element(ty: &Type) -> Option<Type> {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => None,

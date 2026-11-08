@@ -159,7 +159,7 @@ fn record_of(ty: &Type) -> Option<(IterDebugRecord, &'static [usize])> {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => return None,

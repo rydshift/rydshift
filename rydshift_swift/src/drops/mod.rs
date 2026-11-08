@@ -6,8 +6,6 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
-use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Captures, Type};
 
@@ -74,7 +72,7 @@ impl SwiftCodegen<'_> {
         }
         visiting.push(ty.clone());
         let glue = match ty {
-            Type::Adt(symbol, arguments) => match self.context.index.adt(*symbol) {
+            Type::Adt(symbol, arguments, _) => match self.context.index.adt(*symbol) {
                 Some(adt) => self.adt_glue(adt, arguments, visiting),
                 None => {
                     self.error_unplaced(
@@ -209,8 +207,8 @@ impl SwiftCodegen<'_> {
             return Some(Vec::new());
         }
         Some(match ty {
-            Type::Adt(symbol, arguments) => {
-                self.adt_drop_call(ty, *symbol, arguments, value, span)?
+            Type::Adt(symbol, arguments, const_arguments) => {
+                self.adt_drop_call(ty, *symbol, arguments, const_arguments, value, span)?
             }
             Type::Tuple(fields) => {
                 let single = fields.len() == 1;
@@ -425,8 +423,7 @@ pub(crate) fn drop_each(drops: Vec<Vec<Statement>>) -> Vec<Statement> {
 }
 
 /// Whether a trait object of `trait_id` drops the value it was made of: one of the crate's, or the
-/// runtime's of a standard trait, but a `dyn Debug`, which never holds one with glue, and a
-/// closure's, whose drop is its own (`body/closures.rs`).
+/// runtime's of a standard trait, but a closure's, whose drop is its own (`body/closures.rs`).
 fn object_holds(trait_id: TraitId) -> bool {
-    trait_id != TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) && !callable(trait_id)
+    !callable(trait_id)
 }

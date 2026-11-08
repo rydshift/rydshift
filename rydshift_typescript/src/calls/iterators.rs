@@ -464,7 +464,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 trait_ref: Box::new(bound.trait_ref.clone()),
                 associated: AssociatedTypeId::Std(StdAssociatedType::Item),
             }),
-            Type::Adt(symbol, _) => self
+            Type::Adt(symbol, _, _) => self
                 .index
                 .implementation(bound.trait_ref.trait_id, *symbol)?
                 .associated_types

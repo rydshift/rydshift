@@ -14,6 +14,7 @@ use rydshift_ir::types::Type;
 
 use super::Glue;
 use crate::SwiftCodegen;
+use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{type_params, witness_parameter};
 use crate::paths;
 use crate::runtime::{Runtime, panics};
@@ -24,6 +25,9 @@ use crate::swift::{
 use crate::types::parameter;
 
 mod associated;
+mod defaults;
+
+pub(crate) use defaults::{drops_self, drops_trait_parameter};
 
 /// What drops a value of a type parameter of the code being generated.
 #[derive(Clone, Debug)]
@@ -48,16 +52,6 @@ impl HeldGlue {
 
 /// The name a trait's protocol gives its `Self`, whose values a witness drops in `_dropValue`.
 pub(crate) const VALUE: &str = "Value";
-
-/// Whether a default of `trait_item` may drop a value of its `Self`, as one it holds or hands
-/// to code handed its drop: the impls' witnesses then drop one, which the trait's protocol
-/// requires.
-pub(crate) fn drops_self(trait_item: &Trait) -> bool {
-    trait_item
-        .methods
-        .iter()
-        .any(|method| method.default.is_some())
-}
 
 /// Whether defaults of `trait_item` may drop values of its type parameters. A default can take
 /// any of them by value, so every parameter that may need drop is handed glue through the
@@ -167,7 +161,11 @@ impl SwiftCodegen<'_> {
         let mut generics = Vec::new();
         let mut requirements = Vec::new();
         for param in self.witness_dropped(implementation) {
-            let (generic, requirement) = drop_glue_generic(&param.id);
+            let (generic, mut requirement) = drop_glue_generic(&param.id);
+            requirement.right = SwiftType::Named {
+                path: vec![self.parameter_name(&param.id)],
+                arguments: Vec::new(),
+            };
             generics.push(generic);
             requirements.push(requirement);
         }
@@ -240,11 +238,15 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<Vec<SwiftType>> {
         let dropped = self.witness_dropped(implementation);
+        let owning = erased(&implementation.generics, ErasedOf::Parent);
         let mut glues = Vec::new();
         for (param, argument) in type_params(&implementation.generics).zip(arguments) {
             if dropped.iter().any(|held| held.id == param.id) {
                 glues.push(self.drop_glue_type(argument, span)?);
-            } else if param.may_need_drop && self.glue(argument) != Glue::Nothing {
+            } else if param.may_need_drop
+                && !owning.iter().any(|known| known.param == param.id)
+                && self.glue(argument) != Glue::Nothing
+            {
                 self.error(
                     span,
                     "rydshift: a plainly named witness was requested with an unhanded drop glue",

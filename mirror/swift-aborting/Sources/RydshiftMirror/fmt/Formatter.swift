@@ -79,6 +79,29 @@ extension FmtWriteWitness {
     }
 }
 
+extension Formatter {
+    /// `impl fmt::Write for Formatter`, named as a witness when generic formatting uses it.
+    public enum FmtWrite: FmtWriteWitness {
+        public typealias Value = Formatter
+
+        public static func writeStr(_ writer: MutRef<Formatter>, _ text: Str) -> FmtResult {
+            writer.value.writeStr(text)
+        }
+
+        public static func writeChar(
+            _ writer: MutRef<Formatter>, _ character: Unicode.Scalar
+        ) -> FmtResult {
+            writer.value.writeChar(character)
+        }
+
+        public static func writeFmt(
+            _ writer: MutRef<Formatter>, _ arguments: Arguments
+        ) -> FmtResult {
+            writer.value.writeFmt(arguments)
+        }
+    }
+}
+
 final class WitnessFormatSink<Writing: FmtWriteWitness>: FormatSink {
     let writer: MutRef<Writing.Value>
 

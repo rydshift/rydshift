@@ -50,6 +50,39 @@ pub trait Shape {
     }
 }
 
+trait Parent<Value> {
+    type Answer;
+
+    fn parent(&self, value: Value) -> Self::Answer;
+}
+
+trait Child: Parent<u32, Answer = String> {
+    fn child(&self) -> &'static str;
+}
+
+struct Family;
+
+impl Parent<u32> for Family {
+    type Answer = String;
+
+    fn parent(&self, value: u32) -> String {
+        format!("parent {value}")
+    }
+}
+
+impl Child for Family {
+    fn child(&self) -> &'static str {
+        "child"
+    }
+}
+
+fn inherited_object_members() {
+    let child: &dyn Child = &Family;
+    println!("{} {}", child.child(), child.parent(7));
+    let parent: &dyn Parent<u32, Answer = String> = child;
+    println!("upcast {}", parent.parent(8));
+}
+
 struct Square(u32);
 
 impl Shape for Square {
@@ -74,7 +107,12 @@ fn total(sources: &[Box<dyn Source<Item = u8>>]) -> u32 {
     sources.iter().map(|source| u32::from(source.get())).sum()
 }
 
+fn generic_area<T: Shape + ?Sized>(shape: &T) -> u32 {
+    shape.area()
+}
+
 pub fn main() {
+    inherited_object_members();
     let one: &dyn Source<Item = u8> = &One;
     println!("{} {}", one.get(), one.count());
     let words: Box<dyn Source<Item = String>> =
@@ -86,5 +124,6 @@ pub fn main() {
     for shape in &shapes {
         println!("{} {}", shape.name(), shape.area());
     }
+    println!("generic dyn = {}", generic_area(&*shapes[0]));
     println!("{}", Square(3).scaled(2u8));
 }

@@ -112,10 +112,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 _ => self.uncrossed(span, "a result of other than two types"),
             },
             Type::Tuple(fields) => self.tuple_wire(ty, fields, span),
-            Type::Adt(symbol, arguments) if arguments.is_empty() => match self.index.adt(*symbol) {
-                Some(adt) => self.record_wire(ty, adt, span),
-                None => self.uncrossed(span, "a type the crate does not declare"),
-            },
+            Type::Adt(symbol, arguments, _) if arguments.is_empty() => {
+                match self.index.adt(*symbol) {
+                    Some(adt) => self.record_wire(ty, adt, span),
+                    None => self.uncrossed(span, "a type the crate does not declare"),
+                }
+            }
             Type::Never
             | Type::Bool
             | Type::Char
@@ -130,7 +132,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             | Type::Function { .. }
             | Type::TraitObject(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Host(_) => self.uncrossed(span, "a value of a type with no bytes to cross as"),
         }

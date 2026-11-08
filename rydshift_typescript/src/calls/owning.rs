@@ -3,7 +3,9 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -69,6 +71,24 @@ impl<'a> TsCodegen<'_, 'a> {
         if let (Some(glue), Some(member)) = (glue, member) {
             members.push((member, glue));
         }
+        let owned_ty = owned_type(&bound.trait_ref.self_ty);
+        let borrow = Proof {
+            trait_ref: TraitRef {
+                trait_id: TraitId::Std(StdTrait::View(ViewTrait::Borrow)),
+                self_ty: owned_ty,
+                arguments: vec![bound.trait_ref.self_ty.clone()],
+            },
+            source: ProofSource::Standard,
+            type_arguments: Vec::new(),
+            const_arguments: Vec::new(),
+            nested: Vec::new(),
+            supertraits: Vec::new(),
+            layouts: None,
+        };
+        let record = self.view_record(&borrow, ViewTrait::Borrow, span)?;
+        let member =
+            self.associated_bound_member_name(&AssociatedTypeId::Std(StdAssociatedType::Owned), 0)?;
+        members.push((member, record));
         Some(self.js.object(members))
     }
 
@@ -221,7 +241,7 @@ fn owned_type(self_ty: &Type) -> Type {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => self_ty.clone(),

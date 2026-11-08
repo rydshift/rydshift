@@ -46,7 +46,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return DropSupport::None;
         }
         match ty {
-            Type::Adt(symbol, arguments) => {
+            Type::Adt(symbol, arguments, _) => {
                 let Some(adt) = self.index.adt(*symbol) else {
                     return DropSupport::None;
                 };

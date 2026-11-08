@@ -24,7 +24,7 @@ pub(super) struct Lent {
 impl SwiftCodegen<'_> {
     /// Whether a value of `ty` stays in the island, generated code holding it by a handle.
     fn stays_in_island(&self, ty: &Type) -> bool {
-        matches!(ty, Type::Adt(symbol, _)
+        matches!(ty, Type::Adt(symbol, _, _)
             if self.context.index.adt(*symbol).is_some_and(|adt| adt.fields().is_none()))
     }
 

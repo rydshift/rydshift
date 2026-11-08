@@ -1,14 +1,14 @@
 //! A trait object of a trait of the standard library's is the runtime's: `DynDebug` writes the
 //! value it was made of, `DynDisplay` writes it, `DynError` writes it both ways and gives its
 //! source, `DynHasher` writes through it, `DynAny` tells it apart by its type (`any.rs`), and
-//! `DynAuto`, an object of auto traits alone, only holds it. Each but `DynDebug` drops the value
-//! where it owns it.
+//! `DynAuto`, an object of auto traits alone, only holds it. Each drops the value where it owns
+//! it.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{AssociatedTypeId, Type};
+use rydshift_ir::types::TraitObject;
 
 use super::made::{Made, Pointer, shared_receiver};
 use super::shape::Formatted;
@@ -20,8 +20,7 @@ use crate::swift::Expression as SwiftExpression;
 /// A trait of the standard library's whose trait object is the runtime's.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Standard {
-    Debug,
-    Display,
+    Format(FmtTrait),
     Error,
     Hasher,
     Any,
@@ -31,10 +30,8 @@ pub(super) enum Standard {
 
 impl Standard {
     pub(super) fn of(trait_id: StdTrait) -> Option<Standard> {
-        if trait_id == StdTrait::Fmt(FmtTrait::Debug) {
-            Some(Standard::Debug)
-        } else if trait_id == StdTrait::Fmt(FmtTrait::Display) {
-            Some(Standard::Display)
+        if let StdTrait::Fmt(format) = trait_id {
+            Some(Standard::Format(format))
         } else if trait_id == StdTrait::Error {
             Some(Standard::Error)
         } else if trait_id == StdTrait::Hasher {
@@ -51,8 +48,14 @@ impl Standard {
     /// The runtime's type of the object.
     pub(super) fn runtime(self) -> Runtime {
         match self {
-            Standard::Debug => Runtime::DynDebug,
-            Standard::Display => Runtime::DynDisplay,
+            Standard::Format(FmtTrait::Debug) => Runtime::DynDebug,
+            Standard::Format(FmtTrait::Display) => Runtime::DynDisplay,
+            Standard::Format(FmtTrait::Octal) => Runtime::DynOctal,
+            Standard::Format(FmtTrait::LowerHex) => Runtime::DynLowerHex,
+            Standard::Format(FmtTrait::UpperHex) => Runtime::DynUpperHex,
+            Standard::Format(FmtTrait::Binary) => Runtime::DynBinary,
+            Standard::Format(FmtTrait::LowerExp) => Runtime::DynLowerExp,
+            Standard::Format(FmtTrait::UpperExp) => Runtime::DynUpperExp,
             Standard::Error => Runtime::DynError,
             Standard::Hasher => Runtime::DynHasher,
             Standard::Any => Runtime::DynAny,
@@ -60,27 +63,10 @@ impl Standard {
         }
     }
 
-    /// Whether the object drops the value it was made of where it owns it: `DynDebug` holds no
-    /// glue.
-    fn drops(self) -> bool {
-        match self {
-            Standard::Debug => false,
-            Standard::Display
-            | Standard::Error
-            | Standard::Hasher
-            | Standard::Any
-            | Standard::Auto => true,
-        }
-    }
-
     /// Whether the object calls a method of the value it was made of, or reads it.
     fn reads(self) -> bool {
         match self {
-            Standard::Debug
-            | Standard::Display
-            | Standard::Error
-            | Standard::Hasher
-            | Standard::Any => true,
+            Standard::Format(_) | Standard::Error | Standard::Hasher | Standard::Any => true,
             Standard::Auto => false,
         }
     }
@@ -89,10 +75,31 @@ impl Standard {
     /// `fmt`.
     pub(super) fn formats(self) -> &'static [Formatted] {
         match self {
-            Standard::Debug => &[Formatted::Debug],
-            Standard::Display => &[Formatted::Display],
+            Standard::Format(FmtTrait::Debug) => &[Formatted::Debug],
+            Standard::Format(FmtTrait::Display) => &[Formatted::Display],
+            Standard::Format(
+                FmtTrait::Octal
+                | FmtTrait::LowerHex
+                | FmtTrait::UpperHex
+                | FmtTrait::Binary
+                | FmtTrait::LowerExp
+                | FmtTrait::UpperExp,
+            ) => &[],
             Standard::Error => &[Formatted::Display, Formatted::Debug],
             Standard::Hasher | Standard::Any | Standard::Auto => &[],
+        }
+    }
+
+    pub(super) fn format_witness(format: FmtTrait) -> &'static str {
+        match format {
+            FmtTrait::Display => "Display",
+            FmtTrait::Debug => "Debug",
+            FmtTrait::Octal => "Octal",
+            FmtTrait::LowerHex => "LowerHex",
+            FmtTrait::UpperHex => "UpperHex",
+            FmtTrait::Binary => "Binary",
+            FmtTrait::LowerExp => "LowerExp",
+            FmtTrait::UpperExp => "UpperExp",
         }
     }
 }
@@ -113,14 +120,6 @@ impl Principal {
         }
     }
 
-    /// Whether the object drops the value it was made of where it owns it.
-    pub(super) fn drops(self) -> bool {
-        match self {
-            Principal::User(_) => true,
-            Principal::Standard(standard) => standard.drops(),
-        }
-    }
-
     /// Whether the object calls a method of the value it was made of, or reads it.
     pub(super) fn reads(self, module: &SwiftCodegen<'_>) -> bool {
         match self {
@@ -138,11 +137,11 @@ impl<'ir> Lowering<'ir, '_> {
         principal: Principal,
         proof: &Proof,
         made: &Made<'_>,
-        fixed: &[(AssociatedTypeId, Type)],
+        object: &TraitObject,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         match principal {
-            Principal::User(symbol) => self.object_value(symbol, proof, made, fixed, span),
+            Principal::User(symbol) => self.object_value(symbol, proof, made, object, span),
             Principal::Standard(standard) => self.standard_value(standard, proof, made, span),
         }
     }
@@ -157,6 +156,13 @@ impl<'ir> Lowering<'ir, '_> {
         made: &Made<'_>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        if let Standard::Format(_) = standard {
+            let witness = self.module.witness_type(proof, span)?;
+            return Some(standard.runtime().value().call(vec![
+                self.format_closure(witness, shared_receiver(made)),
+                made.glue.clone(),
+            ]));
+        }
         if standard == Standard::Any {
             return self.any_value(proof, made, span);
         }
@@ -175,9 +181,7 @@ impl<'ir> Lowering<'ir, '_> {
         if standard == Standard::Error {
             parts.push(self.source_closure(proof, made, span)?);
         }
-        if standard.drops() {
-            parts.push(made.glue.clone());
-        }
+        parts.push(made.glue.clone());
         Some(standard.runtime().value().call(parts))
     }
 

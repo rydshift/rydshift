@@ -1,11 +1,12 @@
 //! Bounds by standard traits whose methods generic code calls through the record its bound
 //! hands it: `Deref` and `DerefMut`, `IndexMut`, `TryFrom` and `TryInto`, `FromIterator` and
-//! `Error`, each by an impl of the standard library's and of the crate's.
+//! `Error`, `From` and array `Clone`, each by an impl of the standard library's and of the
+//! crate's.
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
 use std::error::Error;
-use std::fmt::{self, Display};
+use std::fmt::{self, Debug, Display};
 use std::ops::{Deref, DerefMut, Index, IndexMut, Range};
 use std::sync::Arc;
 
@@ -106,6 +107,14 @@ fn narrowed<T: TryFrom<i64>>(value: i64) -> Result<T, T::Error> {
 
 fn widened<T: TryInto<u8>>(value: T) -> Option<u8> {
     value.try_into().ok()
+}
+
+fn converted<Source, Target: From<Source>>(value: Source) -> Target {
+    Target::from(value)
+}
+
+fn duplicated<T: Clone>(value: &T) -> T {
+    value.clone()
 }
 
 fn gathered<C: FromIterator<u8>>(count: u8) -> C {
@@ -252,6 +261,18 @@ pub fn main() {
         narrowed::<i16>(-5)
     );
     println!("{:?} {:?}", widened(250u32), widened(-1i32));
+    let text: String = converted('é');
+    let mut allocated = String::with_capacity(20);
+    allocated.push_str("abc");
+    let bytes: Vec<u8> = converted(allocated);
+    let boxed_text: Box<str> = converted("box");
+    let boxed_value: Box<u16> = converted(9_u16);
+    println!("{text} {bytes:?} {} {}", bytes.capacity(), &*boxed_text);
+    println!("{boxed_value}");
+    println!(
+        "{:?}",
+        duplicated(&[String::from("left"), String::from("right")])
+    );
     let listed: Vec<u8> = gathered(4);
     let ordered: BTreeSet<u8> = gathered(3);
     let mut hashed: Vec<u8> = gathered::<HashSet<u8>>(5).into_iter().collect();
@@ -285,8 +306,37 @@ pub fn main() {
     println!("{:?} {:?}", chain(&failure), chain(&Plain));
     println!("{:?}", failure.source().map(ToString::to_string));
     println!("{} {}", depth(&failure), depth(&Plain));
+    let boxed_source = Box::new(Failure {
+        code: 4,
+        cause: Some(Box::new(Failure {
+            code: 3,
+            cause: None,
+        })),
+    });
+    println!(
+        "forwarded {:?}",
+        <Box<Failure> as Error>::source(&boxed_source).map(ToString::to_string)
+    );
+    let shared_source: Arc<dyn Error> = Arc::new(Failure {
+        code: 6,
+        cause: Some(Box::new(Failure {
+            code: 5,
+            cause: None,
+        })),
+    });
+    println!(
+        "shared {:?}",
+        <Arc<dyn Error> as Error>::source(&shared_source).map(ToString::to_string)
+    );
     let parsed = "x".parse::<u8>().unwrap_err();
     println!("{:?} {}", chain(&parsed), parsed.source().is_none());
+    let error: &dyn Error = &parsed;
+    let debug: &dyn Debug = error;
+    let display: &dyn Display = error;
+    println!("{debug:?} {display}");
+    let owned_error: Box<dyn Error> = Box::new("x".parse::<u8>().unwrap_err());
+    let owned_debug: Box<dyn Debug> = owned_error;
+    println!("{owned_debug:?}");
     println!(
         "{:?} {:?}",
         chain(&Box::new(Plain)),

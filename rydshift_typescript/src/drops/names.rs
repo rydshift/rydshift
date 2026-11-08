@@ -10,7 +10,7 @@ use crate::TsCodegen;
 impl TsCodegen<'_, '_> {
     pub(super) fn drop_type_name(&self, ty: &Type) -> String {
         match ty {
-            Type::Adt(symbol, arguments) => {
+            Type::Adt(symbol, arguments, _) => {
                 let name = self
                     .krate
                     .symbols

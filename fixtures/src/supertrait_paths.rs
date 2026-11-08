@@ -26,6 +26,12 @@ trait Solid: Shape + Tagged {
     fn volume(&self) -> i32;
 }
 
+trait Parts: Sized {
+    type Part: Ord;
+}
+
+trait Detailed: Parts {}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct Cube(i32);
 
@@ -50,6 +56,12 @@ impl Solid for Cube {
         self.0 * self.0 * self.0
     }
 }
+
+impl Parts for Cube {
+    type Part = i32;
+}
+
+impl Detailed for Cube {}
 
 fn second_supertrait<T: Shape>(shape: &T) -> i32 {
     shape.size()
@@ -79,10 +91,20 @@ fn two_steps<T: Solid>(solid: &T) -> String {
     )
 }
 
+fn inherited_projection<T: Detailed>(part: T::Part) -> T::Part {
+    part
+}
+
+fn inherited_order<Container: Parts>(left: Container::Part, right: Container::Part) -> bool {
+    left < right
+}
+
 pub fn main() {
     let cube = Cube(3);
     println!("{} {}", first_supertrait(&cube), second_supertrait(&cube));
     println!("{:?}", copied_through(&cube));
     println!("{}", two_steps(&cube));
+    println!("inherited projection = {}", inherited_projection::<Cube>(7));
+    println!("inherited order = {}", inherited_order::<Cube>(3, 7));
     println!("{}", cube.describe());
 }

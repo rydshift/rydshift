@@ -43,19 +43,17 @@ impl SwiftCodegen<'_> {
     /// `source`, by the impls of its supertraits.
     pub(super) fn error_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         let held = &proof.trait_ref.self_ty;
-        let unsupported = || {
-            self.unsupported(
-                Some(span),
-                "the standard library's `Error` of this type handed on as a witness",
-            )
-        };
         if let Type::Reference { mutable: false, .. } = held {
             let Some(referred) = proof
                 .nested
                 .iter()
                 .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Error))
             else {
-                return unsupported();
+                self.error(
+                    span,
+                    "rydshift: the standard Error impl of a shared reference lacks its referred Error proof",
+                );
+                return None;
             };
             return self.witness_type(referred, span);
         }
@@ -66,7 +64,11 @@ impl SwiftCodegen<'_> {
             return Some(Runtime::IoError.ty(Vec::new()).member("Error", Vec::new()));
         }
         if !sourceless(held) {
-            return unsupported();
+            self.error(
+                span,
+                "rydshift: a standard Error proof names none of the standard error representations",
+            );
+            return None;
         }
         let supertrait = |format: FmtTrait| {
             proof.supertraits.iter().find(|supertrait| {

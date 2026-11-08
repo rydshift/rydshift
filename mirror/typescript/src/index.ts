@@ -1,60 +1,61 @@
 // What generated code imports. Each directory is one family of Rust's library, named for its path
 // in `std`; `lang` is what the language itself needs and no library module holds.
 export {
-	abortImmediatelyOnPanic,
-	abortOnPanic,
-	asRef,
-	AssertUnwindSafe,
-	assignInPlace,
-	assignThrough,
-	cell,
-	Closure,
-	continued,
-	continueUnwinding,
-	deref,
-	Destructor,
-	Dyn,
-	Never,
-	fieldRef,
-	indexRef,
-	isRef,
-	LITERAL,
-	Location,
-	panic,
-	panicFormatted,
-	panicLiteral,
-	ref,
-	REF_BRAND,
-	RefRecord,
-	RustPanic,
-	Tuple,
-	TypeId,
-	Unit,
-	Unwind,
-	unwinding,
+  abortImmediatelyOnPanic,
+  abortOnPanic,
+  asRef,
+  AssertUnwindSafe,
+  assignInPlace,
+  assignThrough,
+  cell,
+  Closure,
+  continued,
+  continueUnwinding,
+  deref,
+  Destructor,
+  Dyn,
+  fieldRef,
+  indexRef,
+  isRef,
+  LITERAL,
+  Location,
+  Never,
+  panic,
+  panicFormatted,
+  panicLiteral,
+  ref,
+  REF_BRAND,
+  RefRecord,
+  RustPanic,
+  Tuple,
+  TypeId,
+  Unit,
+  Unwind,
+  unwinding,
 } from "./lang/index.ts";
 export type {
-	PanicHook,
-	PanicHookInfo,
-	Binary,
-	Clone,
-	Debug,
-	Default,
+  Binary,
+  Clone,
+  Debug,
+  Default,
 	Display,
+	DynBound,
 	DynVtable,
-	ErrorVtable,
-	Hash,
-	LowerExp,
-	LowerHex,
-	Octal,
-	Ord,
-	PartialEq,
-	PartialOrd,
-	Glue,
-	Ref,
-	Remade,
-	UpperExp,
-	UpperHex,
+  ErrorVtable,
+  Glue,
+  Hash,
+  LowerExp,
+  LowerHex,
+  Octal,
+  Ord,
+  PanicHook,
+  PanicHookInfo,
+  PartialEq,
+  PartialOrd,
+  Ref,
+  Remade,
+  UpperExp,
+  UpperHex,
 } from "./lang/index.ts";
 
 export { copySome, Option, Some, some, unwrapSome } from "./option/index.ts";
@@ -69,95 +70,128 @@ export { Mem } from "./mem/index.ts";
 export { ManuallyDrop } from "./mem/manually-drop/index.ts";
 export { Discriminant } from "./mem/discriminant/index.ts";
 export type { DiscriminantObject } from "./mem/discriminant/index.ts";
-export { BuildHasherDefault, DefaultHasher, Hasher, RandomState } from "./hash/index.ts";
+export {
+  BuildHasherDefault,
+  DefaultHasher,
+  Hasher,
+  RandomState,
+} from "./hash/index.ts";
 export { Cow } from "./borrow/index.ts";
 export type { ToOwned } from "./borrow/index.ts";
 export type { BuildHasher, HasherRecord } from "./hash/index.ts";
 export {
-	arg,
-	DebugList,
-	DebugMap,
-	DebugStruct,
-	debugStructFieldsFinish,
-	DebugTuple,
-	debugTupleFieldsFinish,
-	Fmt,
-	FmtError,
-	format,
-	Formatter,
-	panicArguments,
-	writeStr,
+  arg,
+  DebugList,
+  DebugMap,
+  DebugStruct,
+  debugStructFieldsFinish,
+  DebugTuple,
+  debugTupleFieldsFinish,
+  Fmt,
+  FmtError,
+  format,
+  Formatter,
+  panicArguments,
+  writeStr,
 } from "./fmt/index.ts";
-export type { Alignment, Argument, Arguments, FmtResult, FormatSpec, PlaceholderSpec, WriteRecord } from "./fmt/index.ts";
+export type {
+  Alignment,
+  Argument,
+  Arguments,
+  FmtResult,
+  FormatSpec,
+  PlaceholderSpec,
+  WriteRecord,
+} from "./fmt/index.ts";
 
 export { Bool, ParseBoolError } from "./bool/index.ts";
-export { Char, CharTryFromError, ParseCharError, ToLowercase, ToUppercase } from "./char/index.ts";
+export {
+  Char,
+  CharTryFromError,
+  ParseCharError,
+  ToLowercase,
+  ToUppercase,
+  TryFromCharError,
+} from "./char/index.ts";
 export { FromUtf8Error, measureInUtf16, Str, Utf8Error } from "./str/index.ts";
 export type { StrPattern } from "./str/index.ts";
 export { RustString } from "./string/index.ts";
 export type { RustString as RustStringType } from "./string/index.ts";
 export { Ascii, Cast } from "./num/index.ts";
 export {
-	I128,
-	I128Number,
-	I16,
-	I32,
-	I64,
-	I64Number,
-	I8,
-	IntegerCrossing,
-	Isize,
-	IsizeWide,
-	ParseIntError,
-	TryFromIntError,
-	U128,
-	U128Number,
-	U16,
-	U32,
-	U64,
-	U64Number,
-	U8,
-	Usize,
-	UsizeWide,
+  I128,
+  I128Number,
+  I16,
+  I32,
+  I64,
+  I64Number,
+  I8,
+  IntegerCrossing,
+  Isize,
+  IsizeWide,
+  ParseIntError,
+  TryFromIntError,
+  U128,
+  U128Number,
+  U16,
+  U32,
+  U64,
+  U64Number,
+  U8,
+  Usize,
+  UsizeWide,
 } from "./num/integer/index.ts";
-export type { CastSourceKind, IntegerNamespace, IntKindName, ParseIntErrorKind } from "./num/integer/index.ts";
+export type {
+  CastSourceKind,
+  IntegerNamespace,
+  IntKindName,
+  ParseIntErrorKind,
+} from "./num/integer/index.ts";
 export { F32, F64, ParseFloatError } from "./num/float/index.ts";
 export type { FloatNamespace } from "./num/float/index.ts";
 
 export { Iter, IterDebug, Peekable } from "./iter/index.ts";
 export type {
-	DoubleEndedIter,
-	ArrayIter,
-	UncountedIter,
-	TextIter,
-	SpliceIter,
-	ByRefIter,
-	RecordIter,
-	FromFnIter,
-	RepeatIter,
-	RepeatNIter,
-	SuccessorsIter,
-	MapIter,
-	FilterIter,
-	FilterMapIter,
-	EnumerateIter,
-	ZipIter,
-	ChainIter,
-	TakeIter,
-	SkipIter,
-	TakeWhileIter,
-	SkipWhileIter,
-	MapWhileIter,
-	StepByIter,
-	RevIter,
-	FlatMapIter,
-	FlattenIter,
-	ScanIter,
-	InspectIter,
-	FuseIter,
-	CycleIter,
+  ArrayIter,
+  ByRefIter,
+  ChainIter,
+  CycleIter,
+  DoubleEndedIter,
+  EnumerateIter,
+  FilterIter,
+  FilterMapIter,
+  FlatMapIter,
+  FlattenIter,
+  FromFnIter,
+  FuseIter,
+  InspectIter,
+  MapIter,
+  MapWhileIter,
+  RecordIter,
+  RepeatIter,
+  RepeatNIter,
+  RevIter,
+  ScanIter,
+  SkipIter,
+  SkipWhileIter,
+  SpliceIter,
+  StepByIter,
+  SuccessorsIter,
+  TakeIter,
+  TakeWhileIter,
+  TextIter,
+  UncountedIter,
+  ZipIter,
 } from "./iter/index.ts";
-export { Bound, Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive } from "./ops/index.ts";
+export {
+  Bound,
+  Range,
+  RangeFrom,
+  RangeFull,
+  RangeInclusive,
+  RangeTo,
+  RangeToInclusive,
+} from "./ops/index.ts";
 export type { RangeBounds, RangeBoundsRecord } from "./ops/index.ts";
 
 export { SliceMut, Vec } from "./vec/index.ts";
@@ -168,34 +202,57 @@ export { HashSet } from "./collections/hash-set/index.ts";
 export { BTreeEntry, BTreeMap } from "./collections/btree-map/index.ts";
 export { BTreeSet } from "./collections/btree-set/index.ts";
 export type {
-	BTreeSetDifference,
-	BTreeSetIntersection,
-	BTreeSetSymmetricDifference,
-	BTreeSetUnion,
+  BTreeSetDifference,
+  BTreeSetIntersection,
+  BTreeSetSymmetricDifference,
+  BTreeSetUnion,
 } from "./collections/btree-set/index.ts";
 export { VecDeque } from "./collections/vec-deque/index.ts";
 export { BinaryHeap, PeekMut } from "./collections/binary-heap/index.ts";
 
-export { BorrowError, BorrowMutError, BorrowRef, BorrowRefMut, Cell, RefCell } from "./cell/index.ts";
-export { Rc, Weak } from "./rc/index.ts";
 export {
-	Mutex,
-	MutexGuard,
-	PoisonError,
-	RwLock,
-	RwLockReadGuard,
-	RwLockWriteGuard,
-	TryLockError,
+  BorrowError,
+  BorrowMutError,
+  BorrowRef,
+  BorrowRefMut,
+  Cell,
+  RefCell,
+} from "./cell/index.ts";
+export { Rc, Weak } from "./rc/index.ts";
+export type { RcValue } from "./rc/index.ts";
+export {
+  Mutex,
+  MutexGuard,
+  PoisonError,
+  RwLock,
+  RwLockReadGuard,
+  RwLockWriteGuard,
+  TryLockError,
 } from "./sync/index.ts";
 export { Atomic, AtomicOrdering } from "./sync/atomic/index.ts";
-export type { Atomic as AtomicType, AtomicOrdering as AtomicOrderingType } from "./sync/atomic/index.ts";
+export type {
+  Atomic as AtomicType,
+  AtomicOrdering as AtomicOrderingType,
+} from "./sync/atomic/index.ts";
 export { AccessError, LocalKey, Thread } from "./thread/index.ts";
 
 export { Context, Future, Poll, Waker } from "./future/index.ts";
 export { Browser, host } from "./browser/index.ts";
-export type { Host, HostFunction, PromiseFuture, SpawnedWorker, WorkerScope } from "./browser/index.ts";
+export type {
+  Host,
+  HostFunction,
+  PromiseFuture,
+  SpawnedWorker,
+  WorkerScope,
+} from "./browser/index.ts";
 export type { Coroutine } from "./future/index.ts";
-export { Duration, Instant, SystemTime, SystemTimeError, TryFromFloatSecsError } from "./time/index.ts";
+export {
+  Duration,
+  Instant,
+  SystemTime,
+  SystemTimeError,
+  TryFromFloatSecsError,
+} from "./time/index.ts";
 export { eprint, Io, print, ProcessExit, stderr, stdout } from "./io/index.ts";
 export { ExitCode, Process } from "./process/index.ts";
 export { Island } from "./island/index.ts";

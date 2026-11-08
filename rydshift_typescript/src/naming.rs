@@ -286,7 +286,7 @@ impl Naming {
                     continue;
                 };
                 let host = match implementation.self_ty.peel_references() {
-                    Type::Adt(host, _) if implementation.trait_ref.is_none() => {
+                    Type::Adt(host, _, _) if implementation.trait_ref.is_none() => {
                         krate.symbols.get(*host)
                     }
                     _ => None,
@@ -347,7 +347,8 @@ impl Naming {
                         if implementation.trait_ref.is_some() {
                             continue;
                         }
-                        let Type::Adt(host_id, _) = implementation.self_ty.peel_references() else {
+                        let Type::Adt(host_id, _, _) = implementation.self_ty.peel_references()
+                        else {
                             continue;
                         };
                         for function in &implementation.functions {

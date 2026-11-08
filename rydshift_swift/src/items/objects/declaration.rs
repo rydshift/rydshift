@@ -1,5 +1,7 @@
 //! The existential protocol of a trait object and its witness-generic conformers.
 
+mod formatting;
+mod iterator;
 mod support;
 mod witness;
 
@@ -8,12 +10,17 @@ use std::collections::BTreeSet;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::item::RequirementCaller;
-use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{AssociatedTypeId, Type};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{TraitObject, Type};
 
 use self::support::{
-    any_implementation, any_requirement, drop_implementation, drop_requirement,
-    format_implementation, format_requirement, format_witness, receiver,
+    any_implementation, any_requirement, counted_receiver, drop_implementation, drop_requirement,
+    format_implementation, format_requirement, format_witness, glue_type, iterator_requirement,
+    receiver,
+};
+use super::shape::{
+    Formatted, Inherited, ObjectMethod, ObjectShape, Receiver, fixing, inherited_object,
+    opened_object,
 };
 use super::layout::{LAYOUT, LAYOUT_FIELD, layout_implementation, layout_requirement};
 use super::shape::{Formatted, Inherited, ObjectMethod, ObjectShape, Receiver, fixing};
@@ -21,7 +28,7 @@ use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
 use crate::items::inout::requirement_place;
 use crate::items::names::shim_name;
-use crate::runtime::{Runtime, panic_type, panics};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Literal, Param, Statement,
     Type as SwiftType,
@@ -29,9 +36,12 @@ use crate::swift::{
 
 const GLUE: &str = "glue";
 const VALUE_FIELD: &str = "value";
+/// The `Rc` of the object a method taking `self: Rc<Self>` is called through, and its type.
+const COUNTED: &str = "counted";
+const COUNTED_OBJECT: &str = "CountedObject";
 
 #[derive(Clone, Copy)]
-enum Holder {
+pub(super) enum Holder {
     Boxed,
     Placed,
     Lent,
@@ -50,14 +60,6 @@ fn witness_value(witness: &SwiftType) -> SwiftType {
     witness.clone().member(VALUE, Vec::new())
 }
 
-fn glue_type() -> SwiftType {
-    SwiftType::Function {
-        params: Vec::new(),
-        throws: Some(Box::new(panic_type())),
-        output: Box::new(SwiftType::unit()),
-    }
-}
-
 pub(super) fn object_method_name(trait_name: &str, method: &str) -> String {
     format!("{trait_name}_{method}")
 }
@@ -74,18 +76,15 @@ pub(super) struct Signature {
     pub(super) output: SwiftType,
 }
 
-fn associated_parameters(shape: &ObjectShape<'_>) -> Vec<(AssociatedTypeId, Type)> {
-    (0_u32..)
-        .zip(&shape.associated)
-        .map(|(index, associated)| {
-            let parameter = GenericParamId {
-                index,
-                name: associated.name.clone(),
-                is_self: false,
-            };
-            (associated.id.clone(), Type::Parameter(parameter))
+/// The object of `shape` that fixes each of its members at the Swift name of the member.
+fn associated_parameters(shape: &ObjectShape<'_>) -> TraitObject {
+    opened_object(shape.symbol, &shape.associated, |_, associated| {
+        Type::Parameter(GenericParamId {
+            index: 0,
+            name: associated.name.clone(),
+            is_self: false,
         })
-        .collect()
+    })
 }
 
 /// A holder of a trait object being declared: which one, the witness of the impl it calls, the
@@ -94,7 +93,7 @@ fn associated_parameters(shape: &ObjectShape<'_>) -> Vec<(AssociatedTypeId, Type
 struct Conformer<'a> {
     holder: Holder,
     witness: &'a SwiftType,
-    opened: &'a [(AssociatedTypeId, Type)],
+    opened: &'a TraitObject,
     place: SpanId,
 }
 
@@ -102,14 +101,14 @@ impl<'ir> SwiftCodegen<'ir> {
     pub(super) fn vtable_signature(
         &self,
         method: &ObjectMethod<'_>,
-        symbol: SymbolId,
-        fixed: &[(AssociatedTypeId, Type)],
+        shape: &ObjectShape<'_>,
+        fixed: &TraitObject,
         span: Option<SpanId>,
     ) -> Option<Signature> {
         let mut params = Vec::new();
         for (position, ty) in method.method.params.iter().enumerate().skip(1) {
             let passed = requirement_place(method.method, position);
-            let fixed = fixing(passed.unwrap_or(ty), symbol, fixed);
+            let fixed = fixing(passed.unwrap_or(ty), shape.symbol, &shape.associated, fixed);
             params.push((
                 if passed.is_some() {
                     self.swift_inout_type(&fixed, span)?
@@ -122,7 +121,15 @@ impl<'ir> SwiftCodegen<'ir> {
         if method.method.caller == RequirementCaller::Tracked {
             params.push((Runtime::Location.ty(Vec::new()), false));
         }
-        let output = self.swift_type(&fixing(&method.method.output, symbol, fixed), span)?;
+        let output = self.swift_type(
+            &fixing(
+                &method.method.output,
+                shape.symbol,
+                &shape.associated,
+                fixed,
+            ),
+            span,
+        )?;
         Some(Signature { params, output })
     }
 
@@ -136,7 +143,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let (_, protocol_name) = self.object_protocol_name(shape.symbol, span)?;
         let trait_name = self.symbol_name(shape.symbol)?;
         let opened = associated_parameters(shape);
-        let object = self.object_type_of(shape.symbol, &opened, span)?;
+        let object = self.object_type_of(&opened, span)?;
         let protocol =
             self.object_protocol_declaration(shape, protocol_name, &trait_name, &opened, place)?;
         let mut namespace_members = Vec::new();
@@ -163,17 +170,30 @@ impl<'ir> SwiftCodegen<'ir> {
         shape: &ObjectShape<'ir>,
         name: String,
         trait_name: &str,
-        opened: &[(AssociatedTypeId, Type)],
+        opened: &TraitObject,
         place: SpanId,
     ) -> Option<Declaration> {
         let mut conforms = Vec::new();
         for supertrait in &shape.supertraits {
             if let Inherited::User(symbol) = supertrait.inherited {
-                let (mut path, inherited) = self.object_protocol_name(symbol, Some(place))?;
-                path.push(inherited);
+                let inherited_shape = self.object_shape_at(symbol, Some(place))?;
+                let trait_item = self.context.index.trait_item(shape.symbol)?;
+                let inherited_object = inherited_object(
+                    shape,
+                    opened,
+                    &inherited_shape,
+                    &supertrait.trait_ref,
+                    &trait_item.generics.projections,
+                );
+                let (mut path, protocol) = self.object_protocol_name(symbol, Some(place))?;
+                path.push(protocol);
                 conforms.push(SwiftType::Named {
                     path,
-                    arguments: Vec::new(),
+                    arguments: self.object_arguments(
+                        &inherited_shape,
+                        &inherited_object,
+                        Some(place),
+                    )?,
                 });
             }
         }
@@ -183,16 +203,15 @@ impl<'ir> SwiftCodegen<'ir> {
             .map(|associated| Declaration::AssociatedType {
                 name: associated.name.clone(),
                 conforms: None,
+                default: None,
                 requirements: Vec::new(),
             })
             .collect::<Vec<_>>();
         for method in &shape.methods {
-            let signature = self.vtable_signature(method, shape.symbol, opened, Some(place))?;
-            let requirement = SwiftFunction {
-                name: object_method_name(trait_name, &method.name),
-                is_static: false,
-                generics: Vec::new(),
-                params: signature
+            let signature = self.vtable_signature(method, shape, opened, Some(place))?;
+            let (generics, mut params) = counted_receiver(method.receiver);
+            params.extend(
+                signature
                     .params
                     .into_iter()
                     .enumerate()
@@ -200,8 +219,13 @@ impl<'ir> SwiftCodegen<'ir> {
                         let mut parameter = param(&format!("param{index}"), ty);
                         parameter.inout = inout;
                         parameter
-                    })
-                    .collect(),
+                    }),
+            );
+            let requirement = SwiftFunction {
+                name: object_method_name(trait_name, &method.name),
+                is_static: false,
+                generics,
+                params,
                 throws: Some(panics()),
                 output: signature.output,
                 requirements: Vec::new(),
@@ -225,6 +249,16 @@ impl<'ir> SwiftCodegen<'ir> {
         {
             members.push(Declaration::Function(any_requirement()));
         }
+        if let Some(item) = iterator::item(shape) {
+            members.push(Declaration::Function(iterator_requirement(
+                "borrowedIterator",
+                &item.name,
+            )));
+            members.push(Declaration::Function(iterator_requirement(
+                "owningIterator",
+                &item.name,
+            )));
+        }
         members.push(Declaration::Function(drop_requirement()));
         members.push(Declaration::Function(layout_requirement()));
         Some(Declaration::Protocol {
@@ -243,7 +277,7 @@ impl<'ir> SwiftCodegen<'ir> {
         &self,
         shape: &ObjectShape<'ir>,
         holder: Holder,
-        opened: &[(AssociatedTypeId, Type)],
+        opened: &TraitObject,
         place: SpanId,
     ) -> Option<Declaration> {
         let mut witness_name = "ObjectImplWitness".to_owned();
@@ -297,9 +331,13 @@ impl<'ir> SwiftCodegen<'ir> {
             },
         ];
         for associated in &shape.associated {
+            let ty = associated
+                .witness_path
+                .iter()
+                .fold(witness.clone(), |ty, member| ty.member(member, Vec::new()));
             members.push(Declaration::TypeAlias {
                 name: associated.name.clone(),
-                ty: witness.clone().member(&associated.name, Vec::new()),
+                ty,
             });
         }
         let conformer = Conformer {
@@ -371,10 +409,18 @@ impl<'ir> SwiftCodegen<'ir> {
             match supertrait.inherited {
                 Inherited::User(symbol) => {
                     let inherited = self.object_shape_at(symbol, Some(place))?;
+                    let trait_item = self.context.index.trait_item(shape.symbol)?;
+                    let inherited_opened = inherited_object(
+                        shape,
+                        conformer.opened,
+                        &inherited,
+                        &supertrait.trait_ref,
+                        &trait_item.generics.projections,
+                    );
                     let inherited_conformer = Conformer {
                         holder,
                         witness: &inherited_witness,
-                        opened: &[],
+                        opened: &inherited_opened,
                         place,
                     };
                     self.conformer_members(&inherited, &inherited_conformer, seen, members)?;
@@ -386,32 +432,12 @@ impl<'ir> SwiftCodegen<'ir> {
                     )));
                 }
                 Inherited::Any => {}
+                Inherited::Iterator => {
+                    iterator::conformer_members(shape, holder, inherited_witness, seen, members)?
+                }
             }
         }
         Some(())
-    }
-
-    fn format_witness_type(
-        &self,
-        symbol: SymbolId,
-        formatted: Formatted,
-        witness: &SwiftType,
-        place: SpanId,
-    ) -> Option<SwiftType> {
-        let trait_item = self.context.index.trait_item(symbol)?;
-        let position = trait_item
-            .generics
-            .bounds
-            .iter()
-            .position(|supertrait| supertrait.trait_id == formatted.trait_id());
-        let Some(position) = position else {
-            self.error(place, "rydshift: a supertrait its trait is not bound by");
-            return None;
-        };
-        Some(witness.clone().member(
-            &crate::witnesses::associated::bound_member(position),
-            Vec::new(),
-        ))
     }
 
     fn conformer_method(
@@ -427,8 +453,8 @@ impl<'ir> SwiftCodegen<'ir> {
             opened,
             place,
         } = *conformer;
-        let signature = self.vtable_signature(method, shape.symbol, opened, Some(place))?;
-        let mut params = Vec::new();
+        let signature = self.vtable_signature(method, shape, opened, Some(place))?;
+        let (generics, mut params) = counted_receiver(method.receiver);
         let mut arguments = Vec::new();
         for (index, (ty, inout)) in signature.params.into_iter().enumerate() {
             let name = format!("param{index}");
@@ -471,7 +497,7 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(SwiftFunction {
             name: object_method_name(trait_name, &method.name),
             is_static: false,
-            generics: Vec::new(),
+            generics,
             params,
             throws: Some(panics()),
             output: signature.output,

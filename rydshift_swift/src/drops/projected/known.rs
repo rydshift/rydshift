@@ -4,6 +4,7 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::given;
@@ -41,11 +42,39 @@ impl SwiftCodegen<'_> {
             StdAssociatedType::IntoIter => yielded(&trait_ref.self_ty)
                 .is_some()
                 .then(|| trait_ref.self_ty.clone()),
+            StdAssociatedType::Hasher
+                if trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher) =>
+            {
+                match &trait_ref.self_ty {
+                    Type::Std(StdType::RandomState, _) => {
+                        Some(Type::Std(StdType::DefaultHasher, Vec::new()))
+                    }
+                    Type::Std(StdType::BuildHasherDefault, arguments) => arguments.first().cloned(),
+                    Type::Unit
+                    | Type::Never
+                    | Type::Bool
+                    | Type::Char
+                    | Type::Str
+                    | Type::Int(_)
+                    | Type::Float(_)
+                    | Type::Reference { .. }
+                    | Type::Slice(_)
+                    | Type::Array { .. }
+                    | Type::Tuple(_)
+                    | Type::Adt(..)
+                    | Type::Std(_, _)
+                    | Type::Parameter(_)
+                    | Type::Projection { .. }
+                    | Type::Function { .. }
+                    | Type::TraitObject(_)
+                    | Type::Host(_) => None,
+                }
+            }
             StdAssociatedType::Target
             | StdAssociatedType::Err
             | StdAssociatedType::Error
-            | StdAssociatedType::Hasher
             | StdAssociatedType::Owned => None,
+            StdAssociatedType::Hasher => None,
         };
         known
             .or_else(|| self.declared_projection(projected, trait_ref))

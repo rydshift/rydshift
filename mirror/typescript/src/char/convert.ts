@@ -39,6 +39,22 @@ export class CharTryFromError extends Error {
   }
 }
 
+export class TryFromCharError extends Error {
+  constructor() {
+    super("unicode code point out of range");
+    this.name = "TryFromCharError";
+  }
+}
+
+export const DisplayTryFromCharError: Display<TryFromCharError> = {
+  fmt: (_value, formatter) => pad(formatter, "unicode code point out of range"),
+};
+
+/** As its derive writes it: a tuple struct of a unit. */
+export const DebugTryFromCharError: Debug<TryFromCharError> = {
+  fmt: (_value, formatter) => finishDebugTuple(fieldDebugTuple(debugTuple(formatter, "TryFromCharError"), undefined, DebugUnit)),
+};
+
 export const DisplayCharTryFromError: Display<CharTryFromError> = {
   fmt: (_value, formatter) => pad(formatter, "converted integer out of range for `char`"),
 };
@@ -73,6 +89,11 @@ export function tryFromU32(value: number): Result<string, CharTryFromError> {
     !(value >= 0xd800 && value <= 0xdfff)
   ) return { ok: true, value: String.fromCodePoint(value) };
   return { ok: false, error: new CharTryFromError() };
+}
+
+export function tryIntoInteger<T>(converted: Result<T, unknown>): Result<T, TryFromCharError> {
+  if (converted.ok) return converted;
+  return { ok: false, error: new TryFromCharError() };
 }
 
 export const FromStrChar: FromStr<string, ParseCharError> = { fromStr };

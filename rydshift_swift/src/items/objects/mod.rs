@@ -23,7 +23,7 @@ use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
+use rydshift_ir::types::{TraitObject, Type};
 
 use self::shape::Formatted;
 use self::standard::Standard;
@@ -59,16 +59,18 @@ impl<'ir> SwiftCodegen<'ir> {
         Some((namespace.to_vec(), format!("Object_{name}")))
     }
 
-    /// The Swift type of a trait object of `symbol` that fixes its associated types at `fixed`:
-    /// an existential of the object protocol at those types.
-    fn object_type_of(
-        &self,
-        symbol: SymbolId,
-        fixed: &[(AssociatedTypeId, Type)],
-        span: Option<SpanId>,
-    ) -> Option<SwiftType> {
+    /// The Swift type of `object`, a trait object of a trait of the crate's: an existential of
+    /// the object protocol at the types it fixes.
+    fn object_type_of(&self, object: &TraitObject, span: Option<SpanId>) -> Option<SwiftType> {
+        let TraitId::User(symbol) = object.trait_id else {
+            self.error_at(
+                span,
+                "rydshift: an object of a trait of the standard library's as one of the crate's",
+            );
+            return None;
+        };
         let shape = self.object_shape_at(symbol, span)?;
-        let arguments = self.object_arguments(&shape, fixed, span)?;
+        let arguments = self.object_arguments(&shape, object, span)?;
         let (mut path, name) = self.object_protocol_name(symbol, span)?;
         path.push(name);
         Some(SwiftType::Existential(Box::new(SwiftType::Named {
@@ -80,16 +82,17 @@ impl<'ir> SwiftCodegen<'ir> {
     fn object_arguments(
         &self,
         shape: &shape::ObjectShape<'_>,
-        fixed: &[(AssociatedTypeId, Type)],
+        object: &TraitObject,
         span: Option<SpanId>,
     ) -> Option<Vec<SwiftType>> {
         let mut arguments = Vec::new();
         for associated in &shape.associated {
-            let Some((_, ty)) = fixed.iter().find(|(id, _)| *id == associated.id) else {
-                return self.unsupported(
+            let Some(ty) = associated.fixed(object) else {
+                self.error_at(
                     span,
-                    "a trait object that leaves an associated type of its trait open",
+                    "rydshift: a trait object leaves a vtable-associated type open",
                 );
+                return None;
             };
             arguments.push(self.swift_type(ty, span)?);
         }
@@ -99,19 +102,20 @@ impl<'ir> SwiftCodegen<'ir> {
     fn object_witness_arguments(
         &self,
         shape: &shape::ObjectShape<'_>,
-        fixed: &[(AssociatedTypeId, Type)],
+        object: &TraitObject,
         span: SpanId,
     ) -> Option<Vec<SwiftType>> {
-        let mut arguments = self.object_arguments(shape, fixed, Some(span))?;
+        let mut arguments = self.object_arguments(shape, object, Some(span))?;
         for associated in &shape.associated {
             if !associated.needs_drop {
                 continue;
             }
-            let Some((_, ty)) = fixed.iter().find(|(id, _)| *id == associated.id) else {
-                return self.unsupported(
-                    Some(span),
-                    "a trait object that leaves an associated type of its trait open",
+            let Some(ty) = associated.fixed(object) else {
+                self.error(
+                    span,
+                    "rydshift: a trait object leaves a vtable-associated type open",
                 );
+                return None;
             };
             arguments.push(self.drop_glue_type(ty, span)?);
         }
@@ -136,7 +140,7 @@ impl<'ir> SwiftCodegen<'ir> {
         span: Option<SpanId>,
     ) -> Option<SwiftType> {
         match object.trait_id {
-            TraitId::User(symbol) => self.object_type_of(symbol, &object.associated, span),
+            TraitId::User(_) => self.object_type_of(object, span),
             TraitId::Std(_) if let Some(item) = object.iterator_item() => {
                 Some(Runtime::Iter.ty(vec![self.swift_type(item, span)?]))
             }
@@ -154,7 +158,11 @@ impl<'ir> SwiftCodegen<'ir> {
         let (ProofSource::Vtable { supertraits }, Type::TraitObject(object)) =
             (&proof.source, &proof.trait_ref.self_ty)
         else {
-            return self.unsupported(Some(span), "an impl a generic item is handed");
+            self.error(
+                span,
+                "rydshift: a vtable proof handed as a witness is not of a trait object",
+            );
+            return None;
         };
         match (proof.trait_ref.trait_id, object.trait_id) {
             (TraitId::User(symbol), TraitId::User(_) | TraitId::Std(_)) => {
@@ -167,7 +175,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
                 Some(self.object_namespace_type(symbol, Some(span))?.member(
                     WITNESS,
-                    self.object_witness_arguments(&shape, &object.associated, span)?,
+                    self.object_witness_arguments(&shape, object, span)?,
                 ))
             }
             // A `dyn Error` is its own `Error`.
@@ -184,6 +192,17 @@ impl<'ir> SwiftCodegen<'ir> {
                     Runtime::DynHasher
                         .ty(Vec::new())
                         .member("Hasher", Vec::new()),
+                )
+            }
+            (TraitId::Std(StdTrait::Fmt(format)), TraitId::Std(StdTrait::Fmt(owner)))
+                if format == owner && supertraits.is_empty() =>
+            {
+                let standard = Standard::of(StdTrait::Fmt(owner))?;
+                Some(
+                    standard
+                        .runtime()
+                        .ty(Vec::new())
+                        .member(Standard::format_witness(format), Vec::new()),
                 )
             }
             // An object of the runtime's is its own `Display` or `Debug`, where it has it.
@@ -203,7 +222,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 if let Some(formatted) = Formatted::of(proof.trait_ref.trait_id) =>
             {
                 let shape = self.object_shape_at(owner, Some(span))?;
-                if supertraits.as_slice() != [formatted.trait_id()]
+                if supertraits.last() != Some(&formatted.trait_id())
                     || !shape.formats.contains(&formatted)
                 {
                     return self.unsupported(
@@ -213,7 +232,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
                 Some(self.object_namespace_type(owner, Some(span))?.member(
                     formatted.witness(),
-                    self.object_arguments(&shape, &object.associated, Some(span))?,
+                    self.object_arguments(&shape, object, Some(span))?,
                 ))
             }
             (TraitId::Std(_), TraitId::User(_) | TraitId::Std(_)) => {

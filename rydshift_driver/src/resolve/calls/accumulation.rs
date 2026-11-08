@@ -148,6 +148,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 self.ty(argument, span),
                 self.ty(taken, span),
             ],
+            selected_self_ty: None,
             const_arguments: Vec::new(),
             proofs: vec![proof, taken_proof],
             layouts: None,

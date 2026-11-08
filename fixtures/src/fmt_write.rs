@@ -1,7 +1,7 @@
 //! A crate's own `fmt::Write`: `write!`, `write_str`, `write_char` and `write_fmt` through its
 //! `write_str` and `write_char`, padded and formatted arguments split into the pieces Rust hands
 //! it, an error it returns stopping the write, and the writer handed to generic code by value and
-//! through `&mut`.
+//! through `&mut`, plus the standard impls for `String` and a mutable writer reference.
 
 use std::fmt::{self, Write};
 
@@ -69,4 +69,9 @@ pub fn main() {
     };
     println!("failure {:?}", write!(failing, "a{}c", 2));
     println!("before failure {:?}", failing.written);
+
+    let mut text = String::new();
+    println!("string {:?}", emit(&mut text));
+    println!("string reference {:?}", through_reference(&mut text));
+    println!("string text {text:?}");
 }

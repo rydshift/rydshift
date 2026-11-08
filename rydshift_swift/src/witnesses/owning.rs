@@ -22,10 +22,11 @@ impl SwiftCodegen<'_> {
         let Some(display) = proof.nested.iter().find(|nested| {
             nested.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Display))
         }) else {
-            return self.unsupported(
-                Some(span),
-                "the standard library's `ToString` of this type handed on as a witness",
+            self.error(
+                span,
+                "rydshift: the standard library's `ToString` proof without its `Display` proof",
             );
+            return None;
         };
         Some(runtime_type(
             Runtime::Displayed,

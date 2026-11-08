@@ -105,7 +105,10 @@ standard output is a reentrant lock around its line buffer, and standard error o
 stream, as Rust's `Stdout` and `Stderr` are (`io/Io.swift`); its `Duration` (`time/`) is
 Rust's, its float seconds rounded on the float's bits and its `Debug` Rust's `fmt_decimal`, and
 its `Instant` and `SystemTime` read the clocks Rust's do, as Rust's Unix `Timespec`; its
-`Formatter` writes to a sink as
+`DynDebug` keeps both the formatting closure and the drop glue of an erased value it owns, as
+the other owning standard trait objects do; its `Formatter` writes to a sink as
+Checked conversions from `char` to an integer use `TryFromCharError`, including its distinct
+formatting and identity; checked `u32` to `char` conversions keep `CharTryFromError` separate.
 Rust's does, including through a crate's `FmtWriteWitness`, so fills, signs and character
 formatting call `write_char` while text calls `write_str`, its builders (`fmt/Builders.swift`)
 too, and text is searched by a pattern as

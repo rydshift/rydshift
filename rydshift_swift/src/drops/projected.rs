@@ -429,6 +429,11 @@ impl SwiftCodegen<'_> {
                                 runtime_future_output(&proof.trait_ref.self_ty).cloned()
                             }
                             StdAssociatedType::Item => yielded(&proof.trait_ref.self_ty),
+                            StdAssociatedType::Hasher
+                                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher) =>
+                            {
+                                self.known_projection(&projection(&proof.trait_ref, associated))
+                            }
                             StdAssociatedType::Target
                             | StdAssociatedType::IntoIter
                             | StdAssociatedType::Err

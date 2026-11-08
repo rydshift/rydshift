@@ -85,9 +85,17 @@ impl Printer {
                 self.members(members);
                 self.line("}");
             }
-            Declaration::Extension { path, members } => {
+            Declaration::Extension {
+                path,
+                requirements,
+                members,
+            } => {
                 let path: Vec<String> = path.iter().map(|part| identifier(part)).collect();
-                self.line(&format!("{isolated}extension {} {{", path.join(".")));
+                self.line(&format!(
+                    "{isolated}extension {}{} {{",
+                    path.join("."),
+                    requirements_text(requirements)
+                ));
                 self.members(members);
                 self.line("}");
             }
@@ -253,14 +261,19 @@ impl Printer {
             Declaration::AssociatedType {
                 name,
                 conforms,
+                default,
                 requirements,
             } => {
                 let conforms = conforms
                     .as_ref()
                     .map(|protocol| format!(": {}", type_text(protocol)))
                     .unwrap_or_default();
+                let default = default
+                    .as_ref()
+                    .map(|ty| format!(" = {}", type_text(ty)))
+                    .unwrap_or_default();
                 self.line(&format!(
-                    "associatedtype {}{conforms}{}",
+                    "associatedtype {}{conforms}{default}{}",
                     identifier(name),
                     requirements_text(requirements)
                 ));

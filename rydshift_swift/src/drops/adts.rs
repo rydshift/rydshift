@@ -5,22 +5,23 @@
 //! destructor's impl. A value that stays in an island is the island's to drop, which its `_drop`
 //! asks of it.
 
+mod destructor;
+
 use rydshift_ir::adt::{Adt, AdtKind, Opaque, Representation};
-use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::call::{ConstArgument, TraitId};
+use rydshift_ir::generics::{GenericParamId, GenericParamKind};
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
-use super::{DROP, Glue, KEPT_DESTRUCTOR, drop_each};
+use super::{DROP, Glue, drop_each};
 use crate::SwiftCodegen;
-use crate::body::references::mut_ref;
 use crate::drops::glues::{drop_glue_generic, drop_glue_parameter};
 use crate::drops::projected::{Projected, ProjectedGlue};
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{Witnesses, drop_glue_value_name, type_params};
 use crate::index::Owner;
 use crate::island::wire::HANDLE;
-use crate::items::inout::member_place;
 use crate::runtime::panics;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
@@ -35,6 +36,19 @@ fn own_type(adt: &Adt) -> Type {
             .map(|param| Type::Parameter(param.id.clone()))
             .chain(adt.projections.iter().cloned())
             .collect(),
+        Box::new(
+            adt.generics
+                .params
+                .iter()
+                .filter(|param| {
+                    matches!(
+                        param.kind,
+                        rydshift_ir::generics::GenericParamKind::Const(_)
+                    )
+                })
+                .map(|param| ConstArgument::Parameter(param.id.clone()))
+                .collect(),
+        ),
     )
 }
 
@@ -124,7 +138,7 @@ impl SwiftCodegen<'_> {
     /// by its type without arguments, which no generic type has; one met again counts as running
     /// glue, as the one following it decides.
     fn declared_glue(&self, adt: &Adt, visiting: &[Type]) -> Glue {
-        let marker = Type::Adt(adt.symbol, Vec::new());
+        let marker = Type::Adt(adt.symbol, Vec::new(), Box::default());
         if visiting.contains(&marker) {
             return Glue::Runs;
         }
@@ -149,7 +163,7 @@ impl SwiftCodegen<'_> {
 
     /// Whether `ty` marks a `_drop` being followed.
     fn is_followed(&self, ty: &Type) -> bool {
-        matches!(ty, Type::Adt(symbol, arguments)
+        matches!(ty, Type::Adt(symbol, arguments, _)
             if arguments.is_empty()
                 && self
                     .context
@@ -182,6 +196,7 @@ impl SwiftCodegen<'_> {
         ty: &Type,
         symbol: SymbolId,
         arguments: &[Type],
+        const_arguments: &[ConstArgument],
         value: Expression,
         span: SpanId,
     ) -> Option<Vec<Statement>> {
@@ -200,6 +215,11 @@ impl SwiftCodegen<'_> {
             return None;
         }
         let mut handed = vec![value];
+        handed.extend(
+            self.const_argument_kinds(const_arguments, span)?
+                .into_iter()
+                .map(Expression::Metatype),
+        );
         for param in self.type_dropped_params(&adt.generics) {
             let argument = substituted(
                 &Type::Parameter(param.id.clone()),
@@ -229,7 +249,14 @@ impl SwiftCodegen<'_> {
         let erased = self.erased.replace(erased(&adt.generics, ErasedOf::Parent));
         let outer = self.dropping.replace(self.type_dropping(adt));
         let projected = self.projected.replace(projected_glues(adt));
+        let consts = self.consts.replace(SwiftCodegen::held_consts(
+            adt.generics
+                .params
+                .iter()
+                .filter(|param| matches!(param.kind, GenericParamKind::Const(_))),
+        ));
         let declared = self.type_drop_within(adt, span);
+        self.consts.replace(consts);
         self.dropping.replace(outer);
         self.projected.replace(projected);
         self.erased.replace(erased);
@@ -327,6 +354,24 @@ impl SwiftCodegen<'_> {
         }];
         let mut generics = Vec::new();
         let mut requirements = Vec::new();
+        let const_params: Vec<_> = adt
+            .generics
+            .params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
+            .collect();
+        let (const_generics, const_requirements) =
+            self.const_generics(const_params.iter().copied(), span)?;
+        generics.extend(const_generics);
+        requirements.extend(const_requirements);
+        for param in const_params {
+            params.push(Param {
+                label: None,
+                name: crate::types::parameter(&param.id),
+                ty: SwiftType::Metatype(Box::new(crate::items::consts::const_kind(&param.id))),
+                inout: false,
+            });
+        }
         for (param, name) in self.dropping.borrow().iter() {
             let (generic, requirement) = drop_glue_generic(param);
             generics.push(generic);
@@ -385,76 +430,5 @@ impl SwiftCodegen<'_> {
             requirements: Vec::new(),
             body: Some(vec![release]),
         }))
-    }
-
-    /// The call of `destructor`, the `drop` of `adt`'s `Drop` impl, on `place`, a variable of the
-    /// value: the method of the impl's witness at the type's parameters, or the destructor the
-    /// value keeps, handed the value's place and the glue type of each of the
-    /// impl's parameters whose values it may drop.
-    fn destructor_call(
-        &self,
-        adt: &Adt,
-        destructor: SymbolId,
-        place: Expression,
-        span: SpanId,
-    ) -> Option<Statement> {
-        let (Some(implementation), Some(path)) = (
-            self.destructor_impl(destructor),
-            self.context.index.path(self.context.krate, destructor),
-        ) else {
-            self.error(span, "rydshift: a destructor the crate does not have");
-            return None;
-        };
-        let Some((method, witness)) = path.split_last() else {
-            self.error(span, "rydshift: a destructor the crate does not have");
-            return None;
-        };
-        // The impl may name the type's parameters in another order than the type does.
-        let of_type = |param: &GenericParamId| -> Option<Type> {
-            Some(Type::Parameter(self.destructor_param(
-                adt,
-                implementation,
-                param,
-                span,
-            )?))
-        };
-        // A value of a struct whose impl is handed witnesses keeps the destructor made where it
-        // was built.
-        if self.kept_destructor_impl(adt).is_some() {
-            let place_ref = mut_ref(place.clone(), SwiftType::Conforming, "written".to_owned());
-            return Some(Statement::Expression(
-                place.member(KEPT_DESTRUCTOR).call(vec![place_ref]).tried(),
-            ));
-        }
-        // The destructor takes the value's place `inout` where it can, and a reference to it
-        // otherwise, as a destructor generic at the value's parameters does.
-        let takes_place = self
-            .context
-            .index
-            .function(destructor)
-            .is_some_and(|(_, function)| member_place(self.context, function, 0).is_some());
-        let mut handed = vec![if takes_place {
-            Expression::InOut(Box::new(place))
-        } else {
-            mut_ref(place, SwiftType::Conforming, "written".to_owned())
-        }];
-        for param in self.type_dropped_params(&implementation.generics) {
-            handed.push(Expression::Metatype(
-                self.drop_glue_type(&of_type(&param.id)?, span)?,
-            ));
-        }
-        let mut arguments = Vec::new();
-        for param in type_params(&implementation.generics).filter(|param| !param.id.is_self) {
-            arguments.push(self.swift_type(&of_type(&param.id)?, Some(span))?);
-        }
-        Some(Statement::Expression(
-            Expression::TypeName(SwiftType::Named {
-                path: witness.to_vec(),
-                arguments,
-            })
-            .member(method)
-            .call(handed)
-            .tried(),
-        ))
     }
 }

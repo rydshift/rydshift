@@ -317,7 +317,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // Any other type is parsed by its own `FromStr`: one of the program's, one generic
             // code is handed, and `bool`, `char` and `String`, whose records the runtime has.
             Some(
-                Type::Adt(_, _)
+                Type::Adt(..)
                 | Type::Parameter(_)
                 | Type::Projection { .. }
                 | Type::Bool

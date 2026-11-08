@@ -10,6 +10,16 @@ public protocol ToOwnedWitness {
     static func borrow(_ owned: Owned) -> Value
 }
 
+/// The `Borrow` of what a `ToOwned` witness makes, required by Rust's `ToOwned::Owned`.
+public enum OwnedBorrow<Owning: ToOwnedWitness>: BorrowWitness {
+    public typealias Value = Owning.Owned
+    public typealias Borrowed = Owning.Value
+
+    public static func borrow(_ value: Owning.Owned) -> Owning.Value {
+        Owning.borrow(value)
+    }
+}
+
 /// `impl<T: Clone> ToOwned for T`: a clone, which a borrow of is the value.
 public enum OwnedClone<Cloning: CloneWitness>: ToOwnedWitness {
     public typealias Value = Cloning.Value

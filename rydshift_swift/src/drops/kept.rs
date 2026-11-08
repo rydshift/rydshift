@@ -4,8 +4,8 @@
 //! a closure made there, which calls the impl's `drop` at them, and its `_drop` calls that.
 
 use rydshift_ir::adt::Adt;
-use rydshift_ir::call::Proof;
-use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::call::{ConstArgument, Proof};
+use rydshift_ir::generics::{GenericParamId, GenericParamKind};
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -41,7 +41,7 @@ impl SwiftCodegen<'_> {
         param: &GenericParamId,
         span: SpanId,
     ) -> Option<GenericParamId> {
-        let found = if let Type::Adt(_, declared) = &implementation.self_ty {
+        let found = if let Type::Adt(_, declared, _) = &implementation.self_ty {
             declared
                 .iter()
                 .position(|ty| *ty == Type::Parameter(param.clone()))
@@ -59,6 +59,39 @@ impl SwiftCodegen<'_> {
         Some(own.id.clone())
     }
 
+    /// The const parameter of `adt` that the const parameter `param` of its destructor impl
+    /// stands for.
+    pub(super) fn destructor_const_param(
+        &self,
+        adt: &Adt,
+        implementation: &Impl,
+        param: &GenericParamId,
+        span: SpanId,
+    ) -> Option<GenericParamId> {
+        let found = if let Type::Adt(_, _, declared) = &implementation.self_ty {
+            declared
+                .iter()
+                .position(|argument| *argument == ConstArgument::Parameter(param.clone()))
+                .and_then(|position| {
+                    adt.generics
+                        .params
+                        .iter()
+                        .filter(|own| matches!(own.kind, GenericParamKind::Const(_)))
+                        .nth(position)
+                })
+        } else {
+            None
+        };
+        let Some(own) = found else {
+            self.error(
+                span,
+                "rydshift: a destructor's impl of a const parameter its type does not take",
+            );
+            return None;
+        };
+        Some(own.id.clone())
+    }
+
     /// The type of the destructor a value of `adt`, whose impl is `implementation`, keeps: a
     /// function of a `&mut` of the value. The closure captures the glue types its impl needs where
     /// the value is built.
@@ -68,6 +101,19 @@ impl SwiftCodegen<'_> {
             type_params(&adt.generics)
                 .map(|param| Type::Parameter(param.id.clone()))
                 .collect(),
+            Box::new(
+                adt.generics
+                    .params
+                    .iter()
+                    .filter(|param| {
+                        matches!(
+                            param.kind,
+                            rydshift_ir::generics::GenericParamKind::Const(_)
+                        )
+                    })
+                    .map(|param| ConstArgument::Parameter(param.id.clone()))
+                    .collect(),
+            ),
         );
         Some(SwiftType::Function {
             params: vec![Runtime::MutRef.ty(vec![self.swift_type(&own, Some(span))?])],
@@ -86,7 +132,7 @@ impl SwiftCodegen<'_> {
         proofs: &[Proof],
         span: SpanId,
     ) -> Option<Option<Argument>> {
-        let Type::Adt(symbol, arguments) = ty else {
+        let Type::Adt(symbol, arguments, const_arguments) = ty else {
             return Some(None);
         };
         let Some(adt) = self.context.index.adt(*symbol) else {
@@ -138,6 +184,33 @@ impl SwiftCodegen<'_> {
         };
         for proof in selected {
             witness_arguments.push(self.witness_type(proof, span)?);
+        }
+        for param in implementation
+            .generics
+            .params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
+        {
+            let own = self.destructor_const_param(adt, implementation, &param.id, span)?;
+            let position = adt
+                .generics
+                .params
+                .iter()
+                .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
+                .position(|param| param.id == own);
+            let Some(argument) = position.and_then(|position| const_arguments.get(position)) else {
+                self.error(
+                    span,
+                    "rydshift: a value lacks a const argument of its destructor impl",
+                );
+                return None;
+            };
+            let mut kind = self.const_argument_kinds(std::slice::from_ref(argument), span)?;
+            let Some(kind) = kind.pop() else {
+                self.error(span, "rydshift: a destructor's const argument has no kind");
+                return None;
+            };
+            witness_arguments.push(kind);
         }
         let params = vec![(
             "place".to_owned(),

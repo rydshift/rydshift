@@ -179,7 +179,7 @@ fn hasher_state(ty: &Type) -> Option<(RuntimeValue, &Type)> {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Std(_, _) => None,
@@ -218,7 +218,7 @@ fn owned_items(ty: &Type) -> Option<OwnedItems> {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Std(_, _) => return None,

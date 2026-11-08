@@ -48,5 +48,6 @@ export {
 	fromStr,
 	FromStrChar as FromStr,
 	fromU8,
+	tryIntoInteger,
 	tryFromU32,
 } from "../convert.ts";

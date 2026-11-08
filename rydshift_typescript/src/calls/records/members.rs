@@ -20,6 +20,15 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::Future) => Some(TraitRecordMember::Future.as_str().to_string()),
             TraitId::Std(StdTrait::Any) => Some(TraitRecordMember::Any.as_str().to_string()),
             TraitId::Std(StdTrait::Hasher) => Some(TraitRecordMember::Hasher.as_str().to_string()),
+            TraitId::Std(StdTrait::Iterator) => {
+                Some(IteratorSupertrait::Iterator.as_str().to_string())
+            }
+            TraitId::Std(StdTrait::DoubleEndedIterator) => {
+                Some(IteratorSupertrait::DoubleEnded.as_str().to_string())
+            }
+            TraitId::Std(StdTrait::ExactSizeIterator) => {
+                Some(IteratorSupertrait::ExactSize.as_str().to_string())
+            }
             TraitId::Std(
                 StdTrait::Clone
                 | StdTrait::Copy
@@ -33,7 +42,6 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Default
                 | StdTrait::StructuralPartialEq
                 | StdTrait::TrivialClone
-                | StdTrait::Iterator
                 | StdTrait::Sized
                 | StdTrait::MetaSized
                 | StdTrait::Send
@@ -66,8 +74,6 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::View(_)
                 | StdTrait::ToString
                 | StdTrait::ToOwned
-                | StdTrait::DoubleEndedIterator
-                | StdTrait::ExactSizeIterator
                 | StdTrait::Sum
                 | StdTrait::Product
                 | StdTrait::Extend

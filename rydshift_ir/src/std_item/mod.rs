@@ -182,6 +182,8 @@ pub enum StdType {
     /// `string::FromUtf8Error`: the bytes that are not UTF-8, and where they stop being.
     FromUtf8Error,
     TryFromIntError,
+    /// `char::TryFromCharError`: a `char` outside an integer type's range.
+    TryFromCharError,
     /// `char::CharTryFromError`: a `u32` that is no `char`.
     CharTryFromError,
     Duration,

@@ -144,7 +144,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Std(_, _) => {
@@ -181,6 +181,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::ExitCode
                 | StdType::Utf8Error
                 | StdType::TryFromIntError
+                | StdType::TryFromCharError
                 | StdType::CharTryFromError,
                 _,
             ) => true,
@@ -193,7 +194,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .iter()
                 .all(|argument| self.identity_clone(argument)),
             // A value that stays in the island is cloned there, as its impl says.
-            Type::Adt(symbol, _) => {
+            Type::Adt(symbol, _, _) => {
                 self.index
                     .adt(*symbol)
                     .and_then(Adt::fields)

@@ -163,6 +163,11 @@ impl SwiftCodegen<'_> {
             (ViewTrait::AsRef | ViewTrait::Borrow, Viewed::Contents) => "Contents",
             (ViewTrait::AsMut | ViewTrait::BorrowMut, Viewed::Elements) => "AsMutSlice",
             (ViewTrait::AsMut | ViewTrait::BorrowMut, Viewed::Text) => "AsMutStr",
+            (ViewTrait::AsMut | ViewTrait::BorrowMut, Viewed::Contents)
+                if runtime == Runtime::Box =>
+            {
+                "Contents"
+            }
             (ViewTrait::Borrow | ViewTrait::AsMut | ViewTrait::BorrowMut, Viewed::Bytes)
             | (ViewTrait::AsMut | ViewTrait::BorrowMut, Viewed::Contents) => return unsupported(),
         };

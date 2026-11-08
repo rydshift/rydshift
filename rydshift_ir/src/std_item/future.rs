@@ -13,6 +13,8 @@ pub enum FutureFunction {
     WakerWake,
     BoxPin,
     PinAsMut,
+    /// `Pin::as_ref`, `get_ref` and `into_ref`: the shared pin of what a pin's pointer reaches.
+    PinAsRef,
     ThreadYield,
     /// `future::ready`.
     Ready,
@@ -43,6 +45,9 @@ impl FutureFunction {
             "core::pin::Pin::as_mut"
             | "core::pin::Pin::get_mut"
             | "core::pin::Pin::get_unchecked_mut" => Some(Self::PinAsMut),
+            "core::pin::Pin::as_ref" | "core::pin::Pin::get_ref" | "core::pin::Pin::into_ref" => {
+                Some(Self::PinAsRef)
+            }
             "std::thread::functions::yield_now" => Some(Self::ThreadYield),
             "core::future::ready::ready" => Some(Self::Ready),
             "core::task::poll::Poll::is_ready" => Some(Self::PollIsReady),

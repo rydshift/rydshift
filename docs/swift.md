@@ -28,11 +28,11 @@ imports, and which the check compiles from each `--package` it is handed. A stru
 variants' fields are reached through its accessors (`_Variant_field`, and
 `_variant` and `_discriminant` of a value, `items/adts.rs`). A type whose fields name projections
 of its parameters is generic at each (`_Projected<index>`, `items/projected.rs`), as a drop glue
-enum is, its `_drop` handed the glue of each; an impl of no trait sees each as that parameter,
+enum is, its `_drop` handed the glue of each; an impl of no trait extends the type, constrained
+by same-type requirements where it selects concrete arguments, and sees each projection as that parameter,
 equal to its witness's where a bound proves it, and a trait impl's witness is generic at each
 its bounds do not prove, and at its glue, which a proof reads from the type it proves the trait
-of. An impl of no trait extends its
-type. A shared reference is the value it refers to, and a `&mut` of a place the runtime's
+of. A shared reference is the value it refers to, and a `&mut` of a place the runtime's
 `MutRef`, which reads and writes the place through closures that capture its variable
 (`body/references.rs`). A `&mut T` parameter whose borrow ends with the call (`Lending::Passed`)
 is Swift's `inout T`: one decision
@@ -44,7 +44,9 @@ part of it out makes a `MutRef` over a copy, which a `defer` writes back as the 
 unwinding included. A local `let r = &mut place` likewise names `place` directly while every use
 of `r` is through `*r` or forwarded immediately to another `inout`; storing, returning or otherwise
 using the reference keeps it a `MutRef`; a direct `let ref mut r = place` takes the same
-place-binding path as a destructuring pattern. `mem::swap`, `replace` and `take` hand such value places
+place-binding path as a destructuring pattern. Forwarding a local reference to a runtime object,
+including a trait-object iterator, hands the class reference itself as the `inout` place.
+`mem::swap`, `replace` and `take` hand such value places
 to the runtime as Swift `inout`. A slice hands its mutable view `inout`; a runtime object hands
 its class reference `inout`, so mutation still reaches the same object, and a body that names
 such a parameter through a reference names the object or the window itself, which is what a
@@ -52,6 +54,8 @@ such a parameter through a reference names the object or the window itself, whic
 projection, function value or existential hands its Swift value `inout`. Where
 two arguments of one call are places of one root Swift checks dynamically, each after the first
 goes through a temporary written back in a `do { defer }`, so their accesses do not overlap. A
+box's `AsMut` and `BorrowMut` witnesses lend a `MutRef` over the value held by the box, both for
+a direct call and when generic code is handed the witness.
 trait is a protocol whose `Value` is its `Self` and whose methods are static requirements taking the receiver first: the crate's own (`items/traits.rs`, its
 default methods an extension of the protocol, in which the witness of the trait's own bound
 is `Self`, and which drops a value of `Self` through the witness's `_dropValue`, a requirement
@@ -60,34 +64,70 @@ and an operator's `AddWitness`, of what it takes on its right and gives, `ops/Op
 a crate's `fmt::Write` its `FmtWriteWitness`, whose provided methods are Rust's defaults and
 whose formatter sink dispatches each string and character write through the impl,
 a compound assignment's the `AddAssigning` of its operator; a conversion's `FromWitness`,
-`IntoWitness` and `FromStrWitness`, `convert/`; a view's `AsRefWitness`, `BorrowWitness` and
+`IntoWitness` and `FromStrWitness`, `convert/`, with standard parsing witnesses for integers,
+floats, `bool`, `char`, `String` and nonzero integers, and owned conversion witnesses for strings,
+byte vectors, boxes, boxed slices, options, a `Vec` of a deque or a heap, an `io::Error` of its
+kind and an `ExitCode` of a byte; the compiler's own `Copy` of a closure, a
+function or `!` the runtime's `Copied`; a view's `AsRefWitness`, `BorrowWitness` and
 `DerefWitness`, `borrow/Views.swift`; and `IntoIteratorWitness`, `FromIteratorWitness`,
 `SumWitness` and their kin, `iter/Iterables.swift` and `iter/Accumulations.swift`, each chosen
 in `witnesses/conversions.rs`); an impl's method that takes a place `inout` meets the runtime's
 requirement through a member that forwards to it, handed a `MutRef`'s place, or a copy of the
-object or window a `&mut` of a runtime object or a slice is (`items/standard.rs`). Each type
-parameter and associated
-type of a trait is an associated type of its protocol, and so is the witness of each bound the
+object or window a `&mut` of a runtime object or a slice is (`items/standard.rs`). Each type parameter and associated
+type of a trait is an associated type of its protocol, retaining a default the Rust trait gives.
+A user associated type carries its symbol identity in Swift, and a colliding trait type parameter
+is renamed, so Rust names may coincide with generated `Value` and bound members. Each is also the
+witness of each bound the
 trait or an associated type declares that is no marker (`Bound<index>`, `<Name>Bound<index>`,
 `witnesses/associated.rs`), which each impl's witness names from the impl's proofs, so a
-supertrait a bound hands on is reached through them (`Witness0.Bound2`); a value of an
-associated type is dropped by its witness's `_drop<Name>`, and an associated constant is a
+supertrait a bound hands on is reached through them (`Witness0.Bound2`), including an `Ord`
+associated type's `PartialOrd` comparison witness; a value of an
+associated type reached through a user supertrait likewise uses that supertrait's bound witness;
+a value of an associated type is dropped by its witness's `_drop<Name>`, and an associated constant is a
 static function of each witness, evaluated where it is read. A `dyn Trait` of the crate's is
 an existential of the `Object_<Trait>` protocol beside its witness protocol
 (`items/objects/`). `Dyn_<Trait>` contains witness-generic `Boxed`, `Placed` and `Lent`
 conformers, which hold the value and its drop glue and call the impl witness directly, without
-a closure per method. The object protocol refines each crate supertrait's object protocol, so
+a closure per method; a boxed function pointer uses the same conformer. The object protocol refines each crate supertrait's object protocol, so
 Swift performs an upcast itself; its requirements include formatting and `Any` where those are
-supertraits. An object of one of the standard library's traits is the runtime's (`DynDisplay`, `DynError`, `DynHasher`, `DynAuto`,
+direct or transitive supertraits. An object of one of the standard library's traits is the runtime's (`DynDebug`, `DynDisplay`, the other six formatting objects, `DynError`, `DynHasher`, `DynAuto`,
 `items/objects/standard.rs`, a `dyn Any` the runtime's `DynAny`, which an `Any` supertrait is
 held as and downcasts by the identity of its type (rustc's `TypeId` hash, a caseless enum of the
 module per type, `witnesses/names.rs`; `&'static str`'s and `String`'s, the payloads the runtime
 makes, are handed the runtime in the program's standard-library table), `items/objects/any.rs`,
-and a `dyn Iterator`
-the runtime's `Iter` of its items); one held in the last field of a struct of the crate's makes
+each with the drop glue of a value it owns, and a `dyn Iterator`
+the runtime's `Iter` of its items, whether boxed, borrowed mutably or shared, or held by an
+`Rc` alone or in a `RefCell`, whose allocation and borrow flag remain shared). Calling
+`Any::type_id` on another standard trait object dispatches statically and identifies that object
+type rather than its concrete value. One held in the last field of a struct of the crate's makes
 the struct again around it (`items/objects/fields.rs`), and a `self: Box<Self>` method is handed
-the box it was made of. Associated types fixed by the object are primary associated types of
-its protocol, and its `Witness` is the impl generic code is handed. An `Rc`
+the box it was made of. A pin is what it pins, so a method taking `Pin<&mut Self>`, `Pin<&Self>`
+or `Pin<Box<Self>>` is held as one taking the pointer it pins. A mutable projection of a
+`Pin<Box<T>>` is a `MutRef` over the box's value, so writes keep the box as their place. An object of a trait with
+associated types names each by the name the trait's protocol gives it, which the object's own
+witness declares; a type parameter of the trait is a primary associated type of the object
+protocol too, before them, so `dyn Convert<u64>` is `any Object_Convert<Swift.UInt64>`. A
+`self: Rc<Self>` or `self: Arc<Self>` method is a requirement generic at the object's `Rc`, which
+the call hands first and consumes, and of which the conformer hands the impl an `Rc` of the value
+sharing its counts (`Rc.handedOn`, `lang/Unsized.swift`). A concrete value converted to `Box<dyn Error>` carries the `Error` proof
+the standard conversion requires; text takes the standard library's dedicated error path. Calls
+of `Error::source` through `Box` and `Arc` use the held error's witness, including when a box
+holds a concrete error or an `Arc` holds an erased one.
+Upcasting a user trait object to its `Debug` or `Display` supertrait makes the corresponding
+runtime object from the vtable's formatting entry and retains the owned object's drop entry.
+Upcasting a `dyn Error` to either formatting supertrait does the same from the runtime error
+object's `Debug` or `Display` witness. An upcast held by an `Rc` makes the supertrait object
+through the same allocation and counts, retaining the source object's drop entry where the
+supertrait is a formatting object.
+An `Iterator` supertrait adds its fixed `Item` and borrowed and owning iterator views to the
+object protocol. Direct iterator calls and upcasts use those views and the impl's inherited
+iterator witness.
+Associated types fixed by the object are primary associated types of
+its protocol, including the fixed type parameters and associated types of a user supertrait;
+one declared with `where Self: Sized` is absent from the object as Rust requires,
+and its `Witness` is the impl generic code is handed. A method requiring `Self: Sized` is absent
+from the object's vtable, while its full trait witness supplies an unreachable implementation so
+generic code using the object-safe part of the bound can still accept the object. An `Rc`
 of one (`Rc<dyn T>`, `Rc<RefCell<dyn T>>`) is the runtime's `unsized`, which shares the counts
 of the allocation it was made of and the borrows of its cell (`lang/Unsized.swift`). A const
 parameter is none of Swift's: a type keeps none, and a function of a module or of a type's own
@@ -107,12 +147,16 @@ each and is missing where any is.
 `size_of`, `align_of`, their `*_val` forms, and `Layout::new` read these layouts directly:
 concrete queries use rustc's known answer and generic queries read the handed layout type. A
 trait object retains the concrete `RustLayout` from its unsizing coercion for dynamic `*_val`
-queries; `offset_of!` remains the constant rustc resolves. A trait impl's witness is generic at
-each one its record is handed, which a proof's site gives, and at the drop glue of each type
+queries; `offset_of!` remains the constant rustc resolves. Every `Need` in generated code is lowered inside the function,
+witness or member scope whose classified requirements supply it; meeting one outside such a
+scope is an internal error. A trait impl's witness is generic at each one its record is handed,
+which a proof's site gives; a direct call carries those before the selected function's layouts
+and its trait method's requirements. The witness is also generic at the drop glue of each type
 parameter whose values it may drop (`DropGlue`, `drops/glues.rs`), as a protocol's requirement
 takes no more than its own, and at a type of each const parameter of its impl (`ConstValue`,
-a caseless enum of the module per constant a proof names, `items/consts.rs`); a destructor's is
-refused. What a trait method's own type parameters build that an impl's method or its default
+a caseless enum of the module per scalar or structural constant a proof names,
+`items/consts.rs`). Functions and a type's `_drop` take those kinds as metatypes, so a const
+parameter can be read, handed on to another witness, or handed to its destructor. What a trait method's own type parameters build that an impl's method or its default
 sorts by, each call of the method hands after the witnesses of its bounds, by requirement,
 member and default alike (`Required<index>`, `layouts/required.rs`), and a direct call of the
 member hands it from its site after what the function itself needs. A trait method's own type parameters whose values it may drop are handed their drops
@@ -126,9 +170,15 @@ returns the mutable object, the overload returns a `MutRef` that reads it and tr
 replacement into it. A slice mismatch is adapted between that generic `MutRef<ArraySlice>` and
 the runtime's mutable window, in both directions (`items/lent.rs`, `slice/MutSlice.swift`).
 A function generic code is handed as a value is a closure that hands it what the call chose
-(`generics/values.rs`), and an inherent impl at given types extends the type, each function
+(`generics/values.rs`), as is a function of a constrained inherent impl (`body/closures.rs`). A
+callable parameter of an impl or trait is its Swift function signature where it owns no drop
+glue, and otherwise the runtime's `Owning`, which runs the captured values' Rust drop glue when
+the callable is consumed. Bounds and proof slots stay aligned even where a callable or concrete
+bound emits no Swift witness. An inherent impl at given types extends the type, each function
 declaring the impl's type parameters the type does not hold in their places, which the type the
-call names gives (`items/inherent.rs`); a value naming one of its functions is named at that same
+call names gives. An impl at selected const arguments uses unique private member names because
+Swift erases those arguments, and each call names the member of the impl Rust selected
+(`items/inherent.rs`, `index.rs`); a value naming one of its functions is named at that same
 concrete type, and is wrapped when its Rust reference parameter is Swift `inout`. The resolver
 represents every tracked, generic or trait function value with the call or trait metadata its
 lowering needs; meeting one as an unannotated item is an internal diagnostic. A standard-library
@@ -141,16 +191,21 @@ transfers a replacement back into the lent object when the call ends. A function
 generic bound is a protocol of Swift's calls the constrained function directly: the concrete type
 already conforms, and no Rust witness argument is needed. A closure handed by shared or mutable
 reference to a function's callable type parameter is first represented with its borrowed
-ownership, then wrapped to accept the caller locations generic calls carry. What a projection a type holds gives is dropped by the glue the type is handed for it, whatever trait the projection is of. `PhantomData`'s `Debug` writes the name of the type
-it marks, which a caseless enum of the module gives (`witnesses/names.rs`).
+ownership, then wrapped to accept the caller locations generic calls carry. What a projection a type holds gives is dropped by the glue the type is handed for it, whatever
+trait the projection is of. `PhantomData`'s `Debug` writes the name of the type it marks, which a
+caseless enum of the module gives (`witnesses/names.rs`).
 When a generic type holds a parameter bounded by a function trait, its `_drop` sees that
 parameter as the same runtime `Owning` used by its methods and drops the closure's captures.
 An explicit bound by `Drop` hands no separate witness: the generic value's ordinary drop-glue
 parameter performs the drop.
+A standard error whose `source` is always `None`, including thread-local and channel errors,
+uses the runtime's `Sourceless` witness over its standard `Debug` and `Display` witnesses.
 A trait impl is its witness, a caseless enum named for the impl's place among its module's
 impls (`impl0`, renumbered where an item of the module has the name) that
 conforms to the protocol, generic at the impl's type parameters and the witnesses of its
-bounds (`items/impls.rs`), whose methods are named as the protocol names them
+bounds (`items/impls.rs`); a type parameter named like an associated type takes a private
+generated name in that witness, leaving the associated type's protocol name intact. Its methods
+are named as the protocol names them
 (`partialCmp`). Generic code is handed the witness of each bound on a type parameter or a
 projection that is no marker, as a bound on any other type is proved where it is written
 (`generics.rs`'s `witnessed`): a type parameter `Witness<index>` that conforms to the bound's protocol,
@@ -160,7 +215,8 @@ the proof's types and nested proofs, or the runtime's, a generic one at the witn
 nested proofs select (`Vec<Swift.Int32>.Debug<Integer<Swift.Int32>.Debug>`). A tuple's are
 structs over a type pack of its fields' witnesses (`lang/Tuples.swift`: `TupleDebug`,
 `TuplePartialOrd`), since a Swift enum cannot declare one, and an `Option`'s the runtime's
-`Option<T>`. A vector's, array's, or deque's `IndexMut<usize>` witness lends a scalar element
+`Option<T>`; a vector's `Clone` witness is also handed its elements' drop glue where a later
+clone that panics must drop those already made. A vector's, array's, or deque's `IndexMut<usize>` witness lends a scalar element
 through `MutRef`, while an element represented by a runtime object is lent as that object itself.
 Vector, array, and slice range witnesses use the selected `RangeBounds` witness and lend a
 `MutSlice`; their shared witnesses return an `ArraySlice`. The `str` and `String` range witnesses
@@ -172,6 +228,16 @@ the pointer they pin; cell and lock guards lend the place they guard. A `DerefMu
 bound whose associated target remains generic carries its mutable-borrow representation as the
 witness's unconstrained `Lent` associated type (`witnesses/places.rs`,
 `witnesses/associated.rs`).
+A `ToString` witness is the standard blanket impl at the `Display` proof trait
+selection necessarily nests. Repeated bounds naming the same supertrait use the first witness
+slot, since Rust coherence makes every route select the same impl. A `BuildHasher` witness calls its associated hasher `Hashing`, so
+Rust's `Hasher` projects as that witness's `Value`, and an equality fixing it constrains the
+same type; its declared `Hasher` bound is the `Hashing` witness itself. Generic code using that
+projection is handed its drop glue. The `Borrow` bound of `ToOwned::Owned` is the runtime's
+`OwnedBorrow` adapter over the same `ToOwned` witness. An impl of `ToOwned` of the crate's
+forwards the runtime's cleanup overload to its Rust method, whose translated body already
+performs Rust's unwind cleanup, and borrows its owned value through that declared `Borrow`
+proof, propagating a panic from the impl.
 A `for` loop (`body/loops/`) is Swift's own over an array's or a vector's
 elements, a loop over the integers of a range the runtime's `Integer` steps, or one over what
 an iterator's `next` gives: the impl's of an iterator of the crate's or a bound's, and
@@ -204,7 +270,11 @@ drops a value it steps or makes one of through `_dropValue` (`IteratingAs` by th
 `_dropItem` lets Rust's default `nth`, `count` and `last` drop what they pass over, the holders forwarding `count`, `last`, `fold`,
 `try_fold` and `for_each` to it, so the runtime's consumers call an impl's own where Rust's do,
 a `&mut` of a standard one that a method takes by
-value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`, and what is only
+value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`; a box or a `&mut` of
+another iterator handed to generic code is witnessed by `Box.Iterator` or `MutRef.Iterator`,
+which hand what Rust's impls forward to the reached iterator's impl and run Rust's defaults for
+the rest (`witnesses/iterators.rs`), and a `dyn Iterator`'s own impl is the runtime's
+`IteratingAs` of its `Iter`; and what is only
 `IntoIterator` is made one as its impl makes it (`receivers.rs`); `collect` gathers into the standard
 library's types (`collect.rs`), and `sum` and `product` into numbers, durations and options and
 results of any type that is `Sum` or `Product`, nested or of the crate's, whose own impl the
@@ -294,11 +364,10 @@ or of a type's own impl is handed, after its witnesses, the drop glue of each ty
 whose values it may drop, as a witness is: a type parameter of the runtime's `DropGlue`
 (`DropT: DropGlue`, `DropT.Value == T`) and its metatype (`_ dropT: DropT.Type`), which its drops
 call (`DropT.drop(value)`), so it can hand its own glue on to a witness it names; and so is a
-destructor, by its type's `_drop`. In a trait's default, `Self` drops through the trait's glue
-enum beside its protocol (`<Trait>_Glue<Self>`, which calls the witness's `_dropValue`), and each
-trait type parameter drops through its own `<Trait>_<Parameter>_Glue<Self>` and witness
-requirement; any
-other trait's method is handed none, but a crate's `Sum::sum`, `Product::product`,
+destructor, by its type's `_drop`, after the const kinds of the dropped ADT instantiation. In a trait's default, `Self` drops through the trait's glue
+enum beside its protocol (`<Trait>_Glue<Self>`, which calls the witness's `_dropValue`), and a
+trait type parameter through its own glue enum, which calls the witness's drop requirement for
+that associated type; any other trait's method is handed none, but a crate's `Sum::sum`, `Product::product`,
 `FromIterator::from_iter` and `Extend::extend` drop the iterator or the iterable they take
 through the witness of its bound (`IteratedGlue`, `IntoIteratedGlue`,
 `drops/glues.rs::iterated_glues`), and a parameter of a protocol of Swift's needs none. It is
@@ -419,7 +488,8 @@ suspension is lifted in that holder, whose active unwind handler drops it when t
 cancelled (`body/operands.rs`). A value
 the standard library takes as `impl RangeBounds` that is no range of the runtime's is its
 `RangeView`, asked its ends as Rust's are and dropped once they are checked, as `slice::range`
-drops what it takes (`ops/RangeView.swift`). An adapter Rust's `Clone` clones the closure of
+drops what it takes (`ops/RangeView.swift`). A crate impl that writes `contains` dispatches to
+that method with the same comparison witnesses the default receives. An adapter Rust's `Clone` clones the closure of
 keeps a closure its clone makes again as its `Owning`, so its clone makes the closure again too. A function of the crate's taken as a value is
 the function, a method of a trait the member of the witness its proof selects
 (`calls/functions/`), and a constructor a closure that builds the variant (`body/adts.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
@@ -548,8 +618,9 @@ runtime's future of it, `RydshiftApple`'s `awaiting` over an async closure that 
 and converts what it gives, and a Rust future a binding is handed, or a closure it is handed
 gives, is the runtime's future of it, one of the crate's polled through its witness
 (`host/future.rs`). A trait that stands for a protocol
-of Swift's (`adapter = ..`) is a protocol of only what makes an adapter (`_adapt`), and each impl's
-witness has its adapter, an `NSObject` subclass of the main actor's that holds the impl's value,
+of Swift's (`adapter = ..`) is a protocol of its generic parameters and witnessed supertraits,
+beside what makes an adapter (`_adapt`), and each impl's witness names those members and has its
+adapter, an `NSObject` subclass of the main actor's that holds the impl's value,
 drops it in its `isolated deinit`, and has a method for each requirement the impl writes and
 none other, each an entry through `Boundary` (`host/adapter.rs`, `host/requirement.rs`). A trait
 that stands for a protocol a type conforms to itself (`protocol = ..`, SwiftUI's `View`) has no

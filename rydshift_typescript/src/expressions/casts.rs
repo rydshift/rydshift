@@ -50,7 +50,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Std(_, _) => {
@@ -75,6 +75,18 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(source) = self.cast_source(from, span) else {
             return self.js.undefined();
         };
+        if source == CastSource::Char
+            && let Type::Int(int) = to
+        {
+            let converted = self.js.call(
+                self.int_method(*int, IntMethod::TryCast),
+                [value, self.js.string(source.as_str())],
+            );
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Char, CharMethod::TryIntoInteger.as_str()),
+                [converted],
+            );
+        }
         match to {
             Type::Int(int) => self.js.call(
                 self.int_method(*int, IntMethod::TryCast),
@@ -97,7 +109,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Std(_, _) => self.rejected(
@@ -184,7 +196,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | Type::Function { .. }
                     | Type::TraitObject(_)
                     | Type::Host(_)
-                    | Type::Adt(_, _)
+                    | Type::Adt(..)
                     | Type::Std(_, _)
                     | Type::Parameter(_)
                     | Type::Projection { .. } => None,
@@ -238,7 +250,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.cast(address, &Type::Int(IntType::Usize), to, span);
         }
         // An enum is cast through its discriminant, a value of its `repr`.
-        if matches!(from.peel_references(), Type::Adt(_, _)) {
+        if matches!(from.peel_references(), Type::Adt(..)) {
             return match self.discriminant(value, from, span) {
                 Some((discriminant, int)) => self.cast(discriminant, &Type::Int(int), to, span),
                 None => self.js.undefined(),
@@ -301,7 +313,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | Type::Function { .. }
                     | Type::TraitObject(_)
                     | Type::Host(_)
-                    | Type::Adt(_, _)
+                    | Type::Adt(..)
                     | Type::Std(_, _)
                     | Type::Parameter(_)
                     | Type::Projection { .. } => self
@@ -336,7 +348,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Std(_, _) => {

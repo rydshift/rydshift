@@ -25,7 +25,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The type of the discriminants of `ty`, an enum of the crate or a reference to one.
     pub(crate) fn discriminant_type(&self, ty: &Type) -> Option<IntType> {
-        let Type::Adt(symbol, _) = ty.peel_references() else {
+        let Type::Adt(symbol, _, _) = ty.peel_references() else {
             return None;
         };
         let fields = self.built_fields(self.index.adt(*symbol)?)?;
@@ -41,7 +41,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<(JsExpression<'a>, IntType)> {
         let js = &self.js;
-        let Type::Adt(symbol, _) = ty.peel_references() else {
+        let Type::Adt(symbol, _, _) = ty.peel_references() else {
             self.error(span, "rydshift: discriminant query on a non-enum");
             return None;
         };

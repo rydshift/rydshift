@@ -5,19 +5,20 @@ use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::item::{CallerKind, RequirementCaller};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::Type;
 
 use super::{object_method_name, param};
 use crate::SwiftCodegen;
 use crate::body::locations::CALLER;
 use crate::drops::glues::{VALUE, drops_self};
+use crate::generics::own_bound;
 use crate::items::inout::requirement_place;
 use crate::items::objects::WITNESS;
-use crate::items::objects::shape::{ObjectShape, Receiver, fixing};
+use crate::items::objects::shape::{ObjectShape, Receiver, fixing, opened_object};
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Generic, Relation, Requirement, Statement,
-    Type as SwiftType,
+    Declaration, Expression, Function as SwiftFunction, Generic, Literal, Relation, Requirement,
+    Statement, Type as SwiftType,
 };
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -31,22 +32,15 @@ impl<'ir> SwiftCodegen<'ir> {
             return None;
         };
         let protocol = self.witness_protocol(TraitId::User(shape.symbol), place)?;
-        let opened = (0_u32..)
-            .zip(&shape.associated)
-            .map(|(index, associated)| {
-                let parameter = GenericParamId {
-                    index,
-                    name: associated_generic(index),
-                    is_self: false,
-                };
-                (associated.id.clone(), Type::Parameter(parameter))
+        let opened = opened_object(shape.symbol, &shape.associated, |index, _| {
+            Type::Parameter(GenericParamId {
+                index: 0,
+                name: associated_generic_usize(index),
+                is_self: false,
             })
-            .collect::<Vec<_>>();
-        let object = self.object_type_of(shape.symbol, &opened, span)?;
-        let dynamic = Type::TraitObject(TraitObject {
-            trait_id: TraitId::User(shape.symbol),
-            associated: opened.clone(),
         });
+        let object = self.object_type_of(&opened, span)?;
+        let dynamic = Type::TraitObject(Box::new(opened.clone()));
         let trait_name = self.symbol_name(shape.symbol)?;
         let mut members = vec![Declaration::TypeAlias {
             name: VALUE.to_owned(),
@@ -84,13 +78,25 @@ impl<'ir> SwiftCodegen<'ir> {
                     Type::Std(StdType::Box, vec![dynamic.clone()]),
                     Expression::name("param0").member("value"),
                 ),
+                Receiver::Counted => (
+                    Type::Std(StdType::Rc, vec![dynamic.clone()]),
+                    Expression::name("param0").member("value"),
+                ),
             };
             let mut params = vec![param("param0", self.swift_type(&receiver, span)?)];
-            let mut arguments = Vec::new();
+            let mut arguments = match method.receiver {
+                Receiver::Counted => vec![Expression::name("param0")],
+                Receiver::Shared | Receiver::Mutable | Receiver::Boxed => Vec::new(),
+            };
             for (position, ty) in method.method.params.iter().enumerate().skip(1) {
                 let name = format!("param{position}");
                 let passed = requirement_place(method.method, position);
-                let fixed = fixing(passed.unwrap_or(ty), shape.symbol, &opened);
+                let fixed = fixing(
+                    passed.unwrap_or(ty),
+                    shape.symbol,
+                    &shape.associated,
+                    &opened,
+                );
                 let mut parameter = param(
                     &name,
                     if passed.is_some() {
@@ -118,8 +124,15 @@ impl<'ir> SwiftCodegen<'ir> {
                 generics: Vec::new(),
                 params,
                 throws: Some(panics()),
-                output: self
-                    .swift_type(&fixing(&method.method.output, shape.symbol, &opened), span)?,
+                output: self.swift_type(
+                    &fixing(
+                        &method.method.output,
+                        shape.symbol,
+                        &shape.associated,
+                        &opened,
+                    ),
+                    span,
+                )?,
                 requirements: Vec::new(),
                 body: Some(vec![Statement::Return(Some(
                     held.member(&object_method_name(&trait_name, &method.name))
@@ -134,6 +147,16 @@ impl<'ir> SwiftCodegen<'ir> {
             )?);
             members.push(declared);
         }
+        let trait_item = self.context.index.trait_item(shape.symbol)?;
+        let own = own_bound(trait_item)?;
+        let omitted = self.trait_scoped(trait_item, own, || {
+            shape
+                .omitted_methods
+                .iter()
+                .map(|method| self.omitted_object_method(method, trait_item))
+                .collect::<Option<Vec<_>>>()
+        })?;
+        members.extend(omitted);
         if self
             .context
             .index
@@ -150,6 +173,27 @@ impl<'ir> SwiftCodegen<'ir> {
             requirements,
             members,
         })
+    }
+
+    /// A method excluded from a Rust trait object's vtable still has to meet the full Swift
+    /// witness protocol. Rust permits the object only when the method requires `Self: Sized`, so
+    /// this body cannot be reached by a well-typed Rust program.
+    fn omitted_object_method(
+        &self,
+        method: &'ir rydshift_ir::item::TraitMethod,
+        trait_item: &'ir rydshift_ir::item::Trait,
+    ) -> Option<Declaration> {
+        let Declaration::Function(mut function) = self.requirement(method, trait_item)? else {
+            return None;
+        };
+        function.body = Some(vec![Statement::Expression(
+            Expression::path("Swift", &["fatalError"]).call(vec![Expression::Literal(
+                Literal::String(
+                    "a Self: Sized method called through a trait object's witness".to_owned(),
+                ),
+            )]),
+        )]);
+        Some(Declaration::Function(function))
     }
 }
 
@@ -179,10 +223,6 @@ fn witness_generics(shape: &ObjectShape<'_>) -> (Vec<Generic>, Vec<Requirement>)
         }
     }
     (generics, requirements)
-}
-
-fn associated_generic(index: u32) -> String {
-    format!("ObjectAssociated{index}")
 }
 
 fn associated_generic_usize(index: usize) -> String {

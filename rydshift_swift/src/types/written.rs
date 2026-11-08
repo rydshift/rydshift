@@ -12,7 +12,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::threads::threaded;
-use super::{float, integer, parameter, runtime_future_output, stepped, yielded};
+use super::{changed_in_place, float, integer, parameter, runtime_future_output, stepped, yielded};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 impl SwiftCodegen<'_> {
@@ -75,7 +75,7 @@ impl SwiftCodegen<'_> {
                 mutable: true,
                 pointee,
             } => Runtime::MutRef.ty(vec![self.swift_type(pointee, span)?]),
-            Type::Adt(_, arguments) => {
+            Type::Adt(_, arguments, _) => {
                 let Some(path) = self.context.index.type_path(self.context.krate, ty) else {
                     self.error_at(
                         span,
@@ -102,7 +102,7 @@ impl SwiftCodegen<'_> {
                 match erased {
                     Some(erased) => self.erased_type(&erased, span)?,
                     None => SwiftType::Named {
-                        path: vec![parameter(id)],
+                        path: vec![self.parameter_name(id)],
                         arguments: Vec::new(),
                     },
                 }
@@ -154,6 +154,7 @@ impl SwiftCodegen<'_> {
                 .collect::<Option<_>>()?),
             Type::Std(StdType::FmtError, _) => Runtime::FmtError.ty(Vec::new()),
             Type::Std(StdType::TryFromIntError, _) => Runtime::TryFromIntError.ty(Vec::new()),
+            Type::Std(StdType::TryFromCharError, _) => Runtime::TryFromCharError.ty(Vec::new()),
             Type::Std(StdType::ParseIntError, _) => Runtime::ParseIntError.ty(Vec::new()),
             Type::Std(StdType::BorrowError, _) => Runtime::BorrowError.ty(Vec::new()),
             Type::Std(StdType::BorrowMutError, _) => Runtime::BorrowMutError.ty(Vec::new()),

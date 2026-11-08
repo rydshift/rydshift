@@ -317,7 +317,7 @@ fn text_item(item: &Type) -> Option<&'static str> {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => None,
@@ -389,7 +389,7 @@ fn element_held(ty: &Type) -> Option<&Type> {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => None,
@@ -428,7 +428,7 @@ fn shared_string(ty: &Type) -> bool {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => false,
@@ -467,7 +467,7 @@ pub(crate) fn specializes_to_string(self_ty: &Type) -> Specialization {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Parameter(_)
             | Type::Projection { .. } => Specialization::None,
@@ -485,7 +485,7 @@ pub(crate) fn specializes_to_string(self_ty: &Type) -> Specialization {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => Specialization::Possible,

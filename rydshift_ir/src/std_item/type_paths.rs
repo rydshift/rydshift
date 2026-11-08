@@ -75,6 +75,9 @@ impl StdType {
             "core::str::error::Utf8Error" => Self::Utf8Error,
             "alloc::string::FromUtf8Error" => Self::FromUtf8Error,
             "core::num::error::TryFromIntError" => Self::TryFromIntError,
+            "core::char::TryFromCharError"
+            | "core::char::convert::TryFromCharError"
+            | "std::char::TryFromCharError" => Self::TryFromCharError,
             "core::num::nonzero::NonZero" => Self::NonZero,
             "core::char::convert::CharTryFromError" => Self::CharTryFromError,
             "core::time::Duration" => Self::Duration,

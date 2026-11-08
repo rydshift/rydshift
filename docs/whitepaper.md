@@ -267,7 +267,8 @@ one that keeps exact parity.
   record carries. A value of a type whose `Drop` impl has bounds keeps the records
   of them from where it is built, as a trait object keeps its vtable, so whatever
   drops it hands its destructor what the bounds give without knowing the type's
-  arguments. A part moves out on its own and what is left is dropped where the
+  arguments. The ADT type in the IR also carries its const arguments, and generated
+  glue hands those to a const-generic destructor. A part moves out on its own and what is left is dropped where the
   whole would have been: a field of a struct, of `Reverse` or an end of a range,
   the payload of an option, a result or a ready `Poll`, what a box in a part
   holds, a part of a temporary, and an element of an array, whose remaining

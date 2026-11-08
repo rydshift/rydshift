@@ -31,7 +31,7 @@ pub(super) fn glue_function_drops(ty: &Type) -> bool {
             | StdDrop::Ends
             | StdDrop::VacantKey => true,
         },
-        Type::Adt(_, _) | Type::Tuple(_) | Type::Array { .. } | Type::Slice(_) => true,
+        Type::Adt(..) | Type::Tuple(_) | Type::Array { .. } | Type::Slice(_) => true,
         Type::Unit
         | Type::Never
         | Type::Bool
@@ -65,7 +65,7 @@ fn collect_opaque(ty: &Type, found: &mut Vec<Type>) {
         }
         Type::Reference { pointee, .. } => collect_opaque(pointee, found),
         Type::Slice(element) | Type::Array { element, .. } => collect_opaque(element, found),
-        Type::Tuple(parts) | Type::Adt(_, parts) | Type::Std(_, parts) => {
+        Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
             for part in parts {
                 collect_opaque(part, found);
             }
@@ -87,6 +87,9 @@ fn collect_opaque(ty: &Type, found: &mut Vec<Type>) {
             }
         }
         Type::TraitObject(object) => {
+            for argument in &object.arguments {
+                collect_opaque(argument, found);
+            }
             for (_, associated) in &object.associated {
                 collect_opaque(associated, found);
             }

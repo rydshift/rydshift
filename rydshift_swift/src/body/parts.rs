@@ -375,7 +375,7 @@ impl Lowering<'_, '_> {
             Type::Std(StdType::BTreeEntry(EntryVariant::Entry), arguments) => {
                 Some(entry_parts(CollectionKind::BTreeMap, arguments, value))
             }
-            Type::Adt(symbol, arguments) => {
+            Type::Adt(symbol, arguments, _) => {
                 let Some((adt, fields)) = self
                     .module
                     .context

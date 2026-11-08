@@ -79,7 +79,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                     .collect(),
             }],
-            Type::Adt(symbol, arguments) => {
+            Type::Adt(symbol, arguments, _) => {
                 let Some(adt) = self.index.adt(*symbol) else {
                     return Vec::new();
                 };

@@ -16,8 +16,8 @@ use super::shims::located_overload;
 use super::{Member, Placed};
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
-use crate::generics::Protocol;
 use crate::generics::callables::{ErasedOf, erased};
+use crate::generics::{Protocol, type_params};
 use crate::items::projected::{projected_drop_parameter, projected_parameter};
 use crate::layouts::LayoutScope;
 use crate::runtime::Runtime;
@@ -48,6 +48,56 @@ impl<'ir> SwiftCodegen<'ir> {
         trait_id: TraitId,
         projections: usize,
     ) -> Option<Vec<Placed>> {
+        let renamed = self.impl_parameter_renames(implementation, trait_id);
+        let outer = self.renamed.replace(renamed);
+        let made = self.held_trait_impl_named(implementation, trait_id, projections);
+        self.renamed.replace(outer);
+        made
+    }
+
+    /// Names of an impl's parameters that would otherwise hide its trait's associated types.
+    fn impl_parameter_renames(
+        &self,
+        implementation: &Impl,
+        trait_id: TraitId,
+    ) -> Vec<(rydshift_ir::generics::GenericParamId, String)> {
+        let TraitId::User(symbol) = trait_id else {
+            return Vec::new();
+        };
+        let Some(trait_item) = self.context.index.trait_item(symbol) else {
+            return Vec::new();
+        };
+        let associated: Vec<String> = trait_item
+            .associated_types
+            .iter()
+            .filter_map(|declaration| self.associated_name(&declaration.id))
+            .collect();
+        let mut occupied: Vec<String> = type_params(&implementation.generics)
+            .map(|param| crate::types::parameter(&param.id))
+            .chain(associated.iter().cloned())
+            .collect();
+        let mut renamed = Vec::new();
+        for param in type_params(&implementation.generics) {
+            let name = crate::types::parameter(&param.id);
+            if !associated.contains(&name) {
+                continue;
+            }
+            let mut replacement = format!("_ImplParam{}", param.id.index);
+            while occupied.contains(&replacement) {
+                replacement.push('_');
+            }
+            occupied.push(replacement.clone());
+            renamed.push((param.id.clone(), replacement));
+        }
+        renamed
+    }
+
+    fn held_trait_impl_named(
+        &self,
+        implementation: &'ir Impl,
+        trait_id: TraitId,
+        projections: usize,
+    ) -> Option<Vec<Placed>> {
         let span = self.symbol_span(implementation.symbol);
         let Some(place) = span else {
             self.error_unplaced("rydshift: a trait impl with no place in the source");
@@ -65,16 +115,21 @@ impl<'ir> SwiftCodegen<'ir> {
             TraitId::Std(_) => None,
         };
         let conformance = trait_item.and_then(|trait_item| trait_item.host.as_ref());
-        // The protocol of a trait of the crate's has associated types and constants each impl
-        // names; that of a trait standing for a protocol of Swift's has none.
-        let declared = trait_item.filter(|trait_item| trait_item.host.is_none());
+        // A generated protocol leaves its associated members to each impl. An adapter trait uses
+        // the same members for its parameters and witnessed supertraits.
+        let declared = trait_item.filter(|trait_item| {
+            trait_item.host.as_ref().is_none_or(|host| {
+                matches!(host, HostProtocol::Swift(conformance) if conformance.kind == ConformanceKind::Adapter)
+            })
+        });
         if declared.is_none()
             && let Some(constant) = implementation.associated_constants.first()
         {
-            return self.unsupported(
-                self.symbol_span(constant.symbol).or(span),
-                "an associated constant of a trait impl",
+            self.error(
+                self.symbol_span(constant.symbol).unwrap_or(place),
+                "rydshift: a trait without generated declarations has an associated constant",
             );
+            return None;
         }
         if trait_id == TraitId::Std(StdTrait::Iterator)
             && let Some(function) = implementation
@@ -175,7 +230,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
             }
         }
-        let mut witnesses = self.type_parameters(&implementation.generics);
+        let mut witnesses = self.impl_scoped(implementation, || {
+            self.type_parameters(&implementation.generics)
+        });
         self.impl_scoped(implementation, || {
             self.bound_witnesses(&implementation.generics, 0, place, &mut witnesses)
         })?;

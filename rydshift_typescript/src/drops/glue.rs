@@ -7,6 +7,7 @@ mod standard;
 use std::collections::HashSet;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
+use rydshift_ir::call::ConstArgument;
 use rydshift_ir::expression::StdField;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
@@ -128,6 +129,14 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let glue = self.drop_glue(ty)?;
         let mut arguments = vec![value];
+        if let Type::Adt(symbol, _, const_arguments) = ty {
+            let span = self.symbol_span(*symbol)?;
+            arguments.extend(
+                const_arguments
+                    .iter()
+                    .map(|argument| self.const_argument(argument, span)),
+            );
+        }
         arguments.extend(self.mentioned_glue(ty));
         Some(
             self.js
@@ -234,6 +243,18 @@ impl<'a> TsCodegen<'_, 'a> {
             ty: Some(self.compile_type(ty)),
             optional: false,
         }];
+        if let Type::Adt(_, _, const_arguments) = ty {
+            params.extend(
+                const_arguments
+                    .iter()
+                    .enumerate()
+                    .map(|(index, argument)| JsParam {
+                        name: self.drop_const_name(argument, index),
+                        ty: None,
+                        optional: false,
+                    }),
+            );
+        }
         params.extend(
             handed
                 .into_iter()
@@ -266,7 +287,16 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         let read = || js.ident(value);
         match ty {
-            Type::Adt(symbol, arguments) => self.adt_drops(*symbol, arguments, value),
+            Type::Adt(symbol, arguments, const_arguments) => self.adt_drops(
+                *symbol,
+                arguments,
+                &const_arguments
+                    .iter()
+                    .enumerate()
+                    .map(|(index, argument)| self.drop_const_name(argument, index))
+                    .collect::<Vec<_>>(),
+                value,
+            ),
             Type::Tuple(fields) => self.continuing(
                 fields
                     .iter()
@@ -293,6 +323,16 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_) => Vec::new(),
+        }
+    }
+
+    /// The parameter of generated drop glue that carries one const argument.
+    fn drop_const_name(&self, argument: &ConstArgument, index: usize) -> String {
+        match argument {
+            ConstArgument::Parameter(parameter) => self.const_parameter(parameter),
+            ConstArgument::Value { .. } | ConstArgument::Built { .. } => {
+                format!("const{index}")
+            }
         }
     }
 

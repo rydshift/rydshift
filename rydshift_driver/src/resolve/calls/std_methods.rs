@@ -212,6 +212,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 type_arguments: std::iter::once(trait_ref.self_ty.clone())
                     .chain(trait_ref.arguments.iter().cloned())
                     .collect(),
+                selected_self_ty: None,
                 const_arguments: self.resolver.const_arguments(generic_args, span),
                 proofs: std::iter::once(proof)
                     .chain(yields)

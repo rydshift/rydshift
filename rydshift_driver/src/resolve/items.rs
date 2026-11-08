@@ -249,7 +249,7 @@ pub(super) fn constant_read<'tcx>(
             Type::Tuple(fields) if !fields.is_empty()
         ) || matches!(
             ty.peel_references(),
-            Type::Array { .. } | Type::Adt(_, _) | Type::Std(StdType::Result, _)
+            Type::Array { .. } | Type::Adt(..) | Type::Std(StdType::Result, _)
         ))
     {
         ConstantRead::Copied

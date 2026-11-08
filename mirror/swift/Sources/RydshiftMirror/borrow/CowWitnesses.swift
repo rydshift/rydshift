@@ -21,7 +21,7 @@ extension Cow {
 
         public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try Inner.eq(
-                value.deref(Owning.self), other.deref(OtherOwning.self),
+                try value.deref(Owning.self), try other.deref(OtherOwning.self),
                 at: StdLocations.current.library.cowEqValue)
         }
     }
@@ -34,7 +34,7 @@ extension Cow {
 
         public static func partialCmp(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Ordering? {
             try Inner.partialCmp(
-                value.deref(Owning.self), other.deref(Owning.self),
+                try value.deref(Owning.self), try other.deref(Owning.self),
                 at: StdLocations.current.library.cowPartialCmpValue)
         }
     }
@@ -45,7 +45,7 @@ extension Cow {
         public typealias Comparing = Cow<B, O>.PartialOrd<Inner.Comparing, Owning>
 
         public static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering {
-            try Inner.cmp(value.deref(Owning.self), other.deref(Owning.self))
+            try Inner.cmp(try value.deref(Owning.self), try other.deref(Owning.self))
         }
     }
 
@@ -56,7 +56,7 @@ extension Cow {
         public static func hash<State, Hashing: HasherWitness>(
             _ value: Cow<B, O>, _ state: MutRef<State>, _ hashing: Hashing.Type
         ) throws(Panic) where Hashing.Value == State {
-            try Inner.hash(value.deref(Owning.self), state, hashing)
+            try Inner.hash(try value.deref(Owning.self), state, hashing)
         }
     }
 

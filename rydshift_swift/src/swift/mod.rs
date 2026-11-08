@@ -30,6 +30,7 @@ pub enum Declaration {
     /// What a file adds to a type another declaration declares: the type at `path`.
     Extension {
         path: Vec<String>,
+        requirements: Vec<Requirement>,
         members: Vec<Declaration>,
     },
     /// The type at `path` made to conform to `protocol`, where `requirements` hold: a type of
@@ -111,6 +112,7 @@ pub enum Declaration {
     AssociatedType {
         name: String,
         conforms: Option<Type>,
+        default: Option<Type>,
         requirements: Vec<Requirement>,
     },
     TypeAlias {

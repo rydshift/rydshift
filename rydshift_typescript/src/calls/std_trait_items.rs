@@ -60,7 +60,7 @@ pub(super) fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => return None,
@@ -88,7 +88,7 @@ pub(super) fn into_iterator_item(ty: &Type) -> Option<StdItem> {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => (false, false, ty),
@@ -134,7 +134,7 @@ pub(super) fn from_iterator_item(ty: &Type) -> Option<StdItem> {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => return None,
@@ -172,7 +172,7 @@ pub(super) fn fallible_collect_item(option: bool, gathered: &Type) -> Option<Std
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Parameter(_)
             | Type::Projection { .. },

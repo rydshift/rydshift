@@ -441,6 +441,20 @@ extension Vec {
         }
     }
 
+    /// `Clone` handed through generic code where elements have glue. A clone that panics drops
+    /// every element it made before the panic.
+    public enum CloneDropping<Element: CloneWitness, Glue: DropGlue>: CloneWitness
+    where Element.Value == T, Glue.Value == T {
+        public typealias Value = Vec<T>
+
+        public static func clone(_ value: Vec<T>, at location: Location) throws(Panic) -> Vec<T> {
+            try Vec.cloned(value.elements, Element.self, value.growth) {
+                (element: T) throws(Panic) in
+                try Glue.drop(element)
+            }
+        }
+    }
+
     /// `PartialEq` of vectors: as long, and no element unequal to the other's at its position,
     /// as Rust's slices compare by each element's `ne`.
     public enum PartialEq<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {

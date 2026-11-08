@@ -27,6 +27,7 @@ export interface Dyn<Vtable, Data = unknown> {
 	readonly layout: import("../slice/sort/layout.ts").SortLayout;
 	readonly vtable: Vtable;
 }
+export type DynBound<Value, ObjectRecord, Record> = Value extends Dyn<unknown> ? ObjectRecord : Record;
 
 export { abortImmediatelyOnPanic, abortOnPanic, continued, continueUnwinding, LITERAL, panic, panicFormatted, panicLiteral, RustPanic, unwinding } from "./panic.ts";
 export { asRef, assignInPlace, assignThrough, cell, deref, fieldRef, indexRef, isRef, ref, REF_BRAND } from "./ref.ts";

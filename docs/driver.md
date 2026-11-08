@@ -64,7 +64,18 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     holds at a parameter it does not bound by `Iterator` yields that parameter's item, and an
     opaque type nested in a standard adapter is revealed before its item and owned types are
     resolved (`types/std_adt.rs`). Counted-pointer trait-object coercions traverse both strong and
-    weak pointers, preserving whether the allocation is held by `Rc` or `Weak`. `deferred.rs` keeps what cannot be
+    weak pointers, preserving whether the allocation is held by `Rc` or `Weak`.
+`items/traits.rs` records whether an associated type requires
+    `Self: Sized`, so object back ends omit it from the vtable, and instantiates one an impl
+    omits from its trait's default and selects the proofs of the default's bounds; an impl's
+    trait-bound proof list retains an empty place for each concrete bound that needs no
+    dictionary, so it remains aligned with the trait declaration. A direct call of a trait impl
+    records the layouts needed by its impl record first, then its selected function and the
+    trait method's requirements, so both back ends can hand each generated layer its part.
+    `expr/coercions.rs` retains
+    iterator objects in boxes, pins, references, `Rc`, and `Rc<RefCell<_>>`, including an
+    upcast from a user trait object with `Iterator` as a supertrait; the latter two preserve
+    the source allocation. `deferred.rs` keeps what cannot be
     translated in a dependency with the item it is in. `host/` reads each platform's attribute, `#[rydshift_tool::web(..)]` and
     `#[rydshift_tool::apple(..)]` (`attribute/`: every attribute of the crate once, whether its
     item is used or not, and a vocabulary per platform), checks that the back end reaches the

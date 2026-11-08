@@ -27,7 +27,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Tuple(parts) => parts.iter().all(|part| self.is_copy(part)),
             Type::Array { element, .. } => self.is_copy(element),
             Type::Std(StdType::Option, parts) => parts.iter().all(|part| self.is_copy(part)),
-            Type::Adt(symbol, _) => self
+            Type::Adt(symbol, _, _) => self
                 .index
                 .implementation(TraitId::Std(StdTrait::Copy), *symbol)
                 .is_some(),

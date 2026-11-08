@@ -28,6 +28,7 @@ import {
 } from "../src/fmt/builders.ts";
 import { assertFailed, format } from "../src/fmt/text.ts";
 import { Dyn, Str, I32 } from "../src/index.ts";
+import { newRc } from "../src/rc/rc.ts";
 
 const baseSpec: FormatSpec = {
 	fill: " ", align: null, sign: null, alternate: false, zeroPad: false,
@@ -69,6 +70,17 @@ describe("trait objects", () => {
 		expect(Dyn.drop({ data: 1, vtable: { [Dyn.DROP_GLUE]: 3 } })).toBeUndefined();
 		expect(Dyn.drop(null)).toBeUndefined();
 		expect(Dyn.drop("text")).toBeUndefined();
+	});
+
+	it("drops a trait object behind its last shared pointer", () => {
+		const dropped: unknown[] = [];
+		const owning = {
+			data: newRc("shared"),
+			vtable: { [Dyn.DROP_GLUE]: (data: unknown) => dropped.push(data) },
+		};
+		expect(Dyn.isWrappedRc(owning)).toBe(true);
+		Dyn.dropWrappedRc(owning);
+		expect(dropped).toEqual(["shared"]);
 	});
 });
 

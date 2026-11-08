@@ -103,6 +103,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 call: Call {
                     item: CallItem::Host(Box::new(HostCall::Web(call))),
                     type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
+                    selected_self_ty: None,
                     const_arguments: Vec::new(),
                     proofs,
                     layouts: None,

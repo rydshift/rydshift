@@ -31,7 +31,7 @@ pub(super) fn collect_projections(ty: &Type, output: &mut Vec<Type>) {
         Type::Reference { pointee, .. } | Type::Slice(pointee) => {
             collect_projections(pointee, output);
         }
-        Type::Tuple(fields) | Type::Adt(_, fields) | Type::Std(_, fields) => {
+        Type::Tuple(fields) | Type::Adt(_, fields, _) | Type::Std(_, fields) => {
             for field in fields {
                 collect_projections(field, output);
             }
@@ -121,7 +121,8 @@ impl TsCodegen<'_, '_> {
     /// associated types the type it is for names, as that type is at `selected`: each its
     /// argument there, in the order the factory declares them (`bind_own_projections`).
     pub(crate) fn factory_projections(&self, implementation: &Impl, selected: &Type) -> Vec<Type> {
-        let (Type::Adt(host, declared), Type::Adt(_, given)) = (&implementation.self_ty, selected)
+        let (Type::Adt(host, declared, _), Type::Adt(_, given, _)) =
+            (&implementation.self_ty, selected)
         else {
             return Vec::new();
         };

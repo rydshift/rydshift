@@ -6,7 +6,7 @@ use rydshift_ir::layout::{ArgumentLayout, TypeLayout};
 use rydshift_ir::symbol::SpanId;
 
 use super::required::required_kind_parameter;
-use super::{LayoutScope, MAY_MISS, UNHANDED, Wanted, layout_kind_parameter};
+use super::{LayoutScope, MAY_MISS, Wanted, layout_kind_parameter};
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Type;
@@ -74,21 +74,37 @@ impl SwiftCodegen<'_> {
                     .get(index)
                     .filter(|handed| **handed != ArgumentLayout::Unknown)
                 else {
-                    return self.unsupported(Some(span), UNHANDED);
+                    self.error(
+                        span,
+                        "rydshift: a site that hands on a layout its item is not handed",
+                    );
+                    return None;
                 };
                 let outer = self.layouts.replace(LayoutScope::Witness(witness.clone()));
                 let held = self.held(handed, span);
                 self.layouts.replace(outer);
                 return held;
             }
-            LayoutScope::None => return self.unsupported(Some(span), UNHANDED),
+            LayoutScope::None => {
+                self.error(
+                    span,
+                    "rydshift: a site that hands on a layout its item is not handed",
+                );
+                return None;
+            }
         };
         match needs.get(index).copied().map(Wanted::from) {
             Some(wanted) => Some(Held::Parameter {
                 kind: layout_kind_parameter(index),
                 wanted,
             }),
-            None if needs.is_empty() => self.unsupported(Some(span), UNHANDED),
+            None if needs.is_empty() => {
+                self.error(
+                    span,
+                    "rydshift: a site that hands on a layout its item is not handed",
+                );
+                None
+            }
             None => {
                 self.error(
                     span,

@@ -17,7 +17,7 @@ use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::generics::callables::owning_params;
+use crate::generics::callables::{owning_params, parent_owning_params};
 use crate::generics::handed::Callee;
 use crate::generics::{own_bound, type_params};
 use crate::index::Owner;
@@ -60,10 +60,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .flat_map(|generics| &generics.params)
                 .chain(&function.generics.params)
         };
-        // A function of a module or of a type's own impl is handed a function that drops a value
-        // of each type parameter whose values it may drop; a method of an impl's witness drops one
-        // of the impl's by the glue the witness is handed, and a trait's method drops none of its
-        // own.
+        // Direct functions take drop glues; witnesses hold their impl's glues.
         let drops = match owner {
             Owner::Module | Owner::Inherent(_) => {
                 let bounds = || {
@@ -95,9 +92,7 @@ impl<'ir> Lowering<'ir, '_> {
                 )?);
                 drops
             }
-            // A method of a trait of the crate's is handed the drops its requirement takes, of
-            // its own type parameters; one of a trait of the standard library's none, but drops
-            // the iterator or the iterable it takes through that one's witness.
+            // A method takes the drop glues declared by its requirement.
             Owner::TraitImpl(implementation) => {
                 let held = type_params(&implementation.generics).count();
                 let own = call.type_arguments.get(held..).unwrap_or_default();
@@ -183,12 +178,11 @@ impl<'ir> Lowering<'ir, '_> {
                     .generics
                     .bounds
                     .iter()
-                    .filter(|bound| self.module.witnessed(bound))
+                    .filter(|bound| self.module.proof_bearing(bound))
                     .count();
                 let own = call.proofs.get(parent..).unwrap_or_default();
                 let layouts = self.module.called_witness_layouts(
                     implementation.symbol,
-                    symbol,
                     call.layouts,
                     span,
                 )?;
@@ -196,7 +190,7 @@ impl<'ir> Lowering<'ir, '_> {
                     types: &call.type_arguments,
                     proofs: &call.proofs,
                     consts: &call.const_arguments,
-                    self_type: None,
+                    self_type: call.selected_self_ty.as_ref(),
                 };
                 let witness =
                     self.module
@@ -217,7 +211,7 @@ impl<'ir> Lowering<'ir, '_> {
                         .bounds
                         .iter()
                         .take(own)
-                        .filter(|bound| self.module.witnessed(bound))
+                        .filter(|bound| self.module.proof_bearing(bound))
                         .count()
                 });
                 let Some(proof) = position.and_then(|position| call.proofs.get(position)) else {
@@ -232,7 +226,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .generics
                     .bounds
                     .iter()
-                    .filter(|bound| self.module.witnessed(bound))
+                    .filter(|bound| self.module.proof_bearing(bound))
                     .count();
                 let own = call.proofs.get(parent..).unwrap_or_default();
                 (
@@ -293,12 +287,18 @@ impl<'ir> Lowering<'ir, '_> {
                     }
                 });
                 if let Some(trait_symbol) = trait_symbol {
-                    values.extend(self.member_required(trait_symbol, symbol, call, span)?);
+                    values.extend(self.member_required(
+                        Some(implementation.symbol),
+                        trait_symbol,
+                        symbol,
+                        call,
+                        span,
+                    )?);
                 }
                 values.extend(self.const_arguments(own_consts(function, call), span, out)?);
             }
             Owner::Trait(trait_item) => {
-                values.extend(self.member_required(trait_item.symbol, symbol, call, span)?);
+                values.extend(self.member_required(None, trait_item.symbol, symbol, call, span)?);
                 values.extend(self.const_arguments(own_consts(function, call), span, out)?);
             }
         }
@@ -337,10 +337,11 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// What a direct call of `function`, which meets a method of the trait `trait_symbol`, hands
-    /// it for what any call of the method hands: what the call's site hands after the layouts
-    /// `function` needs itself.
+    /// it for what any call of the method hands: what the call's site hands after the impl
+    /// record's layouts and those `function` needs itself.
     fn member_required(
         &self,
+        implementation: Option<SymbolId>,
         trait_symbol: SymbolId,
         function: SymbolId,
         call: &Call,
@@ -357,10 +358,16 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        let record = implementation.map_or(0, |implementation| {
+            self.module.witness_needs(implementation).len()
+        });
         let own = self.module.needed_layouts(function).len();
         let handed = self.module.site_layouts(site, span)?;
-        self.module
-            .handed_from(handed.get(own..).unwrap_or_default(), &required, span)
+        let start = record.saturating_add(own);
+        let required_handed = handed
+            .get(start..start.saturating_add(required.len()))
+            .unwrap_or_default();
+        self.module.handed_from(required_handed, &required, span)
     }
 
     /// The name the crate gives `symbol`.

@@ -18,7 +18,7 @@ use crate::runtime::RuntimeValue;
 use crate::runtime::cells::{CellMember, GuardMember, LockMember, TryLockVariant};
 use crate::runtime::collection::CollectionMethod;
 use crate::runtime::collection_method::collection_member;
-use crate::runtime::dynamic::DynField;
+use crate::runtime::dynamic::{DynField, DynRecord};
 use crate::runtime::javascript::{AdtField, RcField, ResultField, std_field_member};
 use crate::runtime::library::library_member;
 
@@ -80,10 +80,23 @@ impl<'a> TsCodegen<'_, 'a> {
                     let value = js.member(thin(), RcField::Value.as_str());
                     self.drop_call(inner, held(inner, value))
                 });
-                vec![match inner {
+                let thin_drop = match inner {
                     Some(inner) => js.if_stmt(released, vec![inner], None),
                     None => js.expr_stmt(released),
-                }]
+                };
+                if matches!(first, Some(Type::Parameter(_))) {
+                    let wrapped = js.call(
+                        self.runtime_member(RuntimeValue::Dyn, DynRecord::IsWrappedRc.as_str()),
+                        [read()],
+                    );
+                    let drop_wrapped = js.expr_stmt(js.call(
+                        self.runtime_member(RuntimeValue::Dyn, DynRecord::DropWrappedRc.as_str()),
+                        [read()],
+                    ));
+                    vec![js.if_stmt(wrapped, vec![drop_wrapped], Some(vec![thin_drop]))]
+                } else {
+                    vec![thin_drop]
+                }
             }
             StdDrop::Payload => first
                 .and_then(|payload| {

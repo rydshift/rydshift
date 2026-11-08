@@ -6,13 +6,13 @@ import Testing
 /// What `iterator` gives, from the front.
 func taken<Item>(_ iterator: Iter<Item>) throws -> [Item] {
     var items: [Item] = []
-    while let item = try iterator.next() { items.append(item) }
+    while let item = iterator.next() { items.append(item) }
     return items
 }
 
 /// The hint as a pair Swift compares.
 func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
-    let (lower, upper) = try iterator.sizeHint()
+    let (lower, upper) = iterator.sizeHint()
     return [lower, upper]
 }
 
@@ -22,8 +22,8 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(try hinted(Elements<Int32>([1, 2, 3], .coercible).filter { (_: Int32) in true }) == [0, 3])
     #expect(try hinted(Elements<Int32>([1, 2, 3], .coercible).take(2)) == [2, 2])
     #expect(try hinted(Elements<Int32>([1, 2, 3], .coercible).skip(5)) == [0, 0])
-    #expect(try hinted(try Elements<Int32>([1, 2, 3, 4, 5], .coercible).stepBy(2)) == [3, 3])
-    #expect(try hinted(try RustRange<Int32>(0, 10).zip(Elements<Int32>([1, 2], .coercible))) == [2, 2])
+    #expect(try hinted(Elements<Int32>([1, 2, 3, 4, 5], .coercible).stepBy(2)) == [3, 3])
+    #expect(try hinted(RustRange<Int32>(0, 10).zip(Elements<Int32>([1, 2], .coercible))) == [2, 2])
     #expect(try hinted(Chars(Str("héllo"))) == [2, 6])
     #expect(try hinted(RustRangeInclusive<UInt8>(0, 255)) == [256, 256])
     #expect(try hinted(RustRange<UInt64>(0, UInt64.max)) == [Swift.UInt(UInt64.max), Swift.UInt(UInt64.max)])
@@ -33,20 +33,20 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     let arrays = Elements<[Int32]>([[1, 2], [3, 4], [5, 6]], .coercible)
     let flattened = arrays.flatten({ (inner: [Int32]) in Elements(inner, .positional) }, .fixed(2), keeps: false)
     #expect(try hinted(flattened) == [6, 6])
-    _ = try flattened.next()
+    _ = flattened.next()
     #expect(try hinted(flattened) == [5, 5])
     #expect(try taken(flattened) == [2, 3, 4, 5, 6])
 }
 
 @Test(.stdLocations) func rangesStepAsRustsDo() throws {
     let range = RustRange<Int8>(-128, 127)
-    #expect(try range.nth(200) == 72)
+    #expect(range.nth(200) == 72)
     #expect(range.start == 73)
-    #expect(try range.nth(100) == nil)
+    #expect(range.nth(100) == nil)
     #expect(range.start == 127)
     let inclusive = RustRangeInclusive<UInt8>(250, 255)
-    #expect(try inclusive.nth(5) == 255)
-    #expect(try inclusive.next() == nil)
+    #expect(inclusive.nth(5) == 255)
+    #expect(inclusive.next() == nil)
     #expect(inclusive.isEmpty)
     #expect(!inclusive.contains(255))
     #expect(try debugged(inclusive, RustRangeInclusive<UInt8>.Debug<Integer<UInt8>.Debug>.self) == "0..=255 (exhausted)")
@@ -55,35 +55,35 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(try taken(drained) == [3, 4, 5])
     #expect(try debugged(drained, RustRangeInclusive<UInt8>.Debug<Integer<UInt8>.Debug>.self) == "6..=5")
     let signed = RustRangeInclusive<Int32>(-3, 4)
-    #expect(try signed.nth(7) == 4)
+    #expect(signed.nth(7) == 4)
     #expect(try debugged(signed, RustRangeInclusive<Int32>.Debug<Integer<Int32>.Debug>.self) == "5..=4")
     #expect(try taken(RustRange<Int32>(0, 5).rev()) == [4, 3, 2, 1, 0])
 }
 
 @Test(.stdLocations) func doubleEndedAdaptersAgreeWithRust() throws {
     // `zip` from the back drops what the longer side holds past the shorter's end.
-    let zipped = try Elements<Int32>([1, 2, 3, 4], .sequential).zip(Elements<Int32>([10, 20], .coercible))
-    let last = try zipped.nextBack()
+    let zipped = Elements<Int32>([1, 2, 3, 4], .sequential).zip(Elements<Int32>([10, 20], .coercible))
+    let last = zipped.nextBack()
     #expect(last?.0 == 2 && last?.1 == 20)
     // `enumerate` from the back counts what is left.
     let enumerated = Elements<Int32>([7, 8, 9], .coercible).enumerate()
-    let back = try enumerated.nextBack()
+    let back = enumerated.nextBack()
     #expect(back?.0 == 2 && back?.1 == 9)
     #expect(try taken(Elements<Int32>([1, 2, 3, 4, 5], .coercible).take(3).rev()) == [3, 2, 1])
     #expect(try taken(Elements<Int32>([1, 2, 3, 4, 5], .coercible).skip(2).rev()) == [5, 4, 3])
-    #expect(try taken(try Elements<Int32>([1, 2, 3, 4, 5, 6], .coercible).stepBy(4).rev()) == [5, 1])
+    #expect(try taken(Elements<Int32>([1, 2, 3, 4, 5, 6], .coercible).stepBy(4).rev()) == [5, 1])
     #expect(try taken(Chars(Str("aé€😀")).rev()) == ["😀", "€", "é", "a"])
 }
 
 @Test(.stdLocations) func peekableKeepsWhatItSaw() throws {
     let peekable = Elements<Int32>([1, 2, 3], .coercible).peekable()
-    #expect(try peekable.peek() == 1)
+    #expect(peekable.peek() == 1)
     #expect(try hinted(peekable) == [3, 3])
-    #expect(try peekable.nextIf { (value: Int32) in value > 1 } == nil)
-    #expect(try peekable.nextIfEq(1, Primitive<Int32>.self) == 1)
-    #expect(try peekable.nextBack() == 3)
+    #expect(peekable.nextIf { (value: Int32) in value > 1 } == nil)
+    #expect(peekable.nextIfEq(1, Primitive<Int32>.self) == 1)
+    #expect(peekable.nextBack() == 3)
     #expect(try taken(peekable) == [2])
-    #expect(try peekable.peek() == nil)
+    #expect(peekable.peek() == nil)
     #expect(try hinted(peekable) == [0, 0])
 }
 
@@ -94,32 +94,32 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
         return calls == 2 ? nil : Int32(calls)
     }
     let taking = source.takeWhile { (_: Int32) in true }
-    #expect(try taking.next() == 1)
-    #expect(try taking.next() == nil)
-    #expect(try taking.next() == 3)
+    #expect(taking.next() == 1)
+    #expect(taking.next() == nil)
+    #expect(taking.next() == 3)
 }
 
 @Test(.stdLocations) func consumersFindAsRustsDo() throws {
-    #expect(try Elements<Int32>([3, 1, 3], .coercible).max(Ordered<Int32>.self) == 3)
+    #expect(Elements<Int32>([3, 1, 3], .coercible).max(Ordered<Int32>.self) == 3)
     let keyed = Elements<(Int32, Int32)>([(1, 0), (2, 1), (1, 2)], .coercible)
-    #expect(try keyed.maxByKey({ (pair: (Int32, Int32)) in pair.0 }, Ordered<Int32>.self)?.1 == 1)
+    #expect(keyed.maxByKey({ (pair: (Int32, Int32)) in pair.0 }, Ordered<Int32>.self)?.1 == 1)
     let firstMinimum = Elements<(Int32, Int32)>([(1, 0), (2, 1), (1, 2)], .coercible)
-    #expect(try firstMinimum.minByKey({ (pair: (Int32, Int32)) in pair.0 }, Ordered<Int32>.self)?.1 == 0)
-    #expect(try Elements<Int32>([1, 2, 3], .coercible).rposition { (value: Int32) in value < 3 } == 1)
-    #expect(try Elements<Int32>([1, 2], .coercible).cmp(Elements<Int32>([1, 2, 0], .coercible), Ordered<Int32>.self) == .Less)
-    #expect(try Elements<Int32>([1, 2], .coercible).eq(Elements<Int32>([1, 2], .coercible), Primitive<Int32>.self))
-    let sums: Int32? = try Elements<Int32?>([1, nil, 3], .coercible).foldSome(0, Integer<Int32>.sumAdd)
+    #expect(firstMinimum.minByKey({ (pair: (Int32, Int32)) in pair.0 }, Ordered<Int32>.self)?.1 == 0)
+    #expect(Elements<Int32>([1, 2, 3], .coercible).rposition { (value: Int32) in value < 3 } == 1)
+    #expect(Elements<Int32>([1, 2], .coercible).cmp(Elements<Int32>([1, 2, 0], .coercible), Ordered<Int32>.self) == .Less)
+    #expect(Elements<Int32>([1, 2], .coercible).eq(Elements<Int32>([1, 2], .coercible), Primitive<Int32>.self))
+    let sums: Int32? = Elements<Int32?>([1, nil, 3], .coercible).foldSome(0, Integer<Int32>.sumAdd)
     #expect(sums == nil)
-    #expect(try Elements<Int32>([Int32.max, 1], .coercible).fold(0, Integer<Int32>.wrappingAdd) == Int32.min)
-    #expect(try Elements<Double>([], .coercible).fold(Floating<Double>.sumIdentity, Floating<Double>.add).sign == .minus)
+    #expect(Elements<Int32>([Int32.max, 1], .coercible).fold(0, Integer<Int32>.wrappingAdd) == Int32.min)
+    #expect(Elements<Double>([], .coercible).fold(Floating<Double>.sumIdentity, Floating<Double>.add).sign == .minus)
 }
 
 @Test(.stdLocations) func collectStopsWhereRustsDoes() throws {
     var pulled = 0
     let source = Elements<Int32?>([1, nil, 3], .coercible).inspect { (_: Int32?) in pulled += 1 }
-    #expect(try source.collectOptionVec() == nil)
+    #expect(source.collectOptionVec() == nil)
     #expect(pulled == 2)
-    let text = try Elements<Unicode.Scalar>(["h", "é"], .coercible).collectString()
+    let text = Elements<Unicode.Scalar>(["h", "é"], .coercible).collectString()
     #expect(text.bytes == Array("hé".utf8))
 }
 
@@ -153,13 +153,13 @@ enum KeyTotal: OrdWitness {
 
 @Test(.stdLocations) func maxAndClampCompareAsOrdsDefaultsDo() throws {
     logged = []
-    #expect(try Elements<Int32>([1, 2], .positional).max(KeyTotal.self) == 2)
+    #expect(Elements<Int32>([1, 2], .positional).max(KeyTotal.self) == 2)
     #expect(logged == ["lt(2, 1)"])
     logged = []
-    #expect(try Elements<Int32>([2, 1], .positional).min(KeyTotal.self) == 1)
+    #expect(Elements<Int32>([2, 1], .positional).min(KeyTotal.self) == 1)
     #expect(logged == ["lt(1, 2)"])
     logged = []
-    #expect(try KeyTotal.clamp(5, 1, 3, at: testPanicLocation) == 3)
+    #expect(KeyTotal.clamp(5, 1, 3, at: testPanicLocation) == 3)
     #expect(logged == ["partial_cmp(1, 3)", "lt(5, 1)", "partial_cmp(5, 3)"])
 }
 
@@ -169,16 +169,16 @@ enum KeyTotal: OrdWitness {
         clones += 1
         return value
     }
-    _ = try Repeat<Int32>(1, cloning).nth(3)
+    _ = Repeat<Int32>(1, cloning).nth(3)
     #expect(clones == 1)
     clones = 0
-    _ = try Repeat<Int32>(1, cloning).take(5).count()
+    _ = Repeat<Int32>(1, cloning).take(5).count()
     #expect(clones == 0)
     clones = 0
-    _ = try RepeatN<Int32>(1, 5, cloning).nth(2)
+    _ = RepeatN<Int32>(1, 5, cloning).nth(2)
     #expect(clones == 1)
-    #expect(try Repeat<Int32>(7, cloning).take(3).nextBack() == 7)
-    #expect(try Repeat<Int32>(7, cloning).take(3).rposition { (value: Int32) in value == 7 } == 2)
+    #expect(Repeat<Int32>(7, cloning).take(3).nextBack() == 7)
+    #expect(Repeat<Int32>(7, cloning).take(3).rposition { (value: Int32) in value == 7 } == 2)
 }
 
 @Test(.stdLocations) func statesAfterSteppingAreRusts() throws {
@@ -186,19 +186,19 @@ enum KeyTotal: OrdWitness {
     let flattened = options.flatten({ (item: Int32?) in Elements(optional: item) }, .atMostOne(fixed: nil), keeps: false)
     #expect(try hinted(flattened) == [0, 3])
     let peekable = Elements<Int32>([1, 2], .positional).peekable()
-    _ = try peekable.peek()
-    #expect(try peekable.nextBack() == 2)
-    #expect(try peekable.nextBack() == 1)
+    _ = peekable.peek()
+    #expect(peekable.nextBack() == 2)
+    #expect(peekable.nextBack() == 1)
     #expect(try hinted(peekable) == [0, 0])
-    #expect(try peekable.next() == nil)
+    #expect(peekable.next() == nil)
     let inclusive = RustRangeInclusive<UInt8>(0, 3)
-    #expect(try inclusive.find { (value: UInt8) in value == 3 } == 3)
+    #expect(inclusive.find { (value: UInt8) in value == 3 } == 3)
     #expect(try debugged(inclusive, RustRangeInclusive<UInt8>.Debug<Integer<UInt8>.Debug>.self) == "3..=3 (exhausted)")
     let chained = RustRange<Int32>(0, 3).chain(RustRange<Int32>(5, 8))
-    #expect(try chained.nth(4) == 6)
-    #expect(try chained.next() == 7)
+    #expect(chained.nth(4) == 6)
+    #expect(chained.next() == 7)
     let skipped = RustRange<Int32>(0, 10).skip(3)
-    #expect(try skipped.nthBack(2) == 7)
-    #expect(try skipped.next() == 3)
-    #expect(try RustRange<Int32>(0, 10).stepBy(3).nth(2) == 6)
+    #expect(skipped.nthBack(2) == 7)
+    #expect(skipped.next() == 3)
+    #expect(RustRange<Int32>(0, 10).stepBy(3).nth(2) == 6)
 }

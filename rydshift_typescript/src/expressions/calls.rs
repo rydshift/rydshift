@@ -100,7 +100,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         | Type::Function { .. }
                         | Type::TraitObject(_)
                         | Type::Host(_)
-                        | Type::Adt(_, _)
+                        | Type::Adt(..)
                         | Type::Std(_, _)
                         | Type::Parameter(_)
                         | Type::Projection { .. } => None,
@@ -309,15 +309,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
                 .filter_map(|proof| self.trait_record(proof, span)),
         );
-        // A function that meets a trait's method is handed its own layouts, not those each call
-        // of the method hands, which the record that forwards to it hands on as its own.
+        // A direct call of a trait impl carries the impl record's layouts first. The function is
+        // handed only its own; the record's member handles the trait method's requirements.
+        let record = self
+            .index
+            .implementation_of(symbol)
+            .map_or(0, |implementation| {
+                self.needed_layouts(implementation.symbol).len()
+            });
         let own = self.needed_layouts(symbol).len();
         let handed = self.site_layouts(call.layouts, span);
-        if self.met_required(symbol).is_empty() {
-            values.extend(handed);
-        } else {
-            values.extend(handed.into_iter().take(own));
-        }
+        values.extend(handed.into_iter().skip(record).take(own));
         let callee = self.index.function(symbol);
         if callee
             .as_ref()
@@ -434,7 +436,7 @@ impl<'a> TsCodegen<'_, 'a> {
         match argument {
             ConstArgument::Parameter(parameter) => self.js.ident(&self.const_parameter(parameter)),
             ConstArgument::Value { value, ty } => self.literal(value, ty, span),
-            ConstArgument::Built(built) => self.compile_expr(built),
+            ConstArgument::Built { expression, .. } => self.compile_expr(expression),
         }
     }
 }
@@ -451,7 +453,7 @@ fn has_projection(ty: &Type) -> bool {
     match ty {
         Type::Projection { .. } => true,
         Type::Reference { pointee, .. } | Type::Slice(pointee) => has_projection(pointee),
-        Type::Tuple(types) | Type::Adt(_, types) | Type::Std(_, types) => {
+        Type::Tuple(types) | Type::Adt(_, types, _) | Type::Std(_, types) => {
             types.iter().any(has_projection)
         }
         Type::Array { element, .. } => has_projection(element),

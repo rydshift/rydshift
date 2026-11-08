@@ -109,3 +109,42 @@ extension Box {
         }
     }
 }
+
+extension Box {
+    /// `impl Iterator for Box<I>`: `next`, `size_hint`, `nth` and `last` are `Held`'s, as Rust's
+    /// hands them to the impl of what the box holds, and the other methods Rust's defaults over
+    /// them, which drop an item they pass over by `ItemGlue`.
+    public enum Iterator<Held: IteratorWitness, ItemGlue: DropGlue>: IteratorImplWitness
+    where Held.Value == T, ItemGlue.Value == Held.Item {
+        public typealias Value = Box<T>
+        public typealias Item = Held.Item
+
+        static func place(_ boxed: Box<T>) -> MutRef<T> {
+            MutRef(get: { boxed.value }, set: { (written: T) in boxed.value = written })
+        }
+
+        public static func next(_ iterator: MutRef<Box<T>>) throws(Panic) -> Held.Item? {
+            try Held.next(place(iterator.value))
+        }
+
+        public static func sizeHint(_ iterator: Box<T>) throws(Panic) -> SizeHint {
+            try Held.sizeHint(iterator.value)
+        }
+
+        public static func nth(_ iterator: MutRef<Box<T>>, _ index: Swift.UInt) throws(Panic) -> Held.Item? {
+            try Held.nth(place(iterator.value), index)
+        }
+
+        public static func last(_ iterator: Box<T>) throws(Panic) -> Held.Item? {
+            try Held.last(iterator.value)
+        }
+
+        public static func _dropItem(_ item: Held.Item) throws(Panic) {
+            try ItemGlue.drop(item)
+        }
+
+        public static func _dropValue(_ iterator: Box<T>) throws(Panic) {
+            try Held._dropValue(iterator.value)
+        }
+    }
+}

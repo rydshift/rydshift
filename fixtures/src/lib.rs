@@ -1,5 +1,7 @@
 #![feature(
     adt_const_params,
+    min_adt_const_params,
+    associated_type_defaults,
     trait_alias,
     generic_const_items,
     deref_patterns,
@@ -30,6 +32,7 @@ pub mod static_vs_instance_methods;
 // CamelCase conversion test modules
 pub mod assignment_operations;
 pub mod comprehensive_snake_case;
+pub mod const_destructor;
 pub mod debug_macro;
 pub mod simple_debug;
 pub mod simple_functions;
@@ -127,6 +130,7 @@ pub mod trait_objects;
 
 // Ownership and scope semantics: generic copies, temporary lifetimes, float text
 pub mod const_arguments;
+pub mod counted_iterator_objects;
 pub mod discarded_values;
 pub mod enum_copies;
 pub mod enum_discriminants;
@@ -200,6 +204,7 @@ pub mod temporary_drops;
 pub mod refcell_guards;
 
 // Boxes: recursive types, values through them, clones, forwarded impls and drops
+pub mod box_as_mut;
 pub mod boxes;
 
 // Constants and statics, and writes into the elements of local arrays
@@ -266,6 +271,7 @@ pub mod iterator_opaque_adapter;
 pub mod partial_moves;
 pub mod projected_drops;
 pub mod trait_bounds;
+pub mod trait_concrete_bounds;
 pub mod vec_slices;
 pub mod wide_derives;
 
@@ -273,11 +279,17 @@ pub mod wide_derives;
 pub mod impl_names;
 pub mod inherent_projection_drops;
 pub mod name_collisions;
+pub mod specialized_inherent;
 
 // The pressure-test campaign
 pub mod array_from_fn;
 pub mod assignment_order;
+pub mod associated_name_collision;
+pub mod associated_type_defaults;
 pub mod btree_order;
+pub mod build_hasher_associated;
+pub mod builtin_copy_witnesses;
+pub mod callable_bound_steps;
 pub mod capacity_requests;
 pub mod clone_drops;
 pub mod clone_panics;
@@ -289,6 +301,7 @@ pub mod collection_panics;
 pub mod comparison_order;
 pub mod composed_layouts;
 pub mod const_values;
+pub mod counted_object_receivers;
 pub mod cycle_repeats;
 pub mod destructor_panics;
 pub mod drop_array_moves;
@@ -309,11 +322,14 @@ pub mod float_precision_ties;
 pub mod float_single_precision;
 pub mod fmt_write;
 pub mod formatter_debug_builders;
+pub mod forwarded_iterator_witnesses;
 pub mod from_iterator_drops;
+pub mod from_owned_witnesses;
 pub mod function_values;
 pub mod generic_items;
 pub mod generic_sorts;
 pub mod generic_tables;
+pub mod generic_trait_objects;
 pub mod hash_growth;
 pub mod hash_key_comparisons;
 pub mod hasher_maps;
@@ -339,11 +355,15 @@ pub mod module_visibility;
 pub mod object_traits;
 pub mod operand_order_places;
 pub mod option_closure_drops;
+pub mod option_from_witness;
 pub mod option_result_rest;
+pub mod owned_dyn_debug;
 pub mod owning_closures;
 pub mod param_pattern_drops;
 pub mod peek_mut;
 pub mod phantom_names;
+pub mod pin_box_mutation;
+pub mod pinned_object_receivers;
 pub mod pointer_identity;
 pub mod poll_values;
 pub mod projected_fields;
@@ -368,8 +388,11 @@ pub mod std_drop_options;
 pub mod std_drop_room;
 pub mod std_drop_sequences;
 pub mod std_durations;
+pub mod std_error_witnesses;
+pub mod std_format_objects;
 pub mod std_forwarded_locations;
 pub mod std_objects;
+pub mod std_try_from_char;
 pub mod sum_drops;
 pub mod sum_wrapped;
 pub mod sync_poisoning;
@@ -380,11 +403,18 @@ pub mod text_slicing_panics;
 pub mod text_utf8_conversion;
 pub mod thread_local_drops;
 pub mod thread_locals;
+pub mod to_owned_associated_bound;
 pub mod track_caller_closures;
 pub mod track_caller_map;
 pub mod track_caller_values;
+pub mod trait_callable_parameter;
+pub mod trait_default_parameter_drop;
+pub mod trait_impl_sibling_layouts;
+pub mod trait_object_sized_associated;
 pub mod trait_own_consts;
 pub mod trait_own_layouts;
+pub mod trait_protocol_names;
+pub mod trait_repeated_supertraits;
 pub mod trait_self_bounds;
 pub mod type_id_traits;
 pub mod usize_limits;

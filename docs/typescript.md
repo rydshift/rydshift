@@ -33,6 +33,11 @@ callable in its Rust place, and calling through it reads the current callable fr
 Standard `Index` and `IndexMut` records similarly preserve mutable range views for sequences and
 UTF-8 text, including writes through a generic `&mut str` range. Map records carry the selected
 borrowed-key hashing, equality, and ordering records.
+Generated drop glue for an ADT takes its const arguments as values alongside the value being
+dropped. It hands them to the `Drop` impl before bound records and type-parameter glue, so two
+instantiations such as `Buffer<3>` and `Buffer<64>` run their destructor with distinct constants.
+`Pin<Box<T>>` is held as the boxed value. Its mutable projection is emitted as a reference
+with a getter and setter, so assigning through `Pin::as_mut` writes the original local.
 
 ## `mirror/typescript/`
 
@@ -53,6 +58,8 @@ so a bundler keeps only what a program calls. A runtime type
 namespace with its name, each taking the value first (`HashMap.insert(map, key, value)`).
 Slice algorithms are functions of `Vec`; `partitionPoint` uses Rust's binary-search probe
 sequence, including the final repeated probe.
+`RcValue<T>` keeps generic `Rc<T>` accurate when `T` is instantiated with a trait object,
+whose vtable travels beside the shared pointer rather than inside it.
 An iterator is the same (`Iter.map(iterator, f)`), so generated code wraps calls where Rust
 chains them; the iterator class keeps only what an adapter overrides (`next`, `nextBack`,
 `sizeHint`, `len`, `drop`). Each function gives the exact class it makes (`Iter.map` a
@@ -60,7 +67,8 @@ chains them; the iterator class keeps only what an adapter overrides (`next`, `n
 (`types/iterators.rs`). A record of `Clone` of an iterator or a closure is a function of
 its namespace (`iter/clone.ts`: `Iter.cloneMap(source, mapper)`; `Closure.cloneRemade`),
 handed the records the Rust type's `Clone` impl asks for, in its order
-(`StdIterator::clone_parts`). A record of `Debug` of an iterator is likewise a function of
+(`StdIterator::clone_parts`); a record of `Copy` of a closure or a function is its record of
+`Clone`. A record of `Debug` of an iterator is likewise a function of
 `IterDebug` (`iter/debug.ts`), handed the records of what the iterator holds, its source or its
 items, and writes the state Rust's type keeps (`format/iterator_debug.rs`). A function that consumes an `impl IntoIterator` (an `extend`, a
 formatter's `entries`) takes it through `consume` (`iter/consume.ts`), which drops an iterator
@@ -155,9 +163,20 @@ Rust's `flt2dec` and `exp_u64` render, each by its own `write_str` and its paddi
 An `io::Error` is either its `ErrorKind` or a kind beside the owned `dyn Error` handed to
 `new` or `other` (`io/error.ts`). Its formatting, inner access and `Error::source` dispatch
 through that object's vtable, and conversion from `ErrorKind` is the kind-only form.
-Generic code is handed the layouts it sorts or grows by as `SortLayout` parameters after its
+Checked conversions from `char` to `u8` or `u16` return the runtime's distinct
+`TryFromCharError`; checked `u32` to `char` conversions return `CharTryFromError`.
+A concrete trait bound is proved where written and occupies no record argument; a bound that
+mentions a parameter is handed its selected record. `DynBound` selects the object-safe record
+when that parameter is instantiated with `Dyn`, and the full record otherwise, so methods with
+`Self: Sized` do not prevent generic code from accepting an object. Trait-object vtables carry the records of
+every runtime supertrait transitively, so a standard trait such as `Debug` remains directly
+reachable through multiple user-trait steps, and an `Iterator` supertrait can be called or
+upcast to its runtime iterator. Generic code is handed the layouts it sorts or
+grows by as `SortLayout` parameters after its
 bounds' records (`layouts/`), and a function that meets a trait's method also those each call
-of the method hands (`layouts/required.rs`). It composes the layout of a type it builds of
+of the method hands (`layouts/required.rs`). A direct call carries its impl record's layouts
+before the selected function's, and passes only the latter to the function itself. It composes
+the layout of a type it builds of
 those of its parts, as rustc lays the type out (`Layouts`, `slice/sort/compose.ts`, held to
 rustc's by `pixi run test:layouts`); a composed layout has no identity, since generic code that
 names a type is handed it whole. A size or offset through `2^53` is a number; a larger one is a
@@ -177,7 +196,9 @@ functions and data types; rustc has already enforced that bound. The bigint name
 A hasher of translated code is wrapped when generic code takes it through a `Hasher` bound, so
 the runtime can call the translated impl's methods, and is taken back out when that code returns
 it. A `BuildHasher` record keeps `build_hasher` and an overridden `hash_one` separately: maps use
-the former, while a direct `hash_one` call uses the latter.
+the former, while a direct `hash_one` call uses the latter. A `ToOwned` record also keeps the
+`Borrow` record Rust requires of its `Owned` associated type, so generic code can borrow an owned
+value through that declared associated bound.
 `kernels/` is the package's second entry (`@rydshift/mirror/kernels`): its `Kernels` are the
 float functions of `num/libm/` the port computes slowest, as Rust's own compiled to
 WebAssembly, carried as text in the generated `kernels/bytes.ts` and compiled as the entry loads,

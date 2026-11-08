@@ -73,11 +73,6 @@ impl Lowering<'_, '_> {
         owned: Option<&Type>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        if !principal.drops() {
-            return self
-                .module
-                .unsupported(Some(span), "an `Rc` of a `dyn Debug`");
-        }
         let (concrete, object) = match counted {
             Counted::Value { concrete, object }
             | Counted::Cell {
@@ -101,7 +96,7 @@ impl Lowering<'_, '_> {
             layout: None,
             glue,
         };
-        let made_object = self.made_object(principal, proof, &made, &object.associated, span)?;
+        let made_object = self.made_object(principal, proof, &made, object, span)?;
         body.push(Statement::Return(Some(made_object)));
         let making = SwiftExpression::Closure {
             params: vec![(place, Runtime::MutRef.ty(vec![self.ty(concrete, span)?]))],

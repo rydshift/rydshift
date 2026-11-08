@@ -354,10 +354,13 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // Only a coroutine's body holds a `yield`, and every one lowers suspending.
         if !self.suspending {
-            return self
-                .module
-                .unsupported(Some(span), "a `yield` outside a coroutine body");
+            self.module.error(
+                span,
+                "rydshift: a `yield` outside the body of a coroutine, which every coroutine's lowers suspending",
+            );
+            return None;
         }
         self.lower_into(value, &Dest::Discard, out)?;
         let into = self.fresh("polled");

@@ -71,6 +71,11 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     let borrowed = try LentPlace<Int32>.borrowMut(MutRef(get: { number }, set: { (written: Int32) in number = written }))
     borrowed.value *= 2
     #expect(number == 10)
+    let boxed = Box<Int32>(4)
+    try Box<Int32>.Contents.asMut(boxed).value += 2
+    let boxedPlace = MutRef(get: { boxed }, set: { (_: Box<Int32>) in })
+    try Box<Int32>.Contents.asMut(boxedPlace).value += 3
+    #expect(boxed.value == 9)
 }
 
 @Test(.stdLocations) func anIterableGivesItsItemsByTheIteratorItMakes() throws {

@@ -131,6 +131,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 call: Call {
                     item: CallItem::Function(symbol),
                     type_arguments: selected_args.types().map(|ty| self.ty(ty, span)).collect(),
+                    selected_self_ty: Some(self.ty(
+                        RustTraitRef::from_assoc(self.resolver.tcx, def_id, generic_args).self_ty(),
+                        span,
+                    )),
                     const_arguments: self.resolver.const_arguments(selected_args, span),
                     proofs: self.call_proofs(target, selected_args, span),
                     // What the impl's method or the default needs, then what any call of the
@@ -139,6 +143,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         self.owner,
                         span,
                         DemandKind::Member {
+                            implementation: self.resolver.tcx.parent(target),
                             callee: target,
                             arguments: selected_args,
                             method: def_id,
@@ -164,6 +169,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         method: TraitMethodId::User(method_symbol),
                     },
                     type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
+                    selected_self_ty: None,
                     const_arguments: self
                         .resolver
                         .own_const_arguments(def_id, generic_args, span),
@@ -272,7 +278,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             | Type::Function { .. }
                             | Type::TraitObject(_)
                             | Type::Host(_)
-                            | Type::Adt(_, _)
+                            | Type::Adt(..)
                             | Type::Std(_, _)
                             | Type::Parameter(_)
                             | Type::Projection { .. } => {
@@ -288,6 +294,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             call: Call {
                                 item: CallItem::Std(item),
                                 type_arguments: Vec::new(),
+                                selected_self_ty: None,
                                 const_arguments: Vec::new(),
                                 proofs: self.std_impls(item, def_id, generic_args, site),
                                 layouts: None,
@@ -319,6 +326,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             call: Call {
                                 item: CallItem::Std(item),
                                 type_arguments: Vec::new(),
+                                selected_self_ty: None,
                                 const_arguments: Vec::new(),
                                 proofs: self.std_impls(item, def_id, generic_args, site),
                                 layouts: None,
@@ -332,6 +340,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         call: Call {
                             item: CallItem::Std(item),
                             type_arguments: Vec::new(),
+                            selected_self_ty: None,
                             const_arguments: Vec::new(),
                             proofs: self.std_impls(item, def_id, generic_args, site),
                             layouts: self.std_layouts(item, generic_args, span),

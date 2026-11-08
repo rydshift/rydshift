@@ -148,7 +148,7 @@ impl<'ir> CrateIndex<'ir> {
                 for constant in &implementation.associated_constants {
                     self.items.insert(constant.symbol, item);
                 }
-                if let (Some(trait_ref), Type::Adt(host, _)) = (
+                if let (Some(trait_ref), Type::Adt(host, _, _)) = (
                     implementation.trait_ref.as_ref(),
                     implementation.self_ty.peel_references(),
                 ) {

@@ -53,14 +53,14 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
         return boxed_mutable_reference(held, index);
     }
     // An enum of names alone is the name of its variant, which is a value and no object.
-    if let Type::Adt(symbol, _) = pointee.peel_references()
+    if let Type::Adt(symbol, _, _) = pointee.peel_references()
         && index.adt(*symbol).is_some_and(Adt::is_fieldless_enum)
     {
         return true;
     }
     !matches!(
         pointee.peel_references(),
-        Type::Adt(_, _)
+        Type::Adt(..)
             | Type::TraitObject(_)
             | Type::Host(_)
             // A closure's state lives in the function, which a borrow reaches directly.
@@ -288,6 +288,16 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Int(_) | Type::Float(_) => js.ty_number(),
             Type::Parameter(param) => js.ty_ref(&self.generic_parameter(param), Vec::new()),
+            // An associated type of a trait object is what the object fixes it at.
+            Type::Projection {
+                trait_ref,
+                associated,
+            } if let Type::TraitObject(object) = &trait_ref.self_ty
+                && let Some((_, fixed)) =
+                    object.associated.iter().find(|(id, _)| id == associated) =>
+            {
+                self.compile_type(fixed)
+            }
             Type::Projection { .. } => match self.projections.borrow().get(ty).cloned() {
                 Some(value) => self.compile_type(&value),
                 None => self
@@ -392,7 +402,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(vtable) => self.runtime_type_with_arguments(RuntimeType::Dyn, vec![vtable]),
                 None => js.ty_unknown(),
             },
-            Type::Adt(symbol, arguments) => {
+            Type::Adt(symbol, arguments, _) => {
                 let Some(span) = self.symbol_span(*symbol) else {
                     return js.ty_never();
                 };

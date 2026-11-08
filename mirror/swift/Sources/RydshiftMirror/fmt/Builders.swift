@@ -1,9 +1,19 @@
-/// `&dyn Debug`: a value with how its `Debug` writes it.
+/// `dyn Debug`: a value with how its `Debug` writes it and how its owner drops it.
 public struct DynDebug {
     let render: (Formatter) throws(Panic) -> FmtResult
+    let glue: () throws(Panic) -> Void
 
-    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult) {
+    public init(
+        _ render: @escaping (Formatter) throws(Panic) -> FmtResult,
+        _ glue: @escaping () throws(Panic) -> Void = {}
+    ) {
         self.render = render
+        self.glue = glue
+    }
+
+    /// Drops the value it was made of, where it owns it.
+    public func drop() throws(Panic) {
+        try glue()
     }
 
     public enum Debug: DebugWitness {

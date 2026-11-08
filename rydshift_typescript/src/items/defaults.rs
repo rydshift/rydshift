@@ -47,7 +47,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.rejected(span, "rydshift: a Copy projection has no proof")
             }
             // A value that stays in an island is never `Copy`, and is copied by none of these.
-            Type::Adt(symbol, _)
+            Type::Adt(symbol, _, _)
                 if self
                     .index
                     .adt(*symbol)
@@ -58,7 +58,7 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 value
             }
-            Type::Adt(symbol, arguments)
+            Type::Adt(symbol, arguments, _)
                 if self
                     .index
                     .adt(*symbol)
@@ -88,7 +88,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 self.checked_adt_literal(self.js.object(fields), ty, false)
             }
-            Type::Adt(symbol, arguments)
+            Type::Adt(symbol, arguments, _)
                 if self
                     .index
                     .adt(*symbol)
@@ -153,7 +153,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 JsExpression::new_ts_as_expression(SPAN, copied, self.compile_type(ty), &self.js)
             }
             Type::Std(StdType::ExitCode | StdType::Utf8Error, _) => value,
-            Type::Std(StdType::MaybeUninit | StdType::ManuallyDrop, arguments) => {
+            // A pin is the pointer it pins, `Copy` where that pointer is.
+            Type::Std(StdType::MaybeUninit | StdType::ManuallyDrop | StdType::Pin, arguments) => {
                 match arguments.first() {
                     Some(held) => self.copy_value(value, held, bound_parts, span),
                     None => {
@@ -240,6 +241,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::SystemTime
                 | StdType::PhantomData
                 | StdType::TryFromIntError
+                | StdType::TryFromCharError
                 | StdType::CharTryFromError
                 | StdType::NonZero
                 | StdType::Wrapping
@@ -292,7 +294,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
                 [value],
             ),
-            Type::Adt(_, _)
+            Type::Adt(..)
             | Type::Slice(_)
             | Type::TraitObject(_)
             | Type::Std(_, _)
@@ -410,7 +412,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Std(_, _) => return None,

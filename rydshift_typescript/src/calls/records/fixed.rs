@@ -259,6 +259,7 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::ParseCharError, _) => RuntimeValue::ParseCharError,
         Type::Never => RuntimeValue::Never,
         Type::Std(StdType::TryFromIntError, _) => RuntimeValue::TryFromIntError,
+        Type::Std(StdType::TryFromCharError, _) => RuntimeValue::TryFromCharError,
         Type::Std(StdType::CharTryFromError, _) => RuntimeValue::CharTryFromError,
         Type::Std(StdType::FmtError, _) => RuntimeValue::FmtError,
         Type::Std(StdType::PoisonError, _) => RuntimeValue::PoisonError,
@@ -279,7 +280,7 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => return None,

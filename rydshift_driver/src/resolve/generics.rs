@@ -212,6 +212,40 @@ impl<'tcx> Resolver<'tcx> {
         self.instantiated_trait_refs(def_id, clauses, generic_args)
     }
 
+    /// Every trait clause of `def_id`, instantiated at `generic_args`, and whether its identity
+    /// clause needs a dictionary. Concrete clauses occupy their place but need no proof.
+    pub(super) fn declared_trait_refs(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Vec<(RustTraitRef<'tcx>, bool)> {
+        let identity = ty::GenericArgs::identity_for_item(self.tcx, def_id);
+        let clauses = self
+            .clauses(def_id, identity)
+            .into_iter()
+            .filter(|clause| clause.as_trait_clause().is_some())
+            .map(|clause| (clause, span))
+            .collect();
+        self.with_implied_records(clauses, self.is_user(def_id))
+            .into_iter()
+            .filter_map(|(clause, _clause_span)| {
+                let identity_ref = trait_ref_of(self.tcx, clause)?;
+                let trait_clause = clause.as_trait_clause()?;
+                let trait_ref = self
+                    .tcx
+                    .instantiate_bound_regions_with_erased(trait_clause)
+                    .trait_ref;
+                Some((
+                    EarlyBinder::bind(self.tcx, trait_ref)
+                        .instantiate(self.tcx, generic_args)
+                        .skip_normalization(),
+                    dictionary_bound(identity_ref),
+                ))
+            })
+            .collect()
+    }
+
     /// As `elaborated_trait_refs`, for the clauses `def_id` declares itself and not those of
     /// the trait or impl it is in.
     pub(super) fn own_elaborated_trait_refs(

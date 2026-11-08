@@ -29,7 +29,7 @@ impl<'ir> SwiftCodegen<'ir> {
         conformance: &'ir SwiftConformance,
         place: SpanId,
     ) -> Option<Placed> {
-        let Type::Adt(symbol, arguments) = &implementation.self_ty else {
+        let Type::Adt(symbol, arguments, _) = &implementation.self_ty else {
             return self.unsupported(
                 Some(place),
                 "a conformance of a type that is not the crate's",

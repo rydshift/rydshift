@@ -234,7 +234,7 @@ impl<'ir> SwiftCodegen<'ir> {
             | Member::Platform(_)
             | Member::TraitImpl { .. } => false,
         };
-        let consts = match member {
+        let (const_generics, const_requirements, consts) = match member {
             Member::Module | Member::TraitImpl { .. } => {
                 lowering.const_params(function.generics.params.iter(), place)?
             }
@@ -249,6 +249,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 place,
             )?,
         };
+        witnesses.generics.extend(const_generics);
+        witnesses.requirements.extend(const_requirements);
         // A default handed layouts or the trait's constants is reached through the member each
         // impl that takes it writes.
         let name = match member {

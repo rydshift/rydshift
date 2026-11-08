@@ -194,6 +194,8 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let namespace = if let (Type::Int(_), Type::Int(int)) = pair {
             Runtime::Integer.ty(vec![integer(*int)])
+        } else if let (Type::Char, Type::Int(int)) = pair {
+            Runtime::Integer.ty(vec![integer(*int)])
         } else if let (Type::Int(IntType::U32), Type::Char) = pair {
             Runtime::Char.ty(Vec::new())
         } else {

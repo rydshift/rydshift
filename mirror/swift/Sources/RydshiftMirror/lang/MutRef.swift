@@ -18,6 +18,29 @@ public struct MutRef<T> {
 }
 
 extension MutRef {
+    /// `impl<W: fmt::Write> fmt::Write for &mut W` forwards through the borrowed place.
+    public enum FmtWrite<Inner: FmtWriteWitness>: FmtWriteWitness where Inner.Value == T {
+        public typealias Value = MutRef<T>
+
+        public static func writeStr(
+            _ writer: MutRef<MutRef<T>>, _ text: Str
+        ) throws(Panic) -> FmtResult {
+            try Inner.writeStr(writer.value, text)
+        }
+
+        public static func writeChar(
+            _ writer: MutRef<MutRef<T>>, _ character: Unicode.Scalar
+        ) throws(Panic) -> FmtResult {
+            try Inner.writeChar(writer.value, character)
+        }
+
+        public static func writeFmt(
+            _ writer: MutRef<MutRef<T>>, _ arguments: Arguments
+        ) throws(Panic) -> FmtResult {
+            try Inner.writeFmt(writer.value, arguments)
+        }
+    }
+
     /// A `&mut` of an unsized place made from one of a sized place, `&mut dyn FnMut()` of
     /// `&mut F`: it reads what `read` makes of the place. Rust assigns no value to an unsized
     /// place, so nothing writes through it.
@@ -112,5 +135,51 @@ extension MutRef {
         ) throws(Panic) where Hashing.Value == State {
             try Held.hash(value.value, state, hashing)
         }
+    }
+}
+
+extension MutRef {
+    /// `impl Iterator for &mut I`: `next`, `size_hint`, `nth` and `try_fold` are `Held`'s, as
+    /// Rust's hands them to the impl of what the borrow reaches, `fold` its `try_fold`, and the
+    /// other methods Rust's defaults over them, which drop an item they pass over by `ItemGlue`.
+    /// A borrow drops nothing it borrows.
+    public enum Iterator<Held: IteratorWitness, ItemGlue: DropGlue>: IteratorImplWitness
+    where Held.Value == T, ItemGlue.Value == Held.Item {
+        public typealias Value = MutRef<T>
+        public typealias Item = Held.Item
+
+        public static func next(_ iterator: MutRef<MutRef<T>>) throws(Panic) -> Held.Item? {
+            try Held.next(iterator.value)
+        }
+
+        public static func sizeHint(_ iterator: MutRef<T>) throws(Panic) -> SizeHint {
+            try Held.sizeHint(iterator.value)
+        }
+
+        public static func nth(_ iterator: MutRef<MutRef<T>>, _ index: Swift.UInt) throws(Panic) -> Held.Item? {
+            try Held.nth(iterator.value, index)
+        }
+
+        public static func fold<Accumulated>(
+            _ iterator: MutRef<T>, _ initial: Accumulated, _ folder: Owning<Accumulated, Held.Item, Accumulated>
+        ) throws(Panic) -> Accumulated {
+            folded(try Held.tryFold(iterator, initial) {
+                (accumulated: Accumulated, item: Held.Item) throws(Panic) -> Flow<Accumulated, Never> in
+                .proceed(try folder.call(accumulated, item))
+            })
+        }
+
+        public static func tryFold<Accumulated, Stop>(
+            _ iterator: MutRef<MutRef<T>>, _ initial: Accumulated,
+            _ folder: (Accumulated, Held.Item) throws(Panic) -> Flow<Accumulated, Stop>
+        ) throws(Panic) -> Flow<Accumulated, Stop> {
+            try Held.tryFold(iterator.value, initial, folder)
+        }
+
+        public static func _dropItem(_ item: Held.Item) throws(Panic) {
+            try ItemGlue.drop(item)
+        }
+
+        public static func _dropValue(_ iterator: MutRef<T>) throws(Panic) {}
     }
 }

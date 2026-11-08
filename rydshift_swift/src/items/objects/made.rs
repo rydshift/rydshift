@@ -5,7 +5,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{AssociatedTypeId, Type};
+use rydshift_ir::types::{TraitObject, Type};
 
 use super::counted::counted_of;
 use super::object_behind;
@@ -27,14 +27,14 @@ pub(super) enum Pointer {
 }
 
 /// What a pin pins, which Swift holds as it is.
-fn unpinned(ty: &Type) -> &Type {
-    if let Type::Std(StdType::Pin, pinned) = ty
+pub(super) fn unpinned(ty: &Type) -> &Type {
+    let mut current = ty;
+    while let Type::Std(StdType::Pin, pinned) = current
         && let Some(inner) = pinned.first()
     {
-        inner
-    } else {
-        ty
+        current = inner;
     }
+    current
 }
 
 /// What a trait object is made over: the value behind its pointer, of `concrete`, which `held`
@@ -139,9 +139,11 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let ObjectMetadata { layout, owned } = metadata;
         let Some(principal) = Principal::of(proof.trait_ref.trait_id) else {
-            return self
-                .module
-                .unsupported(Some(span), "a trait object of this trait");
+            self.module.error(
+                span,
+                "rydshift: a trait-object coercion passed the resolver with an unsupported principal",
+            );
+            return None;
         };
         if let Some(counted) = counted_of(&operand.ty, ty) {
             let source = self.value(operand, out)?;
@@ -150,11 +152,6 @@ impl<'ir> Lowering<'ir, '_> {
         let Some((pointer, concrete)) = pointer_of(&operand.ty, ty) else {
             return self.fielded_object(principal, operand, proof, ty, span, out);
         };
-        if matches!(pointer, Pointer::Boxed) && matches!(concrete, Type::Function { .. }) {
-            return self
-                .module
-                .unsupported(Some(span), "a trait object of a boxed function");
-        }
         let value = self.value(operand, out)?;
         let layout =
             SwiftExpression::TypeName(self.module.handed_layout_kind(layout, span)?).member("rust");
@@ -191,12 +188,6 @@ impl<'ir> Lowering<'ir, '_> {
             (Pointer::Boxed, Some(owned)) if self.module.has_glue(owned, span)? => Some(owned),
             (Pointer::Boxed | Pointer::Shared | Pointer::Mutable, _) => None,
         };
-        if owning.is_some() && !principal.drops() {
-            return self.module.unsupported(
-                Some(span),
-                "a `dyn Debug` that owns a value with a destructor",
-            );
-        }
         // An object that neither calls nor drops the value only evaluates it.
         let held = if owning.is_some() || principal.reads(self.module) {
             self.spill_typed(value, pointer_type, span, out)?
@@ -209,12 +200,14 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let glue = self.object_glue(owning, held.clone().member("value"), span)?;
         // What holds no glue is never handed any.
-        let glue = if principal.drops() {
-            self.spill(glue, out)
-        } else {
-            glue
+        let glue = self.spill(glue, out);
+        let Some(object) = object_behind(ty) else {
+            self.module.error(
+                span,
+                "rydshift: a trait object made as a type that holds none",
+            );
+            return None;
         };
-        let fixed = object_behind(ty).map_or(&[][..], |object| object.associated.as_slice());
         let made = Made {
             concrete,
             pointer,
@@ -222,7 +215,7 @@ impl<'ir> Lowering<'ir, '_> {
             layout,
             glue,
         };
-        let object = self.made_object(principal, proof, &made, fixed, span)?;
+        let object = self.made_object(principal, proof, &made, object, span)?;
         match pointer {
             Pointer::Boxed => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![object]))
@@ -274,14 +267,14 @@ impl<'ir> Lowering<'ir, '_> {
         Some(unwritten(object, self.ty(pointee, span)?))
     }
 
-    /// The existential object of `symbol` made over `made`, whose conformer is generic over the
-    /// impl witness `proof` selects and fixes the associated types at `fixed`.
+    /// The existential `object` of `symbol` made over `made`, whose conformer is generic over the
+    /// impl witness `proof` selects.
     pub(super) fn object_value(
         &mut self,
         symbol: SymbolId,
         proof: &Proof,
         made: &Made<'_>,
-        fixed: &[(AssociatedTypeId, Type)],
+        object: &TraitObject,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let witness = self.module.witness_type(proof, span)?;
@@ -306,7 +299,7 @@ impl<'ir> Lowering<'ir, '_> {
         let object = self.module.object_type_of(symbol, fixed, Some(span))?;
         Some(SwiftExpression::Cast {
             value: Box::new(made),
-            ty: object,
+            ty: self.module.object_type_of(object, Some(span))?,
             cast: Cast::Up,
         })
     }

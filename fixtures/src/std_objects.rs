@@ -122,6 +122,13 @@ pub fn main() {
     let mut counted = Countdown(2);
     println!("{} {:?}", total(&mut counted), counted.next());
 
+    let shared_range = 0_u32..3;
+    let shared: &dyn Iterator<Item = u32> = &shared_range;
+    println!("shared {:?}", shared.size_hint());
+    let shared_countdown = Countdown(2);
+    let shared_custom: &dyn Iterator<Item = u32> = &shared_countdown;
+    println!("shared custom {:?}", shared_custom.size_hint());
+
     let mut owning: Box<dyn Iterator<Item = Loud>> =
         Box::new(vec![Loud("first"), Loud("second"), Loud("third")].into_iter());
     if let Some(first) = owning.next() {

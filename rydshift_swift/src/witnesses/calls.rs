@@ -138,7 +138,12 @@ impl<'ir> Lowering<'ir, '_> {
         } else if handed(proof) || matches!(method, StdTraitMethodName::RangeBounds(_)) {
             (proof, name)
         } else if let StdTraitMethodName::View(view) = method
-            && (!view.mutable() || !call.type_arguments.first().is_some_and(changed_in_place))
+            && (!view.mutable()
+                || !proof
+                    .trait_ref
+                    .arguments
+                    .first()
+                    .is_some_and(changed_in_place))
         {
             // A view of the standard library's is its runtime witness, which takes a mutable
             // one's place as a `MutRef`: a `&mut` of an object of the runtime's is the object.

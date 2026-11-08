@@ -119,7 +119,43 @@ impl<'a> TsCodegen<'_, 'a> {
                     ),
                 }
             }
-            FutureFunction::BoxPin | FutureFunction::PinAsMut => match values.next_back() {
+            // A shared pin is the shared reference it pins: what a `&mut` of a value refers to.
+            FutureFunction::PinAsRef => {
+                let Some(value) = values.next_back() else {
+                    return self
+                        .rejected(span, "rydshift: transparent pin operation without a value");
+                };
+                let through_mutable = arguments.first().is_some_and(|pin| {
+                    matches!(
+                        pin.ty.peel_references(),
+                        Type::Std(StdType::Pin, pinned)
+                            if matches!(pinned.first(), Some(Type::Reference { mutable: true, .. }))
+                    )
+                });
+                if through_mutable {
+                    js.call(self.runtime(RuntimeValue::Deref), [value])
+                } else {
+                    value
+                }
+            }
+            FutureFunction::PinAsMut => {
+                if let Some(receiver) = arguments.first()
+                    && matches!(
+                        receiver.ty.peel_references(),
+                        Type::Std(StdType::Pin, pinned)
+                            if matches!(pinned.first(), Some(Type::Std(StdType::Box, _)))
+                    )
+                {
+                    return self.boxed_mutable_borrow(receiver, span);
+                }
+                match values.next_back() {
+                    Some(value) => value,
+                    None => {
+                        self.rejected(span, "rydshift: transparent pin operation without a value")
+                    }
+                }
+            }
+            FutureFunction::BoxPin => match values.next_back() {
                 Some(value) => value,
                 None => self.rejected(span, "rydshift: transparent pin operation without a value"),
             },

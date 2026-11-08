@@ -19,10 +19,17 @@ impl Clone for Noisy {
     }
 }
 
+fn duplicate<Value: Clone>(value: &Value) -> Value {
+    value.clone()
+}
+
 pub fn main() {
     let original = vec![Noisy(1), Noisy(2)];
     let copied = original.clone();
     println!("cloned {}", copied.len());
+    let generic = duplicate(&original);
+    println!("generic {}", generic.len());
+    drop(generic);
     drop(copied);
     drop(original);
     let repeated = vec![Noisy(3); 3];
@@ -40,6 +47,11 @@ pub fn panic_case_vec_clone() {
     let original = vec![Noisy(1), Noisy(0), Noisy(2)];
     let copied = original.clone();
     println!("cloned {}", copied.len());
+}
+
+pub fn panic_case_generic_vec_clone() {
+    let original = vec![Noisy(1), Noisy(0), Noisy(2)];
+    let _copied = duplicate(&original);
 }
 
 pub fn panic_case_repeat() {

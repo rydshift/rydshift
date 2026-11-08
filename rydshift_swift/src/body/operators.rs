@@ -213,9 +213,11 @@ impl<'ir> Lowering<'ir, '_> {
             );
         }
         let Some(primitive) = primitive else {
-            return self
-                .module
-                .unsupported(Some(span), "an operator of this type");
+            self.module.error(
+                span,
+                "rydshift: a non-primitive binary operator without its trait proof",
+            );
+            return None;
         };
         let mut values = self.operands([lhs, rhs].into_iter(), out)?.into_iter();
         let (Some(left), Some(right)) = (values.next(), values.next()) else {
@@ -275,9 +277,13 @@ impl<'ir> Lowering<'ir, '_> {
                 | Arithmetic::BitOr
                 | Arithmetic::BitXor
                 | Arithmetic::Shl
-                | Arithmetic::Shr => self
-                    .module
-                    .unsupported(Some(span), "this operator of floats"),
+                | Arithmetic::Shr => {
+                    self.module.error(
+                        span,
+                        "rydshift: rustc type-checked a bitwise or shift operator on floats",
+                    );
+                    None
+                }
             },
             // Both operands are already evaluated, so neither of these skips one.
             Primitive::Bool => match op {
@@ -290,13 +296,21 @@ impl<'ir> Lowering<'ir, '_> {
                 | Arithmetic::Div
                 | Arithmetic::Rem
                 | Arithmetic::Shl
-                | Arithmetic::Shr => self
-                    .module
-                    .unsupported(Some(span), "this operator of `bool`"),
+                | Arithmetic::Shr => {
+                    self.module.error(
+                        span,
+                        "rydshift: rustc type-checked arithmetic or a shift on `bool`",
+                    );
+                    None
+                }
             },
-            Primitive::Char | Primitive::Unit => self
-                .module
-                .unsupported(Some(span), "arithmetic of this type"),
+            Primitive::Char | Primitive::Unit => {
+                self.module.error(
+                    span,
+                    "rydshift: rustc type-checked arithmetic on `char` or `()`",
+                );
+                None
+            }
         }
     }
 
@@ -331,9 +345,11 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let Some(primitive) = Primitive::of(&operand.ty) else {
-            return self
-                .module
-                .unsupported(Some(span), "an operator of this type");
+            self.module.error(
+                span,
+                "rydshift: a non-primitive unary operator without its trait proof",
+            );
+            return None;
         };
         let value = self.value(operand, out)?;
         match (op, primitive) {
@@ -380,7 +396,11 @@ impl<'ir> Lowering<'ir, '_> {
             }
             (UnaryOp::Not, Primitive::Float(_) | Primitive::Char | Primitive::Unit)
             | (UnaryOp::Neg, Primitive::Bool | Primitive::Char | Primitive::Unit) => {
-                self.module.unsupported(Some(span), "this operator")
+                self.module.error(
+                    span,
+                    "rydshift: rustc type-checked an unavailable primitive unary operator",
+                );
+                None
             }
         }
     }
@@ -451,9 +471,11 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let Some(primitive) = Primitive::of(ty) else {
-            return self
-                .module
-                .unsupported(Some(span), "a compound assignment of this type");
+            self.module.error(
+                span,
+                "rydshift: a direct compound assignment was not primitive",
+            );
+            return None;
         };
         match Operator::of(op) {
             Operator::Arithmetic(arithmetic) => {

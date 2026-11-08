@@ -91,7 +91,8 @@ impl<'ir> Lowering<'ir, '_> {
         let cow = self.one(arguments, span, out)?;
         Some(
             cow.member("deref")
-                .call(vec![SwiftExpression::Metatype(witness)]),
+                .call(vec![SwiftExpression::Metatype(witness)])
+                .tried(),
         )
     }
 }

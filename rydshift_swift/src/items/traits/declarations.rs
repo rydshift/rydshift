@@ -1,24 +1,25 @@
-//! Small Swift protocol declarations shared by trait lowering.
+//! Small declarations shared by a trait protocol's associated members.
 
 use crate::runtime::panics;
-use crate::swift::{Declaration, Function as SwiftFunction, Param, Requirement, Type as SwiftType};
+use crate::swift::{Declaration, Function, Param, Requirement, Type};
 
 /// `associatedtype name where ..` of a protocol.
-pub(super) fn associated_type(name: String, requirements: Vec<Requirement>) -> Declaration {
+pub(super) fn associated_type(
+    name: String,
+    default: Option<Type>,
+    requirements: Vec<Requirement>,
+) -> Declaration {
     Declaration::AssociatedType {
         name,
         conforms: None,
+        default,
         requirements,
     }
 }
 
 /// A static requirement `name` of a protocol, of `params`, giving `output`.
-pub(super) fn static_requirement(
-    name: String,
-    params: Vec<Param>,
-    output: SwiftType,
-) -> Declaration {
-    Declaration::Function(SwiftFunction {
+pub(super) fn static_requirement(name: String, params: Vec<Param>, output: Type) -> Declaration {
+    Declaration::Function(Function {
         name,
         is_static: true,
         generics: Vec::new(),

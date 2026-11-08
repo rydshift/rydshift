@@ -11,25 +11,19 @@ use crate::swift::Type as SwiftType;
 
 impl SwiftCodegen<'_> {
     /// The witness of the `Error` of `proof`'s type, a box or an `Arc`, by the impl of the error
-    /// it points to, which its proof nests. One of a trait object is refused.
+    /// it points to, which its proof nests.
     pub(in crate::witnesses) fn pointer_error_witness(
         &self,
         proof: &Proof,
         span: SpanId,
     ) -> Option<SwiftType> {
         let held = &proof.trait_ref.self_ty;
-        let Type::Std(_, pointed) = held else {
+        let Type::Std(_, _) = held else {
             return self.unsupported(
                 Some(span),
                 "the standard library's `Error` of this type handed on as a witness",
             );
         };
-        if matches!(pointed.first(), Some(Type::TraitObject(_))) {
-            return self.unsupported(
-                Some(span),
-                "the standard library's `Error` of a pointer to a trait object handed on as a witness",
-            );
-        }
         let Some(inner) = proof
             .nested
             .iter()

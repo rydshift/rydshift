@@ -25,10 +25,11 @@ enum Sourced {
 
 /// `dyn Error`.
 fn error_object() -> Type {
-    Type::TraitObject(TraitObject {
+    Type::TraitObject(Box::new(TraitObject {
         trait_id: TraitId::Std(StdTrait::Error),
+        arguments: Vec::new(),
         associated: Vec::new(),
-    })
+    }))
 }
 
 /// Whether `ty` is `Box<dyn Error>`, which the standard library's `From` makes of an error and
@@ -53,9 +54,16 @@ pub(crate) fn sourceless(ty: &Type) -> bool {
                 | StdType::ParseBoolError
                 | StdType::ParseCharError
                 | StdType::CharTryFromError
+                | StdType::TryFromCharError
                 | StdType::TryFromIntError
                 | StdType::FmtError
-                | StdType::SystemTimeError,
+                | StdType::SystemTimeError
+                | StdType::AccessError
+                | StdType::SendError
+                | StdType::TrySendError
+                | StdType::RecvError
+                | StdType::TryRecvError
+                | StdType::RecvTimeoutError,
             _
         )
     )
@@ -115,25 +123,23 @@ impl<'ir> Lowering<'ir, '_> {
             } else {
                 Sourced::Nothing
             }),
-            ProofSource::Standard if sourceless(&proof.trait_ref.self_ty) => Some(Sourced::Nothing),
             ProofSource::Standard
-                if matches!(proof.trait_ref.self_ty, Type::Std(StdType::IoError, _)) =>
-            {
-                Some(Sourced::Witness(
-                    Runtime::IoError.ty(Vec::new()).member("Error", Vec::new()),
-                ))
-            }
-            ProofSource::Standard
-            | ProofSource::Builtin
             | ProofSource::EnclosingBound { .. }
-            | ProofSource::AssociatedTypeBound { .. }
+            | ProofSource::AssociatedTypeBound { .. } => {
+                Some(Sourced::Witness(self.module.witness_type(proof, span)?))
+            }
+            ProofSource::Builtin
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
             | ProofSource::OpaqueZip
-            | ProofSource::HandedTypeIdentity(_) => self
-                .module
-                .unsupported(Some(span), "the source of this error"),
+            | ProofSource::HandedTypeIdentity(_) => {
+                self.module.error(
+                    span,
+                    "rydshift: an Error proof has a source that cannot implement Error",
+                );
+                None
+            }
         }
     }
 
@@ -225,9 +231,11 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(SwiftExpression::TypeName(self.ty(&target, span)?).call(vec![error]));
         }
         let Some(proof) = error_proof(proofs, source) else {
-            return self
-                .module
-                .unsupported(Some(span), "a `Box<dyn Error>` made of this value");
+            self.module.error(
+                span,
+                "rydshift: a `Box<dyn Error>` conversion without its `Error` proof",
+            );
+            return None;
         };
         let boxed = Type::Std(StdType::Box, vec![source.clone()]);
         let making = Making {

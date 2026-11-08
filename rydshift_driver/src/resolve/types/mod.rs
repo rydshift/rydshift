@@ -64,8 +64,10 @@ impl<'tcx> Resolver<'tcx> {
                                 ty: self.resolve_type(value.ty, span),
                             });
                         }
-                        self.built_const(value, span)
-                            .map(|built| ConstArgument::Built(Box::new(built)))
+                        self.built_const(value, span).map(|built| ConstArgument::Built {
+                            expression: Box::new(built),
+                            key: constant.to_string(),
+                        })
                     })
                     .or_else(|| {
                         self.error(
@@ -312,10 +314,11 @@ impl<'tcx> Resolver<'tcx> {
                         .map_or_else(
                             || self.unresolved_type(ty, span),
                             |auto| {
-                                Type::TraitObject(TraitObject {
+                                Type::TraitObject(Box::new(TraitObject {
                                     trait_id: TraitId::Std(auto),
+                                    arguments: Vec::new(),
                                     associated: Vec::new(),
-                                })
+                                }))
                             },
                         );
                 };
@@ -380,10 +383,16 @@ impl<'tcx> Resolver<'tcx> {
                             ))
                         })
                         .collect();
-                    Type::TraitObject(TraitObject {
+                    let arguments = principal
+                        .args
+                        .types()
+                        .map(|argument| self.resolve_type(argument, span))
+                        .collect();
+                    Type::TraitObject(Box::new(TraitObject {
                         trait_id,
+                        arguments,
                         associated,
-                    })
+                    }))
                 }
             }
             TyKind::Adt(adt, args) if let Some(host) = self.host_type(adt.did(), args, span) => {

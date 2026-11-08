@@ -1,22 +1,34 @@
 //! What an iterator method is handed that the runtime has to make an `Iter` of first.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::dynamic::DynField;
 use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::option_result::OptionResultMethod;
+use super::super::runtime::ordering::IteratorSupertrait;
 use rydshift_ir::symbol::SpanId;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The proof of `Iterator` of `ty`, an iterator of the program's, among `impls`.
     pub(super) fn program_iterator<'p>(&self, impls: &'p [Proof], ty: &Type) -> Option<&'p Proof> {
-        impls.iter().find(|bound| {
-            bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
-                && bound.trait_ref.self_ty == *ty.peel_references()
+        impls.iter().find_map(|bound| {
+            if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+                && (bound.trait_ref.self_ty == *ty.peel_references()
+                    || matches!(
+                        (&bound.source, ty.peel_references()),
+                        (ProofSource::Vtable { .. }, Type::TraitObject(_))
+                    ))
+            {
+                Some(bound)
+            } else {
+                self.program_iterator(&bound.supertraits, ty)
+                    .or_else(|| self.program_iterator(&bound.nested, ty))
+            }
         })
     }
 
@@ -31,9 +43,55 @@ impl<'a> TsCodegen<'_, 'a> {
         impls: &[Proof],
         span: SpanId,
     ) -> JsExpression<'a> {
+        if matches!(
+            ty.peel_references(),
+            Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_))
+        ) {
+            let object = self.spill("dyn", receiver, ty);
+            let vtable = self
+                .js
+                .member(self.js.ident(&object), DynField::Vtable.as_str());
+            let record = self
+                .js
+                .member(vtable, IteratorSupertrait::Iterator.as_str());
+            let data = self
+                .js
+                .member(self.js.ident(&object), DynField::Data.as_str());
+            return self.js.call(
+                self.runtime_member(
+                    RuntimeValue::Iter,
+                    IteratorMethod::from_record(self.program.integers).as_str(),
+                ),
+                [data, record],
+            );
+        }
         let Some(bound) = self.program_iterator(impls, ty) else {
             return receiver;
         };
+        if let ProofSource::Vtable { supertraits } = &bound.source {
+            let object = self.spill("dyn", receiver, ty);
+            let target = supertraits
+                .last()
+                .copied()
+                .unwrap_or(bound.trait_ref.trait_id);
+            let Some(member) = self.vtable_member(target, span) else {
+                return self.js.undefined();
+            };
+            let vtable = self
+                .js
+                .member(self.js.ident(&object), DynField::Vtable.as_str());
+            let record = self.js.member(vtable, &member);
+            let data = self
+                .js
+                .member(self.js.ident(&object), DynField::Data.as_str());
+            return self.js.call(
+                self.runtime_member(
+                    RuntimeValue::Iter,
+                    IteratorMethod::from_record(self.program.integers).as_str(),
+                ),
+                [data, record],
+            );
+        }
         let Some(record) = self.iterator_record(bound, span) else {
             return receiver;
         };
@@ -85,7 +143,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _)
+            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Parameter(_)
             | Type::Projection { .. } => return value,

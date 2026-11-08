@@ -108,6 +108,13 @@ impl SwiftCodegen<'_> {
             } else {
                 continue;
             };
+            let build_hasher = matches!(
+                (trait_id, associated),
+                (
+                    TraitId::Std(StdTrait::BuildHasher),
+                    AssociatedTypeId::Std(StdAssociatedType::Hasher)
+                )
+            );
             let name = match (trait_id, associated) {
                 (
                     TraitId::Std(StdTrait::Iterator),
@@ -142,17 +149,28 @@ impl SwiftCodegen<'_> {
                     AssociatedTypeId::Std(StdAssociatedType::Output),
                 )
                 | (TraitId::User(_), AssociatedTypeId::User(_)) => self.associated_name(associated),
+                (
+                    TraitId::Std(StdTrait::BuildHasher),
+                    AssociatedTypeId::Std(StdAssociatedType::Hasher),
+                ) => Some("Hashing".to_owned()),
                 (TraitId::Std(_) | TraitId::User(_), AssociatedTypeId::Std(_))
                 | (TraitId::Std(_), AssociatedTypeId::User(_)) => None,
             };
             let Some(name) = name else {
-                return self.unsupported(
-                    Some(span),
-                    "a bound that fixes this associated type of the standard library's",
+                self.error(
+                    span,
+                    "rydshift: a projection equality names no associated type of its trait",
                 );
+                return None;
+            };
+            let left = fixed.member(&name, Vec::new());
+            let left = if build_hasher {
+                left.member("Value", Vec::new())
+            } else {
+                left
             };
             requirements.push(Requirement {
-                left: fixed.member(&name, Vec::new()),
+                left,
                 relation: Relation::Same,
                 right: self.swift_type(&equality.value, Some(span))?,
             });

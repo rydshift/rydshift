@@ -127,6 +127,7 @@ runtime_names! {
         Never => "Never",
         TypeId => "TypeId",
         TryFromIntError => "TryFromIntError",
+        TryFromCharError => "TryFromCharError",
         CharTryFromError => "CharTryFromError",
         Ordering => "Ordering",
         RangeFull => "RangeFull",
@@ -169,6 +170,7 @@ runtime_names! {
     /// A type the runtime exports.
     RuntimeType {
         Dyn => "Dyn",
+        DynBound => "DynBound",
         ErrorVtable => "ErrorVtable",
         ErrorKind => "ErrorKind",
         IoError => "IoError",
@@ -182,6 +184,7 @@ runtime_names! {
         RangeFrom => "RangeFrom",
         Ref => "Ref",
         Rc => "Rc",
+        RcValue => "RcValue",
         Weak => "Weak",
         Cell => "Cell",
         RefCell => "RefCell",
@@ -204,6 +207,7 @@ runtime_names! {
         Utf8Error => "Utf8Error",
         FromUtf8Error => "FromUtf8Error",
         TryFromIntError => "TryFromIntError",
+        TryFromCharError => "TryFromCharError",
         CharTryFromError => "CharTryFromError",
         Duration => "Duration",
         ParseFloatError => "ParseFloatError",
@@ -365,6 +369,7 @@ pub enum CharMethod {
     LenUtf8,
     FromU8,
     TryFromU32,
+    TryIntoInteger,
 }
 
 pub mod collection;

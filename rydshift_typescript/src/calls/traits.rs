@@ -278,7 +278,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Adt(_, _) => None,
+            | Type::Adt(..) => None,
         }
     }
 
@@ -365,6 +365,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::Utf8Error
         | StdType::FromUtf8Error
         | StdType::TryFromIntError
+        | StdType::TryFromCharError
         | StdType::CharTryFromError
         | StdType::ParseFloatError
         | StdType::ParseBoolError

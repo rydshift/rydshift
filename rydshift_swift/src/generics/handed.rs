@@ -98,7 +98,7 @@ impl SwiftCodegen<'_> {
             }
             Type::Reference { pointee, .. } | Type::Slice(pointee) => otherwise(pointee),
             Type::Array { element, .. } => otherwise(element),
-            Type::Tuple(parts) | Type::Adt(_, parts) | Type::Std(_, parts) => {
+            Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
                 parts.iter().any(otherwise)
             }
             Type::Unit
@@ -409,6 +409,12 @@ impl<'ir> Lowering<'ir, '_> {
         let mut taken = Vec::new();
         for param in &params {
             taken.push((self.fresh("argument"), self.ty(param, span)?));
+        }
+        // A callable generic code holds takes the locations generic code hands, which a call
+        // through the borrow hands on.
+        if matches!(held, Type::Parameter(_)) {
+            taken.push((self.fresh("caller"), Runtime::Location.ty(Vec::new())));
+            taken.push((self.fresh("trait_caller"), Runtime::Location.ty(Vec::new())));
         }
         let handed = taken
             .iter()

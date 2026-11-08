@@ -40,7 +40,7 @@ pub(super) fn mentions_self(ty: &Type) -> bool {
     match ty {
         Type::Parameter(parameter) => parameter.is_self,
         Type::Reference { pointee, .. } | Type::Slice(pointee) => mentions_self(pointee),
-        Type::Tuple(types) | Type::Adt(_, types) | Type::Std(_, types) => {
+        Type::Tuple(types) | Type::Adt(_, types, _) | Type::Std(_, types) => {
             types.iter().any(mentions_self)
         }
         Type::Array { element, .. } => mentions_self(element),

@@ -52,7 +52,6 @@ internal: rydshift: `Ord::clamp` without its caller location
 internal: rydshift: a `#[track_caller]` function as a value without its caller location
 internal: rydshift: a `NonZero` without the integer it holds
 internal: rydshift: a collection made without the layout it grows by
-internal: rydshift: a callable wrapper without a callable signature
 internal: rydshift: a hash map built without the layout it grows by
 internal: rydshift: a dynamic layout query without its value
 internal: rydshift: a layout query without its type layout
@@ -61,6 +60,8 @@ internal: rydshift: a mismatched Layout query
 internal: rydshift: a mismatched type layout query
 internal: rydshift: a mutable asserted field of another type
 internal: rydshift: a mutable asserted field of nothing
+internal: rydshift: a shared pin made of what is no pin
+internal: rydshift: a trait object made as a type that holds none
 internal: rydshift: a vector made without the layout it grows by
 internal: rydshift: offset_of without a field
 internal: rydshift: offset_of without a variant
@@ -87,6 +88,7 @@ internal: rydshift: a panic that unwinds, in a program that aborts on one
 internal: rydshift: a panic without its caller location
 internal: rydshift: an `AssertUnwindSafe` future without its held future's impl
 internal: rydshift: an async body that is no coroutine
+internal: rydshift: an object of a trait of the standard library's as one of the crate's
 internal: rydshift: the witness of a reference of what is no reference
 internal: rydshift: an async body keeps `{local}` across a suspension with no Swift type to save it as
 internal: rydshift: a flag of what an async body owns with no value
@@ -610,8 +612,11 @@ internal: rydshift: a proof by a bound its associated type does not declare
 internal: rydshift: a proof of a trait of a type other than its impl's
 internal: rydshift: a supertrait its trait is not bound by
 internal: rydshift: an associated type the symbol table does not name
+internal: rydshift: an associated type default did not normalize
 internal: rydshift: a trait impl without an associated type its trait declares
 internal: rydshift: a trait impl without the proof of a bound its associated type declares
+internal: rydshift: a trait without generated declarations has an associated constant
+internal: rydshift: a trait impl does not account for each bound its trait declares
 internal: rydshift: a trait impl without the proof of a bound its trait declares
 internal: rydshift: `extend_from_slice` without the `Clone` it clones by
 internal: rydshift: a slice pattern of what is no array or slice of its kind
@@ -703,6 +708,12 @@ internal: rydshift: a closure a clone makes again that is no closure of a functi
 internal: rydshift: a closure's clone without the proof of `Clone` of each value it takes
 internal: rydshift: the `Clone` of a closure of a type that is no function's
 internal: rydshift: the witness of an impl named without the constants it is generic at
+internal: rydshift: a witness's scalar const argument has a type rustc forbids for const parameters
+internal: rydshift: const argument outside its generic scope
+internal: rydshift: const parameter read outside its generic scope
+internal: rydshift: structural const contains a non-scalar leaf
+internal: rydshift: structural const contains a non-structural expression
+internal: rydshift: structural const has an undeclared ADT variant
 internal: rydshift: a requirement of a trait without the drops of its method's type parameters
 internal: rydshift: a binary entry has no symbol
 internal: rydshift: a binary entry the crate does not declare
@@ -730,6 +741,12 @@ internal: rydshift: the negation of a `NonZero` of no signed integer
 internal: rydshift: a division by a `NonZero` without its operands
 internal: rydshift: a formatting count without its caller location
 internal: rydshift: the `Debug` of a `PeekMut` without its element's
+internal: rydshift: the standard library's `ToString` proof without its `Display` proof
+internal: rydshift: a trait object leaves a vtable-associated type open
+internal: rydshift: a `Box<dyn Error>` conversion without its `Error` proof
+internal: rydshift: `Any::type_id` dispatched through another standard trait's vtable
+internal: rydshift: a projection equality names no associated type of its trait
+internal: rydshift: a projection names no associated type of its trait
 internal: rydshift: a sum or a product by an impl without the items it takes
 internal: rydshift: a sum or a product into an option or a result of items that are neither
 internal: rydshift: a call of what meets a trait's method without the layouts the method's calls hand
@@ -789,3 +806,41 @@ internal: rydshift: a function value handed to the library without what it takes
 internal: rydshift: a box of a function that is no `Owning` of the runtime's
 internal: rydshift: a copied closure has no clone
 internal: rydshift: a closure that owns a value with a destructor, handed to an impl or a trait whose parameter it is
+internal: rydshift: a non-primitive binary operator without its trait proof
+internal: rydshift: a non-primitive unary operator without its trait proof
+internal: rydshift: a direct compound assignment was not primitive
+internal: rydshift: rustc type-checked a bitwise or shift operator on floats
+internal: rydshift: rustc type-checked an unavailable primitive unary operator
+internal: rydshift: rustc type-checked arithmetic on `char` or `()`
+internal: rydshift: rustc type-checked arithmetic or a shift on `bool`
+internal: rydshift: rustc analysis handed an inherent impl whose self type is not a local ADT or host type
+internal: rydshift: an inherent impl has other than its ADT's type and projection arguments
+internal: rydshift: an Error proof has a source that cannot implement Error
+internal: rydshift: a fielded trait-object coercion has a non-ADT level
+internal: rydshift: a fielded trait-object coercion has no final field to unsize
+internal: rydshift: a trait-object upcast lacks its source object's vtable proof
+internal: rydshift: a vtable proof handed as a witness is not of a trait object
+internal: rydshift: the standard Error impl of a shared reference lacks its referred Error proof
+internal: rydshift: a standard Error proof names none of the standard error representations
+internal: rydshift: a standard trait-object supertrait traversal is not Error formatting
+internal: rydshift: a ToOwned impl's Owned type lacks its Borrow proof
+internal: rydshift: a standard FromStr proof has a self type outside rustc's supported primitives, String and NonZero integers
+internal: rydshift: a vector's Clone proof lacks its element's
+internal: rydshift: a standard Into proof lacks its nested From proof
+internal: rydshift: a standard TryInto proof lacks its nested TryFrom proof
+internal: rydshift: rustc produced a trait-object upcast outside a box, an Rc, a reference or Pin wrappers
+internal: rydshift: a projection has no proof among the item's bounds
+internal: rydshift: a fielded trait-object coercion passed the resolver without a local destructor-free struct
+internal: rydshift: a standard associated-type bound is not one of the runtime's declared bounds
+internal: rydshift: a parsed standard trait unexpectedly declares an associated constant
+internal: rydshift: a trait-object coercion passed the resolver with an unsupported principal
+internal: rydshift: a witness was asked to drop a standard associated type it does not declare drop glue for
+internal: rydshift: a host protocol reached the Swift back end with associated types or constants the resolver rejects
+internal: rydshift: an unknown standard fmt::Write impl
+internal: rydshift: a mutable writer's impl lacks its writer's impl
+internal: rydshift: a trait object of a trait with associated constants, which rustc rejects
+internal: rydshift: a trait of the crate declares an associated type of the standard library's
+internal: rydshift: an associated type of a trait object's trait the symbol table does not name
+internal: rydshift: a supertrait of a trait object's trait that is not one of its bounds
+internal: rydshift: a method of a trait object's trait the symbol table does not name
+internal: rydshift: a `yield` outside the body of a coroutine, which every coroutine's lowers suspending

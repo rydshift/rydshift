@@ -19,7 +19,10 @@ the text of `mirror/island`'s sources.
     rest are. A type of the crate's lists the projections its fields name (`Adt::projections`,
     as `Fuse<I>` names `<I as Iterator>::Item`), and a `Type::Adt` holds each, normalized where
     the type is named, after its type arguments; a field's type at a value's arguments is
-    `Adt::field_type`. `host/` is what the
+    `Adt::field_type`. A `TraitObject` holds its trait's type arguments after `Self` beside the
+    associated types it fixes, so `dyn Convert<u64>` and `dyn Convert<u8>` are two types. An ADT
+    type also carries its const arguments, including parameters and structural constants, so
+    drop glue and witness selection preserve the instantiation being handled. `host/` is what the
     platforms provide, a module per platform (`web.rs`, `swift.rs`): `HostCall` and `HostType`
     are an enum of them, and each back end matches its own.
   - `src/backend.rs`: `Codegen`, the trait an output language implements: what it can
@@ -57,3 +60,5 @@ preserve its dereference, callable, formatting, default and future behavior.
 `StdItem::Layout` names the standard memory-layout queries and `StdType::Layout` their size and
 alignment result. A trait-object coercion carries its concrete `LayoutSite`, preserving the
 dynamic metadata that `size_of_val` and `align_of_val` read after unsizing.
+The standard conversion errors are distinct IR types, including `TryFromCharError` for a checked
+conversion from `char` to an integer and `CharTryFromError` for one from `u32` to `char`.

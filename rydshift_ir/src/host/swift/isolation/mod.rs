@@ -172,7 +172,7 @@ enum Held {
 fn holds(ty: &Type, held: Held, adts: &BTreeSet<SymbolId>) -> bool {
     let inner = |part: &Type| holds(part, held, adts);
     match ty {
-        Type::Adt(symbol, arguments) => adts.contains(symbol) || arguments.iter().any(inner),
+        Type::Adt(symbol, arguments, _) => adts.contains(symbol) || arguments.iter().any(inner),
         Type::Std(_, arguments) => arguments.iter().any(inner),
         Type::Tuple(fields) => fields.iter().any(inner),
         Type::Array { element, .. } | Type::Slice(element) => inner(element),

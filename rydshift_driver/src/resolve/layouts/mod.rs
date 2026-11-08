@@ -50,9 +50,10 @@ pub(in crate::resolve) enum DemandKind<'tcx> {
         arguments: GenericArgsRef<'tcx>,
     },
     /// A call of the trait method `method`, at `method_arguments`, that selects the function
-    /// `callee` meets it with, at `arguments`: what the callee needs, then what the method
-    /// requires of any call, which the member that meets it takes.
+    /// `callee` meets it with, at `arguments`: what the impl's record needs, what the callee
+    /// needs, then what the method requires of any call, which the member that meets it takes.
     Member {
+        implementation: DefId,
         callee: DefId,
         arguments: GenericArgsRef<'tcx>,
         method: DefId,
@@ -267,13 +268,19 @@ impl<'tcx> Resolver<'tcx> {
                 arguments,
             ),
             DemandKind::Member {
+                implementation,
                 callee,
                 arguments,
                 method,
                 method_arguments,
             } => {
                 let mut demanded =
-                    self.instantiated(demand, self.needs_of(*callee, needs)?, arguments);
+                    self.instantiated(demand, self.needs_of(*implementation, needs)?, arguments);
+                demanded.extend(self.instantiated(
+                    demand,
+                    self.needs_of(*callee, needs)?,
+                    arguments,
+                ));
                 demanded.extend(self.instantiated(
                     demand,
                     self.requirements_of(*method, requirements)?,

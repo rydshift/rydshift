@@ -101,7 +101,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | Type::Function { .. }
                 | Type::TraitObject(_)
                 | Type::Host(_)
-                | Type::Adt(_, _)
+                | Type::Adt(..)
                 | Type::Parameter(_)
                 | Type::Projection { .. }
                 | Type::Std(_, _) => {

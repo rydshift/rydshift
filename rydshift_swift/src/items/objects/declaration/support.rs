@@ -1,16 +1,55 @@
 //! Requirements and implementations shared by the object conformers.
 
-use super::{GLUE, Holder, VALUE_FIELD, format_method_name, param, witness_value};
+use super::{COUNTED, GLUE, Holder, VALUE_FIELD, format_method_name, param, witness_value};
 use crate::drops::glues::VALUE;
 use crate::items::objects::shape::{Formatted, Receiver};
-use crate::runtime::{Runtime, panics};
+use crate::runtime::{Runtime, panic_type, panics};
 use crate::swift::{
-    Argument, Declaration, Expression, Function as SwiftFunction, Statement, Type as SwiftType,
+    Argument, Declaration, Expression, Function as SwiftFunction, Generic, Param, Statement,
+    Type as SwiftType,
 };
+
+pub(super) fn glue_type() -> SwiftType {
+    SwiftType::Function {
+        params: Vec::new(),
+        throws: Some(Box::new(panic_type())),
+        output: Box::new(SwiftType::unit()),
+    }
+}
+
+pub(super) fn counted_receiver(receiver: Receiver) -> (Vec<Generic>, Vec<Param>) {
+    match receiver {
+        Receiver::Counted => (
+            vec![Generic {
+                name: super::COUNTED_OBJECT.to_owned(),
+                conforms: None,
+            }],
+            vec![param(
+                super::COUNTED,
+                Runtime::Rc.ty(vec![SwiftType::named(super::COUNTED_OBJECT, &[])]),
+            )],
+        ),
+        Receiver::Shared | Receiver::Mutable | Receiver::Boxed => (Vec::new(), Vec::new()),
+    }
+}
 
 pub(super) fn receiver(holder: Holder, kind: Receiver, value: SwiftType) -> Option<Expression> {
     let held = Expression::SelfValue.member(VALUE_FIELD);
     match (holder, kind) {
+        (Holder::Boxed | Holder::Placed | Holder::Lent, Receiver::Counted) => {
+            let shared = receiver(holder, Receiver::Shared, value.clone())?;
+            Some(
+                Expression::TypeName(Runtime::Rc.ty(vec![value]))
+                    .member("handedOn")
+                    .call_with(vec![
+                        Argument::unlabelled(shared),
+                        Argument {
+                            label: Some("from".to_owned()),
+                            value: Expression::name(COUNTED),
+                        },
+                    ]),
+            )
+        }
         (Holder::Boxed, Receiver::Shared) | (Holder::Placed, Receiver::Shared) => {
             Some(held.member(VALUE_FIELD))
         }
@@ -143,6 +182,73 @@ pub(super) fn any_implementation(holder: Holder, witness: SwiftType) -> SwiftFun
     ]);
     let mut function = any_requirement();
     function.body = Some(vec![Statement::Return(Some(made))]);
+    function
+}
+
+pub(super) fn iterator_requirement(name: &str, item: &str) -> SwiftFunction {
+    SwiftFunction {
+        name: name.to_owned(),
+        is_static: false,
+        generics: Vec::new(),
+        params: Vec::new(),
+        throws: None,
+        output: Runtime::Iter.ty(vec![SwiftType::named(item, &[])]),
+        requirements: Vec::new(),
+        body: None,
+    }
+}
+
+pub(super) fn iterator_implementation(
+    name: &str,
+    holder: Holder,
+    witness: SwiftType,
+    item: &str,
+    owning: bool,
+) -> SwiftFunction {
+    let value = Expression::SelfValue.member(VALUE_FIELD);
+    let made = match (holder, owning) {
+        (Holder::Boxed, true) => {
+            let dropped = "dropped".to_owned();
+            let drop = Expression::Closure {
+                params: vec![(dropped.clone(), witness.clone().member(VALUE, Vec::new()))],
+                throws: Some(panics()),
+                output: SwiftType::unit(),
+                body: vec![Statement::Expression(
+                    Expression::TypeName(witness.clone())
+                        .member("_dropValue")
+                        .call(vec![Expression::name(&dropped)])
+                        .tried(),
+                )],
+            };
+            Some(
+                Expression::TypeName(Runtime::SteppedOwning.ty(vec![witness]))
+                    .call(vec![value.member(VALUE_FIELD), drop]),
+            )
+        }
+        (Holder::Boxed, false) => Some(
+            Expression::TypeName(Runtime::Borrowed.ty(vec![witness.clone()]))
+                .call(vec![mutable_box_reference(witness_value(&witness))]),
+        ),
+        (Holder::Placed, false) => {
+            Some(Expression::TypeName(Runtime::Borrowed.ty(vec![witness])).call(vec![value]))
+        }
+        (Holder::Placed | Holder::Lent, true) | (Holder::Lent, false) => None,
+    };
+    let body = made.map_or_else(
+        || {
+            vec![Statement::Expression(
+                Expression::path("Swift", &["fatalError"]).call(vec![Expression::Literal(
+                    crate::swift::Literal::String(
+                        "an iterator object used through a pointer that cannot provide its receiver"
+                            .to_owned(),
+                    ),
+                )]),
+            )]
+        },
+        |made| vec![Statement::Return(Some(made))],
+    );
+    let mut function = iterator_requirement(name, item);
+    function.body = Some(body);
     function
 }
 

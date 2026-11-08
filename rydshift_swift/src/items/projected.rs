@@ -142,9 +142,10 @@ fn matched(
         (Type::Tuple(declared), Type::Tuple(instantiated)) => {
             return each(declared, instantiated, found);
         }
-        (Type::Adt(declared_symbol, declared), Type::Adt(instantiated_symbol, instantiated))
-            if declared_symbol == instantiated_symbol =>
-        {
+        (
+            Type::Adt(declared_symbol, declared, _),
+            Type::Adt(instantiated_symbol, instantiated, _),
+        ) if declared_symbol == instantiated_symbol => {
             return each(declared, instantiated, found);
         }
         (Type::Std(declared_type, declared), Type::Std(instantiated_type, instantiated))

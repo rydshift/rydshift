@@ -16,6 +16,28 @@ use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// Adds every runtime supertrait record of `proof`, including inherited ones, once.
+    fn object_supertrait_records(
+        &self,
+        proof: &Proof,
+        span: SpanId,
+        seen: &mut Vec<TraitId>,
+        keyed: &mut Vec<(String, JsExpression<'a>)>,
+    ) -> Option<()> {
+        for supertrait in &proof.supertraits {
+            let trait_id = supertrait.trait_ref.trait_id;
+            if !seen.contains(&trait_id) {
+                seen.push(trait_id);
+                keyed.push((
+                    self.vtable_member(trait_id, span)?,
+                    self.trait_record(supertrait, span)?,
+                ));
+            }
+            self.object_supertrait_records(supertrait, span, seen, keyed)?;
+        }
+        Some(())
+    }
+
     pub(crate) fn trait_object(
         &self,
         data: JsExpression<'a>,
@@ -69,14 +91,12 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.js.undefined();
         };
         keyed.push((principal, self.js.ident(&record_name)));
-        for supertrait in &proof.supertraits {
-            let Some(name) = self.vtable_member(supertrait.trait_ref.trait_id, span) else {
-                return self.js.undefined();
-            };
-            let Some(record) = self.trait_record(supertrait, span) else {
-                return self.js.undefined();
-            };
-            keyed.push((name, record));
+        let mut seen = vec![trait_id];
+        if self
+            .object_supertrait_records(proof, span, &mut seen, &mut keyed)
+            .is_none()
+        {
+            return self.js.undefined();
         }
         // A trait object that owns its value carries the glue that drops it.
         let glue = owned
@@ -186,6 +206,31 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         if !matches!(proof.source, ProofSource::Vtable { .. }) {
             return self.rejected(span, "rydshift: trait-object upcast lacks vtable proof");
+        }
+        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator) {
+            let object_name = self.temp("dyn");
+            self.push(self.js.let_decl(&object_name, None, Some(value), true));
+            let object = || self.js.ident(&object_name);
+            let vtable = || self.js.member(object(), DynField::Vtable.as_str());
+            let Some(target) = self.vtable_member(proof.trait_ref.trait_id, span) else {
+                return self.js.undefined();
+            };
+            let record = self.js.member(vtable(), &target);
+            let glue = self.js.index(
+                vtable(),
+                self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
+            );
+            return self.js.call(
+                self.runtime_member(
+                    RuntimeValue::Iter,
+                    IteratorMethod::from_record(self.program.integers).as_str(),
+                ),
+                [
+                    self.js.member(object(), DynField::Data.as_str()),
+                    record,
+                    glue,
+                ],
+            );
         }
         let Some(target) = self.vtable_member(proof.trait_ref.trait_id, span) else {
             return self.js.undefined();

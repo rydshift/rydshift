@@ -23,28 +23,45 @@ impl<'a> TsCodegen<'_, 'a> {
         place: &Expression,
         span: SpanId,
     ) -> oxc_ast::ast::Expression<'a> {
+        self.mutable_borrow_with_holding(place, span, false)
+    }
+
+    pub(crate) fn boxed_mutable_borrow(
+        &self,
+        place: &Expression,
+        span: SpanId,
+    ) -> oxc_ast::ast::Expression<'a> {
+        self.mutable_borrow_with_holding(place, span, true)
+    }
+
+    fn mutable_borrow_with_holding(
+        &self,
+        place: &Expression,
+        span: SpanId,
+        boxed: bool,
+    ) -> oxc_ast::ast::Expression<'a> {
         if let ExpressionKind::Copy { operand: inner, .. } = &place.kind {
-            return self.mutable_borrow(inner, span);
+            return self.mutable_borrow_with_holding(inner, span, boxed);
         }
         if let ExpressionKind::Borrow {
             mutable: true,
             place: inner,
         } = &place.kind
         {
-            return self.mutable_borrow(inner, span);
+            return self.mutable_borrow_with_holding(inner, span, boxed);
         }
         if let ExpressionKind::StdField { base, field } = &place.kind
             && std_field_member(*field).is_none()
         {
-            return self.mutable_borrow(base, span);
+            return self.mutable_borrow_with_holding(base, span, boxed);
         }
         // A box is the value it holds, so what it holds is borrowed where the box is.
         if let ExpressionKind::Deref(boxed) = &place.kind
             && matches!(boxed.ty, Type::Std(StdType::Box, _))
         {
-            return self.mutable_borrow(boxed, span);
+            return self.mutable_borrow_with_holding(boxed, span, true);
         }
-        if !self.reference_is_boxed(&place.ty) {
+        if !boxed && !self.reference_is_boxed(&place.ty) {
             return self.compile_expr(place);
         }
         if let ExpressionKind::Deref(inner) = &place.kind

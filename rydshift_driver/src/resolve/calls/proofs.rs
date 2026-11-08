@@ -25,6 +25,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         Call {
             item: CallItem::Function(symbol),
             type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
+            selected_self_ty: None,
             const_arguments: self.resolver.const_arguments(generic_args, span),
             proofs: self.call_proofs(def_id, generic_args, span),
             layouts: Some(self.resolver.layout_site(

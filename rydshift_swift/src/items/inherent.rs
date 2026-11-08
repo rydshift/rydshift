@@ -3,16 +3,14 @@
 //! are not adds to every instance of the type, whose functions a call names at those types, each
 //! declaring the impl's type parameters that are not the type's own in their places.
 
-use rydshift_ir::generics::{GenericParamKind, Generics};
-use rydshift_ir::item::{Impl, Item};
-use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::item::Impl;
 use rydshift_ir::types::Type;
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::type_params;
-use crate::swift::Declaration;
+use crate::swift::{Declaration, Relation, Requirement, Type as SwiftType};
 use crate::types::parameter;
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -44,8 +42,12 @@ impl<'ir> SwiftCodegen<'ir> {
                 members,
             })]);
         }
-        let Type::Adt(symbol, arguments) = &implementation.self_ty else {
-            return self.unsupported(span, "an impl of a type that is not the crate's");
+        let Type::Adt(symbol, arguments, _) = &implementation.self_ty else {
+            self.error_at(
+                span,
+                "rydshift: rustc analysis handed an inherent impl whose self type is not a local ADT or host type",
+            );
+            return None;
         };
         // An impl of a generic type adds to the type as Swift declares it: a type parameter of the
         // impl's in its place is the type's own, and any other each function declares itself, as
@@ -67,41 +69,21 @@ impl<'ir> SwiftCodegen<'ir> {
             })
             .map(|param| param.id.clone())
             .collect();
-        let consts = |generics: &Generics| {
-            generics
-                .params
-                .iter()
-                .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
-                .count()
-        };
         if arguments.len()
             != adt
                 .type_argument_count()
                 .saturating_add(adt.projections.len())
-            || consts(&implementation.generics) != consts(&adt.generics)
         {
-            return self.unsupported(span, "an impl of a type at other than its own parameters");
+            self.error_at(
+                span,
+                "rydshift: an inherent impl has other than its ADT's type and projection arguments",
+            );
+            return None;
         }
         let unplaced: Vec<_> = type_params(&implementation.generics)
             .map(|param| param.id.clone())
             .filter(|id| !placed.contains(id))
             .collect();
-        // An impl of the type at some types adds to every instance of it, which a call names at
-        // those types, and nothing else of its can be named.
-        if self.specializes(implementation) {
-            if !implementation.associated_constants.is_empty() {
-                return self.unsupported(
-                    span,
-                    "an associated constant of an impl of a type at some of its arguments",
-                );
-            }
-            if self.shares_a_name(implementation, *symbol) {
-                return self.unsupported(
-                    span,
-                    "an impl of a type at some of its arguments with a function another impl of it names",
-                );
-            }
-        }
         let Some(path) = self
             .context
             .index
@@ -113,6 +95,20 @@ impl<'ir> SwiftCodegen<'ir> {
             );
             return None;
         };
+        let mut requirements = Vec::new();
+        for (argument, declared) in arguments.iter().zip(&declared) {
+            if matches!(argument, Type::Parameter(id) if parameter(id) == *declared) {
+                continue;
+            }
+            requirements.push(Requirement {
+                left: SwiftType::Named {
+                    path: vec![declared.clone()],
+                    arguments: Vec::new(),
+                },
+                relation: Relation::Same,
+                right: self.swift_type(argument, span)?,
+            });
+        }
         // What the type holds of its projections its functions name as the type's parameters.
         let projections = arguments
             .get(adt.type_argument_count()..)
@@ -140,6 +136,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let members = members?;
         Some(vec![Placed::FileScope(Declaration::Extension {
             path,
+            requirements,
             members,
         })])
     }
@@ -148,7 +145,7 @@ impl<'ir> SwiftCodegen<'ir> {
     /// parameters are not: its functions are called on the type at the types the call names.
     pub(crate) fn specializes(&self, implementation: &Impl) -> bool {
         implementation.trait_ref.is_none()
-            && matches!(&implementation.self_ty, Type::Adt(symbol, arguments)
+            && matches!(&implementation.self_ty, Type::Adt(symbol, arguments, _)
                 if self
                     .type_arguments(*symbol, arguments)
                     .iter()
@@ -163,35 +160,5 @@ impl<'ir> SwiftCodegen<'ir> {
         self.specializes(implementation)
             || (implementation.trait_ref.is_none()
                 && !erased(&implementation.generics, ErasedOf::Parent).is_empty())
-    }
-
-    /// Whether a function of `implementation`, an impl of the type `adt`, is named as one of
-    /// another impl of no trait of the type, which Swift could not tell apart.
-    fn shares_a_name(&self, implementation: &Impl, adt: SymbolId) -> bool {
-        let names = |of: &Impl| -> Vec<Option<String>> {
-            of.functions
-                .iter()
-                .map(|function| self.symbol_name(function.symbol))
-                .collect()
-        };
-        let own = names(implementation);
-        self.context
-            .krate
-            .all_modules()
-            .flat_map(|module| &module.items)
-            .filter_map(|item| match item {
-                Item::Impl(other) => Some(other),
-                Item::Function(_)
-                | Item::Adt(_)
-                | Item::TypeAlias(_)
-                | Item::Constant(_)
-                | Item::Trait(_) => None,
-            })
-            .filter(|other| {
-                other.symbol != implementation.symbol
-                    && other.trait_ref.is_none()
-                    && matches!(&other.self_ty, Type::Adt(symbol, _) if *symbol == adt)
-            })
-            .any(|other| names(other).iter().any(|name| own.contains(name)))
     }
 }

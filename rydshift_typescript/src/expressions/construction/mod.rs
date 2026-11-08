@@ -114,7 +114,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 let value = self.js.member(self.js.ident(&base), key);
                 let value = if copied_base_fields.contains(&field_index) {
-                    let field_ty = if let Type::Adt(_, arguments) = ty {
+                    let field_ty = if let Type::Adt(_, arguments, _) = ty {
                         adt.field_type(&field.ty, arguments)
                     } else {
                         field.ty.clone()
@@ -198,7 +198,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | Type::Function { .. }
                 | Type::TraitObject(_)
                 | Type::Host(_)
-                | Type::Adt(_, _)
+                | Type::Adt(..)
                 | Type::Std(_, _)
                 | Type::Parameter(_)
                 | Type::Projection { .. },
@@ -217,7 +217,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | Type::Function { .. }
                 | Type::TraitObject(_)
                 | Type::Host(_)
-                | Type::Adt(_, _)
+                | Type::Adt(..)
                 | Type::Std(_, _)
                 | Type::Parameter(_)
                 | Type::Projection { .. },

@@ -105,7 +105,7 @@ impl<'ir> Lowering<'ir, '_> {
                     arguments
                         .first()
                         .map(|argument| argument.ty.peel_references()),
-                    Some(Type::Adt(_, _))
+                    Some(Type::Adt(..))
                 ) {
                     let Some(site) = call.layouts else {
                         return self.module.unsupported(

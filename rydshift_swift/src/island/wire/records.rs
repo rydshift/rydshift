@@ -56,7 +56,10 @@ impl SwiftCodegen<'_> {
         {
             return Some(None);
         }
-        let ty = self.swift_type(&Type::Adt(adt.symbol, Vec::new()), Some(span))?;
+        let ty = self.swift_type(
+            &Type::Adt(adt.symbol, Vec::new(), Box::default()),
+            Some(span),
+        )?;
         let (encode, decode) = match &adt.representation {
             Representation::Opaque(_) => {
                 let handle = codecs(Codec::Handle);

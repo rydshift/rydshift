@@ -17,6 +17,19 @@ enum PanickingClone: CloneWitness {
     }
 }
 
+enum PanickingBorrow: ToOwnedWitness {
+    typealias Value = Int32
+    typealias Owned = Int32
+
+    static func toOwned(
+        _ value: Int32, _ dropping: ((Int32) throws(Panic) -> Void)?
+    ) throws(Panic) -> Int32 { value }
+
+    static func borrow(_ owned: Int32) throws(Panic) -> Int32 {
+        try Panics.raise("borrow failed", at: testPanicLocation)
+    }
+}
+
 typealias Ints = Cow<ArraySlice<Int32>, Vec<Int32>>
 typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing>
 
@@ -58,7 +71,14 @@ typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing
     owned.elements.append(3)
     #expect(cow.isOwned)
     #expect(try Ints.toMutObject(place, IntsOwned.self) === owned)
-    #expect(cow.deref(IntsOwned.self) == [1, 2, 3])
+    #expect(try cow.deref(IntsOwned.self) == [1, 2, 3])
+}
+
+@Test(.stdLocations) func derefOfAnOwnedCowPropagatesBorrowPanics() {
+    let message = panicMessage { () throws(Panic) in
+        _ = try Cow<Int32, Int32>.Owned(3).deref(PanickingBorrow.self)
+    }
+    #expect(message == "borrow failed")
 }
 
 @Test(.stdLocations) func intoOwnedClonesWhatItBorrowsAndDropsThoseMadeAsAClonePanics() throws {
@@ -81,4 +101,21 @@ typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing
     #expect(try Equal.eq(.Borrowed([4, 5][...]), .Owned(Vec(elements: [4, 5])), at: testPanicLocation))
     let cloned = try Ints.Clone<IntsOwned>.clone(.Owned(Vec(elements: [7])), at: testPanicLocation)
     #expect(cloned.ownedValue.elements == [7])
+}
+
+@Test func ownedConversionWitnessesPreserveTheirValuesAndBuffers() throws {
+    let character: Unicode.Scalar = "é"
+    #expect(try StringFromChar.from(character).str == Str("é"))
+    let vector = try StringIntoVec.from(RustString(bytes: [97, 98], cap: 20))
+    #expect(vector.elements == [97, 98])
+    #expect(vector.capacity == 20)
+    #expect(try BoxFromValue<UInt16>.from(9).value == 9)
+    #expect(try OptionFromValue<UInt16>.from(9) == .some(9))
+    #expect(try OptionFromValue<UInt16?>.from(nil) == .some(nil))
+    #expect(try BoxStrFromStr.from(Str("box")).value == Str("box"))
+    #expect(Array(try BoxSliceFromArray<UInt8>.from([3, 4]).value) == [3, 4])
+    let valid = try StringTryFromVec.tryFrom(Vec(elements: [111, 107], growth: .bytes))
+    #expect(valid.okValue.str == Str("ok"))
+    let invalid = try StringTryFromVec.tryFrom(Vec(elements: [255], growth: .bytes))
+    #expect(invalid.isErr)
 }

@@ -222,6 +222,9 @@ pub struct TraitMethod {
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct AssociatedTypeDeclaration {
     pub id: AssociatedTypeId,
+    /// Whether this declaration is unavailable through a trait object because it requires
+    /// `Self: Sized`.
+    pub requires_sized_self: bool,
     pub bounds: Vec<TraitRef>,
     /// What its bounds fix their own associated types as: `Item = u8` of
     /// `type Bytes: Iterator<Item = u8>`.

@@ -8,11 +8,13 @@ use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::declaration::object_method_name;
-use super::made::{Pointer, pointer_of};
-use super::shape::Inherited;
+use super::made::{Pointer, pointer_of, unpinned};
+use super::shape::{Formatted, Inherited, Receiver};
+use super::standard::Standard;
 use crate::body::Lowering;
-use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::mutable_reference_is_object;
+use crate::runtime::{Runtime, panics};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::{changed_in_place, mutable_reference_is_object};
 
 /// What a call through a trait object hands its method, and where the call is.
 pub(crate) struct ObjectCallSite<'ir, 'output> {
@@ -82,9 +84,13 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        let counted = match held.receiver {
+            Receiver::Counted => Some(reference.clone()),
+            Receiver::Shared | Receiver::Mutable | Receiver::Boxed => None,
+        };
         let base = self.object_base(receiver, reference, span)?;
-        let reached = self.supertrait_object(base, object, steps, span)?;
-        let mut values: Vec<_> = values.collect();
+        let reached = self.supertrait_object(base, object, steps, None, span)?;
+        let mut values: Vec<_> = counted.into_iter().chain(values).collect();
         // Only a method the trait declares tracked is handed the location through a trait
         // object; for one an impl alone tracks, Rust's shim hands the impl's definition.
         match (held.method.caller, caller) {
@@ -118,7 +124,7 @@ impl<'ir> Lowering<'ir, '_> {
     /// reference to it, or its place, is the object, a `&mut` of it the runtime's `MutRef` of it
     /// where it does not change in place, and a box holds it. A box is consumed: the method is
     /// handed the box the object was made of, and the object's glue is never run.
-    pub(super) fn object_base(
+    pub(crate) fn object_base(
         &self,
         receiver: Option<&Type>,
         reference: SwiftExpression,
@@ -131,7 +137,16 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(reference.member("value"))
             }
             Some(Type::Reference { .. } | Type::TraitObject(_)) => Some(reference),
-            Some(Type::Std(StdType::Box, _)) => Some(reference.member("value")),
+            Some(Type::Std(StdType::Box | StdType::Rc, _)) => Some(reference.member("value")),
+            // A pinned box is the box; `as_mut` and `as_ref` give the object a pin's pointer
+            // reaches, whose holder writes through to where it was made.
+            Some(Type::Std(StdType::Pin, pinned)) => Some(
+                if matches!(pinned.first(), Some(Type::Std(StdType::Box, _))) {
+                    reference.member("value")
+                } else {
+                    reference
+                },
+            ),
             Some(
                 Type::Unit
                 | Type::Never
@@ -163,21 +178,62 @@ impl<'ir> Lowering<'ir, '_> {
     /// The object of the supertrait `steps` reach from `object`'s trait, of `base`, a trait
     /// object of it: each holds its supertraits'.
     pub(super) fn supertrait_object(
-        &self,
+        &mut self,
         base: SwiftExpression,
         object: &TraitObject,
         steps: &[TraitId],
+        mut glue: Option<SwiftExpression>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        if let TraitId::Std(owner) = object.trait_id
+            && let Some(standard) = Standard::of(owner)
+            && let [step] = steps
+            && let Some(formatted) = Formatted::of(*step)
+            && standard.formats().contains(&formatted)
+        {
+            let witness = standard
+                .runtime()
+                .ty(Vec::new())
+                .member(formatted.witness(), Vec::new());
+            let render = self.format_closure(witness, base);
+            let glue = glue.take().unwrap_or(SwiftExpression::Closure {
+                params: Vec::new(),
+                throws: Some(panics()),
+                output: SwiftType::unit(),
+                body: Vec::new(),
+            });
+            let runtime = match formatted {
+                Formatted::Display => Runtime::DynDisplay,
+                Formatted::Debug => Runtime::DynDebug,
+            };
+            return Some(runtime.value().call(vec![render, glue]));
+        }
         let TraitId::User(own) = object.trait_id else {
-            return self.module.unsupported(
-                Some(span),
-                "a trait object of a trait of the standard library's",
+            self.module.error(
+                span,
+                "rydshift: a standard trait-object supertrait traversal is not Error formatting",
             );
+            return None;
         };
         let mut current = Some(own);
         let mut reached = base;
         for step in steps {
+            if let Some(formatted) = Formatted::of(*step) {
+                let Some(symbol) = current else {
+                    self.module
+                        .error(span, "rydshift: a supertrait a trait object does not hold");
+                    return None;
+                };
+                let shape = self.module.object_shape_at(symbol, Some(span))?;
+                if !shape.formats.contains(&formatted) {
+                    self.module
+                        .error(span, "rydshift: a supertrait a trait object does not hold");
+                    return None;
+                }
+                reached = self.formatted_supertrait(reached, formatted, glue.take());
+                current = None;
+                continue;
+            }
             let held = match current {
                 Some(symbol) => self
                     .module
@@ -202,13 +258,54 @@ impl<'ir> Lowering<'ir, '_> {
             reached = match supertrait.inherited {
                 Inherited::User(_) => reached,
                 Inherited::Any => reached.member("dynAny").call(Vec::new()),
+                Inherited::Iterator => reached
+                    .member(if glue.take().is_some() {
+                        "owningIterator"
+                    } else {
+                        "borrowedIterator"
+                    })
+                    .call(Vec::new()),
             };
             current = match supertrait.inherited {
                 Inherited::User(inherited) => Some(inherited),
-                Inherited::Any => None,
+                Inherited::Any | Inherited::Iterator => None,
             };
         }
         Some(reached)
+    }
+
+    /// The formatting supertrait object of `object`, retaining `glue` where an owning object is
+    /// upcast and otherwise dropping nothing.
+    fn formatted_supertrait(
+        &mut self,
+        object: SwiftExpression,
+        formatted: Formatted,
+        glue: Option<SwiftExpression>,
+    ) -> SwiftExpression {
+        let formatter = self.fresh("formatter");
+        let (runtime, method) = match formatted {
+            Formatted::Display => (Runtime::DynDisplay, "Display_fmt"),
+            Formatted::Debug => (Runtime::DynDebug, "Debug_fmt"),
+        };
+        let render = SwiftExpression::Closure {
+            params: vec![(formatter.clone(), Runtime::Formatter.ty(Vec::new()))],
+            throws: Some(panics()),
+            output: Runtime::FmtResult.ty(Vec::new()),
+            body: vec![Statement::Return(Some(
+                object
+                    .clone()
+                    .member(method)
+                    .call(vec![SwiftExpression::Name(formatter)])
+                    .tried(),
+            ))],
+        };
+        let glue = glue.unwrap_or(SwiftExpression::Closure {
+            params: Vec::new(),
+            throws: Some(panics()),
+            output: SwiftType::unit(),
+            body: Vec::new(),
+        });
+        runtime.value().call(vec![render, glue])
     }
 
     /// `operand`, a trait object behind a box or a reference, as the object of the supertrait
@@ -225,39 +322,98 @@ impl<'ir> Lowering<'ir, '_> {
         let (ProofSource::Vtable { supertraits }, Type::TraitObject(object)) =
             (&proof.source, &proof.trait_ref.self_ty)
         else {
-            return self
-                .module
-                .unsupported(Some(span), "this upcast of a trait object");
+            self.module.error(
+                span,
+                "rydshift: a trait-object upcast lacks its source object's vtable proof",
+            );
+            return None;
         };
+        if let (Type::Std(StdType::Rc, sources), Type::Std(StdType::Rc, targets)) =
+            (unpinned(&operand.ty), unpinned(ty))
+            && let (Some(source @ Type::TraitObject(_)), Some(target @ Type::TraitObject(_))) =
+                (sources.first(), targets.first())
+        {
+            let value = self.value(operand, out)?;
+            let place = self.fresh("place");
+            let base = SwiftExpression::Name(place.clone()).member("value");
+            let glue = SwiftExpression::Closure {
+                params: Vec::new(),
+                throws: Some(panics()),
+                output: SwiftType::unit(),
+                body: vec![Statement::Expression(
+                    base.clone().member("drop").call(Vec::new()).tried(),
+                )],
+            };
+            let inner = self.supertrait_object(base, object, supertraits, Some(glue), span)?;
+            let making = SwiftExpression::Closure {
+                params: vec![(place, Runtime::MutRef.ty(vec![self.ty(source, span)?]))],
+                throws: None,
+                output: self.ty(target, span)?,
+                body: vec![Statement::Return(Some(inner))],
+            };
+            return Some(value.member("unsized").call(vec![making]));
+        }
         // An object a pointer reaches, borrowed again, is the object, as a shared borrow of it is.
-        let reborrowed = matches!(operand.ty, Type::TraitObject(_))
-            && matches!(ty, Type::Reference { mutable: false, .. });
-        let pointed = if reborrowed {
-            Some((Pointer::Shared, &operand.ty))
+        let reborrowed = if matches!(operand.ty, Type::TraitObject(_)) {
+            match ty {
+                Type::Reference { mutable: false, .. } => Some(Pointer::Shared),
+                Type::Reference { mutable: true, .. } => Some(Pointer::Mutable),
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::Adt(..)
+                | Type::Std(..)
+                | Type::TraitObject(_)
+                | Type::Host(_) => None,
+            }
+        } else {
+            None
+        };
+        let pointed = if let Some(pointer) = reborrowed {
+            Some((pointer, &operand.ty))
         } else {
             pointer_of(&operand.ty, ty)
         };
         let Some((pointer, pointee)) = pointed else {
-            return self.module.unsupported(
-                Some(span),
-                "an upcast of a trait object held other than right behind a box or a reference",
+            self.module.error(
+                span,
+                "rydshift: rustc produced a trait-object upcast outside a box, an Rc, a reference or Pin wrappers",
             );
+            return None;
         };
         let value = self.value(operand, out)?;
         match pointer {
             Pointer::Boxed => {
-                let inner =
-                    self.supertrait_object(value.member("value"), object, supertraits, span)?;
+                let base = value.member("value");
+                let glue = SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: Some(panics()),
+                    output: SwiftType::unit(),
+                    body: vec![Statement::Expression(
+                        base.clone().member("drop").call(Vec::new()).tried(),
+                    )],
+                };
+                let inner = self.supertrait_object(base, object, supertraits, Some(glue), span)?;
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![inner]))
             }
-            Pointer::Shared => self.supertrait_object(value, object, supertraits, span),
+            Pointer::Shared => self.supertrait_object(value, object, supertraits, None, span),
             Pointer::Mutable => {
-                let base = if mutable_reference_is_object(pointee) {
+                let base = if reborrowed.is_some() || mutable_reference_is_object(pointee) {
                     value
                 } else {
                     value.member("value")
                 };
-                let inner = self.supertrait_object(base, object, supertraits, span)?;
+                let inner = self.supertrait_object(base, object, supertraits, None, span)?;
                 self.unwritten_reference(inner, ty, span, out)
             }
         }

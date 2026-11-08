@@ -15,7 +15,9 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::SwiftCodegen;
 use crate::generics::witness_parameter;
-use crate::swift::{Expression, Type as SwiftType};
+use crate::runtime::Runtime;
+use crate::swift::{Expression, Statement, Type as SwiftType};
+use crate::types::substituted;
 
 use super::places::LENT;
 
@@ -78,7 +80,9 @@ impl<'ir> SwiftCodegen<'ir> {
         self.context.index.item_name(self.context.krate, symbol)
     }
 
-    /// The name of the associated type `id` in its trait's protocol.
+    /// The name of the associated type `id` in its trait's protocol. A user associated type has
+    /// its symbol's identity in the name so it cannot collide with `Value`, bound witnesses, or
+    /// a type parameter of the trait.
     pub(crate) fn associated_name(&self, id: &AssociatedTypeId) -> Option<String> {
         match id {
             AssociatedTypeId::Std(
@@ -91,7 +95,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 | StdAssociatedType::Target),
             ) => Some(associated.as_str().to_owned()),
             AssociatedTypeId::Std(StdAssociatedType::Hasher) => None,
-            AssociatedTypeId::User(symbol) => self.symbol_name(*symbol),
+            AssociatedTypeId::User(symbol) => self
+                .symbol_name(*symbol)
+                .map(|name| format!("_Associated{}_{}", symbol.index, name)),
         }
     }
 
@@ -184,6 +190,34 @@ impl<'ir> SwiftCodegen<'ir> {
         supertraits: &[TraitId],
         span: SpanId,
     ) -> Option<SwiftType> {
+        // `ToOwned::Owned` borrows as the value its witness owns for.
+        if source.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned)
+            && *associated == AssociatedTypeId::Std(StdAssociatedType::Owned)
+            && bound_index == 0
+        {
+            let witness = Runtime::OwnedBorrow.ty(vec![self.witness_type(source, span)?]);
+            return self.through_supertraits(
+                witness,
+                TraitId::Std(StdTrait::View(ViewTrait::Borrow)),
+                supertraits,
+                span,
+            );
+        }
+        // `BuildHasher::Hasher` is the value of the hasher witness its witness names.
+        if source.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher)
+            && *associated == AssociatedTypeId::Std(StdAssociatedType::Hasher)
+            && bound_index == 0
+        {
+            let witness = self
+                .witness_type(source, span)?
+                .member("Hashing", Vec::new());
+            return self.through_supertraits(
+                witness,
+                TraitId::Std(StdTrait::Hasher),
+                supertraits,
+                span,
+            );
+        }
         // What `IntoIterator`'s `into_iter` makes is stepped by the iterator its witness names.
         if source.trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator)
             && *associated == AssociatedTypeId::Std(StdAssociatedType::IntoIter)
@@ -204,10 +238,11 @@ impl<'ir> SwiftCodegen<'ir> {
             self.associated_declaration(source.trait_ref.trait_id, associated),
             self.associated_name(associated),
         ) else {
-            return self.unsupported(
-                Some(span),
-                "the bound of an associated type of the standard library's",
+            self.error(
+                span,
+                "rydshift: a standard associated-type bound is not one of the runtime's declared bounds",
             );
+            return None;
         };
         let Some(bound) = declaration.bounds.get(bound_index) else {
             self.error(
@@ -234,6 +269,14 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut current = from;
         let mut remaining = steps;
         while let Some((step, rest)) = remaining.split_first() {
+            // `Ord` names its `PartialOrd` supertrait as the comparison witness its defaults use.
+            if current == TraitId::Std(StdTrait::Ord) && *step == TraitId::Std(StdTrait::PartialOrd)
+            {
+                witness = witness.member("Comparing", Vec::new());
+                current = *step;
+                remaining = rest;
+                continue;
+            }
             // A double-ended iterator's witness names its impl of `Iterator` as a bound, a
             // mutable borrow's its impl of `Borrow`, and an error's its `Debug` and `Display`.
             if let Some(position) = supertrait_position(current, *step) {
@@ -272,18 +315,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 })
                 .map(|(position, _)| position)
                 .collect();
-            let position = match held.as_slice() {
-                [position] => *position,
-                [] => {
-                    self.error(span, "rydshift: a supertrait its trait is not bound by");
-                    return None;
-                }
-                [_, _, ..] => {
-                    return self.unsupported(
-                        Some(span),
-                        "the impl of a supertrait its trait is bound by more than once",
-                    );
-                }
+            let Some(position) = held.first().copied() else {
+                self.error(span, "rydshift: a supertrait its trait is not bound by");
+                return None;
             };
             witness = witness.member(&bound_member(position), Vec::new());
             current = *target;
@@ -309,7 +343,11 @@ impl<'ir> SwiftCodegen<'ir> {
             );
         }
         let Some(name) = self.associated_name(associated) else {
-            return self.unsupported(span, "an associated type of the standard library's");
+            self.error_at(
+                span,
+                "rydshift: a projection names no associated type of its trait",
+            );
+            return None;
         };
         Some(
             self.projected_witness(trait_ref, span)?
@@ -355,7 +393,13 @@ impl<'ir> SwiftCodegen<'ir> {
     ) -> Option<SwiftType> {
         match self.bound_projected_witness(trait_ref) {
             Some(witness) => Some(witness),
-            None => self.unsupported(span, "an associated type of no bound in scope"),
+            None => {
+                self.error_at(
+                    span,
+                    "rydshift: a projection has no proof among the item's bounds",
+                );
+                None
+            }
         }
     }
 
@@ -488,6 +532,31 @@ impl<'ir> SwiftCodegen<'ir> {
         None
     }
 
+    /// The drop of `value`, of the associated type `associated` of `trait_ref`, by the impl that
+    /// proves it.
+    pub(crate) fn projection_drop(
+        &self,
+        trait_ref: &TraitRef,
+        associated: &AssociatedTypeId,
+        value: Expression,
+        span: SpanId,
+    ) -> Option<Vec<Statement>> {
+        let Some(name) = self.associated_name(associated) else {
+            self.error(
+                span,
+                "rydshift: a witness was asked to drop a standard associated type it does not declare drop glue for",
+            );
+            return None;
+        };
+        let witness = self.projected_witness(trait_ref, Some(span))?;
+        Some(vec![Statement::Expression(
+            Expression::TypeName(witness)
+                .member(&associated_drop(&name))
+                .call(vec![value])
+                .tried(),
+        )])
+    }
+
     /// The associated constant `symbol` of the impl `proof` selects, evaluated where it is read
     /// as Rust evaluates it wherever it is used.
     pub(crate) fn trait_constant(
@@ -497,10 +566,11 @@ impl<'ir> SwiftCodegen<'ir> {
         span: SpanId,
     ) -> Option<Expression> {
         if let TraitId::Std(_) = proof.trait_ref.trait_id {
-            return self.unsupported(
-                Some(span),
-                "an associated constant of a trait of the standard library's",
+            self.error(
+                span,
+                "rydshift: a parsed standard trait unexpectedly declares an associated constant",
             );
+            return None;
         }
         let Some(name) = self.symbol_name(symbol) else {
             self.error(span, "rydshift: a constant the symbol table does not name");

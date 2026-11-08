@@ -117,7 +117,7 @@ impl PatternPlace {
                     | Type::Function { .. }
                     | Type::TraitObject(_)
                     | Type::Host(_)
-                    | Type::Adt(_, _)
+                    | Type::Adt(..)
                     | Type::Std(_, _) => Self::temporary(codegen, expression),
                 }
             }
@@ -401,7 +401,7 @@ pub(super) fn may_be_nullish(ty: &Type) -> bool {
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_)
-        | Type::Adt(_, _)
+        | Type::Adt(..)
         | Type::Std(_, _) => false,
     }
 }

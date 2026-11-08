@@ -1,7 +1,6 @@
-//! A trait's methods with const parameters of their own: a default that reads its own, an
-//! impl's method whose array is as long as its own says, each called on a concrete type, through
-//! a bound and from generic code that hands on its own const parameter, taken as a value, and of
-//! a trait generic over a constant of its own too.
+// A trait's methods with const parameters of their own: a default that reads its own, an impl's
+// method whose array is as long as its own says, called through a bound and generic code that
+// hands on its own scalar or structural const parameter, and a trait with its own constant.
 
 trait Scaled {
     fn value(&self) -> u32;
@@ -14,6 +13,23 @@ trait Scaled {
 }
 
 struct Plain(u32);
+
+#[derive(PartialEq, Eq, std::marker::ConstParamTy)]
+struct Increment {
+    amount: u32,
+}
+
+struct Increased<const BY: Increment>(u32);
+
+impl<const BY: Increment> Scaled for Increased<BY> {
+    fn value(&self) -> u32 {
+        self.0 + BY.amount
+    }
+
+    fn padded<const N: usize>(&self) -> [u32; N] {
+        [self.value(); N]
+    }
+}
 
 impl Scaled for Plain {
     fn value(&self) -> u32 {
@@ -50,6 +66,10 @@ fn handed_on<S: Scaled, const N: u32>(scaled: &S) -> u32 {
     scaled.scaled::<N>()
 }
 
+fn structural<const BY: Increment>(value: &Increased<BY>) -> u32 {
+    value.scaled::<2>()
+}
+
 /// A trait generic over a constant whose method has one of its own.
 trait Stepped<const STEP: u32> {
     fn start(&self) -> u32;
@@ -77,4 +97,6 @@ pub fn main() {
     let taken: fn(&Plain) -> u32 = Plain::scaled::<4>;
     println!("{}", taken(&plain));
     println!("{}", Stepped::<5>::stepped::<3>(&plain));
+    let increased = Increased::<{ Increment { amount: 5 } }>(7);
+    println!("{} {}", increased.scaled::<2>(), structural(&increased));
 }

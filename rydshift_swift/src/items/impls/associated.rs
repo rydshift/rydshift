@@ -8,11 +8,10 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::drops::glues::{VALUE, drops_parameter, drops_self};
+use crate::drops::glues::{VALUE, drops_self, drops_trait_parameter};
 use crate::generics::own_bound;
 use crate::runtime::panics;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Type as SwiftType};
-use crate::types::parameter;
 use crate::witnesses::associated::{
     associated_bound_member, associated_drop, bound_member, copied,
 };
@@ -28,12 +27,6 @@ impl<'ir> SwiftCodegen<'ir> {
         trait_item: &'ir Trait,
         place: SpanId,
     ) -> Option<Vec<Declaration>> {
-        let own_params: Vec<String> = implementation
-            .generics
-            .params
-            .iter()
-            .map(|param| parameter(&param.id))
-            .collect();
         let mut members = Vec::new();
         let arguments = implementation
             .trait_ref
@@ -46,32 +39,40 @@ impl<'ir> SwiftCodegen<'ir> {
             .iter()
             .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type));
         for (param, argument) in params.zip(arguments) {
-            let name = parameter(&param.id);
-            members.extend(self.associated_alias(name.clone(), argument, &own_params, place)?);
-            if drops_parameter(trait_item, param) {
+            let name = self.trait_parameter_name(trait_item, &param.id);
+            members.extend(self.associated_alias(name.clone(), argument, place)?);
+            if drops_trait_parameter(trait_item, &param.id) {
                 members.push(self.associated_drop_function(&name, argument, place)?);
             }
         }
         for declaration in &trait_item.associated_types {
-            let (Some(name), Some(value)) = (
-                self.associated_name(&declaration.id),
-                implementation
-                    .associated_types
-                    .iter()
-                    .find(|value| value.id == declaration.id),
-            ) else {
+            let Some(name) = self.associated_name(&declaration.id) else {
+                self.error(
+                    place,
+                    "rydshift: an associated type the symbol table does not name",
+                );
+                return None;
+            };
+            let value = implementation
+                .associated_types
+                .iter()
+                .find(|value| value.id == declaration.id);
+            let Some(ty) = value
+                .map(|value| &value.ty)
+                .or(declaration.default.as_ref())
+            else {
                 self.error(
                     place,
                     "rydshift: a trait impl without an associated type its trait declares",
                 );
                 return None;
             };
-            members.extend(self.associated_alias(name.clone(), &value.ty, &own_params, place)?);
+            members.extend(self.associated_alias(name.clone(), ty, place)?);
             for (position, bound) in declaration.bounds.iter().enumerate() {
                 if !self.witnessed(bound) {
                     continue;
                 }
-                let Some(proof) = value.proofs.get(position) else {
+                let Some(proof) = value.and_then(|value| value.proofs.get(position)) else {
                     self.error(
                         place,
                         "rydshift: a trait impl without the proof of a bound its associated type declares",
@@ -84,14 +85,15 @@ impl<'ir> SwiftCodegen<'ir> {
                 });
             }
             if !copied(declaration) {
-                members.push(self.associated_drop_function(&name, &value.ty, place)?);
+                members.push(self.associated_drop_function(&name, ty, place)?);
             }
         }
         if implementation.trait_bounds.len() != trait_item.generics.bounds.len() {
-            return self.unsupported(
-                Some(place),
-                "an impl of a trait bounded on a type that is none of its parameters",
+            self.error(
+                place,
+                "rydshift: a trait impl does not account for each bound its trait declares",
             );
+            return None;
         }
         let own = own_bound(trait_item);
         for ((position, bound), proof) in trait_item
@@ -133,20 +135,13 @@ impl<'ir> SwiftCodegen<'ir> {
         &self,
         name: String,
         ty: &Type,
-        own_params: &[String],
         place: SpanId,
     ) -> Option<Option<Declaration>> {
         if let Type::Parameter(id) = ty
-            && parameter(id) == name
+            && self.parameter_name(id) == name
             && !self.is_erased(id)
         {
             return Some(None);
-        }
-        if own_params.contains(&name) {
-            return self.unsupported(
-                Some(place),
-                "an impl with a type parameter named as an associated type of its trait",
-            );
         }
         Some(Some(Declaration::TypeAlias {
             ty: self.swift_type(ty, Some(place))?,

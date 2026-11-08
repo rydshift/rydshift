@@ -99,6 +99,10 @@ impl<'tcx> Resolver<'tcx> {
                 }
             }
         }
-        Type::Adt(symbol, arguments)
+        Type::Adt(
+            symbol,
+            arguments,
+            Box::new(self.const_arguments(args, span)),
+        )
     }
 }

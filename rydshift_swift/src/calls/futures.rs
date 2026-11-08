@@ -112,12 +112,37 @@ impl<'ir> Lowering<'ir, '_> {
             // `as_mut` reborrows the pin a `&mut` reaches; `get_mut` and `get_unchecked_mut` give
             // the `&mut` a `Pin<&mut T>` is.
             FutureFunction::PinAsMut => {
-                let reborrowed = matches!(
-                    arguments.first().map(|pin| &pin.ty),
-                    Some(Type::Reference { mutable: true, pointee })
-                        if matches!(**pointee, Type::Std(StdType::Pin, _))
-                );
-                if reborrowed {
+                if let Some(Type::Std(StdType::Pin, pinned)) =
+                    arguments.first().map(|pin| pin.ty.peel_references())
+                    && let Some(Type::Std(StdType::Box, boxed)) = pinned.first()
+                    && let Some(held) = boxed.first()
+                {
+                    let target = operand()?.member("value");
+                    self.place_reference(target, held, span)?
+                } else {
+                    let reborrowed = matches!(
+                        arguments.first().map(|pin| &pin.ty),
+                        Some(Type::Reference { mutable: true, pointee })
+                            if matches!(**pointee, Type::Std(StdType::Pin, _))
+                    );
+                    if reborrowed {
+                        operand()?.member("value")
+                    } else {
+                        operand()?
+                    }
+                }
+            }
+            // A shared pin is the shared reference it pins: what a box, an `Rc` or a `&mut` that
+            // is no object of the runtime's holds, and a shared reference itself.
+            FutureFunction::PinAsRef => {
+                let Some(Type::Std(StdType::Pin, pinned)) =
+                    arguments.first().map(|pin| pin.ty.peel_references())
+                else {
+                    self.module
+                        .error(span, "rydshift: a shared pin made of what is no pin");
+                    return None;
+                };
+                if pinned.first().is_some_and(pointer_holds) {
                     operand()?.member("value")
                 } else {
                     operand()?
@@ -251,5 +276,35 @@ fn future_place(ty: &Type, value: SwiftExpression) -> SwiftExpression {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Host(_) => value,
+    }
+}
+
+/// Whether a pin of `pointer` holds what it reaches behind a field of the runtime's: a box, an
+/// `Rc`, or a `&mut` of what is no object of the runtime's.
+fn pointer_holds(pointer: &Type) -> bool {
+    match pointer {
+        Type::Reference {
+            mutable: true,
+            pointee,
+        } => !changed_in_place(pointee),
+        Type::Std(StdType::Box | StdType::Rc, _) => true,
+        Type::Reference { mutable: false, .. }
+        | Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Host(_) => false,
     }
 }

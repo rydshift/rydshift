@@ -58,7 +58,7 @@ fn a_value_is_bound_where_it_or_what_it_holds_is_the_main_threads() {
     ));
     assert!(!holds(&class(Isolation::Nonisolated), Held::Bound, &none));
     assert!(!holds(&host(SwiftHostType::Platform), Held::Bound, &none));
-    let wrapper = Type::Adt(symbol(3), vec![Type::Bool]);
+    let wrapper = Type::Adt(symbol(3), vec![Type::Bool], Box::default());
     assert!(!holds(&wrapper, Held::Bound, &none));
     assert!(holds(&wrapper, Held::Bound, &BTreeSet::from([symbol(3)])));
 }
@@ -66,7 +66,7 @@ fn a_value_is_bound_where_it_or_what_it_holds_is_the_main_threads() {
 #[test]
 fn glue_is_what_a_value_owns_and_not_what_it_borrows() {
     let glued = BTreeSet::from([symbol(5)]);
-    let guard = Type::Adt(symbol(5), Vec::new());
+    let guard = Type::Adt(symbol(5), Vec::new(), Box::default());
     assert!(holds(
         &Type::Std(StdType::Vec, vec![guard.clone()]),
         Held::Glue,
@@ -135,7 +135,7 @@ fn a_witness_conforms_on_the_main_actor_where_one_of_its_methods_runs_there() {
 
 #[test]
 fn glue_runs_where_its_destructor_does_and_a_static_made_there_is_known() {
-    let guard = Type::Adt(symbol(20), Vec::new());
+    let guard = Type::Adt(symbol(20), Vec::new(), Box::default());
     let boxed = Type::Std(StdType::Box, vec![guard]);
     let nodes = [
         function(21, true, &[]),

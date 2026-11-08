@@ -114,11 +114,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
-    /// Whether the trait object `ty` ends in is behind boxes, pins and references alone.
-    fn transparently_held(&self, ty: Ty<'tcx>) -> bool {
+    /// Whether an iterator object in `ty` is behind a holder the Swift runtime preserves as its
+    /// iterator: boxes, pins, references, an `Rc`, or an `Rc` of a `RefCell`.
+    fn iterator_holder(&self, ty: Ty<'tcx>) -> bool {
         match ty.kind() {
             TyKind::Dynamic(..) => true,
-            TyKind::Ref(_, pointee, _) => self.transparently_held(*pointee),
+            TyKind::Ref(_, pointee, _) => self.iterator_holder(*pointee),
             TyKind::Adt(adt, arguments)
                 if matches!(
                     StdType::parse(&std_path(self.resolver.tcx, adt.did())),
@@ -128,7 +129,29 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 arguments
                     .types()
                     .next()
-                    .is_some_and(|inner| self.transparently_held(inner))
+                    .is_some_and(|inner| self.iterator_holder(inner))
+            }
+            TyKind::Adt(adt, arguments)
+                if matches!(
+                    StdType::parse(&std_path(self.resolver.tcx, adt.did())),
+                    Some(StdType::Rc)
+                ) =>
+            {
+                arguments.types().next().is_some_and(|inner| {
+                    if matches!(inner.kind(), TyKind::Dynamic(..)) {
+                        return true;
+                    }
+                    let TyKind::Adt(inner_adt, inner_arguments) = inner.kind() else {
+                        return false;
+                    };
+                    matches!(
+                        StdType::parse(&std_path(self.resolver.tcx, inner_adt.did())),
+                        Some(StdType::RefCell)
+                    ) && inner_arguments
+                        .types()
+                        .next()
+                        .is_some_and(|held| matches!(held.kind(), TyKind::Dynamic(..)))
+                })
             }
             _ => false,
         }
@@ -215,6 +238,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 return CoercionKind::Unsize;
             }
             if !self.resolver.is_user(principal.def_id)
+                && !iterating(principal.def_id)
                 && !matches!(
                     StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),
                     Some(
@@ -243,7 +267,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if !self.resolver.is_user(principal.def_id) {
             // An object of an iterator trait is the iterator, which a wrapper of the runtime's
             // would hold as it is: such a wrapper of one of the program's could not wrap it.
-            if iterating(principal.def_id) && !self.transparently_held(target) {
+            if iterating(principal.def_id) && !self.iterator_holder(target) {
                 self.resolver.error(
                     span,
                     format!("rydshift: a `dyn Iterator` held in `{target}` is not supported"),

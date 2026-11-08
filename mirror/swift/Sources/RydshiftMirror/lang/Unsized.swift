@@ -69,3 +69,14 @@ extension RwLock {
             state: state)
     }
 }
+
+extension Rc {
+    /// The `Rc<Self>` a method of a trait object's vtable is handed through `counted`, the `Rc` of
+    /// the object, of `value`, the value the object was made of: it shares the counts of
+    /// `counted`, whose strong reference it takes over. Its value is a copy, which no other
+    /// pointer sees changed: a value behind an `Rc` changes only where that `Rc` is its one
+    /// pointer, and a cell is an object both copies share.
+    public static func handedOn<Object>(_ value: T, from counted: Rc<Object>) -> Rc<T> {
+        Rc(allocation: RcAllocation(value, counts: counted.allocation.counts))
+    }
+}

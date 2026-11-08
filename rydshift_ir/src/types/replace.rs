@@ -43,15 +43,16 @@ impl Type {
                 cloning: *cloning,
                 caller: *caller,
             },
-            Type::TraitObject(object) => Type::TraitObject(TraitObject {
+            Type::TraitObject(object) => Type::TraitObject(Box::new(TraitObject {
                 trait_id: object.trait_id,
+                arguments: each(&object.arguments),
                 associated: object
                     .associated
                     .iter()
                     .map(|(id, ty)| (id.clone(), ty.replaced(replace)))
                     .collect(),
-            }),
-            Type::Adt(symbol, parts) => Type::Adt(*symbol, each(parts)),
+            })),
+            Type::Adt(symbol, parts, consts) => Type::Adt(*symbol, each(parts), consts.clone()),
             Type::Std(std_type, parts) => Type::Std(*std_type, each(parts)),
             Type::Projection {
                 trait_ref,
@@ -127,10 +128,11 @@ mod tests {
     }
 
     fn iterator_of(item: Type) -> Type {
-        Type::TraitObject(TraitObject {
+        Type::TraitObject(Box::new(TraitObject {
             trait_id: TraitId::Std(StdTrait::Iterator),
+            arguments: Vec::new(),
             associated: vec![(AssociatedTypeId::Std(StdAssociatedType::Item), item)],
-        })
+        }))
     }
 
     fn bytes(parameter: &GenericParamId) -> Option<Type> {

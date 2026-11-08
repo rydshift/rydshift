@@ -20,6 +20,10 @@ fn holds<R: RangeBounds<u8>>(range: R, value: u8) -> bool {
     range.contains(&value)
 }
 
+fn holds_index<R: RangeBounds<usize>>(range: R, value: usize) -> bool {
+    range.contains(&value)
+}
+
 fn drained<R: RangeBounds<usize>>(mut values: Vec<u8>, range: R) -> (Vec<u8>, Vec<u8>) {
     let taken: Vec<u8> = values.drain(range).collect();
     (taken, values)
@@ -35,6 +39,14 @@ impl RangeBounds<usize> for UpTo {
 
     fn end_bound(&self) -> Bound<&usize> {
         Bound::Included(&self.0)
+    }
+
+    fn contains<Item>(&self, _item: &Item) -> bool
+    where
+        usize: PartialOrd<Item>,
+        Item: ?Sized + PartialOrd<usize>,
+    {
+        false
     }
 }
 
@@ -64,6 +76,7 @@ pub fn main() {
     );
     let pair = (Bound::Excluded(1u8), Bound::Included(4u8));
     println!("{} {} {}", holds(pair, 1), holds(pair, 4), holds(2..=2, 2));
+    println!("custom contains = {}", holds_index(UpTo(4), 2));
     println!(
         "{} {}",
         pair.contains(&2),

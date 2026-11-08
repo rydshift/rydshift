@@ -92,7 +92,7 @@ impl SwiftCodegen<'_> {
     }
 
     /// What the crate's impl of `Iterator` for exactly `ty` gives, where it is not generic.
-    fn program_item(&self, ty: &Type) -> Option<Type> {
+    pub(super) fn program_item(&self, ty: &Type) -> Option<Type> {
         let implementation = self
             .context
             .index

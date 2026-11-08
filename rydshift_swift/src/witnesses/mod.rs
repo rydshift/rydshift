@@ -7,8 +7,10 @@ pub(crate) mod associated;
 mod atomics;
 pub(crate) mod calls;
 mod collections;
+mod conversion_members;
 mod conversions;
 mod defaults;
+mod forwarded;
 mod identity;
 mod iterables;
 mod iterators;
@@ -35,6 +37,7 @@ use rydshift_ir::types::Type;
 use conversions::Library;
 
 use crate::SwiftCodegen;
+use crate::generics::callables::{ErasedOf, erased};
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
@@ -155,6 +158,10 @@ impl SwiftCodegen<'_> {
                     self.standard_iterator_witness(iterator, &item, span)
                 }
             }
+            // A box or a `&mut` is an iterator by the impl of what it reaches.
+            ProofSource::Standard if let Some(inner) = forwarded::forwarding_iterator(proof) => {
+                self.forwarding_iterator_witness(proof, inner, span)
+            }
             ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Default) =>
             {
@@ -220,6 +227,55 @@ impl SwiftCodegen<'_> {
             ProofSource::Standard if let Some(library) = Library::of(proof.trait_ref.trait_id) => {
                 self.library_witness(library, proof, span)
             }
+            ProofSource::Standard
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::FmtWrite) =>
+            {
+                let written = &proof.trait_ref.self_ty;
+                match written {
+                    Type::Std(StdType::String | StdType::Formatter, _) => Some(
+                        self.swift_type(written, Some(span))?
+                            .member("FmtWrite", Vec::new()),
+                    ),
+                    Type::Reference {
+                        mutable: true,
+                        pointee,
+                    } => {
+                        let Some(inner) = proof.nested.first() else {
+                            self.error(
+                                span,
+                                "rydshift: a mutable writer's impl lacks its writer's impl",
+                            );
+                            return None;
+                        };
+                        Some(
+                            Runtime::MutRef
+                                .ty(vec![self.swift_type(pointee, Some(span))?])
+                                .member("FmtWrite", vec![self.witness_type(inner, span)?]),
+                        )
+                    }
+                    Type::Bool
+                    | Type::Char
+                    | Type::Int(_)
+                    | Type::Float(_)
+                    | Type::Str
+                    | Type::Never
+                    | Type::Unit
+                    | Type::Reference { mutable: false, .. }
+                    | Type::Tuple(_)
+                    | Type::Array { .. }
+                    | Type::Slice(_)
+                    | Type::Function { .. }
+                    | Type::Adt(..)
+                    | Type::Std(..)
+                    | Type::Parameter(_)
+                    | Type::Projection { .. }
+                    | Type::TraitObject(_)
+                    | Type::Host(_) => {
+                        self.error(span, "rydshift: an unknown standard fmt::Write impl");
+                        None
+                    }
+                }
+            }
             ProofSource::Standard => {
                 let Some(witnessed) = Witnessed::of(proof.trait_ref.trait_id) else {
                     return self.unsupported(
@@ -230,16 +286,25 @@ impl SwiftCodegen<'_> {
                         ),
                     );
                 };
-                // A vector's `Clone` drops what it cloned as a later clone panics, with its
-                // elements' glue, which only a call of it is handed (`calls/clone.rs`).
+                // A vector's `Clone` drops what it cloned as a later clone panics.
                 if witnessed == Witnessed::Clone
                     && let Type::Std(StdType::Vec, arguments) = &proof.trait_ref.self_ty
                     && let Some(element) = arguments.first()
                     && self.has_glue(element, span)?
                 {
-                    return self.unsupported(
-                        Some(span),
-                        "the `Clone` of a vector of values with a destructor handed on as a witness",
+                    let Some(cloning) = proof.nested.first() else {
+                        self.error(span, "rydshift: a vector's Clone proof lacks its element's");
+                        return None;
+                    };
+                    return Some(
+                        self.swift_type(&proof.trait_ref.self_ty, Some(span))?
+                            .member(
+                                "CloneDropping",
+                                vec![
+                                    self.witness_type(cloning, span)?,
+                                    self.drop_glue_type(element, span)?,
+                                ],
+                            ),
                     );
                 }
                 self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span)
@@ -264,18 +329,30 @@ impl SwiftCodegen<'_> {
             }
             ProofSource::Builtin => {
                 // The compiler's own `Clone` and `Copy` of a closure or a function are the
-                // closure's.
-                if let Some(witnessed @ (Witnessed::Clone | Witnessed::Copy)) =
-                    Witnessed::of(proof.trait_ref.trait_id)
+                // closure's, and both of `!` are the value itself.
+                let witnessed = Witnessed::of(proof.trait_ref.trait_id);
+                if let Some(kind @ (Witnessed::Clone | Witnessed::Copy)) = witnessed
                     && matches!(proof.trait_ref.self_ty, Type::Function { .. })
                 {
-                    return self.closure_clone_witness(witnessed, &proof.trait_ref.self_ty, span);
+                    return self.closure_clone_witness(kind, &proof.trait_ref.self_ty, span);
                 }
-                // The compiler's own `Clone` and `Copy` of a tuple are those of its fields, and
-                // the unit's the runtime's.
+                if matches!(
+                    (witnessed, &proof.trait_ref.self_ty),
+                    (Some(Witnessed::Clone | Witnessed::Copy), Type::Never)
+                ) {
+                    return Some(runtime_type(
+                        Runtime::Copied,
+                        vec![self.swift_type(&proof.trait_ref.self_ty, Some(span))?],
+                    ));
+                }
+                // The compiler's own `Clone` and `Copy` of a product are those of its fields,
+                // and the unit's the runtime's.
                 if let Some(witnessed @ (Witnessed::Clone | Witnessed::Copy)) =
                     Witnessed::of(proof.trait_ref.trait_id)
-                    && matches!(proof.trait_ref.self_ty, Type::Tuple(_) | Type::Unit)
+                    && matches!(
+                        proof.trait_ref.self_ty,
+                        Type::Tuple(_) | Type::Array { .. } | Type::Unit
+                    )
                 {
                     return self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span);
                 }
@@ -286,6 +363,25 @@ impl SwiftCodegen<'_> {
                         proof.trait_ref.trait_id
                     ),
                 )
+            }
+            // A `dyn Iterator` is the runtime's iterator of its items, which is its own impl of
+            // each iterator trait.
+            ProofSource::Vtable { .. }
+                if let Some(item) = types::yielded(&proof.trait_ref.self_ty)
+                    && let TraitId::Std(
+                        library @ (StdTrait::Iterator
+                        | StdTrait::DoubleEndedIterator
+                        | StdTrait::ExactSizeIterator),
+                    ) = proof.trait_ref.trait_id =>
+            {
+                let object = &proof.trait_ref.self_ty;
+                if library == StdTrait::DoubleEndedIterator {
+                    self.double_ended_witness(object, span)
+                } else if library == StdTrait::ExactSizeIterator {
+                    self.exact_size_witness(object, span)
+                } else {
+                    self.standard_iterator_witness(object, &item, span)
+                }
             }
             // A trait object is its own impl, of its trait and of what its vtable formats.
             ProofSource::Vtable { .. } => self.object_witness(proof, span),
@@ -379,9 +475,12 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let glues = self.handed_glues(implementation, types, span)?;
+        let erased = erased(&implementation.generics, ErasedOf::Parent);
         let mut arguments = Vec::new();
-        for ty in types {
-            arguments.push(self.swift_type(ty, Some(span))?);
+        for (param, ty) in crate::generics::type_params(&implementation.generics).zip(types) {
+            if !erased.iter().any(|known| known.param == param.id) {
+                arguments.push(self.swift_type(ty, Some(span))?);
+            }
         }
         for witness in witnesses {
             arguments.push(self.witness_type(witness, span)?);

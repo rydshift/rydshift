@@ -165,6 +165,7 @@ export {
 	fromFn,
 	fromRecord,
 	fromRecordWide,
+	boxedRecord,
 	repeatN,
 } from "../sources.ts";
 export { shuntedSome, shuntedOk } from "../shunt.ts";

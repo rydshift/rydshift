@@ -182,6 +182,20 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 Some(self.one(arguments, span, out)?.member("value"))
             }
+            // A pin of a shared reference is the reference, and a pinned box the box, whose value
+            // is what it pins.
+            StdTraitMethodName::Deref
+                if let Some(Type::Std(StdType::Pin, pinned)) = self_type
+                    && let Some(Type::Reference { mutable: false, .. }) = pinned.first() =>
+            {
+                self.one(arguments, span, out)
+            }
+            StdTraitMethodName::Deref
+                if let Some(Type::Std(StdType::Pin, pinned)) = self_type
+                    && let Some(Type::Std(StdType::Box, _)) = pinned.first() =>
+            {
+                Some(self.one(arguments, span, out)?.member("value"))
+            }
             // A `ManuallyDrop` is the value it holds.
             StdTraitMethodName::Deref
                 if matches!(self_type, Some(Type::Std(StdType::ManuallyDrop, _))) =>

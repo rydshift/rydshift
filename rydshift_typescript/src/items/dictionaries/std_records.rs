@@ -362,10 +362,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     StdType::Option,
                     vec![Type::Reference {
                         mutable: false,
-                        pointee: Box::new(Type::TraitObject(TraitObject {
+                        pointee: Box::new(Type::TraitObject(Box::new(TraitObject {
                             trait_id: TraitId::Std(StdTrait::Error),
+                            arguments: Vec::new(),
                             associated: Vec::new(),
-                        })),
+                        }))),
                     }],
                 ),
                 false,
@@ -376,15 +377,33 @@ impl<'a> TsCodegen<'_, 'a> {
                 &Type::Std(StdType::String, Vec::new()),
                 false,
             ),
-            TraitId::Std(StdTrait::ToOwned) => self.unary_record(
-                TraitMethod::ToOwned,
-                self_ty,
-                &Type::Projection {
+            TraitId::Std(StdTrait::ToOwned) => {
+                let owned = Type::Projection {
                     trait_ref: Box::new(bound.clone()),
                     associated: AssociatedTypeId::Std(StdAssociatedType::Owned),
-                },
-                false,
-            ),
+                };
+                let Some(member) = self.associated_bound_member_name(
+                    &AssociatedTypeId::Std(StdAssociatedType::Owned),
+                    0,
+                ) else {
+                    return self.js.ty_never();
+                };
+                let borrowed = TraitRef {
+                    trait_id: TraitId::Std(StdTrait::View(
+                        rydshift_ir::std_item::traits::ViewTrait::Borrow,
+                    )),
+                    self_ty: owned.clone(),
+                    arguments: vec![self_ty.clone()],
+                };
+                self.js.ty_intersection(vec![
+                    self.unary_record(TraitMethod::ToOwned, self_ty, &owned, false),
+                    self.js.ty_literal(vec![self.js.property_signature(
+                        &member,
+                        self.std_dictionary_type(&borrowed),
+                        true,
+                    )]),
+                ])
+            }
             // The method borrows `Self` and gives a borrow of the type it views it as. A mutable
             // borrow of a type parameter is a reference object or the value, so the method is a
             // signature, which checks its parameter both ways and takes the record of either.

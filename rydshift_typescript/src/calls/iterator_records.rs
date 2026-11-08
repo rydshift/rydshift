@@ -11,7 +11,9 @@ use super::super::TsCodegen;
 use super::super::js::{Param as JsParam, TypeParam};
 use super::super::names::value_case;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::iterator::{IterMethod, IteratorOverride, IteratorRecordMethod};
+use super::super::runtime::iterator::{
+    IterMethod, IteratorMethod, IteratorOverride, IteratorRecordMethod,
+};
 use super::super::runtime::records::RecordParameter;
 use super::instantiate::instantiate_type;
 use super::records::members::runtime_bound;
@@ -24,7 +26,19 @@ impl<'a> TsCodegen<'_, 'a> {
         ) {
             return self.trait_record(bound, span);
         }
-        let Type::Adt(symbol, _) = bound.trait_ref.self_ty.peel_references() else {
+        if let Type::Std(StdType::Box, held) = bound.trait_ref.self_ty.peel_references()
+            && let Some(inner) = bound.nested.iter().find(|nested| {
+                nested.trait_ref.trait_id == bound.trait_ref.trait_id
+                    && Some(&nested.trait_ref.self_ty) == held.first()
+            })
+        {
+            let record = self.iterator_record(inner, span)?;
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::Iter, IteratorMethod::BoxedRecord.as_str()),
+                [record],
+            ));
+        }
+        let Type::Adt(symbol, _, _) = bound.trait_ref.self_ty.peel_references() else {
             let next = self.iterator_member(&bound.trait_ref.self_ty, |iterator| {
                 self.js.call(
                     self.runtime_member(RuntimeValue::Iter, IteratorRecordMethod::Next.as_str()),
