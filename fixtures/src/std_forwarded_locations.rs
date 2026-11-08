@@ -24,6 +24,10 @@ impl PartialEq for Tracked {
 
 impl Eq for Tracked {}
 
+#[expect(
+    clippy::non_canonical_partial_ord_impl,
+    reason = "the fixture prints where the standard library calls its own `partial_cmp`"
+)]
 impl PartialOrd for Tracked {
     #[track_caller]
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
