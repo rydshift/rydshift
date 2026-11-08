@@ -28,6 +28,8 @@ private func debugged(_ mutex: Mutex<Int32>, alternate: Bool = false) throws -> 
     }
     #expect(try text(Arguments([placeholder(0)], [written])) == "\"WouldBlock\"")
     #expect(try text(Arguments([placeholder(0)], [shown])) == "try_lock failed because the operation would block")
+    #expect(error.isWouldBlock)
+    #expect(!error.isPoisoned)
     guarded.place.value = 8
     guarded.drop()
     #expect(try mutex.lock().okValue.value == 8)

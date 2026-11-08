@@ -183,6 +183,8 @@ export interface TextLocations {
 	readonly stringDisplay: Location;
 	readonly debugStructFieldsFinish: Location;
 	readonly printFormatterError: Location;
+	readonly ioWriteAllSlice: Location;
+	readonly ioWriteFmtFormatterError: Location;
 }
 
 /** The standard-library locations the library runtime family reads. */

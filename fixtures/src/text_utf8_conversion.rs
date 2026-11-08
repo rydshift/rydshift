@@ -52,6 +52,12 @@ pub fn main() {
     println!("clean {clean}");
     let owned_clean: String = clean.into_owned();
     println!("owned {owned_clean}");
+    // SAFETY: these byte sequences are valid UTF-8.
+    let unchecked_borrowed = unsafe { std::str::from_utf8_unchecked(&[b'r', 0xC3, 0xA9]) };
+    // SAFETY: these byte sequences are valid UTF-8.
+    let unchecked_owned =
+        unsafe { String::from_utf8_unchecked(vec![b'c', b'a', b'f', 0xC3, 0xA9]) };
+    println!("unchecked {unchecked_borrowed:?} {unchecked_owned:?}");
     if let Err(error) = "12x".parse::<u8>() {
         println!("{error:?} {error:#?}");
     }

@@ -26,6 +26,12 @@ impl<'ir> Lowering<'ir, '_> {
         if matches!(&operand.ty, Type::Function { caller, .. } if caller.tracks()) {
             value = self.trait_object_callable(value, &operand.ty, trait_id, span)?;
         }
+        if let Type::Std(StdType::Box, held) = &operand.ty
+            && let Some(Type::Parameter(param)) = held.first()
+            && self.module.is_erased(param)
+        {
+            value = self.trait_object_callable(value, held.first()?, trait_id, span)?;
+        }
         let (held, function) = match (&operand.ty, ty) {
             // A box of a function is its `Owning` already, and so is a `dyn Fn…` a reference
             // reaches, which a shared borrow of it is.

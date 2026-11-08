@@ -94,7 +94,7 @@ export {
 	textLength as len,
 	isAscii,
 } from "../utf8.ts";
-export { fromUtf8, fromUtf8Str, fromUtf8Lossy } from "../utf8-error.ts";
+export { fromUtf8, fromUtf8Str, fromUtf8Unchecked, fromUtf8Lossy } from "../utf8-error.ts";
 export { chars, charIndices, charIndicesWide, escapeDebug, cloneEscapeDebug, DisplayEscapeDebug } from "../iterators.ts";
 export { WriteString as FmtWrite } from "../../fmt/write.ts";
 export { reserve, withCapacity } from "../room.ts";

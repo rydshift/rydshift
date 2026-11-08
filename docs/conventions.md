@@ -37,7 +37,9 @@ crate's `Layouts`; once every body is resolved, `resolve/layouts/` settles what 
 hands on: the layout where the type is known, and otherwise a layout its function or impl is
 handed, since a generic item needs the layouts of the types built from its parameters that
 its sites demand and its callers, or whoever builds its impl's record, hand them. A crate that
-calls a linked one rebuilds what it needs from what that crate wrote (`PortableType`). A
+calls a linked one rebuilds what it needs from what that crate wrote (`PortableType`), including
+function signatures, anonymous closure and coroutine types, and the principal trait, associated
+values and auto traits of a trait object. A
 trait's method needs those built from its own type parameters that its default or a local
 impl's method sorts by of each call through the trait (`Layouts::requirements`,
 `resolve/layouts/requirements.rs`), as a generic function needs its callers to hand them, and

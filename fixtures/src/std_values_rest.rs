@@ -1,11 +1,14 @@
 //! A `char` from a `u32`, which may be none; the field of a `Reverse`, read, written and moved
-//! out; inline constant blocks; `as_deref` of an option of a `Cow` and of a type with its own
-//! `Deref`; and sums and products of options and results, which end at the first `None` or `Err`
-//! and take nothing after it.
+//! out; inline constant blocks; `as_deref` of an option of a `Cow`, a pinned box and a type with
+//! its own `Deref`; and sums and products of options and results, which end at the first `None`
+//! or `Err` and take nothing after it.
 
 use std::borrow::Cow;
+use std::cell::RefCell;
 use std::cmp::Reverse;
+use std::collections::BinaryHeap;
 use std::ops::Deref;
+use std::sync::{Arc, Mutex, RwLock};
 use std::task::Poll;
 
 struct Name(String);
@@ -72,6 +75,45 @@ fn dereferenced() {
     println!("{:?} {length}", name.as_deref());
     let missing: Option<Name> = None;
     println!("{:?}", missing.as_deref());
+
+    let pinned = Some(Box::pin(7_u8));
+    println!("{:?}", pinned.as_deref());
+    let mut pinned_mut = Some(Box::pin(9_u8));
+    if let Some(number) = pinned_mut.as_deref_mut() {
+        *number += 1;
+    }
+    println!("{:?}", pinned_mut.as_deref());
+}
+
+fn dereferenced_guards() {
+    let shared = Some(Arc::new(String::from("arc")));
+    println!("{:?}", shared.as_deref().map(String::as_str));
+
+    let cell = RefCell::new(String::from("cell"));
+    {
+        let borrowed = Some(cell.borrow());
+        println!("{:?}", borrowed.as_deref().map(String::as_str));
+    }
+    {
+        let borrowed = Some(cell.borrow_mut());
+        println!("{:?}", borrowed.as_deref().map(String::as_str));
+    }
+
+    let mutex = Mutex::new(String::from("mutex"));
+    let locked = mutex.lock().ok();
+    println!("{:?}", locked.as_deref().map(String::as_str));
+
+    let lock = RwLock::new(String::from("rwlock"));
+    {
+        let read = lock.read().ok();
+        println!("{:?}", read.as_deref().map(String::as_str));
+    }
+    let write = lock.write().ok();
+    println!("{:?}", write.as_deref().map(String::as_str));
+
+    let mut heap = BinaryHeap::from([2_u8, 7, 4]);
+    let peeked = heap.peek_mut();
+    println!("{:?}", peeked.as_deref().copied());
 }
 
 fn sums() {
@@ -126,6 +168,7 @@ pub fn main() {
     polled();
     constants();
     dereferenced();
+    dereferenced_guards();
     sums();
 }
 

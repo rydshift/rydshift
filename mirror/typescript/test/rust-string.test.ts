@@ -18,6 +18,7 @@ import {
 	concatBorrowed,
 	format,
 	from,
+	fromUtf8Unchecked,
 	fromUtf8Lossy,
 	insert,
 	insertStr,
@@ -41,6 +42,7 @@ import {
 	unspecialized,
 	withCapacity,
 } from "../src/string/namespaces/rust-string.ts";
+import { made } from "../src/vec/capacity.ts";
 
 class FoldOnlyStrings extends Iter<string> {
 	next(): Option<string> { throw new Error("next must not be called"); }
@@ -111,8 +113,14 @@ describe("RustString capacity", () => {
 	it("writes lossy UTF-8 by chunks", () => {
 		const bytes = [...Array(11).fill(0xff), ...Array(9).fill(0x61)];
 		const lossy = fromUtf8Lossy(bytes);
-		expect([lossy.text, lossy.len, lossy.cap]).toEqual(["�".repeat(11) + "a".repeat(9), 42, 80]);
-		expect(fromUtf8Lossy([0x63, 0x6c, 0x65, 0x61, 0x6e]).cap).toBe(5);
+		if (lossy.tag !== "Owned") throw new Error("lossy text that replaced bytes is borrowed");
+		expect([lossy[0].text, lossy[0].len, lossy[0].cap]).toEqual(["�".repeat(11) + "a".repeat(9), 42, 80]);
+		expect(fromUtf8Lossy([0x63, 0x6c, 0x65, 0x61, 0x6e])).toEqual({ tag: "Borrowed", 0: "clean" });
+	});
+
+	it("keeps the vector buffer of unchecked UTF-8", () => {
+		const text = fromUtf8Unchecked(made([0x63, 0x61, 0x66, 0xc3, 0xa9], { size: 1, align: 1 }, 9));
+		expect([text.text, text.len, text.cap]).toEqual(["café", 5, 9]);
 	});
 
 	it("keeps split buffers and dispatches Extend through fold", () => {

@@ -44,6 +44,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     // An exit code is the status it ends the process with.
                     StdConstant::ExitSuccess => return js.number(0.0),
                     StdConstant::ExitFailure => return js.number(1.0),
+                    StdConstant::Ipv4Localhost => {
+                        return self.runtime_member(RuntimeValue::Ipv4Addr, "LOCALHOST");
+                    }
+                    StdConstant::Ipv6Localhost => {
+                        return self.runtime_member(RuntimeValue::Ipv6Addr, "LOCALHOST");
+                    }
                 };
                 self.runtime_member(namespace, member.as_str())
             }

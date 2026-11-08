@@ -2,11 +2,15 @@
 export {
 	print,
 	eprint,
-	stdout,
-	stderr,
+	writeFmt,
+	writeBytes,
+	writeCount,
+	flush,
 	exit,
 	abort,
 } from "../io.ts";
 export {
 	Debug, Display, Error, ErrorKindDebug, ErrorKindDisplay, fromKind, getRef, intoInner, kind, newError, other, source,
 } from "../error.ts";
+export { defaultWriteAll, defaultWriteFmt, SliceWrite, StderrWrite, StdoutWrite, VecDequeWrite, VecWrite, wideWrites } from "../write.ts";
+export type { IoWriteRecord } from "../write.ts";

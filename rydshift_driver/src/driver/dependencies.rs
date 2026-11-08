@@ -68,22 +68,12 @@ pub(super) fn generate(
         }
     }
     let program = program_island(&reaches);
-    let mut directories: BTreeMap<String, CrateKey> = BTreeMap::new();
     let mut failed = false;
     let mut islands = DependencyIslands::default();
     let mut with_islands: BTreeMap<CrateKey, String> = BTreeMap::new();
     for (key, items) in &reached {
         let (mut krate, locations, built) = crates.assemble(*key)?;
         krate.program.string_capacity = string_capacity;
-        if let Origin::Dependency { directory } = &krate.origin
-            && let Some(other) = directories.insert(directory.clone(), *key)
-            && other != *key
-        {
-            return Err(format!(
-                "rydshift: two dependencies of the build are generated in `deps/{directory}`: two crates `{}` of one version",
-                krate.name
-            ));
-        }
         let reaches_island =
             reaches_island_functions(krate.modules.iter().flat_map(|module| &module.items), items);
         if let (true, Some(program)) = (reaches_island, &program) {

@@ -48,6 +48,14 @@ record. Standard erased wrappers, including `Pin` and `ManuallyDrop`, keep the r
 value, while a non-text `Cow` maps its present variant through `Cow.deref`.
 Slice joining and concatenation similarly dispatch generic parts through their selected
 `Borrow<str>` or `Borrow<[T]>` record before calling the text or vector runtime operation.
+`ControlFlow` uses the runtime `Result` shape, with `Continue` as success and `Break` as
+failure, including its variant-specific drop behavior and `?` branching.
+Web bindings represent a Rust `char` as a JavaScript string and validate that a platform result
+contains exactly one Unicode scalar.
+`std::hint::spin_loop` emits no JavaScript operation, matching the hint's lack of semantic
+effect while leaving scheduling to the JavaScript host.
+Patterns of tagged standard enums, including both variants of `TryLockError`, compare the
+runtime object's `tag` and read its numeric payload where the variant holds one.
 
 ## `mirror/typescript/`
 
@@ -72,6 +80,11 @@ sequence, including the final repeated probe.
 whose vtable travels beside the shared pointer rather than inside it.
 Borrowed map and set queries use dedicated runtime functions carrying `Borrow<K, Q>` and the
 query's own `Hash` and equality or order records; hash tables hash `Q`, not the stored `K`.
+The `Process` namespace reads the current Deno or Node process identity and uses the single
+page identity where no host process exists.
+`PartialEq` records also carry whether Rust's `Eq` marker holds, which lets generic `Rc`
+comparison select Rust's identity-first specialization.
+`Debug` records carry the corresponding trusted random-access marker for generic `Zip` output.
 An iterator is the same (`Iter.map(iterator, f)`), so generated code wraps calls where Rust
 chains them; the iterator class keeps only what an adapter overrides (`next`, `nextBack`,
 `sizeHint`, `len`, `drop`). Each function gives the exact class it makes (`Iter.map` a
@@ -170,13 +183,28 @@ vector's capacity where a string hands a vector its buffer): the build decides t
 every crate of the program (`rydshift_ir::capacity`, `Program::string_capacity`), and such a
 program holds each `String` as the runtime's `RustString` (`string/`), its text, its length and
 its cap, which every operation grows, keeps or makes as Rust's does (`StringHolding`,
-`calls/string_objects.rs`). What reads a string as text reads its `text`; `format!` and
+`calls/string_objects.rs`). The checked UTF-8 constructors validate with the runtime's Rust
+validator; their unsafe unchecked forms decode the caller-guaranteed valid bytes directly and
+an owned one preserves its vector's capacity. What reads a string as text reads its `text`; `format!` and
 `to_string` write it write by write through the formatter, `to_string` specialized by the type
 as the standard library specializes it (`Display`'s `specToString`), so such a program's
 formatting is never one template literal.
+A `Cow`, of `str` as of anything else, is tagged with its variant (`borrow/cow.ts`). What it owns
+is read as what it borrows through the record of `ToOwned`, whose `borrow` is the owned value
+itself except for a `String` held as an object, which borrows as its text; a `Cow` of `str`
+compares with text of another type by the text of each (`PartialEqText`).
+`Option::as_deref` maps a cell or lock guard to its `v`, while an `Arc` maps to the value its
+shared runtime pointer holds.
+A mutable slice is a view of its source; `chunks_mut` and `chunks_exact_mut` return disjoint
+views that write through it, with the exact form omitting the trailing short window.
+A `&mut` of a shared reference, of a mutable one to a slice or an array, or of a function is a
+reference object (`boxed_mutable_reference`): writing through it makes the reference view another
+place, and leaves what it viewed as it was. Calling the function reads it from that reference.
 A float, and an integer in exponent notation with zeros of precision, is written in the parts
 Rust's `flt2dec` and `exp_u64` render, each by its own `write_str` and its padding by
 `write_char`, as a writer of the crate's sees Rust's (`fmt/numfmt.ts`, `num/float/parts.ts`).
+`f32::classify` and `f64::classify` return the name of Rust's `FpCategory` variant, including
+the subnormal category, and patterns compare that name.
 An `io::Error` is either its `ErrorKind` or a kind beside the owned `dyn Error` handed to
 `new` or `other` (`io/error.ts`). Its formatting, inner access and `Error::source` dispatch
 through that object's vtable, and conversion from `ErrorKind` is the kind-only form.
@@ -193,19 +221,32 @@ a shared slice of each element's clone by the `Clone` record its impl's proof ne
 `clone_from_ref` and `from_iter_exact` call it, each at its own location; a shared pointer of
 text or elements takes what owns them, a tuple and an array of its parts are one array, and a
 borrow of an option is its `as_ref` or `as_mut` (`expressions/conversions.rs`).
+A handle of standard output or standard error, and its lock, are `undefined`: what makes one
+is still evaluated. `io::Write`'s `write`, `write_fmt`, `write_all` and `flush` on them write what
+`print!` would, bytes as they are, through the one line buffer standard output keeps as bytes
+(`io/io.ts`). Any other writer goes through an `IoWriteRecord`: a crate's impl, whose record
+fills in Rust's `write_all` (by `write`, `WriteZero` where a write takes nothing) and
+`write_fmt` (each piece by `write_all`, a panic where a formatter fails while the writer did
+not); the runtime's for a `Vec<u8>`, a `VecDeque<u8>`, a `&mut [u8]` (which each write leaves to what it did not fill)
+and the streams, their counts made bigints by `wideWrites`
+where a program holds `usize` so; a box's and a `&mut`'s, those of what they hold; and a
+`dyn Write`'s, through its vtable (`io/write.ts`). An `IpAddr` is tagged with its variant, a version-four address the number of its
+bits and a version-six one a bigint (`net/ip.ts`).
 Generic code is handed the layouts it sorts or grows by as `SortLayout` parameters after its
 bounds' records (`layouts/`), and a function that meets a trait's method also those each call
 of the method hands (`layouts/required.rs`). A direct call carries its impl record's layouts
 before the selected function's, and passes only the latter to the function itself. It composes
 the layout of a type it builds of
 those of its parts, as rustc lays the type out (`Layouts`, `slice/sort/compose.ts`, held to
-rustc's by `pixi run test:layouts`); a composed layout has no identity, since generic code that
-names a type is handed it whole. A size or offset through `2^53` is a number; a larger one is a
+rustc's by `pixi run test:layouts`); its composed type name is also a structural identity, so
+types built from impl and method parameters stay distinct at run time. A size or offset through `2^53` is a number; a larger one is a
 bigint, and composition converts both to bigint for exact arithmetic.
 `size_of`, `align_of`, their `*_val` forms, and `Layout::new` read that same layout. Concrete
 queries use rustc's known answer and generic queries read the handed `SortLayout`. A trait
 object retains the concrete layout from its unsizing coercion for dynamic `*_val` queries;
 `offset_of!` remains the constant rustc resolves.
+A value whose destructor reads layouts stores them under the runtime's destructor symbol where
+it is built, beside any records of the destructor's bounds; its drop glue hands both to `drop`.
 The same layout carries a reader for `mem::Discriminant`: standard enums and type parameters
 therefore produce the discriminant integer whose `Debug`, `PartialEq` and `Hash` records Rust
 uses, without depending on the TypeScript representation of a particular enum.

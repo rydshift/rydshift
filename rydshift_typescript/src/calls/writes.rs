@@ -1,12 +1,11 @@
-//! A call of a method of `fmt::Write` on a writer the runtime does not model: through the record
-//! of its impl, which a crate's impl or a bound hands, the blanket impl for `&mut W` being `W`'s
-//! with the writer it borrows.
+//! A call of a method of `fmt::Write` or `io::Write` on a writer the runtime does not write to
+//! itself: through the record of its impl, which a crate's impl, a bound or the runtime hands, the
+//! blanket impls for `&mut W` and `Box<W>` being `W`'s with the writer they hold.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::fmt::Written;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -15,58 +14,73 @@ use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::ordering::TraitMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// `written` of the writer `arguments` borrows first, of the impl `proof` selects.
+    /// `member` of the writer `arguments` borrows first, of the impl of `trait_id` `proof`
+    /// selects, handed the rest of `arguments`.
     pub(super) fn write_call(
         &self,
-        written: Written,
+        trait_id: StdTrait,
+        member: TraitMethod,
         proof: &Proof,
         arguments: &[&Expression],
         span: SpanId,
     ) -> JsExpression<'a> {
         let mut values = self.operands(arguments).into_iter();
-        let (Some(writer), Some(value)) = (values.next(), values.next()) else {
-            return self.rejected(span, "rydshift: a write without its writer and value");
+        let Some(writer) = values.next() else {
+            return self.rejected(span, "rydshift: a write without its writer");
         };
-        self.written_through(written, proof, writer, value, span)
+        self.written_through(trait_id, member, proof, writer, values.collect(), span)
     }
 
-    /// `written` of `writer`, a `&mut` of the type `proof` proves `fmt::Write` of.
+    /// `member` of `writer`, a `&mut` of the type `proof` proves `trait_id` of.
     fn written_through(
         &self,
-        written: Written,
+        trait_id: StdTrait,
+        member: TraitMethod,
         proof: &Proof,
         writer: JsExpression<'a>,
-        value: JsExpression<'a>,
+        values: Vec<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        if let (ProofSource::Standard, Type::Reference { mutable: true, .. }) =
-            (&proof.source, &proof.trait_ref.self_ty)
-        {
-            let Some(borrowed) = proof
-                .nested
-                .iter()
-                .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::FmtWrite))
-            else {
-                return self.rejected(
-                    span,
-                    "rydshift: a write through a borrow without its writer's",
-                );
-            };
-            // What the writer borrows, read out of the borrow of it where that is a reference object.
-            let inner = if self.reference_is_boxed(&proof.trait_ref.self_ty) {
-                self.js.member(writer, ReferenceField::Value.as_str())
-            } else {
-                writer
-            };
-            return self.written_through(written, borrowed, inner, value, span);
-        }
+        // The blanket impls of a borrow and a box are those of what they hold, which their proof
+        // nests; any other impl is called through its record.
+        let held = proof
+            .nested
+            .iter()
+            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(trait_id));
+        let forwarded = matches!(
+            proof.trait_ref.self_ty,
+            Type::Reference { mutable: true, .. }
+        );
+        let boxed = matches!(proof.trait_ref.self_ty, Type::Std(StdType::Box, _));
+        let (Some(held), ProofSource::Standard, true) = (held, &proof.source, forwarded || boxed)
+        else {
+            return self.record_write(member, proof, writer, values, span);
+        };
+        // What a borrow holds, read out of it where it is a reference object; a box is what it
+        // holds.
+        let inner = if forwarded && self.reference_is_boxed(&proof.trait_ref.self_ty) {
+            self.js.member(writer, ReferenceField::Value.as_str())
+        } else {
+            writer
+        };
+        self.written_through(trait_id, member, held, inner, values, span)
+    }
+
+    /// `member` of `writer`, through the record of the impl `proof` selects.
+    fn record_write(
+        &self,
+        member: TraitMethod,
+        proof: &Proof,
+        writer: JsExpression<'a>,
+        values: Vec<JsExpression<'a>>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
         let Some(record) = self.trait_record(proof, span) else {
             return self.js.undefined();
         };
         self.js.call(
-            self.js
-                .member(record, TraitMethod::of_written(written).as_str()),
-            [writer, value],
+            self.js.member(record, member.as_str()),
+            std::iter::once(writer).chain(values),
         )
     }
 }

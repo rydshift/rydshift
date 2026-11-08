@@ -45,6 +45,6 @@ pub(super) fn mark_uninitialized(pattern: &Pattern, locals: &mut [Local]) {
                 mark_uninitialized(&rest.pattern, locals);
             }
         }
-        Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => {}
+        Pattern::Wildcard | Pattern::Never | Pattern::Literal { .. } | Pattern::Range { .. } => {}
     }
 }

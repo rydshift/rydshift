@@ -1,7 +1,10 @@
 //! The types an item needs the layouts of, written so that the session of a crate that calls it
 //! rebuilds them: an item by its key, a parameter by its position.
 
+mod binders;
+
 use rustc_data_structures::fingerprint::Fingerprint;
+use rustc_hir::Safety;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{
     self, FloatTy, GenericArg, GenericArgKind, GenericArgsRef, IntTy, IsRigid, ParamConst, Ty,
@@ -9,14 +12,18 @@ use rustc_middle::ty::{
 };
 use rustc_span::Symbol;
 use rustc_span::def_id::DefPathHash;
-use rydshift_ir::link::{ItemKey, PortableArgument, PortableConst, PortableType};
+use rydshift_ir::link::{
+    ItemKey, PortableArgument, PortableConst, PortableExistentialPredicate, PortableTerm,
+    PortableType,
+};
 use rydshift_ir::types::{FloatType, IntType};
 
 use super::super::item_key;
+use binders::{portable_bound_regions, portable_region, rebuild_bound_regions, rebuild_region};
 
 /// `ty` as another session rebuilds it.
-pub(super) fn portable(tcx: TyCtxt<'_>, ty: Ty<'_>) -> PortableType {
-    let boxed = |inner: Ty<'_>| Box::new(portable(tcx, inner));
+pub(super) fn portable<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> PortableType {
+    let boxed = |inner: Ty<'tcx>| Box::new(portable(tcx, inner));
     match *ty.kind() {
         TyKind::Param(parameter) => PortableType::Parameter {
             index: parameter.index,
@@ -52,8 +59,9 @@ pub(super) fn portable(tcx: TyCtxt<'_>, ty: Ty<'_>) -> PortableType {
             length: portable_const(length),
         },
         TyKind::Slice(element) => PortableType::Slice(boxed(element)),
-        TyKind::Ref(_, pointee, mutability) => PortableType::Reference {
+        TyKind::Ref(region, pointee, mutability) => PortableType::Reference {
             mutable: mutability.is_mut(),
+            region: portable_region(tcx, region),
             pointee: boxed(pointee),
         },
         TyKind::RawPtr(pointee, mutability) => PortableType::Pointer {
@@ -71,17 +79,85 @@ pub(super) fn portable(tcx: TyCtxt<'_>, ty: Ty<'_>) -> PortableType {
             },
             None => PortableType::Unportable(ty.to_string()),
         },
+        TyKind::Dynamic(predicates, _) => PortableType::Dynamic(
+            predicates
+                .iter()
+                .map(|predicate| {
+                    let bound_regions = portable_bound_regions(tcx, predicate.bound_vars().iter());
+                    let predicate = predicate.skip_binder();
+                    match predicate {
+                        ty::ExistentialPredicate::Trait(trait_ref) => {
+                            PortableExistentialPredicate::Trait {
+                                item: item_key(tcx, trait_ref.def_id),
+                                arguments: portable_arguments(tcx, trait_ref.args),
+                                bound_regions,
+                            }
+                        }
+                        ty::ExistentialPredicate::Projection(projection) => {
+                            PortableExistentialPredicate::Projection {
+                                item: item_key(tcx, projection.def_id),
+                                arguments: portable_arguments(tcx, projection.args),
+                                term: match projection.term.kind() {
+                                    ty::TermKind::Ty(ty) => PortableTerm::Type(portable(tcx, ty)),
+                                    ty::TermKind::Const(constant) => {
+                                        PortableTerm::Const(portable_const(constant))
+                                    }
+                                },
+                                bound_regions,
+                            }
+                        }
+                        ty::ExistentialPredicate::AutoTrait(def_id) => {
+                            PortableExistentialPredicate::AutoTrait(item_key(tcx, def_id))
+                        }
+                    }
+                })
+                .collect(),
+        ),
+        TyKind::FnPtr(signature, header) => {
+            let signature = signature.with(header);
+            let bound_regions = portable_bound_regions(tcx, signature.bound_vars().iter());
+            let signature = signature.skip_binder();
+            PortableType::FunctionPointer {
+                inputs_and_output: signature
+                    .inputs_and_output
+                    .iter()
+                    .map(|part| portable(tcx, part))
+                    .collect(),
+                abi: signature.abi().as_packed(),
+                safe: signature.safety().is_safe(),
+                c_variadic: signature.c_variadic(),
+                splatted: signature.splatted(),
+                bound_regions,
+            }
+        }
+        TyKind::FnDef(def_id, arguments) => {
+            let bound_regions = portable_bound_regions(tcx, arguments.bound_vars().iter());
+            PortableType::FunctionDef {
+                item: item_key(tcx, def_id),
+                arguments: portable_arguments(tcx, arguments.skip_binder()),
+                bound_regions,
+            }
+        }
+        TyKind::Closure(def_id, arguments) => PortableType::Closure {
+            item: item_key(tcx, def_id),
+            arguments: portable_arguments(tcx, arguments),
+        },
+        TyKind::CoroutineClosure(def_id, arguments) => PortableType::CoroutineClosure {
+            item: item_key(tcx, def_id),
+            arguments: portable_arguments(tcx, arguments),
+        },
+        TyKind::Coroutine(def_id, arguments) => PortableType::Coroutine {
+            item: item_key(tcx, def_id),
+            arguments: portable_arguments(tcx, arguments),
+        },
+        TyKind::CoroutineWitness(def_id, arguments) => PortableType::CoroutineWitness {
+            item: item_key(tcx, def_id),
+            arguments: portable_arguments(tcx, arguments),
+        },
         TyKind::Float(_)
         | TyKind::Foreign(_)
         | TyKind::Pat(..)
-        | TyKind::FnDef(..)
-        | TyKind::FnPtr(..)
         | TyKind::UnsafeBinder(_)
-        | TyKind::Dynamic(..)
-        | TyKind::Closure(..)
-        | TyKind::CoroutineClosure(..)
-        | TyKind::Coroutine(..)
-        | TyKind::CoroutineWitness(..)
         | TyKind::Bound(..)
         | TyKind::Placeholder(_)
         | TyKind::Infer(_)
@@ -89,13 +165,18 @@ pub(super) fn portable(tcx: TyCtxt<'_>, ty: Ty<'_>) -> PortableType {
     }
 }
 
-fn portable_arguments(tcx: TyCtxt<'_>, arguments: GenericArgsRef<'_>) -> Vec<PortableArgument> {
+fn portable_arguments<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    arguments: GenericArgsRef<'tcx>,
+) -> Vec<PortableArgument> {
     arguments
         .iter()
         .map(|argument| match argument.kind() {
             GenericArgKind::Type(ty) => PortableArgument::Type(portable(tcx, ty)),
             GenericArgKind::Const(constant) => PortableArgument::Const(portable_const(constant)),
-            GenericArgKind::Lifetime(_) => PortableArgument::Lifetime,
+            GenericArgKind::Lifetime(region) => {
+                PortableArgument::Lifetime(portable_region(tcx, region))
+            }
         })
         .collect()
 }
@@ -152,9 +233,13 @@ pub(super) fn rebuild<'tcx>(tcx: TyCtxt<'tcx>, written: &PortableType) -> Result
             rebuild_const(tcx, length, tcx.types.usize)?,
         ),
         PortableType::Slice(element) => Ty::new_slice(tcx, boxed(element)?),
-        PortableType::Reference { mutable, pointee } => Ty::new_ref(
+        PortableType::Reference {
+            mutable,
+            region,
+            pointee,
+        } => Ty::new_ref(
             tcx,
-            tcx.lifetimes.re_erased,
+            rebuild_region(tcx, region)?,
             boxed(pointee)?,
             mutability(*mutable),
         ),
@@ -178,8 +263,147 @@ pub(super) fn rebuild<'tcx>(tcx: TyCtxt<'tcx>, written: &PortableType) -> Result
                 rebuild_arguments(tcx, associated, arguments)?,
             )
         }
+        PortableType::Dynamic(predicates) => {
+            let predicates = predicates
+                .iter()
+                .map(|predicate| rebuild_existential(tcx, predicate))
+                .collect::<Result<Vec<_>, _>>()?;
+            Ty::new_dynamic(
+                tcx,
+                tcx.mk_poly_existential_predicates(&predicates),
+                tcx.lifetimes.re_erased,
+            )
+        }
+        PortableType::FunctionPointer {
+            inputs_and_output,
+            abi,
+            safe,
+            c_variadic,
+            splatted,
+            bound_regions,
+        } => {
+            let parts = inputs_and_output
+                .iter()
+                .map(|part| rebuild(tcx, part))
+                .collect::<Result<Vec<_>, _>>()?;
+            let Some(abi) = rustc_abi::ExternAbi::ALL_VARIANTS
+                .iter()
+                .copied()
+                .find(|known| known.as_packed() == *abi)
+            else {
+                return Err(format!("function ABI {abi}"));
+            };
+            let safety = if *safe { Safety::Safe } else { Safety::Unsafe };
+            let kind = ty::FnSigKind::new(abi, safety, *c_variadic, *splatted, parts.len())
+                .map_err(|error| format!("function signature: {error:?}"))?;
+            let signature = ty::FnSig {
+                inputs_and_output: tcx.mk_type_list(&parts),
+                fn_sig_kind: kind,
+            };
+            let variables = rebuild_bound_regions(tcx, bound_regions)?;
+            Ty::new_fn_ptr(
+                tcx,
+                ty::Binder::bind_with_vars(signature, tcx.mk_bound_variable_kinds(&variables)),
+            )
+        }
+        PortableType::FunctionDef {
+            item,
+            arguments,
+            bound_regions,
+        } => {
+            let def_id = item_of(tcx, *item)?;
+            let arguments = rebuild_arguments(tcx, def_id, arguments)?;
+            let variables = rebuild_bound_regions(tcx, bound_regions)?;
+            Ty::new_fn_def(
+                tcx,
+                def_id,
+                ty::Binder::bind_with_vars(arguments, tcx.mk_bound_variable_kinds(&variables)),
+            )
+        }
+        PortableType::Closure { item, arguments } => {
+            let def_id = item_of(tcx, *item)?;
+            Ty::new_closure(tcx, def_id, rebuild_arguments(tcx, def_id, arguments)?)
+        }
+        PortableType::CoroutineClosure { item, arguments } => {
+            let def_id = item_of(tcx, *item)?;
+            Ty::new_coroutine_closure(tcx, def_id, rebuild_arguments(tcx, def_id, arguments)?)
+        }
+        PortableType::Coroutine { item, arguments } => {
+            let def_id = item_of(tcx, *item)?;
+            Ty::new_coroutine(tcx, def_id, rebuild_arguments(tcx, def_id, arguments)?)
+        }
+        PortableType::CoroutineWitness { item, arguments } => {
+            let def_id = item_of(tcx, *item)?;
+            Ty::new_coroutine_witness(tcx, def_id, rebuild_arguments(tcx, def_id, arguments)?)
+        }
         PortableType::Unportable(written) => return Err(written.clone()),
     })
+}
+
+fn rebuild_existential<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    written: &PortableExistentialPredicate,
+) -> Result<ty::PolyExistentialPredicate<'tcx>, String> {
+    let predicate = match written {
+        PortableExistentialPredicate::Trait {
+            item,
+            arguments,
+            bound_regions: _,
+        } => {
+            let def_id = item_of(tcx, *item)?;
+            ty::ExistentialPredicate::Trait(ty::ExistentialTraitRef::new_from_args(
+                tcx,
+                def_id,
+                rebuild_existential_arguments(tcx, def_id, arguments)?,
+            ))
+        }
+        PortableExistentialPredicate::Projection {
+            item,
+            arguments,
+            term,
+            bound_regions: _,
+        } => {
+            let def_id = item_of(tcx, *item)?;
+            let term = match term {
+                PortableTerm::Type(ty) => rebuild(tcx, ty)?.into(),
+                PortableTerm::Const(constant) => {
+                    let ty = tcx
+                        .type_of(def_id)
+                        .instantiate_identity()
+                        .skip_normalization();
+                    rebuild_const(tcx, constant, ty)?.into()
+                }
+            };
+            ty::ExistentialPredicate::Projection(ty::ExistentialProjection::new_from_args(
+                tcx,
+                def_id,
+                rebuild_existential_arguments(tcx, def_id, arguments)?,
+                term,
+            ))
+        }
+        PortableExistentialPredicate::AutoTrait(item) => {
+            ty::ExistentialPredicate::AutoTrait(item_of(tcx, *item)?)
+        }
+    };
+    let variables = match written {
+        PortableExistentialPredicate::Trait { bound_regions, .. }
+        | PortableExistentialPredicate::Projection { bound_regions, .. } => {
+            rebuild_bound_regions(tcx, bound_regions)?
+        }
+        PortableExistentialPredicate::AutoTrait(_) => Vec::new(),
+    };
+    Ok(ty::Binder::bind_with_vars(
+        predicate,
+        tcx.mk_bound_variable_kinds(&variables),
+    ))
+}
+
+fn rebuild_existential_arguments<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    item: DefId,
+    arguments: &[PortableArgument],
+) -> Result<GenericArgsRef<'tcx>, String> {
+    rebuild_arguments_from(tcx, item, arguments, 1)
 }
 
 fn mutability(mutable: bool) -> ty::Mutability {
@@ -202,14 +426,29 @@ fn rebuild_arguments<'tcx>(
     item: DefId,
     arguments: &[PortableArgument],
 ) -> Result<GenericArgsRef<'tcx>, String> {
+    rebuild_arguments_from(tcx, item, arguments, 0)
+}
+
+fn rebuild_arguments_from<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    item: DefId,
+    arguments: &[PortableArgument],
+    offset: usize,
+) -> Result<GenericArgsRef<'tcx>, String> {
     let generics = tcx.generics_of(item);
     let rebuilt = arguments
         .iter()
         .enumerate()
         .map(|(index, argument)| -> Result<GenericArg<'tcx>, String> {
+            let Some(index) = index.checked_add(offset) else {
+                return Err(format!(
+                    "too many arguments of `{}`",
+                    tcx.def_path_str(item)
+                ));
+            };
             Ok(match argument {
                 PortableArgument::Type(ty) => rebuild(tcx, ty)?.into(),
-                PortableArgument::Lifetime => tcx.lifetimes.re_erased.into(),
+                PortableArgument::Lifetime(region) => rebuild_region(tcx, region)?.into(),
                 PortableArgument::Const(constant) => {
                     if index >= generics.count() {
                         return Err(format!("a const argument of `{}`", tcx.def_path_str(item)));

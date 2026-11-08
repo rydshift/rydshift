@@ -76,11 +76,16 @@ pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
             | StdTrait::Hash
             | StdTrait::Hasher
             | StdTrait::FmtWrite
+            | StdTrait::IoWrite
             | StdTrait::BuildHasher
             | StdTrait::Default
             | StdTrait::StructuralPartialEq
             | StdTrait::TrivialClone
             | StdTrait::Iterator
+            | StdTrait::Freeze
+            | StdTrait::Tuple
+            | StdTrait::FusedIterator
+            | StdTrait::TrustedLen
             | StdTrait::Sized
             | StdTrait::MetaSized
             | StdTrait::Binary(_)
@@ -96,6 +101,8 @@ pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
             | StdTrait::IntoIterator
             | StdTrait::FromIterator
             | StdTrait::Drop
+            | StdTrait::Try
+            | StdTrait::FromResidual
             | StdTrait::Future
             | StdTrait::Fn
             | StdTrait::FnMut

@@ -6,6 +6,7 @@ mod unchecked;
 use oxc_ast::ast::{Expression as JsExpression, UnaryOperator};
 use rydshift_ir::adt::AdtKind;
 use rydshift_ir::call::Proof;
+use rydshift_ir::expression::Destructor;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::operator::{Overflow, UnaryOp};
 use rydshift_ir::std_item::StdType;
@@ -21,7 +22,7 @@ use crate::runtime::javascript::AdtField;
 pub(super) struct AdtLiteral<'ir> {
     pub symbol: SymbolId,
     pub variant_index: usize,
-    pub destructor: &'ir [Proof],
+    pub destructor: &'ir Option<Destructor>,
     pub fields: &'ir [(usize, Expression)],
     pub base: Option<&'ir Expression>,
     pub copied_base_fields: &'ir [usize],
@@ -126,8 +127,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 properties.push((key.clone(), value));
             }
         }
-        let records = self.destructor_records(destructor, span);
-        let literal = self.js.object_with_computed(None, properties, records);
+        let kept = self.destructor_kept(destructor, span);
+        let literal = self.js.object_with_computed(None, properties, kept);
         self.checked_adt_literal(
             literal,
             ty,

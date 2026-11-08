@@ -54,6 +54,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     fn fields_type(&self, adt: &Adt, declared: &Fields) -> TSType<'a> {
         let symbol = adt.symbol;
         let keeps_records = !self.destructor_record_types(adt).is_empty();
+        let keeps_layouts = adt
+            .destructor
+            .into_iter()
+            .any(|destructor| !self.needed_layouts(destructor).is_empty());
+        let keeps_destructor = keeps_records || keeps_layouts;
         let variants: Vec<TSType<'a>> = declared
             .variants
             .iter()
@@ -78,20 +83,37 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                             .map(|key| (key.clone(), self.compile_type(&field.ty), false))
                     },
                 ));
-                if !keeps_records {
+                if !keeps_destructor {
                     return self.js.ty_object(fields);
                 }
                 let mut members: Vec<_> = fields
                     .into_iter()
                     .map(|(key, ty, readonly)| self.js.property_signature(&key, ty, readonly))
                     .collect();
-                members.push(self.js.computed_property_signature(
-                    self.runtime_member(
-                        RuntimeValue::Destructor,
-                        DestructorMember::Records.as_str(),
-                    ),
-                    self.js.ty_tuple(self.destructor_record_types(adt)),
-                ));
+                if keeps_records {
+                    members.push(self.js.computed_property_signature(
+                        self.runtime_member(
+                            RuntimeValue::Destructor,
+                            DestructorMember::Records.as_str(),
+                        ),
+                        self.js.ty_tuple(self.destructor_record_types(adt)),
+                    ));
+                }
+                if keeps_layouts {
+                    let layout_types = adt
+                        .destructor
+                        .into_iter()
+                        .flat_map(|destructor| self.bind_layouts(destructor))
+                        .filter_map(|param| param.ty)
+                        .collect();
+                    members.push(self.js.computed_property_signature(
+                        self.runtime_member(
+                            RuntimeValue::Destructor,
+                            DestructorMember::Layouts.as_str(),
+                        ),
+                        self.js.ty_tuple(layout_types),
+                    ));
+                }
                 self.js.ty_literal(members)
             })
             .collect();

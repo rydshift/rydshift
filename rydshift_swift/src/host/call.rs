@@ -425,6 +425,7 @@ impl<'ir> Lowering<'ir, '_> {
                 })
             }
             Conversion::Same
+            | Conversion::Char
             | Conversion::Count
             | Conversion::Text
             | Conversion::Measure

@@ -53,7 +53,7 @@ pub(super) fn collect_pattern_bindings(
         Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => {
             collect_pattern_bindings(pattern, locals, bindings);
         }
-        Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => {}
+        Pattern::Wildcard | Pattern::Never | Pattern::Literal { .. } | Pattern::Range { .. } => {}
     }
 }
 
@@ -111,6 +111,6 @@ pub(super) fn replace_pattern_bindings(
         Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => {
             replace_pattern_bindings(pattern, locals, bindings);
         }
-        Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => {}
+        Pattern::Wildcard | Pattern::Never | Pattern::Literal { .. } | Pattern::Range { .. } => {}
     }
 }

@@ -1,7 +1,6 @@
 // The layout of a type built of type parameters and projections, which generic code composes of
 // the layouts of those parts it is handed, as rustc lays out the same parts. A layout one of its
 // parts may be missing from, which only a collection's growth reads, is missing where one is.
-import { panic } from "../../lang/panic.ts";
 import { enumeration as enumerationLayout } from "./enumeration.ts";
 import type { SortLayout } from "./layout.ts";
 import { arrayLayout, type LayoutRepr, REPR_RUST, type RustLayout, withoutNiche } from "./rust-layout.ts";
@@ -37,16 +36,14 @@ function joined(name: readonly NamePiece<SortLayout>[]): string {
 	return name.map((piece) => (typeof piece === "string" ? piece : piece.name)).join("");
 }
 
-/** A composed layout: generic code that names a type whose identity it reads is handed it whole. */
+/** A composed layout, whose name is also its collision-free structural identity. */
 function composed(memory: RustLayout, copy: boolean, freeze: boolean, name: string): SortLayout {
 	return {
 		...memory,
 		copy,
 		freeze,
 		name,
-		get identity(): string {
-			return panic("rydshift: the identity of a composed type, which generic code is handed whole");
-		},
+		identity: `@${name}`,
 	};
 }
 

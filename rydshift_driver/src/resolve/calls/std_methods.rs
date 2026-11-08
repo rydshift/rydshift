@@ -10,7 +10,8 @@ use rydshift_ir::call::{
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::collection::CollectionFunction;
-use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_item::io::{IoFunction, IoStream, IoWriteMethod};
+use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_path;
@@ -18,27 +19,43 @@ use super::non_zero::non_zero_function;
 use super::site::{CallOperands, CallSite};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
-    /// Whether `method` is one of `fmt::Write` on a `String` or a `Formatter`, a writer of the
-    /// standard library's, which is a formatting function of its own rather than a call through
-    /// the impl a bound or the crate hands.
+    /// Whether `method` is one of `fmt::Write` on a `String` or a `Formatter`, or of `io::Write`
+    /// on a standard stream or its lock: a writer of the standard library's, which is a function
+    /// of its own rather than a call through the impl a bound or the crate hands.
     pub(super) fn writes_to_std_writer(
         &self,
         method: StdTraitMethod,
         generic_args: GenericArgsRef<'tcx>,
     ) -> bool {
-        if method.trait_id != StdTrait::FmtWrite {
-            return false;
-        }
         let Some(writer) = generic_args.types().next() else {
             return false;
         };
         let TyKind::Adt(adt, _) = writer.peel_refs().kind() else {
             return false;
         };
-        matches!(
-            StdType::parse(&std_path(self.resolver.tcx, adt.did())),
-            Some(StdType::String | StdType::Formatter)
-        )
+        let Some(writer) = StdType::parse(&std_path(self.resolver.tcx, adt.did())) else {
+            return false;
+        };
+        if method.trait_id == StdTrait::FmtWrite {
+            matches!(writer, StdType::String | StdType::Formatter)
+        } else {
+            method.trait_id == StdTrait::IoWrite && IoStream::of_writer(writer).is_some()
+        }
+    }
+
+    /// A method of `io::Write` on a handle of a standard stream or its lock, by reference or
+    /// not: a write to that stream.
+    pub(super) fn io_write_item(
+        &self,
+        path: &str,
+        generic_args: GenericArgsRef<'tcx>,
+    ) -> Option<StdItem> {
+        let method = IoWriteMethod::parse(path)?;
+        let TyKind::Adt(adt, _) = generic_args.types().next()?.peel_refs().kind() else {
+            return None;
+        };
+        let stream = IoStream::of_writer(StdType::parse(&std_path(self.resolver.tcx, adt.did()))?)?;
+        Some(StdItem::Io(IoFunction::Write(stream, method)))
     }
 
     /// The call of `method`, the method `def_id` of a standard trait, at `generic_args`: the
@@ -100,6 +117,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::Write(_)
+            | StdTraitMethodName::IoWrite(_)
             | StdTraitMethodName::RangeBounds(_) => self.ty(self_ty, span),
         };
         let trait_ref = TraitRef {
@@ -178,6 +196,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StdTraitMethodName::Source
                 | StdTraitMethodName::Hasher(_)
                 | StdTraitMethodName::Write(_)
+                | StdTraitMethodName::IoWrite(_)
                 | StdTraitMethodName::RangeBounds(_),
                 _,
             ) => {}

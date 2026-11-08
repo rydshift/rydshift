@@ -27,11 +27,11 @@ mod integers;
 mod iterators;
 mod library;
 mod slices;
+mod subjects;
 mod text;
 use std::cell::RefCell;
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashMap, VecDeque};
-use std::fmt;
 use std::io;
 use std::ops::{Add, Mul, Sub};
 use std::panic::{AssertUnwindSafe, Location};
@@ -40,53 +40,10 @@ use std::sync::atomic::{AtomicBool, AtomicU8, Ordering as AtomicOrdering, fence}
 use std::sync::{Arc, Mutex};
 use std::task::{Context, Waker};
 use std::time::Duration;
-struct BadExact;
-struct LyingExact;
-impl Iterator for BadExact {
-    type Item = u8;
-    fn next(&mut self) -> Option<u8> {
-        None
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (2, Some(1))
-    }
-}
-impl DoubleEndedIterator for BadExact {
-    fn next_back(&mut self) -> Option<u8> {
-        None
-    }
-}
-impl ExactSizeIterator for BadExact {}
-impl Iterator for LyingExact {
-    type Item = u8;
-    fn next(&mut self) -> Option<u8> {
-        None
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (1, Some(1))
-    }
-}
 
-impl DoubleEndedIterator for LyingExact {
-    fn next_back(&mut self) -> Option<u8> {
-        None
-    }
-}
-
-impl ExactSizeIterator for LyingExact {}
-
-struct BadDisplay;
-
-impl fmt::Display for BadDisplay {
-    fn fmt(&self, _: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Err(fmt::Error)
-    }
-}
-
-struct BadMapDebug;
+use subjects::{BadDisplay, BadExact, BadMapDebug, LyingExact, MismatchedFields, OverCounting};
 #[derive(PartialEq, Eq, PartialOrd, Ord)]
 struct Ranked(u8);
-struct MismatchedFields;
 struct ReentrantDefault;
 
 thread_local! {
@@ -101,18 +58,6 @@ impl Default for ReentrantDefault {
             std::mem::forget(borrow);
         });
         Self
-    }
-}
-
-impl fmt::Debug for MismatchedFields {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.debug_struct_fields_finish("Many", &["a"], &[])
-    }
-}
-
-impl fmt::Debug for BadMapDebug {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.debug_map().value(&1_u8).finish()
     }
 }
 
@@ -270,6 +215,12 @@ fn main() -> io::Result<()> {
     })?;
     record_caught("printFormatterError", || {
         print!("{BadDisplay}");
+    })?;
+    record_caught("ioWriteAllSlice", || {
+        let _written = std::io::Write::write_all(&mut OverCounting, b"x");
+    })?;
+    record_caught("ioWriteFmtFormatterError", || {
+        let _written = std::io::Write::write_fmt(&mut OverCounting, format_args!("{BadDisplay}"));
     })?;
     record_caught("vecCloneElement", || {
         let values = vec![RefCell::new(0_u8)];

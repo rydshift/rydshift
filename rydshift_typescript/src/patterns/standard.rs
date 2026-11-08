@@ -62,7 +62,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdConstructor::PhantomData
                 | StdConstructor::FmtError
                 | StdConstructor::AtomicOrdering(_)
-                | StdConstructor::IoErrorKind(_) => continue,
+                | StdConstructor::IoErrorKind(_)
+                | StdConstructor::FpCategory(_) => continue,
             };
             conditions.push(self.pattern_place_condition(pattern, &payload));
         }
@@ -114,7 +115,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::EntryOccupied(_)
                     | StdConstructor::EntryVacant(_)
                     | StdConstructor::AtomicOrdering(_)
-                    | StdConstructor::IoErrorKind(_) => return js.bool(false),
+                    | StdConstructor::IoErrorKind(_)
+                    | StdConstructor::FpCategory(_) => return js.bool(false),
                 };
                 js.binary(
                     place.read(self),
@@ -167,6 +169,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 place.read(self),
                 BinaryOperator::StrictEquality,
                 js.string(kind.name()),
+            ),
+            StdConstructor::FpCategory(category) => js.binary(
+                place.read(self),
+                BinaryOperator::StrictEquality,
+                js.string(category.name()),
             ),
         }
     }

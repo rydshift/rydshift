@@ -4,6 +4,7 @@ mod accumulation;
 mod arguments;
 mod caller;
 mod cells;
+mod closure_calls;
 mod collection;
 mod function_uses;
 mod held_objects;
@@ -35,11 +36,10 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::special::SpecialCall;
 use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
-use rydshift_ir::std_sites::LibrarySite;
-use rydshift_ir::symbol::{CallerLocation, StdPanicSite, SymbolId};
+use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
 
-use super::body::{BodyResolver, FnTrait};
+use super::body::BodyResolver;
 use super::host::{AppleItem, HostItem, WebItem};
 use super::layouts::DemandKind;
 use super::paths::std_key;
@@ -230,7 +230,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     Err(unsupported) => return *unsupported,
                 }
             } else {
-                match StdItem::parse(&path) {
+                match StdItem::parse(&path).or_else(|| self.io_write_item(&path, generic_args)) {
                     // An operator the standard library implements for a `NonZero` is its
                     // integer's, applied to what each `NonZero` holds.
                     Some(item)
@@ -436,71 +436,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             kind: ExpressionKind::Literal(Literal::Unit),
             ty: self.ty(expression.ty, expression.span),
             span: self.resolver.span(expression.span),
-        }
-    }
-
-    fn call_function_value(
-        &mut self,
-        id: ExprId,
-        args: &[ExprId],
-        receiver: CallReceiver,
-        through: Option<FnTrait>,
-    ) -> Expression {
-        let span = self.thir[id].span;
-        let (Some(callee), Some(tuple)) = (args.first(), args.get(1)) else {
-            return self.unresolved(id, "a malformed closure call");
-        };
-        let tuple = self.strip_scopes(*tuple);
-        let ExprKind::Tuple { fields } = &self.thir[tuple].kind else {
-            return self.unresolved(id, "a closure call with a dynamic argument tuple");
-        };
-        // A `#[track_caller]` closure is handed where it is called: as itself, through generic
-        // code or an opaque type; through a `dyn`, by its vtable's shim, which hands the line of
-        // the trait's method. Any other callable takes no location and ignores it.
-        let callee_ty = self.thir[*callee].ty.peel_refs();
-        let held = callee_ty.boxed_ty().unwrap_or(callee_ty);
-        let caller = match held.kind() {
-            TyKind::Closure(definition, _) if self.resolver.tracks(*definition) => {
-                Some(self.caller(span))
-            }
-            TyKind::FnDef(definition, arguments)
-                if self.requires_caller(*definition, arguments.skip_binder()) =>
-            {
-                through.map(|through| {
-                    CallerLocation::Std(StdPanicSite::Library(match through {
-                        FnTrait::Fn => LibrarySite::FnCall,
-                        FnTrait::FnMut => LibrarySite::FnMutCallMut,
-                        FnTrait::FnOnce => LibrarySite::FnOnceCallOnce,
-                    }))
-                })
-            }
-            TyKind::Param(_) | TyKind::Alias(..) => Some(self.caller(span)),
-            TyKind::Dynamic(..) => through.map(|through| {
-                CallerLocation::Std(StdPanicSite::Library(match through {
-                    FnTrait::Fn => LibrarySite::FnCall,
-                    FnTrait::FnMut => LibrarySite::FnMutCallMut,
-                    FnTrait::FnOnce => LibrarySite::FnOnceCallOnce,
-                }))
-            }),
-            _ => None,
-        };
-        let trait_caller = through.map(|through| {
-            CallerLocation::Std(StdPanicSite::Library(match through {
-                FnTrait::Fn => LibrarySite::FnCall,
-                FnTrait::FnMut => LibrarySite::FnMutCallMut,
-                FnTrait::FnOnce => LibrarySite::FnOnceCallOnce,
-            }))
-        });
-        Expression {
-            kind: ExpressionKind::CallValue {
-                callee: Box::new(self.expr(*callee)),
-                arguments: fields.iter().map(|field| self.expr(*field)).collect(),
-                receiver,
-                caller,
-                trait_caller,
-            },
-            ty: self.ty(self.thir[id].ty, span),
-            span: self.resolver.span(span),
         }
     }
 

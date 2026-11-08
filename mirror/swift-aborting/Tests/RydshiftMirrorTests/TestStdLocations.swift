@@ -177,7 +177,9 @@ func testStdLocationsTable() -> StdLocations {
             stringFormat: testPanicLocation,
             stringDisplay: testPanicLocation,
             debugStructFieldsFinish: testPanicLocation,
-            printFormatterError: testPanicLocation),
+            printFormatterError: testPanicLocation,
+            ioWriteAllSlice: testPanicLocation,
+            ioWriteFmtFormatterError: testPanicLocation),
         library: LibraryLocations(
             integerPowI8Overflow: testPanicLocation,
             integerPowI16Overflow: testPanicLocation,

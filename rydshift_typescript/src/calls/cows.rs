@@ -1,71 +1,79 @@
-//! `Cow` of anything but `str`: what it borrows or what owns one, which the runtime tells apart.
-//! A `Cow` of `str` is its text.
+//! `Cow`: what it borrows or what owns one, which the runtime tells apart.
 
 use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::library::LibraryFunction;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::AdtField;
+use super::super::runtime::ordering::TraitRecordMember;
 use super::super::types::boxed_mutable_reference;
 
-/// What a method of `Cow` is.
-pub(crate) enum CowMember {
-    /// A function of the runtime's `Cow`.
-    Runtime(&'static str),
-    /// The value it is called on: `to_mut` of a `Cow` of `str`, which is its `String`.
-    Itself,
-}
-
 impl<'a> TsCodegen<'_, 'a> {
-    /// The runtime's form of `function`, a method of `Cow`, called on `arguments`: none for a
-    /// function of no `Cow`, or for `into_owned` of text, which copies the text.
+    /// The runtime's member for `function`, a method of `Cow`, called on `arguments`: none for a
+    /// function of no `Cow`.
     pub(crate) fn cow_member(
         &self,
         function: LibraryFunction,
         arguments: &[&Expression],
-    ) -> Option<CowMember> {
+    ) -> Option<&'static str> {
         if !matches!(
             function,
             LibraryFunction::CowIntoOwned | LibraryFunction::CowToMut
         ) {
             return None;
         }
-        let cow = arguments.first().map(|cow| cow.ty.peel_references())?;
-        let Type::Std(StdType::Cow, parts) = cow else {
-            return (function == LibraryFunction::CowToMut).then_some(CowMember::Itself);
+        let Type::Std(StdType::Cow, parts) =
+            arguments.first().map(|cow| cow.ty.peel_references())?
+        else {
+            return None;
         };
-        Some(CowMember::Runtime(
-            if function == LibraryFunction::CowIntoOwned {
-                "intoOwned"
-            } else if parts
-                .get(1)
-                .is_some_and(|owned| boxed_mutable_reference(owned, self.index))
-            {
-                "toMutRef"
-            } else {
-                "toMut"
-            },
-        ))
+        Some(if function == LibraryFunction::CowIntoOwned {
+            "intoOwned"
+        } else if parts
+            .get(1)
+            .is_some_and(|owned| boxed_mutable_reference(owned, self.index))
+        {
+            "toMutRef"
+        } else {
+            "toMut"
+        })
     }
 
-    /// `Deref` of a `Cow`: what it borrows or owns, which it holds alike.
-    pub(super) fn cow_deref(&self, arguments: &[&Expression], span: SpanId) -> JsExpression<'a> {
-        match self.operands(arguments).into_iter().next() {
-            Some(cow) => self
-                .js
-                .call(self.runtime_member(RuntimeValue::Cow, "deref"), [cow]),
-            None => self.rejected(span, "rydshift: `deref` without its `Cow`"),
+    /// `Deref` of a `Cow`, `cow`: what it borrows, or the borrow of what it owns, by the
+    /// `ToOwned` of what it borrows, which the impl `proof` is bound by.
+    pub(crate) fn cow_deref(
+        &self,
+        proof: &Proof,
+        cow: JsExpression<'a>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let owning = proof
+            .nested
+            .iter()
+            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned))
+            .and_then(|owning| self.trait_record(owning, span));
+        match owning {
+            Some(owning) => self.js.call(
+                self.runtime_member(RuntimeValue::Cow, "deref"),
+                [cow, owning],
+            ),
+            None => self.rejected(
+                span,
+                "rydshift: `deref` of a `Cow` without the `ToOwned` it borrows by",
+            ),
         }
     }
 
-    /// `Cow::from` of `source`: a vector is owned, and a borrow of a slice, an array or a vector
-    /// is borrowed.
+    /// `Cow::from` of `source`: a vector or a `String` is owned, and a borrow of a slice, an
+    /// array, a vector, text or a `String` is borrowed, a `String` held as an object as its text.
     pub(super) fn cow_from(
         &self,
         source: &Type,
@@ -75,10 +83,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(value) = self.operands(arguments).into_iter().next() else {
             return self.rejected(span, "rydshift: `Cow::from` without its value");
         };
-        let variant = if matches!(source, Type::Std(StdType::Vec, _)) {
-            TaggedVariant::CowOwned
+        let (variant, value) = if matches!(source, Type::Std(StdType::Vec | StdType::String, _)) {
+            (TaggedVariant::CowOwned, value)
         } else {
-            TaggedVariant::CowBorrowed
+            (TaggedVariant::CowBorrowed, self.text_of(value, source))
         };
         self.js.object([
             (
@@ -87,5 +95,23 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             ("0".to_string(), value),
         ])
+    }
+
+    /// The record of `PartialEq` between a `Cow` of `str` and text of another type, `str` or a
+    /// `String`, either side first: what each dereferences to, compared.
+    pub(crate) fn cow_text_equality(
+        &self,
+        member: TraitRecordMember,
+        trait_ref: &TraitRef,
+    ) -> Option<JsExpression<'a>> {
+        if member != TraitRecordMember::PartialEq {
+            return None;
+        }
+        let own = trait_ref.self_ty.peel_references();
+        let other = trait_ref.arguments.first()?.peel_references();
+        let text_cow = |ty: &Type| matches!(ty, Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str));
+        let text = |ty: &Type| *ty == Type::Str || matches!(ty, Type::Std(StdType::String, _));
+        ((text_cow(own) && text(other)) || (text(own) && text_cow(other)))
+            .then(|| self.runtime_member(RuntimeValue::Cow, "PartialEqText"))
     }
 }

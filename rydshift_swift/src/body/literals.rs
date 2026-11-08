@@ -171,6 +171,8 @@ fn std_constant(constant: StdConstant) -> SwiftExpression {
         StdConstant::UnixEpoch => (Runtime::SystemTime, "UNIX_EPOCH"),
         StdConstant::ExitSuccess => (Runtime::ExitCode, "SUCCESS"),
         StdConstant::ExitFailure => (Runtime::ExitCode, "FAILURE"),
+        StdConstant::Ipv4Localhost => (Runtime::Ipv4Addr, "LOCALHOST"),
+        StdConstant::Ipv6Localhost => (Runtime::Ipv6Addr, "LOCALHOST"),
     };
     runtime.value().member(name)
 }

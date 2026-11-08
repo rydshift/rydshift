@@ -298,7 +298,11 @@ one that keeps exact parity.
   records of each type. A record carries the methods a type overrides (`ne`, `lt`, `le`,
   `gt`, `ge`, `max`, `min`, `clamp`), and generic code and the standard library call them
   where Rust does, so a comparison with side effects runs as it does in Rust. `Rc`'s `==`
-  compares by identity first when what it holds is `Eq`, as Rust specializes it.
+  compares by identity first when what it holds is `Eq`, as Rust specializes it. A generic
+  `PartialEq` record carries whether `Eq` also holds, so this choice remains exact after
+  monomorphization is erased.
+  A debug record similarly carries whether an iterator has Rust's trusted random-access marker;
+  generic `Zip` values therefore write either `Zip` alone or both iterators as Rust does.
 
 ### 5.6 Strings
 
@@ -439,8 +443,8 @@ one that keeps exact parity.
   layouts of the types built from its parameters that it sorts by whoever calls it, or builds
   the record of its impl, as it is handed dictionaries; a method of a trait that sorts values
   built from its own type parameters is handed them by each call through the trait, which
-  knows those parameters, and a destructor that sorts any is rejected, since drop glue knows
-  nothing to hand it. An iterator gives the size hint Rust's does, which is what a
+  knows those parameters, and a destructor that sorts one captures that layout where its value
+  is built, since drop glue otherwise knows nothing to hand it. An iterator gives the size hint Rust's does, which is what a
   collection reserves by, also through the record generic code is handed. A
   standard iterator is typed as the runtime's class for its Rust type, and its
   clone is a function of the runtime's for that class, which the compiler hands

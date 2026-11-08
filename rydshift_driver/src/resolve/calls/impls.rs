@@ -1,7 +1,7 @@
 //! Trait implementations selected by standard-library calls.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{GenericArgsRef, TyKind};
+use rustc_middle::ty::GenericArgsRef;
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::any::AnyFunction;
 use rydshift_ir::std_item::char::CharFunction;
@@ -145,15 +145,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | CmpFunction::OrderingIsNe
                 | CmpFunction::DiscriminantValue,
             ) => self.call_proofs(def_id, generic_args, span),
-            StdItem::Hint(HintFunction::BlackBox) => Vec::new(),
+            StdItem::Hint(HintFunction::BlackBox | HintFunction::SpinLoop) => Vec::new(),
             // These take nothing but their operands, and a record to order a key by.
             // `max_by_key` and `min_by_key` compare the keys by `PartialOrd::lt`.
-            // A `Cow` that is not text owns by the `ToOwned` of what it borrows.
+            // A `Cow` owns by the `ToOwned` of what it borrows.
             StdItem::Library(LibraryFunction::CowIntoOwned | LibraryFunction::CowToMut) => {
                 generic_args
                     .types()
                     .next()
-                    .filter(|borrowed| !matches!(borrowed.kind(), TyKind::Str))
                     .map(|borrowed| self.prove(StdTrait::ToOwned, borrowed, &[], span))
                     .into_iter()
                     .collect()

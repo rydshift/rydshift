@@ -2,7 +2,7 @@
 //! its own island functions: they run in this crate's island, with one copy of the dependency's
 //! statics.
 
-use fixtures_islands_dependency::{checksum, label, tally};
+use fixtures_islands_dependency::{Parcel, checksum, label, tally, update};
 
 /// Reads through a raw pointer, which sets the function around it aside.
 macro_rules! set_aside {
@@ -24,4 +24,9 @@ pub fn main() {
     println!("{}", label(tally(2)));
     println!("{}", label(tally_inside(3)));
     println!("{}", label(tally(4)));
+    let parcel = update(Parcel {
+        count: 4,
+        label: String::from("parcel"),
+    });
+    println!("{} {}", parcel.count, parcel.label);
 }

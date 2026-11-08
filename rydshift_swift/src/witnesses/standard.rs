@@ -61,6 +61,11 @@ impl SwiftCodegen<'_> {
         let plain = |plain: Plain| self.plain_witness(plain, witnessed, ty, proof, span);
         // A pointer's, a cell's or a lock's, over what it holds.
         let shared = |kind: Shared| self.shared_witness(kind, witnessed, ty, proof, span);
+        if witnessed == Witnessed::PartialEq
+            && let Some(compared) = cow_text_equality(proof)
+        {
+            return Some(runtime_type(Runtime::CowText, Vec::new()).member(compared, Vec::new()));
+        }
         if witnessed == Witnessed::Format(FmtTrait::Debug)
             && let Some(iterator) = self.iterator_debug_witness(ty, proof, span)
         {
@@ -431,6 +436,26 @@ impl SwiftCodegen<'_> {
             | Type::Std(..)
             | Type::Host(_) => return unsupported(),
         })
+    }
+}
+
+/// The runtime's witness of `PartialEq` between a `Cow` of `str` and text of another type, `str`
+/// or a `String`, either side first, where `proof` is one.
+fn cow_text_equality(proof: &Proof) -> Option<&'static str> {
+    let own = proof.trait_ref.self_ty.peel_references();
+    let other = proof.trait_ref.arguments.first()?.peel_references();
+    let text_cow = |ty: &Type| matches!(ty, Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str));
+    let string = |ty: &Type| matches!(ty, Type::Std(StdType::String, _));
+    if text_cow(own) && *other == Type::Str {
+        Some("EqStr")
+    } else if text_cow(own) && string(other) {
+        Some("EqString")
+    } else if *own == Type::Str && text_cow(other) {
+        Some("StrEq")
+    } else if string(own) && text_cow(other) {
+        Some("StringEq")
+    } else {
+        None
     }
 }
 

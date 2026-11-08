@@ -151,7 +151,7 @@ impl SwiftCodegen<'_> {
             Library::TryInto => self.witness_try_into(proof, span),
             Library::FromStr => self.witness_from_str(held, span),
             Library::ToString => self.witness_to_string(proof, span),
-            Library::ToOwned => self.witness_to_owned(proof, span),
+            Library::ToOwned => self.owned_witness(proof, span),
             Library::View(view) => self.view_witness(view, proof, span),
             Library::Deref => self.deref_witness(held, span),
             Library::DerefMut => self.deref_mut_witness(held, span),

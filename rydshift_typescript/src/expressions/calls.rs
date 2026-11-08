@@ -278,6 +278,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::Source
                 | StdTraitMethodName::Hasher(_)
                 | StdTraitMethodName::Write(_)
+                | StdTraitMethodName::IoWrite(_)
                 | StdTraitMethodName::RangeBounds(_) => self.standard_trait_call(
                     StdTraitCall {
                         method: method.method,

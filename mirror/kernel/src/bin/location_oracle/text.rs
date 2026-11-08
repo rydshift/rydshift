@@ -11,6 +11,8 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "stringDisplay" => Some("text.stringDisplay"),
         "debugStructFieldsFinish" => Some("text.debugStructFieldsFinish"),
         "printFormatterError" => Some("text.printFormatterError"),
+        "ioWriteAllSlice" => Some("text.ioWriteAllSlice"),
+        "ioWriteFmtFormatterError" => Some("text.ioWriteFmtFormatterError"),
         _ => None,
     }
 }

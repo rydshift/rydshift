@@ -44,6 +44,21 @@ pub const fn is_hybrid(int: IntType, holding: IntegerHolding) -> bool {
 }
 
 pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
+    // A shared borrow, and a mutable one of a slice or an array, is a view of what another
+    // place holds: writing through a `&mut` of one makes it view another, and leaves what it
+    // viewed as it is.
+    if let Type::Reference {
+        mutable,
+        pointee: viewed,
+    } = pointee
+        && (!mutable
+            || matches!(
+                viewed.peel_references(),
+                Type::Slice(_) | Type::Array { .. }
+            ))
+    {
+        return true;
+    }
     // A box, `MaybeUninit` and `ManuallyDrop` are the value they hold, so a borrow of one is a
     // borrow of that value.
     if let Type::Std(StdType::Box | StdType::MaybeUninit | StdType::ManuallyDrop, held) =
@@ -51,6 +66,11 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
         && let Some(held) = held.first()
     {
         return boxed_mutable_reference(held, index);
+    }
+    // A function is immutable in JavaScript, so replacing one needs a reference object even
+    // though calling it needs only the function the reference holds.
+    if matches!(pointee.peel_references(), Type::Function { .. }) {
+        return true;
     }
     // An enum of names alone is the name of its variant, which is a value and no object.
     if let Type::Adt(symbol, _, _) = pointee.peel_references()
@@ -63,8 +83,6 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
         Type::Adt(..)
             | Type::TraitObject(_)
             | Type::Host(_)
-            // A closure's state lives in the function, which a borrow reaches directly.
-            | Type::Function { .. }
             | Type::Array { .. }
             | Type::Slice(_)
             | Type::Std(

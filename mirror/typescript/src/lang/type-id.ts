@@ -9,6 +9,14 @@ import { writeStrFormatter } from "../fmt/fmt.ts";
 const lowWord = (identity: string): string => identity.slice(16);
 const highWord = (identity: string): string => identity.slice(0, 16);
 
+function syntheticWord(identity: string): bigint {
+  let hash = 0xcbf29ce484222325n;
+  for (const byte of new TextEncoder().encode(identity)) {
+    hash = BigInt.asUintN(64, (hash ^ BigInt(byte)) * 0x100000001b3n);
+  }
+  return hash;
+}
+
 /** Fixed-width lowercase hex orders as the number it writes. */
 function compareWords(left: string, right: string): Ordering {
   return left < right ? "Less" : left > right ? "Greater" : "Equal";
@@ -16,6 +24,7 @@ function compareWords(left: string, right: string): Ordering {
 
 /** As Rust's derive orders the two words: the low half first. */
 function compare(left: string, right: string): Ordering {
+  if (left.startsWith("@") || right.startsWith("@")) return compareWords(left, right);
   const low = compareWords(lowWord(left), lowWord(right));
   return low === "Equal" ? compareWords(highWord(left), highWord(right)) : low;
 }
@@ -28,7 +37,10 @@ export const OrdTypeId = { cmp: compare } satisfies Ord<string>;
 
 /** Rust's hashes the second word alone, the high half. */
 export const HashTypeId = {
-  hash: (identity: string, state: Hasher) => writeU64(state, BigInt(`0x${highWord(identity)}`)),
+  hash: (identity: string, state: Hasher) => writeU64(
+    state,
+    identity.startsWith("@") ? syntheticWord(identity) : BigInt(`0x${highWord(identity)}`),
+  ),
   primitiveKey: true,
 } satisfies Hash<string> & { primitiveKey: true };
 
@@ -36,5 +48,10 @@ export const CloneTypeId = { clone: (identity: string) => identity } satisfies C
 
 /** `TypeId({:#034x})` of the hash, written whatever the formatter's flags. */
 export const DebugTypeId = {
-  fmt: (identity: string, formatter) => writeStrFormatter(formatter, `TypeId(0x${identity})`),
+  fmt: (identity: string, formatter) => {
+    const shown = identity.startsWith("@")
+      ? syntheticWord(identity).toString(16).padStart(32, "0")
+      : identity;
+    return writeStrFormatter(formatter, `TypeId(0x${shown})`);
+  },
 } satisfies Debug<string>;

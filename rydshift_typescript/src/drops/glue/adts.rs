@@ -2,7 +2,7 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement, TSType};
 use rydshift_ir::adt::{Adt, AdtKind, Representation, Variant};
-use rydshift_ir::call::Proof;
+use rydshift_ir::expression::Destructor;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -99,22 +99,35 @@ impl<'a> TsCodegen<'_, 'a> {
     /// literal that builds it: one per bound the destructor is handed a dictionary for, made
     /// from `proofs`, those of its impl's bounds at the value's type. None where it is handed
     /// none.
-    pub(crate) fn destructor_records(
+    pub(crate) fn destructor_kept(
         &self,
-        proofs: &[Proof],
+        destructor: &Option<Destructor>,
         span: SpanId,
-    ) -> Option<(JsExpression<'a>, JsExpression<'a>)> {
-        let records: Vec<_> = proofs
+    ) -> Vec<(JsExpression<'a>, JsExpression<'a>)> {
+        let Some(destructor) = destructor else {
+            return Vec::new();
+        };
+        let records: Vec<_> = destructor
+            .proofs
             .iter()
             .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
             .filter_map(|proof| self.trait_record(proof, span))
             .collect();
-        (!records.is_empty()).then(|| {
-            (
+        let mut kept = Vec::new();
+        if !records.is_empty() {
+            kept.push((
                 self.runtime_member(RuntimeValue::Destructor, DestructorMember::Records.as_str()),
                 self.js.array(records),
-            )
-        })
+            ));
+        }
+        let layouts = self.site_layouts(Some(destructor.layouts), span);
+        if !layouts.is_empty() {
+            kept.push((
+                self.runtime_member(RuntimeValue::Destructor, DestructorMember::Layouts.as_str()),
+                self.js.array(layouts),
+            ));
+        }
+        kept
     }
 
     /// The types of the records a value of `adt` keeps for its destructor, in terms of the
@@ -182,6 +195,21 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut handed: Vec<JsExpression<'a>> = (0..self.destructor_record_types(adt).len())
             .map(|index| self.js.index(kept(), self.js.number(index_number(index))))
             .collect();
+        let layouts = || {
+            self.js.index(
+                self.js.ident(value),
+                self.runtime_member(RuntimeValue::Destructor, DestructorMember::Layouts.as_str()),
+            )
+        };
+        handed.extend(
+            self.needed_layouts(destructor)
+                .iter()
+                .enumerate()
+                .map(|(index, _)| {
+                    self.js
+                        .index(layouts(), self.js.number(index_number(index)))
+                }),
+        );
         handed.extend(self.destructor_glue(destructor, arguments));
         handed
     }

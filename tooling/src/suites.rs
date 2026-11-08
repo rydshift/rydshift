@@ -177,6 +177,24 @@ pub const SUITES: &[Suite] = &[
         decides: &[],
         needs: &[],
     },
+    // Supported operations reached through a dependency are retained instead of deferred.
+    Suite {
+        package: "fixtures_deferred_supported",
+        directory: "fixtures/deferred_supported",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+    },
+    // Two source-distinct dependencies with one package name and version.
+    Suite {
+        package: "fixtures_dependency_same_version",
+        directory: "fixtures/dependency_same_version",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+    },
     // The browser's bindings, in a spread of what a page does with them.
     Suite {
         package: "fixtures_browser",

@@ -1,9 +1,9 @@
-//! Calls that construct and inspect `io::Error`.
+//! Calls that construct and inspect `io::Error`, and that write to a standard stream.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::io::IoFunction;
+use rydshift_ir::std_item::io::{IoFunction, IoStream, IoWriteMethod};
 use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;
@@ -24,6 +24,28 @@ impl<'a> TsCodegen<'_, 'a> {
             IoFunction::Kind => "kind",
             IoFunction::GetRef => "getRef",
             IoFunction::IntoInner => "intoInner",
+            // A handle of a stream, and its lock, are nothing of their own: what makes one is
+            // still evaluated.
+            IoFunction::Stream(_) => return self.js.undefined(),
+            IoFunction::Lock(_) => {
+                return values.next().map_or_else(
+                    || self.js.undefined(),
+                    |writer| self.js.sequence([writer, self.js.undefined()]),
+                );
+            }
+            IoFunction::Write(stream, written) => {
+                let method = match written {
+                    IoWriteMethod::Write => "writeCount",
+                    IoWriteMethod::WriteFmt => "writeFmt",
+                    IoWriteMethod::WriteAll => "writeBytes",
+                    IoWriteMethod::Flush => "flush",
+                };
+                let error = self.js.bool(stream == IoStream::Err);
+                return self.js.call(
+                    self.runtime_member(RuntimeValue::Io, method),
+                    values.chain(std::iter::once(error)),
+                );
+            }
         };
         if matches!(function, IoFunction::New | IoFunction::Other) {
             let kind = (function == IoFunction::New)

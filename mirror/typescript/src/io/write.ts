@@ -1,0 +1,160 @@
+// `io::Write`: the record of an impl, Rust's defaults of the methods an impl leaves out, and the
+// records of the standard library's writers the runtime holds: a vector of bytes, a mutable
+// slice of them and the standard streams.
+import { type Arguments, asStr } from "../fmt/arguments.ts";
+import type { VecDeque } from "../collections/vec-deque/vec-deque.ts";
+import { pushBack } from "../collections/vec-deque/vec-deque.ts";
+import { DEFAULT_SPEC, FmtError, type FmtResult, Formatter, OK_UNIT, writeFmt as formatInto } from "../fmt/fmt.ts";
+import { STREAM_DID_NOT } from "../fmt/text.ts";
+import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
+import { stdLocations } from "../lang/std-locations.ts";
+import type { Result } from "../result/index.ts";
+import { err, ok } from "../result/result.ts";
+import { extendFromSlice } from "../vec/basics.ts";
+import { arrayOf, type MutSlice, set, type Slice } from "../vec/indexing.ts";
+import { SliceMut } from "../vec/slice-mut.ts";
+import type { Ref } from "../lang/ref.ts";
+import { type IoError, kind, writeAllEof } from "./error.ts";
+import { flushStdout, writeBytes, writeCount, writeFmt as streamWriteFmt } from "./io.ts";
+
+/**
+ * The record of an impl of `io::Write`, each method taking the writer as its `&mut self` is
+ * held. `Count` is how the program holds a `usize`: the runtime's records count in numbers.
+ */
+export interface IoWriteRecord<W, Count = number> {
+	write(writer: W, bytes: Slice<number>): Result<Count, IoError>;
+	flush(writer: W): Result<undefined, IoError>;
+	writeAll(writer: W, bytes: Slice<number>): Result<undefined, IoError>;
+	writeFmt(writer: W, argumentsValue: Arguments): Result<undefined, IoError>;
+}
+
+const OK: Result<undefined, IoError> = Object.freeze({ ok: true, value: undefined });
+const encoder = new TextEncoder();
+
+/**
+ * `write_all`'s default: `write` until every byte is taken, an `Interrupted` error tried again,
+ * a write that takes nothing failing with `WriteZero`. Nothing is written of no bytes.
+ */
+export function defaultWriteAll<W>(record: IoWriteRecord<W, number | bigint>, writer: W, bytes: Slice<number>): Result<undefined, IoError> {
+	let rest = arrayOf(bytes);
+	while (rest.length > 0) {
+		const written = record.write(writer, rest);
+		if (!written.ok) {
+			if (kind(written.error) === "Interrupted") continue;
+			return written;
+		}
+		const count = Number(written.value);
+		if (count === 0) return err(writeAllEof());
+		if (count > rest.length) {
+			return panic(
+				`range start index ${written.value} out of range for slice of length ${rest.length}`,
+				FORMATTED,
+				"report",
+				stdLocations().text.ioWriteAllSlice,
+			);
+		}
+		rest = rest.slice(count);
+	}
+	return OK;
+}
+
+/**
+ * `write_fmt`'s default: each piece the formatter writes by `write_all`, the first error of the
+ * writer given back, and a panic where an implementation failed on its own while the writer did
+ * not, as Rust's adapter does.
+ */
+export function defaultWriteFmt<W>(record: IoWriteRecord<W, number | bigint>, writer: W, argumentsValue: Arguments): Result<undefined, IoError> {
+	const text = asStr(argumentsValue);
+	if (text !== null) return record.writeAll(writer, Array.from(encoder.encode(text)));
+	let failure: IoError | undefined;
+	const piece = (written: string): FmtResult => {
+		const result = record.writeAll(writer, Array.from(encoder.encode(written)));
+		if (result.ok) return OK_UNIT;
+		failure = result.error;
+		return { ok: false, error: new FmtError() };
+	};
+	const result = formatInto(new Formatter(DEFAULT_SPEC, { writeStr: piece, writeChar: piece }), argumentsValue);
+	if (result.ok) return OK;
+	if (failure !== undefined) return err(failure);
+	return panic(STREAM_DID_NOT, LITERAL, "report", stdLocations().text.ioWriteFmtFormatterError);
+}
+
+/** `impl io::Write for Vec<u8>`: every byte pushed, which never fails. */
+export const VecWrite: IoWriteRecord<number[]> = {
+	write: (writer, bytes) => {
+		extendFromSlice(writer, bytes);
+		return ok(bytes.length);
+	},
+	flush: () => OK,
+	writeAll: (writer, bytes) => {
+		extendFromSlice(writer, bytes);
+		return OK;
+	},
+	writeFmt: (writer, argumentsValue) => defaultWriteFmt(VecWrite, writer, argumentsValue),
+};
+
+/** `impl io::Write for VecDeque<u8>`: every byte pushed at the back, which never fails. */
+export const VecDequeWrite: IoWriteRecord<VecDeque<number>> = {
+	write: (writer, bytes) => {
+		for (const byte of arrayOf(bytes)) pushBack(writer, byte);
+		return ok(bytes.length);
+	},
+	flush: () => OK,
+	writeAll: (writer, bytes) => {
+		for (const byte of arrayOf(bytes)) pushBack(writer, byte);
+		return OK;
+	},
+	writeFmt: (writer, argumentsValue) => defaultWriteFmt(VecDequeWrite, writer, argumentsValue),
+};
+
+/** The bytes of `bytes` the slice `writer` holds has room for, written at its front, and the slice left to the rest. */
+function fillSlice(writer: Ref<MutSlice<number>>, bytes: Slice<number>): number {
+	const target = writer.v;
+	const source = arrayOf(bytes);
+	const amount = Math.min(target.length, source.length);
+	for (let index = 0; index < amount; index += 1) set(target, index, source[index] ?? 0);
+	writer.v = target instanceof SliceMut
+		? new SliceMut(target.array, target.start + amount, target.end)
+		: new SliceMut(target, amount, target.length);
+	return amount;
+}
+
+/** `impl io::Write for &mut [u8]`: what the slice has room for, `write_all` failing once it is full. */
+export const SliceWrite: IoWriteRecord<Ref<MutSlice<number>>> = {
+	write: (writer, bytes) => ok(fillSlice(writer, bytes)),
+	flush: () => OK,
+	writeAll: (writer, bytes) => fillSlice(writer, bytes) === bytes.length ? OK : err(writeAllEof()),
+	writeFmt: (writer, argumentsValue) => defaultWriteFmt(SliceWrite, writer, argumentsValue),
+};
+
+function streamRecord(error: boolean): IoWriteRecord<unknown> {
+	return {
+		write: (writer, bytes) => {
+			return writeCount(writer, bytes, error);
+		},
+		flush: () => {
+			if (!error) flushStdout();
+			return OK;
+		},
+		writeAll: (writer, bytes) => writeBytes(writer, bytes, error),
+		writeFmt: (writer, argumentsValue) => streamWriteFmt(writer, argumentsValue, error),
+	};
+}
+
+/** `io::Write` of standard output's handle and its lock. */
+export const StdoutWrite: IoWriteRecord<unknown> = streamRecord(false);
+/** `io::Write` of standard error's handle and its lock. */
+export const StderrWrite: IoWriteRecord<unknown> = streamRecord(true);
+
+/** A record of the runtime's, its counts held as bigints, as a program that holds `usize` so reads them. */
+export function wideWrites<W>(record: IoWriteRecord<W>): IoWriteRecord<W, bigint> {
+	return {
+		write: (writer, bytes) => {
+			const written = record.write(writer, bytes);
+			return written.ok ? ok(BigInt(written.value)) : written;
+		},
+		flush: (writer) => record.flush(writer),
+		writeAll: (writer, bytes) => record.writeAll(writer, bytes),
+		writeFmt: (writer, argumentsValue) => record.writeFmt(writer, argumentsValue),
+	};
+}

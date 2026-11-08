@@ -14,7 +14,7 @@ use rydshift_ir::pattern::{
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
 
-use super::super::paths::{is_text_cow, std_path};
+use super::super::paths::std_path;
 use super::BodyResolver;
 use super::bindings::{collect_pattern_bindings, replace_pattern_bindings};
 
@@ -98,9 +98,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     }
                 } else {
                     let variant = adt_def.variant(*variant_index).name.as_str();
-                    // A `Cow` of `str` is its text, whose variant nothing can tell.
                     let constructor = StdType::parse(&std_path(self.resolver.tcx, adt_def.did()))
-                        .filter(|_| !is_text_cow(self.resolver.tcx, pattern.ty))
                         .and_then(|ty| StdConstructor::parse(ty, variant));
                     match constructor {
                         Some(
@@ -125,7 +123,8 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::IoErrorKind(_)
                             | StdConstructor::AssertEq
                             | StdConstructor::AssertNe
-                            | StdConstructor::AssertMatch),
+                            | StdConstructor::AssertMatch
+                            | StdConstructor::FpCategory(_)),
                         ) => Pattern::StdAdt {
                             constructor,
                             fields,
@@ -200,7 +199,8 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::EntryOccupied(_)
                             | StdConstructor::EntryVacant(_)
                             | StdConstructor::AtomicOrdering(_)
-                            | StdConstructor::IoErrorKind(_),
+                            | StdConstructor::IoErrorKind(_)
+                            | StdConstructor::FpCategory(_),
                         )
                         | None => {
                             self.resolver.error(
@@ -314,11 +314,11 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             PatKind::DerefPattern { subpattern, borrow } => {
                 self.deref_pattern(pattern, subpattern, *borrow)
             }
-            _ => {
-                self.resolver
-                    .error(pattern.span, "rydshift: this pattern is not supported");
-                Pattern::Wildcard
-            }
+            PatKind::Never => Pattern::Never,
+            // The pinned rustc lowers a guard-pattern node as irrefutable and does not evaluate
+            // its subpattern or condition.
+            PatKind::Guard { .. } => Pattern::Wildcard,
+            PatKind::Error(_) => Pattern::Wildcard,
         }
     }
 

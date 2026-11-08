@@ -5,14 +5,15 @@ import type { ParseFloatError } from "../parse.ts";
 import type { FloatNamespace } from "../types.ts";
 import {
 	abs as generalAbs, add as generalAdd, binaryRecord, ceil as generalCeil, clamp as generalClamp,
-	cloneRecord, copysign as generalCopysign, debugRecord, defaultRecord, displayRecord,
-	div as generalDiv, expRecord, floor as generalFloor, fract as generalFract, fromBigIntF64,
-	fromBitsF64, fromStr as generalFromStr, fromStrRecord, isInfinite as generalIsInfinite,
-	isNormal as generalIsNormal, isSignNegative as generalIsSignNegative,
-	isSignPositive as generalIsSignPositive, isSubnormal as generalIsSubnormal, lowerHexRecord,
-	max as generalMax, maximum as generalMaximum, min as generalMin, minimum as generalMinimum,
-	mul as generalMul, neg as generalNeg, nextDown as generalNextDown, nextUp as generalNextUp,
-	partialEqRecord, partialOrdRecord, recip as generalRecip, rem as generalRem, round as generalRound,
+	classify as generalClassify, cloneRecord, copysign as generalCopysign, debugRecord, defaultRecord,
+	displayRecord, div as generalDiv, expRecord, floor as generalFloor, fract as generalFract,
+	fromBigIntF64, fromBitsF64, fromStr as generalFromStr, fromStrRecord,
+	isInfinite as generalIsInfinite, isNormal as generalIsNormal,
+	isSignNegative as generalIsSignNegative, isSignPositive as generalIsSignPositive,
+	isSubnormal as generalIsSubnormal, lowerHexRecord, max as generalMax, maximum as generalMaximum,
+	min as generalMin, minimum as generalMinimum, mul as generalMul, neg as generalNeg,
+	nextDown as generalNextDown, nextUp as generalNextUp, partialEqRecord, partialOrdRecord,
+	recip as generalRecip, rem as generalRem, round as generalRound,
 	roundTiesEven as generalRoundTiesEven, signum as generalSignum, sqrt as generalSqrt,
 	sub as generalSub, toBitsF64, toDegrees as generalToDegrees, toRadians as generalToRadians,
 	totalCmp as generalTotalCmp, trunc as generalTrunc, upperHexRecord,
@@ -57,6 +58,7 @@ export function maximum(left: number, right: number): number { return generalMax
 export function clamp(value: number, minimum: number, maximum: number): number { return generalClamp(false, value, minimum, maximum); }
 export function toDegrees(value: number): number { return generalToDegrees(false, value); }
 export function toRadians(value: number): number { return generalToRadians(false, value); }
+export function classify(value: number): "Nan" | "Infinite" | "Zero" | "Subnormal" | "Normal" { return generalClassify(false, value); }
 export function isNan(value: number): boolean { return Number.isNaN(value); }
 export function isInfinite(value: number): boolean { return generalIsInfinite(value); }
 export function isFinite(value: number): boolean { return Number.isFinite(value); }

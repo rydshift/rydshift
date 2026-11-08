@@ -248,9 +248,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
                 values,
             ),
-            OptionResultFunction::OptionAsDeref => {
-                self.option_as_deref(impls.first(), held, span, values)
-            }
+            OptionResultFunction::OptionAsDeref => self.option_as_deref(impls, held, values, span),
             OptionResultFunction::OptionIter => self.js.call_typed(
                 self.runtime_member(RuntimeValue::Option, OptionResultMethod::Iter.as_str()),
                 held.iter().map(|part| self.compile_type(part)).collect(),

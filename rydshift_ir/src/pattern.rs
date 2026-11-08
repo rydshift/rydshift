@@ -57,6 +57,8 @@ pub enum SliceRestView {
 pub enum Pattern {
     /// `_`: matches anything and binds nothing.
     Wildcard,
+    /// `!`: matches no value of the uninhabited type.
+    Never,
     Binding {
         local: LocalId,
         read: BindingRead,

@@ -227,7 +227,8 @@ fn compiled(rustc_args: &[String]) -> Option<Compiled<'_>> {
 
 /// Where the generated code of the dependency these rustc arguments compile is: the package
 /// the registry has a translation of it in, with the items that translation does not have, or
-/// else a directory of the output named for the crate and its version.
+/// else a directory of the output named for the crate and its version. Once rustc exposes the
+/// stable crate key, the callback appends it so distinct instances never share an output path.
 fn dependency_origin(
     rustc_args: &[String],
     crate_name: &str,

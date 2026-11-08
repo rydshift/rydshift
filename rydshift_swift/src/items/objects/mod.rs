@@ -184,6 +184,16 @@ impl<'ir> SwiftCodegen<'ir> {
             {
                 Some(Runtime::DynError.ty(Vec::new()).member("Error", Vec::new()))
             }
+            // A `dyn io::Write` dispatches through the closures captured from its concrete witness.
+            (TraitId::Std(StdTrait::IoWrite), TraitId::Std(StdTrait::IoWrite))
+                if supertraits.is_empty() =>
+            {
+                Some(
+                    Runtime::DynIoWrite
+                        .ty(Vec::new())
+                        .member("Write", Vec::new()),
+                )
+            }
             // A `dyn Hasher` dispatches through the closures captured from its concrete witness.
             (TraitId::Std(StdTrait::Hasher), TraitId::Std(StdTrait::Hasher))
                 if supertraits.is_empty() =>

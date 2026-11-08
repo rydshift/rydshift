@@ -84,6 +84,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let ty = ty.peel_references();
         match conversion {
             Conversion::Same => self.compile_type(ty),
+            Conversion::Char => js.ty_string(),
             Conversion::Unit => js.ty_undefined(),
             Conversion::Wide { .. } => js.ty_number(),
             Conversion::Optional(inner) => js.ty_union(vec![

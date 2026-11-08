@@ -190,6 +190,7 @@ pub enum StdAssociatedType {
     IntoIter,
     Item,
     Output,
+    Residual,
     Owned,
     Target,
 }
@@ -203,6 +204,7 @@ impl StdAssociatedType {
             "IntoIter" => Some(Self::IntoIter),
             "Item" => Some(Self::Item),
             "Output" => Some(Self::Output),
+            "Residual" => Some(Self::Residual),
             "Owned" => Some(Self::Owned),
             "Target" => Some(Self::Target),
             _ => None,
@@ -217,6 +219,7 @@ impl StdAssociatedType {
             Self::IntoIter => "IntoIter",
             Self::Item => "Item",
             Self::Output => "Output",
+            Self::Residual => "Residual",
             Self::Owned => "Owned",
             Self::Target => "Target",
         }

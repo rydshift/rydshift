@@ -1,4 +1,4 @@
-/// `alloc::borrow::Cow` of anything but `str`: a borrow, `B`, which is what a borrow of the type
+/// `alloc::borrow::Cow`: a borrow, `B`, which is what a borrow of the type
 /// it borrows is, or the value that owns one, `O`.
 public enum Cow<B, O> {
     case Borrowed(B)
@@ -102,6 +102,53 @@ extension Cow {
         case .Owned(let owned): return owned.elements[...]
         case .Borrowed(let borrowed):
             return try Vec<T>.clonedElements(borrowed, witness, at: location, dropping)[...]
+        }
+    }
+}
+
+/// `PartialEq` of a `Cow` of `str` and text of another type, `str` or a `String`, either side
+/// first: Rust's impls compare what each dereferences to.
+public enum CowText {
+    static func text(_ cow: Cow<Str, RustString>) -> Str {
+        switch cow {
+        case .Borrowed(let borrowed): borrowed
+        case .Owned(let owned): owned.str
+        }
+    }
+
+    public enum EqStr: PartialEqWitness {
+        public typealias Value = Cow<Str, RustString>
+        public typealias Other = Str
+
+        public static func eq(_ value: Value, _ other: Str, at location: Location) throws(Panic) -> Swift.Bool {
+            text(value) == other
+        }
+    }
+
+    public enum EqString: PartialEqWitness {
+        public typealias Value = Cow<Str, RustString>
+        public typealias Other = RustString
+
+        public static func eq(_ value: Value, _ other: RustString, at location: Location) throws(Panic) -> Swift.Bool {
+            text(value) == other.str
+        }
+    }
+
+    public enum StrEq: PartialEqWitness {
+        public typealias Value = Str
+        public typealias Other = Cow<Str, RustString>
+
+        public static func eq(_ value: Str, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            value == text(other)
+        }
+    }
+
+    public enum StringEq: PartialEqWitness {
+        public typealias Value = RustString
+        public typealias Other = Cow<Str, RustString>
+
+        public static func eq(_ value: RustString, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            value.str == text(other)
         }
     }
 }

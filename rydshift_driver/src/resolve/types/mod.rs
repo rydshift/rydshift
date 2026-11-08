@@ -3,9 +3,7 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{self, FloatTy, IntTy, Ty, TyKind, TypeVisitableExt, TypingEnv, UintTy};
 use rustc_span::{Span, kw};
-use rydshift_ir::call::ConstArgument;
 use rydshift_ir::call::TraitId;
-use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::generics::{GenericParamId, TraitRef};
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
@@ -21,123 +19,11 @@ use super::Resolver;
 use super::items::associated_type_id;
 use super::selection::select_impl;
 
+mod consts;
 mod projected;
 mod std_adt;
 
 impl<'tcx> Resolver<'tcx> {
-    /// The const arguments `def_id` declares itself, of `arguments`: what a method called
-    /// through a record is handed, the record holding those of its trait.
-    pub(in crate::resolve) fn own_const_arguments(
-        &self,
-        def_id: DefId,
-        arguments: ty::GenericArgsRef<'tcx>,
-        span: Span,
-    ) -> Vec<ConstArgument> {
-        let parents = self.tcx.generics_of(def_id).parent_count;
-        self.const_arguments(
-            self.tcx.mk_args_from_iter(arguments.iter().skip(parents)),
-            span,
-        )
-    }
-
-    pub(in crate::resolve) fn const_arguments(
-        &self,
-        arguments: ty::GenericArgsRef<'tcx>,
-        span: Span,
-    ) -> Vec<ConstArgument> {
-        arguments
-            .iter()
-            .filter_map(|argument| argument.as_const())
-            .filter_map(|constant| match constant.kind() {
-                ty::ConstKind::Param(parameter) => Some(ConstArgument::Parameter(GenericParamId {
-                    index: parameter.index,
-                    name: parameter.name.to_string(),
-                    is_self: false,
-                })),
-                _ => constant
-                    .try_to_value()
-                    .and_then(|value| {
-                        if let Some(leaf) = value.try_to_leaf() {
-                            let literal = super::literals::scalar_literal(leaf, value.ty)?;
-                            return Some(ConstArgument::Value {
-                                value: literal,
-                                ty: self.resolve_type(value.ty, span),
-                            });
-                        }
-                        self.built_const(value, span).map(|built| ConstArgument::Built {
-                            expression: Box::new(built),
-                            key: constant.to_string(),
-                        })
-                    })
-                    .or_else(|| {
-                        self.error(
-                            span,
-                            format!(
-                                "rydshift: the const argument `{constant}` is not a scalar, nor a struct, an enum, a tuple or an array of the crate's made of them"
-                            ),
-                        );
-                        None
-                    }),
-            })
-            .collect()
-    }
-
-    /// A const value made of parts, as the expression that builds it: a struct or an enum of the
-    /// crate with no destructor, a tuple or an array, of such values and of scalars.
-    fn built_const(&self, value: ty::Value<'tcx>, span: Span) -> Option<Expression> {
-        let part = |constant: &ty::Const<'tcx>| {
-            let value = constant.try_to_value()?;
-            match value.try_to_leaf() {
-                Some(leaf) => Some(Expression {
-                    kind: ExpressionKind::Literal(super::literals::scalar_literal(leaf, value.ty)?),
-                    ty: self.resolve_type(value.ty, span),
-                    span: self.span(span),
-                }),
-                None => self.built_const(value, span),
-            }
-        };
-        let kind = match value.ty.kind() {
-            TyKind::Adt(adt, _) if self.is_user(adt.did()) && !adt.has_dtor(self.tcx) => {
-                let destructured = value.destructure_adt_const();
-                let fields = destructured
-                    .fields
-                    .iter()
-                    .enumerate()
-                    .map(|(index, constant)| Some((index, part(constant)?)))
-                    .collect::<Option<Vec<_>>>()?;
-                ExpressionKind::Adt {
-                    symbol: self.symbol_of(adt.did())?,
-                    variant: destructured.variant.as_usize(),
-                    destructor: Vec::new(),
-                    fields,
-                    base: None,
-                    copied_base_fields: Vec::new(),
-                    bound_parts: Vec::new(),
-                }
-            }
-            TyKind::Tuple(_) => ExpressionKind::Tuple(
-                value
-                    .try_to_branch()?
-                    .iter()
-                    .map(part)
-                    .collect::<Option<_>>()?,
-            ),
-            TyKind::Array(..) => ExpressionKind::Array(
-                value
-                    .try_to_branch()?
-                    .iter()
-                    .map(part)
-                    .collect::<Option<_>>()?,
-            ),
-            _ => return None,
-        };
-        Some(Expression {
-            kind,
-            ty: self.resolve_type(value.ty, span),
-            span: self.span(span),
-        })
-    }
-
     /// The IR type of `ty`. `span` is where an unsupported type is reported.
     #[track_caller]
     pub fn resolve_type(&self, ty: Ty<'tcx>, span: Span) -> Type {

@@ -387,3 +387,14 @@ export function chunksMut<T>(
   }
   return of(result);
 }
+
+/** `chunks_exact_mut`: windows of exactly `size` elements that change the slice in place. */
+export function chunksExactMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<SliceMut<T>> {
+  if (size === 0) panic("chunk size must be non-zero", LITERAL, "report", at);
+  const result: SliceMut<T>[] = [];
+  const total = length(values);
+  for (let start = 0; start + size <= total; start += size) {
+    result.push(sliceMut(values, start, start + size));
+  }
+  return of(result);
+}

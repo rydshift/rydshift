@@ -115,6 +115,10 @@ impl<'ir> Lowering<'ir, '_> {
         }
         match pattern {
             Pattern::Wildcard => Some(()),
+            Pattern::Never => {
+                matched.condition(SwiftExpression::Literal(Literal::Bool(false)));
+                Some(())
+            }
             Pattern::Binding { local, read } => {
                 let bound = self.bound(*local, read, place, span)?;
                 matched.bindings.push((*local, bound));
@@ -433,6 +437,7 @@ pub(crate) fn binds_in_place(pattern: &Pattern, writes: &impl Fn(LocalId) -> boo
             ..
         }
         | Pattern::Wildcard
+        | Pattern::Never
         | Pattern::Literal { .. }
         | Pattern::Range { .. } => false,
     }

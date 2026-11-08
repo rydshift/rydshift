@@ -5,6 +5,7 @@ use super::layout::LayoutSite;
 use super::std_item::fmt::FmtTrait;
 use super::std_item::fmt::Written;
 use super::std_item::hasher::HasherMethod;
+use super::std_item::io::IoWriteMethod;
 use super::std_item::traits::ViewTrait;
 use super::std_item::{StdItem, StdTrait};
 use super::symbol::{CallerLocation, SymbolId};
@@ -99,6 +100,8 @@ pub enum StdTraitMethodName {
     Hasher(HasherMethod),
     /// A method of `fmt::Write`.
     Write(Written),
+    /// A method of `io::Write`.
+    IoWrite(IoWriteMethod),
     /// `RangeBounds::start_bound`, `end_bound` or `contains`.
     RangeBounds(RangeBoundsMethod),
 }
@@ -212,6 +215,10 @@ impl StdTraitMethod {
                 trait_id: StdTrait::RangeBounds,
                 method: StdTraitMethodName::RangeBounds(RangeBoundsMethod::Contains),
             },
+            _ if let Some(method) = IoWriteMethod::parse(path) => Self {
+                trait_id: StdTrait::IoWrite,
+                method: StdTraitMethodName::IoWrite(method),
+            },
             _ if let Some(method) = HasherMethod::of_path(path) => Self {
                 trait_id: StdTrait::Hasher,
                 method: StdTraitMethodName::Hasher(method),
@@ -237,6 +244,25 @@ pub struct Proof {
     pub supertraits: Vec<Proof>,
     /// What the record of a local impl is handed for the layouts its methods need.
     pub layouts: Option<LayoutSite>,
+    /// Whether this `PartialEq` implementation also satisfies `Eq`. Generic evidence carries the
+    /// decision from its caller because standard implementations can specialize on it.
+    pub eq: EqCapability,
+    /// Whether this `Debug` type is an iterator Rust may read by position without changing it.
+    pub trusted: TrustedCapability,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum EqCapability {
+    No,
+    Yes,
+    Handed,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum TrustedCapability {
+    No,
+    Yes,
+    Handed,
 }
 
 impl Proof {

@@ -3,6 +3,7 @@
 mod copied;
 pub(crate) use copied::holds_remade;
 mod iterators;
+mod passed;
 mod plain;
 mod threads;
 mod written;
@@ -281,6 +282,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         StdType::MapValues | StdType::MapIntoValues => arguments.get(1).cloned(),
         StdType::Option
         | StdType::Result
+        | StdType::ControlFlow
         | StdType::String
         | StdType::Vec
         | StdType::Box
@@ -293,6 +295,13 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::RwLockWriteGuard
         | StdType::PoisonError
         | StdType::TryLockError
+        | StdType::IpAddr
+        | StdType::Ipv4Addr
+        | StdType::Ipv6Addr
+        | StdType::Stdout
+        | StdType::StdoutLock
+        | StdType::Stderr
+        | StdType::StderrLock
         | StdType::Instant
         | StdType::SystemTime
         | StdType::SystemTimeError
@@ -305,6 +314,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::RefMut
         | StdType::MaybeUninit
         | StdType::ManuallyDrop
+        | StdType::Assume
         | StdType::ExitCode
         | StdType::FmtArguments
         | StdType::FmtArgument
@@ -321,6 +331,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::ParseFloatError
         | StdType::ParseBoolError
         | StdType::ParseCharError
+        | StdType::FpCategory
         | StdType::Ordering
         | StdType::Alignment
         | StdType::AssertKind

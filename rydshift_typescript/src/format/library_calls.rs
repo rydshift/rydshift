@@ -9,7 +9,6 @@ use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;
 use super::super::calls::collection_methods::hands_drop_glue;
-use super::super::calls::cows::CowMember;
 use super::super::calls::string_objects::ObjectStringLibrary;
 use super::super::calls::vec::element_of;
 use super::super::runtime::RuntimeValue;
@@ -27,25 +26,13 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
-        let mut values = values.peekable();
         let (namespace, member) = match self.cow_member(function, arguments) {
-            Some(CowMember::Runtime(member)) => (RuntimeValue::Cow, member),
-            // `to_mut` of a `Cow` of `str` is the borrow of its text.
-            Some(CowMember::Itself) => {
-                return values.next().unwrap_or_else(|| {
-                    self.rejected(span, "rydshift: `to_mut` without its `Cow`")
-                });
-            }
+            Some(member) => (RuntimeValue::Cow, member),
             None => library_member_held(function, self.program.integers),
         };
         let (namespace, made) = match self.object_string_library(function, namespace) {
             ObjectStringLibrary::Unchanged => (namespace, false),
             ObjectStringLibrary::Makes => (RuntimeValue::RustString, true),
-            ObjectStringLibrary::Itself => {
-                return values.next().unwrap_or_else(|| {
-                    self.rejected(span, "rydshift: `into_owned` without its `Cow`")
-                });
-            }
         };
         // A function of text reads a string held as an object as its text; what makes one, or
         // holds what it is handed, as `Arc::new` and `Mutex::new` do, takes it whole.

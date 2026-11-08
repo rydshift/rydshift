@@ -2,6 +2,7 @@
 
 use rydshift_ir::operator::{BinaryOp, UnaryOp};
 use rydshift_ir::std_item::fmt::Written;
+use rydshift_ir::std_item::io::IoWriteMethod;
 use rydshift_ir::std_item::traits::ViewTrait;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -75,6 +76,8 @@ pub enum TraitRecordMember {
     PartialEq,
     /// `Rc`'s `PartialEq` of what is `Eq`.
     PartialEqIdentity,
+    /// `Rc`'s `PartialEq` selected from the handed `Eq` fact.
+    PartialEqAdaptive,
     PartialOrd,
     Ord,
     Hash,
@@ -89,8 +92,10 @@ pub enum TraitRecordMember {
     LowerHex,
     UpperExp,
     UpperHex,
+    Pointer,
     Default,
     FmtWrite,
+    IoWrite,
 }
 
 impl TraitRecordMember {
@@ -117,6 +122,7 @@ impl TraitRecordMember {
             Self::Future => "Future",
             Self::PartialEq => "PartialEq",
             Self::PartialEqIdentity => "PartialEqIdentity",
+            Self::PartialEqAdaptive => "PartialEqAdaptive",
             Self::PartialOrd => "PartialOrd",
             Self::Ord => "Ord",
             Self::Hash => "Hash",
@@ -131,8 +137,10 @@ impl TraitRecordMember {
             Self::LowerHex => "LowerHex",
             Self::UpperExp => "UpperExp",
             Self::UpperHex => "UpperHex",
+            Self::Pointer => "Pointer",
             Self::Default => "Default",
             Self::FmtWrite => "FmtWrite",
+            Self::IoWrite => "IoWrite",
         }
     }
 }
@@ -166,6 +174,9 @@ pub enum TraitMethod {
     WriteStr,
     WriteChar,
     WriteFmt,
+    Write,
+    WriteAll,
+    Flush,
     StartBound,
     EndBound,
     Eq,
@@ -267,6 +278,9 @@ impl TraitMethod {
             Self::WriteStr => "writeStr",
             Self::WriteChar => "writeChar",
             Self::WriteFmt => "writeFmt",
+            Self::Write => "write",
+            Self::WriteAll => "writeAll",
+            Self::Flush => "flush",
             Self::StartBound => "startBound",
             Self::EndBound => "endBound",
             Self::Eq => "eq",
@@ -385,7 +399,16 @@ impl TraitMethod {
 }
 
 impl TraitMethod {
-    /// The method of a trait that borrows a value as another type.
+    /// The member of a record of `io::Write` that a call of `method` calls.
+    pub const fn of_io_written(method: IoWriteMethod) -> Self {
+        match method {
+            IoWriteMethod::Write => Self::Write,
+            IoWriteMethod::WriteAll => Self::WriteAll,
+            IoWriteMethod::WriteFmt => Self::WriteFmt,
+            IoWriteMethod::Flush => Self::Flush,
+        }
+    }
+
     /// The member of a record of `fmt::Write` that a write of `written` calls.
     pub const fn of_written(written: Written) -> Self {
         match written {

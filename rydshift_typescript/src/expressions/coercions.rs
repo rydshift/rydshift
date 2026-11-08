@@ -2,8 +2,11 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::coercion::CoercionKind;
+use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -14,6 +17,7 @@ use super::super::runtime::dynamic::{DynDrop, DynField};
 use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
+use super::super::runtime::vec::VecMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Adds every runtime supertrait record of `proof`, including inherited ones, once.
@@ -36,6 +40,65 @@ impl<'a> TsCodegen<'_, 'a> {
             self.object_supertrait_records(supertrait, span, seen, keyed)?;
         }
         Some(())
+    }
+
+    /// `operand` coerced by `kind` to the type of `expression`.
+    pub(super) fn coerced(
+        &self,
+        kind: &CoercionKind,
+        operand: &Expression,
+        expression: &Expression,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let value = self.compile_expr(operand);
+        if let CoercionKind::TraitObject {
+            trait_id,
+            proof,
+            layout,
+            owned,
+        } = kind
+        {
+            return self.trait_object(
+                value,
+                *trait_id,
+                proof,
+                Some(*layout),
+                owned.as_ref(),
+                expression.span,
+            );
+        }
+        if let CoercionKind::IntoIterator { proof } = kind {
+            return self
+                .iterated_value(value, proof, expression.span)
+                .unwrap_or_else(|| self.js.undefined());
+        }
+        if let CoercionKind::RangeBounds { proof } = kind {
+            return self.range_of_bounds(value, proof, expression.span);
+        }
+        if let CoercionKind::TraitObjectUpcast { proof } = kind {
+            return self.trait_object_upcast(value, proof, expression.span);
+        }
+        if matches!(
+            (&operand.ty, &expression.ty),
+            (
+                Type::Reference { mutable: true, pointee: source },
+                Type::Reference { mutable: true, pointee: target }
+            ) if matches!(source.peel_references(), Type::Std(StdType::Vec, _) | Type::Array { .. })
+                && matches!(target.peel_references(), Type::Slice(_))
+        ) {
+            let name = self.spill("slice", value, &operand.ty);
+            let array = js.ident(&name);
+            let length = js.call(
+                self.runtime_member(RuntimeValue::Vec, VecMethod::Len.as_str()),
+                [js.ident(&name)],
+            );
+            js.call(
+                self.runtime_member(RuntimeValue::Vec, VecMethod::SliceMut.as_str()),
+                [array, js.number(0.0), length],
+            )
+        } else {
+            value
+        }
     }
 
     pub(crate) fn trait_object(

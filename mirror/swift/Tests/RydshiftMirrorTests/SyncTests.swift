@@ -36,6 +36,8 @@ private enum Failing: DebugWitness {
     }
     #expect(try text(Arguments([placeholder(0)], [written])) == "\"WouldBlock\"")
     #expect(try text(Arguments([placeholder(0)], [shown])) == "try_lock failed because the operation would block")
+    #expect(error.isWouldBlock)
+    #expect(!error.isPoisoned)
     guarded.place.value = 8
     guarded.drop()
     #expect(try mutex.lock().okValue.value == 8)
@@ -62,6 +64,10 @@ private enum Failing: DebugWitness {
     }
     #expect(try text(Arguments([placeholder(0)], [written])) == "PoisonError { .. }")
     #expect(try text(Arguments([placeholder(0)], [shown])) == "poisoned lock: another task failed inside")
+    let lockError = TryLockError<MutexGuard<Int32>>.poisoned(poisoned)
+    #expect(lockError.isPoisoned)
+    #expect(!lockError.isWouldBlock)
+    #expect(lockError.poisonedValue.intoInner().value == 4)
     #expect(poisoned.intoInner().value == 4)
     poisoned.intoInner().drop()
     #expect(!mutex.intoInner().isOk)

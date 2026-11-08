@@ -145,6 +145,15 @@ describe("integer namespaces", () => {
 });
 
 describe("float namespaces", () => {
+  it("classifies every IEEE category", () => {
+    expect(F64.classify(Number.NaN)).toBe("Nan");
+    expect(F64.classify(Number.NEGATIVE_INFINITY)).toBe("Infinite");
+    expect(F64.classify(-0)).toBe("Zero");
+    expect(F64.classify(Number.MIN_VALUE)).toBe("Subnormal");
+    expect(F64.classify(1)).toBe("Normal");
+    expect(F32.classify(2 ** -149)).toBe("Subnormal");
+  });
+
   it("rounds exact binary values half to even", () => {
     expect(rendered(2.675, F64.Display, 2)).toBe("2.67");
     expect(rendered(0.25, F64.Display, 1)).toBe("0.2");

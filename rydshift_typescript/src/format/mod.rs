@@ -8,6 +8,7 @@ mod io;
 mod iterator_debug;
 mod library_calls;
 mod operators;
+mod option_deref;
 mod option_result;
 mod ranges;
 mod records;
@@ -274,6 +275,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(value) => value,
                 None => self.rejected(span, "rydshift: black_box without a value"),
             },
+            StdItem::Hint(HintFunction::SpinLoop) => js.undefined(),
             StdItem::Panic(PanicFunction::Format) => match values.next() {
                 Some(arguments) => js.call(
                     self.runtime(RuntimeValue::PanicArguments),

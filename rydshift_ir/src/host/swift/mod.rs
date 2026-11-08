@@ -393,6 +393,8 @@ pub enum Conversion {
     /// The representation is Swift's own: a handle, `bool`, an integer or a float as wide as
     /// Swift's type of it.
     Same,
+    /// A Rust `char` as Swift's `Character`, containing exactly one Unicode scalar.
+    Char,
     /// `()`: Swift's `Void`.
     Unit,
     /// `usize` as Swift's `Int`, which a framework counts in: a count past `Int.max` handed to

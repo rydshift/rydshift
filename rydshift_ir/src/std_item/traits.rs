@@ -25,6 +25,10 @@ impl StdTrait {
             | Self::Unpin
             | Self::ConstParamTy
             | Self::DerefPure
+            | Self::Freeze
+            | Self::Tuple
+            | Self::FusedIterator
+            | Self::TrustedLen
             | Self::AtomicPrimitive => true,
             Self::Fmt(_)
             | Self::Clone
@@ -35,6 +39,7 @@ impl StdTrait {
             | Self::Hash
             | Self::Hasher
             | Self::FmtWrite
+            | Self::IoWrite
             | Self::BuildHasher
             | Self::Default
             | Self::Iterator
@@ -54,6 +59,8 @@ impl StdTrait {
             | Self::FromIterator
             | Self::Drop
             | Self::Future
+            | Self::Try
+            | Self::FromResidual
             | Self::Fn
             | Self::FnMut
             | Self::FnOnce
@@ -81,6 +88,7 @@ impl StdTrait {
             "core::fmt::Binary" => Self::Fmt(FmtTrait::Binary),
             "core::fmt::LowerExp" => Self::Fmt(FmtTrait::LowerExp),
             "core::fmt::UpperExp" => Self::Fmt(FmtTrait::UpperExp),
+            "core::fmt::Pointer" => Self::Fmt(FmtTrait::Pointer),
             "core::clone::Clone" => Self::Clone,
             "core::marker::Copy" => Self::Copy,
             "core::cmp::PartialEq" => Self::PartialEq,
@@ -90,11 +98,16 @@ impl StdTrait {
             "core::hash::Hash" => Self::Hash,
             "core::hash::Hasher" => Self::Hasher,
             "core::fmt::Write" => Self::FmtWrite,
+            "core::io::write::Write" | "std::io::Write" => Self::IoWrite,
             "core::hash::BuildHasher" => Self::BuildHasher,
             "core::default::Default" => Self::Default,
             "core::marker::StructuralPartialEq" => Self::StructuralPartialEq,
             "core::clone::TrivialClone" => Self::TrivialClone,
             "core::iter::traits::iterator::Iterator" => Self::Iterator,
+            "core::marker::Freeze" => Self::Freeze,
+            "core::marker::Tuple" => Self::Tuple,
+            "core::iter::traits::marker::FusedIterator" => Self::FusedIterator,
+            "core::iter::traits::marker::TrustedLen" => Self::TrustedLen,
             "core::marker::Sized" => Self::Sized,
             "core::marker::MetaSized" => Self::MetaSized,
             "core::ops::arith::Add" => Self::Binary(BinaryOp::Add),
@@ -132,6 +145,8 @@ impl StdTrait {
             "core::iter::traits::collect::FromIterator" => Self::FromIterator,
             "core::ops::drop::Drop" => Self::Drop,
             "core::future::future::Future" => Self::Future,
+            "core::ops::try_trait::Try" => Self::Try,
+            "core::ops::try_trait::FromResidual" => Self::FromResidual,
             "core::ops::function::Fn" => Self::Fn,
             "core::ops::function::FnMut" => Self::FnMut,
             "core::ops::function::FnOnce" => Self::FnOnce,
@@ -205,13 +220,18 @@ impl StdTrait {
     pub const fn core_path(self) -> Option<&'static str> {
         Some(match self {
             Self::ExactSizeIterator => "core::iter::traits::exact_size::ExactSizeIterator",
+            Self::FusedIterator => "core::iter::traits::marker::FusedIterator",
+            Self::TrustedLen => "core::iter::traits::marker::TrustedLen",
             Self::Sum => "core::iter::traits::accum::Sum",
             Self::Product => "core::iter::traits::accum::Product",
             Self::Extend => "core::iter::traits::collect::Extend",
             Self::Hasher => "core::hash::Hasher",
             Self::FmtWrite => "core::fmt::Write",
+            Self::IoWrite => "core::io::write::Write",
             Self::RangeBounds => "core::ops::range::RangeBounds",
             Self::AtomicPrimitive => "core::sync::atomic::AtomicPrimitive",
+            Self::Try => "core::ops::try_trait::Try",
+            Self::FromResidual => "core::ops::try_trait::FromResidual",
             Self::Fmt(_)
             | Self::Clone
             | Self::Copy
@@ -225,6 +245,8 @@ impl StdTrait {
             | Self::StructuralPartialEq
             | Self::TrivialClone
             | Self::Iterator
+            | Self::Freeze
+            | Self::Tuple
             | Self::Sized
             | Self::MetaSized
             | Self::Binary(_)
@@ -301,5 +323,26 @@ pub fn supertrait_projection(
             arguments: bound.arguments.clone(),
         }),
         associated: AssociatedTypeId::Std(associated),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::StdTrait;
+
+    #[test]
+    fn parses_standard_marker_traits() {
+        assert_eq!(
+            StdTrait::parse("core::marker::Freeze"),
+            Some(StdTrait::Freeze)
+        );
+        assert_eq!(
+            StdTrait::parse("core::marker::Tuple"),
+            Some(StdTrait::Tuple)
+        );
+        assert_eq!(
+            StdTrait::parse("core::iter::traits::marker::TrustedLen"),
+            Some(StdTrait::TrustedLen)
+        );
     }
 }

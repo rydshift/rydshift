@@ -29,6 +29,9 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::ExactSizeIterator) => {
                 Some(IteratorSupertrait::ExactSize.as_str().to_string())
             }
+            TraitId::Std(StdTrait::IoWrite) => {
+                Some(TraitRecordMember::IoWrite.as_str().to_string())
+            }
             TraitId::Std(
                 StdTrait::Clone
                 | StdTrait::Copy
@@ -42,6 +45,10 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Default
                 | StdTrait::StructuralPartialEq
                 | StdTrait::TrivialClone
+                | StdTrait::Freeze
+                | StdTrait::Tuple
+                | StdTrait::FusedIterator
+                | StdTrait::TrustedLen
                 | StdTrait::Sized
                 | StdTrait::MetaSized
                 | StdTrait::Send
@@ -67,6 +74,8 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::IntoIterator
                 | StdTrait::FromIterator
                 | StdTrait::Drop
+                | StdTrait::Try
+                | StdTrait::FromResidual
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
@@ -96,6 +105,7 @@ impl TsCodegen<'_, '_> {
             }
             TraitId::Std(StdTrait::Fmt(formatting)) => fmt_record(formatting).as_str(),
             TraitId::Std(StdTrait::FmtWrite) => TraitRecordMember::FmtWrite.as_str(),
+            TraitId::Std(StdTrait::IoWrite) => TraitRecordMember::IoWrite.as_str(),
             TraitId::Std(StdTrait::Error) => TraitRecordMember::Error.as_str(),
             TraitId::Std(StdTrait::Clone) => TraitRecordMember::Clone.as_str(),
             TraitId::Std(StdTrait::Copy) => TraitRecordMember::Copy.as_str(),
@@ -118,6 +128,10 @@ impl TsCodegen<'_, '_> {
                 StdTrait::Eq
                 | StdTrait::StructuralPartialEq
                 | StdTrait::TrivialClone
+                | StdTrait::Freeze
+                | StdTrait::Tuple
+                | StdTrait::FusedIterator
+                | StdTrait::TrustedLen
                 | StdTrait::Sized
                 | StdTrait::MetaSized
                 | StdTrait::Send
@@ -140,6 +154,8 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::IntoIterator
                 | StdTrait::FromIterator
                 | StdTrait::Drop
+                | StdTrait::Try
+                | StdTrait::FromResidual
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
@@ -167,6 +183,7 @@ pub(crate) fn runtime_bound(trait_id: TraitId) -> bool {
             | TraitId::Std(
                 StdTrait::Fmt(_)
                     | StdTrait::FmtWrite
+                    | StdTrait::IoWrite
                     | StdTrait::Copy
                     | StdTrait::Clone
                     | StdTrait::PartialEq
@@ -233,6 +250,7 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::Future
             | StdTrait::Fmt(_)
             | StdTrait::FmtWrite
+            | StdTrait::IoWrite
             | StdTrait::Any
             | StdTrait::View(_)
             | StdTrait::ToString
@@ -266,7 +284,13 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::ConstParamTy
             | StdTrait::DerefPure
             | StdTrait::AtomicPrimitive
+            | StdTrait::Freeze
+            | StdTrait::Tuple
+            | StdTrait::FusedIterator
+            | StdTrait::TrustedLen
             | StdTrait::Drop
+            | StdTrait::Try
+            | StdTrait::FromResidual
             | StdTrait::Fn
             | StdTrait::FnMut
             | StdTrait::FnOnce

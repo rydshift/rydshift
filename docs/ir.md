@@ -13,18 +13,27 @@ Stable Rust: it knows neither rustc nor any output language, and depends on `ser
 the text of `mirror/island`'s sources.
   - `src/`: the IR at the crate's root. Owned data, independent of rustc and of any output
     language. `std_item/` holds the std library's items as enums, one file per family;
+    functions whose operands and environment say everything, including `std::process::id` and
+    the checked and unchecked UTF-8 constructors, are library items whose target runtime
+    supplies their operation;
+    compiler hints are their own family: `black_box` preserves its operand and `spin_loop`
+    permits an output target's processor hint without changing program state;
     `std_item/ownership.rs` says what each can drop inside the library. A type is substituted
     by one walk, `Type::replaced` and `Type::with_parameters` (`types/replace.rs`), which every
     back end uses, so a projection, a function's types and a trait object's are reached as the
-    rest are. A type of the crate's lists the projections its fields name (`Adt::projections`,
+    rest are. `pattern.rs` retains a never pattern as an explicit pattern whose condition is
+    always false. A type of the crate's lists the projections its fields name (`Adt::projections`,
     as `Fuse<I>` names `<I as Iterator>::Item`), and a `Type::Adt` holds each, normalized where
     the type is named, after its type arguments; a field's type at a value's arguments is
     `Adt::field_type`. A `TraitObject` holds its trait's type arguments after `Self` beside the
     associated types it fixes, so `dyn Convert<u64>` and `dyn Convert<u8>` are two types. An ADT
     type also carries its const arguments, including parameters and structural constants, so
-    drop glue and witness selection preserve the instantiation being handled. `host/` is what the
+    drop glue and witness selection preserve the instantiation being handled. An `ExpressionKind::Adt` or `Constructor` with a destructor carries
+    the proofs of its `Drop` impl's bounds and the layout site captured where the value is built.
+    `host/` is what the
     platforms provide, a module per platform (`web.rs`, `swift.rs`): `HostCall` and `HostType`
-    are an enum of them, and each back end matches its own.
+    are an enum of them, and each back end matches its own. A host character conversion carries
+    one Unicode scalar between Rust `char` and a platform string or Swift `Character`.
   - `src/backend.rs`: `Codegen`, the trait an output language implements: what it can
     express, the files it transpiles each crate to, and `Capabilities`: the needs its language
     expresses and what it does with the rest, and the platforms whose bindings it reaches
@@ -53,8 +62,11 @@ the text of `mirror/island`'s sources.
   - `src/translation/`: the translation decisions a build configures, read once into typed
     `Settings`.
 
-`StdTrait::UnwindSafe` and `StdTrait::RefUnwindSafe` are marker traits, selected through rustc's
-diagnostic items and represented without a run-time record. `StdType::AssertUnwindSafe` is the
+`StdTrait::UnwindSafe`, `StdTrait::RefUnwindSafe`, `StdTrait::Freeze`, `StdTrait::Tuple`,
+`StdTrait::FusedIterator`, and `StdTrait::TrustedLen` are marker traits represented without a
+run-time record. The unwind-safe traits, `Freeze`, and `Tuple` are selected through rustc's
+known items, while the iterator markers are selected by their core paths.
+`StdType::AssertUnwindSafe` is the
 one-field standard type; its constructor and field remain explicit in the IR so a back end can
 preserve its dereference, callable, formatting, default and future behavior.
 `StdItem::Layout` names the standard memory-layout queries and `StdType::Layout` their size and
@@ -65,3 +77,11 @@ conversion from `char` to an integer and `CharTryFromError` for one from `u32` t
 `MaybeUninit::new`, `Box::new_uninit` and `Box::write` are explicit standard items. Back ends
 may erase their storage wrappers, but keep the distinction that an initialized value inside
 `MaybeUninit` acquires no drop glue.
+`StdType::ControlFlow` uses result-shaped argument order: `Continue` is the success value and
+`Break` is the failure value. Its constructors are the corresponding result constructors.
+Standard enums whose runtime values carry a variant tag use `TaggedVariant`, including `Poll`,
+`Bound`, `Cow`, `TryLockError` and `IpAddr`; each variant records its tag and whether it has a
+payload. A `Cow` of `str` is a `Cow` like any other, whose arguments are `str` and `String`. An `IpAddr`'s arguments are its two addresses, what each variant holds. A method of
+`io::Write` on a handle of a standard stream or its lock is `IoFunction::Write`, the stream read
+from the writer's type; on any other writer it is `StdTraitMethodName::IoWrite`, called through
+the proof of the writer's `StdTrait::IoWrite`.

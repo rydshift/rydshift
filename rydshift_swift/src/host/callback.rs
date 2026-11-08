@@ -89,6 +89,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.future_argument(given_rust, given, proofs, PolledBy::Platform, span)?,
             ),
             conversion @ (Conversion::Same
+            | Conversion::Char
             | Conversion::Unit
             | Conversion::Count
             | Conversion::Text

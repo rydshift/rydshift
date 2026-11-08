@@ -8,6 +8,8 @@ import type { RustString } from "../string/rust-string.ts";
 /** A type that overrides `ne` hands its own; otherwise `ne` is `!eq`. */
 /** Each method that an impl may track its caller by is handed where it is called. */
 export interface PartialEq<T, U = T> {
+  /** Whether Rust's marker trait `Eq` also holds, for standard-library specialization. */
+  isEq?: boolean;
   eq(left: T, right: U, at?: Location): boolean;
   ne?(left: T, right: U, at?: Location): boolean;
 }
@@ -39,7 +41,11 @@ export interface Display<T> {
   fmt(value: T, formatter: Formatter): unknown;
   specToString?(value: T): RustString;
 }
-export interface Debug<T> { fmt(value: T, formatter: Formatter): unknown }
+export interface Debug<T> {
+  /** Whether this iterator supports Rust's trusted random-access specialization. */
+  trustedRandomAccess?: boolean;
+  fmt(value: T, formatter: Formatter): unknown;
+}
 export interface LowerHex<T> { fmt(value: T, formatter: Formatter): unknown }
 export interface UpperHex<T> { fmt(value: T, formatter: Formatter): unknown }
 export interface Octal<T> { fmt(value: T, formatter: Formatter): unknown }

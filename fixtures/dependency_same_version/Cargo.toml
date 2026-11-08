@@ -1,0 +1,15 @@
+[package]
+name = "fixtures_dependency_same_version"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+[dependencies]
+base16ct = "=1.0.0"
+local_base16ct = { package = "base16ct", path = "local" }
+
+[lints.clippy]
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"

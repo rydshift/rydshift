@@ -2,6 +2,7 @@
 export {
 	run,
 	runReporting,
+	id,
 	reportUnit,
 	reportExitCode,
 	reportResult,

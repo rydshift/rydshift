@@ -3,6 +3,7 @@ import { Formatter, toString as toStringFormatter } from "../src/fmt/fmt.ts";
 import type { Clone, Debug } from "../src/lang/traits.ts";
 import { chain, enumerate, enumerateWide, peekable, skip, stepBy, zip } from "../src/iter/adapters.ts";
 import {
+	adaptiveZip,
 	chain as debugChain,
 	charIndices as debugCharIndices,
 	chars as debugChars,
@@ -94,5 +95,14 @@ describe("the Debug of the standard iterators", () => {
 	it("writes the name alone of an empty iterator and an opaque zip", () => {
 		expect(rendered(empty<number>(), debugEmpty)).toBe("Empty");
 		expect(rendered(zip(iter([1]), iter([2])), opaqueZip)).toBe("Zip");
+	});
+
+	it("selects zip output from handed trusted-random-access facts", () => {
+		const trusted = { ...sliceIter(DebugI32), trustedRandomAccess: true };
+		const ordinary = { ...sliceIter(DebugI32), trustedRandomAccess: false };
+		expect(rendered(zip(iter([1]), iter([2])), adaptiveZip(trusted, trusted))).toBe("Zip");
+		expect(rendered(zip(iter([1]), iter([2])), adaptiveZip(trusted, ordinary))).toBe(
+			"Zip { a: Iter([1]), b: Iter([2]) }",
+		);
 	});
 });

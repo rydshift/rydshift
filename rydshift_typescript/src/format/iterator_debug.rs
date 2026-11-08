@@ -2,7 +2,7 @@
 //! of the records the proof nests of what the iterator holds, its items' or its source's.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Proof, ProofSource};
+use rydshift_ir::call::{Proof, ProofSource, TrustedCapability};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::symbol::SpanId;
@@ -42,6 +42,7 @@ enum IterDebugRecord {
     Chain,
     Zip,
     OpaqueZip,
+    AdaptiveZip,
     Peekable,
     Repeat,
     RepeatN,
@@ -78,6 +79,7 @@ impl IterDebugRecord {
             Self::Chain => "chain",
             Self::Zip => "zip",
             Self::OpaqueZip => "opaqueZip",
+            Self::AdaptiveZip => "adaptiveZip",
             Self::Peekable => "peekable",
             Self::Repeat => "repeat",
             Self::RepeatN => "repeatN",
@@ -174,11 +176,23 @@ impl<'a> TsCodegen<'_, 'a> {
         bound: &Proof,
         span: SpanId,
     ) -> Option<Option<JsExpression<'a>>> {
+        const ZIP_PARTS: &[usize] = &[0, 1];
         // A `Zip` of two iterators Rust reads by position writes its name alone.
-        let (record, nested) = if matches!(bound.source, ProofSource::OpaqueZip) {
-            (IterDebugRecord::OpaqueZip, &[][..])
-        } else {
-            record_of(&bound.trait_ref.self_ty)?
+        let (record, nested) = match bound.trusted {
+            TrustedCapability::Yes if matches!(bound.source, ProofSource::OpaqueZip) => {
+                (IterDebugRecord::OpaqueZip, &[][..])
+            }
+            TrustedCapability::Handed
+                if matches!(
+                    bound.trait_ref.self_ty,
+                    Type::Std(StdType::Iterated(StdIterator::Zip), _)
+                ) =>
+            {
+                (IterDebugRecord::AdaptiveZip, ZIP_PARTS)
+            }
+            TrustedCapability::No | TrustedCapability::Yes | TrustedCapability::Handed => {
+                record_of(&bound.trait_ref.self_ty)?
+            }
         };
         let mut records = Vec::with_capacity(nested.len());
         for index in nested {

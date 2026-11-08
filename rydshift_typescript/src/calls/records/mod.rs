@@ -3,13 +3,14 @@
 mod clones;
 mod conversions;
 pub(crate) mod fixed;
+mod io_writes;
 pub(crate) mod members;
 mod operators;
 mod standard;
 mod vtables;
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::call::{EqCapability, Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -59,7 +60,18 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     pub(crate) fn trait_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
-        let record = self.proved_record(bound, span)?;
+        let mut record = self.proved_record(bound, span)?;
+        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq) {
+            record = match bound.eq {
+                EqCapability::Yes => self
+                    .js
+                    .object_with_spread(record, [("isEq".to_string(), self.js.bool(true))]),
+                EqCapability::No => self
+                    .js
+                    .object_with_spread(record, [("isEq".to_string(), self.js.bool(false))]),
+                EqCapability::Handed => record,
+            };
+        }
         // A future the runtime made yields its first type argument, and its record carries
         // the glue of that value.
         if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Future)
@@ -260,6 +272,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let member = match bound.trait_ref.trait_id {
             TraitId::Std(StdTrait::Fmt(_)) => return self.fmt_record_for_bound(bound, span),
             TraitId::Std(StdTrait::FmtWrite) => TraitRecordMember::FmtWrite,
+            TraitId::Std(StdTrait::IoWrite) => return self.io_write_record(bound, span),
             TraitId::Std(StdTrait::Clone | StdTrait::Copy) => TraitRecordMember::Clone,
             TraitId::Std(StdTrait::PartialEq) => TraitRecordMember::PartialEq,
             TraitId::Std(StdTrait::PartialOrd) => TraitRecordMember::PartialOrd,
@@ -394,6 +407,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Hasher
                 | StdTrait::StructuralPartialEq
                 | StdTrait::TrivialClone
+                | StdTrait::Freeze
+                | StdTrait::Tuple
+                | StdTrait::FusedIterator
+                | StdTrait::TrustedLen
                 | StdTrait::Sized
                 | StdTrait::MetaSized
                 | StdTrait::Send
@@ -408,6 +425,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
                 | StdTrait::Drop
+                | StdTrait::Try
+                | StdTrait::FromResidual
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce

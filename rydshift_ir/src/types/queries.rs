@@ -150,6 +150,7 @@ impl Type {
             | StdType::RefMut
             | StdType::MaybeUninit
             | StdType::ManuallyDrop
+            | StdType::Assume
             | StdType::ExitCode
             | StdType::FmtArguments
             | StdType::FmtArgument
@@ -164,6 +165,7 @@ impl Type {
             | StdType::ParseFloatError
             | StdType::ParseBoolError
             | StdType::ParseCharError
+            | StdType::FpCategory
             | StdType::Ordering
             | StdType::TypeId
             | StdType::Discriminant
@@ -182,6 +184,7 @@ impl Type {
             | StdType::Waker
             | StdType::RangeView
             | StdType::Poll
+            | StdType::ControlFlow
             | StdType::Bound
             | StdType::Cow
             | StdType::Pin
@@ -250,7 +253,14 @@ impl Type {
             | StdType::IoErrorKind
             | StdType::AccessError
             | StdType::PanicHookInfo
-            | StdType::PanicLocation => 0,
+            | StdType::PanicLocation
+            | StdType::IpAddr
+            | StdType::Ipv4Addr
+            | StdType::Ipv6Addr
+            | StdType::Stdout
+            | StdType::StdoutLock
+            | StdType::Stderr
+            | StdType::StderrLock => 0,
         };
         arguments.get(named.saturating_add(1)..).unwrap_or_default()
     }

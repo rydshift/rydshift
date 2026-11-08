@@ -173,6 +173,7 @@ impl Untranslated {
             | StdType::AccessError
             | StdType::Option
             | StdType::Result
+            | StdType::ControlFlow
             | StdType::String
             | StdType::Vec
             | StdType::SliceIter
@@ -191,6 +192,13 @@ impl Untranslated {
             | StdType::RwLockWriteGuard
             | StdType::PoisonError
             | StdType::TryLockError
+            | StdType::IpAddr
+            | StdType::Ipv4Addr
+            | StdType::Ipv6Addr
+            | StdType::Stdout
+            | StdType::StdoutLock
+            | StdType::Stderr
+            | StdType::StderrLock
             | StdType::Instant
             | StdType::SystemTime
             | StdType::SystemTimeError
@@ -203,6 +211,7 @@ impl Untranslated {
             | StdType::RefMut
             | StdType::MaybeUninit
             | StdType::ManuallyDrop
+            | StdType::Assume
             | StdType::ExitCode
             | StdType::FmtArguments
             | StdType::FmtArgument
@@ -217,6 +226,7 @@ impl Untranslated {
             | StdType::ParseFloatError
             | StdType::ParseBoolError
             | StdType::ParseCharError
+            | StdType::FpCategory
             | StdType::Ordering
             | StdType::Alignment
             | StdType::AssertKind

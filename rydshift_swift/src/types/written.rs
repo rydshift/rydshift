@@ -1,7 +1,7 @@
 //! The Swift type each of Rust's types is written as.
 
 use crate::SwiftCodegen;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
@@ -17,20 +17,6 @@ use super::{changed_in_place, float, integer, parameter, runtime_future_output, 
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 impl SwiftCodegen<'_> {
-    /// The Swift value a call passes for an `inout` Rust pointee. A slice's mutable view is the
-    /// value passed, while every sized pointee is written as the pointee itself.
-    pub(crate) fn swift_inout_type(
-        &self,
-        pointee: &Type,
-        span: Option<SpanId>,
-    ) -> Option<SwiftType> {
-        if let Type::Slice(element) = pointee {
-            Some(Runtime::MutSlice.ty(vec![self.swift_type(element, span)?]))
-        } else {
-            self.swift_type(pointee, span)
-        }
-    }
-
     /// The Swift type of `ty`, or `None` once what it cannot write is reported at `span`.
     pub(crate) fn swift_type(&self, ty: &Type, span: Option<SpanId>) -> Option<SwiftType> {
         Some(match ty {
@@ -124,7 +110,7 @@ impl SwiftCodegen<'_> {
                 path: vec!["Swift".to_owned(), "Optional".to_owned()],
                 arguments: self.swift_types(arguments, span)?,
             },
-            Type::Std(StdType::Result, arguments) => {
+            Type::Std(StdType::Result | StdType::ControlFlow, arguments) => {
                 Runtime::RustResult.ty(self.swift_types(arguments, span)?)
             }
             // A future is the runtime's, of what it gives; a pin is what it pins, which Swift
@@ -168,7 +154,12 @@ impl SwiftCodegen<'_> {
                 .take(1)
                 .map(|argument| self.swift_type(argument, span))
                 .collect::<Option<_>>()?),
-            Type::Std(StdType::IoErrorKind, _) => SwiftType::named("Swift", &["String"]),
+            Type::Std(StdType::IoErrorKind | StdType::FpCategory, _) => {
+                SwiftType::named("Swift", &["String"])
+            }
+            Type::Std(StdType::Assume, _) => SwiftType::Tuple(
+                std::iter::repeat_n(SwiftType::named("Swift", &["Bool"]), 4).collect(),
+            ),
             // A type of the runtime's of the same name, generic at what it holds or at nothing.
             Type::Std(std_type, arguments) if let Some((runtime, holds)) = plain(*std_type) => {
                 runtime.ty(match holds {
@@ -444,23 +435,5 @@ impl SwiftCodegen<'_> {
     /// The Swift types of `types`, in their order.
     fn swift_types(&self, types: &[Type], span: Option<SpanId>) -> Option<Vec<SwiftType>> {
         types.iter().map(|ty| self.swift_type(ty, span)).collect()
-    }
-
-    /// The Swift type of a function of `params` giving `output`, which may panic.
-    pub(crate) fn function_type(
-        &self,
-        params: &[Type],
-        output: &Type,
-        span: Option<SpanId>,
-    ) -> Option<SwiftType> {
-        let mut swift_params = Vec::new();
-        for param in params {
-            swift_params.push(self.swift_type(param, span)?);
-        }
-        Some(SwiftType::Function {
-            params: swift_params,
-            throws: Some(Box::new(panic_type())),
-            output: Box::new(self.swift_type(output, span)?),
-        })
     }
 }

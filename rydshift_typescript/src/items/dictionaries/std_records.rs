@@ -43,7 +43,14 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Clone | StdTrait::Copy) => {
                 self.unary_record(TraitMethod::Clone, self_ty, self_ty, true)
             }
-            TraitId::Std(StdTrait::PartialEq) => binary(TraitMethod::Eq, Type::Bool, true),
+            TraitId::Std(StdTrait::PartialEq) => {
+                let compared = binary(TraitMethod::Eq, Type::Bool, true);
+                let capability = self.js.ty_literal(vec![
+                    self.js
+                        .optional_property_signature("isEq", self.js.ty_boolean()),
+                ]);
+                self.js.ty_intersection(vec![compared, capability])
+            }
             TraitId::Std(StdTrait::PartialOrd) => binary(
                 TraitMethod::PartialCmp,
                 Type::Std(StdType::Option, vec![Type::Std(StdType::Ordering, vec![])]),
@@ -160,7 +167,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | FmtTrait::UpperHex
                 | FmtTrait::Binary
                 | FmtTrait::LowerExp
-                | FmtTrait::UpperExp,
+                | FmtTrait::UpperExp
+                | FmtTrait::Pointer,
             )) => {
                 let formatter = self.runtime_type(RuntimeType::Formatter);
                 self.js.ty_object(vec![(
@@ -214,6 +222,15 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::FmtWrite) => self.runtime_type_with_arguments(
                 RuntimeType::WriteRecord,
                 vec![self.mutable_target(self_ty)],
+            ),
+            // Its four methods, each taking the writer as its `&mut self` is held, and the
+            // count of what `write` takes as the program holds a `usize`.
+            TraitId::Std(StdTrait::IoWrite) => self.runtime_type_with_arguments(
+                RuntimeType::IoWriteRecord,
+                vec![
+                    self.mutable_target(self_ty),
+                    self.compile_type(&Type::Int(IntType::Usize)),
+                ],
             ),
             // The methods its impl writes; the runtime's defaults stand for the rest.
             TraitId::Std(StdTrait::Hasher) => self.runtime_type_with_arguments(
@@ -431,6 +448,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTrait::Eq
                 | StdTrait::StructuralPartialEq
                 | StdTrait::TrivialClone
+                | StdTrait::Freeze
+                | StdTrait::Tuple
+                | StdTrait::FusedIterator
+                | StdTrait::TrustedLen
                 | StdTrait::Sized
                 | StdTrait::MetaSized
                 | StdTrait::Send
@@ -442,6 +463,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::DerefPure
                 | StdTrait::AtomicPrimitive
                 | StdTrait::Drop
+                | StdTrait::Try
+                | StdTrait::FromResidual
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce

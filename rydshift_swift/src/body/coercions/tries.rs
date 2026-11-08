@@ -46,6 +46,9 @@ fn tried_shape(ty: &Type) -> Option<TryType> {
     if *std_type == StdType::Result {
         return Some(TryType::Result);
     }
+    if *std_type == StdType::ControlFlow {
+        return Some(TryType::ControlFlow);
+    }
     if *std_type != StdType::Poll {
         return None;
     }
@@ -118,7 +121,9 @@ impl<'ir> Lowering<'ir, '_> {
                 });
                 return Some(SwiftExpression::Forced(Box::new(tried)));
             }
-            TryType::Result => (Failure::Err(tried.clone()), tried.member("okValue")),
+            TryType::Result | TryType::ControlFlow => {
+                (Failure::Err(tried.clone()), tried.member("okValue"))
+            }
             TryType::PollResult => (
                 Failure::Optional(tried.clone().member("readyError").call(Vec::new())),
                 tried.member("readyOk").call(Vec::new()),
@@ -150,7 +155,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let residual = SwiftExpression::Implicit("err".to_owned()).call(vec![error]);
         let residual = match returns {
-            TryType::Result => residual,
+            TryType::Result | TryType::ControlFlow => residual,
             TryType::PollResult => {
                 SwiftExpression::Implicit("ready".to_owned()).call(vec![residual])
             }

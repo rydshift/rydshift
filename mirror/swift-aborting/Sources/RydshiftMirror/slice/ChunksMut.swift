@@ -39,6 +39,15 @@ public final class ChunksMut<T>: Iter<MutSlice<T>> {
 }
 
 extension MutSlice {
+    /// `chunks_exact_mut`: a size of zero panics and a short tail is not iterated.
+    public func chunksExactMut(
+        _ size: Swift.UInt, at location: Location
+    ) -> ChunksMut<T> {
+        guard size != 0 else { Panics.raise("chunk size must be non-zero", at: location) }
+        let exactCount = count - count % Swift.Int(clamping: size)
+        return ChunksMut(rest(0, count - exactCount), Swift.Int(clamping: size))
+    }
+
     /// `chunks_mut`: a size of zero panics.
     public func chunksMut(_ size: Swift.UInt, at location: Location) -> ChunksMut<T> {
         guard size != 0 else { Panics.raise("chunk size must be non-zero", at: location) }

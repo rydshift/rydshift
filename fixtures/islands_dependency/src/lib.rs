@@ -12,6 +12,12 @@ macro_rules! set_aside {
 
 static TOTAL: AtomicU32 = AtomicU32::new(0);
 
+/// A dependency-owned value whose bytes cross into the program's island.
+pub struct Parcel {
+    pub count: u32,
+    pub label: String,
+}
+
 /// Adds `value` to a total the island keeps, and gives the total.
 pub fn tally(value: u32) -> u32 {
     set_aside!();
@@ -23,6 +29,14 @@ pub fn checksum(bytes: &[u8]) -> u64 {
     bytes.iter().fold(0xcbf2_9ce4_8422_2325, |hash: u64, byte| {
         (hash ^ u64::from(*byte)).wrapping_mul(0x0100_0000_01b3)
     })
+}
+
+/// Changes a dependency-owned value in the island and gives it back.
+pub fn update(mut parcel: Parcel) -> Parcel {
+    set_aside!();
+    parcel.count += 1;
+    parcel.label.push('!');
+    parcel
 }
 
 /// Translated, since nothing in it needs an island.

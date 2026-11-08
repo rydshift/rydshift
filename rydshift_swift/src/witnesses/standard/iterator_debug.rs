@@ -1,4 +1,4 @@
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{Proof, TrustedCapability};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::symbol::SpanId;
@@ -211,25 +211,35 @@ impl SwiftCodegen<'_> {
             ),
             StdIterator::Zip => {
                 let yielded = |index: usize| -> Option<SwiftType> {
-                    let Some(iterator) = proof.nested.get(index) else {
+                    let Some(Type::Tuple(items)) = arguments.first() else {
                         self.error(
                             span,
-                            "rydshift: an iterator's `Debug` without its nested proof",
+                            "rydshift: a `Zip` iterator's `Debug` without its pair of item types",
                         );
                         return None;
                     };
-                    let Some(item) = types::yielded(&iterator.trait_ref.self_ty) else {
+                    let Some(item) = items.get(index) else {
                         self.error(
                             span,
-                            "rydshift: an iterator's `Debug` without its nested item type",
+                            "rydshift: a `Zip` iterator's `Debug` without both item types",
                         );
                         return None;
                     };
-                    self.swift_type(&item, Some(span))
+                    self.swift_type(item, Some(span))
+                };
+                let member = match proof.trusted {
+                    TrustedCapability::Handed => "AdaptiveDebug",
+                    TrustedCapability::No | TrustedCapability::Yes => "Debug",
+                };
+                let debugged = |index: usize| {
+                    Some(runtime_type(
+                        Runtime::IterDebug,
+                        vec![yielded(index)?, nested(index)?],
+                    ))
                 };
                 Some(
                     runtime_type(Runtime::ZipIter, vec![yielded(0)?, yielded(1)?])
-                        .member("Debug", vec![held(0)?, held(1)?]),
+                        .member(member, vec![debugged(0)?, debugged(1)?]),
                 )
             }
             StdIterator::Cloned => {

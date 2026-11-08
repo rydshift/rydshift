@@ -178,6 +178,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 value
             }
+            StdItem::Hint(HintFunction::SpinLoop) => Some(SwiftExpression::Tuple(Vec::new())),
             StdItem::Clone(function) => self.clone_call(function, call, arguments, span, out),
             StdItem::Ops(function) => self.ops_call(function, call, arguments, span, out),
             StdItem::Cmp(function) => self.cmp_call(function, call, arguments, span, out),

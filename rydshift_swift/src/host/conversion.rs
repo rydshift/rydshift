@@ -76,6 +76,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<Expression> {
         Some(match conversion {
             Conversion::Same | Conversion::Unit => value,
+            Conversion::Char => bridge("platformChar", unlabelled(vec![value])),
             Conversion::Count => match handing {
                 Handing::Call(location) => bridge(
                     "platformCount",
@@ -213,6 +214,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<Expression> {
         Some(match conversion {
             Conversion::Same | Conversion::Unit => value,
+            Conversion::Char => bridge("rustChar", unlabelled(vec![value])),
             Conversion::Count => bridge("rustCount", unlabelled(vec![value])),
             Conversion::Text => bridge("rustText", unlabelled(vec![value])),
             Conversion::Measure => {
@@ -332,6 +334,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftType> {
         Some(match conversion {
             Conversion::Same => self.ty(ty.peel_references(), span)?,
+            Conversion::Char => SwiftType::named("Swift", &["Character"]),
             Conversion::Unit => SwiftType::unit(),
             Conversion::Count => SwiftType::named("Swift", &["Int"]),
             Conversion::Text => SwiftType::named("Swift", &["String"]),

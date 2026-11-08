@@ -23,8 +23,7 @@ mod values;
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::body::MoveSite;
-use rydshift_ir::coercion::CoercionKind;
-use rydshift_ir::crossing::{CrossingStep, IntegerSite};
+use rydshift_ir::crossing::{CrossingStep, IntegerSite, StdCallee};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::ConstantRead;
 use rydshift_ir::operator::BinaryOp;
@@ -147,57 +146,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let value = self.compile_expr(operand);
                 self.cast(value, &operand.ty, &expression.ty, expression.span)
             }
-            ExpressionKind::Coerce { kind, operand } => {
-                let value = self.compile_expr(operand);
-                if let CoercionKind::TraitObject {
-                    trait_id,
-                    proof,
-                    layout,
-                    owned,
-                } = kind
-                {
-                    return self.trait_object(
-                        value,
-                        *trait_id,
-                        proof,
-                        Some(*layout),
-                        owned.as_ref(),
-                        expression.span,
-                    );
-                }
-                if let CoercionKind::IntoIterator { proof } = kind {
-                    return self
-                        .iterated_value(value, proof, expression.span)
-                        .unwrap_or_else(|| self.js.undefined());
-                }
-                if let CoercionKind::RangeBounds { proof } = kind {
-                    return self.range_of_bounds(value, proof, expression.span);
-                }
-                if let CoercionKind::TraitObjectUpcast { proof } = kind {
-                    return self.trait_object_upcast(value, proof, expression.span);
-                }
-                if matches!(
-                    (&operand.ty, &expression.ty),
-                    (
-                        Type::Reference { mutable: true, pointee: source },
-                        Type::Reference { mutable: true, pointee: target }
-                    ) if matches!(source.peel_references(), Type::Std(StdType::Vec, _) | Type::Array { .. })
-                        && matches!(target.peel_references(), Type::Slice(_))
-                ) {
-                    let name = self.spill("slice", value, &operand.ty);
-                    let array = js.ident(&name);
-                    let length = js.call(
-                        self.runtime_member(RuntimeValue::Vec, VecMethod::Len.as_str()),
-                        [js.ident(&name)],
-                    );
-                    js.call(
-                        self.runtime_member(RuntimeValue::Vec, VecMethod::SliceMut.as_str()),
-                        [array, js.number(0.0), length],
-                    )
-                } else {
-                    value
-                }
-            }
+            ExpressionKind::Coerce { kind, operand } => self.coerced(kind, operand, expression),
             ExpressionKind::Copy {
                 operand,
                 bound_parts,
@@ -452,7 +401,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::StdAdt {
                 constructor,
                 fields,
-            } => self.std_adt_literal(constructor, fields, &expression.ty, expression.span),
+            } => self.std_adt_literal(constructor, fields, expression.span),
             ExpressionKind::Range { start, end } => self.range(start, end),
             ExpressionKind::Index {
                 base,

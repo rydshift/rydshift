@@ -1,7 +1,7 @@
 //! The witnesses of the standard library's impls for `Rc`, `Weak`, `Cell`, `RefCell`, the locks,
 //! their guards and their errors: the runtime's, over the witness of what each holds.
 
-use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::call::{EqCapability, Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
@@ -37,11 +37,12 @@ enum Selected {
     Over(StdTrait),
     /// `Rc`'s `PartialEq` for what is `Eq`, which Rust specializes to compare identity first.
     Identity,
+    Adaptive,
     Untranslated,
 }
 
 impl Shared {
-    fn selected(self, witnessed: Witnessed, eq: bool) -> Selected {
+    fn selected(self, witnessed: Witnessed, eq: EqCapability) -> Selected {
         let debug = StdTrait::Fmt(FmtTrait::Debug);
         let display = StdTrait::Fmt(FmtTrait::Display);
         match (self, witnessed) {
@@ -66,7 +67,8 @@ impl Shared {
                 Shared::Rc | Shared::Ref | Shared::RefMut | Shared::LockGuard,
                 Witnessed::Format(FmtTrait::Display),
             ) => Selected::Over(display),
-            (Shared::Rc, Witnessed::PartialEq) if eq => Selected::Identity,
+            (Shared::Rc, Witnessed::PartialEq) if eq == EqCapability::Yes => Selected::Identity,
+            (Shared::Rc, Witnessed::PartialEq) if eq == EqCapability::Handed => Selected::Adaptive,
             (Shared::Rc | Shared::Cell | Shared::RefCell, Witnessed::PartialEq) => {
                 Selected::Over(StdTrait::PartialEq)
             }
@@ -107,10 +109,7 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<SwiftType> {
         let name = witnessed.name();
-        let eq = proof
-            .nested
-            .iter()
-            .any(|inner| inner.trait_ref.trait_id == TraitId::Std(StdTrait::Eq));
+        let eq = proof.eq;
         // What is held's witness of `trait_id`, which the proof hands on.
         let held = |trait_id: StdTrait| -> Option<SwiftType> {
             let Some(inner) = proof
@@ -132,6 +131,7 @@ impl SwiftCodegen<'_> {
             Selected::Own => own.member(name, Vec::new()),
             Selected::Over(trait_id) => own.member(name, vec![held(trait_id)?]),
             Selected::Identity => own.member("PartialEqIdentity", vec![held(StdTrait::PartialEq)?]),
+            Selected::Adaptive => own.member("PartialEqAdaptive", vec![held(StdTrait::PartialEq)?]),
             Selected::Untranslated => {
                 return self.unsupported(
                     Some(span),

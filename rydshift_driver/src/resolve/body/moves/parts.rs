@@ -111,7 +111,8 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
                 | StdConstructor::PhantomData
                 | StdConstructor::FmtError
                 | StdConstructor::AtomicOrdering(_)
-                | StdConstructor::IoErrorKind(_) => None,
+                | StdConstructor::IoErrorKind(_)
+                | StdConstructor::FpCategory(_) => None,
             };
             match step {
                 Some(step) => fields
@@ -161,7 +162,9 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
             parts.extend(every);
             true
         }
-        Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => true,
+        Pattern::Wildcard | Pattern::Never | Pattern::Literal { .. } | Pattern::Range { .. } => {
+            true
+        }
         // The elements of an array are its parts, each moving out on its own; the rest of a
         // pattern bound by value takes the elements it stands for.
         Pattern::Slice {
@@ -221,6 +224,7 @@ fn collect_rest(
             true
         }
         Pattern::Wildcard
+        | Pattern::Never
         | Pattern::Binding { .. }
         | Pattern::BindingAt { .. }
         | Pattern::Deref { .. }

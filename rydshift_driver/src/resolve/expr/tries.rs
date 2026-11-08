@@ -5,13 +5,25 @@ use rustc_middle::thir::{ArmId, ExprId};
 use rustc_middle::ty::{Ty, TyKind};
 use rustc_span::sym;
 use rydshift_ir::expression::{Expression, ExpressionKind, TryType};
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::super::body::BodyResolver;
 use super::super::for_loops::call_operand;
+use super::super::paths::std_path;
 use super::helpers::residual_type;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// Whether rustc's `?` match calls a user-defined `Try` or residual conversion.
+    pub(super) fn custom_try_expression(&self, scrutinee: ExprId, arms: &[ArmId]) -> bool {
+        let thir = self.thir;
+        let (Some(operand), Some(residual)) =
+            (call_operand(thir, scrutinee), residual_type(thir, arms))
+        else {
+            return false;
+        };
+        self.try_type(thir[operand].ty).is_none() || self.try_type(residual).is_none()
+    }
+
     /// The `?` rustc desugars to the match of `scrutinee` with `arms`.
     pub(super) fn try_expression(
         &mut self,
@@ -62,19 +74,29 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if tcx.is_diagnostic_item(sym::Result, adt.did()) {
             return Some((TryType::Result, arguments.types().nth(1)));
         }
+        if StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::ControlFlow) {
+            return Some((TryType::ControlFlow, arguments.types().next()));
+        }
         if !tcx.is_lang_item(adt.did(), LangItem::Poll) {
             return None;
         }
         let polled = arguments.types().next()?;
         match self.try_type(polled)? {
             (TryType::Result, error) => Some((TryType::PollResult, error)),
+            (TryType::ControlFlow, _) => None,
             (TryType::Option, _) => {
                 let TyKind::Adt(_, held) = polled.kind() else {
                     return None;
                 };
                 match self.try_type(held.types().next()?)? {
                     (TryType::Result, error) => Some((TryType::PollOptionResult, error)),
-                    (TryType::Option | TryType::PollResult | TryType::PollOptionResult, _) => None,
+                    (
+                        TryType::Option
+                        | TryType::ControlFlow
+                        | TryType::PollResult
+                        | TryType::PollOptionResult,
+                        _,
+                    ) => None,
                 }
             }
             (TryType::PollResult | TryType::PollOptionResult, _) => None,

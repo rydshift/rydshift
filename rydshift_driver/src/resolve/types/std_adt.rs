@@ -28,15 +28,11 @@ impl<'tcx> Resolver<'tcx> {
         {
             return self.resolve_type(wrapped, span);
         }
-        // A `Cow` of `str` is its text, which nothing translated tells borrowed from owned: its
-        // variants are not matched. Any other borrows or owns, which the runtime tells apart.
+        // A `Cow` borrows or owns, which the runtime tells apart.
         if is_cow(self.tcx, adt.did()) {
             let Some(borrowed) = args.types().next() else {
                 return self.unresolved_type(ty, span);
             };
-            if matches!(borrowed.kind(), TyKind::Str) {
-                return Type::Std(StdType::String, Vec::new());
-            }
             let owned = self.owned_type(borrowed, span);
             return Type::Std(StdType::Cow, vec![self.resolve_type(borrowed, span), owned]);
         }
@@ -57,9 +53,18 @@ impl<'tcx> Resolver<'tcx> {
                 .std_iterator_type(kind, ty, span)
                 .unwrap_or_else(|| self.unresolved_type(ty, span)),
             Some(std_type) => {
+                if std_type == StdType::IpAddr {
+                    return Type::Std(
+                        StdType::IpAddr,
+                        vec![
+                            Type::Std(StdType::Ipv4Addr, Vec::new()),
+                            Type::Std(StdType::Ipv6Addr, Vec::new()),
+                        ],
+                    );
+                }
                 let arity = match std_type {
                     StdType::Option | StdType::Discriminant | StdType::NonZero => 1,
-                    StdType::Result => 2,
+                    StdType::Result | StdType::ControlFlow => 2,
                     StdType::Vec
                     | StdType::SliceIter
                     | StdType::SliceIterMut
@@ -87,7 +92,11 @@ impl<'tcx> Resolver<'tcx> {
                     StdType::String
                     | StdType::FmtArguments
                     | StdType::FmtArgument
-                    | StdType::ExitCode => 0,
+                    | StdType::ExitCode
+                    | StdType::Stdout
+                    | StdType::StdoutLock
+                    | StdType::Stderr
+                    | StdType::StderrLock => 0,
                     StdType::ParseIntError
                     | StdType::Utf8Error
                     | StdType::FromUtf8Error
@@ -99,8 +108,10 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::ParseFloatError
                     | StdType::ParseBoolError
                     | StdType::ParseCharError
+                    | StdType::FpCategory
                     | StdType::Ordering
                     | StdType::TypeId
+                    | StdType::Assume
                     | StdType::Alignment
                     | StdType::AssertKind
                     | StdType::Chars
@@ -184,17 +195,23 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::AtomicOrdering
                     | StdType::IoError
                     | StdType::IoErrorKind
+                    | StdType::IpAddr
+                    | StdType::Ipv4Addr
+                    | StdType::Ipv6Addr
                     | StdType::AccessError
                     | StdType::PanicHookInfo
                     | StdType::PanicLocation => 0,
                 };
-                Type::Std(
-                    std_type,
-                    args.types()
-                        .take(arity)
-                        .map(|argument| self.resolve_type(argument, span))
-                        .collect(),
-                )
+                let mut arguments: Vec<_> = args
+                    .types()
+                    .take(arity)
+                    .map(|argument| self.resolve_type(argument, span))
+                    .collect();
+                // The result-shaped representation orders Continue before Break.
+                if std_type == StdType::ControlFlow {
+                    arguments.reverse();
+                }
+                Type::Std(std_type, arguments)
             }
             // An iterator of a type the IR names keeps that name, which says what it is.
             None => self

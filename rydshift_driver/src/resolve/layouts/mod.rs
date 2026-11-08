@@ -222,10 +222,6 @@ impl<'tcx> Resolver<'tcx> {
     /// the atoms it is built of, each needed as `need` is. What only a hash map's growth reads is
     /// composed of atoms that may be missing, and is missing where one is.
     fn needed(&self, owner: DefId, need: LayoutNeed<'tcx>) -> Vec<LayoutNeed<'tcx>> {
-        // A type's identity is no function of its parts': it is needed whole.
-        if need.kind == NeedKind::Whole {
-            return vec![need];
-        }
         match self.reach.layouts {
             LayoutHanding::Composed => self
                 .atoms(owner, need.ty)
@@ -367,10 +363,8 @@ impl<'tcx> Resolver<'tcx> {
     ) -> Option<ArgumentLayout> {
         let ty = need.ty;
         if ty.has_param() {
-            // A back end that composes layouts is handed atoms, and composes the rest of them,
-            // but for a type needed whole.
+            // A back end that composes layouts is handed atoms and composes the rest of them.
             if self.reach.layouts == LayoutHanding::Composed
-                && need.kind != NeedKind::Whole
                 && self.atoms(owner, ty) != [ty]
             {
                 return self

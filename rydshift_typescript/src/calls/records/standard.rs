@@ -92,6 +92,9 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(record) = self.mixed_text_equality(member, &bound.trait_ref) {
             return Some(record);
         }
+        if let Some(record) = self.cow_text_equality(member, &bound.trait_ref) {
+            return Some(record);
+        }
         if let Some(record) = self.fixed_trait_record(member, &bound.trait_ref.self_ty) {
             return Some(record);
         }

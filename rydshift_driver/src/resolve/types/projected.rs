@@ -88,15 +88,8 @@ impl<'tcx> Resolver<'tcx> {
                 Err(_) if instantiated.has_param() => {
                     arguments.push(self.resolve_type(instantiated, span));
                 }
-                Err(_) => {
-                    self.error(
-                        span,
-                        format!(
-                            "rydshift: `{ty}` holds a value of `{instantiated}`, which is no type here"
-                        ),
-                    );
-                    return Type::Never;
-                }
+                // No value can be obtained at an associated type whose trait has no impl.
+                Err(_) => arguments.push(Type::Never),
             }
         }
         Type::Adt(

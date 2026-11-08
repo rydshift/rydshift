@@ -18,6 +18,13 @@ pub(super) fn plain(std_type: StdType) -> Option<(Runtime, Holds)> {
     [
         (StdType::FmtError, Runtime::FmtError, Holds::Nothing),
         (StdType::Layout, Runtime::RustLayout, Holds::Nothing),
+        (StdType::IpAddr, Runtime::IpAddr, Holds::Nothing),
+        (StdType::Ipv4Addr, Runtime::Ipv4Addr, Holds::Nothing),
+        (StdType::Ipv6Addr, Runtime::Ipv6Addr, Holds::Nothing),
+        (StdType::Stdout, Runtime::Stdout, Holds::Nothing),
+        (StdType::StdoutLock, Runtime::StdoutLock, Holds::Nothing),
+        (StdType::Stderr, Runtime::Stderr, Holds::Nothing),
+        (StdType::StderrLock, Runtime::StderrLock, Holds::Nothing),
         (
             StdType::TryFromIntError,
             Runtime::TryFromIntError,

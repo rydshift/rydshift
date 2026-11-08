@@ -136,6 +136,7 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitRecordMember::Add
             | TraitRecordMember::Any
             | TraitRecordMember::FmtWrite
+            | TraitRecordMember::IoWrite
             | TraitRecordMember::BuildHasher
             | TraitRecordMember::Hasher
             | TraitRecordMember::Sub
@@ -149,6 +150,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::Binary
             | TraitRecordMember::Copy
             | TraitRecordMember::PartialEqIdentity
+            | TraitRecordMember::PartialEqAdaptive
             | TraitRecordMember::Debug
             | TraitRecordMember::Deref
             | TraitRecordMember::Display
@@ -163,7 +165,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::LowerExp
             | TraitRecordMember::LowerHex
             | TraitRecordMember::UpperExp
-            | TraitRecordMember::UpperHex => return None,
+            | TraitRecordMember::UpperHex
+            | TraitRecordMember::Pointer => return None,
         };
         Some(js.object([(method.as_str().to_string(), js.arrow_expr(params, value))]))
     }

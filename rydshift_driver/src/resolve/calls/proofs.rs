@@ -4,6 +4,7 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
 use rustc_middle::ty::{GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, TyKind};
 use rydshift_ir::call::{Call, CallItem, MethodArguments, Proof, TraitId};
+use rydshift_ir::expression::Destructor;
 use rydshift_ir::host::swift::conformance::ConformanceKind;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
@@ -94,26 +95,23 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         )
     }
 
-    /// The proofs a value of the struct or enum `adt` keeps from where it is built, for its
-    /// destructor: of the bounds of its `Drop` impl, at `arguments`, as a call of the
-    /// destructor would be handed them. Empty where it has no destructor.
-    pub(in crate::resolve) fn destructor_proofs(
+    /// What a value of the struct or enum `adt` keeps from where it is built for its destructor:
+    /// proofs of the `Drop` impl's bounds and the layouts its record hands `Drop::drop`.
+    pub(in crate::resolve) fn destructor(
         &self,
         adt: DefId,
         arguments: GenericArgsRef<'tcx>,
         span: rustc_span::Span,
-    ) -> Vec<Proof> {
+    ) -> Option<Destructor> {
         let tcx = self.resolver.tcx;
-        let Some(destructor) = tcx.adt_destructor(adt) else {
-            return Vec::new();
-        };
+        let destructor = tcx.adt_destructor(adt)?;
         let implementation = tcx.parent(destructor.did);
         let self_ty = tcx
             .type_of(implementation)
             .instantiate_identity()
             .skip_normalization();
         let TyKind::Adt(_, declared) = self_ty.kind() else {
-            return Vec::new();
+            return None;
         };
         // A `Drop` impl is generic over the type's parameters, in any order.
         let impl_arguments = GenericArgs::for_item(tcx, implementation, |param, _| {
@@ -124,7 +122,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .and_then(|position| arguments.get(position).copied())
                 .unwrap_or(own)
         });
-        self.call_proofs(destructor.did, impl_arguments, span)
+        Some(Destructor {
+            proofs: self.call_proofs(destructor.did, impl_arguments, span),
+            layouts: self.resolver.layout_site(
+                self.owner,
+                span,
+                DemandKind::Impl {
+                    implementation,
+                    arguments: impl_arguments,
+                },
+            ),
+        })
     }
 
     pub(in crate::resolve) fn call_proofs(

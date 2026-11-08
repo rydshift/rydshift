@@ -15,7 +15,11 @@ describe("UTF-8 conversions", () => {
 	it("keeps a leading byte order mark", () => {
 		expect(Str.fromUtf8([0xef, 0xbb, 0xbf, 0x61])).toEqual({ ok: true, value: "﻿a" });
 		expect(Str.fromUtf8Str([0xef, 0xbb, 0xbf])).toEqual({ ok: true, value: "﻿" });
-		expect(Str.fromUtf8Lossy([0xef, 0xbb, 0xbf, 0x62])).toBe("﻿b");
+		expect(Str.fromUtf8Lossy([0xef, 0xbb, 0xbf, 0x62])).toEqual({ tag: "Borrowed", 0: "﻿b" });
+	});
+
+	it("decodes caller-guaranteed UTF-8 without a result", () => {
+		expect(Str.fromUtf8Unchecked([0x72, 0xc3, 0xa9])).toBe("ré");
 	});
 
 	it("says where the bytes stop being UTF-8, as Rust does", () => {
@@ -62,8 +66,8 @@ describe("UTF-8 conversions", () => {
 	});
 
 	it("replaces what is not UTF-8 by the longest piece", () => {
-		expect(Str.fromUtf8Lossy([0x61, 0xff, 0x62, 0xe2, 0x82])).toBe("a�b�");
-		expect(Str.fromUtf8Lossy([0xe2, 0x41])).toBe("�A");
+		expect(Str.fromUtf8Lossy([0x61, 0xff, 0x62, 0xe2, 0x82])).toEqual({ tag: "Owned", 0: "a�b�" });
+		expect(Str.fromUtf8Lossy([0xe2, 0x41])).toEqual({ tag: "Owned", 0: "�A" });
 	});
 });
 

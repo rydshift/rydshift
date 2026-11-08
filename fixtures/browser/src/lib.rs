@@ -3,6 +3,7 @@
 //! declarations, since what the modules call is only there in a browser.
 
 pub mod canvas;
+pub mod chars;
 pub mod dom;
 pub mod events;
 pub mod features;

@@ -73,7 +73,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::RangeBounds(_) => {
                 return self.rejected(span, "rydshift: an accumulation of another trait");
             }
-            StdTraitMethodName::Write(_) => {
+            StdTraitMethodName::Write(_) | StdTraitMethodName::IoWrite(_) => {
                 return self.rejected(span, "rydshift: an accumulation of another trait");
             }
         };

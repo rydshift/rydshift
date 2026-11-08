@@ -13,5 +13,7 @@ parsed_items! {
         UnixEpoch = "std::time::SystemTime::UNIX_EPOCH" | "std::time::UNIX_EPOCH",
         ExitSuccess = "std::process::ExitCode::SUCCESS",
         ExitFailure = "std::process::ExitCode::FAILURE",
+        Ipv4Localhost = "core::net::ip_addr::Ipv4Addr::LOCALHOST",
+        Ipv6Localhost = "core::net::ip_addr::Ipv6Addr::LOCALHOST",
     }
 }

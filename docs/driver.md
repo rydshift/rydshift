@@ -47,11 +47,34 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     a pattern moves, what a closure or a future owns. Pattern move analysis peels IR scope
     wrappers before assigning every partial move to its local or synthetic temporary, and it treats
     the hidden local that owns a temporary like an ordinary local, so a pattern's partial moves
-    identify exactly which parts its scope still drops. `classify/` runs first, before
+    identify exactly which parts its scope still drops. A never pattern remains an explicit
+    pattern that cannot match. The pinned compiler lowers an experimental guard-pattern node as
+    irrefutable without evaluating its subpattern or condition, which resolution preserves.
+    A standard `?`, including `ControlFlow`, becomes the compact try expression; a user-defined
+    `Try` preserves rustc's desugared match and its selected `branch` and `from_residual` impl
+    methods. Standard calls and standard function values share the same parsed `StdItem`, so a
+    reified `std::process::id` forwards through the direct call path.
+    Explicit `Freeze`, `Tuple`, `FusedIterator`, and `TrustedLen` bounds are retained as standard
+    marker traits and hand generic code no runtime records; iterator specialization is still
+    selected from rustc's impl facts and the iterator value carries its trusted-length behavior.
+    Const arguments retain scalar and string literals directly and build aggregate values from
+    their parts, including the standard library's `mem::Assume` record. A module walk resolves only HIR
+    free-item owners. A `PartialEq` proof also records whether `Eq` holds, or whether the caller
+    hands that fact to generic code. A `Debug` proof likewise carries an iterator's trusted
+    random-access marker, so standard-library specialization remains observable.
+    A constructed value with a destructor records a layout site for what its `Drop` impl's
+    record hands `drop`, so drop glue can preserve layout-dependent generic behavior.
+    Associated items and body-owned definitions are reached through their owner
+    instead. Precise closure captures contain fields and `Box` dereferences only: rustc stops a
+    capture before an index, another dereference, a union field or a packed field.
+    `classify/` runs first, before
     anything is resolved: it reads each item's needs (`rydshift_ir`'s `need.rs`) off rustc's
     types and THIR. Selection tells the resolver which needs the back end expresses
     (`host::Reach`, from its `Capabilities`), and a call of the standard library with one of
-    those is resolved as any other is (`calls/mod.rs`). Layout queries record a hard layout
+    those is resolved as any other is (`calls/mod.rs`). Library calls include the checked and
+    unchecked UTF-8 constructors and exact mutable chunks, whose target operation preserves a
+    vector's buffer or a slice's in-place windows. A processor spin hint resolves to an empty
+    target operation because Rust assigns it no semantic effect. Layout queries record a hard layout
     demand at their call, and a trait-object coercion records the concrete layout that becomes
     its dynamic size and alignment. `thread_local.rs` reads a
     `thread_local!`: the constant of its `LocalKey` is one `ConstantKind::ThreadLocal`, which
@@ -80,6 +103,9 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     method whose `Try` bound is represented by the iterator runtimes instead of a trait record:
     `generics.rs` omits that bound and its `Output` equality, and `types/mod.rs` normalizes the
     equality's use to the accumulator type. Other uses of `Try` remain unsupported.
+    An unnormalized projection of an adapter at a type with no applicable
+    trait impl is `Never`: no translated value can be obtained at that associated type, though the enclosing type can be
+    named in an unconstructed position.
     `deferred.rs` keeps what cannot be
     translated in a dependency with the item it is in. `host/` reads each platform's attribute, `#[rydshift_tool::web(..)]` and
     `#[rydshift_tool::apple(..)]` (`attribute/`: every attribute of the crate once, whether its
@@ -87,7 +113,8 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     platform where a binding is used (`Reach`, from its `Capabilities`), and for each platform
     (`web/`, `apple/`) works out how each value crosses between its Rust representation and
     the platform's (`conversion.rs`) and makes a binding's body and calls the operation
-    (`call.rs`). An Apple binding is named as Swift names it, its labels apart; one of the main
+    (`call.rs`). A Rust `char` crosses as exactly one Unicode scalar, checked when the platform
+    gives it. An Apple binding is named as Swift names it, its labels apart; one of the main
     actor takes `MainThread` unless it is on a value of a class of the main actor, which is not
     `Send`, so only the main thread holds one, and one newer than the runtime's baseline takes a
     token whose availability covers it. A `Box<dyn FnMut(..)>` it takes is a closure the platform

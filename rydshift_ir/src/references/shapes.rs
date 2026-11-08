@@ -8,7 +8,7 @@ use crate::types::{AssociatedTypeId, Type};
 
 pub(super) fn pattern_symbols(pattern: &Pattern, symbols: &mut dyn References) {
     match pattern {
-        Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => {}
+        Pattern::Wildcard | Pattern::Never | Pattern::Literal { .. } | Pattern::Range { .. } => {}
         Pattern::Binding { read, .. } => binding_read_symbols(read, symbols),
         Pattern::BindingAt { read, pattern, .. } => {
             binding_read_symbols(read, symbols);

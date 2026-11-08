@@ -62,12 +62,34 @@ impl<'ir> Lowering<'ir, '_> {
             self.caller_location(CallerLocation::Std(StdPanicSite::Library(site)), span)?;
         arguments.push(location.clone());
         arguments.push(location);
-        Some(SwiftExpression::Closure {
+        let called = if self.module.is_owning(ty) {
+            function.clone().member("call").call(arguments).tried()
+        } else {
+            function.clone().call(arguments).tried()
+        };
+        let adapted = SwiftExpression::Closure {
             params: taken,
             throws: Some(crate::runtime::panics()),
             output: self.ty(&output, span)?,
-            body: vec![Statement::Return(Some(function.call(arguments).tried()))],
-        })
+            body: vec![Statement::Return(Some(called))],
+        };
+        if !self.module.is_owning(ty) {
+            return Some(adapted);
+        }
+        Some(Runtime::Owning.value().call_with(vec![
+            crate::swift::Argument::unlabelled(adapted),
+            crate::swift::Argument {
+                label: Some("drop".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: Some(crate::runtime::panics()),
+                    output: crate::swift::Type::unit(),
+                    body: vec![Statement::Expression(
+                        function.member("drop").call(Vec::new()).tried(),
+                    )],
+                },
+            },
+        ]))
     }
 
     pub(crate) fn coerce(

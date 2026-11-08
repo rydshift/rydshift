@@ -177,6 +177,8 @@ pub enum Conversion {
     /// The representation is the platform's own: a handle, a string, a boolean, a number of 32
     /// bits or fewer, a float.
     Same,
+    /// A Rust `char`: a platform string containing exactly one Unicode scalar.
+    Char,
     /// `()`: the platform's `undefined`.
     Unit,
     /// A 64-bit integer, which the platform holds as a number: exact up to 2^53, a panic past

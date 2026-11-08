@@ -176,8 +176,14 @@ impl Thing {
 
     #[cfg_attr(rydshift, rydshift_tool::web(method = "letter"))]
     pub fn letter(&self, letter: char) {
-    //~^ ERROR rydshift: a value of `char` does not cross to the platform
         let _ = letter;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::web(method = "wide"))]
+    pub fn wide(&self, wide: u128) {
+    //~^ ERROR rydshift: a value of `u128` does not cross to the platform
+        let _ = wide;
         match self.absent {}
     }
 

@@ -70,6 +70,8 @@ pub(super) fn moves_out(pattern: &Pattern) -> bool {
             prefix.iter().chain(suffix).any(moves_out)
                 || rest.as_ref().is_some_and(|rest| moves_out(&rest.pattern))
         }
-        Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => false,
+        Pattern::Wildcard | Pattern::Never | Pattern::Literal { .. } | Pattern::Range { .. } => {
+            false
+        }
     }
 }

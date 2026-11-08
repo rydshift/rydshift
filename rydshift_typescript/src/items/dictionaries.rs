@@ -10,7 +10,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SymbolId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
+use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Type};
 
 use super::super::TsCodegen;
 use super::super::calls::records::members::runtime_bound;
@@ -54,6 +54,21 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // Its record, spread and by name, its formatting records and its glue.
             TraitId::Std(StdTrait::Error) => Some(self.runtime_type(RuntimeType::ErrorVtable)),
+            // Its record by name, of a writer it erases, and its glue.
+            TraitId::Std(StdTrait::IoWrite) => Some(self.js.ty_intersection(vec![
+                self.js.ty_object(vec![(
+                    TraitRecordMember::IoWrite.as_str().to_string(),
+                    self.runtime_type_with_arguments(
+                        RuntimeType::IoWriteRecord,
+                        vec![
+                            self.js.ty_unknown(),
+                            self.compile_type(&Type::Int(IntType::Usize)),
+                        ],
+                    ),
+                    true,
+                )]),
+                self.js.ty_literal(vec![self.dyn_drop_signature()]),
+            ])),
             // An object of auto traits alone is only dropped.
             TraitId::Std(marker) if marker.is_marker() => {
                 Some(self.js.ty_literal(vec![self.dyn_drop_signature()]))

@@ -73,6 +73,7 @@ impl SwiftCodegen<'_> {
             StdAssociatedType::Target
             | StdAssociatedType::Err
             | StdAssociatedType::Error
+            | StdAssociatedType::Residual
             | StdAssociatedType::Owned => None,
             StdAssociatedType::Hasher => None,
         };

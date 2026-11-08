@@ -45,6 +45,21 @@ public enum TryLockError<T> {
     case poisoned(PoisonError<T>)
     case wouldBlock
 
+    public var isPoisoned: Swift.Bool {
+        if case .poisoned = self { return true }
+        return false
+    }
+
+    public var isWouldBlock: Swift.Bool { !isPoisoned }
+
+    /// What a `Poisoned` holds, which a pattern reads once it matched one.
+    public var poisonedValue: PoisonError<T> {
+        guard case .poisoned(let error) = self else {
+            fatalError("rydshift: the value of a `Poisoned` read from a `WouldBlock`")
+        }
+        return error
+    }
+
     /// Rust's writes the variant's name as a `str`'s `Debug` does.
     public enum Debug: DebugWitness {
         public typealias Value = TryLockError<T>

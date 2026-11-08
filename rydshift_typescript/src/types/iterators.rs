@@ -54,6 +54,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdType::MapValues | StdType::MapIntoValues => part(1),
             StdType::Option
             | StdType::Result
+            | StdType::ControlFlow
             | StdType::String
             | StdType::Vec
             | StdType::RangeInclusive
@@ -69,6 +70,13 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::RwLockWriteGuard
             | StdType::PoisonError
             | StdType::TryLockError
+            | StdType::IpAddr
+            | StdType::Ipv4Addr
+            | StdType::Ipv6Addr
+            | StdType::Stdout
+            | StdType::StdoutLock
+            | StdType::Stderr
+            | StdType::StderrLock
             | StdType::Instant
             | StdType::SystemTime
             | StdType::SystemTimeError
@@ -81,6 +89,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::RefMut
             | StdType::MaybeUninit
             | StdType::ManuallyDrop
+            | StdType::Assume
             | StdType::ExitCode
             | StdType::FmtArguments
             | StdType::FmtArgument
@@ -95,6 +104,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::ParseFloatError
             | StdType::ParseBoolError
             | StdType::ParseCharError
+            | StdType::FpCategory
             | StdType::Ordering
             | StdType::TypeId
             | StdType::Discriminant
@@ -197,6 +207,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::MapIntoValues
             | StdType::Option
             | StdType::Result
+            | StdType::ControlFlow
             | StdType::String
             | StdType::Vec
             | StdType::RangeInclusive
@@ -212,6 +223,13 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::RwLockWriteGuard
             | StdType::PoisonError
             | StdType::TryLockError
+            | StdType::IpAddr
+            | StdType::Ipv4Addr
+            | StdType::Ipv6Addr
+            | StdType::Stdout
+            | StdType::StdoutLock
+            | StdType::Stderr
+            | StdType::StderrLock
             | StdType::Instant
             | StdType::SystemTime
             | StdType::SystemTimeError
@@ -224,6 +242,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::RefMut
             | StdType::MaybeUninit
             | StdType::ManuallyDrop
+            | StdType::Assume
             | StdType::ExitCode
             | StdType::FmtArguments
             | StdType::FmtArgument
@@ -238,6 +257,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::ParseFloatError
             | StdType::ParseBoolError
             | StdType::ParseCharError
+            | StdType::FpCategory
             | StdType::Ordering
             | StdType::TypeId
             | StdType::Discriminant

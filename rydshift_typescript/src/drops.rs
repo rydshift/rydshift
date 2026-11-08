@@ -278,7 +278,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.pattern_drop_locals(pattern, locals);
                 }
             }
-            Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => {}
+            Pattern::Wildcard
+            | Pattern::Never
+            | Pattern::Literal { .. }
+            | Pattern::Range { .. } => {}
         }
     }
 

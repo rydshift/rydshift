@@ -71,6 +71,7 @@ pub enum PortableType {
     Slice(Box<PortableType>),
     Reference {
         mutable: bool,
+        region: PortableRegion,
         pointee: Box<PortableType>,
     },
     Pointer {
@@ -86,8 +87,88 @@ pub enum PortableType {
         item: ItemKey,
         arguments: Vec<PortableArgument>,
     },
-    /// A type no other session can rebuild, such as a closure's: as rustc writes it.
+    /// A trait object, whose existential predicates name their items by keys.
+    Dynamic(Vec<PortableExistentialPredicate>),
+    /// A function pointer and its higher-ranked signature.
+    FunctionPointer {
+        inputs_and_output: Vec<PortableType>,
+        abi: u8,
+        safe: bool,
+        c_variadic: bool,
+        splatted: Option<u8>,
+        bound_regions: Vec<PortableBoundRegionKind>,
+    },
+    /// The type of a function item.
+    FunctionDef {
+        item: ItemKey,
+        arguments: Vec<PortableArgument>,
+        bound_regions: Vec<PortableBoundRegionKind>,
+    },
+    /// The anonymous type of a closure.
+    Closure {
+        item: ItemKey,
+        arguments: Vec<PortableArgument>,
+    },
+    CoroutineClosure {
+        item: ItemKey,
+        arguments: Vec<PortableArgument>,
+    },
+    Coroutine {
+        item: ItemKey,
+        arguments: Vec<PortableArgument>,
+    },
+    CoroutineWitness {
+        item: ItemKey,
+        arguments: Vec<PortableArgument>,
+    },
+    /// An inference or error type, or a source type rejected before layout settlement.
     Unportable(String),
+}
+
+/// A predicate of a portable trait object. Its erased self type is absent from its arguments.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub enum PortableExistentialPredicate {
+    Trait {
+        item: ItemKey,
+        arguments: Vec<PortableArgument>,
+        bound_regions: Vec<PortableBoundRegionKind>,
+    },
+    Projection {
+        item: ItemKey,
+        arguments: Vec<PortableArgument>,
+        term: PortableTerm,
+        bound_regions: Vec<PortableBoundRegionKind>,
+    },
+    AutoTrait(ItemKey),
+}
+
+/// A lifetime where it can affect a type's identity.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub enum PortableRegion {
+    Erased,
+    Static,
+    Bound {
+        debruijn: u32,
+        variable: u32,
+        kind: PortableBoundRegionKind,
+    },
+    Unportable(String),
+}
+
+/// The kind of a lifetime introduced by a higher-ranked binder.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub enum PortableBoundRegionKind {
+    Anon,
+    NamedForPrinting(String),
+    Named(ItemKey),
+    ClosureEnv,
+}
+
+/// The value an associated type or constant of a trait object is fixed to.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub enum PortableTerm {
+    Type(PortableType),
+    Const(PortableConst),
 }
 
 /// A type an item needs the layout of, and how its callers hand it.
@@ -124,7 +205,7 @@ pub enum PortableArgument {
     Type(PortableType),
     Const(PortableConst),
     /// A lifetime, which a layout does not depend on.
-    Lifetime,
+    Lifetime(PortableRegion),
 }
 
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]

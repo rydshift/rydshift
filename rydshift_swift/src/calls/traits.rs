@@ -460,7 +460,10 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::View(_)
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
-            | StdTraitMethodName::Extend => self.module.unsupported(
+            | StdTraitMethodName::Extend
+            | StdTraitMethodName::TypeId
+            | StdTraitMethodName::IoWrite(_)
+            | StdTraitMethodName::RangeBounds(_) => self.module.unsupported(
                 Some(span),
                 &format!(
                     "the standard library's `{:?}::{:?}`",

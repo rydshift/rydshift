@@ -8,23 +8,27 @@ import type { Location } from "../lang/location.ts";
 import type { RustLayout } from "../slice/sort/rust-layout.ts";
 import { made } from "../vec/capacity.ts";
 import { toVec } from "../vec/basics.ts";
+import { RustString } from "../string/rust-string.ts";
 
 /**
- * `alloc::borrow::Cow` of anything but `str`: a borrow of `B`, or the value that owns one. A
- * borrow of a slice and the vector that owns one are both arrays, and a borrow of a value is the
- * value, so what either holds is read the same way.
+ * `alloc::borrow::Cow`: a borrow of `B`, or the value that owns one, which the `ToOwned` of `B`
+ * borrows.
  */
 export type Cow<B, O> = { tag: "Borrowed"; 0: B } | { tag: "Owned"; 0: O };
 
-/** The record of `ToOwned` of `B`, whose owned form is `O`, with the glue that drops one. */
+/**
+ * The record of `ToOwned` of `B`, whose owned form is `O`, with the `Borrow` of `O` as a `B`,
+ * which `ToOwned` asks of what it makes, and the glue that drops one.
+ */
 export interface ToOwned<B, O> {
 	toOwned(value: B): O;
+	borrow(owned: O): B;
 	readonly Owned_drop?: ((value: O) => void) | undefined;
 }
 
-/** `Deref`: what the `Cow` borrows or owns, borrowed. */
-export function deref<B, O>(self: Cow<B, O>): B | O {
-	return self[0];
+/** `Deref`: what the `Cow` borrows, or the borrow of what it owns. */
+export function deref<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): B {
+	return borrowed(self, owned);
 }
 
 /** `to_mut`: what the `Cow` owns, made by `to_owned` of what it borrows first where it borrows. */
@@ -78,38 +82,35 @@ export function isOwned<B, O>(self: Cow<B, O>): boolean {
 	return self.tag === "Owned";
 }
 
-/**
- * A borrow of what the `Cow` holds, read as `B`. What owns a `B` borrows as one (`ToOwned` asks
- * `Owned: Borrow<Self>`), and the runtime holds both alike, so the owned type is a `B`.
- */
-function borrowed<B, O extends B>(self: Cow<B, O>): B {
-	return self[0];
+/** A borrow of what the `Cow` holds: what it borrows, or the `Borrow` of what it owns. */
+function borrowed<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): B {
+	return self.tag === "Borrowed" ? self[0] : owned.borrow(self[0]);
 }
 
 /** `Clone`: a borrow stays the borrow; an owned value is `to_owned` of its borrow. */
-export function Clone<B, O extends B>(owned: ToOwned<B, O>): Clone<Cow<B, O>> {
+export function Clone<B, O>(owned: ToOwned<B, O>): Clone<Cow<B, O>> {
 	return {
 		clone: (value) => value.tag === "Borrowed"
 			? { tag: "Borrowed", 0: value[0] }
-			: { tag: "Owned", 0: owned.toOwned(borrowed(value)) },
+			: { tag: "Owned", 0: owned.toOwned(borrowed(value, owned)) },
 	};
 }
 
 /** `PartialEq`: what each borrows, compared by `B`'s. */
-export function PartialEq<B, O extends B, C, P>(inner: PartialEq<B>, _left: ToOwned<B, O>, _right: ToOwned<C, P>): PartialEq<Cow<B, O>> {
-	return { eq: (left, right) => inner.eq(borrowed(left), borrowed(right), stdLocations().library.cowEqValue) };
+export function PartialEq<B, O, C, P>(inner: PartialEq<B>, owned: ToOwned<B, O>, _right: ToOwned<C, P>): PartialEq<Cow<B, O>> {
+	return { eq: (left, right) => inner.eq(borrowed(left, owned), borrowed(right, owned), stdLocations().library.cowEqValue) };
 }
 
-export function PartialOrd<B, O extends B>(inner: PartialOrd<B>, _owned: ToOwned<B, O>): PartialOrd<Cow<B, O>> {
-	return { partialCmp: (left, right): Ordering | null => inner.partialCmp(borrowed(left), borrowed(right), stdLocations().library.cowPartialCmpValue) };
+export function PartialOrd<B, O>(inner: PartialOrd<B>, owned: ToOwned<B, O>): PartialOrd<Cow<B, O>> {
+	return { partialCmp: (left, right): Ordering | null => inner.partialCmp(borrowed(left, owned), borrowed(right, owned), stdLocations().library.cowPartialCmpValue) };
 }
 
-export function Ord<B, O extends B>(inner: Ord<B>, _owned: ToOwned<B, O>): Ord<Cow<B, O>> {
-	return { cmp: (left, right) => inner.cmp(borrowed(left), borrowed(right)) };
+export function Ord<B, O>(inner: Ord<B>, owned: ToOwned<B, O>): Ord<Cow<B, O>> {
+	return { cmp: (left, right) => inner.cmp(borrowed(left, owned), borrowed(right, owned)) };
 }
 
-export function Hash<B, O extends B>(inner: Hash<B>, _owned: ToOwned<B, O>): Hash<Cow<B, O>> {
-	return { hash: (value, state: Hasher) => inner.hash(borrowed(value), state) };
+export function Hash<B, O>(inner: Hash<B>, owned: ToOwned<B, O>): Hash<Cow<B, O>> {
+	return { hash: (value, state: Hasher) => inner.hash(borrowed(value, owned), state) };
 }
 
 /** `Debug`: what it borrows by `B`'s, what it owns by the owned type's. */
@@ -133,3 +134,18 @@ export function Display<B, O>(borrowedDisplay: Display<B>, _owned: ToOwned<B, O>
 export function Default<B, O>(_owned: ToOwned<B, O>, ownedDefault: Default<O>): Default<Cow<B, O>> {
 	return { default: () => ({ tag: "Owned", 0: ownedDefault.default() }) };
 }
+
+/** Text a `Cow` of `str` is compared with: a `str`, a `String` as text or as an object, or a `Cow`. */
+type Text = string | RustString | Cow<string, string | RustString>;
+
+function textOf(value: Text): string {
+	if (typeof value === "string") return value;
+	if (value instanceof RustString) return value.text;
+	return textOf(value[0]);
+}
+
+/**
+ * `PartialEq` of a `Cow` of `str` and text of another type, either side first: Rust's impls
+ * compare what each dereferences to.
+ */
+export const PartialEqText: PartialEq<Text, Text> = { eq: (left, right) => textOf(left) === textOf(right) };

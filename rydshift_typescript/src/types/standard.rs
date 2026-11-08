@@ -22,12 +22,30 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::String, _) if self.holds_string_objects() => {
                 self.runtime_type(RuntimeType::RustString)
             }
-            Type::Std(StdType::String | StdType::TypeId, _) => js.ty_string(),
-            Type::Std(StdType::PhantomData, _) => js.ty_undefined(),
+            Type::Std(StdType::String | StdType::TypeId | StdType::FpCategory, _) => js.ty_string(),
+            Type::Std(StdType::Assume, _) => js.ty_tuple(vec![
+                js.ty_boolean(),
+                js.ty_boolean(),
+                js.ty_boolean(),
+                js.ty_boolean(),
+            ]),
+            // A handle of a standard stream, and its lock, hold nothing: the runtime has one
+            // of each stream.
+            Type::Std(
+                StdType::PhantomData
+                | StdType::Stdout
+                | StdType::StdoutLock
+                | StdType::Stderr
+                | StdType::StderrLock,
+                _,
+            ) => js.ty_undefined(),
             Type::Std(StdType::Discriminant, _) => self.runtime_type(RuntimeType::Discriminant),
             Type::Std(StdType::Layout, _) => self.runtime_type(RuntimeType::SortLayout),
             Type::Std(StdType::IoError, _) => self.runtime_type(RuntimeType::IoError),
             Type::Std(StdType::IoErrorKind, _) => self.runtime_type(RuntimeType::ErrorKind),
+            Type::Std(StdType::IpAddr, _) => self.runtime_type(RuntimeType::IpAddr),
+            Type::Std(StdType::Ipv4Addr, _) => self.runtime_type(RuntimeType::Ipv4Addr),
+            Type::Std(StdType::Ipv6Addr, _) => self.runtime_type(RuntimeType::Ipv6Addr),
             Type::Std(StdType::RangeView, arguments) => self.runtime_type_with_arguments(
                 RuntimeType::RangeBounds,
                 arguments
@@ -82,7 +100,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner));
                 self.runtime_type_with_arguments(RuntimeType::Option, vec![payload])
             }
-            Type::Std(StdType::Result, arguments) => {
+            Type::Std(StdType::Result | StdType::ControlFlow, arguments) => {
                 let ok = arguments
                     .first()
                     .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner));
@@ -245,164 +263,41 @@ impl<'a> TsCodegen<'_, 'a> {
                 parts.extend(arguments.get(2).map(|state| self.compile_type(state)));
                 self.runtime_type_with_arguments(runtime, parts)
             }
-            Type::Std(
-                kind @ (StdType::HashSet
-                | StdType::BTreeSet
-                | StdType::VecDeque
-                | StdType::BinaryHeap
-                | StdType::Reverse
-                | StdType::AssertUnwindSafe
-                | StdType::Rc
-                | StdType::LocalKey),
-                arguments,
-            ) => {
-                let runtime = match kind {
-                    StdType::HashSet => RuntimeType::HashSet,
-                    StdType::BTreeSet => RuntimeType::BTreeSet,
-                    StdType::VecDeque => RuntimeType::VecDeque,
-                    StdType::BinaryHeap => RuntimeType::BinaryHeap,
-                    StdType::Reverse => RuntimeType::Reverse,
-                    StdType::AssertUnwindSafe => RuntimeType::AssertUnwindSafe,
-                    StdType::Rc if matches!(arguments.first(), Some(Type::Parameter(_))) => {
-                        RuntimeType::RcValue
-                    }
-                    StdType::Rc => RuntimeType::Rc,
-                    StdType::LocalKey => RuntimeType::LocalKey,
-                    StdType::Option
-                    | StdType::Result
-                    | StdType::String
-                    | StdType::Vec
-                    | StdType::SliceIter
-                    | StdType::SliceIterMut
-                    | StdType::OptionIter
-                    | StdType::RangeInclusive
-                    | StdType::Range
-                    | StdType::Box
-                    | StdType::Weak
-                    | StdType::Mutex
-                    | StdType::MutexGuard
-                    | StdType::RwLock
-                    | StdType::RwLockReadGuard
-                    | StdType::RwLockWriteGuard
-                    | StdType::PoisonError
-                    | StdType::TryLockError
-                    | StdType::Instant
-                    | StdType::SystemTime
-                    | StdType::SystemTimeError
-                    | StdType::DefaultHasher
-                    | StdType::RandomState
-                    | StdType::BuildHasherDefault
-                    | StdType::Cell
-                    | StdType::RefCell
-                    | StdType::Ref
-                    | StdType::RefMut
-                    | StdType::MaybeUninit
-                    | StdType::ManuallyDrop
-                    | StdType::ExitCode
-                    | StdType::FmtArguments
-                    | StdType::FmtArgument
-                    | StdType::ParseIntError
-                    | StdType::Utf8Error
-                    | StdType::FromUtf8Error
-                    | StdType::TryFromIntError
-                    | StdType::TryFromCharError
-                    | StdType::CharTryFromError
-                    | StdType::TryFromCharError
-                    | StdType::Duration
-                    | StdType::ParseFloatError
-                    | StdType::ParseBoolError
-                    | StdType::ParseCharError
-                    | StdType::Ordering
-                    | StdType::TypeId
-                    | StdType::Discriminant
-                    | StdType::NonZero
-                    | StdType::Alignment
-                    | StdType::AssertKind
-                    | StdType::Chars
-                    | StdType::CharToLowercase
-                    | StdType::CharToUppercase
-                    | StdType::RangeFull
-                    | StdType::PhantomData
-                    | StdType::Future
-                    | StdType::Context
-                    | StdType::Waker
-                    | StdType::RangeView
-                    | StdType::Poll
-                    | StdType::Bound
-                    | StdType::Cow
-                    | StdType::Pin
-                    | StdType::VecSplice
-                    | StdType::Windows
-                    | StdType::Chunks
-                    | StdType::CharIndices
-                    | StdType::Bytes
-                    | StdType::StrSplit
-                    | StdType::SplitWhitespace
-                    | StdType::Lines
-                    | StdType::FmtError
-                    | StdType::Formatter
-                    | StdType::Layout
-                    | StdType::DebugStruct
-                    | StdType::DebugTuple
-                    | StdType::DebugList
-                    | StdType::DebugSet
-                    | StdType::DebugMap
-                    | StdType::HashMap
-                    | StdType::BTreeMap
-                    | StdType::HashMapIntoIter
-                    | StdType::HashMapIter
-                    | StdType::MapValues
-                    | StdType::MapKeys
-                    | StdType::MapIntoKeys
-                    | StdType::MapIntoValues
-                    | StdType::Iterated(_)
-                    | StdType::BTreeMapRange
-                    | StdType::HashEntry(_)
-                    | StdType::BTreeEntry(_)
-                    | StdType::RangeTo
-                    | StdType::RangeToInclusive
-                    | StdType::RangeFrom
-                    | StdType::Peekable
-                    | StdType::Iterator
-                    | StdType::PeekMut
-                    | StdType::Wrapping
-                    | StdType::Saturating
-                    | StdType::JoinHandle
-                    | StdType::ScopedJoinHandle
-                    | StdType::ThreadScope
-                    | StdType::ThreadBuilder
-                    | StdType::Thread
-                    | StdType::ThreadId
-                    | StdType::Condvar
-                    | StdType::WaitTimeoutResult
-                    | StdType::Barrier
-                    | StdType::BarrierWaitResult
-                    | StdType::Sender
-                    | StdType::SyncSender
-                    | StdType::Receiver
-                    | StdType::SendError
-                    | StdType::TrySendError
-                    | StdType::RecvError
-                    | StdType::BorrowError
-                    | StdType::BorrowMutError
-                    | StdType::TryRecvError
-                    | StdType::RecvTimeoutError
-                    | StdType::IoError
-                    | StdType::IoErrorKind
-                    | StdType::AccessError
-                    | StdType::PanicHookInfo
-                    | StdType::PanicLocation => return js.ty_never(),
-                    StdType::Atomic | StdType::AtomicOrdering => return js.ty_never(),
-                };
+            // A hash set's type names what builds its hashers.
+            Type::Std(StdType::HashSet, arguments) => {
                 let element = arguments
                     .first()
                     .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
                 let mut parts = vec![element];
-                // A hash set's type names what builds its hashers.
-                if *kind == StdType::HashSet {
-                    parts.extend(arguments.get(1).map(|state| self.compile_type(state)));
+                parts.extend(arguments.get(1).map(|state| self.compile_type(state)));
+                self.runtime_type_with_arguments(RuntimeType::HashSet, parts)
+            }
+            Type::Std(StdType::BTreeSet, arguments) => {
+                self.wrapper_type(RuntimeType::BTreeSet, arguments)
+            }
+            Type::Std(StdType::VecDeque, arguments) => {
+                self.wrapper_type(RuntimeType::VecDeque, arguments)
+            }
+            Type::Std(StdType::BinaryHeap, arguments) => {
+                self.wrapper_type(RuntimeType::BinaryHeap, arguments)
+            }
+            Type::Std(StdType::Reverse, arguments) => {
+                self.wrapper_type(RuntimeType::Reverse, arguments)
+            }
+            Type::Std(StdType::AssertUnwindSafe, arguments) => {
+                self.wrapper_type(RuntimeType::AssertUnwindSafe, arguments)
+            }
+            // A shared pointer of a type parameter may hold a trait object, whose vtable
+            // travels beside the pointer.
+            Type::Std(StdType::Rc, arguments) => {
+                if matches!(arguments.first(), Some(Type::Parameter(_))) {
+                    self.wrapper_type(RuntimeType::RcValue, arguments)
+                } else {
+                    self.wrapper_type(RuntimeType::Rc, arguments)
                 }
-                self.runtime_type_with_arguments(runtime, parts)
+            }
+            Type::Std(StdType::LocalKey, arguments) => {
+                self.wrapper_type(RuntimeType::LocalKey, arguments)
             }
             Type::Std(
                 StdType::HashMapIntoIter

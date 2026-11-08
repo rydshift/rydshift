@@ -185,14 +185,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.copy_option_present(&name, payload, ty, bound_parts, span),
                 )
             }
-            Type::Std(StdType::Result, arguments)
+            Type::Std(StdType::Result | StdType::ControlFlow, arguments)
                 if arguments
                     .iter()
                     .all(|argument| self.identity_clone(argument)) =>
             {
                 self.js.object_with_spread(value, Vec::new())
             }
-            Type::Std(StdType::Result, arguments) => {
+            Type::Std(StdType::Result | StdType::ControlFlow, arguments) => {
                 let (Some(ok_ty), Some(error_ty)) = (arguments.first(), arguments.get(1)) else {
                     return self.rejected(span, "rydshift: Result without both payload types");
                 };
@@ -247,9 +247,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::NonZero
                 | StdType::Wrapping
                 | StdType::Saturating
-                | StdType::TypeId,
+                | StdType::TypeId
+                | StdType::Ipv4Addr
+                | StdType::Ipv6Addr,
                 _,
             ) => value,
+            // An address is a tag and the bits of a number, and a binding may change those bits
+            // in place.
+            Type::Std(StdType::IpAddr, _) => self.js.object_with_spread(value, Vec::new()),
             // A `Poll` and a `Bound` are never changed in place, so one of values that are their
             // own copies is its own copy.
             Type::Std(StdType::Poll | StdType::Bound, arguments)

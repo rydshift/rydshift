@@ -1,5 +1,8 @@
 # The Swift back end
 
+Apple bindings convert Rust `char` to Swift `Character`; a value coming back must contain one
+Unicode scalar.
+
 What generated Swift looks like, and how each construct of Rust is lowered. The runtime it stands on is `docs/swift-runtime.md`.
 
 ## `rydshift_swift/`
@@ -57,7 +60,11 @@ projection, function value or existential hands its Swift value `inout`. Where
 two arguments of one call are places of one root Swift checks dynamically, each after the first
 goes through a temporary written back in a `do { defer }`, so their accesses do not overlap. A
 box's `AsMut` and `BorrowMut` witnesses lend a `MutRef` over the value held by the box, both for
-a direct call and when generic code is handed the witness.
+a direct call and when generic code is handed the witness. An impl of a standard trait takes the
+object as it is, since its runtime protocol does. A non-settled place is first held in a mutable
+variable, since Swift only accepts a variable as an `inout` argument. A mutable runtime object
+erased behind `dyn Hasher` or `dyn io::Write` is viewed through a `MutRef`, as those object
+protocols require. A
 trait is a protocol whose `Value` is its `Self` and whose methods are static requirements taking the receiver first: the crate's own (`items/traits.rs`, its
 default methods an extension of the protocol, in which the witness of the trait's own bound
 is `Self`, and which drops a value of `Self` through the witness's `_dropValue`, a requirement
@@ -179,8 +186,10 @@ and its `Witness` is the impl generic code is handed. A method requiring `Self: 
 from the object's vtable, while its full trait witness supplies an unreachable implementation so
 generic code using the object-safe part of the bound can still accept the object. An `Rc`
 of one (`Rc<dyn T>`, `Rc<RefCell<dyn T>>`) is the runtime's `unsized`, which shares the counts
-of the allocation it was made of and the borrows of its cell (`lang/Unsized.swift`). A const
-parameter is none of Swift's: a type keeps none, and a function of a module or of a type's own
+of the allocation it was made of and the borrows of its cell (`lang/Unsized.swift`). A handed
+`PartialEq` witness also says whether `Eq` holds, preserving `Rc`'s identity specialization. A
+`Debug` witness similarly preserves a generic iterator's trusted random-access specialization. A
+const parameter is none of Swift's: a type keeps none, and a function of a module or of a type's own
 impl is handed the value of each of its impl's and its own after its witnesses
 (`items/consts.rs`), then the layout of each a sort in it reads (`layouts/`, `layout<index>`),
 which a call passes from its const arguments and its site; a trait's method is handed the value
@@ -191,7 +200,8 @@ and one of a type built of parameters (a tuple, an array, a struct or an enum of
 enum generic at the layouts of its atoms, the parameters and projections it holds, which
 composes theirs as rustc lays the type out (`_Composed<index>`, `layouts/kinds.rs`); so what an
 item is handed is only its atoms' layouts, finite whatever types reach it. A non-ADT handed to
-`mem::discriminant` therefore always carries its type layout. One only a hash
+`mem::discriminant` therefore always carries its type layout. The instantiated
+composed layout kind supplies a process-local identity for `TypeId`. One only a hash
 map's growth reads, which may be missing, is a type of the runtime's `TableItemsKind`, whose
 layout is optional (`TableItems.Of`, `TableItems.Missing`); one composed of such atoms binds
 each and is missing where any is.
@@ -288,7 +298,9 @@ projection is handed its drop glue. The `Borrow` bound of `ToOwned::Owned` is th
 `OwnedBorrow` adapter over the same `ToOwned` witness. An impl of `ToOwned` of the crate's
 forwards the runtime's cleanup overload to its Rust method, whose translated body already
 performs Rust's unwind cleanup, and borrows its owned value through that declared `Borrow`
-proof, propagating a panic from the impl.
+proof, propagating a panic from the impl. A pin is the value it pins; dereferencing an optional
+pinned box reads or lends the box's value. `Option::as_deref` of a cell or lock guard reads the
+guard's `value`, while an optional `Arc` reads the shared value.
 A tuple of one field uses the witness nested in its `Tuple1` representation for
 ordering and hashing too. `Result` orders `Ok` before `Err` and values of one variant by the
 selected payload witness. A
@@ -365,7 +377,8 @@ it is done and as it panics (`calls/iterators/mod.rs`). A shared borrow of a sli
 reads it by position and slices it at a range as Rust's `Index` checks one
 (`calls/indexing.rs`); a mutable one is the runtime's `MutSlice`, a window of the vector, the
 deque, the boxed slice, the array place or the slice it borrows, which it reads and writes in place (`slice/MutSlice.swift`,
-`body/references.rs`), and which a sort is handed as the elements it views, sorted by the
+`body/references.rs`); its `Default` is an empty mutable slice, so `mem::take` rebinds the
+reference without changing what it viewed. A sort is handed the slice as the elements it views, sorted by the
 runtime's `Sorts` by the layout of what they are (`calls/sorts.rs`); a slice pattern tests its
 length and reads its elements by position, its rest a slice of the same kind
 (`patterns/slices.rs`). A mutable slice of a vector, array, or boxed slice keeps its owning
@@ -392,7 +405,8 @@ arrays and slices and shared or mutable borrows of predicates; text indexing low
 indexing path rather than its standard-call fallback. A type's drop glue (`drops/`) is
 its `_drop`
 for a struct or an enum (`drops/adts.rs`), its destructor then its fields, a generic type's
-handed the drop glue of each type parameter, as generic code is, which it hands its destructor, and each part's for a tuple, an array
+handed the drop glue of each type parameter, as generic code is, which it hands its destructor,
+and each part's for a tuple, an array
 or a collection, the rest running as a panic unwinds once one panics; a type of the standard
 library's is classed by what it holds (`drops/standard.rs`). Standard calls are handed the glue
 they need at each supported cleanup point: `Cell::set` drops the old value after installing its
@@ -423,7 +437,9 @@ operation reaching hash method lowering is an internal IR error. An entry's
 their methods the runtime entry's (`calls/entries.rs`). `?` reads the shape of what it is
 applied to from its type, a `Result`, an `Option` or a `Poll` of either, converts a result's
 error through the `From` witness Rust selected, and gives back the residual the function returns
-(`body/coercions/tries.rs`). A local with glue
+(`body/coercions/tries.rs`). A user-defined `Try` keeps rustc's desugared match. Its
+`ControlFlow` uses `RustResult`, with `Continue` as success and `Break` as failure, including its
+`?` branching. A local with glue
 (`body/owned.rs`) owns what follows it in its scope: a `do throws(Panic)` whose `catch` drops
 it through the runtime's `Panics.unwinding`, after which it is dropped where the scope ends,
 and a `return`, `break` or `continue` drops it before it leaves. A local that may move out has
@@ -494,9 +510,9 @@ reference, and raw pointers are rejected before IR is built, so other read and w
 forms are internal diagnostics (`body/references.rs`). An assignment to a place
 with glue drops what the place still holds, then writes it, which a destructor that panics
 writes too as it unwinds, and the value made for it drops where a panic finds the place; a local or a part of one that moved out holds its value again once
-written (`body/reassigned.rs`). A struct whose `Drop` impl has a bound that hands a witness
-keeps its destructor, a closure made where the value is, from the proofs the IR records there,
-that calls the impl's witness (`_destructor`, `drops/kept.rs`); an enum's is refused. A bound
+written (`body/reassigned.rs`). A struct or enum whose `Drop` impl is handed a witness or a
+layout keeps its destructor, a closure made where the value is from the proofs and layout site
+the IR records there, which calls the impl's witness (`_destructor`, `drops/kept.rs`). A bound
 by `FromStr`, `TryFrom` or `TryInto` hands the drop of the error it gives through its witness
 (`_dropErr`, `_dropError`). Checked conversions from `char` to `u8`, `u16` and `usize` preserve
 Rust's `TryFromCharError`, both directly and through a `TryFrom` witness. A trait's method handed
@@ -598,6 +614,12 @@ that method with the same comparison witnesses the default receives. An adapter 
 keeps a closure its clone makes again as its `Owning`, so its clone makes the closure again too. A function of the crate's taken as a value is
 the function, a method of a trait the member of the witness its proof selects
 (`calls/functions/`), and a constructor a closure that builds the variant (`body/adts.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
+Stateless standard functions, including `std::process::id`, lower through their library item to
+the matching runtime namespace; the same call is used inside a reified function value.
+`std::hint::spin_loop` lowers to Swift's unit expression because Rust gives the processor hint
+no semantic effect.
+Patterns of tagged standard enums test the runtime enum's case property and read its payload
+property after it matches; this includes `Poisoned` and `WouldBlock` of `TryLockError`.
 An async block or `async fn` is a generated final subclass of the runtime's `Future`
 (`body/suspend.rs`), with its captures, the flags of what it owns and its saved locals as
 fields, and an overridden `step` that saves the poll's resumption in a field of its own and
@@ -679,7 +701,20 @@ where nothing joins it, or its panic's payload, and the `io::Error` a builder's 
 where the system refuses the thread the runtime's `IoError` of its code, written as Rust's
 `Repr` writes one (`io/IoError.swift`). It also holds a kind, a simple message as
 `available_parallelism` gives one (`thread/Parallelism.swift`), or an owned `dyn Error`; its
-constructors, inspection, formatting, source and conversion from `ErrorKind` are Rust's. The
+constructors, inspection, formatting, source and conversion from `ErrorKind` are Rust's. A
+handle of standard output or standard error holds nothing, and its lock is the stream's
+reentrant monitor, taken where `lock` is called and released as the lock is dropped, so another
+thread's `print!` waits for it as Rust's does; `io::Write`'s `write`, `write_fmt`, `write_all`
+and `flush` on either write as `print!` does and give the stream's refusal back as its `IoError`
+(`io/Streams.swift`). Any other writer goes through an `IoWriteWitness`, whose protocol extension
+is Rust's `write_all` and `write_fmt`: a crate's impl, the runtime's `VecWrite`, `VecDequeWrite`, `SliceWrite`
+(a `&mut [u8]`, which each write leaves to what it did not fill), `StdoutWrite` and
+`StderrWrite`, `MutRefIoWrite` and `BoxIoWrite` for what a borrow or a box holds, and
+`DynIoWrite.Write` for a `dyn Write` (`io/Write.swift`, `io/DynIoWrite.swift`). An `IpAddr` is the runtime's enum of its two addresses (`net/IpAddr.swift`). A `Cow`, of `str` as
+of anything else, is the runtime's enum of what it borrows and what owns one, which it borrows
+through the `ToOwned` witness (`Str.ToOwned` for text); a `Cow` of `str` compares with text of
+another type through `CowText` (`borrow/Cow.swift`).
+The
 error a thread gives is what `thread::spawn` panics
 with as Rust's `expect` does; an atomic of a `bool` or an integer, of 128 bits too, is the
 runtime's `RustAtomic` over the `Synchronization` module's, and a bound by `AtomicPrimitive`
@@ -712,6 +747,8 @@ runtime's `Island.lendSlice` and its kin). Anything more crosses through the byt
 export. A built island is checked by its archive's symbol table (`island/archive.rs`,
 `island/check.rs`), and the conformance check links the archive of each program it compiles
 (`conformance/islands.rs`).
+Rust's five `FpCategory` cases are represented by their variant names; `f32::classify` and
+`f64::classify` map Swift's floating-point classes to those names, and patterns compare them.
 It reaches Apple's platforms (`host/`): a type of a framework is its path, each file imports the
 frameworks it names, Foundation and `RydshiftApple`, and a framework the build's platform does
 not have is an error where it is named; a call is Swift's own, each operand held in Rust's order

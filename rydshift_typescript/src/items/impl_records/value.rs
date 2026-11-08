@@ -373,8 +373,15 @@ impl<'a> TsCodegen<'_, 'a> {
             &mut properties,
         )?;
 
-        if trait_ref.trait_id == TraitId::Std(StdTrait::FmtWrite) {
-            self.write_defaults(&implementation.self_ty, record_name, &mut properties);
+        if let TraitId::Std(trait_id @ (StdTrait::FmtWrite | StdTrait::IoWrite)) =
+            trait_ref.trait_id
+        {
+            self.write_defaults(
+                trait_id,
+                &implementation.self_ty,
+                record_name,
+                &mut properties,
+            );
         }
 
         // An error has no source where its impl of `Error` does not give one.

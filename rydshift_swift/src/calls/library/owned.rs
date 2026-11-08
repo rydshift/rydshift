@@ -32,9 +32,11 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 Some((cow, owned))
             }
-            Some(_) | None => self
-                .module
-                .unsupported(Some(span), "a method of a `Cow` of `str`"),
+            Some(_) | None => {
+                self.module
+                    .error(span, "rydshift: a method of `Cow` called on no `Cow`");
+                None
+            }
         }
     }
 
@@ -98,12 +100,16 @@ impl<'ir> Lowering<'ir, '_> {
 }
 
 impl SwiftCodegen<'_> {
-    /// The runtime's witness of `proof`, an impl of `ToOwned`: a crate impl's own witness, or a
-    /// standard one's by the `Clone` it is bound by, with a slice making a vector of clones.
+    /// The runtime's witness of `proof`, an impl of `ToOwned`: a crate impl's own witness, a `str`'s,
+    /// which makes a `String`, or a standard one's by the `Clone` it is bound by, with a slice making
+    /// a vector of its elements' clones and any other's a clone.
     pub(crate) fn owned_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         // A bound generic code is handed is the witness it is handed.
         if !matches!(proof.source, ProofSource::Standard) {
             return self.witness_type(proof, span);
+        }
+        if proof.trait_ref.self_ty == Type::Str {
+            return Some(Runtime::Str.ty(Vec::new()).member("ToOwned", Vec::new()));
         }
         let Some(clone) = proof
             .nested

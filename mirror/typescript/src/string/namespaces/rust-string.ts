@@ -49,7 +49,7 @@ export {
 	join,
 	joinBorrowed,
 } from "../remade.ts";
-export { fromUtf8, fromUtf8Lossy, intoBytes, intoBoxedStr } from "../bytes.ts";
+export { fromUtf8, fromUtf8Unchecked, fromUtf8Lossy, intoBytes, intoBoxedStr } from "../bytes.ts";
 export { format, display, shown, toString, unspecialized, writeString } from "../format.ts";
 export {
 	extendChars,

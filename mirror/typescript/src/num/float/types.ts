@@ -87,6 +87,7 @@ export interface FloatNamespace<Bits extends number | bigint> {
   hypot(value: number, other: number): number;
   toDegrees(value: number): number;
   toRadians(value: number): number;
+  classify(value: number): "Nan" | "Infinite" | "Zero" | "Subnormal" | "Normal";
   isNan(value: number): boolean;
   isInfinite(value: number): boolean;
   isFinite(value: number): boolean;

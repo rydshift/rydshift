@@ -9,7 +9,7 @@ use rydshift_ir::types::Type;
 use super::{Matched, infix};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Literal, Type as SwiftType};
 
 /// A slice pattern's parts: those matched from the front, the rest, and those from the back.
 pub(crate) struct Sliced<'ir> {
@@ -156,6 +156,10 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<()> {
         match rest.pattern.as_ref() {
             Pattern::Wildcard => Some(()),
+            Pattern::Never => {
+                matched.condition(SwiftExpression::Literal(Literal::Bool(false)));
+                Some(())
+            }
             Pattern::Binding { local, .. } => {
                 matched.bindings.push((*local, lent));
                 Some(())

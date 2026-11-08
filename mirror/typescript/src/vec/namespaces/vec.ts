@@ -60,6 +60,7 @@ export {
 	splitAt,
 	splitAtMut,
 	chunksMut,
+	chunksExactMut,
 	splitFirst,
 	splitLast,
 	splitFirstMut,

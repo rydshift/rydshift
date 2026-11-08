@@ -26,8 +26,11 @@ mod shared;
 mod standard;
 mod values;
 mod views;
+mod writers;
 
-use rydshift_ir::call::{ConstArgument, Proof, ProofSource, TraitId};
+use rydshift_ir::call::{
+    ConstArgument, EqCapability, Proof, ProofSource, TraitId, TrustedCapability,
+};
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -81,6 +84,7 @@ impl Witnessed {
             Witnessed::Format(FmtTrait::Binary) => "Binary",
             Witnessed::Format(FmtTrait::LowerExp) => "LowerExp",
             Witnessed::Format(FmtTrait::UpperExp) => "UpperExp",
+            Witnessed::Format(FmtTrait::Pointer) => "Pointer",
             Witnessed::Clone => "Clone",
             Witnessed::Copy => "Copy",
             Witnessed::PartialEq => "PartialEq",
@@ -114,6 +118,21 @@ pub(super) fn runtime_type(runtime: Runtime, arguments: Vec<SwiftType>) -> Swift
 impl SwiftCodegen<'_> {
     /// The witness of the impl `proof` selects.
     pub(crate) fn witness_type(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let mut witness = self.unmarked_witness_type(proof, span)?;
+        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq)
+            && proof.eq == EqCapability::Yes
+        {
+            witness = runtime_type(Runtime::EqPartialEq, vec![witness]);
+        }
+        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug))
+            && proof.trusted == TrustedCapability::Yes
+        {
+            witness = runtime_type(Runtime::TrustedDebug, vec![witness]);
+        }
+        Some(witness)
+    }
+
+    fn unmarked_witness_type(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         match &proof.source {
             ProofSource::Local(implementation) => {
                 let Some(implementation) = self.context.index.implementation(*implementation)
@@ -223,6 +242,11 @@ impl SwiftCodegen<'_> {
                     self.swift_type(&proof.trait_ref.self_ty, Some(span))?
                         .member("Future", vec![self.witness_type(held, span)?]),
                 )
+            }
+            ProofSource::Standard
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::IoWrite) =>
+            {
+                self.io_write_witness(proof, span)
             }
             ProofSource::Standard if let Some(library) = Library::of(proof.trait_ref.trait_id) => {
                 self.library_witness(library, proof, span)

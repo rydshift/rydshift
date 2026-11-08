@@ -258,7 +258,8 @@ impl<'ir> SwiftCodegen<'ir> {
             .context
             .index
             .implementation(implementation)
-            .is_none_or(|implementation| self.named_plainly(implementation));
+            .is_none_or(|implementation| self.named_plainly(implementation))
+            && self.needed_layouts(implementation).is_empty();
         if plain {
             return Vec::new();
         }

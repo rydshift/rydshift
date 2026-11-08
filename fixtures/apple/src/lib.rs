@@ -6,6 +6,7 @@ pub mod available;
 mod bound;
 pub mod callbacks;
 pub mod cases;
+pub mod chars;
 pub mod classes;
 pub mod conversion_witnesses;
 pub mod counts;

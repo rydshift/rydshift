@@ -45,6 +45,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             _ => return Err(FieldFailure::Unsupported("this field access")),
         };
         let std_type = StdType::parse(&std_path(self.resolver.tcx, adt.did()));
+        if std_type == Some(StdType::Assume) {
+            return Ok(ExpressionKind::TupleField {
+                base: Box::new(base),
+                index: field,
+            });
+        }
         let std_field =
             if field == 0 && matches!(std_type, Some(StdType::Range | StdType::RangeFrom)) {
                 Some(StdField::RangeStart)
@@ -148,7 +154,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 ExpressionKind::Adt {
                     symbol,
                     variant: adt.variant_index.as_usize(),
-                    destructor: self.destructor_proofs(adt.adt_def.did(), adt.args, span),
+                    destructor: self.destructor(adt.adt_def.did(), adt.args, span),
                     fields: adt
                         .fields
                         .iter()

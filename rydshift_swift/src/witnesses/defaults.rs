@@ -50,6 +50,12 @@ impl SwiftCodegen<'_> {
             } if let Type::Slice(element) = &**pointee => Runtime::Slices
                 .ty(vec![self.swift_type(element, Some(span))?])
                 .member("Default", Vec::new()),
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if let Type::Slice(element) = &**pointee => Runtime::MutSlice
+                .ty(vec![self.swift_type(element, Some(span))?])
+                .member("Default", Vec::new()),
             Type::Std(StdType::String, _) => named(Runtime::RustString),
             Type::Std(StdType::Duration, _) => named(Runtime::RustDuration),
             Type::Std(StdType::FmtError, _) => named(Runtime::FmtError),

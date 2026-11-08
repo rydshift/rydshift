@@ -88,6 +88,7 @@ impl<'ir> SwiftCodegen<'ir> {
             AssociatedTypeId::Std(
                 associated @ (StdAssociatedType::Item
                 | StdAssociatedType::Output
+                | StdAssociatedType::Residual
                 | StdAssociatedType::IntoIter
                 | StdAssociatedType::Err
                 | StdAssociatedType::Error

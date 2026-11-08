@@ -156,6 +156,13 @@ export function isInfinite(value: number): boolean {
   return value === Infinity || value === -Infinity;
 }
 
+export function classify(single: boolean, value: number): "Nan" | "Infinite" | "Zero" | "Subnormal" | "Normal" {
+  if (Number.isNaN(value)) return "Nan";
+  if (isInfinite(value)) return "Infinite";
+  if (value === 0) return "Zero";
+  return isSubnormal(single, value) ? "Subnormal" : "Normal";
+}
+
 export function isNormal(single: boolean, value: number): boolean {
   return Number.isFinite(value) &&
     Math.abs(value) >=

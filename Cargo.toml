@@ -10,6 +10,7 @@ members = [
 	"fixtures/capacity_binary",
 	"fixtures/browser",
 	"fixtures/decided",
+	"fixtures/deferred_supported",
 	"fixtures/dependency",
 	"fixtures/dependency_base",
 	"fixtures/dependency_derive",
@@ -37,6 +38,10 @@ members = [
 	"tooling",
 ]
 resolver = "3"
+exclude = [
+	"fixtures/dependency_same_version",
+	"fixtures/dependency_same_version/local",
+]
 
 # What the compiler, its tooling and the platforms crate are held to. A fixture is a
 # program whose panics, indexing and unwrapping are what it tests, and the kernel and island

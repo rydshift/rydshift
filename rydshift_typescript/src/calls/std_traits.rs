@@ -55,7 +55,22 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         match method {
             StdTraitMethodName::Write(written) => {
-                return self.write_call(written, proof, arguments, span);
+                return self.write_call(
+                    StdTrait::FmtWrite,
+                    TraitMethod::of_written(written),
+                    proof,
+                    arguments,
+                    span,
+                );
+            }
+            StdTraitMethodName::IoWrite(written) => {
+                return self.write_call(
+                    StdTrait::IoWrite,
+                    TraitMethod::of_io_written(written),
+                    proof,
+                    arguments,
+                    span,
+                );
             }
             StdTraitMethodName::View(view) => return self.view_call(view, proof, arguments, span),
             StdTraitMethodName::ToString => return self.text_call(proof, arguments, span),
@@ -133,6 +148,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self.rejected(span, "rydshift: this method dispatches before its impl");
                 }
                 StdTraitMethodName::Write(written) => TraitMethod::of_written(written).as_str(),
+                StdTraitMethodName::IoWrite(written) => {
+                    TraitMethod::of_io_written(written).as_str()
+                }
             };
             let mut values = self.operands(arguments);
             if indexing {
@@ -197,7 +215,10 @@ impl<'a> TsCodegen<'_, 'a> {
         // A `Cow` is made from what it borrows or owns, and dereferences to it.
         if let Type::Std(StdType::Cow, _) = proof.trait_ref.self_ty.peel_references() {
             if method == StdTraitMethodName::Deref {
-                return self.cow_deref(arguments, span);
+                return match self.operands(arguments).into_iter().next() {
+                    Some(cow) => self.cow_deref(proof, cow, span),
+                    None => self.rejected(span, "rydshift: `deref` without its `Cow`"),
+                };
             }
             if method == StdTraitMethodName::From
                 && let Some(source) = proof.trait_ref.arguments.first()
@@ -238,7 +259,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_) => None,
-            StdTraitMethodName::Write(_) => None,
+            StdTraitMethodName::Write(_) | StdTraitMethodName::IoWrite(_) => None,
         };
         let Some(item) = item else {
             return self.rejected(
@@ -313,5 +334,6 @@ fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
         | StdTraitMethodName::Hasher(_)
         | StdTraitMethodName::RangeBounds(_) => None,
         StdTraitMethodName::Write(written) => Some(TraitMethod::of_written(written)),
+        StdTraitMethodName::IoWrite(written) => Some(TraitMethod::of_io_written(written)),
     }
 }

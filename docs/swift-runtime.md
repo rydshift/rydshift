@@ -1,5 +1,8 @@
 # The Swift runtime
 
+`RydshiftApple.Bridge` converts `Unicode.Scalar` and Swift `Character` at Apple binding
+boundaries, rejecting a grapheme made of more than one scalar as no Rust `char`.
+
 `RydshiftMirror` and `RydshiftApple`, the runtime generated Swift imports.
 
 ## `mirror/swift/`
@@ -21,7 +24,8 @@ runner drives an async entry with, turning the main run loop between polls) and 
 one while it is shown (`Tasked.swift`), and one of AppKit's or UIKit's hosted in SwiftUI's
 content (`Hosted.swift`). A SwiftPM package
 tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
-`mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
+`mirror/typescript` has them. `process/Process.swift` exposes the current process identity as
+Rust's `u32`. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
 final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the
 object (and a type may hold itself through a box, which a Swift value cannot) and
 a one-field tuple is `Tuple1`, whose standard witnesses include its field's `Default`;
@@ -38,7 +42,9 @@ is the standard library's specialization at the value's type, which its `Display
 (`DisplayWitness._toString`, which a reference's and a `NonZero`'s witness do not override, as
 `Unspecialized`), `replace`, `replacen`, a case mapping, a join and a lossy conversion follow
 Rust's reservations and pushes, and a string made where nothing follows Rust's growth (a
-formatted panic's payload, an island's) has an unknown cap, which reading fails; a `Vec` keeps `RawVec`'s cap beside its elements and moves it as
+formatted panic's payload, an island's) has an unknown cap, which reading fails. Checked UTF-8
+construction validates as Rust does; its unsafe unchecked forms trust the caller's validity and
+an owned one keeps the vector's capacity. A `Vec` keeps `RawVec`'s cap beside its elements and moves it as
 each operation of Rust's does, by the layout of its elements (`VecGrowth`, `vec/Capacity.swift`),
 which the code that makes it knows or is handed as a hash map's growth is, and which is unknown
 only where nothing can hand it (a destructor's, an island's, a framework's array), where
@@ -51,7 +57,8 @@ takes the path Rust's `SpecFromIter` takes, a vector's own `IntoIter` kept and a
 gathered as a panic of the iterator's drop unwinds, as `Vec::from_iter` does; a `Splice` puts its
 replacements in as its drop runs, filling the drained places, reserving what the replacements'
 hint says is left as `move_tail` reserves it, then gathering the rest (`vec/Splice.swift`); a
-`Boxed` iterator forwards only what Rust's `impl Iterator for Box<I>` forwards; its iterators (`iter/`) are subclasses of `Iter`, each adapter
+`Boxed` iterator forwards only what Rust's `impl Iterator for Box<I>` forwards; mutable chunks are views that write through their source, with `chunks_exact_mut`
+omitting its trailing short window; its iterators (`iter/`) are subclasses of `Iter`, each adapter
 and source ported from the standard library of the pinned toolchain, which is what they are
 held to: each overrides the methods of `Iterator` its Rust type overrides (`advance_by`,
 `nth`, `fold`, `try_fold` and their kin) and forwards them as it does, so the program's
@@ -99,14 +106,19 @@ unstarted, started, ended and dropped stages, and hands the body the location th
 and its `Poll`, `Waker` and `Context` are Rust's (`task/`), a `&mut Context` the object, which
 an assignment through it changes in place (`replace(with:)`); its `Rc` (`rc/`) is an object over
 an allocation that counts its strong and weak references, and `Cell` and `RefCell` (`cell/`)
-objects, a `RefCell`'s borrows counted by the guards it gives, `Ref` and `RefMut`, which read
+objects. A `PartialEqWitness` says whether Rust's `Eq` marker also holds, so an `Rc` in generic
+code selects the same identity-first comparison specialization as Rust. `DebugWitness` carries
+the trusted random-access iterator marker for the same reason, selecting the exact generic `Zip`
+representation. A `RefCell`'s borrows are
+counted by the guards it gives, `Ref` and `RefMut`, which read
 and give back their borrow through closures, so a mapped one keeps the cell's, its counts
 atomic, as `Arc` is the same pointer; its `Mutex` and `RwLock` (`sync/`) are objects a guard
 holds until it drops, which another thread waits for, a lock taken again where the thread holds
 it ending the process, as Rust's never returns there and has no location to panic at, and poisoned as Rust's are, by a write
 guard given while no panic unwound that drops as one does (`Panics.panicking`, the thread's, true
 inside the runtime's unwinding cleanup and the hook). A lock sliced from an array shares that
-monitor, holder and poison state with the original lock. Its threads (`thread/`) run over pthread,
+monitor, holder and poison state with the original lock; `TryLockError` exposes its case and its
+poison payload to generated pattern matching; its threads (`thread/`) run over pthread,
 each with the runtime's state of it (`ThreadState`: its `RustThread`, named and numbered as
 Rust's, the main thread's id the first, and its `thread_local!` values and the destructors of
 those with glue), joined through the

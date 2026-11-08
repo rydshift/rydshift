@@ -2,7 +2,17 @@
 //! it does see them, and the errors they give.
 
 use std::fmt;
-use std::sync::{Mutex, RwLock};
+use std::sync::{Mutex, RwLock, TryLockError};
+
+fn try_lock_kind<T>(error: &TryLockError<T>) -> &'static str {
+    match error {
+        TryLockError::Poisoned(poisoned) => {
+            let _held = poisoned.get_ref();
+            "poisoned"
+        }
+        TryLockError::WouldBlock => "blocked",
+    }
+}
 
 /// Shows a mutex as a destructor a panic runs sees it.
 struct Witness<'a>(&'a Mutex<i32>);
@@ -16,7 +26,7 @@ impl Drop for Witness<'_> {
         }
         match self.0.try_lock() {
             Ok(guard) => println!("try ok {}", *guard),
-            Err(error) => println!("try err {:?} {}", error, error),
+            Err(error) => println!("try err {:?} {} {}", error, error, try_lock_kind(&error)),
         }
         println!("after {:?}", self.0);
     }
@@ -77,7 +87,7 @@ pub fn main() {
         println!("{:?}", values);
         match values.try_lock() {
             Ok(_) => println!("locked twice"),
-            Err(error) => println!("{:?} {}", error, error),
+            Err(error) => println!("{:?} {} {}", error, error, try_lock_kind(&error)),
         }
     }
     println!("{:?}", values.into_inner());

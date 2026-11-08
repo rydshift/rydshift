@@ -15,6 +15,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
+name = "base16ct"
+version = "1.0.0"
+
+[[package]]
+name = "base16ct"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fd307490d624467aa6f74b0eabb77633d1f758a7b25f12bceb0b22e08d9726f6"
+
+[[package]]
 name = "base64-simd"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -195,6 +205,13 @@ name = "fixtures_decided"
 version = "0.1.0"
 
 [[package]]
+name = "fixtures_deferred_supported"
+version = "0.1.0"
+dependencies = [
+ "fixtures_dependency",
+]
+
+[[package]]
 name = "fixtures_dependency"
 version = "0.1.0"
 dependencies = [
@@ -209,6 +226,14 @@ version = "0.1.0"
 [[package]]
 name = "fixtures_dependency_derive"
 version = "0.1.0"
+
+[[package]]
+name = "fixtures_dependency_same_version"
+version = "0.1.0"
+dependencies = [
+ "base16ct 1.0.0",
+ "base16ct 1.0.0 (registry+https://github.com/rust-lang/crates.io-index)",
+]
 
 [[package]]
 name = "fixtures_dependent"
@@ -1103,6 +1128,8 @@ dependencies = [
  "fixtures_capacity",
  "fixtures_capacity_binary",
  "fixtures_decided",
+ "fixtures_deferred_supported",
+ "fixtures_dependency_same_version",
  "fixtures_dependent",
  "fixtures_edition2021",
  "fixtures_islands",

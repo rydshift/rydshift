@@ -1,5 +1,7 @@
-//! Const parameters of every scalar type, given values that are negative, at the edges of their
-//! type, wide and not numbers at all, to functions, methods and types.
+//! Const parameters of every scalar type and of a string, given values that are negative, at the
+//! edges of their type, wide and not numbers at all, plus a standard-library ADT const.
+
+use std::mem::Assume;
 
 struct Scaled<const FACTOR: i8>;
 
@@ -33,8 +35,21 @@ fn letter<const C: char>() -> char {
     C
 }
 
+fn text<const TEXT: &'static str>() -> &'static str {
+    TEXT
+}
+
 fn forwarded<const N: u8>() -> u16 {
     u16::from(byte::<N>()) + 1
+}
+
+fn assumed<const ASSUMPTIONS: Assume>() -> (bool, bool, bool, bool) {
+    (
+        ASSUMPTIONS.alignment,
+        ASSUMPTIONS.lifetimes,
+        ASSUMPTIONS.safety,
+        ASSUMPTIONS.validity,
+    )
 }
 
 pub fn main() {
@@ -43,5 +58,7 @@ pub fn main() {
     println!("{} {}", wide::<{ u64::MAX }>(), widest::<{ i128::MIN }>());
     println!("{} {}", flag::<true>(), flag::<false>());
     println!("{} {}", letter::<'z'>(), letter::<'\u{1f980}'>());
+    println!("{} {}", text::<"hello">(), text::<"🦀 shift">());
     println!("{} {}", Scaled::<{ -3 }>.apply(5), Scaled::<127>.apply(2));
+    println!("{:?}", assumed::<{ Assume::SAFETY }>());
 }

@@ -31,9 +31,10 @@ impl<'tcx> Resolver<'tcx> {
             ),
             TyKind::Bool | TyKind::Float(_) => Conversion::Same,
             TyKind::Uint(UintTy::Usize) => Conversion::Count,
-            TyKind::Int(IntTy::I128) | TyKind::Uint(UintTy::U128) | TyKind::Char => {
+            TyKind::Int(IntTy::I128) | TyKind::Uint(UintTy::U128) => {
                 return self.crosses_not(ty, span);
             }
+            TyKind::Char => Conversion::Char,
             TyKind::Int(_) | TyKind::Uint(_) => Conversion::Same,
             TyKind::Str => Conversion::Text,
             TyKind::Ref(_, pointee, ty::Mutability::Not) => {

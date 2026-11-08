@@ -47,6 +47,18 @@ public struct MutSlice<T> {
         self.init(.slice(slice), 0, slice.value.count)
     }
 
+    /// `Default` of `&mut [T]`: an empty mutable slice.
+    public enum Default: DefaultWitness {
+        public typealias Value = MutSlice<T>
+
+        public static func `default`() throws(Panic) -> MutSlice<T> {
+            var empty: [T] = []
+            return MutSlice(array: MutRef(
+                get: { empty },
+                set: { (written: [T]) in empty = written }))
+        }
+    }
+
     /// Every element of what holds them.
     var elements: [T] {
         SharedElements.guarded { () -> [T] in

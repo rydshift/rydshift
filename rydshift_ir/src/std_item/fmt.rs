@@ -12,6 +12,7 @@ pub enum FmtTrait {
     Binary,
     LowerExp,
     UpperExp,
+    Pointer,
 }
 
 impl FmtTrait {
@@ -26,6 +27,7 @@ impl FmtTrait {
             Self::Binary => "{:b}",
             Self::LowerExp => "{:e}",
             Self::UpperExp => "{:E}",
+            Self::Pointer => "{:p}",
         }
     }
 }
@@ -149,6 +151,7 @@ impl FmtFunction {
             "core::fmt::rt::Argument::new_binary" => Self::ArgumentNew(FmtTrait::Binary),
             "core::fmt::rt::Argument::new_lower_exp" => Self::ArgumentNew(FmtTrait::LowerExp),
             "core::fmt::rt::Argument::new_upper_exp" => Self::ArgumentNew(FmtTrait::UpperExp),
+            "core::fmt::rt::Argument::new_pointer" => Self::ArgumentNew(FmtTrait::Pointer),
             "core::fmt::rt::Argument::from_usize" => Self::ArgumentCount,
             "alloc::fmt::format" => Self::Format,
             "std::io::stdio::_print" => Self::Print,
@@ -226,9 +229,13 @@ mod tests {
     #[test]
     fn rejects_other_paths() {
         assert_eq!(FmtFunction::parse("core::fmt::rt::Argument::new"), None);
+    }
+
+    #[test]
+    fn parses_a_pointer_argument() {
         assert_eq!(
             FmtFunction::parse("core::fmt::rt::Argument::new_pointer"),
-            None
+            Some(FmtFunction::ArgumentNew(FmtTrait::Pointer))
         );
     }
 }

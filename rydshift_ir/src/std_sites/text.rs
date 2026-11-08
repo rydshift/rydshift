@@ -11,5 +11,7 @@ sites! {
         StringDisplay,
         DebugStructFieldsFinish,
         PrintFormatterError,
+        IoWriteAllSlice,
+        IoWriteFmtFormatterError,
     }
 }

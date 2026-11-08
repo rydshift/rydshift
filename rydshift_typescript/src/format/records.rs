@@ -3,7 +3,7 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use oxc_span::SPAN;
 use rydshift_ir::TargetFamily;
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::call::{Proof, ProofSource, TraitId, TrustedCapability};
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -34,7 +34,20 @@ impl<'a> TsCodegen<'_, 'a> {
         bound: &Proof,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        let record = self.fmt_record_of(bound, span)?;
+        let mut record = self.fmt_record_of(bound, span)?;
+        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) {
+            record = match bound.trusted {
+                TrustedCapability::Yes => self.js.object_with_spread(
+                    record,
+                    [("trustedRandomAccess".to_string(), self.js.bool(true))],
+                ),
+                TrustedCapability::No => self.js.object_with_spread(
+                    record,
+                    [("trustedRandomAccess".to_string(), self.js.bool(false))],
+                ),
+                TrustedCapability::Handed => record,
+            };
+        }
         Some(self.unspecialized_display(bound, record))
     }
 
@@ -189,11 +202,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Hash
                 | StdTrait::Hasher
                 | StdTrait::FmtWrite
+                | StdTrait::IoWrite
                 | StdTrait::BuildHasher
                 | StdTrait::Default
                 | StdTrait::StructuralPartialEq
                 | StdTrait::TrivialClone
                 | StdTrait::Iterator
+                | StdTrait::Freeze
+                | StdTrait::Tuple
+                | StdTrait::FusedIterator
+                | StdTrait::TrustedLen
                 | StdTrait::Sized
                 | StdTrait::MetaSized
                 | StdTrait::Send
@@ -220,6 +238,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::IntoIterator
                 | StdTrait::FromIterator
                 | StdTrait::Drop
+                | StdTrait::Try
+                | StdTrait::FromResidual
                 | StdTrait::Future
                 | StdTrait::Fn
                 | StdTrait::FnMut
@@ -312,7 +332,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | FmtTrait::UpperHex
                 | FmtTrait::Binary
                 | FmtTrait::LowerExp
-                | FmtTrait::UpperExp => return None,
+                | FmtTrait::UpperExp
+                | FmtTrait::Pointer => return None,
             };
             return self.fixed_trait_record(member, ty);
         }

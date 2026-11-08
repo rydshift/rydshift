@@ -1,3 +1,4 @@
+import type { Cow } from "../borrow/cow.ts";
 import type { Clone, Debug, Display, PartialEq } from "../lang/traits.ts";
 import type { Formatter } from "../fmt/fmt.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
@@ -69,12 +70,19 @@ export function fromUtf8Str(bytes: readonly number[]): Result<string, Utf8Error>
 	return error === null ? ok(decode(bytes, true)) : err(error);
 }
 
+/** `str::from_utf8_unchecked`, whose caller guarantees valid UTF-8. */
+export function fromUtf8Unchecked(bytes: readonly number[]): string {
+	return decode(bytes, true);
+}
+
 /**
  * `String::from_utf8_lossy`: each longest piece that cannot begin a character becomes U+FFFD,
- * as both Rust and the WHATWG decoder replace it.
+ * as both Rust and the WHATWG decoder replace it. Text that is all valid is borrowed.
  */
-export function fromUtf8Lossy(bytes: readonly number[]): string {
-	return decode(bytes, false);
+export function fromUtf8Lossy(bytes: readonly number[]): Cow<string, string> {
+	return utf8Error(bytes) === null
+		? { tag: "Borrowed", 0: decode(bytes, true) }
+		: { tag: "Owned", 0: decode(bytes, false) };
 }
 
 export const validUpTo = (error: Utf8Error): number => error.validUpTo;

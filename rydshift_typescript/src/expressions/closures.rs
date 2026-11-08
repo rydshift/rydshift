@@ -12,6 +12,7 @@ use super::super::body::Dest;
 use super::super::js::Param as JsParam;
 use super::super::names::value_case;
 use super::super::runtime::dynamic::ClosureMethod;
+use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::ordering::TraitRecordMember;
 use super::super::runtime::{FutureMethod, RuntimeType, RuntimeValue};

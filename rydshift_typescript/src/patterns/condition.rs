@@ -41,6 +41,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         match pattern {
             Pattern::Wildcard => js.bool(true),
+            Pattern::Never => js.bool(false),
             Pattern::Binding { local, read } => self.bind_pattern_place(*local, read, place),
             Pattern::BindingAt {
                 local,

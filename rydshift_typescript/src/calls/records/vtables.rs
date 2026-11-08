@@ -46,6 +46,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 IteratorRecordMethod::Len,
                 IterMethod::Len,
             )),
+            TraitId::Std(StdTrait::IoWrite) => Some(self.io_write_vtable_record(bound)),
             TraitId::Std(_) => {
                 self.error(
                     span,

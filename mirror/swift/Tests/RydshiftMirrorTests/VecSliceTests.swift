@@ -66,6 +66,22 @@ func chunked(_ chunks: [ArraySlice<Int32>]) -> [[Int32]] {
     #expect(panicMessage { () throws(Panic) in _ = try Slices<Int32>.chunks(values, 0, at: testPanicLocation) } == "chunk size must be non-zero")
 }
 
+@Test(.stdLocations) func exactMutableChunksWriteThroughAndOmitTheShortTail() throws {
+    let values = Vec(elements: [Int32(1), 2, 3, 4, 5])
+    let chunks = try MutSlice(vector: values).chunksExactMut(2, at: testPanicLocation)
+    #expect(try chunks.len() == 2)
+    let back = try chunks.nextBack()
+    back?.place(0).value = 9
+    let front = try chunks.next()
+    front?.place(1).value = 8
+    #expect(try chunks.next() == nil)
+    #expect(values.elements == [1, 8, 9, 4, 5])
+    #expect(
+        panicMessage { () throws(Panic) in
+            _ = try MutSlice(vector: values).chunksExactMut(0, at: testPanicLocation)
+        } == "chunk size must be non-zero")
+}
+
 /// A clone that panics on 3.
 enum FragileClone: CloneWitness {
     typealias Value = Int32

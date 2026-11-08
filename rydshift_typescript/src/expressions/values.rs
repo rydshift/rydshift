@@ -4,9 +4,8 @@ use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::adt::AdtKind;
 use rydshift_ir::call::Proof;
-use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
-use rydshift_ir::expression::{Expression, RepeatedValue};
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::constructor::StdConstructor;
+use rydshift_ir::expression::{Destructor, Expression, RepeatedValue};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{ArrayLength, IntType, Type};
 
@@ -19,14 +18,14 @@ use super::super::runtime::format_spec::AlignmentName;
 use super::super::runtime::javascript::{AdtField, ArrayMember, JavaScriptGlobal};
 use super::super::runtime::ordering::OrderingMember;
 use super::super::runtime::records::AssertKind;
-use super::super::runtime::{RangeMethod, RuntimeValue, StrMethod};
+use super::super::runtime::{RangeMethod, RuntimeValue};
 use super::super::{TsCodegen, index_number};
 use super::construction::AdtLiteral;
 
 pub(super) struct AdtParts<'ir> {
     pub symbol: &'ir SymbolId,
     pub variant: &'ir usize,
-    pub destructor: &'ir [Proof],
+    pub destructor: &'ir Option<Destructor>,
     pub fields: &'ir [(usize, Expression)],
     pub base: &'ir Option<Box<Expression>>,
     pub copied_base_fields: &'ir [usize],
@@ -38,7 +37,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         symbol: SymbolId,
         variant_index: usize,
-        destructor: &[Proof],
+        destructor: &Option<Destructor>,
         span: SpanId,
     ) -> JsExpression<'a> {
         let Some(adt) = self.index.adt(symbol) else {
@@ -74,11 +73,9 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             properties.push((name.clone(), self.js.ident(&parameter.name)));
         }
-        let records = self.destructor_records(destructor, span);
-        self.js.arrow_expr(
-            params,
-            self.js.object_with_computed(None, properties, records),
-        )
+        let kept = self.destructor_kept(destructor, span);
+        self.js
+            .arrow_expr(params, self.js.object_with_computed(None, properties, kept))
     }
 
     pub(super) fn tuple_literal(
@@ -209,7 +206,6 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         constructor: &StdConstructor,
         fields: &[Expression],
-        ty: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
@@ -246,7 +242,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::EntryOccupied(_)
                     | StdConstructor::EntryVacant(_)
                     | StdConstructor::AtomicOrdering(_)
-                    | StdConstructor::IoErrorKind(_) => {
+                    | StdConstructor::IoErrorKind(_)
+                    | StdConstructor::FpCategory(_) => {
                         return self
                             .rejected(span, "rydshift: non-Ordering constructor used as Ordering");
                     }
@@ -258,6 +255,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 AtomicOrderingMember::of(*ordering).as_str(),
             ),
             StdConstructor::IoErrorKind(kind) => js.string(kind.name()),
+            StdConstructor::FpCategory(category) => js.string(category.name()),
             StdConstructor::Alignment(align) => js.string(AlignmentName::of(*align).as_str()),
             StdConstructor::AssertEq => js.string(AssertKind::Eq.as_str()),
             StdConstructor::AssertNe => js.string(AssertKind::Ne.as_str()),
@@ -292,28 +290,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::FmtError, FmtMethod::Error.as_str()),
                 [],
             ),
-            // A `Cow` of `str` held as an object is the string `into_owned` makes: a borrowed
-            // one's has room for exactly its text.
-            StdConstructor::Tagged(TaggedVariant::CowBorrowed)
-                if matches!(ty, Type::Std(StdType::String, _)) && self.holds_string_objects() =>
-            {
-                match values.into_iter().next() {
-                    Some(text) => js.call(
-                        self.runtime_member(RuntimeValue::RustString, StrMethod::From.as_str()),
-                        [text],
-                    ),
-                    None => self.rejected(span, "rydshift: a tagged variant without its value"),
-                }
-            }
-            // A `Cow` of `str` is its text, borrowed or owned alike.
-            StdConstructor::Tagged(TaggedVariant::CowBorrowed | TaggedVariant::CowOwned)
-                if matches!(ty, Type::Std(StdType::String, _)) =>
-            {
-                match values.into_iter().next() {
-                    Some(text) => text,
-                    None => self.rejected(span, "rydshift: a tagged variant without its value"),
-                }
-            }
             StdConstructor::Tagged(variant) => {
                 let tag = (AdtField::Tag.as_str().to_string(), js.string(variant.tag()));
                 if !variant.holds() {

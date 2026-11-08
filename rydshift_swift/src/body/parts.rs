@@ -14,6 +14,8 @@ use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{ArrayLength, Type};
 
+
+
 use super::Lowering;
 use super::expressions::tuple_field;
 use crate::drops::drop_each;
@@ -313,7 +315,7 @@ impl Lowering<'_, '_> {
                 case(0, "none", Vec::new()),
                 case(1, "some", payload(StdPayload::Some, arguments.first())),
             ]),
-            Type::Std(StdType::Result, arguments) => Some(vec![
+            Type::Std(StdType::Result | StdType::ControlFlow, arguments) => Some(vec![
                 case(0, "ok", payload(StdPayload::Ok, arguments.first())),
                 case(1, "err", payload(StdPayload::Err, arguments.get(1))),
             ]),
@@ -353,8 +355,8 @@ impl Lowering<'_, '_> {
                 case(0, "ready", payload(StdPayload::Tagged, arguments.first())),
                 case(1, "pending", Vec::new()),
             ]),
-            // The runtime's enum of a bound or a `Cow` names its cases by Rust's variants, each
-            // that holds a value it drops holding it at one step.
+            // These runtime enums name their cases by Rust's variants, each that holds a value
+            // it drops holding it at one step.
             Type::Std(tagged @ (StdType::Bound | StdType::Cow), arguments) => {
                 let held = arguments.get(TaggedVariant::held_argument(*tagged));
                 Some(
@@ -366,6 +368,14 @@ impl Lowering<'_, '_> {
                         })
                         .collect(),
                 )
+            }
+            Type::Std(StdType::TryLockError, arguments) => {
+                let poisoned = Type::Std(StdType::PoisonError, arguments.to_vec());
+                Some(vec![case(
+                    0,
+                    "poisoned",
+                    payload(StdPayload::Tagged, Some(&poisoned)),
+                )])
             }
             // An entry's variants hold the entry itself, whose drop drops the key only where it
             // is vacant.

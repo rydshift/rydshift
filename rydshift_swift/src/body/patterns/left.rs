@@ -3,7 +3,7 @@
 
 use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
 use rydshift_ir::pattern::{BindingRead, Pattern};
-use rydshift_ir::std_item::EntryVariant;
+use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -24,6 +24,7 @@ impl Lowering<'_, '_> {
                 read: BindingRead::Move,
                 ..
             }
+            | Pattern::Never
             | Pattern::Literal { .. }
             | Pattern::Range { .. } => false,
             Pattern::Binding { .. } | Pattern::BindingAt { .. } | Pattern::Wildcard => glue()?,
@@ -72,8 +73,13 @@ impl Lowering<'_, '_> {
                     | StdConstructor::Tagged(
                         TaggedVariant::PollReady
                         | TaggedVariant::BoundIncluded
-                        | TaggedVariant::BoundExcluded,
+                        | TaggedVariant::BoundExcluded
+                        | TaggedVariant::IpV4,
                     ) => arguments.first().cloned(),
+                    StdConstructor::Tagged(TaggedVariant::IpV6) => arguments.get(1).cloned(),
+                    StdConstructor::Tagged(TaggedVariant::TryLockPoisoned) => {
+                        Some(Type::Std(StdType::PoisonError, arguments.to_vec()))
+                    }
                     StdConstructor::ResultErr | StdConstructor::Tagged(TaggedVariant::CowOwned) => {
                         arguments.get(1).cloned()
                     }
@@ -87,14 +93,16 @@ impl Lowering<'_, '_> {
                     | StdConstructor::Tagged(
                         TaggedVariant::PollPending
                         | TaggedVariant::BoundUnbounded
-                        | TaggedVariant::CowBorrowed,
+                        | TaggedVariant::CowBorrowed
+                        | TaggedVariant::TryLockWouldBlock,
                     )
                     | StdConstructor::OrderingLess
                     | StdConstructor::OrderingEqual
                     | StdConstructor::OrderingGreater
                     | StdConstructor::PhantomData
                     | StdConstructor::AtomicOrdering(_)
-                    | StdConstructor::IoErrorKind(_) => None,
+                    | StdConstructor::IoErrorKind(_)
+                    | StdConstructor::FpCategory(_) => None,
                     StdConstructor::Alignment(_)
                     | StdConstructor::AssertEq
                     | StdConstructor::AssertNe

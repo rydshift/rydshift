@@ -7,6 +7,7 @@ use super::constructor::StdConstructor;
 use super::format::Piece;
 use super::generics::GenericParamId;
 use super::item::{ConstantRead, Param};
+use super::layout::LayoutSite;
 use super::operator::{BinaryOp, LogicalOp, UnaryOp};
 use super::pattern::Pattern;
 use super::symbol::{CallerLocation, LocalId, ScopeId, SpanId, SymbolId, TargetId};
@@ -162,12 +163,23 @@ pub enum RepeatedValue {
     Evaluated,
 }
 
+/// What a value made here keeps for its destructor.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct Destructor {
+    /// Proofs of the bounds of the type's `Drop` impl, at the type's arguments.
+    pub proofs: Vec<Proof>,
+    /// Layouts the impl's record hands `Drop::drop`, captured where the value is built.
+    pub layouts: LayoutSite,
+}
+
 /// What `?` is applied to, or what the function it returns from gives: the types whose `Try`
 /// the translation makes.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TryType {
     Option,
     Result,
+    /// `ControlFlow<B, C>`, whose residual carries `B`.
+    ControlFlow,
     /// `Poll<Result<T, E>>`.
     PollResult,
     /// `Poll<Option<Result<T, E>>>`.
@@ -190,7 +202,7 @@ pub enum ExpressionKind {
         symbol: SymbolId,
         variant: usize,
         /// What a value it builds keeps for its destructor, as `Adt`'s.
-        destructor: Vec<super::call::Proof>,
+        destructor: Option<Destructor>,
     },
     Constant {
         symbol: SymbolId,
@@ -361,9 +373,8 @@ pub enum ExpressionKind {
     Adt {
         symbol: SymbolId,
         variant: usize,
-        /// What the value keeps for its destructor: the proofs of the bounds of its type's
-        /// `Drop` impl, at the type's arguments. Empty where the type has no destructor.
-        destructor: Vec<super::call::Proof>,
+        /// What the value keeps for its destructor. None where the type has no destructor.
+        destructor: Option<Destructor>,
         fields: Vec<(usize, Expression)>,
         base: Option<Box<Expression>>,
         copied_base_fields: Vec<usize>,

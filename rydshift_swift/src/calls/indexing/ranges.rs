@@ -56,7 +56,11 @@ impl<'ir> End<'ir> {
                 | TaggedVariant::PollReady
                 | TaggedVariant::PollPending
                 | TaggedVariant::CowBorrowed
-                | TaggedVariant::CowOwned,
+                | TaggedVariant::CowOwned
+                | TaggedVariant::TryLockPoisoned
+                | TaggedVariant::TryLockWouldBlock
+                | TaggedVariant::IpV4
+                | TaggedVariant::IpV6,
                 _,
             ) => None,
         }

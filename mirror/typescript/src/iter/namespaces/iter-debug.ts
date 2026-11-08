@@ -1,6 +1,7 @@
 // The `IterDebug` namespace: the `Debug` record of each standard iterator, which generated code
 // makes of the records of what the iterator holds.
 export {
+	adaptiveZip,
 	arrayIntoIter,
 	bytes,
 	chain,

@@ -13,6 +13,7 @@ use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::link::{ItemPath, PackageId};
+use rydshift_ir::symbol::CrateKey;
 use rydshift_ir::translation::Translation;
 
 use super::back_end::{self, Plugin};
@@ -117,9 +118,11 @@ impl Callbacks {
             Role::Package {
                 packaging: Some(_), ..
             } => Analyzed::packaged(tcx),
-            Role::Dependency { origin, absent } => {
-                Analyzed::dependency(tcx, origin.clone(), absent.clone())
-            }
+            Role::Dependency { origin, absent } => Analyzed::dependency(
+                tcx,
+                identified_dependency(origin, local_crate_key(tcx)),
+                absent.clone(),
+            ),
         };
         if let Some(links) = &self.links {
             let linked =
@@ -219,6 +222,20 @@ impl Callbacks {
                 Ok(())
             }
         }
+    }
+}
+
+/// The origin of a dependency once rustc has exposed its stable crate key. Cargo may compile two
+/// crates of one name and version from different sources or with distinct identities.
+fn identified_dependency(origin: &Origin, key: CrateKey) -> Origin {
+    match origin {
+        Origin::Dependency { directory } => Origin::Dependency {
+            directory: format!("{directory}-{:016x}", key.0),
+        },
+        Origin::Package => Origin::Package,
+        Origin::Published { specifier } => Origin::Published {
+            specifier: specifier.clone(),
+        },
     }
 }
 

@@ -94,6 +94,8 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
             | DefKind::Macro(_)
             | DefKind::TraitAlias => continue,
             other => {
+                // `hir_module_items().free_items()` yields item owners, never associated items,
+                // body owners, parameters, fields, variants, constructors or opaque children.
                 resolver.error(
                     tcx.def_span(def_id),
                     format!(

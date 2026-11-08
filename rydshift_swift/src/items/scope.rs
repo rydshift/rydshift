@@ -110,8 +110,7 @@ impl<'ir> SwiftCodegen<'ir> {
 
     /// The layouts the sorts of `function` read. A function of a module, of a type's own impl
     /// or of a trait's defaults is handed them; a member of a witness reads those its record
-    /// hands it of the witness's, as a protocol's requirement takes no more, and a destructor
-    /// reads none.
+    /// hands it of the witness's, as a protocol's requirement takes no more.
     pub(super) fn member_layout_scope(
         &self,
         function: &'ir Function,
@@ -124,10 +123,6 @@ impl<'ir> SwiftCodegen<'ir> {
             | Member::TraitDefault(_) => {
                 LayoutScope::Function(self.needed_layouts(function.symbol))
             }
-            Member::TraitImpl {
-                trait_id: TraitId::Std(StdTrait::Drop),
-                ..
-            } => LayoutScope::None,
             Member::TraitImpl { implementation, .. } => LayoutScope::Member {
                 site: self
                     .member_layouts(implementation, function.symbol)

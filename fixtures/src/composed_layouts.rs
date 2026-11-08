@@ -2,8 +2,9 @@
 //! enums of them, a trait's method that pairs its impl's parameter with its own, and a blanket
 //! impl whose method calls another at a type built of `Self`. Each is called at keys small and large, `Copy` and
 //! not, `Freeze` and not, so the sort Rust picks by the layout of what it sorts shows in the
-//! order of the comparisons, and the names of the types built show in `PhantomData`'s `Debug`.
+//! order of the comparisons, and the names and identities of the types built are composed too.
 
+use std::any::TypeId;
 use std::cell::Cell;
 use std::cmp::Ordering;
 use std::fmt::Debug;
@@ -157,6 +158,20 @@ fn arranged<A: Arrange, U: Ord + Copy + Debug>(arranging: &mut A, extra: &[U]) {
     arranging.arrange_with(extra);
 }
 
+trait Named {
+    fn named_with<U: 'static>(&self) -> TypeId;
+}
+
+impl<T: 'static> Named for Vec<T> {
+    fn named_with<U: 'static>(&self) -> TypeId {
+        TypeId::of::<(T, U)>()
+    }
+}
+
+fn named<N: Named>(named: &N) -> TypeId {
+    named.named_with::<u8>()
+}
+
 /// A trait every iterator meets whose method calls another of it at a type built of `Self`, as
 /// itertools' `position_minmax_by_key` calls `minmax_by_key` on `self.enumerate()`.
 trait Ranked: Iterator + Sized {
@@ -200,6 +215,11 @@ pub fn main() {
     let mut values: Vec<Logged> = keys(|value| Logged(value % 7));
     values.arrange_with(&keys(|value| u16::from(value % 3 == 0)));
     arranged(&mut values, &keys(|value| Logged(value % 4)));
+    println!(
+        "{} {}",
+        named(&values) == TypeId::of::<(Logged, u8)>(),
+        named(&values) == TypeId::of::<(Logged, u16)>()
+    );
     let mut numbers: Vec<u64> = keys(u64::from);
     arranged(&mut numbers, &keys(|value| [value % 2, value % 5]));
     println!(

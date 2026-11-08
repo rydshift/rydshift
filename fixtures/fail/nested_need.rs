@@ -1,8 +1,6 @@
 //@ backend: typescript
 // A function written inside another cannot be named from outside it, so a need in it sets
-// aside the function around it too. A function that is set aside is never resolved: the
-// `std::process::id` in each one below would be an error if it were, and only the last is
-// reported.
+// aside the function around it too. A function that is set aside is never resolved.
 
 pub fn directly() -> usize {
     let _ = std::process::id();
@@ -57,10 +55,4 @@ pub fn two_levels_down() -> usize {
         inner()
     }
     middle()
-}
-
-pub fn with_no_need() -> usize {
-    let _ = std::process::id();
-    //~^ ERROR rydshift: `std::process::id` is not supported
-    7
 }

@@ -1,8 +1,8 @@
 //! A trait object of a trait of the standard library's is the runtime's: `DynDebug` writes the
 //! value it was made of, `DynDisplay` writes it, `DynError` writes it both ways and gives its
-//! source, `DynHasher` writes through it, `DynAny` tells it apart by its type (`any.rs`), and
-//! `DynAuto`, an object of auto traits alone, only holds it. Each drops the value where it owns
-//! it.
+//! source, `DynHasher` and `DynIoWrite` write through it, `DynAny` tells it apart by its type
+//! (`any.rs`), and `DynAuto`, an object of auto traits alone, only holds it. Each drops the value
+//! where it owns it.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
@@ -10,7 +10,7 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::TraitObject;
 
-use super::made::{Made, Pointer, shared_receiver};
+use super::made::{Made, Pointer, shared_receiver, unwritten};
 use super::shape::Formatted;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
@@ -23,6 +23,7 @@ pub(super) enum Standard {
     Format(FmtTrait),
     Error,
     Hasher,
+    IoWrite,
     Any,
     /// An object of auto traits alone, which Rust names by the first of them.
     Auto,
@@ -36,6 +37,8 @@ impl Standard {
             Some(Standard::Error)
         } else if trait_id == StdTrait::Hasher {
             Some(Standard::Hasher)
+        } else if trait_id == StdTrait::IoWrite {
+            Some(Standard::IoWrite)
         } else if trait_id == StdTrait::Any {
             Some(Standard::Any)
         } else if trait_id.is_marker() {
@@ -58,6 +61,7 @@ impl Standard {
             Standard::Format(FmtTrait::UpperExp) => Runtime::DynUpperExp,
             Standard::Error => Runtime::DynError,
             Standard::Hasher => Runtime::DynHasher,
+            Standard::IoWrite => Runtime::DynIoWrite,
             Standard::Any => Runtime::DynAny,
             Standard::Auto => Runtime::DynAuto,
         }
@@ -66,7 +70,11 @@ impl Standard {
     /// Whether the object calls a method of the value it was made of, or reads it.
     fn reads(self) -> bool {
         match self {
-            Standard::Format(_) | Standard::Error | Standard::Hasher | Standard::Any => true,
+            Standard::Format(_)
+            | Standard::Error
+            | Standard::Hasher
+            | Standard::IoWrite
+            | Standard::Any => true,
             Standard::Auto => false,
         }
     }
@@ -86,7 +94,7 @@ impl Standard {
                 | FmtTrait::UpperExp,
             ) => &[],
             Standard::Error => &[Formatted::Display, Formatted::Debug],
-            Standard::Hasher | Standard::Any | Standard::Auto => &[],
+            Standard::Hasher | Standard::IoWrite | Standard::Any | Standard::Auto => &[],
         }
     }
 
@@ -167,7 +175,10 @@ impl<'ir> Lowering<'ir, '_> {
             return self.any_value(proof, made, span);
         }
         if standard == Standard::Hasher {
-            return self.hasher_value(proof, made, span);
+            return self.writer_value(Runtime::DynHasher, proof, made, span);
+        }
+        if standard == Standard::IoWrite {
+            return self.writer_value(Runtime::DynIoWrite, proof, made, span);
         }
         let mut parts = Vec::new();
         for formatted in standard.formats() {
@@ -185,23 +196,31 @@ impl<'ir> Lowering<'ir, '_> {
         Some(standard.runtime().value().call(parts))
     }
 
-    /// A `dyn Hasher` over the mutable place it was made from, dispatching every method through
-    /// the concrete hasher's witness so its overrides and Rust's defaults are preserved.
-    fn hasher_value(
+    /// A `dyn Hasher` or a `dyn io::Write`, the runtime's `object`, over the mutable place it was
+    /// made from, dispatching every method through the concrete writer's witness so its
+    /// overrides and Rust's defaults are preserved.
+    fn writer_value(
         &mut self,
+        object: Runtime,
         proof: &Proof,
         made: &Made<'_>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let witness = self.module.witness_type(proof, span)?;
-        let hasher = Runtime::DynHasher.value();
-        let made_hasher = match made.pointer {
-            Pointer::Mutable => hasher,
-            Pointer::Shared => hasher.member("shared"),
-            Pointer::Boxed => hasher.member("boxed"),
+        let constructor = match made.pointer {
+            Pointer::Mutable => object.value(),
+            Pointer::Shared => object.value().member("shared"),
+            Pointer::Boxed => object.value().member("boxed"),
         };
-        Some(made_hasher.call(vec![
-            made.held.clone(),
+        let held = if matches!(made.pointer, Pointer::Mutable)
+            && crate::types::changed_in_place(made.concrete)
+        {
+            unwritten(made.held.clone(), self.ty(made.concrete, span)?)
+        } else {
+            made.held.clone()
+        };
+        Some(constructor.call(vec![
+            held,
             SwiftExpression::Metatype(witness),
             made.glue.clone(),
         ]))

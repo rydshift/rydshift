@@ -176,7 +176,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .into_iter()
                 .collect(),
-            Type::Std(StdType::Result, arguments) => {
+            Type::Std(StdType::Result | StdType::ControlFlow, arguments) => {
                 let ok = js.member(place.read(self), ResultField::Ok.as_str());
                 let variant = |payload, field: ResultField, when, ty: &Type| Parts {
                     when: Some(when),

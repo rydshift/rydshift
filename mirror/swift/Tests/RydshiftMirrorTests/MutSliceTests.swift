@@ -4,6 +4,13 @@ import Testing
 
 private let intLayout = SortLayout(size: 4, copy: true, freeze: true)
 
+@Test func aMutableSlicesDefaultIsEmptyAndIndependent() throws {
+    let original = Vec<Int32>(elements: [1, 2])
+    let empty = try MutSlice<Int32>.Default.default()
+    #expect(empty.count == 0)
+    #expect(original.elements == [1, 2])
+}
+
 @Test(.stdLocations) func aVectorsSliceWritesItsElementsInPlace() throws {
     let vector = Vec<Int32>(elements: [1, 2, 3, 4])
     let slice = MutSlice(vector: vector)

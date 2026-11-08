@@ -5,6 +5,8 @@ beneath, and AppKit, UIKit and SwiftUI above it, each a feature of the `rydshift
 binding is ordinary Rust with a `rydshift_tool::apple(..)` attribute, as a web binding is ordinary
 Rust with `rydshift_tool::web(..)`; natively no value of a platform type exists, so nothing reached
 from one runs. A build targets one platform: macOS, iOS or Mac Catalyst.
+Rust `char` arguments cross as Swift `Character`; results are accepted only when the character
+contains one Unicode scalar.
 
 ## Where the bindings come from
 

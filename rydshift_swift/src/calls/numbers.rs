@@ -191,6 +191,60 @@ impl Lowering<'_, '_> {
     }
 }
 
+/// The variant of a `Cow` that `From` makes of `value`, of `source`, and what it holds: a borrow
+/// of a slice, an array or a vector borrows its elements, one of text or a `String` its text, and
+/// a vector or a `String` is owned.
+fn cow_of(source: &Type, value: SwiftExpression) -> Option<(&'static str, SwiftExpression)> {
+    match source {
+        Type::Std(StdType::Vec | StdType::String, _) => Some(("Owned", value)),
+        Type::Reference {
+            mutable: false,
+            pointee,
+        } => match pointee.as_ref() {
+            Type::Slice(_) | Type::Str => Some(("Borrowed", value)),
+            Type::Std(StdType::String, _) => Some(("Borrowed", value.member("str"))),
+            Type::Array { .. } => Some(("Borrowed", SwiftExpression::Whole(Box::new(value)))),
+            Type::Std(StdType::Vec, _) => Some((
+                "Borrowed",
+                SwiftExpression::Whole(Box::new(value.member("elements"))),
+            )),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => None,
+        },
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_) => None,
+    }
+}
+
 /// The runtime's name for the standard library's method `name`.
 fn member_name(name: &str) -> String {
     name.from_case(Case::Snake).to_case(Case::Camel)
@@ -324,6 +378,7 @@ fn throws(numeric: Numeric, method: NumMethod) -> bool {
         | NumMethod::ToDegrees
         | NumMethod::ToRadians
         | NumMethod::Recip
+        | NumMethod::Classify
         | NumMethod::IsNan
         | NumMethod::IsInfinite
         | NumMethod::IsFinite

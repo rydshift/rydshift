@@ -108,7 +108,7 @@ impl Held {
             StdType::Poll => Held::Ready,
             StdType::Cow => Held::Owned,
             StdType::Option => Held::Payload,
-            StdType::Result => Held::Cases,
+            StdType::Result | StdType::ControlFlow => Held::Cases,
             StdType::Box => Held::Boxed,
             StdType::Pin => Held::Pinned,
             StdType::Cell | StdType::RefCell | StdType::Mutex | StdType::RwLock => Held::Contents,
@@ -121,7 +121,9 @@ impl Held {
             | StdType::RefMut
             | StdType::MutexGuard
             | StdType::RwLockReadGuard
-            | StdType::RwLockWriteGuard => Held::Guard,
+            | StdType::RwLockWriteGuard
+            | StdType::StdoutLock
+            | StdType::StderrLock => Held::Guard,
             StdType::PeekMut => Held::Sifting,
             StdType::Future => Held::Suspended,
             StdType::JoinHandle | StdType::ScopedJoinHandle => Held::Joined,
@@ -138,6 +140,11 @@ impl Held {
             StdType::HashEntry(EntryVariant::Occupied)
             | StdType::BTreeEntry(EntryVariant::Occupied)
             | StdType::String
+            | StdType::IpAddr
+            | StdType::Ipv4Addr
+            | StdType::Ipv6Addr
+            | StdType::Stdout
+            | StdType::Stderr
             | StdType::SliceIter
             | StdType::SliceIterMut
             | StdType::OptionIter
@@ -147,6 +154,7 @@ impl Held {
             | StdType::DefaultHasher
             | StdType::RandomState
             | StdType::BuildHasherDefault
+            | StdType::Assume
             | StdType::ExitCode
             | StdType::FmtArguments
             | StdType::FmtArgument
@@ -163,6 +171,7 @@ impl Held {
             | StdType::ParseFloatError
             | StdType::ParseBoolError
             | StdType::ParseCharError
+            | StdType::FpCategory
             | StdType::Ordering
             | StdType::Alignment
             | StdType::AssertKind

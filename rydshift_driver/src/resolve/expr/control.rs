@@ -2,7 +2,7 @@
 
 use rustc_hir::MatchSource;
 use rustc_middle::mir::BinOp;
-use rustc_middle::thir::{ExprId, ExprKind};
+use rustc_middle::thir::{ArmId, ExprId, ExprKind};
 use rydshift_ir::expression::{Expression, ExpressionKind, MatchArm};
 
 use super::super::body::BodyResolver;
@@ -34,6 +34,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 scrutinee,
                 arms,
                 match_source: MatchSource::TryDesugar(_),
+            } if self.custom_try_expression(*scrutinee, arms) => {
+                self.match_expression(*scrutinee, arms)
+            }
+            ExprKind::Match {
+                scrutinee,
+                arms,
+                match_source: MatchSource::TryDesugar(_),
             } => match self.try_expression(id, *scrutinee, arms) {
                 Ok(kind) => kind,
                 Err(unsupported) => return *unsupported,
@@ -50,35 +57,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             },
             ExprKind::Match {
                 scrutinee, arms, ..
-            } => {
-                let matched = self.expr(*scrutinee);
-                let consumed = arms
-                    .iter()
-                    .all(|arm| self.pattern_consumes(&thir[*arm].pattern));
-                let arms: Vec<MatchArm> = arms
-                    .iter()
-                    .map(|arm| {
-                        let arm = &thir[*arm];
-                        // The pattern is resolved first: the guard and the body see its bindings.
-                        let pattern = self.pattern(&arm.pattern);
-                        let guard = arm.guard.map(|guard| self.expr(guard));
-                        let body = self.expr(arm.body);
-                        MatchArm {
-                            pattern,
-                            guard,
-                            // The temporaries of an arm's body are dropped where the arm ends.
-                            body: self.close_scope(arm.scope, body),
-                        }
-                    })
-                    .collect();
-                let scrutinee = Box::new(self.matched(
-                    *scrutinee,
-                    matched,
-                    arms.iter().map(|arm| &arm.pattern),
-                    consumed,
-                ));
-                ExpressionKind::Match { scrutinee, arms }
-            }
+            } => self.match_expression(*scrutinee, arms),
             ExprKind::Block { block } if thir[*block].targeted_by_break => {
                 let ty = self.ty(expr.ty, span);
                 self.labelled_block(*block, ty, self.resolver.span(span))
@@ -142,5 +121,35 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         } else {
             expression
         }
+    }
+
+    fn match_expression(&mut self, scrutinee: ExprId, arms: &[ArmId]) -> ExpressionKind {
+        let thir = self.thir;
+        let matched = self.expr(scrutinee);
+        let consumed = arms
+            .iter()
+            .all(|arm| self.pattern_consumes(&thir[*arm].pattern));
+        let arms: Vec<MatchArm> = arms
+            .iter()
+            .map(|arm| {
+                let arm = &thir[*arm];
+                // The pattern is resolved first: the guard and the body see its bindings.
+                let pattern = self.pattern(&arm.pattern);
+                let guard = arm.guard.map(|guard| self.expr(guard));
+                let body = self.expr(arm.body);
+                MatchArm {
+                    pattern,
+                    guard,
+                    body: self.close_scope(arm.scope, body),
+                }
+            })
+            .collect();
+        let scrutinee = Box::new(self.matched(
+            scrutinee,
+            matched,
+            arms.iter().map(|arm| &arm.pattern),
+            consumed,
+        ));
+        ExpressionKind::Match { scrutinee, arms }
     }
 }

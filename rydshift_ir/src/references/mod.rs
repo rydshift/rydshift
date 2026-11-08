@@ -168,7 +168,9 @@ pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn Refe
             symbol, destructor, ..
         } => {
             symbols.symbol(*symbol);
-            proofs_symbols(destructor, symbols);
+            if let Some(destructor) = destructor {
+                proofs_symbols(&destructor.proofs, symbols);
+            }
         }
         ExpressionKind::Constant {
             symbol,
@@ -350,7 +352,9 @@ pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn Refe
                 expression_symbols(base, symbols);
             }
             proofs_symbols(bound_parts, symbols);
-            proofs_symbols(destructor, symbols);
+            if let Some(destructor) = destructor {
+                proofs_symbols(&destructor.proofs, symbols);
+            }
         }
         ExpressionKind::StdAdt { fields, .. } => expressions_symbols(fields, symbols),
         ExpressionKind::Range { start, end } => {

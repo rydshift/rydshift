@@ -17,6 +17,7 @@ export {
 	makeMutRef,
 	PartialEqRc as PartialEq,
 	PartialEqRcIdentity as PartialEqIdentity,
+	PartialEqRcAdaptive as PartialEqAdaptive,
 	PartialOrdRc as PartialOrd,
 	OrdRc as Ord,
 	HashRc as Hash,

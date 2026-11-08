@@ -52,5 +52,6 @@ pub const fn fmt_record(formatting: FmtTrait) -> TraitRecordMember {
         FmtTrait::Binary => TraitRecordMember::Binary,
         FmtTrait::LowerExp => TraitRecordMember::LowerExp,
         FmtTrait::UpperExp => TraitRecordMember::UpperExp,
+        FmtTrait::Pointer => TraitRecordMember::Pointer,
     }
 }

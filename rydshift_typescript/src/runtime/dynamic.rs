@@ -41,12 +41,15 @@ impl DynDrop {
 pub enum DestructorMember {
     /// The symbol a value keeps the records of its destructor's bounds under.
     Records,
+    /// The symbol a value keeps the layouts its destructor reads under.
+    Layouts,
 }
 
 impl DestructorMember {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Records => "RECORDS",
+            Self::Layouts => "LAYOUTS",
         }
     }
 }

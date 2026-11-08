@@ -85,6 +85,10 @@ fn differ<T: PartialEq>(left: &T, right: &T) -> bool {
     left != right
 }
 
+fn shared_equal<T: PartialEq>(left: &Rc<T>, right: &Rc<T>) -> bool {
+    left == right
+}
+
 fn largest<T: Ord>(left: T, right: T) -> T {
     left.max(right)
 }
@@ -145,6 +149,9 @@ pub fn main() {
     let loud = Rc::new(Loud(1, 'a'));
     println!("{} {}", loud == Rc::clone(&loud), loud != Rc::clone(&loud));
     println!("{}", loud == Rc::new(Loud(1, 'b')));
+    println!("{}", shared_equal(&loud, &Rc::clone(&loud)));
+    println!("{}", shared_equal(&loud, &Rc::new(Loud(1, 'c'))));
+    println!("{}", shared_equal(&nan, &Rc::clone(&nan)));
 }
 
 pub fn panic_case_clamp_bounds_reversed() {

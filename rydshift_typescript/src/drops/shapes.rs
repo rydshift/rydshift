@@ -64,7 +64,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         StdType::Reverse | StdType::AssertUnwindSafe => StdDrop::Field,
         StdType::Poll | StdType::Bound | StdType::Cow => StdDrop::Tagged,
         StdType::Option => StdDrop::Payload,
-        StdType::Result => StdDrop::OkOrError,
+        StdType::Result | StdType::ControlFlow => StdDrop::OkOrError,
         StdType::Vec | StdType::VecDeque | StdType::BTreeSet | StdType::BinaryHeap => {
             StdDrop::Elements
         }
@@ -78,6 +78,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::OptionIter
         | StdType::MaybeUninit
         | StdType::ManuallyDrop
+        | StdType::Assume
         | StdType::ExitCode
         | StdType::FmtArguments
         | StdType::FmtArgument
@@ -92,6 +93,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::ParseFloatError
         | StdType::ParseBoolError
         | StdType::ParseCharError
+        | StdType::FpCategory
         | StdType::Ordering
         | StdType::IoErrorKind
         | StdType::TypeId
@@ -161,7 +163,14 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::IoError
         | StdType::AccessError
         | StdType::PanicHookInfo
-        | StdType::PanicLocation => StdDrop::Nothing,
+        | StdType::PanicLocation
+        | StdType::IpAddr
+        | StdType::Ipv4Addr
+        | StdType::Ipv6Addr
+        | StdType::Stdout
+        | StdType::StdoutLock
+        | StdType::Stderr
+        | StdType::StderrLock => StdDrop::Nothing,
         StdType::PoisonError => StdDrop::Poisoned,
         StdType::TryLockError => StdDrop::TryLocked,
         StdType::RangeInclusive

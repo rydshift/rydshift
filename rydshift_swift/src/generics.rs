@@ -195,6 +195,7 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::Fmt(FmtTrait::Binary)) => Runtime::BinaryWitness,
             TraitId::Std(StdTrait::Fmt(FmtTrait::LowerExp)) => Runtime::LowerExpWitness,
             TraitId::Std(StdTrait::Fmt(FmtTrait::UpperExp)) => Runtime::UpperExpWitness,
+            TraitId::Std(StdTrait::Fmt(FmtTrait::Pointer)) => Runtime::PointerWitness,
             TraitId::Std(StdTrait::Clone) => Runtime::CloneWitness,
             TraitId::Std(StdTrait::Copy) => Runtime::CopyWitness,
             TraitId::Std(StdTrait::PartialEq) => Runtime::PartialEqWitness,
@@ -206,6 +207,7 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::Hash) => Runtime::HashWitness,
             TraitId::Std(StdTrait::Hasher) => Runtime::HasherWitness,
             TraitId::Std(StdTrait::FmtWrite) => Runtime::FmtWriteWitness,
+            TraitId::Std(StdTrait::IoWrite) => Runtime::IoWriteWitness,
             TraitId::Std(StdTrait::BuildHasher) => Runtime::BuildHasherWitness,
             TraitId::Std(StdTrait::Binary(_) | StdTrait::Assign(_) | StdTrait::Unary(_)) => {
                 return self.operator_protocol(trait_id, span).map(Protocol::Of);

@@ -23,4 +23,4 @@ export const DisplayRustString = {
 export const DebugRustString = { fmt: (value: RustString, formatter: Parameters<Debug<string>["fmt"]>[1]) => DebugStr.fmt(value.text, formatter) } satisfies Debug<RustString>;
 export function fromStr(value: string): Result<RustString, never> { return ok(from(value)); }
 export const FromStrRustString = { fromStr } satisfies FromStr<RustString, never>;
-export const ToOwnedStr = { toOwned: from } satisfies ToOwned<string, RustString>;
+export const ToOwnedStr = { toOwned: from, borrow: (owned: RustString) => owned.text } satisfies ToOwned<string, RustString>;

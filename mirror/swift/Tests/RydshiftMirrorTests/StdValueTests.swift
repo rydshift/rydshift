@@ -119,3 +119,11 @@ typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing
     let invalid = try StringTryFromVec.tryFrom(Vec(elements: [255], growth: .bytes))
     #expect(invalid.isErr)
 }
+
+@Test(.stdLocations) func aCowOfTextDerefsToItAndComparesWithTextOfAnotherType() throws {
+    let owned = Cow<Str, RustString>.Owned(RustString(Str("text")))
+    #expect(owned.deref(Str.ToOwned.self) == Str("text"))
+    #expect(try CowText.EqStr.eq(owned, Str("text"), at: testPanicLocation))
+    #expect(try CowText.StrEq.eq(Str("lent"), .Borrowed(Str("lent")), at: testPanicLocation))
+    #expect(try !CowText.StringEq.eq(RustString(Str("one")), owned, at: testPanicLocation))
+}

@@ -46,6 +46,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn declare_pattern_bindings(&self, pattern: &Pattern) {
         match pattern {
             Pattern::Wildcard => {}
+            Pattern::Never => {}
             Pattern::Literal { .. } => {}
             Pattern::Range { .. } => {}
             Pattern::Or {

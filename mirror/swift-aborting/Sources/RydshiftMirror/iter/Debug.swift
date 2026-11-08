@@ -10,6 +10,7 @@ public enum IterDebug<Item, Concrete: DebugWitness>: DebugWitness
     where Concrete.Value: Iter<Item>
 {
     public typealias Value = Iter<Item>
+    public static var isTrustedRandomAccess: Swift.Bool { Concrete.isTrustedRandomAccess }
 
     public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
         guard let concrete = value as? Concrete.Value else { return .err(FmtError()) }
@@ -396,6 +397,23 @@ extension ZipIter {
         public typealias Value = ZipIter<Left, Right>
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             DebugStruct(formatter, "Zip").finish()
+        }
+    }
+
+    /// Debug selected from the trusted random-access facts generic evidence carries.
+    public enum AdaptiveDebug<LeftDebug: DebugWitness, RightDebug: DebugWitness>: DebugWitness
+        where LeftDebug.Value == Iter<Left>, RightDebug.Value == Iter<Right>
+    {
+        public typealias Value = ZipIter<Left, Right>
+        public static var isTrustedRandomAccess: Swift.Bool {
+            LeftDebug.isTrustedRandomAccess && RightDebug.isTrustedRandomAccess
+        }
+
+        public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
+            if isTrustedRandomAccess {
+                return OpaqueDebug.fmt(value, formatter)
+            }
+            return Debug<LeftDebug, RightDebug>.fmt(value, formatter)
         }
     }
 }

@@ -68,6 +68,7 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::Write(_)
+            | StdTraitMethodName::IoWrite(_)
             | StdTraitMethodName::RangeBounds(_) => Reached::Unlocated,
         },
         CallItem::Std(

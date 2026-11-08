@@ -1,5 +1,6 @@
 //! rustc's selected source for a trait obligation.
 
+use rustc_attr_ir::LangItem;
 use rustc_hir::def_id::DefId;
 use rustc_infer::infer::TyCtxtInferExt;
 use rustc_infer::traits::{Obligation, ObligationCause};
@@ -221,6 +222,7 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
         StdTrait::FromIterator => tcx.get_diagnostic_item(sym::FromIterator),
         StdTrait::Drop => lang.drop_trait(),
         StdTrait::Future => lang.future_trait(),
+        StdTrait::Try | StdTrait::FromResidual => core_trait(tcx, trait_id),
         StdTrait::Fn => lang.fn_trait(),
         StdTrait::FnMut => lang.fn_mut_trait(),
         StdTrait::FnOnce => lang.fn_once_trait(),
@@ -233,18 +235,23 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
         StdTrait::Unpin => lang.unpin_trait(),
         StdTrait::ConstParamTy => lang.const_param_ty_trait(),
         StdTrait::DerefPure => lang.deref_pure_trait(),
+        StdTrait::Freeze => lang.get(LangItem::Freeze),
+        StdTrait::Tuple => lang.get(LangItem::Tuple),
         StdTrait::Any => tcx.get_diagnostic_item(Symbol::intern("Any")),
         StdTrait::ToString => tcx.get_diagnostic_item(Symbol::intern("ToString")),
         StdTrait::BuildHasher => tcx.get_diagnostic_item(Symbol::intern("BuildHasher")),
         StdTrait::DoubleEndedIterator => {
             tcx.get_diagnostic_item(Symbol::intern("DoubleEndedIterator"))
         }
-        StdTrait::ExactSizeIterator
+        StdTrait::FusedIterator
+        | StdTrait::TrustedLen
+        | StdTrait::ExactSizeIterator
         | StdTrait::Sum
         | StdTrait::Product
         | StdTrait::Extend
         | StdTrait::Hasher
         | StdTrait::FmtWrite
+        | StdTrait::IoWrite
         | StdTrait::RangeBounds
         | StdTrait::AtomicPrimitive => core_trait(tcx, trait_id),
         StdTrait::ToOwned => tcx.get_diagnostic_item(Symbol::intern("ToOwned")),
@@ -264,7 +271,8 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
             | FmtTrait::UpperHex
             | FmtTrait::Binary
             | FmtTrait::LowerExp
-            | FmtTrait::UpperExp,
+            | FmtTrait::UpperExp
+            | FmtTrait::Pointer,
         ) => None,
     }
 }

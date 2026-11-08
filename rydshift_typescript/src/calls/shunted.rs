@@ -182,6 +182,8 @@ impl<'a> TsCodegen<'_, 'a> {
             nested: Vec::new(),
             supertraits: Vec::new(),
             layouts: None,
+            eq: rydshift_ir::call::EqCapability::No,
+            trusted: rydshift_ir::call::TrustedCapability::No,
         };
         // The shunt owns the iterator it shunts, which its drop drops what that still holds of.
         let arguments = vec![

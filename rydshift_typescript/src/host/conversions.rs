@@ -27,9 +27,11 @@ impl<'a> TsCodegen<'_, 'a> {
         let ty = ty.peel_references();
         match conversion {
             // A worker's function is named by the module written for it, not handed over.
-            Conversion::Same | Conversion::Unit | Conversion::Future | Conversion::Entry(_) => {
-                value
-            }
+            Conversion::Same
+            | Conversion::Char
+            | Conversion::Unit
+            | Conversion::Future
+            | Conversion::Entry(_) => value,
             Conversion::Token => self.rejected(
                 span,
                 "rydshift: a feature's token is handed to the platform",
@@ -120,6 +122,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let ty = ty.peel_references();
         match conversion {
             Conversion::Same | Conversion::Future => value,
+            Conversion::Char => js.call(self.browser(BrowserFunction::FromChar), [value]),
             // A name has nothing to evaluate; anything else is evaluated for what it does.
             Conversion::Unit if matches!(value, JsExpression::Identifier(_)) => js.undefined(),
             Conversion::Unit => js.sequence([value, js.undefined()]),

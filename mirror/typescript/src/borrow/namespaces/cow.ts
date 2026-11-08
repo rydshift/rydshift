@@ -16,4 +16,5 @@ export {
 	Debug,
 	Display,
 	Default,
+	PartialEqText,
 } from "../cow.ts";

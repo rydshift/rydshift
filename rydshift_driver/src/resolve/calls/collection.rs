@@ -145,7 +145,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_) => return None,
-            StdTraitMethodName::Write(_) => return None,
+            StdTraitMethodName::Write(_) | StdTraitMethodName::IoWrite(_) => return None,
         };
         CollectionKind::of(&self.ty(collection, span)).map(|kind| (kind, collection))
     }

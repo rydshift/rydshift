@@ -146,6 +146,11 @@ export function PartialEqRcIdentity<T>(inner: PartialEq<T>): PartialEq<Rc<T>> {
   };
 }
 
+/** `Rc` equality chosen from the `Eq` fact generic evidence carries. */
+export function PartialEqRcAdaptive<T>(inner: PartialEq<T>): PartialEq<Rc<T>> {
+  return inner.isEq === true ? PartialEqRcIdentity(inner) : PartialEqRc(inner);
+}
+
 export function PartialOrdRc<T>(inner: PartialOrd<T>): PartialOrd<Rc<T>> {
   return forwardPartialOrd(inner, (left, right, compare) => compare(left.value, right.value), "rc");
 }

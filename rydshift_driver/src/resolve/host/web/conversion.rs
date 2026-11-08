@@ -30,9 +30,10 @@ impl<'tcx> Resolver<'tcx> {
             TyKind::Bool | TyKind::Float(_) | TyKind::Str => Conversion::Same,
             TyKind::Int(IntTy::I64) => Conversion::Wide { signed: true },
             TyKind::Uint(UintTy::U64) => Conversion::Wide { signed: false },
-            TyKind::Int(IntTy::I128) | TyKind::Uint(UintTy::U128) | TyKind::Char => {
+            TyKind::Int(IntTy::I128) | TyKind::Uint(UintTy::U128) => {
                 return self.crosses_not(ty, span);
             }
+            TyKind::Char => Conversion::Char,
             TyKind::Int(_) | TyKind::Uint(_) => Conversion::Same,
             TyKind::Ref(_, pointee, ty::Mutability::Not) => {
                 self.converted(*pointee, span, within)?
@@ -260,6 +261,7 @@ fn takes_dictionary(conversion: &Conversion) -> bool {
         Conversion::Detected { value, .. } => takes_dictionary(value),
         Conversion::Arguments { fields, .. } => fields.iter().any(takes_dictionary),
         Conversion::Same
+        | Conversion::Char
         | Conversion::Unit
         | Conversion::Wide { .. }
         | Conversion::Bytes
@@ -324,6 +326,7 @@ pub(super) fn unreceivable(conversion: &Conversion) -> Option<Unreceivable> {
         Conversion::Token => Some(Unreceivable::Token),
         Conversion::Entry(_) => Some(Unreceivable::Closure),
         Conversion::Same
+        | Conversion::Char
         | Conversion::Unit
         | Conversion::Wide { .. }
         | Conversion::Bytes
@@ -351,6 +354,7 @@ pub(super) fn holds_token(conversion: &Conversion) -> bool {
         Conversion::Detected { value, .. } => holds_token(value),
         Conversion::Arguments { fields, .. } => fields.iter().any(holds_token),
         Conversion::Same
+        | Conversion::Char
         | Conversion::Unit
         | Conversion::Wide { .. }
         | Conversion::Bytes
@@ -383,6 +387,7 @@ pub(super) fn holds_arguments(conversion: &Conversion) -> bool {
             arguments, output, ..
         } => arguments.iter().any(holds_arguments) || holds_arguments(output),
         Conversion::Same
+        | Conversion::Char
         | Conversion::Unit
         | Conversion::Wide { .. }
         | Conversion::Bytes

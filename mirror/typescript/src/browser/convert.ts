@@ -70,6 +70,19 @@ export function toBigint(value: number): bigint {
 	return BigInt(value);
 }
 
+/** A platform string containing one Unicode scalar as a Rust `char`. */
+export function fromChar(value: unknown): string {
+	if (typeof value === "string") {
+		const scalar = value.codePointAt(0);
+		if (
+			scalar !== undefined &&
+			(scalar < 0xd800 || scalar > 0xdfff) &&
+			String.fromCodePoint(scalar) === value
+		) return value;
+	}
+	return panic(`the platform gave ${String(value)}, which is no Rust \`char\``);
+}
+
 /** A variant of a string enumeration as the platform's string, of the enumeration's own type. */
 export function toEnumeration<K extends string, V extends string>(value: K, table: Record<K, V>): V {
 	return table[value];

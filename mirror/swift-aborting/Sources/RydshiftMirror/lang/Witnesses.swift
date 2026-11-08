@@ -6,7 +6,22 @@
 /// `fmt::Debug`.
 public protocol DebugWitness {
     associatedtype Value
+    static var isTrustedRandomAccess: Swift.Bool { get }
     static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult
+}
+
+extension DebugWitness {
+    public static var isTrustedRandomAccess: Swift.Bool { false }
+}
+
+/// A debug witness accompanied by Rust's trusted random-access iterator marker.
+public enum TrustedDebug<Held: DebugWitness>: DebugWitness {
+    public typealias Value = Held.Value
+    public static var isTrustedRandomAccess: Swift.Bool { true }
+
+    public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
+        Held.fmt(value, formatter)
+    }
 }
 
 /// `fmt::Display`.
@@ -82,6 +97,12 @@ public protocol UpperExpWitness {
     static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult
 }
 
+/// `fmt::Pointer`.
+public protocol PointerWitness {
+    associatedtype Value
+    static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult
+}
+
 /// `Clone`.
 public protocol CloneWitness {
     associatedtype Value
@@ -104,14 +125,32 @@ extension CloneWitness {
 public protocol PartialEqWitness {
     associatedtype Value
     associatedtype Other
+    static var isEq: Swift.Bool { get }
     static func eq(_ value: Value, _ other: Other, at location: Location) -> Swift.Bool
     static func ne(_ value: Value, _ other: Other) -> Swift.Bool
 }
 
 extension PartialEqWitness {
+    public static var isEq: Swift.Bool { false }
+
     /// `PartialEq::ne`, which is `!eq` unless an impl writes its own.
     public static func ne(_ value: Value, _ other: Other) -> Swift.Bool {
         !(eq(value, other, at: StdLocations.current.library.partialEqNeEq))
+    }
+}
+
+/// A `PartialEq` witness accompanied by Rust's marker-trait fact that the same type is `Eq`.
+public enum EqPartialEq<Held: PartialEqWitness>: PartialEqWitness {
+    public typealias Value = Held.Value
+    public typealias Other = Held.Other
+    public static var isEq: Swift.Bool { true }
+
+    public static func eq(_ value: Value, _ other: Other, at location: Location) -> Swift.Bool {
+        Held.eq(value, other, at: location)
+    }
+
+    public static func ne(_ value: Value, _ other: Other) -> Swift.Bool {
+        Held.ne(value, other)
     }
 }
 

@@ -11,7 +11,9 @@ use rustc_middle::ty::{
     GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt, TypingEnv,
 };
 use rustc_span::Span;
-use rydshift_ir::call::{Proof, ProofSource, TraitId, TypeIdentity};
+use rydshift_ir::call::{
+    EqCapability, Proof, ProofSource, TraitId, TrustedCapability, TypeIdentity,
+};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_type::StdIterator;
@@ -114,7 +116,6 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     nested = building;
                     layouts = sorted;
                 }
-                nested.extend(self.identity_proof(selected, span));
                 let made = self.made_iterator_proof(selected, &nested, span);
                 nested.extend(made);
                 supertraits = self.supertrait_proofs(selected, span);
@@ -163,6 +164,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         };
         // The standard library's `Any` of a type is its identity, rustc's `TypeId` of it, which
         // generic code is handed by its callers.
+        let trusted = self.trusted_capability(selected, trait_ref.trait_id);
         let source = match source {
             ProofSource::Standard | ProofSource::Builtin
                 if trait_ref.trait_id == TraitId::Std(StdTrait::Any) =>
@@ -186,12 +188,23 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                         trait_ref.self_ty,
                         Type::Std(StdType::Iterated(StdIterator::Zip), _)
                     )
-                    && self.zip_written_alone(selected, span) =>
+                    && trusted == TrustedCapability::Yes =>
             {
                 ProofSource::OpaqueZip
             }
             source => source,
         };
+        // The standard library's `fmt::Pointer` writes where a value is in memory, which no
+        // value of the translated program has.
+        if trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Pointer))
+            && matches!(source, ProofSource::Standard | ProofSource::Builtin)
+        {
+            self.resolver.error(
+                span,
+                "rydshift: the standard library's `fmt::Pointer` writes the address of a value, which no value of the translated program has",
+            );
+        }
+        let eq = self.eq_capability(selected, trait_ref.trait_id);
         Proof {
             trait_ref,
             source,
@@ -200,6 +213,8 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             nested,
             supertraits,
             layouts,
+            eq,
+            trusted,
         }
     }
 
@@ -307,6 +322,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     | StdTrait::Hash
                     | StdTrait::Hasher
                     | StdTrait::FmtWrite
+                    | StdTrait::IoWrite
                     | StdTrait::BuildHasher
                     | StdTrait::Default
                     | StdTrait::Iterator
@@ -373,6 +389,8 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 nested: Vec::new(),
                 supertraits: Vec::new(),
                 layouts: None,
+                eq: EqCapability::No,
+                trusted: TrustedCapability::No,
             };
         };
         self.selected_proof(

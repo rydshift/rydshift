@@ -4,8 +4,7 @@
 pub(super) mod standard;
 
 use rydshift_ir::adt::{AdtKind, Variant};
-use rydshift_ir::call::Proof;
-use rydshift_ir::expression::Expression;
+use rydshift_ir::expression::{Destructor, Expression};
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -92,7 +91,7 @@ impl<'ir> Lowering<'ir, '_> {
         VariantOf { symbol, variant }: VariantOf,
         fields: &'ir [(usize, Expression)],
         base: Option<&'ir Expression>,
-        destructor: &'ir [Proof],
+        destructor: &'ir Option<Destructor>,
         made: &'ir Expression,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -142,7 +141,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn constructor_value(
         &mut self,
         variant: VariantOf,
-        destructor: &[Proof],
+        destructor: &Option<Destructor>,
         ty: &Type,
         span: SpanId,
     ) -> Option<SwiftExpression> {

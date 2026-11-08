@@ -231,7 +231,7 @@ fn part_generics(parts: usize, wanted: Wanted) -> Vec<Generic> {
 }
 
 /// What a layout's enum gives: its runtime layout, whether it is `Copy` and `Freeze`, its name,
-/// and its identity, which a composed layout has none of.
+/// and its static identity, when it has one.
 struct LayoutMembers {
     rust: Expression,
     copy: Expression,
@@ -288,6 +288,30 @@ fn discriminant_layout(layout: &DiscriminantLayout) -> Expression {
     ])
 }
 
+/// A process-local identity of this composed generic layout kind.
+fn composed_type_id() -> Expression {
+    let identity = Expression::path("Swift", &["ObjectIdentifier"]).call(vec![
+        Expression::Metatype(Type::Named {
+            path: vec!["Self".to_owned()],
+            arguments: Vec::new(),
+        }),
+    ]);
+    let address = Expression::TypeName(Type::named("Swift", &["UInt"])).call_with(vec![
+        labelled("bitPattern", identity),
+    ]);
+    let low = Expression::TypeName(Type::named("Swift", &["UInt64"])).call(vec![address]);
+    Expression::TypeName(Runtime::TypeId.ty(Vec::new())).call_with(vec![
+        labelled("low", low),
+        labelled(
+            "high",
+            Expression::Literal(Literal::Integer {
+                magnitude: 0,
+                negative: false,
+            }),
+        ),
+    ])
+}
+
 /// The caseless enum `name` of a layout, generic at `generics` where it is composed.
 fn layout_enum(name: String, generics: Vec<Generic>, members: LayoutMembers) -> Declaration {
     let returning = |value: Expression| vec![Statement::Return(Some(value))];
@@ -334,16 +358,9 @@ fn layout_enum(name: String, generics: Vec<Generic>, members: LayoutMembers) -> 
                 throws: None,
                 output: Runtime::TypeId.ty(Vec::new()),
                 requirements: Vec::new(),
-                // A type whose identity generic code names is handed whole, never composed.
                 body: Some(match members.identity {
                     Some(identity) => returning(type_id_value(identity)),
-                    None => vec![Statement::Expression(
-                        Expression::path("Swift", &["fatalError"]).call(vec![Expression::Literal(
-                            Literal::String(
-                                "rydshift: a composed layout has no identity".to_owned(),
-                            ),
-                        )]),
-                    )],
+                    None => returning(composed_type_id()),
                 }),
             }),
         ],

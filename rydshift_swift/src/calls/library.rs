@@ -1,5 +1,5 @@
 //! The standard library's functions that the resolver has nothing to decide about, each the
-//! runtime's: a static or a method of one of its types.
+//! runtime's: a static or a method of one of its types, including the current process identity.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -37,6 +37,9 @@ impl<'ir> Lowering<'ir, '_> {
             // `thread::panicking`: whether a destructor a panic unwinds through runs.
             LibraryFunction::ThreadPanicking => {
                 return Some(Runtime::Panics.value().member("panicking"));
+            }
+            LibraryFunction::ProcessId => {
+                return Some(Runtime::Process.value().member("id").call(Vec::new()));
             }
             LibraryFunction::DefaultHasherNew => {
                 return Some(Runtime::DefaultHasher.value().call(Vec::new()));
@@ -197,15 +200,6 @@ impl<'ir> Lowering<'ir, '_> {
                 let value = self.one(arguments, span, out)?;
                 return self.result_items(value, &result.ty, false, span, out);
             }
-            // A `Cow` of `str` is the `String` it owns or made of what it borrowed, which
-            // `into_owned` gives and a `&mut` of which `to_mut` is.
-            LibraryFunction::CowIntoOwned | LibraryFunction::CowToMut
-                if arguments.first().is_some_and(|cow| {
-                    matches!(cow.ty.peel_references(), Type::Std(StdType::String, _))
-                }) =>
-            {
-                return self.one(arguments, span, out);
-            }
             // `into_owned` and `to_mut` of a `Cow`, handed the `ToOwned` of what it borrows; a
             // `&mut` of an object of the runtime's that `to_mut` gives is the object.
             LibraryFunction::CowIntoOwned => {
@@ -267,8 +261,18 @@ impl<'ir> Lowering<'ir, '_> {
             LibraryFunction::StringFromUtf8 => {
                 (Called::Made(Runtime::RustString, "fromUtf8"), Panics::Never)
             }
+            LibraryFunction::StringFromUtf8Unchecked => (
+                Called::Made(Runtime::RustString, "fromUtf8Unchecked"),
+                Panics::Never,
+            ),
             LibraryFunction::StrFromUtf8 => (Called::Made(Runtime::Str, "fromUtf8"), Panics::Never),
+            LibraryFunction::StrFromUtf8Unchecked => (
+                Called::Made(Runtime::Str, "fromUtf8Unchecked"),
+                Panics::Never,
+            ),
             LibraryFunction::Utf8ErrorValidUpTo => (Called::Method("validUpTo"), Panics::Never),
+            LibraryFunction::IpAddrIsIpv4 => (Called::Method("isIpv4"), Panics::Never),
+            LibraryFunction::IpAddrIsIpv6 => (Called::Method("isIpv6"), Panics::Never),
             LibraryFunction::Utf8ErrorErrorLen => (Called::Method("errorLen"), Panics::Never),
             LibraryFunction::FromUtf8ErrorUtf8Error => (Called::Method("utf8Error"), Panics::Never),
             LibraryFunction::StringIntoBytes | LibraryFunction::FromUtf8ErrorIntoBytes => {
@@ -337,6 +341,7 @@ impl<'ir> Lowering<'ir, '_> {
                 return Some(self.one(arguments, span, out)?.member("isPoisoned"));
             }
             // A size of zero panics.
+            LibraryFunction::SliceChunksExactMut => (Called::Method("chunksExactMut"), Panics::May),
             LibraryFunction::SliceChunksMut => (Called::Method("chunksMut"), Panics::May),
             LibraryFunction::MutexIntoInner | LibraryFunction::PoisonErrorIntoInner => {
                 (Called::Method("intoInner"), Panics::Never)

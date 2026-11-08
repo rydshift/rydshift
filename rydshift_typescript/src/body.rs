@@ -293,6 +293,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.let_binding(*local, initializer.as_deref());
                 }
                 Pattern::Wildcard
+                | Pattern::Never
                 | Pattern::Literal { .. }
                 | Pattern::Range { .. }
                 | Pattern::Or { .. } => {

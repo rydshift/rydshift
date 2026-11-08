@@ -167,8 +167,7 @@ impl<'tcx> Resolver<'tcx> {
 
     /// Reports the functions that need what nothing hands them, where it decides what they do:
     /// a method of a trait's impl whose needs are built from its impl's parameters and its own
-    /// both, or from its own where its trait's crate requires them of no call, and a destructor,
-    /// which drop glue calls.
+    /// both, or from its own where its trait's crate requires them of no call.
     pub(super) fn reject_unhanded(
         &self,
         records: &[Record<'tcx>],
@@ -176,22 +175,14 @@ impl<'tcx> Resolver<'tcx> {
         requirements: &Needs<'tcx>,
     ) {
         let tcx = self.tcx;
-        let destructor = tcx.lang_items().drop_trait();
         for record in records {
-            let dropping = tcx.impl_opt_trait_id(record.implementation) == destructor;
             for member in &record.members {
                 if !member.function.is_local() {
                     continue;
                 }
                 let needed = needs.get(&member.function).map_or(&[][..], Vec::as_slice);
                 let parent = tcx.generics_of(member.function).parent_count;
-                if dropping && needed.iter().any(|need| need.kind.hard()) {
-                    self.error_in(
-                        member.function,
-                        tcx.def_span(member.function),
-                        "rydshift: a destructor that sorts values of types built from its type's parameters is not generated: drop glue hands it no layouts",
-                    );
-                } else if let Some(own) = needed.iter().find(|need| {
+                if let Some(own) = needed.iter().find(|need| {
                     need.kind.hard()
                         && !below(need.ty, parent)
                         && self

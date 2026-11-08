@@ -24,18 +24,28 @@ fn try_type(ty: &Type) -> Option<(TryType, Option<&Type>)> {
     if *std_type == StdType::Result {
         return Some((TryType::Result, arguments.get(1)));
     }
+    if *std_type == StdType::ControlFlow {
+        return Some((TryType::ControlFlow, arguments.get(1)));
+    }
     if *std_type != StdType::Poll {
         return None;
     }
     match try_type(arguments.first()?)? {
         (TryType::Result, error) => Some((TryType::PollResult, error)),
+        (TryType::ControlFlow, _) => None,
         (TryType::Option, _) => {
             let Some(Type::Std(StdType::Option, held)) = arguments.first() else {
                 return None;
             };
             match try_type(held.first()?)? {
                 (TryType::Result, error) => Some((TryType::PollOptionResult, error)),
-                (TryType::Option | TryType::PollResult | TryType::PollOptionResult, _) => None,
+                (
+                    TryType::Option
+                    | TryType::ControlFlow
+                    | TryType::PollResult
+                    | TryType::PollOptionResult,
+                    _,
+                ) => None,
             }
         }
         (TryType::PollResult | TryType::PollOptionResult, _) => None,
@@ -76,7 +86,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     [js.ident(&name)],
                 )
             }
-            TryType::Result => {
+            TryType::Result | TryType::ControlFlow => {
                 let failed = js.not(js.member(js.ident(&name), ResultField::Ok.as_str()));
                 let error = js.member(js.ident(&name), ResultField::Error.as_str());
                 let residual = self.residual(error, returns, error_conversion, span);
@@ -144,7 +154,9 @@ impl<'a> TsCodegen<'_, 'a> {
             None => error,
         };
         match returns {
-            TryType::Result => js.call(self.runtime(RuntimeValue::Err), [error]),
+            TryType::Result | TryType::ControlFlow => {
+                js.call(self.runtime(RuntimeValue::Err), [error])
+            }
             TryType::PollResult => js.call(
                 self.runtime_member(RuntimeValue::Poll, PollMethod::ReadyErr.as_str()),
                 [error],

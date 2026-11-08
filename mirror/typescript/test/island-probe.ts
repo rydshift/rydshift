@@ -16,14 +16,19 @@ export async function probe(): Promise<Island> {
 }
 
 /** What the program writes to its two streams while `run` runs. */
+/** What the runtime handed a stream: its text, or its bytes as UTF-8. */
+export function decoded(text: string | Uint8Array): string {
+	return typeof text === "string" ? text : new TextDecoder().decode(text);
+}
+
 export function written(run: () => void): { output: string; errors: string } {
 	const streams = { output: "", errors: "" };
 	const output = vi.spyOn(process.stdout, "write").mockImplementation((text) => {
-		streams.output += String(text);
+		streams.output += decoded(text);
 		return true;
 	});
 	const errors = vi.spyOn(process.stderr, "write").mockImplementation((text) => {
-		streams.errors += String(text);
+		streams.errors += decoded(text);
 		return true;
 	});
 	try {

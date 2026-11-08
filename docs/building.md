@@ -152,7 +152,8 @@ the standard library for the island's target is compiled once.
 A library crate's root module is `<dir>/index.ts` and its module `a::b` is `<dir>/a/b.ts`.
 A binary crate's is `<dir>/bin/<name>.ts`, which ends by running `main` through the runtime's
 `Process`, with its modules under `<dir>/bin/<name>/`. A dependency's modules are laid out as a
-library's under `<dir>/deps/<crate>-<version>/`. A library's top-level module whose name,
+library's under `<dir>/deps/<crate>-<version>-<stable-crate-key>/`, so two instances of one
+package version from different sources or feature graphs stay apart. A library's top-level module whose name,
 without its trailing underscores, is `index`, `bin` or `deps` takes one more underscore
 (`rydshift_typescript/src/paths.rs`), so nothing two crates write is the same file. The runner
 finds a module's file by the layout the back end describes (`rydshift_ir`'s
@@ -174,9 +175,10 @@ IR and generates nothing; what cannot be translated in it is kept with the item 
 (`resolve/deferred.rs`), and an item that uses one fails with it. Each crate of the package
 writes what it reaches of its dependencies (`RYDSHIFT_REACH`), and once cargo is done the
 driver follows that through the dependencies' IR and generates what is reached, and nothing
-else, into `deps/` (`driver/dependencies.rs`). A crate of the package that uses an item of a
-dependency that cannot be translated is rejected there, with the dependency's diagnostics as
-notes. An item with a platform's attribute (`rydshift_tool::web`) is the platform's, whatever crate
+else, into `deps/` (`driver/dependencies.rs`). A supported standard operation remains ordinary
+retained IR when it is called in a dependency, including when another dependency item calls it.
+A crate of the package that uses an item of a dependency that cannot be translated is rejected
+there, with the dependency's diagnostics as notes. An item with a platform's attribute (`rydshift_tool::web`) is the platform's, whatever crate
 declares it: a call of it is the platform's operation wherever it is, and an error where the
 back end does not reach the platform. Cargo
 keeps a dependency it compiled for as long as its source is the same, so the analysis under

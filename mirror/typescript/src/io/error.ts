@@ -3,6 +3,7 @@ import { writeStrFormatter } from "../fmt/fmt.ts";
 import type { Dyn, ErrorVtable } from "../lang/index.ts";
 import type { Debug as DebugRecord, Display as DisplayRecord } from "../lang/traits.ts";
 import { some } from "../option/option.ts";
+import { DebugStr } from "../str/records.ts";
 import type { Option } from "../option/index.ts";
 
 export type ErrorKind =
@@ -18,6 +19,7 @@ export type ErrorKind =
 
 type Repr =
 	| { readonly tag: "Kind"; readonly kind: ErrorKind }
+	| { readonly tag: "SimpleMessage"; readonly kind: ErrorKind; readonly message: string }
 	| { readonly tag: "Custom"; readonly kind: ErrorKind; readonly error: Dyn<ErrorVtable> };
 
 export class IoError {
@@ -43,6 +45,10 @@ const descriptions: Readonly<Record<ErrorKind, string>> = {
 };
 
 export function fromKind(kind: ErrorKind): IoError { return new IoError({ tag: "Kind", kind }); }
+/** `Error::WRITE_ALL_EOF`, what `write_all` gives where a write takes nothing. */
+export function writeAllEof(): IoError {
+	return new IoError({ tag: "SimpleMessage", kind: "WriteZero", message: "failed to write whole buffer" });
+}
 export function newError(kind: ErrorKind, error: Dyn<ErrorVtable>): IoError {
 	return new IoError({ tag: "Custom", kind, error });
 }
@@ -67,6 +73,14 @@ export const Debug: DebugRecord<IoError> = {
 		if (repr.tag === "Kind") {
 			return finishDebugTuple(fieldDebugTuple(debugTuple(formatter, "Kind"), repr.kind, ErrorKindDebug));
 		}
+		if (repr.tag === "SimpleMessage") {
+			return finishDebugStruct(
+				fieldDebugStruct(
+					fieldDebugStruct(debugStruct(formatter, "Error"), "kind", repr.kind, ErrorKindDebug),
+					"message", repr.message, DebugStr,
+				),
+			);
+		}
 		return finishDebugStruct(
 			fieldDebugStruct(
 				fieldDebugStruct(debugStruct(formatter, "Custom"), "kind", repr.kind, ErrorKindDebug),
@@ -76,8 +90,11 @@ export const Debug: DebugRecord<IoError> = {
 	},
 };
 export const Display: DisplayRecord<IoError> = {
-	fmt: (value, formatter) => value.repr.tag === "Custom"
-		? value.repr.error.vtable.Display.fmt(value.repr.error.data, formatter)
-		: ErrorKindDisplay.fmt(value.repr.kind, formatter),
+	fmt: (value, formatter) => {
+		const repr = value.repr;
+		if (repr.tag === "Custom") return repr.error.vtable.Display.fmt(repr.error.data, formatter);
+		if (repr.tag === "SimpleMessage") return writeStrFormatter(formatter, repr.message);
+		return ErrorKindDisplay.fmt(repr.kind, formatter);
+	},
 };
 export const Error = { source };

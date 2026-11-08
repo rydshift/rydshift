@@ -6,10 +6,12 @@ use rydshift_ir::call::{Call, Proof, ProofSource, RangeBoundsMethod, StdTraitMet
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::Written;
+use rydshift_ir::std_item::io::IoWriteMethod;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 
 use crate::body::Lowering;
+use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::changed_in_place;
 
@@ -51,6 +53,10 @@ fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str> {
         StdTraitMethodName::Write(Written::Arguments) => "writeFmt",
         StdTraitMethodName::Write(Written::Text) => "writeStr",
         StdTraitMethodName::Write(Written::Char) => "writeChar",
+        StdTraitMethodName::IoWrite(IoWriteMethod::Write) => "write",
+        StdTraitMethodName::IoWrite(IoWriteMethod::WriteAll) => "writeAll",
+        StdTraitMethodName::IoWrite(IoWriteMethod::WriteFmt) => "writeFmt",
+        StdTraitMethodName::IoWrite(IoWriteMethod::Flush) => "flush",
         StdTraitMethodName::RangeBounds(RangeBoundsMethod::StartBound) => "startBound",
         StdTraitMethodName::RangeBounds(RangeBoundsMethod::EndBound) => "endBound",
         StdTraitMethodName::RangeBounds(RangeBoundsMethod::Contains) => "contains",
@@ -88,6 +94,7 @@ fn takes_iterated(method: StdTraitMethodName) -> bool {
         | StdTraitMethodName::Source
         | StdTraitMethodName::Hasher(_)
         | StdTraitMethodName::Write(_)
+        | StdTraitMethodName::IoWrite(_)
         | StdTraitMethodName::RangeBounds(_) => false,
     }
 }
@@ -160,6 +167,9 @@ impl<'ir> Lowering<'ir, '_> {
         {
             self.caller_consumed = true;
             (from, "tryFrom")
+        } else if matches!(method, StdTraitMethodName::IoWrite(_)) {
+            // An `io::Write` of the standard library's is its runtime witness.
+            (proof, name)
         } else if matches!(method, StdTraitMethodName::Write(_))
             && let Some(writing) = proof
                 .nested
@@ -170,7 +180,17 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             return Some(None);
         };
+        // A witness takes its writer as a `MutRef`, and a `&mut` of an object of the runtime's is
+        // the object.
+        let in_place_writer = matches!(method, StdTraitMethodName::IoWrite(_))
+            && call.type_arguments.first().is_some_and(changed_in_place);
         let mut values = self.operands(arguments.iter(), out)?;
+        if in_place_writer && let Some(writer) = values.first_mut() {
+            *writer = Runtime::MutRef
+                .value()
+                .member("of")
+                .call(vec![writer.clone()]);
+        }
         if forwarded_write && let Some(writer) = values.first_mut() {
             *writer = writer.clone().member("value");
         }

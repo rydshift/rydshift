@@ -49,8 +49,14 @@ environment: rydshift: {} cannot be on the library path: {error}
 internal: rydshift: `Location::caller` reached ordinary unwind lowering
 internal: rydshift: `Location::caller` without its caller location
 internal: rydshift: `Ord::clamp` without its caller location
+internal: rydshift: `deref` of a `Cow` without the `ToOwned` it borrows by
 internal: rydshift: a `#[track_caller]` function as a value without its caller location
 internal: rydshift: a `NonZero` without the integer it holds
+internal: rydshift: a `Zip` iterator's `Debug` without its pair of item types
+internal: rydshift: a `Zip` iterator's `Debug` without both item types
+internal: rydshift: a method of `Cow` called on no `Cow`
+internal: rydshift: a mutable borrow of an object of the runtime's that takes nothing back in place was lent to an island
+internal: rydshift: a value with a kept destructor has no captured values
 internal: rydshift: a collection made without the layout it grows by
 internal: rydshift: a hash map built without the layout it grows by
 internal: rydshift: a dynamic layout query without its value
@@ -79,6 +85,7 @@ internal: rydshift: `array::from_fn` making what is no array
 internal: rydshift: `array::from_fn` without its closure
 internal: rydshift: a composed layout that reads what is none of its parts
 internal: rydshift: a composed layout that may be missing read for more than its size
+internal: rydshift: the layouts this item hands on grow without end, as those of a function that calls itself at ever larger types do
 internal: rydshift: a type's name with a hole of no part
 internal: rydshift: a compound assignment by an operator of `NonZero` without the place it assigns
 internal: rydshift: a function of `NonZero` without its integer
@@ -128,7 +135,6 @@ internal: rydshift: `into_iter` without what it is of
 internal: rydshift: `join` without its separator
 internal: rydshift: `join` without the `Clone` it clones by
 internal: rydshift: `min` or `max` of an iterator whose items are not known here
-internal: rydshift: `into_owned` without its `Cow`
 internal: rydshift: `to_vec` without the `Clone` it clones by
 internal: rydshift: a `Debug` of a struct without its formatter
 internal: rydshift: a `Debug` of a tuple without its formatter
@@ -268,9 +274,9 @@ internal: rydshift: a value that is not one value of the machine was selected to
 internal: rydshift: a vtable record cannot be used without its trait-object receiver
 internal: rydshift: a write of other than one value to its writer
 internal: rydshift: a write through a shared reference
-internal: rydshift: a write through a borrow without its writer's
 internal: rydshift: a write was handed nothing to write
 internal: rydshift: a write without its operands
+internal: rydshift: a write without its writer
 internal: rydshift: a write without its writer and value
 internal: rydshift: an Apple binding's value is of a type the crate does not declare
 internal: rydshift: an `Any` proof without its type's identity
@@ -766,8 +772,7 @@ internal: rydshift: a sum or a product by an impl without the items it takes
 internal: rydshift: a sum or a product into an option or a result of items that are neither
 internal: rydshift: a call of what meets a trait's method without the layouts the method's calls hand
 internal: rydshift: a layout a call of a trait's method hands, read where nothing meets the method
-environment: rydshift: the standard library has no `TrustedRandomAccessNoCoerce`, which a `Zip`'s `Debug` asks of its iterators
-internal: rydshift: a composed layout has no identity
+internal: rydshift: what this calls is handed whole the layout of a type with `{written}` in it, which a crate that calls it cannot rebuild to hand on
 internal: rydshift: `mem::discriminant` without its type layout
 internal: rydshift: the TypeScript back end does not translate {}
 internal: rydshift: the Swift back end does not translate a cast of this type

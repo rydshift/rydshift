@@ -213,14 +213,12 @@ impl<'a> TsCodegen<'_, 'a> {
             function,
             LibraryFunction::StringWithCapacity
                 | LibraryFunction::StringFromUtf8
+                | LibraryFunction::StringFromUtf8Unchecked
                 | LibraryFunction::StringFromUtf8Lossy
                 | LibraryFunction::StringIntoBytes
                 | LibraryFunction::StrReplacen
         ) {
             ObjectStringLibrary::Makes
-        } else if function == LibraryFunction::CowIntoOwned {
-            // A `Cow` of `str` is the `String` its `into_owned` makes.
-            ObjectStringLibrary::Itself
         } else {
             ObjectStringLibrary::Unchanged
         }
@@ -402,8 +400,6 @@ pub(crate) enum ObjectStringLibrary {
     Unchanged,
     /// It makes or takes a `String`: the `RustString` function of its name.
     Makes,
-    /// `into_owned` of a `Cow` of `str`, which is the string.
-    Itself,
 }
 
 /// Whether `ty` is a `String`, or a shared reference to one.

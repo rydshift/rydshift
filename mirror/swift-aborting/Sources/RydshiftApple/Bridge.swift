@@ -2,9 +2,28 @@
 import Foundation
 import RydshiftMirror
 
+/// Returns a platform character for the binding parity fixture.
+public func bridgedCharacter(_ value: Character) -> Character {
+    value
+}
+
 /// How a value crosses between its Rust representation and Swift's, as each conversion of an
 /// Apple binding crosses it. Text and bytes are copied each way; a count is checked.
 public enum Bridge {
+    /// A Rust `char` as Swift's character.
+    public static func platformChar(_ value: Unicode.Scalar) -> Character {
+        Character(value)
+    }
+
+    /// A Swift character as Rust's `char`, where it consists of one Unicode scalar.
+    public static func rustChar(_ value: Character) -> Unicode.Scalar {
+        let scalars = value.unicodeScalars
+        guard scalars.count == 1, let scalar = scalars.first else {
+            fatalError("rydshift: the platform gave a character made of \(scalars.count) Unicode scalars for a Rust `char`")
+        }
+        return scalar
+    }
+
     /// A `usize` the program hands a framework, which counts in `Int`: one past it panics where
     /// the binding is called.
     public static func platformCount(_ count: UInt, at location: Location) -> Int {

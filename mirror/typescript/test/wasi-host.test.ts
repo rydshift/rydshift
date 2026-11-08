@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type Host, wasiHost } from "../src/island/wasi.ts";
+import { decoded } from "./island-probe.ts";
 
 const MODULE = "wasi_snapshot_preview1";
 // The error numbers of WASI the host answers with.
@@ -84,11 +85,11 @@ function streams(): { output: () => string; errors: () => string } {
 	let output = "";
 	let errors = "";
 	vi.spyOn(process.stdout, "write").mockImplementation((text) => {
-		output += String(text);
+		output += decoded(text);
 		return true;
 	});
 	vi.spyOn(process.stderr, "write").mockImplementation((text) => {
-		errors += String(text);
+		errors += decoded(text);
 		return true;
 	});
 	return { output: () => output, errors: () => errors };

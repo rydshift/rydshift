@@ -64,6 +64,11 @@ extension Str {
         return .ok(Str(bytes: bytes))
     }
 
+    /// `str::from_utf8_unchecked`, whose caller guarantees valid UTF-8.
+    public static func fromUtf8Unchecked(_ bytes: ArraySlice<UInt8>) -> Str {
+        Str(bytes: bytes)
+    }
+
     /// Where `bytes` stop being UTF-8, or none where they are.
     static func utf8Error(_ bytes: ArraySlice<UInt8>) -> Utf8Error? {
         let start = bytes.startIndex

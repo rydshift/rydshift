@@ -123,6 +123,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.conditional(operation, token, js.null())
             }
             Conversion::Same
+            | Conversion::Char
             | Conversion::Unit
             | Conversion::Wide { .. }
             | Conversion::Optional(_)

@@ -128,7 +128,6 @@ impl Text {
 
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "character(at:)"))]
     pub fn character(&self, index: usize) -> char {
-    //~^ ERROR rydshift: a value of `char` does not cross to the platform
         let _ = index;
         match self.absent {}
     }

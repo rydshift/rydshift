@@ -90,6 +90,7 @@ fn pattern_expressions(pattern: &mut Pattern, visit: &mut dyn FnMut(&mut Express
             pattern_expressions(pattern, visit);
         }
         Pattern::Wildcard
+        | Pattern::Never
         | Pattern::Binding { .. }
         | Pattern::Literal { .. }
         | Pattern::Range { .. } => {}

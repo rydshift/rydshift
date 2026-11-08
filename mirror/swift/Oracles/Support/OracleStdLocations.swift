@@ -179,7 +179,9 @@ public func oracleStdLocationsTable() -> StdLocations {
             stringFormat: oraclePanicLocation,
             stringDisplay: oraclePanicLocation,
             debugStructFieldsFinish: oraclePanicLocation,
-            printFormatterError: oraclePanicLocation),
+            printFormatterError: oraclePanicLocation,
+            ioWriteAllSlice: oraclePanicLocation,
+            ioWriteFmtFormatterError: oraclePanicLocation),
         library: LibraryLocations(
             integerPowI8Overflow: oraclePanicLocation,
             integerPowI16Overflow: oraclePanicLocation,

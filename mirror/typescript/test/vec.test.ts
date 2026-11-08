@@ -76,6 +76,17 @@ describe("Vec mutations", () => {
     expect(values).toEqual([1, 4, 9, 2]);
   });
 
+  it("keeps exact mutable chunks attached and omits the short tail", () => {
+    const values = [1, 2, 3, 4, 5];
+    const chunks = Vec.chunksExactMut(values, 2);
+    expect(chunks.len()).toBe(2);
+    Vec.setIndex(unwrapSome(chunks.nextBack()), 0, 9);
+    Vec.setIndex(unwrapSome(chunks.next()), 1, 8);
+    expect(chunks.next()).toBe(null);
+    expect(values).toEqual([1, 8, 9, 4, 5]);
+    expect(() => Vec.chunksExactMut(values, 0)).toThrow("chunk size must be non-zero");
+  });
+
   it("returns mutable places for value-like elements", () => {
     const values = [2, 4];
     unwrapSome(Vec.getMut(values, 1)).v = 7;

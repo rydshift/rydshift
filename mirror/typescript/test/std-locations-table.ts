@@ -182,6 +182,8 @@ export const TEST_STD_LOCATIONS: StdLocations = {
 		stringDisplay: TEST_LOCATION,
 		debugStructFieldsFinish: TEST_LOCATION,
 		printFormatterError: TEST_LOCATION,
+		ioWriteAllSlice: TEST_LOCATION,
+		ioWriteFmtFormatterError: TEST_LOCATION,
 	},
 	library: {
 		integerPowI8Overflow: TEST_LOCATION,

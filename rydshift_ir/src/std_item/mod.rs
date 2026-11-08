@@ -170,6 +170,8 @@ pub enum StdType {
     MaybeUninit,
     /// `mem::ManuallyDrop`: the value it holds, whose drop glue never runs.
     ManuallyDrop,
+    /// `mem::Assume`, the four guarantees of a transmutation query.
+    Assume,
     /// `process::ExitCode`, the status a `main` ends the process with.
     ExitCode,
     /// `core::fmt::Arguments`, the value `format_args!` builds.
@@ -192,6 +194,8 @@ pub enum StdType {
     ParseFloatError,
     ParseBoolError,
     ParseCharError,
+    /// `num::FpCategory`, held by its variant's name.
+    FpCategory,
     Ordering,
     /// `fmt::Alignment`.
     Alignment,
@@ -205,10 +209,11 @@ pub enum StdType {
     Context,
     Waker,
     Poll,
+    /// `core::ops::ControlFlow<B, C>`, the result of branching a `Try` value.
+    ControlFlow,
     /// `core::ops::Bound`, one end of a range.
     Bound,
-    /// `alloc::borrow::Cow` of anything but `str`, which is its text: its arguments are the type
-    /// it borrows and the type that owns one.
+    /// `alloc::borrow::Cow`: its arguments are the type it borrows and the type that owns one.
     Cow,
     /// The runtime's range a value the standard library takes as `impl RangeBounds<T>` is made:
     /// a type of the IR's alone, whose argument is `T`.
@@ -310,6 +315,20 @@ pub enum StdType {
     IoError,
     /// `io::ErrorKind`, held by its variant's name.
     IoErrorKind,
+    /// `io::Stdout`, a handle of standard output.
+    Stdout,
+    /// `io::StdoutLock`, standard output's reentrant lock, released as it is dropped.
+    StdoutLock,
+    /// `io::Stderr`, a handle of standard error.
+    Stderr,
+    /// `io::StderrLock`, standard error's reentrant lock, released as it is dropped.
+    StderrLock,
+    /// `net::IpAddr`, either a version-four or version-six address.
+    IpAddr,
+    /// `net::Ipv4Addr`, held as its 32 network-order bits.
+    Ipv4Addr,
+    /// `net::Ipv6Addr`, held as its 128 network-order bits.
+    Ipv6Addr,
     /// `panic::PanicHookInfo`, what the hook is told of a panic.
     PanicHookInfo,
     /// `panic::Location`, where in the source a panic is.
@@ -335,12 +354,22 @@ pub enum StdTrait {
     Hasher,
     /// `fmt::Write`: formatted text written into a program's value.
     FmtWrite,
+    /// `io::Write`: bytes written to a sink that may take fewer than it is handed, or fail.
+    IoWrite,
     /// `BuildHasher`: what a hash map makes its hashers with.
     BuildHasher,
     Default,
     StructuralPartialEq,
     TrivialClone,
     Iterator,
+    /// `Freeze`: values that have no interior mutability behind a shared reference.
+    Freeze,
+    /// `Tuple`: the compiler-known set of tuple types.
+    Tuple,
+    /// `FusedIterator`: once it returns `None`, every later `next` returns `None` too.
+    FusedIterator,
+    /// `TrustedLen`: an iterator whose exact size hint is trusted by the standard library.
+    TrustedLen,
     Sized,
     MetaSized,
     /// The trait that overloads a binary operator: `Add`, `BitAnd`.
@@ -362,6 +391,8 @@ pub enum StdTrait {
     FromIterator,
     Drop,
     Future,
+    Try,
+    FromResidual,
     Fn,
     FnMut,
     FnOnce,

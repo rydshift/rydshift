@@ -56,16 +56,33 @@ impl<'a> TsCodegen<'_, 'a> {
         )]))
     }
 
-    /// The record of a standard impl of `ToOwned`, with the glue of what it makes where that
-    /// needs dropping.
+    /// The record of a standard impl of `ToOwned`, with the `Borrow` of what it makes as the
+    /// impl's `Self`, and the glue of what it makes where that needs dropping.
     pub(crate) fn owned_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         let parameter = RecordParameter::Value.as_str();
         let owned = self.owned(self.js.ident(parameter), bound, span)?;
-        let mut members = vec![(
-            TraitMethod::ToOwned.as_str().to_string(),
-            self.js.arrow_expr(vec![self.value_parameter(bound)], owned),
-        )];
-        let glue = self.drop_function(&owned_type(&bound.trait_ref.self_ty));
+        let made = owned_type(&bound.trait_ref.self_ty);
+        // What owns a value is held as the value it borrows, but for a `String` held as an
+        // object, which borrows as its text.
+        let borrowed = self.text_of(self.js.ident(parameter), &made);
+        let mut members = vec![
+            (
+                TraitMethod::ToOwned.as_str().to_string(),
+                self.js.arrow_expr(vec![self.value_parameter(bound)], owned),
+            ),
+            (
+                TraitMethod::Borrow.as_str().to_string(),
+                self.js.arrow_expr(
+                    vec![JsParam {
+                        name: parameter.to_string(),
+                        ty: Some(self.compile_type(&made)),
+                        optional: false,
+                    }],
+                    borrowed,
+                ),
+            ),
+        ];
+        let glue = self.drop_function(&made);
         let member =
             self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Owned));
         if let (Some(glue), Some(member)) = (glue, member) {

@@ -5,8 +5,21 @@ import type { Result } from "../result/index.ts";
 import type { Debug } from "../lang/traits.ts";
 import { endMainThread, endPanickedMainThread } from "./main-thread-end.ts";
 
+interface DenoRuntime { pid: number }
+
+declare const Deno: DenoRuntime;
+
 /** The exit status of a process whose main thread panicked. */
 const PANIC_STATUS = 101;
+
+/** The host process identity, or the one process identity of a page. */
+export function id(): number {
+	if (typeof Deno !== "undefined") return Deno.pid;
+	const host: unknown = Reflect.get(globalThis, "process");
+	if (typeof host !== "object" || host === null) return 1;
+	const pid: unknown = Reflect.get(host, "pid");
+	return typeof pid === "number" ? pid : 1;
+}
 
 /** Ends the process with `status`; where there is no process, the program is simply over. */
 function terminate(status: number): undefined {

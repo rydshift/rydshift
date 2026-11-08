@@ -163,6 +163,7 @@ named_methods! {
         ToDegrees = "to_degrees",
         ToRadians = "to_radians",
         Recip = "recip",
+        Classify = "classify",
         IsNan = "is_nan",
         IsInfinite = "is_infinite",
         IsFinite = "is_finite",

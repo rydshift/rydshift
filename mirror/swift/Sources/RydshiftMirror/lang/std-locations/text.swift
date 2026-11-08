@@ -12,6 +12,8 @@ public struct TextLocations: Sendable {
     public let stringDisplay: Location
     public let debugStructFieldsFinish: Location
     public let printFormatterError: Location
+    public let ioWriteAllSlice: Location
+    public let ioWriteFmtFormatterError: Location
 
     public init(
         charToDigitRadix: Location,
@@ -23,7 +25,9 @@ public struct TextLocations: Sendable {
         stringFormat: Location,
         stringDisplay: Location,
         debugStructFieldsFinish: Location,
-        printFormatterError: Location
+        printFormatterError: Location,
+        ioWriteAllSlice: Location,
+        ioWriteFmtFormatterError: Location
     ) {
         self.charToDigitRadix = charToDigitRadix
         self.charFromDigitRadix = charFromDigitRadix
@@ -35,5 +39,7 @@ public struct TextLocations: Sendable {
         self.stringDisplay = stringDisplay
         self.debugStructFieldsFinish = debugStructFieldsFinish
         self.printFormatterError = printFormatterError
+        self.ioWriteAllSlice = ioWriteAllSlice
+        self.ioWriteFmtFormatterError = ioWriteFmtFormatterError
     }
 }

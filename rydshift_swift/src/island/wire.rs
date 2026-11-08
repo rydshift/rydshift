@@ -123,15 +123,12 @@ impl SwiftCodegen<'_> {
                 [_] => applied(Codec::Tuple1, fields),
                 _ => applied(Codec::Tuple, fields),
             },
-            Type::Adt(symbol, arguments, _)
-                if arguments.is_empty() && symbol.krate == self.context.krate.key =>
-            {
-                Some(
-                    Expression::TypeName(self.swift_type(ty, Some(span))?)
-                        .member(CODEC)
-                        .call(Vec::new()),
-                )
-            }
+            // A dependency emits the public codec beside its own type, just as this crate does.
+            Type::Adt(_, arguments, _) if arguments.is_empty() => Some(
+                Expression::TypeName(self.swift_type(ty, Some(span))?)
+                    .member(CODEC)
+                    .call(Vec::new()),
+            ),
             Type::Never
             | Type::Bool
             | Type::Char
@@ -187,7 +184,7 @@ impl SwiftCodegen<'_> {
         found.contains(&symbol)
     }
 
-    /// Adds to `found` each type of the crate's a value of `ty` is made of.
+    /// Adds to `found` each record type a value of `ty` is made of.
     fn crossing_types(&self, ty: &Type, found: &mut BTreeSet<SymbolId>) {
         match ty {
             Type::Adt(symbol, arguments, _) => {

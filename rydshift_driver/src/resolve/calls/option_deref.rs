@@ -7,20 +7,33 @@ use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::super::body::BodyResolver;
-use super::super::paths::{is_text_cow, std_path};
+use super::super::paths::{is_cow, std_path};
 
-/// Whether a reference to `ty` is what it dereferences to in the IR, so a dereference changes
-/// nothing.
-fn deref_is_erased<'tcx>(resolver: &BodyResolver<'_, 'tcx>, ty: Ty<'tcx>) -> bool {
+/// Whether the back ends know how `ty` dereferences without an impl record.
+fn deref_is_standard<'tcx>(resolver: &BodyResolver<'_, 'tcx>, ty: Ty<'tcx>) -> bool {
     match ty.kind() {
         TyKind::Ref(..) => true,
-        // `Cow<str>` is a `String` in the IR.
-        TyKind::Adt(adt, _) => {
-            is_text_cow(resolver.resolver.tcx, ty)
-                || matches!(
-                    StdType::parse(&std_path(resolver.resolver.tcx, adt.did())),
-                    Some(StdType::String | StdType::Vec | StdType::Box | StdType::Rc)
+        TyKind::Adt(adt, arguments) => {
+            let std_type = StdType::parse(&std_path(resolver.resolver.tcx, adt.did()));
+            matches!(
+                std_type,
+                Some(
+                    StdType::String
+                        | StdType::Vec
+                        | StdType::Box
+                        | StdType::Rc
+                        | StdType::Ref
+                        | StdType::RefMut
+                        | StdType::MutexGuard
+                        | StdType::RwLockReadGuard
+                        | StdType::RwLockWriteGuard
+                        | StdType::PeekMut
                 )
+            ) || (std_type == Some(StdType::Pin)
+                && arguments
+                    .types()
+                    .next()
+                    .is_some_and(|pinned| deref_is_standard(resolver, pinned)))
         }
         _ => false,
     }
@@ -37,9 +50,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         span: Span,
     ) -> Vec<Proof> {
         match generic_args.types().next() {
-            Some(held) if deref_is_erased(self, held) => Vec::new(),
-            // Every other payload reaches the impl method resolution selected. The standard
-            // method's own bound guarantees the proof exists.
+            Some(held) if deref_is_standard(self, held) => Vec::new(),
+            // A type of the crate dereferences through its own `Deref`, a type parameter
+            // through the record its bound hands it, and a `Cow` through the `ToOwned` of what
+            // it borrows, which its `Deref` is bound by.
+            Some(held)
+                if function == OptionResultFunction::OptionAsDeref
+                    && (matches!(held.kind(), TyKind::Adt(adt, _)
+                        if self.resolver.is_user(adt.did()) || is_cow(self.resolver.tcx, adt.did()))
+                        || matches!(held.kind(), TyKind::Param(_))) =>
+            {
+                vec![self.prove(StdTrait::Deref, held, &[], span)]
+            }
             Some(held) => {
                 let trait_id = if function == OptionResultFunction::OptionAsDerefMut {
                     StdTrait::DerefMut

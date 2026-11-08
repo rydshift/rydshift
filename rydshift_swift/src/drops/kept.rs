@@ -5,6 +5,7 @@
 
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::{ConstArgument, Proof};
+use rydshift_ir::expression::Destructor;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind};
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::SpanId;
@@ -21,7 +22,7 @@ use crate::types::substituted;
 
 impl SwiftCodegen<'_> {
     /// The `Drop` impl of `adt`, where a value of it keeps its destructor: one whose impl is
-    /// handed the witness of a bound.
+    /// handed a witness or a layout captured where the value is built.
     pub(crate) fn kept_destructor_impl(&self, adt: &Adt) -> Option<&Impl> {
         let implementation = self.destructor_impl(adt.destructor?)?;
         let witnessed = implementation
@@ -29,7 +30,10 @@ impl SwiftCodegen<'_> {
             .bounds
             .iter()
             .any(|bound| self.witnessed(bound));
-        witnessed.then_some(implementation)
+        let laid = adt
+            .destructor
+            .is_some_and(|destructor| !self.needed_layouts(destructor).is_empty());
+        (witnessed || laid).then_some(implementation)
     }
 
     /// The parameter of `adt` the parameter `param` of its destructor's impl, `implementation`,
@@ -129,7 +133,7 @@ impl SwiftCodegen<'_> {
     pub(crate) fn kept_destructor(
         &self,
         ty: &Type,
-        proofs: &[Proof],
+        destructor: &Option<Destructor>,
         span: SpanId,
     ) -> Option<Option<Argument>> {
         let Type::Adt(symbol, arguments, const_arguments) = ty else {
@@ -140,6 +144,13 @@ impl SwiftCodegen<'_> {
         };
         let Some(implementation) = self.kept_destructor_impl(adt) else {
             return Some(None);
+        };
+        let Some(destructor) = destructor else {
+            self.error(
+                span,
+                "rydshift: a value with a kept destructor has no captured values",
+            );
+            return None;
         };
         let Some(path) = adt
             .destructor
@@ -171,7 +182,8 @@ impl SwiftCodegen<'_> {
             .iter()
             .filter(|bound| self.witnessed(bound))
             .count();
-        let proofs: Vec<&Proof> = proofs
+        let proofs: Vec<_> = destructor
+            .proofs
             .iter()
             .filter(|proof| !callable(proof.trait_ref.trait_id))
             .collect();
@@ -212,6 +224,12 @@ impl SwiftCodegen<'_> {
             };
             witness_arguments.push(kind);
         }
+        witness_arguments.extend(self.called_witness_layouts(
+            implementation.symbol,
+            adt.destructor?,
+            Some(destructor.layouts),
+            span,
+        )?);
         let params = vec![(
             "place".to_owned(),
             Runtime::MutRef.ty(vec![self.swift_type(ty, Some(span))?]),

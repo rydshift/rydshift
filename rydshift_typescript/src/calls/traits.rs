@@ -1,7 +1,7 @@
 //! Runtime records assembled from nested implementation proofs.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::call::{EqCapability, Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_sites::{CollectionsSite, LibrarySite, SlicesSite};
@@ -45,13 +45,15 @@ impl<'a> TsCodegen<'_, 'a> {
         // `Rc`'s `==` of what is `Eq` compares by identity first: the proof that it is says so.
         let identity = member == TraitRecordMember::PartialEq
             && matches!(ty.peel_references(), Type::Std(StdType::Rc, _))
-            && nested
-                .iter()
-                .any(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Eq));
-        let member = if identity {
-            TraitRecordMember::PartialEqIdentity
-        } else {
-            member
+            && bound.eq == EqCapability::Yes;
+        let adaptive = member == TraitRecordMember::PartialEq
+            && matches!(ty.peel_references(), Type::Std(StdType::Rc, _))
+            && bound.eq == EqCapability::Handed;
+        let member = match (identity, adaptive) {
+            (true, false) => TraitRecordMember::PartialEqIdentity,
+            (false, true) => TraitRecordMember::PartialEqAdaptive,
+            (false, false) => member,
+            (true, true) => member,
         };
         // A heap's guard is written by its element's `Debug` alone, though its impl bounds `Ord`.
         let guard = matches!(ty.peel_references(), Type::Std(StdType::PeekMut, _));
@@ -92,11 +94,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdTrait::Hash
                     | StdTrait::Hasher
                     | StdTrait::FmtWrite
+                    | StdTrait::IoWrite
                     | StdTrait::BuildHasher
                     | StdTrait::Default
                     | StdTrait::StructuralPartialEq
                     | StdTrait::TrivialClone
                     | StdTrait::Iterator
+                    | StdTrait::Freeze
+                    | StdTrait::Tuple
+                    | StdTrait::FusedIterator
+                    | StdTrait::TrustedLen
                     | StdTrait::Sized
                     | StdTrait::MetaSized
                     | StdTrait::Send
@@ -123,6 +130,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdTrait::IntoIterator
                     | StdTrait::FromIterator
                     | StdTrait::Drop
+                    | StdTrait::Try
+                    | StdTrait::FromResidual
                     | StdTrait::Future
                     | StdTrait::Fn
                     | StdTrait::FnMut
@@ -311,7 +320,7 @@ impl<'a> TsCodegen<'_, 'a> {
 fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
     Some(match std_type {
         StdType::Option => RuntimeValue::Option,
-        StdType::Result => RuntimeValue::Result,
+        StdType::Result | StdType::ControlFlow => RuntimeValue::Result,
         StdType::Reverse => RuntimeValue::Reverse,
         StdType::AssertUnwindSafe => RuntimeValue::AssertUnwindSafe,
         StdType::Poll => RuntimeValue::Poll,
@@ -351,6 +360,13 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::Duration
         | StdType::PoisonError
         | StdType::TryLockError
+        | StdType::IpAddr
+        | StdType::Ipv4Addr
+        | StdType::Ipv6Addr
+        | StdType::Stdout
+        | StdType::StdoutLock
+        | StdType::Stderr
+        | StdType::StderrLock
         | StdType::Instant
         | StdType::SystemTime
         | StdType::SystemTimeError
@@ -358,6 +374,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::RandomState
         | StdType::BuildHasherDefault
         | StdType::MaybeUninit
+        | StdType::Assume
         | StdType::ExitCode
         | StdType::FmtArguments
         | StdType::FmtArgument
@@ -371,6 +388,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::ParseFloatError
         | StdType::ParseBoolError
         | StdType::ParseCharError
+        | StdType::FpCategory
         | StdType::Ordering
         | StdType::TypeId
         | StdType::Discriminant

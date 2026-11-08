@@ -2,17 +2,24 @@
     adt_const_params,
     min_adt_const_params,
     associated_type_defaults,
+    unsized_const_params,
     trait_alias,
     generic_const_items,
     deref_patterns,
+    guard_patterns,
+    never_patterns,
     deref_pure_trait,
+    freeze,
+    trusted_len,
+    tuple_trait,
     async_fn_track_caller,
     closure_track_caller,
     panic_internals,
     btree_set_entry,
     stmt_expr_attributes,
     binary_heap_peek_mut_refresh,
-    try_trait_v2
+    try_trait_v2,
+    transmutability
 )]
 #![expect(
     internal_features,
@@ -20,7 +27,7 @@
 )]
 #![expect(
     incomplete_features,
-    reason = "generic constants and deref patterns, incomplete features, are what `generic_items` and `standard_patterns` test"
+    reason = "generic constants, string constants, deref, guard and never patterns are fixture subjects"
 )]
 
 // Basic features test modules
@@ -70,14 +77,20 @@ pub mod cleanup_temporaries;
 pub mod collection_drops;
 pub mod collections;
 pub mod control_flow;
+pub mod custom_try;
 pub mod drop_wrappers;
 pub mod format_failures;
 pub mod formatting;
+pub mod guard_patterns;
 pub mod into_iterator_values;
+pub mod io_write;
+pub mod io_writers;
+pub mod ip_addr;
 pub mod iterator_steps;
 pub mod iterator_try_fold;
 pub mod iterators;
 pub mod layout_queries;
+pub mod never_patterns;
 pub mod numerics;
 pub mod option_result;
 pub mod ownership_outside_calls;
@@ -85,15 +98,18 @@ pub mod parse_generic;
 pub mod patterns;
 pub mod phantom_markers;
 pub mod pointer_integers;
+pub mod process_id;
 pub mod range_bounds;
 pub mod range_values;
 pub mod smart_pointers;
+pub mod sort_layout;
 pub mod std_values_rest;
 pub mod string_extend;
 pub mod strings;
 pub mod traits_generics;
 pub mod try_operator;
 pub mod value_semantics;
+pub mod zip_debug;
 
 // Open-issue regression fixtures
 pub mod issue_collections;
@@ -126,9 +142,11 @@ pub mod program_structures;
 pub mod program_text;
 pub mod program_tokenizer;
 pub mod program_types;
+pub mod projection_no_type;
 
 // Trait objects: supertraits, upcasting, shared pointers, drops
 pub mod trait_objects;
+pub mod trusted_len_bound;
 
 // Ownership and scope semantics: generic copies, temporary lifetimes, float text
 pub mod const_arguments;
@@ -171,6 +189,7 @@ pub mod generic_options;
 
 // Copies by shape with a leaf that is Copy through a supertrait
 pub mod copy_shapes;
+pub mod cow_text;
 pub mod cows;
 
 // Copies by shape of generic structs and enums with nested fields
@@ -321,6 +340,7 @@ pub mod drop_temporary_parts;
 pub mod escape_display;
 pub mod fieldless_enum_debug;
 pub mod float_bits;
+pub mod float_classification;
 pub mod float_parsing;
 pub mod float_parts;
 pub mod float_precision_ties;
@@ -331,6 +351,7 @@ pub mod forwarded_iterator_witnesses;
 pub mod from_iterator_drops;
 pub mod from_owned_witnesses;
 pub mod function_values;
+pub mod fused_iterator_bound;
 pub mod generic_items;
 pub mod generic_sorts;
 pub mod generic_tables;
@@ -378,14 +399,19 @@ pub mod peek_mut;
 pub mod phantom_names;
 pub mod pin_box_mutation;
 pub mod pinned_object_receivers;
+pub mod pointer_format;
 pub mod pointer_identity;
 pub mod poll_values;
 pub mod projected_fields;
 pub mod radix_formatting;
+pub mod reference_rebinding;
 pub mod size_hints;
 pub mod slice_partition_point;
+pub mod slice_chunks_exact_mut;
 pub mod slice_ranges;
+pub mod slice_writer;
 pub mod sort_order;
+pub mod standard_hints;
 pub mod standard_patterns;
 pub mod static_mut_state;
 pub mod std_bounds;
@@ -433,3 +459,4 @@ pub mod trait_self_bounds;
 pub mod type_id_traits;
 pub mod usize_limits;
 pub mod wrapping_saturating;
+pub mod writer_limits;

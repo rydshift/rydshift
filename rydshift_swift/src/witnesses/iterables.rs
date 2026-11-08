@@ -288,6 +288,8 @@ impl SwiftCodegen<'_> {
             nested: proof.nested.clone(),
             supertraits: Vec::new(),
             layouts: proof.layouts,
+            eq: proof.eq,
+            trusted: proof.trusted,
         };
         self.witness_type(&gathered, span)
     }

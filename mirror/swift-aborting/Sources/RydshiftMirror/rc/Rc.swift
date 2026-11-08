@@ -206,6 +206,23 @@ public final class Rc<T> {
         }
     }
 
+    /// `Rc` equality selected from the `Eq` fact generic evidence carries.
+    public enum PartialEqAdaptive<Held: PartialEqWitness>: PartialEqWitness
+    where Held.Value == T, Held.Other == T {
+        public typealias Value = Rc<T>
+        public typealias Other = Rc<T>
+
+        public static func eq(_ value: Rc<T>, _ other: Rc<T>, at location: Location) -> Swift.Bool {
+            if Held.isEq && ptrEq(value, other) { return true }
+            return Held.eq(value.value, other.value, at: StdLocations.current.library.rcEqValue)
+        }
+
+        public static func ne(_ value: Rc<T>, _ other: Rc<T>) -> Swift.Bool {
+            if Held.isEq && ptrEq(value, other) { return false }
+            return Held.ne(value.value, other.value)
+        }
+    }
+
     public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == T, Held.Other == T {
         public typealias Value = Rc<T>
         public typealias Other = Rc<T>

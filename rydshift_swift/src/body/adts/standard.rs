@@ -2,7 +2,9 @@
 //! patterns that take them apart.
 
 use rydshift_ir::body::MoveSite;
-use rydshift_ir::constructor::{IoErrorKind, MemoryOrdering, StdConstructor, TaggedVariant};
+use rydshift_ir::constructor::{
+    FpCategory, IoErrorKind, MemoryOrdering, StdConstructor, TaggedVariant,
+};
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::collection::CollectionKind;
@@ -80,17 +82,14 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::ResultErr => case("err", values, self),
             StdConstructor::Tagged(TaggedVariant::PollReady) => case("ready", values, self),
             StdConstructor::Tagged(TaggedVariant::PollPending) => case("pending", values, self),
-            // A `Cow` of `str` is its text: a borrowed one a string of what it borrows.
-            StdConstructor::Tagged(TaggedVariant::CowBorrowed)
-                if matches!(ty, Type::Std(StdType::String, _)) =>
-            {
-                Some(Runtime::RustString.value().call(values))
+            StdConstructor::Tagged(TaggedVariant::TryLockPoisoned) => {
+                case("poisoned", values, self)
             }
-            StdConstructor::Tagged(TaggedVariant::CowOwned)
-                if matches!(ty, Type::Std(StdType::String, _)) =>
-            {
-                values.into_iter().next()
+            StdConstructor::Tagged(TaggedVariant::TryLockWouldBlock) => {
+                case("wouldBlock", values, self)
             }
+            StdConstructor::Tagged(TaggedVariant::IpV4) => case("v4", values, self),
+            StdConstructor::Tagged(TaggedVariant::IpV6) => case("v6", values, self),
             // A bound and a `Cow` are the runtime's enums, whose cases are Rust's variants.
             StdConstructor::Tagged(
                 variant @ (TaggedVariant::BoundIncluded
@@ -134,6 +133,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .member(memory_ordering_case(*ordering)),
             ),
             StdConstructor::IoErrorKind(kind) => Some(error_kind(*kind)),
+            StdConstructor::FpCategory(category) => Some(fp_category(*category)),
         }
     }
 
@@ -197,11 +197,17 @@ impl<'ir> Lowering<'ir, '_> {
                         })
                     }
                     TaggedVariant::CowOwned => arguments.get(1).cloned(),
+                    TaggedVariant::IpV4 => arguments.first().cloned(),
+                    TaggedVariant::IpV6 => arguments.get(1).cloned(),
                     TaggedVariant::BoundIncluded
                     | TaggedVariant::BoundExcluded
                     | TaggedVariant::BoundUnbounded
                     | TaggedVariant::PollReady
-                    | TaggedVariant::PollPending => arguments.first().cloned(),
+                    | TaggedVariant::PollPending
+                    | TaggedVariant::TryLockWouldBlock => arguments.first().cloned(),
+                    TaggedVariant::TryLockPoisoned => {
+                        Some(Type::Std(StdType::PoisonError, arguments.to_vec()))
+                    }
                 };
                 (
                     Some(place.clone().member(case)),
@@ -282,6 +288,15 @@ impl<'ir> Lowering<'ir, '_> {
                     operator: "==",
                     lhs: Box::new(place),
                     rhs: Box::new(error_kind(*kind)),
+                }),
+                None,
+                None,
+            ),
+            StdConstructor::FpCategory(category) => (
+                Some(SwiftExpression::Binary {
+                    operator: "==",
+                    lhs: Box::new(place),
+                    rhs: Box::new(fp_category(*category)),
                 }),
                 None,
                 None,
@@ -370,6 +385,10 @@ fn tagged_members(variant: TaggedVariant) -> (&'static str, Option<&'static str>
         TaggedVariant::BoundUnbounded => ("isUnbounded", None),
         TaggedVariant::CowBorrowed => ("isBorrowed", Some("borrowedValue")),
         TaggedVariant::CowOwned => ("isOwned", Some("ownedValue")),
+        TaggedVariant::TryLockPoisoned => ("isPoisoned", Some("poisonedValue")),
+        TaggedVariant::TryLockWouldBlock => ("isWouldBlock", None),
+        TaggedVariant::IpV4 => ("isV4", Some("v4Value")),
+        TaggedVariant::IpV6 => ("isV6", Some("v6Value")),
     }
 }
 
@@ -417,7 +436,8 @@ fn ordering_case(constructor: &StdConstructor) -> Option<&'static str> {
         | StdConstructor::EntryOccupied(_)
         | StdConstructor::EntryVacant(_)
         | StdConstructor::AtomicOrdering(_)
-        | StdConstructor::IoErrorKind(_) => None,
+        | StdConstructor::IoErrorKind(_)
+        | StdConstructor::FpCategory(_) => None,
     }
 }
 
@@ -425,6 +445,14 @@ fn ordering_case(constructor: &StdConstructor) -> Option<&'static str> {
 fn error_kind(kind: IoErrorKind) -> SwiftExpression {
     SwiftExpression::Typed {
         literal: crate::swift::Literal::String(kind.name().to_owned()),
+        ty: crate::swift::Type::named("Swift", &["String"]),
+    }
+}
+
+/// An `FpCategory`, held by the name Rust writes for it.
+fn fp_category(category: FpCategory) -> SwiftExpression {
+    SwiftExpression::Typed {
+        literal: crate::swift::Literal::String(category.name().to_owned()),
         ty: crate::swift::Type::named("Swift", &["String"]),
     }
 }

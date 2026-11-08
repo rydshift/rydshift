@@ -241,6 +241,13 @@ export function zip<T, U>(left: Debug<Iter<T>>, right: Debug<Iter<U>>): Debug<Zi
 /** `Zip` of two iterators Rust reads by position, which it does not write the state of. */
 export const opaqueZip: Debug<unknown> = { fmt: (_iterator, formatter) => finishDebugStruct(debugStruct(formatter, "Zip")) };
 
+/** `Zip` debug selected from the trusted random-access facts generic evidence carries. */
+export function adaptiveZip<T, U>(left: Debug<Iter<T>>, right: Debug<Iter<U>>): Debug<ZipIter<T, U>> {
+	const trusted = left.trustedRandomAccess === true && right.trustedRandomAccess === true;
+	const selected = trusted ? opaqueZip : zip(left, right);
+	return { trustedRandomAccess: trusted, fmt: selected.fmt };
+}
+
 /** `Peekable { iter, peeked }`: what a peek took and the iterator has not given, as an option of the option it took. */
 export function peekable<T>(source: Debug<Iter<T>>, item: Debug<T>): Debug<Peekable<T>> {
 	return {

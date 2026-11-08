@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { Clone as CloneCow, type Cow, intoOwned, PartialEq as PartialEqCow, toMut, type ToOwned } from "../src/borrow/cow.ts";
+import { Clone as CloneCow, type Cow, deref, intoOwned, PartialEq as PartialEqCow, toMut, type ToOwned } from "../src/borrow/cow.ts";
+import type { RustString } from "../src/string/rust-string.ts";
+import { ToOwnedStr } from "../src/string/records.ts";
 import type { PartialEq } from "../src/lang/traits.ts";
 
 /** `ToOwned` of a slice of numbers, which counts the copies it makes. */
@@ -7,7 +9,7 @@ function counting(): { copies: number[]; owned: ToOwned<number[], number[]> } {
 	const copies: number[] = [];
 	return {
 		copies,
-		owned: { toOwned: (value) => { copies.push(value.length); return [...value]; } },
+		owned: { toOwned: (value) => { copies.push(value.length); return [...value]; }, borrow: (owned) => owned },
 	};
 }
 
@@ -49,5 +51,13 @@ describe("Cow", () => {
 		const equal = PartialEqCow(sliceEq, owned, owned);
 		expect(equal.eq({ tag: "Borrowed", 0: [1] }, { tag: "Owned", 0: [1] })).toBe(true);
 		expect(equal.eq({ tag: "Borrowed", 0: [1] }, { tag: "Owned", 0: [2] })).toBe(false);
+	});
+
+	it("borrows what it owns through ToOwned, where the two are held apart", () => {
+		const owned: Cow<string, RustString> = { tag: "Owned", 0: ToOwnedStr.toOwned("text") };
+		expect(deref(owned, ToOwnedStr)).toBe("text");
+		expect(deref<string, RustString>({ tag: "Borrowed", 0: "lent" }, ToOwnedStr)).toBe("lent");
+		const textEq: PartialEq<string> = { eq: (left, right) => left === right };
+		expect(PartialEqCow<string, RustString, string, RustString>(textEq, ToOwnedStr, ToOwnedStr).eq(owned, { tag: "Borrowed", 0: "text" })).toBe(true);
 	});
 });

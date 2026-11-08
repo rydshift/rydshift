@@ -65,7 +65,7 @@ export type { Result as ResultType } from "./result/index.ts";
 export { Cmp, Ordering, Reverse } from "./cmp/index.ts";
 export type { Ordering as OrderingType } from "./cmp/index.ts";
 export { IoError } from "./io/index.ts";
-export type { ErrorKind } from "./io/index.ts";
+export type { ErrorKind, IoWriteRecord } from "./io/index.ts";
 export { Mem } from "./mem/index.ts";
 export { ManuallyDrop } from "./mem/manually-drop/index.ts";
 export { Discriminant } from "./mem/discriminant/index.ts";
@@ -255,8 +255,9 @@ export {
   SystemTimeError,
   TryFromFloatSecsError,
 } from "./time/index.ts";
-export { eprint, Io, print, ProcessExit, stderr, stdout } from "./io/index.ts";
+export { eprint, Io, print, ProcessExit } from "./io/index.ts";
 export { ExitCode, Process } from "./process/index.ts";
+export { IpAddr, Ipv4Addr, Ipv6Addr } from "./net/index.ts";
 export { Island } from "./island/index.ts";
 export type { Handle } from "./island/index.ts";
 export { Layouts } from "./slice/index.ts";

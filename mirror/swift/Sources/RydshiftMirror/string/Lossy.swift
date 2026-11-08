@@ -1,11 +1,11 @@
 extension RustString {
     /// `String::from_utf8_lossy`: the bytes as text, each run `Utf8Chunks` finds is no character
     /// written as U+FFFD, and so is an incomplete one they end with. Text that is all valid is
-    /// borrowed, so the string made of it is as long as it; any other is pushed piece by piece
-    /// into a string made with room for the bytes, as Rust's is.
-    public static func fromUtf8Lossy(_ bytes: ArraySlice<UInt8>) throws(Panic) -> RustString {
+    /// borrowed; any other is owned, pushed piece by piece into a string made with room for the
+    /// bytes, as Rust's is.
+    public static func fromUtf8Lossy(_ bytes: ArraySlice<UInt8>) throws(Panic) -> Cow<Str, RustString> {
         guard Str.utf8Error(bytes) != nil else {
-            return RustString(bytes: Array(bytes), cap: Swift.UInt(bytes.count))
+            return .Borrowed(Str(bytes: bytes))
         }
         let written = RustString(bytes: [], cap: Swift.UInt(bytes.count))
         var rest = bytes
@@ -17,6 +17,6 @@ extension RustString {
             rest = rest.dropFirst(valid + invalid)
         }
         try written.pushStr(Str(bytes: rest))
-        return written
+        return .Owned(written)
     }
 }

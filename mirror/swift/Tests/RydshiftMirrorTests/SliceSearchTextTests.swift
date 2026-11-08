@@ -118,6 +118,7 @@ func noteDrop(_ value: Noted) throws(Panic) {
     #expect(checked([0xED, 0xA0, 0x80]) == Utf8Error(upTo: 0, length: 1))
     #expect(checked([0xF4, 0x90, 0x80, 0x80]) == Utf8Error(upTo: 0, length: 1))
     #expect(checked([0xC0, 0xAF]) == Utf8Error(upTo: 0, length: 1))
+    #expect(plain(Str.fromUtf8Unchecked(ArraySlice<UInt8>([0x72, 0xC3, 0xA9]))) == "ré")
     let error = Utf8Error(upTo: 2, length: 1)
     #expect(try displayed(error, Utf8Error.Display.self) == "invalid utf-8 sequence of 1 bytes from index 2")
     #expect(try displayed(Utf8Error(upTo: 1, length: nil), Utf8Error.Display.self)
@@ -140,6 +141,11 @@ func noteDrop(_ value: Noted) throws(Panic) {
         return
     }
     #expect(text.bytes == [0x68, 0x69])
+    let unchecked = RustString.fromUtf8Unchecked(
+        Vec(elements: [0x63, 0x61, 0x66, 0xC3, 0xA9], growth: .bytes, cap: 9)
+    )
+    #expect(unchecked.bytes == [0x63, 0x61, 0x66, 0xC3, 0xA9])
+    #expect(unchecked.cap == 9)
 }
 
 @Test(.stdLocations) func boolsAndArraysAreOrderedAsRustOrdersThem() throws {

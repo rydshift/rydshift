@@ -100,6 +100,12 @@ func panicked<Value>(_ body: () throws(Panic) -> Value) -> Swift.String? {
 }
 
 @Test(.stdLocations) func floatMethodsAsRustsAre() throws {
+    #expect(Floating<Double>.classify(Double.nan) == "Nan")
+    #expect(Floating<Double>.classify(-Double.infinity) == "Infinite")
+    #expect(Floating<Double>.classify(-0.0) == "Zero")
+    #expect(Floating<Double>.classify(Double.leastNonzeroMagnitude) == "Subnormal")
+    #expect(Floating<Double>.classify(1) == "Normal")
+    #expect(Floating<Float>.classify(Float.leastNonzeroMagnitude) == "Subnormal")
     #expect(Floating<Double>.powi(1.1, 7) == 1.9487171000000012)
     #expect(Floating<Double>.powi(1.1, -3) == 0.7513148009015775)
     #expect(Floating<Double>.powi(2, Int32.min) == 0)

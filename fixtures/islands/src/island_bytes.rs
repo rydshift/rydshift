@@ -1,5 +1,5 @@
-//! Bytes and other sequences across an island's boundary, short and long. A long one makes
-//! the island grow its memory, under whatever was read of it before.
+//! Bytes, owned numeric vectors, and other sequences across an island's boundary, short and
+//! long. A long one makes the island grow its memory, under whatever was read of it before.
 
 /// Reads through a raw pointer, which sets the function around it aside.
 macro_rules! set_aside {
@@ -40,6 +40,12 @@ fn doubled(numbers: &[u32]) -> Vec<u32> {
         .iter()
         .map(|number| number.wrapping_mul(2))
         .collect()
+}
+
+fn reversed_numbers(mut numbers: Vec<u32>) -> Vec<u32> {
+    set_aside!();
+    numbers.reverse();
+    numbers
 }
 
 fn widest(numbers: Vec<i64>) -> i64 {
@@ -117,6 +123,11 @@ pub fn main() {
     println!(
         "doubled: {:?}",
         doubled(&[0, 1, 0x7FFF_FFFF, 0x8000_0000, u32::MAX])
+    );
+    println!(
+        "reversed numbers: {:?} {:?}",
+        reversed_numbers(vec![0, 1, u32::MAX, 42]),
+        reversed_numbers(Vec::new())
     );
     println!(
         "widest: {} {} {}",

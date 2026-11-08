@@ -247,6 +247,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             | StdTrait::Future
                             | StdTrait::Any
                             | StdTrait::Hasher
+                            | StdTrait::IoWrite
                     )
                 )
             {
@@ -283,6 +284,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             | StdTrait::Future
                             | StdTrait::Any
                             | StdTrait::Hasher
+                            | StdTrait::IoWrite
                     )
                 )
             {

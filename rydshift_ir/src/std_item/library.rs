@@ -1,6 +1,6 @@
 //! Functions of the standard library that the resolver has nothing to decide about: the
-//! operands and the result say all a back end needs. Each names the Rust function; what it
-//! becomes is the back end's business.
+//! operands, result and process environment say all a back end needs. Each names the Rust
+//! function; what it becomes is the back end's business.
 
 parsed_items! {
     #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
@@ -37,6 +37,11 @@ parsed_items! {
         PoisonErrorGetRef = "std::sync::poison::PoisonError::get_ref",
         // Threads
         ThreadPanicking = "std::thread::functions::panicking",
+        // Process
+        ProcessId = "std::process::id",
+        // Addresses
+        IpAddrIsIpv4 = "core::net::ip_addr::IpAddr::is_ipv4",
+        IpAddrIsIpv6 = "core::net::ip_addr::IpAddr::is_ipv6",
         // `Option` and `Result`
         OptionUnwrapUnchecked = "core::option::Option::unwrap_unchecked",
         OptionInspect = "core::option::Option::inspect",
@@ -66,8 +71,10 @@ parsed_items! {
         // Text
         StringWithCapacity = "alloc::string::String::with_capacity",
         StringFromUtf8 = "alloc::string::String::from_utf8",
+        StringFromUtf8Unchecked = "alloc::string::String::from_utf8_unchecked",
         StringFromUtf8Lossy = "alloc::string::String::from_utf8_lossy",
         StrFromUtf8 = "core::str::converts::from_utf8",
+        StrFromUtf8Unchecked = "core::str::converts::from_utf8_unchecked",
         Utf8ErrorValidUpTo = "core::str::error::Utf8Error::valid_up_to",
         Utf8ErrorErrorLen = "core::str::error::Utf8Error::error_len",
         FromUtf8ErrorUtf8Error = "alloc::string::FromUtf8Error::utf8_error",
@@ -173,6 +180,8 @@ parsed_items! {
         SliceFillWith = "core::slice::slice::fill_with",
         SliceRotateRight = "core::slice::slice::rotate_right",
         SliceChunksExact = "core::slice::slice::chunks_exact",
+        /// Windows of exactly `size` elements that each change in place, leaving the short tail.
+        SliceChunksExactMut = "core::slice::slice::chunks_exact_mut",
         /// Windows of `size` elements that each change in place, the last shorter where the
         /// length is not a multiple.
         SliceChunksMut = "core::slice::slice::chunks_mut",

@@ -59,9 +59,14 @@ pub(crate) fn carries_associated_glue(trait_id: TraitId) -> bool {
             | StdTrait::Eq
             | StdTrait::Hasher
             | StdTrait::FmtWrite
+            | StdTrait::IoWrite
             | StdTrait::BuildHasher
             | StdTrait::StructuralPartialEq
             | StdTrait::TrivialClone
+            | StdTrait::Freeze
+            | StdTrait::Tuple
+            | StdTrait::FusedIterator
+            | StdTrait::TrustedLen
             | StdTrait::Sized
             | StdTrait::MetaSized
             | StdTrait::Send
@@ -81,6 +86,8 @@ pub(crate) fn carries_associated_glue(trait_id: TraitId) -> bool {
             | StdTrait::TryInto
             | StdTrait::FromIterator
             | StdTrait::Drop
+            | StdTrait::Try
+            | StdTrait::FromResidual
             | StdTrait::Fn
             | StdTrait::FnMut
             | StdTrait::FnOnce

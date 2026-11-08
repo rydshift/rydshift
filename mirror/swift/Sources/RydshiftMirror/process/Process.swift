@@ -13,6 +13,11 @@ public enum Process {
     /// The exit status of a process whose main thread panicked.
     static let panicStatus: Int32 = 101
 
+    /// The identity of the process running the program.
+    public static func id() -> UInt32 {
+        UInt32(bitPattern: getpid())
+    }
+
     /// A binary's `fn main()`: a panic is reported on standard error and ends the process with
     /// status 101, as in Rust.
     public static func run(_ main: () throws(Panic) -> Void) -> Never {

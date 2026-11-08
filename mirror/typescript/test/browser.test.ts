@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { describe as describeThrown } from "../src/browser/boundary.ts";
 import { callback, revoke } from "../src/browser/callback.ts";
-import { fromBytes, fromEnumeration, fromRecord, fromSequence, optional, toBigint, toBytes, toNumber, toRecord } from "../src/browser/convert.ts";
+import { fromBytes, fromChar, fromEnumeration, fromRecord, fromSequence, optional, toBigint, toBytes, toNumber, toRecord } from "../src/browser/convert.ts";
 import { detectGlobal, detectMember, detectStatic } from "../src/browser/detect.ts";
 import { detectArguments, type ProbedCall, type ProbeLevel } from "../src/browser/probe.ts";
 import { attempt, isDomException, isInstance } from "../src/browser/exceptions.ts";
@@ -106,6 +106,14 @@ describe("describe", () => {
 });
 
 describe("conversions", () => {
+	it("reads exactly one Unicode scalar as a Rust char", () => {
+		expect(fromChar("A")).toBe("A");
+		expect(fromChar("😀")).toBe("😀");
+		for (const value of ["", "ab", "e\u0301", "\ud800", 65]) {
+			expect(thrownBy(() => fromChar(value))).toMatchObject({ message: `the platform gave ${String(value)}, which is no Rust \`char\`` });
+		}
+	});
+
 	it("gives a 64-bit integer to the platform exactly, or panics", () => {
 		expect(toNumber(9_007_199_254_740_991n)).toBe(9_007_199_254_740_991);
 		expect(thrownBy(() => toNumber(9_007_199_254_740_993n))).toMatchObject({ message: "9007199254740993 is past what the platform holds exactly" });

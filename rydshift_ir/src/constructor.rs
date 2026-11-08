@@ -38,6 +38,41 @@ pub enum StdConstructor {
     AtomicOrdering(MemoryOrdering),
     /// A variant of `io::ErrorKind`, held by its name.
     IoErrorKind(IoErrorKind),
+    /// A variant of `num::FpCategory`, held by its name.
+    FpCategory(FpCategory),
+}
+
+/// How a floating-point value is classified.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum FpCategory {
+    Nan,
+    Infinite,
+    Zero,
+    Subnormal,
+    Normal,
+}
+
+impl FpCategory {
+    pub fn parse(name: &str) -> Option<Self> {
+        Some(match name {
+            "Nan" => Self::Nan,
+            "Infinite" => Self::Infinite,
+            "Zero" => Self::Zero,
+            "Subnormal" => Self::Subnormal,
+            "Normal" => Self::Normal,
+            _ => return None,
+        })
+    }
+
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::Nan => "Nan",
+            Self::Infinite => "Infinite",
+            Self::Zero => "Zero",
+            Self::Subnormal => "Subnormal",
+            Self::Normal => "Normal",
+        }
+    }
 }
 
 /// A stable kind of I/O error.
@@ -222,6 +257,9 @@ impl StdConstructor {
         if ty == StdType::IoErrorKind {
             return IoErrorKind::parse(variant).map(Self::IoErrorKind);
         }
+        if ty == StdType::FpCategory {
+            return FpCategory::parse(variant).map(Self::FpCategory);
+        }
         if ty == StdType::Alignment {
             return match variant {
                 "Left" => Some(Self::Alignment(Align::Left)),
@@ -278,6 +316,13 @@ impl StdConstructor {
                 _ => None,
             };
         }
+        if ty == StdType::ControlFlow {
+            return match variant {
+                "Continue" => Some(Self::ResultOk),
+                "Break" => Some(Self::ResultErr),
+                _ => None,
+            };
+        }
         if ty == StdType::Cow {
             return match variant {
                 "Borrowed" => Some(Self::Tagged(TaggedVariant::CowBorrowed)),
@@ -290,6 +335,20 @@ impl StdConstructor {
                 "Included" => Some(Self::Tagged(TaggedVariant::BoundIncluded)),
                 "Excluded" => Some(Self::Tagged(TaggedVariant::BoundExcluded)),
                 "Unbounded" => Some(Self::Tagged(TaggedVariant::BoundUnbounded)),
+                _ => None,
+            };
+        }
+        if ty == StdType::TryLockError {
+            return match variant {
+                "Poisoned" => Some(Self::Tagged(TaggedVariant::TryLockPoisoned)),
+                "WouldBlock" => Some(Self::Tagged(TaggedVariant::TryLockWouldBlock)),
+                _ => None,
+            };
+        }
+        if ty == StdType::IpAddr {
+            return match variant {
+                "V4" => Some(Self::Tagged(TaggedVariant::IpV4)),
+                "V6" => Some(Self::Tagged(TaggedVariant::IpV6)),
                 _ => None,
             };
         }
@@ -308,6 +367,10 @@ pub enum TaggedVariant {
     BoundUnbounded,
     CowBorrowed,
     CowOwned,
+    TryLockPoisoned,
+    TryLockWouldBlock,
+    IpV4,
+    IpV6,
 }
 
 impl TaggedVariant {
@@ -321,18 +384,25 @@ impl TaggedVariant {
             Self::BoundUnbounded => "Unbounded",
             Self::CowBorrowed => "Borrowed",
             Self::CowOwned => "Owned",
+            Self::TryLockPoisoned => "Poisoned",
+            Self::TryLockWouldBlock => "WouldBlock",
+            Self::IpV4 => "V4",
+            Self::IpV6 => "V6",
         }
     }
 
     /// Whether the variant holds a value.
     pub const fn holds(self) -> bool {
         match self {
-            Self::PollReady
+            Self::IpV4
+            | Self::IpV6
+            | Self::PollReady
             | Self::BoundIncluded
             | Self::BoundExcluded
             | Self::CowBorrowed
-            | Self::CowOwned => true,
-            Self::PollPending | Self::BoundUnbounded => false,
+            | Self::CowOwned
+            | Self::TryLockPoisoned => true,
+            Self::PollPending | Self::BoundUnbounded | Self::TryLockWouldBlock => false,
         }
     }
 
@@ -359,7 +429,7 @@ impl TaggedVariant {
 
 #[cfg(test)]
 mod tests {
-    use super::{MemoryOrdering, StdConstructor};
+    use super::{MemoryOrdering, StdConstructor, TaggedVariant};
     use crate::std_item::StdType;
 
     #[test]
@@ -370,5 +440,17 @@ mod tests {
         );
         assert_eq!(StdConstructor::parse(StdType::Ordering, "Relaxed"), None);
         assert_eq!(StdConstructor::parse(StdType::AtomicOrdering, "Less"), None);
+    }
+
+    #[test]
+    fn a_try_lock_error_is_known_by_its_variant() {
+        assert_eq!(
+            StdConstructor::parse(StdType::TryLockError, "Poisoned"),
+            Some(StdConstructor::Tagged(TaggedVariant::TryLockPoisoned))
+        );
+        assert_eq!(
+            StdConstructor::parse(StdType::TryLockError, "WouldBlock"),
+            Some(StdConstructor::Tagged(TaggedVariant::TryLockWouldBlock))
+        );
     }
 }

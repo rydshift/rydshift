@@ -54,7 +54,11 @@ pub(crate) fn member_place<'ir>(
                     })?;
                 requirement_place(method, position).and(passed_place(function, position))
             }
-            TraitId::Std(_) => passed_place(function, position),
+            // The runtime's protocol of a standard trait takes an object of the runtime's as
+            // the object, which a `&mut` of one is.
+            TraitId::Std(_) => {
+                passed_place(function, position).filter(|pointee| !changed_in_place(pointee))
+            }
         },
     }
 }

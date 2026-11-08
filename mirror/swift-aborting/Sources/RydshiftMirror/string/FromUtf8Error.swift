@@ -70,4 +70,9 @@ extension RustString {
         }
         return .ok(RustString(bytes: vector.elements, cap: vector.cap))
     }
+
+    /// `String::from_utf8_unchecked`, whose caller guarantees valid UTF-8.
+    public static func fromUtf8Unchecked(_ vector: Vec<UInt8>) -> RustString {
+        RustString(bytes: vector.elements, cap: vector.cap)
+    }
 }
