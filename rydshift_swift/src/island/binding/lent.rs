@@ -11,7 +11,7 @@ use crate::SwiftCodegen;
 use crate::island::wire::{codecs, decoded};
 use crate::runtime::island::{Codec, IslandMember};
 use crate::swift::{Expression, Statement, Type as SwiftType};
-use crate::types::{changed_in_place, replaceable};
+use crate::types::mutable_reference_is_object;
 
 /// An argument of a call in bytes: the codec it is written with, the value written, and what
 /// reads it back into the place it was lent from, where it was lent to be changed.
@@ -131,13 +131,7 @@ impl SwiftCodegen<'_> {
         }
         let codec = self.island_codec(pointee, place)?;
         let back = decoded(codec.clone(), changed);
-        if changed_in_place(pointee) {
-            if !replaceable(pointee) {
-                return self.unsupported(
-                    Some(place),
-                    "a mutable borrow of an object of the runtime's lent to an island",
-                );
-            }
+        if mutable_reference_is_object(pointee) {
             return Some(Lent {
                 codec,
                 value: value.clone(),

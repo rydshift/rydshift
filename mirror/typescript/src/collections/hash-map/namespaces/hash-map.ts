@@ -1,4 +1,5 @@
 // The `HashMap` namespace: exactly the functions and records generated code reaches through it.
+export { indexBorrowed } from "../borrowed-index.ts";
 export {
 	get,
 	getMut,

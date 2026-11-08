@@ -24,10 +24,10 @@ private enum NotedEnds: RangeBoundsWitness {
     let view = RangeView<Swift.UInt>(asked, NotedEnds.self)
     #expect(asked.value.isEmpty)
     let values = Vec<Int32>(elements: [1, 2, 3, 4])
-    let drained = values.drain(view).collectVec()
+    let drained = try values.drain(view).collectVec()
     #expect(drained.elements == [2, 3])
     #expect(asked.value == ["start", "end"])
-    #expect(RangeView<Swift.UInt>.RangeBounds.endBound(view).isExcluded)
+    #expect(try RangeView<Swift.UInt>.RangeBounds.endBound(view).isExcluded)
 }
 
 /// Notes when the range is dropped, among what the panic hook notes.

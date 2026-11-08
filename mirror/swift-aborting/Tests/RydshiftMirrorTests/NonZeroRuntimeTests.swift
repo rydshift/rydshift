@@ -20,13 +20,13 @@ private func nonZeroParsed<T: FixedWidthInteger>(_ text: StaticString, _ type: T
     #expect(nonZeroParsed("", UInt8.self) == "Err(Empty)")
     #expect(nonZeroParsed("-0", UInt8.self) == "Err(InvalidDigit)")
     #expect(nonZeroParsed("256", UInt8.self) == "Err(PosOverflow)")
-    #expect(Integer<UInt16>.NonZeroFromStr.fromStr(Str("0")).errValue == ParseIntError(.zero))
+    #expect(try Integer<UInt16>.NonZeroFromStr.fromStr(Str("0")).errValue == ParseIntError(.zero))
 }
 
 @Test(.stdLocations) func aNonZeroIsMadeOfItsIntegerButAZero() throws {
     #expect(Integer<Int16>.nonZeroTryFrom(-3).okValue == -3)
     #expect(Integer<Int16>.nonZeroTryFrom(0).errValue == TryFromIntError(.zero))
-    #expect(Integer<UInt32>.NonZeroTryFrom.tryFrom(0).errValue == TryFromIntError(.zero))
+    #expect(try Integer<UInt32>.NonZeroTryFrom.tryFrom(0).errValue == TryFromIntError(.zero))
 }
 
 @Test(.stdLocations) func aNonZeroMidpointRoundsDownWithoutOverflow() {
@@ -49,7 +49,7 @@ private func nonZeroParsed<T: FixedWidthInteger>(_ text: StaticString, _ type: T
 private func nonZeroRadixParsed<T: FixedWidthInteger>(
     _ text: StaticString, _ radix: UInt32, _ type: T.Type
 ) throws -> Swift.String {
-    switch Integer<T>.nonZeroFromStrRadix(Str(text), radix) {
+    switch try Integer<T>.nonZeroFromStrRadix(Str(text), radix) {
     case .ok(let value): return "Ok(\(value))"
     case .err(let error): return "Err(\(error.kind.name))"
     }

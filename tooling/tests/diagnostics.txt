@@ -586,6 +586,23 @@ internal: rydshift: a call of a method of a trait object without its receiver
 internal: rydshift: a call of a tracked method through a trait object without its caller location
 internal: rydshift: a call of a `#[track_caller]` closure without its caller location
 internal: rydshift: a call of a value that is no call of a value
+internal: rydshift: a callable type parameter reached body lowering without being erased
+internal: rydshift: a float literal reached Swift lowering with a non-float type
+internal: rydshift: a scalar literal reached Swift lowering with a mismatched type
+internal: rydshift: the Swift back end does not translate a compound assignment of this type
+internal: rydshift: the Swift back end does not translate an operator of this type
+internal: rydshift: the Swift back end does not translate arithmetic of this type
+internal: rydshift: the Swift back end does not translate this operator
+internal: rydshift: the Swift back end does not translate this operator of `bool`
+internal: rydshift: the Swift back end does not translate this operator of floats
+internal: rydshift: an `if let` condition reached value lowering after pattern lowering
+internal: rydshift: the Swift back end does not translate the rest of a slice pattern that is no binding
+internal: rydshift: a `yield` outside a coroutine body is not supported
+internal: rydshift: the Swift back end does not translate a pattern that moves a part with a destructor out of this place
+internal: rydshift: a direct mutable slice borrow reached value lowering after lending
+internal: rydshift: mutable slice lowering received a type other than a vector, array or slice
+internal: rydshift: built-in dereference lowering received neither a reference, box nor trait object
+internal: rydshift: built-in dereference assignment received neither a reference nor box
 internal: rydshift: a supertrait a trait object does not hold
 internal: rydshift: a `&mut` of a trait object of other than a reference
 internal: rydshift: a proof by a bound the item does not declare
@@ -721,6 +738,7 @@ environment: rydshift: the standard library has no `TrustedRandomAccessNoCoerce`
 internal: rydshift: a composed layout has no identity
 internal: rydshift: `mem::discriminant` without its type layout
 internal: rydshift: the TypeScript back end does not translate {}
+internal: rydshift: the Swift back end does not translate a cast of this type
 internal: rydshift: io::Error constructor without its error
 internal: rydshift: io::Error constructor without its Into proof
 internal: rydshift: a call of `std::panic` without its argument
@@ -734,6 +752,24 @@ internal: rydshift: a reservation without its operands
 internal: rydshift: a `panic_any` without its caller location
 internal: rydshift: a call of a `#[track_caller]` function without its caller location
 internal: rydshift: a tracked callable without its function-trait location
+internal: rydshift: located standard-library lowering produced something other than a runtime call
+internal: rydshift: a tracked function value reached Swift lowering without its reified call
+internal: rydshift: a generic or trait function value reached Swift lowering without its call metadata
+internal: rydshift: a standard-library function value reached Swift lowering without its resolver closure
+internal: rydshift: a function value reached Swift lowering without its indexed definition
+internal: rydshift: a trait function value reached generic function lowering
+internal: rydshift: an erased callable argument reached Swift lowering without a callable signature
+internal: rydshift: borrowed callable lowering received a non-reference
+internal: rydshift: a function-trait-object coercion reached Swift lowering without a callable signature
+internal: rydshift: a function-trait-object coercion named a non-function trait
+internal: rydshift: an array unsized to a slice behind other than a pointer or a cell
+internal: rydshift: a function-object coercion reached Swift lowering outside its box, reference, Rc or pinned-box representation
+internal: rydshift: a lent future reached owned future construction
+internal: rydshift: a borrowed future object without a mutable-reference target
+internal: rydshift: a future-object coercion outside a box, `Rc` or reference
+internal: rydshift: an `Rc` of a future coerced to other than an `Rc` of an object
+internal: rydshift: a parameter taken as a function without the bound that erases it
+internal: rydshift: a function value crossing generic code that is no function
 internal: rydshift: function trait object has no function trait
 internal: rydshift: a call of a trait's method whose calls hand their caller's location, without it
 internal: rydshift: a `#[track_caller]` call whose TypeScript lowering does not hand on its caller location
@@ -742,3 +778,14 @@ internal: rydshift: a `String` collected from items that are not text
 internal: rydshift: an extension of a string without its operands
 internal: rydshift: a `String` extended with items that are not text
 internal: rydshift: the static `{}` holds state, and both island code and translated code reach it: each would hold a copy of its own
+internal: rydshift: a vector's `Index` impl without its element
+internal: rydshift: a copy of a type the crate does not declare
+internal: rydshift: a copy of a type whose fields the crate does not hold
+internal: rydshift: a copy of an enum with no variant
+internal: rydshift: a standard `DerefMut` proof named a type without a represented standard impl
+internal: rydshift: a standard `Index` proof named a type without a represented standard impl
+internal: rydshift: a struct crossing generic code that is no struct
+internal: rydshift: a function value handed to the library without what it takes
+internal: rydshift: a box of a function that is no `Owning` of the runtime's
+internal: rydshift: a copied closure has no clone
+internal: rydshift: a closure that owns a value with a destructor, handed to an impl or a trait whose parameter it is

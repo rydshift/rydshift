@@ -9,11 +9,20 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::body::references::without_copy;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 pub(crate) struct PassedArguments {
     pub(crate) values: Vec<SwiftExpression>,
-    pub(crate) deferred: Vec<(String, SwiftExpression)>,
+    pub(crate) deferred: Vec<Deferred>,
+}
+
+/// A temporary a call is handed `inout` in place of a place it cannot name there: made just
+/// before the call, and written back to the place on every exit from it, in the reverse order.
+pub(crate) struct Deferred {
+    /// What makes the temporary.
+    pub(crate) made: Vec<Statement>,
+    /// What writes it back.
+    pub(crate) written: Vec<Statement>,
 }
 
 /// Whether `expression`, a `&mut` handed `inout`, names a place that reading has no effect on, so
@@ -178,14 +187,35 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             };
             if *passed {
-                let held = self.spill(value, out);
                 let passed_directly = matches!(argument.ty, Type::Reference { ref pointee, .. }
-                    if changed_in_place(pointee) || matches!(**pointee, Type::Slice(_)));
+                    if mutable_reference_is_object(pointee) || matches!(**pointee, Type::Slice(_)));
                 if passed_directly {
-                    values.push(SwiftExpression::InOut(Box::new(held)));
-                } else if deferred.get(position) == Some(&true) {
+                    let name = self.fresh("value");
+                    self.passed_objects.insert(name.clone());
+                    out.push(Statement::Var {
+                        name: name.clone(),
+                        ty: None,
+                        value: Some(value),
+                    });
+                    values.push(SwiftExpression::InOut(Box::new(SwiftExpression::Name(
+                        name,
+                    ))));
+                    continue;
+                }
+                let held = self.spill(value, out);
+                if deferred.get(position) == Some(&true) {
                     let temporary = self.fresh("inout");
-                    writebacks.push((temporary.clone(), held));
+                    writebacks.push(Deferred {
+                        made: vec![Statement::Var {
+                            name: temporary.clone(),
+                            ty: None,
+                            value: Some(held.clone().member("value")),
+                        }],
+                        written: vec![Statement::Assign {
+                            target: held.member("value"),
+                            value: SwiftExpression::name(&temporary),
+                        }],
+                    });
                     values.push(SwiftExpression::InOut(Box::new(SwiftExpression::Name(
                         temporary,
                     ))));
@@ -202,29 +232,23 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
-    /// Put a call with split accesses in a `do` whose temporaries are written back on every exit.
+    /// Put a call handed temporaries `inout` in a `do` whose temporaries are written back on
+    /// every exit.
     pub(crate) fn finish_passed(
         &mut self,
-        passed: PassedArguments,
+        deferred: Vec<Deferred>,
         called: SwiftExpression,
         output: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if passed.deferred.is_empty() {
+        if deferred.is_empty() {
             return Some(called);
         }
         let mut body = Vec::new();
-        for (temporary, reference) in passed.deferred {
-            body.push(Statement::Var {
-                name: temporary.clone(),
-                ty: None,
-                value: Some(reference.clone().member("value")),
-            });
-            body.push(Statement::Defer(vec![Statement::Assign {
-                target: reference.member("value"),
-                value: SwiftExpression::Name(temporary),
-            }]));
+        for temporary in deferred {
+            body.extend(temporary.made);
+            body.push(Statement::Defer(temporary.written));
         }
         let result = if *output == Type::Unit {
             body.push(Statement::Expression(called));

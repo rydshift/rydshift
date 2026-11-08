@@ -53,9 +53,10 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error_unplaced("rydshift: a trait impl with no place in the source");
             return None;
         };
-        // A marker trait has no protocol, and its impl nothing to witness.
+        // A marker trait has no protocol, except `Copy`: its witness remakes closure state.
         if let TraitId::Std(std_trait) = trait_id
             && std_trait.is_marker()
+            && std_trait != StdTrait::Copy
         {
             return Some(Vec::new());
         }
@@ -127,9 +128,9 @@ impl<'ir> SwiftCodegen<'ir> {
                     trait_id,
                 },
             )?;
-            // A method of a trait of the crate's that only some impl tracks meets both of its
-            // requirements.
-            if let (TraitId::User(_), Some(requirement)) = (trait_id, function.requirement) {
+            // A tracked method also has the untracked overload its protocol requires. A method
+            // of a trait that only some impl tracks meets both of that protocol's requirements.
+            if let Some(requirement) = function.requirement {
                 members.extend(self.caller_members(&declared, requirement, function.caller)?);
             }
             // A requirement of the runtime's that takes the location is met, for a method that

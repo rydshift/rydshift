@@ -6,7 +6,7 @@ import Testing
 @Test(.stdLocations) func dedupByHandsTheLaterElementFirst() throws {
     let values = Vec(elements: [Int32(1), 11, 2, 12, 22])
     var seen: [[Int32]] = []
-    values.dedupBy { (current: MutRef<Int32>, previous: MutRef<Int32>) in
+    try values.dedupBy { (current: MutRef<Int32>, previous: MutRef<Int32>) in
         seen.append([current.value, previous.value])
         return current.value % 10 == previous.value % 10
     }
@@ -25,7 +25,7 @@ func chunked(_ chunks: [ArraySlice<Int32>]) -> [[Int32]] {
         runs += 1
         return .Less
     }
-    #expect(Ordering.Greater.thenWith(next) == .Greater)
-    #expect(Ordering.Equal.thenWith(next) == .Less)
+    #expect(try Ordering.Greater.thenWith(next) == .Greater)
+    #expect(try Ordering.Equal.thenWith(next) == .Less)
     #expect(runs == 1)
 }

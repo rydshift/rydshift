@@ -14,15 +14,15 @@ extension Vec {
 
 extension Iter {
     func collectVec() -> Vec<Item> {
-        collectVec(.unknown)
+        try collectVec(.unknown)
     }
 
     func collectOptionVec<Payload>() -> Vec<Payload>? where Item == Payload? {
-        collectOptionVec(.unknown)
+        try collectOptionVec(.unknown)
     }
 
     func collectResultVec<Payload, Failure>() -> RustResult<Vec<Payload>, Failure>
     where Item == RustResult<Payload, Failure> {
-        collectResultVec(.unknown)
+        try collectResultVec(.unknown)
     }
 }

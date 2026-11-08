@@ -20,11 +20,11 @@ mod traits;
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, Generics};
-use rydshift_ir::item::{Code, Function, RequirementCaller, Trait};
+use rydshift_ir::item::{Code, Function, Trait};
 use rydshift_ir::symbol::SymbolId;
 
 use self::inout::member_place;
-use self::names::{laid_default, method_name, tracked_requirement};
+use self::names::{laid_default, method_name};
 use crate::SwiftCodegen;
 use crate::body::locations::CALLER;
 use crate::body::owned::Layer;
@@ -213,36 +213,6 @@ impl<'ir> SwiftCodegen<'ir> {
             witnesses.add_drop_glue(param);
         }
         self.projected_drop_generics(&mut witnesses, place)?;
-        let protocol_caller = match member {
-            Member::TraitImpl { trait_id, .. } => tracked_requirement(trait_id, &rust_name),
-            Member::Module
-            | Member::Inherent(_)
-            | Member::Platform(_)
-            | Member::TraitDefault(_) => false,
-        };
-        // A requirement of the runtime's that takes no location cannot hand one to the impl, nor
-        // can one of another crate's trait whose calls hand none.
-        if let Member::TraitImpl { trait_id, .. } = member
-            && function.caller.tracks()
-        {
-            match trait_id {
-                TraitId::Std(_) if !protocol_caller => {
-                    return self.unsupported(
-                        Some(place),
-                        "a `#[track_caller]` method of an impl of a standard trait whose method tracks no caller",
-                    );
-                }
-                TraitId::User(_)
-                    if !function.requirement.is_some_and(RequirementCaller::handed) =>
-                {
-                    return self.unsupported(
-                        Some(place),
-                        "a `#[track_caller]` method of an impl of another crate's trait whose calls through a bound hand no caller location",
-                    );
-                }
-                TraitId::Std(_) | TraitId::User(_) => {}
-            }
-        }
         let mut lowering = Lowering::new(self, body, function.symbol);
         if function.caller.tracks() {
             lowering.reserve_caller();

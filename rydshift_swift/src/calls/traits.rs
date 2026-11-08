@@ -15,7 +15,7 @@ use crate::items::names::method_name;
 use crate::items::objects::errors::boxes_error;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 use crate::witnesses::calls::handed;
 use rydshift_ir::located::handed_location;
 
@@ -170,7 +170,7 @@ impl<'ir> Lowering<'ir, '_> {
                     }) = pinned.first() =>
             {
                 let pin = self.one(arguments, span, out)?;
-                Some(if changed_in_place(pointee) {
+                Some(if mutable_reference_is_object(pointee) {
                     pin
                 } else {
                     pin.member("value")
@@ -192,7 +192,7 @@ impl<'ir> Lowering<'ir, '_> {
                 if let Some(Type::Std(StdType::ManuallyDrop, held)) = self_type =>
             {
                 let lent = self.one(arguments, span, out)?;
-                Some(if held.first().is_some_and(changed_in_place) {
+                Some(if held.first().is_some_and(mutable_reference_is_object) {
                     lent.member("value")
                 } else {
                     lent
@@ -212,7 +212,7 @@ impl<'ir> Lowering<'ir, '_> {
                 let lent = self.one(arguments, span, out)?;
                 if crate::types::erased_assertion(asserted) {
                     self.module.asserted_field_place(lent, asserted, span)
-                } else if held.first().is_some_and(changed_in_place) {
+                } else if held.first().is_some_and(mutable_reference_is_object) {
                     Some(lent.member("value").member("_0"))
                 } else {
                     Some(
@@ -271,13 +271,14 @@ impl<'ir> Lowering<'ir, '_> {
                     .one(arguments, span, out)?
                     .member("place")
                     .call(Vec::new());
-                Some(if held.first().is_some_and(changed_in_place) {
+                Some(if held.first().is_some_and(mutable_reference_is_object) {
                     place.member("value")
                 } else {
                     place
                 })
             }
-            // The guard is reached through the `MutRef` of it a `&mut` of one is.
+            // The guard is reached through the `MutRef` of it a `&mut` of one is; a `&mut` of
+            // the slice it guards is a window of its place.
             StdTraitMethodName::DerefMut
                 if let Some(Type::Std(
                     StdType::RefMut | StdType::MutexGuard | StdType::RwLockWriteGuard,
@@ -285,10 +286,12 @@ impl<'ir> Lowering<'ir, '_> {
                 )) = self_type =>
             {
                 let guard = self.one(arguments, span, out)?.member("value");
-                Some(if held.first().is_some_and(changed_in_place) {
-                    guard.member("value")
-                } else {
-                    guard.member("place")
+                Some(match held.first() {
+                    Some(Type::Slice(_)) => Runtime::MutSlice
+                        .value()
+                        .call_labelled("slice", guard.member("place")),
+                    Some(held) if mutable_reference_is_object(held) => guard.member("value"),
+                    Some(_) | None => guard.member("place"),
                 })
             }
             // A `Cow` derefs to what it borrows, or to a borrow of what it owns.

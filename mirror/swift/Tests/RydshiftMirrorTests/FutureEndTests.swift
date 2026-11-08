@@ -44,6 +44,16 @@ private enum PanicsOnItsFirstPoll: FutureWitness {
     }
 }
 
+private enum CountsPolls: FutureWitness {
+    typealias Value = Int32
+    typealias Output = Int32
+
+    static func poll(_ future: MutRef<Int32>, _ context: Context) throws(Panic) -> Poll<Int32> {
+        future.value += 1
+        return .ready(future.value)
+    }
+}
+
 @Test(.stdLocations) func anAsyncBodyThatPanickedIsPoisoned() throws {
     var dropped: [Swift.String] = []
     let future = Future<Int32>.stepping(owned: { () throws(Panic) in dropped.append("owned") }) {
@@ -88,4 +98,15 @@ private enum PanicsOnItsFirstPoll: FutureWitness {
     try future.drop()
     try future.drop()
     #expect(dropped == [3])
+}
+
+@Test(.stdLocations) func aLentFuturePollsItsOriginalPlaceAndDoesNotDropIt() throws {
+    var value = Int32(0)
+    let place = MutRef(get: { value }, set: { written in value = written })
+    let future = Future.lending(CountsPolls.self, place)
+    #expect(try future.poll(Context(fromWaker: Waker.noop)).readyValue == 1)
+    try future.drop()
+    #expect(value == 1)
+    try Future<Int32>.observing(value).drop()
+    #expect(value == 1)
 }

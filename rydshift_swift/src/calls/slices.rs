@@ -14,7 +14,7 @@ use super::sorts::Sorting;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 mod queries;
 
@@ -179,7 +179,7 @@ impl<'ir> Lowering<'ir, '_> {
             // an object of the runtime's.
             SliceFunction::IterMut => {
                 let slice = self.one(arguments, span, out)?;
-                let lent = if changed_in_place(element) {
+                let lent = if mutable_reference_is_object(element) {
                     slice.member("shared")
                 } else {
                     slice.member("places").call(Vec::new())
@@ -196,7 +196,7 @@ impl<'ir> Lowering<'ir, '_> {
             SliceFunction::SplitFirstMut | SliceFunction::SplitLastMut => {
                 let slice = self.one(arguments, span, out)?;
                 let first = function == SliceFunction::SplitFirstMut;
-                let method = match (first, changed_in_place(element)) {
+                let method = match (first, mutable_reference_is_object(element)) {
                     (true, false) => "splitFirstMut",
                     (true, true) => "splitFirstObject",
                     (false, false) => "splitLastMut",
@@ -211,7 +211,7 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     ("last", "lastMut")
                 };
-                Some(if changed_in_place(element) {
+                Some(if mutable_reference_is_object(element) {
                     slice.member("shared").member(end)
                 } else {
                     slice.member(place).call(Vec::new())
@@ -222,7 +222,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .get(1)
                     .is_some_and(|index| matches!(index.ty, Type::Int(_))) =>
             {
-                let objects = if changed_in_place(element) {
+                let objects = if mutable_reference_is_object(element) {
                     Some(slices()?)
                 } else {
                     None

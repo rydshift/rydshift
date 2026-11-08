@@ -204,7 +204,11 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::OpaqueZip
             | ProofSource::HandedTypeIdentity(_) => {}
         }
-        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
+        // The compiler's own `Copy` of a closure makes it again as its clone does: what it holds
+        // is `Copy`, so a clone of each is a copy.
+        let copied_closure = bound.trait_ref.trait_id == TraitId::Std(StdTrait::Copy)
+            && matches!(bound.trait_ref.self_ty, Type::Function { .. });
+        if (bound.trait_ref.trait_id == TraitId::Std(StdTrait::Clone) || copied_closure)
             && let Some(record) = self.runtime_clone_record(bound, span)
         {
             return record;

@@ -5,25 +5,25 @@ import Testing
 @Test func stringCapacityGrowsLikeRawVecBytes() throws {
     let string = RustString()
     #expect(string.capacity == 0)
-    string.push("a")
+    try string.push("a")
     #expect(string.capacity == 8)
-    for _ in 0..<7 { string.push("a") }
+    for _ in 0..<7 { try string.push("a") }
     #expect(string.capacity == 8)
-    string.push("a")
+    try string.push("a")
     #expect(string.capacity == 16)
-    string.push("🦀")
+    try string.push("🦀")
     #expect(string.capacity == 16)
-    string.pushStr(Str("abcd"))
+    try string.pushStr(Str("abcd"))
     #expect(string.capacity == 32)
 }
 
 @Test func stringCapacityReservesShrinksAndMoves() throws {
-    let string = RustString.withCapacity(3)
+    let string = try RustString.withCapacity(3)
     #expect(string.capacity == 3)
-    string.reserve(10)
+    try string.reserve(10)
     #expect(string.capacity == 10)
-    string.pushStr(Str("abc"))
-    string.reserveExact(20)
+    try string.pushStr(Str("abc"))
+    try string.reserveExact(20)
     #expect(string.capacity == 23)
     string.shrinkTo(10)
     #expect(string.capacity == 10)

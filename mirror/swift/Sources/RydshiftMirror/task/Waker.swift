@@ -19,12 +19,26 @@ public final class Waker: Sendable {
     }
 }
 
-/// `std::task::Context`.
+/// `std::task::Context`. A `&mut` of one is the object, which an assignment through it changes in
+/// place.
 public final class Context {
-    public let waker: Waker
+    public private(set) var waker: Waker
 
     /// `Context::from_waker`.
     public init(fromWaker waker: Waker) {
         self.waker = waker
+    }
+
+    /// `mem::replace` of the context a `&mut` is, and an assignment through one: it holds
+    /// `other`'s waker, and what it held is a context of its own.
+    public func replace(with other: Context) -> Context {
+        let old = Context(fromWaker: waker)
+        waker = other.waker
+        return old
+    }
+
+    /// `mem::swap` of two contexts.
+    public func swap(with other: Context) {
+        Swift.swap(&waker, &other.waker)
     }
 }

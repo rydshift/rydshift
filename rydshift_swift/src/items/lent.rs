@@ -10,8 +10,9 @@ use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
 use crate::generics::own_bound;
-use crate::swift::{Declaration, Expression, Statement, Type as SwiftType};
-use crate::types::changed_in_place;
+use crate::runtime::Runtime;
+use crate::swift::{Argument, Declaration, Expression, Statement, Type as SwiftType};
+use crate::types::mutable_reference_is_object;
 
 /// How an impl's method takes a parameter its trait declares.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -39,12 +40,12 @@ fn taken(declared: &Type, written: &Type) -> Taken {
     else {
         return Taken::AsDeclared;
     };
-    if changed_in_place(declared) || matches!(**declared, Type::Slice(_)) {
+    if mutable_reference_is_object(declared) || matches!(**declared, Type::Slice(_)) {
         return Taken::AsDeclared;
     }
     if matches!(**written, Type::Slice(_)) {
         Taken::Window
-    } else if changed_in_place(written) {
+    } else if mutable_reference_is_object(written) {
         Taken::Object
     } else {
         Taken::AsDeclared
@@ -75,20 +76,13 @@ impl<'ir> SwiftCodegen<'ir> {
                 .zip(params)
                 .map(|(declared, written)| taken(declared, &written.ty))
                 .collect();
-            if taking.contains(&Taken::Window) {
-                return self.unsupported(
-                    Some(place),
-                    "a method of a trait impl that takes a `&mut` of a slice where its trait takes one of a type parameter",
-                );
-            }
-            if !taking.contains(&Taken::Object) {
+            let output_taking = taken(&method.output, &function.output);
+            if !taking
+                .iter()
+                .any(|taken| matches!(taken, Taken::Object | Taken::Window))
+                && output_taking == Taken::AsDeclared
+            {
                 continue;
-            }
-            if taken(&method.output, &function.output) != Taken::AsDeclared {
-                return self.unsupported(
-                    Some(place),
-                    "a method of a trait impl that gives a `&mut` of an object of the runtime's or of a slice where its trait gives one of a type parameter",
-                );
             }
             let Some(own) = own_bound(trait_item) else {
                 self.error(place, "rydshift: a trait without its bound of `Self`");
@@ -137,21 +131,67 @@ impl<'ir> SwiftCodegen<'ir> {
                 .enumerate()
                 .map(|(position, param)| {
                     let handed = Expression::Name(param.name.clone());
-                    if taking.get(position) == Some(&Taken::Object) {
-                        handed.member("value")
-                    } else if param.inout {
-                        Expression::InOut(Box::new(handed))
-                    } else {
-                        handed
+                    match taking.get(position) {
+                        Some(Taken::Object) => handed.member("value"),
+                        Some(Taken::Window) => {
+                            Runtime::MutSlice.value().call_labelled("slice", handed)
+                        }
+                        Some(Taken::AsDeclared) | None if param.inout => {
+                            Expression::InOut(Box::new(handed))
+                        }
+                        Some(Taken::AsDeclared) | None => handed,
                     }
                 })
                 .collect();
-            requirement.body = Some(vec![Statement::Return(Some(
-                Expression::TypeName(SwiftType::Conforming)
-                    .member(&name)
-                    .call(arguments)
-                    .tried(),
-            ))]);
+            let called = Expression::TypeName(SwiftType::Conforming)
+                .member(&name)
+                .call(arguments)
+                .tried();
+            requirement.body = Some(match output_taking {
+                Taken::AsDeclared => vec![Statement::Return(Some(called))],
+                Taken::Object => {
+                    let lent = "_lentResult".to_owned();
+                    let written = "_lentWritten".to_owned();
+                    let output = self.swift_type(&function.output, Some(place))?;
+                    let set = vec![Statement::Let {
+                        name: "_".to_owned(),
+                        ty: None,
+                        value: Some(
+                            Expression::name(&lent)
+                                .member("replace")
+                                .call_labelled("with", Expression::name(&written)),
+                        ),
+                    }];
+                    vec![
+                        Statement::Let {
+                            name: lent.clone(),
+                            ty: Some(output.clone()),
+                            value: Some(called),
+                        },
+                        Statement::Return(Some(Runtime::MutRef.value().call_with(vec![
+                            Argument {
+                                label: Some("get".to_owned()),
+                                value: Expression::Closure {
+                                    params: Vec::new(),
+                                    throws: None,
+                                    output: output.clone(),
+                                    body: vec![Statement::Return(Some(Expression::name(&lent)))],
+                                },
+                            },
+                            Argument {
+                                label: Some("set".to_owned()),
+                                value: Expression::Closure {
+                                    params: vec![(written, output)],
+                                    throws: None,
+                                    output: SwiftType::unit(),
+                                    body: set,
+                                },
+                            },
+                        ]))),
+                    ]
+                }
+                Taken::Window => vec![Statement::Return(Some(called.member("lent")))],
+            });
             members.push(Declaration::Function(requirement));
         }
         Some(members)

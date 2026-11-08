@@ -159,6 +159,19 @@ pub fn test_if_let_pattern_alternatives(value: Result<Option<i32>, String>) -> S
     }
 }
 
+pub fn test_match_guard_let(left: Option<i32>, right: Option<i32>) -> String {
+    match left {
+        Some(first)
+            if let Some(second) = right
+                && first < second =>
+        {
+            format!("ordered: {first} {second}")
+        }
+        Some(first) => format!("one: {first}"),
+        None => "none".to_string(),
+    }
+}
+
 pub fn main() {
     for value in [Some(42), None] {
         println!(
@@ -281,6 +294,17 @@ pub fn main() {
         println!(
             "test_if_let_pattern_alternatives(value) = {:?}",
             test_if_let_pattern_alternatives(value)
+        );
+    }
+    for pair in [
+        (Some(3), Some(4)),
+        (Some(5), Some(4)),
+        (Some(3), None),
+        (None, Some(4)),
+    ] {
+        println!(
+            "test_match_guard_let({pair:?}) = {:?}",
+            test_match_guard_let(pair.0, pair.1)
         );
     }
 }

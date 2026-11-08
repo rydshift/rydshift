@@ -14,7 +14,7 @@ use rydshift_ir::types::Type;
 use super::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::{changed_in_place, replaceable};
+use crate::types::mutable_reference_is_object;
 
 /// The reference `ty` is, mutable or not, with what it refers to.
 fn reference(ty: &Type) -> Option<(bool, &Type)> {
@@ -40,10 +40,13 @@ pub(crate) fn without_copy(expression: &Expression) -> &Expression {
 }
 
 impl<'ir> Lowering<'ir, '_> {
-    /// Whether `ty` is a box of a function, which is the function's `Owning` and holds no `value`.
-    fn boxed_function(&self, ty: &Type) -> bool {
-        matches!(ty, Type::Std(StdType::Box, held)
-            if held.first().is_some_and(|held| self.module.callable_signature(held).is_some()))
+    /// What callable `ty` boxes, where the box is the callable's `Owning` and holds no `value`.
+    fn boxed_function<'ty>(&self, ty: &'ty Type) -> Option<&'ty Type> {
+        let Type::Std(StdType::Box, held) = ty else {
+            return None;
+        };
+        held.first()
+            .filter(|held| self.module.callable_signature(held).is_some())
     }
 
     /// `&mut place`.
@@ -63,14 +66,23 @@ impl<'ir> Lowering<'ir, '_> {
             }
             return self.value(inner, out);
         }
-        if changed_in_place(&place.ty) {
+        if mutable_reference_is_object(&place.ty) {
             return self.value(place, out);
         }
-        // A slice is lent mutably only through what lends it: a reference, an index or a deref.
+        // A boxed slice owns the storage its mutable view writes back to.
         if let Type::Slice(_) = place.ty {
-            return self
-                .module
-                .unsupported(Some(span), "a mutable borrow of this slice");
+            if let ExpressionKind::Deref(inner) = &place.kind
+                && boxed(&inner.ty)
+            {
+                let owned = self.value(inner, out)?;
+                return Some(Runtime::MutSlice.value().call_labelled("boxed", owned));
+            }
+            // Every other slice is lent through its reference or indexing operation before here.
+            self.module.error(
+                span,
+                "rydshift: a direct mutable slice borrow reached value lowering after lending",
+            );
+            return None;
         }
         let target = self.place(place, out)?;
         self.place_reference(target, &place.ty, span)
@@ -104,9 +116,11 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::TraitObject(_)
             | Type::Adt(..)
             | Type::Host(_) => {
-                return self
-                    .module
-                    .unsupported(Some(span), "a mutable slice of this type");
+                self.module.error(
+                    span,
+                    "rydshift: mutable slice lowering received a type other than a vector, array or slice",
+                );
+                return None;
             }
         };
         Some(Runtime::MutSlice.value().call_labelled(label, lent))
@@ -135,14 +149,19 @@ impl<'ir> Lowering<'ir, '_> {
             Some((false, _)) => self.value(inner, out),
             // What a mutable slice refers to is read as a shared borrow of its elements.
             Some((true, Type::Slice(_))) => Some(self.value(inner, out)?.member("shared")),
-            Some((true, pointee)) if changed_in_place(pointee) => self.value(inner, out),
+            Some((true, pointee)) if mutable_reference_is_object(pointee) => self.value(inner, out),
             Some((true, _)) => match self.inout_reference(inner, span) {
                 Some(place) => Some(place),
                 None => Some(self.value(inner, out)?.member("value")),
             },
-            None if self.boxed_function(&inner.ty) => self
-                .module
-                .unsupported(Some(span), "a function moved out of its box"),
+            None if let Some(function) = self.boxed_function(&inner.ty) => {
+                let boxed = self.value(inner, out)?;
+                Some(if self.module.is_owning(function) {
+                    boxed
+                } else {
+                    boxed.member("function")
+                })
+            }
             // What a box in a part of a local holds moves out as that part does.
             None if boxed(&inner.ty) => {
                 let read = self.value(inner, out)?.member("value");
@@ -151,7 +170,13 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // A borrow of a trait object is the object, which a dereference of it is too.
             None if matches!(inner.ty, Type::TraitObject(_)) => self.value(inner, out),
-            None => self.module.unsupported(Some(span), "this dereference"),
+            None => {
+                self.module.error(
+                    span,
+                    "rydshift: built-in dereference lowering received neither a reference, box nor trait object",
+                );
+                None
+            }
         }
     }
 
@@ -161,7 +186,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn written_object(
         &mut self,
         target: &'ir Expression,
-        span: SpanId,
+        _span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<Option<SwiftExpression>> {
         let ExpressionKind::Deref(inner) = &target.kind else {
@@ -170,14 +195,8 @@ impl<'ir> Lowering<'ir, '_> {
         let Some((true, pointee)) = reference(&inner.ty) else {
             return Some(None);
         };
-        if !changed_in_place(pointee) {
+        if !mutable_reference_is_object(pointee) {
             return Some(None);
-        }
-        if !replaceable(pointee) {
-            return self.module.unsupported(
-                Some(span),
-                "an assignment through this object of the standard library",
-            );
         }
         Some(Some(self.value(inner, out)?))
     }
@@ -224,7 +243,7 @@ impl<'ir> Lowering<'ir, '_> {
             // A mutable slice is the place of its elements.
             Some((true, Type::Slice(_))) => self.referent(inner, out),
             // A parameter declared the `inout` place is the place, which nothing rebinds.
-            Some((true, pointee)) if !changed_in_place(pointee) => {
+            Some((true, pointee)) if !mutable_reference_is_object(pointee) => {
                 match self.inout_reference(inner, span) {
                     Some(place) => Some(place),
                     None => Some(self.referent(inner, out)?.member("value")),
@@ -236,13 +255,22 @@ impl<'ir> Lowering<'ir, '_> {
                     .error(span, "rydshift: a write through a shared reference");
                 None
             }
-            None if self.boxed_function(&inner.ty) => self
-                .module
-                .unsupported(Some(span), "a function moved out of its box"),
+            None if let Some(function) = self.boxed_function(&inner.ty) => {
+                let boxed = self.referent(inner, out)?;
+                Some(if self.module.is_owning(function) {
+                    boxed
+                } else {
+                    boxed.member("function")
+                })
+            }
             None if boxed(&inner.ty) => Some(self.referent(inner, out)?.member("value")),
-            None => self
-                .module
-                .unsupported(Some(span), "a write through this dereference"),
+            None => {
+                self.module.error(
+                    span,
+                    "rydshift: built-in dereference assignment received neither a reference nor box",
+                );
+                None
+            }
         }
     }
 }

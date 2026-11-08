@@ -69,6 +69,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 StdType::Box
                                     | StdType::Pin
                                     | StdType::Rc
+                                    | StdType::Weak
                                     | StdType::Cell
                                     | StdType::RefCell
                                     | StdType::Mutex
@@ -76,7 +77,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             )
                         ) =>
                 {
-                    owning.get_or_insert(true);
+                    let weak = matches!(
+                        StdType::parse(&std_path(tcx, target_adt.did())),
+                        Some(StdType::Weak)
+                    );
+                    owning.get_or_insert(!weak);
                     let (Some(inner_source), Some(inner_target)) =
                         (source_args.types().next(), target_args.types().next())
                     else {
@@ -117,7 +122,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             TyKind::Adt(adt, arguments)
                 if matches!(
                     StdType::parse(&std_path(self.resolver.tcx, adt.did())),
-                    Some(StdType::Box | StdType::Pin)
+                    Some(StdType::Box | StdType::Pin | StdType::Weak)
                 ) =>
             {
                 arguments

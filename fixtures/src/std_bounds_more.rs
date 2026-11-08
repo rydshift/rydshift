@@ -2,10 +2,11 @@
 //! hands it: `Deref` and `DerefMut`, `IndexMut`, `TryFrom` and `TryInto`, `FromIterator` and
 //! `Error`, each by an impl of the standard library's and of the crate's.
 
+use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
 use std::error::Error;
 use std::fmt::{self, Display};
-use std::ops::{Deref, DerefMut, IndexMut};
+use std::ops::{Deref, DerefMut, Index, IndexMut, Range};
 use std::sync::Arc;
 
 struct Shown<T: Display>(T);
@@ -49,8 +50,54 @@ fn bump<T: DerefMut<Target = Vec<u32>>>(target: &mut T) -> usize {
     target.len()
 }
 
+fn touch_deref<T: DerefMut>(target: &mut T) {
+    let _: &mut T::Target = &mut *target;
+}
+
+fn set<T: DerefMut<Target = i32>>(target: &mut T, value: i32) {
+    **target = value;
+}
+
 fn zeroed<C: IndexMut<usize, Output = i32>>(values: &mut C, at: usize) {
     values[at] = 0;
+}
+
+fn appended<C: IndexMut<usize, Output = Vec<i32>>>(values: &mut C, at: usize) {
+    values[at].push(4);
+}
+
+fn touch_index<C: IndexMut<usize>>(values: &mut C, at: usize) {
+    let _: &mut C::Output = &mut values[at];
+}
+
+fn deque_indexed() -> (i32, i32) {
+    let mut values = VecDeque::from([1, 2, 3]);
+    let before = values[1];
+    zeroed(&mut values, 1);
+    (before, values[1])
+}
+
+fn middle<C: ?Sized + Index<Range<usize>, Output = [i32]>>(values: &C) -> &[i32] {
+    &values[1..3]
+}
+
+fn replace_middle<C: ?Sized + IndexMut<Range<usize>, Output = [i32]>>(values: &mut C) {
+    values[1..3][0] = 8;
+}
+
+fn text_middle<C: ?Sized + Index<Range<usize>, Output = str>>(value: &C) -> &str {
+    &value[1..3]
+}
+
+fn touch_text_middle<C: ?Sized + IndexMut<Range<usize>, Output = str>>(value: &mut C) {
+    let _: &mut str = &mut value[1..3];
+}
+
+fn map_value<'a, C: Index<&'static str, Output = u8>>(
+    values: &'a C,
+    key: &'static str,
+) -> &'a u8 {
+    &values[key]
 }
 
 fn narrowed<T: TryFrom<i64>>(value: i64) -> Result<T, T::Error> {
@@ -158,10 +205,46 @@ pub fn main() {
     );
     println!("{:?}", Some(Shown(3u8)).as_deref().copied());
     let mut counter = Counter { hits: vec![1, 2] };
+    touch_deref(&mut counter);
     println!("{} {:?}", bump(&mut counter), counter.hits);
+    let mut boxed_values = Box::new(vec![1u32, 2]);
+    println!("{} {:?}", bump(&mut boxed_values), boxed_values);
+    let mut boxed_number = Box::new(4);
+    set(&mut boxed_number, 5);
+    println!("{boxed_number}");
+    let mut referred_number = 6;
+    let mut reference = &mut referred_number;
+    set(&mut reference, 7);
+    println!("{referred_number}");
+    let guarded_number = RefCell::new(6);
+    {
+        let mut guard = guarded_number.borrow_mut();
+        set(&mut guard, 8);
+    }
+    println!("{}", guarded_number.into_inner());
     let mut values = vec![1, 2, 3];
+    touch_index(&mut values, 0);
     zeroed(&mut values, 1);
     println!("{values:?}");
+    let mut nested = vec![vec![1, 2], vec![3]];
+    appended(&mut nested, 1);
+    println!("{nested:?}");
+    let mut array = [5, 6, 7];
+    touch_index(&mut array, 0);
+    zeroed(&mut array, 1);
+    println!("{array:?}");
+    replace_middle(&mut array);
+    println!("{:?}", middle(&array));
+    let mut sliced = [1, 2, 3, 4];
+    replace_middle(&mut sliced[..]);
+    println!("{:?}", middle(&sliced[..]));
+    println!("{:?}", deque_indexed());
+    let mut text = String::from("abcd");
+    touch_text_middle(&mut text);
+    println!("{}", text_middle(&text));
+    let borrowed = text.as_mut_str();
+    touch_text_middle(borrowed);
+    println!("{}", text_middle(borrowed));
     println!(
         "{:?} {:?} {:?}",
         narrowed::<u8>(200),
@@ -185,6 +268,13 @@ pub fn main() {
     println!("{tally:?} {direct:?} {collected:?} {through:?}");
     let map: BTreeMap<u8, char> = paired();
     println!("{map:?}");
+    let hashed = std::collections::HashMap::from([(String::from("one"), 1u8)]);
+    let ordered = BTreeMap::from([(String::from("two"), 2u8)]);
+    println!(
+        "{} {}",
+        map_value(&hashed, "one"),
+        map_value(&ordered, "two")
+    );
     let failure = Failure {
         code: 2,
         cause: Some(Box::new(Failure {

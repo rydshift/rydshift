@@ -14,7 +14,7 @@ use super::option_parts::{deref_call, payload};
 use crate::body::Lowering;
 use crate::calls::proof_of;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::{changed_in_place, substituted};
+use crate::types::{mutable_reference_is_object, substituted};
 
 /// Whether a method of the runtime's may panic, and so is tried.
 #[derive(Clone, Copy)]
@@ -79,7 +79,7 @@ impl<'ir> Lowering<'ir, '_> {
         // What an option lends of its payload is the place of it, which an object of the
         // runtime's would be itself.
         let lent = |lowering: &Self, name: &str, rest: Vec<SwiftExpression>, panics: Panics| {
-            if payload(&held.ty).is_some_and(changed_in_place) {
+            if payload(&held.ty).is_some_and(mutable_reference_is_object) {
                 return lowering.module.unsupported(
                     Some(span),
                     "a payload of an option lent where it is an object of the runtime's",
@@ -210,7 +210,7 @@ impl<'ir> Lowering<'ir, '_> {
             OptionResultFunction::ResultErr => method("err", rest, Panics::Never),
             // A `&mut` of an object of the runtime's is the object, which the option holds.
             OptionResultFunction::OptionAsMut
-                if payload(&held.ty).is_some_and(changed_in_place) =>
+                if payload(&held.ty).is_some_and(mutable_reference_is_object) =>
             {
                 receiver.member("value")
             }
@@ -225,7 +225,7 @@ impl<'ir> Lowering<'ir, '_> {
             // the object.
             OptionResultFunction::ResultAsMut => {
                 if let Type::Std(StdType::Result, parts) = held.ty.peel_references()
-                    && parts.iter().any(changed_in_place)
+                    && parts.iter().any(mutable_reference_is_object)
                 {
                     return self.module.unsupported(
                         Some(span),
@@ -277,7 +277,7 @@ impl<'ir> Lowering<'ir, '_> {
             Type::Reference {
                 mutable: true,
                 pointee,
-            } if changed_in_place(pointee) => return Some(option),
+            } if mutable_reference_is_object(pointee) => return Some(option),
             Type::Reference {
                 mutable: true,
                 pointee,
@@ -430,7 +430,7 @@ impl<'ir> Lowering<'ir, '_> {
                     && !matches!(inner, Type::Function { .. }) =>
             {
                 let contents = bound.member("value");
-                let lent = if changed_in_place(inner) {
+                let lent = if mutable_reference_is_object(inner) {
                     contents
                 } else {
                     self.place_reference(contents, inner, span)?

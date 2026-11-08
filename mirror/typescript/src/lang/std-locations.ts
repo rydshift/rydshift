@@ -110,6 +110,7 @@ export interface IteratorsLocations {
 	readonly stepByClone: Location;
 	readonly peekableClone: Location;
 	readonly mapClone: Location;
+	readonly mapClosureCall: Location;
 	readonly filterClone: Location;
 	readonly filterMapClone: Location;
 	readonly mapWhileClone: Location;

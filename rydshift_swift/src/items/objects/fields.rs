@@ -20,7 +20,7 @@ use crate::body::references::mut_ref;
 use crate::items::field_name;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 /// The pointer a struct that holds a trait object is behind.
 #[derive(Clone, Copy)]
@@ -221,7 +221,7 @@ impl<'ir> Lowering<'ir, '_> {
             );
         }
         let held = match pointer {
-            Pointer::Mutable if !changed_in_place(concrete) => {
+            Pointer::Mutable if !mutable_reference_is_object(concrete) => {
                 let written = self.fresh("written");
                 mut_ref(leaf.clone(), self.ty(concrete, span)?, written)
             }

@@ -4,6 +4,7 @@
 
 /// How a key sought compares with a stored one: `compare(sought, stored)`.
 typealias TreeCompare<K> = (K, K) -> Ordering
+typealias BorrowedTreeCompare<Q, K> = (Q, K) -> Ordering
 
 /// Where a search ends: at the pair of the key, or at the edge to go down.
 enum TreeFound<K, V> {
@@ -12,6 +13,39 @@ enum TreeFound<K, V> {
 }
 
 extension TreeNode {
+    func findBorrowedKeyIndex<Q>(
+        _ key: Q, _ compare: BorrowedTreeCompare<Q, K>, _ start: Swift.Int
+    ) -> (Swift.Bool, Swift.Int) {
+        var index = start
+        while index < len {
+            switch compare(key, keys[index]) {
+            case .Equal: return (true, index)
+            case .Less: return (false, index)
+            case .Greater: index += 1
+            }
+        }
+        return (false, len)
+    }
+
+    func searchBorrowedNode<Q>(
+        _ key: Q, _ compare: BorrowedTreeCompare<Q, K>
+    ) -> TreeFound<K, V> {
+        let (found, index) = findBorrowedKeyIndex(key, compare, 0)
+        let handle = TreeHandle(node: self, index: index)
+        return found ? .kv(handle) : .edge(handle)
+    }
+
+    func searchBorrowedTree<Q>(
+        _ key: Q, _ compare: BorrowedTreeCompare<Q, K>
+    ) -> TreeFound<K, V> {
+        var current = self
+        while true {
+            let result = current.searchBorrowedNode(key, compare)
+            guard case .edge(let edge) = result, current.edges != nil else { return result }
+            current = current.child(edge.index)
+        }
+    }
+
     func findKeyIndex(_ key: K, _ compare: TreeCompare<K>, _ start: Swift.Int) -> (Swift.Bool, Swift.Int) {
         var index = start
         while index < len {

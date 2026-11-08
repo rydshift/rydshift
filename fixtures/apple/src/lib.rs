@@ -11,6 +11,7 @@ pub mod counts;
 pub mod data;
 pub mod errors;
 pub mod formatters;
+pub mod function_values;
 pub mod notifications;
 pub mod platforms;
 pub mod proofs;

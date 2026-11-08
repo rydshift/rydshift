@@ -7,7 +7,7 @@ use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Capture, ClosureKind, Expression, ExpressionKind};
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
-use rydshift_ir::types::{Cloning, Type};
+use rydshift_ir::types::Type;
 
 use super::{Holder, Taken};
 use crate::body::Lowering;
@@ -155,16 +155,16 @@ impl<'ir> Lowering<'ir, '_> {
         let mut clones: Vec<(String, &'ir Type)> = Vec::new();
         for ((capture, proof), (_, held, _)) in captures.iter().zip(proofs).zip(&taken.copies) {
             let ty = &capture.value.ty;
-            let mut computing = Vec::new();
+            let mut clone_steps = Vec::new();
             let cloned = if let Type::Tuple(fields) = ty
                 && self.module.drops_partial_clones(fields, span)?
             {
-                self.tuple_clone_value(
+                self.clone_tuple_value(
                     proof,
                     fields,
                     SwiftExpression::name(held),
                     span,
-                    &mut computing,
+                    &mut clone_steps,
                 )?
             } else {
                 // A closure's clone is the compiler's, which reports its captures' clones at its
@@ -194,7 +194,8 @@ impl<'ir> Lowering<'ir, '_> {
             let name = self.fresh("cloned");
             let swift_ty = Some(self.ty(ty, span)?);
             if drops.is_empty() {
-                computing.push(Statement::Let {
+                body.extend(clone_steps);
+                body.push(Statement::Let {
                     name: name.clone(),
                     ty: swift_ty,
                     value: Some(cloned),
@@ -207,13 +208,13 @@ impl<'ir> Lowering<'ir, '_> {
                     ty: swift_ty,
                     value: None,
                 });
-                computing.push(Statement::Assign {
+                clone_steps.push(Statement::Assign {
                     target: SwiftExpression::name(&name),
                     value: cloned,
                 });
                 body.push(Statement::Do {
                     label: None,
-                    body: computing,
+                    body: clone_steps,
                     catch: Some(Catch {
                         name: panic.clone(),
                         thrown: panic_type(),
@@ -236,54 +237,5 @@ impl<'ir> Lowering<'ir, '_> {
             output: owning.clone(),
             body,
         })
-    }
-
-    /// A copy of `operand`: the value, which Swift copies, but for a closure a clone makes again,
-    /// which is made again from copies of what it holds, as a Swift closure would share them.
-    pub(in crate::body) fn copied(
-        &mut self,
-        operand: &'ir Expression,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        if let Type::Function {
-            cloning: Cloning::Remakes,
-            ..
-        } = &operand.ty
-        {
-            return Some(self.value(operand, out)?.member("copied").call(Vec::new()));
-        }
-        if holds_remade(&operand.ty) {
-            return self.module.unsupported(
-                Some(span),
-                "a copy of a value that holds a closure a copy makes again",
-            );
-        }
-        self.value(operand, out)
-    }
-}
-
-/// Whether a value of `ty` holds a closure a clone makes again, which a copy of the value would
-/// have to make again too. What a reference refers to is shared by its copy, as Rust's is.
-fn holds_remade(ty: &Type) -> bool {
-    match ty {
-        Type::Function { cloning, .. } => *cloning == Cloning::Remakes,
-        Type::Tuple(parts) | Type::Adt(_, parts) | Type::Std(_, parts) => {
-            parts.iter().any(holds_remade)
-        }
-        Type::Array { element, .. } => holds_remade(element),
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Reference { .. }
-        | Type::Slice(_)
-        | Type::TraitObject(_)
-        | Type::Parameter(_)
-        | Type::Projection { .. }
-        | Type::Host(_) => false,
     }
 }

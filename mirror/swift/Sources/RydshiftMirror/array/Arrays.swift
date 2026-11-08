@@ -25,6 +25,10 @@ public enum Arrays<T> {
 
     public enum Copy<Element: CopyWitness>: CopyWitness where Element.Value == T {
         public typealias Value = [T]
+
+        public static func copy(_ value: [T]) -> [T] {
+            value.map { (element: T) -> T in Element.copy(element) }
+        }
     }
 
     /// No element unequal to the other's at its position, as Rust's slices compare by each

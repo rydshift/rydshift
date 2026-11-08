@@ -286,10 +286,10 @@ impl<'ir> Lowering<'ir, '_> {
                 None,
                 None,
             ),
-            StdConstructor::AssertEq | StdConstructor::AssertNe | StdConstructor::AssertMatch => {
-                return self
-                    .module
-                    .unsupported(Some(span), "a pattern of this type of the standard library");
+            StdConstructor::AssertEq => (Some(assert_kind_condition(place, "==")), None, None),
+            StdConstructor::AssertNe => (Some(assert_kind_condition(place, "!=")), None, None),
+            StdConstructor::AssertMatch => {
+                (Some(assert_kind_condition(place, "matches")), None, None)
             }
         };
         if let Some(condition) = condition {
@@ -378,6 +378,17 @@ fn comparison(text: &str) -> SwiftExpression {
     SwiftExpression::Typed {
         literal: crate::swift::Literal::String(text.to_owned()),
         ty: crate::swift::Type::named("Swift", &["StaticString"]),
+    }
+}
+
+/// Whether `value`, a failed comparison's kind, names `text`.
+fn assert_kind_condition(value: SwiftExpression, text: &str) -> SwiftExpression {
+    SwiftExpression::Binary {
+        operator: "==",
+        lhs: Box::new(value.member("description")),
+        rhs: Box::new(SwiftExpression::Literal(crate::swift::Literal::String(
+            text.to_owned(),
+        ))),
     }
 }
 

@@ -13,7 +13,7 @@ use super::standard::Principal;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 /// What an `Rc` coerced to one of a trait object holds.
 pub(super) enum Counted<'ty> {
@@ -86,7 +86,7 @@ impl Lowering<'_, '_> {
         };
         let place = self.fresh("place");
         let read = SwiftExpression::Name(place.clone()).member("value");
-        let held = if changed_in_place(concrete) {
+        let held = if mutable_reference_is_object(concrete) {
             read.clone()
         } else {
             SwiftExpression::Name(place.clone())

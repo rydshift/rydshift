@@ -5,7 +5,7 @@ import Testing
 
 /// What `arguments` write, as text.
 func text(_ arguments: Arguments) throws -> Swift.String {
-    Swift.String(decoding: arguments.written().bytes, as: UTF8.self)
+    Swift.String(decoding: try arguments.written().bytes, as: UTF8.self)
 }
 
 /// A placeholder of the argument `argument`, with the options Rust's parser gives `{}`.
@@ -21,7 +21,7 @@ func placeholder(
 }
 
 func display<T: FixedWidthInteger>(_ value: T) -> Argument {
-    Argument { formatter in Integer<T>.Display.fmt(value, formatter) }
+    Argument { formatter in try Integer<T>.Display.fmt(value, formatter) }
 }
 
 @Test(.stdLocations) func integersArePaddedAsRustPadsThem() throws {
@@ -35,20 +35,20 @@ func display<T: FixedWidthInteger>(_ value: T) -> Argument {
 @Test(.stdLocations) func aWidthMayBeAnArgument() throws {
     let arguments = Arguments(
         [.literal("["), placeholder(0, width: .argument(1)), .literal("]")],
-        [display(Int16(5)), Argument(count: 3, at: testPanicLocation)])
+        [display(Int16(5)), try Argument(count: 3, at: testPanicLocation)])
     #expect(try text(arguments) == "[  5]")
 }
 
 @Test(.stdLocations) func textIsCutToThePrecisionInCharacters() throws {
     let argument = Argument { formatter in
-        Str.Display.fmt(Str("héllo"), formatter)
+        try Str.Display.fmt(Str("héllo"), formatter)
     }
     #expect(try text(Arguments([placeholder(0, width: .literal(4), precision: .literal(2))], [argument])) == "hé  ")
 }
 
 @Test(.stdLocations) func debugEscapesAsRustDoes() throws {
     let argument = Argument { formatter in
-        Str.Debug.fmt(Str("a\"b'\n\u{7f}é\u{301}"), formatter)
+        try Str.Debug.fmt(Str("a\"b'\n\u{7f}é\u{301}"), formatter)
     }
     #expect(try text(Arguments([placeholder(0)], [argument])) == "\"a\\\"b'\\n\\u{7f}é\\u{301}\"")
 }

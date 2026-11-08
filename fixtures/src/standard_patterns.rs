@@ -1,6 +1,7 @@
 //! Patterns over the standard library's values: a map's entry matched by its variants, the
 //! rest of an array bound by mutable reference, and deref patterns.
 
+use core::panicking::AssertKind;
 use std::collections::btree_map::Entry as TreeEntry;
 use std::collections::hash_map::Entry;
 use std::collections::{BTreeMap, HashMap};
@@ -196,6 +197,27 @@ fn first_byte(values: Vec<u8>) -> u8 {
     }
 }
 
+fn deref_alternative(value: String) -> bool {
+    matches!(value, deref!("alpha") | deref!("beta"))
+}
+
+fn deref_alternative_bindings(value: Vec<u8>) -> u16 {
+    match value {
+        deref!([0, first, second, ..]) | deref!([.., first, second, 0]) => {
+            u16::from(first) * 10 + u16::from(second)
+        }
+        _ => 0,
+    }
+}
+
+fn assertion_kind(kind: AssertKind) -> &'static str {
+    match kind {
+        AssertKind::Eq => "equal",
+        AssertKind::Ne => "not equal",
+        AssertKind::Match => "matches",
+    }
+}
+
 /// A parcel whose contents a deref pattern moves out of its box.
 struct Parcel {
     contents: Box<Option<String>>,
@@ -241,6 +263,18 @@ fn derefs() {
     );
     println!("{} {}", first_byte(vec![7, 8]), first_byte(Vec::new()));
     println!(
+        "{} {} {}",
+        deref_alternative(String::from("alpha")),
+        deref_alternative(String::from("beta")),
+        deref_alternative(String::from("gamma"))
+    );
+    println!(
+        "{} {} {}",
+        deref_alternative_bindings(vec![0, 1, 2]),
+        deref_alternative_bindings(vec![9, 7, 8, 0]),
+        deref_alternative_bindings(vec![1, 2, 3])
+    );
+    println!(
         "{} {}",
         unboxed(Parcel {
             contents: Box::new(Some(String::from("boxed")))
@@ -258,6 +292,12 @@ fn derefs() {
     println!("{} {:?}", stacked(&mut stack), top(&stack));
     let mut empty = Stack(Vec::new());
     println!("{} {:?} {:?}", stacked(&mut empty), top(&empty), empty.0);
+    println!(
+        "{} {} {}",
+        assertion_kind(AssertKind::Eq),
+        assertion_kind(AssertKind::Ne),
+        assertion_kind(AssertKind::Match)
+    );
 }
 
 pub fn main() {

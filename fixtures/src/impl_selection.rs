@@ -286,6 +286,25 @@ fn make_all<T: Make + Default + PartialEq + fmt::Debug>() -> String {
     format!("{made:?} {defaults}")
 }
 
+struct Selected<T>(T);
+
+impl Selected<u8> {
+    fn take(self) -> u8 {
+        self.0
+    }
+
+    fn add(&mut self, amount: u8) -> u8 {
+        self.0 += amount;
+        self.0
+    }
+}
+
+impl<T> Selected<Vec<T>> {
+    fn length(&self) -> usize {
+        self.0.len()
+    }
+}
+
 pub fn main() {
     println!("{}", show(&Square(2.0)));
     println!("{}", show(&Triangle(3.0, 4.0)));
@@ -348,4 +367,12 @@ pub fn main() {
     println!("{}", weigh((Some(&parcel), vec![Some(Parcel(5))])));
     println!("{}", render_both(&Celsius(100)));
     println!("{}", make_all::<Token>());
+
+    let take = Selected::<u8>::take;
+    println!("selected {}", take(Selected(7)));
+    let add = Selected::<u8>::add;
+    let mut selected = Selected(4);
+    println!("selected {}", add(&mut selected, 3));
+    let length = Selected::<Vec<u8>>::length;
+    println!("selected {}", length(&Selected(vec![1, 2, 3])));
 }

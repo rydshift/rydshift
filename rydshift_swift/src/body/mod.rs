@@ -50,7 +50,7 @@ pub(crate) struct MachineScope {
     pub(crate) requirements: Vec<Requirement>,
     pub(crate) inputs: Vec<Param>,
 }
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 /// Where a lowered expression's value goes.
 #[derive(Clone)]
@@ -125,6 +125,9 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// the `#[track_caller]` closure it is the body of.
     pub(crate) caller: String,
     machine_scope: Option<MachineScope>,
+    /// The variables a call hands `inout` an object of the runtime's in, which the call may hand
+    /// a temporary of its own in their place instead.
+    pub(crate) passed_objects: BTreeSet<String>,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -153,6 +156,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             caller_consumed: false,
             caller: locations::CALLER.to_owned(),
             machine_scope: None,
+            passed_objects: BTreeSet::new(),
         }
     }
 
@@ -257,7 +261,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             return declared.mutable;
         };
         declared.mutable
-            && if changed_in_place(&declared.ty) {
+            && if mutable_reference_is_object(&declared.ty) {
                 changes.assigned(local)
             } else {
                 changes.changed(local)
@@ -281,7 +285,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
         let Some(changes) = self.module.context.changes.get(&self.item) else {
             return declared.mutable;
         };
-        if changed_in_place(&declared.ty) {
+        if mutable_reference_is_object(&declared.ty) {
             changes.copy_assigned(local)
         } else {
             changes.copy_changed(local)

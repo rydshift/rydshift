@@ -5,6 +5,8 @@ public struct Location: Sendable, Equatable {
     enum File: Sendable, Equatable {
         case literal(StaticString)
         case received([UInt8])
+        /// Where the standard library's own code calls a closure, which the runtime does not know.
+        case libraryCall
 
         static func == (left: File, right: File) -> Swift.Bool {
             left.bytes == right.bytes
@@ -14,6 +16,7 @@ public struct Location: Sendable, Equatable {
             switch self {
             case .literal(let text): text.withUTF8Buffer { (buffer: UnsafeBufferPointer<UInt8>) in Array(buffer) }
             case .received(let bytes): bytes
+            case .libraryCall: unknownLibraryCall()
             }
         }
     }
@@ -26,6 +29,16 @@ public struct Location: Sendable, Equatable {
         self.source = .literal(file)
         self.lineNumber = line
         self.columnNumber = column
+    }
+
+    /// What the library hands a closure that takes the location of its call: a `#[track_caller]`
+    /// closure that reads it ends the process, as the runtime cannot say where Rust's would be.
+    public static let libraryCall = Location(source: .libraryCall)
+
+    private init(source: File) {
+        self.source = source
+        self.lineNumber = 0
+        self.columnNumber = 0
     }
 
     /// The location an island's panic reports, its file as the island wrote it.
@@ -42,7 +55,20 @@ public struct Location: Sendable, Equatable {
         Str(bytes: fileBytes[...])
     }
 
-    public func line() -> UInt32 { lineNumber }
+    public func line() -> UInt32 { known.lineNumber }
 
-    public func column() -> UInt32 { columnNumber }
+    public func column() -> UInt32 { known.columnNumber }
+
+    /// Itself, where it is a location the runtime knows.
+    var known: Location {
+        if case .libraryCall = source {
+            unknownLibraryCall()
+        }
+        return self
+    }
+}
+
+private func unknownLibraryCall() -> Never {
+    fatalError(
+        "rydshift: a `#[track_caller]` closure the standard library called read where it was called, which the runtime does not know")
 }

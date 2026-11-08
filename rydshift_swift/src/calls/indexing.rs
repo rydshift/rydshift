@@ -16,7 +16,7 @@ use crate::body::Lowering;
 use crate::body::references::mut_ref;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 /// What an index is lowered for: a value read, or a place written. An array is a Swift value,
 /// so a write indexes its place where a read may index a copy.
@@ -408,7 +408,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .tried();
             let objects = matches!(
                 base.ty.peel_references(),
-                Type::Std(_, parts) if parts.first().is_some_and(changed_in_place)
+                Type::Std(_, parts) if parts.first().is_some_and(mutable_reference_is_object)
             );
             return Some(if objects {
                 place.member("value")
@@ -439,7 +439,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let place = self.element_at(elements, position, location, span, out)?;
         // A `&mut` of an object of the runtime's is the object.
-        if changed_in_place(element) {
+        if mutable_reference_is_object(element) {
             return Some(place);
         }
         let element_type = self.ty(element, span)?;

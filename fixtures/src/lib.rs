@@ -6,9 +6,14 @@
     deref_pure_trait,
     async_fn_track_caller,
     closure_track_caller,
+    panic_internals,
     btree_set_entry,
     stmt_expr_attributes,
     binary_heap_peek_mut_refresh
+)]
+#![expect(
+    internal_features,
+    reason = "standard_patterns tests the standard library's hidden assertion-kind enum"
 )]
 #![expect(
     incomplete_features,
@@ -245,6 +250,7 @@ pub mod async_steps;
 pub mod closure_captures;
 pub mod closure_clones;
 pub mod closure_copies;
+pub mod closure_crossings;
 pub mod closure_panic_drops;
 pub mod closure_part_drops;
 pub mod closure_taking_values;
@@ -375,6 +381,7 @@ pub mod text_utf8_conversion;
 pub mod thread_local_drops;
 pub mod thread_locals;
 pub mod track_caller_closures;
+pub mod track_caller_map;
 pub mod track_caller_values;
 pub mod trait_own_consts;
 pub mod trait_own_layouts;

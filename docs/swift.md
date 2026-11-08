@@ -121,12 +121,27 @@ asks an `Ord` it is handed for its `maxDropping`, `minDropping` and `clampDroppi
 glue of what they drop, as an iterator's `max` and `min` of items with glue do, a bound by
 `IntoIterator` drops what it makes through `_dropIntoIter` (`GluedIterable` for an iterator of
 the crate's), and an impl that takes a runtime object where its trait takes a `&mut` of a type
-parameter meets the requirement with an overload that reads the `MutRef` (`items/lent.rs`).
+parameter meets the requirement with an overload that reads the `MutRef`; where that method also
+returns the mutable object, the overload returns a `MutRef` that reads it and transfers a
+replacement into it. A slice mismatch is adapted between that generic `MutRef<ArraySlice>` and
+the runtime's mutable window, in both directions (`items/lent.rs`, `slice/MutSlice.swift`).
 A function generic code is handed as a value is a closure that hands it what the call chose
 (`generics/values.rs`), and an inherent impl at given types extends the type, each function
 declaring the impl's type parameters the type does not hold in their places, which the type the
-call names gives (`items/inherent.rs`); what a projection a type holds gives is dropped by the
-glue the type is handed for it, whatever trait the projection is of. `PhantomData`'s `Debug` writes the name of the type
+call names gives (`items/inherent.rs`); a value naming one of its functions is named at that same
+concrete type, and is wrapped when its Rust reference parameter is Swift `inout`. The resolver
+represents every tracked, generic or trait function value with the call or trait metadata its
+lowering needs; meeting one as an unannotated item is an internal diagnostic. A standard-library
+function value is likewise a resolver-made closure around its ordinary call, so meeting its call
+record directly is internal. Every user function value is accepted only after its crate's
+definition is linked into the resolver index, so meeting one without that definition in Swift is
+internal. A generic function value instantiated with a directly represented runtime object adapts
+its `&mut T` parameter to either the callee's Swift `inout` or its `MutRef`; the `inout` form
+transfers a replacement back into the lent object when the call ends. A function value whose
+generic bound is a protocol of Swift's calls the constrained function directly: the concrete type
+already conforms, and no Rust witness argument is needed. A closure handed by shared or mutable
+reference to a function's callable type parameter is first represented with its borrowed
+ownership, then wrapped to accept the caller locations generic calls carry. What a projection a type holds gives is dropped by the glue the type is handed for it, whatever trait the projection is of. `PhantomData`'s `Debug` writes the name of the type
 it marks, which a caseless enum of the module gives (`witnesses/names.rs`).
 When a generic type holds a parameter bounded by a function trait, its `_drop` sees that
 parameter as the same runtime `Owning` used by its methods and drops the closure's captures.
@@ -145,7 +160,19 @@ the proof's types and nested proofs, or the runtime's, a generic one at the witn
 nested proofs select (`Vec<Swift.Int32>.Debug<Integer<Swift.Int32>.Debug>`). A tuple's are
 structs over a type pack of its fields' witnesses (`lang/Tuples.swift`: `TupleDebug`,
 `TuplePartialOrd`), since a Swift enum cannot declare one, and an `Option`'s the runtime's
-`Option<T>`. A `for` loop (`body/loops/`) is Swift's own over an array's or a vector's
+`Option<T>`. A vector's, array's, or deque's `IndexMut<usize>` witness lends a scalar element
+through `MutRef`, while an element represented by a runtime object is lent as that object itself.
+Vector, array, and slice range witnesses use the selected `RangeBounds` witness and lend a
+`MutSlice`; their shared witnesses return an `ArraySlice`. The `str` and `String` range witnesses
+similarly preserve their shared or mutable text view. Hash-map and tree-map witnesses carry the
+selected borrowed-key hashing, equality, and ordering proofs. A box's `DerefMut` witness makes the
+same distinction for its contents. A mutable reference's
+`Deref` witness reads its `MutRef`, and its `DerefMut` witness lends that place. Pins delegate to
+the pointer they pin; cell and lock guards lend the place they guard. A `DerefMut` or `IndexMut`
+bound whose associated target remains generic carries its mutable-borrow representation as the
+witness's unconstrained `Lent` associated type (`witnesses/places.rs`,
+`witnesses/associated.rs`).
+A `for` loop (`body/loops/`) is Swift's own over an array's or a vector's
 elements, a loop over the integers of a range the runtime's `Integer` steps, or one over what
 an iterator's `next` gives: the impl's of an iterator of the crate's or a bound's, and
 otherwise the runtime's. One over values with glue (`loops/owned.rs`) steps an iterator the
@@ -162,7 +189,8 @@ of two `TrustedRandomAccessNoCoerce` iterators writes `Zip` alone, as rustc's sp
 decides of the concrete types (`ProofSource::OpaqueZip`), and a `Fuse` of a `FusedIterator`
 keeps it once it ends (`fuseFused`); an integer range is the runtime's `RustRange`, and `start..`
 its `RustRangeFrom`, which steps on as the crate checks overflow, each its own iterator), an
-object, so a `&mut` of one is the iterator; a range of anything else is a value of the
+object. A `&mut` of a replaceable iterator is the object; one of a nonreplaceable adapter is a
+`MutRef`, whose value an iterator call reads so assignment can still replace its place. A range of anything else is a value of the
 runtime's that holds its ends (`ValueRange`, `ValueRangeInclusive`, `ValueRangeFrom`), and
 `..end`, `..=end` and `..` are `RustRangeTo`, `RustRangeToInclusive` and `RustRangeFull`
 (`ops/RangeValues.swift`, `ops/RangeTo.swift`), each with the impls Rust derives for it, which
@@ -201,10 +229,25 @@ array place or the slice it borrows, which it reads and writes in place (`slice/
 `body/references.rs`), and which a sort is handed as the elements it views, sorted by the
 runtime's `Sorts` by the layout of what they are (`calls/sorts.rs`); a slice pattern tests its
 length and reads its elements by position, its rest a slice of the same kind
-(`patterns/slices.rs`). A `&mut` of a value that is not changed in place
-is formatted, compared and hashed by its value's impls, through the runtime's `MutRef`'s
-witnesses. A slice's `partition_point` uses Rust's exact binary-search probe sequence.
-A type's drop glue (`drops/`) is its `_drop`
+(`patterns/slices.rs`). A mutable slice of a vector, array, or boxed slice keeps its owning
+storage in the runtime's `MutSlice`; writes through a boxed view are written back to the box
+(`body/references.rs`, `slice/MutSlice.swift`). A boxed array unsized to a boxed slice keeps the
+same elements in an `ArraySlice`, whose box glue drops every element in order. An array behind
+any other pointers and cells unsized to a slice keeps each: an `Rc` or a `Weak` its allocation's
+counts, a box moves, and a `Cell` or a `RefCell` of the slice is one whose elements and borrows are those of
+the cell of the array (`Cell.sliced`, `RefCell.sliced`, `body/coercions/slices.rs`). A `Mutex` or
+`RwLock` slice view likewise shares the array lock's monitor, holder and poison state. The remaining
+direct-slice borrow and non-vector,
+non-array mutable-slice branches cannot follow the resolver's accepted borrow and coercion forms
+and are internal diagnostics. A `&mut` of an object that can transfer its complete state is the
+object itself, as are a pin of one, a `Context`, and a `dyn Future`, which nothing is assigned to;
+other runtime objects, including cells, counted pointers, synchronization objects, atomics and
+futures, use a `MutRef`, so assignment replaces the place without changing aliases of its old
+state. A requirement of a runtime protocol takes such an object itself and hands the impl's
+`inout` method a variable of it (`items/standard.rs`). A `&mut` of a value that is not changed in place is formatted, compared and hashed
+by its value's impls, through the runtime's `MutRef`'s witnesses. A slice's `partition_point` uses
+Rust's exact binary-search probe sequence. A type's drop glue (`drops/`) is
+its `_drop`
 for a struct or an enum (`drops/adts.rs`), its destructor then its fields, a generic type's
 handed the drop glue of each type parameter, as generic code is, which it hands its destructor, and each part's for a tuple, an array
 or a collection, the rest running as a panic unwinds once one panics; a type of the standard
@@ -233,8 +276,9 @@ iterator once it is done. A hash map's or set's drop is its state's, then its en
 order it iterates, the rest undropped once one panics, as hashbrown's. An entry's
 `Occupied` and `Vacant` are the entry itself, which a pattern tells apart (`isOccupied`), and
 their methods the runtime entry's (`calls/entries.rs`). `?` reads the shape of what it is
-applied to from its type, a `Result`, an `Option` or a `Poll` of either, and gives back the
-residual the function returns (`body/coercions/tries.rs`). A local with glue
+applied to from its type, a `Result`, an `Option` or a `Poll` of either, converts a result's
+error through the `From` witness Rust selected, and gives back the residual the function returns
+(`body/coercions/tries.rs`). A local with glue
 (`body/owned.rs`) owns what follows it in its scope: a `do throws(Panic)` whose `catch` drops
 it through the runtime's `Panics.unwinding`, after which it is dropped where the scope ends,
 and a `return`, `break` or `continue` drops it before it leaves. A local that may move out has
@@ -285,9 +329,24 @@ type and sends every temporary with glue through that scoped ownership path. A n
 IR scope is open while it is lowered, and a block-extended temporary is lowered while its `let`
 initializer owns an open scope. A `super let` local dropped by a named temporary scope uses that
 scope's optional holder and cleanup, while one extended to a block is owned by the enclosing block.
-A local with glue declared without its value is an optional whose flag
-starts false. A deref pattern runs its `deref` once the tests before it hold
-(`patterns/derefs.rs`). An assignment to a place
+An `if let` chain and a match guard containing one lower as ordered pattern
+tests and bindings; a failed test leaves the branch or arm before later tests run
+(`body/patterns/matching.rs`). A local with glue declared without its value is an optional whose
+flag starts false. A whole-value `ref mut` binding uses the same pattern-place path as a
+destructured mutable binding, producing a `MutRef` while its initializer remains owned for the
+binding's scope; meeting it in direct whole-binding lowering is an internal diagnostic. A deref pattern runs its `deref` once the
+tests before it hold (`patterns/derefs.rs`). Deref patterns in an or-pattern run one alternative
+at a time until one matches, returning that alternative's bindings through its staged result
+(`patterns/alternatives.rs`). Rust accepts a slice rest only as `..` or a binding of `..`; any
+other rest subpattern in the IR is an internal diagnostic (`patterns/slices.rs`). Patterns of the
+standard library's hidden assertion kind compare the `StaticString` used by failed assertions
+with the spelling of its variant (`body/adts/standard.rs`). A pattern may move a part with glue
+from a local or an owned box, whose ownership is tracked; rustc rejects that move from a borrowed
+or indexed place, so any other such place in the IR is an internal diagnostic
+(`body/patterns/matching.rs`). A built-in dereference reaches the back end only for a reference,
+box, or trait object; overloaded `Deref` and `DerefMut` have already become calls returning a
+reference, and raw pointers are rejected before IR is built, so other read and write dereference
+forms are internal diagnostics (`body/references.rs`). An assignment to a place
 with glue drops what the place still holds, then writes it, which a destructor that panics
 writes too as it unwinds, and the value made for it drops where a panic finds the place; a local or a part of one that moved out holds its value again once
 written (`body/reassigned.rs`). A struct whose `Drop` impl has a bound that hands a witness
@@ -303,15 +362,40 @@ generic type): its drop drops each capture it still holds, under a flag a move i
 clears, and a call that consumes it drops what it still holds once the call ends
 (`body/closures.rs`); a box of, or a reference to, a function coerced to a `dyn Fn…` wraps it in
 one with nothing to drop. A boxed array coerced to a boxed slice keeps a view of its storage, and
-the box's glue drops every element of that view (`body/coercions.rs`). A type parameter bound by `Fn…` that may need
+the box's glue drops every element of that view (`body/coercions.rs`). A safe function coerced to an unsafe function
+pointer keeps the same Swift function value, since unsafety constrains the Rust call site rather
+than its representation. The resolver emits function-object coercions only for callable types and
+the three function traits; violating either condition in the back end is internal. An `Rc<F>`
+coerced to `Rc<dyn Fn…>` keeps the allocation and its counts, mapping its place to the `Owning`
+the function object holds. A pinned box keeps the same `Owning` as its box. Dereferencing a box of a non-owning function
+reads or writes its `Owning.function`; moving an owning closure from its box transfers the
+whole `Owning` (`body/references.rs`). A type parameter bound by `Fn…` that may need
 drop is an `Owning` too (`generics/callables.rs`), which the callee owns and drops: a call hands
 a closure with glue as itself, and any other, or a borrow of one, as an `Owning` with nothing to
-drop that calls it. An owning closure stored behind an impl's callable parameter keeps its
-ordinary unlocated representation, while a function's own erased callable carries its two
-function-trait caller locations (`generics/handed.rs`). A closure whose clone copies what it holds is an
+drop that calls it (`generics/handed.rs`). The callee takes such a parameter, and one of its impl
+or trait bound by `Fn…`, with the locations a call hands, so a value the caller holds without
+them, or as a Swift function, crosses the call: an argument that holds one inside a tuple, an
+array, an option, a result, a reference or a struct of the crate's without a destructor its type
+keeps is rebuilt around the callee's form of it, and what the call gives back around the caller's
+(`generics/crossed/`). A place the callee takes `inout` is handed a temporary of its form, crossed
+back to the place on every exit from the call (`crossed/inout.rs`); a box of a function is the
+box, which takes in place what the callee wrote (`Owning.assign`).
+Where both are `Owning`, the new one is the old one's `adapted`, which drops it and whose clone
+or copy is made of the old one's. A value that takes the locations a call hands, handed to the
+standard library, is handed the line of the method of the function trait the library calls it
+through, which a function reads. Iterator `map` also hands a tracked closure the exact call line
+inside core recorded by the location oracle. Other unmodeled library calls use
+`Location.libraryCall`. Every callable type parameter is therefore erased
+before its body is lowered; a call of an unerased type parameter is an internal diagnostic. A
+closure whose clone copies what it holds is an
 `Owning` too, made by a local function of its captures, which its clone (`OwningClone`) calls
-with their clones and a copy of it with them as they are; a tuple capture clones field by field
-and drops the fields already cloned if a later clone panics (`body/closures/remade.rs`). A tuple's
+with their clones and a copy of it with them as they are (`body/closures/remade.rs`); a copy of a
+tuple, an array, an option, a result, a struct or an enum that holds one is built again around a
+copy of each (`body/closures/copies.rs`), and a part of a type `Copy` through a bound in scope is
+copied by the witness of that bound (`CopyWitness.copy`), which the runtime's `OwningCopy` makes
+again for such a closure. A `Copy` witness for a struct, enum, or standard wrapper recursively
+copies its fields through their witnesses, so a self-copying closure gets independent state. A tuple
+capture is cloned field by field, dropping earlier clones if a later field's clone panics. A tuple's
 `Clone` witness pairs each field witness with its drop glue, and the runtime drops completed
 clones last first if a later field panics (`witnesses/standard.rs`); a call reads the closure in
 its place. An iterator of the standard library's holds one it
@@ -338,13 +422,15 @@ the standard library takes as `impl RangeBounds` that is no range of the runtime
 drops what it takes (`ops/RangeView.swift`). An adapter Rust's `Clone` clones the closure of
 keeps a closure its clone makes again as its `Owning`, so its clone makes the closure again too. A function of the crate's taken as a value is
 the function, a method of a trait the member of the witness its proof selects
-(`calls/functions.rs`), and a constructor a closure that builds the variant (`body/adts.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
+(`calls/functions/`), and a constructor a closure that builds the variant (`body/adts.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
 An async block or `async fn` is a generated final subclass of the runtime's `Future`
 (`body/suspend.rs`), with its captures, the flags of what it owns and its saved locals as
 fields, and an overridden `step` that saves the poll's resumption in a field of its own and
 switches on its numeric state. A body of the main actor's runs its steps there: its methods are
 the main actor's, and `step` reaches them through the runtime's `OnMainActor`. The body lowers as any does, with a `Suspend` where it yields,
-and is split there into private methods (`body/resume/`): a suspension records the method the
+and is split there into private methods (`body/resume/`). The resolver nests every `Yield`
+inside a coroutine closure, whose lowering enables suspension; a `Yield` outside that scope is
+an internal diagnostic. A suspension records the method the
 next poll runs, what follows a construct that holds one is another private method, a loop that
 holds one runs its iterations without recursing, and a `do` that holds one
 runs its body and its catch as functions every step inside it enters again, so the drop of a
@@ -357,10 +443,24 @@ reach one place (`resume/lifted.rs`). Its every read is renamed to the field, wh
 where one binding has that name, so a saved name bound twice is an internal error. A future of the
 crate's is polled in place through its `FutureWitness` (`calls/futures.rs`), and a `dyn Future` is the
 runtime's future of what it gives, a box of the crate's future coerced to one boxed again around
-the runtime's `Future.polling` of it (`body/coercions.rs`).
+the runtime's `Future.polling` of it; a mutable reference unsized to `dyn Future` is a non-owning
+runtime future that polls the value in its original place, and an `Rc` of one keeps its allocation
+and counts, its object the runtime's `Future.placing`, which polls the value in its place there
+and drops it with the allocation, and an `Rc` of a `RefCell` of one the cell's borrows too
+(`body/coercions.rs`). A `Weak<dyn Future>` and `Weak<dyn Fn>` preserve the same weak allocation
+while adapting the upgraded value to the trait object.
 A numeric type's method is the member of the runtime's `Integer<T>` or `Floating<T>` that Rust's
 name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
 is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`). A
+function pointer cast to an integer reads a stable address word through
+`Memory.functionAddress`, then truncates it to the destination width as Rust does
+(`body/casts.rs`). A
+literal reaches the back end only after the resolver has paired its kind with its rustc scalar
+type; a mismatched integer, Boolean, character or float literal is an internal diagnostic
+(`body/literals.rs`). A raw operator expression likewise reaches primitive lowering only for a
+combination rustc accepts; custom and represented standard types reach their selected witness or
+dedicated lowering, so the remaining operator/type fallbacks are internal diagnostics
+(`body/operators.rs`). A
 `NonZero` is the integer it holds, in both back ends, and its methods the integer's
 (`rydshift_ir`'s `std_item/non_zero.rs`, `calls/non_zero.rs`). Through a bound, its `|` and `|=`
 are the integer's witnesses, and its `-` the runtime's `Integer<T>.NonZeroNeg`, which checks at

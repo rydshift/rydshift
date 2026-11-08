@@ -16,60 +16,76 @@ private func described(_ bound: Bound<UInt8>) -> Swift.String {
 /// them.
 private func ends<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ witness: Witness.Type)-> [Swift.String] where Witness.Bounded == UInt8
 {
-    let start = Witness.startBound(range)
-    let end = Witness.endBound(range)
+    let start = try Witness.startBound(range)
+    let end = try Witness.endBound(range)
     return [described(start), described(end)]
 }
 
 /// `range.contains(&item)` as generic code over `R: RangeBounds<u8>` asks it.
 private func holds<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ item: UInt8, _ witness: Witness.Type)-> Swift.Bool where Witness.Bounded == UInt8
 {
-    Witness.contains(range, item, Ordered<UInt8>.self, Ordered<UInt8>.self)
+    try Witness.contains(range, item, Ordered<UInt8>.self, Ordered<UInt8>.self)
 }
 
 @Test(.stdLocations) func aFallibleConversionIsTheImplOfItsTypes() throws {
-    #expect(IntegerTryFrom<Int64, UInt8>.tryFrom(200).okValue == 200)
-    #expect(IntegerTryFrom<Int64, UInt8>.tryFrom(300).errValue == TryFromIntError(.posOverflow))
-    #expect(IntegerTryFrom<Int64, Int16>.tryFrom(-5).okValue == -5)
-    #expect(TryIntoByTryFrom<IntegerTryFrom<Int32, UInt8>>.tryInto(-1).errValue == TryFromIntError(.negOverflow))
-    #expect(TryFromByInto<IntoByFrom<IntegerFrom<UInt8, UInt32>>>.tryFrom(7).okValue == 7)
-    #expect(CharTryFrom.tryFrom(0x41).okValue == "A")
-    #expect(!(CharTryFrom.tryFrom(0xD800).isOk))
+    #expect(try IntegerTryFrom<Int64, UInt8>.tryFrom(200).okValue == 200)
+    #expect(try IntegerTryFrom<Int64, UInt8>.tryFrom(300).errValue == TryFromIntError(.posOverflow))
+    #expect(try IntegerTryFrom<Int64, Int16>.tryFrom(-5).okValue == -5)
+    #expect(try TryIntoByTryFrom<IntegerTryFrom<Int32, UInt8>>.tryInto(-1).errValue == TryFromIntError(.negOverflow))
+    #expect(try TryFromByInto<IntoByFrom<IntegerFrom<UInt8, UInt32>>>.tryFrom(7).okValue == 7)
+    #expect(try CharTryFrom.tryFrom(0x41).okValue == "A")
+    #expect(!(try CharTryFrom.tryFrom(0xD800).isOk))
 }
 
 @Test(.stdLocations) func anOwnedValueIsMadeOfABorrow() throws {
-    #expect(Displayed<Integer<Int32>.Display>.toString(-12).str == Str("-12"))
-    let owned = Str.ToOwned.toOwned(Str("text"), nil)
+    #expect(try Displayed<Integer<Int32>.Display>.toString(-12).str == Str("-12"))
+    let owned = try Str.ToOwned.toOwned(Str("text"), nil)
     #expect(owned.str == Str("text"))
     #expect(Str.ToOwned.borrow(owned) == Str("text"))
 }
 
+@Test func aBoxLendsItsContentsMutably() throws {
+    let number = Box(Int32(4))
+    var heldNumber = number
+    let numberPlace = MutRef(
+        get: { heldNumber }, set: { (written: Box<Int32>) in heldNumber = written })
+    try Box<Int32>.ContentsMut.derefMut(numberPlace).value = 5
+    #expect(number.value == 5)
+
+    let values = Box(Vec(elements: [Int32(1)]))
+    var heldValues = values
+    let valuesPlace = MutRef(
+        get: { heldValues }, set: { (written: Box<Vec<Int32>>) in heldValues = written })
+    try Box<Vec<Int32>>.ContentsMutHeld.derefMut(valuesPlace).elements.append(2)
+    #expect(values.value.elements == [1, 2])
+}
+
 @Test(.stdLocations) func aRangeGivesItsEnds() throws {
-    #expect(ends(RustRange<UInt8>(1, 4), RustRange<UInt8>.RangeBounds.self) == ["Included(1)", "Excluded(4)"])
-    #expect(ends(RustRangeInclusive<UInt8>(2, 2), RustRangeInclusive<UInt8>.RangeBounds.self) == ["Included(2)", "Included(2)"])
-    #expect(ends(RustRangeFrom<UInt8>(3, .checked), RustRangeFrom<UInt8>.RangeBounds.self) == ["Included(3)", "Unbounded"])
-    #expect(ends((.Excluded(1), .Unbounded), PairRangeBounds<UInt8>.self) == ["Excluded(1)", "Unbounded"])
+    #expect(try ends(RustRange<UInt8>(1, 4), RustRange<UInt8>.RangeBounds.self) == ["Included(1)", "Excluded(4)"])
+    #expect(try ends(RustRangeInclusive<UInt8>(2, 2), RustRangeInclusive<UInt8>.RangeBounds.self) == ["Included(2)", "Included(2)"])
+    #expect(try ends(RustRangeFrom<UInt8>(3, .checked), RustRangeFrom<UInt8>.RangeBounds.self) == ["Included(3)", "Unbounded"])
+    #expect(try ends((.Excluded(1), .Unbounded), PairRangeBounds<UInt8>.self) == ["Excluded(1)", "Unbounded"])
     let pair: (Bound<UInt8>, Bound<UInt8>) = (.Excluded(1), .Included(4))
-    #expect(!(holds(pair, 1, PairRangeBounds<UInt8>.self)))
-    #expect(holds(pair, 4, PairRangeBounds<UInt8>.self))
-    #expect(!(holds((.Unbounded, .Excluded(3)), 3, PairRangeBounds<UInt8>.self)))
-    #expect(holds(RustRangeInclusive<UInt8>(2, 2), 2, RustRangeInclusive<UInt8>.RangeBounds.self))
+    #expect(!(try holds(pair, 1, PairRangeBounds<UInt8>.self)))
+    #expect(try holds(pair, 4, PairRangeBounds<UInt8>.self))
+    #expect(!(try holds((.Unbounded, .Excluded(3)), 3, PairRangeBounds<UInt8>.self)))
+    #expect(try holds(RustRangeInclusive<UInt8>(2, 2), 2, RustRangeInclusive<UInt8>.RangeBounds.self))
 }
 
 @Test(.stdLocations) func anIteratorABoundSaysTheLengthOfIsAskedIt() throws {
     let items = Elements([Int32(1), 2, 3], .sequential)
-    #expect(ExactIteratingAs<Int32, Elements<Int32>>.len(items) == 3)
+    #expect(try ExactIteratingAs<Int32, Elements<Int32>>.len(items) == 3)
     let stepped = SteppedExact<ExactIteratingAs<Int32, Elements<Int32>>>(Elements([Int32(4), 5], .sequential))
-    #expect(stepped.len() == 2)
-    #expect(stepped.next() == 4)
-    #expect(stepped.len() == 1)
+    #expect(try stepped.len() == 2)
+    #expect(try stepped.next() == 4)
+    #expect(try stepped.len() == 1)
 }
 
 @Test(.stdLocations) func aVectorTakesInWhatAnIterableGives() throws {
     let values = Vec(elements: [Int32(0)])
     var held = values
     let place = MutRef(get: { held }, set: { (written: Vec<Int32>) in held = written })
-    Vec<Int32>.Extend.extend(place, [Int32(1), 2], Arrays<Int32>.IntoIterator.self)
+    try Vec<Int32>.Extend.extend(place, [Int32(1), 2], Arrays<Int32>.IntoIterator.self)
     #expect(values.elements == [0, 1, 2])
 }
 
@@ -79,6 +95,6 @@ private func holds<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ item: 
     #expect(byte == TypeId(low: 0x0123_4567_89ab_cdef, high: 0xff))
     #expect(byte != wide)
     // Rust's derive orders the low word first, whatever the high words are.
-    #expect(TypeId.Ord.cmp(wide, byte) == .Less)
+    #expect(try TypeId.Ord.cmp(wide, byte) == .Less)
     #expect(try debugged(byte, TypeId.Debug.self) == "TypeId(0x00000000000000ff0123456789abcdef)")
 }

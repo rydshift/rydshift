@@ -8,7 +8,7 @@ use rydshift_ir::types::Type;
 use super::super::Lowering;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 impl<'ir> Lowering<'ir, '_> {
     /// A call of the value `callee` is with `arguments`: of what it borrows, where a borrow of
@@ -52,23 +52,48 @@ impl<'ir> Lowering<'ir, '_> {
         if let Type::Parameter(param) = called.ty.peel_references()
             && !self.module.is_erased(param)
         {
-            return self
-                .module
-                .unsupported(Some(span), "a call of a value of a type parameter");
-        }
-        let mut values = self
-            .operands(std::iter::once(called).chain(arguments), out)?
-            .into_iter();
-        let Some(function) = values.next() else {
-            self.module.error(span, "rydshift: a call of no value");
+            self.module.error(
+                span,
+                "rydshift: a callable type parameter reached body lowering without being erased",
+            );
             return None;
+        }
+        // A closure in a field of a copy is called in the field of what the copy reads.
+        let (function, values) = if let ExpressionKind::Field {
+            base,
+            symbol,
+            variant,
+            field,
+        } = &called.kind
+            && let ExpressionKind::Copy { operand, .. } = &base.kind
+        {
+            let member = self.field_member(*symbol, *variant, *field, span)?;
+            let read = self.value(operand, out)?;
+            let held = if self.settled(&read) {
+                read
+            } else {
+                self.spill(read, out)
+            };
+            (
+                held.member(&member),
+                self.operands(arguments.iter(), out)?.into_iter(),
+            )
+        } else {
+            let mut values = self
+                .operands(std::iter::once(called).chain(arguments), out)?
+                .into_iter();
+            let Some(function) = values.next() else {
+                self.module.error(span, "rydshift: a call of no value");
+                return None;
+            };
+            (function, values)
         };
         // A `&mut` of a function is its place.
         let function = if let Type::Reference {
             mutable: true,
             pointee,
         } = &called.ty
-            && !changed_in_place(pointee)
+            && !mutable_reference_is_object(pointee)
         {
             function.member("value")
         } else {

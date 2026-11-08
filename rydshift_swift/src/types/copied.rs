@@ -1,8 +1,9 @@
-//! Which of Rust's types are `Copy`, as far as the standard library's iterators read by position.
+//! Which of Rust's types are `Copy`, as far as the standard library's iterators read by position,
+//! and which hold a closure a copy makes again.
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Cloning, Type};
 
 use crate::SwiftCodegen;
 
@@ -41,5 +42,30 @@ impl SwiftCodegen<'_> {
             | Type::Projection { .. }
             | Type::Host(_) => false,
         }
+    }
+}
+
+/// Whether a value of `ty` holds a closure a clone makes again, which a copy of the value would
+/// have to make again too. What a reference refers to is shared by its copy, as Rust's is.
+pub(crate) fn holds_remade(ty: &Type) -> bool {
+    match ty {
+        Type::Function { cloning, .. } => *cloning == Cloning::Remakes,
+        Type::Tuple(parts) | Type::Adt(_, parts) | Type::Std(_, parts) => {
+            parts.iter().any(holds_remade)
+        }
+        Type::Array { element, .. } => holds_remade(element),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Slice(_)
+        | Type::TraitObject(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_) => false,
     }
 }

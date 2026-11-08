@@ -17,7 +17,7 @@ private func payloadTestObject(_ value: UInt32, _ dropped: Box<[UInt32]>) -> Dyn
 
 @Test(.stdLocations) func aPanicDropsTheValueItCarriesAndNothingOfItsText() throws {
     let dropped = Box<[UInt32]>([])
-    Panic("text", at: testPanicLocation).dropPayload()
-    Panics.carrying(payloadTestObject(4, dropped), at: testPanicLocation).dropPayload()
+    try Panic("text", at: testPanicLocation).dropPayload()
+    try Panics.carrying(payloadTestObject(4, dropped), at: testPanicLocation).dropPayload()
     #expect(dropped.value == [4])
 }

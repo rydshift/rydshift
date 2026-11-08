@@ -38,6 +38,13 @@ extension Poll {
 
     public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == T {
         public typealias Value = Poll<T>
+
+        public static func copy(_ value: Poll<T>) -> Poll<T> {
+            switch value {
+            case .ready(let held): .ready(Held.copy(held))
+            case .pending: .pending
+            }
+        }
     }
 
     /// The discriminants equal, and then what both hold.

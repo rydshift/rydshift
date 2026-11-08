@@ -1,6 +1,14 @@
 import Testing
 @testable import RydshiftMirror
 
+private func pointedValue() throws(Panic) -> Int32 { 3 }
+
+@Test func aFunctionHasAStableNonzeroAddress() {
+    let function: () throws(Panic) -> Int32 = pointedValue
+    #expect(Memory.functionAddress(function) != 0)
+    #expect(Memory.functionAddress(function) == Memory.functionAddress(function))
+}
+
 @Test func memoryPlaces() throws {
     var left: Int32 = 1
     var right: Int32 = 2

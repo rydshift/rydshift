@@ -166,10 +166,9 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// Whether a mutable borrow of `pointee` is a reference object. A type parameter that
-    /// stands for a callable is a function, and a type parameter or an associated type that
-    /// stands for an iterator is an object: what `into_iter` makes, or what a bound says is
-    /// one. A borrow reaches either directly.
+    /// Whether a mutable borrow of `pointee` is a reference object. A callable type parameter
+    /// needs one because generic code may replace the function. A type parameter or an associated
+    /// type that stands for an iterator is an object, which a borrow reaches directly.
     pub(crate) fn reference_is_boxed(&self, pointee: &Type) -> bool {
         let peeled = pointee.peel_references();
         let callable = matches!(peeled, Type::Parameter(parameter)
@@ -203,8 +202,11 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Std(..)
             | Type::Host(_) => false,
         };
-        if callable || iterator {
+        if iterator {
             return false;
+        }
+        if callable {
+            return true;
         }
         boxed_mutable_reference(pointee, self.index)
     }

@@ -58,6 +58,18 @@ fn polled<F: Future<Output = u8> + ?Sized>(future: Pin<&mut F>) -> Option<u8> {
     }
 }
 
+fn keep_future(_future: &dyn Future<Output = u8>) {}
+
+struct Immediate(u8);
+
+impl Future for Immediate {
+    type Output = u8;
+
+    fn poll(self: Pin<&mut Self>, _context: &mut Context<'_>) -> Poll<Self::Output> {
+        Poll::Ready(self.get_mut().0)
+    }
+}
+
 fn described(labelled: &Labelled<dyn Show>) -> String {
     format!(
         "{} x{}: {}",
@@ -121,5 +133,10 @@ pub fn main() {
     println!("{}", reported(failure.as_ref()));
     let mut pending: Pin<Box<dyn Future<Output = u8>>> = Box::pin(async { 4 });
     println!("{:?}", polled(pending.as_mut()));
+    let mut immediate = Immediate(6);
+    let borrowed: &mut dyn Future<Output = u8> = &mut immediate;
+    println!("{:?}", polled(unsafe { Pin::new_unchecked(borrowed) }));
+    keep_future(&Immediate(5));
+    println!("shared future");
     println!("end");
 }

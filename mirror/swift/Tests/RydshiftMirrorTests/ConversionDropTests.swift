@@ -52,3 +52,9 @@ func triedOk<Witness: TryIntoWitness>(_ value: Witness.Value, _ witness: Witness
     let made = RydshiftMirror.Owning<Int32, Int32>(owning.function, drop: nil)
     #expect(try made.call(4) == 5)
 }
+
+@Test(.stdLocations) func anOwningCanReplaceTheFunctionItCalls() throws {
+    let owning = RydshiftMirror.Owning<Int32>({ () throws(Panic) -> Int32 in 1 }, drop: nil)
+    owning.function = { () throws(Panic) -> Int32 in 2 }
+    #expect(try owning.call() == 2)
+}

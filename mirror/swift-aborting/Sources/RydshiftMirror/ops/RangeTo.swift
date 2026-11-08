@@ -46,6 +46,10 @@ extension RustRangeTo {
 
     public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == T {
         public typealias Value = RustRangeTo<T>
+
+        public static func copy(_ value: RustRangeTo<T>) -> RustRangeTo<T> {
+            RustRangeTo(Held.copy(value.end))
+        }
     }
 
     public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T, Held.Other == T {
@@ -89,6 +93,10 @@ extension RustRangeToInclusive {
 
     public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == T {
         public typealias Value = RustRangeToInclusive<T>
+
+        public static func copy(_ value: RustRangeToInclusive<T>) -> RustRangeToInclusive<T> {
+            RustRangeToInclusive(Held.copy(value.end))
+        }
     }
 
     public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T, Held.Other == T {

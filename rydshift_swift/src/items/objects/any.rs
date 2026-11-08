@@ -14,7 +14,7 @@ use crate::body::Lowering;
 use crate::body::references::mut_ref;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 impl<'ir> Lowering<'ir, '_> {
     /// The `DynAny` of the value `made` is over, whose `Any` `proof` proves: made of its place
@@ -27,7 +27,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let held = made.held.clone();
-        let in_place = changed_in_place(made.concrete);
+        let in_place = mutable_reference_is_object(made.concrete);
         let (label, value) = match made.pointer {
             Pointer::Shared => ("shared", held),
             Pointer::Boxed if in_place => ("shared", held.member("value")),
@@ -111,7 +111,7 @@ impl<'ir> Lowering<'ir, '_> {
             AnyFunction::TypeOf => return Some(identity),
             AnyFunction::Is => ("holds", self.object_base(receiver, value, span)?),
             AnyFunction::DowncastRef => ("downcastRef", self.object_base(receiver, value, span)?),
-            AnyFunction::DowncastMut if changed_in_place(named) => {
+            AnyFunction::DowncastMut if mutable_reference_is_object(named) => {
                 ("downcastRef", self.object_base(receiver, value, span)?)
             }
             AnyFunction::DowncastMut => ("downcastMut", self.object_base(receiver, value, span)?),

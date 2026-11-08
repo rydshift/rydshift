@@ -111,6 +111,7 @@ export const TEST_STD_LOCATIONS: StdLocations = {
 		stepByClone: TEST_LOCATION,
 		peekableClone: TEST_LOCATION,
 		mapClone: TEST_LOCATION,
+		mapClosureCall: TEST_LOCATION,
 		filterClone: TEST_LOCATION,
 		filterMapClone: TEST_LOCATION,
 		mapWhileClone: TEST_LOCATION,

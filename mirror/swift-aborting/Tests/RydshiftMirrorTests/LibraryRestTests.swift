@@ -5,13 +5,13 @@ import Testing
 
 @Test func anRcUnwrapsWhereItIsTheOneStrongReference() {
     let first = Rc(Int32(5))
-    let second = Rc<Int32>.Clone.clone(first, at: testPanicLocation)
+    let second = try! Rc<Int32>.Clone.clone(first, at: testPanicLocation)
     guard case .err(let kept) = Rc.tryUnwrap(first) else {
         Issue.record("a shared value was unwrapped")
         return
     }
     #expect(Rc.strongCount(kept) == 2)
-    kept.release()
+    try! kept.release()
     guard case .ok(let value) = Rc.tryUnwrap(second) else {
         Issue.record("the last reference did not unwrap")
         return
@@ -24,7 +24,7 @@ import Testing
     let weak = Rc.downgrade(held)
     let again = Rc.downgrade(held)
     #expect(Weak.strongCount(weak) == 1 && Weak.weakCount(weak) == 2)
-    held.release()
+    try held.release()
     #expect(Weak.strongCount(again) == 0 && Weak.weakCount(again) == 0)
     #expect(Weak<Int32>.strongCount(Weak()) == 0 && Weak<Int32>.weakCount(Weak()) == 0)
 }
@@ -32,14 +32,14 @@ import Testing
 @Test func aResultTestsInspectsAndCombinesWhatItHolds() throws {
     let ok: RustResult<Int32, Str> = .ok(3)
     let err: RustResult<Int32, Str> = .err(Str("no"))
-    #expect(ok.isOkAnd { (value: Int32) in value > 2 })
-    #expect(!err.isOkAnd { (value: Int32) in value > 2 })
-    #expect(err.isErrAnd { (error: Str) in error == Str("no") })
-    #expect(ok.mapOr(0) { (value: Int32) in value * 2 } == 6)
-    #expect(err.mapOr(0) { (value: Int32) in value * 2 } == 0)
-    #expect(err.mapOrElse({ (_: Str) in Int32(-1) }, { (value: Int32) in value }) == -1)
+    #expect(try ok.isOkAnd { (value: Int32) in value > 2 })
+    #expect(try !err.isOkAnd { (value: Int32) in value > 2 })
+    #expect(try err.isErrAnd { (error: Str) in error == Str("no") })
+    #expect(try ok.mapOr(0) { (value: Int32) in value * 2 } == 6)
+    #expect(try err.mapOr(0) { (value: Int32) in value * 2 } == 0)
+    #expect(try err.mapOrElse({ (_: Str) in Int32(-1) }, { (value: Int32) in value }) == -1)
     var seen: [Int32] = []
-    _ = ok.inspect { (value: Int32) in seen.append(value) }.inspectErr { (_: Str) in seen.append(0) }
+    _ = try ok.inspect { (value: Int32) in seen.append(value) }.inspectErr { (_: Str) in seen.append(0) }
     #expect(seen == [3])
     guard case .ok(let other) = ok.and(RustResult<Str, Str>.ok(Str("x"))), other == Str("x") else {
         Issue.record("`and` of a value did not give the other result")
@@ -61,8 +61,8 @@ import Testing
 
 @Test func anOptionInspectsAndCombinesWhatItHolds() throws {
     var seen: [Int32] = []
-    _ = Int32?(4).inspect { (value: Int32) in seen.append(value) }
-    _ = Int32?.none.inspect { (value: Int32) in seen.append(value) }
+    _ = try Int32?(4).inspect { (value: Int32) in seen.append(value) }
+    _ = try Int32?.none.inspect { (value: Int32) in seen.append(value) }
     #expect(seen == [4])
     #expect(Int32?(4).and(Str("b")) == Str("b") && Int32?.none.and(Str("b")) == nil)
     #expect(Int32?(4).unwrapUnchecked(at: testPanicLocation) == 4)
@@ -82,29 +82,29 @@ import Testing
 @Test func aVectorAppendsAnotherLeavingItEmpty() throws {
     let left = Vec(elements: [Int32(1)])
     let right = Vec(elements: [Int32(2), 3])
-    left.append(right)
+    try left.append(right)
     #expect(left.elements == [1, 2, 3] && right.elements.isEmpty)
 }
 
 @Test func aCharEscapeWritesWhatIsLeftAndALiteralWhole() throws {
     let literal = Char.escapeDebug("a")
-    _ = literal.next()
+    _ = try literal.next()
     #expect(try displayed(literal, CharEscapeDebug.Display.self) == "a")
-    #expect(literal.sizeHint() == (0, 0))
+    #expect(try literal.sizeHint() == (0, 0))
     let escaped = Char.escapeDebug("\n")
-    _ = escaped.next()
-    let copy = CharEscapeDebug.Clone.clone(escaped, at: testPanicLocation)
+    _ = try escaped.next()
+    let copy = try CharEscapeDebug.Clone.clone(escaped, at: testPanicLocation)
     #expect(try displayed(escaped, CharEscapeDebug.Display.self) == "n")
-    #expect(copy.next() == "n" && escaped.front == 1)
+    #expect(try copy.next() == "n" && escaped.front == 1)
 }
 
 @Test func aStringEscapeWritesWhatIsLeftWithoutSteppingIt() throws {
     let text = Str("a\nb").escapeDebug()
-    #expect(text.sizeHint() == (0, nil))
-    _ = text.next()
-    _ = text.next()
-    #expect(text.sizeHint() == (1, nil))
+    #expect(try text.sizeHint() == (0, nil))
+    _ = try text.next()
+    _ = try text.next()
+    #expect(try text.sizeHint() == (1, nil))
     #expect(try displayed(text, StrEscapeDebug.Display.self) == "nb")
     #expect(try taken(text) == ["n", "b"])
-    #expect(text.sizeHint() == (0, 0))
+    #expect(try text.sizeHint() == (0, 0))
 }

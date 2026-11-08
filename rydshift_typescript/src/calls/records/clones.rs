@@ -10,6 +10,7 @@ use rydshift_ir::types::{Cloning, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::clones::CloneFunction;
+use super::super::super::runtime::ordering::TraitMethod;
 
 /// How the runtime clones a type: the function, its type arguments, and what each bound of the
 /// type's `Clone` impl clones.
@@ -84,6 +85,22 @@ impl<'a> TsCodegen<'_, 'a> {
             } else {
                 record
             },
+        )
+    }
+
+    /// A copy of `value`, a closure of `ty` whose copy makes it again: what it holds is `Copy`, so
+    /// the runtime's clone of it, which clones each, copies each.
+    pub(crate) fn closure_copy(&self, value: JsExpression<'a>, ty: &Type) -> Option<JsExpression<'a>> {
+        let clone = self.runtime_clone(ty)?;
+        let function = self.runtime_member(clone.function.namespace(), clone.function.as_str());
+        let record = if clone.function.is_made() {
+            self.js.call_typed(function, clone.type_arguments, Vec::new())
+        } else {
+            function
+        };
+        Some(
+            self.js
+                .call(self.js.member(record, TraitMethod::Clone.as_str()), [value]),
         )
     }
 

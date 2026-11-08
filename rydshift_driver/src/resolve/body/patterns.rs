@@ -122,19 +122,16 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::EntryOccupied(_)
                             | StdConstructor::EntryVacant(_)
                             | StdConstructor::AtomicOrdering(_)
-                            | StdConstructor::IoErrorKind(_)),
+                            | StdConstructor::IoErrorKind(_)
+                            | StdConstructor::AssertEq
+                            | StdConstructor::AssertNe
+                            | StdConstructor::AssertMatch),
                         ) => Pattern::StdAdt {
                             constructor,
                             fields,
                             ty: self.ty(pattern.ty, pattern.span),
                         },
-                        Some(
-                            StdConstructor::AssertEq
-                            | StdConstructor::AssertNe
-                            | StdConstructor::AssertMatch
-                            | StdConstructor::RangeFull,
-                        )
-                        | None => {
+                        Some(StdConstructor::RangeFull) | None => {
                             self.resolver.error(
                                 pattern.span,
                                 "rydshift: this standard-library pattern is not supported",

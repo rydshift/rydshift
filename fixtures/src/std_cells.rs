@@ -1,6 +1,6 @@
 use std::cell::{Cell, RefCell, RefMut};
 use std::rc::Rc;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, RwLock};
 
 #[derive(Clone, Debug, Default)]
 struct Config {
@@ -76,4 +76,40 @@ pub fn main() {
     let mut guarded = Mutex::new(Config::default());
     guarded.get_mut().unwrap().name.push_str("locked");
     println!("{} {:?}", mutex.lock().unwrap(), guarded.lock().unwrap());
+    let mutex_slice: Box<Mutex<[i32]>> = Box::new(Mutex::new([1, 2, 3]));
+    mutex_slice.lock().unwrap()[1] = 8;
+    println!("mutex slice {:?}", &*mutex_slice.lock().unwrap());
+    let rwlock_slice: Box<RwLock<[i32]>> = Box::new(RwLock::new([4, 5]));
+    rwlock_slice.write().unwrap()[0] = 9;
+    println!("rwlock slice {:?}", &*rwlock_slice.read().unwrap());
+
+    let mut locks = [Mutex::new(1), Mutex::new(2)];
+    *locks.first_mut().unwrap() = Mutex::new(3);
+    *locks.get_mut(1).unwrap() = Mutex::new(4);
+    locks[0] = Mutex::new(5);
+    for lock in &mut locks {
+        #[expect(
+            clippy::mut_mutex_lock,
+            reason = "the fixture exercises locking and then replacing a mutable lock place"
+        )]
+        let value = *lock.lock().unwrap();
+        *lock = Mutex::new(value + 10);
+    }
+    println!(
+        "locked places {} {}",
+        *locks[0].lock().unwrap(),
+        *locks[1].lock().unwrap()
+    );
+
+    let mut optional = Some(Mutex::new(6));
+    *optional.as_mut().unwrap() = Mutex::new(7);
+    let mut resulted: Result<Mutex<i32>, Mutex<i32>> = Err(Mutex::new(8));
+    if let Err(lock) = resulted.as_mut() {
+        *lock = Mutex::new(9);
+    }
+    println!(
+        "locked variants {} {}",
+        *optional.unwrap().lock().unwrap(),
+        *resulted.unwrap_err().lock().unwrap()
+    );
 }

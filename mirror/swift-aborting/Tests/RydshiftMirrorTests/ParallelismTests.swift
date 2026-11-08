@@ -10,18 +10,18 @@ private func ioErrorText(
     let sink = ByteSink()
     let formatter = Formatter(sink)
     formatter.width = width
-    _ = write(formatter)
+    _ = try write(formatter)
     return Swift.String(decoding: sink.bytes, as: UTF8.self)
 }
 
 @Test(.stdLocations) func anErrorOfTheLibrarysOwnIsWrittenAsRustsReprWritesIt() throws {
     let unknown = IoError.unknownThreadCount
     #expect(
-        try ioErrorText { (formatter: Formatter) in IoError.Debug.fmt(unknown, formatter) }
+        try ioErrorText { (formatter: Formatter) in try IoError.Debug.fmt(unknown, formatter) }
             == "Error { kind: NotFound, message: \"the number of hardware threads is not known for the target platform\" }"
     )
     #expect(
-        try ioErrorText { (formatter: Formatter) in IoError.Display.fmt(unknown, formatter) }
+        try ioErrorText { (formatter: Formatter) in try IoError.Display.fmt(unknown, formatter) }
             == "the number of hardware threads is not known for the target platform"
     )
 }
@@ -30,7 +30,7 @@ private func ioErrorText(
     let short = IoError(kind: "Other", message: "short")
     #expect(
         try ioErrorText(width: 8) { (formatter: Formatter) in
-            IoError.Display.fmt(short, formatter)
+            try IoError.Display.fmt(short, formatter)
         } == "short   "
     )
 }
@@ -38,11 +38,11 @@ private func ioErrorText(
 @Test(.stdLocations) func anErrorOfTheSystemsIsWrittenAsItsCode() throws {
     let refused = IoError(code: 35)
     let written = try ioErrorText { (formatter: Formatter) in
-        IoError.Debug.fmt(refused, formatter)
+        try IoError.Debug.fmt(refused, formatter)
     }
     #expect(written.hasPrefix("Os { code: 35, kind: "))
     let displayed = try ioErrorText { (formatter: Formatter) in
-        IoError.Display.fmt(refused, formatter)
+        try IoError.Display.fmt(refused, formatter)
     }
     #expect(displayed.hasSuffix(" (os error 35)"))
 }

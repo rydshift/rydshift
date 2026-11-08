@@ -29,20 +29,20 @@ enum RecordingTryFrom: TryFromWitness {
 /// dropped through the witness.
 func triedOk<Witness: TryIntoWitness>(_ value: Witness.Value, _ witness: Witness.Type)-> Witness.Target?
 {
-    let tried = Witness.tryInto(value)
+    let tried = try Witness.tryInto(value)
     if tried.isOk { return tried.okValue }
-    Witness._dropError(tried.errValue)
+    try Witness._dropError(tried.errValue)
     return nil
 }
 
 @Test(.stdLocations) func aTryIntoByTryFromDropsItsErrorAsTheTryFromDoes() throws {
     RecordingTryFrom.record = DroppedErrors()
-    #expect(triedOk(7, TryIntoByTryFrom<RecordingTryFrom>.self) == 7)
-    #expect(triedOk(300, TryIntoByTryFrom<RecordingTryFrom>.self) == nil)
+    #expect(try triedOk(7, TryIntoByTryFrom<RecordingTryFrom>.self) == 7)
+    #expect(try triedOk(300, TryIntoByTryFrom<RecordingTryFrom>.self) == nil)
     #expect(RecordingTryFrom.record.dropped == [300])
 }
 
 @Test(.stdLocations) func anErrorOfTheStandardLibrarysDropsNothing() throws {
-    #expect(triedOk(300, TryIntoByTryFrom<IntegerTryFrom<Int32, UInt8>>.self) == nil)
-    Integer<Int32>.FromStr._dropErr(ParseIntError(.invalidDigit))
+    #expect(try triedOk(300, TryIntoByTryFrom<IntegerTryFrom<Int32, UInt8>>.self) == nil)
+    try Integer<Int32>.FromStr._dropErr(ParseIntError(.invalidDigit))
 }

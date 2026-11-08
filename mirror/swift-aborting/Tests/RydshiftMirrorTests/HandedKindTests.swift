@@ -63,8 +63,8 @@ private enum MaybeComposed<Left: TableItemsKind, Right: TableItemsKind>: TableIt
 }
 
 private func dropBoth<Glue: DropGlue>(_ first: Glue.Value, _ second: Glue.Value, _ glue: Glue.Type) {
-    Glue.drop(first)
-    Glue.drop(second)
+    try Glue.drop(first)
+    try Glue.drop(second)
 }
 
 private enum Summed: AddWitness {
@@ -78,9 +78,9 @@ private enum Summed: AddWitness {
 private func addAndDrop<Adding: AddWitness>(
     _ left: Adding.Value, _ right: Adding.Rhs, _ adding: Adding.Type
 ) where Adding.Output == Int32 {
-    Adding._dropOutput(Adding.add(left, right, at: testPanicLocation))
+    try Adding._dropOutput(try Adding.add(left, right, at: testPanicLocation))
 }
 
 @Test(.stdLocations) func anOperatorOfNoGlueDropsWhatItGivesAsNothing() throws {
-    addAndDrop(Int32(1), Int32(2), Summed.self)
+    try addAndDrop(Int32(1), Int32(2), Summed.self)
 }

@@ -25,6 +25,14 @@ handed by value to a standard function that keeps no hold of it (it is in neithe
 nor another argument, nor handed to a thread or the panic hook), is dropped once the call
 returns or as it panics (`format/released.rs`); a function that calls it once by value drops it
 as that call ends in the runtime, as `cmp::max_by` and `Ordering::then_with` do.
+The standard `Deref` and `DerefMut` records for a mutable reference preserve its reference
+object when the pointee is value-like: `Deref` reads it, while `DerefMut` lends it. For an object
+pointee, both use the object directly (`calls/places.rs`). A callable type parameter is
+value-like here: `&mut F` remains a reference object so assigning through it replaces the
+callable in its Rust place, and calling through it reads the current callable from that object.
+Standard `Index` and `IndexMut` records similarly preserve mutable range views for sequences and
+UTF-8 text, including writes through a generic `&mut str` range. Map records carry the selected
+borrowed-key hashing, equality, and ordering records.
 
 ## `mirror/typescript/`
 
@@ -61,6 +69,9 @@ one is a promise to whatever awaits it. The numeric
 modules (`src/num/integer/namespaces/i8.ts` to `usize.ts`, `src/num/float/namespaces/f32.ts`
 and `f64.ts`) are generated: `pixi run generate:numeric` writes
 them from `src/num/integer/` and `src/num/float/`, so change those and regenerate.
+JavaScript exposes no function code address, so `Mem.functionAddress` assigns each function
+object a stable nonzero pointer-sized identity; a function-pointer-to-integer cast then uses the
+same integer truncation as every other cast.
 `src/char/unicode.ts` is generated too: `pixi run generate:unicode` asks Rust's standard
 library about every code point and writes what each runtime classifies and maps characters by,
 so a program reads text as the Rust it was translated from does, whatever Unicode the

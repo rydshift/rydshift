@@ -3,16 +3,20 @@
 //! of its hasher's `Hasher`, an `IntoIterator`'s the drop of what it makes, and an `Ord`'s the
 //! forms of its own `max`, `min` and `clamp` that generic code of values with glue asks.
 
-use rydshift_ir::call::TraitId;
+use rydshift_ir::adt::AdtKind;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::item::{AssociatedTypeValue, CallerKind, Function, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type as RustType};
 
 use crate::SwiftCodegen;
+use crate::body::adts::built;
 use crate::drops::glues::VALUE;
 use crate::items::inout::passed_place;
 use crate::runtime::{Runtime, panics};
+use crate::items::{VARIANT, accessor, field_name};
+use crate::types::mutable_reference_is_object;
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation,
     Requirement, Statement, Type,
@@ -91,6 +95,9 @@ impl SwiftCodegen<'_> {
     ) -> Option<Vec<Declaration>> {
         let mut members = Vec::new();
         match trait_id {
+            TraitId::Std(StdTrait::Copy) => {
+                members.push(self.copy_member(implementation, place)?);
+            }
             // The witness of the `Hasher` of what it builds.
             TraitId::Std(StdTrait::BuildHasher) => {
                 let built =
@@ -141,6 +148,180 @@ impl SwiftCodegen<'_> {
             TraitId::Std(_) | TraitId::User(_) => {}
         }
         Some(members)
+    }
+
+    /// `CopyWitness.copy` for a derived impl, rebuilding every field whose bound's witness may
+    /// remake closure state.
+    fn copy_member(&self, implementation: &Impl, place: SpanId) -> Option<Declaration> {
+        let value = Expression::name("value");
+        let mut body = Vec::new();
+        let copied = self.copy_impl_value(
+            value,
+            &implementation.self_ty,
+            &implementation.copy_parts,
+            place,
+            &mut body,
+            0,
+        )?;
+        body.push(Statement::Return(Some(copied)));
+        let value_type = self.swift_type(&implementation.self_ty, Some(place))?;
+        Some(Declaration::Function(SwiftFunction {
+            name: "copy".to_owned(),
+            is_static: true,
+            generics: Vec::new(),
+            params: vec![Param {
+                label: None,
+                name: "value".to_owned(),
+                ty: value_type.clone(),
+                inout: false,
+            }],
+            throws: None,
+            output: value_type,
+            requirements: Vec::new(),
+            body: Some(body),
+        }))
+    }
+
+    fn copy_impl_value(
+        &self,
+        value: Expression,
+        ty: &RustType,
+        proofs: &[Proof],
+        place: SpanId,
+        out: &mut Vec<Statement>,
+        depth: usize,
+    ) -> Option<Expression> {
+        if let Some(proof) = proofs
+            .iter()
+            .find(|proof| proof.trait_ref.self_ty == *ty)
+        {
+            return Some(
+                Expression::TypeName(self.witness_type(proof, place)?)
+                    .member("copy")
+                    .call(vec![value]),
+            );
+        }
+        if let RustType::Std(
+            rydshift_ir::std_item::StdType::Reverse
+            | rydshift_ir::std_item::StdType::Bound
+            | rydshift_ir::std_item::StdType::Poll
+            | rydshift_ir::std_item::StdType::SendError
+            | rydshift_ir::std_item::StdType::TrySendError
+            | rydshift_ir::std_item::StdType::RangeTo
+            | rydshift_ir::std_item::StdType::RangeToInclusive,
+            parts,
+        ) = ty
+            && let Some(held) = parts.first()
+        {
+            let witness = self.copy_part_witness(ty, held, proofs, place)?;
+            return Some(Expression::TypeName(witness).member("copy").call(vec![value]));
+        }
+        let RustType::Adt(symbol, arguments) = ty else {
+            return Some(value);
+        };
+        let Some(adt) = self.context.index.adt(*symbol) else {
+            self.error(place, "rydshift: a copied type the crate does not declare");
+            return None;
+        };
+        let Some(fields) = adt.fields() else {
+            self.error(place, "rydshift: a copied type whose fields the crate does not hold");
+            return None;
+        };
+        let swift_type = self.swift_type(ty, Some(place))?;
+        let copied_variant = |variant: &rydshift_ir::adt::Variant,
+                              source: Expression,
+                              statements: &mut Vec<Statement>|
+         -> Option<Expression> {
+            let mut copied = Vec::new();
+            for (index, field) in variant.fields.iter().enumerate() {
+                let member = if fields.kind == AdtKind::Struct {
+                    field_name(field, index)
+                } else {
+                    accessor(variant, index)
+                };
+                let field_type = adt.field_type(&field.ty, arguments);
+                copied.push((
+                    index,
+                    self.copy_impl_value(
+                        source.clone().member(&member),
+                        &field_type,
+                        proofs,
+                        place,
+                        statements,
+                        depth.saturating_add(1),
+                    )?,
+                ));
+            }
+            Some(built(fields.kind, variant, swift_type.clone(), copied, None))
+        };
+        if fields.kind == AdtKind::Struct {
+            let Some(variant) = fields.variants.first() else {
+                self.error(place, "rydshift: a copied struct with no variant");
+                return None;
+            };
+            return copied_variant(variant, value, out);
+        }
+        let result = format!("copied{depth}");
+        out.push(Statement::Let {
+            name: result.clone(),
+            ty: Some(swift_type.clone()),
+            value: None,
+        });
+        let mut arms = Vec::new();
+        for variant in &fields.variants {
+            let mut statements = Vec::new();
+            let copied = copied_variant(variant, value.clone(), &mut statements)?;
+            statements.push(Statement::Assign {
+                target: Expression::name(&result),
+                value: copied,
+            });
+            arms.push(statements);
+        }
+        let Some(default) = arms.pop() else {
+            self.error(place, "rydshift: a copied enum with no variant");
+            return None;
+        };
+        if arms.is_empty() {
+            out.extend(default);
+        } else {
+            out.push(Statement::Switch {
+                value: value.member(VARIANT),
+                cases: (0_u128..)
+                    .zip(arms)
+                    .map(|(position, statements)| {
+                        (
+                            crate::swift::Literal::Integer {
+                                magnitude: position,
+                                negative: false,
+                            },
+                            statements,
+                        )
+                    })
+                    .collect(),
+                default,
+            });
+        }
+        Some(Expression::name(&result))
+    }
+
+    fn copy_part_witness(
+        &self,
+        ty: &RustType,
+        held: &RustType,
+        proofs: &[Proof],
+        place: SpanId,
+    ) -> Option<Type> {
+        let Some(proof) = proofs
+            .iter()
+            .find(|proof| proof.trait_ref.self_ty == *held)
+        else {
+            self.error(place, "rydshift: a derived Copy impl without its field's proof");
+            return None;
+        };
+        Some(
+            self.swift_type(ty, Some(place))?
+                .member("Copy", vec![self.witness_type(proof, place)?]),
+        )
     }
 
     /// The value `implementation` gives its trait's associated type `associated`.

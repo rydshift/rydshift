@@ -54,7 +54,7 @@ impl SwiftCodegen<'_> {
                 // A reference Swift holds as what it refers to compares it by the impl of
                 // its own, which hands what it refers to the line that calls it; a `&mut`
                 // of a value that is not changed in place is a `MutRef` of it.
-                if !*mutable || types::changed_in_place(pointee) {
+                if !*mutable || types::mutable_reference_is_object(pointee) {
                     let sites = if *mutable {
                         Runtime::MutableReference
                     } else {

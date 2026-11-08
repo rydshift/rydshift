@@ -35,6 +35,10 @@ public struct SendError<T> {
 
     public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == T {
         public typealias Value = SendError<T>
+
+        public static func copy(_ value: SendError<T>) -> SendError<T> {
+            SendError(Held.copy(value._0))
+        }
     }
 
     /// Derived: what each holds compared by `eq`.
@@ -99,6 +103,13 @@ public enum TrySendError<T> {
 
     public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == T {
         public typealias Value = TrySendError<T>
+
+        public static func copy(_ value: TrySendError<T>) -> TrySendError<T> {
+            switch value {
+            case .Full(let held): .Full(Held.copy(held))
+            case .Disconnected(let held): .Disconnected(Held.copy(held))
+            }
+        }
     }
 
     /// Derived: equal where both are the same variant and what they hold is equal by `eq`.

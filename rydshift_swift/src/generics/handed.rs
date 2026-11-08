@@ -1,9 +1,9 @@
 //! What a call hands a type parameter of a function's own that it takes as the runtime's
 //! `Owning`: a closure that owns a value with glue as itself, which the callee then owns; a
 //! function or a closure that owns nothing as an `Owning` of it with nothing to drop; and a borrow
-//! of one as an `Owning` with nothing to drop that calls through the borrow. Generic code that
-//! holds such a value inside another, or gives one back, where its caller holds it otherwise is
-//! refused.
+//! of one as an `Owning` with nothing to drop that calls through the borrow. A value that holds
+//! one inside another, or that the call gives back, where the caller holds it otherwise, crosses
+//! the call part by part (`crossed/`).
 
 use std::borrow::Cow;
 
@@ -13,11 +13,21 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
 use super::callables::{ErasedOf, erased, owning_params};
+use super::crossed::{GivenBack, Instantiation, Toward, owns_owning, tracks};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
+use crate::calls::passed::Deferred;
 use crate::runtime::{Runtime, owning_of, panics};
-use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::{changed_in_place, substituted};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::mutable_reference_is_object;
+
+/// What crossing a call's arguments leaves the call: how what it gives back crosses to the caller,
+/// and the temporaries it is handed `inout` in place of the caller's places.
+#[derive(Default)]
+pub(crate) struct Handed {
+    pub(crate) given: Option<GivenBack>,
+    pub(crate) deferred: Vec<Deferred>,
+}
 
 /// A function of the crate's a call hands values to.
 pub(crate) struct Callee<'callee> {
@@ -27,20 +37,6 @@ pub(crate) struct Callee<'callee> {
     /// The declared type of each parameter, the receiver's first.
     pub(crate) params: Vec<Cow<'callee, Type>>,
     pub(crate) output: &'callee Type,
-}
-
-/// The type parameters a callee takes as `Owning`, and what a call instantiates its generics at.
-struct Instantiation<'call> {
-    owning: &'call [GenericParamId],
-    params: &'call [GenericParam],
-    arguments: &'call [Type],
-}
-
-/// Whether `ty` names one of `owning`.
-fn mentions(ty: &Type, owning: &[GenericParamId]) -> bool {
-    let mut found = Vec::new();
-    ty.collect_parameters(&mut found);
-    found.iter().any(|param| owning.contains(param))
 }
 
 /// The parameter of `owning` that `ty` is, where it is one.
@@ -55,21 +51,28 @@ fn owning_param<'ty>(ty: &'ty Type, owning: &[GenericParamId]) -> Option<&'ty Ge
 
 impl SwiftCodegen<'_> {
     /// Whether the callee holds a value of `declared`, a type of its own, otherwise than its caller
-    /// holds the type `instantiation` makes of it: a parameter it takes as `Owning` the caller
-    /// holds as a Swift function, or a closure that owns one where the caller's owns nothing.
-    fn held_otherwise(&self, declared: &Type, instantiation: &Instantiation<'_>) -> bool {
+    /// holds the type `instantiation` makes of it: a parameter it takes as a function the caller
+    /// holds otherwise, or a closure that owns one where the caller's owns nothing.
+    pub(super) fn held_otherwise(&self, declared: &Type, instantiation: &Instantiation) -> bool {
         let otherwise = |part: &Type| self.held_otherwise(part, instantiation);
-        let instantiated =
-            |part: &Type| substituted(part, instantiation.params, instantiation.arguments);
+        let instantiated = |part: &Type| instantiation.instantiated(part);
         match declared {
+            // The callee takes it with the locations a call hands, as `Owning` where it may drop
+            // it, and the caller holds it with them only where it tracks its caller.
             Type::Parameter(param) => {
-                instantiation.owning.contains(param) && !self.is_owning(&instantiated(declared))
+                instantiation
+                    .erased
+                    .iter()
+                    .any(|erased| erased.param == *param)
+                    && !(instantiation.owning.contains(param)
+                        == self.is_owning(&instantiated(declared))
+                        && tracks(&instantiated(declared)))
             }
             // A box of a function is its `Owning` on both sides.
             Type::Std(StdType::Box, parts)
                 if parts
                     .first()
-                    .and_then(|held| owning_param(held, instantiation.owning))
+                    .and_then(|held| owning_param(held, &instantiation.owning))
                     .is_some() =>
             {
                 false
@@ -83,7 +86,7 @@ impl SwiftCodegen<'_> {
             } => {
                 let changed = match captures {
                     Captures::Owned(held) => {
-                        held.iter().any(|part| mentions(part, instantiation.owning))
+                        held.iter().any(|part| owns_owning(part, &instantiation.owning))
                             && !self.owning_closure(
                                 &Captures::Owned(held.iter().map(instantiated).collect()),
                                 *cloning,
@@ -111,14 +114,32 @@ impl SwiftCodegen<'_> {
         }
     }
 
-    /// What a value of `ty` takes and gives, where it is a function value or a box of one.
+    /// What a value of `ty` takes and gives, where it is a function value or a box of or a
+    /// reference to one, as Rust's impls of the function traits for each reach the function.
     fn called_signature(&self, ty: &Type) -> Option<(Vec<Type>, Type)> {
-        if let Type::Std(StdType::Box, held) = ty {
-            return held
+        match ty {
+            Type::Std(StdType::Box, held) => held
                 .first()
-                .and_then(|inner| self.callable_signature(inner));
+                .and_then(|inner| self.called_signature(inner)),
+            Type::Reference { pointee, .. } => self.called_signature(pointee),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Function { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_) => self.callable_signature(ty),
         }
-        self.callable_signature(ty)
     }
 
     /// The runtime's `Owning` of a function that takes `params` and gives `output`.
@@ -135,7 +156,8 @@ impl SwiftCodegen<'_> {
 impl<'ir> Lowering<'ir, '_> {
     /// `values`, the arguments of a call of `callee` at `type_arguments`, of the types
     /// `argument_types`, each handed as the runtime's `Owning` where the callee takes its
-    /// parameter, or what it borrows, as one.
+    /// parameter, or what it borrows, as one, and each that holds one otherwise crossed to the
+    /// callee. What the call gives back crosses to the caller as `given_back` makes it.
     pub(crate) fn handed_callables(
         &mut self,
         values: &mut [SwiftExpression],
@@ -144,11 +166,16 @@ impl<'ir> Lowering<'ir, '_> {
         type_arguments: &[Type],
         span: SpanId,
         out: &mut Vec<Statement>,
-    ) -> Option<()> {
-        let erased = erased(callee.own, ErasedOf::Function);
+    ) -> Option<Handed> {
+        // The impl's or the trait's parameters it takes as functions, then its own.
+        let mut functions: Vec<_> = callee
+            .parent
+            .map(|generics| erased(generics, ErasedOf::Parent))
+            .unwrap_or_default();
+        functions.extend(erased(callee.own, ErasedOf::Function));
         let owning = owning_params(callee.own);
-        if erased.is_empty() {
-            return Some(());
+        if functions.is_empty() {
+            return Some(Handed::default());
         }
         let params: Vec<GenericParam> = callee
             .parent
@@ -158,67 +185,82 @@ impl<'ir> Lowering<'ir, '_> {
             .cloned()
             .collect();
         let instantiation = Instantiation {
-            owning: &owning,
-            params: &params,
-            arguments: type_arguments,
+            owning,
+            erased: functions,
+            params,
+            arguments: type_arguments.to_vec(),
         };
+        let mut deferred = Vec::new();
         for ((value, argument), declared) in
             values.iter_mut().zip(argument_types).zip(&callee.params)
         {
-            if let Type::Parameter(param) = &**declared
-                && erased.iter().any(|callable| callable.param == *param)
-                && !matches!(argument.peel_references(), Type::Function { caller, .. } if caller.tracks())
+            if let Type::Reference { mutable, pointee } = &**declared
+                && owning_param(pointee, &instantiation.owning).is_some()
             {
-                *value = self.located_callable(value.clone(), argument, span, out)?;
-            }
-            *value = match &**declared {
-                Type::Parameter(param) if owning.contains(param) => {
-                    self.owning_moved_in(value.clone(), argument, span, out)?
+                let Type::Reference {
+                    mutable: borrowed,
+                    pointee: held,
+                } = argument
+                else {
+                    self.module.error(
+                        span,
+                        "rydshift: a borrow of a closure handed as other than a borrow",
+                    );
+                    return None;
+                };
+                if borrowed != mutable {
+                    self.module.error(
+                        span,
+                        "rydshift: a borrow of a closure handed as other than a borrow",
+                    );
+                    return None;
                 }
-                Type::Reference { mutable, pointee }
-                    if owning_param(pointee, &owning).is_some() =>
-                {
-                    let Type::Reference {
-                        mutable: borrowed,
-                        pointee: held,
-                    } = argument
-                    else {
-                        self.module.error(
-                            span,
-                            "rydshift: a borrow of a closure handed as other than a borrow",
-                        );
-                        return None;
-                    };
-                    if borrowed != mutable {
-                        self.module.error(
-                            span,
-                            "rydshift: a borrow of a closure handed as other than a borrow",
-                        );
-                        return None;
-                    }
-                    if *mutable {
-                        self.owning_place(value.clone(), held, span, out)?
-                    } else {
-                        self.owning_viewed(value.clone(), held, span, out)?
-                    }
-                }
-                other => {
-                    if self.module.held_otherwise(other, &instantiation) {
-                        return self.refuse_held_otherwise(span);
-                    }
+                if !*mutable {
+                    *value = self.owning_viewed(value.clone(), held, span, out)?;
                     continue;
                 }
+            }
+            *value = match (&*value, &**declared) {
+                (
+                    SwiftExpression::InOut(place),
+                    Type::Reference {
+                        mutable: true,
+                        pointee,
+                    },
+                ) if self.module.held_otherwise(pointee, &instantiation) => {
+                    let place = (**place).clone();
+                    self.crossed_inout(
+                        place,
+                        pointee,
+                        &instantiation,
+                        span,
+                        (out.as_mut_slice(), &mut deferred),
+                    )?
+                }
+                (_, _) => self.crossed(
+                    value.clone(),
+                    declared,
+                    &instantiation,
+                    Toward::Callee,
+                    span,
+                    out,
+                )?,
             };
         }
-        if self.module.held_otherwise(callee.output, &instantiation) {
-            return self.refuse_held_otherwise(span);
-        }
-        Some(())
+        let given = self
+            .module
+            .held_otherwise(callee.output, &instantiation)
+            .then(|| GivenBack {
+                declared: callee.output.clone(),
+                instantiation,
+            });
+        Some(Handed { given, deferred })
     }
 
-    /// An ordinary callable as the caller-taking value generic code uses. The extra location is
-    /// ignored, so the ordinary closure itself keeps its native calling convention.
-    fn located_callable(
+    /// `value`, the `Owning` of a function value of `ty` that tracks nothing, as the one generic
+    /// code takes, which is handed the locations a call hands and ignores them. It is adapted from
+    /// `value`, so it drops it and its clone or copy is made of `value`'s.
+    pub(super) fn located_callable(
         &mut self,
         value: SwiftExpression,
         ty: &Type,
@@ -226,15 +268,18 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let Some((params, output)) = self.module.called_signature(ty) else {
-            return self
-                .module
-                .unsupported(Some(span), "this value handed to generic code as a closure");
+            self.module.error(
+                span,
+                "rydshift: an erased callable argument reached Swift lowering without a callable signature",
+            );
+            return None;
         };
         let target = if self.settled(&value) {
             value
         } else {
             self.spill(value, out)
         };
+        let adapted = self.fresh("adapted");
         let mut taken = Vec::new();
         for param in &params {
             taken.push((self.fresh("argument"), self.ty(param, span)?));
@@ -246,49 +291,35 @@ impl<'ir> Lowering<'ir, '_> {
             .take(params.len())
             .map(|(name, _)| SwiftExpression::Name(name.clone()))
             .collect();
-        let called = if self.module.is_owning(ty) {
-            target.clone().member("call").call(arguments).tried()
-        } else {
-            target.clone().call(arguments).tried()
+        let given = self.ty(&output, span)?;
+        let signature = SwiftType::Function {
+            params: taken.iter().map(|(_, ty)| ty.clone()).collect(),
+            throws: Some(Box::new(crate::runtime::panic_type())),
+            output: Box::new(given.clone()),
         };
         let function = SwiftExpression::Closure {
             params: taken,
             throws: Some(panics()),
-            output: self.ty(&output, span)?,
-            body: vec![Statement::Return(Some(called))],
+            output: given,
+            body: vec![Statement::Return(Some(
+                SwiftExpression::name(&adapted)
+                    .member("call")
+                    .call(arguments)
+                    .tried(),
+            ))],
         };
-        if !self.module.is_owning(ty) {
-            return Some(function);
-        }
-        Some(Runtime::Owning.value().call_with(vec![
-            Argument {
-                label: None,
-                value: function,
-            },
-            Argument {
-                label: Some("drop".to_owned()),
-                value: SwiftExpression::Closure {
-                    params: Vec::new(),
-                    throws: Some(panics()),
-                    output: SwiftType::unit(),
-                    body: vec![Statement::Expression(
-                        target.member("drop").call(Vec::new()).tried(),
-                    )],
-                },
-            },
-        ]))
-    }
-
-    fn refuse_held_otherwise<T>(&self, span: SpanId) -> Option<T> {
-        self.module.unsupported(
-            Some(span),
-            "generic code that holds a closure it is handed inside another value or gives it back, handed one that owns nothing with a destructor",
-        )
+        let owning = self.module.owning_type(&params, &output, span)?;
+        Some(target.member("adapted").call(vec![SwiftExpression::Closure {
+            params: vec![(adapted, owning)],
+            throws: None,
+            output: signature,
+            body: vec![Statement::Return(Some(function))],
+        }]))
     }
 
     /// `value`, of `ty`, as the `Owning` a parameter taken as one is handed, which the callee
     /// owns: a closure that owns a value with glue moves in as itself.
-    fn owning_moved_in(
+    pub(super) fn owning_moved_in(
         &mut self,
         value: SwiftExpression,
         ty: &Type,
@@ -305,15 +336,18 @@ impl<'ir> Lowering<'ir, '_> {
             return self.owning_through_borrow(value, ty, span, out);
         }
         if self.module.callable_signature(ty).is_none() {
-            return self
-                .module
-                .unsupported(Some(span), "this value handed to generic code as a closure");
+            self.module.error(
+                span,
+                "rydshift: an erased callable argument reached Swift lowering without a callable signature",
+            );
+            return None;
         }
         Some(owning_of(value))
     }
 
     /// `value`, a shared borrow of `held`, which is the value it borrows, as the `Owning` a borrow
-    /// of a parameter taken as one is handed, which the callee only calls.
+    /// of a parameter taken as one is handed, which the callee only calls: taking the locations a
+    /// call hands, which one that tracks nothing ignores.
     fn owning_viewed(
         &mut self,
         value: SwiftExpression,
@@ -321,69 +355,15 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if self.module.is_owning(held) {
-            return Some(value);
-        }
-        self.owning_moved_in(value, held, span, out)
-    }
-
-    /// `value`, a `&mut` of `held`, as one of the `Owning` a `&mut` of a parameter taken as one
-    /// is handed: a `MutRef` of an `Owning` already, or one that reads the function in the place
-    /// as an `Owning` with nothing to drop and writes the function an `Owning` is made of.
-    fn owning_place(
-        &mut self,
-        value: SwiftExpression,
-        held: &Type,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        if changed_in_place(held) {
-            return self.module.unsupported(
-                Some(span),
-                "a `&mut` of this closure handed to generic code",
-            );
-        }
-        if self.module.is_owning(held) {
-            return Some(value);
-        }
-        let Some((params, output)) = self.module.callable_signature(held) else {
-            return self.module.unsupported(
-                Some(span),
-                "a `&mut` of this closure handed to generic code",
-            );
-        };
-        let place = if self.settled(&value) {
+        let owned = if self.module.is_owning(held) {
             value
         } else {
-            self.spill(value, out)
+            self.owning_moved_in(value, held, span, out)?
         };
-        let owning = self.module.owning_type(&params, &output, span)?;
-        let written = self.fresh("written");
-        Some(Runtime::MutRef.value().call_with(vec![
-            Argument {
-                label: Some("get".to_owned()),
-                value: SwiftExpression::Closure {
-                    params: Vec::new(),
-                    throws: None,
-                    output: owning.clone(),
-                    body: vec![Statement::Return(Some(owning_of(
-                        place.clone().member("value"),
-                    )))],
-                },
-            },
-            Argument {
-                label: Some("set".to_owned()),
-                value: SwiftExpression::Closure {
-                    params: vec![(written.clone(), owning)],
-                    throws: None,
-                    output: SwiftType::unit(),
-                    body: vec![Statement::Assign {
-                        target: place.member("value"),
-                        value: SwiftExpression::Name(written).member("function"),
-                    }],
-                },
-            },
-        ]))
+        if tracks(held) {
+            return Some(owned);
+        }
+        self.located_callable(owned, held, span, out)
     }
 
     /// `value`, a borrow `borrow` of a function value, as an `Owning` with nothing to drop that
@@ -399,20 +379,24 @@ impl<'ir> Lowering<'ir, '_> {
         // A shared borrow is the value it borrows, and a `&mut` of an object of the runtime's is
         // the object; any other `&mut` is a `MutRef` of its place.
         let Type::Reference { mutable, pointee } = borrow else {
-            return self
-                .module
-                .unsupported(Some(span), "this value handed to generic code as a closure");
+            self.module.error(
+                span,
+                "rydshift: borrowed callable lowering received a non-reference",
+            );
+            return None;
         };
         let held = &**pointee;
-        let place = if *mutable && !changed_in_place(held) {
+        let place = if *mutable && !mutable_reference_is_object(held) {
             value.member("value")
         } else {
             value
         };
         let Some((params, output)) = self.module.called_signature(held) else {
-            return self
-                .module
-                .unsupported(Some(span), "this value handed to generic code as a closure");
+            self.module.error(
+                span,
+                "rydshift: an erased callable argument reached Swift lowering without a callable signature",
+            );
+            return None;
         };
         let target = if self.settled(&place) {
             place

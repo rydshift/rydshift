@@ -1,0 +1,323 @@
+//! A function value crossing a call, and a `&mut` of a place that holds one.
+
+use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::symbol::{SpanId, StdPanicSite};
+use rydshift_ir::types::Type;
+
+use super::{ERASED_UNBOUND, Instantiation, Toward, tracks};
+use crate::body::Lowering;
+use crate::body::locations::std_location;
+use crate::runtime::{Runtime, owning_of, panics};
+use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
+
+impl Lowering<'_, '_> {
+    /// `value`, a function value of `declared`, as one of the side `toward`: a function that
+    /// crosses what it is handed back, calls `value` with it and crosses what it gives.
+    pub(super) fn crossed_function(
+        &mut self,
+        value: SwiftExpression,
+        declared: &Type,
+        instantiation: &Instantiation,
+        toward: Toward,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let (params, output, located) = match declared {
+            Type::Function {
+                params,
+                output,
+                caller,
+                ..
+            } => (params.clone(), (**output).clone(), caller.tracks()),
+            Type::Parameter(param) => {
+                let Some(erased) = instantiation
+                    .erased
+                    .iter()
+                    .find(|erased| erased.param == *param)
+                else {
+                    self.module.error(span, ERASED_UNBOUND);
+                    return None;
+                };
+                (erased.params.clone(), erased.output.clone(), true)
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Projection { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_) => {
+                self.module.error(
+                    span,
+                    "rydshift: a function value crossing generic code that is no function",
+                );
+                return None;
+            }
+        };
+        let instantiated = &instantiation.instantiated(declared);
+        let target = self.settle(value, out);
+        let source_owning = match toward {
+            Toward::Callee => self.module.is_owning(instantiated),
+            Toward::Caller => self.module.callee_owning(declared, instantiation),
+        };
+        let target_owning = match toward {
+            Toward::Callee => self.module.callee_owning(declared, instantiation),
+            Toward::Caller => self.module.is_owning(instantiated),
+        };
+        // An impl holds a function its parameter is as one with nothing to drop.
+        if toward == Toward::Callee
+            && source_owning
+            && !target_owning
+            && self.module.has_glue(instantiated, span)?
+        {
+            return self.module.unsupported(
+                Some(span),
+                "a closure that owns a value with a destructor, handed to an impl or a trait whose parameter it is",
+            );
+        }
+        // The caller's side of an erased parameter takes the locations only where it tracks.
+        let source_located = located && (toward == Toward::Caller || tracks(instantiated));
+        let target_located = located && (toward == Toward::Callee || tracks(instantiated));
+        let mut taken = Vec::new();
+        let mut body = Vec::new();
+        let mut handed = Vec::new();
+        for param in &params {
+            let (from, _) = self.sides(param, instantiation, toward, span)?;
+            let name = self.fresh("argument");
+            taken.push((name.clone(), from));
+            handed.push(self.crossed(
+                SwiftExpression::name(&name),
+                param,
+                instantiation,
+                toward.back(),
+                span,
+                &mut body,
+            )?);
+        }
+        if target_located {
+            for name in ["caller", "trait_caller"] {
+                let name = self.fresh(name);
+                taken.push((name.clone(), Runtime::Location.ty(Vec::new())));
+                if source_located {
+                    handed.push(SwiftExpression::name(&name));
+                }
+            }
+        } else if source_located {
+            // What the caller holds tracks nothing, so the location it is handed is never read.
+            let location = std_location(StdPanicSite::Library(LibrarySite::FnCall));
+            handed.push(location.clone());
+            handed.push(location);
+        }
+        // Where both sides are `Owning`, the new one is adapted from the old, which it drops and
+        // is made again of.
+        let adapted = (source_owning && target_owning).then(|| self.fresh("adapted"));
+        let callee = adapted
+            .as_ref()
+            .map_or_else(|| target.clone(), |name| SwiftExpression::name(name));
+        let called = if source_owning {
+            callee.clone().member("call").call(handed).tried()
+        } else {
+            callee.clone().call(handed).tried()
+        };
+        let given = self.crossed(called, &output, instantiation, toward, span, &mut body)?;
+        body.push(Statement::Return(Some(given)));
+        let (_, to) = self.sides(&output, instantiation, toward, span)?;
+        let signature = SwiftType::Function {
+            params: taken.iter().map(|(_, ty)| ty.clone()).collect(),
+            throws: Some(Box::new(crate::runtime::panic_type())),
+            output: Box::new(to.clone()),
+        };
+        let function = SwiftExpression::Closure {
+            params: taken,
+            throws: Some(panics()),
+            output: to,
+            body,
+        };
+        if !target_owning {
+            return Some(function);
+        }
+        let Some(adapted) = adapted else {
+            return Some(owning_of(function));
+        };
+        let (from, _) = self.sides(declared, instantiation, toward, span)?;
+        Some(target.member("adapted").call(vec![SwiftExpression::Closure {
+            params: vec![(adapted, from)],
+            throws: None,
+            output: signature,
+            body: vec![Statement::Return(Some(function))],
+        }]))
+    }
+
+    /// `value`, a `&mut` of a place of `declared`, as one of the side `toward`: a `MutRef` that
+    /// reads the place crossed toward that side and writes it what it is handed crossed back.
+    pub(super) fn crossed_place(
+        &mut self,
+        value: SwiftExpression,
+        declared: &Type,
+        instantiation: &Instantiation,
+        toward: Toward,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let place = self.settle(value, out);
+        let (_, to) = self.sides(declared, instantiation, toward, span)?;
+        let mut read = Vec::new();
+        let crossed = self.crossed(
+            place.clone().member("value"),
+            declared,
+            instantiation,
+            toward,
+            span,
+            &mut read,
+        )?;
+        read.push(Statement::Return(Some(crossed)));
+        let written = self.fresh("written");
+        let mut write = Vec::new();
+        let back = self.crossed(
+            SwiftExpression::name(&written),
+            declared,
+            instantiation,
+            toward.back(),
+            span,
+            &mut write,
+        )?;
+        write.push(Statement::Assign {
+            target: place.member("value"),
+            value: back,
+        });
+        Some(Runtime::MutRef.value().call_with(vec![
+            Argument {
+                label: Some("get".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: None,
+                    output: to.clone(),
+                    body: read,
+                },
+            },
+            Argument {
+                label: Some("set".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: vec![(written, to)],
+                    throws: None,
+                    output: SwiftType::unit(),
+                    body: write,
+                },
+            },
+        ]))
+    }
+
+    /// `value`, a `&mut` of an object of the runtime's of `declared` the caller holds, a box of a
+    /// function, as the callee's `MutRef`: it reads the object crossed to the callee, and a write
+    /// makes the object take what it is handed in place.
+    pub(super) fn crossed_object_place(
+        &mut self,
+        value: SwiftExpression,
+        declared: &Type,
+        instantiation: &Instantiation,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let object = self.settle(value, out);
+        let (_, to) = self.sides(declared, instantiation, Toward::Callee, span)?;
+        let mut read = Vec::new();
+        let crossed = self.crossed(
+            object.clone(),
+            declared,
+            instantiation,
+            Toward::Callee,
+            span,
+            &mut read,
+        )?;
+        read.push(Statement::Return(Some(crossed)));
+        let written = self.fresh("written");
+        let mut write = Vec::new();
+        let assigned = self.assigned_object(
+            object,
+            SwiftExpression::name(&written),
+            declared,
+            instantiation,
+            span,
+            &mut write,
+        )?;
+        write.push(assigned);
+        Some(Runtime::MutRef.value().call_with(vec![
+            Argument {
+                label: Some("get".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: None,
+                    output: to.clone(),
+                    body: read,
+                },
+            },
+            Argument {
+                label: Some("set".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: vec![(written, to)],
+                    throws: None,
+                    output: SwiftType::unit(),
+                    body: write,
+                },
+            },
+        ]))
+    }
+
+    /// What writes `written`, the callee's value of `declared`, to `object`, the caller's object
+    /// of the runtime's of it, a box of a function: the object takes the function in place, and
+    /// what it owns, as Rust's write through a `&mut` of the box replaces what the box holds.
+    pub(in crate::generics) fn assigned_object(
+        &mut self,
+        object: SwiftExpression,
+        written: SwiftExpression,
+        declared: &Type,
+        instantiation: &Instantiation,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<Statement> {
+        let instantiated = instantiation.instantiated(declared);
+        let back = self.crossed(written, declared, instantiation, Toward::Caller, span, out)?;
+        let held = self.ty(&instantiated, span)?;
+        let SwiftType::Named { arguments, .. } = held.clone() else {
+            self.module.error(
+                span,
+                "rydshift: a box of a function that is no `Owning` of the runtime's",
+            );
+            return None;
+        };
+        let mut params = arguments;
+        let Some(output) = params.pop() else {
+            self.module.error(
+                span,
+                "rydshift: a box of a function that is no `Owning` of the runtime's",
+            );
+            return None;
+        };
+        let owning = self.fresh("owning");
+        let function = SwiftType::Function {
+            params,
+            throws: Some(Box::new(crate::runtime::panic_type())),
+            output: Box::new(output),
+        };
+        Some(Statement::Expression(object.member("assign").call(vec![
+            back,
+            SwiftExpression::Closure {
+                params: vec![(owning.clone(), held)],
+                throws: None,
+                output: function,
+                body: vec![Statement::Return(Some(
+                    SwiftExpression::name(&owning).member("function"),
+                ))],
+            },
+        ])))
+    }
+}

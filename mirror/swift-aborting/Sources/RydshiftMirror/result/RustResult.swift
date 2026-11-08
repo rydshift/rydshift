@@ -80,6 +80,13 @@ extension RustResult {
     public enum Copy<Held: CopyWitness, Failure: CopyWitness>: CopyWitness
     where Held.Value == T, Failure.Value == E {
         public typealias Value = RustResult<T, E>
+
+        public static func copy(_ value: RustResult<T, E>) -> RustResult<T, E> {
+            switch value {
+            case .ok(let held): .ok(Held.copy(held))
+            case .err(let failure): .err(Failure.copy(failure))
+            }
+        }
     }
 
     /// Equal where both are `Ok` of equal values, or both `Err` of equal errors.

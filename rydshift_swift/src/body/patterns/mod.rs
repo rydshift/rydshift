@@ -17,7 +17,7 @@ use super::Lowering;
 use super::adts::VariantOf;
 use super::operators::infix;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 use alternatives::Alternative;
 use derefs::DerefCall;
 use slices::Sliced;
@@ -170,21 +170,24 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(())
             }
             Pattern::Or { id, alternatives } => {
-                let mut each = Vec::new();
+                let mut lowered = Vec::new();
                 for alternative in alternatives {
                     let mut inner = Matched::default();
                     self.pattern(alternative, place.clone(), ty, span, &mut inner)?;
-                    if !inner.stages.is_empty() {
-                        return self.module.unsupported(
-                            Some(span),
-                            "a deref pattern in an alternative of an or-pattern",
-                        );
-                    }
-                    each.push(Alternative {
-                        holds: all(inner.conditions),
-                        bindings: inner.bindings,
-                    });
+                    lowered.push(inner);
                 }
+                let staged = lowered.iter().any(|inner| !inner.stages.is_empty());
+                let each = if staged {
+                    self.staged_alternatives(lowered, span, matched)?
+                } else {
+                    lowered
+                        .into_iter()
+                        .map(|inner| Alternative {
+                            holds: all(inner.conditions),
+                            bindings: inner.bindings,
+                        })
+                        .collect()
+                };
                 self.alternatives.insert(
                     *id,
                     each.iter()
@@ -380,14 +383,14 @@ impl<'ir> Lowering<'ir, '_> {
 /// Whether a `&mut` of `pointee` is what it refers to: an object of the runtime's, which changes
 /// in place, or a slice, whose `MutSlice` is the place of its elements.
 pub(crate) fn lends_itself(pointee: &Type) -> bool {
-    changed_in_place(pointee) || matches!(pointee, Type::Slice(_))
+    mutable_reference_is_object(pointee) || matches!(pointee, Type::Slice(_))
 }
 
 /// Whether a local of `ty` binds a place to write it: a mutable reference of what is no object
 /// of the runtime's, which is its `MutRef`, or of a slice, whose `MutSlice` a pattern lends only
 /// of a place, where a `&mut` of an object is the object.
 pub(crate) fn writes_through(ty: &Type) -> bool {
-    matches!(ty, Type::Reference { mutable: true, pointee } if !changed_in_place(pointee))
+    matches!(ty, Type::Reference { mutable: true, pointee } if !mutable_reference_is_object(pointee))
 }
 
 /// Whether `pattern` binds a part of the place it matches by mutable reference to write it, as

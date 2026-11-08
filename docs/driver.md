@@ -45,8 +45,9 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
   - `src/resolve/`: rustc's THIR to the IR. The only code that touches rustc. Every
     decision about what the Rust means is made here: which impl a call selects, what
     a pattern moves, what a closure or a future owns. Pattern move analysis peels IR scope
-    wrappers before assigning every partial move to its local or synthetic temporary.
-    `classify/` runs first, before
+    wrappers before assigning every partial move to its local or synthetic temporary, and it treats
+    the hidden local that owns a temporary like an ordinary local, so a pattern's partial moves
+    identify exactly which parts its scope still drops. `classify/` runs first, before
     anything is resolved: it reads each item's needs (`rydshift_ir`'s `need.rs`) off rustc's
     types and THIR. Selection tells the resolver which needs the back end expresses
     (`host::Reach`, from its `Capabilities`), and a call of the standard library with one of
@@ -62,7 +63,8 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     names the type at each of them, normalized where it is named; a standard adapter a type
     holds at a parameter it does not bound by `Iterator` yields that parameter's item, and an
     opaque type nested in a standard adapter is revealed before its item and owned types are
-    resolved (`types/std_adt.rs`). `deferred.rs` keeps what cannot be
+    resolved (`types/std_adt.rs`). Counted-pointer trait-object coercions traverse both strong and
+    weak pointers, preserving whether the allocation is held by `Rc` or `Weak`. `deferred.rs` keeps what cannot be
     translated in a dependency with the item it is in. `host/` reads each platform's attribute, `#[rydshift_tool::web(..)]` and
     `#[rydshift_tool::apple(..)]` (`attribute/`: every attribute of the crate once, whether its
     item is used or not, and a vocabulary per platform), checks that the back end reaches the

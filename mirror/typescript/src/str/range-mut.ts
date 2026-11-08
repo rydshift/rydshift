@@ -1,0 +1,20 @@
+import type { Location } from "../lang/location.ts";
+import { type Ref, ref } from "../lang/ref.ts";
+import type { RangeBounds } from "../ops/range.ts";
+import { indexedText } from "./str.ts";
+import { textLength, utf16IndexFromByte } from "./utf8.ts";
+
+/** A mutable borrow of the text selected by `range`, written back through the source reference. */
+export function sliceRangeMut(value: Ref<string>, range: RangeBounds<number>, at?: Location): Ref<string> {
+	const [start, end] = indexedText(value.v, range, at);
+	const startIndex = utf16IndexFromByte(value.v, start);
+	const endIndex = utf16IndexFromByte(value.v, end);
+	if (startIndex === null || endIndex === null) throw new Error("a text range did not end at character boundaries");
+	return ref(
+		() => value.v.slice(startIndex, endIndex),
+		(written: string) => {
+			if (textLength(written) !== end - start) throw new Error("a write through &mut str changed its byte length");
+			value.v = value.v.slice(0, startIndex) + written + value.v.slice(endIndex);
+		},
+	);
+}

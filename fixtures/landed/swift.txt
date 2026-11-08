@@ -44,8 +44,6 @@ fail::swiftui_requirements
 fail::swiftui_view_with_cell
 fail::swiftui_view_with_drop
 fail::track_caller_closure_function_pointer
-fail::track_caller_dependency_trait
-fail::track_caller_untracked_requirement
 fail::track_caller_value_unlocated
 fail::trait_object_limits
 fail::translation_config_crate
@@ -87,6 +85,7 @@ fixtures::closure_captures
 fixtures::closure_clones
 fixtures::closure_tuple_clones
 fixtures::closure_copies
+fixtures::closure_crossings
 fixtures::closure_panic_drops
 fixtures::closure_part_drops
 fixtures::closure_taking_values
@@ -333,6 +332,7 @@ fixtures::trait_own_consts
 fixtures::trait_own_layouts
 fixtures::trait_self_bounds
 fixtures::track_caller_closures
+fixtures::track_caller_map
 fixtures::track_caller_values
 fixtures::traits_generics
 fixtures::try_operator
@@ -358,6 +358,7 @@ fixtures_dependent::projected_across
 fixtures_dependent::published
 fixtures_dependent::published_forms
 fixtures_dependent::sorted_callbacks
+fixtures_dependent::tracked_impl
 fixtures_edition2021::edition_tail_temporaries
 fixtures_islands::bin::island_binary
 fixtures_islands::bin::island_binary_exit
@@ -425,6 +426,7 @@ fixtures_apple::counts
 fixtures_apple::data
 fixtures_apple::errors
 fixtures_apple::formatters
+fixtures_apple::function_values
 fixtures_apple::notifications
 fixtures_apple::platforms
 fixtures_apple::proofs

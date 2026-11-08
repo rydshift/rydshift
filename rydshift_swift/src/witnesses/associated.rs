@@ -17,6 +17,8 @@ use crate::SwiftCodegen;
 use crate::generics::witness_parameter;
 use crate::swift::{Expression, Type as SwiftType};
 
+use super::places::LENT;
+
 /// The associated type of a trait's protocol that is the witness of its bound at `index`.
 pub(crate) fn bound_member(index: usize) -> String {
     format!("Bound{index}")
@@ -313,6 +315,35 @@ impl<'ir> SwiftCodegen<'ir> {
             self.projected_witness(trait_ref, span)?
                 .member(&name, Vec::new()),
         )
+    }
+
+    /// The representation a `DerefMut` or `IndexMut` witness lends for a mutable borrow of its
+    /// supertrait's associated target. This remains known through `Lent` when no equality fixes
+    /// the target to a concrete Rust type.
+    pub(crate) fn lent_projection_type(&self, pointee: &Type) -> Option<SwiftType> {
+        let Type::Projection {
+            trait_ref,
+            associated,
+        } = pointee
+        else {
+            return None;
+        };
+        let mutable_trait = match (trait_ref.trait_id, associated) {
+            (TraitId::Std(StdTrait::Deref), AssociatedTypeId::Std(StdAssociatedType::Target)) => {
+                StdTrait::DerefMut
+            }
+            (TraitId::Std(StdTrait::Index), AssociatedTypeId::Std(StdAssociatedType::Output)) => {
+                StdTrait::IndexMut
+            }
+            _ => return None,
+        };
+        let index = self.bounds.borrow().iter().find_map(|(index, bound)| {
+            (bound.trait_id == TraitId::Std(mutable_trait)
+                && bound.self_ty == trait_ref.self_ty
+                && bound.arguments == trait_ref.arguments)
+                .then_some(*index)
+        })?;
+        Some(self.bound_witness(index).member(LENT, Vec::new()))
     }
 
     /// The witness of the impl that proves `trait_ref`: a bound in scope, or one an associated

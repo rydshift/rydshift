@@ -39,10 +39,10 @@ private final class LocalKeyDropTestHolder: @unchecked Sendable {
     let second = LocalKey<UInt32>(
         { () -> UInt32 in 2 },
         drop: { (value: UInt32) in log.add("drop \(value)") })
-    let handle = Threads.spawn(
+    let handle = try Threads.spawn(
         { () -> UInt32 in
-            first.with { (value: UInt32) in log.add("made \(value)") }
-            second.with { (value: UInt32) in log.add("made \(value)") }
+            try first.with { (value: UInt32) in log.add("made \(value)") }
+            try second.with { (value: UInt32) in log.add("made \(value)") }
             return 0
         }, drop: nil)
     handle.join()
@@ -58,13 +58,13 @@ private final class LocalKeyDropTestHolder: @unchecked Sendable {
     let early = LocalKey<UInt32>(
         { () -> UInt32 in 2 },
         drop: { (_: UInt32) in
-            let reached = gone.tryWith { (value: UInt32) -> UInt32 in value }
+            let reached = try gone.tryWith { (value: UInt32) -> UInt32 in value }
             log.add(reached.isOk ? "gone reached" : "gone destroyed")
         })
-    let handle = Threads.spawn(
+    let handle = try Threads.spawn(
         { () -> UInt32 in
-            early.with { (_: UInt32) in }
-            gone.with { (_: UInt32) in }
+            try early.with { (_: UInt32) in }
+            try gone.with { (_: UInt32) in }
             return 0
         }, drop: nil)
     handle.join()
@@ -83,11 +83,11 @@ private final class LocalKeyDropTestHolder: @unchecked Sendable {
         { () -> UInt32 in 4 },
         drop: { (_: UInt32) in
             log.add("drop maker")
-            late.with { (_: UInt32) in log.add("late reached") }
+            try late.with { (_: UInt32) in log.add("late reached") }
         })
-    let handle = Threads.spawn(
+    let handle = try Threads.spawn(
         { () -> UInt32 in
-            maker.with { (_: UInt32) in }
+            try maker.with { (_: UInt32) in }
             return 0
         }, drop: nil)
     handle.join()
@@ -102,15 +102,15 @@ private final class LocalKeyDropTestHolder: @unchecked Sendable {
             holder.made += 1
             let made = holder.made
             if made == 1, let inner = holder.key {
-                inner.with { (value: UInt32) in log.add("inner \(value)") }
+                try inner.with { (value: UInt32) in log.add("inner \(value)") }
             }
             return made
         },
         drop: { (value: UInt32) in log.add("drop \(value)") })
     holder.key = key
-    let handle = Threads.spawn(
+    let handle = try Threads.spawn(
         { () -> UInt32 in
-            key.with { (value: UInt32) -> UInt32 in value }
+            try key.with { (value: UInt32) -> UInt32 in value }
         }, drop: nil)
     #expect(handle.join().okValue == 1)
     #expect(log.entries == ["inner 2", "drop 2", "drop 1"])
@@ -121,11 +121,11 @@ private final class LocalKeyDropTestHolder: @unchecked Sendable {
     let key = LocalKey<Cell<UInt32>>(
         { () -> Cell<UInt32> in Cell(1) },
         drop: { (cell: Cell<UInt32>) in log.add("drop \(cell.get())") })
-    let handle = Threads.spawn(
+    let handle = try Threads.spawn(
         { () -> UInt32 in
-            key.set(7)
-            key.set(8)
-            return key.get()
+            try key.set(7)
+            try key.set(8)
+            return try key.get()
         }, drop: nil)
     #expect(handle.join().okValue == 8)
     #expect(log.entries == ["drop 7", "drop 8"])

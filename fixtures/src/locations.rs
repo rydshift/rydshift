@@ -278,6 +278,27 @@ pub fn panic_case_track_caller_std_less_through_bound() {
     let _less = less_through_bound(&TrackedStd, &TrackedStd);
 }
 
+struct TrackedFrom;
+
+impl From<u8> for TrackedFrom {
+    #[track_caller]
+    fn from(_value: u8) -> Self {
+        panic!("tracked from")
+    }
+}
+
+fn from_through_bound<T: From<u8>>(value: u8) -> T {
+    T::from(value)
+}
+
+pub fn panic_case_track_caller_untracked_std_requirement_direct() {
+    let _made = TrackedFrom::from(1);
+}
+
+pub fn panic_case_track_caller_untracked_std_requirement_bound() {
+    let _made = from_through_bound::<TrackedFrom>(1);
+}
+
 fn count_through_bound<I: Iterator>(items: I) -> usize {
     items.count()
 }

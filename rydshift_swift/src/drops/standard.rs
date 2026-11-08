@@ -224,6 +224,9 @@ impl SwiftCodegen<'_> {
         visiting: &mut Vec<Type>,
     ) -> Glue {
         match Held::of(std_type) {
+            Held::Boxed if let Some(Type::Slice(element)) = arguments.first() => {
+                self.glue_within(element, visiting)
+            }
             Held::Elements
             | Held::Ring
             | Held::Heap
@@ -371,6 +374,10 @@ impl SwiftCodegen<'_> {
             // A box of a function is the function's `Owning`.
             Held::Boxed if first.is_some_and(|held| self.callable_signature(held).is_some()) => {
                 dropped(value)
+            }
+            // A boxed slice owns every element in its view.
+            Held::Boxed if let Some(Type::Slice(element)) = first => {
+                self.drop_all(element, value.member("value"), span)?
             }
             // What the box holds is dropped, and Swift frees the box once nothing holds it.
             Held::Boxed if let Some(Type::Slice(element)) = first => {

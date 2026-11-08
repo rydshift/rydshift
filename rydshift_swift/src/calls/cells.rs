@@ -14,7 +14,7 @@ use super::proof_of;
 use crate::body::Lowering;
 use crate::calls::iterators::owning::Called;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::types::{changed_in_place, mutable_reference_is_object};
 
 /// The type a `Rc`, a `Cell`, a `RefCell`, a guard, a thread's handle or a thread's own key of
 /// `ty` holds: its first type argument.
@@ -84,7 +84,11 @@ impl<'ir> Lowering<'ir, '_> {
         let rest: Vec<SwiftExpression> = rest.collect();
         let made = match function {
             CellFunction::RcNew | CellFunction::CellNew | CellFunction::RefCellNew => {
-                made(self, Some(output))?.call(values)
+                let mut held = Vec::new();
+                for (value, argument) in values.into_iter().zip(arguments) {
+                    held.push(self.closure_held(value, &argument.ty, span, out)?);
+                }
+                made(self, Some(output))?.call(held)
             }
             // The pointer or the guard, behind a `&mut` of one that is not an object, gives what it
             // holds: the place of it where a `&mut` of that is one.
@@ -93,14 +97,14 @@ impl<'ir> Lowering<'ir, '_> {
                     Some(Type::Reference {
                         mutable: true,
                         pointee,
-                    }) if !changed_in_place(pointee) => receiver.member("value"),
+                    }) if !mutable_reference_is_object(pointee) => receiver.member("value"),
                     Some(_) | None => receiver,
                 };
                 if let Type::Reference {
                     mutable: true,
                     pointee,
                 } = output
-                    && !changed_in_place(pointee)
+                    && !mutable_reference_is_object(pointee)
                 {
                     guard.member("place")
                 } else {

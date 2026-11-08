@@ -32,6 +32,11 @@ public enum Option<T> {
 
     public enum Copy<Element: CopyWitness>: CopyWitness where Element.Value == T {
         public typealias Value = T?
+
+        public static func copy(_ value: T?) -> T? {
+            guard let held = value else { return nil }
+            return Element.copy(held)
+        }
     }
 
     /// Equal where both are `None`, or both `Some` of equal payloads.

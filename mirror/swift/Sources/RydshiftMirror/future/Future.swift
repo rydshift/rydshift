@@ -203,6 +203,58 @@ open class Future<Output> {
         )
     }
 
+    /// A future in an `Rc`'s allocation, polled in its place there and dropped with the
+    /// allocation, which the `Rc`s of it before and after the coercion share.
+    public static func placing<W: FutureWitness>(
+        _ witness: W.Type,
+        _ place: MutRef<W.Value>,
+        dropping: @escaping (W.Value) throws(Panic) -> Void
+    ) -> Future<Output> where W.Output == Output {
+        let drop = { () throws(Panic) in try dropping(place.value) }
+        return Future(
+            { (resumed: Resumption) throws(Panic) -> Poll<Output> in
+                guard case .polled(let context, _) = resumed else {
+                    try drop()
+                    return .pending
+                }
+                return try W.poll(place, context)
+            },
+            dropUnstarted: drop,
+            afterCompletion: nil,
+            afterPanic: nil
+        )
+    }
+
+    /// A borrowed future, polled in its original place and never dropped by this view.
+    public static func lending<W: FutureWitness>(
+        _ witness: W.Type,
+        _ value: MutRef<W.Value>
+    ) -> Future<Output> where W.Output == Output {
+        Future(
+            { (resumed: Resumption) throws(Panic) -> Poll<Output> in
+                guard case .polled(let context, _) = resumed else { return .pending }
+                return try W.poll(value, context)
+            },
+            dropUnstarted: nil,
+            afterCompletion: nil,
+            afterPanic: nil
+        )
+    }
+
+    /// A shared future reference, which valid Rust can hold but cannot poll or drop.
+    public static func observing<Held>(_ value: Held) -> Future<Output> {
+        _ = value
+        return Future(
+            { (resumed: Resumption) throws(Panic) -> Poll<Output> in
+                guard case .polled = resumed else { return .pending }
+                fatalError("rydshift: a shared future reference was polled")
+            },
+            dropUnstarted: nil,
+            afterCompletion: nil,
+            afterPanic: nil
+        )
+    }
+
     /// `Future::poll` as the platform's executor calls it, which hands no location.
     public func poll(_ context: Context) throws(Panic) -> Poll<Output> {
         try resume(.polled(context, nil))

@@ -17,8 +17,8 @@ private enum DispatchRecord {
         let iterator = Elements([Int32(7), 8], .sequential).dropping { (element: Int32) in
             dropped.append(element)
         }
-        IteratingAs<Int32, Iter<Int32>>._dropValue(iterator)
-        Iterable<IteratingAs<Int32, Iter<Int32>>>._dropValue(
+        try IteratingAs<Int32, Iter<Int32>>._dropValue(iterator)
+        try Iterable<IteratingAs<Int32, Iter<Int32>>>._dropValue(
             Elements([Int32(9)], .sequential).dropping { (element: Int32) in
                 dropped.append(element)
             })

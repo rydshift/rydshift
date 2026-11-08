@@ -332,6 +332,14 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         let js = &self.js;
         let called = self.compile_expr(callee);
+        // A mutable reference to a callable type parameter can be either the callable object
+        // itself or a `Ref` when the caller's place must be replaceable. Read through that
+        // representation before invoking it so a preceding `*function = other` is observed.
+        let called = if self.generic_reference(&callee.ty) {
+            js.call(self.runtime(RuntimeValue::Deref), [called])
+        } else {
+            called
+        };
         let arguments: Vec<&Expression> = arguments.iter().collect();
         // A `#[track_caller]` closure is handed the location of its call.
         let tracked = matches!(callee.ty.peel_references(), Type::Function { caller, captures, .. } if caller.tracks() || *captures == Captures::Unknown)

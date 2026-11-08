@@ -6,7 +6,7 @@ import Testing
 /// What `body` writes to a formatter of no options.
 func built(_ body: (Formatter) -> FmtResult) throws -> Swift.String {
     let sink = ByteSink()
-    _ = body(Formatter(sink))
+    _ = try body(Formatter(sink))
     return Swift.String(decoding: sink.bytes, as: UTF8.self)
 }
 
@@ -14,34 +14,34 @@ func built(_ body: (Formatter) -> FmtResult) throws -> Swift.String {
 func prettyBuilt(_ body: (Formatter) -> FmtResult) throws -> Swift.String {
     try built { (formatter: Formatter) -> FmtResult in
         formatter.alternate = true
-        return body(formatter)
+        return try body(formatter)
     }
 }
 
 func shown(_ value: Int32) -> DynDebug {
-    DynDebug { (inner: Formatter) -> FmtResult in Integer<Int32>.Debug.fmt(value, inner) }
+    DynDebug { (inner: Formatter) -> FmtResult in try Integer<Int32>.Debug.fmt(value, inner) }
 }
 
 @Test(.stdLocations) func aTupleEndsWhereItsFieldsDoOrBeforeThem() throws {
     let pair = { (formatter: Formatter) -> FmtResult in
-        formatter.debugTuple(Str("Pair")).field(shown(1)).finishNonExhaustive()
+        try formatter.debugTuple(Str("Pair")).field(shown(1)).finishNonExhaustive()
     }
     #expect(try built(pair) == "Pair(1, ..)")
     #expect(try prettyBuilt(pair) == "Pair(\n    1,\n    ..\n)")
     #expect(try built { (formatter: Formatter) -> FmtResult in
-        formatter.debugTuple(Str("Pair")).finishNonExhaustive()
+        try formatter.debugTuple(Str("Pair")).finishNonExhaustive()
     } == "Pair(..)")
 }
 
 @Test(.stdLocations) func aFormatterPadsTextAndDigitsItIsHanded() throws {
     #expect(try built { (formatter: Formatter) -> FmtResult in
         formatter.width = 5
-        return formatter.pad(Str("ab"))
+        return try formatter.pad(Str("ab"))
     } == "ab   ")
     #expect(try prettyBuilt { (formatter: Formatter) -> FmtResult in
         formatter.width = 6
         formatter.zeroPad = true
-        return formatter.padIntegral(true, Str("0x"), Str("2a"))
+        return try formatter.padIntegral(true, Str("0x"), Str("2a"))
     } == "0x002a")
     let formatter = Formatter(ByteSink())
     formatter.width = 3

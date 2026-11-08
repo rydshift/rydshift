@@ -222,6 +222,32 @@ impl SwiftCodegen<'_> {
         }
     }
 
+    /// Whether a call of a function value of `ty` hands it the locations it reports, after what it
+    /// takes: a `#[track_caller]` closure or function, and a type parameter the item being
+    /// generated takes as a function.
+    pub(crate) fn takes_locations(&self, ty: &Type) -> bool {
+        match ty {
+            Type::Function { caller, .. } => caller.tracks(),
+            Type::Parameter(param) => self.is_erased(param),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Projection { .. }
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::TraitObject(_)
+            | Type::Host(_) => false,
+        }
+    }
+
     /// Whether a value of `ty` is the runtime's `Owning`: a closure that owns a value with glue,
     /// a box of a function, or a type parameter the item being generated takes as one.
     pub(crate) fn is_owning(&self, ty: &Type) -> bool {

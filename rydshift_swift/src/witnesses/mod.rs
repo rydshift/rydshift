@@ -263,11 +263,13 @@ impl SwiftCodegen<'_> {
                 Some(Runtime::Polled.ty(vec![self.swift_type(output, Some(span))?]))
             }
             ProofSource::Builtin => {
-                // The compiler's own `Clone` of a closure or a function is the closure's.
-                if Witnessed::of(proof.trait_ref.trait_id) == Some(Witnessed::Clone)
+                // The compiler's own `Clone` and `Copy` of a closure or a function are the
+                // closure's.
+                if let Some(witnessed @ (Witnessed::Clone | Witnessed::Copy)) =
+                    Witnessed::of(proof.trait_ref.trait_id)
                     && matches!(proof.trait_ref.self_ty, Type::Function { .. })
                 {
-                    return self.closure_clone_witness(&proof.trait_ref.self_ty, span);
+                    return self.closure_clone_witness(witnessed, &proof.trait_ref.self_ty, span);
                 }
                 // The compiler's own `Clone` and `Copy` of a tuple are those of its fields, and
                 // the unit's the runtime's.

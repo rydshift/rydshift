@@ -3,6 +3,24 @@ import type { Ref } from "../lang/ref.ts";
 import { isRef } from "../lang/ref.ts";
 import type { Clone, Default } from "../lang/traits.ts";
 
+const functionAddresses = new WeakMap<object, bigint>();
+let nextFunctionAddress = 1n;
+
+/** A stable nonzero stand-in for a function's code address, which JavaScript does not expose. */
+export function functionAddress(value: object): bigint {
+  const existing = functionAddresses.get(value);
+  if (existing !== undefined) return existing;
+  const address = nextFunctionAddress;
+  nextFunctionAddress += 1n;
+  functionAddresses.set(value, address);
+  return address;
+}
+
+/** The same address in programs configured to represent pointer-sized integers as numbers. */
+export function functionAddressNumber(value: object): number {
+  return Number(functionAddress(value));
+}
+
 function descriptors(value: object): Map<PropertyKey, PropertyDescriptor> {
   const result = new Map<PropertyKey, PropertyDescriptor>();
   for (const key of Reflect.ownKeys(value)) {

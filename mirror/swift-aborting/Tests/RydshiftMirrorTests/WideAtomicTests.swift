@@ -19,9 +19,9 @@ private func wideAtomicThread(_ body: @escaping @Sendable () -> Void) -> Dispatc
 @Test(.stdLocations) func aWideAtomicsArithmeticWrapsPastEitherEnd() throws {
     let atomic = RustAtomic<UInt128>(UInt128.max - 1)
     #expect(atomic.fetchAdd(3, .SeqCst) == UInt128.max - 1)
-    #expect(atomic.load(.SeqCst) == 1)
+    #expect(try atomic.load(.SeqCst) == 1)
     #expect(atomic.fetchSub(2, .Relaxed) == 1)
-    #expect(atomic.load(.Acquire) == UInt128.max)
+    #expect(try atomic.load(.Acquire) == UInt128.max)
     #expect(atomic.fetchAnd(UInt128(UInt64.max) << 64, .AcqRel) == UInt128.max)
     #expect(atomic.fetchNand(UInt128(1) << 127, .Release) == UInt128(UInt64.max) << 64)
     #expect(atomic.fetchOr(1, .SeqCst) == ~(UInt128(1) << 127))
@@ -36,24 +36,24 @@ private func wideAtomicThread(_ body: @escaping @Sendable () -> Void) -> Dispatc
     #expect(atomic.fetchMax(3, .SeqCst) == -5)
     #expect(atomic.fetchMin(Int128.min, .Relaxed) == 3)
     #expect(atomic.fetchSub(1, .Relaxed) == Int128.min)
-    #expect(atomic.load(.Relaxed) == Int128.max)
+    #expect(try atomic.load(.Relaxed) == Int128.max)
     #expect(atomic.fetchMin(-(Int128(1) << 100), .SeqCst) == Int128.max)
     #expect(atomic.intoInner() == -(Int128(1) << 100))
 }
 
 @Test(.stdLocations) func aWideCompareExchangeGivesThePreviousValueOrTheCurrentOne() throws {
     let atomic = RustAtomic<UInt128>(UInt128(1) << 100)
-    guard case .ok(let previous) = atomic.compareExchange(UInt128(1) << 100, 7, .AcqRel, .Acquire) else {
+    guard case .ok(let previous) = try atomic.compareExchange(UInt128(1) << 100, 7, .AcqRel, .Acquire) else {
         Issue.record("a compare-exchange of the value it held failed")
         return
     }
     #expect(previous == UInt128(1) << 100)
-    guard case .err(let current) = atomic.compareExchange(UInt128(1) << 100, 9, .SeqCst, .Relaxed) else {
+    guard case .err(let current) = try atomic.compareExchange(UInt128(1) << 100, 9, .SeqCst, .Relaxed) else {
         Issue.record("a compare-exchange of another value exchanged it")
         return
     }
     #expect(current == 7)
-    let raised = atomic.fetchUpdate(.SeqCst, .SeqCst) { (value: UInt128) -> UInt128? in
+    let raised = try atomic.fetchUpdate(.SeqCst, .SeqCst) { (value: UInt128) -> UInt128? in
         value < 1000 ? value << 120 : nil
     }
     guard case .ok(let updated) = raised else {
@@ -61,7 +61,7 @@ private func wideAtomicThread(_ body: @escaping @Sendable () -> Void) -> Dispatc
         return
     }
     #expect(updated == 7)
-    let refused = atomic.fetchUpdate(.SeqCst, .Acquire) { (value: UInt128) -> UInt128? in
+    let refused = try atomic.fetchUpdate(.SeqCst, .Acquire) { (value: UInt128) -> UInt128? in
         value < 1000 ? value << 120 : nil
     }
     guard case .err(let kept) = refused else {

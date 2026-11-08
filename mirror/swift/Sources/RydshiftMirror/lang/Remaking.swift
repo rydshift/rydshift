@@ -38,6 +38,50 @@ extension Owning {
     }
 }
 
+extension Owning {
+    /// This closure as the function `adapt` makes of it, which takes and gives what that does: a
+    /// drop drops this, and a clone or a copy is made of this one's clone or copy the same way.
+    public func adapted<each Taken, Given>(
+        _ adapt: @escaping (Owning<repeat each Argument, Output>) -> (repeat each Taken) throws(Panic) -> Given
+    ) -> Owning<repeat each Taken, Given> {
+        let made = Owning<repeat each Taken, Given>(adapt(self), drop: { () throws(Panic) in try self.drop() })
+        if let remaking {
+            made.remaking = Remaking(
+                cloned: { () throws(Panic) in try remaking.cloned().adapted(adapt) },
+                copied: { remaking.copied().adapted(adapt) }
+            )
+        }
+        return made
+    }
+
+    /// Takes the function `adapt` makes of `other`, and what `other` owns, in place: a write
+    /// through a `&mut` of this one, which generic code takes as `other`'s type, and which has
+    /// dropped what this one owned already.
+    public func assign<each Taken, Given>(
+        _ other: Owning<repeat each Taken, Given>,
+        _ adapt: @escaping (Owning<repeat each Taken, Given>) -> (repeat each Argument) throws(Panic) -> Output
+    ) {
+        function = adapt(other)
+        glue = { () throws(Panic) in try other.drop() }
+        remaking = other.remaking.map { remade in
+            Remaking(
+                cloned: { () throws(Panic) in try remade.cloned().adapted(adapt) },
+                copied: { remade.copied().adapted(adapt) }
+            )
+        }
+    }
+}
+
+/// The compiler's own `Copy` of a closure that is an `Owning`: it is made again of copies of what it
+/// holds.
+public struct OwningCopy<each Argument, Output>: CopyWitness {
+    public typealias Value = Owning<repeat each Argument, Output>
+
+    public static func copy(_ value: Owning<repeat each Argument, Output>) -> Owning<repeat each Argument, Output> {
+        value.copied()
+    }
+}
+
 /// The compiler's own `Clone` of a closure that is an `Owning`: it is made again.
 public struct OwningClone<each Argument, Output>: CloneWitness {
     public typealias Value = Owning<repeat each Argument, Output>

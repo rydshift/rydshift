@@ -80,6 +80,11 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 Some(
                     StdType::Option
                         | StdType::Result
+                        | StdType::Reverse
+                        | StdType::Bound
+                        | StdType::Poll
+                        | StdType::SendError
+                        | StdType::TrySendError
                         | StdType::Range
                         | StdType::RangeInclusive
                         | StdType::RangeFrom

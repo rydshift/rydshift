@@ -16,7 +16,7 @@ use rydshift_ir::symbol::{LocalId, SymbolId};
 use rydshift_ir::walk::{expression_tree, function_expressions};
 
 use crate::body::patterns::{binds_in_place, writes_through};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 /// What a body does to one local.
 #[derive(Clone, Copy, Default)]
@@ -215,7 +215,7 @@ fn note(
         mutable: true,
         place,
     } = kind
-        && !changed_in_place(&place.ty)
+        && !mutable_reference_is_object(&place.ty)
         && let Some(local) = root(place)
     {
         let entry = counts.entry(local).or_default();

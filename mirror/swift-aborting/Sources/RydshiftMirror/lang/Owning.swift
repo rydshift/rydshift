@@ -6,7 +6,7 @@
 /// `Panic` held as a value of a generic type.
 public final class Owning<each Argument, Output> {
     /// The function it calls, which a `&mut` of a function's place is written with.
-    public let function: (repeat each Argument) -> Output
+    public var function: (repeat each Argument) -> Output
     var glue: (() -> Void)?
     /// How it is made again, where its clone copies what it holds (`Remaking.swift`).
     var remaking: Remaking<repeat each Argument, Output>?

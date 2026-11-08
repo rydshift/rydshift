@@ -24,8 +24,15 @@ tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std
 `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
 final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the
 object (and a type may hold itself through a box, which a Swift value cannot) and
-a `&mut` of one is the object; a `String` keeps its `RawVec<u8>` cap beside its bytes
-(`string/StringCapacity.swift`): `format!` sizes it by `Arguments::estimated_capacity`, `to_string`
+a `&mut` of one is the object; `Memory.functionAddress` exposes the stable address word used by
+a function-pointer-to-integer cast; `MutSlice` keeps a vector, array place, or boxed slice as its
+storage, writing mutations of boxed elements back to that box; a vector's `IndexMutObject`
+witness returns a runtime-object element itself after checking the index, while
+`IndexMutPosition` returns a mutable scalar place (`ops/Index.swift`); a box's `ContentsMut`
+witness lends its scalar contents as a mutable place and `ContentsMutHeld` lends runtime-object
+contents as the object itself (`borrow/DerefMut.swift`); a `String` keeps its
+`RawVec<u8>` cap beside its bytes (`string/StringCapacity.swift`): `format!` sizes it by
+`Arguments::estimated_capacity`, `to_string`
 is the standard library's specialization at the value's type, which its `Display` witness gives
 (`DisplayWitness._toString`, which a reference's and a `NonZero`'s witness do not override, as
 `Unspecialized`), `replace`, `replacen`, a case mapping, a join and a lossy conversion follow
@@ -73,7 +80,8 @@ generated state-machine subclass overrides `step(_:)`; the base steps it once pe
 unstarted, started, ended and dropped stages, and hands the body the location the poll was handed
 (`poll(_:at:)`, which a `#[track_caller]` body reads; the platform's executors poll with none,
 `poll(_:)`), and poisons it once its body panics, as Rust's coroutine is,
-and its `Poll`, `Waker` and `Context` are Rust's (`task/`); its `Rc` (`rc/`) is an object over
+and its `Poll`, `Waker` and `Context` are Rust's (`task/`), a `&mut Context` the object, which
+an assignment through it changes in place (`replace(with:)`); its `Rc` (`rc/`) is an object over
 an allocation that counts its strong and weak references, and `Cell` and `RefCell` (`cell/`)
 objects, a `RefCell`'s borrows counted by the guards it gives, `Ref` and `RefMut`, which read
 and give back their borrow through closures, so a mapped one keeps the cell's, its counts
@@ -81,7 +89,8 @@ atomic, as `Arc` is the same pointer; its `Mutex` and `RwLock` (`sync/`) are obj
 holds until it drops, which another thread waits for, a lock taken again where the thread holds
 it ending the process, as Rust's never returns there and has no location to panic at, and poisoned as Rust's are, by a write
 guard given while no panic unwound that drops as one does (`Panics.panicking`, the thread's, true
-inside the runtime's unwinding cleanup and the hook); its threads (`thread/`) run over pthread,
+inside the runtime's unwinding cleanup and the hook). A lock sliced from an array shares that
+monitor, holder and poison state with the original lock. Its threads (`thread/`) run over pthread,
 each with the runtime's state of it (`ThreadState`: its `RustThread`, named and numbered as
 Rust's, the main thread's id the first, and its `thread_local!` values and the destructors of
 those with glue), joined through the
@@ -121,7 +130,8 @@ formatting, default, dereference and future impls; its mutable projection writes
 through the wrapper's place. Its asserted-callable witnesses use `Owning`, generic at the
 callable's arguments and result, so no typed-throwing function type is a generic argument. The
 back end reads a non-owning callable through `Owning.function` and lends it through a proxy that
-replaces the enclosing `Owning` when written.
+replaces the enclosing `Owning` when written. `Owning.function` is mutable because a write
+through a box of a function pointer replaces that function without replacing its allocation.
 
 ## `mirror/swift-aborting/`
 

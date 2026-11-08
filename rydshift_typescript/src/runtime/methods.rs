@@ -162,6 +162,7 @@ impl StrMethod {
             Self::ToAsciiLowercase => "toAsciiLowercase",
             Self::EqIgnoreAsciiCase => "eqIgnoreAsciiCase",
             Self::SliceRange => "sliceRange",
+            Self::SliceRangeMut => "sliceRangeMut",
             Self::Truncate => "truncate",
             Self::Clear => "clear",
             Self::InsertStr => "insertStr",

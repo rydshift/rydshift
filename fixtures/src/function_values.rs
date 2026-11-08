@@ -23,6 +23,33 @@ impl From<(i32, i32)> for Point {
     }
 }
 
+trait ReplaceValue {
+    fn replace<T>(slot: &mut T, value: T) {
+        *slot = value;
+    }
+}
+
+struct Replacer;
+
+impl ReplaceValue for Replacer {}
+
+fn replace<T>(slot: &mut T, value: T) {
+    *slot = value;
+}
+
+fn increment(value: i32) -> i32 {
+    value + 1
+}
+
+fn apply_replacement(
+    function: fn(&mut Vec<i32>, Vec<i32>),
+    mut values: Vec<i32>,
+    replacement: Vec<i32>,
+) -> Vec<i32> {
+    function(&mut values, replacement);
+    values
+}
+
 fn apply<T, U>(values: Vec<T>, function: impl Fn(T) -> U) -> Vec<U> {
     values.into_iter().map(function).collect()
 }
@@ -31,7 +58,17 @@ fn make<T>(function: fn() -> T) -> T {
     function()
 }
 
+fn boxed_one() -> i32 {
+    1
+}
+
+fn boxed_two() -> i32 {
+    2
+}
+
 pub fn main() {
+    let unsafe_function: unsafe fn(i32) -> i32 = increment;
+    println!("unsafe {}", unsafe { unsafe_function(4) });
     let words = ["alpha", " beta ", "gamma"];
     let owned: Vec<String> = words.iter().copied().map(Into::into).collect();
     println!("{owned:?}");
@@ -93,10 +130,33 @@ pub fn main() {
     println!("{empty:?} {point:?}");
     let default: fn() -> String = Default::default;
     println!("{:?}", default());
+    let boxed: Box<fn() -> i32> = Box::new(boxed_one);
+    let copied = *boxed;
+    println!("boxed copied {}", copied());
+    let mut replaced: Box<fn() -> i32> = Box::new(boxed_one);
+    *replaced = boxed_two;
+    println!("boxed replaced {}", replaced());
+    let captured = Noisy("boxed closure");
+    let boxed_closure = Box::new(move || drop(captured));
+    let moved_closure = *boxed_closure;
+    moved_closure();
+    println!("closure moved");
     let noisy = vec![Noisy("first"), Noisy("second")];
     noisy.into_iter().for_each(drop);
     let kept: Vec<Option<Noisy>> = apply(vec![Noisy("third")], Some);
     println!("kept {}", kept.len());
+    println!(
+        "generic mutable {:?}",
+        apply_replacement(replace::<Vec<i32>>, vec![1, 2], vec![3, 4])
+    );
+    println!(
+        "trait generic mutable {:?}",
+        apply_replacement(
+            <Replacer as ReplaceValue>::replace::<Vec<i32>>,
+            vec![5, 6],
+            vec![7, 8],
+        )
+    );
 }
 
 pub fn panic_case_unwrap() {

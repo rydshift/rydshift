@@ -12,7 +12,7 @@ use super::library::called::{Called, Panics};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 /// How a method of an atomic is lowered.
 enum Lowered {
@@ -70,7 +70,7 @@ impl<'ir> Lowering<'ir, '_> {
             Lowered::Borrowed => {
                 let borrowed = arguments.first().is_some_and(|atomic| {
                     matches!(&atomic.ty, Type::Reference { mutable: true, pointee }
-                        if !changed_in_place(pointee))
+                        if !mutable_reference_is_object(pointee))
                 });
                 let receiver = self.one(arguments, span, out)?;
                 let atomic = if borrowed {

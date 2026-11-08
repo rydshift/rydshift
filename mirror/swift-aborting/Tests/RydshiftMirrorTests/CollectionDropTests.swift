@@ -4,15 +4,15 @@ import Testing
 @testable import RydshiftMirror
 
 @Test(.stdLocations) func linesEndAtEachNewlineAndDropACarriageReturnBeforeOne() throws {
-    let lines = Str("one\r\ntwo\n\nthree\r").lines().collectVec().elements
+    let lines = try Str("one\r\ntwo\n\nthree\r").lines().collectVec().elements
     #expect(lines == [Str("one"), Str("two"), Str(""), Str("three\r")])
-    #expect(Str("").lines().collectVec().elements.isEmpty)
-    #expect(Str("end\n").lines().collectVec().elements == [Str("end")])
+    #expect(try Str("").lines().collectVec().elements.isEmpty)
+    #expect(try Str("end\n").lines().collectVec().elements == [Str("end")])
 }
 
 @Test(.stdLocations) func aReverseOrdersTheOtherWay() throws {
     typealias Reversed = Reverse<Int32>.Ord<Ordered<Int32>>
-    #expect(Reversed.cmp(Reverse(1), Reverse(2)) == .Greater)
-    #expect(Reversed.Comparing.lt(Reverse(2), Reverse(1), at: testPanicLocation))
-    #expect(Reversed.max(Reverse(1), Reverse(2))._0 == 1)
+    #expect(try Reversed.cmp(Reverse(1), Reverse(2)) == .Greater)
+    #expect(try Reversed.Comparing.lt(Reverse(2), Reverse(1), at: testPanicLocation))
+    #expect(try Reversed.max(Reverse(1), Reverse(2))._0 == 1)
 }

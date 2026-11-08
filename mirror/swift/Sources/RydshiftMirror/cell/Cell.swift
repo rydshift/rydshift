@@ -1,11 +1,41 @@
 /// `cell::Cell<T>`: a value changed through a shared reference. An object, so every reference to
 /// one reaches the same value.
 public final class Cell<T> {
-    public var value: T
+    /// What it holds, where it holds it itself.
+    private var held: T
+    /// Where it reads and writes what it holds otherwise: the cell of an array a cell of a slice
+    /// was unsized from, whose elements the two share.
+    private let place: MutRef<T>?
+    public var value: T {
+        get { place?.value ?? held }
+        set {
+            if let place {
+                place.value = newValue
+            } else {
+                held = newValue
+            }
+        }
+        _modify {
+            if let place {
+                var reached = place.value
+                yield &reached
+                place.value = reached
+            } else {
+                yield &held
+            }
+        }
+    }
 
     /// `Cell::new`.
     public init(_ value: T) {
-        self.value = value
+        self.held = value
+        self.place = nil
+    }
+
+    /// A cell whose value is what `place` reaches.
+    init(placed place: MutRef<T>) {
+        self.held = place.value
+        self.place = place
     }
 
     public func get() -> T { value }
@@ -106,7 +136,30 @@ final class BorrowFlag {
 /// `cell::RefCell<T>`: a value borrowed through a shared reference, its borrows counted as they are
 /// made and dropped: many shared at once, or one mutable.
 public final class RefCell<T> {
-    public internal(set) var value: T
+    /// What it holds, where it holds it itself.
+    private var held: T
+    /// Where it reads and writes what it holds otherwise: the cell of an array a cell of a slice
+    /// was unsized from, whose elements the two share.
+    private let place: MutRef<T>?
+    public internal(set) var value: T {
+        get { place?.value ?? held }
+        set {
+            if let place {
+                place.value = newValue
+            } else {
+                held = newValue
+            }
+        }
+        _modify {
+            if let place {
+                var reached = place.value
+                yield &reached
+                place.value = reached
+            } else {
+                yield &held
+            }
+        }
+    }
     /// How many shared borrows there are, or -1 while there is a mutable one, which a cell of a
     /// trait object made of this cell's value shares.
     let flag: BorrowFlag
@@ -121,7 +174,15 @@ public final class RefCell<T> {
     }
 
     init(_ value: T, flag: BorrowFlag) {
-        self.value = value
+        self.held = value
+        self.place = nil
+        self.flag = flag
+    }
+
+    /// A cell whose value is what `place` reaches, and whose borrows are `flag`.
+    init(placed place: MutRef<T>, flag: BorrowFlag) {
+        self.held = place.value
+        self.place = place
         self.flag = flag
     }
 

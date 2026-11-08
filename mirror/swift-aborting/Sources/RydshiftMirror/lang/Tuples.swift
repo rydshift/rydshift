@@ -109,6 +109,10 @@ public struct TupleDefault<each Field: DefaultWitness>: DefaultWitness {
 
 public struct TupleCopy<each Field: CopyWitness>: CopyWitness {
     public typealias Value = (repeat (each Field).Value)
+
+    public static func copy(_ value: Value) -> Value {
+        (repeat (each Field).copy(each value))
+    }
 }
 
 /// `PartialEq`: `eq` while each field is equal, and `ne` until one is not, as Rust's chain

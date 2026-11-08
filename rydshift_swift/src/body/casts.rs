@@ -41,6 +41,13 @@ impl<'ir> Lowering<'ir, '_> {
         };
         Some(match &operand.ty {
             Type::Int(_) => truncated(*to, value),
+            Type::Function { .. } => {
+                let address = Runtime::Memory
+                    .value()
+                    .member("functionAddress")
+                    .call(vec![value]);
+                truncated(*to, address)
+            }
             Type::Float(from) => {
                 SwiftExpression::TypeName(Runtime::Floating.ty(vec![float(*from)]))
                     .member("saturated")
@@ -59,7 +66,6 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)
-            | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Std(..)
             | Type::Parameter(_)

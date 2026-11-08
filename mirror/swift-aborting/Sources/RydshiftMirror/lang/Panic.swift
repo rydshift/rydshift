@@ -230,7 +230,7 @@ public enum Panics {
 
     static func locationText(_ location: Location) -> [UInt8] {
         location.fileBytes
-            + Array(":\(location.lineNumber):\(location.columnNumber)".utf8)
+            + Array(":\(location.line()):\(location.column())".utf8)
     }
 
     /// Runs `cleanup`, the destructors a scope runs while `thrown` unwinds through it. A panic

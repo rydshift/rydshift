@@ -13,7 +13,7 @@ use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 /// What a type of the standard library's is viewed as by its own impls.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -111,7 +111,7 @@ impl SwiftCodegen<'_> {
                 ViewTrait::AsMut | ViewTrait::BorrowMut if matches!(held, Type::Slice(_)) => {
                     return unsupported();
                 }
-                ViewTrait::AsMut | ViewTrait::BorrowMut if changed_in_place(held) => {
+                ViewTrait::AsMut | ViewTrait::BorrowMut if mutable_reference_is_object(held) => {
                     runtime_type(Runtime::LentHeld, vec![swift(held)?])
                 }
                 ViewTrait::AsMut | ViewTrait::BorrowMut => {
@@ -122,7 +122,7 @@ impl SwiftCodegen<'_> {
         if let Type::Reference { mutable, pointee } = held {
             // Swift holds the reference as what it refers to where it is shared, or where that
             // is an object of the runtime's.
-            let as_value = !*mutable || changed_in_place(pointee);
+            let as_value = !*mutable || mutable_reference_is_object(pointee);
             // What forwards to the impl of what the reference refers to.
             let forwarded = || -> Option<SwiftType> {
                 let Some(inner) = proof.nested.first() else {
@@ -183,12 +183,44 @@ impl SwiftCodegen<'_> {
         };
         // A reference Swift holds as what it refers to is that.
         if let Type::Reference { mutable, pointee } = held {
-            if *mutable && !changed_in_place(pointee) {
-                return unsupported();
+            if *mutable && !mutable_reference_is_object(pointee) {
+                return Some(
+                    runtime_type(Runtime::MutRef, vec![self.swift_type(pointee, Some(span))?])
+                        .member("Deref", Vec::new()),
+                );
             }
             return Some(runtime_type(
                 Runtime::Itself,
                 vec![self.swift_type(pointee, Some(span))?],
+            ));
+        }
+        if let Type::Std(StdType::Pin, arguments) = held
+            && let Some(pinned) = arguments.first()
+        {
+            return self.deref_witness(pinned, span);
+        }
+        if let Type::Std(
+            StdType::Ref
+            | StdType::RefMut
+            | StdType::MutexGuard
+            | StdType::RwLockReadGuard
+            | StdType::RwLockWriteGuard
+            | StdType::PeekMut,
+            arguments,
+        ) = held
+            && !arguments.is_empty()
+        {
+            return Some(
+                self.swift_type(held, Some(span))?
+                    .member("Deref", Vec::new()),
+            );
+        }
+        if let Type::Std(StdType::ManuallyDrop, arguments) = held
+            && let Some(inner) = arguments.first()
+        {
+            return Some(runtime_type(
+                Runtime::Itself,
+                vec![self.swift_type(inner, Some(span))?],
             ));
         }
         if let Type::Std(StdType::AssertUnwindSafe, arguments) = held

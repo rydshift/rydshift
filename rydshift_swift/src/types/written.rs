@@ -12,7 +12,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::threads::threaded;
-use super::{changed_in_place, float, integer, parameter, runtime_future_output, stepped, yielded};
+use super::{float, integer, parameter, runtime_future_output, stepped, yielded};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 impl SwiftCodegen<'_> {
@@ -66,7 +66,11 @@ impl SwiftCodegen<'_> {
             Type::Reference {
                 mutable: true,
                 pointee,
-            } if changed_in_place(pointee) => self.swift_type(pointee, span)?,
+            } if let Some(lent) = self.lent_projection_type(pointee) => lent,
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if super::mutable_reference_is_object(pointee) => self.swift_type(pointee, span)?,
             Type::Reference {
                 mutable: true,
                 pointee,

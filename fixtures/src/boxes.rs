@@ -121,6 +121,10 @@ pub fn main() {
     let nested: Box<Box<i32>> = Box::new(Box::new(-1));
     println!("nested {} {}", nested, **nested + 1);
 
+    let boxed_slice: Box<[Noisy]> = Box::new([Noisy("slice first"), Noisy("slice second")]);
+    println!("boxed slice {}", boxed_slice.len());
+    drop(boxed_slice);
+
     let first = Box::new(Noisy("first"));
     {
         let _inner = Box::new(Noisy("inner"));

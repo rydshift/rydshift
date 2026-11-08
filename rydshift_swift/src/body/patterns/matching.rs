@@ -175,7 +175,7 @@ impl<'ir> Lowering<'ir, '_> {
             covered = !matched.refutable() && arm.guard.is_none();
             let failed = [Statement::Break(Some(arm_label.clone()))];
             tested(&mut matched, &failed, &mut arm_statements);
-            let bound = self.bind(matched, arm.body.span, &mut arm_statements)?;
+            let mut bound = self.bind(matched, arm.body.span, &mut arm_statements)?;
             if !bound.is_empty()
                 && !keeps_rest(scrutinee)
                 && self.leaves_glue(&arm.pattern, &scrutinee.ty, scrutinee.span)?
@@ -187,19 +187,33 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             }
             if let Some(guard) = &arm.guard {
-                let Some(holds) = self.value(guard, &mut arm_statements) else {
-                    statements.push(Statement::Do {
-                        label: Some(arm_label),
-                        body: arm_statements,
-                        catch: None,
+                if contains_let(guard) {
+                    if self
+                        .test(guard, &arm_label, &mut bound, &mut arm_statements)
+                        .is_none()
+                    {
+                        statements.push(Statement::Do {
+                            label: Some(arm_label),
+                            body: arm_statements,
+                            catch: None,
+                        });
+                        continue;
+                    }
+                } else {
+                    let Some(holds) = self.value(guard, &mut arm_statements) else {
+                        statements.push(Statement::Do {
+                            label: Some(arm_label),
+                            body: arm_statements,
+                            catch: None,
+                        });
+                        continue;
+                    };
+                    arm_statements.push(Statement::If {
+                        condition: not(holds),
+                        then: vec![Statement::Break(Some(arm_label.clone()))],
+                        otherwise: None,
                     });
-                    continue;
-                };
-                arm_statements.push(Statement::If {
-                    condition: not(holds),
-                    then: vec![Statement::Break(Some(arm_label.clone()))],
-                    otherwise: None,
-                });
+                }
             }
             // What the arm binds with glue moves out of the scrutinee as its body is entered,
             // which owns it.

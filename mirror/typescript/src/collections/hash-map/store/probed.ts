@@ -38,6 +38,11 @@ export class ProbedStore<K, V> implements Store<K, V> {
     return this.located(index);
   }
 
+  findBorrowed(hash: bigint, matches: (stored: K) => boolean): Located<K, V> | null {
+    const index = find(this.table, hash, (pair) => matches(pair.key));
+    return this.located(index);
+  }
+
   findOrPlace(hash: bigint, _key: K, matches: (stored: K) => boolean): Located<K, V> | number {
     const placed = findOrInsertIndex(this.table, hash, (pair) => matches(pair.key));
     return placed.found ? this.held(placed.index) : placed.index;

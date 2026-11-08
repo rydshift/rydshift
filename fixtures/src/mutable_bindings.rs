@@ -1,7 +1,7 @@
 //! Bindings by mutable reference: through a `&mut` the pattern dereferences, by `ref mut` on a
-//! local's own place, of an enum's field through `&mut self`, by a `let` that takes apart a
-//! tuple and a struct, of a payload that is a vector, and with a guard. Each writes the place
-//! the pattern matched, never a copy of it.
+//! whole temporary or a local's own place, of an enum's field through `&mut self`, by a `let`
+//! that takes apart a tuple and a struct, of a payload that is a vector, and with a guard. Each
+//! writes the place the pattern matched, never a copy of it.
 
 #[derive(Debug)]
 enum Shape {
@@ -35,6 +35,10 @@ fn bump(slot: &mut Option<i32>) {
     }
 }
 
+#[expect(
+    clippy::toplevel_ref_arg,
+    reason = "whole-pattern mutable reference lowering is the behavior under test"
+)]
 pub fn main() {
     let mut direct = 4;
     #[expect(
@@ -44,6 +48,14 @@ pub fn main() {
     let ref mut direct_borrow = direct;
     *direct_borrow += 3;
     println!("{direct}");
+    let ref mut whole = String::from("whole");
+    whole.push('!');
+    println!("{whole}");
+
+    let mut number = 1;
+    let ref mut borrowed = number;
+    *borrowed += 2;
+    println!("{number}");
 
     let mut count = Some(1);
     if let Some(value) = &mut count {

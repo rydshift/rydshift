@@ -13,7 +13,7 @@ use crate::body::Lowering;
 use crate::items::adts::DISCRIMINANT;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 /// What a place is replaced with: the value given, or the default of its type.
 #[derive(Clone, Copy)]
@@ -81,7 +81,7 @@ impl<'ir> Lowering<'ir, '_> {
                         if passed.deferred.is_empty() {
                             out.push(Statement::Expression(called));
                         } else {
-                            self.finish_passed(passed, called, &Type::Unit, span, out)?;
+                            self.finish_passed(passed.deferred, called, &Type::Unit, span, out)?;
                         }
                     }
                     Referred::Object => {
@@ -165,7 +165,7 @@ impl<'ir> Lowering<'ir, '_> {
                         Runtime::Memory.value().member("take").call(values).tried()
                     }
                 };
-                self.finish_passed(passed, called, pointee, span, out)
+                self.finish_passed(passed.deferred, called, pointee, span, out)
             }
             // A vector, a string or a box replaces its own contents.
             Referred::Object => {
@@ -214,7 +214,7 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        if !changed_in_place(pointee) {
+        if !mutable_reference_is_object(pointee) {
             return Some(Referred::Place(pointee));
         }
         if matches!(

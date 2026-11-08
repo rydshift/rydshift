@@ -24,7 +24,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "exactSizeIteratorLen", "exactSizeAdvanceBackBy", "zipNextBackMismatch", "durationSum",
         "stepForward", "stepByZero", "rangeCountOverflow", "zipClone",
         "takeClone", "skipClone", "enumerateClone", "revClone", "stepByClone", "peekableClone",
-        "mapClone", "filterClone", "filterMapClone", "mapWhileClone", "inspectClone",
+        "mapClone", "mapClosureCall", "filterClone", "filterMapClone", "mapWhileClone", "inspectClone",
         "takeWhileClone", "skipWhileClone", "repeatClone", "repeatNInnerCloneElement",
         "successorsClone", "fromFnClone", "scanClone", "cycleClone", "cycleNewClone",
         "cycleNextClone", "cycleTryFoldClone",
@@ -207,6 +207,11 @@ fn record_clone<I: Clone>(name: &str, make: impl FnOnce(&Rc<RefCell<u8>>) -> I) 
 }
 
 fn record_clone_sites() -> io::Result<()> {
+    record_caught("mapClosureCall", || {
+        let mapped = #[track_caller]
+        |()| assert!(black_box(false), "location oracle probe");
+        let _item = std::iter::once(()).map(mapped).next();
+    })?;
     record_clone("zipClone", |cell| {
         tracked_iterator(cell).zip(std::iter::empty::<()>())
     })?;

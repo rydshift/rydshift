@@ -96,6 +96,11 @@ fn condition_chain(limit: usize) {
     }
 }
 
+fn destructured_temporary() {
+    let (first, _) = (Noisy("temporary first"), Noisy("temporary second"));
+    println!("holding {}", first.0);
+}
+
 fn boom() -> usize {
     println!("boom");
     panic!("boom")
@@ -112,6 +117,7 @@ pub fn main() {
     nested_calls();
     condition_chain(3);
     condition_chain(9);
+    destructured_temporary();
     let _ = make("ignored");
     println!("after ignored");
     make("statement");

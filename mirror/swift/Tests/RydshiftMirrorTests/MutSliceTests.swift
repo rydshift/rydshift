@@ -27,6 +27,25 @@ private let intLayout = SortLayout(size: 4, copy: true, freeze: true)
     #expect(front.count == 1 && back.count == 2)
 }
 
+@Test func aBoxedSliceWritesBackToItsOwner() {
+    let boxed = Box<ArraySlice<Int32>>([8, 9, 10])
+    let slice = MutSlice(boxed: boxed)
+    slice[0] = 80
+    slice.rest(1, 0)[0] = 90
+    #expect(Swift.Array(boxed.value) == [80, 90, 10])
+}
+
+@Test func aGenericSlicePlaceAndItsWindowWriteThroughEachOther() {
+    var held: ArraySlice<Int32> = [1, 2, 3]
+    let place = MutRef(get: { held }, set: { (written: ArraySlice<Int32>) in held = written })
+    let slice = MutSlice(slice: place)
+    slice[0] = 10
+    var lent = slice.lent.value
+    lent[lent.startIndex + 1] = 20
+    slice.lent.value = lent
+    #expect(Array(held) == [10, 20, 3])
+}
+
 @Test(.stdLocations) func theRestOfAnArraysPatternIsWrittenBackInItsPlace() {
     var array: [Int32] = [1, 2, 3, 4]
     let whole = MutRef(get: { array }, set: { (written: [Int32]) in array = written })

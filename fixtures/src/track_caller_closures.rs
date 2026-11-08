@@ -38,3 +38,15 @@ pub fn main() {
     let Held::Function(function) = Held::Function(tracked);
     function(6);
 }
+
+/// A standard iterator reports the exact line inside `Map::next` where it calls the closure.
+pub fn panic_case_track_caller_map() {
+    let tracked = #[track_caller]
+    |value: u8| {
+        if value == 1 {
+            panic!("tracked map");
+        }
+        value
+    };
+    let _value = [1].into_iter().map(tracked).next();
+}

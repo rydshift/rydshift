@@ -57,19 +57,19 @@ private enum BelowGlue: DropGlue {
     init() { ChoiceGlue.dropped = [] }
 
     @Test(.stdLocations) func theDefaultChoiceDropsWhatItDoesNotGiveBack() throws {
-        #expect(DefaultChoice.maxDropping(3, 5, ChoiceGlue.self) == 5)
-        #expect(DefaultChoice.minDropping(3, 5, ChoiceGlue.self) == 3)
+        #expect(try DefaultChoice.maxDropping(3, 5, ChoiceGlue.self) == 5)
+        #expect(try DefaultChoice.minDropping(3, 5, ChoiceGlue.self) == 3)
         #expect(ChoiceGlue.dropped == [3, 5])
     }
 
     @Test(.stdLocations) func theDefaultClampDropsTheLastParameterFirst() throws {
-        #expect(DefaultChoice.clampDropping(9, 1, 4, ChoiceGlue.self, at: testPanicLocation) == 4)
+        #expect(try DefaultChoice.clampDropping(9, 1, 4, ChoiceGlue.self, at: testPanicLocation) == 4)
         #expect(ChoiceGlue.dropped == [1, 9])
         ChoiceGlue.dropped = []
-        #expect(DefaultChoice.clampDropping(0, 1, 4, ChoiceGlue.self, at: testPanicLocation) == 1)
+        #expect(try DefaultChoice.clampDropping(0, 1, 4, ChoiceGlue.self, at: testPanicLocation) == 1)
         #expect(ChoiceGlue.dropped == [4, 0])
         ChoiceGlue.dropped = []
-        #expect(DefaultChoice.clampDropping(2, 1, 4, ChoiceGlue.self, at: testPanicLocation) == 2)
+        #expect(try DefaultChoice.clampDropping(2, 1, 4, ChoiceGlue.self, at: testPanicLocation) == 2)
         #expect(ChoiceGlue.dropped == [4, 1])
     }
 }
@@ -80,9 +80,9 @@ private enum BelowGlue: DropGlue {
 
 @Test(.stdLocations) func anIterableDropsWhatItsIntoIterMadeByItsGlue() throws {
     BelowGlue.left = []
-    var iterator = GluedIterable<Below, BelowGlue>.intoIter(3)
+    var iterator = try GluedIterable<Below, BelowGlue>.intoIter(3)
     let place = MutRef(get: { iterator }, set: { (written: Int32) in iterator = written })
-    #expect(Below.next(place) == 2)
-    GluedIterable<Below, BelowGlue>._dropIntoIter(iterator)
+    #expect(try Below.next(place) == 2)
+    try GluedIterable<Below, BelowGlue>._dropIntoIter(iterator)
     #expect(BelowGlue.left == [2])
 }

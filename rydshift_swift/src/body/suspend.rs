@@ -357,7 +357,7 @@ impl<'ir> Lowering<'ir, '_> {
         if !self.suspending {
             return self
                 .module
-                .unsupported(Some(span), "a `yield` outside an async body");
+                .unsupported(Some(span), "a `yield` outside a coroutine body");
         }
         self.lower_into(value, &Dest::Discard, out)?;
         let into = self.fresh("polled");

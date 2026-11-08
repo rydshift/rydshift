@@ -104,6 +104,13 @@ impl Lowering<'_, '_> {
             return Some(value);
         }
         let witness = self.future_witness(ty, proofs, span)?;
+        if polled_by == PolledBy::Lent {
+            return Some(
+                Expression::TypeName(Runtime::Future.ty(Vec::new()))
+                    .member("lending")
+                    .call(vec![Expression::Metatype(witness), value]),
+            );
+        }
         let held = self.fresh("future");
         let dropping = Expression::Closure {
             params: vec![(held.clone(), self.ty(ty, span)?)],
@@ -116,6 +123,14 @@ impl Lowering<'_, '_> {
                 .member(match polled_by {
                     PolledBy::Platform => "polling",
                     PolledBy::Boxed => "boxing",
+                    PolledBy::Placed => "placing",
+                    PolledBy::Lent => {
+                        self.module.error(
+                            span,
+                            "rydshift: a lent future reached owned future construction",
+                        );
+                        return None;
+                    }
                 })
                 .call_with(vec![
                     Argument {
@@ -133,10 +148,15 @@ impl Lowering<'_, '_> {
 }
 
 /// What polls the runtime's future of a future of the crate's.
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum PolledBy {
     /// The platform, as an executor, which drops it once it is ready or as a poll panics.
     Platform,
     /// A `Box<dyn Future>`, which polls it whatever it gave and drops it with the box.
     Boxed,
+    /// A `&mut dyn Future`, which polls the borrowed value and does not drop it.
+    Lent,
+    /// An `Rc<dyn Future>`, handed the place in the allocation, which polls the value there and
+    /// drops it with the allocation.
+    Placed,
 }

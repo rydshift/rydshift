@@ -12,7 +12,7 @@ use super::made::{Pointer, pointer_of};
 use super::shape::Inherited;
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 /// What a call through a trait object hands its method, and where the call is.
 pub(crate) struct ObjectCallSite<'ir, 'output> {
@@ -111,7 +111,7 @@ impl<'ir> Lowering<'ir, '_> {
             .member(&object_method_name(&trait_name, &held.name))
             .call(values)
             .tried();
-        self.finish_passed(passed_arguments, called, output, span, out)
+        self.finish_passed(passed_arguments.deferred, called, output, span, out)
     }
 
     /// The trait object `reference`, a call's receiver of `receiver`, refers to: a shared
@@ -126,7 +126,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match receiver {
             Some(Type::Reference { mutable, pointee })
-                if *mutable && !changed_in_place(pointee) =>
+                if *mutable && !mutable_reference_is_object(pointee) =>
             {
                 Some(reference.member("value"))
             }
@@ -252,7 +252,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Pointer::Shared => self.supertrait_object(value, object, supertraits, span),
             Pointer::Mutable => {
-                let base = if changed_in_place(pointee) {
+                let base = if mutable_reference_is_object(pointee) {
                     value
                 } else {
                     value.member("value")

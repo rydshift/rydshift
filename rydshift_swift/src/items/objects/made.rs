@@ -14,7 +14,7 @@ use super::standard::Principal;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Argument, Cast, Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 
 /// The pointer a trait object is made behind.
 #[derive(Clone, Copy)]
@@ -267,7 +267,7 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        if changed_in_place(pointee) {
+        if mutable_reference_is_object(pointee) {
             return Some(object);
         }
         let object = self.spill(object, out);
@@ -288,7 +288,7 @@ impl<'ir> Lowering<'ir, '_> {
         let (holder, value) = match made.pointer {
             Pointer::Boxed => ("Boxed", made.held.clone()),
             Pointer::Shared => ("Lent", made.held.clone()),
-            Pointer::Mutable if changed_in_place(made.concrete) => (
+            Pointer::Mutable if mutable_reference_is_object(made.concrete) => (
                 "Placed",
                 unwritten(made.held.clone(), self.ty(made.concrete, span)?),
             ),
@@ -371,7 +371,7 @@ pub(super) fn shared_receiver(made: &Made<'_>) -> SwiftExpression {
     match made.pointer {
         Pointer::Boxed => held.member("value"),
         Pointer::Shared => held,
-        Pointer::Mutable if changed_in_place(made.concrete) => held,
+        Pointer::Mutable if mutable_reference_is_object(made.concrete) => held,
         Pointer::Mutable => held.member("value"),
     }
 }

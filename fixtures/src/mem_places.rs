@@ -3,7 +3,12 @@
 //! through one, which changes what the caller holds; `forget`, after which a value is never
 //! dropped; and `drop`, which drops one where the call is.
 
+use std::cell::{Cell, RefCell};
+use std::collections::BinaryHeap;
 use std::mem;
+use std::rc::Rc;
+use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::{Mutex, RwLock};
 
 #[derive(Debug, Default, Clone, PartialEq)]
 struct Pair {
@@ -31,6 +36,10 @@ fn set(text: &mut String, values: &mut Vec<i32>, boxed: &mut Box<i32>, replaceme
 
 fn swap_ends(pair: &mut Pair) {
     mem::swap(&mut pair.left, &mut pair.right);
+}
+
+async fn numbered(value: u8) -> u8 {
+    value
 }
 
 pub fn main() {
@@ -88,6 +97,62 @@ pub fn main() {
         Box::new(6),
     );
     println!("{} {:?} {}", assigned_text, assigned_values, assigned_box);
+
+    let mut cell = Cell::new(String::from("old cell"));
+    let cell_ref = &mut cell;
+    *cell_ref = Cell::new(String::from("new cell"));
+    println!("{}", cell.into_inner());
+
+    let mut ref_cell = RefCell::new(String::from("old ref cell"));
+    let ref_cell_ref = &mut ref_cell;
+    *ref_cell_ref = RefCell::new(String::from("new ref cell"));
+    println!("{}", ref_cell.into_inner());
+
+    let old_rc = Rc::new(String::from("old rc"));
+    let retained_rc = Rc::clone(&old_rc);
+    let mut rc = old_rc;
+    let rc_ref = &mut rc;
+    *rc_ref = Rc::new(String::from("new rc"));
+    println!("{} {}", retained_rc, rc);
+
+    let mut mutex = Mutex::new(String::from("old mutex"));
+    let mutex_ref = &mut mutex;
+    *mutex_ref = Mutex::new(String::from("new mutex"));
+    match mutex.into_inner() {
+        Ok(value) => println!("{value}"),
+        Err(poisoned) => println!("{}", poisoned.into_inner()),
+    }
+
+    let mut lock = RwLock::new(String::from("old lock"));
+    let lock_ref = &mut lock;
+    *lock_ref = RwLock::new(String::from("new lock"));
+    match lock.read() {
+        Ok(value) => println!("{}", *value),
+        Err(poisoned) => println!("{}", *poisoned.into_inner()),
+    }
+
+    let mut atomic = AtomicU32::new(1);
+    let atomic_ref = &mut atomic;
+    *atomic_ref = AtomicU32::new(2);
+    println!("{}", atomic.load(Ordering::Relaxed));
+
+    let mut first_heap = BinaryHeap::from([1, 3]);
+    let mut second_heap = BinaryHeap::from([2, 4]);
+    if let (Some(mut first), Some(second)) = (first_heap.peek_mut(), second_heap.peek_mut()) {
+        let first_ref = &mut first;
+        *first_ref = second;
+        *first = 9;
+    }
+    println!(
+        "{:?} {:?}",
+        first_heap.into_sorted_vec(),
+        second_heap.into_sorted_vec()
+    );
+
+    let mut future = numbered(1);
+    let future_ref = &mut future;
+    *future_ref = numbered(2);
+    let _future = future;
 
     mem::forget(Noisy("forgotten"));
     let dropped = Noisy("dropped");

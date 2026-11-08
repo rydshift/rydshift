@@ -579,6 +579,9 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Collections(CollectionsSite::VecDedupByKeyEq) => {
             (File::Library("library/alloc/src/vec/mod.rs"), 2560, 30)
         }
+        StdPanicSite::Iterators(IteratorsSite::MapClosureCall) => {
+            (File::Library("library/core/src/ops/function.rs"), 310, 21)
+        }
         StdPanicSite::Iterators(IteratorsSite::ZipClone) => (
             File::Library("library/core/src/iter/adapters/zip.rs"),
             10,

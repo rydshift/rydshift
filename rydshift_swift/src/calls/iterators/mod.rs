@@ -23,7 +23,7 @@ use self::receivers::trait_proof;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
-use crate::types::{changed_in_place, integer, yielded};
+use crate::types::{changed_in_place, integer, mutable_reference_is_object, yielded};
 
 /// How a method of the runtime's `Iter` is called: whether it may panic, and so is tried.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -121,7 +121,7 @@ impl<'ir> Lowering<'ir, '_> {
                     mutable: true,
                     pointee: held,
                 } = &**pointee
-                && !changed_in_place(held)
+                && !mutable_reference_is_object(held)
             {
                 receiver_value.member("value")
             } else {

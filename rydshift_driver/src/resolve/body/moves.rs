@@ -8,7 +8,7 @@ use initialization::mark_uninitialized;
 use matched::{PatternMove, alternatives_move, pattern_move};
 use parts::taken_parts;
 use rydshift_ir::body::{
-    Block, Local, MoveSite, PartialMove, Statement, UnsupportedMove, UnsupportedMoveKind,
+    Block, Local, MoveSite, PartStep, PartialMove, Statement, UnsupportedMove, UnsupportedMoveKind,
 };
 use rydshift_ir::expression::{CallReceiver, Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::item::Param;
@@ -81,8 +81,7 @@ fn record_taken<'pattern>(
     locals: &mut [Local],
     moves: &mut Moves,
 ) -> bool {
-    // Scope expressions do not change the place whose parts a pattern takes.
-    let Some((local, base)) = scoped_value(scrutinee).part_of_local() else {
+    let Some((local, base)) = matched_local(scrutinee) else {
         return false;
     };
     let patterns: Vec<(&Pattern, MoveSite)> = patterns.into_iter().collect();
@@ -108,6 +107,20 @@ fn record_taken<'pattern>(
     moves.partial.extend(taken);
     visit_place(scrutinee, locals, moves);
     true
+}
+
+/// The local a pattern takes parts from: an ordinary local or the hidden local that owns a
+/// temporary until its scope ends.
+fn matched_local(expression: &Expression) -> Option<(LocalId, Vec<PartStep>)> {
+    // Scope expressions do not change the place whose parts a pattern takes.
+    let value = scoped_value(expression);
+    if let Some(local) = value.part_of_local() {
+        return Some(local);
+    }
+    let ExpressionKind::Temporary { local, .. } = &value.kind else {
+        return None;
+    };
+    Some((*local, Vec::new()))
 }
 
 /// The condition of an `if`. An `if let` takes parts of what it matches when the code it

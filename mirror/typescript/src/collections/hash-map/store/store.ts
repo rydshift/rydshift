@@ -21,6 +21,8 @@ export interface Store<K, V> {
   capacity(): number;
   /** The entry of `key` among those of `hash`: the stored key `matches` accepts, asked of each in turn. */
   find(hash: bigint, key: K, matches: (stored: K) => boolean): Located<K, V> | null;
+  /** The entry whose stored key a possibly different borrowed key accepts. */
+  findBorrowed(hash: bigint, matches: (stored: K) => boolean): Located<K, V> | null;
   /**
    * The entry of `key`, or the bucket a new one goes in, in one search
    * (`find_or_find_insert_index`). The store has room for one more.

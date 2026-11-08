@@ -447,6 +447,7 @@ pub enum StrMethod {
     ToAsciiLowercase,
     EqIgnoreAsciiCase,
     SliceRange,
+    SliceRangeMut,
     Truncate,
     Clear,
     InsertStr,

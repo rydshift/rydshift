@@ -1,6 +1,7 @@
 //! Rust's types as Swift writes them.
 
 mod copied;
+pub(crate) use copied::holds_remade;
 mod iterators;
 mod threads;
 mod written;
@@ -420,8 +421,11 @@ pub(crate) fn runtime_future_output(ty: &Type) -> Option<&Type> {
 }
 
 /// Whether an object of the runtime's of `ty` takes another's contents in place (`replace`), as
-/// an assignment through a `&mut` of it does.
+/// an assignment through a `&mut` of it does. A pin is what it pins.
 pub(crate) fn replaceable(ty: &Type) -> bool {
+    if let Type::Std(StdType::Pin, pinned) = ty {
+        return pinned.first().is_some_and(replaceable);
+    }
     matches!(
         ty,
         Type::Std(
@@ -433,8 +437,16 @@ pub(crate) fn replaceable(ty: &Type) -> bool {
                 | StdType::VecDeque
                 | StdType::BTreeMap
                 | StdType::BTreeSet
-                | StdType::BinaryHeap,
+                | StdType::BinaryHeap
+                | StdType::Context,
             _
         )
     )
+}
+
+/// Whether a mutable reference is the runtime object it refers to. Objects that cannot transfer
+/// their complete state use `MutRef`, so assigning through the reference can replace the object;
+/// nothing is assigned to a trait object, which is unsized.
+pub(crate) fn mutable_reference_is_object(ty: &Type) -> bool {
+    changed_in_place(ty) && (replaceable(ty) || matches!(ty, Type::TraitObject(_)))
 }

@@ -15,13 +15,13 @@ func windowed(_ windows: [ArraySlice<Int32>]) -> [[Int32]] {
 
 @Test(.stdLocations) func windowsAreReachedByPositionFromEitherEnd() throws {
     let values: ArraySlice<Int32> = [1, 2, 3, 4, 5]
-    let windows = Slices<Int32>.windows(values, 2, at: testPanicLocation)
-    #expect(windows.nth(1).map(listed) == [2, 3])
-    #expect(windows.nextBack().map(listed) == [4, 5])
-    #expect(windows.nthBack(1) == nil)
-    #expect(windows.next() == nil)
-    let rest = Slices<Int32>.windows(values[1...], 2, at: testPanicLocation)
-    #expect(listed(rest.item(at: 1)) == [3, 4])
-    #expect(rest.nth(9) == nil)
-    #expect(rest.next() == nil)
+    let windows = try Slices<Int32>.windows(values, 2, at: testPanicLocation)
+    #expect(try windows.nth(1).map(listed) == [2, 3])
+    #expect(try windows.nextBack().map(listed) == [4, 5])
+    #expect(try windows.nthBack(1) == nil)
+    #expect(try windows.next() == nil)
+    let rest = try Slices<Int32>.windows(values[1...], 2, at: testPanicLocation)
+    #expect(listed(try rest.item(at: 1)) == [3, 4])
+    #expect(try rest.nth(9) == nil)
+    #expect(try rest.next() == nil)
 }

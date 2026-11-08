@@ -75,9 +75,6 @@ impl<'ir> Lowering<'ir, '_> {
         // the standard library's that boxes an error or text as a `dyn Error`.
         let converted = match conversion {
             Some(proof) if identity(proof) => Converted::Kept,
-            Some(proof) if matches!(proof.source, ProofSource::Local(_)) => {
-                Converted::Witness(self.module.witness_type(proof, span)?)
-            }
             Some(proof)
                 if matches!(proof.source, ProofSource::Standard)
                     && boxes_error(&proof.trait_ref.self_ty)
@@ -95,11 +92,7 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 Converted::IoErrorKind
             }
-            Some(_) => {
-                return self
-                    .module
-                    .unsupported(Some(span), "`?` that converts the error");
-            }
+            Some(proof) => Converted::Witness(self.module.witness_type(proof, span)?),
             None => Converted::Kept,
         };
         let Some(shape) = tried_shape(&operand.ty) else {

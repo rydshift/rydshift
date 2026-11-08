@@ -41,6 +41,8 @@ sites! {
         StepByClone,
         PeekableClone,
         MapClone,
+        /// `Map::next`'s call of its mapping closure.
+        MapClosureCall,
         FilterClone,
         FilterMapClone,
         MapWhileClone,

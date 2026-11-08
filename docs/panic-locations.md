@@ -16,9 +16,11 @@ conformance runner holds each panic's header to Rust's.
   `RefCell`, and `Ord::clamp` of an integer. `Call::site` is the location the call would hand a
   callee that tracks, whether or not the one it reaches does: Swift hands it to a requirement of
   the runtime's that takes one whichever impl meets it, which an impl that tracks none ignores,
-  and hands nothing to one that takes none, whose impls of the crate's it refuses to track
-  (`rydshift_ir/src/located.rs`). A call whose lowering does not pass the location on
-  is an error at its span (`rydshift_swift/src/calls/mod.rs`). A call that cannot panic, as
+  and hands nothing to one that takes none. A tracked impl of such a requirement has an
+  untracked overload that hands the impl its definition location, as rustc's shim does
+  (`rydshift_ir/src/located.rs`). Each located standard-library family produces a runtime call;
+  any other shape at location attachment is an internal diagnostic. A call whose lowering does
+  not pass the location on is an error at its span (`rydshift_swift/src/calls/mod.rs`). A call that cannot panic, as
   `NonZero`'s `into` gives the integer itself, hands its location to nothing.
 - **A `#[track_caller]` function as a value.** Rust reports the method of the `Fn` trait it is
   called through (`ops/function.rs`'s `call`, `call_mut`, `call_once`, std sites), or its
@@ -37,16 +39,18 @@ conformance runner holds each panic's header to Rust's.
   agrees. A call through a bound hands the location of the call; an
   impl that does not track ignores it. Through a trait object Rust hands nothing for
   `ImplTracked`: the vtable holds a shim that calls a tracked impl with its own definition
-  (`CallerKind::Tracked`'s `definition`). In Swift the protocol has a second requirement,
+  (`CallerKind::Tracked`'s `definition`). The same definition-location overload meets a standard
+  or dependency trait requirement that takes no location. In Swift the protocol has a second requirement,
   `_shim_<method>`, which takes no location and which a trait object's entry calls; each witness
   meets both (`rydshift_swift/src/items/shims.rs`). `Function::requirement` tells an impl's
-  method what its trait's calls hand, so an impl of another crate's trait whose calls hand none
-  cannot be tracked.
+  method what its trait's calls hand.
 - **A `#[track_caller]` closure.** Its type says it tracks (`Type::Function`'s `caller`), and a
   call of it (`ExpressionKind::CallValue`'s `caller`) hands the location of the call. A callable
   value carries that and the line of the `Fn` method as trailing parameters, so a tracked closure
   selects the former and a tracked function item selects the latter. Handed to generic code, Rust hands it the location of
   that code's own call; made a trait object, its shim hands the function trait method's line.
+  Iterator `map` hands the closure the core source line recorded as `mapClosureCall` by the
+  location oracle, matching the call Rust performs inside the adapter.
   Swift represents a tracked callable with a trailing location while it is stored, and adapts it
   at generic and existential boundaries. A function-pointer coercion remains refused because
   rustc itself crashes while compiling it.

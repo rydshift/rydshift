@@ -108,6 +108,7 @@ func testStdLocationsTable() -> StdLocations {
             stepByClone: testPanicLocation,
             peekableClone: testPanicLocation,
             mapClone: testPanicLocation,
+            mapClosureCall: testPanicLocation,
             filterClone: testPanicLocation,
             filterMapClone: testPanicLocation,
             mapWhileClone: testPanicLocation,

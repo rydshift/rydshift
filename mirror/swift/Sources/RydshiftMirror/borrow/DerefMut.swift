@@ -20,3 +20,49 @@ extension RustString.AsMutStr: DerefMutWitness {
         value.value.lentStr()
     }
 }
+
+extension Box {
+    /// `DerefMut` of a box whose value Swift holds in a mutable place.
+    public enum ContentsMut: DerefMutWitness {
+        public typealias Value = Box<T>
+        public typealias Lent = MutRef<T>
+        public typealias Bound0 = Contents
+
+        public static func derefMut(_ value: MutRef<Box<T>>) throws(Panic) -> MutRef<T> {
+            let box = value.value
+            return MutRef(get: { box.value }, set: { (written: T) in box.value = written })
+        }
+    }
+
+    /// `DerefMut` of a box whose value is itself Swift's representation of its mutable borrow.
+    public enum ContentsMutHeld: DerefMutWitness {
+        public typealias Value = Box<T>
+        public typealias Lent = T
+        public typealias Bound0 = Contents
+
+        public static func derefMut(_ value: MutRef<Box<T>>) throws(Panic) -> T {
+            value.value.value
+        }
+    }
+}
+
+extension MutRef {
+    /// `Deref` of a mutable reference Swift holds as a place: what that place holds.
+    public enum Deref: DerefWitness {
+        public typealias Value = MutRef<T>
+        public typealias Target = T
+
+        public static func deref(_ value: MutRef<T>) throws(Panic) -> T { value.value }
+    }
+
+    /// `DerefMut` of a mutable reference Swift holds as a place: the place itself.
+    public enum DerefMut: DerefMutWitness {
+        public typealias Value = MutRef<T>
+        public typealias Lent = MutRef<T>
+        public typealias Bound0 = Deref
+
+        public static func derefMut(_ value: MutRef<MutRef<T>>) throws(Panic) -> MutRef<T> {
+            value.value
+        }
+    }
+}

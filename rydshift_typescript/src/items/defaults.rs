@@ -6,7 +6,7 @@ use rydshift_ir::adt::{Adt, AdtKind};
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Cloning, Type};
 
 use super::super::calls::instantiate::instantiate_type;
 use super::super::js::Param as JsParam;
@@ -27,6 +27,16 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         if let Some(proof) = bound_part(bound_parts, ty) {
             return self.copy_through_proof(value, proof, span);
+        }
+        // A closure whose copy has its own state is made again; any other function is shared.
+        if let Type::Function {
+            cloning: Cloning::Remakes,
+            ..
+        } = ty
+        {
+            return self
+                .closure_copy(value, ty)
+                .unwrap_or_else(|| self.rejected(span, "rydshift: a copied closure has no clone"));
         }
         if matches!(ty, Type::Reference { .. } | Type::Function { .. }) {
             return value;

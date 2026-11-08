@@ -30,21 +30,32 @@ enum Counting: FutureWitness {
     var dropped: [Int32] = []
     let future = Future.polling(Counting.self, 0, dropping: { (value: Int32) in dropped.append(value) })
     let context = Context(fromWaker: Waker.noop)
-    #expect(future.poll(context).isPending)
+    #expect(try future.poll(context).isPending)
     #expect(dropped.isEmpty)
-    #expect(future.poll(context).readyValue == 2)
+    #expect(try future.poll(context).readyValue == 2)
     #expect(dropped == [2])
-    future.drop()
+    try future.drop()
     #expect(dropped == [2])
 }
 
 @Test(.stdLocations) func aPolledValueIsDroppedWithItsFuture() throws {
     var dropped: [Int32] = []
     let started = Future.polling(Counting.self, 0, dropping: { (value: Int32) in dropped.append(value) })
-    #expect(started.poll(Context(fromWaker: Waker.noop)).isPending)
-    started.drop()
+    #expect(try started.poll(Context(fromWaker: Waker.noop)).isPending)
+    try started.drop()
     #expect(dropped == [1])
     let unstarted = Future.polling(Counting.self, 5, dropping: { (value: Int32) in dropped.append(value) })
-    unstarted.drop()
+    try unstarted.drop()
     #expect(dropped == [1, 5])
+}
+
+@Test(.stdLocations) func aPlacedFutureIsPolledAndDroppedInItsPlace() throws {
+    var held: Int32 = 0
+    var dropped: [Int32] = []
+    let place = MutRef(get: { held }, set: { (written: Int32) in held = written })
+    let future = Future.placing(Counting.self, place, dropping: { (value: Int32) in dropped.append(value) })
+    #expect(try future.poll(Context(fromWaker: Waker.noop)).isPending)
+    #expect(held == 1)
+    try future.drop()
+    #expect(dropped == [1])
 }

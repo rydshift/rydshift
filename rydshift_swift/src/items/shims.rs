@@ -142,7 +142,27 @@ fn shim_members(
         return Some(Vec::new());
     };
     match (requirement, caller) {
-        (RequirementCaller::Own | RequirementCaller::Tracked, _) => Some(Vec::new()),
+        // The protocol takes no location. Its overload calls the tracked implementation with the
+        // definition location rustc's shim supplies.
+        (RequirementCaller::Own, CallerKind::Tracked { definition }) => {
+            let mut params = function.params.clone();
+            params.pop();
+            let mut arguments = forwarded(&params);
+            arguments.push(Argument::unlabelled(location_literal(
+                source_files,
+                definition,
+            )?));
+            Some(vec![wrapped(forwarding(
+                function,
+                function.name.clone(),
+                params,
+                arguments,
+            ))])
+        }
+        (RequirementCaller::Own, CallerKind::Own)
+        | (RequirementCaller::Tracked, CallerKind::Own | CallerKind::Tracked { .. }) => {
+            Some(Vec::new())
+        }
         // It takes the location last: the shim hands it its own definition.
         (RequirementCaller::ImplTracked, CallerKind::Tracked { definition }) => {
             let mut params = function.params.clone();

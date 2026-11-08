@@ -1,0 +1,159 @@
+//! The Swift type the callee holds a value of a type of its own as, where the caller holds it
+//! otherwise.
+
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{Captures, Type};
+
+use super::{CROSSING, ERASED_UNBOUND, Instantiation, owns_owning};
+use crate::SwiftCodegen;
+use crate::generics::callables::ErasedAs;
+use crate::runtime::Runtime;
+use crate::swift::Type as SwiftType;
+
+impl SwiftCodegen<'_> {
+    /// The Swift type the callee holds a value of `declared`, a type of its own, as.
+    pub(in crate::generics) fn callee_type(
+        &self,
+        declared: &Type,
+        instantiation: &Instantiation,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        if !self.held_otherwise(declared, instantiation) {
+            return self.swift_type(&instantiation.instantiated(declared), Some(span));
+        }
+        let each = |parts: &[Type]| -> Option<Vec<SwiftType>> {
+            parts
+                .iter()
+                .map(|part| self.callee_type(part, instantiation, span))
+                .collect()
+        };
+        match declared {
+            Type::Parameter(param) => {
+                let Some(erased) = instantiation
+                    .erased
+                    .iter()
+                    .find(|erased| erased.param == *param)
+                else {
+                    self.error(span, ERASED_UNBOUND);
+                    return None;
+                };
+                let mut parts = each(&erased.params)?;
+                parts.push(Runtime::Location.ty(Vec::new()));
+                parts.push(Runtime::Location.ty(Vec::new()));
+                let output = self.callee_type(&erased.output, instantiation, span)?;
+                match erased.held {
+                    ErasedAs::Owning => {
+                        parts.push(output);
+                        Some(Runtime::Owning.ty(parts))
+                    }
+                    ErasedAs::Function => Some(SwiftType::Function {
+                        params: parts,
+                        throws: Some(Box::new(crate::runtime::panic_type())),
+                        output: Box::new(output),
+                    }),
+                }
+            }
+            Type::Function {
+                params,
+                output,
+                caller,
+                ..
+            } => {
+                let mut parts = each(params)?;
+                if caller.tracks() {
+                    parts.push(Runtime::Location.ty(Vec::new()));
+                    parts.push(Runtime::Location.ty(Vec::new()));
+                }
+                let output = self.callee_type(output, instantiation, span)?;
+                if self.callee_owning(declared, instantiation) {
+                    parts.push(output);
+                    Some(Runtime::Owning.ty(parts))
+                } else {
+                    Some(SwiftType::Function {
+                        params: parts,
+                        throws: Some(Box::new(crate::runtime::panic_type())),
+                        output: Box::new(output),
+                    })
+                }
+            }
+            Type::Tuple(parts) if parts.len() == 1 => Some(Runtime::Tuple1.ty(each(parts)?)),
+            Type::Tuple(parts) => Some(SwiftType::Tuple(each(parts)?)),
+            Type::Std(StdType::Option, parts) => Some(SwiftType::Named {
+                path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                arguments: each(parts)?,
+            }),
+            Type::Std(StdType::Result, parts) => Some(Runtime::RustResult.ty(each(parts)?)),
+            Type::Array { element, .. } => Some(SwiftType::Named {
+                path: vec!["Swift".to_owned(), "Array".to_owned()],
+                arguments: vec![self.callee_type(element, instantiation, span)?],
+            }),
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } => self.callee_type(pointee, instantiation, span),
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => Some(Runtime::MutRef.ty(vec![self.callee_type(pointee, instantiation, span)?])),
+            Type::Adt(_, parts) => {
+                let Some(path) = self.context.index.type_path(self.context.krate, declared) else {
+                    self.error(
+                        span,
+                        "rydshift: a type of the crate's the Swift back end cannot name",
+                    );
+                    return None;
+                };
+                Some(SwiftType::Named {
+                    path,
+                    arguments: each(parts)?,
+                })
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Slice(_)
+            | Type::Std(..)
+            | Type::Projection { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_) => self.unsupported(Some(span), CROSSING),
+        }
+    }
+
+    /// Whether the callee holds a function value of `declared`, a type of its own, as `Owning`:
+    /// a parameter it takes as one, or a closure that owns a value of one or that the caller
+    /// holds as one.
+    pub(super) fn callee_owning(&self, declared: &Type, instantiation: &Instantiation) -> bool {
+        let owns = match declared {
+            Type::Function {
+                captures: Captures::Owned(held),
+                ..
+            } => held
+                .iter()
+                .any(|part| owns_owning(part, &instantiation.owning)),
+            Type::Parameter(param) => return instantiation.owning.contains(param),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Function { .. }
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Projection { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_) => false,
+        };
+        owns || self.is_owning(&instantiation.instantiated(declared))
+    }
+}

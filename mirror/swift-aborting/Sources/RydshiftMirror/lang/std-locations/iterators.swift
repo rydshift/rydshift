@@ -43,6 +43,7 @@ public struct IteratorsLocations: Sendable {
     public let stepByClone: Location
     public let peekableClone: Location
     public let mapClone: Location
+    public let mapClosureCall: Location
     public let filterClone: Location
     public let filterMapClone: Location
     public let mapWhileClone: Location
@@ -142,6 +143,7 @@ public struct IteratorsLocations: Sendable {
         stepByClone: Location,
         peekableClone: Location,
         mapClone: Location,
+        mapClosureCall: Location,
         filterClone: Location,
         filterMapClone: Location,
         mapWhileClone: Location,
@@ -240,6 +242,7 @@ public struct IteratorsLocations: Sendable {
         self.stepByClone = stepByClone
         self.peekableClone = peekableClone
         self.mapClone = mapClone
+        self.mapClosureCall = mapClosureCall
         self.filterClone = filterClone
         self.filterMapClone = filterMapClone
         self.mapWhileClone = mapWhileClone

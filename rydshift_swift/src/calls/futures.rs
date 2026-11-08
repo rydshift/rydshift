@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
-use crate::types::{changed_in_place, runtime_future_output};
+use crate::types::{mutable_reference_is_object, runtime_future_output};
 
 impl<'ir> Lowering<'ir, '_> {
     /// The call `call` of `function`, with `arguments`, which gives a value of `ty`.
@@ -190,7 +190,7 @@ fn held_future(ty: &Type, value: SwiftExpression) -> Option<SwiftExpression> {
         Type::Reference {
             mutable: true,
             pointee,
-        } if changed_in_place(pointee) => held_future(pointee, value),
+        } if mutable_reference_is_object(pointee) => held_future(pointee, value),
         Type::Reference {
             mutable: true,
             pointee,
@@ -225,7 +225,7 @@ fn future_place(ty: &Type, value: SwiftExpression) -> SwiftExpression {
         Type::Reference {
             mutable: true,
             pointee,
-        } if changed_in_place(pointee) => value,
+        } if mutable_reference_is_object(pointee) => value,
         Type::Reference {
             mutable: true,
             pointee,

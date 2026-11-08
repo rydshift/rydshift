@@ -17,7 +17,7 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
 }
 
 @Test(.stdLocations) func aJoinGivesWhatTheThreadGave() throws {
-    let handle = Threads.spawn({ () -> Int32 in 40 + 2 }, drop: nil)
+    let handle = try Threads.spawn({ () -> Int32 in 40 + 2 }, drop: nil)
     #expect(handle.join().okValue == 42)
 }
 
@@ -26,10 +26,10 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     var handles: [JoinHandle<()>] = []
     for _ in 0..<8 {
         handles.append(
-            Threads.spawn(
+            try Threads.spawn(
                 { () in
                     for _ in 0..<500 {
-                        let guarded = total.lock().okValue
+                        let guarded = try total.lock().okValue
                         guarded.place.value += 1
                         guarded.drop()
                     }
@@ -41,10 +41,10 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
 
 @Test(.stdLocations) func aScopeJoinsEveryThreadItStarted() throws {
     let counted = RustThreadTestCounter()
-    let given = Threads.scope(
+    let given = try Threads.scope(
         { (scope: ThreadScope) -> Int32 in
             for _ in 0..<4 {
-                _ = scope.spawn(
+                _ = try scope.spawn(
                     { () in
                         Threads.sleep(RustDuration.fromMillis(10))
                         counted.add()
@@ -59,7 +59,7 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
 @Test(.stdLocations) func aThreadIsNamedAsItWasBuiltAndHasAnIdOfItsOwn() throws {
     let caller = Threads.current().id
     let built = ThreadBuilder().name(RustString(Str("worker")))
-    let spawned: RustResult<JoinHandle<(Swift.String?, ThreadId)>, IoError> = built.spawn(
+    let spawned: RustResult<JoinHandle<(Swift.String?, ThreadId)>, IoError> = try built.spawn(
         { () -> (Swift.String?, ThreadId) in
             let current = Threads.current()
             return (current.name.map { (name: Str) in Swift.String(decoding: Array(name.bytes), as: UTF8.self) }, current.id)
@@ -67,20 +67,20 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     let (name, id) = spawned.okValue.join().okValue
     #expect(name == "worker")
     #expect(id != caller)
-    let unnamed = Threads.spawn({ () -> Swift.Bool in Threads.current().name == nil }, drop: nil)
+    let unnamed = try Threads.spawn({ () -> Swift.Bool in Threads.current().name == nil }, drop: nil)
     #expect(unnamed.join().okValue)
 }
 
 @Test(.stdLocations) func eachThreadHasItsOwnValueOfAKey() throws {
     let key = LocalKey<Cell<UInt32>>({ () -> Cell<UInt32> in Cell(0) })
-    key.with { (cell: Cell<UInt32>) in cell.set(cell.get() + 5) }
-    let other = Threads.spawn(
+    try key.with { (cell: Cell<UInt32>) in cell.set(cell.get() + 5) }
+    let other = try Threads.spawn(
         { () -> UInt32 in
-            for _ in 0..<3 { key.with { (cell: Cell<UInt32>) in cell.set(cell.get() + 1) } }
-            return key.get()
+            for _ in 0..<3 { try key.with { (cell: Cell<UInt32>) in cell.set(cell.get() + 1) } }
+            return try key.get()
         }, drop: nil)
     #expect(other.join().okValue == 3)
-    #expect(key.get() == 5)
+    #expect(try key.get() == 5)
 }
 
 @Test(.stdLocations) func aKeySetIsMadeWithoutItsInitializer() throws {
@@ -89,17 +89,17 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
         made.add()
         return Cell(1)
     })
-    let handle = Threads.spawn(
+    let handle = try Threads.spawn(
         { () -> UInt32 in
-            key.set(9)
-            return key.get()
+            try key.set(9)
+            return try key.get()
         }, drop: nil)
     #expect(handle.join().okValue == 9)
     #expect(made.total == 0)
 }
 
 @Test(.stdLocations) func anUnparkedThreadGoesOn() throws {
-    let handle = Threads.spawn({ () -> Int32 in
+    let handle = try Threads.spawn({ () -> Int32 in
         Threads.park()
         return 1
     }, drop: nil)
@@ -109,9 +109,9 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
 }
 
 @Test(.stdLocations) func aSleepLastsAsLongAsItIsAsked() throws {
-    let start = Instant.now()
+    let start = try Instant.now()
     Threads.sleep(RustDuration.fromMillis(30))
-    #expect(start.elapsed() >= RustDuration.fromMillis(30))
+    #expect(try start.elapsed() >= RustDuration.fromMillis(30))
 }
 
 @Test(.stdLocations) func countsOfAnRcSharedByThreadsStayExact() throws {
@@ -119,11 +119,11 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     var handles: [JoinHandle<()>] = []
     for _ in 0..<8 {
         handles.append(
-            Threads.spawn(
+            try Threads.spawn(
                 { () in
                     for _ in 0..<1000 {
-                        let cloned = Rc<Int32>.Clone.clone(shared, at: testPanicLocation)
-                        cloned.release()
+                        let cloned = try Rc<Int32>.Clone.clone(shared, at: testPanicLocation)
+                        try cloned.release()
                     }
                 }, drop: nil))
     }

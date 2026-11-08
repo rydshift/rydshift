@@ -27,6 +27,16 @@ pub trait Describe {
     }
 }
 
+/// A trait whose own crate has no tracked implementation method.
+pub trait UntrackedName {
+    fn untracked_name(&self) -> u8;
+}
+
+/// Calls `UntrackedName` through a bound in the trait's crate.
+pub fn untracked_name_of<T: UntrackedName>(value: &T) -> u8 {
+    value.untracked_name()
+}
+
 /// The largest of `items`, of whatever type can be compared.
 pub fn largest<T: PartialOrd + Copy>(items: &[T]) -> Option<T> {
     let mut largest = *items.first()?;

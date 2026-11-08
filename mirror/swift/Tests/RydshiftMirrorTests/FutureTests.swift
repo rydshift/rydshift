@@ -169,3 +169,14 @@ enum Counting: FutureWitness {
     try unstarted.drop()
     #expect(dropped == [1, 5])
 }
+
+@Test(.stdLocations) func aPlacedFutureIsPolledAndDroppedInItsPlace() throws {
+    var held: Int32 = 0
+    var dropped: [Int32] = []
+    let place = MutRef(get: { held }, set: { (written: Int32) in held = written })
+    let future = Future.placing(Counting.self, place, dropping: { (value: Int32) throws(Panic) in dropped.append(value) })
+    #expect(try future.poll(Context(fromWaker: Waker.noop)).isPending)
+    #expect(held == 1)
+    try future.drop()
+    #expect(dropped == [1])
+}

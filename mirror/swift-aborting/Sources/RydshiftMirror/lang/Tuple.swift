@@ -30,6 +30,10 @@ extension Tuple1 {
 
     public enum Copy<Field: CopyWitness>: CopyWitness where Field.Value == T {
         public typealias Value = Tuple1<T>
+
+        public static func copy(_ value: Tuple1<T>) -> Tuple1<T> {
+            Tuple1(Field.copy(value._0))
+        }
     }
 
     public enum PartialEq<Field: PartialEqWitness>: PartialEqWitness where Field.Value == T {

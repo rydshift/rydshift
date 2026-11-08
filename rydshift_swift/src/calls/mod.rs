@@ -33,7 +33,7 @@ mod ops;
 mod option_parts;
 mod options;
 mod panic;
-mod passed;
+pub(crate) mod passed;
 mod ranges;
 mod slices;
 mod sorts;

@@ -17,9 +17,9 @@ typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing
     #expect(try debugged(.Excluded(-1), Written.self) == "Excluded(-1)")
     #expect(try debugged(.Unbounded, Written.self) == "Unbounded")
     typealias Equal = Bound<Int32>.PartialEq<Integer<Int32>.PartialEq>
-    #expect(Equal.eq(.Excluded(2), .Excluded(2), at: testPanicLocation))
-    #expect(!(Equal.eq(.Excluded(2), .Included(2), at: testPanicLocation)))
-    #expect(Equal.eq(.Unbounded, .Unbounded, at: testPanicLocation))
+    #expect(try Equal.eq(.Excluded(2), .Excluded(2), at: testPanicLocation))
+    #expect(!(try Equal.eq(.Excluded(2), .Included(2), at: testPanicLocation)))
+    #expect(try Equal.eq(.Unbounded, .Unbounded, at: testPanicLocation))
     typealias Hashed = Bound<UInt8>.Hash<Integer<UInt8>.Hash>
     #expect(try recorded(.Included(5), Hashed.self) == ["[0, 0, 0, 0, 0, 0, 0, 0]", "[5]"])
     #expect(try recorded(.Unbounded, Hashed.self) == ["[2, 0, 0, 0, 0, 0, 0, 0]"])
@@ -30,25 +30,25 @@ typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing
     #expect(bound.isExcluded && !bound.isIncluded && !bound.isUnbounded)
     #expect(bound.excludedValue == 4)
     bound.excludedValue = 6
-    let mapped = bound.map { (value: Int32) -> Int32 in value * 10 }
+    let mapped = try bound.map { (value: Int32) -> Int32 in value * 10 }
     #expect(mapped.excludedValue == 60)
-    #expect(Bound<Int32>.Unbounded.cloned(Integer<Int32>.Clone.self).isUnbounded)
+    #expect(try Bound<Int32>.Unbounded.cloned(Integer<Int32>.Clone.self).isUnbounded)
 }
 
 @Test(.stdLocations) func phantomDataWritesTheNameOfWhatItMarks() throws {
     #expect(try debugged(PhantomData(), PhantomData.Debug<U8Name>.self) == "PhantomData<u8>")
-    #expect(PhantomData.Ord.cmp(PhantomData(), PhantomData()) == .Equal)
-    #expect(!(PhantomData.PartialOrd.lt(PhantomData(), PhantomData(), at: testPanicLocation)))
+    #expect(try PhantomData.Ord.cmp(PhantomData(), PhantomData()) == .Equal)
+    #expect(!(try PhantomData.PartialOrd.lt(PhantomData(), PhantomData(), at: testPanicLocation)))
     #expect(try recorded(PhantomData(), PhantomData.Hash.self).isEmpty)
 }
 
 @Test(.stdLocations) func toMutOfABorrowedCowOwnsAVectorOfClonesOnce() throws {
     var cow = Ints.Borrowed([1, 2][...])
     let place = MutRef<Ints>(get: { cow }, set: { (written: Ints) in cow = written })
-    let owned = Ints.toMutObject(place, IntsOwned.self)
+    let owned = try Ints.toMutObject(place, IntsOwned.self)
     owned.elements.append(3)
     #expect(cow.isOwned)
-    #expect(Ints.toMutObject(place, IntsOwned.self) === owned)
+    #expect(try Ints.toMutObject(place, IntsOwned.self) === owned)
     #expect(cow.deref(IntsOwned.self) == [1, 2, 3])
 }
 
@@ -57,7 +57,7 @@ typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing
     #expect(try debugged(.Borrowed([1][...]), Written.self) == "[1]")
     #expect(try debugged(.Owned(Vec(elements: [2])), Written.self) == "[2]")
     typealias Equal = Ints.PartialEq<Slices<Int32>.PartialEq<Integer<Int32>.PartialEq>, IntsOwned, IntsOwned>
-    #expect(Equal.eq(.Borrowed([4, 5][...]), .Owned(Vec(elements: [4, 5])), at: testPanicLocation))
-    let cloned = Ints.Clone<IntsOwned>.clone(.Owned(Vec(elements: [7])), at: testPanicLocation)
+    #expect(try Equal.eq(.Borrowed([4, 5][...]), .Owned(Vec(elements: [4, 5])), at: testPanicLocation))
+    let cloned = try Ints.Clone<IntsOwned>.clone(.Owned(Vec(elements: [7])), at: testPanicLocation)
     #expect(cloned.ownedValue.elements == [7])
 }

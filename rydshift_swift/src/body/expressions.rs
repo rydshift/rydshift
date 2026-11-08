@@ -5,6 +5,7 @@ use rydshift_ir::expression::ClosureKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::format::Piece;
 use rydshift_ir::item::ConstantRead;
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::adts::VariantOf;
@@ -35,7 +36,10 @@ impl<'ir> Lowering<'ir, '_> {
                 self.moved(*local, span, out);
                 Some(self.local_read(name))
             }
-            ExpressionKind::Copy { operand, .. } => self.copied(operand, span, out),
+            ExpressionKind::Copy {
+                operand,
+                bound_parts,
+            } => self.copied(operand, bound_parts, span, out),
             // A shared reference is the value it refers to.
             ExpressionKind::Borrow {
                 mutable: false,
@@ -85,7 +89,13 @@ impl<'ir> Lowering<'ir, '_> {
                 })
             }
             ExpressionKind::Array(elements) => {
-                Some(SwiftExpression::Array(self.operands(elements.iter(), out)?))
+                let mut values = self.operands(elements.iter(), out)?;
+                if let Type::Array { element, .. } = &expression.ty {
+                    for value in &mut values {
+                        *value = self.closure_held(value.clone(), element, span, out)?;
+                    }
+                }
+                Some(SwiftExpression::Array(values))
             }
             ExpressionKind::FormatArguments {
                 template,
@@ -187,7 +197,13 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Coerce { kind, operand } => {
                 self.coerce(kind, operand, &expression.ty, span, out)
             }
-            ExpressionKind::Let { .. } => self.module.unsupported(Some(span), "`if let`"),
+            ExpressionKind::Let { .. } => {
+                self.module.error(
+                    span,
+                    "rydshift: an `if let` condition reached value lowering after pattern lowering",
+                );
+                None
+            }
             ExpressionKind::CallValue { .. } => self.call_value(expression, span, out),
             // One a clone makes again is made by a function of what it takes.
             ExpressionKind::Closure {
@@ -322,5 +338,28 @@ fn piece(piece: &Piece) -> SwiftExpression {
                 ))])
         }
         Piece::Placeholder(placeholder) => crate::calls::fmt::placeholder(placeholder),
+    }
+}
+
+impl Lowering<'_, '_> {
+    /// `value`, of `ty`, held in a constant of its type where it is a closure: Swift's compiler
+    /// crashes on a closure that throws `Panic` handed straight to where a generic type is.
+    pub(crate) fn closure_held(
+        &mut self,
+        value: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if !matches!(value, SwiftExpression::Closure { .. }) {
+            return Some(value);
+        }
+        let name = self.fresh("closure");
+        out.push(Statement::Let {
+            name: name.clone(),
+            ty: Some(self.ty(ty, span)?),
+            value: Some(value),
+        });
+        Some(SwiftExpression::name(&name))
     }
 }

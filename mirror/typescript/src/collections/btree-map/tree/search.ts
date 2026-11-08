@@ -7,9 +7,26 @@ import { type Handle, type Node, at, child, len } from "./node.ts";
 /** How a key sought compares with a stored one: `compare(sought, stored)`. */
 export type Compare<K> = (sought: K, stored: K) => Ordering;
 
+/** How a borrowed key sought compares with a stored key of another type. */
+export type BorrowedCompare<Q, K> = (sought: Q, stored: K) => Ordering;
+
 type Index = { found: boolean; index: number };
 
 function findKeyIndex<K, V>(node: Node<K, V>, key: K, compare: Compare<K>, start: number): Index {
+  for (let index = start; index < len(node); index += 1) {
+    const ordering = compare(key, at(node.keys, index));
+    if (ordering === "Equal") return { found: true, index };
+    if (ordering === "Less") return { found: false, index };
+  }
+  return { found: false, index: len(node) };
+}
+
+function findBorrowedKeyIndex<K, V, Q>(
+  node: Node<K, V>,
+  key: Q,
+  compare: BorrowedCompare<Q, K>,
+  start: number,
+): Index {
   for (let index = start; index < len(node); index += 1) {
     const ordering = compare(key, at(node.keys, index));
     if (ordering === "Equal") return { found: true, index };
@@ -31,6 +48,23 @@ export function searchTree<K, V>(node: Node<K, V>, key: K, compare: Compare<K>):
   let current = node;
   for (;;) {
     const result = searchNode(current, key, compare);
+    if (result.found || current.edges === null) return result;
+    current = child(current, result.edge.index);
+  }
+}
+
+/** The pair of a borrowed `key` in the tree, or the leaf edge where it would go. */
+export function searchBorrowedTree<K, V, Q>(
+  node: Node<K, V>,
+  key: Q,
+  compare: BorrowedCompare<Q, K>,
+): SearchResult<K, V> {
+  let current = node;
+  for (;;) {
+    const { found, index } = findBorrowedKeyIndex(current, key, compare, 0);
+    const result: SearchResult<K, V> = found
+      ? { found, kv: { node: current, index } }
+      : { found, edge: { node: current, index } };
     if (result.found || current.edges === null) return result;
     current = child(current, result.edge.index);
   }

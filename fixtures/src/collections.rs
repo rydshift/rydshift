@@ -40,6 +40,10 @@ pub fn word_counts(text: &str) -> Vec<(String, i32)> {
     pairs
 }
 
+fn increment_first(values: &mut [i32]) {
+    values[0] += 1;
+}
+
 pub fn main() {
     println!("vector_edits = {:?}", vector_edits());
     let mut values = vec![5, 1, 4, 2, 3];
@@ -89,6 +93,9 @@ pub fn main() {
     let mut mutable_slice = vec![3, 2, 1];
     mutable_slice[..2].sort();
     println!("mutable slice = {:?}", mutable_slice);
+    let mut boxed_slice = vec![5, 4, 3].into_boxed_slice();
+    increment_first(&mut boxed_slice);
+    println!("boxed mutable slice = {:?}", boxed_slice);
     println!("word counts = {:?}", word_counts("red blue red"));
     let mut map = HashMap::new();
     map.insert("a", 1);

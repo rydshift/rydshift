@@ -14,7 +14,7 @@ use crate::body::expressions::tuple_field;
 use crate::body::locations::std_location;
 use crate::runtime::panic_type;
 use crate::swift::{Argument, Catch, Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::types::mutable_reference_is_object;
 use rydshift_ir::located::handed_location;
 
 impl<'ir> Lowering<'ir, '_> {
@@ -117,7 +117,7 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let drops = self.module.has_glue(pointee, span)?;
-        let object = changed_in_place(pointee);
+        let object = mutable_reference_is_object(pointee);
         // These take what replaces them in place; a deque's own `clone_from` keeps where its
         // ring starts, which a clone does not.
         if object
@@ -226,11 +226,12 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             self.spill(value, out)
         };
-        self.tuple_clone_value(proof, fields, source, span, out)
+        self.clone_tuple_value(proof, fields, source, span, out)
     }
 
-    /// Clones the fields of tuple `source`, dropping earlier clones if a later clone panics.
-    pub(crate) fn tuple_clone_value(
+    /// Clone the tuple `source` field by field, dropping fields already cloned if a later clone
+    /// panics.
+    pub(crate) fn clone_tuple_value(
         &mut self,
         proof: &Proof,
         fields: &[Type],

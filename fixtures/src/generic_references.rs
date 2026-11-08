@@ -95,6 +95,62 @@ fn twice<T>(value: &mut T, mut change: impl FnMut(&mut T)) {
     change(value);
 }
 
+trait Select {
+    type Item;
+
+    fn select<'a>(&self, value: &'a mut Self::Item) -> &'a mut Self::Item;
+}
+
+struct Selected;
+
+impl Select for Selected {
+    type Item = Vec<i32>;
+
+    fn select<'a>(&self, value: &'a mut Vec<i32>) -> &'a mut Vec<i32> {
+        value
+    }
+}
+
+fn replace_selected<S: Select<Item = Vec<i32>>>(select: &S, value: &mut Vec<i32>) {
+    *select.select(value) = vec![7, 8];
+}
+
+trait ChangeSlice<T: ?Sized> {
+    fn change(&self, value: &mut T);
+}
+
+struct FirstSlice;
+
+impl ChangeSlice<[i32]> for FirstSlice {
+    fn change(&self, value: &mut [i32]) {
+        value[0] = 9;
+    }
+}
+
+fn change_slice<C: ChangeSlice<[i32]>>(change: &C, value: &mut [i32]) {
+    change.change(value);
+}
+
+trait SliceValue {
+    type Item: ?Sized;
+
+    fn value(&mut self) -> &mut Self::Item;
+}
+
+struct SliceArray([i32; 3]);
+
+impl SliceValue for SliceArray {
+    type Item = [i32];
+
+    fn value(&mut self) -> &mut [i32] {
+        &mut self.0
+    }
+}
+
+fn change_slice_value<V: SliceValue<Item = [i32]>>(value: &mut V) {
+    value.value()[1] = 8;
+}
+
 fn counter(count: i32, label: &str) -> Counter {
     Counter {
         count,
@@ -185,4 +241,15 @@ pub fn main() {
     twice(&mut held, |value| value.count *= 3);
     twice(&mut held, Counter::bump);
     println!("twice {held:?}");
+
+    let mut selected = vec![1, 2, 3];
+    replace_selected(&Selected, &mut selected);
+    println!("selected {selected:?}");
+
+    let mut sliced = [1, 2, 3];
+    change_slice(&FirstSlice, &mut sliced);
+    println!("slice parameter {sliced:?}");
+    let mut returned = SliceArray([4, 5, 6]);
+    change_slice_value(&mut returned);
+    println!("slice result {:?}", returned.0);
 }

@@ -30,6 +30,10 @@ extension Reverse {
 
     public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == T {
         public typealias Value = Reverse<T>
+
+        public static func copy(_ value: Reverse<T>) -> Reverse<T> {
+            Reverse(Held.copy(value._0))
+        }
     }
 
     /// Derived: the values compared by `eq`.

@@ -23,3 +23,14 @@ import Testing
     let report = Panics.locationText(location) + [0x0A] + panic.message
     #expect(Swift.String(decoding: report, as: UTF8.self) == "fixture.rs:5:9\nmessage")
 }
+
+// Where the library's own code calls a closure is a location no oracle gives: a closure that
+// reads it ends the process rather than report another.
+@Test(.stdLocations) func theLibrarysCallSiteEndsTheProcessWhereItIsRead() async {
+    await #expect(processExitsWith: .failure) {
+        _ = Location.libraryCall.line()
+    }
+    await #expect(processExitsWith: .failure) {
+        _ = Panics.locationText(Location.libraryCall)
+    }
+}

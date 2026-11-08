@@ -25,9 +25,13 @@ impl<'ir> Lowering<'ir, '_> {
             Literal::Bool(_) | Literal::Char(_) | Literal::Int { .. } => {
                 match scalar_literal(literal, ty) {
                     Some(scalar) => Some(scalar),
-                    None => self
-                        .module
-                        .unsupported(Some(span), "a literal of this type"),
+                    None => {
+                        self.module.error(
+                            span,
+                            "rydshift: a scalar literal reached Swift lowering with a mismatched type",
+                        );
+                        None
+                    }
                 }
             }
             Literal::Str(text) => Some(Runtime::Str.value().call(vec![SwiftExpression::Literal(
@@ -35,9 +39,11 @@ impl<'ir> Lowering<'ir, '_> {
             )])),
             Literal::Float(value) => {
                 let Type::Float(float) = ty else {
-                    return self
-                        .module
-                        .unsupported(Some(span), "a float literal of this type");
+                    self.module.error(
+                        span,
+                        "rydshift: a float literal reached Swift lowering with a non-float type",
+                    );
+                    return None;
                 };
                 Some(float_literal(*value, *float))
             }

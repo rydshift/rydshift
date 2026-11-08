@@ -94,6 +94,14 @@ extension Bound {
 
     public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == T {
         public typealias Value = Bound<T>
+
+        public static func copy(_ value: Bound<T>) -> Bound<T> {
+            switch value {
+            case .Included(let held): .Included(Held.copy(held))
+            case .Excluded(let held): .Excluded(Held.copy(held))
+            case .Unbounded: .Unbounded
+            }
+        }
     }
 
     /// The same variant, and what each holds equal by `eq`.

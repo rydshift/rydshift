@@ -148,7 +148,7 @@ func built(_ package: URL, scratch: URL) throws -> Set<Diagnostic> {
     let process = Process()
     process.executableURL = URL(fileURLWithPath: "/usr/bin/env")
     process.arguments = [
-        "swift", "build", "--build-tests", "--package-path", package.path,
+        "swift", "build", "--disable-sandbox", "--build-tests", "--package-path", package.path,
         "--scratch-path", scratch.path,
         "-Xswiftc", "-Xfrontend", "-Xswiftc", "-debug-diagnostic-names",
     ]

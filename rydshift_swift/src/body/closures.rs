@@ -4,11 +4,12 @@
 //! function of what it takes (`remade.rs`).
 
 mod called;
+mod copies;
 mod remade;
 
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Capture, Expression};
-use rydshift_ir::item::Param;
+use rydshift_ir::item::{Function, Param};
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::{Captures, Cloning, Type};
 
@@ -340,9 +341,11 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let CallItem::Function(symbol) = call.item else {
-            return self
-                .module
-                .unsupported(Some(span), "a function of the standard library as a value");
+            self.module.error(
+                span,
+                "rydshift: a standard-library function value reached Swift lowering without its resolver closure",
+            );
+            return None;
         };
         self.function_of(symbol, Some(call), span)
     }
@@ -366,9 +369,11 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let context = self.module.context;
         let Some((owner, function)) = context.index.function(symbol) else {
-            return self
-                .module
-                .unsupported(Some(span), "a function of another crate as a value");
+            self.module.error(
+                span,
+                "rydshift: a function value reached Swift lowering without its indexed definition",
+            );
+            return None;
         };
         let impl_generic = matches!(owner, Owner::Inherent(implementation)
             if !implementation.generics.params.is_empty());
@@ -379,54 +384,25 @@ impl<'ir> Lowering<'ir, '_> {
                 .iter()
                 .any(|param| !param.id.is_self);
         match owner {
-            // An impl at other than its type's parameters is an extension Swift names at them.
-            Owner::Inherent(implementation) if self.module.specializes(implementation) => {
-                self.module.unsupported(
-                    Some(span),
-                    "a function of an impl at given types as a value",
-                )
-            }
-            Owner::Module | Owner::Inherent(_) if !generic && function.caller.tracks() => {
-                let Some(path) = context.index.path(context.krate, symbol) else {
-                    self.module
-                        .error(span, "rydshift: a function with no path to it");
-                    return None;
-                };
-                let Some(call) = call else {
-                    return self.module.unsupported(
-                        Some(span),
-                        "a `#[track_caller]` function without its caller location as a value",
-                    );
-                };
-                let Some(caller) = call.caller else {
+            Owner::Inherent(implementation)
+                if self.module.specializes(implementation) && generic =>
+            {
+                if let Some(call) = call {
+                    self.generic_function_value(symbol, call, span)
+                } else {
                     self.module.error(
                         span,
-                        "rydshift: a `#[track_caller]` function as a value without its caller location",
+                        "rydshift: a generic or trait function value reached Swift lowering without its call metadata",
                     );
-                    return None;
-                };
-                let mut params = Vec::new();
-                let mut arguments = Vec::new();
-                for (position, ty) in function.parameter_types().into_iter().enumerate() {
-                    let name = self.fresh("argument");
-                    params.push((name.clone(), self.ty(&ty, span)?));
-                    arguments.push(handed(function, position, SwiftExpression::Name(name)));
+                    None
                 }
-                if caller == rydshift_ir::symbol::CallerLocation::Handed {
-                    params.push((self.fresh("call_site"), Runtime::Location.ty(Vec::new())));
-                    params.push((self.caller.clone(), Runtime::Location.ty(Vec::new())));
-                    arguments.push(SwiftExpression::Name(self.caller.clone()));
-                } else {
-                    arguments.push(self.caller_location(caller, span)?);
-                }
-                Some(SwiftExpression::Closure {
-                    params,
-                    throws: Some(panics()),
-                    output: self.ty(&function.output, span)?,
-                    body: vec![Statement::Return(Some(
-                        SwiftExpression::qualified(&path)?.call(arguments).tried(),
-                    ))],
-                })
+            }
+            // A specialized impl's extension is named at the concrete type it extends.
+            Owner::Inherent(implementation) if self.module.specializes(implementation) => {
+                let name = self.symbol_name(symbol, span)?;
+                let callee = SwiftExpression::TypeName(self.ty(&implementation.self_ty, span)?)
+                    .member(&name);
+                self.plain_function_value(function, callee, call, span)
             }
             Owner::Module | Owner::Inherent(_) if !generic => {
                 let Some(path) = context.index.path(context.krate, symbol) else {
@@ -434,32 +410,68 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: a function with no path to it");
                     return None;
                 };
-                let callee = SwiftExpression::qualified(&path)?;
-                if !takes_inout(function) {
-                    return Some(callee);
-                }
-                // A value of a function that takes a place `inout` takes a reference, as Rust's
-                // does, and hands the function the place it reaches.
-                let mut params = Vec::new();
-                let mut arguments = Vec::new();
-                for (position, ty) in function.parameter_types().into_iter().enumerate() {
-                    let name = self.fresh("argument");
-                    params.push((name.clone(), self.ty(&ty, span)?));
-                    arguments.push(handed(function, position, SwiftExpression::Name(name)));
-                }
-                Some(SwiftExpression::Closure {
-                    params,
-                    throws: Some(panics()),
-                    output: self.ty(&function.output, span)?,
-                    body: vec![Statement::Return(Some(callee.call(arguments).tried()))],
-                })
+                self.plain_function_value(function, SwiftExpression::qualified(&path)?, call, span)
             }
             Owner::Module | Owner::Inherent(_) if let Some(call) = call => {
                 self.generic_function_value(symbol, call, span)
             }
-            Owner::Module | Owner::Inherent(_) | Owner::TraitImpl(_) | Owner::Trait(_) => self
-                .module
-                .unsupported(Some(span), "this function as a value"),
+            Owner::Module | Owner::Inherent(_) | Owner::TraitImpl(_) | Owner::Trait(_) => {
+                self.module.error(
+                    span,
+                    "rydshift: a generic or trait function value reached Swift lowering without its call metadata",
+                );
+                None
+            }
         }
+    }
+
+    /// A non-generic function as a value, wrapping it where its Swift parameters differ from
+    /// Rust's function value or where it tracks its caller.
+    fn plain_function_value(
+        &mut self,
+        function: &'ir Function,
+        callee: SwiftExpression,
+        call: Option<&'ir Call>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        if !function.caller.tracks() && !takes_inout(function) {
+            return Some(callee);
+        }
+        let mut params = Vec::new();
+        let mut arguments = Vec::new();
+        for (position, ty) in function.parameter_types().into_iter().enumerate() {
+            let name = self.fresh("argument");
+            params.push((name.clone(), self.ty(&ty, span)?));
+            arguments.push(handed(function, position, SwiftExpression::Name(name)));
+        }
+        if function.caller.tracks() {
+            let Some(call) = call else {
+                self.module.error(
+                    span,
+                    "rydshift: a tracked function value reached Swift lowering without its reified call",
+                );
+                return None;
+            };
+            let Some(caller) = call.caller else {
+                self.module.error(
+                    span,
+                    "rydshift: a `#[track_caller]` function as a value without its caller location",
+                );
+                return None;
+            };
+            if caller == rydshift_ir::symbol::CallerLocation::Handed {
+                params.push((self.fresh("call_site"), Runtime::Location.ty(Vec::new())));
+                params.push((self.caller.clone(), Runtime::Location.ty(Vec::new())));
+                arguments.push(SwiftExpression::Name(self.caller.clone()));
+            } else {
+                arguments.push(self.caller_location(caller, span)?);
+            }
+        }
+        Some(SwiftExpression::Closure {
+            params,
+            throws: Some(panics()),
+            output: self.ty(&function.output, span)?,
+            body: vec![Statement::Return(Some(callee.call(arguments).tried()))],
+        })
     }
 }

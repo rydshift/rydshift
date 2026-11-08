@@ -19,7 +19,7 @@ use crate::index::Owner;
 use crate::items::inout::handed;
 use crate::runtime::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::{changed_in_place, substituted};
+use crate::types::{mutable_reference_is_object, substituted};
 
 /// A method of a trait as a value, and where it reports a panic where it tracks its caller.
 pub(crate) struct TraitFunctionValue<'ir> {
@@ -40,17 +40,21 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let context = self.module.context;
         let Some((owner, function)) = context.index.function(symbol) else {
-            return self
-                .module
-                .unsupported(Some(span), "a function of another crate as a value");
+            self.module.error(
+                span,
+                "rydshift: a function value reached Swift lowering without its indexed definition",
+            );
+            return None;
         };
         let parent = match owner {
             Owner::Module => None,
             Owner::Inherent(implementation) => Some(&implementation.generics),
             Owner::TraitImpl(_) | Owner::Trait(_) => {
-                return self
-                    .module
-                    .unsupported(Some(span), "a generic method of a trait as a value");
+                self.module.error(
+                    span,
+                    "rydshift: a trait function value reached generic function lowering",
+                );
+                return None;
             }
         };
         let params: Vec<GenericParam> = parent
@@ -65,15 +69,11 @@ impl<'ir> Lowering<'ir, '_> {
                 .flat_map(|generics| &generics.bounds)
                 .chain(&function.generics.bounds)
         };
-        if bounds().any(|bound| self.module.direct_protocol(bound.trait_id).is_some()) {
-            return self.module.unsupported(
-                Some(span),
-                "a generic function bound by a protocol of Swift's as a value",
-            );
-        }
         // A function of a type's own impl is the type's at the types the program names it at.
         let callee = match owner {
-            Owner::Inherent(implementation) if implementation.on_its_type() => {
+            Owner::Inherent(implementation)
+                if implementation.on_its_type() || self.module.specializes(implementation) =>
+            {
                 let ty = substituted(&implementation.self_ty, &params, &call.type_arguments);
                 let name = self.symbol_name(symbol, span)?;
                 Some(SwiftExpression::TypeName(self.ty(&ty, span)?).member(&name))
@@ -91,33 +91,37 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let mut taken = Vec::new();
         let mut instantiated = Vec::new();
-        for declared in function.parameter_types() {
-            let ty = substituted(&declared, &params, &call.type_arguments);
-            // Generic code writes a `&mut` of an object of the runtime's through a `MutRef`.
-            if let Type::Reference {
-                mutable: true,
-                pointee: generic,
-            } = declared.as_ref()
-                && let Type::Parameter(_) = generic.as_ref()
-                && let Type::Reference { pointee, .. } = &ty
-                && changed_in_place(pointee)
-            {
-                return self.module.unsupported(
-                    Some(span),
-                    "a generic function that takes a `&mut` of an object of the runtime's as a value",
-                );
-            }
+        let declared_params = function.parameter_types();
+        for declared in &declared_params {
+            let ty = substituted(declared, &params, &call.type_arguments);
             taken.push((self.fresh("argument"), self.ty(&ty, span)?));
             instantiated.push(ty);
         }
         let mut body = Vec::new();
-        let mut values: Vec<SwiftExpression> = taken
+        let mut values = Vec::new();
+        for (position, ((name, _), (declared, instantiated))) in taken
             .iter()
+            .zip(declared_params.iter().zip(&instantiated))
             .enumerate()
-            .map(|(position, (name, _))| {
-                handed(function, position, SwiftExpression::Name(name.clone()))
-            })
-            .collect();
+        {
+            let value = SwiftExpression::Name(name.clone());
+            if let Type::Reference {
+                mutable: true,
+                pointee: generic,
+            } = declared.as_ref()
+                && matches!(generic.as_ref(), Type::Parameter(_))
+                && let Type::Reference { pointee, .. } = instantiated
+                && mutable_reference_is_object(pointee)
+            {
+                if crate::items::inout::passed_place(function, position).is_some() {
+                    values.push(self.lent_object_inout(value, &mut body));
+                } else {
+                    values.push(self.lent_object_reference(value, pointee, span)?);
+                }
+            } else {
+                values.push(handed(function, position, value));
+            }
+        }
         // A closure is handed as a call hands its argument of the same type.
         let signature = Callee {
             parent,
@@ -126,7 +130,7 @@ impl<'ir> Lowering<'ir, '_> {
             output: &function.output,
         };
         let argument_types: Vec<&Type> = instantiated.iter().collect();
-        self.handed_callables(
+        let handed = self.handed_callables(
             &mut values,
             &argument_types,
             &signature,
@@ -178,7 +182,9 @@ impl<'ir> Lowering<'ir, '_> {
             }
         }
         let output = substituted(&function.output, &params, &call.type_arguments);
-        body.push(Statement::Return(Some(callee.call(values).tried())));
+        let called = self.given_back(callee.call(values).tried(), handed.given, span, &mut body)?;
+        let called = self.finish_passed(handed.deferred, called, &output, span, &mut body)?;
+        body.push(Statement::Return(Some(called)));
         Some(SwiftExpression::Closure {
             params: taken,
             throws: Some(panics()),
@@ -229,23 +235,6 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        // Generic code writes a `&mut` of an object of the runtime's through a `MutRef`.
-        for (declared, instantiated) in declared.params.iter().zip(params) {
-            if let Type::Reference {
-                mutable: true,
-                pointee: generic,
-            } = declared
-                && let Type::Parameter(param) = generic.as_ref()
-                && !param.is_self
-                && let Type::Reference { pointee, .. } = instantiated
-                && changed_in_place(pointee)
-            {
-                return self.module.unsupported(
-                    Some(span),
-                    "a generic function that takes a `&mut` of an object of the runtime's as a value",
-                );
-            }
-        }
         let name = self.symbol_name(method, span)?;
         let definition = match &proof.source {
             ProofSource::Local(implementation) => self
@@ -282,18 +271,33 @@ impl<'ir> Lowering<'ir, '_> {
             taken.push((self.fresh("argument"), self.ty(param, span)?));
         }
         let mut body = Vec::new();
-        let mut arguments: Vec<SwiftExpression> = taken
+        let mut arguments = Vec::new();
+        for (position, ((name, _), (declared_param, instantiated))) in taken
             .iter()
+            .zip(declared.params.iter().zip(params))
             .enumerate()
-            .map(|(position, (name, _))| {
-                let value = SwiftExpression::Name(name.clone());
+        {
+            let value = SwiftExpression::Name(name.clone());
+            if let Type::Reference {
+                mutable: true,
+                pointee: generic,
+            } = declared_param
+                && let Type::Parameter(param) = generic.as_ref()
+                && !param.is_self
+                && let Type::Reference { pointee, .. } = instantiated
+                && mutable_reference_is_object(pointee)
+            {
                 if crate::items::inout::requirement_place(declared, position).is_some() {
-                    SwiftExpression::InOut(Box::new(value.member("value")))
+                    arguments.push(self.lent_object_inout(value, &mut body));
                 } else {
-                    value
+                    arguments.push(self.lent_object_reference(value, pointee, span)?);
                 }
-            })
-            .collect();
+            } else if crate::items::inout::requirement_place(declared, position).is_some() {
+                arguments.push(SwiftExpression::InOut(Box::new(value.member("value"))));
+            } else {
+                arguments.push(value);
+            }
+        }
         // A closure is handed as a call hands its argument of the same type.
         let signature = Callee {
             parent: Some(&trait_item.generics),
@@ -302,7 +306,7 @@ impl<'ir> Lowering<'ir, '_> {
             output: &declared.output,
         };
         let argument_types: Vec<&Type> = params.iter().collect();
-        self.handed_callables(
+        let handed = self.handed_callables(
             &mut arguments,
             &argument_types,
             &signature,
@@ -348,7 +352,10 @@ impl<'ir> Lowering<'ir, '_> {
                 None => self.panic_location(definition, span)?,
             });
         }
-        body.push(Statement::Return(Some(member.call(arguments).tried())));
+        let called =
+            self.given_back(member.call(arguments).tried(), handed.given, span, &mut body)?;
+        let called = self.finish_passed(handed.deferred, called, output, span, &mut body)?;
+        body.push(Statement::Return(Some(called)));
         Some(SwiftExpression::Closure {
             params: taken,
             throws: Some(panics()),

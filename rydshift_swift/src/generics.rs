@@ -5,6 +5,7 @@
 //! bounds, the impl's before the function's own, names it: `Witness<index>`.
 
 pub(crate) mod callables;
+pub(crate) mod crossed;
 pub(crate) mod handed;
 mod methods;
 pub(crate) mod values;
@@ -379,7 +380,18 @@ impl SwiftCodegen<'_> {
                 }
                 continue;
             }
-            glues.push(Expression::Metatype(self.drop_glue_type(argument, span)?));
+            let mutable_slice = matches!(argument, Type::Slice(_))
+                && bounds.clone().any(|bound| {
+                    bound.trait_id == TraitId::Std(StdTrait::IndexMut)
+                        && bound.self_ty == Type::Parameter(param.id.clone())
+                });
+            let represented = mutable_slice.then(|| Type::Reference {
+                mutable: true,
+                pointee: Box::new(argument.clone()),
+            });
+            glues.push(Expression::Metatype(
+                self.drop_glue_type(represented.as_ref().unwrap_or(argument), span)?,
+            ));
         }
         Some(glues)
     }
@@ -444,8 +456,20 @@ impl SwiftCodegen<'_> {
             return None;
         }
         let mut witnesses = Vec::new();
-        for proof in proofs {
-            witnesses.push(Expression::Metatype(self.witness_type(proof, span)?));
+        for proof in &proofs {
+            let mutable_slice_supertrait = proof.trait_ref.trait_id
+                == TraitId::Std(StdTrait::Index)
+                && matches!(proof.trait_ref.self_ty, Type::Slice(_))
+                && proofs.iter().any(|candidate| {
+                    candidate.trait_ref.trait_id == TraitId::Std(StdTrait::IndexMut)
+                        && candidate.trait_ref.self_ty == proof.trait_ref.self_ty
+                });
+            let witness = if mutable_slice_supertrait {
+                self.mutable_slice_index_witness(proof, span)?
+            } else {
+                self.witness_type(proof, span)?
+            };
+            witnesses.push(Expression::Metatype(witness));
         }
         Some(witnesses)
     }

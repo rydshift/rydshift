@@ -48,6 +48,14 @@ export class InsertedStore<K, V> implements Store<K, V> {
     return null;
   }
 
+  findBorrowed(hash: bigint, matches: (stored: K) => boolean): Located<K, V> | null {
+    const candidates = this.native === null ? this.buckets.get(hash) ?? [] : this.pairs;
+    for (const pair of candidates) {
+      if (matches(pair.key)) return { pair, index: -1 };
+    }
+    return null;
+  }
+
   findOrPlace(hash: bigint, key: K, matches: (stored: K) => boolean): Located<K, V> | number {
     return this.find(hash, key, matches) ?? -1;
   }

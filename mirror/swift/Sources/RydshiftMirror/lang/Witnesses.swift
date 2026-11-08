@@ -125,9 +125,17 @@ public enum Primitive<T: Equatable>: PartialEqWitness {
     }
 }
 
-/// `Copy`: a value Swift copies. A bound by it hands on nothing a copy calls.
+/// `Copy`: a value Swift copies, but for a closure a copy makes again from copies of what it holds,
+/// which a Swift closure would share.
 public protocol CopyWitness {
     associatedtype Value
+    static func copy(_ value: Value) -> Value
+}
+
+extension CopyWitness {
+    /// A value that holds no closure a copy makes again is copied as Swift copies it.
+    @inlinable
+    public static func copy(_ value: Value) -> Value { value }
 }
 
 extension Copied: CopyWitness {}

@@ -1,10 +1,17 @@
 //! Generic functions and trait methods of the crate that take closures, each taken as a value and
 //! called through it: handed a function, a closure that owns a value with a destructor, which the
-//! callee drops, and a borrow of one; a type's constructor generic at the closure it holds; and a
-//! trait's method reached on a concrete type and through a bound.
+//! callee drops, and a borrow of one; a `&mut` of a closure and of a box of one, which the callee
+//! calls and writes; a type's constructor generic at the closure it holds; and a trait's method
+//! reached on a concrete type and through a bound.
 
 /// A value whose destructor says it ran.
 struct Noisy(&'static str);
+
+impl Noisy {
+    fn has_long_name(&self) -> bool {
+        self.0.len() > 3
+    }
+}
 
 impl Drop for Noisy {
     fn drop(&mut self) {
@@ -23,6 +30,15 @@ fn twice<F: Fn(u32) -> u32>(function: &F, value: u32) -> u32 {
 
 fn repeated<F: FnMut() -> u32>(function: &mut F, times: u32) -> u32 {
     (0..times).map(|_| function()).sum()
+}
+
+fn once<F: FnMut() -> u32>(mut function: F) -> u32 {
+    function()
+}
+
+fn replaced<F: FnMut() -> u32>(function: &mut F, other: F) -> u32 {
+    *function = other;
+    function()
 }
 
 /// Calls the function it holds.
@@ -105,6 +121,10 @@ pub fn main() {
     let taken_twice = twice;
     println!("{}", taken_twice(&doubled, 3));
 
+    let borrowed_value = String::from("borrowed");
+    let borrowed = move |value| value + u32::from(borrowed_value.len() > 3);
+    println!("{}", applied(&borrowed, 5));
+
     let mut count = 0;
     let mut counter = || {
         count += 1;
@@ -113,6 +133,39 @@ pub fn main() {
     let taken_repeated = repeated;
     println!("{}", taken_repeated(&mut counter, 4));
     println!("count {count}");
+
+    let held = Noisy("borrowed mutable");
+    let mut borrowed_mut = move || u32::from(held.has_long_name());
+    println!("{}", once(&mut borrowed_mut));
+
+    let mut steps = 0;
+    let mut boxed: Box<dyn FnMut() -> u32 + '_> = Box::new(|| {
+        steps += 10;
+        steps
+    });
+    println!("{}", repeated(&mut boxed, 3));
+    println!("{}", boxed());
+    drop(boxed);
+    println!("steps {steps}");
+
+    let held = Noisy("first box");
+    let mut first: Box<dyn FnMut() -> u32> = Box::new(move || u32::from(held.has_long_name()));
+    let other = Noisy("second box");
+    println!(
+        "{}",
+        replaced(
+            &mut first,
+            Box::new(move || u32::from(other.has_long_name()) + 1)
+        )
+    );
+    println!("after replaced {}", first());
+    drop(first);
+
+    let label = String::from("cloned");
+    let mut named = move || u32::try_from(label.len()).unwrap_or(u32::MAX);
+    let again = named.clone();
+    println!("{}", replaced(&mut named, again));
+    println!("named {}", named());
 
     let make = Calls::new;
     let calls = make(|| 7);

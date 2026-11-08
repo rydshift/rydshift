@@ -54,7 +54,8 @@ fn rydshift(arguments: &[&str]) -> Result<Output, String> {
 
 fn deno(script: &Path) -> Result<Output, String> {
     Command::new("deno")
-        .args(["run", "-A"])
+        .args(["run", "-A", "--import-map"])
+        .arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("../deno.json"))
         .arg(script)
         .output()
         .map_err(|error| format!("cannot run deno: {error}"))

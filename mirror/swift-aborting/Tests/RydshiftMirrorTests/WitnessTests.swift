@@ -6,7 +6,7 @@ import Testing
 /// What the `Debug` of `Witness` writes of `value`.
 func debugged<Witness: DebugWitness>(_ value: Witness.Value, _ witness: Witness.Type) throws -> Swift.String {
     let sink = ByteSink()
-    _ = Witness.fmt(value, Formatter(sink))
+    _ = try Witness.fmt(value, Formatter(sink))
     return Swift.String(decoding: sink.bytes, as: UTF8.self)
 }
 
@@ -49,19 +49,24 @@ extension Comparisons {
         typealias Triple = TuplePartialOrd<Counted, Counted, Counted>
         let (low, high): (Fields, Fields) = ((1, 2, 3), (1, 2, 4))
         comparisons = []
-        #expect(Triple.lt(low, high, at: testPanicLocation))
+        #expect(try Triple.lt(low, high, at: testPanicLocation))
         #expect(comparisons == ["partial_cmp", "partial_cmp", "lt"])
         let (first, second): (Fields, Fields) = ((2, 0, 0), (1, 9, 9))
         comparisons = []
-        #expect(!(Triple.lt(first, second, at: testPanicLocation)))
+        #expect(!(try Triple.lt(first, second, at: testPanicLocation)))
         #expect(comparisons == ["partial_cmp"])
     }
 }
 
 @Test(.stdLocations) func noneIsBeforeEverySome() throws {
     typealias Compared = Option<Int32>.PartialOrd<Integer<Int32>.PartialOrd>
-    #expect(Compared.lt(nil, 0, at: testPanicLocation))
-    #expect(Compared.partialCmp(3, nil, at: testPanicLocation) == .Greater)
-    #expect(Compared.partialCmp(nil, nil, at: testPanicLocation) == .Equal)
-    #expect(Option<Int32>.PartialEq<Integer<Int32>.PartialEq>.eq(4, 4, at: testPanicLocation))
+    #expect(try Compared.lt(nil, 0, at: testPanicLocation))
+    #expect(try Compared.partialCmp(3, nil, at: testPanicLocation) == .Greater)
+    #expect(try Compared.partialCmp(nil, nil, at: testPanicLocation) == .Equal)
+    #expect(try Option<Int32>.PartialEq<Integer<Int32>.PartialEq>.eq(4, 4, at: testPanicLocation))
+}
+
+/// A copy by `witness`, as generic code makes one through its bound.
+func copiedBy<Witness: CopyWitness>(_ witness: Witness.Type, _ value: Witness.Value) -> Witness.Value {
+    Witness.copy(value)
 }

@@ -1,17 +1,49 @@
 /// `sync::RwLock<T>`: shared reads or one write, each held by its guard until it drops, which
 /// another thread waits for, and Rust's poison flag, which only a write guard sets.
-public final class RwLock<T> {
-    public internal(set) var value: T
-    /// What every thread that reads or writes it waits on: who reads it, who writes it, and its
-    /// poison flag, under it.
+final class RwLockState {
     let monitor = Monitor()
     var readers: [ThreadId: Swift.Int] = [:]
     var writer: ThreadId?
     var poison = PoisonFlag()
+}
+
+public final class RwLock<T> {
+    private var held: T
+    private let place: MutRef<T>?
+    public internal(set) var value: T {
+        get { place?.value ?? held }
+        set {
+            if let place { place.value = newValue } else { held = newValue }
+        }
+    }
+    /// What every thread that reads or writes it waits on: who reads it, who writes it, and its
+    /// poison flag, under it.
+    let state: RwLockState
+    var monitor: Monitor { state.monitor }
+    var readers: [ThreadId: Swift.Int] {
+        get { state.readers }
+        set { state.readers = newValue }
+    }
+    var writer: ThreadId? {
+        get { state.writer }
+        set { state.writer = newValue }
+    }
+    var poison: PoisonFlag {
+        get { state.poison }
+        set { state.poison = newValue }
+    }
 
     /// `RwLock::new`.
     public init(_ value: T) {
-        self.value = value
+        self.held = value
+        self.place = nil
+        self.state = RwLockState()
+    }
+
+    init(placed place: MutRef<T>, state: RwLockState) {
+        self.held = place.value
+        self.place = place
+        self.state = state
     }
 
     /// `RwLock::read`: waits while another thread writes. Rust's never returns while the calling

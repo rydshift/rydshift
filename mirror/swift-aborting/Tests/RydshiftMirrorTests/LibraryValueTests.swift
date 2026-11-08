@@ -6,8 +6,8 @@ import Testing
 @Test(.stdLocations) func textEscapesAsEachCharactersDebugEscapeFlattened() throws {
     let escaped = str("a\n").escapeDebug()
     #expect(try hinted(escaped) == [0, nil])
-    _ = escaped.next()
-    _ = escaped.next()
+    _ = try escaped.next()
+    _ = try escaped.next()
     #expect(try hinted(escaped) == [1, 1])
     let quoted = try taken(str("'\"é\u{301}").escapeDebug())
     #expect(Swift.String(Swift.String.UnicodeScalarView(quoted)) == "\\'\\\"é\\u{301}")
@@ -15,11 +15,11 @@ import Testing
 }
 
 @Test(.stdLocations) func bytesThatAreNoTextAreReplacedRunByRun() throws {
-    let lossy = RustString.fromUtf8Lossy(ArraySlice<UInt8>([0x61, 0xFF, 0x62, 0xE2, 0x82]))
+    let lossy = try RustString.fromUtf8Lossy(ArraySlice<UInt8>([0x61, 0xFF, 0x62, 0xE2, 0x82]))
     #expect(plain(lossy) == "a\u{FFFD}b\u{FFFD}")
     #expect(lossy.len == 8)
-    #expect(plain(RustString.fromUtf8Lossy(ArraySlice("clean".utf8))) == "clean")
-    #expect(plain(RustString.fromUtf8Lossy(ArraySlice<UInt8>([0xF0, 0x9F, 0x98, 0x80, 0xC0, 0x80]))) == "😀\u{FFFD}\u{FFFD}")
+    #expect(plain(try RustString.fromUtf8Lossy(ArraySlice("clean".utf8))) == "clean")
+    #expect(plain(try RustString.fromUtf8Lossy(ArraySlice<UInt8>([0xF0, 0x9F, 0x98, 0x80, 0xC0, 0x80]))) == "😀\u{FFFD}\u{FFFD}")
     guard case .ok(let parsed) = RustString.fromStr(str("words")) else {
         Issue.record("a string parsed from text failed")
         return
@@ -47,21 +47,21 @@ import Testing
 
 @Test(.stdLocations) func aReadyResultIsMappedAndAnythingElseKept() throws {
     let succeeded = Poll<RustResult<UInt8, Int32>>.ready(.ok(4))
-    #expect(succeeded.mapOk { (value: UInt8) in value + 1 }.readyValue == .ok(5))
-    #expect(succeeded.mapErr { (error: Int32) in error * 2 }.readyValue == .ok(4))
+    #expect(try succeeded.mapOk { (value: UInt8) in value + 1 }.readyValue == .ok(5))
+    #expect(try succeeded.mapErr { (error: Int32) in error * 2 }.readyValue == .ok(4))
     let failed = Poll<RustResult<UInt8, Int32>>.ready(.err(3))
-    #expect(failed.mapErr { (error: Int32) in error * 2 }.readyValue == .err(6))
-    #expect(Poll<RustResult<UInt8, Int32>>.pending.mapOk { (value: UInt8) in value }.isPending)
+    #expect(try failed.mapErr { (error: Int32) in error * 2 }.readyValue == .err(6))
+    #expect(try Poll<RustResult<UInt8, Int32>>.pending.mapOk { (value: UInt8) in value }.isPending)
     let item = Poll<RustResult<UInt8, Int32>?>.ready(.ok(7))
-    #expect(item.mapSomeOk { (value: UInt8) in UInt32(value) * 3 }.readyValue == .ok(21))
+    #expect(try item.mapSomeOk { (value: UInt8) in UInt32(value) * 3 }.readyValue == .ok(21))
     let ended = Poll<RustResult<UInt8, Int32>?>.ready(nil)
-    #expect(ended.mapSomeErr { (error: Int32) in error }.readyValue == nil)
+    #expect(try ended.mapSomeErr { (error: Int32) in error }.readyValue == nil)
 }
 
 @Test(.stdLocations) func anExitCodeAndAManuallyDroppedValueAreWrittenAsTheirDerivesDo() throws {
     #expect(try debugged(ExitCode.SUCCESS, ExitCode.Debug.self) == "ExitCode(unix_exit_status(0))")
     #expect(try debugged(ExitCode.from(42), ExitCode.Debug.self) == "ExitCode(unix_exit_status(42))")
-    #expect(ExitCode.PartialEq.eq(ExitCode.FAILURE, ExitCode.from(1), at: testPanicLocation))
+    #expect(try ExitCode.PartialEq.eq(ExitCode.FAILURE, ExitCode.from(1), at: testPanicLocation))
     #expect(
         try debugged(5, ManuallyDrop<Int32>.Debug<Integer<Int32>.Debug>.self) == "ManuallyDrop { value: 5 }")
 }

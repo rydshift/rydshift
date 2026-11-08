@@ -233,15 +233,11 @@ function sliceFail(
 }
 
 /** The bytes `value[range]` reads, or its panic. */
-function indexedText(
-  value: string,
-  range: RangeBounds<Integer>,
-  at?: Location,
-): [number, number] {
-  // A pair of bounds is made a range by `slice::range`, whose panics are a slice's.
-  if (range.pair) return checkedSliceRange(range, textLength(value), at);
-  const { read, start, end } = indexedBounds(range, textLength(value));
-  return read ? [Number(start), Number(end)] : sliceFail(value, start, end, at);
+export function indexedText(value: string, range: RangeBounds<Integer>, at?: Location): [number, number] {
+	// A pair of bounds is made a range by `slice::range`, whose panics are a slice's.
+	if (range.pair) return checkedSliceRange(range, textLength(value), at);
+	const { read, start, end } = indexedBounds(range, textLength(value));
+	return read ? [Number(start), Number(end)] : sliceFail(value, start, end, at);
 }
 
 export function trimStartPattern(value: string, pattern: StrPattern): string {

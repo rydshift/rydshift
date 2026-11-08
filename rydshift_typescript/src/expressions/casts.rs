@@ -224,6 +224,19 @@ impl<'a> TsCodegen<'_, 'a> {
         if from == to {
             return value;
         }
+        // JavaScript exposes no code address, so the runtime assigns each function object a
+        // stable nonzero pointer-sized identity before ordinary integer truncation.
+        if matches!(from, Type::Function { .. }) && matches!(to, Type::Int(_)) {
+            let member = if is_bigint(IntType::Usize, self.program.integers) {
+                "functionAddress"
+            } else {
+                "functionAddressNumber"
+            };
+            let address = self
+                .js
+                .call(self.runtime_member(RuntimeValue::Mem, member), [value]);
+            return self.cast(address, &Type::Int(IntType::Usize), to, span);
+        }
         // An enum is cast through its discriminant, a value of its `repr`.
         if matches!(from.peel_references(), Type::Adt(_, _)) {
             return match self.discriminant(value, from, span) {

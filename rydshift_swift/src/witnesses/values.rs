@@ -46,6 +46,12 @@ impl SwiftCodegen<'_> {
             proof
                 .nested
                 .iter()
+                // A `Copy` proof also carries `Clone`, its supertrait. The derived wrapper's
+                // `Copy` witness takes only the field's `Copy` witness.
+                .filter(|nested| {
+                    witnessed != Witnessed::Copy
+                        || nested.trait_ref.trait_id == TraitId::Std(StdTrait::Copy)
+                })
                 .map(|nested| {
                     if nested.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned) {
                         self.owned_witness(nested, span)

@@ -1,5 +1,22 @@
+/// A function wrapped so Swift fixes its variadic calling convention before its representation
+/// is inspected.
+private struct AddressedFunction<each Argument, Output> {
+    let function: (repeat each Argument) throws(Panic) -> Output
+
+    var address: Swift.UInt {
+        Swift.unsafeBitCast(self, to: (Swift.UInt, Swift.UInt).self).1
+    }
+}
+
 /// Operations that replace values held in Swift places.
 public enum Memory {
+    /// A stable address word for a Rust function-pointer-to-integer cast.
+    public static func functionAddress<each Argument, Output>(
+        _ function: @escaping (repeat each Argument) throws(Panic) -> Output
+    ) -> Swift.UInt {
+        AddressedFunction(function: function).address
+    }
+
     @inlinable
     public static func swap<T>(_ left: inout T, _ right: inout T) {
         Swift.swap(&left, &right)

@@ -12,7 +12,9 @@ use crate::body::Lowering;
 use crate::index::Owner;
 use crate::runtime::Runtime;
 use crate::swift::Expression as SwiftExpression;
-use crate::types::{changed_in_place, substituted, yielded};
+use crate::types::{
+    changed_in_place, mutable_reference_is_object, substituted, yielded,
+};
 
 /// The proof among `proofs`, or nested in one, that `ty` is an iterator.
 fn iterator_proof<'proof>(proofs: &'proof [Proof], ty: &Type) -> Option<&'proof Proof> {
@@ -135,9 +137,14 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Projection { .. }
             | Type::Host(_) => (false, ty),
         };
-        // An iterator of the runtime's is an object, which a `&mut` of is.
+        // An iterator of the runtime's is an object. A nonreplaceable one's `&mut` is a `MutRef`
+        // so an assignment can replace it, and a call reads the iterator from that place.
         if yielded(iterator).is_some() {
-            return Some(value);
+            return Some(if borrowed && !mutable_reference_is_object(iterator) {
+                value.member("value")
+            } else {
+                value
+            });
         }
         // A box of one forwards to it what Rust's `impl Iterator for Box<I>` forwards, and steps
         // it by `next` for the rest, which reaches its closures in the same order.

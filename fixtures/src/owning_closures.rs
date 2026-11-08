@@ -1,6 +1,10 @@
 //! Closures that own a value with a destructor: dropped with the closure, dropped by a call that
 //! consumes it once the call ends, moved out of by the body, and boxed or borrowed as `dyn Fn`.
 
+use std::pin::Pin;
+use std::rc::Rc;
+
+#[derive(Clone)]
 struct Noisy(&'static str);
 
 impl Drop for Noisy {
@@ -13,6 +17,10 @@ impl Drop for Noisy {
 /// it rather than the field alone.
 fn name(noisy: &Noisy) -> &'static str {
     noisy.0
+}
+
+fn tuple_name(held: &(Noisy, String)) -> (&'static str, usize) {
+    (held.0.0, held.1.len())
 }
 
 fn call_twice(callback: &mut dyn FnMut() -> usize) -> usize {
@@ -30,6 +38,12 @@ fn consume(callback: Box<dyn FnOnce() -> &'static str>) -> &'static str {
 }
 
 pub fn main() {
+    let counted: Rc<dyn Fn(i32) -> i32> = Rc::new(|value| value + 1);
+    println!("counted {}", counted(4));
+    let pinned: Pin<Box<dyn Fn(i32) -> i32>> = Box::pin(|value| value + 2);
+    drop(pinned);
+    println!("pinned");
+
     // Dropped with the closure, which nothing calls.
     {
         let held = Noisy("uncalled");
@@ -85,6 +99,13 @@ pub fn main() {
         for callback in &callbacks {
             println!("{}", callback());
         }
+    }
+    // Cloning the closure clones a tuple capture field by field.
+    {
+        let held = (Noisy("tuple"), String::from("value"));
+        let closure = move || tuple_name(&held);
+        let cloned = closure.clone();
+        println!("{:?} {:?}", closure(), cloned());
     }
     println!("done");
 }

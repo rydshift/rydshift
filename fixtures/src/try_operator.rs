@@ -86,6 +86,11 @@ pub fn converted(source: &str) -> Result<i32, MyError> {
     }
 }
 
+pub fn widened(value: Result<u8, u8>) -> Result<u16, u16> {
+    let value = value?;
+    Ok(u16::from(value))
+}
+
 pub fn two_mapped(left: &str, right: &str) -> Result<i32, String> {
     let first = left
         .parse::<i32>()
@@ -137,6 +142,8 @@ pub fn main() {
     for source in ["7", "-1", "bad"] {
         println!("converted({source:?}) = {:?}", converted(source));
     }
+    println!("widened(ok) = {:?}", widened(Ok(7)));
+    println!("widened(err) = {:?}", widened(Err(9)));
     for pair in [("2", "3"), ("x", "3"), ("2", "x")] {
         println!("two_mapped({pair:?}) = {:?}", two_mapped(pair.0, pair.1));
     }

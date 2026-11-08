@@ -123,11 +123,11 @@ impl Lowering<'_, '_> {
             | Expression::SuperInit => None,
         };
         let Some(arguments) = called else {
-            return self.module.unsupported(
-                Some(span),
-                "a `#[track_caller]` standard-library call whose Swift lowering is not a runtime \
-                 call",
+            self.module.error(
+                span,
+                "rydshift: located standard-library lowering produced something other than a runtime call",
             );
+            return None;
         };
         arguments.push(Argument {
             label: Some("at".to_owned()),

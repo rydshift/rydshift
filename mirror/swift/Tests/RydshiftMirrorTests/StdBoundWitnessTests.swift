@@ -59,6 +59,31 @@ private func holds<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ item: 
         #expect(Swift.String(decoding: panic.message, as: UTF8.self) == "index out of bounds: the len is 3 but the index is 3")
     }
     #expect(try Array(Vec<Int32>.AsMutSlice.derefMut(place).shared) == [1, 0, 3])
+
+    let nested = Vec(elements: [Vec(elements: [Int32(4)])])
+    var heldNested = nested
+    let nestedPlace = MutRef(
+        get: { heldNested }, set: { (written: Vec<Vec<Int32>>) in heldNested = written })
+    try Vec<Vec<Int32>>.IndexMutObject.indexMut(
+        nestedPlace, 0, at: testPanicLocation
+    ).elements.append(5)
+    #expect(nested.elements[0].elements == [4, 5])
+}
+
+@Test func aBoxLendsItsContentsMutably() throws {
+    let number = Box(Int32(4))
+    var heldNumber = number
+    let numberPlace = MutRef(
+        get: { heldNumber }, set: { (written: Box<Int32>) in heldNumber = written })
+    try Box<Int32>.ContentsMut.derefMut(numberPlace).value = 5
+    #expect(number.value == 5)
+
+    let values = Box(Vec(elements: [Int32(1)]))
+    var heldValues = values
+    let valuesPlace = MutRef(
+        get: { heldValues }, set: { (written: Box<Vec<Int32>>) in heldValues = written })
+    try Box<Vec<Int32>>.ContentsMutHeld.derefMut(valuesPlace).elements.append(2)
+    #expect(values.value.elements == [1, 2])
 }
 
 @Test(.stdLocations) func aRangeGivesItsEnds() throws {

@@ -291,6 +291,7 @@ fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
     match method {
         StdTraitMethodName::Deref => Some(TraitMethod::Deref),
         StdTraitMethodName::DerefMut => Some(TraitMethod::DerefMut),
+        StdTraitMethodName::Index => Some(TraitMethod::Index),
         StdTraitMethodName::IndexMut => Some(TraitMethod::IndexMut),
         StdTraitMethodName::TryFrom => Some(TraitMethod::TryFrom),
         StdTraitMethodName::TryInto => Some(TraitMethod::TryInto),
@@ -298,7 +299,6 @@ fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
         | StdTraitMethodName::Into
         | StdTraitMethodName::IntoIterator
         | StdTraitMethodName::FromIterator
-        | StdTraitMethodName::Index
         | StdTraitMethodName::Hash
         | StdTraitMethodName::FromStr
         | StdTraitMethodName::Format(_)

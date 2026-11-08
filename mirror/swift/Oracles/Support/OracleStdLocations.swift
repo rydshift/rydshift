@@ -110,6 +110,7 @@ public func oracleStdLocationsTable() -> StdLocations {
             stepByClone: oraclePanicLocation,
             peekableClone: oraclePanicLocation,
             mapClone: oraclePanicLocation,
+            mapClosureCall: oraclePanicLocation,
             filterClone: oraclePanicLocation,
             filterMapClone: oraclePanicLocation,
             mapWhileClone: oraclePanicLocation,

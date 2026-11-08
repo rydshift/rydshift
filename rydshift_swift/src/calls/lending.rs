@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::{changed_in_place, replaceable};
+use crate::types::mutable_reference_is_object;
 
 impl<'ir> Lowering<'ir, '_> {
     /// `values`, the arguments of a call of `function`, each a `MutRef` where the parameter is a
@@ -39,58 +39,87 @@ impl<'ir> Lowering<'ir, '_> {
             let (Some(generic), Some(pointee)) = (lent(&param.ty), lent(&argument.ty)) else {
                 continue;
             };
-            if !matches!(generic, Type::Parameter(_)) || !changed_in_place(pointee) {
+            if !matches!(generic, Type::Parameter(_)) || !mutable_reference_is_object(pointee) {
                 continue;
-            }
-            // Rust writes no value into an unsized place: a `&mut` of one is only read.
-            let sized = !matches!(pointee, Type::TraitObject(_));
-            if sized && !replaceable(pointee) {
-                return self.module.unsupported(
-                    Some(span),
-                    "a `&mut` of this object of the runtime's handed to generic code",
-                );
             }
             let object = if self.settled(value) {
                 value.clone()
             } else {
                 self.spill(value.clone(), out)
             };
-            let ty = self.ty(pointee, span)?;
-            let written = self.fresh("written");
-            *value = Runtime::MutRef.value().call_with(vec![
-                Argument {
-                    label: Some("get".to_owned()),
-                    value: SwiftExpression::Closure {
-                        params: Vec::new(),
-                        throws: None,
-                        output: ty.clone(),
-                        body: vec![Statement::Return(Some(object.clone()))],
-                    },
-                },
-                Argument {
-                    label: Some("set".to_owned()),
-                    value: SwiftExpression::Closure {
-                        params: vec![(written.clone(), ty)],
-                        throws: None,
-                        output: SwiftType::unit(),
-                        body: if sized {
-                            vec![Statement::Let {
-                                name: "_".to_owned(),
-                                ty: None,
-                                value: Some(
-                                    object
-                                        .member("replace")
-                                        .call_labelled("with", SwiftExpression::Name(written)),
-                                ),
-                            }]
-                        } else {
-                            Vec::new()
-                        },
-                    },
-                },
-            ]);
+            *value = self.lent_object_reference(object, pointee, span)?;
         }
         Some(())
+    }
+
+    /// A directly represented runtime `object` as the `MutRef` generic code uses for `&mut T`.
+    pub(crate) fn lent_object_reference(
+        &mut self,
+        object: SwiftExpression,
+        pointee: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        // Rust writes no value into an unsized place: a `&mut` of one is only read.
+        let sized = !matches!(pointee, Type::TraitObject(_));
+        let ty = self.ty(pointee, span)?;
+        let written = self.fresh("written");
+        Some(Runtime::MutRef.value().call_with(vec![
+            Argument {
+                label: Some("get".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: None,
+                    output: ty.clone(),
+                    body: vec![Statement::Return(Some(object.clone()))],
+                },
+            },
+            Argument {
+                label: Some("set".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: vec![(written.clone(), ty)],
+                    throws: None,
+                    output: SwiftType::unit(),
+                    body: if sized {
+                        vec![Statement::Let {
+                            name: "_".to_owned(),
+                            ty: None,
+                            value: Some(
+                                object
+                                    .member("replace")
+                                    .call_labelled("with", SwiftExpression::Name(written)),
+                            ),
+                        }]
+                    } else {
+                        Vec::new()
+                    },
+                },
+            },
+        ]))
+    }
+
+    /// A directly represented runtime `object` handed to a generic Swift `inout`. The temporary
+    /// receives a replacement, then transfers its complete state back to the object Rust lent.
+    pub(crate) fn lent_object_inout(
+        &mut self,
+        object: SwiftExpression,
+        out: &mut Vec<Statement>,
+    ) -> SwiftExpression {
+        let temporary = self.fresh("lent");
+        out.push(Statement::Var {
+            name: temporary.clone(),
+            ty: None,
+            value: Some(object.clone()),
+        });
+        out.push(Statement::Defer(vec![Statement::Let {
+            name: "_".to_owned(),
+            ty: None,
+            value: Some(
+                object
+                    .member("replace")
+                    .call_labelled("with", SwiftExpression::Name(temporary.clone())),
+            ),
+        }]));
+        SwiftExpression::InOut(Box::new(SwiftExpression::Name(temporary)))
     }
 
     /// `values`, the arguments of a call of `function`, each made as a protocol's builder makes

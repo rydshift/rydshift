@@ -6,10 +6,12 @@
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iter::IterFunction;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::{Cloning, Type};
 
 use crate::body::Lowering;
+use crate::body::locations::std_location;
 use crate::drops::drop_each;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
@@ -53,7 +55,9 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 continue;
             }
-            if !self.module.is_owning(&argument.ty) {
+            // One that takes the locations a call hands is handed those the library's does.
+            let owning = self.module.is_owning(&argument.ty);
+            if !owning && !self.module.takes_locations(&argument.ty) {
                 continue;
             }
             let Some((earlier, rest)) = values.split_at_mut_checked(position) else {
@@ -75,8 +79,19 @@ impl<'ir> Lowering<'ir, '_> {
                     *before = self.spill(before.clone(), out);
                 }
             }
+            if !owning {
+                *value = self.library_called(
+                    value.clone(),
+                    &argument.ty,
+                    function,
+                    called,
+                    span,
+                    out,
+                )?;
+                continue;
+            }
             let owning = self.spill(value.clone(), out);
-            *value = self.owning_called(owning.clone(), &argument.ty, called, span)?;
+            *value = self.owning_called(owning.clone(), &argument.ty, function, called, span)?;
             // One that owns nothing with glue, made again by its clone, has nothing to drop.
             if self.module.has_glue(&argument.ty, span)? {
                 held.push(owning);
@@ -91,6 +106,7 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         owning: SwiftExpression,
         ty: &Type,
+        library_function: Option<IterFunction>,
         called: Called,
         span: SpanId,
     ) -> Option<SwiftExpression> {
@@ -128,10 +144,13 @@ impl<'ir> Lowering<'ir, '_> {
         for param in &params {
             taken.push((self.fresh("argument"), self.ty(param, span)?));
         }
-        let handed = taken
+        let mut handed: Vec<_> = taken
             .iter()
             .map(|(name, _)| SwiftExpression::Name(name.clone()))
             .collect();
+        if function.is_some_and(|function| self.module.takes_locations(function)) {
+            handed.extend(library_locations(library_function, called));
+        }
         let output = self.ty(&output, span)?;
         let made = owning.clone().member("call").call(handed).tried();
         let made = match called {
@@ -143,6 +162,46 @@ impl<'ir> Lowering<'ir, '_> {
             throws: Some(panics()),
             output,
             body: vec![Statement::Return(Some(made))],
+        })
+    }
+
+    /// `value`, a function value of `ty` that owns nothing with glue and takes the locations a
+    /// call hands, as a closure of what it takes that hands it those the library's call does.
+    fn library_called(
+        &mut self,
+        value: SwiftExpression,
+        ty: &Type,
+        library_function: Option<IterFunction>,
+        called: Called,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let Some((params, output)) = self.module.callable_signature(ty) else {
+            self.module.error(
+                span,
+                "rydshift: a function value handed to the library without what it takes",
+            );
+            return None;
+        };
+        let function = if self.settled(&value) {
+            value
+        } else {
+            self.spill(value, out)
+        };
+        let mut taken = Vec::new();
+        for param in &params {
+            taken.push((self.fresh("argument"), self.ty(param, span)?));
+        }
+        let mut handed: Vec<_> = taken
+            .iter()
+            .map(|(name, _)| SwiftExpression::Name(name.clone()))
+            .collect();
+        handed.extend(library_locations(library_function, called));
+        Some(SwiftExpression::Closure {
+            params: taken,
+            throws: Some(panics()),
+            output: self.ty(&output, span)?,
+            body: vec![Statement::Return(Some(function.call(handed).tried()))],
         })
     }
 
@@ -171,6 +230,27 @@ impl<'ir> Lowering<'ir, '_> {
             self.dropping_after_made(made, owned, output, span)
         }
     }
+}
+
+/// The locations the library hands a function value that takes them, as Rust's do: where its own
+/// code calls it, which a `#[track_caller]` closure reads and the runtime does not know, and the
+/// line of the method of the function trait it calls it through, which a function reads.
+fn library_locations(
+    function: Option<IterFunction>,
+    called: Called,
+) -> [SwiftExpression; 2] {
+    let site = match called {
+        Called::ByReference => LibrarySite::FnMutCallMut,
+        Called::ByValue => LibrarySite::FnOnceCallOnce,
+    };
+    let caller = if function == Some(IterFunction::Map) {
+        std_location(StdPanicSite::Iterators(
+            rydshift_ir::std_sites::IteratorsSite::MapClosureCall,
+        ))
+    } else {
+        Runtime::Location.value().member("libraryCall")
+    };
+    [caller, std_location(StdPanicSite::Library(site))]
 }
 
 /// `made`, of `output`, then the drop of each of `dropped`, the runtime's `Owning`s, once it is
