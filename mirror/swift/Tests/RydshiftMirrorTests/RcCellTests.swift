@@ -71,3 +71,45 @@ import Testing
     cell.set([7, 8])
     #expect(Array(sliced.get()) == [7, 8])
 }
+
+@Test func sharedValuesAndLocksTakeAnothersContentsInPlace() throws {
+    let first = Rc(Int32(1))
+    let kept = first
+    let second = Rc(Int32(2))
+    let old = first.replace(with: second)
+    #expect(kept.value == 2)
+    #expect(old.value == 1)
+    #expect(Rc.strongCount(second) == 1)
+    old.swap(with: first)
+    #expect(old.value == 2)
+    #expect(first.value == 1)
+    let cell = Cell(Int32(3))
+    #expect(cell.replace(with: Cell(Int32(4))).get() == 3)
+    let other = Cell(Int32(5))
+    cell.swap(with: other)
+    #expect(cell.get() == 5)
+    #expect(other.get() == 4)
+    let shared = RefCell(Int32(6))
+    #expect(shared.replace(with: RefCell(Int32(7))).intoInner() == 6)
+    #expect(shared.intoInner() == 7)
+    let lock = Mutex(Int32(8))
+    let unlocked = lock.replace(with: Mutex(Int32(9)))
+    #expect(unlocked.value == 8)
+    #expect(lock.value == 9)
+    let reading = RwLock(Int32(10))
+    let written = RwLock(Int32(11))
+    reading.swap(with: written)
+    #expect(reading.value == 11)
+    #expect(written.value == 10)
+    let atomic = RustAtomic<UInt32>(12)
+    #expect(try atomic.replace(with: RustAtomic(13)).load(.Relaxed) == 12)
+    #expect(try atomic.load(.Relaxed) == 13)
+}
+
+@Test func aBoxedSlicesMutableSliceWritesItsElements() throws {
+    let boxed = Box(ArraySlice([Int32(1), 2]))
+    let window = MutSlice(boxed: boxed)
+    window.update { (elements: inout [Int32]) in elements[1] = 9 }
+    #expect(Array(boxed.value) == [1, 9])
+    #expect(window.elements == [1, 9])
+}

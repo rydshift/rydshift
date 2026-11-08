@@ -54,6 +54,10 @@ describe("UTF-8 strings and chars", () => {
 		const tryFromFormatter = new Formatter();
 		CharTryFromError.Display.fmt(surrogate.error, tryFromFormatter);
 		expect(toStringFormatter(tryFromFormatter)).toBe("converted integer out of range for `char`");
+		expect(Char.tryIntoU8("ÿ")).toEqual({ ok: true, value: 255 });
+		expect(Char.tryIntoU8("Ā").ok).toBe(false);
+		expect(Char.tryIntoU16("⚧")).toEqual({ ok: true, value: 0x26a7 });
+		expect(Char.tryIntoU16("🥷").ok).toBe(false);
 
 		expect(Char.fromStr("\ud83e\udd80")).toEqual({ ok: true, value: "\ud83e\udd80" });
 		const empty = Char.fromStr("");

@@ -325,6 +325,8 @@ impl IterFunction {
 impl OptionResultFunction {
     fn drops(self) -> Drops {
         match self {
+            Self::TryFromOutput
+            |
             // A fallback that is not needed.
             Self::BoolThenSome
             | Self::OptionOr

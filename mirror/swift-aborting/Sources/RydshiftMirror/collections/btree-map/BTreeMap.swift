@@ -226,20 +226,33 @@ public final class BTreeMap<K, V> {
     /// The pairs in the bounds. Ends that are both excluded and equal, by `PartialEq::eq`, panic,
     /// then a start past the end, as `PartialOrd::gt` of the bounds says; then the tree is
     /// searched for both ends at once, comparing nothing once they part.
-    public func range<Ordered: PartialOrdWitness, Comparing: PartialEqWitness>(
-        _ start: Bound<K>, _ end: Bound<K>, _ ordered: Ordered.Type, _ comparing: Comparing.Type
+    public func range<
+        Q, Ordered: PartialOrdWitness, Comparing: PartialEqWitness,
+        Searching: OrdWitness, Borrowing: BorrowWitness
+    >(
+        _ start: Bound<Q>, _ end: Bound<Q>, _ ordered: Ordered.Type, _ comparing: Comparing.Type,
+        _ searching: Searching.Type, _ borrowing: Borrowing.Type
     ) -> Listed<(K, V)>
-    where Ordered.Value == K, Ordered.Other == K, Comparing.Value == K, Comparing.Other == K {
-        ranged(start, end, .map, ordered, comparing)
+    where
+        Ordered.Value == Q, Ordered.Other == Q, Comparing.Value == Q, Comparing.Other == Q,
+        Searching.Value == Q, Borrowing.Value == K, Borrowing.Borrowed == Q
+    {
+        ranged(start, end, .map, ordered, comparing, searching, borrowing)
     }
 
     /// `range` of the map, or of the set it holds the elements of, whose name a panic says, at
     /// the sites Rust's search panics at for each.
-    func ranged<Ordered: PartialOrdWitness, Comparing: PartialEqWitness>(
-        _ start: Bound<K>, _ end: Bound<K>, _ collection: RangedCollection, _ ordered: Ordered.Type,
-        _ comparing: Comparing.Type
+    func ranged<
+        Q, Ordered: PartialOrdWitness, Comparing: PartialEqWitness,
+        Searching: OrdWitness, Borrowing: BorrowWitness
+    >(
+        _ start: Bound<Q>, _ end: Bound<Q>, _ collection: RangedCollection, _ ordered: Ordered.Type,
+        _ comparing: Comparing.Type, _ searching: Searching.Type, _ borrowing: Borrowing.Type
     ) -> Listed<(K, V)>
-    where Ordered.Value == K, Ordered.Other == K, Comparing.Value == K, Comparing.Other == K {
+    where
+        Ordered.Value == Q, Ordered.Other == Q, Comparing.Value == Q, Comparing.Other == Q,
+        Searching.Value == Q, Borrowing.Value == K, Borrowing.Borrowed == Q
+    {
         // A map that has never held a pair has no tree, and its range checks nothing.
         guard let tree = root else { return Listed([], counted: false) }
         if case .Excluded(let low) = start, case .Excluded(let high) = end,
@@ -256,13 +269,17 @@ public final class BTreeMap<K, V> {
                 "range start is greater than range end in \(collection.name)",
                 at: collection.reversed)
         }
-        guard let edges = tree.leafEdgesSpanning(BTreeMap.searchBound(start), BTreeMap.searchBound(end), compare)
+        let compareBound = { (sought: Q, stored: K) in
+            Searching.cmp(sought, Borrowing.borrow(stored))
+        }
+        guard let edges = tree.leafEdgesSpanning(
+            BTreeMap.searchBound(start), BTreeMap.searchBound(end), compareBound)
         else { return Listed([], counted: false) }
         let (front, back) = edges
         return Listed(BTreeMap.between(front, back).map { (kv: TreeHandle<K, V>) in (kv.key, kv.value) }, counted: false)
     }
 
-    static func endKey(_ bound: Bound<K>) -> K? {
+    static func endKey<Q>(_ bound: Bound<Q>) -> Q? {
         switch bound {
         case .Included(let key), .Excluded(let key): key
         case .Unbounded: nil
@@ -270,7 +287,7 @@ public final class BTreeMap<K, V> {
     }
 
     /// What the tree is searched for at one end of a range.
-    static func searchBound(_ bound: Bound<K>) -> SearchBound<K> {
+    static func searchBound<Q>(_ bound: Bound<Q>) -> SearchBound<Q> {
         switch bound {
         case .Included(let key): .included(key)
         case .Excluded(let key): .excluded(key)

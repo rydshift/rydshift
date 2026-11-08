@@ -3,6 +3,7 @@
 mod copied;
 pub(crate) use copied::holds_remade;
 mod iterators;
+mod plain;
 mod threads;
 mod written;
 
@@ -315,6 +316,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::TryFromIntError
         | StdType::TryFromCharError
         | StdType::CharTryFromError
+        | StdType::TryFromCharError
         | StdType::Duration
         | StdType::ParseFloatError
         | StdType::ParseBoolError
@@ -441,6 +443,7 @@ pub(crate) fn replaceable(ty: &Type) -> bool {
         ty,
         Type::Std(
             StdType::Vec
+                | StdType::Formatter
                 | StdType::String
                 | StdType::Box
                 | StdType::HashMap
@@ -449,10 +452,24 @@ pub(crate) fn replaceable(ty: &Type) -> bool {
                 | StdType::BTreeMap
                 | StdType::BTreeSet
                 | StdType::BinaryHeap
-                | StdType::Context,
+                | StdType::PeekMut
+                | StdType::Context
+                | StdType::Waker
+                | StdType::Rc
+                | StdType::Cell
+                | StdType::RefCell
+                | StdType::Mutex
+                | StdType::RwLock
+                | StdType::Atomic
+                | StdType::DebugStruct
+                | StdType::DebugTuple
+                | StdType::DebugList
+                | StdType::DebugSet
+                | StdType::DebugMap,
             _
         )
-    )
+    ) || yielded(ty).is_some()
+        || runtime_future_output(ty).is_some()
 }
 
 /// Whether a mutable reference is the runtime object it refers to. Objects that cannot transfer

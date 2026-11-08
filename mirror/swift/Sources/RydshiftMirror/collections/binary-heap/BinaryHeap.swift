@@ -5,9 +5,9 @@
 /// construction is handed their impl.
 public final class BinaryHeap<T> {
     var data: Vec<T>
-    let le: (T, T, Location) throws(Panic) -> Swift.Bool
-    let ge: (T, T, Location) throws(Panic) -> Swift.Bool
-    let lt: (T, T, Location) throws(Panic) -> Swift.Bool
+    var le: (T, T, Location) throws(Panic) -> Swift.Bool
+    var ge: (T, T, Location) throws(Panic) -> Swift.Bool
+    var lt: (T, T, Location) throws(Panic) -> Swift.Bool
 
     /// The vector's elements, changed in place.
     public var values: [T] {
@@ -24,6 +24,18 @@ public final class BinaryHeap<T> {
         self.le = le
         self.ge = ge
         self.lt = lt
+    }
+
+    public func replace(with other: BinaryHeap<T>) -> BinaryHeap<T> {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: BinaryHeap<T>) {
+        Swift.swap(&data, &other.data)
+        Swift.swap(&le, &other.le)
+        Swift.swap(&ge, &other.ge)
+        Swift.swap(&lt, &other.lt)
     }
 
     /// `BinaryHeap::new`: an empty vector that grows by `growth`.
@@ -193,7 +205,7 @@ public final class BinaryHeap<T> {
     public func pop(_ dropElement: ((T) throws(Panic) -> Void)? = nil) throws(Panic) -> T? {
         guard var item = values.popLast() else { return nil }
         if !values.isEmpty {
-            swap(&item, &values[0])
+            Swift.swap(&item, &values[0])
             do {
                 try siftDownToBottom(0)
             } catch let panic {
@@ -278,7 +290,7 @@ public final class BinaryHeap<T> {
 
     /// `append`: the shorter heap's values added to the longer one's, which the result keeps.
     public func append(_ other: BinaryHeap<T>) throws(Panic) {
-        if values.count < other.values.count { swap(&data, &other.data) }
+        if values.count < other.values.count { Swift.swap(&data, &other.data) }
         let start = values.count
         try data.append(other.data)
         try rebuildTail(start)
@@ -323,6 +335,23 @@ extension BinaryHeap {
                 cloned.append(try Element.clone(element, at: StdLocations.current.collections.vecCloneElement))
             }
             return BinaryHeap(Vec(elements: cloned, growth: value.data.growth), value.le, value.ge, value.lt)
+        }
+
+        public static func cloneFrom(
+            _ value: inout BinaryHeap<T>, _ source: BinaryHeap<T>, at location: Location
+        ) throws(Panic) {
+            let common = Swift.min(value.data.elements.count, source.data.elements.count)
+            for index in 0..<common {
+                try Element.cloneFrom(
+                    &value.data.elements[index], source.data.elements[index], at: location)
+            }
+            if value.data.elements.count > common {
+                value.data.elements.removeLast(value.data.elements.count - common)
+            }
+            for index in common..<source.data.elements.count {
+                try value.data.push(try Element.clone(
+                    source.data.elements[index], at: StdLocations.current.collections.vecCloneElement))
+            }
         }
     }
 }

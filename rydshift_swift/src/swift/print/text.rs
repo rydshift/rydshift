@@ -164,8 +164,9 @@ pub(super) fn param_text(param: &Param) -> String {
         None => "_ ".to_owned(),
     };
     let inout = if param.inout { "inout " } else { "" };
-    // A function a parameter takes may be kept, as a Rust closure may be.
-    let escaping = if matches!(param.ty, Type::Function { .. }) {
+    // A function a parameter takes may be kept, as a Rust closure may be, unless its witness
+    // requires a nonescaping function.
+    let escaping = if param.escaping && matches!(param.ty, Type::Function { .. }) {
         "@escaping "
     } else {
         ""

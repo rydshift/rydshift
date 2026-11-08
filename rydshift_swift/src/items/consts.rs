@@ -416,6 +416,7 @@ impl<'ir> Lowering<'ir, '_> {
                 right: self.ty(ty, span)?,
             });
             declared.push(Param {
+                escaping: true,
                 label: None,
                 name,
                 ty: SwiftType::Metatype(Box::new(kind)),

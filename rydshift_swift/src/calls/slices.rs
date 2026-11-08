@@ -3,6 +3,7 @@
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::slice::SliceFunction;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -41,10 +42,11 @@ impl<'ir> Lowering<'ir, '_> {
             .first()
             .map(|receiver| receiver.ty.peel_references())
         else {
-            return self.module.unsupported(
-                Some(span),
-                &format!("the standard library's `slice::{function:?}` of this type"),
+            self.module.error(
+                span,
+                "rydshift: a resolved slice method has no slice receiver",
             );
+            return None;
         };
         let slices = || -> Option<SwiftExpression> {
             Some(SwiftExpression::TypeName(
@@ -242,6 +244,14 @@ impl<'ir> Lowering<'ir, '_> {
                     None => slice.member("getMut").call(vec![index]),
                 })
             }
+            SliceFunction::GetMut => {
+                let [slice, range] = arguments else {
+                    self.module
+                        .error(span, "rydshift: `get_mut` without the slice and the range");
+                    return None;
+                };
+                self.slice_got_mut(slice, range, span, out)
+            }
             // A size of zero panics.
             SliceFunction::Windows | SliceFunction::Chunks => {
                 let slices = slices()?;
@@ -280,12 +290,28 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(slices.member("isSortedBy").call(values).tried())
             }
             SliceFunction::IsSortedByKey => self.slice_sorted_by_key(call, arguments, span, out),
-            SliceFunction::Fill => self.slice_fill(arguments, element, span, out),
+            SliceFunction::Fill => self.slice_fill(call, arguments, element, span, out),
             SliceFunction::Repeat => self.slice_repeat(call, arguments, element, span, out),
-            SliceFunction::GetMut | SliceFunction::CloneFromSlice => self.module.unsupported(
-                Some(span),
-                &format!("the standard library's `slice::{function:?}`"),
-            ),
+            SliceFunction::CloneFromSlice => {
+                let Some(proof) = proof_of(&call.proofs, StdTrait::Clone) else {
+                    self.module.error(
+                        span,
+                        "rydshift: `clone_from_slice` without the `Clone` it clones by",
+                    );
+                    return None;
+                };
+                let method = if self.module.clones_from_by_default(proof) {
+                    "cloneFromSliceCloned"
+                } else {
+                    "cloneFromSlice"
+                };
+                let mut values = self.operands(arguments.iter(), out)?;
+                values.push(SwiftExpression::Metatype(
+                    self.module.witness_type(proof, span)?,
+                ));
+                values.extend(self.glue_drop(element, span)?);
+                Some(values.remove(0).member(method).call(values).tried())
+            }
         }
     }
 
@@ -315,13 +341,6 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             };
-            if let Searched::Key = searched
-                && self.module.has_glue(&proof.trait_ref.self_ty, span)?
-            {
-                return self
-                    .module
-                    .unsupported(Some(span), "a binary search by a key that has a destructor");
-            }
             Some(SwiftExpression::Metatype(
                 self.module.witness_type(proof, span)?,
             ))
@@ -332,6 +351,16 @@ impl<'ir> Lowering<'ir, '_> {
         let owned =
             self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
         values.extend(witness);
+        if let Searched::Key = searched {
+            let Some(proof) = proof_of(&call.proofs, StdTrait::Ord) else {
+                self.module.error(
+                    span,
+                    "rydshift: a binary search without the `Ord` it compares by",
+                );
+                return None;
+            };
+            values.extend(self.glue_drop(&proof.trait_ref.self_ty, span)?);
+        }
         let made = SwiftExpression::TypeName(slices)
             .member(method)
             .call(values)
@@ -363,10 +392,37 @@ impl<'ir> Lowering<'ir, '_> {
                     .tried(),
             );
         }
-        let Some(element) = concatenated_element(part) else {
-            return self
-                .module
-                .unsupported(Some(span), "`concat` of parts of this type");
+        let borrowing = proof_of(&call.proofs, StdTrait::View(ViewTrait::Borrow));
+        let borrowed = borrowing.and_then(|proof| proof.trait_ref.arguments.first());
+        if borrowed == Some(&Type::Str) {
+            let Some(borrowing) = borrowing else {
+                self.module.error(
+                    span,
+                    "rydshift: text concatenation without its `Borrow<str>` impl",
+                );
+                return None;
+            };
+            return Some(
+                Runtime::Str
+                    .value()
+                    .member("concatBorrowed")
+                    .call(vec![
+                        self.one(arguments, span, out)?,
+                        SwiftExpression::Metatype(self.module.witness_type(borrowing, span)?),
+                    ])
+                    .tried(),
+            );
+        }
+        let (element, borrowed_parts) = match (concatenated_element(part), borrowed) {
+            (Some(element), _) => (element, false),
+            (None, Some(Type::Slice(element))) => (element.as_ref(), true),
+            (None, Some(_) | None) => {
+                self.module.error(
+                    span,
+                    "rydshift: resolved slice concatenation has parts that do not borrow text or a slice",
+                );
+                return None;
+            }
         };
         let clone = proof_of(&call.proofs, StdTrait::Clone).or_else(|| {
             call.proofs
@@ -381,15 +437,28 @@ impl<'ir> Lowering<'ir, '_> {
         let witness = self.module.witness_type(clone, span)?;
         let dropping = self.glue_drop(element, span)?;
         let slices = Runtime::Slices.ty(vec![self.ty(part, span)?]);
-        let mut handed = vec![
-            self.one(arguments, span, out)?,
-            SwiftExpression::Metatype(witness),
-            self.vec_growth(call.layouts, span)?,
-        ];
+        let mut handed = vec![self.one(arguments, span, out)?];
+        let name = if borrowed_parts {
+            let Some(borrowing) = borrowing else {
+                self.module.error(
+                    span,
+                    "rydshift: slice concatenation without its `Borrow<[T]>` impl",
+                );
+                return None;
+            };
+            handed.push(SwiftExpression::Metatype(
+                self.module.witness_type(borrowing, span)?,
+            ));
+            "concatBorrowed"
+        } else {
+            "concat"
+        };
+        handed.push(SwiftExpression::Metatype(witness));
+        handed.push(self.vec_growth(call.layouts, span)?);
         handed.extend(dropping);
         Some(
             SwiftExpression::TypeName(slices)
-                .member("concat")
+                .member(name)
                 .call(handed)
                 .tried(),
         )

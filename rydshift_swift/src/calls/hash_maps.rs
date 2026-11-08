@@ -7,6 +7,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::{ArgumentLayout, LayoutSite};
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -89,14 +90,35 @@ impl<'ir> Lowering<'ir, '_> {
         let objects = hashed == Hashed::Map && held.is_some_and(changed_in_place);
         let called =
             |name: &str, handed: Vec<SwiftExpression>| receiver.clone().member(name).call(handed);
-        let unsupported = |lowering: &Self| {
-            lowering.module.unsupported(
-                Some(span),
-                &format!(
-                    "the standard library's `{:?}::{:?}`",
-                    method.kind, method.operation
-                ),
-            )
+        let borrowed = |lowering: &Self, value: Option<SwiftExpression>| {
+            let Some(value) = value else {
+                lowering.module.error(span, "rydshift: a borrowed collection query without its key");
+                return None;
+            };
+            let mut handed = vec![value];
+            handed.extend(
+                lowering
+                    .handed_witnesses(
+                        &call.proofs,
+                        &[
+                            StdTrait::View(ViewTrait::Borrow),
+                            StdTrait::Hash,
+                            StdTrait::PartialEq,
+                            StdTrait::BuildHasher,
+                        ],
+                        span,
+                    )?
+                    .into_iter()
+                    .map(SwiftExpression::Metatype),
+            );
+            Some(handed)
+        };
+        let unrelated = |lowering: &Self| {
+            lowering.module.error(
+                span,
+                "rydshift: the resolver handed hash collection lowering an unrelated operation",
+            );
+            None
         };
         // What a method that drops what the table holds is handed after its arguments.
         let dropping =
@@ -165,30 +187,28 @@ impl<'ir> Lowering<'ir, '_> {
                 handed.extend(values);
                 called("insert", dropping(self, handed)?).tried()
             }
-            (Hashed::Map | Hashed::Set, CollectionOperation::Get) => called(
-                "get",
-                vec![self.key_argument(values.next(), arguments, parts, span)?],
-            )
-            .tried(),
+            (Hashed::Map | Hashed::Set, CollectionOperation::Get) => {
+                called("getBorrowed", borrowed(self, values.next())?).tried()
+            }
             (Hashed::Map, CollectionOperation::GetMut) => {
-                let key = self.key_argument(values.next(), arguments, parts, span)?;
-                called(if objects { "get" } else { "getMut" }, vec![key]).tried()
+                called(
+                    if objects { "getBorrowed" } else { "getMutBorrowed" },
+                    borrowed(self, values.next())?,
+                )
+                .tried()
             }
             (Hashed::Map, CollectionOperation::ContainsKey) => {
-                let key = self.key_argument(values.next(), arguments, parts, span)?;
-                called("containsKey", vec![key]).tried()
+                called("containsKeyBorrowed", borrowed(self, values.next())?).tried()
             }
             (Hashed::Set, CollectionOperation::Contains) => {
-                let value = self.key_argument(values.next(), arguments, parts, span)?;
-                called("contains", vec![value]).tried()
+                called("containsBorrowed", borrowed(self, values.next())?).tried()
             }
             (Hashed::Map | Hashed::Set, CollectionOperation::Remove) => {
-                let key = self.key_argument(values.next(), arguments, parts, span)?;
-                called("remove", dropping(self, vec![key])?).tried()
+                let handed = borrowed(self, values.next())?;
+                called("removeBorrowed", dropping(self, handed)?).tried()
             }
             (Hashed::Map, CollectionOperation::RemoveEntry) => {
-                let key = self.key_argument(values.next(), arguments, parts, span)?;
-                called("removeEntry", vec![key]).tried()
+                called("removeEntryBorrowed", borrowed(self, values.next())?).tried()
             }
             (Hashed::Map, CollectionOperation::Entry) => {
                 called("entry", dropping(self, values.collect())?).tried()
@@ -278,7 +298,7 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::IntoSortedVec
                 | CollectionOperation::IntoVec
                 | CollectionOperation::ReserveExact,
-            ) => return unsupported(self),
+            ) => return unrelated(self),
         };
         self.dropping_owned_after_made(made, owned, output, span)
     }

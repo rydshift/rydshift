@@ -15,6 +15,20 @@ public struct MutRef<T> {
         get { read() }
         nonmutating set { write(newValue) }
     }
+
+    /// Replaces the referred-to value while keeping the reference's place stable.
+    public func replace(with other: T) -> T {
+        let previous = value
+        value = other
+        return previous
+    }
+
+    /// Exchanges the values of two referred-to places.
+    public func swap(with other: MutRef<T>) {
+        let previous = value
+        value = other.value
+        other.value = previous
+    }
 }
 
 extension MutRef {

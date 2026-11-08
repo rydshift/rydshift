@@ -11,6 +11,7 @@ use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::plain::{Holds, plain};
 use super::threads::threaded;
 use super::{changed_in_place, float, integer, parameter, runtime_future_output, stepped, yielded};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
@@ -92,6 +93,18 @@ impl SwiftCodegen<'_> {
                 }
             }
             Type::Parameter(id) => {
+                let try_fold = self.try_fold.borrow().clone();
+                if let Some((result, accumulated)) = try_fold
+                    && result == *id
+                {
+                    return Some(Runtime::Flow.ty(vec![
+                        self.swift_type(&accumulated, span)?,
+                        SwiftType::Named {
+                            path: vec![parameter(id)],
+                            arguments: Vec::new(),
+                        },
+                    ]));
+                }
                 // A parameter bound by a trait a closure meets is the function type it spells.
                 let erased = self
                     .erased
@@ -126,7 +139,10 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Waker, _) => Runtime::Waker.ty(Vec::new()),
             Type::Std(StdType::Pin, arguments) => match arguments.first() {
                 Some(pinned) => self.swift_type(pinned, span)?,
-                None => return self.unsupported(span, "a pin of nothing"),
+                None => {
+                    self.error_at(span, "rydshift: a resolved `Pin` has no pinned type");
+                    return None;
+                }
             },
             Type::Std(StdType::Formatter, _) => Runtime::Formatter.ty(Vec::new()),
             Type::Std(StdType::String, _) => Runtime::RustString.ty(Vec::new()),
@@ -152,86 +168,13 @@ impl SwiftCodegen<'_> {
                 .take(1)
                 .map(|argument| self.swift_type(argument, span))
                 .collect::<Option<_>>()?),
-            Type::Std(StdType::FmtError, _) => Runtime::FmtError.ty(Vec::new()),
-            Type::Std(StdType::TryFromIntError, _) => Runtime::TryFromIntError.ty(Vec::new()),
-            Type::Std(StdType::TryFromCharError, _) => Runtime::TryFromCharError.ty(Vec::new()),
-            Type::Std(StdType::ParseIntError, _) => Runtime::ParseIntError.ty(Vec::new()),
-            Type::Std(StdType::BorrowError, _) => Runtime::BorrowError.ty(Vec::new()),
-            Type::Std(StdType::BorrowMutError, _) => Runtime::BorrowMutError.ty(Vec::new()),
-            Type::Std(StdType::ParseFloatError, _) => Runtime::ParseFloatError.ty(Vec::new()),
-            Type::Std(StdType::ParseBoolError, _) => Runtime::ParseBoolError.ty(Vec::new()),
-            Type::Std(StdType::ParseCharError, _) => Runtime::ParseCharError.ty(Vec::new()),
-            Type::Std(StdType::CharTryFromError, _) => Runtime::CharTryFromError.ty(Vec::new()),
-            Type::Std(StdType::Ordering, _) => Runtime::Ordering.ty(Vec::new()),
             Type::Std(StdType::IoErrorKind, _) => SwiftType::named("Swift", &["String"]),
-            Type::Std(StdType::Duration, _) => Runtime::RustDuration.ty(Vec::new()),
-            Type::Std(StdType::TypeId, _) => Runtime::TypeId.ty(Vec::new()),
-            Type::Std(StdType::Layout, _) => Runtime::RustLayout.ty(Vec::new()),
-            Type::Std(StdType::Rc, arguments) => Runtime::Rc.ty(self.swift_types(arguments, span)?),
-            Type::Std(StdType::Weak, arguments) => {
-                Runtime::Weak.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::Cell, arguments) => {
-                Runtime::Cell.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::RefCell, arguments) => {
-                Runtime::RefCell.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::Ref, arguments) => {
-                Runtime::Ref.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::RefMut, arguments) => {
-                Runtime::RefMut.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::Mutex, arguments) => {
-                Runtime::Mutex.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::MutexGuard, arguments) => {
-                Runtime::MutexGuard.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::RwLock, arguments) => {
-                Runtime::RwLock.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::RwLockReadGuard, arguments) => {
-                Runtime::RwLockReadGuard.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::RwLockWriteGuard, arguments) => {
-                Runtime::RwLockWriteGuard.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::PoisonError, arguments) => {
-                Runtime::PoisonError.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::TryLockError, arguments) => {
-                Runtime::TryLockError.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::Instant, _) => Runtime::Instant.ty(Vec::new()),
-            Type::Std(StdType::SystemTime, _) => Runtime::SystemTime.ty(Vec::new()),
-            Type::Std(StdType::SystemTimeError, _) => Runtime::SystemTimeError.ty(Vec::new()),
-            Type::Std(StdType::DefaultHasher, _) => Runtime::DefaultHasher.ty(Vec::new()),
-            Type::Std(StdType::RandomState, _) => Runtime::RandomState.ty(Vec::new()),
-            Type::Std(StdType::BuildHasherDefault, arguments) => {
-                Runtime::BuildHasherDefault.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::HashMap, arguments) => {
-                Runtime::HashMap.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::HashSet, arguments) => {
-                Runtime::HashSet.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::VecDeque, arguments) => {
-                Runtime::VecDeque.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::BTreeMap, arguments) => {
-                Runtime::BTreeMap.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::BTreeSet, arguments) => {
-                Runtime::BTreeSet.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::BinaryHeap, arguments) => {
-                Runtime::BinaryHeap.ty(self.swift_types(arguments, span)?)
-            }
-            Type::Std(StdType::PeekMut, arguments) => {
-                Runtime::PeekMut.ty(self.swift_types(arguments, span)?)
+            // A type of the runtime's of the same name, generic at what it holds or at nothing.
+            Type::Std(std_type, arguments) if let Some((runtime, holds)) = plain(*std_type) => {
+                runtime.ty(match holds {
+                    Holds::Arguments => self.swift_types(arguments, span)?,
+                    Holds::Nothing => Vec::new(),
+                })
             }
             Type::Std(
                 StdType::BTreeEntry(
@@ -243,13 +186,36 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::NonZero | StdType::Wrapping | StdType::Saturating, held) => {
                 match held.first() {
                     Some(integer) => self.swift_type(integer, span)?,
-                    None => return self.unsupported(span, "an integer's wrapper of nothing"),
+                    None => {
+                        self.error_at(
+                            span,
+                            "rydshift: a resolved integer wrapper has no integer type",
+                        );
+                        return None;
+                    }
                 }
             }
+            // A `MaybeUninit` holds its value once one is written into it.
+            Type::Std(StdType::MaybeUninit, held) => match held.first() {
+                Some(inner) => SwiftType::Named {
+                    path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                    arguments: vec![self.swift_type(inner, span)?],
+                },
+                None => {
+                    self.error_at(span, "rydshift: a resolved `MaybeUninit` has no value type");
+                    return None;
+                }
+            },
             // A `ManuallyDrop` is the value it holds, which nothing drops unless the program does.
             Type::Std(StdType::ManuallyDrop, held) => match held.first() {
                 Some(inner) => self.swift_type(inner, span)?,
-                None => return self.unsupported(span, "a `ManuallyDrop` of nothing"),
+                None => {
+                    self.error_at(
+                        span,
+                        "rydshift: a resolved `ManuallyDrop` has no value type",
+                    );
+                    return None;
+                }
             },
             Type::Std(StdType::ExitCode, _) => Runtime::ExitCode.ty(Vec::new()),
             Type::Std(StdType::Alignment, _) => Runtime::Alignment.ty(Vec::new()),
@@ -325,15 +291,8 @@ impl SwiftCodegen<'_> {
             // A failed comparison's kind is the comparison, as its message writes it.
             Type::Std(StdType::AssertKind, _) => SwiftType::named("Swift", &["StaticString"]),
             // A range of integers or `char`s is the runtime's iterator, and of anything else a
-            // value. Generic code cannot tell which a parameter's would be.
-            Type::Std(StdType::Range | StdType::RangeInclusive | StdType::RangeFrom, arguments)
-                if let [Type::Parameter(_) | Type::Projection { .. }] = arguments.as_slice() =>
-            {
-                return self.unsupported(
-                    span,
-                    "a range of a type parameter, which the runtime holds otherwise for integers and `char`s",
-                );
-            }
+            // value. A range written in generic code is the value form because its type cannot
+            // be stepped without the concrete type's `Step` implementation.
             Type::Std(StdType::Range, arguments)
                 if let [bound] = arguments.as_slice()
                     && stepped(bound) =>
@@ -463,8 +422,14 @@ impl SwiftCodegen<'_> {
                 function
             }
             Type::TraitObject(object) => self.trait_object_type(object, span)?,
-            Type::Std(std_type, _) => {
-                return self.unsupported(span, &format!("the standard library's `{std_type:?}`"));
+            // Every other standard type is an iterator or a type of the threads' above, which
+            // each is once the driver resolves its type arguments.
+            Type::Std(_, _) => {
+                self.error_at(
+                    span,
+                    "rydshift: a standard type resolved without the type arguments it is written of",
+                );
+                return None;
             }
             Type::Host(host) => match &**host {
                 HostType::Swift(host) => self.swift_host_type(host, span)?,

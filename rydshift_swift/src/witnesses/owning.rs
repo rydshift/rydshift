@@ -24,7 +24,7 @@ impl SwiftCodegen<'_> {
         }) else {
             self.error(
                 span,
-                "rydshift: the standard library's `ToString` proof without its `Display` proof",
+                "rydshift: a standard `ToString` witness has no nested `Display` proof",
             );
             return None;
         };

@@ -44,6 +44,11 @@ extension Str {
         return nil
     }
 
+    /// `str::find` of a character set: where the first character in the set starts.
+    public func find(_ pattern: ArraySlice<Unicode.Scalar>) throws(Panic) -> Swift.UInt? {
+        try find { (character: Unicode.Scalar) in pattern.contains(character) }
+    }
+
     /// `str::rfind` of a `char`: where its last occurrence starts, as `CharSearcher` finds the
     /// last byte of its UTF-8 from the back and compares the rest.
     public func rfind(_ pattern: Unicode.Scalar) -> Swift.UInt? {
@@ -66,9 +71,18 @@ extension Str {
         return nil
     }
 
+    /// `str::rfind` of a character set: where the last character in the set starts.
+    public func rfind(_ pattern: ArraySlice<Unicode.Scalar>) throws(Panic) -> Swift.UInt? {
+        try rfind { (character: Unicode.Scalar) in pattern.contains(character) }
+    }
+
     /// `str::contains` of a closure: whether it holds of a `char`, each handed to it from the
     /// front until one it holds of.
     public func contains(_ pattern: (Unicode.Scalar) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool {
+        try find(pattern) != nil
+    }
+
+    public func contains(_ pattern: ArraySlice<Unicode.Scalar>) throws(Panic) -> Swift.Bool {
         try find(pattern) != nil
     }
 
@@ -79,10 +93,18 @@ extension Str {
         return try pattern(first)
     }
 
+    public func startsWith(_ pattern: ArraySlice<Unicode.Scalar>) throws(Panic) -> Swift.Bool {
+        try startsWith { (character: Unicode.Scalar) in pattern.contains(character) }
+    }
+
     /// `str::ends_with` of a closure: whether it holds of the last `char`.
     public func endsWith(_ pattern: (Unicode.Scalar) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool {
         guard let last = try Chars(self).nextBack() else { return false }
         return try pattern(last)
+    }
+
+    public func endsWith(_ pattern: ArraySlice<Unicode.Scalar>) throws(Panic) -> Swift.Bool {
+        try endsWith { (character: Unicode.Scalar) in pattern.contains(character) }
     }
 
     /// `str::strip_prefix` of a closure: the text after the first `char`, where it holds of it.
@@ -91,9 +113,17 @@ extension Str {
         return Str(bytes: bytes.dropFirst(Char.utf8(first).count))
     }
 
+    public func stripPrefix(_ pattern: ArraySlice<Unicode.Scalar>) throws(Panic) -> Str? {
+        try stripPrefix { (character: Unicode.Scalar) in pattern.contains(character) }
+    }
+
     /// `str::strip_suffix` of a closure: the text before the last `char`, where it holds of it.
     public func stripSuffix(_ pattern: (Unicode.Scalar) throws(Panic) -> Swift.Bool) throws(Panic) -> Str? {
         guard let last = try Chars(self).nextBack(), try pattern(last) else { return nil }
         return Str(bytes: bytes.dropLast(Char.utf8(last).count))
+    }
+
+    public func stripSuffix(_ pattern: ArraySlice<Unicode.Scalar>) throws(Panic) -> Str? {
+        try stripSuffix { (character: Unicode.Scalar) in pattern.contains(character) }
     }
 }

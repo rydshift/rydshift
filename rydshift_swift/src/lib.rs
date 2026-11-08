@@ -40,6 +40,7 @@ use rydshift_ir::item::Item;
 use rydshift_ir::plugin::Islands;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::translation::Panics;
+use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, Module};
 use swift::{Declaration, File};
 
@@ -157,6 +158,8 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// Type parameters renamed within a witness or protocol so they do not hide an associated
     /// type or a generated protocol member.
     pub(crate) renamed: RefCell<Vec<(rydshift_ir::generics::GenericParamId, String)>>,
+    /// The result parameter and accumulated type of an `Iterator::try_fold` override.
+    pub(crate) try_fold: RefCell<Option<(rydshift_ir::generics::GenericParamId, Type)>>,
     /// The bounds of the item being generated, by the index its witness is named by, which a
     /// projection of one of them reads its witness's associated type through.
     pub(crate) bounds: RefCell<Vec<(usize, rydshift_ir::generics::TraitRef)>>,
@@ -229,6 +232,7 @@ impl<'ir> SwiftCodegen<'ir> {
             self_bound: Cell::new(None),
             erased: RefCell::new(Vec::new()),
             renamed: RefCell::new(Vec::new()),
+            try_fold: RefCell::new(None),
             bounds: RefCell::new(Vec::new()),
             dropping: RefCell::new(Vec::new()),
             projected: RefCell::new(Vec::new()),

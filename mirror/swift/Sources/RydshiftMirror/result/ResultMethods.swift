@@ -226,4 +226,34 @@ extension MutRef {
                     get: { self.value.errValue }, set: { (written: Failure) in self.value = .err(written) }))
         }
     }
+
+    /// `Result::as_mut` where both variants hold reference-like runtime objects.
+    public func asMutObjects<Held, Failure>() -> RustResult<Held, Failure>
+    where T == RustResult<Held, Failure> {
+        value
+    }
+
+    /// `Result::as_mut` where only `Ok` holds a reference-like runtime object.
+    public func asMutOkObject<Held, Failure>() -> RustResult<Held, MutRef<Failure>>
+    where T == RustResult<Held, Failure> {
+        switch value {
+        case .ok(let held): return .ok(held)
+        case .err:
+            return .err(MutRef<Failure>(
+                get: { self.value.errValue },
+                set: { (written: Failure) in self.value = .err(written) }))
+        }
+    }
+
+    /// `Result::as_mut` where only `Err` holds a reference-like runtime object.
+    public func asMutErrObject<Held, Failure>() -> RustResult<MutRef<Held>, Failure>
+    where T == RustResult<Held, Failure> {
+        switch value {
+        case .ok:
+            return .ok(MutRef<Held>(
+                get: { self.value.okValue },
+                set: { (written: Held) in self.value = .ok(written) }))
+        case .err(let failure): return .err(failure)
+        }
+    }
 }

@@ -5,14 +5,14 @@ import type { Ordering } from "../../../cmp/index.ts";
 import { type Handle, type Node, at, child, len } from "./node.ts";
 
 /** How a key sought compares with a stored one: `compare(sought, stored)`. */
-export type Compare<K> = (sought: K, stored: K) => Ordering;
+export type Compare<Q, K = Q> = (sought: Q, stored: K) => Ordering;
 
 /** How a borrowed key sought compares with a stored key of another type. */
 export type BorrowedCompare<Q, K> = (sought: Q, stored: K) => Ordering;
 
 type Index = { found: boolean; index: number };
 
-function findKeyIndex<K, V>(node: Node<K, V>, key: K, compare: Compare<K>, start: number): Index {
+function findKeyIndex<K, V, Q>(node: Node<K, V>, key: Q, compare: Compare<Q, K>, start: number): Index {
   for (let index = start; index < len(node); index += 1) {
     const ordering = compare(key, at(node.keys, index));
     if (ordering === "Equal") return { found: true, index };
@@ -38,13 +38,13 @@ function findBorrowedKeyIndex<K, V, Q>(
 export type SearchResult<K, V> = { found: true; kv: Handle<K, V> } | { found: false; edge: Handle<K, V> };
 
 /** The pair of `key` in `node`, or the edge to go down. */
-export function searchNode<K, V>(node: Node<K, V>, key: K, compare: Compare<K>): SearchResult<K, V> {
+export function searchNode<K, V, Q>(node: Node<K, V>, key: Q, compare: Compare<Q, K>): SearchResult<K, V> {
   const { found, index } = findKeyIndex(node, key, compare, 0);
   return found ? { found, kv: { node, index } } : { found, edge: { node, index } };
 }
 
 /** The pair of `key` in the tree under `node`, or the leaf edge where it would go. */
-export function searchTree<K, V>(node: Node<K, V>, key: K, compare: Compare<K>): SearchResult<K, V> {
+export function searchTree<K, V, Q>(node: Node<K, V>, key: Q, compare: Compare<Q, K>): SearchResult<K, V> {
   let current = node;
   for (;;) {
     const result = searchNode(current, key, compare);

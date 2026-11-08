@@ -255,6 +255,13 @@ impl SwiftCodegen<'_> {
             | Type::TraitObject(_)
             | Type::Host(_) => false,
         }
+    /// Whether a type parameter erased as a function takes caller locations.
+    pub(crate) fn erased_is_located(&self, param: &GenericParamId) -> bool {
+        self.erased
+            .borrow()
+            .iter()
+            .find(|erased| erased.param == *param)
+            .is_some_and(|erased| erased.located)
     }
 
     /// Whether a value of `ty` is the runtime's `Owning`: a closure that owns a value with glue,

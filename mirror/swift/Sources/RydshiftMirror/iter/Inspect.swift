@@ -1,7 +1,7 @@
 /// `inspect`: runs its closure before it gives each item.
 public final class InspectIter<Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlace: VecBuffer? { source.inPlace }
+    override var inPlaceImpl: VecBuffer? { source.inPlace }
 
     let source: Iter<Item>
     let inspector: (Item) throws(Panic) -> Void
@@ -19,28 +19,28 @@ public final class InspectIter<Item>: Iter<Item> {
         self.remaking = remaking
     }
 
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
             if let remaking { try remaking.drop() } else { try dropClosure() }
         }
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         guard let value = try source.next() else { return nil }
         try source.guarding(value) { () throws(Panic) in try inspector(value) }
         return value
     }
 
-    override public func nextBack() throws(Panic) -> Item? {
+    override func nextBackImpl() throws(Panic) -> Item? {
         guard let value = try source.nextBack() else { return nil }
         try source.guarding(value) { () throws(Panic) in try inspector(value) }
         return value
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint { try source.sizeHint() }
-    override public func len() throws(Panic) -> Swift.UInt { try source.len() }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { try source.sizeHint() }
+    override func lenImpl() throws(Panic) -> Swift.UInt { try source.len() }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         try source.fold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) in
@@ -49,7 +49,7 @@ public final class InspectIter<Item>: Iter<Item> {
         }
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         try source.rfold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) in
@@ -58,7 +58,7 @@ public final class InspectIter<Item>: Iter<Item> {
         }
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try source.tryFold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) in
@@ -67,7 +67,7 @@ public final class InspectIter<Item>: Iter<Item> {
         }
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try source.tryRfold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) in

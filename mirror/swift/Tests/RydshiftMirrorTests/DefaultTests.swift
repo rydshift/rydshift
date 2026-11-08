@@ -71,6 +71,7 @@ private enum FourBytes: SortLayoutKind {
 @Test(.stdLocations) func emptyTextAndSlicesAreTheDefaults() throws {
     #expect(try Str.Default.default() == Str(""))
     #expect(try Slices<Int32>.Default.default().isEmpty)
+    #expect(try Tuple1<RustString>.Default<RustString.Default>.default()._0.bytes.isEmpty)
 }
 
 @Test(.stdLocations) func aDefaultRangeIsEmptyAtZero() throws {

@@ -145,4 +145,45 @@ extension Char {
             return .ok(())
         }
     }
+
+    static func debugCaseMapping(
+        _ value: Elements<Unicode.Scalar>, _ formatter: Formatter, _ name: Str
+    ) -> FmtResult {
+        let remaining = DynDebug { (inner: Formatter) in
+            let list = inner.debugList()
+            for character in value.elements[value.front..<value.back] {
+                list.entry(DynDebug { (field: Formatter) in
+                    Char.Debug.fmt(character, field)
+                })
+            }
+            return list.finish()
+        }
+        let into = DynDebug { (inner: Formatter) in
+            Formatter.debugTuple(inner, Str("IntoIter"), [remaining])
+        }
+        let mapping = DynDebug { (inner: Formatter) in
+            Formatter.debugTuple(inner, Str("CaseMappingIter"), [into])
+        }
+        return Formatter.debugTuple(formatter, name, [mapping])
+    }
+
+    public enum ToUppercaseDebug: DebugWitness {
+        public typealias Value = Elements<Unicode.Scalar>
+
+        public static func fmt(
+            _ value: Value, _ formatter: Formatter
+        ) -> FmtResult {
+            Char.debugCaseMapping(value, formatter, Str("ToUppercase"))
+        }
+    }
+
+    public enum ToLowercaseDebug: DebugWitness {
+        public typealias Value = Elements<Unicode.Scalar>
+
+        public static func fmt(
+            _ value: Value, _ formatter: Formatter
+        ) -> FmtResult {
+            Char.debugCaseMapping(value, formatter, Str("ToLowercase"))
+        }
+    }
 }

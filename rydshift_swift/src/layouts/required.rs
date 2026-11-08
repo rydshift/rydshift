@@ -68,6 +68,7 @@ impl SwiftCodegen<'_> {
                 conforms: Some(Wanted::from(*must).kind()),
             });
             params.push(Param {
+                escaping: true,
                 label: None,
                 name: required_parameter(index),
                 ty: Type::Metatype(Box::new(required_kind_parameter(index))),

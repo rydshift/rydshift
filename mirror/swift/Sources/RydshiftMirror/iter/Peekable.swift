@@ -9,7 +9,7 @@ public final class Peekable<Item>: Iter<Item> {
     }
 
     /// The drop: the source, then what it peeked at, as Rust's fields drop.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         let held = peeked
         peeked = nil
         try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
@@ -31,7 +31,7 @@ public final class Peekable<Item>: Iter<Item> {
         return held
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         guard let held = taken() else { return try source.next() }
         return held
     }
@@ -55,7 +55,7 @@ public final class Peekable<Item>: Iter<Item> {
         }
     }
 
-    override public func count() throws(Panic) -> Swift.UInt {
+    override func countImpl() throws(Panic) -> Swift.UInt {
         switch taken() {
         case .some(.none): return 0
         // The item it peeked at is dropped once the source is counted, as Rust's `match` drops it.
@@ -67,7 +67,7 @@ public final class Peekable<Item>: Iter<Item> {
         }
     }
 
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> Item? {
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
         switch taken() {
         case .some(.none): return nil
         case .some(.some(let held)):
@@ -77,7 +77,7 @@ public final class Peekable<Item>: Iter<Item> {
         }
     }
 
-    override public func last() throws(Panic) -> Item? {
+    override func lastImpl() throws(Panic) -> Item? {
         let held: Item?
         switch taken() {
         case .some(.none): return nil
@@ -98,7 +98,7 @@ public final class Peekable<Item>: Iter<Item> {
         return last
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         let held: Swift.UInt
         switch peeked {
         case .some(.none): return (0, 0)
@@ -109,9 +109,9 @@ public final class Peekable<Item>: Iter<Item> {
         return (saturatingAdd(lower, held), upper.flatMap { (bound: Swift.UInt) in checkedAdd(bound, held) })
     }
 
-    override public var trustedLen: Swift.Bool { source.trustedLen }
+    override var trustedLenImpl: Swift.Bool { source.trustedLen }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         var accumulated = initial
@@ -127,7 +127,7 @@ public final class Peekable<Item>: Iter<Item> {
         return try source.tryFold(accumulated, folder)
     }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         var accumulated = initial
@@ -141,7 +141,7 @@ public final class Peekable<Item>: Iter<Item> {
 
     /// As Rust's: the peeked item comes last from the back, and once it is given the end it
     /// stands for stays.
-    override public func nextBack() throws(Panic) -> Item? {
+    override func nextBackImpl() throws(Panic) -> Item? {
         switch peeked {
         case .some(.some(let held)):
             if let value = try source.nextBack() { return value }
@@ -152,7 +152,7 @@ public final class Peekable<Item>: Iter<Item> {
         }
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         switch taken() {
@@ -168,7 +168,7 @@ public final class Peekable<Item>: Iter<Item> {
         }
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         switch peeked {

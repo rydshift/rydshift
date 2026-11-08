@@ -239,6 +239,26 @@ pub struct Proof {
     pub layouts: Option<LayoutSite>,
 }
 
+impl Proof {
+    /// The `Clone` a conversion of the standard library's this proves clones what it borrows by:
+    /// a bound of the `From` impl it selects, of the `From` an `Into` holds, or of the `ToOwned`
+    /// by which a `Cow` owns what it borrows.
+    pub fn conversion_clone(&self) -> Option<&Proof> {
+        self.nested.iter().find_map(|nested| {
+            if nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone) {
+                Some(nested)
+            } else if [StdTrait::From, StdTrait::ToOwned]
+                .into_iter()
+                .any(|trait_id| nested.trait_ref.trait_id == TraitId::Std(trait_id))
+            {
+                nested.conversion_clone()
+            } else {
+                None
+            }
+        })
+    }
+}
+
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum ProofSource {
     Local(SymbolId),

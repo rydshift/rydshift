@@ -151,18 +151,18 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
         MutRef(get: { self.iterator }, set: { written in self.iterator = written })
     }
 
-    override public func next() throws(Panic) -> Witness.Item? { try Witness.next(place) }
-    override public func sizeHint() throws(Panic) -> SizeHint { try Witness.sizeHint(iterator) }
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
-    override public func count() throws(Panic) -> Swift.UInt { try Witness.count(iterator) }
-    override public func last() throws(Panic) -> Witness.Item? { try Witness.last(iterator) }
-    override public func count(at location: Location) throws(Panic) -> Swift.UInt {
+    override func nextImpl() throws(Panic) -> Witness.Item? { try Witness.next(place) }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { try Witness.sizeHint(iterator) }
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
+    override func countImpl() throws(Panic) -> Swift.UInt { try Witness.count(iterator) }
+    override func lastImpl() throws(Panic) -> Witness.Item? { try Witness.last(iterator) }
+    override func countImpl(at location: Location) throws(Panic) -> Swift.UInt {
         try Witness.count(iterator, at: location)
     }
-    override public func last(at location: Location) throws(Panic) -> Witness.Item? {
+    override func lastImpl(at location: Location) throws(Panic) -> Witness.Item? {
         try Witness.last(iterator, at: location)
     }
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         try withoutActuallyEscaping(folder) {
@@ -170,12 +170,12 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
             try Witness.fold(iterator, initial, Owning(escaped, drop: nil))
         }
     }
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try Witness.tryFold(place, initial, folder)
     }
-    override public func forEach(_ visitor: (Witness.Item) throws(Panic) -> Void) throws(Panic) {
+    override func forEachImpl(_ visitor: (Witness.Item) throws(Panic) -> Void) throws(Panic) {
         try withoutActuallyEscaping(visitor) {
             (escaped: @escaping (Witness.Item) throws(Panic) -> Void) throws(Panic) -> Void in
             try Witness.forEach(iterator, Owning(escaped, drop: nil))
@@ -193,10 +193,10 @@ public final class Borrowed<Witness: IteratorWitness>: Iter<Witness.Item> {
         self.place = place
     }
 
-    override public func next() throws(Panic) -> Witness.Item? { try Witness.next(place) }
-    override public func sizeHint() throws(Panic) -> SizeHint { try Witness.sizeHint(place.value) }
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
-    override public func fold<Accumulated>(
+    override func nextImpl() throws(Panic) -> Witness.Item? { try Witness.next(place) }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { try Witness.sizeHint(place.value) }
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         folded(try Witness.tryFold(place, initial) {
@@ -204,7 +204,7 @@ public final class Borrowed<Witness: IteratorWitness>: Iter<Witness.Item> {
             .proceed(try folder(accumulated, item))
         })
     }
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try Witness.tryFold(place, initial, folder)

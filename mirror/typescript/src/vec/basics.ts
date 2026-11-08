@@ -7,7 +7,8 @@ import { FORMATTED, panic, unwinding, withCleanup } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import { cloneEach, dropEach } from "./element.ts";
-import { type ArrayIter, isPresent, Iter, type SpliceIter } from "../iter/iter.ts";
+import { type ArrayIter, ByRefIter, isPresent, Iter, type SpliceIter } from "../iter/iter.ts";
+import { collectVec } from "../iter/collect.ts";
 import { bufferOf, capacityOverflow, full, grownByOne, layoutOf, made, moved, reserved } from "./capacity.ts";
 import { consume } from "../iter/consume.ts";
 import {
@@ -294,7 +295,60 @@ export function splice<T>(
 ): SpliceIter<T> {
   const [start, end] = sliceRange(range, values.length, stdLocations().collections.vecDrainRange);
   const removed = values.splice(start, end - start);
-  return spliceIter(values, start, removed, replacements, dropValue);
+  return spliceIter(removed, () => placeSpliced(values, start, end - start, replacements, dropValue), dropValue);
+}
+
+/**
+ * `Splice::drop` once the drained elements are gone: the replacements put into the places they
+ * left, then into as many more as the replacements' hint says are left, reserved as `move_tail`
+ * reserves them, then the rest gathered and put in at once; past the end as `extend` puts them.
+ * A panic leaves what was placed, and drops the replacements as it unwinds.
+ */
+function placeSpliced<T>(
+  values: T[],
+  start: number,
+  taken: number,
+  replacements: Iterable<T>,
+  dropValue?: (value: T) => void,
+): undefined {
+  const replacing = replacements instanceof Iter ? replacements : of(Array.from(replacements));
+  let position = start;
+  let gap = taken;
+  const fill = (): boolean => {
+    while (gap > 0) {
+      const item = replacing.next();
+      if (!isPresent(item)) return false;
+      values.splice(position, 0, unwrapSome(item));
+      position += 1;
+      gap -= 1;
+    }
+    return true;
+  };
+  const moveTail = (additional: number): undefined => {
+    reserved(values, additional);
+    gap = additional;
+    return undefined;
+  };
+  try {
+    if (position === values.length) {
+      extend(values, new ByRefIter(replacing));
+    } else if (fill()) {
+      const lower = replacing.sizeHint()[0];
+      if (lower > 0) moveTail(lower);
+      if (lower === 0 || fill()) {
+        const collected = collectVec(new ByRefIter(replacing), dropValue, layoutOf(values));
+        if (collected.length > 0) {
+          moveTail(collected.length);
+          values.splice(position, 0, ...collected);
+        }
+      }
+    }
+  } catch (error) {
+    unwinding(error, () => replacing.drop());
+    throw error;
+  }
+  replacing.drop();
+  return undefined;
 }
 
 export function splitOff<T>(values: T[], atIndex: number, at?: Location): T[] {
@@ -391,10 +445,15 @@ export function fromFn<T>(count: number, make: (index: number) => T, dropValue?:
   return values;
 }
 
-/** The elements cloned in order; a clone that panics drops the clones already made. */
-export function toVec<T>(values: Slice<T>, clone?: Clone<T>, dropValue?: (value: T) => void): T[] {
+/** The elements cloned in order, each clone called at `site`; a clone that panics drops the clones already made. */
+export function toVec<T>(
+  values: Slice<T>,
+  clone?: Clone<T>,
+  dropValue?: (value: T) => void,
+  site: Location = stdLocations().collections.vecCloneElement,
+): T[] {
   const array = arrayOf(values);
-  return clone === undefined ? [...array] : cloneEach(array, (value) => clone.clone(value, stdLocations().collections.vecExtendWithClone), dropValue);
+  return clone === undefined ? [...array] : cloneEach(array, (value) => clone.clone(value, site), dropValue);
 }
 
 export function repeat<T>(

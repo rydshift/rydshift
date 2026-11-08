@@ -15,6 +15,17 @@ func plain(_ text: Str?) -> Swift.String? {
     #expect(plain(str("été").stripSuffix(str(""))) == "été")
 }
 
+@Test(.stdLocations) func textIsSearchedByASetOfCharacters() throws {
+    let choices: ArraySlice<Unicode.Scalar> = ["b", "é"]
+    #expect(try str("aébc").find(choices) == 1)
+    #expect(try str("aébc").rfind(choices) == 3)
+    #expect(try str("aébc").contains(choices))
+    #expect(!(try str("aébc").startsWith(choices)))
+    #expect(try str("aéb").endsWith(choices))
+    #expect(plain(try str("ébc").stripPrefix(choices)) == "bc")
+    #expect(plain(try str("ab").stripSuffix(choices)) == "a")
+}
+
 @Test(.stdLocations) func textIsInsertedWhereACharStarts() throws {
     #expect(str("é").isCharBoundary(0))
     #expect(!str("é").isCharBoundary(1))
@@ -144,6 +155,8 @@ func allPlaced(_ indices: CharIndices) throws -> [Swift.String?] {
     #expect(try plain(Str.join(words, str(", "))) == "a, é, ")
     let owned: ArraySlice<RustString> = [RustString(str("x")), RustString(str("y"))]
     #expect(try plain(Str.join(owned, str(""))) == "xy")
+    #expect(try plain(Str.joinBorrowed(owned, str("/"), RustString.AsStr.self)) == "x/y")
+    #expect(try plain(Str.concatBorrowed(owned, RustString.AsStr.self)) == "xy")
     #expect(try plain(Str.join(ArraySlice<Str>(), str("-"))) == "")
     let single: ArraySlice<Str> = [str("one")]
     #expect(try plain(Str.join(single, str("-"))) == "one")

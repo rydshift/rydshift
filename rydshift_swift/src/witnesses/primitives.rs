@@ -45,10 +45,13 @@ impl SwiftCodegen<'_> {
                 Runtime::Ordered,
                 vec![self.swift_type(ty, Some(span))?],
             )),
-            Witnessed::PartialOrd | Witnessed::Ord => self.unsupported(
-                Some(span),
-                &format!("the standard library's `{}` of this type", witnessed.name()),
-            ),
+            Witnessed::PartialOrd | Witnessed::Ord => {
+                self.error(
+                    span,
+                    "rydshift: a primitive without an ordering impl reached its ordering witness",
+                );
+                None
+            }
             // A unit, which Swift does not compare, is equal to every other.
             Witnessed::PartialEq if runtime == Runtime::Unit => {
                 Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
@@ -60,10 +63,13 @@ impl SwiftCodegen<'_> {
             Witnessed::Hash => {
                 Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
             }
-            Witnessed::Format(_) | Witnessed::Hasher => self.unsupported(
-                Some(span),
-                &format!("the standard library's `{}` of this type", witnessed.name()),
-            ),
+            Witnessed::Format(_) | Witnessed::Hasher => {
+                self.error(
+                    span,
+                    "rydshift: a primitive without this formatting or `Hasher` impl reached its witness",
+                );
+                None
+            }
         }
     }
 }

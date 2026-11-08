@@ -9,7 +9,6 @@ public final class HashMap<K, V, S> {
     /// `PartialEq::eq` of two keys.
     var keyEq: (K, K, Location) throws(Panic) -> Swift.Bool
     var table: RawTable<(key: K, value: V)>
-
     init(
         _ state: S, _ hashOf: @escaping (K) throws(Panic) -> UInt64,
         _ keyEq: @escaping (K, K, Location) throws(Panic) -> Swift.Bool, _ table: RawTable<(key: K, value: V)>
@@ -19,7 +18,6 @@ public final class HashMap<K, V, S> {
         self.keyEq = keyEq
         self.table = table
     }
-
     /// A map of `state`, with room for `capacity` entries of `size` bytes.
     public static func with<Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness>(
         state: S, capacity: Swift.UInt, _ hashing: Hashing.Type, _ comparing: Comparing.Type,
@@ -34,7 +32,6 @@ public final class HashMap<K, V, S> {
             },
             try RawTable.withCapacity(try counted(capacity), group, size))
     }
-
     /// `HashMap::with_hasher`.
     public static func withHasher<Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness>(
         _ state: S, _ hashing: Hashing.Type, _ comparing: Comparing.Type, _ building: Building.Type,
@@ -118,6 +115,25 @@ public final class HashMap<K, V, S> {
         }
     }
 
+    func locatedBorrowed<
+        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type
+    ) throws(Panic) -> Swift.Int?
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
+        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    {
+        if table.items == 0 { return nil }
+        let hash = try Building.hashOne(state, key, hashing)
+        return try table.find(hash) { (entry: (key: K, value: V)) throws(Panic) in
+            try Comparing.eq(
+                key, try Borrowing.borrow(entry.key),
+                at: StdLocations.current.collections.hashMapEquivalentKey)
+        }
+    }
+
     func place(_ index: Swift.Int) -> MutRef<V> {
         valuePlace(table, index)
     }
@@ -175,6 +191,62 @@ public final class HashMap<K, V, S> {
         try located(key).map { (index: Swift.Int) in table.item(index).value }
     }
 
+    public func getBorrowed<
+        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type
+    ) throws(Panic) -> V?
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
+        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    {
+        try locatedBorrowed(key, borrowing, hashing, comparing, building)
+            .map { (index: Swift.Int) in table.item(index).value }
+    }
+
+    public func getKeyValueBorrowed<
+        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type
+    ) throws(Panic) -> (K, V)?
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
+        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    {
+        try locatedBorrowed(key, borrowing, hashing, comparing, building).map { (index: Swift.Int) in
+            let entry = table.item(index)
+            return (entry.key, entry.value)
+        }
+    }
+
+    public func getMutBorrowed<
+        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type
+    ) throws(Panic) -> MutRef<V>?
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
+        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    {
+        try locatedBorrowed(key, borrowing, hashing, comparing, building).map(place)
+    }
+
+    public func containsKeyBorrowed<
+        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type
+    ) throws(Panic) -> Swift.Bool
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
+        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    {
+        try locatedBorrowed(key, borrowing, hashing, comparing, building) != nil
+    }
+
     public func getKeyValue(_ key: K) throws(Panic) -> (K, V)? {
         try located(key).map { (index: Swift.Int) in
             let entry = table.item(index)
@@ -208,6 +280,45 @@ public final class HashMap<K, V, S> {
             let entry = table.erase(index)
             return (entry.key, entry.value)
         }
+    }
+
+    public func removeEntryBorrowed<
+        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type
+    ) throws(Panic) -> (K, V)?
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
+        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    {
+        let hash = try Building.hashOne(state, key, hashing)
+        let found = try table.find(hash) { (entry: (key: K, value: V)) throws(Panic) in
+            try Comparing.eq(
+                key, try Borrowing.borrow(entry.key),
+                at: StdLocations.current.collections.hashMapEquivalentKey)
+        }
+        return found.map { (index: Swift.Int) in
+            let entry = table.erase(index)
+            return (entry.key, entry.value)
+        }
+    }
+
+    public func removeBorrowed<
+        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type,
+        _ drops: EntryDrops<K, V> = .none
+    ) throws(Panic) -> V?
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
+        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    {
+        guard let entry = try removeEntryBorrowed(key, borrowing, hashing, comparing, building)
+        else { return nil }
+        try drops.dropKey(entry.0)
+        return entry.1
     }
 
     /// Removes the entry of `key`, dropping the key it held, and gives back its value.

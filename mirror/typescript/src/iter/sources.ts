@@ -1,7 +1,7 @@
 import { narrow } from "../num/integer/crossing.ts";
 import type { Clone } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
-import { ArrayIter, FromFnIter, UncountedIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type Access, type IteratorRecord } from "./iter.ts";
+import { ArrayIter, BoxedIter, FromFnIter, UncountedIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type Access, type IteratorRecord } from "./iter.ts";
 
 /**
  * `iterable` as an iterator. A collection handed over by value is owned by the iterator, which
@@ -23,8 +23,8 @@ export function uncounted<T>(values: readonly T[], dropValue?: (value: T) => voi
   return new UncountedIter(values, dropValue);
 }
 
-export function splice<T>(values: T[], start: number, removed: T[], replacements: Iterable<T>, dropValue?: (value: T) => void): SpliceIter<T> {
-  return new SpliceIter(values, start, removed, replacements, dropValue);
+export function splice<T>(removed: T[], place: () => undefined, dropValue?: (value: T) => void): SpliceIter<T> {
+  return new SpliceIter(removed, place, dropValue);
 }
 
 export function once<T>(value: T): ArrayIter<T> {
@@ -41,6 +41,11 @@ export function empty<T>(): ArrayIter<T> {
 
 export function successors<T>(first: Option<T>, successor: (value: T) => Option<T>, dropValue?: (value: T) => void): SuccessorsIter<T> {
   return new SuccessorsIter(first, successor, dropValue);
+}
+
+/** A box of `source`, as Rust's `impl Iterator for Box<I>` steps it. */
+export function boxed<T>(source: Iter<T>): BoxedIter<T> {
+  return new BoxedIter(source);
 }
 
 export function fromFn<T>(next: () => Option<T>): FromFnIter<T> {
@@ -73,7 +78,7 @@ export function fromRecord<I, T>(iterator: I, record: IteratorRecord<I, T>, drop
  * `len` give is counted in numbers here.
  */
 export function fromRecordWide<I, T>(iterator: I, record: IteratorRecord<I, T, bigint>, dropIterator?: (iterator: I) => void): RecordIter<I, T> {
-  const { sizeHint, len, count, last, nth } = record;
+  const { sizeHint, len, count, last, nth, tryFold } = record;
   const own = record.fold?.bind(record);
   const counted: IteratorRecord<I, T> = {
     next: (target) => record.next(target),
@@ -81,6 +86,7 @@ export function fromRecordWide<I, T>(iterator: I, record: IteratorRecord<I, T, b
     count: count === undefined ? undefined : (target) => narrow(count(target)),
     last,
     nth: nth === undefined ? undefined : (target, index) => nth(target, BigInt(index)),
+    tryFold,
     ...(own === undefined
       ? {}
       : { fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A): A => own(target, initial, folder) }),

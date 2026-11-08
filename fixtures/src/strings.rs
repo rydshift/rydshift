@@ -8,6 +8,10 @@ pub fn comparison(left: &str, right: &str) -> Ordering {
     left.cmp(right)
 }
 
+#[expect(
+    clippy::needless_borrows_for_generic_args,
+    reason = "the borrowed array pattern is what this fixture covers"
+)]
 pub fn main() {
     let text = "héllo wörld";
     println!("len = {:?}", text.len());
@@ -55,6 +59,32 @@ pub fn main() {
     );
     println!("contains string = {:?}", text.contains("llo"));
     println!("contains char = {:?}", text.contains('ö'));
+    let character_choices = ['ö', 'x'];
+    println!("find char array = {:?}", text.find(&character_choices));
+    println!(
+        "ends char slice = {:?}",
+        "rustx".ends_with(&character_choices[..])
+    );
+    let mut visits = 0;
+    let mut finds_uppercase = |character: char| {
+        visits += 1;
+        character.is_uppercase()
+    };
+    println!(
+        "find borrowed closure = {:?}",
+        "abCd".find(&mut finds_uppercase)
+    );
+    println!("borrowed closure visits = {visits}");
+    let mut split_visits = 0;
+    let mut splits_digit = |character: char| {
+        split_visits += 1;
+        character.is_ascii_digit()
+    };
+    println!(
+        "split borrowed closure = {:?}",
+        "a1b2".split(&mut splits_digit).collect::<Vec<_>>()
+    );
+    println!("split borrowed closure visits = {split_visits}");
     println!(
         "contains closure = {:?}",
         text.contains(|character: char| character.is_uppercase())

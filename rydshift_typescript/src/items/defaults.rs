@@ -243,6 +243,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::TryFromIntError
                 | StdType::TryFromCharError
                 | StdType::CharTryFromError
+                | StdType::TryFromCharError
                 | StdType::NonZero
                 | StdType::Wrapping
                 | StdType::Saturating

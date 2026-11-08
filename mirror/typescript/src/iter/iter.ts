@@ -45,6 +45,12 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
   readonly nth?: ((iterator: I, index: P) => Option<T>) | undefined;
   /** An iterator whose impl writes its own `fold`, which Rust's other defaults run through, hands it. */
   fold?<A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A): A;
+  /** An iterator whose impl writes its own `try_fold`, which Rust's short-circuiting defaults use. */
+  readonly tryFold?: (<A, B>(
+    iterator: I,
+    initial: A,
+    folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+  ) => ControlFlow<B, A>) | undefined;
   /** The glue of its items, where they have some, which generic code drops them with. */
   readonly Item_drop?: ((value: T) => void) | undefined;
 }
@@ -524,11 +530,13 @@ export class SpliceIter<T> extends Iter<T> {
   nextIndex = 0;
   finished = false;
   readonly removed: readonly { readonly value: T }[];
+  /**
+   * `vec::Splice`: the elements it took, given up one by one, and `place`, which puts the
+   * replacements in as its drop does once it has dropped those it still holds.
+   */
   constructor(
-    readonly values: T[],
-    readonly start: number,
     removed: T[],
-    readonly replacements: Iterable<T>,
+    readonly place: () => undefined,
     readonly dropValue?: (value: T) => void,
   ) {
     super();
@@ -540,12 +548,7 @@ export class SpliceIter<T> extends Iter<T> {
   }
   next(): Option<T> {
     const entry = this.removed[this.nextIndex];
-    if (entry === undefined) {
-      // Nothing can observe the vector between exhaustion and the drop, so a consumer that
-      // takes the iterator by value and runs it dry need not drop it.
-      this.drop();
-      return null;
-    }
+    if (entry === undefined) return null;
     this.nextIndex += 1;
     return some(entry.value);
   }
@@ -561,8 +564,45 @@ export class SpliceIter<T> extends Iter<T> {
       if (entry !== undefined) this.discard(entry.value);
       this.nextIndex += 1;
     }
-    this.values.splice(this.start, 0, ...this.replacements);
-    return undefined;
+    return this.place();
+  }
+}
+
+/**
+ * A `Box` of an iterator, as Rust's `impl Iterator for Box<I>`: what it forwards to the iterator
+ * it holds, `next`, `size_hint`, `nth`, `last`, `next_back` and `len`, and Rust's defaults over
+ * its own `next` for the rest. It drops what it holds as the box does.
+ */
+export class BoxedIter<T> extends Iter<T> {
+  constructor(readonly source: Iter<T>) {
+    super();
+  }
+  next(): Option<T> {
+    return this.source.next();
+  }
+  override nextBack(): Option<T> {
+    return pullBack(this.source);
+  }
+  override sizeHint(): [number, Option<number>] {
+    return this.source.sizeHint();
+  }
+  override len(): number {
+    return this.source.len();
+  }
+  override nth(index: number, dropItem?: (value: T) => void): Option<T> {
+    return this.source.nth(index, dropItem);
+  }
+  override nthBack(index: number, dropItem?: (value: T) => void): Option<T> {
+    return this.source.nthBack(index, dropItem);
+  }
+  override last(dropItem?: (value: T) => void, at?: Location): Option<T> {
+    return this.source.last(dropItem, at);
+  }
+  override discard(value: T): undefined {
+    return this.source.discard(value);
+  }
+  override drop(): undefined {
+    return this.source.drop();
   }
 }
 
@@ -660,6 +700,15 @@ export class RecordIter<I, T> extends Iter<T> {
   /** The iterator's own `fold`, which takes it, or Rust's. */
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
     return this.record.fold === undefined ? super.fold(initial, folder) : this.record.fold(this.iterator, initial, folder);
+  }
+  /** The iterator's own `try_fold`, or Rust's default. */
+  override tryFold<A, B>(
+    initial: A,
+    folder: (accumulated: A, value: T) => ControlFlow<B, A>,
+  ): ControlFlow<B, A> {
+    return this.record.tryFold === undefined
+      ? super.tryFold(initial, folder)
+      : this.record.tryFold(this.iterator, initial, folder);
   }
   /** The iterator's own `nth`, or Rust's. */
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {

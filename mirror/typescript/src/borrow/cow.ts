@@ -4,6 +4,10 @@ import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { stdLocations } from "../lang/std-locations.ts";
+import type { Location } from "../lang/location.ts";
+import type { RustLayout } from "../slice/sort/rust-layout.ts";
+import { made } from "../vec/capacity.ts";
+import { toVec } from "../vec/basics.ts";
 
 /**
  * `alloc::borrow::Cow` of anything but `str`: a borrow of `B`, or the value that owns one. A
@@ -48,6 +52,22 @@ function own<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): O {
 /** `into_owned`: what it owns, or `to_owned` of what it borrows. */
 export function intoOwned<B, O>(self: Cow<B, O>, owned: ToOwned<B, O>): O {
 	return self.tag === "Owned" ? self[0] : owned.toOwned(self[0]);
+}
+
+/**
+ * The vector a `Cow` of a slice converts to: the one it owns, or `to_vec` of what it borrows,
+ * made with room for exactly its elements.
+ */
+export function intoVec<T>(self: Cow<T[], T[]>, clone: Clone<T>, dropValue?: (value: T) => void, layout?: RustLayout): T[] {
+	return self.tag === "Owned" ? self[0] : made(toVec(self[0], clone, dropValue), layout);
+}
+
+/**
+ * The elements a boxed or shared slice made of a `Cow` of a slice holds: those of the vector it
+ * owns, or a clone of each it borrows, each called at `site`.
+ */
+export function intoElements<T>(self: Cow<T[], T[]>, clone: Clone<T>, dropValue: ((value: T) => void) | undefined, site: Location): T[] {
+	return self.tag === "Owned" ? self[0] : toVec(self[0], clone, dropValue, site);
 }
 
 export function isBorrowed<B, O>(self: Cow<B, O>): boolean {

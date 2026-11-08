@@ -1,15 +1,19 @@
 //! Rust numeric casts.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::super::TsCodegen;
+use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::crossing::CrossingMethod;
 use super::super::runtime::integer::IntMethod;
-use super::super::runtime::javascript::{CastSource, JavaScriptGlobal, MathMethod};
+use super::super::runtime::javascript::{
+    AdtField, CastSource, JavaScriptGlobal, MathMethod, ReferenceField,
+};
 use super::super::runtime::vec::VecMethod;
 use super::super::runtime::{CharMethod, FloatMethod, RuntimeValue};
 use super::super::types::{is_bigint, is_hybrid};
@@ -88,6 +92,18 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
         match to {
+            Type::Int(IntType::U8) if source == CastSource::Char => self.js.call(
+                self.runtime_member(RuntimeValue::Char, CharMethod::TryIntoU8.as_str()),
+                [value],
+            ),
+            Type::Int(IntType::U16) if source == CastSource::Char => self.js.call(
+                self.runtime_member(RuntimeValue::Char, CharMethod::TryIntoU16.as_str()),
+                [value],
+            ),
+            Type::Int(IntType::Usize) if source == CastSource::Char => self.js.call(
+                self.runtime_member(RuntimeValue::Char, CharMethod::TryIntoUsize.as_str()),
+                [value],
+            ),
             Type::Int(int) => self.js.call(
                 self.int_method(*int, IntMethod::TryCast),
                 [value, self.js.string(source.as_str())],
@@ -119,12 +135,14 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// `From::from` between standard types: `value` of type `from` as a `to`.
+    /// `From::from` between standard types, by the impl `impls` select: `value` of type `from`
+    /// as a `to`.
     pub(crate) fn converted(
         &self,
         value: JsExpression<'a>,
         from: &Type,
         to: &Type,
+        impls: &[Proof],
         layouts: Option<LayoutSite>,
         span: SpanId,
     ) -> JsExpression<'a> {
@@ -142,6 +160,18 @@ impl<'a> TsCodegen<'_, 'a> {
             self.text_of(value, from)
         } else {
             value
+        };
+        // A `&mut str` lent by a string held as an object is read for the text it lends.
+        let value = if matches!(from, Type::Reference { mutable: true, pointee } if **pointee == Type::Str)
+            && self.reference_is_boxed(&Type::Str)
+        {
+            self.js.member(value, ReferenceField::Value.as_str())
+        } else {
+            value
+        };
+        let value = match self.owned_conversion(value, from, to, impls, layouts, span) {
+            Ok(converted) => return converted,
+            Err(value) => value,
         };
         // Every type is made from itself, and text from text.
         if target == source || matches!(target, Type::Std(StdType::String, _)) {
@@ -176,6 +206,29 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             if *std_type == StdType::Option && made_from_part {
                 return self.js.call(self.runtime(RuntimeValue::Some), [value]);
+            }
+            if let Some(holder) = holder_of(*std_type).filter(|_| made_from_part) {
+                return self.js.call(
+                    self.runtime_member(holder, CollectionMethod::New.as_str()),
+                    [value],
+                );
+            }
+            if *std_type == StdType::Poll && made_from_part {
+                return self.js.object([
+                    (
+                        AdtField::Tag.as_str().to_string(),
+                        self.js.string(TaggedVariant::PollReady.tag()),
+                    ),
+                    ("0".to_string(), value),
+                ]);
+            }
+            // A boxed slice is the elements a vector or an array gives up.
+            if *std_type == StdType::Box
+                && let Some(Type::Slice(element)) = parts.first()
+                && (matches!(source, Type::Std(StdType::Vec, held) if held.first() == Some(element.as_ref()))
+                    || matches!(source, Type::Array { element: held, .. } if held == element))
+            {
+                return value;
             }
             if *std_type == StdType::Vec {
                 // A deque or a heap hands over its elements in its own buffer.
@@ -362,4 +415,19 @@ impl<'a> TsCodegen<'_, 'a> {
 pub(crate) fn signed_number(magnitude: u128, negative: bool) -> f64 {
     let value = magnitude.to_string().parse::<f64>().unwrap_or_default();
     if negative { -value } else { value }
+}
+
+/// The runtime's namespace whose `new` makes a value of `std_type` holding a value: a shared
+/// pointer, a cell or a lock.
+fn holder_of(std_type: StdType) -> Option<RuntimeValue> {
+    [
+        (StdType::Rc, RuntimeValue::Rc),
+        (StdType::Cell, RuntimeValue::Cell),
+        (StdType::RefCell, RuntimeValue::RefCell),
+        (StdType::Mutex, RuntimeValue::Mutex),
+        (StdType::RwLock, RuntimeValue::RwLock),
+    ]
+    .into_iter()
+    .find(|(held, _)| *held == std_type)
+    .map(|(_, holder)| holder)
 }

@@ -16,80 +16,12 @@ use crate::swift::{
 use crate::types::parameter;
 use crate::witnesses::associated::associated_drop;
 
-/// The enum beside the protocol `protocol` that drops a value of a witness of it.
-fn default_glue_name(protocol: &str) -> String {
-    format!("{protocol}_Glue")
-}
-
 /// The enum beside a protocol that drops values of its associated type `associated`.
 fn associated_glue_name(protocol: &str, associated: &str) -> String {
     format!("{protocol}_{associated}_Glue")
 }
 
 impl SwiftCodegen<'_> {
-    /// What a default drops values of its `Self` and type parameters with.
-    pub(crate) fn default_glues(&self, trait_item: &Trait) -> Vec<(GenericParamId, HeldGlue)> {
-        trait_item
-            .generics
-            .params
-            .iter()
-            .filter(|param| {
-                (param.id.is_self && param.may_need_drop) || drops_parameter(trait_item, param)
-            })
-            .map(|param| {
-                let glue = match self.default_glue(trait_item, param) {
-                    Some(glue) => HeldGlue::Kind(glue),
-                    None => HeldGlue::Unhanded,
-                };
-                (param.id.clone(), glue)
-            })
-            .collect()
-    }
-
-    /// The glue a default uses for `param` through its impl witness.
-    fn default_glue(&self, trait_item: &Trait, param: &GenericParam) -> Option<SwiftType> {
-        if param.id.is_self {
-            if !drops_self(trait_item) {
-                return None;
-            }
-        } else if !drops_parameter(trait_item, param) {
-            return None;
-        }
-        let mut path = self
-            .context
-            .index
-            .path(self.context.krate, trait_item.symbol)?;
-        let last = path.pop()?;
-        let glue = if param.id.is_self {
-            default_glue_name(&last)
-        } else {
-            associated_glue_name(&last, &parameter(&param.id))
-        };
-        path.push(glue);
-        Some(SwiftType::Named {
-            path,
-            arguments: vec![SwiftType::Conforming],
-        })
-    }
-
-    /// The enum beside a trait protocol that drops its witness's `Self`.
-    pub(crate) fn default_glue_declaration(protocol: &str) -> Declaration {
-        Self::default_associated_glue_declaration(protocol, VALUE, default_glue_name(protocol))
-    }
-
-    /// The enum beside a trait protocol that drops a generic parameter through its witness.
-    pub(crate) fn default_parameter_glue_declaration(
-        protocol: &str,
-        param: &GenericParamId,
-    ) -> Declaration {
-        let name = parameter(param);
-        Self::default_associated_glue_declaration(
-            protocol,
-            &name,
-            associated_glue_name(protocol, &name),
-        )
-    }
-
     /// The enum beside a protocol that drops its associated type through a witness.
     pub(crate) fn associated_glue_declaration(protocol: &str, associated: &str) -> Declaration {
         Self::default_associated_glue_declaration(

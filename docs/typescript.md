@@ -38,6 +38,16 @@ dropped. It hands them to the `Drop` impl before bound records and type-paramete
 instantiations such as `Buffer<3>` and `Buffer<64>` run their destructor with distinct constants.
 `Pin<Box<T>>` is held as the boxed value. Its mutable projection is emitted as a reference
 with a getter and setter, so assigning through `Pin::as_mut` writes the original local.
+An escaping mutable reference is either a `Ref<T>` place or an object kept in place. Generic
+`mem::replace` and `mem::swap` distinguish those at runtime; object replacement transfers own
+property descriptors to a fresh old value and installs the replacement's descriptors on the
+stable object, so erased iterators, futures, formatters, builders, guards and task objects need
+no type-specific downcast.
+`Option::as_deref` dispatches custom and generic payloads through their selected `Deref`
+record. Standard erased wrappers, including `Pin` and `ManuallyDrop`, keep the represented
+value, while a non-text `Cow` maps its present variant through `Cow.deref`.
+Slice joining and concatenation similarly dispatch generic parts through their selected
+`Borrow<str>` or `Borrow<[T]>` record before calling the text or vector runtime operation.
 
 ## `mirror/typescript/`
 
@@ -60,6 +70,8 @@ Slice algorithms are functions of `Vec`; `partitionPoint` uses Rust's binary-sea
 sequence, including the final repeated probe.
 `RcValue<T>` keeps generic `Rc<T>` accurate when `T` is instantiated with a trait object,
 whose vtable travels beside the shared pointer rather than inside it.
+Borrowed map and set queries use dedicated runtime functions carrying `Borrow<K, Q>` and the
+query's own `Hash` and equality or order records; hash tables hash `Q`, not the stored `K`.
 An iterator is the same (`Iter.map(iterator, f)`), so generated code wraps calls where Rust
 chains them; the iterator class keeps only what an adapter overrides (`next`, `nextBack`,
 `sizeHint`, `len`, `drop`). Each function gives the exact class it makes (`Iter.map` a
@@ -68,7 +80,12 @@ chains them; the iterator class keeps only what an adapter overrides (`next`, `n
 its namespace (`iter/clone.ts`: `Iter.cloneMap(source, mapper)`; `Closure.cloneRemade`),
 handed the records the Rust type's `Clone` impl asks for, in its order
 (`StdIterator::clone_parts`); a record of `Copy` of a closure or a function is its record of
-`Clone`. A record of `Debug` of an iterator is likewise a function of
+`Clone`. A crate iterator's `fold` takes the record's ordinary two-argument
+folder. Its body calls that folder without the caller-location parameters used by unconstrained
+generic callables, so the record satisfies the runtime iterator witness and Rust's defaults
+dispatch through it. Its nightly `try_fold` is another record member, with the result parameter
+represented as `ControlFlow<Stop, Accumulated>` and `Try::from_output` as `proceed`; the runtime's
+short-circuiting defaults call that member when the impl supplies it. A record of `Debug` of an iterator is likewise a function of
 `IterDebug` (`iter/debug.ts`), handed the records of what the iterator holds, its source or its
 items, and writes the state Rust's type keeps (`format/iterator_debug.rs`). A function that consumes an `impl IntoIterator` (an `extend`, a
 formatter's `entries`) takes it through `consume` (`iter/consume.ts`), which drops an iterator
@@ -171,8 +188,12 @@ when that parameter is instantiated with `Dyn`, and the full record otherwise, s
 `Self: Sized` do not prevent generic code from accepting an object. Trait-object vtables carry the records of
 every runtime supertrait transitively, so a standard trait such as `Debug` remains directly
 reachable through multiple user-trait steps, and an `Iterator` supertrait can be called or
-upcast to its runtime iterator. Generic code is handed the layouts it sorts or
-grows by as `SortLayout` parameters after its
+upcast to its runtime iterator. A standard `From` that clones what a slice or an array borrows makes a vector, a boxed slice or
+a shared slice of each element's clone by the `Clone` record its impl's proof nests, as `to_vec`,
+`clone_from_ref` and `from_iter_exact` call it, each at its own location; a shared pointer of
+text or elements takes what owns them, a tuple and an array of its parts are one array, and a
+borrow of an option is its `as_ref` or `as_mut` (`expressions/conversions.rs`).
+Generic code is handed the layouts it sorts or grows by as `SortLayout` parameters after its
 bounds' records (`layouts/`), and a function that meets a trait's method also those each call
 of the method hands (`layouts/required.rs`). A direct call carries its impl record's layouts
 before the selected function's, and passes only the latter to the function itself. It composes
@@ -193,6 +214,8 @@ that implements its wrapping and bitwise operations. The cell itself does not co
 TypeScript, so a Rust `AtomicPrimitive` type parameter or associated type can occur in generic
 functions and data types; rustc has already enforced that bound. The bigint namespaces give
 `AtomicI128` and `AtomicU128` the same operations as every narrower integer atomic.
+`MaybeUninit`, `Box::new_uninit` and `Box::write` erase to the value they initialize. Their IR
+still records the wrapper, so dropping a `MaybeUninit<T>` never invokes the drop of `T`.
 A hasher of translated code is wrapped when generic code takes it through a `Hasher` bound, so
 the runtime can call the translated impl's methods, and is taken back out when that code returns
 it. A `BuildHasher` record keeps `build_hasher` and an overridden `hash_one` separately: maps use

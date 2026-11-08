@@ -163,6 +163,7 @@ export {
 	empty,
 	successors,
 	fromFn,
+	boxed,
 	fromRecord,
 	fromRecordWide,
 	boxedRecord,

@@ -153,7 +153,7 @@ extension Formatter {
 
 /// `fmt::DebugStruct`.
 public final class DebugStruct {
-    let formatter: Formatter
+    var formatter: Formatter
     var result: FmtResult
     var hasFields = false
 
@@ -164,6 +164,17 @@ public final class DebugStruct {
 
     convenience init(_ formatter: Formatter, _ name: StaticString) throws(Panic) {
         try self.init(formatter, Str(name))
+    }
+
+    public func replace(with other: DebugStruct) -> DebugStruct {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: DebugStruct) {
+        Swift.swap(&formatter, &other.formatter)
+        Swift.swap(&result, &other.result)
+        Swift.swap(&hasFields, &other.hasFields)
     }
 
     @discardableResult
@@ -220,10 +231,10 @@ public final class DebugStruct {
 
 /// `fmt::DebugTuple`.
 public final class DebugTuple {
-    let formatter: Formatter
+    var formatter: Formatter
     var result: FmtResult
     var fields = 0
-    let emptyName: Bool
+    var emptyName: Bool
 
     init(_ formatter: Formatter, _ name: Str) throws(Panic) {
         self.formatter = formatter
@@ -233,6 +244,18 @@ public final class DebugTuple {
 
     convenience init(_ formatter: Formatter, _ name: StaticString) throws(Panic) {
         try self.init(formatter, Str(name))
+    }
+
+    public func replace(with other: DebugTuple) -> DebugTuple {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: DebugTuple) {
+        Swift.swap(&formatter, &other.formatter)
+        Swift.swap(&result, &other.result)
+        Swift.swap(&fields, &other.fields)
+        Swift.swap(&emptyName, &other.emptyName)
     }
 
     @discardableResult
@@ -287,15 +310,27 @@ public final class DebugTuple {
 /// `fmt::DebugList` and `fmt::DebugSet`: entries between brackets, as Rust's `DebugInner` writes
 /// them.
 public final class DebugList {
-    let formatter: Formatter
+    var formatter: Formatter
     var result: FmtResult
     var hasFields = false
-    let close: Swift.String
+    var close: Swift.String
 
     init(_ formatter: Formatter, open: Swift.String, close: Swift.String) throws(Panic) {
         self.formatter = formatter
         self.close = close
         result = try formatter.written(open)
+    }
+
+    public func replace(with other: DebugList) -> DebugList {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: DebugList) {
+        Swift.swap(&formatter, &other.formatter)
+        Swift.swap(&result, &other.result)
+        Swift.swap(&hasFields, &other.hasFields)
+        Swift.swap(&close, &other.close)
     }
 
     @discardableResult
@@ -312,10 +347,18 @@ public final class DebugList {
     public func entries<Element: DebugWitness>(_ items: Iter<Element.Value>, _ element: Element.Type)
         throws(Panic) -> DebugList
     {
-        while let item = try items.next() {
-            try entry(DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in try Element.fmt(item, inner) })
+        let result = try items.owning { () throws(Panic) -> DebugList in
+            while let item = try items.next() {
+                _ = try items.discarding(item) { () throws(Panic) in
+                    try entry(DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in
+                        try Element.fmt(item, inner)
+                    })
+                }
+            }
+            return self
         }
-        return self
+        try items.drop()
+        return result
     }
 
     func written(_ value: DynDebug) throws(Panic) -> FmtResult {

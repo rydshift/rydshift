@@ -200,3 +200,21 @@ public struct MutexGuard<T> {
         }
     }
 }
+
+extension Mutex {
+    /// `mem::replace` of the mutex a `&mut` is, and an assignment through one: neither is locked,
+    /// and each poison flag moves with its value.
+    public func replace(with other: Mutex<T>) -> Mutex<T> {
+        let old = Mutex(value)
+        old.poison = poison
+        value = other.value
+        poison = other.poison
+        return old
+    }
+
+    /// `mem::swap` of two mutexes, neither locked.
+    public func swap(with other: Mutex<T>) {
+        Swift.swap(&value, &other.value)
+        Swift.swap(&poison, &other.poison)
+    }
+}

@@ -1,0 +1,92 @@
+// `partition` and `unzip` through the `Default` and `Extend` witnesses of their outputs.
+
+extension Iter {
+    /// `partition` into a type made by `Making` and extended by `Extending`.
+    public func partitionInto<Making: DefaultWitness, Extending: ExtendWitness>(
+        _ predicate: (Item) throws(Panic) -> Swift.Bool,
+        _ making: Making.Type,
+        _ extending: Extending.Type,
+        _ dropOutput: ((Making.Value) throws(Panic) -> Void)?
+    ) throws(Panic) -> (Making.Value, Making.Value)
+    where Extending.Value == Making.Value, Extending.A == Item {
+        var accepted = try Making.default()
+        var rejected: Making.Value
+        do {
+            rejected = try Making.default()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try dropOutput?(accepted) }
+            throw panic
+        }
+        let acceptedPlace = MutRef(get: { accepted }, set: { (value: Making.Value) in accepted = value })
+        let rejectedPlace = MutRef(get: { rejected }, set: { (value: Making.Value) in rejected = value })
+        do throws(Panic) {
+            try forEach { (item: Item) throws(Panic) in
+                let place = try guarding(item, { () throws(Panic) in try predicate(item) })
+                    ? acceptedPlace : rejectedPlace
+                try Extending.extendOne(place, item, dropItem)
+            }
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in
+                try Panics.withCleanup({ () throws(Panic) in try drop() }) { () throws(Panic) in
+                    try Panics.withCleanup({ () throws(Panic) in try dropOutput?(rejected) }) {
+                        () throws(Panic) in try dropOutput?(accepted)
+                    }
+                }
+            }
+            throw panic
+        }
+        return (accepted, rejected)
+    }
+
+    /// `unzip` into two independently made and extended output types.
+    public func unzipInto<
+        Left, Right,
+        LeftMaking: DefaultWitness, LeftExtending: ExtendWitness,
+        RightMaking: DefaultWitness, RightExtending: ExtendWitness
+    >(
+        _ leftMaking: LeftMaking.Type,
+        _ leftExtending: LeftExtending.Type,
+        _ rightMaking: RightMaking.Type,
+        _ rightExtending: RightExtending.Type,
+        _ dropLeft: ((LeftMaking.Value) throws(Panic) -> Void)?,
+        _ dropRight: ((RightMaking.Value) throws(Panic) -> Void)?,
+        _ dropLeftItem: ((Left) throws(Panic) -> Void)?,
+        _ dropRightItem: ((Right) throws(Panic) -> Void)?
+    ) throws(Panic) -> (LeftMaking.Value, RightMaking.Value)
+    where Item == (Left, Right), LeftExtending.Value == LeftMaking.Value,
+        LeftExtending.A == Left, RightExtending.Value == RightMaking.Value,
+        RightExtending.A == Right
+    {
+        var left = try LeftMaking.default()
+        var right: RightMaking.Value
+        do {
+            right = try RightMaking.default()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try dropLeft?(left) }
+            throw panic
+        }
+        let leftPlace = MutRef(get: { left }, set: { (value: LeftMaking.Value) in left = value })
+        let rightPlace = MutRef(get: { right }, set: { (value: RightMaking.Value) in right = value })
+        do throws(Panic) {
+            try forEach { (pair: (Left, Right)) throws(Panic) in
+                do throws(Panic) {
+                    try LeftExtending.extendOne(leftPlace, pair.0, dropLeftItem)
+                } catch let panic {
+                    Panics.unwinding(panic) { () throws(Panic) in try dropRightItem?(pair.1) }
+                    throw panic
+                }
+                try RightExtending.extendOne(rightPlace, pair.1, dropRightItem)
+            }
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in
+                try Panics.withCleanup({ () throws(Panic) in try drop() }) { () throws(Panic) in
+                    try Panics.withCleanup({ () throws(Panic) in try dropRight?(right) }) {
+                        () throws(Panic) in try dropLeft?(left)
+                    }
+                }
+            }
+            throw panic
+        }
+        return (left, right)
+    }
+}

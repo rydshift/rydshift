@@ -19,6 +19,18 @@ public struct RangeView<T> {
         dropping = RangeViewDrop { () throws(Panic) in try dropRange?(range) }
     }
 
+    /// Reads both ends and then drops the range, before its consumer checks either end.
+    public func bounds() throws(Panic) -> (Bound<T>, Bound<T>) {
+        try Panics.withCleanup(
+            { () throws(Panic) in
+                let lower = try start()
+                let upper = try end()
+                return (lower, upper)
+            },
+            { () throws(Panic) in try dropping.drop() }
+        )
+    }
+
     public enum RangeBounds: RangeBoundsWitness {
         public typealias Value = RangeView<T>
         public typealias Bounded = T

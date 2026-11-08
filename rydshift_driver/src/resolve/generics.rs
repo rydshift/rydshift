@@ -19,6 +19,7 @@ use super::selection::type_key;
 
 impl<'tcx> Resolver<'tcx> {
     pub(super) fn generics(&self, def_id: DefId) -> Generics {
+        let iterator_try_fold = self.iterator_try_fold(def_id);
         let definitions = self.tcx.generics_of(def_id);
         let params = definitions
             .own_params
@@ -69,6 +70,13 @@ impl<'tcx> Resolver<'tcx> {
                     .tcx
                     .instantiate_bound_regions_with_erased(trait_clause)
                     .trait_ref;
+                if iterator_try_fold
+                    && !self.is_user(trait_ref.def_id)
+                    && super::paths::std_path(self.tcx, trait_ref.def_id)
+                        == "core::ops::try_trait::Try"
+                {
+                    return None;
+                }
                 self.resolve_trait_ref(trait_ref, span)
             })
             .collect();
@@ -78,6 +86,13 @@ impl<'tcx> Resolver<'tcx> {
                 let projection = self
                     .tcx
                     .instantiate_bound_regions_with_erased(clause.as_projection_clause()?);
+                let trait_def = self.tcx.trait_of_assoc(projection.def_id())?;
+                if iterator_try_fold
+                    && !self.is_user(trait_def)
+                    && super::paths::std_path(self.tcx, trait_def) == "core::ops::try_trait::Try"
+                {
+                    return None;
+                }
                 let value = projection.term.as_type()?;
                 let ty = ty::Ty::new_projection(
                     self.tcx,
@@ -96,6 +111,33 @@ impl<'tcx> Resolver<'tcx> {
             bounds,
             projections,
         }
+    }
+
+    /// Whether `def_id` implements `Iterator::try_fold`.
+    pub(super) fn iterator_try_fold(&self, def_id: DefId) -> bool {
+        let declared = if self.tcx.impl_of_assoc(def_id).is_some() {
+            match self.tcx.associated_item(def_id).trait_item_def_id() {
+                Some(declared) => declared,
+                None => return false,
+            }
+        } else {
+            def_id
+        };
+        self.tcx
+            .opt_item_name(declared)
+            .is_some_and(|name| name.as_str() == "try_fold")
+            && self.tcx.trait_of_assoc(declared).is_some_and(|trait_def| {
+                !self.is_user(trait_def)
+                    && StdTrait::parse(&super::paths::std_path(self.tcx, trait_def))
+                        == Some(StdTrait::Iterator)
+            })
+    }
+
+    /// Whether the item whose types are being resolved implements `Iterator::try_fold`.
+    pub(super) fn resolving_iterator_try_fold(&self) -> bool {
+        self.owner
+            .get()
+            .is_some_and(|owner| self.iterator_try_fold(owner))
     }
 
     pub(super) fn resolve_trait_ref(

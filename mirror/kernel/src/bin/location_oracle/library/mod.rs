@@ -209,7 +209,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "reverseEqValue", "reversePartialCmpValue", "reverseLtValue", "reverseLeValue",
         "reverseGtValue", "reverseGeValue", "maxByKeyCompare", "minByKeyCompare",
         "sendErrorCloneValue", "sendErrorEqValue", "trySendErrorCloneValue", "trySendErrorEqValue",
-        "boxCloneValue", "boxEqValue", "boxPartialCmpValue", "boxLtValue", "boxLeValue",
+        "boxCloneValue", "boxFromSliceElement", "boxEqValue", "boxPartialCmpValue", "boxLtValue", "boxLeValue",
         "boxGtValue", "boxGeValue", "pollCloneReady", "pollEqReady", "pollPartialCmpReady",
         "resultCloneOk", "resultCloneErr", "resultEqOk", "resultEqErr", "resultPartialCmpOk",
         "resultPartialCmpErr", "durationMulScalar",

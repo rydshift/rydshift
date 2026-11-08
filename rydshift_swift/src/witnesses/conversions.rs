@@ -355,6 +355,8 @@ impl SwiftCodegen<'_> {
             && arguments.as_slice() == [Type::Int(IntType::U8)]
         {
             runtime_type(Runtime::StringTryFromVec, Vec::new())
+        } else if let (Type::Char, Type::Int(to)) = pair {
+            runtime_type(Runtime::IntegerTryFromChar, vec![integer(*to)])
         } else {
             return self.unsupported(
                 Some(span),

@@ -90,13 +90,33 @@ private final class ElementDrops {
         #expect(try Slices<Vec<Int32>>.join(vectors, 9, Recorded.self, .unknown).elements == [-1, -2, -9, -3])
         #expect(clones == [1, 2, 9, 3])
         clones = []
+        #expect(
+            try Slices<Vec<Int32>>.joinBorrowed(
+                vectors, 9, Vec<Int32>.AsSlice.self, Recorded.self, .unknown
+            ).elements == [-1, -2, -9, -3])
+        #expect(clones == [1, 2, 9, 3])
+        clones = []
         let slices: ArraySlice<ArraySlice<Int32>> = [[1], [], [2]]
         let separator: ArraySlice<Int32> = [8, 9]
         let joined = try Slices<ArraySlice<Int32>>.joinSlice(slices, separator, Recorded.self, .unknown)
         #expect(joined.elements == [-1, -8, -9, -8, -9, -2])
         #expect(clones == [1, 8, 9, 8, 9, 2])
+        clones = []
+        let arrays: ArraySlice<[Int32]> = [[1, 2], [3]]
+        #expect(
+            try Slices<[Int32]>.joinSlice(arrays, separator, Recorded.self, .unknown).elements
+                == [-1, -2, -8, -9, -3])
+        #expect(clones == [1, 2, 8, 9, 3])
+        clones = []
+        let drops = ElementDrops()
+        let failed = panicked {
+            () throws(Panic) in
+            try Slices<[Int32]>.join(arrays, 9, RecordedTwice.self, .unknown, drops.glue)
+        }
+        #expect(failed == "third clone")
+        #expect(drops.dropped == [-1, -2])
         let empty = ArraySlice<Vec<Int32>>()
         #expect(try Slices<Vec<Int32>>.join(empty, 9, Recorded.self, .unknown).elements.isEmpty)
-        #expect(clones == [1, 8, 9, 8, 9, 2])
+        #expect(clones == [1, 2])
     }
 }

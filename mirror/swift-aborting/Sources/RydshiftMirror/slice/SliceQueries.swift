@@ -71,6 +71,56 @@ extension MutSlice {
             for index in bounds { held[index] = value }
         }
     }
+
+    /// `fill` whose `clone_from` is its default: clone the value for every element but the last,
+    /// then move the value into the last. Replaced elements and an unused value are dropped.
+    public func fillCloned<Cloning: CloneWitness>(
+        _ value: T, _ cloning: Cloning.Type, _ dropping: ((T) -> Void)? = nil
+    ) where Cloning.Value == T {
+        guard count > 0 else {
+            dropping?(value)
+            return
+        }
+        // A panic before the value moves into the last element drops it; once moved, it does not.
+        do {
+            for position in 0..<(count - 1) {
+                let made = Cloning.clone(
+                    value, at: StdLocations.current.slices.sliceExtendFromSliceClone)
+                let replaced = self[position]
+                self[position] = made
+                dropping?(replaced)
+            }
+        }
+        let last = count - 1
+        let replaced = self[last]
+        self[last] = value
+        dropping?(replaced)
+    }
+
+    /// `fill` whose `clone_from` may be overridden: call it in place for every element but the
+    /// last, then move the value into the last.
+    public func fillFrom<Cloning: CloneWitness>(
+        _ value: T, _ cloning: Cloning.Type, _ dropping: ((T) -> Void)? = nil
+    ) where Cloning.Value == T {
+        guard count > 0 else {
+            dropping?(value)
+            return
+        }
+        // A panic before the value moves into the last element drops it; once moved, it does not.
+        lend { (held: inout [T]) in
+            do {
+                for position in 0..<(count - 1) {
+                    Cloning.cloneFrom(
+                        &held[position], value,
+                        at: StdLocations.current.slices.sliceFillCloneFrom)
+                }
+            }
+            let last = count - 1
+            let replaced = held[last]
+            held[last] = value
+            dropping?(replaced)
+        }
+    }
 }
 
 extension Slices {

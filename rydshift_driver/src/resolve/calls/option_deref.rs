@@ -38,26 +38,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Vec<Proof> {
         match generic_args.types().next() {
             Some(held) if deref_is_erased(self, held) => Vec::new(),
-            // A type of the crate dereferences through its own `Deref`, and a type parameter
-            // through the record its bound hands it.
-            Some(held)
-                if function == OptionResultFunction::OptionAsDeref
-                    && (matches!(held.kind(), TyKind::Adt(adt, _) if self.resolver.is_user(adt.did()))
-                        || matches!(held.kind(), TyKind::Param(_))) =>
-            {
-                vec![self.prove(StdTrait::Deref, held, &[], span)]
-            }
+            // Every other payload reaches the impl method resolution selected. The standard
+            // method's own bound guarantees the proof exists.
             Some(held) => {
-                let method = if function == OptionResultFunction::OptionAsDerefMut {
-                    "as_deref_mut"
+                let trait_id = if function == OptionResultFunction::OptionAsDerefMut {
+                    StdTrait::DerefMut
                 } else {
-                    "as_deref"
+                    StdTrait::Deref
                 };
-                self.resolver.error(
-                    span,
-                    format!("rydshift: `{method}` of an `Option<{held}>` is not generated"),
-                );
-                Vec::new()
+                vec![self.prove(trait_id, held, &[], span)]
             }
             None => Vec::new(),
         }

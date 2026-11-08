@@ -1,9 +1,9 @@
 //! The witnesses of the standard library's impls: the runtime's, by the type they are of.
 
-use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::call::Proof;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -48,6 +48,13 @@ impl SwiftCodegen<'_> {
                 &format!("the standard library's `{name}` of this type"),
             )
         };
+        let absent = || {
+            self.error(
+                span,
+                "rydshift: rustc selected a standard witness for a trait the type does not implement",
+            );
+            None
+        };
         let primitive =
             |runtime: Runtime| runtime_type(runtime, Vec::new()).member(name, Vec::new());
         // A plain value's.
@@ -61,7 +68,7 @@ impl SwiftCodegen<'_> {
         }
         Some(match ty {
             Type::Reference { .. } => return self.reference_witness(witnessed, ty, proof, span),
-            Type::Int(_) if witnessed == Witnessed::Hasher => return unsupported(),
+            Type::Int(_) if witnessed == Witnessed::Hasher => return absent(),
             Type::Int(int) => SwiftType::Named {
                 path: vec![MODULE.to_owned(), Runtime::Integer.as_str().to_owned()],
                 arguments: vec![types::integer(*int)],
@@ -72,25 +79,13 @@ impl SwiftCodegen<'_> {
             Type::Str => self.primitive_witness(Runtime::Str, ty, witnessed, span)?,
             Type::Unit => self.primitive_witness(Runtime::Unit, ty, witnessed, span)?,
             Type::Never => return plain(Plain::Never),
-            Type::TraitObject(object) => match witnessed {
-                // `dyn Any`'s writes nothing of the value.
-                Witnessed::Format(FmtTrait::Debug)
-                    if object.trait_id == TraitId::Std(StdTrait::Any) =>
-                {
-                    primitive(Runtime::DynAny)
-                }
-                Witnessed::Format(FmtTrait::Debug) => primitive(Runtime::DynDebug),
-                Witnessed::Format(_)
-                | Witnessed::Clone
-                | Witnessed::Copy
-                | Witnessed::PartialEq
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hash
-                | Witnessed::Hasher => {
-                    return unsupported();
-                }
-            },
+            Type::TraitObject(_) => {
+                self.error(
+                    span,
+                    "rydshift: a trait object's standard witness was not routed through its vtable",
+                );
+                return None;
+            }
             Type::Std(StdType::String, _) => match witnessed {
                 Witnessed::PartialEq => {
                     let other = proof.trait_ref.arguments.first().map(Type::peel_references);
@@ -109,7 +104,7 @@ impl SwiftCodegen<'_> {
                     primitive(Runtime::RustString)
                 }
                 Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => {
-                    return unsupported();
+                    return absent();
                 }
             },
             Type::Std(StdType::Vec, _) => match witnessed {
@@ -122,21 +117,19 @@ impl SwiftCodegen<'_> {
                     .swift_type(ty, Some(span))?
                     .member(sequence_witness(witnessed, proof), vec![nested(0)?]),
                 Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => {
-                    return unsupported();
+                    return absent();
                 }
             },
             Type::Std(StdType::VecDeque, _) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
                 | Witnessed::PartialEq
                 | Witnessed::Clone
-                | Witnessed::Hash => self
+                | Witnessed::Hash
+                | Witnessed::PartialOrd
+                | Witnessed::Ord => self
                     .swift_type(ty, Some(span))?
                     .member(name, vec![nested(0)?]),
-                Witnessed::Format(_)
-                | Witnessed::Copy
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hasher => return unsupported(),
+                Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => return absent(),
             },
             Type::Std(StdType::BTreeMap, arguments) => {
                 return self.tree_map_witness(witnessed, ty, arguments, proof, span);
@@ -156,6 +149,7 @@ impl SwiftCodegen<'_> {
             // `DefaultHasher` is a value, copied by Swift's copy of it.
             Type::Std(StdType::DefaultHasher, _) => match witnessed {
                 Witnessed::Hasher => primitive(Runtime::DefaultHasher),
+                Witnessed::Format(FmtTrait::Debug) => primitive(Runtime::DefaultHasher),
                 Witnessed::Clone => {
                     runtime_type(Runtime::Copied, vec![self.swift_type(ty, Some(span))?])
                 }
@@ -164,22 +158,31 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialEq
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
-                | Witnessed::Hash => return unsupported(),
+                | Witnessed::Hash => return absent(),
             },
             // `ToUppercase` and `ToLowercase` write the `char`s they have left.
-            Type::Std(StdType::CharToLowercase | StdType::CharToUppercase, _) => match witnessed {
-                Witnessed::Format(FmtTrait::Display) => {
-                    runtime_type(Runtime::Char, Vec::new()).member("CaseMappingDisplay", Vec::new())
+            Type::Std(mapping @ (StdType::CharToLowercase | StdType::CharToUppercase), _) => {
+                match witnessed {
+                    Witnessed::Format(FmtTrait::Display) => runtime_type(Runtime::Char, Vec::new())
+                        .member("CaseMappingDisplay", Vec::new()),
+                    Witnessed::Format(FmtTrait::Debug) => {
+                        let name = if matches!(mapping, StdType::CharToLowercase) {
+                            "ToLowercaseDebug"
+                        } else {
+                            "ToUppercaseDebug"
+                        };
+                        runtime_type(Runtime::Char, Vec::new()).member(name, Vec::new())
+                    }
+                    Witnessed::Clone => return self.iterator_clone_witness(ty, proof, span),
+                    Witnessed::Format(_)
+                    | Witnessed::Copy
+                    | Witnessed::PartialEq
+                    | Witnessed::PartialOrd
+                    | Witnessed::Ord
+                    | Witnessed::Hash
+                    | Witnessed::Hasher => return absent(),
                 }
-                Witnessed::Clone => return self.iterator_clone_witness(ty, proof, span),
-                Witnessed::Format(_)
-                | Witnessed::Copy
-                | Witnessed::PartialEq
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hash
-                | Witnessed::Hasher => return unsupported(),
-            },
+            }
             // A box's impls are its value's, by the impl its value's proof selects.
             Type::Std(StdType::Box, _) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
@@ -190,7 +193,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Hash => self
                     .swift_type(ty, Some(span))?
                     .member(name, vec![nested(0)?]),
-                Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => return unsupported(),
+                Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => return absent(),
             },
             Type::Float(float) => match witnessed {
                 Witnessed::Format(
@@ -203,7 +206,7 @@ impl SwiftCodegen<'_> {
                     .ty(vec![types::float(*float)])
                     .member(name, Vec::new()),
                 Witnessed::Format(_) | Witnessed::Ord | Witnessed::Hash | Witnessed::Hasher => {
-                    return unsupported();
+                    return absent();
                 }
             },
             Type::Std(StdType::Result, arguments) => match witnessed {
@@ -220,12 +223,10 @@ impl SwiftCodegen<'_> {
                         .ty(parts)
                         .member(name, vec![nested(0)?, nested(1)?])
                 }
-                Witnessed::Format(_)
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hasher => {
-                    return unsupported();
-                }
+                Witnessed::PartialOrd | Witnessed::Ord => self
+                    .swift_type(ty, Some(span))?
+                    .member(name, vec![nested(0)?, nested(1)?]),
+                Witnessed::Format(_) | Witnessed::Hasher => return absent(),
             },
             Type::Slice(element) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
@@ -236,7 +237,7 @@ impl SwiftCodegen<'_> {
                     .ty(vec![self.swift_type(element, Some(span))?])
                     .member(sequence_witness(witnessed, proof), vec![nested(0)?]),
                 Witnessed::Format(_) | Witnessed::Clone | Witnessed::Copy | Witnessed::Hasher => {
-                    return unsupported();
+                    return absent();
                 }
             },
             Type::Array { element, .. } => match witnessed {
@@ -249,7 +250,7 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Hash => Runtime::Arrays
                     .ty(vec![self.swift_type(element, Some(span))?])
                     .member(sequence_witness(witnessed, proof), vec![nested(0)?]),
-                Witnessed::Format(_) | Witnessed::Hasher => return unsupported(),
+                Witnessed::Format(_) | Witnessed::Hasher => return absent(),
             },
             Type::Std(StdType::Option, arguments) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
@@ -267,7 +268,7 @@ impl SwiftCodegen<'_> {
                         .ty(payload.collect::<Option<_>>()?)
                         .member(name, vec![nested(0)?])
                 }
-                Witnessed::Format(_) | Witnessed::Hasher => return unsupported(),
+                Witnessed::Format(_) | Witnessed::Hasher => return absent(),
             },
             Type::Tuple(fields) if let [field] = fields.as_slice() => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
@@ -276,13 +277,10 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialEq => Runtime::Tuple1
                     .ty(vec![self.swift_type(field, Some(span))?])
                     .member(name, vec![nested(0)?]),
-                Witnessed::Format(_)
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hash
-                | Witnessed::Hasher => {
-                    return unsupported();
-                }
+                Witnessed::PartialOrd | Witnessed::Ord | Witnessed::Hash => Runtime::Tuple1
+                    .ty(vec![self.swift_type(field, Some(span))?])
+                    .member(name, vec![nested(0)?]),
+                Witnessed::Format(_) | Witnessed::Hasher => return absent(),
             },
             Type::Tuple(fields)
                 if witnessed == Witnessed::Clone && self.drops_partial_clones(fields, span)? =>
@@ -305,7 +303,7 @@ impl SwiftCodegen<'_> {
                     Witnessed::PartialOrd => Runtime::TuplePartialOrd,
                     Witnessed::Ord => Runtime::TupleOrd,
                     Witnessed::Hash => Runtime::TupleHash,
-                    Witnessed::Format(_) | Witnessed::Hasher => return unsupported(),
+                    Witnessed::Format(_) | Witnessed::Hasher => return absent(),
                 };
                 let mut witnesses = Vec::new();
                 for index in 0..fields.len() {
@@ -324,7 +322,7 @@ impl SwiftCodegen<'_> {
                 Witnessed::Format(_)
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
-                | Witnessed::Hasher => return unsupported(),
+                | Witnessed::Hasher => return absent(),
             },
             Type::Std(
                 std_type @ (StdType::Range
@@ -350,7 +348,7 @@ impl SwiftCodegen<'_> {
                     | Witnessed::Copy
                     | Witnessed::PartialOrd
                     | Witnessed::Ord
-                    | Witnessed::Hasher => return unsupported(),
+                    | Witnessed::Hasher => return absent(),
                 }
             }
             // A `char`'s escape and a string's write what they have left.

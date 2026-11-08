@@ -1,9 +1,35 @@
-use std::collections::{BTreeMap, HashMap};
+use std::cell::RefCell;
+use std::collections::{BTreeMap, BinaryHeap, HashMap, VecDeque};
 use std::iter;
 use std::pin::Pin;
 
 #[derive(Clone, Debug)]
 struct Label(String);
+
+#[derive(Copy, Debug)]
+struct CloneCounter(u8);
+
+#[expect(
+    clippy::non_canonical_clone_impl,
+    reason = "the fixture distinguishes clone_from witness dispatch from clone"
+)]
+impl Clone for CloneCounter {
+    fn clone(&self) -> Self {
+        *self
+    }
+
+    fn clone_from(&mut self, source: &Self) {
+        self.0 = source.0.wrapping_add(1);
+    }
+}
+
+fn clone_into<T: Copy + Clone>(target: &mut T, source: &T) {
+    target.clone_from(source);
+}
+
+fn integer_from_char<T: TryFrom<char>>(value: char) -> Result<T, T::Error> {
+    T::try_from(value)
+}
 
 pub fn main() {
     let once: Vec<i32> = iter::once(1)
@@ -65,9 +91,28 @@ pub fn main() {
     let mut number = 3;
     number.clone_from(&8);
     println!("{label:?} {} {number}", label.0.len());
+    let mut counted = CloneCounter(1);
+    clone_into(&mut counted, &CloneCounter(2));
+    println!("{counted:?}");
+    let mut deque = VecDeque::with_capacity(16);
+    deque.extend([1, 2, 3]);
+    deque.clone_from(&VecDeque::from([7, 8]));
+    println!("{} {deque:?}", deque.capacity());
+    let mut heap = BinaryHeap::with_capacity(16);
+    heap.extend([1, 2, 3]);
+    heap.clone_from(&BinaryHeap::from([7, 8]));
+    println!("{} {:?}", heap.capacity(), heap.into_sorted_vec());
+    let mut cell = RefCell::new(CloneCounter(1));
+    cell.clone_from(&RefCell::new(CloneCounter(4)));
+    println!("{:?}", cell.into_inner());
     let mut pinned_value = 5;
     let mut pinned = Pin::new(&mut pinned_value);
     *pinned += 1;
     *pinned.as_mut().get_mut() += 1;
     println!("{}", *pinned);
+    println!("{:?}", u8::try_from('ÿ').ok());
+    println!("{}", u8::try_from('Ā').is_err());
+    let short: Result<u16, _> = integer_from_char('⚧');
+    let large_short: Result<u16, _> = integer_from_char('🥷');
+    println!("{:?} {}", short.ok(), large_short.is_err());
 }

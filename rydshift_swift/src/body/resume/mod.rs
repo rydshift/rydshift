@@ -417,6 +417,7 @@ impl Lowering<'_, '_> {
                         // What the catch runs is outside the `do`.
                         let handled = self.resumable(body, machine, &Tail::Fell, frames)?;
                         let param = Param {
+                            escaping: true,
                             label: None,
                             name,
                             ty: thrown,

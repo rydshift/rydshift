@@ -49,6 +49,7 @@ pub(super) enum Holder {
 
 fn param(name: &str, ty: SwiftType) -> Param {
     Param {
+        escaping: true,
         label: None,
         name: name.to_owned(),
         ty,

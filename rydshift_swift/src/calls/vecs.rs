@@ -15,6 +15,9 @@ use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
 use crate::types::changed_in_place;
+use spliced::Splicing;
+
+mod spliced;
 
 /// Whether a value of `ty` is a range of `usize` the runtime's `SliceBounds` reads, as a `drain`
 /// takes one: any range of the standard library's, `..` among them.
@@ -104,9 +107,11 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(vec![capacity, growth])
                     .tried()
             }
-            // `vec![a, b]` is `into_vec` of a box the array is moved into: the array, which
-            // the vector is made of.
-            VecFunction::BoxNewUninit => SwiftExpression::Tuple(Vec::new()),
+            // A box of nothing written yet, which `vec![a, b]` moves its array into: the array,
+            // which the vector is made of.
+            VecFunction::BoxNewUninit => {
+                made(self)?.call(vec![SwiftExpression::Literal(Literal::Nil)])
+            }
             VecFunction::WriteBoxViaMove => {
                 receiver()?;
                 let Some(array) = values.next() else {
@@ -149,7 +154,7 @@ impl<'ir> Lowering<'ir, '_> {
             VecFunction::ShrinkToFit => receiver()?.member("shrinkToFit").call(Vec::new()),
             // A boxed slice is its elements, which the vector made of them holds no more than.
             VecFunction::IntoVec => {
-                let slice = receiver()?;
+                let slice = receiver()?.member("value");
                 let growth = self.vec_growth(call.layouts, span)?;
                 made(self)?.call_with(vec![
                     Argument {
@@ -198,7 +203,11 @@ impl<'ir> Lowering<'ir, '_> {
                 let Some(Type::Slice(element)) =
                     arguments.first().map(|slice| slice.ty.peel_references())
                 else {
-                    return self.module.unsupported(Some(span), "`to_vec` of this type");
+                    self.module.error(
+                        span,
+                        "rydshift: a resolved slice `to_vec` call has no slice receiver",
+                    );
+                    return None;
                 };
                 let Some(proof) = call.proofs.first() else {
                     self.module
@@ -263,6 +272,11 @@ impl<'ir> Lowering<'ir, '_> {
                 handed.extend(dropping);
                 made(self)?.member("fromElem").call(handed).tried()
             }
+            // A boxed slice is a box of the elements.
+            VecFunction::AsSlice if matches!(ty, Type::Std(StdType::Box, _)) => {
+                let elements = SwiftExpression::Whole(Box::new(receiver()?.member("elements")));
+                made(self)?.call(vec![elements])
+            }
             // A shared borrow of a vector as a slice is a view of its elements.
             VecFunction::AsSlice => {
                 SwiftExpression::Whole(Box::new(receiver()?.member("elements")))
@@ -281,17 +295,11 @@ impl<'ir> Lowering<'ir, '_> {
                     .tried()
             }
             VecFunction::Dedup | VecFunction::DedupByKey => {
-                // The runtime hands `dedup_by_key`'s closure a `MutRef` of each element's place.
+                // A `&mut` of an object of the runtime's is the object itself.
                 let objects = arguments.first().is_some_and(|vector| {
                     matches!(vector.ty.peel_references(), Type::Std(StdType::Vec, elements)
                         if elements.first().is_some_and(changed_in_place))
                 });
-                if function == VecFunction::DedupByKey && objects {
-                    return self.module.unsupported(
-                        Some(span),
-                        "`dedup_by_key` of a vector of the runtime's objects",
-                    );
-                }
                 let Some(proof) = call
                     .proofs
                     .iter()
@@ -307,6 +315,8 @@ impl<'ir> Lowering<'ir, '_> {
                 let vector = receiver()?;
                 let method = if function == VecFunction::Dedup {
                     "dedup"
+                } else if objects {
+                    "dedupByKeyValue"
                 } else {
                     "dedupByKey"
                 };
@@ -341,9 +351,11 @@ impl<'ir> Lowering<'ir, '_> {
                     matches!(receiver.ty.peel_references(), Type::Std(StdType::Vec, _))
                 });
                 if !is_vector {
-                    return self
-                        .module
-                        .unsupported(Some(span), "the standard library's `Extend` of this type");
+                    self.module.error(
+                        span,
+                        "rydshift: a resolved standard vector extension has no vector receiver",
+                    );
+                    return None;
                 }
                 let vector = receiver()?;
                 let (Some(iterable), Some(value)) = (arguments.get(1), values.next()) else {
@@ -361,10 +373,18 @@ impl<'ir> Lowering<'ir, '_> {
                     Some(_) | None => None,
                 };
                 let (Some(element), Some(range)) = (element, arguments.get(1)) else {
-                    return self.module.unsupported(Some(span), "a drain of this type");
+                    self.module.error(
+                        span,
+                        "rydshift: a resolved vector drain has no vector receiver or range",
+                    );
+                    return None;
                 };
                 if !slice_bounds(&range.ty) {
-                    return self.module.unsupported(Some(span), "a drain by this range");
+                    self.module.error(
+                        span,
+                        "rydshift: a resolved vector drain range was not normalized to slice bounds",
+                    );
+                    return None;
                 }
                 let vector = receiver()?;
                 let drained = vector.member("drain").call(values.collect()).tried();
@@ -407,44 +427,16 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(values.chain(element_drop).collect())
                     .tried()
             }
-            // Replacements nothing runs to give, the elements of an array or of a vector: put in
-            // at once, or by the splice's drop where the elements have glue, which it runs on what
-            // it still holds first (`Splice`).
+            // The range checked, then the replacements made an iterator, which the splice's drop
+            // puts in place of what it took (`Splice`); a range that panics drops them unmade.
             VecFunction::Splice => {
-                let (Some(range), Some(replacements)) = (arguments.get(1), arguments.get(2)) else {
-                    self.module.error(
-                        span,
-                        "rydshift: a splice without its range and replacements",
-                    );
-                    return None;
-                };
-                if !slice_bounds(&range.ty) {
-                    return self
-                        .module
-                        .unsupported(Some(span), "a splice by this range");
-                }
-                let from_vector = matches!(replacements.ty, Type::Std(StdType::Vec, _));
-                if !from_vector && !matches!(replacements.ty, Type::Array { .. }) {
-                    return self
-                        .module
-                        .unsupported(Some(span), "a splice of replacements of this type");
-                }
                 let vector = receiver()?;
-                let (Some(bounds), Some(replacing)) = (values.next(), values.next()) else {
-                    self.module.error(
-                        span,
-                        "rydshift: a splice without its range and replacements",
-                    );
-                    return None;
+                let splicing = Splicing {
+                    vector,
+                    handed: values.collect(),
+                    element_drop,
                 };
-                let replacing = if from_vector {
-                    replacing.member("elements")
-                } else {
-                    replacing
-                };
-                let mut handed = vec![bounds, replacing];
-                handed.extend(element_drop);
-                vector.member("splice").call(handed).tried()
+                return self.spliced(splicing, arguments, call, span, out);
             }
             // Clones of the value pushed in order, then the value; or the tail cut and dropped,
             // then the value. A value with glue is dropped as Rust's drops it.

@@ -105,10 +105,20 @@ function texts(values: readonly (string | RustString)[]): string[] {
 export function concat(values: readonly string[]): RustString;
 export function concat(values: readonly RustString[]): RustString;
 export function concat(values: readonly (string | RustString)[]): RustString { return joined(values, ""); }
+export function concatBorrowed<T>(
+	values: readonly T[], borrowing: { borrow: (value: T) => string },
+): RustString {
+	return joined(values.map((value) => borrowing.borrow(value)), "");
+}
 export function join(values: readonly string[], separator: string): RustString;
 export function join(values: readonly RustString[], separator: string): RustString;
 export function join(values: readonly (string | RustString)[], separator: string): RustString {
 	return joined(values, separator);
+}
+export function joinBorrowed<T>(
+	values: readonly T[], separator: string, borrowing: { borrow: (value: T) => string },
+): RustString {
+	return joined(values.map((value) => borrowing.borrow(value)), separator);
 }
 
 function joined(values: readonly (string | RustString)[], separator: string): RustString {

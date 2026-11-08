@@ -11,6 +11,7 @@ public struct SlicesLocations: Sendable {
     public let slicePartialCompareElement: Location
     public let sliceIsSortedCompare: Location
     public let sliceExtendFromSliceClone: Location
+    public let sliceFillCloneFrom: Location
     public let sliceJoinSeparatorClone: Location
     public let sliceSortCompare: Location
     public let sliceSortByKeyCompare: Location
@@ -31,6 +32,7 @@ public struct SlicesLocations: Sendable {
         slicePartialCompareElement: Location,
         sliceIsSortedCompare: Location,
         sliceExtendFromSliceClone: Location,
+        sliceFillCloneFrom: Location,
         sliceJoinSeparatorClone: Location,
         sliceSortCompare: Location,
         sliceSortByKeyCompare: Location,
@@ -50,6 +52,7 @@ public struct SlicesLocations: Sendable {
         self.slicePartialCompareElement = slicePartialCompareElement
         self.sliceIsSortedCompare = sliceIsSortedCompare
         self.sliceExtendFromSliceClone = sliceExtendFromSliceClone
+        self.sliceFillCloneFrom = sliceFillCloneFrom
         self.sliceJoinSeparatorClone = sliceJoinSeparatorClone
         self.sliceSortCompare = sliceSortCompare
         self.sliceSortByKeyCompare = sliceSortByKeyCompare

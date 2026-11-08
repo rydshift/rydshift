@@ -57,4 +57,10 @@ import Testing
     #expect(try text(Arguments([placeholder(0, alternate: true)], [debugged])) == "TryFromIntError(\n    PosOverflow,\n)")
     let character = Argument { (formatter: Formatter) in try CharTryFromError.Debug.fmt(CharTryFromError(), formatter) }
     #expect(try text(Arguments([placeholder(0)], [character])) == "CharTryFromError(())")
+    let byte: RustResult<UInt8, TryFromCharError> = Char.tryIntoInteger("ÿ")
+    let largeByte: RustResult<UInt8, TryFromCharError> = Char.tryIntoInteger("Ā")
+    let short: RustResult<UInt16, TryFromCharError> = Char.tryIntoInteger("⚧")
+    #expect(byte == .ok(255))
+    #expect(!largeByte.isOk)
+    #expect(short == .ok(0x26A7))
 }

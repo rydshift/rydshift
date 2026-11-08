@@ -89,7 +89,9 @@ func mapOperation(_ map: inout BTreeMap<Element, Value>, _ label: Substring) thr
         return String(try entry.orInsertWith { () throws(Panic) in Value(id: second) }.value.id)
     case "R":
         let (lower, upper) = rangeOf(rest)
-        return summary(try ids(try map.range(lower, upper, Recorded.self, RecordedEq.self)) { (pair: (Element, Value)) in pair.0 })
+        return summary(try ids(try map.range(
+            lower, upper, Recorded.self, RecordedEq.self, RecordedOrd.self, Itself<Element>.self
+        )) { (pair: (Element, Value)) in pair.0 })
     case "s":
         let split = try map.splitOff(search(first))
         let found = try ids(split.iter()) { (pair: (Element, Value)) in pair.0 }
@@ -188,7 +190,8 @@ func setOperation(_ set: inout BTreeSet<Element>, _ label: Substring) throws(Pan
         }, { () throws(Panic) in try other.clear() })
     case "R":
         let (lower, upper) = rangeOf("\(first):=\(second)")
-        return try listed(try set.range(lower, upper, Recorded.self, RecordedEq.self))
+        return try listed(try set.range(
+            lower, upper, Recorded.self, RecordedEq.self, RecordedOrd.self, Itself<Element>.self))
     case "s":
         let split = try set.splitOff(search(first))
         let answer = try listed(split.iter())

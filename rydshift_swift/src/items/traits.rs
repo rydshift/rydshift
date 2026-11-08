@@ -295,6 +295,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 drops.push(static_requirement(
                     associated_drop(&name),
                     vec![Param {
+                        escaping: true,
                         label: None,
                         name: "param0".to_owned(),
                         ty: SwiftType::named(&name, &[]),
@@ -335,6 +336,7 @@ impl<'ir> SwiftCodegen<'ir> {
             drops.push(static_requirement(
                 associated_drop(VALUE),
                 vec![Param {
+                    escaping: true,
                     label: None,
                     name: "param0".to_owned(),
                     ty: SwiftType::named(VALUE, &[]),
@@ -439,6 +441,7 @@ impl<'ir> SwiftCodegen<'ir> {
         for (position, ty) in method.params.iter().enumerate() {
             let passed = requirement_place(method, position);
             params.push(Param {
+                escaping: true,
                 label: None,
                 name: format!("param{position}"),
                 ty: match passed {
@@ -459,6 +462,7 @@ impl<'ir> SwiftCodegen<'ir> {
         for param in &method.generics.params {
             if let GenericParamKind::Const(ty) = &param.kind {
                 params.push(Param {
+                    escaping: true,
                     label: None,
                     name: parameter(&param.id),
                     ty: self.swift_type(ty, span)?,
@@ -468,6 +472,7 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         for param in dropped {
             params.push(Param {
+                escaping: true,
                 label: None,
                 name: drop_glue_value_name(&param.id),
                 ty: SwiftType::Metatype(Box::new(drop_glue_parameter(&param.id))),
@@ -476,6 +481,7 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         if method.caller.handed() {
             params.push(Param {
+                escaping: true,
                 label: None,
                 name: CALLER.to_owned(),
                 ty: Runtime::Location.ty(Vec::new()),

@@ -312,3 +312,18 @@ public struct Weak<T> {
         }
     }
 }
+
+extension Rc {
+    /// `mem::replace` of the `Rc` a `&mut` is, and an assignment through one: it points where
+    /// `other` does, and what it pointed to is an `Rc` of its own; no count changes.
+    public func replace(with other: Rc<T>) -> Rc<T> {
+        let old = Rc(allocation: allocation)
+        allocation = other.allocation
+        return old
+    }
+
+    /// `mem::swap` of two `Rc`s.
+    public func swap(with other: Rc<T>) {
+        Swift.swap(&allocation, &other.allocation)
+    }
+}

@@ -3,6 +3,8 @@
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum OptionResultFunction {
+    /// `Try::from_output`, specialized to the `ControlFlow` the iterator witness uses.
+    TryFromOutput,
     BoolThenSome,
     BoolThen,
     OptionUnwrap,
@@ -69,6 +71,7 @@ pub enum OptionResultFunction {
 impl OptionResultFunction {
     pub fn parse(path: &str) -> Option<Self> {
         Some(match path {
+            "core::ops::try_trait::Try::from_output" => Self::TryFromOutput,
             "core::bool::bool::then_some" => Self::BoolThenSome,
             "core::bool::bool::then" => Self::BoolThen,
             "core::option::Option::unwrap" => Self::OptionUnwrap,

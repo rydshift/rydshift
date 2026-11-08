@@ -37,6 +37,12 @@ enum PanickingEq: PartialEqWitness {
     let pairs = Vec(elements: [(Int32(1), "a"), (1, "b"), (2, "c")])
     try pairs.dedupByKey({ (pair: MutRef<(Int32, Swift.String)>) throws(Panic) in pair.value.0 }, Integer<Int32>.PartialEq.self)
     #expect(pairs.elements.map { $0.1 } == ["a", "c"])
+    let nested = Vec(elements: [Vec(elements: [Int32(1)]), Vec(elements: [2]), Vec(elements: [3, 4])])
+    try nested.dedupByKeyValue({ (value: Vec<Int32>) throws(Panic) in
+        try value.push(9)
+        return value.len
+    }, Integer<Swift.UInt>.PartialEq.self)
+    #expect(nested.elements.map(\.elements) == [[1, 9, 9]])
 }
 
 @Test(.stdLocations) func aChoiceTakesTheValueRustsDoes() throws {

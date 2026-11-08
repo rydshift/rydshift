@@ -2,7 +2,7 @@
 //! guards drop them: a vector's in order, a tuple's last first, including through a generic
 //! witness, and a map's with the key it cloned for the entry that panicked first. And `to_vec`
 //! clones each element, so the copy and the original are two, where a clone of a borrow is the
-//! borrow.
+//! borrow. Joining drops each clone already placed in its output when a later clone panics.
 
 use std::cell::Cell;
 use std::collections::{BTreeMap, HashMap};
@@ -124,4 +124,11 @@ pub fn panic_case_concat() {
     let parts = [vec![fragile(1)], vec![fragile(2), fragile(3)]];
     panic_on(3);
     let _joined = parts.concat();
+}
+
+pub fn panic_case_join() {
+    let parts = [vec![fragile(1)], vec![fragile(2), fragile(3)]];
+    let separator = fragile(4);
+    panic_on(3);
+    let _joined = parts.join(&separator);
 }

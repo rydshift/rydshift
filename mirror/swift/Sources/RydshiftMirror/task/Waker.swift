@@ -3,8 +3,8 @@
 
 /// `std::task::Waker`, which any thread may hold and wake, as Rust's is `Send` and `Sync`. One made
 /// by `Waker::noop`, or by a program that drives its futures itself, does nothing.
-public final class Waker: Sendable {
-    let wakeup: (@Sendable () -> Void)?
+public final class Waker: @unchecked Sendable {
+    var wakeup: (@Sendable () -> Void)?
 
     public init(_ wakeup: (@Sendable () -> Void)?) {
         self.wakeup = wakeup
@@ -17,12 +17,21 @@ public final class Waker: Sendable {
     public func wake() {
         wakeup?()
     }
+
+    public func replace(with other: Waker) -> Waker {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: Waker) {
+        Swift.swap(&wakeup, &other.wakeup)
+    }
 }
 
 /// `std::task::Context`. A `&mut` of one is the object, which an assignment through it changes in
 /// place.
 public final class Context {
-    public private(set) var waker: Waker
+    public var waker: Waker
 
     /// `Context::from_waker`.
     public init(fromWaker waker: Waker) {

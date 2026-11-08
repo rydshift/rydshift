@@ -19,6 +19,20 @@ func chunked(_ chunks: [ArraySlice<Int32>]) -> [[Int32]] {
     chunks.map(listed)
 }
 
+enum ChangedClone: CloneWitness {
+    typealias Value = Int32
+
+    static func clone(_ value: Int32, at location: Location) -> Int32 {
+        value + 100
+    }
+
+    static func cloneFrom(
+        _ value: inout Int32, _ source: Int32, at location: Location
+    ) {
+        value = source + 10
+    }
+}
+
 @Test(.stdLocations) func thenWithRunsOnlyWhereEqual() throws {
     var runs = 0
     let next = { () -> Ordering in

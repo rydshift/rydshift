@@ -213,10 +213,15 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             self.targets.insert(scope, id);
         }
         // The standard library's collections and iterators are looped over as they are. Any
-        // other iterator is made by its own `into_iter` and yields through its own `next`.
+        // other iterator, borrowed or boxed, is made by its own `into_iter` and yields through
+        // its own `next`.
         let iterator_ty = self.thir[iterable.iterator].ty;
         let span = self.thir[iterable.iterator].span;
-        let own = match iterator_ty.peel_refs().kind() {
+        let mut stepped = iterator_ty.peel_refs();
+        while let Some(held) = stepped.boxed_ty() {
+            stepped = held.peel_refs();
+        }
+        let own = match stepped.kind() {
             TyKind::Adt(adt, _) => self.resolver.is_user(adt.did()),
             TyKind::Param(_) | TyKind::Alias(..) => true,
             _ => false,

@@ -202,7 +202,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         else {
             return Vec::new();
         };
-        let generated = self.function(function, Some(generics));
+        let generated = self.function(function, Some(generics), true);
         let promised = self
             .naming
             .promised

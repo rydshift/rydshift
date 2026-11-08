@@ -116,30 +116,18 @@ impl<'ir> Lowering<'ir, '_> {
                         .tried(),
                 );
             }
-            let Some(proof) = trait_proof(&call.proofs, stepping, receiver.ty.peel_references())
-            else {
+            let (value, stepped) = self.unboxed_receiver(
+                receiver_value,
+                &receiver.ty,
+                function == IterFunction::SizeHint,
+                span,
+            )?;
+            let Some(proof) = trait_proof(&call.proofs, stepping, stepped) else {
                 return self
                     .module
                     .unsupported(Some(span), "an iterator of this type");
             };
             let witness = self.module.witness_type(proof, span)?;
-            // `size_hint` takes a shared borrow, which is the iterator, unless it borrows a
-            // `&mut` of one: then the iterator is what the `MutRef` refers to.
-            let value = if function == IterFunction::SizeHint
-                && let Type::Reference {
-                    mutable: false,
-                    pointee,
-                } = &receiver.ty
-                && let Type::Reference {
-                    mutable: true,
-                    pointee: held,
-                } = &**pointee
-                && !mutable_reference_is_object(held)
-            {
-                receiver_value.member("value")
-            } else {
-                receiver_value
-            };
             return Some(
                 SwiftExpression::TypeName(witness)
                     .member(method)

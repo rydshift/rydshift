@@ -2,24 +2,29 @@
 //! `TryFrom` make.
 
 use convert_case::{Case, Casing};
+use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::non_zero::{held_integer, integer_of};
+use rydshift_ir::std_item::non_zero::held_integer;
 use rydshift_ir::std_item::num::{NumFunction, NumMethod, Numeric};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Argument, Expression as SwiftExpression, Statement};
+use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{float, integer};
+
+mod cloned;
+mod converted;
+mod held;
+mod shaped;
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn num_call(
         &mut self,
         function: NumFunction,
-        layouts: Option<LayoutSite>,
+        call: &'ir Call,
         arguments: &'ir [Expression],
         output: &Type,
         span: SpanId,
@@ -59,7 +64,7 @@ impl<'ir> Lowering<'ir, '_> {
             NumFunction::From => {
                 let source = arguments.first().map(|argument| &argument.ty)?;
                 let value = self.one(arguments, span, out)?;
-                self.converted(value, source, output, layouts, span)
+                self.converted(value, source, output, &call.proofs, call.layouts, span)
             }
             NumFunction::NonZero(function) => {
                 self.non_zero_call(function, arguments, output, span, out)
@@ -78,94 +83,6 @@ impl<'ir> Lowering<'ir, '_> {
                 self.try_converted(value, source, target, span)
             }
         }
-    }
-
-    /// `value`, of `source`, as `target` by the standard library's `From`: a `String` of text or
-    /// of a `char`, a `Vec` of an array, which grows by the layout `layouts` hands on, or of a
-    /// deque or a heap, whose buffer it takes, or a primitive of another, which never loses a
-    /// value.
-    pub(crate) fn converted(
-        &self,
-        value: SwiftExpression,
-        source: &Type,
-        target: &Type,
-        layouts: Option<LayoutSite>,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let pair = (source.peel_references(), target.peel_references());
-        // A `NonZero` is the integer it holds, and each `From` of or to one the integers'.
-        if held_integer(pair.0).is_some() || held_integer(pair.1).is_some() {
-            return self.converted(value, integer_of(pair.0), integer_of(pair.1), layouts, span);
-        }
-        if let (Type::Str | Type::Std(StdType::String, _), Type::Std(StdType::String, _)) = pair {
-            return Some(self.owned_text(value, Some(source)));
-        }
-        if let (Type::Std(StdType::IoErrorKind, _), Type::Std(StdType::IoError, _)) = pair {
-            return Some(
-                Runtime::IoError
-                    .value()
-                    .member("fromKind")
-                    .call(vec![value]),
-            );
-        }
-        if let (Type::Int(_) | Type::Float(_), Type::Int(_) | Type::Float(_))
-        | (Type::Int(IntType::U8), Type::Char) = pair
-        {
-            let ty = self.module.swift_type(target, Some(span))?;
-            return Some(SwiftExpression::TypeName(ty).call(vec![value]));
-        }
-        // An array's elements move into the vector, and a `char` is written as its UTF-8.
-        if let (Type::Array { .. }, Type::Std(StdType::Vec, _)) = (source, target) {
-            let ty = self.module.swift_type(target, Some(span))?;
-            let growth = self.vec_growth(layouts, span)?;
-            return Some(SwiftExpression::TypeName(ty).call_with(vec![
-                Argument {
-                    label: Some("elements".to_owned()),
-                    value,
-                },
-                Argument {
-                    label: Some("growth".to_owned()),
-                    value: growth,
-                },
-            ]));
-        }
-        // A deque's and a heap's buffer become the vector's, the deque's elements made contiguous.
-        if let (Type::Std(StdType::VecDeque | StdType::BinaryHeap, _), Type::Std(StdType::Vec, _)) =
-            (source, target)
-        {
-            return Some(value.member("intoVec").call(Vec::new()));
-        }
-        if let (Type::Char, Type::Std(StdType::String, _)) = (source, target) {
-            return Some(Runtime::RustString.value().call_labelled("char", value));
-        }
-        if let (Type::Bool, Type::Int(int)) = pair {
-            return Some(
-                SwiftExpression::TypeName(Runtime::Integer.ty(vec![integer(*int)]))
-                    .member("of")
-                    .call(vec![value]),
-            );
-        }
-        if let (Type::Char, Type::Int(int)) = pair {
-            return Some(
-                SwiftExpression::TypeName(integer(*int)).call(vec![value.member("value")]),
-            );
-        }
-        if let (Type::Int(IntType::U8), Type::Std(StdType::ExitCode, _)) = pair {
-            let ty = self.module.swift_type(target, Some(span))?;
-            return Some(
-                SwiftExpression::TypeName(ty)
-                    .member("from")
-                    .call(vec![value]),
-            );
-        }
-        if let Type::Std(StdType::Cow, _) = target
-            && let Some((case, held)) = cow_of(source, value)
-        {
-            let ty = self.module.swift_type(target, Some(span))?;
-            return Some(SwiftExpression::TypeName(ty).member(case).call(vec![held]));
-        }
-        self.module
-            .unsupported(Some(span), "this conversion of the standard library's")
     }
 
     /// `value`, of `source`, as `target` by the standard library's `TryFrom`: a `Result` of the
@@ -198,15 +115,22 @@ impl<'ir> Lowering<'ir, '_> {
             Runtime::Integer.ty(vec![integer(*int)])
         } else if let (Type::Int(IntType::U32), Type::Char) = pair {
             Runtime::Char.ty(Vec::new())
+        } else if let (Type::Char, Type::Int(_)) = pair {
+            Runtime::Char.ty(Vec::new())
         } else {
-            return self.module.unsupported(
-                Some(span),
-                "this fallible conversion of the standard library's",
+            self.module.error(
+                span,
+                "rydshift: a resolved numeric `TryFrom` has operands outside the integer, character and `NonZero` implementations",
             );
+            return None;
         };
         Some(
             SwiftExpression::TypeName(namespace)
-                .member("tryFrom")
+                .member(if matches!(pair, (Type::Char, Type::Int(_))) {
+                    "tryIntoInteger"
+                } else {
+                    "tryFrom"
+                })
                 .call(vec![value]),
         )
     }
@@ -252,9 +176,11 @@ impl Lowering<'_, '_> {
                 | Type::Std(..),
             )
             | None => {
-                return self
-                    .module
-                    .unsupported(Some(span), "parsing text as this type");
+                self.module.error(
+                    span,
+                    "rydshift: a standard `FromStr` call has an unmapped output type",
+                );
+                return None;
             }
         };
         Some(
@@ -262,59 +188,6 @@ impl Lowering<'_, '_> {
                 .member("fromStr")
                 .call(vec![text]),
         )
-    }
-}
-
-/// The variant of a `Cow` of a slice that `From` makes of `value`, of `source`, and what it holds:
-/// a borrow of a slice, of an array or of a vector borrows its elements, and a vector is owned.
-fn cow_of(source: &Type, value: SwiftExpression) -> Option<(&'static str, SwiftExpression)> {
-    match source {
-        Type::Std(StdType::Vec, _) => Some(("Owned", value)),
-        Type::Reference {
-            mutable: false,
-            pointee,
-        } => match pointee.as_ref() {
-            Type::Slice(_) => Some(("Borrowed", value)),
-            Type::Array { .. } => Some(("Borrowed", SwiftExpression::Whole(Box::new(value)))),
-            Type::Std(StdType::Vec, _) => Some((
-                "Borrowed",
-                SwiftExpression::Whole(Box::new(value.member("elements"))),
-            )),
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Reference { .. }
-            | Type::Tuple(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Adt(..)
-            | Type::Std(..)
-            | Type::Parameter(_)
-            | Type::Projection { .. }
-            | Type::Host(_) => None,
-        },
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Reference { .. }
-        | Type::Tuple(_)
-        | Type::Array { .. }
-        | Type::Slice(_)
-        | Type::Function { .. }
-        | Type::TraitObject(_)
-        | Type::Adt(..)
-        | Type::Std(..)
-        | Type::Parameter(_)
-        | Type::Projection { .. }
-        | Type::Host(_) => None,
     }
 }
 

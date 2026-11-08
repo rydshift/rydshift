@@ -343,7 +343,8 @@ impl<'a> TsCodegen<'_, 'a> {
         let arguments: Vec<&Expression> = arguments.iter().collect();
         // A `#[track_caller]` closure is handed the location of its call.
         let tracked = matches!(callee.ty.peel_references(), Type::Function { caller, captures, .. } if caller.tracks() || *captures == Captures::Unknown)
-            || matches!(callee.ty.peel_references(), Type::Parameter(_));
+            || (self.located_callable_parameters.get()
+                && matches!(callee.ty.peel_references(), Type::Parameter(_)));
         let located = |mut values: Vec<JsExpression<'a>>| {
             if tracked {
                 values.extend(self.handed_caller(callers.0, span));

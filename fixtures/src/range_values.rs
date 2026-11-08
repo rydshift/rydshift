@@ -6,6 +6,18 @@ struct Span {
     range: Range<usize>,
 }
 
+fn generic_range<T: std::fmt::Debug>(range: Range<T>) {
+    println!("generic = {:?} {:?}", range.start, range.end);
+}
+
+fn generic_inclusive<T: std::fmt::Debug>(range: std::ops::RangeInclusive<T>) {
+    println!("generic inclusive = {:?} {:?}", range.start(), range.end());
+}
+
+fn generic_from<T: std::fmt::Debug>(range: std::ops::RangeFrom<T>) {
+    println!("generic from = {:?}", range.start);
+}
+
 fn fields() {
     let span = 3..9;
     println!(
@@ -147,6 +159,9 @@ fn empties() {
 }
 
 pub fn main() {
+    generic_range(String::from("ant")..String::from("cat"));
+    generic_inclusive(String::from("dog")..=String::from("fox"));
+    generic_from(String::from("gnu")..);
     fields();
     iterators();
     records();

@@ -6,6 +6,7 @@ use rydshift_ir::call::{Proof, StdTraitMethodName};
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::super::body::BodyResolver;
@@ -187,17 +188,63 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             CollectionKind::BTreeMap | CollectionKind::BTreeSet
         ) && call.operation == CollectionOperation::Range
         {
-            return generic_args
-                .types()
-                .rev()
-                .nth(1)
-                .map(|bound| {
-                    vec![
-                        self.prove(StdTrait::PartialOrd, bound, &[], span),
-                        self.prove(StdTrait::PartialEq, bound, &[], span),
-                    ]
-                })
-                .unwrap_or_default();
+            let key = generic_args.types().next();
+            let bound = generic_args.types().rev().nth(1);
+            return match (key, bound) {
+                (Some(key), Some(bound)) => vec![
+                    self.prove(StdTrait::PartialOrd, bound, &[], span),
+                    self.prove(StdTrait::PartialEq, bound, &[], span),
+                    self.prove(StdTrait::Ord, bound, &[], span),
+                    self.prove(StdTrait::View(ViewTrait::Borrow), key, &[bound], span),
+                ],
+                (Some(_) | None, Some(_) | None) => Vec::new(),
+            };
+        }
+        let borrowed_query = matches!(
+            call.operation,
+            CollectionOperation::Get
+                | CollectionOperation::GetMut
+                | CollectionOperation::Remove
+                | CollectionOperation::RemoveEntry
+                | CollectionOperation::Contains
+                | CollectionOperation::ContainsKey
+        );
+        if borrowed_query
+            && matches!(
+                call.kind,
+                CollectionKind::HashMap
+                    | CollectionKind::HashSet
+                    | CollectionKind::BTreeMap
+                    | CollectionKind::BTreeSet
+            )
+        {
+            let receiver = site.operands.first().copied().map(Ty::peel_refs);
+            let key = receiver.and_then(|collection| self.container_element(collection));
+            let query = site.underlying.get(1).copied().map(Ty::peel_refs);
+            let (Some(key), Some(query)) = (key, query) else {
+                return Vec::new();
+            };
+            let mut proofs = vec![self.prove(
+                StdTrait::View(ViewTrait::Borrow),
+                key,
+                &[query],
+                span,
+            )];
+            if matches!(call.kind, CollectionKind::HashMap | CollectionKind::HashSet) {
+                proofs.push(self.prove(StdTrait::Hash, query, &[], span));
+                proofs.push(self.prove(StdTrait::PartialEq, query, &[], span));
+                proofs.push(self.prove(StdTrait::Eq, query, &[], span));
+                if let Some(collection) = receiver {
+                    proofs.extend(self.hasher_proofs(
+                        collection,
+                        &[StdTrait::BuildHasher],
+                        span,
+                    ));
+                }
+            } else {
+                proofs.push(self.prove(StdTrait::Ord, query, &[], span));
+            }
+            return proofs;
         }
         // A deque is searched by comparing its elements.
         if call.kind == CollectionKind::VecDeque && call.operation == CollectionOperation::Contains

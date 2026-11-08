@@ -4,13 +4,19 @@
 //! crate's.
 
 use std::cell::RefCell;
+use std::collections::hash_map::DefaultHasher;
 use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
+use std::convert::AsRef;
 use std::error::Error;
 use std::fmt::{self, Debug, Display};
 use std::ops::{Deref, DerefMut, Index, IndexMut, Range};
 use std::sync::Arc;
 
 struct Shown<T: Display>(T);
+
+fn shown<T: Debug>(value: &T) -> String {
+    format!("{value:?}")
+}
 
 impl<T: Display> Deref for Shown<T> {
     type Target = T;
@@ -57,6 +63,10 @@ fn touch_deref<T: DerefMut>(target: &mut T) {
 
 fn set<T: DerefMut<Target = i32>>(target: &mut T, value: i32) {
     **target = value;
+}
+
+fn dereferenced<T: DerefMut<Target = i32>>(target: &mut T) -> i32 {
+    *DerefMut::deref_mut(target)
 }
 
 fn zeroed<C: IndexMut<usize, Output = i32>>(values: &mut C, at: usize) {
@@ -150,6 +160,26 @@ impl FromIterator<u8> for Tally {
     }
 }
 
+impl Extend<u8> for Tally {
+    fn extend<I: IntoIterator<Item = u8>>(&mut self, iterable: I) {
+        for value in iterable {
+            self.total += u32::from(value);
+            self.seen += 1;
+        }
+    }
+}
+
+#[derive(Debug, Default)]
+struct Letters(String);
+
+impl Extend<char> for Letters {
+    fn extend<I: IntoIterator<Item = char>>(&mut self, iterable: I) {
+        for character in iterable {
+            self.0.push(character);
+        }
+    }
+}
+
 #[derive(Debug)]
 struct Failure {
     code: u8,
@@ -202,6 +232,9 @@ fn depth(error: &dyn Error) -> usize {
 }
 
 pub fn main() {
+    println!("{}", shown(&DefaultHasher::new()));
+    println!("{}", shown(&'ß'.to_uppercase()));
+    println!("{}", shown(&'İ'.to_lowercase()));
     println!(
         "{:?} {:?}",
         first_of(&vec![4u8, 5]),
@@ -254,6 +287,17 @@ pub fn main() {
     let borrowed = text.as_mut_str();
     touch_text_middle(borrowed);
     println!("{}", text_middle(borrowed));
+    println!("{}", Index::index(&values, 2));
+    *IndexMut::index_mut(&mut values, 0) = 4;
+    let mut boxed_number = Box::new(5i32);
+    *DerefMut::deref_mut(&mut boxed_number) = 6;
+    println!(
+        "{} {}",
+        dereferenced(&mut boxed_number),
+        AsRef::<str>::as_ref(&String::from("view"))
+    );
+    let mut boxed_values = Box::new(vec![1u32]);
+    println!("{}", bump(&mut boxed_values));
     println!(
         "{:?} {:?} {:?}",
         narrowed::<u8>(200),
@@ -287,6 +331,10 @@ pub fn main() {
     let collected: Tally = vec![1u8, 1].into_iter().collect();
     let through: Tally = built(vec![3, 4, 5]);
     println!("{tally:?} {direct:?} {collected:?} {through:?}");
+    let (small, large): (Tally, Tally) = (1..=5).partition(|value| *value < 3);
+    println!("{small:?} {large:?}");
+    let (numbers, letters): (Tally, Letters) = [(1u8, 'a'), (2, 'b'), (3, 'c')].into_iter().unzip();
+    println!("{numbers:?} {letters:?}");
     let map: BTreeMap<u8, char> = paired();
     println!("{map:?}");
     let hashed = std::collections::HashMap::from([(String::from("one"), 1u8)]);
@@ -344,6 +392,8 @@ pub fn main() {
     );
     let boxed: Box<dyn Error> = Box::new(failure);
     println!("{} {}", depth(boxed.as_ref()), boxed.source().is_some());
+    let counted: Arc<dyn Error> = Arc::new(Plain);
+    println!("{:?}", chain(&counted));
     let text: Box<dyn Error> = "broken".into();
     println!("{} {}", depth(text.as_ref()), text.source().is_none());
 }

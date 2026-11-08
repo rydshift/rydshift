@@ -10,6 +10,7 @@ use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -140,6 +141,24 @@ impl<'ir> Lowering<'ir, '_> {
         let keyed = |lowering: &Self, value: Option<SwiftExpression>| {
             lowering.key_argument(value, arguments, parts, span)
         };
+        let borrowed = |lowering: &Self, value: Option<SwiftExpression>| {
+            let Some(value) = value else {
+                lowering.module.error(span, "rydshift: a borrowed tree query without its key");
+                return None;
+            };
+            let mut handed = vec![value];
+            handed.extend(
+                lowering
+                    .handed_witnesses(
+                        &call.proofs,
+                        &[StdTrait::View(ViewTrait::Borrow), StdTrait::Ord],
+                        span,
+                    )?
+                    .into_iter()
+                    .map(SwiftExpression::Metatype),
+            );
+            Some(handed)
+        };
         let made = match (ordered, operation) {
             (Ordered::Map | Ordered::Set | Ordered::Heap, CollectionOperation::Len) => {
                 receiver.member("len")
@@ -176,23 +195,26 @@ impl<'ir> Lowering<'ir, '_> {
                 called("insert", handed).tried()
             }
             (Ordered::Map, CollectionOperation::Get) | (Ordered::Set, CollectionOperation::Get) => {
-                called("get", vec![keyed(self, values.next())?]).tried()
+                called("getBorrowed", borrowed(self, values.next())?).tried()
             }
             (Ordered::Map, CollectionOperation::GetMut) => {
-                let key = keyed(self, values.next())?;
-                called(if objects { "get" } else { "getMut" }, vec![key]).tried()
+                called(
+                    if objects { "getBorrowed" } else { "getMutBorrowed" },
+                    borrowed(self, values.next())?,
+                )
+                .tried()
             }
             (Ordered::Map, CollectionOperation::ContainsKey) => {
-                called("containsKey", vec![keyed(self, values.next())?]).tried()
+                called("containsKeyBorrowed", borrowed(self, values.next())?).tried()
             }
             (Ordered::Set, CollectionOperation::Contains) => {
-                called("contains", vec![keyed(self, values.next())?]).tried()
+                called("containsBorrowed", borrowed(self, values.next())?).tried()
             }
             (Ordered::Map | Ordered::Set, CollectionOperation::Remove) => {
-                called("remove", vec![keyed(self, values.next())?]).tried()
+                called("removeBorrowed", borrowed(self, values.next())?).tried()
             }
             (Ordered::Map, CollectionOperation::RemoveEntry) => {
-                called("removeEntry", vec![keyed(self, values.next())?]).tried()
+                called("removeEntryBorrowed", borrowed(self, values.next())?).tried()
             }
             (Ordered::Map, CollectionOperation::Entry) => called("entry", values.collect()).tried(),
             (Ordered::Map, CollectionOperation::Retain) => called(

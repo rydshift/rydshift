@@ -1,9 +1,12 @@
 // The `BTreeSet` namespace: exactly the functions and records generated code reaches through it.
 export {
 	get,
+	getBorrowed,
 	getOrInsertWith,
 	remove,
+	removeBorrowed,
 	contains,
+	containsBorrowed,
 	len,
 	isEmpty,
 	clear,

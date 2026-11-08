@@ -321,10 +321,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .into_iter()
                 .collect(),
             StdItem::Iter(function) => self.iterator_impls(function, generic_args, site, span),
+            // A `From` named as a value is handed its impl's proof, whose bounds say how a
+            // conversion that clones what it borrows clones it.
+            StdItem::Num(NumFunction::From) => self.call_proofs(def_id, generic_args, span),
             StdItem::Num(
                 NumFunction::Method(..)
                 | NumFunction::Ascii(_)
-                | NumFunction::From
                 | NumFunction::TryFrom
                 | NumFunction::TryInto
                 | NumFunction::NonZero(_),
@@ -342,6 +344,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | MemFunction::Drop
                 | MemFunction::Forget
                 | MemFunction::ManuallyDrop
+                | MemFunction::MaybeUninitNew
                 | MemFunction::Discriminant,
             ) => Vec::new(),
             StdItem::Range(
@@ -353,7 +356,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | RangeFunction::End
                 | RangeFunction::IntoInner,
             ) => Vec::new(),
-            StdItem::Range(RangeFunction::Contains(_) | RangeFunction::IsEmpty(_)) => generic_args
+            StdItem::Range(RangeFunction::Contains(_)) => {
+                let mut types = generic_args.types();
+                let Some(end) = types.next() else {
+                    return Vec::new();
+                };
+                let Some(item) = types.next() else {
+                    return vec![self.prove(StdTrait::PartialOrd, end, &[], span)];
+                };
+                vec![
+                    self.prove(StdTrait::PartialOrd, end, &[item], span),
+                    self.prove(StdTrait::PartialOrd, item, &[end], span),
+                ]
+            }
+            StdItem::Range(RangeFunction::IsEmpty(_)) => generic_args
                 .types()
                 .next()
                 .map(|element| self.prove(StdTrait::PartialOrd, element, &[], span))
@@ -386,7 +402,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             StdItem::Sync(_) | StdItem::Atomic(_) => Vec::new(),
             StdItem::Unwind(function) => self.unwind_impls(function, generic_args, span),
             StdItem::OptionResult(
-                OptionResultFunction::BoolThenSome
+                OptionResultFunction::TryFromOutput
+                | OptionResultFunction::BoolThenSome
                 | OptionResultFunction::BoolThen
                 | OptionResultFunction::OptionUnwrap
                 | OptionResultFunction::OptionExpect

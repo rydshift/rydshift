@@ -3,7 +3,7 @@
 /// `take_while`: it stops at the first item that fails, and stays stopped.
 public final class TakeWhileIter<Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlace: VecBuffer? { source.inPlace }
+    override var inPlaceImpl: VecBuffer? { source.inPlace }
 
     let source: Iter<Item>
     let predicate: (Item) throws(Panic) -> Swift.Bool
@@ -23,13 +23,13 @@ public final class TakeWhileIter<Item>: Iter<Item> {
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
             if let remaking { try remaking.drop() } else { try dropClosure() }
         }
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         guard !finished, let value = try source.next() else { return nil }
         if try guarding(value, { () throws(Panic) in try predicate(value) }) { return value }
         finished = true
@@ -37,11 +37,11 @@ public final class TakeWhileIter<Item>: Iter<Item> {
         return nil
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         finished ? (0, 0) : (0, try source.sizeHint().1)
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         guard !finished else { return .proceed(initial) }
@@ -67,7 +67,7 @@ public final class TakeWhileIter<Item>: Iter<Item> {
 /// `skip_while`: its `next` is the source's `find` of the first item that fails.
 public final class SkipWhileIter<Item>: Iter<Item> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlace: VecBuffer? { source.inPlace }
+    override var inPlaceImpl: VecBuffer? { source.inPlace }
 
     let source: Iter<Item>
     let predicate: (Item) throws(Panic) -> Swift.Bool
@@ -87,13 +87,13 @@ public final class SkipWhileIter<Item>: Iter<Item> {
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
             if let remaking { try remaking.drop() } else { try dropClosure() }
         }
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         try source.find { (item: Item) throws(Panic) in
             if skipped { return true }
             if try predicate(item) { return false }
@@ -102,9 +102,9 @@ public final class SkipWhileIter<Item>: Iter<Item> {
         }
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint { (0, try source.sizeHint().1) }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { (0, try source.sizeHint().1) }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         var accumulated = initial
@@ -115,7 +115,7 @@ public final class SkipWhileIter<Item>: Iter<Item> {
         return try source.fold(accumulated, folder)
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         var accumulated = initial

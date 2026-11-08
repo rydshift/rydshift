@@ -102,6 +102,17 @@ impl<'ir> Lowering<'ir, '_> {
         self.sliced(base, index, Lent::Got, None, span, out)
     }
 
+    /// `get_mut` of a slice by a range: the mutable slice at it, or none where indexing panics.
+    pub(crate) fn slice_got_mut(
+        &mut self,
+        base: &'ir Expression,
+        index: &'ir Expression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        self.sliced(base, index, Lent::GotMutable, None, span, out)
+    }
+
     /// The element of `base` at `index`, or the slice of it at `index`, a range.
     pub(crate) fn indexed(
         &mut self,

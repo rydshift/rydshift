@@ -50,6 +50,8 @@ export class BTreeMap<K, V> implements Iterable<[K, V]> {
   }
 }
 
+export type Borrow<Value, Borrowed> = { borrow(value: Value): Borrowed };
+
 export function newBTreeMap<K, V>(keyOrd: Ord<K>): BTreeMap<K, V> {
   return new BTreeMap(keyOrd);
 }
@@ -96,6 +98,13 @@ export function search<K, V>(
   return searchTree(self.root, key, compareOf(self));
 }
 
+export function searchBorrowed<K, V, Q>(
+  self: BTreeMap<K, V>, key: Q, borrowing: Borrow<K, Q>, ordered: Ord<Q>,
+): ReturnType<typeof searchTree<K, V, Q>> | { found: false; edge: null } {
+  if (self.root === null) return { found: false, edge: null };
+  return searchTree(self.root, key, (sought, stored) => ordered.cmp(sought, borrowing.borrow(stored)));
+}
+
 /** Inserts a pair at the leaf edge `edge`, or into a new root where there is no tree. */
 export function insertAtEdge<K, V>(self: BTreeMap<K, V>, edge: Handle<K, V> | null, key: K, value: V): Handle<K, V> {
   self.length += 1;
@@ -124,6 +133,13 @@ export function removeAt<K, V>(self: BTreeMap<K, V>, kv: Handle<K, V>): { key: K
 
 export function storedKey<K, V>(self: BTreeMap<K, V>, key: K): Option<K> {
   const result = search(self, key);
+  return result.found ? some(keyAt(result.kv)) : null;
+}
+
+export function storedKeyBorrowed<K, V, Q>(
+  self: BTreeMap<K, V>, key: Q, borrowing: Borrow<K, Q>, ordered: Ord<Q>,
+): Option<K> {
+  const result = searchBorrowed(self, key, borrowing, ordered);
   return result.found ? some(keyAt(result.kv)) : null;
 }
 
@@ -179,8 +195,22 @@ export function get<K, V>(self: BTreeMap<K, V>, key: K): Option<V> {
   return result.found ? some(valueAt(result.kv)) : null;
 }
 
+export function getBorrowed<K, V, Q>(
+  self: BTreeMap<K, V>, key: Q, borrowing: Borrow<K, Q>, ordered: Ord<Q>,
+): Option<V> {
+  const result = searchBorrowed(self, key, borrowing, ordered);
+  return result.found ? some(valueAt(result.kv)) : null;
+}
+
 export function getMut<K, V>(self: BTreeMap<K, V>, key: K): Option<Ref<V>> {
   const result = search(self, key);
+  return result.found ? some(place(result.kv)) : null;
+}
+
+export function getMutBorrowed<K, V, Q>(
+  self: BTreeMap<K, V>, key: Q, borrowing: Borrow<K, Q>, ordered: Ord<Q>,
+): Option<Ref<V>> {
+  const result = searchBorrowed(self, key, borrowing, ordered);
   return result.found ? some(place(result.kv)) : null;
 }
 
@@ -189,6 +219,26 @@ export function removeEntry<K, V>(self: BTreeMap<K, V>, key: K): Option<[K, V]> 
   if (!result.found) return null;
   const removed = removeAt(self, result.kv);
   return some([removed.key, removed.value]);
+}
+
+export function removeEntryBorrowed<K, V, Q>(
+  self: BTreeMap<K, V>, key: Q, borrowing: Borrow<K, Q>, ordered: Ord<Q>,
+): Option<[K, V]> {
+  const result = searchBorrowed(self, key, borrowing, ordered);
+  if (!result.found) return null;
+  const removed = removeAt(self, result.kv);
+  return some([removed.key, removed.value]);
+}
+
+export function removeBorrowed<K, V, Q>(
+  self: BTreeMap<K, V>, key: Q, borrowing: Borrow<K, Q>, ordered: Ord<Q>,
+  drops?: EntryDrops<K, V>,
+): Option<V> {
+  const result = searchBorrowed(self, key, borrowing, ordered);
+  if (!result.found) return null;
+  const removed = removeAt(self, result.kv);
+  drops?.key?.(removed.key);
+  return some(removed.value);
 }
 
 /**
@@ -211,6 +261,12 @@ export function indexBTreeMap<K, V>(self: BTreeMap<K, V>, key: K, at?: Location)
 
 export function containsKey<K, V>(self: BTreeMap<K, V>, key: K): boolean {
   return search(self, key).found;
+}
+
+export function containsKeyBorrowed<K, V, Q>(
+  self: BTreeMap<K, V>, key: Q, borrowing: Borrow<K, Q>, ordered: Ord<Q>,
+): boolean {
+  return searchBorrowed(self, key, borrowing, ordered).found;
 }
 
 export function len<K, V>(self: BTreeMap<K, V>): number {

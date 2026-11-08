@@ -162,6 +162,7 @@ impl<'ir> SwiftCodegen<'ir> {
             is_static: true,
             generics: Vec::new(),
             params: vec![Param {
+                escaping: true,
                 label: None,
                 name: dropped.clone(),
                 ty: self.swift_type(ty, Some(place))?,

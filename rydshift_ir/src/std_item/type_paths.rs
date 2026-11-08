@@ -80,6 +80,9 @@ impl StdType {
             | "std::char::TryFromCharError" => Self::TryFromCharError,
             "core::num::nonzero::NonZero" => Self::NonZero,
             "core::char::convert::CharTryFromError" => Self::CharTryFromError,
+            "core::char::TryFromCharError" | "core::char::convert::TryFromCharError" => {
+                Self::TryFromCharError
+            }
             "core::time::Duration" => Self::Duration,
             "core::num::float_parse::ParseFloatError" => Self::ParseFloatError,
             "core::str::error::ParseBoolError" => Self::ParseBoolError,

@@ -103,6 +103,19 @@ public final class VecDeque<T> {
         (0..<count).map(element)
     }
 
+    /// Stores `elements` contiguously without changing the allocation's reported capacity.
+    func replaceElements(_ elements: [T]) {
+        ring = elements.map { (element: T) -> T? in element }
+        head = 0
+        count = elements.count
+    }
+
+    /// `make_contiguous`: moves the wrapped parts together and lends all elements mutably.
+    public func makeContiguous() -> MutSlice<T> {
+        replaceElements(elements)
+        return MutSlice(deque: self)
+    }
+
     /// Makes room for one more: the cap grown as `RawVec::grow_one` grows a full buffer, and the
     /// ring unwound into a larger one where it is full.
     func grow() throws(Panic) {

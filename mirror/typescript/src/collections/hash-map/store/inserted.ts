@@ -10,7 +10,7 @@ import type { Located, Pair, Rehash, Store } from "./store.ts";
 
 export class InsertedStore<K, V> implements Store<K, V> {
   /** The entries of keys hashing cannot show and JavaScript compares as Rust does, by key. */
-  readonly native: Map<K, Pair<K, V>> | null;
+  readonly native: Map<unknown, Pair<K, V>> | null;
   readonly buckets = new Map<bigint, Pair<K, V>[]>();
   readonly pairs = new Set<Pair<K, V>>();
 
@@ -22,7 +22,7 @@ export class InsertedStore<K, V> implements Store<K, V> {
     public bucketMask: number,
     public growthLeft: number,
   ) {
-    this.native = primitiveKeys ? new Map<K, Pair<K, V>>() : null;
+    this.native = primitiveKeys ? new Map<unknown, Pair<K, V>>() : null;
   }
 
   get hashed(): boolean {
@@ -37,7 +37,7 @@ export class InsertedStore<K, V> implements Store<K, V> {
     return this.pairs.size + this.growthLeft;
   }
 
-  find(hash: bigint, key: K, matches: (stored: K) => boolean): Located<K, V> | null {
+  find<Q>(hash: bigint, key: Q, matches: (stored: K) => boolean): Located<K, V> | null {
     if (this.native !== null) {
       const pair = this.native.get(key);
       return pair === undefined ? null : { pair, index: -1 };

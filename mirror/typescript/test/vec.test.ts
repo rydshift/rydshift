@@ -14,6 +14,13 @@ const NumberOrd: Ord<number> = {
 };
 
 describe("Vec mutations", () => {
+  it("joins and concatenates parts through Borrow", () => {
+    const borrowing = { borrow: (value: { values: number[] }) => value.values };
+    const parts = [{ values: [1, 2] }, { values: [3] }];
+    expect(Vec.joinBorrowed(parts, 0, borrowing)).toEqual([1, 2, 0, 3]);
+    expect(Vec.concatBorrowed(parts, borrowing)).toEqual([1, 2, 3]);
+  });
+
   it("drops removed values in Rust order", () => {
     const dropped: string[] = [];
     const dropValue = (value: string) => dropped.push(value);

@@ -1,7 +1,7 @@
 //! Methods of maps, sets, deques and heaps by collection and operation.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::cmp::CmpFunction;
@@ -11,7 +11,8 @@ use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::unwind::UnwindFunction;
-use rydshift_ir::std_item::{StdItem, StdType};
+use rydshift_ir::std_item::traits::ViewTrait;
+use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -80,7 +81,26 @@ impl<'a> TsCodegen<'_, 'a> {
             let member = collection_member(operation);
             return js.call(self.runtime_member(namespace, member), values);
         }
-        let mut values = self.borrowed_keys(values, arguments);
+        let borrowed_query = matches!(
+            operation,
+            CollectionOperation::Get
+                | CollectionOperation::GetMut
+                | CollectionOperation::Remove
+                | CollectionOperation::RemoveEntry
+                | CollectionOperation::Contains
+                | CollectionOperation::ContainsKey
+        ) && matches!(
+            call.kind,
+            CollectionKind::HashMap
+                | CollectionKind::HashSet
+                | CollectionKind::BTreeMap
+                | CollectionKind::BTreeSet
+        );
+        let mut values = if borrowed_query {
+            values
+        } else {
+            self.borrowed_keys(values, arguments)
+        };
         let ordered = matches!(
             call.kind,
             CollectionKind::BTreeMap | CollectionKind::BTreeSet
@@ -118,6 +138,19 @@ impl<'a> TsCodegen<'_, 'a> {
         let member = match value_member {
             Some(member) if direct_values => member.as_str(),
             Some(_) | None => collection_member(operation),
+        };
+        let member = if borrowed_query {
+            match member {
+                "get" => "getBorrowed",
+                "getMut" => "getMutBorrowed",
+                "remove" => "removeBorrowed",
+                "removeEntry" => "removeEntryBorrowed",
+                "contains" => "containsBorrowed",
+                "containsKey" => "containsKeyBorrowed",
+                other => other,
+            }
+        } else {
+            member
         };
         let takes_range = operation == CollectionOperation::Range
             || (operation == CollectionOperation::Drain && call.kind == CollectionKind::VecDeque);
@@ -167,6 +200,31 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.rejected(span, "rydshift: VecDeque::contains without its record");
             };
             values.push(record);
+        }
+        if borrowed_query {
+            let wanted: &[StdTrait] = if hash_table {
+                &[
+                    StdTrait::View(ViewTrait::Borrow),
+                    StdTrait::Hash,
+                    StdTrait::PartialEq,
+                    StdTrait::BuildHasher,
+                ]
+            } else {
+                &[StdTrait::View(ViewTrait::Borrow), StdTrait::Ord]
+            };
+            for trait_id in wanted {
+                let Some(record) = impls
+                    .iter()
+                    .find(|proof| proof.trait_ref.trait_id == TraitId::Std(*trait_id))
+                    .and_then(|proof| self.trait_record(proof, span))
+                else {
+                    return self.rejected(
+                        span,
+                        "rydshift: a borrowed collection query without its trait record",
+                    );
+                };
+                values.push(record);
+            }
         }
         // The runtime drops what a method removes with the glue it is handed.
         let glue = |ty: Option<&Type>| ty.and_then(|ty| self.drop_function(ty));

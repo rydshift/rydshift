@@ -105,7 +105,9 @@ export {
 	chunks,
 	chunksExact,
 	concat,
+	concatBorrowed,
 	join,
+	joinBorrowed,
 	startsWith,
 	endsWith,
 } from "../algorithms.ts";

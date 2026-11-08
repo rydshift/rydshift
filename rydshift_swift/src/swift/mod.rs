@@ -198,6 +198,8 @@ pub struct Param {
     pub name: String,
     pub ty: Type,
     pub inout: bool,
+    /// Whether a function parameter may escape the call.
+    pub escaping: bool,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]

@@ -162,6 +162,7 @@ impl SwiftCodegen<'_> {
             is_static: true,
             generics: Vec::new(),
             params: vec![Param {
+                escaping: true,
                 label: None,
                 name: "value".to_owned(),
                 ty: self.swift_type(ty, Some(place))?,
@@ -224,6 +225,7 @@ impl SwiftCodegen<'_> {
             .iter()
             .filter_map(|projected| match &projected.glue {
                 ProjectedGlue::Handed { param, glue } => Some(Param {
+                    escaping: true,
                     label: None,
                     name: param.clone(),
                     ty: SwiftType::Metatype(Box::new(SwiftType::named(glue, &[]))),

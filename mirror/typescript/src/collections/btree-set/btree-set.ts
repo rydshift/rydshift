@@ -15,8 +15,10 @@ import { panic, withCleanup } from "../../lang/panic.ts";
 import { stdLocations } from "../../lang/std-locations.ts";
 import {
   BTreeMap,
+  type Borrow,
   clear as clearBTreeMap,
   containsKey as containsKeyBTreeMap,
+  containsKeyBorrowed,
   dropOrder as dropOrderBTreeMap,
   firstKeyValue as firstKeyValueBTreeMap,
   insert as insertBTreeMap,
@@ -29,10 +31,12 @@ import {
   popLast as popLastBTreeMap,
   rangeIn,
   remove as removeBTreeMap,
+  removeBorrowed as removeBTreeMapBorrowed,
   retainValue as retainValueBTreeMap,
   search,
   splitOff as splitOffBTreeMap,
   storedKey as storedKeyBTreeMap,
+  storedKeyBorrowed,
 } from "../btree-map/btree-map.ts";
 import { append as appendBTreeMap } from "../btree-map/append.ts";
 import { CloneBTreeMap, PartialEqBTreeMap } from "../btree-map/records.ts";
@@ -88,6 +92,12 @@ export function get<T>(self: BTreeSet<T>, value: T): Option<T> {
   return storedKeyBTreeMap(self.map, value);
 }
 
+export function getBorrowed<T, Q>(
+  self: BTreeSet<T>, value: Q, borrowing: Borrow<T, Q>, ordered: Ord<Q>,
+): Option<T> {
+  return storedKeyBorrowed(self.map, value, borrowing, ordered);
+}
+
 /**
  * The element equal to `value`, or `producer`'s, inserted where `value` would go. One the
  * producer makes that is not equal to `value` panics, and is dropped.
@@ -114,8 +124,24 @@ export function remove<T>(self: BTreeSet<T>, value: T, dropValue?: (value: T) =>
   return removeBTreeMap(self.map, value, dropValue === undefined ? undefined : { key: dropValue }) !== null;
 }
 
+export function removeBorrowed<T, Q>(
+  self: BTreeSet<T>, value: Q, borrowing: Borrow<T, Q>, ordered: Ord<Q>,
+  dropValue?: (value: T) => void,
+): boolean {
+  return removeBTreeMapBorrowed(
+    self.map, value, borrowing, ordered,
+    dropValue === undefined ? undefined : { key: dropValue },
+  ) !== null;
+}
+
 export function contains<T>(self: BTreeSet<T>, value: T): boolean {
   return containsKeyBTreeMap(self.map, value);
+}
+
+export function containsBorrowed<T, Q>(
+  self: BTreeSet<T>, value: Q, borrowing: Borrow<T, Q>, ordered: Ord<Q>,
+): boolean {
+  return containsKeyBorrowed(self.map, value, borrowing, ordered);
 }
 
 export function len<T>(self: BTreeSet<T>): number {

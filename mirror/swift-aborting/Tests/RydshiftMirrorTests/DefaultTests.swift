@@ -28,16 +28,16 @@ private enum FourBytes: SortLayoutKind {
         Seen.Default, Integer<UInt32>.Hash, Primitive<UInt32>, SeenBuilding, TableGroup.Wide,
         TableItems.Missing
     >
-    let map = try Made.default()
+    let map = Made.default()
     #expect(map.len == 0)
     #expect(map.capacity == 0)
-    _ = try map.insert(7, 1)
+    _ = map.insert(7, 1)
     #expect(map.capacity == 3)
     let seen: HashMap<UInt32, UInt8, Seen> = try seenMap(Integer<UInt32>.Hash.self, Primitive<UInt32>.self, size: 8)
-    _ = try seen.insert(7, 1)
+    _ = seen.insert(7, 1)
     for key in UInt32(0)..<20 {
-        _ = try map.insert(key * 3, 0)
-        _ = try seen.insert(key * 3, 0)
+        _ = map.insert(key * 3, 0)
+        _ = seen.insert(key * 3, 0)
     }
     #expect(try keys(map) == keys(seen))
 }
@@ -46,10 +46,10 @@ private enum FourBytes: SortLayoutKind {
     func capacity<Group: TableGroupKind, Items: TableItemsKind>(_ group: Group.Type, _ items: Items.Type) throws
         -> Swift.UInt
     {
-        let map = try HashMap<UInt8, (), RandomState>.Default<
+        let map = HashMap<UInt8, (), RandomState>.Default<
             RandomState.Default, Integer<UInt8>.Hash, Primitive<UInt8>, RandomState.BuildHasher, Group, Items
         >.default()
-        _ = try map.insert(1, ())
+        _ = map.insert(1, ())
         return map.capacity
     }
     #expect(try capacity(TableGroup.Wide.self, TableItems.Of<OneByte>.self) == 14)
@@ -61,28 +61,29 @@ private enum FourBytes: SortLayoutKind {
 }
 
 @Test(.stdLocations) func aDefaultSetIsEmpty() throws {
-    let set = try HashSet<UInt8, Seen>.Default<
+    let set = HashSet<UInt8, Seen>.Default<
         Seen.Default, Integer<UInt8>.Hash, Primitive<UInt8>, SeenBuilding, TableGroup.Wide, TableItems.Of<OneByte>
     >.default()
     #expect(set.isEmpty)
-    #expect(try set.insert(4))
+    #expect(set.insert(4))
     #expect(set.capacity == 14)
 }
 
 @Test(.stdLocations) func emptyTextAndSlicesAreTheDefaults() throws {
-    #expect(try Str.Default.default() == Str(""))
-    #expect(try Slices<Int32>.Default.default().isEmpty)
+    #expect(Str.Default.default() == Str(""))
+    #expect(Slices<Int32>.Default.default().isEmpty)
+    #expect(Tuple1<RustString>.Default<RustString.Default>.default()._0.bytes.isEmpty)
 }
 
 @Test(.stdLocations) func aDefaultRangeIsEmptyAtZero() throws {
-    let range = try RustRange<UInt32>.Default<Integer<UInt32>.Default>.default()
+    let range = RustRange<UInt32>.Default<Integer<UInt32>.Default>.default()
     #expect(range.start == 0)
     #expect(range.end == 0)
     #expect(range.isEmpty)
 }
 
 @Test(.stdLocations) func aDefaultLockHoldsItsValuesDefault() throws {
-    #expect(try Mutex<Int32>.Default<Integer<Int32>.Default>.default().value == 0)
-    #expect(try RwLock<Int32>.Default<Integer<Int32>.Default>.default().value == 0)
-    #expect(try Mutex<RustString>.Default<RustString.Default>.default().value.bytes.isEmpty)
+    #expect(Mutex<Int32>.Default<Integer<Int32>.Default>.default().value == 0)
+    #expect(RwLock<Int32>.Default<Integer<Int32>.Default>.default().value == 0)
+    #expect(Mutex<RustString>.Default<RustString.Default>.default().value.bytes.isEmpty)
 }

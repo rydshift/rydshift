@@ -52,3 +52,40 @@ extension Slices {
         return (part(slice, 0..<split), part(slice, split..<slice.count))
     }
 }
+
+extension MutSlice {
+    /// The mutable view of the positions `part` names in this slice.
+    private func mutable(_ part: ArraySlice<T>?) -> MutSlice<T>? {
+        guard let part else { return nil }
+        let offset = part.startIndex - shared.startIndex
+        return window(offset..<(offset + part.count))
+    }
+
+    public func getRange(_ start: Swift.UInt, _ end: Swift.UInt) -> MutSlice<T>? {
+        mutable(Slices<T>.getRange(shared, start, end))
+    }
+
+    public func getFrom(_ start: Swift.UInt) -> MutSlice<T>? {
+        mutable(Slices<T>.getFrom(shared, start))
+    }
+
+    public func getTo(_ end: Swift.UInt) -> MutSlice<T>? {
+        mutable(Slices<T>.getTo(shared, end))
+    }
+
+    public func getThrough(_ start: Swift.UInt, _ end: Swift.UInt) -> MutSlice<T>? {
+        mutable(Slices<T>.getThrough(shared, start, end))
+    }
+
+    public func getWithin(_ range: RustRange<Swift.UInt>) -> MutSlice<T>? {
+        mutable(Slices<T>.getWithin(shared, range))
+    }
+
+    public func getInclusive(_ range: RustRangeInclusive<Swift.UInt>) -> MutSlice<T>? {
+        mutable(Slices<T>.getInclusive(shared, range))
+    }
+
+    public func getBounded(_ start: Bound<Swift.UInt>, _ end: Bound<Swift.UInt>) -> MutSlice<T>? {
+        mutable(Slices<T>.getBounded(shared, start, end))
+    }
+}

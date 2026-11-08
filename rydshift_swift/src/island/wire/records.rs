@@ -97,12 +97,14 @@ impl SwiftCodegen<'_> {
                 ENCODE,
                 vec![
                     Param {
+                        escaping: true,
                         label: None,
                         name: VALUE.to_owned(),
                         ty: ty.clone(),
                         inout: false,
                     },
                     Param {
+                        escaping: true,
                         label: None,
                         name: WRITER.to_owned(),
                         ty: Runtime::IslandWriter.ty(Vec::new()),
@@ -115,6 +117,7 @@ impl SwiftCodegen<'_> {
             local(
                 DECODE,
                 vec![Param {
+                    escaping: true,
                     label: None,
                     name: READER.to_owned(),
                     ty: Runtime::IslandReader.ty(Vec::new()),

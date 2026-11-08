@@ -4,6 +4,8 @@ export {
 	toMut,
 	toMutRef,
 	intoOwned,
+	intoVec,
+	intoElements,
 	isBorrowed,
 	isOwned,
 	Clone,

@@ -1,7 +1,8 @@
 //! What an iterator's items are summed or multiplied into by the standard library's `Sum` or
-//! `Product`: a number by its operation, a `Duration` through the iterator's `next`, an option
-//! or a result by a shunt of what it holds, and a type of the crate's, or one a bound hands in,
-//! nested in an option or a result, by its own impl.
+//! `Product`: every number the IR admits by its operation, a `Duration` through the iterator's
+//! `next`, an option or a result by a shunt of what it holds, and a type of the crate's, or one a
+//! bound hands in, nested in an option or a result, by its own impl. These exhaust the standard
+//! library's impls after the driver rejects float widths the IR does not admit.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::operator::Overflow;
@@ -86,6 +87,8 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let method = match stops {
             Stops::Never => {
+                // Every standard impl whose type reaches the back end returned above, and an
+                // impl of the crate's or a bound's returned through its witness.
                 return self
                     .module
                     .unsupported(Some(span), "a sum or a product of this type");

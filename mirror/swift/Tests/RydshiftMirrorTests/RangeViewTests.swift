@@ -29,6 +29,15 @@ private enum NotedEnds: RangeBoundsWitness {
     #expect(try RangeView<Swift.UInt>.RangeBounds.endBound(view).isExcluded)
 }
 
+@Test(.stdLocations) func bothBoundsDropTheirRangeBeforeTheyAreUsed() throws {
+    let asked = Box<[Swift.String]>([])
+    let drop = { (_: Box<[Swift.String]>) throws(Panic) in asked.value.append("drop") }
+    let bounds = try RangeView<Swift.UInt>(asked, NotedEnds.self, drop).bounds()
+    #expect(bounds.0.isIncluded)
+    #expect(bounds.1.isExcluded)
+    #expect(asked.value == ["start", "end", "drop"])
+}
+
 @Test(.stdLocations) func aPairOfBoundsDrainsAsSliceRangeChecksIt() throws {
     let values = Vec<Int32>(elements: [10, 20, 30, 40, 50])
     let pair: (Bound<Swift.UInt>, Bound<Swift.UInt>) = (.Excluded(0), .Included(2))

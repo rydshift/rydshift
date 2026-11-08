@@ -78,3 +78,18 @@ public enum CharTryFrom: TryFromWitness {
     /// Its error owns nothing with a destructor.
     public static func _dropError(_ error: CharTryFromError) {}
 }
+
+/// `TryFrom<char>` of an integer: its scalar where the target can represent it.
+public enum IntegerTryFromChar<Target: FixedWidthInteger>: TryFromWitness {
+    public typealias Value = Target
+    public typealias Source = Unicode.Scalar
+    public typealias Error = TryFromCharError
+
+    public static func tryFrom(_ value: Unicode.Scalar)
+        -> RustResult<Target, TryFromCharError>
+    {
+        Char.tryIntoInteger(value)
+    }
+
+    public static func _dropError(_ error: TryFromCharError) {}
+}

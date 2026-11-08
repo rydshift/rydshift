@@ -289,6 +289,14 @@ public final class RefCell<T> {
             defer { guarded.release() }
             return RefCell(Held.clone(guarded.value, at: location))
         }
+
+        public static func cloneFrom(
+            _ value: inout RefCell<T>, _ source: RefCell<T>, at location: Location
+        ) {
+            let guarded = source.borrow(at: location)
+            defer { guarded.release() }
+            Held.cloneFrom(&value.value, guarded.value, at: location)
+        }
     }
 
     /// `PartialEq`: the values compared, each borrowed, the left first.
@@ -374,5 +382,32 @@ public final class RefCell<T> {
         public typealias Value = RefCell<T>
 
         public static func `default`() -> RefCell<T> { RefCell(Held.default()) }
+    }
+}
+
+extension Cell {
+    /// `mem::replace` of the cell a `&mut` is, and an assignment through one.
+    public func replace(with other: Cell<T>) -> Cell<T> {
+        Cell(replace(other.value))
+    }
+
+    /// `mem::swap` of two cells.
+    public func swap(with other: Cell<T>) {
+        swap(other)
+    }
+}
+
+extension RefCell {
+    /// `mem::replace` of the cell a `&mut` is, and an assignment through one: neither is borrowed,
+    /// so each keeps its own flag.
+    public func replace(with other: RefCell<T>) -> RefCell<T> {
+        let old = RefCell(value)
+        value = other.value
+        return old
+    }
+
+    /// `mem::swap` of two cells, neither borrowed.
+    public func swap(with other: RefCell<T>) {
+        Swift.swap(&value, &other.value)
     }
 }

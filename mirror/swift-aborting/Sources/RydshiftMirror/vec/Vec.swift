@@ -84,15 +84,25 @@ public final class Vec<T> {
         _ elements: Elements, _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((T) -> Void)? = nil
     ) -> Vec<T> where Cloned.Value == T, Elements.Element == T {
+        Vec(elements: clonedElements(
+            elements, witness, at: StdLocations.current.collections.vecCloneElement, dropping),
+            growth: growth)
+    }
+
+    /// A clone of each of `elements`, in order, each clone called `at` the standard library's
+    /// call of it; a clone that panics drops those made before it, in order.
+    public static func clonedElements<Cloned: CloneWitness, Elements: Collection>(
+        _ elements: Elements, _ witness: Cloned.Type, at location: Location,
+        _ dropping: ((T) -> Void)? = nil
+    ) -> [T] where Cloned.Value == T, Elements.Element == T {
         var made: [T] = []
         made.reserveCapacity(elements.count)
         for element in elements {
             do {
-                made.append(Cloned.clone(
-                    element, at: StdLocations.current.collections.vecCloneElement))
+                made.append(Cloned.clone(element, at: location))
             }
         }
-        return Vec(elements: made, growth: growth)
+        return made
     }
 
     /// `Clone` of the vector: `to_vec` of its elements, which grows as it does.
@@ -245,6 +255,15 @@ public final class Vec<T> {
             dropKeys()
             return same
         }, dropping)
+    }
+
+    /// `Vec::dedup_by_key` of objects of the runtime's, where a `&mut` of one is the object.
+    public func dedupByKeyValue<K, Equal: PartialEqWitness>(
+        _ key: (T) -> K, _ equal: Equal.Type,
+        _ dropping: ((T) -> Void)? = nil, _ dropKey: ((K) -> Void)? = nil
+    ) where Equal.Value == K, Equal.Other == K {
+        dedupByKey(
+            { (value: MutRef<T>) in key(value.value) }, equal, dropping, dropKey)
     }
 
     /// `dedup_by` of objects of the runtime's, or of values compared as they are, where a

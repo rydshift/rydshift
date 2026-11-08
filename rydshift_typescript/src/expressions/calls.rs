@@ -5,10 +5,14 @@ use oxc_span::SPAN;
 use rydshift_ir::call::{
     Call, CallItem, ConstArgument, ProofSource, StdTraitMethodName, TraitId, TraitMethodId,
 };
+use rydshift_ir::crossing::StdCallee;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::host::HostCall;
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::library::LibraryFunction;
+use rydshift_ir::std_item::string::StringFunction;
+use rydshift_ir::std_item::{StdItem, StdTrait};
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -472,3 +476,4 @@ fn has_projection(ty: &Type) -> bool {
         | Type::Parameter(_) => false,
     }
 }
+

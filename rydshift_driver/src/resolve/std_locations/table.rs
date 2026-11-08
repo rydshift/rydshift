@@ -1024,6 +1024,9 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Library(LibrarySite::BoxCloneValue) => {
             (File::Library("library/core/src/clone/uninit.rs"), 20, 33)
         }
+        StdPanicSite::Library(LibrarySite::BoxFromSliceElement) => {
+            (File::Library("library/core/src/clone/uninit.rs"), 45, 43)
+        }
         StdPanicSite::Library(LibrarySite::BoxEqValue) => {
             (File::Library("library/alloc/src/boxed.rs"), 2315, 9)
         }
@@ -1312,6 +1315,11 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Slices(SlicesSite::SliceExtendFromSliceClone) => {
             (File::Library("library/core/src/ops/function.rs"), 166, 5)
         }
+        StdPanicSite::Slices(SlicesSite::SliceFillCloneFrom) => (
+            File::Library("library/core/src/slice/specialize.rs"),
+            12,
+            20,
+        ),
         StdPanicSite::Slices(SlicesSite::SliceJoinSeparatorClone) => {
             (File::Library("library/alloc/src/slice.rs"), 770, 29)
         }

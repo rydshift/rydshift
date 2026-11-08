@@ -5,6 +5,7 @@ use rydshift_ir::call::Call;
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -30,7 +31,7 @@ impl Lowering<'_, '_> {
             Some(_) | None => None,
         };
         let mut values = values.into_iter();
-        let (Some(receiver), Some(range), Some(given), Some(key), Some(compared)) = (
+        let (Some(receiver), Some(range), Some(given), Some(_key), Some(compared)) = (
             values.next(),
             values.next(),
             arguments.get(1),
@@ -43,22 +44,6 @@ impl Lowering<'_, '_> {
             );
             return None;
         };
-        if let ExpressionKind::Coerce {
-            kind: CoercionKind::RangeBounds { .. },
-            operand,
-        } = &given.kind
-            && self.module.has_glue(&operand.ty, span)?
-        {
-            return self
-                .module
-                .unsupported(Some(span), "a range with a destructor used to range a tree");
-        }
-        if compared.trait_ref.self_ty.peel_references() != key.peel_references() {
-            return self.module.unsupported(
-                Some(span),
-                "a range of a tree's keys by bounds of another type",
-            );
-        }
         let bounds = self.module.std_range_bounds(
             given.ty.peel_references(),
             &compared.trait_ref.self_ty,
@@ -66,6 +51,8 @@ impl Lowering<'_, '_> {
         )?;
         let ordered = self.handed(call, StdTrait::PartialOrd, span)?;
         let comparing = self.handed(call, StdTrait::PartialEq, span)?;
+        let searching = self.handed(call, StdTrait::Ord, span)?;
+        let borrowing = self.handed(call, StdTrait::View(ViewTrait::Borrow), span)?;
         // The tree is evaluated before the range, which its ends are read from twice.
         let receiver = if self.settled(&receiver) {
             receiver
@@ -77,17 +64,36 @@ impl Lowering<'_, '_> {
         } else {
             self.spill(range, out)
         };
-        let end = |name: &str| {
-            SwiftExpression::TypeName(bounds.clone())
+        let coerced = matches!(
+            given.kind,
+            ExpressionKind::Coerce {
+                kind: CoercionKind::RangeBounds { .. },
+                ..
+            }
+        );
+        let ends = coerced.then(|| {
+            let read = range.clone().member("bounds").call(Vec::new()).tried();
+            self.spill(read, out)
+        });
+        let end = |name: &str, index: &str| match &ends {
+            Some(ends) => ends.clone().member(index),
+            None => SwiftExpression::TypeName(bounds.clone())
                 .member(name)
                 .call(vec![range.clone()])
-                .tried()
+                .tried(),
         };
         let searched = receiver
             .member("range")
-            .call(vec![end("startBound"), end("endBound"), ordered, comparing])
+            .call(vec![
+                end("startBound", "0"),
+                end("endBound", "1"),
+                ordered,
+                comparing,
+                searching,
+                borrowing,
+            ])
             .tried();
-        let dropped = if matches!(given.ty, Type::Reference { .. }) {
+        let dropped = if coerced || matches!(given.ty, Type::Reference { .. }) {
             Vec::new()
         } else {
             self.module.drop_value(&given.ty, range, span)?

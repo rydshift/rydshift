@@ -2,7 +2,8 @@
 //! an iterator of the crate's or one a bound hands in is stepped by its impl, and what is only
 //! `IntoIterator` is made one as its impl makes it.
 
-mod proofs;
+mod boxed;
+mod types;
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::collection::CollectionKind;
@@ -15,54 +16,9 @@ use crate::index::Owner;
 use crate::runtime::Runtime;
 use crate::swift::Expression as SwiftExpression;
 use crate::types::{changed_in_place, mutable_reference_is_object, substituted, yielded};
-pub(super) use proofs::trait_proof;
-use proofs::{has_vtable_proof, iterator_proof};
 
-/// What `iterable` yields made an iterator by its `IntoIterator`, where it is known here: an
-/// iterator's items, a collection's elements, or a borrow of each where it is borrowed.
-pub(super) fn iterable_item(iterable: &Type) -> Option<Type> {
-    if let Some(item) = yielded(iterable.peel_references()) {
-        return Some(item);
-    }
-    let (mutable, held) = if let Type::Reference { mutable, pointee } = iterable {
-        (Some(*mutable), pointee.as_ref())
-    } else {
-        (None, iterable)
-    };
-    let element = if let Type::Std(StdType::Vec | StdType::Option, parts) = held {
-        parts.first()?
-    } else if let Type::Array { element, .. } | Type::Slice(element) = held {
-        element.as_ref()
-    } else {
-        return None;
-    };
-    Some(match mutable {
-        Some(mutable) => Type::Reference {
-            mutable,
-            pointee: Box::new(element.clone()),
-        },
-        None => element.clone(),
-    })
-}
-
-/// What the iterator a bound proves `proof` of gives, as a projection of the bound: what
-/// `into_iter` makes gives what `IntoIterator` names its items.
-fn bound_item(proof: &Proof) -> Type {
-    let trait_ref = if let Type::Projection {
-        trait_ref: made,
-        associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
-    } = &proof.trait_ref.self_ty
-        && made.trait_id == TraitId::Std(StdTrait::IntoIterator)
-    {
-        made.as_ref().clone()
-    } else {
-        proof.trait_ref.clone()
-    };
-    Type::Projection {
-        trait_ref: Box::new(trait_ref),
-        associated: AssociatedTypeId::Std(StdAssociatedType::Item),
-    }
-}
+use types::{bound_item, has_vtable_proof, iterator_proof};
+pub(super) use types::{iterable_item, trait_proof, trait_proof_for};
 
 impl<'ir> Lowering<'ir, '_> {
     /// What the crate's impl of `Iterator` that `proof` selects yields, at the proof's types.
@@ -135,6 +91,23 @@ impl<'ir> Lowering<'ir, '_> {
         {
             return Some(value.member("value"));
         }
+        // A box of one of the crate's forwards to it what Rust's `impl Iterator for Box<I>`
+        // forwards, and takes Rust's defaults over its own `next` for the rest.
+        if let Type::Std(StdType::Box, parts) = iterator
+            && let Some(held) = parts.first()
+        {
+            let (inner, held_value) = if borrowed {
+                let reference = Type::Reference {
+                    mutable: true,
+                    pointee: Box::new(held.clone()),
+                };
+                (reference, self.boxed_place(value, iterator, held, span)?)
+            } else {
+                (held.clone(), value.member("value"))
+            };
+            let stepped = self.as_iter(held_value, &inner, proofs, span)?;
+            return Some(Runtime::Boxed.value().call(vec![stepped]));
+        }
         let Some(proof) = iterator_proof(proofs, iterator) else {
             return self
                 .module
@@ -168,17 +141,18 @@ impl<'ir> Lowering<'ir, '_> {
                 (StdTrait::DoubleEndedIterator, double_ended.is_some()),
                 (StdTrait::ExactSizeIterator, exact.is_some()),
             ] {
-                if (borrowed || !handed)
+                if !handed
                     && self
                         .module
                         .context
                         .index
                         .implements(*symbol, TraitId::Std(trait_id))
                 {
-                    return self.module.unsupported(
-                        Some(span),
-                        "an iterator of the crate's that is double-ended or knows its length",
+                    self.module.error(
+                        span,
+                        "rydshift: an iterator capability without the proof of its impl",
                     );
+                    return None;
                 }
             }
         }
@@ -193,47 +167,64 @@ impl<'ir> Lowering<'ir, '_> {
                 .unsupported(Some(span), "an iterator of this type");
         }
         if borrowed {
-            if double_ended.is_some() || exact.is_some() {
-                return self.module.unsupported(
-                    Some(span),
-                    "a `&mut` of an iterator a bound makes double-ended or of a known length handed to the standard library",
-                );
-            }
-            let witness = self.module.witness_type(proof, span)?;
-            let held =
-                SwiftExpression::TypeName(Runtime::Borrowed.ty(vec![witness])).call(vec![value]);
+            let (holder, witnesses) = match (double_ended, exact) {
+                (Some(back), Some(exact)) => (
+                    Runtime::BorrowedBackExact,
+                    vec![
+                        self.module.witness_type(back, span)?,
+                        self.module.witness_type(exact, span)?,
+                    ],
+                ),
+                (Some(back), None) => (
+                    Runtime::BorrowedBack,
+                    vec![self.module.witness_type(back, span)?],
+                ),
+                (None, Some(exact)) => (
+                    Runtime::BorrowedExact,
+                    vec![self.module.witness_type(exact, span)?],
+                ),
+                (None, None) => (
+                    Runtime::Borrowed,
+                    vec![self.module.witness_type(proof, span)?],
+                ),
+            };
+            let held = SwiftExpression::TypeName(holder.ty(witnesses)).call(vec![value]);
             return self.stepped_items_dropped(held, proof, span);
         }
         // What the adapter owns it drops as the adapter drops.
         let dropped = self.module.has_glue(iterator, span)?;
-        let (holder, witness) = match (double_ended, exact) {
-            (Some(_), Some(_)) => {
-                return self.module.unsupported(
-                    Some(span),
-                    "an iterator a bound makes both double-ended and of a known length handed to the standard library",
-                );
-            }
+        let (holder, witnesses) = match (double_ended, exact) {
+            (Some(back), Some(exact)) => (
+                Runtime::SteppedBackExact,
+                vec![
+                    self.module.witness_type(back, span)?,
+                    self.module.witness_type(exact, span)?,
+                ],
+            ),
             (Some(double_ended), None) => (
                 Runtime::SteppedBack,
-                self.module.witness_type(double_ended, span)?,
+                vec![self.module.witness_type(double_ended, span)?],
             ),
             (None, Some(exact)) => (
                 Runtime::SteppedExact,
-                self.module.witness_type(exact, span)?,
+                vec![self.module.witness_type(exact, span)?],
             ),
             (None, None) if dropped => (
                 Runtime::SteppedOwning,
-                self.module.witness_type(proof, span)?,
+                vec![self.module.witness_type(proof, span)?],
             ),
-            (None, None) => (Runtime::Stepped, self.module.witness_type(proof, span)?),
+            (None, None) => (
+                Runtime::Stepped,
+                vec![self.module.witness_type(proof, span)?],
+            ),
         };
         let mut handed = vec![value];
         // `SteppedBack` is always handed what drops what it steps, and `SteppedExact` where that
         // has glue.
-        if dropped || holder == Runtime::SteppedBack {
+        if dropped || matches!(holder, Runtime::SteppedBack | Runtime::SteppedBackExact) {
             handed.push(self.module.dropping_closure(iterator, span)?);
         }
-        let held = SwiftExpression::TypeName(holder.ty(vec![witness])).call(handed);
+        let held = SwiftExpression::TypeName(holder.ty(witnesses)).call(handed);
         self.stepped_items_dropped(held, proof, span)
     }
 
@@ -377,6 +368,36 @@ impl<'ir> Lowering<'ir, '_> {
             (Type::Std(StdType::Option, _), Borrow::Owned | Borrow::Shared) => {
                 SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new()))
                     .call_labelled("optional", value)
+            }
+            // What a `&mut` of an option lends is the place of its payload, or the payload where
+            // it is an object of the runtime's.
+            (Type::Std(StdType::Option, payloads), Borrow::Mutable) => {
+                let lent = if payloads.first().is_some_and(changed_in_place) {
+                    value.member("value")
+                } else {
+                    value.member("asMut").call(Vec::new())
+                };
+                SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new()))
+                    .call_labelled("optional", lent)
+            }
+            // A result gives, lends or lends the place of what `Ok` holds.
+            (Type::Std(StdType::Result, _), Borrow::Owned | Borrow::Shared) => {
+                SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new()))
+                    .call_labelled("optional", value.member("ok").call(Vec::new()))
+            }
+            (Type::Std(StdType::Result, parts), Borrow::Mutable) => {
+                let method = match (
+                    parts.first().is_some_and(changed_in_place),
+                    parts.get(1).is_some_and(changed_in_place),
+                ) {
+                    (false, false) => "asMut",
+                    (true, false) => "asMutOkObject",
+                    (false, true) => "asMutErrObject",
+                    (true, true) => "asMutObjects",
+                };
+                let lent = value.member(method).call(Vec::new());
+                SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new()))
+                    .call_labelled("optional", lent.member("ok").call(Vec::new()))
             }
             // A channel's receiver gives what is sent until every sender is gone: by its own
             // iterator where it is given up, which drops it, and by one that borrows it otherwise.

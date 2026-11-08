@@ -46,8 +46,15 @@ extension Slices {
 
     /// `binary_search_by_key`: the key `key` makes of each element probed compared with `sought`.
     public static func binarySearchByKey<K, Ordered: OrdWitness>(
-        _ slice: ArraySlice<T>, _ sought: K, _ key: (T) -> K, _ ordering: Ordered.Type
+        _ slice: ArraySlice<T>, _ sought: K, _ key: (T) -> K, _ ordering: Ordered.Type,
+        _ dropKey: ((K) -> Void)? = nil
     ) -> RustResult<Swift.UInt, Swift.UInt> where Ordered.Value == K {
-        binarySearchBy(slice) { (element: T) in Ordered.cmp(key(element), sought) }
+        binarySearchBy(slice) { (element: T) in
+            let made = key(element)
+            return Panics.withCleanup(
+                { () in Ordered.cmp(made, sought) },
+                { () in dropKey?(made) }
+            )
+        }
     }
 }

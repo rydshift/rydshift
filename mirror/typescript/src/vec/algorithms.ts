@@ -167,6 +167,17 @@ export function concat<T>(values: Slice<Slice<T>>, clone?: Clone<T>, dropValue?:
   }, dropValue);
 }
 
+type Borrow<Value, Borrowed> = { borrow: (value: Value) => Borrowed };
+
+export function concatBorrowed<Value, T>(
+  values: Slice<Value>, borrowing: Borrow<Value, Slice<T>>, clone?: Clone<T>,
+  dropValue?: (value: T) => void,
+): T[] {
+  const borrowed: Slice<T>[] = [];
+  for (const value of values) borrowed.push(borrowing.borrow(value));
+  return concat(borrowed, clone, dropValue);
+}
+
 export function join<T>(
   values: Slice<Slice<T>>,
   separator: T,
@@ -181,6 +192,15 @@ export function join<T>(
       index += 1;
     }
   }, dropValue);
+}
+
+export function joinBorrowed<Value, T>(
+  values: Slice<Value>, separator: T, borrowing: Borrow<Value, Slice<T>>, clone?: Clone<T>,
+  dropValue?: (value: T) => void,
+): T[] {
+  const borrowed: Slice<T>[] = [];
+  for (const value of values) borrowed.push(borrowing.borrow(value));
+  return join(borrowed, separator, clone, dropValue);
 }
 
 export function startsWith<T>(

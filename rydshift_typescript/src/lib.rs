@@ -217,6 +217,10 @@ pub struct TsCodegen<'ir, 'a> {
     projections: RefCell<HashMap<Type, Type>>,
     projection_names: RefCell<HashMap<Type, String>>,
     callable_parameters: RefCell<HashMap<GenericParamId, Type>>,
+    /// Whether calls through callable type parameters take Rust's caller locations.
+    located_callable_parameters: Cell<bool>,
+    /// The result parameter and accumulated type of an `Iterator::try_fold` override.
+    try_fold: RefCell<Option<(GenericParamId, Type)>>,
     /// The parameter that holds the drop glue of each type parameter in scope. Inside the
     /// glue function of a type, also of each associated type that the type mentions.
     parameter_glue: RefCell<HashMap<Type, String>>,
@@ -295,6 +299,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             projections: RefCell::default(),
             projection_names: RefCell::default(),
             callable_parameters: RefCell::default(),
+            located_callable_parameters: Cell::new(true),
+            try_fold: RefCell::new(None),
             parameter_glue: RefCell::default(),
             bounds: RefCell::default(),
             break_targets: RefCell::default(),
@@ -430,7 +436,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .methods
             .iter()
             .filter_map(|method| method.default.as_ref())
-            .filter_map(|function| self.generate_impl_function(function, &trait_item.generics))
+            .filter_map(|function| {
+                self.generate_impl_function(function, &trait_item.generics, true)
+            })
             .collect()
     }
 
@@ -441,7 +449,24 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             for function in implementation.functions.iter().filter(|function| {
                 implementation.trait_ref.is_some() || self.items.includes(function.symbol)
             }) {
-                statements.extend(self.generate_impl_function(function, &implementation.generics));
+                let located_callables = !implementation.trait_ref.as_ref().is_some_and(|bound| {
+                    bound.trait_id
+                        == rydshift_ir::call::TraitId::Std(
+                            rydshift_ir::std_item::StdTrait::Iterator,
+                        )
+                        && self
+                            .krate
+                            .symbols
+                            .get(function.symbol)
+                            .is_some_and(|symbol| {
+                                matches!(symbol.name.as_str(), "fold" | "try_fold")
+                            })
+                });
+                statements.extend(self.generate_impl_function(
+                    function,
+                    &implementation.generics,
+                    located_callables,
+                ));
             }
         }
         for constant in implementation

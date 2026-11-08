@@ -1,10 +1,11 @@
 //! Slice methods, which arrays and vectors share.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::slice::SliceFunction;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -29,18 +30,32 @@ impl<'a> TsCodegen<'_, 'a> {
         let element = arguments
             .first()
             .and_then(|receiver| element_of(&receiver.ty));
+        let borrowing = impls.iter().find(|proof| {
+            proof.trait_ref.trait_id == TraitId::Std(StdTrait::View(ViewTrait::Borrow))
+        });
+        let borrowed = borrowing.and_then(|proof| proof.trait_ref.arguments.first());
         // A slice of text is concatenated and joined into text.
         if matches!(function, SliceFunction::Concat | SliceFunction::Join)
-            && matches!(
-                element.map(Type::peel_references),
-                Some(Type::Str | Type::Std(StdType::String, _))
-            )
+            && (borrowed == Some(&Type::Str)
+                || matches!(
+                    element.map(Type::peel_references),
+                    Some(Type::Str | Type::Std(StdType::String, _))
+                ))
         {
-            let method = if function == SliceFunction::Concat {
+            let method = if borrowing.is_some() {
+                if function == SliceFunction::Concat {
+                    VecMethod::ConcatBorrowed
+                } else {
+                    VecMethod::JoinBorrowed
+                }
+            } else if function == SliceFunction::Concat {
                 VecMethod::Concat
             } else {
                 VecMethod::Join
             };
+            if let Some(record) = borrowing.and_then(|proof| self.trait_record(proof, span)) {
+                values.push(record);
+            }
             return self.js.call(
                 self.runtime_member(self.string_namespace(), method.as_str()),
                 values,
@@ -68,9 +83,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 | SliceFunction::Repeat
                 | SliceFunction::CloneFromSlice
         ) && let Some(record) = impls
-            .first()
+            .iter()
+            .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Clone))
             .and_then(|bound| self.trait_record(bound, span))
         {
+            let borrowed_parts =
+                matches!(borrowed, Some(Type::Slice(_))) && element.and_then(element_of).is_none();
+            if borrowed_parts
+                && let Some(record) = borrowing.and_then(|proof| self.trait_record(proof, span))
+            {
+                values.push(record);
+            }
             values.push(record);
         }
         // A sort is handed the layout of what it sorts, which decides how it compares.
@@ -141,6 +164,18 @@ impl<'a> TsCodegen<'_, 'a> {
             SliceFunction::EndsWith => VecMethod::EndsWith,
             SliceFunction::Windows => VecMethod::Windows,
             SliceFunction::Chunks => VecMethod::Chunks,
+            SliceFunction::Concat
+                if matches!(borrowed, Some(Type::Slice(_)))
+                    && element.and_then(element_of).is_none() =>
+            {
+                VecMethod::ConcatBorrowed
+            }
+            SliceFunction::Join
+                if matches!(borrowed, Some(Type::Slice(_)))
+                    && element.and_then(element_of).is_none() =>
+            {
+                VecMethod::JoinBorrowed
+            }
             SliceFunction::Concat => VecMethod::Concat,
             SliceFunction::Join => VecMethod::Join,
             SliceFunction::Reverse => VecMethod::Reverse,

@@ -222,3 +222,21 @@ public struct RwLockWriteGuard<T> {
         }
     }
 }
+
+extension RwLock {
+    /// `mem::replace` of the lock a `&mut` is, and an assignment through one: neither is held, and
+    /// each poison flag moves with its value.
+    public func replace(with other: RwLock<T>) -> RwLock<T> {
+        let old = RwLock(value)
+        old.poison = poison
+        value = other.value
+        poison = other.poison
+        return old
+    }
+
+    /// `mem::swap` of two locks, neither held.
+    public func swap(with other: RwLock<T>) {
+        Swift.swap(&value, &other.value)
+        Swift.swap(&poison, &other.poison)
+    }
+}

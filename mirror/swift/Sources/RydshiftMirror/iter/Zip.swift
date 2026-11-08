@@ -3,7 +3,7 @@
 /// may read them so only uncoerced, a fold of it does.
 public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlace: VecBuffer? { left.inPlace }
+    override var inPlaceImpl: VecBuffer? { left.inPlace }
 
     public typealias Item = (Left, Right)
 
@@ -32,21 +32,21 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
         positional = original.positional
     }
 
-    override public var trustedLen: Swift.Bool { left.trustedLen && right.trustedLen }
-    override public var access: Access { Swift.min(left.access, right.access) }
-    override public var sideEffects: Swift.Bool { left.sideEffects || right.sideEffects }
+    override var trustedLenImpl: Swift.Bool { left.trustedLen && right.trustedLen }
+    override var accessImpl: Access { Swift.min(left.access, right.access) }
+    override var sideEffectsImpl: Swift.Bool { left.sideEffects || right.sideEffects }
 
-    override public func item(at position: Swift.UInt) throws(Panic) -> Item {
+    override func itemImpl(at position: Swift.UInt) throws(Panic) -> Item {
         let read = index + position
         return (try left.item(at: read), try right.item(at: read))
     }
 
     /// The drop: what it adapts, as its Rust type's fields drop.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         try Panics.withCleanup({ () throws(Panic) in try left.drop() }) { () throws(Panic) in try right.drop() }
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         if positional {
             guard index < length else { return nil }
             let read = index
@@ -62,7 +62,7 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
         return (first, second)
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         if positional { return (length - index, length - index) }
         let (leftLower, leftUpper) = try left.sizeHint()
         let (rightLower, rightUpper) = try right.sizeHint()
@@ -86,7 +86,7 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
         return nil
     }
 
-    override public func nth(_ wanted: Swift.UInt) throws(Panic) -> Item? {
+    override func nthImpl(_ wanted: Swift.UInt) throws(Panic) -> Item? {
         guard positional else { return try steppedNth(wanted) }
         let skipped = Swift.min(wanted, length - index)
         let end = index + skipped
@@ -99,7 +99,7 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
         return try steppedNth(wanted - skipped)
     }
 
-    override public func nextBack() throws(Panic) -> Item? {
+    override func nextBackImpl() throws(Panic) -> Item? {
         if positional {
             guard index < length else { return nil }
             let previous = length
@@ -136,11 +136,11 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
         }
     }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         guard left.access >= .positional && right.access >= .positional else {
-            return try super.fold(initial, folder)
+            return try super.foldImpl(initial, folder)
         }
         let end = positional
             ? length - index : Swift.min(try left.sizeHint().0, try right.sizeHint().0)
@@ -174,14 +174,14 @@ public final class ChainIter<Item>: Iter<Item> {
         trusted = original.trusted
     }
 
-    override public var trustedLen: Swift.Bool { trusted }
+    override var trustedLenImpl: Swift.Bool { trusted }
 
     /// The drop: what it adapts, as its Rust type's fields drop.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         try Panics.withCleanup({ () throws(Panic) in try first?.drop() }) { () throws(Panic) in try second?.drop() }
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         if let running = first {
             if let value = try running.next() { return value }
             first = nil
@@ -190,7 +190,7 @@ public final class ChainIter<Item>: Iter<Item> {
         return try second?.next()
     }
 
-    override public func nextBack() throws(Panic) -> Item? {
+    override func nextBackImpl() throws(Panic) -> Item? {
         if let running = second {
             if let value = try running.nextBack() { return value }
             second = nil
@@ -199,20 +199,20 @@ public final class ChainIter<Item>: Iter<Item> {
         return try first?.nextBack()
     }
 
-    override public func count() throws(Panic) -> Swift.UInt {
+    override func countImpl() throws(Panic) -> Swift.UInt {
         let firstCount = try first?.count(at: StdLocations.current.iterators.chainCountFirst) ?? 0
         let secondCount = try second?.count(at: StdLocations.current.iterators.chainCountSecond) ?? 0
         return try Integer<Swift.UInt>.add(
             firstCount, secondCount, at: StdLocations.current.iterators.chainCountAdd)
     }
 
-    override public func last() throws(Panic) -> Item? {
+    override func lastImpl() throws(Panic) -> Item? {
         let firstLast = try first?.last(at: StdLocations.current.iterators.chainLastFirst)
         let secondLast = try second?.last(at: StdLocations.current.iterators.chainLastSecond)
         return secondLast ?? firstLast
     }
 
-    override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    override func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         var left = count
         if let running = first {
             left = try running.advanceBy(left)
@@ -223,7 +223,7 @@ public final class ChainIter<Item>: Iter<Item> {
         return try second?.advanceBy(left) ?? left
     }
 
-    override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         var left = count
         if let running = second {
             left = try running.advanceBackBy(left)
@@ -234,7 +234,7 @@ public final class ChainIter<Item>: Iter<Item> {
         return try first?.advanceBackBy(left) ?? left
     }
 
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> Item? {
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
         var wanted = index
         if let running = first {
             let left = try running.advanceBy(wanted)
@@ -250,7 +250,7 @@ public final class ChainIter<Item>: Iter<Item> {
         return try second?.nth(wanted)
     }
 
-    override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? {
+    override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
         var wanted = index
         if let running = second {
             let left = try running.advanceBackBy(wanted)
@@ -266,7 +266,7 @@ public final class ChainIter<Item>: Iter<Item> {
         return try first?.nthBack(wanted)
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         switch (first, second) {
         case (let running?, let following?):
             let (firstLower, firstUpper) = try running.sizeHint()
@@ -282,7 +282,7 @@ public final class ChainIter<Item>: Iter<Item> {
         }
     }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         var accumulated = initial
@@ -291,7 +291,7 @@ public final class ChainIter<Item>: Iter<Item> {
         return accumulated
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         var accumulated = initial
@@ -300,7 +300,7 @@ public final class ChainIter<Item>: Iter<Item> {
         return accumulated
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         var accumulated = initial
@@ -316,7 +316,7 @@ public final class ChainIter<Item>: Iter<Item> {
         return .proceed(accumulated)
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         var accumulated = initial

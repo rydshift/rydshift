@@ -172,6 +172,29 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         {
             impls.push(self.prove(accumulating, made, &[item], span));
         }
+        // `partition` and `unzip` make their outputs by `Default` and add each item through
+        // `Extend`; the back ends need the selected impls rather than only the concrete types.
+        if function == IterFunction::Partition
+            && let Some(output) = generic_args.types().nth(1)
+            && let Some(item) = self.iterator_item_source_type(site)
+        {
+            impls.push(self.prove(StdTrait::Default, output, &[], span));
+            impls.push(self.prove(StdTrait::Extend, output, &[item], span));
+        }
+        if function == IterFunction::Unzip {
+            let mut types = generic_args.types();
+            let _receiver = types.next();
+            let (left_item, right_item, left, right) =
+                (types.next(), types.next(), types.next(), types.next());
+            if let (Some(left_item), Some(right_item), Some(left), Some(right)) =
+                (left_item, right_item, left, right)
+            {
+                impls.push(self.prove(StdTrait::Default, left, &[], span));
+                impls.push(self.prove(StdTrait::Extend, left, &[left_item], span));
+                impls.push(self.prove(StdTrait::Default, right, &[], span));
+                impls.push(self.prove(StdTrait::Extend, right, &[right_item], span));
+            }
+        }
         // What `cloned` clones is its second type argument.
         if function == IterFunction::Cloned
             && let Some(element) = generic_args.types().nth(1)
@@ -181,7 +204,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if !function.makes_source()
             && let Some(receiver) = self.call_argument_source_type(site)
         {
-            let receiver = receiver.peel_refs();
+            let mut receiver = receiver.peel_refs();
+            // A box of an iterator forwards to the one it holds, whose impls are proved.
+            while let Some(boxed) = receiver.boxed_ty() {
+                receiver = boxed;
+            }
             if self.program_iterable(receiver) {
                 impls.push(self.prove(StdTrait::Iterator, receiver, &[], span));
                 // Whatever wraps the iterator steps it from the back and asks its length

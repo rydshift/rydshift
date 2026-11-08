@@ -31,6 +31,7 @@ const VALUE: &str = "value";
 /// `_ value: ty`.
 fn value_param(ty: SwiftType) -> Param {
     Param {
+        escaping: true,
         label: None,
         name: VALUE.to_owned(),
         ty,

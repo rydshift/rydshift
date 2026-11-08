@@ -24,6 +24,7 @@ tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std
 `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
 final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the
 object (and a type may hold itself through a box, which a Swift value cannot) and
+a one-field tuple is `Tuple1`, whose standard witnesses include its field's `Default`;
 a `&mut` of one is the object; `Memory.functionAddress` exposes the stable address word used by
 a function-pointer-to-integer cast; `MutSlice` keeps a vector, array place, or boxed slice as its
 storage, writing mutations of boxed elements back to that box; a vector's `IndexMutObject`
@@ -41,11 +42,16 @@ formatted panic's payload, an island's) has an unknown cap, which reading fails;
 each operation of Rust's does, by the layout of its elements (`VecGrowth`, `vec/Capacity.swift`),
 which the code that makes it knows or is handed as a hash map's growth is, and which is unknown
 only where nothing can hand it (a destructor's, an island's, a framework's array), where
-reading the capacity fails, saying so; the same arithmetic grows a deque's cap beside its ring
-and a heap's vector, which `BinaryHeap` holds as Rust's does; a `collect`
+reading the capacity fails, saying so; joining vectors, arrays or slices, including generic
+parts reached through a `BorrowWitness`, drops every completed clone if a later clone panics;
+the same arithmetic grows a deque's cap beside its ring and a
+heap's vector, which `BinaryHeap` holds as Rust's does; a `collect`
 takes the path Rust's `SpecFromIter` takes, a vector's own `IntoIter` kept and an
 `InPlaceIterable` adapter of one gathered in its buffer (`Iter.inPlace`), and drops what it
-gathered as a panic of the iterator's drop unwinds, as `Vec::from_iter` does; its iterators (`iter/`) are subclasses of `Iter`, each adapter
+gathered as a panic of the iterator's drop unwinds, as `Vec::from_iter` does; a `Splice` puts its
+replacements in as its drop runs, filling the drained places, reserving what the replacements'
+hint says is left as `move_tail` reserves it, then gathering the rest (`vec/Splice.swift`); a
+`Boxed` iterator forwards only what Rust's `impl Iterator for Box<I>` forwards; its iterators (`iter/`) are subclasses of `Iter`, each adapter
 and source ported from the standard library of the pinned toolchain, which is what they are
 held to: each overrides the methods of `Iterator` its Rust type overrides (`advance_by`,
 `nth`, `fold`, `try_fold` and their kin) and forwards them as it does, so the program's
@@ -53,21 +59,31 @@ closures run on the items and in the order Rust's do, and says whether it is `Tr
 how it may be read by position (`Access`, Rust's `TrustedRandomAccess`), which choose the
 paths Rust's `zip`, `eq` and `collect` take; a tuple clone witness whose fields have glue pairs
 each field's clone witness with that glue, recording completed clones and dropping them last
-first if a later clone panics (`lang/Tuples.swift`); a type's `Hash` is its `HashWitness`, handed the
+first if a later clone panics (`lang/Tuples.swift`). `Iter` keeps an optional exchanged iterator behind
+its stable identity: `mem::replace`, `mem::swap`, and an escaping generic `&mut T` can move any
+concrete iterator through erased `Iter<Item>` without a downcast, while the returned iterator
+continues the old state through a proxy; a type's `Hash` is its `HashWitness`, handed the
 witness of the hasher, a `HasherWitness` whose methods the program does not write are Rust's
 defaults, so a hasher is asked what Rust's is; a `dyn Hasher` is `DynHasher`, whose calls dispatch
-through the concrete witness it was made with; and `DefaultHasher` is Rust's SipHash-1-3
+through the concrete witness it was made with; and `DefaultHasher` is Rust's SipHash-1-3,
+including Rust's nested private-state `Debug`,
 (`hash/`); a `HashMap` is hashbrown's table, ported byte for byte (`collections/hash-map/`),
 made with closures of how its keys hash and compare, since only its construction is handed
 their impls, so a map whose hasher a program sees iterates and grows as Rust's, and one of
 `RandomState` hashes with SipHash-1-3 keyed as Rust's is; its `Default`, a witness and so a
 type, is told the table's group and its entries' size as types (`hash-map/TableShape.swift`);
+map and set lookups through `Borrow<Q>` are handed the borrow witness and `Q`'s hash, equality
+or order witness, so all four keyed collections search with the query type as Rust does;
 each method that drops what the map
 holds is handed the `EntryDrops` of its keys and values, and its drain is a `TableDrain`, whose
 drop drops what it still holds until one panics, leaving the table no buckets, as hashbrown's
-`RawDrain` does; a `VecDeque` is a ring, and its
+`RawDrain` does; a `VecDeque` is a ring and orders its elements lexicographically from front to
+back. Its `make_contiguous` rewrites the ring front to back and lends that storage as a
+`MutSlice`, so writes through the result remain writes to the deque; its
 sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
-and slice binary search and partition point preserve Rust's probe sequence;
+and slice binary search and partition point preserve Rust's probe sequence; slice `fill`
+preserves `clone_from` overrides, its final move and replacement cleanup; mutable slice range
+queries keep their storage and `clone_from_slice` updates it in place;
 a heap's `PeekMut` setting the rest of the heap aside as it lends the greatest mutably, as
 Rust's leaks it, and sifting the greatest down as it drops,
 the layout a sort reads of a type built of parts generic code is handed composed of theirs as
@@ -106,15 +122,19 @@ stream, as Rust's `Stdout` and `Stderr` are (`io/Io.swift`); its `Duration` (`ti
 Rust's, its float seconds rounded on the float's bits and its `Debug` Rust's `fmt_decimal`, and
 its `Instant` and `SystemTime` read the clocks Rust's do, as Rust's Unix `Timespec`; its
 `DynDebug` keeps both the formatting closure and the drop glue of an erased value it owns, as
-the other owning standard trait objects do; its `Formatter` writes to a sink as
-Checked conversions from `char` to an integer use `TryFromCharError`, including its distinct
-formatting and identity; checked `u32` to `char` conversions keep `CharTryFromError` separate.
+the other owning standard trait objects do. Runtime objects that can be written through an
+escaping generic `&mut T` replace their contents while keeping the referenced Swift identity
+stable. This includes futures, contexts, wakers, heap `PeekMut` guards, formatters and every
+debug builder; a future uses the same old-state proxy scheme as an iterator so a generated
+state-machine subclass remains erasable. Checked conversions from `char` to an integer use
+`TryFromCharError`, including its distinct formatting and identity; checked `u32` to `char`
+conversions keep `CharTryFromError` separate. Its `Formatter` writes to a sink as
 Rust's does, including through a crate's `FmtWriteWitness`, so fills, signs and character
 formatting call `write_char` while text calls `write_str`, its builders (`fmt/Builders.swift`)
 too, and text is searched by a pattern as
-Rust's `Pattern` searches it, a char, a set of chars, a closure or text each a searcher of
-Rust's (`str/Pattern.swift`), which its splits and matches step (`str/Split.swift`), each
-dropping as it drops a closure pattern it holds, and a float
+Rust's `Pattern` searches it, a char, a set of chars, an owned or borrowed closure, or text each
+a searcher of Rust's (`str/Pattern.swift`), which its splits and matches step (`str/Split.swift`),
+each dropping as it drops a closure pattern it holds, and a float
 as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
 further from zero, and every rounding on the float's exact decimal expansion
 (`Decimal.swift`), written in the parts Rust's `flt2dec` renders, each by its own `write_str`

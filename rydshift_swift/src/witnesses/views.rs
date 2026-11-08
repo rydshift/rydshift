@@ -244,6 +244,12 @@ impl SwiftCodegen<'_> {
                     .member("Deref", Vec::new()),
             );
         }
+        // Swift erases `Pin<P>` to `P`, so its shared dereference uses `P`'s witness.
+        if let Type::Std(StdType::Pin, arguments) = held
+            && let Some(pinned) = arguments.first()
+        {
+            return self.deref_witness(pinned, span);
+        }
         let target = match held {
             Type::Std(StdType::Vec, arguments) => arguments
                 .first()

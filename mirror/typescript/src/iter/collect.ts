@@ -30,7 +30,7 @@ import { LITERAL, panic, unwinding, withCleanup } from "../lang/panic.ts";
  * vector fills. When the iterator panics, it is dropped, then what was gathered, in order, as
  * Rust unwinds out of `Vec::from_iter`.
  */
-export function collectVec<T>(self: Iter<T>, dropValue?: (value: T) => void, layout?: SortLayout): T[] {
+export function collectVec<T>(self: Iter<T>, dropValue?: (value: T) => void, layout?: RustLayout): T[] {
   if (self instanceof ArrayIter && self.direct && self.buffer !== undefined) {
     return collectedBack(self, self.buffer, layout);
   }
@@ -106,7 +106,7 @@ function gathered<T>(self: Iter<T>, values: T[], dropValue?: (value: T) => void)
  * or holds at least half its cap, and otherwise its elements moved into a new one, which
  * reserves for them.
  */
-function collectedBack<T>(self: ArrayIter<T>, buffer: Buffer, layout: SortLayout | undefined): T[] {
+function collectedBack<T>(self: ArrayIter<T>, buffer: Buffer, layout: RustLayout | undefined): T[] {
   const advanced = self.advanced;
   const kept = self.takeRest();
   if (!advanced || kept.length >= buffer.cap / 2) return made(kept, layout ?? buffer.layout, buffer.cap);

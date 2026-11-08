@@ -3,7 +3,7 @@ import { type Formatter } from "../src/fmt/fmt.ts";
 import { arg, compose, type PlaceholderSpec } from "../src/fmt/arguments.ts";
 import { format } from "../src/fmt/text.ts";
 import { DebugTryFromIntError, DisplayTryFromIntError, DebugParseIntError, DisplayParseIntError, ParseIntError, TryFromIntError } from "../src/num/integer/errors.ts";
-import { CharTryFromError, DebugCharTryFromError, DebugParseCharError, DisplayCharTryFromError, DisplayParseCharError, ParseCharError } from "../src/char/convert.ts";
+import { CharTryFromError, DebugCharTryFromError, DebugParseCharError, DebugTryFromCharError, DisplayCharTryFromError, DisplayParseCharError, ParseCharError, TryFromCharError } from "../src/char/convert.ts";
 import { DebugParseFloatError, DisplayParseFloatError, ParseFloatError } from "../src/num/float/parse.ts";
 import { DebugTryFromFloatSecsError, DisplayTryFromFloatSecsError, TryFromFloatSecsError } from "../src/time/duration.ts";
 import { DebugUnit } from "../src/lang/unit.ts";
@@ -46,6 +46,7 @@ describe("the standard library's errors", () => {
 		expect(written(new CharTryFromError(), DebugCharTryFromError.fmt, { alternate: true }))
 			.toBe("CharTryFromError(\n    (),\n)");
 		expect(written(new CharTryFromError(), DebugCharTryFromError.fmt, {})).toBe("CharTryFromError(())");
+		expect(written(new TryFromCharError(), DebugTryFromCharError.fmt, {})).toBe("TryFromCharError(())");
 		expect(written(new ParseFloatError("Invalid"), DebugParseFloatError.fmt, { alternate: true }))
 			.toBe("ParseFloatError {\n    kind: Invalid,\n}");
 		expect(written(new TryFromFloatSecsError("Negative"), DebugTryFromFloatSecsError.fmt, { alternate: true }))

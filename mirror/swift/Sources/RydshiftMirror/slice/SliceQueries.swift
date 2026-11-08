@@ -70,6 +70,66 @@ extension MutSlice {
             for index in bounds { held[index] = value }
         }
     }
+
+    /// `fill` whose `clone_from` is its default: clone the value for every element but the last,
+    /// then move the value into the last. Replaced elements and an unused value are dropped.
+    public func fillCloned<Cloning: CloneWitness>(
+        _ value: T, _ cloning: Cloning.Type, _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) where Cloning.Value == T {
+        guard count > 0 else {
+            try dropping?(value)
+            return
+        }
+        // A panic before the value moves into the last element drops it; once moved, it does not.
+        do {
+            for position in 0..<(count - 1) {
+                let made = try Cloning.clone(
+                    value, at: StdLocations.current.slices.sliceExtendFromSliceClone)
+                let replaced = self[position]
+                self[position] = made
+                try dropping?(replaced)
+            }
+        } catch let panic {
+            if let dropping {
+                Panics.unwinding(panic) { () throws(Panic) in try dropping(value) }
+            }
+            throw panic
+        }
+        let last = count - 1
+        let replaced = self[last]
+        self[last] = value
+        try dropping?(replaced)
+    }
+
+    /// `fill` whose `clone_from` may be overridden: call it in place for every element but the
+    /// last, then move the value into the last.
+    public func fillFrom<Cloning: CloneWitness>(
+        _ value: T, _ cloning: Cloning.Type, _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) where Cloning.Value == T {
+        guard count > 0 else {
+            try dropping?(value)
+            return
+        }
+        // A panic before the value moves into the last element drops it; once moved, it does not.
+        try lend { (held: inout [T]) throws(Panic) in
+            do throws(Panic) {
+                for position in 0..<(count - 1) {
+                    try Cloning.cloneFrom(
+                        &held[position], value,
+                        at: StdLocations.current.slices.sliceFillCloneFrom)
+                }
+            } catch let panic {
+                if let dropping {
+                    Panics.unwinding(panic) { () throws(Panic) in try dropping(value) }
+                }
+                throw panic
+            }
+            let last = count - 1
+            let replaced = held[last]
+            held[last] = value
+            try dropping?(replaced)
+        }
+    }
 }
 
 extension Slices {

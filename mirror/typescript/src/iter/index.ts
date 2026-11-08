@@ -4,13 +4,15 @@ export * as Iter from "./namespaces/iter.ts";
 export * as IterDebug from "./namespaces/iter-debug.ts";
 export type Iter<T> = IterClass<T>;
 
-export { Peekable } from "./iter.ts";
+export { Peekable, proceed } from "./iter.ts";
 export type {
+	ControlFlow,
 	DoubleEndedIter,
 	ArrayIter,
 	UncountedIter,
 	TextIter,
 	SpliceIter,
+	BoxedIter,
 	ByRefIter,
 	RecordIter,
 	FromFnIter,

@@ -364,35 +364,35 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
         MutRef(get: { self.iterator }, set: { (written: Witness.Value) in self.iterator = written })
     }
 
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         guard !taken else { return }
         try dropIterator(iterator)
     }
 
-    override public func next() throws(Panic) -> Witness.Item? { try Witness.next(place) }
-    override public func sizeHint() throws(Panic) -> SizeHint { try Witness.sizeHint(iterator) }
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
+    override func nextImpl() throws(Panic) -> Witness.Item? { try Witness.next(place) }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { try Witness.sizeHint(iterator) }
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
 
-    override public func count() throws(Panic) -> Swift.UInt {
+    override func countImpl() throws(Panic) -> Swift.UInt {
         taken = true
         return try Witness.count(iterator)
     }
 
-    override public func last() throws(Panic) -> Witness.Item? {
+    override func lastImpl() throws(Panic) -> Witness.Item? {
         taken = true
         return try Witness.last(iterator)
     }
 
-    override public func count(at location: Location) throws(Panic) -> Swift.UInt {
+    override func countImpl(at location: Location) throws(Panic) -> Swift.UInt {
         taken = true
         return try Witness.count(iterator, at: location)
     }
 
-    override public func last(at location: Location) throws(Panic) -> Witness.Item? {
+    override func lastImpl(at location: Location) throws(Panic) -> Witness.Item? {
         taken = true
         return try Witness.last(iterator, at: location)
     }
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
@@ -403,14 +403,14 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
         }
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try Witness.tryFold(place, initial, folder)
     }
 
-    override public func forEach(_ visitor: (Witness.Item) throws(Panic) -> Void) throws(Panic) {
+    override func forEachImpl(_ visitor: (Witness.Item) throws(Panic) -> Void) throws(Panic) {
         taken = true
         try withoutActuallyEscaping(visitor) {
             (escaped: @escaping (Witness.Item) throws(Panic) -> Void) throws(Panic) -> Void in
@@ -437,33 +437,33 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
         MutRef(get: { self.iterator }, set: { (written: Witness.Value) in self.iterator = written })
     }
 
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         guard !taken else { return }
         try dropIterator(iterator)
     }
 
-    override public func next() throws(Panic) -> Witness.Bound0.Item? { try Witness.Bound0.next(place) }
-    override public func nextBack() throws(Panic) -> Witness.Bound0.Item? { try Witness.nextBack(place) }
-    override public func sizeHint() throws(Panic) -> SizeHint { try Witness.Bound0.sizeHint(iterator) }
+    override func nextImpl() throws(Panic) -> Witness.Bound0.Item? { try Witness.Bound0.next(place) }
+    override func nextBackImpl() throws(Panic) -> Witness.Bound0.Item? { try Witness.nextBack(place) }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { try Witness.Bound0.sizeHint(iterator) }
 
-    override public func count() throws(Panic) -> Swift.UInt {
+    override func countImpl() throws(Panic) -> Swift.UInt {
         taken = true
         return try Witness.Bound0.count(iterator)
     }
 
-    override public func last() throws(Panic) -> Witness.Bound0.Item? {
+    override func lastImpl() throws(Panic) -> Witness.Bound0.Item? {
         taken = true
         return try Witness.Bound0.last(iterator)
     }
 
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Bound0.Item? {
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Bound0.Item? {
         try Witness.Bound0.nth(place, index)
     }
 
-    override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Witness.Bound0.Item? {
+    override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Witness.Bound0.Item? {
         try Witness.nthBack(place, index)
     }
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Bound0.Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
@@ -474,14 +474,14 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
         }
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated,
         _ folder: (Accumulated, Witness.Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try Witness.Bound0.tryFold(place, initial, folder)
     }
 
-    override public func forEach(_ visitor: (Witness.Bound0.Item) throws(Panic) -> Void) throws(Panic) {
+    override func forEachImpl(_ visitor: (Witness.Bound0.Item) throws(Panic) -> Void) throws(Panic) {
         taken = true
         try withoutActuallyEscaping(visitor) {
             (escaped: @escaping (Witness.Bound0.Item) throws(Panic) -> Void) throws(Panic) -> Void in

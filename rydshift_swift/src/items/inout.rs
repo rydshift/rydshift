@@ -9,10 +9,11 @@ use rydshift_ir::types::Type;
 use crate::CrateContext;
 use crate::index::Owner;
 use crate::swift::Expression as SwiftExpression;
+use crate::types::changed_in_place;
 
 /// The type of the place the parameter at `position` of `function`, a function of a module or of
 /// a type's own impl, is handed `inout`. None where it takes a reference: it is no `&mut` the call
-/// only passes.
+/// only passes, or what it refers to is an object of the runtime's, which the reference is.
 pub(crate) fn passed_place(function: &Function, position: usize) -> Option<&Type> {
     let ty = match &function.code {
         Code::Body { params, .. } => &params.get(position)?.ty,
@@ -74,7 +75,8 @@ fn passed_type<'ty>(ty: &'ty Type, lending: Option<&Lending>) -> Option<&'ty Typ
     else {
         return None;
     };
-    Some(pointee)
+    // A `&mut` of an object of the runtime's is the object, whose contents change in place.
+    (!changed_in_place(pointee)).then_some(&**pointee)
 }
 
 /// What a closure that stands for `function` hands its parameter at `position` from `value`, the

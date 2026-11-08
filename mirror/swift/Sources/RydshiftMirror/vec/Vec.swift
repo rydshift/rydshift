@@ -94,12 +94,22 @@ public final class Vec<T> {
         _ elements: Elements, _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((T) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> Vec<T> where Cloned.Value == T, Elements.Element == T {
+        Vec(elements: try clonedElements(
+            elements, witness, at: StdLocations.current.collections.vecCloneElement, dropping),
+            growth: growth)
+    }
+
+    /// A clone of each of `elements`, in order, each clone called `at` the standard library's
+    /// call of it; a clone that panics drops those made before it, in order.
+    public static func clonedElements<Cloned: CloneWitness, Elements: Collection>(
+        _ elements: Elements, _ witness: Cloned.Type, at location: Location,
+        _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> [T] where Cloned.Value == T, Elements.Element == T {
         var made: [T] = []
         made.reserveCapacity(elements.count)
         for element in elements {
             do {
-                made.append(try Cloned.clone(
-                    element, at: StdLocations.current.collections.vecCloneElement))
+                made.append(try Cloned.clone(element, at: location))
             } catch let panic {
                 if let dropping {
                     let left = made
@@ -108,7 +118,7 @@ public final class Vec<T> {
                 throw panic
             }
         }
-        return Vec(elements: made, growth: growth)
+        return made
     }
 
     /// `Clone` of the vector: `to_vec` of its elements, which grows as it does.
@@ -267,6 +277,15 @@ public final class Vec<T> {
             try dropKeys()
             return same
         }, dropping)
+    }
+
+    /// `Vec::dedup_by_key` of objects of the runtime's, where a `&mut` of one is the object.
+    public func dedupByKeyValue<K, Equal: PartialEqWitness>(
+        _ key: (T) throws(Panic) -> K, _ equal: Equal.Type,
+        _ dropping: ((T) throws(Panic) -> Void)? = nil, _ dropKey: ((K) throws(Panic) -> Void)? = nil
+    ) throws(Panic) where Equal.Value == K, Equal.Other == K {
+        try dedupByKey(
+            { (value: MutRef<T>) throws(Panic) in try key(value.value) }, equal, dropping, dropKey)
     }
 
     /// `dedup_by` of objects of the runtime's, or of values compared as they are, where a

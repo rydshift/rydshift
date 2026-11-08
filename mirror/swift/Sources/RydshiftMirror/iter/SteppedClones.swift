@@ -34,6 +34,14 @@ extension SteppedExact: HoldingIterator {
     }
 }
 
+extension SteppedBackExact: HoldingIterator {
+    var iterator: Back.Value { base.iterator }
+
+    func holdingClone(_ iterator: Back.Value) -> SteppedBackExact<Back, Exact> {
+        SteppedBackExact(iterator, base.dropIterator)
+    }
+}
+
 /// `Clone` of an iterator of the program's, or one a bound hands in, that the standard library
 /// holds as an `Iter` of its items: its value cloned by `Cloning`, its impl of `Clone`.
 public enum SteppedClone<Item, Cloning: CloneWitness>: CloneWitness {

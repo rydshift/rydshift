@@ -326,7 +326,14 @@ impl<'a> TsCodegen<'_, 'a> {
         if held_integer(source).is_none() && held_integer(target).is_none() {
             return Err(value);
         }
-        Ok(self.converted(value, integer_of(source), integer_of(target), None, span))
+        Ok(self.converted(
+            value,
+            integer_of(source),
+            integer_of(target),
+            &[],
+            None,
+            span,
+        ))
     }
 
     /// `value`, of `from`, as `to` by the standard library's `TryFrom`, where `to` is a

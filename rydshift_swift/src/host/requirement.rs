@@ -90,6 +90,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Operand::Argument { label, conversion } => {
                     let name = self.fresh("handed");
                     platform_params.push(Param {
+                        escaping: true,
                         label: label.clone(),
                         name: name.clone(),
                         ty: self.platform_type(conversion, &param.ty, span)?,

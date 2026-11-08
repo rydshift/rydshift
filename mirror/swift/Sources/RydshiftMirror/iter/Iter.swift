@@ -25,6 +25,9 @@ public enum Access: Swift.Int, Comparable {
 /// default. A move of an iterator shares the object, which Rust never reaches again through the
 /// place it moved from, so a `&mut` of an iterator is the iterator itself.
 public class Iter<Item> {
+    /// Another iterator moved into this object's stable place.
+    var exchange: Iter<Item>?
+
     /// The drop of an item it gives, where items have a destructor: what drops each item Rust's
     /// methods drop inside the standard library, and those an owning one still holds as it drops.
     var dropItem: ((Item) throws(Panic) -> Void)?
@@ -38,7 +41,7 @@ public class Iter<Item> {
     }
 
     /// Drops `item`, which the standard library gives back to nothing.
-    func discard(_ item: Item) throws(Panic) {
+    func discardImpl(_ item: Item) throws(Panic) {
         try dropItem?(item)
     }
 
@@ -64,27 +67,27 @@ public class Iter<Item> {
     }
 
     /// `Iterator::next`, which every subclass has.
-    public func next() throws(Panic) -> Item? {
+    func nextImpl() throws(Panic) -> Item? {
         fatalError("an iterator of the runtime without its own `next`")
     }
 
     /// `DoubleEndedIterator::next_back`, which Rust calls only of an iterator that is one.
-    public func nextBack() throws(Panic) -> Item? {
+    func nextBackImpl() throws(Panic) -> Item? {
         fatalError("`next_back` of an iterator that is not double-ended")
     }
 
     /// A tracked caller's `next_back`; subclasses whose implementation can panic override it.
-    public func nextBack(at location: Location) throws(Panic) -> Item? {
+    func nextBackImpl(at location: Location) throws(Panic) -> Item? {
         try nextBack()
     }
 
-    public func sizeHint() throws(Panic) -> SizeHint {
+    func sizeHintImpl() throws(Panic) -> SizeHint {
         (0, nil)
     }
 
     /// The drop of the iterator: what it still holds of what it owns. One that owns nothing with
     /// a destructor, or borrows what it gives, drops nothing.
-    public func drop() throws(Panic) {}
+    func dropImpl() throws(Panic) {}
 
     /// What `body` gives of `item`, which a panic of `body` drops as it unwinds: an item a
     /// closure of Rust's holds while the program's closure judges it.
@@ -120,7 +123,7 @@ public class Iter<Item> {
     }
 
     /// `ExactSizeIterator::len`: the hint, which must be exact.
-    public func len() throws(Panic) -> Swift.UInt {
+    func lenImpl() throws(Panic) -> Swift.UInt {
         let (lower, upper) = try sizeHint()
         guard upper == lower else {
             let left = upper.map { (known: Swift.UInt) in "Some(\(known))" } ?? "None"
@@ -132,26 +135,26 @@ public class Iter<Item> {
     }
 
     /// Whether it is `TrustedLen`: its hint is exact, or says it holds more than a `usize` counts.
-    public var trustedLen: Swift.Bool { false }
+    var trustedLenImpl: Swift.Bool { false }
 
     /// The buffer of the vector whose `IntoIter` it is or adapts, through adapters that are
     /// `InPlaceIterable`, which a `collect` of it into a vector may reuse as Rust's does.
-    var inPlace: VecBuffer? { nil }
+    var inPlaceImpl: VecBuffer? { nil }
 
     /// How the standard library may read it by position.
-    public var access: Access { .sequential }
+    var accessImpl: Access { .sequential }
 
     /// `MAY_HAVE_SIDE_EFFECT`: whether reading an item by position runs code of the program's.
-    public var sideEffects: Swift.Bool { true }
+    var sideEffectsImpl: Swift.Bool { true }
 
     /// `__iterator_get_unchecked`: the item at `index` from its front, of an iterator read by
     /// position, which leaves it where it is.
-    public func item(at index: Swift.UInt) throws(Panic) -> Item {
+    func itemImpl(at index: Swift.UInt) throws(Panic) -> Item {
         fatalError("an item read by position of an iterator that is not read so")
     }
 
     /// `advance_by`: what is left of `count` once it has taken as many as it has.
-    public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         var taken: Swift.UInt = 0
         while taken < count {
             guard let item = try next() else { return count - taken }
@@ -161,7 +164,7 @@ public class Iter<Item> {
         return 0
     }
 
-    public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         var taken: Swift.UInt = 0
         while taken < count {
             guard let item = try nextBack() else { return count - taken }
@@ -172,21 +175,21 @@ public class Iter<Item> {
     }
 
     /// A tracked caller's `advance_back_by`.
-    public func advanceBackBy(_ count: Swift.UInt, at location: Location) throws(Panic) -> Swift.UInt {
+    func advanceBackByImpl(_ count: Swift.UInt, at location: Location) throws(Panic) -> Swift.UInt {
         try advanceBackBy(count)
     }
 
-    public func nth(_ index: Swift.UInt) throws(Panic) -> Item? {
+    func nthImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
         guard try advanceBy(index) == 0 else { return nil }
         return try next()
     }
 
-    public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? {
+    func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Item? {
         guard try advanceBackBy(index) == 0 else { return nil }
         return try nextBack()
     }
 
-    public func count() throws(Panic) -> Swift.UInt {
+    func countImpl() throws(Panic) -> Swift.UInt {
         try fold(0) { (counted: Swift.UInt, item: Item) throws(Panic) in
             try discarding(item) { () throws(Panic) in try Integer<Swift.UInt>.add(
                 counted, 1, at: StdLocations.current.iterators.iteratorCountAdd) }
@@ -195,12 +198,12 @@ public class Iter<Item> {
 
 
     /// A tracked caller's `count`.
-    public func count(at location: Location) throws(Panic) -> Swift.UInt {
+    func countImpl(at location: Location) throws(Panic) -> Swift.UInt {
         try count()
     }
 
     /// `fold(None, |_, x| Some(x))`: each item it held dropped as it takes the next.
-    public func last() throws(Panic) -> Item? {
+    func lastImpl() throws(Panic) -> Item? {
         try fold(nil) { (previous: Item?, item: Item) throws(Panic) in
             if let previous { try discard(previous) }
             return item
@@ -209,16 +212,16 @@ public class Iter<Item> {
 
 
     /// A tracked caller's `last`.
-    public func last(at location: Location) throws(Panic) -> Item? {
+    func lastImpl(at location: Location) throws(Panic) -> Item? {
         try last()
     }
 
     /// `copied`: a copy of a value Swift holds is the value, in its distinct adapter type.
-    public func copied() -> CopiedIter<Item> {
+    func copiedImpl() -> CopiedIter<Item> {
         CopiedIter(self)
     }
 
-    public func fold<Accumulated>(
+    func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         var accumulated = initial
@@ -226,11 +229,11 @@ public class Iter<Item> {
         return accumulated
     }
 
-    public func forEach(_ visitor: (Item) throws(Panic) -> Void) throws(Panic) {
+    func forEachImpl(_ visitor: (Item) throws(Panic) -> Void) throws(Panic) {
         try fold(()) { (_: Void, item: Item) throws(Panic) in try visitor(item) }
     }
 
-    public func rfold<Accumulated>(
+    func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         var accumulated = initial
@@ -238,7 +241,7 @@ public class Iter<Item> {
         return accumulated
     }
 
-    public func tryFold<Accumulated, Stop>(
+    func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         var accumulated = initial
@@ -251,7 +254,7 @@ public class Iter<Item> {
         return .proceed(accumulated)
     }
 
-    public func tryRfold<Accumulated, Stop>(
+    func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         var accumulated = initial
@@ -299,24 +302,24 @@ public final class ByRef<Item>: Iter<Item> {
     }
 
     /// What its defaults pass over is dropped as the iterator it borrows drops its items.
-    override func discard(_ item: Item) throws(Panic) {
+    override func discardImpl(_ item: Item) throws(Panic) {
         try source.discard(item)
     }
 
-    override public func next() throws(Panic) -> Item? { try source.next() }
-    override public func nextBack() throws(Panic) -> Item? { try source.nextBack() }
-    override public func sizeHint() throws(Panic) -> SizeHint { try source.sizeHint() }
-    override public func len() throws(Panic) -> Swift.UInt { try source.len() }
-    override public var trustedLen: Swift.Bool { source.trustedLen }
-    override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { try source.advanceBy(count) }
-    override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    override func nextImpl() throws(Panic) -> Item? { try source.next() }
+    override func nextBackImpl() throws(Panic) -> Item? { try source.nextBack() }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { try source.sizeHint() }
+    override func lenImpl() throws(Panic) -> Swift.UInt { try source.len() }
+    override var trustedLenImpl: Swift.Bool { source.trustedLen }
+    override func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { try source.advanceBy(count) }
+    override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         try source.advanceBackBy(count)
     }
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> Item? { try source.nth(index) }
-    override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? { try source.nthBack(index) }
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Item? { try source.nth(index) }
+    override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Item? { try source.nthBack(index) }
 
     /// A fold of what it borrows is a `try_fold` of it, which leaves it where the fold ends.
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         folded(try source.tryFold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) -> Flow<Accumulated, Never> in
@@ -324,7 +327,7 @@ public final class ByRef<Item>: Iter<Item> {
         })
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         folded(try source.tryRfold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) -> Flow<Accumulated, Never> in
@@ -332,15 +335,39 @@ public final class ByRef<Item>: Iter<Item> {
         })
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try source.tryFold(initial, folder)
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try source.tryRfold(initial, folder)
     }
+}
+
+/// A `Box` of an iterator, as Rust's `impl Iterator for Box<I>`: what it forwards to the
+/// iterator it holds, `next`, `size_hint`, `nth`, `last`, `next_back`, `nth_back` and `len`, and
+/// Rust's defaults over its own `next` for the rest. It drops what it holds as the box does.
+public final class Boxed<Item>: Iter<Item> {
+    let source: Iter<Item>
+
+    public init(_ source: Iter<Item>) {
+        self.source = source
+    }
+
+    override func discardImpl(_ item: Item) throws(Panic) {
+        try source.discard(item)
+    }
+
+    override func nextImpl() throws(Panic) -> Item? { try source.next() }
+    override func nextBackImpl() throws(Panic) -> Item? { try source.nextBack() }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { try source.sizeHint() }
+    override func lenImpl() throws(Panic) -> Swift.UInt { try source.len() }
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Item? { try source.nth(index) }
+    override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Item? { try source.nthBack(index) }
+    override func lastImpl() throws(Panic) -> Item? { try source.last() }
+    override func dropImpl() throws(Panic) { try source.drop() }
 }

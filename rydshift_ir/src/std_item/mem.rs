@@ -12,6 +12,8 @@ pub enum MemFunction {
     /// `ManuallyDrop::new` and `ManuallyDrop::into_inner`: the same value, with or without the
     /// drop glue that runs for it.
     ManuallyDrop,
+    /// `MaybeUninit::new`: the value is stored without acquiring drop glue.
+    MaybeUninitNew,
     /// `mem::discriminant`: the discriminant of the variant a value is of.
     Discriminant,
 }
@@ -27,6 +29,7 @@ impl MemFunction {
             "core::mem::discriminant" => Self::Discriminant,
             "core::mem::manually_drop::ManuallyDrop::new"
             | "core::mem::manually_drop::ManuallyDrop::into_inner" => Self::ManuallyDrop,
+            "core::mem::maybe_uninit::MaybeUninit::new" => Self::MaybeUninitNew,
             _ => return None,
         })
     }

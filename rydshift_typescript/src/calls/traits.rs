@@ -367,6 +367,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::TryFromIntError
         | StdType::TryFromCharError
         | StdType::CharTryFromError
+        | StdType::TryFromCharError
         | StdType::ParseFloatError
         | StdType::ParseBoolError
         | StdType::ParseCharError

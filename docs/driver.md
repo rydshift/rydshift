@@ -75,7 +75,12 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     `expr/coercions.rs` retains
     iterator objects in boxes, pins, references, `Rc`, and `Rc<RefCell<_>>`, including an
     upcast from a user trait object with `Iterator` as a supertrait; the latter two preserve
-    the source allocation. `deferred.rs` keeps what cannot be
+    the source allocation.
+    An impl of nightly `Iterator::try_fold` is the one standard generic
+    method whose `Try` bound is represented by the iterator runtimes instead of a trait record:
+    `generics.rs` omits that bound and its `Output` equality, and `types/mod.rs` normalizes the
+    equality's use to the accumulator type. Other uses of `Try` remain unsupported.
+    `deferred.rs` keeps what cannot be
     translated in a dependency with the item it is in. `host/` reads each platform's attribute, `#[rydshift_tool::web(..)]` and
     `#[rydshift_tool::apple(..)]` (`attribute/`: every attribute of the crate once, whether its
     item is used or not, and a vocabulary per platform), checks that the back end reaches the

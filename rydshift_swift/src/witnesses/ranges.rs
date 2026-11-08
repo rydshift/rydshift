@@ -19,8 +19,8 @@ fn bound_of(part: &Type, bounded: &Type) -> bool {
 
 impl SwiftCodegen<'_> {
     /// The witness of the standard library's `RangeBounds` that `proof` selects: a pair of
-    /// bounds, or a range of the runtime's of what it bounds. A range of borrows, and one Swift
-    /// holds no range of, is refused.
+    /// bounds, or a range of the runtime's of what it bounds. Swift holds a range of borrows as
+    /// a range of their values.
     pub(super) fn range_bounds_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         let bounded = self.library_argument(proof, span)?;
         let held = &proof.trait_ref.self_ty;

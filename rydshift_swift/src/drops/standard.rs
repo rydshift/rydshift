@@ -71,6 +71,8 @@ enum Held {
     Suspended,
     /// What an iterator still holds of what its type says it owns, which the runtime's drops.
     Iterated,
+    /// A vector's splice, whose drop puts its replacements in, whatever they are.
+    Spliced,
     /// What an iterator the IR names no further still holds: a drain's, a tree's, or one a value
     /// was made by its `IntoIterator`, which holds what that made of the value.
     Made,
@@ -126,11 +128,11 @@ impl Held {
             StdType::Sender | StdType::SyncSender | StdType::Receiver => Held::Channel,
             StdType::Iterated(_)
             | StdType::Peekable
-            | StdType::VecSplice
             | StdType::HashMapIntoIter
             | StdType::MapIntoKeys
             | StdType::MapIntoValues => Held::Iterated,
             StdType::Iterator => Held::Made,
+            StdType::VecSplice => Held::Spliced,
             StdType::HashEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::VacantKey,
             StdType::MaybeUninit | StdType::ManuallyDrop => Held::Kept,
             StdType::HashEntry(EntryVariant::Occupied)
@@ -156,6 +158,7 @@ impl Held {
             | StdType::TryFromIntError
             | StdType::TryFromCharError
             | StdType::CharTryFromError
+            | StdType::TryFromCharError
             | StdType::Duration
             | StdType::ParseFloatError
             | StdType::ParseBoolError
@@ -253,7 +256,7 @@ impl SwiftCodegen<'_> {
                 Glue::Runs.and(self.parts_glue(arguments, visiting))
             }
             Held::Sifting => Glue::Runs,
-            Held::IoError => Glue::Runs,
+            Held::IoError | Held::Spliced => Glue::Runs,
             Held::Suspended => self.parts_glue(arguments.get(1..).unwrap_or_default(), visiting),
             // Every runtime iterator has a `drop` operation. Adapter closures and iterators made
             // through witnesses are not always present in the IR type's arguments.
@@ -411,7 +414,7 @@ impl SwiftCodegen<'_> {
             Held::Channel | Held::Sifting | Held::IoError => dropped(value),
             // A future suspended unwinds its body from where it stopped.
             Held::Suspended if runtime_future_output(ty).is_some() => dropped(value),
-            Held::Iterated | Held::Made => dropped(value),
+            Held::Iterated | Held::Made | Held::Spliced => dropped(value),
             Held::VacantKey => match first {
                 Some(key) => vec![Statement::Expression(
                     value

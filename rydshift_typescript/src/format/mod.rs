@@ -26,6 +26,7 @@ use rydshift_ir::std_item::hint::HintFunction;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::num::NumFunction;
+use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::ownership::Drops;
 use rydshift_ir::std_item::panic::PanicFunction;
 use rydshift_ir::std_item::range::RangeFunction;
@@ -410,7 +411,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         vec![value],
                     )
                 } else {
-                    self.converted(value, &argument.ty, output, layouts, span)
+                    self.converted(value, &argument.ty, output, impls, layouts, span)
                 }
             }
             StdItem::Num(NumFunction::TryFrom | NumFunction::TryInto) => {
@@ -451,6 +452,14 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Slice(function) => {
                 self.slice_call(function, impls, layouts, arguments, values, span)
             }
+            StdItem::OptionResult(OptionResultFunction::TryFromOutput) => match values.next() {
+                Some(value) if values.next().is_none() => {
+                    self.js.call(self.runtime(RuntimeValue::Proceed), [value])
+                }
+                Some(_) | None => {
+                    self.rejected(span, "rydshift: `Try::from_output` without one value")
+                }
+            },
             StdItem::OptionResult(function) => {
                 self.option_result_std_call(function, impls, arguments, output, span, values)
             }

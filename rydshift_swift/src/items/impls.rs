@@ -122,25 +122,16 @@ impl<'ir> SwiftCodegen<'ir> {
                 matches!(host, HostProtocol::Swift(conformance) if conformance.kind == ConformanceKind::Adapter)
             })
         });
+        // No trait of the standard library's declares a constant, and the driver refuses one in
+        // a trait standing for a protocol of Swift's.
         if declared.is_none()
             && let Some(constant) = implementation.associated_constants.first()
         {
-            self.error(
-                self.symbol_span(constant.symbol).unwrap_or(place),
-                "rydshift: a trait without generated declarations has an associated constant",
+            self.error_at(
+                self.symbol_span(constant.symbol).or(span),
+                "rydshift: an associated constant of an impl of a trait that declares none",
             );
             return None;
-        }
-        if trait_id == TraitId::Std(StdTrait::Iterator)
-            && let Some(function) = implementation
-                .functions
-                .iter()
-                .find(|function| self.symbol_name(function.symbol).as_deref() == Some("try_fold"))
-        {
-            return self.unsupported(
-                self.symbol_span(function.symbol).or(span),
-                "an iterator impl that overrides `try_fold`",
-            );
         }
         let mut members = Vec::new();
         // A type that conforms to a protocol of Swift's itself is no witness of the trait.

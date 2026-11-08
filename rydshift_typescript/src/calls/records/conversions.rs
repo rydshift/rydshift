@@ -107,6 +107,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.ident(parameter),
                 source,
                 &from.trait_ref.self_ty,
+                std::slice::from_ref(from),
                 from.layouts,
                 span,
             ),

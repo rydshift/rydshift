@@ -45,6 +45,7 @@ mod traits;
 mod trees;
 mod unwind;
 mod vecs;
+mod views;
 
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
@@ -196,7 +197,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.option_result_call(function, call, arguments, &expression.ty, span, out)
             }
             StdItem::Num(function) => {
-                self.num_call(function, call.layouts, arguments, &expression.ty, span, out)
+                self.num_call(function, call, arguments, &expression.ty, span, out)
             }
             StdItem::Mem(function) => self.mem_call(function, call, arguments, span, out),
             StdItem::Char(function) => self.char_call(function, arguments, out),

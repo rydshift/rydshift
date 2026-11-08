@@ -13,6 +13,15 @@ extension Str {
         joined(parts.map { (part: RustString) in part.bytes[...] }, separator)
     }
 
+    /// `[S]::join` where `S: Borrow<str>`.
+    public static func joinBorrowed<Part, Borrowing: BorrowWitness>(
+        _ parts: ArraySlice<Part>, _ separator: Str, _ borrowing: Borrowing.Type
+    ) -> RustString where Borrowing.Value == Part, Borrowing.Borrowed == Str {
+        var borrowed: [ArraySlice<UInt8>] = []
+        for part in parts { borrowed.append(Borrowing.borrow(part).bytes) }
+        return joined(borrowed, separator)
+    }
+
     /// `[&str]::concat`, which joins the parts by no text.
     public static func concat(_ parts: ArraySlice<Str>) -> RustString {
         join(parts, Str(bytes: []))
@@ -21,6 +30,13 @@ extension Str {
     /// `[String]::concat`.
     public static func concat(_ parts: ArraySlice<RustString>) -> RustString {
         join(parts, Str(bytes: []))
+    }
+
+    /// `[S]::concat` where `S: Borrow<str>`.
+    public static func concatBorrowed<Part, Borrowing: BorrowWitness>(
+        _ parts: ArraySlice<Part>, _ borrowing: Borrowing.Type
+    ) -> RustString where Borrowing.Value == Part, Borrowing.Borrowed == Str {
+        joinBorrowed(parts, Str(bytes: []), borrowing)
     }
 
     /// `join_generic_copy`: the joined length, which panics where it passes `usize::MAX` and as

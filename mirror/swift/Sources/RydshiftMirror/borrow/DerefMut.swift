@@ -7,6 +7,33 @@ public protocol DerefMutWitness {
     static func derefMut(_ value: MutRef<Value>) throws(Panic) -> Lent
 }
 
+extension Box {
+    /// `DerefMut` of a box whose value Swift holds in a place: the box's `value` field.
+    public enum DerefMutPlace: DerefMutWitness {
+        public typealias Value = Box<T>
+        public typealias Lent = MutRef<T>
+        public typealias Bound0 = Contents
+
+        public static func derefMut(_ value: MutRef<Box<T>>) throws(Panic) -> MutRef<T> {
+            let box = value.value
+            return MutRef(
+                get: { box.value },
+                set: { (written: T) in box.value = written })
+        }
+    }
+
+    /// `DerefMut` of a box whose value is an object: the object held in its `value` field.
+    public enum DerefMutHeld: DerefMutWitness {
+        public typealias Value = Box<T>
+        public typealias Lent = T
+        public typealias Bound0 = Contents
+
+        public static func derefMut(_ value: MutRef<Box<T>>) throws(Panic) -> T {
+            value.value.value
+        }
+    }
+}
+
 extension Vec.AsMutSlice: DerefMutWitness {
     /// `DerefMut` of a vector: a window of all its elements.
     public static func derefMut(_ value: MutRef<Vec<T>>) throws(Panic) -> MutSlice<T> {

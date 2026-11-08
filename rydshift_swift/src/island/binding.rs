@@ -182,6 +182,7 @@ impl SwiftCodegen<'_> {
             let bound = names.fresh(&param_name(&param.name, index));
             let passed = member_place(self.context, function, index);
             params.push(Param {
+                escaping: true,
                 label: None,
                 name: bound.clone(),
                 ty: match passed {
@@ -396,6 +397,7 @@ impl SwiftCodegen<'_> {
                 is_static: false,
                 generics: Vec::new(),
                 params: vec![Param {
+                    escaping: true,
                     label: None,
                     name: changed,
                     ty: Runtime::IslandReader.ty(Vec::new()),

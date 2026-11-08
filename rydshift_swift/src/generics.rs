@@ -282,6 +282,7 @@ impl SwiftCodegen<'_> {
                 conforms: Some(protocol),
             });
             witnesses.params.push(Param {
+                escaping: true,
                 label: None,
                 name: name.to_lowercase(),
                 ty: SwiftType::Metatype(Box::new(witness)),

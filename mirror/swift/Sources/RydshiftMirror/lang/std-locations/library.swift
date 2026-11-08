@@ -102,6 +102,7 @@ public struct LibraryLocations: Sendable {
     public let trySendErrorCloneValue: Location
     public let trySendErrorEqValue: Location
     public let boxCloneValue: Location
+    public let boxFromSliceElement: Location
     public let boxEqValue: Location
     public let boxPartialCmpValue: Location
     public let boxLtValue: Location
@@ -296,6 +297,7 @@ public struct LibraryLocations: Sendable {
         trySendErrorCloneValue: Location,
         trySendErrorEqValue: Location,
         boxCloneValue: Location,
+        boxFromSliceElement: Location,
         boxEqValue: Location,
         boxPartialCmpValue: Location,
         boxLtValue: Location,
@@ -489,6 +491,7 @@ public struct LibraryLocations: Sendable {
         self.trySendErrorCloneValue = trySendErrorCloneValue
         self.trySendErrorEqValue = trySendErrorEqValue
         self.boxCloneValue = boxCloneValue
+        self.boxFromSliceElement = boxFromSliceElement
         self.boxEqValue = boxEqValue
         self.boxPartialCmpValue = boxPartialCmpValue
         self.boxLtValue = boxLtValue

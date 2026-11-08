@@ -40,6 +40,14 @@ enum Counted: PartialOrdWitness {
     #expect(try debugged(Optional(7), Option<Int32>.Debug<Integer<Int32>.Debug>.self) == "Some(7)")
 }
 
+@Test func caseMappingsDebugTheirRemainingCharactersAsRustDoes() throws {
+    #expect(
+        try debugged(Char.toUppercase("ß"), Char.ToUppercaseDebug.self)
+            == "ToUppercase(CaseMappingIter(IntoIter(['S', 'S'])))")
+    let lower = try debugged(Char.toLowercase("İ"), Char.ToLowercaseDebug.self)
+    #expect(lower == "ToLowercase(CaseMappingIter(IntoIter(['i', '\\u{307}'])))")
+}
+
 /// Three fields, typed: an untyped literal makes Swift pick the protocol's default `lt` over
 /// the tuple's own.
 typealias Fields = (Int32, Int32, Int32)
@@ -56,6 +64,24 @@ extension Comparisons {
         #expect(!(try Triple.lt(first, second, at: testPanicLocation)))
         #expect(comparisons == ["partial_cmp"])
     }
+
+    @Test(.stdLocations) func aTupleOfOneFieldUsesTheFieldsOwnComparison() throws {
+        typealias Single = Tuple1<Int32>.PartialOrd<Counted>
+        comparisons = []
+        #expect(Single.lt(Tuple1(1), Tuple1(2), at: testPanicLocation))
+        #expect(comparisons == ["lt"])
+        #expect(
+            Tuple1<Int32>.Ord<Integer<Int32>.Ord>.cmp(Tuple1(3), Tuple1(2)) == .Greater)
+    }
+}
+
+@Test(.stdLocations) func resultsOrderOkBeforeErr() throws {
+    typealias Partial = RustResult<Int32, Int32>.PartialOrd<
+        Integer<Int32>.PartialOrd, Integer<Int32>.PartialOrd>
+    typealias Total = RustResult<Int32, Int32>.Ord<Integer<Int32>.Ord, Integer<Int32>.Ord>
+    #expect(Partial.partialCmp(.ok(1), .ok(2), at: testPanicLocation) == .Less)
+    #expect(Partial.partialCmp(.ok(3), .err(0), at: testPanicLocation) == .Less)
+    #expect(Total.cmp(.err(4), .err(3)) == .Greater)
 }
 
 @Test(.stdLocations) func noneIsBeforeEverySome() throws {

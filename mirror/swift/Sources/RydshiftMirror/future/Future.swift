@@ -38,6 +38,10 @@ private let asyncResumedAfterPanicking = Array("`async fn` resumed after panicki
 /// A Rust future backed by a closure or by a generated subclass overriding `step(_:)`. Poll and
 /// drop stage transitions, completion checks and panic poisoning belong to this base class.
 open class Future<Output> {
+    /// Another future moved into this object's stable place.
+    private var exchange: Future<Output>?
+    /// The old contents of a future whose stable object now holds another.
+    private var original: Future<Output>?
     /// Where a future is: not yet polled, polled and not ended, ended, after which a poll panics
     /// with the message it holds and its drop drops nothing, or dropped.
     private enum Stage {
@@ -80,6 +84,45 @@ open class Future<Output> {
         dropUnstarted = nil
         afterCompletion = Ended(message: asyncResumedAfterCompletion, payload: .literal)
         afterPanic = Ended(message: asyncResumedAfterPanicking, payload: .literal)
+    }
+
+    public func replace(with other: Future<Output>) -> Future<Output> {
+        let previous: Future<Output>
+        if let exchange {
+            previous = exchange
+        } else {
+            previous = Future<Output>()
+            previous.original = self
+        }
+        exchange = other
+        return previous
+    }
+
+    public func swap(with other: Future<Output>) {
+        if self === other { return }
+        let previous = replaceableContents()
+        let otherPrevious = other.replaceableContents()
+        exchange = otherPrevious
+        other.exchange = previous
+    }
+
+    private func replaceableContents() -> Future<Output> {
+        if let exchange { return exchange }
+        let previous = Future<Output>()
+        previous.original = self
+        return previous
+    }
+
+    private func usingOriginal<Result>(
+        _ body: (Future<Output>) throws(Panic) -> Result
+    ) throws(Panic) -> Result {
+        guard let original else {
+            fatalError("rydshift: a future proxy without its original")
+        }
+        let exchange = original.exchange
+        original.exchange = nil
+        defer { original.exchange = exchange }
+        return try body(original)
     }
 
     /// A future of `body`. A body that took values by move drops them itself once it runs;
@@ -257,11 +300,15 @@ open class Future<Output> {
 
     /// `Future::poll` as the platform's executor calls it, which hands no location.
     public func poll(_ context: Context) throws(Panic) -> Poll<Output> {
+        if original != nil { return try usingOriginal { try $0.poll(context) } }
+        if let exchange { return try exchange.poll(context) }
         try resume(.polled(context, nil))
     }
 
     /// `Future::poll` as Rust code calls it, handing `location`.
     public func poll(_ context: Context, at location: Location) throws(Panic) -> Poll<Output> {
+        if original != nil { return try usingOriginal { try $0.poll(context, at: location) } }
+        if let exchange { return try exchange.poll(context, at: location) }
         try resume(.polled(context, location))
     }
 
@@ -305,6 +352,15 @@ open class Future<Output> {
     /// took, and one that is started unwinds from where it stopped, which drops what was alive
     /// there: a destructor that panics there panics out of the drop.
     public func drop() throws(Panic) {
+        if original != nil {
+            try usingOriginal { try $0.drop() }
+            return
+        }
+        if let exchange {
+            self.exchange = nil
+            try exchange.drop()
+            return
+        }
         switch stage {
         case .ended, .dropped:
             stage = .dropped

@@ -1,8 +1,11 @@
 //! Bounds by the standard library's traits.
 
 use std::borrow::{Borrow, BorrowMut};
+use std::cmp::Ordering;
+use std::collections::VecDeque;
 use std::fmt::Display;
 use std::future::Future;
+use std::ops::{Bound, RangeBounds};
 use std::pin::Pin;
 use std::rc::Rc;
 use std::task::{Context, Poll, Waker};
@@ -56,6 +59,11 @@ fn measured<T: AsMut<str>>(mut text: T) -> usize {
     text.as_mut().len()
 }
 
+fn incremented<T: AsMut<i32>>(mut value: T) -> i32 {
+    *value.as_mut() += 1;
+    *value.as_mut()
+}
+
 fn grow<T: BorrowMut<Vec<i32>>>(mut values: T) -> usize {
     values.borrow_mut().push(4);
     values.borrow_mut().len()
@@ -80,6 +88,89 @@ struct Tally {
     count: i32,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, PartialOrd)]
+struct RangeEnd(i32);
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct RangeItem(i16);
+
+/// A crate-defined range whose standard-library consumers ask its witness for both ends.
+struct Window {
+    start: usize,
+    end: usize,
+}
+
+struct TreeWindow {
+    start: u8,
+    end: u8,
+}
+
+impl Drop for TreeWindow {
+    fn drop(&mut self) {
+        println!("tree window dropped");
+    }
+}
+
+impl RangeBounds<u8> for TreeWindow {
+    fn start_bound(&self) -> Bound<&u8> {
+        println!("tree window start {}", self.start);
+        Bound::Included(&self.start)
+    }
+
+    fn end_bound(&self) -> Bound<&u8> {
+        println!("tree window end {}", self.end);
+        Bound::Excluded(&self.end)
+    }
+}
+
+struct TextWindow;
+
+impl RangeBounds<str> for TextWindow {
+    fn start_bound(&self) -> Bound<&str> {
+        Bound::Included("ant")
+    }
+
+    fn end_bound(&self) -> Bound<&str> {
+        Bound::Excluded("cat")
+    }
+}
+
+impl RangeBounds<usize> for Window {
+    fn start_bound(&self) -> Bound<&usize> {
+        println!("window start {}", self.start);
+        Bound::Included(&self.start)
+    }
+
+    fn end_bound(&self) -> Bound<&usize> {
+        println!("window end {}", self.end);
+        Bound::Excluded(&self.end)
+    }
+}
+
+impl PartialEq<RangeItem> for RangeEnd {
+    fn eq(&self, other: &RangeItem) -> bool {
+        self.0 == i32::from(other.0)
+    }
+}
+
+impl PartialOrd<RangeItem> for RangeEnd {
+    fn partial_cmp(&self, other: &RangeItem) -> Option<Ordering> {
+        self.0.partial_cmp(&i32::from(other.0))
+    }
+}
+
+impl PartialEq<RangeEnd> for RangeItem {
+    fn eq(&self, other: &RangeEnd) -> bool {
+        i32::from(self.0) == other.0
+    }
+}
+
+impl PartialOrd<RangeEnd> for RangeItem {
+    fn partial_cmp(&self, other: &RangeEnd) -> Option<Ordering> {
+        i32::from(self.0).partial_cmp(&other.0)
+    }
+}
+
 /// Bounded by what an iterator does beside stepping forward.
 fn ends<I: DoubleEndedIterator<Item = i32>>(mut values: I) -> (Option<i32>, Option<i32>) {
     let back = values.next_back();
@@ -92,6 +183,13 @@ fn backwards<I: DoubleEndedIterator<Item = i32>>(values: I) -> Vec<i32> {
 
 fn counted<I: ExactSizeIterator<Item = i32>>(values: I) -> usize {
     values.len()
+}
+
+fn find_five<I>(values: &mut I) -> Option<i32>
+where
+    I: DoubleEndedIterator<Item = i32> + ExactSizeIterator,
+{
+    values.find(|value| *value == 5)
 }
 
 /// The numbers from `low` up to `high`, from either end, and as many as are left.
@@ -176,6 +274,8 @@ impl AsRef<str> for Name {
 }
 
 pub fn main() {
+    let one: (String,) = Default::default();
+    println!("tuple default {:?}", one);
     println!("{}", shared(7));
     println!("{}", shared("text"));
     println!("{}", named(2.5));
@@ -204,15 +304,50 @@ pub fn main() {
     println!("{:?} {:?}", bump(vec![1, 2]), bump([7, 8]));
     println!("{}", grow(vec![1]));
     println!("{}", measured(String::from("four")));
+    println!("{}", incremented(Box::new(4)));
     let mut kept = vec![0];
     println!("{} {kept:?}", grow(&mut kept));
     let mut number = 5;
     println!("{} {}", doubled(3), doubled(&mut number));
     println!("{number}");
+    let range = RangeEnd(2)..RangeEnd(7);
+    println!(
+        "{} {}",
+        range.contains(&RangeItem(4)),
+        range.contains(&RangeItem(9))
+    );
     let phrase = String::from("viewed");
     let viewed: &str = phrase.as_ref();
     let bytes: &[u8] = phrase.as_ref();
     println!("{viewed} {}", bytes.len());
+    let mut values = vec![0, 1, 2, 3, 4];
+    let removed: Vec<_> = values.drain(Window { start: 1, end: 4 }).collect();
+    println!("{removed:?} {values:?}");
+    let tree = std::collections::BTreeMap::from([(1u8, 'a'), (2, 'b'), (3, 'c')]);
+    let ranged: Vec<_> = tree
+        .range(TreeWindow { start: 1, end: 3 })
+        .map(|(key, value)| (*key, *value))
+        .collect();
+    println!("{ranged:?}");
+    let words = std::collections::BTreeMap::from([
+        (String::from("ant"), 1),
+        (String::from("bee"), 2),
+        (String::from("cat"), 3),
+    ]);
+    let ranged: Vec<_> = words
+        .range::<str, _>(TextWindow)
+        .map(|(key, value)| (key.as_str(), *value))
+        .collect();
+    println!("{ranged:?}");
+    let mut deque = VecDeque::from([0, 1, 2, 3, 4]);
+    let removed: Vec<_> = deque.drain(Window { start: 1, end: 4 }).collect();
+    println!("{removed:?} {deque:?}");
+    let mut word = String::from("range");
+    let removed: String = word.drain(Window { start: 1, end: 4 }).collect();
+    println!("{removed} {word}");
+    let mut values = vec![0, 1, 2, 3, 4];
+    let removed: Vec<_> = values.splice(Window { start: 1, end: 4 }, [8, 9]).collect();
+    println!("{removed:?} {values:?}");
 
     println!("{} {} {}", text(5), text('c'), text("str"));
     println!("{} {:?}", owned("text"), owned(&[1, 2][..]));
@@ -245,6 +380,12 @@ pub fn main() {
         counted(vec![1, 2, 3].into_iter()),
         counted(Span { low: 2, high: 9 })
     );
+    let mapped: Vec<_> = Span { low: 0, high: 3 }.map(|value| value + 1).collect();
+    println!("{mapped:?}");
+    let mut borrowed = Span { low: 4, high: 7 };
+    let found = find_five(&mut borrowed);
+    println!("{found:?} {:?}", borrowed.next());
+    println!("{}", Span { low: 8, high: 12 }.count());
 
     println!(
         "{} {:?}",

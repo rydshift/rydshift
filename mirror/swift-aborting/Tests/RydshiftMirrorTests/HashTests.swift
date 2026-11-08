@@ -55,6 +55,9 @@ func recorded<Hashed: HashWitness>(_ value: Hashed.Value, _ witness: Hashed.Type
     #expect(try sipped(nil, Option<UInt8>.Hash<Integer<UInt8>.Hash>.self) == 13_646_096_770_106_105_413)
     typealias Triple = TupleHash<Integer<UInt8>.Hash, Integer<UInt16>.Hash, Char.Hash>
     #expect(try sipped((1, 2, "z"), Triple.self) == 8_681_784_150_063_202_700)
+    #expect(
+        try sipped(Tuple1(UInt32(5)), Tuple1<UInt32>.Hash<Integer<UInt32>.Hash>.self)
+            == 14_828_406_784_900_857_967)
     #expect(try sipped([1, 2, 3][...], Slices<UInt16>.Hash<Integer<UInt16>.Hash>.self) == 16_153_954_428_721_306_693)
     #expect(try sipped(Vec(elements: [1, 2, 3]), Vec<UInt16>.Hash<Integer<UInt16>.Hash>.self) == 16_153_954_428_721_306_693)
     typealias Nested = Arrays<[UInt8]>.Hash<Arrays<UInt8>.Hash<Integer<UInt8>.Hash>>
@@ -69,6 +72,12 @@ func recorded<Hashed: HashWitness>(_ value: Hashed.Value, _ witness: Hashed.Type
     var long = DefaultHasher()
     long.taken(Array("0123456789abcdefghij".utf8)[...])
     #expect(long.finished == 14_095_073_027_765_101_786)
+}
+
+@Test func defaultHasherDebugShowsRustsNestedSipHashState() throws {
+    #expect(
+        try debugged(DefaultHasher(), DefaultHasher.Debug.self)
+            == "DefaultHasher(SipHasher13 { hasher: Hasher { k0: 0, k1: 0, length: 0, state: State { v0: 8317987319222330741, v2: 7816392313619706465, v1: 7237128888997146477, v3: 8387220255154660723 }, tail: 0, ntail: 0, _marker: PhantomData<core::hash::sip::Sip13Rounds> } })")
 }
 
 @Test(.stdLocations) func aHasherIsAskedWhatRustsIs() throws {

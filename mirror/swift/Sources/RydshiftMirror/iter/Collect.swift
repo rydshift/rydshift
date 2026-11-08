@@ -5,7 +5,7 @@
 /// `None` or an `Err`, which it keeps. Each item is taken by a `try_fold` of the source.
 final class Shunt<Source, Payload, Residual>: Iter<Payload> {
     /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlace: VecBuffer? { source.inPlace }
+    override var inPlaceImpl: VecBuffer? { source.inPlace }
 
     let source: Iter<Source>
     let branch: (Source) -> Flow<Payload, Residual>
@@ -24,19 +24,19 @@ final class Shunt<Source, Payload, Residual>: Iter<Payload> {
         }
     }
 
-    override func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         try source.drop()
     }
 
-    override func next() throws(Panic) -> Payload? {
+    override func nextImpl() throws(Panic) -> Payload? {
         stopped(try tryFold(()) { (_: Void, payload: Payload) throws(Panic) -> Flow<Void, Payload> in .stop(payload) })
     }
 
-    override func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         residual == nil ? (0, try source.sizeHint().1) : (0, 0)
     }
 
-    override func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Payload) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = try source.tryFold(initial) {
@@ -58,7 +58,7 @@ final class Shunt<Source, Payload, Residual>: Iter<Payload> {
         }
     }
 
-    override func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Payload) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         folded(try tryFold(initial) { (accumulated: Accumulated, payload: Payload) throws(Panic) -> Flow<Accumulated, Never> in

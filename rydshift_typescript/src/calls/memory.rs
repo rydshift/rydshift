@@ -32,9 +32,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.drop_value(arguments.first().copied(), values.next(), span);
             }
             MemFunction::Forget => return self.forget_value(values.next(), span),
-            MemFunction::ManuallyDrop => {
+            MemFunction::ManuallyDrop | MemFunction::MaybeUninitNew => {
                 return values.next().unwrap_or_else(|| {
-                    self.rejected(span, "rydshift: ManuallyDrop without a value")
+                    self.rejected(span, "rydshift: memory wrapper without a value")
                 });
             }
             MemFunction::Discriminant => {
@@ -110,6 +110,7 @@ impl<'a> TsCodegen<'_, 'a> {
             MemFunction::Drop
             | MemFunction::Forget
             | MemFunction::ManuallyDrop
+            | MemFunction::MaybeUninitNew
             | MemFunction::Discriminant => {
                 return self.rejected(span, "rydshift: this is not an operation on a place");
             }

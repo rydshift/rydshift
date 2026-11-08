@@ -1,10 +1,53 @@
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, VecDeque};
+use std::ops::Deref;
+
+struct BorrowedPart([i32; 2]);
+
+impl std::borrow::Borrow<[i32]> for BorrowedPart {
+    fn borrow(&self) -> &[i32] {
+        &self.0
+    }
+}
 
 #[derive(Clone, Debug, Eq, Hash, PartialEq, Ord, PartialOrd)]
 pub struct Key {
     pub group: i32,
     pub item: i32,
+}
+
+struct Separator(String);
+
+impl Deref for Separator {
+    type Target = str;
+
+    fn deref(&self) -> &str {
+        &self.0
+    }
+}
+
+fn ordered<T: Ord>(left: &T, right: &T) -> std::cmp::Ordering {
+    left.cmp(right)
+}
+
+fn partially_ordered<T: PartialOrd>(left: &T, right: &T) -> Option<std::cmp::Ordering> {
+    left.partial_cmp(right)
+}
+
+fn concatenated_borrowed<T: std::borrow::Borrow<[i32]>>(parts: &[T]) -> Vec<i32> {
+    parts.concat()
+}
+
+fn joined_borrowed<T: std::borrow::Borrow<[i32]>>(parts: &[T]) -> Vec<i32> {
+    parts.join(&0)
+}
+
+fn joined_slice_borrowed<T: std::borrow::Borrow<[i32]>>(parts: &[T]) -> Vec<i32> {
+    parts.join(&[7, 8][..])
+}
+
+fn text_borrowed<T: std::borrow::Borrow<str>>(parts: &[T]) -> (String, String) {
+    (parts.concat(), parts.join("/"))
 }
 
 pub fn panic_case_index_out_of_bounds() {
@@ -77,6 +120,29 @@ pub fn main() {
     println!("chunks = {:?}", unstable.chunks(3).collect::<Vec<_>>());
     println!("concat = {:?}", [vec![1, 2], vec![3]].concat());
     println!("join = {:?}", [vec![1, 2], vec![3]].join(&0));
+    let borrowed_parts = [vec![4, 5], vec![6]];
+    println!(
+        "borrowed concat join = {:?} {:?}",
+        concatenated_borrowed(&borrowed_parts),
+        joined_borrowed(&borrowed_parts)
+    );
+    println!(
+        "borrowed text = {:?}",
+        text_borrowed(&[String::from("left"), String::from("right")])
+    );
+    println!("array join element = {:?}", [[1, 2], [3, 4]].join(&0));
+    println!(
+        "array join slice = {:?}",
+        [[1, 2], [3, 4]].join(&[8, 9][..])
+    );
+    let borrowed_arrays = [BorrowedPart([1, 2]), BorrowedPart([3, 4])];
+    println!(
+        "custom borrowed join = {:?} {:?}",
+        joined_borrowed(&borrowed_arrays),
+        joined_slice_borrowed(&borrowed_arrays)
+    );
+    let separator = Separator(String::from("-"));
+    println!("text join = {}", ["ant", "bee", "cat"].join(&separator));
     unstable.reverse();
     println!("reverse = {:?}", unstable);
     println!(
@@ -164,6 +230,14 @@ pub fn main() {
     deque.rotate_left(1);
     let popped_back = deque.pop_back();
     println!("deque = {:?} pop_back {:?}", deque, popped_back);
+    deque.make_contiguous().reverse();
+    println!("contiguous deque = {:?}", deque);
+    let later_deque = VecDeque::from([1, 3]);
+    println!(
+        "deque order = {:?} {:?}",
+        partially_ordered(&VecDeque::from([1, 2]), &later_deque),
+        ordered(&later_deque, &VecDeque::from([1, 2]))
+    );
     let mut heap = BinaryHeap::new();
     heap.extend([3, 1, 4]);
     println!("heap pops = {:?} {:?}", heap.pop(), heap.pop());

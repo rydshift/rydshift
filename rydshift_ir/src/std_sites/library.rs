@@ -107,6 +107,7 @@ sites! {
         TrySendErrorCloneValue,
         TrySendErrorEqValue,
         BoxCloneValue,
+        BoxFromSliceElement,
         BoxEqValue,
         BoxPartialCmpValue,
         BoxLtValue,

@@ -11,7 +11,8 @@
     panic_internals,
     btree_set_entry,
     stmt_expr_attributes,
-    binary_heap_peek_mut_refresh
+    binary_heap_peek_mut_refresh,
+    try_trait_v2
 )]
 #![expect(
     internal_features,
@@ -74,6 +75,7 @@ pub mod format_failures;
 pub mod formatting;
 pub mod into_iterator_values;
 pub mod iterator_steps;
+pub mod iterator_try_fold;
 pub mod iterators;
 pub mod layout_queries;
 pub mod numerics;
@@ -286,6 +288,8 @@ pub mod array_from_fn;
 pub mod assignment_order;
 pub mod associated_name_collision;
 pub mod associated_type_defaults;
+pub mod borrowed_collection_keys;
+pub mod boxed_iterators;
 pub mod btree_order;
 pub mod build_hasher_associated;
 pub mod builtin_copy_witnesses;
@@ -293,6 +297,7 @@ pub mod callable_bound_steps;
 pub mod capacity_requests;
 pub mod clone_drops;
 pub mod clone_panics;
+pub mod cloned_conversions;
 pub mod collect_fallible;
 pub mod collection_hashes;
 pub mod collection_keys;
@@ -335,9 +340,11 @@ pub mod hash_key_comparisons;
 pub mod hasher_maps;
 pub mod hashers;
 pub mod heap_order;
+pub mod held_conversions;
 pub mod held_trait_objects;
 pub mod inclusive_ranges;
 pub mod index;
+pub mod indexed_track_caller;
 pub mod integer_boundaries;
 pub mod integer_overflow_panics;
 pub mod integer_wide_casts;
@@ -347,11 +354,18 @@ pub mod issue_module_cycles;
 pub mod iterator_consumers_rest;
 pub mod iterator_debug;
 pub mod iterator_protocol;
+pub mod iterator_splices;
 pub mod library_api;
 pub mod library_rest;
 pub mod loop_drops;
+pub mod loop_option_result;
+pub mod loop_sources;
 pub mod map_owned_views;
+pub mod maybe_uninit;
+pub mod mem_objects;
+pub mod mem_runtime_objects;
 pub mod module_visibility;
+pub mod mutable_views;
 pub mod object_traits;
 pub mod operand_order_places;
 pub mod option_closure_drops;

@@ -43,7 +43,7 @@ fn camel_case(name: &str) -> String {
 /// Whether the runtime protocol always hands this standard trait method a caller location.
 pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
     match trait_id {
-        TraitId::Std(StdTrait::Clone) => method == "clone",
+        TraitId::Std(StdTrait::Clone) => matches!(method, "clone" | "clone_from"),
         TraitId::Std(StdTrait::PartialEq) => method == "eq",
         TraitId::Std(StdTrait::PartialOrd) => {
             matches!(method, "partial_cmp" | "lt" | "le" | "gt" | "ge")

@@ -261,6 +261,7 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::TryFromIntError, _) => RuntimeValue::TryFromIntError,
         Type::Std(StdType::TryFromCharError, _) => RuntimeValue::TryFromCharError,
         Type::Std(StdType::CharTryFromError, _) => RuntimeValue::CharTryFromError,
+        Type::Std(StdType::TryFromCharError, _) => RuntimeValue::TryFromCharError,
         Type::Std(StdType::FmtError, _) => RuntimeValue::FmtError,
         Type::Std(StdType::PoisonError, _) => RuntimeValue::PoisonError,
         Type::Std(StdType::TryLockError, _) => RuntimeValue::TryLockError,

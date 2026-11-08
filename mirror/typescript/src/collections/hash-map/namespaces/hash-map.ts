@@ -38,6 +38,13 @@ export {
 	DefaultHashMap as Default,
 } from "../hash-map.ts";
 export {
+	getBorrowed,
+	getMutBorrowed,
+	removeBorrowed,
+	removeEntryBorrowed,
+	containsKeyBorrowed,
+} from "../borrowed.ts";
+export {
 	entryHashMap as entry,
 	getOrInsertWith,
 	getOrInsertWithValue,

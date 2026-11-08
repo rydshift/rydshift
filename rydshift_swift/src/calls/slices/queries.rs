@@ -1,5 +1,5 @@
 //! What a slice is asked of its elements: whether it begins or ends with others, whether it is
-//! sorted, and `fill` and `repeat` of primitives, whose copies are Rust's.
+//! sorted, and `fill` and `repeat`, whose clones are Rust's.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -32,11 +32,6 @@ impl Compared {
             Compared::IsSorted => ("isSorted", StdTrait::PartialOrd),
         }
     }
-}
-
-/// Whether a value of `ty` is a primitive, whose clone is a copy and whose size Swift's is.
-fn primitive(ty: &Type) -> bool {
-    matches!(ty, Type::Bool | Type::Char | Type::Int(_) | Type::Float(_))
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -98,26 +93,37 @@ impl<'ir> Lowering<'ir, '_> {
         Some(elements.member("isSortedByKey").call(handed).tried())
     }
 
-    /// `fill` of a slice of primitives: each element the value.
+    /// `fill`: each element but the last cloned from the value, then the last takes the value.
     pub(super) fn slice_fill(
         &mut self,
+        call: &'ir Call,
         arguments: &'ir [Expression],
         element: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if !primitive(element) {
-            return self
-                .module
-                .unsupported(Some(span), "`fill` of a slice of other than primitives");
-        }
+        let Some(proof) = proof_of(&call.proofs, StdTrait::Clone) else {
+            self.module
+                .error(span, "rydshift: `fill` without the `Clone` it fills by");
+            return None;
+        };
         let mut values = self.operands(arguments.iter(), out)?.into_iter();
         let (Some(slice), Some(value)) = (values.next(), values.next()) else {
             self.module
                 .error(span, "rydshift: `fill` without its value");
             return None;
         };
-        Some(slice.member("fill").call(vec![value]))
+        let method = if self.module.clones_from_by_default(proof) {
+            "fillCloned"
+        } else {
+            "fillFrom"
+        };
+        let mut handed = vec![
+            value,
+            SwiftExpression::Metatype(self.module.witness_type(proof, span)?),
+        ];
+        handed.extend(self.glue_drop(element, span)?);
+        Some(slice.member(method).call(handed).tried())
     }
 
     /// `repeat` of a slice of `Copy` elements, into a vector made with room for the copies.

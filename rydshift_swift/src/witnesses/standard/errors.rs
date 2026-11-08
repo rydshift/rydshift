@@ -18,11 +18,12 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<SwiftType> {
         let held = &proof.trait_ref.self_ty;
-        let Type::Std(_, _) = held else {
-            return self.unsupported(
-                Some(span),
-                "the standard library's `Error` of this type handed on as a witness",
+        let Type::Std(..) = held else {
+            self.error(
+                span,
+                "rydshift: a pointer `Error` witness is not for a standard pointer type",
             );
+            return None;
         };
         let Some(inner) = proof
             .nested

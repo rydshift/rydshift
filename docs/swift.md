@@ -26,7 +26,9 @@ identity, `rydshift.mirror`, and the runtime's platforms), whose module is named
 name (`Rydshift_<name>`, `paths.rs`'s `package_module`), which code importing a published crate
 imports, and which the check compiles from each `--package` it is handed. A struct is a Swift struct, and an enum a Swift enum whose
 variants' fields are reached through its accessors (`_Variant_field`, and
-`_variant` and `_discriminant` of a value, `items/adts.rs`). A type whose fields name projections
+`_variant` and `_discriminant` of a value, `items/adts.rs`). Resolved standard types keep every
+generic argument rustc supplied; a `Pin`, integer wrapper or `ManuallyDrop` without its value
+type is therefore an internal IR error. A type whose fields name projections
 of its parameters is generic at each (`_Projected<index>`, `items/projected.rs`), as a drop glue
 enum is, its `_drop` handed the glue of each; an impl of no trait extends the type, constrained
 by same-type requirements where it selects concrete arguments, and sees each projection as that parameter,
@@ -73,7 +75,55 @@ function or `!` the runtime's `Copied`; a view's `AsRefWitness`, `BorrowWitness`
 `SumWitness` and their kin, `iter/Iterables.swift` and `iter/Accumulations.swift`, each chosen
 in `witnesses/conversions.rs`); an impl's method that takes a place `inout` meets the runtime's
 requirement through a member that forwards to it, handed a `MutRef`'s place, or a copy of the
-object or window a `&mut` of a runtime object or a slice is (`items/standard.rs`). Each type parameter and associated
+object or window a `&mut` of a runtime object or a slice is (`items/standard.rs`). A trait object's impl always reaches its vtable witness path,
+including its formatting supertraits; a standard `ToString` witness carries the `Display` proof
+its blanket impl requires. Likewise, a resolved standard `FromStr` call has one of the back end's
+mapped standard outputs, while a resolved slice method has a slice receiver after rustc's
+autodereferencing; the absence of any of these facts is an internal IR error. `Error` of a box or
+an `Arc` forwards through the pointed error's witness,
+including an `Arc<dyn Error>`. Calls written directly as `Index::index`,
+`IndexMut::index_mut`, `DerefMut::deref_mut`, or one of the view traits' methods enter that same
+trait-call lowering: bounded and crate-defined impls dispatch through their witnesses, while
+standard impls use their ordinary indexing, dereferencing, and view paths. A box's `DerefMut`
+witness lends a `MutRef` to a value Swift holds in a place and lends an object directly when its
+value changes in place. Compound-assignment trait calls always receive rustc's mutable borrow of
+their receiver; any other IR shape is an internal error. A crate-defined or bounded
+`FromIterator` call dispatches through
+that witness before collection-specific gathering; standard collections use their exhaustive
+runtime gathering paths. `partition` and `unzip` likewise make crate-defined output collections
+through their selected `Default` witnesses and add each item through the matching `Extend`
+witness, retaining cleanup for both partially built outputs. `CloneWitness` dispatches both
+`clone` and `clone_from`, so a
+bound calls an impl's override while its protocol extension performs Rust's default replacement.
+Runtime deques, heaps, and reference cells override `cloneFrom` to preserve their allocation or
+dispatch to the value they hold, matching their standard-library impls.
+Collection resolution sends only actual `VecDeque` methods and constructors to deque lowering;
+another collection operation there is an internal IR error.
+Primitive witness lowering receives only the traits rustc selected for `bool`, `char`, `str`, or
+unit. An ordering, formatting, or `Hasher` witness outside those types' actual impls is therefore
+an internal IR error rather than a translatable Rust program.
+Calls of a crate or bound's `fmt::Write` impl use `FmtWriteWitness`; the intrinsic formatting
+write path consequently receives only the runtime formatter and string representations.
+Debug builders own the iterator handed to `entries`, dropping each entry after it is formatted
+and dropping the iterator on normal completion or panic.
+Text joining receives `&str`; accepted string, box and crate-defined dereference coercions are
+therefore already text by the time Swift call lowering sees the separator.
+Joining vectors, arrays and slices hands the runtime the elements' drop glue, so a clone panic
+drops every clone already placed in the output vector. Generic and crate-defined parts use their
+selected `Borrow<str>` or `Borrow<[T]>` witness before joining or concatenation; Rust's sealed
+slice traits guarantee one of those borrowed shapes and the matching separator.
+A slice binary search by key drops each key made by its closure immediately after that
+comparison, including while a comparison panic unwinds.
+Slice `fill` calls an element's `clone_from` for every position but the last, then moves the
+supplied value into the last position, including cleanup of an unused value and replaced values.
+Mutable slice `get` ranges keep writing through the original slice, and `clone_from_slice` calls
+the selected `clone_from` in order after checking the lengths.
+`Cow<str>` uses the string representation, while slices select `OwnedSlice` and every other
+standard `ToOwned` impl selects `OwnedClone`. A crate-defined `ToOwned` impl is its generated
+witness: its `to_owned` method makes `Owned`, and its `borrow` requirement forwards through the
+selected `Borrow<Self>` impl of `Owned`. Resolved `Cow` calls therefore carry the exact owning
+witness for either a standard or crate-defined implementation.
+Each type parameter and associated
 type of a trait is an associated type of its protocol, retaining a default the Rust trait gives.
 A user associated type carries its symbol identity in Swift, and a colliding trait type parameter
 is renamed, so Rust names may coincide with generated `Value` and bound members. Each is also the
@@ -140,7 +190,8 @@ runtime's `TypeLayoutKind`: one the module knows is a caseless enum of it (`_Lay
 and one of a type built of parameters (a tuple, an array, a struct or an enum of them) a caseless
 enum generic at the layouts of its atoms, the parameters and projections it holds, which
 composes theirs as rustc lays the type out (`_Composed<index>`, `layouts/kinds.rs`); so what an
-item is handed is only its atoms' layouts, finite whatever types reach it. One only a hash
+item is handed is only its atoms' layouts, finite whatever types reach it. A non-ADT handed to
+`mem::discriminant` therefore always carries its type layout. One only a hash
 map's growth reads, which may be missing, is a type of the runtime's `TableItemsKind`, whose
 layout is optional (`TableItems.Of`, `TableItems.Missing`); one composed of such atoms binds
 each and is missing where any is.
@@ -238,10 +289,17 @@ projection is handed its drop glue. The `Borrow` bound of `ToOwned::Owned` is th
 forwards the runtime's cleanup overload to its Rust method, whose translated body already
 performs Rust's unwind cleanup, and borrows its owned value through that declared `Borrow`
 proof, propagating a panic from the impl.
-A `for` loop (`body/loops/`) is Swift's own over an array's or a vector's
-elements, a loop over the integers of a range the runtime's `Integer` steps, or one over what
-an iterator's `next` gives: the impl's of an iterator of the crate's or a bound's, and
-otherwise the runtime's. One over values with glue (`loops/owned.rs`) steps an iterator the
+A tuple of one field uses the witness nested in its `Tuple1` representation for
+ordering and hashing too. `Result` orders `Ok` before `Err` and values of one variant by the
+selected payload witness. A
+standard witness is requested only after rustc selects the impl. Witness combinations absent
+from Rust, such as `Copy` of `String`, `Ord` of a float, or `Hasher` of an integer, are internal
+IR errors rather than unsupported Rust programs. A
+`for` loop (`body/loops/`) is Swift's own over an array's or a vector's
+elements or a boxed slice's, a loop over the integers of a range the runtime's `Integer` steps,
+or one over what an iterator's `next` gives: the impl's of an iterator of the crate's or a
+bound's, reached through any `&mut` or box of it, and otherwise the runtime's, a box of one and
+the places a `&mut` of a slice lends included. One over values with glue (`loops/owned.rs`) steps an iterator the
 loop owns, which its scope drops once the loop ends, as a panic unwinds and on each way out,
 and each item is owned by the body it runs. What a parameter's, a closure parameter's or a
 loop item's pattern binds is owned inside what owns the parameter, so it is dropped before what
@@ -258,18 +316,29 @@ its `RustRangeFrom`, which steps on as the crate checks overflow, each its own i
 object. A `&mut` of a replaceable iterator is the object; one of a nonreplaceable adapter is a
 `MutRef`, whose value an iterator call reads so assignment can still replace its place. A range of anything else is a value of the
 runtime's that holds its ends (`ValueRange`, `ValueRangeInclusive`, `ValueRangeFrom`), and
+generic code uses that value form because a type parameter supplies no concrete stepping
+operation. `MaybeUninit<T>` is an optional storage slot, while `Box::new_uninit` and
+`Box::write` make and initialize the runtime's box without observing the empty slot.
 `..end`, `..=end` and `..` are `RustRangeTo`, `RustRangeToInclusive` and `RustRangeFull`
 (`ops/RangeValues.swift`, `ops/RangeTo.swift`), each with the impls Rust derives for it, which
 index slices, vectors and text, drain them and bound a B-tree's `range` as Rust's do
 (`calls/ranges.rs`, `calls/indexing/ranges.rs`, `calls/trees/range.rs`); each adapter and consumer is a
 method of it (`calls/iterators/`). An iterator of the crate's, or one a bound hands in, is
 stepped by its witness of the runtime's `IteratorWitness` where the standard library holds it
-(`Stepped`, and `Borrowed` behind a `&mut`). Every `IteratorWitness` and `IntoIteratorWitness`
+(`Stepped`, and `Borrowed` behind a `&mut`). Its `DoubleEndedIterator` and
+`ExactSizeIterator` witnesses select capable holders independently or together, preserving
+`next_back` and an overridden `len` for both owned and mutably borrowed iterators. Every
+`IteratorWitness` and `IntoIteratorWitness`
 drops a value it steps or makes one of through `_dropValue` (`IteratingAs` by the iterator's own
 `drop`, a borrow's not at all), and a crate impl's witness is an `IteratorImplWitness`, whose
 `_dropItem` lets Rust's default `nth`, `count` and `last` drop what they pass over, the holders forwarding `count`, `last`, `fold`,
-`try_fold` and `for_each` to it, so the runtime's consumers call an impl's own where Rust's do,
-a `&mut` of a standard one that a method takes by
+`try_fold` and `for_each` to it, so the runtime's consumers call an impl's own where Rust's do.
+An impl's `fold` takes the witness's ordinary two-argument folder rather than the caller-located
+callable convention of unconstrained generic functions, so defaults dispatch through its override.
+An impl's nightly `try_fold` similarly takes the witness's plain throwing folder and represents
+its `Try` result parameter as `Flow<Accumulated, Stop>`; `Try::from_output` makes `.proceed`, so
+short-circuiting defaults dispatch through the override.
+A `&mut` of a standard one that a method takes by
 value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`; a box or a `&mut` of
 another iterator handed to generic code is witnessed by `Box.Iterator` or `MutRef.Iterator`,
 which hand what Rust's impls forward to the reached iterator's impl and run Rust's defaults for
@@ -295,7 +364,7 @@ it is done and as it panics (`calls/iterators/mod.rs`). A shared borrow of a sli
 `ArraySlice` of what it borrows, which counts from where it begins, so the runtime's `Slices`
 reads it by position and slices it at a range as Rust's `Index` checks one
 (`calls/indexing.rs`); a mutable one is the runtime's `MutSlice`, a window of the vector, the
-array place or the slice it borrows, which it reads and writes in place (`slice/MutSlice.swift`,
+deque, the boxed slice, the array place or the slice it borrows, which it reads and writes in place (`slice/MutSlice.swift`,
 `body/references.rs`), and which a sort is handed as the elements it views, sorted by the
 runtime's `Sorts` by the layout of what they are (`calls/sorts.rs`); a slice pattern tests its
 length and reads its elements by position, its rest a slice of the same kind
@@ -316,7 +385,11 @@ futures, use a `MutRef`, so assignment replaces the place without changing alias
 state. A requirement of a runtime protocol takes such an object itself and hands the impl's
 `inout` method a variable of it (`items/standard.rs`). A `&mut` of a value that is not changed in place is formatted, compared and hashed
 by its value's impls, through the runtime's `MutRef`'s witnesses. A slice's `partition_point` uses
-Rust's exact binary-search probe sequence. A type's drop glue (`drops/`) is
+Rust's exact binary-search probe sequence. Resolved slice `to_vec`, vector `Extend`, and vector `drain` calls retain their
+slice or vector receiver shape after autodereferencing; another receiver is an internal IR
+error. Text searches accept every sealed standard-library pattern shape, including character
+arrays and slices and shared or mutable borrows of predicates; text indexing lowers through the
+indexing path rather than its standard-call fallback. A type's drop glue (`drops/`) is
 its `_drop`
 for a struct or an enum (`drops/adts.rs`), its destructor then its fields, a generic type's
 handed the drop glue of each type parameter, as generic code is, which it hands its destructor, and each part's for a tuple, an array
@@ -343,7 +416,9 @@ panics as it is made; a `clear`, a `retain` and a drain's iterator what they rem
 undropped once one panics; a `reserve`'s rehash in place what a hash that panics leaves
 unplaced; an `extend`, and a map gathered from an iterator, the value an equal key held and the
 iterator once it is done. A hash map's or set's drop is its state's, then its entries' in the
-order it iterates, the rest undropped once one panics, as hashbrown's. An entry's
+order it iterates, the rest undropped once one panics, as hashbrown's. Hash collection
+constructors and conversions are routed before method lowering; an unrelated collection
+operation reaching hash method lowering is an internal IR error. An entry's
 `Occupied` and `Vacant` are the entry itself, which a pattern tells apart (`isOccupied`), and
 their methods the runtime entry's (`calls/entries.rs`). `?` reads the shape of what it is
 applied to from its type, a `Result`, an `Option` or a `Poll` of either, converts a result's
@@ -385,7 +460,8 @@ through an enum beside its protocol that calls the witness's `_dropBound<index><
 (`drops/projected/defaults.rs`). A type's glue as a type is `drop_glue_type` (`drops/glues.rs`): a type
 parameter's, the runtime's `NoGlue`, or a glue enum of the module. A `&mut` of an object of the
 runtime's that is stored remains a `MutRef` whose writes the object takes in place
-(`replace(with:)`), as an assignment through one does; one used only for a call is `inout` like
+(`replace(with:)`, `swap(with:)`: a collection, a string, a box, an `Rc`, a cell and a lock, and
+`std::mem` of them), as an assignment through one does; one used only for a call is `inout` like
 every other passed mutable borrow. A temporary with glue is
 held in an optional declared before the scope it names, whose code is a `do` that drops those
 made so far as a panic unwinds; they are dropped in reverse once the scope ends, and a jump
@@ -422,8 +498,9 @@ written (`body/reassigned.rs`). A struct whose `Drop` impl has a bound that hand
 keeps its destructor, a closure made where the value is, from the proofs the IR records there,
 that calls the impl's witness (`_destructor`, `drops/kept.rs`); an enum's is refused. A bound
 by `FromStr`, `TryFrom` or `TryInto` hands the drop of the error it gives through its witness
-(`_dropErr`, `_dropError`). A trait's method handed a temporary with glue that the selected
-implementation may keep is an error at its span.
+(`_dropErr`, `_dropError`). Checked conversions from `char` to `u8`, `u16` and `usize` preserve
+Rust's `TryFromCharError`, both directly and through a `TryFrom` witness. A trait's method handed
+a temporary with glue that the selected implementation may keep is an error at its span.
 A closure that owns a value with
 glue, and a `dyn Fn…`, is the runtime's `Owning`, generic at what it takes and gives
 (`lang/Owning.swift`: Swift does not compile a closure that throws `Panic` held as a value of a
@@ -480,7 +557,10 @@ cell callbacks likewise drop an owning closure once the call returns or panics. 
 of a result it discards, is dropped after what it gives back is made, and if that drop panics,
 what it gives back is leaked, as Rust's return value is. `iter::repeat` and `iter::repeat_n` are
 handed the drop of the value they repeat, which the iterator drops as it drops, and `repeat_n`
-at once where it repeats it no times (`calls/iterators/sources.rs`). Operands evaluated
+at once where it repeats it no times (`calls/iterators/sources.rs`). Mutable option and result methods lend a runtime
+object as that object and a value-like payload as a `MutRef`; `iter_mut`, `as_mut`, insertion,
+and `as_deref_mut` therefore write through the original variant. A custom `DerefMut` is called
+through its selected witness with the payload's place. Operands evaluated
 before one that leaves early are held in optionals. A jump or panic drops those operands before
 the scoped temporaries made while evaluating the later operand. Their storage is declared before
 lowering the later operand, so cleanup generated inside a nested expression reaches it. An operand live across a
@@ -488,7 +568,32 @@ suspension is lifted in that holder, whose active unwind handler drops it when t
 cancelled (`body/operands.rs`). A value
 the standard library takes as `impl RangeBounds` that is no range of the runtime's is its
 `RangeView`, asked its ends as Rust's are and dropped once they are checked, as `slice::range`
-drops what it takes (`ops/RangeView.swift`). A crate impl that writes `contains` dispatches to
+drops what it takes (`ops/RangeView.swift`). A vector splice checks its range, then makes its
+replacements an iterator, which the `Splice`'s drop puts in as Rust's does: into the places
+left, then into as many more as the iterator's hint says are left, reserved as `move_tail`
+reserves them, then the rest gathered; past the end by `extend` (`calls/vecs/spliced.rs`,
+`vec/Splice.swift`). Vector, deque and text drains and vector splices consume that same view, so crate-defined and generically bounded ranges use their selected
+witness. A resolved call reaching any of those operations without runtime slice bounds is an
+internal IR error. Every resolved `RangeBounds` trait method is dispatched through its witness.
+A standard `From` of a value as itself is the value, and as a box, an `Rc`, a cell, a lock, an
+option or a poll of it is the runtime's of it; a boxed or shared slice is one of the elements a
+vector, an array or a boxed slice gives up, and boxed or shared text of the text a borrow, a
+string or a box holds (`calls/numbers/held.rs`). One that clones what a slice or an array
+borrows, or a `Cow` of one, clones each element by the `Clone` the impl's proof nests, as
+`to_vec`, `clone_from_ref` and `from_iter_exact` call it, each at its own location
+(`calls/numbers/cloned.rs`); an array of a tuple and back moves the parts, and a borrow of an
+option is the option's `as_ref` or `as_mut` (`calls/numbers/shaped.rs`). A mutable view of a
+`&mut` is its referent's `AsMut`, or for `BorrowMut` the reference itself (`calls/views.rs`).
+A box of an iterator of the crate's is the runtime's `Boxed`, which forwards what Rust's
+`impl Iterator for Box<I>` forwards and takes the defaults over its `next` for the rest.
+Standard numeric `TryFrom` and `TryInto` calls are normalized to integer, character or
+`NonZero` conversions before Swift lowering; another operand pair is an internal IR error.
+B-tree ranges read both ends from the view and drop it before checking or searching,
+including when reading an end panics. Bounds of a type different from the stored key search the
+same tree shape after each stored key is viewed through its selected `Borrow` witness. A range's
+`contains` compares an end to its item
+and its item to an end through the two selected `PartialOrd` witnesses, including when those
+types differ. A crate impl that writes `contains` dispatches to
 that method with the same comparison witnesses the default receives. An adapter Rust's `Clone` clones the closure of
 keeps a closure its clone makes again as its `Owning`, so its clone makes the closure again too. A function of the crate's taken as a value is
 the function, a method of a trait the member of the witness its proof selects

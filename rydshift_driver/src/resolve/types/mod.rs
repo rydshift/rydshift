@@ -422,10 +422,21 @@ impl<'tcx> Resolver<'tcx> {
                 let Some(associated_def) = alias.kind.try_to_projection() else {
                     return self.unresolved_type(ty, span);
                 };
-                self.record_projection(ty);
                 let Some(trait_def) = self.tcx.trait_of_assoc(associated_def) else {
                     return self.unresolved_type(ty, span);
                 };
+                if self.resolving_iterator_try_fold()
+                    && !self.is_user(trait_def)
+                    && super::paths::std_path(self.tcx, trait_def) == "core::ops::try_trait::Try"
+                    && let Ok(normalized) = self.tcx.try_normalize_erasing_regions(
+                        self.typing_env(),
+                        ty::Unnormalized::new_wip(ty),
+                    )
+                    && normalized != ty
+                {
+                    return self.resolve_type(normalized, span);
+                }
+                self.record_projection(ty);
                 let trait_id = if self.is_user(trait_def) {
                     match self.symbol_of(trait_def) {
                         Some(symbol) => TraitId::User(symbol),

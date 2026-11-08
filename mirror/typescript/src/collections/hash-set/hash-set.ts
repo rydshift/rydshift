@@ -35,6 +35,12 @@ import {
   withDefaultHasher,
   withHasher as withHasherHashMap,
 } from "../hash-map/hash-map.ts";
+import {
+  type Borrow,
+  containsKeyBorrowed,
+  removeBorrowed as removeHashMapBorrowed,
+  storedKeyBorrowed,
+} from "../hash-map/borrowed.ts";
 import { CloneHashMap } from "../hash-map/records.ts";
 import { type HashDrain, drainStore } from "../hash-map/drain.ts";
 import { chain, filter } from "../../iter/adapters.ts";
@@ -142,6 +148,13 @@ export function get<T, S>(self: HashSet<T, S>, value: T): Option<T> {
   return storedKeyHashMap(self.map, value);
 }
 
+export function getBorrowed<T, S, Q>(
+  self: HashSet<T, S>, value: Q, borrowing: Borrow<T, Q>, hashing: Hash<Q>,
+  comparing: PartialEq<Q>, building: BuildHasher<S>,
+): Option<T> {
+  return storedKeyBorrowed(self.map, value, borrowing, hashing, comparing, building);
+}
+
 /**
  * The element equal to `value`, or `producer`'s, inserted with the hash of `value`, making room
  * only when its bucket would take room the set lacks. One the producer makes that is not equal
@@ -170,8 +183,25 @@ export function remove<T, S>(self: HashSet<T, S>, value: T, dropValue?: (value: 
   return removeHashMap(self.map, value, dropValue === undefined ? undefined : { key: dropValue }) !== null;
 }
 
+export function removeBorrowed<T, S, Q>(
+  self: HashSet<T, S>, value: Q, borrowing: Borrow<T, Q>, hashing: Hash<Q>,
+  comparing: PartialEq<Q>, building: BuildHasher<S>, dropValue?: (value: T) => void,
+): boolean {
+  return removeHashMapBorrowed(
+    self.map, value, borrowing, hashing, comparing, building,
+    dropValue === undefined ? undefined : { key: dropValue },
+  ) !== null;
+}
+
 export function contains<T, S>(self: HashSet<T, S>, value: T): boolean {
   return containsKeyHashMap(self.map, value);
+}
+
+export function containsBorrowed<T, S, Q>(
+  self: HashSet<T, S>, value: Q, borrowing: Borrow<T, Q>, hashing: Hash<Q>,
+  comparing: PartialEq<Q>, building: BuildHasher<S>,
+): boolean {
+  return containsKeyBorrowed(self.map, value, borrowing, hashing, comparing, building);
 }
 
 export function len<T, S>(self: HashSet<T, S>): number {

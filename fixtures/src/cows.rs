@@ -2,13 +2,36 @@
 //! what it borrows once, `into_owned` clones it then, an owned one drops what it owns and a
 //! borrowed one nothing, and generic code over what it borrows owns by `ToOwned`.
 
-use std::borrow::Cow;
+use std::borrow::{Borrow, Cow};
 use std::fmt::{self, Debug, Display};
 
 #[derive(Clone, Debug, PartialEq)]
 struct Point {
     x: i32,
     y: i32,
+}
+
+/// A borrowed value whose owned form is a distinct type supplied by this crate.
+#[derive(Debug, PartialEq)]
+struct Label(String);
+
+#[derive(Debug, PartialEq)]
+struct OwnedLabel(Label);
+
+impl ToOwned for Label {
+    type Owned = OwnedLabel;
+
+    fn to_owned(&self) -> Self::Owned {
+        println!("own {}", self.0);
+        OwnedLabel(Label(self.0.clone()))
+    }
+}
+
+impl Borrow<Label> for OwnedLabel {
+    fn borrow(&self) -> &Label {
+        println!("borrow {}", self.0.0);
+        &self.0
+    }
 }
 
 impl Display for Point {
@@ -111,5 +134,13 @@ pub fn main() {
     let text: Cow<'_, str> = Cow::Borrowed("ghij");
     let lengths: usize = words.iter().chain(&made).map(|word| word.len()).sum();
     println!("{words:?} {made:?} {text} {lengths}");
+    let label = Label(String::from("lent"));
+    let mut custom: Cow<'_, Label> = Cow::Borrowed(&label);
+    custom.to_mut().0.0.push('!');
+    println!("{} {custom:?}", custom.0);
+    let owned_custom = Cow::Borrowed(&label).into_owned();
+    println!("{owned_custom:?}");
+    let custom: Cow<'_, Label> = Cow::Owned(OwnedLabel(Label(String::from("held"))));
+    println!("{}", custom.0);
     println!("end");
 }

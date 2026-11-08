@@ -145,6 +145,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 ty: ty.clone(),
             });
             params.push(Param {
+                escaping: true,
                 label: field.name.clone(),
                 name: field_name.clone(),
                 ty,
@@ -164,6 +165,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 ty: ty.clone(),
             });
             params.push(Param {
+                escaping: true,
                 label: Some(KEPT_DESTRUCTOR.to_owned()),
                 name: KEPT_DESTRUCTOR.to_owned(),
                 ty,
@@ -304,6 +306,7 @@ fn held(name: String, generics: Vec<String>, requirements: Vec<Requirement>) -> 
             },
             Declaration::Initializer {
                 params: vec![Param {
+                    escaping: true,
                     label: Some(HANDLE.to_owned()),
                     name: HANDLE.to_owned(),
                     ty,

@@ -52,7 +52,9 @@ impl VecFunction {
             "core::iter::traits::collect::IntoIterator::into_iter" => Self::IntoIter,
             "alloc::boxed::box_assume_init_into_vec_unsafe" => Self::BoxIntoVec,
             "alloc::vec::Vec::push" => Self::Push,
-            "core::intrinsics::write_box_via_move" | "alloc::intrinsics::write_box_via_move" => {
+            "core::intrinsics::write_box_via_move"
+            | "alloc::intrinsics::write_box_via_move"
+            | "alloc::boxed::Box::write" => {
                 Self::WriteBoxViaMove
             }
             "alloc::boxed::Box::new_uninit" => Self::BoxNewUninit,

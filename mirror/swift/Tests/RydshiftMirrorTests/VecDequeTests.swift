@@ -40,8 +40,29 @@ import Testing
     #expect(try deque.contains(2, Primitive<Int8>.self))
 }
 
+@Test func makingADequeContiguousLendsItsElements() throws {
+    let deque = try VecDeque<Int8>.withCapacity(8, VecGrowth(size: 1, align: 1))
+    for value in Int8(1)...3 { try deque.pushBack(value) }
+    try deque.pushFront(0)
+    let contiguous = deque.makeContiguous()
+    contiguous[1] = 9
+    contiguous[3] = 7
+    #expect(deque.elements == [0, 9, 2, 7])
+    #expect(deque.head == 0)
+    #expect(deque.capacity == 8)
+}
+
 @Test(.stdLocations) func aDequeHashesEachElementAfterItsLength() throws {
     let deque = VecDeque<UInt8>(elements: [1, 2], growth: VecGrowth(size: 1, align: 1), cap: 2)
     #expect(try recorded(deque, VecDeque<UInt8>.Hash<Integer<UInt8>.Hash>.self)
         == ["[2, 0, 0, 0, 0, 0, 0, 0]", "[1]", "[2]"])
+}
+
+@Test(.stdLocations) func aDequeOrdersItsElementsFrontToBack() throws {
+    let left = VecDeque<Int32>(elements: [1, 2], growth: VecGrowth(size: 4, align: 4), cap: 2)
+    let right = VecDeque<Int32>(elements: [1, 3], growth: VecGrowth(size: 4, align: 4), cap: 2)
+    typealias Partial = VecDeque<Int32>.PartialOrd<Integer<Int32>.PartialOrd>
+    typealias Total = VecDeque<Int32>.Ord<Integer<Int32>.Ord>
+    #expect(try Partial.partialCmp(left, right, at: testPanicLocation) == .Less)
+    #expect(try Total.cmp(right, left) == .Greater)
 }

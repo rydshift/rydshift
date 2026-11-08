@@ -114,6 +114,10 @@ pub(super) fn wrapper_sites() -> io::Result<()> {
     site("boxCloneValue", 1, 1, || {
         let _value = Box::new(Probe(0)).clone();
     })?;
+    site("boxFromSliceElement", 1, 1, || {
+        let probes = [Probe(0)];
+        let _value: Box<[Probe]> = Box::from(&probes[..]);
+    })?;
     site("boxEqValue", 2, 1, || {
         let _value = Box::new(Probe(0)) == Box::new(Probe(0));
     })?;

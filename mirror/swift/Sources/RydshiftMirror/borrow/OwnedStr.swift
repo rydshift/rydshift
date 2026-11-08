@@ -4,12 +4,14 @@ extension Str {
         public typealias Value = Str
         public typealias Owned = RustString
 
+        public static func toOwned(_ value: Str) throws(Panic) -> RustString { RustString(value) }
+
         public static func toOwned(_ value: Str, _ dropping: ((RustString) throws(Panic) -> Void)?) throws(Panic)
             -> RustString
         {
             RustString(value)
         }
 
-        public static func borrow(_ owned: RustString) -> Str { owned.str }
+        public static func borrow(_ owned: RustString) throws(Panic) -> Str { owned.str }
     }
 }

@@ -81,3 +81,27 @@ public enum Cow<B, O> {
         }
     }
 }
+
+extension Cow {
+    /// The vector a `Cow` of a slice converts to: the one it owns, or `to_vec` of what it borrows.
+    public func intoVec<T, Cloned: CloneWitness>(
+        _ witness: Cloned.Type, _ growth: VecGrowth, _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> Vec<T> where B == ArraySlice<T>, O == Vec<T>, Cloned.Value == T {
+        switch self {
+        case .Owned(let owned): return owned
+        case .Borrowed(let borrowed): return try Vec.cloned(borrowed, witness, growth, dropping)
+        }
+    }
+
+    /// The elements a boxed or shared slice made of a `Cow` of a slice holds: those of the vector
+    /// it owns, or a clone of each it borrows, called `at` the standard library's call of it.
+    public func intoElements<T, Cloned: CloneWitness>(
+        _ witness: Cloned.Type, at location: Location, _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> ArraySlice<T> where B == ArraySlice<T>, O == Vec<T>, Cloned.Value == T {
+        switch self {
+        case .Owned(let owned): return owned.elements[...]
+        case .Borrowed(let borrowed):
+            return try Vec<T>.clonedElements(borrowed, witness, at: location, dropping)[...]
+        }
+    }
+}

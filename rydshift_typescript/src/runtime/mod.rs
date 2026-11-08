@@ -73,6 +73,7 @@ runtime_names! {
         Some => "some",
         Ok => "ok",
         Err => "err",
+        Proceed => "proceed",
         UnwrapSome => "unwrapSome",
         PanicArguments => "panicArguments",
         LiteralPayload => "LITERAL",
@@ -129,6 +130,7 @@ runtime_names! {
         TryFromIntError => "TryFromIntError",
         TryFromCharError => "TryFromCharError",
         CharTryFromError => "CharTryFromError",
+        TryFromCharError => "TryFromCharError",
         Ordering => "Ordering",
         RangeFull => "RangeFull",
         FmtError => "FmtError",
@@ -179,6 +181,7 @@ runtime_names! {
         Arguments => "Arguments",
         Argument => "Argument",
         Iter => "Iter",
+        ControlFlow => "ControlFlow",
         RangeInclusive => "RangeInclusive",
         Range => "Range",
         RangeFrom => "RangeFrom",
@@ -209,6 +212,7 @@ runtime_names! {
         TryFromIntError => "TryFromIntError",
         TryFromCharError => "TryFromCharError",
         CharTryFromError => "CharTryFromError",
+        TryFromCharError => "TryFromCharError",
         Duration => "Duration",
         ParseFloatError => "ParseFloatError",
         ParseBoolError => "ParseBoolError",
@@ -370,6 +374,9 @@ pub enum CharMethod {
     FromU8,
     TryFromU32,
     TryIntoInteger,
+    TryIntoU8,
+    TryIntoU16,
+    TryIntoUsize,
 }
 
 pub mod collection;

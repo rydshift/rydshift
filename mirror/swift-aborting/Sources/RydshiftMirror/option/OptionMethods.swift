@@ -226,6 +226,14 @@ extension MutRef {
     public func asMut<Payload>() -> MutRef<Payload>? where T == Payload? {
         value == nil ? nil : payload()
     }
+
+    /// Maps the place of a present payload, preserving writes into this option.
+    public func mapPayload<Payload, Lent>(
+        _ operation: (MutRef<Payload>) -> Lent
+    ) -> Lent? where T == Payload? {
+        guard value != nil else { return nil }
+        return operation(payload())
+    }
 }
 
 extension Swift.Bool {

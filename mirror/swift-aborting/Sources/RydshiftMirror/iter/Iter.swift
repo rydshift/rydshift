@@ -342,3 +342,27 @@ public final class ByRef<Item>: Iter<Item> {
         source.tryRfold(initial, folder)
     }
 }
+
+/// A `Box` of an iterator, as Rust's `impl Iterator for Box<I>`: what it forwards to the
+/// iterator it holds, `next`, `size_hint`, `nth`, `last`, `next_back`, `nth_back` and `len`, and
+/// Rust's defaults over its own `next` for the rest. It drops what it holds as the box does.
+public final class Boxed<Item>: Iter<Item> {
+    let source: Iter<Item>
+
+    public init(_ source: Iter<Item>) {
+        self.source = source
+    }
+
+    override func discard(_ item: Item) {
+        source.discard(item)
+    }
+
+    override public func next() -> Item? { source.next() }
+    override public func nextBack() -> Item? { source.nextBack() }
+    override public func sizeHint() -> SizeHint { source.sizeHint() }
+    override public func len() -> Swift.UInt { source.len() }
+    override public func nth(_ index: Swift.UInt) -> Item? { source.nth(index) }
+    override public func nthBack(_ index: Swift.UInt) -> Item? { source.nthBack(index) }
+    override public func last() -> Item? { source.last() }
+    override public func drop() { source.drop() }
+}

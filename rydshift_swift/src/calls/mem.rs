@@ -4,7 +4,6 @@
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -13,7 +12,7 @@ use crate::body::Lowering;
 use crate::items::adts::DISCRIMINANT;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::mutable_reference_is_object;
+use crate::types::{changed_in_place, mutable_reference_is_object, replaceable};
 
 /// What a place is replaced with: the value given, or the default of its type.
 #[derive(Clone, Copy)]
@@ -26,7 +25,7 @@ enum Replacement<'ir> {
 enum Referred<'ir> {
     /// A Swift place handed to the runtime `inout`.
     Place(&'ir Type),
-    /// A vector, a string or a box, which replaces and swaps its own contents.
+    /// An object of the runtime's that replaces and swaps its own contents.
     Object,
 }
 
@@ -108,10 +107,11 @@ impl<'ir> Lowering<'ir, '_> {
                     Some(Type::Adt(..))
                 ) {
                     let Some(site) = call.layouts else {
-                        return self.module.unsupported(
-                            Some(span),
-                            "`mem::discriminant` without its type layout",
+                        self.module.error(
+                            span,
+                            "rydshift: `mem::discriminant` without its type layout",
                         );
+                        return None;
                     };
                     let layout = self.module.handed_layout_kind(site, span)?;
                     return Some(
@@ -128,7 +128,9 @@ impl<'ir> Lowering<'ir, '_> {
                 )
             }
             // A `ManuallyDrop` is the value it holds, whose glue its type keeps from running.
-            MemFunction::ManuallyDrop => self.one(arguments, span, out),
+            MemFunction::ManuallyDrop | MemFunction::MaybeUninitNew => {
+                self.one(arguments, span, out)
+            }
         }
     }
 
@@ -217,21 +219,7 @@ impl<'ir> Lowering<'ir, '_> {
         if !mutable_reference_is_object(pointee) {
             return Some(Referred::Place(pointee));
         }
-        if matches!(
-            **pointee,
-            Type::Std(
-                StdType::Vec
-                    | StdType::String
-                    | StdType::Box
-                    | StdType::HashMap
-                    | StdType::HashSet
-                    | StdType::VecDeque
-                    | StdType::BTreeMap
-                    | StdType::BTreeSet
-                    | StdType::BinaryHeap,
-                _
-            )
-        ) {
+        if replaceable(pointee) {
             return Some(Referred::Object);
         }
         self.module.unsupported(

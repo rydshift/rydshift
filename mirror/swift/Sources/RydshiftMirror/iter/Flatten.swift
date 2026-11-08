@@ -80,13 +80,13 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
 
     /// The drop: what it adapts and the closure it calls, then the inner iterators, as its Rust
     /// type's fields drop.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         try Panics.withCleanup({ () throws(Panic) in try dropAdapted(source) }) { () throws(Panic) in
             try Panics.withCleanup({ () throws(Panic) in try front?.drop() }) { () throws(Panic) in try back?.drop() }
         }
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         if oneShot {
             while let item = try source.next() {
                 if let value = try only(item) { return value }
@@ -101,7 +101,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func nextBack() throws(Panic) -> Item? {
+    override func nextBackImpl() throws(Panic) -> Item? {
         if oneShot {
             while let item = try source.nextBack() {
                 if let value = try only(item) { return value }
@@ -116,7 +116,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         let (sourceLower, sourceUpper) = try source.sizeHint()
         switch holds {
         case .atMostOne(fixed: 0): return (0, 0)
@@ -142,7 +142,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         return (lower, nil)
     }
 
-    override public var trustedLen: Swift.Bool {
+    override var trustedLenImpl: Swift.Bool {
         switch holds {
         case .fixed, .atMostOne(fixed: _?): return source.trustedLen
         case .many, .atMostOne(fixed: nil): return false
@@ -247,7 +247,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         return accumulated
     }
 
-    override public func tryFold<Accumulated, Stop>(
+    override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         if oneShot {
@@ -261,7 +261,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         if oneShot {
@@ -275,7 +275,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func fold<Accumulated>(
+    override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         if oneShot {
@@ -289,7 +289,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         if oneShot {
@@ -303,7 +303,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    override func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         if oneShot {
             guard count != 0 else { return try source.advanceBy(0) }
             let flow: Flow<Swift.UInt, Void> = try source.tryFold(count) { (left: Swift.UInt, item: Source) throws(Panic) in
@@ -321,7 +321,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         return left
     }
 
-    override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         if oneShot {
             guard count != 0 else { return try source.advanceBackBy(0) }
             let flow: Flow<Swift.UInt, Void> = try source.tryRfold(count) { (left: Swift.UInt, item: Source) throws(Panic) in
@@ -339,7 +339,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         return left
     }
 
-    override public func count() throws(Panic) -> Swift.UInt {
+    override func countImpl() throws(Panic) -> Swift.UInt {
         if oneShot {
             return try source.fold(0) { (counted: Swift.UInt, item: Source) throws(Panic) in
                 try only(item) == nil ? counted : try Integer<Swift.UInt>.add(
@@ -353,7 +353,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         }
     }
 
-    override public func last() throws(Panic) -> Item? {
+    override func lastImpl() throws(Panic) -> Item? {
         if oneShot {
             return try source.fold(nil) { (last: Item?, item: Source) throws(Panic) in try only(item) ?? last }
         }

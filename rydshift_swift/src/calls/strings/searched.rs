@@ -107,6 +107,7 @@ enum PatternShape {
     CharArray,
     CharSlice,
     Closure,
+    MutClosure,
 }
 
 impl PatternShape {
@@ -118,6 +119,7 @@ impl PatternShape {
             Self::CharArray => ("chars", SwiftExpression::Whole(Box::new(value))),
             Self::CharSlice => ("chars", value),
             Self::Closure => ("predicate", value),
+            Self::MutClosure => ("predicate", value.member("value")),
         };
         SwiftExpression::Implicit(case.to_owned()).call(vec![held])
     }
@@ -141,7 +143,8 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let shape = self.pattern_shape(&pattern.ty, span)?;
-        // A split's clone shares its searcher's closure, where Rust's copies what it holds.
+        // A split's clone shares its searcher's closure, where Rust's copies what it holds: a
+        // closure that holds such values is owning, which `std_call` refuses to hand the library.
         if matches!(searched, Searched::Split)
             && matches!(
                 pattern.ty,
@@ -151,10 +154,11 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             )
         {
-            return self.module.unsupported(
-                Some(span),
-                "a split by a closure that holds values a clone copies",
+            self.module.error(
+                span,
+                "rydshift: a split by a closure that holds values a clone copies, which no owning closure handed to the standard library reaches",
             );
+            return None;
         }
         let mut values = values.into_iter();
         let Some(text) = values.next() else {
@@ -216,19 +220,19 @@ impl<'ir> Lowering<'ir, '_> {
         }))
     }
 
-    /// How a pattern of `ty` is made the runtime's: a `&mut` of a closure, and a pattern of any
-    /// other type, is not translated.
+    /// How a pattern of `ty` is made the runtime's sealed `Pattern` shape.
     fn pattern_shape(&self, ty: &Type, span: SpanId) -> Option<PatternShape> {
         if let Type::Function { .. } = ty {
             return Some(PatternShape::Closure);
         }
-        if let Type::Reference {
-            mutable: false,
-            pointee,
-        } = ty
+        if let Type::Reference { mutable, pointee } = ty
             && let Type::Function { .. } = **pointee
         {
-            return Some(PatternShape::Closure);
+            return Some(if *mutable {
+                PatternShape::MutClosure
+            } else {
+                PatternShape::Closure
+            });
         }
         let shape = match ty.peel_references() {
             Type::Char => PatternShape::Char,
@@ -252,9 +256,11 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Adt(..)
             | Type::Std(..)
             | Type::Host(_) => {
-                return self
-                    .module
-                    .unsupported(Some(span), "a pattern of text of this type");
+                self.module.error(
+                    span,
+                    "rydshift: rustc resolved a text pattern outside the sealed `Pattern` implementations",
+                );
+                return None;
             }
         };
         Some(shape)

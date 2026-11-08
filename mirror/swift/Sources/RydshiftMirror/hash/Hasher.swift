@@ -110,6 +110,8 @@ extension HashWitness {
 /// `std::hash::DefaultHasher`: SipHash-1-3 with both keys zero, as `DefaultHasher::new` makes
 /// it, which takes its message as one stream of bytes however it is cut into writes.
 public struct DefaultHasher {
+    var k0: UInt64 = 0
+    var k1: UInt64 = 0
     var v0: UInt64 = 0x736f_6d65_7073_6575
     var v1: UInt64 = 0x646f_7261_6e64_6f6d
     var v2: UInt64 = 0x6c79_6765_6e65_7261
@@ -125,6 +127,8 @@ public struct DefaultHasher {
 
     /// SipHash-1-3 keyed with `k0` and `k1`, as a `RandomState` makes its hashers.
     init(k0: UInt64, k1: UInt64) {
+        self.k0 = k0
+        self.k1 = k1
         v0 ^= k0
         v1 ^= k1
         v2 ^= k0
@@ -225,6 +229,51 @@ public struct DefaultHasher {
 
         public static func writeUsize(_ hasher: MutRef<DefaultHasher>, _ value: Swift.UInt) throws(Panic) {
             integer(hasher, value)
+        }
+    }
+
+    /// The nested private SipHash state Rust exposes through `DefaultHasher`'s `Debug`.
+    public enum Debug: DebugWitness {
+        public typealias Value = DefaultHasher
+
+        public static func fmt(
+            _ value: DefaultHasher, _ formatter: Formatter
+        ) throws(Panic) -> FmtResult {
+            func integer(_ number: UInt64) -> DynDebug {
+                DynDebug { (inner: Formatter) throws(Panic) in
+                    try Integer<UInt64>.Debug.fmt(number, inner)
+                }
+            }
+            let state = DynDebug { (inner: Formatter) throws(Panic) in
+                try Formatter.debugStruct(
+                    inner, Str("State"),
+                    [
+                        (Str("v0"), integer(value.v0)),
+                        (Str("v2"), integer(value.v2)),
+                        (Str("v1"), integer(value.v1)),
+                        (Str("v3"), integer(value.v3)),
+                    ])
+            }
+            let marker = DynDebug { (inner: Formatter) throws(Panic) in
+                try inner.writeStr(Str("PhantomData<core::hash::sip::Sip13Rounds>"))
+            }
+            let hasher = DynDebug { (inner: Formatter) throws(Panic) in
+                try Formatter.debugStruct(
+                    inner, Str("Hasher"),
+                    [
+                        (Str("k0"), integer(value.k0)),
+                        (Str("k1"), integer(value.k1)),
+                        (Str("length"), integer(value.length)),
+                        (Str("state"), state),
+                        (Str("tail"), integer(value.tail)),
+                        (Str("ntail"), integer(value.waiting)),
+                        (Str("_marker"), marker),
+                    ])
+            }
+            let sip = DynDebug { (inner: Formatter) throws(Panic) in
+                try Formatter.debugStruct(inner, Str("SipHasher13"), [(Str("hasher"), hasher)])
+            }
+            return try Formatter.debugTuple(formatter, Str("DefaultHasher"), [sip])
         }
     }
 

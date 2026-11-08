@@ -140,7 +140,7 @@ public final class ByteSink: FormatSink {
 
 /// `fmt::Formatter`: a sink, and the options of the placeholder being written.
 public final class Formatter {
-    let sink: FormatSink
+    var sink: FormatSink
     public var fill: Unicode.Scalar = " "
     public var align: Alignment?
     public var signPlus = false
@@ -153,6 +153,24 @@ public final class Formatter {
 
     public init(_ sink: FormatSink) {
         self.sink = sink
+    }
+
+    public func replace(with other: Formatter) -> Formatter {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: Formatter) {
+        Swift.swap(&sink, &other.sink)
+        Swift.swap(&fill, &other.fill)
+        Swift.swap(&align, &other.align)
+        Swift.swap(&signPlus, &other.signPlus)
+        Swift.swap(&signMinus, &other.signMinus)
+        Swift.swap(&alternate, &other.alternate)
+        Swift.swap(&zeroPad, &other.zeroPad)
+        Swift.swap(&debugHex, &other.debugHex)
+        Swift.swap(&width, &other.width)
+        Swift.swap(&precision, &other.precision)
     }
 
     /// `Formatter::write_str`.

@@ -33,7 +33,7 @@ export class ProbedStore<K, V> implements Store<K, V> {
     return capacity(this.table);
   }
 
-  find(hash: bigint, _key: K, matches: (stored: K) => boolean): Located<K, V> | null {
+  find<Q>(hash: bigint, _key: Q, matches: (stored: K) => boolean): Located<K, V> | null {
     const index = find(this.table, hash, (pair) => matches(pair.key));
     return this.located(index);
   }

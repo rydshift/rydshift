@@ -134,6 +134,26 @@ impl SwiftCodegen<'_> {
                     place,
                 )?);
             }
+            // `ToOwned::Owned` is bounded by `Borrow<Self>`; its witness forwards the runtime's
+            // borrow requirement through that selected impl.
+            TraitId::Std(StdTrait::ToOwned) => {
+                let owned =
+                    self.associated_value(implementation, StdAssociatedType::Owned, place)?;
+                let borrowing = owned.proofs.iter().find(|proof| {
+                    proof.trait_ref.trait_id
+                        == TraitId::Std(StdTrait::View(
+                            rydshift_ir::std_item::traits::ViewTrait::Borrow,
+                        ))
+                });
+                let Some(borrowing) = borrowing else {
+                    self.error(
+                        place,
+                        "rydshift: a `ToOwned` impl without its owned type's `Borrow` impl",
+                    );
+                    return None;
+                };
+                members.push(to_owned_borrow(self.witness_type(borrowing, place)?));
+            }
             // An impl's own `max`, `min` or `clamp` drops what it does not give back itself.
             TraitId::Std(StdTrait::Ord) => {
                 for (method, others, dropping) in CHOICES {
@@ -345,6 +365,31 @@ impl SwiftCodegen<'_> {
     }
 }
 
+/// The `Borrow<Self>` of a `ToOwned` impl's `Owned`, through the selected witness.
+fn to_owned_borrow(borrowing: Type) -> Declaration {
+    Declaration::Function(SwiftFunction {
+        name: "borrow".to_owned(),
+        is_static: true,
+        generics: Vec::new(),
+        params: vec![Param {
+            escaping: true,
+            label: None,
+            name: "owned".to_owned(),
+            ty: Type::named("Owned", &[]),
+            inout: false,
+        }],
+        throws: Some(panics()),
+        output: Type::named("Value", &[]),
+        requirements: Vec::new(),
+        body: Some(vec![Statement::Return(Some(
+            Expression::TypeName(borrowing)
+                .member("borrow")
+                .call(vec![Expression::name("owned")])
+                .tried(),
+        ))]),
+    })
+}
+
 /// The member `dropping` of an `Ord` witness whose impl writes its own `method`: the impl's own,
 /// handed the receiver and `others`, which drops what it does not give back.
 fn chosen_by_own(method: &str, others: &[&str], dropping: &str, caller: CallerKind) -> Declaration {
@@ -355,6 +400,7 @@ fn chosen_by_own(method: &str, others: &[&str], dropping: &str, caller: CallerKi
     let mut params: Vec<Param> = names
         .iter()
         .map(|name| Param {
+            escaping: true,
             label: None,
             name: (*name).to_owned(),
             ty: value(),
@@ -364,6 +410,7 @@ fn chosen_by_own(method: &str, others: &[&str], dropping: &str, caller: CallerKi
     // The glue of what it drops, which the impl's own method drops itself.
     let glue = || Type::named("Glue", &[]);
     params.push(Param {
+        escaping: true,
         label: None,
         name: "dropValue".to_owned(),
         ty: Type::Metatype(Box::new(glue())),
@@ -371,6 +418,7 @@ fn chosen_by_own(method: &str, others: &[&str], dropping: &str, caller: CallerKi
     });
     if caller.tracks() || method == "clamp" {
         params.push(Param {
+            escaping: true,
             label: Some("at".to_owned()),
             name: "caller".to_owned(),
             ty: Runtime::Location.ty(Vec::new()),

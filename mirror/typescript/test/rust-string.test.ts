@@ -15,12 +15,14 @@ import {
 	collectStrings,
 	collectStrs,
 	concat,
+	concatBorrowed,
 	format,
 	from,
 	fromUtf8Lossy,
 	insert,
 	insertStr,
 	join,
+	joinBorrowed,
 	lentStr,
 	new as newString,
 	push,
@@ -99,6 +101,9 @@ describe("RustString capacity", () => {
 			toUppercase("abcdefghijklmnopqrstuvwxyzß").cap, toLowercase("İ").cap]).toEqual([5, 7, 15, 28, 8]);
 		expect([join(["ab", "c", "def"], "--").cap, concat(["ab", "c"]).cap,
 			join([from("x"), from("yz")], " ").cap]).toEqual([10, 3, 4]);
+		const borrowing = { borrow: (value: { text: string }) => value.text };
+		expect(joinBorrowed([{ text: "a" }, { text: "b" }], "/", borrowing).text).toBe("a/b");
+		expect(concatBorrowed([{ text: "a" }, { text: "b" }], borrowing).text).toBe("ab");
 		const emptyPattern = replace("🦀", "", "-");
 		expect([emptyPattern.text, emptyPattern.cap]).toEqual(["-🦀-", 8]);
 	});

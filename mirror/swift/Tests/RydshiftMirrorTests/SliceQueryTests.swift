@@ -91,9 +91,10 @@ private final class SpliceDrops {
 @Test(.stdLocations) func aSpliceOfValuesWithGluePutsItsReplacementsInAsItDrops() throws {
     let drops = SpliceDrops()
     let values = Vec<Int32>(elements: [1, 2, 3])
-    let splice = try values.splice(RustRange<Swift.UInt>(0, 2), [9], { (value: Int32) throws(Panic) in
-        try drops.drop(value)
-    })
+    let dropping = { (value: Int32) throws(Panic) in try drops.drop(value) }
+    let splice = try values.splice(RustRange<Swift.UInt>(0, 2), { () throws(Panic) -> Iter<Int32> in
+        Elements([9], .sequential).dropping(dropping)
+    }).dropping(dropping)
     #expect(try splice.next() == 1)
     #expect(values.elements == [3])
     try splice.drop()
@@ -107,17 +108,18 @@ private final class SpliceDrops {
     let drops = SpliceDrops()
     drops.fused = 2
     let values = Vec<Int32>(elements: [1, 2, 3, 4])
-    let splice = try values.splice(RustRange<Swift.UInt>(1, 3), [7, 8], { (value: Int32) throws(Panic) in
-        try drops.drop(value)
-    })
+    let dropping = { (value: Int32) throws(Panic) in try drops.drop(value) }
+    let splice = try values.splice(RustRange<Swift.UInt>(1, 3), { () throws(Panic) -> Iter<Int32> in
+        Elements([7, 8], .sequential).dropping(dropping)
+    }).dropping(dropping)
     #expect(panicked { () throws(Panic) in try splice.drop() } == "drop of 2")
     #expect(drops.log == [2, 3, 7, 8])
     #expect(values.elements == [1, 4])
     let unsplit = SpliceDrops()
     #expect(panicked { () throws(Panic) in
-        _ = try values.splice(RustRange<Swift.UInt>(1, 5), [6], { (value: Int32) throws(Panic) in
-            try unsplit.drop(value)
-        })
+        _ = try values.splice(RustRange<Swift.UInt>(1, 5), { () throws(Panic) -> Iter<Int32> in
+            Elements([6], .sequential)
+        }, unmade: { () throws(Panic) in try unsplit.drop(6) })
     } == "range end index 5 out of range for slice of length 2")
     #expect(unsplit.log == [6])
 }

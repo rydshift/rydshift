@@ -15,6 +15,7 @@ use crate::calls::indexing::Access;
 use crate::generics::values::TraitFunctionValue;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal as SwiftLiteral, Statement};
+use crate::types::changed_in_place;
 
 /// Whether an expression of `ty` has a value to hold, which `()` and `!` do not.
 pub(super) fn holds_value(ty: &Type) -> bool {
@@ -31,6 +32,21 @@ impl<'ir> Lowering<'ir, '_> {
         let span = expression.span;
         match &expression.kind {
             ExpressionKind::Literal(literal) => self.literal(literal, &expression.ty, span),
+            // A `&mut` bound as the place it borrows is that place: an object of the runtime's
+            // or a slice's window is the reference itself, and any other place is lent.
+            ExpressionKind::Local(local) if let Some(place) = self.inout_alias(*local) => {
+                if let Type::Reference {
+                    mutable: true,
+                    pointee,
+                } = &expression.ty
+                    && !changed_in_place(pointee)
+                    && !matches!(**pointee, Type::Slice(_))
+                {
+                    self.place_reference(place, pointee, span)
+                } else {
+                    Some(place)
+                }
+            }
             ExpressionKind::Local(local) => {
                 let name = self.local(*local, span)?;
                 self.moved(*local, span, out);

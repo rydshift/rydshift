@@ -5,6 +5,8 @@ extension Str {
         public typealias Value = Str
         public typealias Owned = RustString
 
+        public static func toOwned(_ value: Str) -> RustString { RustString(value) }
+
         public static func toOwned(_ value: Str, _ dropping: ((RustString) -> Void)?)
             -> RustString
         {

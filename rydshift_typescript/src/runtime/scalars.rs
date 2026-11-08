@@ -51,6 +51,9 @@ impl CharMethod {
             Self::FromU8 => "fromU8",
             Self::TryFromU32 => "tryFromU32",
             Self::TryIntoInteger => "tryIntoInteger",
+            Self::TryIntoU8 => "tryIntoU8",
+            Self::TryIntoU16 => "tryIntoU16",
+            Self::TryIntoUsize => "tryIntoUsize",
         }
     }
 }

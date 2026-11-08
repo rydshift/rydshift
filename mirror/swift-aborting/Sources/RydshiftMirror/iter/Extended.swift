@@ -10,6 +10,18 @@ public protocol ExtendWitness {
     ) where Witness0.Value == I, Witness0.Item == A
 }
 
+extension ExtendWitness {
+    /// Extends by one item through the impl's generic method. The temporary iterator owns the
+    /// item until the impl takes it and drops it if the impl returns without taking it.
+    public static func extendOne(
+        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) -> Void)?
+    ) {
+        let items = Elements([item], .sequential)
+        if let dropItem { _ = items.dropping(dropItem) }
+        extend(value, items, Iterable<IteratingAs<A, Elements<A>>>.self)
+    }
+}
+
 extension Vec {
     /// `Extend<T>` of a vector, and `Extend<&T>` of one of `Copy` elements, which Swift holds as
     /// the elements: each item pushed, as `Vec::extend` pushes them.

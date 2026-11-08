@@ -7,6 +7,8 @@ pub enum IteratorMethod {
     FromRecordWide,
     /// The record of `impl Iterator for Box<I>`, made of `I`'s.
     BoxedRecord,
+    /// A box of an iterator, which forwards what Rust's `impl Iterator for Box<I>` forwards.
+    Boxed,
 }
 
 impl IteratorMethod {
@@ -15,6 +17,7 @@ impl IteratorMethod {
             Self::FromRecord => "fromRecord",
             Self::FromRecordWide => "fromRecordWide",
             Self::BoxedRecord => "boxedRecord",
+            Self::Boxed => "boxed",
         }
     }
 
@@ -126,10 +129,18 @@ pub enum IteratorOverride {
     Nth,
     /// `fold`, which Rust's other defaults run through.
     Fold,
+    /// `try_fold`, which Rust's short-circuiting defaults run through.
+    TryFold,
 }
 
 impl IteratorOverride {
-    pub const ALL: [Self; 4] = [Self::Count, Self::Last, Self::Nth, Self::Fold];
+    pub const ALL: [Self; 5] = [
+        Self::Count,
+        Self::Last,
+        Self::Nth,
+        Self::Fold,
+        Self::TryFold,
+    ];
 
     /// The member of the record, which is the method's name.
     pub const fn as_str(self) -> &'static str {
@@ -138,6 +149,7 @@ impl IteratorOverride {
             Self::Last => "last",
             Self::Nth => "nth",
             Self::Fold => "fold",
+            Self::TryFold => "tryFold",
         }
     }
 }

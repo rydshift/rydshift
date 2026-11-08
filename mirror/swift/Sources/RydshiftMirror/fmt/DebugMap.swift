@@ -1,7 +1,7 @@
 /// `fmt::DebugMap`: keys and values between braces, as Rust's writes them. Under `{:#?}` a key
 /// and its value are written through one `PadAdapter`, so the value goes on the key's line.
 public final class DebugMap {
-    let formatter: Formatter
+    var formatter: Formatter
     var result: FmtResult
     var hasFields = false
     var hasKey = false
@@ -11,6 +11,19 @@ public final class DebugMap {
         self.formatter = formatter
         adapter = PadAdapter(formatter.sink)
         result = try formatter.written("{")
+    }
+
+    public func replace(with other: DebugMap) -> DebugMap {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: DebugMap) {
+        Swift.swap(&formatter, &other.formatter)
+        Swift.swap(&result, &other.result)
+        Swift.swap(&hasFields, &other.hasFields)
+        Swift.swap(&hasKey, &other.hasKey)
+        Swift.swap(&adapter, &other.adapter)
     }
 
     @discardableResult
@@ -99,12 +112,22 @@ public final class DebugMap {
     public func entries<Key: DebugWitness, Value: DebugWitness>(
         _ items: Iter<(Key.Value, Value.Value)>, _ key: Key.Type, _ value: Value.Type
     ) throws(Panic) -> DebugMap {
-        while let item = try items.next() {
-            try entry(
-                DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in try Key.fmt(item.0, inner) },
-                DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in try Value.fmt(item.1, inner) })
+        let result = try items.owning { () throws(Panic) -> DebugMap in
+            while let item = try items.next() {
+                _ = try items.discarding(item) { () throws(Panic) in
+                    try entry(
+                        DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in
+                            try Key.fmt(item.0, inner)
+                        },
+                        DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in
+                            try Value.fmt(item.1, inner)
+                        })
+                }
+            }
+            return self
         }
-        return self
+        try items.drop()
+        return result
     }
 
     /// `finish_non_exhaustive`: `..` where the entries end.

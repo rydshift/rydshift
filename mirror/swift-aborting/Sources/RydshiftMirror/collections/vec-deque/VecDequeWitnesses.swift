@@ -21,6 +21,27 @@ extension VecDeque {
         }
     }
 
+    /// Lexicographic order, front to back, followed by length when one deque is a prefix.
+    public enum PartialOrd<Element: PartialOrdWitness>: PartialOrdWitness where Element.Value == T {
+        public typealias Value = VecDeque<T>
+        public typealias Other = VecDeque<Element.Other>
+
+        public static func partialCmp(
+            _ value: Value, _ other: Other, at location: Location
+        ) -> Ordering? {
+            SliceOrder.partialCompare(value.elements[...], other.elements[...], Element.self)
+        }
+    }
+
+    public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == T {
+        public typealias Value = VecDeque<T>
+        public typealias Comparing = PartialOrd<Element.Comparing>
+
+        public static func cmp(_ value: Value, _ other: Value) -> Ordering {
+            SliceOrder.compare(value.elements[...], other.elements[...], Element.self)
+        }
+    }
+
     /// Each element cloned, front to back, into a deque made with room for them alone.
     public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
         public typealias Value = VecDeque<T>
@@ -34,6 +55,16 @@ extension VecDeque {
             }
             return VecDeque(
                 elements: elements, growth: value.growth, cap: value.growth.checked(value.len))
+        }
+
+        public static func cloneFrom(
+            _ value: inout VecDeque<T>, _ source: VecDeque<T>, at location: Location
+        ) {
+            value.clear()
+            for element in source.elements {
+                value.pushBack(Element.clone(
+                    element, at: StdLocations.current.collections.clonedIteratorElement))
+            }
         }
     }
 

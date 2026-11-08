@@ -10,6 +10,7 @@ sites! {
         SlicePartialCompareElement,
         SliceIsSortedCompare,
         SliceExtendFromSliceClone,
+        SliceFillCloneFrom,
         SliceJoinSeparatorClone,
         SliceSortCompare,
         SliceSortByKeyCompare,

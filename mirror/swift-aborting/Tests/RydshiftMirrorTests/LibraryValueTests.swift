@@ -45,6 +45,39 @@ import Testing
     #expect(held == .err(7))
 }
 
+@Test(.stdLocations) func optionsAndResultsLendRuntimeObjectsAsTheObjects() throws {
+    var optional: Vec<Int32>? = Vec(elements: [1])
+    let optionPlace = MutRef(get: { optional }, set: { (written: Vec<Int32>?) in optional = written })
+    let length = optionPlace.mapPayload { (payload: MutRef<Vec<Int32>>) in
+        payload.value.push(2)
+        return payload.value.len
+    }
+    #expect(length == 2)
+    #expect(optional?.elements == [1, 2])
+
+    var result: RustResult<Vec<Int32>, Int32> = .ok(Vec(elements: [3]))
+    let resultPlace = MutRef(
+        get: { result },
+        set: { (written: RustResult<Vec<Int32>, Int32>) in result = written })
+    guard case .ok(let vector) = resultPlace.asMutOkObject() else {
+        Issue.record("an `Ok` runtime object lent an error")
+        return
+    }
+    vector.push(4)
+    #expect(result.okValue.elements == [3, 4])
+
+    var failed: RustResult<Int32, Vec<Int32>> = .err(Vec(elements: [5]))
+    let failedPlace = MutRef(
+        get: { failed },
+        set: { (written: RustResult<Int32, Vec<Int32>>) in failed = written })
+    guard case .err(let vector) = failedPlace.asMutErrObject() else {
+        Issue.record("an `Err` runtime object lent a value")
+        return
+    }
+    vector.push(6)
+    #expect(failed.errValue.elements == [5, 6])
+}
+
 @Test(.stdLocations) func aReadyResultIsMappedAndAnythingElseKept() throws {
     let succeeded = Poll<RustResult<UInt8, Int32>>.ready(.ok(4))
     #expect(try succeeded.mapOk { (value: UInt8) in value + 1 }.readyValue == .ok(5))

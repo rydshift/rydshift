@@ -20,7 +20,7 @@ export interface Store<K, V> {
   len(): number;
   capacity(): number;
   /** The entry of `key` among those of `hash`: the stored key `matches` accepts, asked of each in turn. */
-  find(hash: bigint, key: K, matches: (stored: K) => boolean): Located<K, V> | null;
+  find<Q>(hash: bigint, key: Q, matches: (stored: K) => boolean): Located<K, V> | null;
   /** The entry whose stored key a possibly different borrowed key accepts. */
   findBorrowed(hash: bigint, matches: (stored: K) => boolean): Located<K, V> | null;
   /**

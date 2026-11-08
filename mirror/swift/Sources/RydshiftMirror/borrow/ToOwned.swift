@@ -3,6 +3,7 @@
 public protocol ToOwnedWitness {
     associatedtype Value
     associatedtype Owned
+    static func toOwned(_ value: Value) throws(Panic) -> Owned
     /// `to_owned` of `value`. Where a panic leaves part of an owned value made, `dropping`
     /// drops that part, as the guard of Rust's `to_owned` leaves it to that value's drop.
     static func toOwned(_ value: Value, _ dropping: ((Owned) throws(Panic) -> Void)?) throws(Panic) -> Owned
@@ -19,10 +20,24 @@ public enum OwnedBorrow<Owning: ToOwnedWitness>: BorrowWitness {
     }
 }
 
+extension ToOwnedWitness {
+    /// An impl of the crate's cleans up its own partially made value as its translated body
+    /// unwinds. Standard witnesses override this requirement where the runtime makes the value.
+    public static func toOwned(
+        _ value: Value, _ dropping: ((Owned) throws(Panic) -> Void)?
+    ) throws(Panic) -> Owned {
+        try toOwned(value)
+    }
+}
+
 /// `impl<T: Clone> ToOwned for T`: a clone, which a borrow of is the value.
 public enum OwnedClone<Cloning: CloneWitness>: ToOwnedWitness {
     public typealias Value = Cloning.Value
     public typealias Owned = Cloning.Value
+
+    public static func toOwned(_ value: Cloning.Value) throws(Panic) -> Cloning.Value {
+        try toOwned(value, nil)
+    }
 
     public static func toOwned(
         _ value: Cloning.Value, _ dropping: ((Cloning.Value) throws(Panic) -> Void)?
@@ -39,6 +54,10 @@ public enum OwnedSlice<T, Cloning: CloneWitness, Items: TableItemsKind>: ToOwned
 where Cloning.Value == T {
     public typealias Value = ArraySlice<T>
     public typealias Owned = Vec<T>
+
+    public static func toOwned(_ value: ArraySlice<T>) throws(Panic) -> Vec<T> {
+        try toOwned(value, nil)
+    }
 
     /// A clone that panics drops those made before it, each as a vector of it drops it.
     public static func toOwned(

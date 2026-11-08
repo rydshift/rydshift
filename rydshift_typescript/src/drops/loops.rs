@@ -1,11 +1,11 @@
 //! `for` loops, and the drops of the items they take.
 
-use oxc_ast::ast::{BinaryOperator, Statement};
-use rydshift_ir::call::Proof;
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::item::Param;
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::TargetId;
 use rydshift_ir::types::Type;
 
@@ -16,6 +16,7 @@ use crate::runtime::RuntimeValue;
 use crate::runtime::collection_method::collection_member;
 use crate::runtime::iterator::IteratorMethod;
 use crate::runtime::javascript::{ArrayMember, JavaScriptGlobal};
+use crate::runtime::option_result::OptionResultMethod;
 use crate::runtime::vec::VecMethod;
 use crate::types::boxed_mutable_reference;
 
@@ -33,8 +34,16 @@ impl<'a> TsCodegen<'_, 'a> {
         let table = hasher_state(&iterable.ty);
         // A hash map or set the loop takes drops what made its hashers there; what is left to
         // drop is its items.
-        let owning_iterator = owned.is_none() && table.is_none() && self.needs_drop(&iterable.ty);
+        let payload = payload_namespace(&iterable.ty);
+        let owning_iterator = owned.is_none()
+            && table.is_none()
+            && payload.is_none()
+            && self.needs_drop(&iterable.ty);
         let compiled = self.compile_expr(iterable);
+        let compiled = match payload {
+            Some(namespace) => self.payload_items(compiled, &iterable.ty, namespace),
+            None => compiled,
+        };
         let compiled = match table.filter(|(_, state)| self.needs_drop(state)) {
             Some((namespace, state)) => {
                 let name = self.spill("table", compiled, &iterable.ty);
@@ -63,21 +72,33 @@ impl<'a> TsCodegen<'_, 'a> {
             compiled
         };
         // An iterator of this crate is held by the loop, which steps it through its record.
-        let (compiled, held) =
-            match iterator.and_then(|proof| self.iterator_record(proof, iterable.span)) {
-                Some(record) => {
-                    let name = self.spill("iterator", compiled, &iterable.ty);
-                    let stepped = js.call(
-                        self.runtime_member(
-                            RuntimeValue::Iter,
-                            IteratorMethod::from_record(self.program.integers).as_str(),
-                        ),
-                        [js.ident(&name), record],
-                    );
-                    (stepped, Some(name))
-                }
-                None => (compiled, None),
-            };
+        // A box of one is the iterator it holds, which it forwards what Rust's box forwards.
+        let boxed = iterator.and_then(|proof| boxed_iterator(proof, &iterable.ty));
+        let (compiled, held) = match boxed
+            .or(iterator)
+            .and_then(|proof| self.iterator_record(proof, iterable.span))
+        {
+            Some(record) => {
+                let name = self.spill("iterator", compiled, &iterable.ty);
+                let stepped = js.call(
+                    self.runtime_member(
+                        RuntimeValue::Iter,
+                        IteratorMethod::from_record(self.program.integers).as_str(),
+                    ),
+                    [js.ident(&name), record],
+                );
+                let stepped = if boxed.is_some() {
+                    js.call(
+                        self.runtime_member(RuntimeValue::Iter, IteratorMethod::Boxed.as_str()),
+                        [stepped],
+                    )
+                } else {
+                    stepped
+                };
+                (stepped, Some(name))
+            }
+            None => (compiled, None),
+        };
         let element = self.temp("item");
         let label = self.temp("loop");
         self.break_targets
@@ -194,6 +215,117 @@ struct OwnedItems {
 }
 
 /// The items of a collection a `for` loop iterates by value, and so owns.
+/// The proof of `Iterator` of the iterator a box of `ty` holds, nested in `proof`, the box's.
+fn boxed_iterator<'p>(proof: &'p Proof, ty: &Type) -> Option<&'p Proof> {
+    let Type::Std(StdType::Box, held) = ty.peel_references() else {
+        return None;
+    };
+    let held = held.first()?;
+    proof.nested.iter().find(|nested| {
+        nested.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+            && nested.trait_ref.self_ty == *held
+    })
+}
+
+/// The runtime namespace of `ty`, behind any reference, where it is an option or a result, whose
+/// items a loop takes through its iterator.
+fn payload_namespace(ty: &Type) -> Option<RuntimeValue> {
+    match ty.peel_references() {
+        Type::Std(StdType::Option, _) => Some(RuntimeValue::Option),
+        Type::Std(StdType::Result, _) => Some(RuntimeValue::Result),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(_, _)
+        | Type::Std(_, _)
+        | Type::Parameter(_)
+        | Type::Projection { .. } => None,
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The iterator a loop takes of `value`, an option or a result of `ty` in `namespace`: its
+    /// `into_iter`, which drops a result's error, its `iter`, or its `iter_mut`.
+    fn payload_items(
+        &self,
+        value: JsExpression<'a>,
+        ty: &Type,
+        namespace: RuntimeValue,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let parts = match ty.peel_references() {
+            Type::Std(_, parts) => parts.as_slice(),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(_, _)
+            | Type::Parameter(_)
+            | Type::Projection { .. } => &[],
+        };
+        let (method, mut arguments) = match ty {
+            Type::Reference { mutable: false, .. } => (OptionResultMethod::Iter, vec![value]),
+            Type::Reference { mutable: true, .. } => (
+                OptionResultMethod::IterMut,
+                vec![
+                    value,
+                    js.bool(
+                        parts
+                            .first()
+                            .is_some_and(|held| boxed_mutable_reference(held, self.index)),
+                    ),
+                ],
+            ),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(_, _)
+            | Type::Std(_, _)
+            | Type::Parameter(_)
+            | Type::Projection { .. } => (OptionResultMethod::IntoIter, vec![value]),
+        };
+        if method == OptionResultMethod::IntoIter
+            && namespace == RuntimeValue::Result
+            && let Some(error) = parts.get(1).and_then(|error| self.drop_function(error))
+        {
+            arguments.push(js.undefined());
+            arguments.push(error);
+        }
+        js.call(self.runtime_member(namespace, method.as_str()), arguments)
+    }
+}
+
 fn owned_items(ty: &Type) -> Option<OwnedItems> {
     let (element, array) = match ty {
         Type::Array { element, .. } => (element.as_ref().clone(), true),

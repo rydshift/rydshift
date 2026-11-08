@@ -106,9 +106,9 @@ extension RustResult {
     }
 
     public enum PartialOrd<Held: PartialOrdWitness, Failure: PartialOrdWitness>: PartialOrdWitness
-    where Held.Value == T, Held.Other == T, Failure.Value == E, Failure.Other == E {
+    where Held.Value == T, Failure.Value == E {
         public typealias Value = RustResult<T, E>
-        public typealias Other = RustResult<T, E>
+        public typealias Other = RustResult<Held.Other, Failure.Other>
 
         public static func partialCmp(
             _ value: Value, _ other: Other, at location: Location
@@ -120,6 +120,21 @@ extension RustResult {
             case (.err(let left), .err(let right)):
                 return try Failure.partialCmp(
                     left, right, at: StdLocations.current.library.resultPartialCmpErr)
+            case (.ok, .err): return .Less
+            case (.err, .ok): return .Greater
+            }
+        }
+    }
+
+    public enum Ord<Held: OrdWitness, Failure: OrdWitness>: OrdWitness
+    where Held.Value == T, Failure.Value == E {
+        public typealias Value = RustResult<T, E>
+        public typealias Comparing = PartialOrd<Held.Comparing, Failure.Comparing>
+
+        public static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering {
+            switch (value, other) {
+            case (.ok(let left), .ok(let right)): return try Held.cmp(left, right)
+            case (.err(let left), .err(let right)): return try Failure.cmp(left, right)
             case (.ok, .err): return .Less
             case (.err, .ok): return .Greater
             }

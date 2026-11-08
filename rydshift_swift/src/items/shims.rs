@@ -95,6 +95,7 @@ pub(super) fn located_overload(declared: &Declaration) -> Option<Declaration> {
     let arguments = forwarded(&function.params);
     let mut located = function.params.clone();
     located.push(Param {
+        escaping: true,
         label: Some("at".to_owned()),
         name: CALLER.to_owned(),
         ty: Runtime::Location.ty(Vec::new()),
@@ -184,6 +185,7 @@ fn shim_members(
             let arguments = forwarded(&function.params);
             let mut located = function.params.clone();
             located.push(Param {
+                escaping: true,
                 label: None,
                 name: CALLER.to_owned(),
                 ty: Runtime::Location.ty(Vec::new()),

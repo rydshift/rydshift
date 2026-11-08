@@ -1,10 +1,11 @@
 //! Trait implementations selected by slice calls.
 
-use rustc_middle::ty::GenericArgsRef;
+use rustc_middle::ty::{GenericArgsRef, Ty};
 use rustc_span::Span;
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::slice::SliceFunction;
+use rydshift_ir::std_item::traits::ViewTrait;
 
 use super::super::body::BodyResolver;
 use super::site::CallSite;
@@ -19,6 +20,21 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         span: Span,
     ) -> Vec<Proof> {
         let element = generic_args.types().next();
+        if matches!(function, SliceFunction::Concat | SliceFunction::Join) {
+            let mut proofs = self
+                .container_element(site.output)
+                .map(|output| self.prove(StdTrait::Clone, output, &[], span))
+                .into_iter()
+                .collect::<Vec<_>>();
+            if let Some(part) = element {
+                let borrowed = self
+                    .container_element(site.output)
+                    .map(|output| Ty::new_slice(self.resolver.tcx, output))
+                    .unwrap_or(self.resolver.tcx.types.str_);
+                proofs.push(self.prove(StdTrait::View(ViewTrait::Borrow), part, &[borrowed], span));
+            }
+            return proofs;
+        }
         // The key a function sorts or searches by is its second type argument.
         let key = generic_args.types().nth(1);
         let proved = match function {
@@ -65,9 +81,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             SliceFunction::Contains | SliceFunction::StartsWith | SliceFunction::EndsWith => {
                 element.map(|element| (StdTrait::PartialEq, element))
             }
-            SliceFunction::Concat | SliceFunction::Join => self
-                .container_element(site.output)
-                .map(|element| (StdTrait::Clone, element)),
+            SliceFunction::Concat | SliceFunction::Join => None,
         };
         proved
             .map(|(trait_id, self_ty)| self.prove(trait_id, self_ty, &[], span))

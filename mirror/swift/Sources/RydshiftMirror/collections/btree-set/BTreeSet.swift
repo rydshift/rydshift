@@ -40,10 +40,28 @@ public final class BTreeSet<T> {
     /// Whether the value was not there; one equal to an element leaves the element.
     public func insert(_ value: T) throws(Panic) -> Swift.Bool { try map.insert(value, ()) == nil }
     public func get(_ value: T) throws(Panic) -> T? { try map.getKeyValue(value).map { (pair: (T, ())) in pair.0 } }
+    public func getBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ value: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) throws(Panic) -> T?
+    where Borrowing.Value == T, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        try map.getKeyValueBorrowed(value, borrowing, ordered).map { (pair: (T, ())) in pair.0 }
+    }
     /// Removes the element equal to `value`, and drops it.
     public func remove(_ value: T) throws(Panic) -> Swift.Bool { try map.remove(value) != nil }
+    public func removeBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ value: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) throws(Panic) -> Swift.Bool
+    where Borrowing.Value == T, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        try map.removeBorrowed(value, borrowing, ordered) != nil
+    }
     public func take(_ value: T) throws(Panic) -> T? { try map.removeEntry(value).map { (pair: (T, ())) in pair.0 } }
     public func contains(_ value: T) throws(Panic) -> Swift.Bool { try map.containsKey(value) }
+    public func containsBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ value: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
+    ) throws(Panic) -> Swift.Bool
+    where Borrowing.Value == T, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        try map.containsKeyBorrowed(value, borrowing, ordered)
+    }
     public var len: Swift.UInt { map.len }
     public var isEmpty: Swift.Bool { map.isEmpty }
     public func clear() throws(Panic) { try map.clear() }
@@ -66,11 +84,18 @@ public final class BTreeSet<T> {
     }
 
     /// The elements in the bounds, checked as the map checks them, and named the set's.
-    public func range<Ordered: PartialOrdWitness, Comparing: PartialEqWitness>(
-        _ start: Bound<T>, _ end: Bound<T>, _ ordered: Ordered.Type, _ comparing: Comparing.Type
+    public func range<
+        Q, Ordered: PartialOrdWitness, Comparing: PartialEqWitness,
+        Searching: OrdWitness, Borrowing: BorrowWitness
+    >(
+        _ start: Bound<Q>, _ end: Bound<Q>, _ ordered: Ordered.Type, _ comparing: Comparing.Type,
+        _ searching: Searching.Type, _ borrowing: Borrowing.Type
     ) throws(Panic) -> Listed<T>
-    where Ordered.Value == T, Ordered.Other == T, Comparing.Value == T, Comparing.Other == T {
-        let pairs = try map.ranged(start, end, .set, ordered, comparing)
+    where
+        Ordered.Value == Q, Ordered.Other == Q, Comparing.Value == Q, Comparing.Other == Q,
+        Searching.Value == Q, Borrowing.Value == T, Borrowing.Borrowed == Q
+    {
+        let pairs = try map.ranged(start, end, .set, ordered, comparing, searching, borrowing)
         var values: [T] = []
         while let pair = try pairs.next() { values.append(pair.0) }
         return Listed(values, counted: false)

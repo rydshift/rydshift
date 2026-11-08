@@ -30,6 +30,15 @@ private enum NotedEnds: RangeBoundsWitness {
     #expect(try RangeView<Swift.UInt>.RangeBounds.endBound(view).isExcluded)
 }
 
+@Test(.stdLocations) func bothBoundsDropTheirRangeBeforeTheyAreUsed() throws {
+    let asked = Box<[Swift.String]>([])
+    let drop = { (_: Box<[Swift.String]>) in asked.value.append("drop") }
+    let bounds = RangeView<Swift.UInt>(asked, NotedEnds.self, drop).bounds()
+    #expect(bounds.0.isIncluded)
+    #expect(bounds.1.isExcluded)
+    #expect(asked.value == ["start", "end", "drop"])
+}
+
 /// Notes when the range is dropped, among what the panic hook notes.
 private final class RangeDrops {
     var noted: [Swift.String] = []

@@ -67,11 +67,18 @@ public final class BTreeSet<T> {
     }
 
     /// The elements in the bounds, checked as the map checks them, and named the set's.
-    public func range<Ordered: PartialOrdWitness, Comparing: PartialEqWitness>(
-        _ start: Bound<T>, _ end: Bound<T>, _ ordered: Ordered.Type, _ comparing: Comparing.Type
+    public func range<
+        Q, Ordered: PartialOrdWitness, Comparing: PartialEqWitness,
+        Searching: OrdWitness, Borrowing: BorrowWitness
+    >(
+        _ start: Bound<Q>, _ end: Bound<Q>, _ ordered: Ordered.Type, _ comparing: Comparing.Type,
+        _ searching: Searching.Type, _ borrowing: Borrowing.Type
     ) -> Listed<T>
-    where Ordered.Value == T, Ordered.Other == T, Comparing.Value == T, Comparing.Other == T {
-        let pairs = map.ranged(start, end, .set, ordered, comparing)
+    where
+        Ordered.Value == Q, Ordered.Other == Q, Comparing.Value == Q, Comparing.Other == Q,
+        Searching.Value == Q, Borrowing.Value == T, Borrowing.Borrowed == Q
+    {
+        let pairs = map.ranged(start, end, .set, ordered, comparing, searching, borrowing)
         var values: [T] = []
         while let pair = pairs.next() { values.append(pair.0) }
         return Listed(values, counted: false)

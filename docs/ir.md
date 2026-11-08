@@ -62,3 +62,6 @@ alignment result. A trait-object coercion carries its concrete `LayoutSite`, pre
 dynamic metadata that `size_of_val` and `align_of_val` read after unsizing.
 The standard conversion errors are distinct IR types, including `TryFromCharError` for a checked
 conversion from `char` to an integer and `CharTryFromError` for one from `u32` to `char`.
+`MaybeUninit::new`, `Box::new_uninit` and `Box::write` are explicit standard items. Back ends
+may erase their storage wrappers, but keep the distinction that an initialized value inside
+`MaybeUninit` acquires no drop glue.

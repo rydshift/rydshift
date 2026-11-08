@@ -28,6 +28,14 @@ extension Tuple1 {
         }
     }
 
+    public enum Default<Field: DefaultWitness>: DefaultWitness where Field.Value == T {
+        public typealias Value = Tuple1<T>
+
+        public static func `default`() -> Tuple1<T> {
+            Tuple1(Field.default())
+        }
+    }
+
     public enum Copy<Field: CopyWitness>: CopyWitness where Field.Value == T {
         public typealias Value = Tuple1<T>
 
@@ -50,6 +58,69 @@ extension Tuple1 {
             -> Swift.Bool
         {
             Field.ne(value._0, other._0)
+        }
+    }
+
+    public enum PartialOrd<Field: PartialOrdWitness>: PartialOrdWitness where Field.Value == T {
+        public typealias Value = Tuple1<T>
+        public typealias Other = Tuple1<Field.Other>
+
+        public static func partialCmp(
+            _ value: Value, _ other: Other, at location: Location
+        ) -> Ordering? {
+            Field.partialCmp(
+                value._0, other._0, at: StdLocations.current.library.tuplePartialCmpField)
+        }
+
+        public static func lt(
+            _ value: Value, _ other: Other, at location: Location
+        ) -> Swift.Bool {
+            Field.lt(value._0, other._0, at: StdLocations.current.library.tupleLtLastField)
+        }
+
+        public static func le(
+            _ value: Value, _ other: Other, at location: Location
+        ) -> Swift.Bool {
+            Field.le(value._0, other._0, at: StdLocations.current.library.tupleLeLastField)
+        }
+
+        public static func gt(
+            _ value: Value, _ other: Other, at location: Location
+        ) -> Swift.Bool {
+            Field.gt(value._0, other._0, at: StdLocations.current.library.tupleGtLastField)
+        }
+
+        public static func ge(
+            _ value: Value, _ other: Other, at location: Location
+        ) -> Swift.Bool {
+            Field.ge(value._0, other._0, at: StdLocations.current.library.tupleGeLastField)
+        }
+
+        public static func chainingLess(_ value: Value, _ other: Other) -> Swift.Bool? {
+            Field.chainingLess(value._0, other._0)
+        }
+
+        public static func chainingGreater(_ value: Value, _ other: Other) -> Swift.Bool? {
+            Field.chainingGreater(value._0, other._0)
+        }
+    }
+
+    public enum Ord<Field: OrdWitness>: OrdWitness where Field.Value == T {
+        public typealias Value = Tuple1<T>
+        public typealias Comparing = PartialOrd<Field.Comparing>
+
+        public static func cmp(_ value: Value, _ other: Value) -> Ordering {
+            Field.cmp(value._0, other._0)
+        }
+    }
+
+    public enum Hash<Field: HashWitness>: HashWitness where Field.Value == T {
+        public typealias Value = Tuple1<T>
+
+        public static func hash<State, Hashing: HasherWitness>(
+            _ value: Value, _ state: MutRef<State>, _ hashing: Hashing.Type
+        ) where Hashing.Value == State {
+            Field.hash(value._0, state, hashing)
         }
     }
 }

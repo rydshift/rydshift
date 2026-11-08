@@ -98,8 +98,8 @@ impl<'ir> Lowering<'ir, '_> {
 }
 
 impl SwiftCodegen<'_> {
-    /// The runtime's witness of `proof`, an impl of `ToOwned`: a standard one's by the `Clone` it
-    /// is bound by, a slice's making a vector of its elements' clones and any other's a clone.
+    /// The runtime's witness of `proof`, an impl of `ToOwned`: a crate impl's own witness, or a
+    /// standard one's by the `Clone` it is bound by, with a slice making a vector of clones.
     pub(crate) fn owned_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         // A bound generic code is handed is the witness it is handed.
         if !matches!(proof.source, ProofSource::Standard) {

@@ -137,7 +137,11 @@ impl<'ir> Lowering<'ir, '_> {
                     .get(1)
                     .is_some_and(|range| slice_bounds(&range.ty))
                 {
-                    return self.module.unsupported(Some(span), "a drain by this range");
+                    self.module.error(
+                        span,
+                        "rydshift: a resolved string drain range was not normalized to slice bounds",
+                    );
+                    return None;
                 }
                 let text = receiver()?;
                 text.member("drain").call(values.collect()).tried()
@@ -215,18 +219,18 @@ impl<'ir> Lowering<'ir, '_> {
                 self.searched(Searched::TrimEndMatches, values.collect(), arguments, span)?
             }
             StringFunction::Index | StringFunction::Get => {
-                return self.module.unsupported(
-                    Some(span),
-                    &format!("the standard library's `String::{function:?}`"),
+                self.module.error(
+                    span,
+                    "rydshift: resolved text indexing did not lower through the indexing path",
                 );
+                return None;
             }
         };
         self.patterns_released(made, owned, function == StringFunction::Split, output, span)
     }
 
     /// `text`'s method `name` of a pattern: a `char`, text or a closure of a `char`, which the
-    /// runtime's `Str` matches by its overloads, and a `String` matched as its text. A pattern of
-    /// any other type, a slice of `char`s or a borrowed closure, is not translated.
+    /// runtime's `Str` matches by its overloads, and a `String` matched as its text.
     fn patterned(
         &self,
         text: SwiftExpression,
@@ -254,35 +258,48 @@ impl<'ir> Lowering<'ir, '_> {
         pattern: SwiftExpression,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let pattern = match ty.peel_references() {
-            Type::Char | Type::Str => pattern,
-            Type::Std(StdType::String, _) => pattern.member("str"),
-            // A closure is handed each `char` the search reaches, and may panic. A `&mut` of one
-            // is the runtime's `MutRef`, which the runtime's searches do not take.
-            Type::Function { .. } if matches!(ty, Type::Function { .. }) => {
-                return Some(text.member(name).call(vec![pattern]).tried());
-            }
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Parameter(_)
-            | Type::Projection { .. }
-            | Type::Reference { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Adt(..)
-            | Type::Std(..)
-            | Type::Host(_) => {
-                return self
-                    .module
-                    .unsupported(Some(span), "a pattern of text of this type");
-            }
+        let (pattern, may_panic) = match ty {
+            Type::Function { .. } => (pattern, true),
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(**pointee, Type::Function { .. }) => (pattern, true),
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if matches!(**pointee, Type::Function { .. }) => (pattern.member("value"), true),
+            _ => match ty.peel_references() {
+                Type::Char | Type::Str => (pattern, false),
+                Type::Std(StdType::String, _) => (pattern.member("str"), false),
+                Type::Array { element, .. } if **element == Type::Char => {
+                    (SwiftExpression::Whole(Box::new(pattern)), true)
+                }
+                Type::Slice(element) if **element == Type::Char => (pattern, true),
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Adt(..)
+                | Type::Std(..)
+                | Type::Host(_) => {
+                    self.module.error(
+                        span,
+                        "rydshift: rustc resolved a text pattern outside the sealed `Pattern` implementations",
+                    );
+                    return None;
+                }
+            },
         };
-        Some(text.member(name).call(vec![pattern]))
+        let called = text.member(name).call(vec![pattern]);
+        Some(if may_panic { called.tried() } else { called })
     }
 }

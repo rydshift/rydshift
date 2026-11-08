@@ -8,7 +8,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::receivers::iterable_item;
+use super::receivers::{iterable_item, trait_proof, trait_proof_for};
 use super::{Panics, gathers_vectors};
 use crate::body::Lowering;
 use crate::calls::proof_of;
@@ -214,10 +214,20 @@ impl<'ir> Lowering<'ir, '_> {
             }
             IterFunction::Partition | IterFunction::Unzip => {
                 if !gathers_vectors(output) {
-                    return self.module.unsupported(
-                        Some(span),
-                        &format!("`{function:?}` into other than vectors"),
-                    );
+                    let mut handed = rest;
+                    handed.extend(self.generic_gathering_handed(
+                        function,
+                        call,
+                        output,
+                        &receiver.ty,
+                        span,
+                    )?);
+                    let name = if function == IterFunction::Partition {
+                        "partitionInto"
+                    } else {
+                        "unzipInto"
+                    };
+                    return Some(call_method(name, handed, Panics::May));
                 }
                 let name = if function == IterFunction::Partition {
                     "partition"
@@ -349,5 +359,94 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         self.glue_drop(&proof.trait_ref.self_ty, span)
+    }
+
+    /// The `Default` and `Extend` witnesses and cleanup of non-vector `partition` and `unzip`
+    /// outputs, in the order the runtime method takes them.
+    fn generic_gathering_handed(
+        &self,
+        function: IterFunction,
+        call: &Call,
+        output: &Type,
+        receiver: &Type,
+        span: SpanId,
+    ) -> Option<Vec<SwiftExpression>> {
+        let Type::Tuple(outputs) = output else {
+            self.module.error(
+                span,
+                "rydshift: a gathering iterator method without two outputs",
+            );
+            return None;
+        };
+        let [left, right] = outputs.as_slice() else {
+            self.module.error(
+                span,
+                "rydshift: a gathering iterator method without two outputs",
+            );
+            return None;
+        };
+        let Some(item) = iterable_item(receiver) else {
+            self.module.error(
+                span,
+                "rydshift: a gathering iterator method without its item",
+            );
+            return None;
+        };
+        let items: [&Type; 2] = if function == IterFunction::Partition {
+            [&item, &item]
+        } else {
+            let Type::Tuple(parts) = &item else {
+                self.module
+                    .error(span, "rydshift: an unzip without a pair item");
+                return None;
+            };
+            let [left_item, right_item] = parts.as_slice() else {
+                self.module
+                    .error(span, "rydshift: an unzip without a pair item");
+                return None;
+            };
+            [left_item, right_item]
+        };
+        let witnesses = |ty: &Type, extended: &Type| -> Option<[SwiftExpression; 2]> {
+            let Some(making) = trait_proof(&call.proofs, StdTrait::Default, ty) else {
+                self.module.error(
+                    span,
+                    "rydshift: a gathering output without its `Default` impl",
+                );
+                return None;
+            };
+            let Some(extending) = trait_proof_for(&call.proofs, StdTrait::Extend, ty, extended)
+            else {
+                self.module.error(
+                    span,
+                    "rydshift: a gathering output without its `Extend` impl",
+                );
+                return None;
+            };
+            Some([
+                SwiftExpression::Metatype(self.module.witness_type(making, span)?),
+                SwiftExpression::Metatype(self.module.witness_type(extending, span)?),
+            ])
+        };
+        let [left_making, left_extending] = witnesses(left, items[0])?;
+        let [right_making, right_extending] = witnesses(right, items[1])?;
+        let nil = || SwiftExpression::Literal(Literal::Nil);
+        let dropping = |ty: &Type| -> Option<SwiftExpression> {
+            Some(self.glue_drop(ty, span)?.unwrap_or_else(nil))
+        };
+        if function == IterFunction::Partition {
+            Some(vec![left_making, left_extending, dropping(left)?])
+        } else {
+            Some(vec![
+                left_making,
+                left_extending,
+                right_making,
+                right_extending,
+                dropping(left)?,
+                dropping(right)?,
+                dropping(items[0])?,
+                dropping(items[1])?,
+            ])
+        }
     }
 }

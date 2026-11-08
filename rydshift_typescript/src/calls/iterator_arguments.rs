@@ -16,11 +16,12 @@ use rydshift_ir::symbol::SpanId;
 impl<'a> TsCodegen<'_, 'a> {
     /// The proof of `Iterator` of `ty`, an iterator of the program's, among `impls`.
     pub(super) fn program_iterator<'p>(&self, impls: &'p [Proof], ty: &Type) -> Option<&'p Proof> {
+        let held = unboxed(ty.peel_references());
         impls.iter().find_map(|bound| {
             if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
-                && (bound.trait_ref.self_ty == *ty.peel_references()
+                && (bound.trait_ref.self_ty == *held
                     || matches!(
-                        (&bound.source, ty.peel_references()),
+                        (&bound.source, held),
                         (ProofSource::Vtable { .. }, Type::TraitObject(_))
                     ))
             {
@@ -111,13 +112,22 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.spread(std::iter::once(record).chain(extensions))
         };
         let glue = self.drop_function(ty);
-        self.js.call(
+        let stepped = self.js.call(
             self.runtime_member(
                 RuntimeValue::Iter,
                 IteratorMethod::from_record(self.program.integers).as_str(),
             ),
             [receiver, record].into_iter().chain(glue),
-        )
+        );
+        // A box is the iterator it holds, which it forwards only what Rust's box forwards.
+        if unboxed(ty.peel_references()) == ty.peel_references() {
+            stepped
+        } else {
+            self.js.call(
+                self.runtime_member(RuntimeValue::Iter, IteratorMethod::Boxed.as_str()),
+                [stepped],
+            )
+        }
     }
 
     /// `value`, of type `ty`, the second `IntoIterator` a method takes, as an `Iter`: an option
@@ -162,4 +172,14 @@ impl<'a> TsCodegen<'_, 'a> {
             arguments,
         )
     }
+}
+
+/// `ty` under any boxes, which hold an iterator as the iterator itself.
+fn unboxed(mut ty: &Type) -> &Type {
+    while let Type::Std(StdType::Box, held) = ty
+        && let Some(inner) = held.first()
+    {
+        ty = inner;
+    }
+    ty
 }

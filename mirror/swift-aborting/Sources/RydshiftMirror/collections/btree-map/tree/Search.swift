@@ -4,7 +4,9 @@
 
 /// How a key sought compares with a stored one: `compare(sought, stored)`.
 typealias TreeCompare<K> = (K, K) -> Ordering
-typealias BorrowedTreeCompare<Q, K> = (Q, K) -> Ordering
+
+/// How a range bound compares with a stored key after the key is borrowed.
+typealias TreeRangeCompare<Q, K> = (Q, K) -> Ordering
 
 /// Where a search ends: at the pair of the key, or at the edge to go down.
 enum TreeFound<K, V> {
@@ -13,8 +15,8 @@ enum TreeFound<K, V> {
 }
 
 extension TreeNode {
-    func findBorrowedKeyIndex<Q>(
-        _ key: Q, _ compare: BorrowedTreeCompare<Q, K>, _ start: Swift.Int
+    func findBoundIndex<Q>(
+        _ key: Q, _ compare: TreeRangeCompare<Q, K>, _ start: Swift.Int
     ) -> (Swift.Bool, Swift.Int) {
         var index = start
         while index < len {
@@ -25,25 +27,6 @@ extension TreeNode {
             }
         }
         return (false, len)
-    }
-
-    func searchBorrowedNode<Q>(
-        _ key: Q, _ compare: BorrowedTreeCompare<Q, K>
-    ) -> TreeFound<K, V> {
-        let (found, index) = findBorrowedKeyIndex(key, compare, 0)
-        let handle = TreeHandle(node: self, index: index)
-        return found ? .kv(handle) : .edge(handle)
-    }
-
-    func searchBorrowedTree<Q>(
-        _ key: Q, _ compare: BorrowedTreeCompare<Q, K>
-    ) -> TreeFound<K, V> {
-        var current = self
-        while true {
-            let result = current.searchBorrowedNode(key, compare)
-            guard case .edge(let edge) = result, current.edges != nil else { return result }
-            current = current.child(edge.index)
-        }
     }
 
     func findKeyIndex(_ key: K, _ compare: TreeCompare<K>, _ start: Swift.Int) -> (Swift.Bool, Swift.Int) {
@@ -85,30 +68,31 @@ enum SearchBound<K> {
 }
 
 extension TreeNode {
-    func findLowerBoundIndex(_ bound: SearchBound<K>, _ compare: TreeCompare<K>)
-        -> (Swift.Int, SearchBound<K>)
+    func findLowerBoundIndex<Q>(_ bound: SearchBound<Q>, _ compare: TreeRangeCompare<Q, K>)
+        -> (Swift.Int, SearchBound<Q>)
     {
         switch bound {
         case .included(let key):
-            let (found, index) = findKeyIndex(key, compare, 0)
+            let (found, index) = findBoundIndex(key, compare, 0)
             return found ? (index, .allExcluded) : (index, bound)
         case .excluded(let key):
-            let (found, index) = findKeyIndex(key, compare, 0)
+            let (found, index) = findBoundIndex(key, compare, 0)
             return found ? (index + 1, .allIncluded) : (index, bound)
         case .allIncluded: return (0, bound)
         case .allExcluded: return (len, bound)
         }
     }
 
-    func findUpperBoundIndex(_ bound: SearchBound<K>, _ compare: TreeCompare<K>, _ start: Swift.Int)
-        -> (Swift.Int, SearchBound<K>)
+    func findUpperBoundIndex<Q>(
+        _ bound: SearchBound<Q>, _ compare: TreeRangeCompare<Q, K>, _ start: Swift.Int
+    ) -> (Swift.Int, SearchBound<Q>)
     {
         switch bound {
         case .included(let key):
-            let (found, index) = findKeyIndex(key, compare, start)
+            let (found, index) = findBoundIndex(key, compare, start)
             return found ? (index + 1, .allExcluded) : (index, bound)
         case .excluded(let key):
-            let (found, index) = findKeyIndex(key, compare, start)
+            let (found, index) = findBoundIndex(key, compare, start)
             return found ? (index, .allIncluded) : (index, bound)
         case .allIncluded: return (len, bound)
         case .allExcluded: return (start, bound)
@@ -116,7 +100,9 @@ extension TreeNode {
     }
 
     /// The leaf edge a lower bound leads to, as a cursor has it.
-    func lowerBound(_ bound: SearchBound<K>, _ compare: TreeCompare<K>) -> TreeHandle<K, V> {
+    func lowerBound<Q>(
+        _ bound: SearchBound<Q>, _ compare: TreeRangeCompare<Q, K>
+    ) -> TreeHandle<K, V> {
         var current = self
         var remaining = bound
         while true {
@@ -128,8 +114,9 @@ extension TreeNode {
     }
 
     /// The leaf edges before the first and after the last pair in the bounds, or nil for none.
-    func leafEdgesSpanning(_ lower: SearchBound<K>, _ upper: SearchBound<K>, _ compare: TreeCompare<K>)
-        -> (TreeHandle<K, V>, TreeHandle<K, V>)?
+    func leafEdgesSpanning<Q>(
+        _ lower: SearchBound<Q>, _ upper: SearchBound<Q>, _ compare: TreeRangeCompare<Q, K>
+    ) -> (TreeHandle<K, V>, TreeHandle<K, V>)?
     {
         var node = self
         var lowerBound = lower

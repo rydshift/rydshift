@@ -308,6 +308,23 @@ extension BinaryHeap {
             }
             return BinaryHeap(Vec(elements: cloned, growth: value.data.growth), value.le, value.ge, value.lt)
         }
+
+        public static func cloneFrom(
+            _ value: inout BinaryHeap<T>, _ source: BinaryHeap<T>, at location: Location
+        ) {
+            let common = Swift.min(value.data.elements.count, source.data.elements.count)
+            for index in 0..<common {
+                Element.cloneFrom(
+                    &value.data.elements[index], source.data.elements[index], at: location)
+            }
+            if value.data.elements.count > common {
+                value.data.elements.removeLast(value.data.elements.count - common)
+            }
+            for index in common..<source.data.elements.count {
+                value.data.push(Element.clone(
+                    source.data.elements[index], at: StdLocations.current.collections.vecCloneElement))
+            }
+        }
     }
 }
 

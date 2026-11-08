@@ -144,4 +144,45 @@ extension Char {
             return .ok(())
         }
     }
+
+    static func debugCaseMapping(
+        _ value: Elements<Unicode.Scalar>, _ formatter: Formatter, _ name: Str
+    ) throws(Panic) -> FmtResult {
+        let remaining = DynDebug { (inner: Formatter) throws(Panic) in
+            let list = try inner.debugList()
+            for character in value.elements[value.front..<value.back] {
+                try list.entry(DynDebug { (field: Formatter) throws(Panic) in
+                    try Char.Debug.fmt(character, field)
+                })
+            }
+            return try list.finish()
+        }
+        let into = DynDebug { (inner: Formatter) throws(Panic) in
+            try Formatter.debugTuple(inner, Str("IntoIter"), [remaining])
+        }
+        let mapping = DynDebug { (inner: Formatter) throws(Panic) in
+            try Formatter.debugTuple(inner, Str("CaseMappingIter"), [into])
+        }
+        return try Formatter.debugTuple(formatter, name, [mapping])
+    }
+
+    public enum ToUppercaseDebug: DebugWitness {
+        public typealias Value = Elements<Unicode.Scalar>
+
+        public static func fmt(
+            _ value: Value, _ formatter: Formatter
+        ) throws(Panic) -> FmtResult {
+            try Char.debugCaseMapping(value, formatter, Str("ToUppercase"))
+        }
+    }
+
+    public enum ToLowercaseDebug: DebugWitness {
+        public typealias Value = Elements<Unicode.Scalar>
+
+        public static func fmt(
+            _ value: Value, _ formatter: Formatter
+        ) throws(Panic) -> FmtResult {
+            try Char.debugCaseMapping(value, formatter, Str("ToLowercase"))
+        }
+    }
 }

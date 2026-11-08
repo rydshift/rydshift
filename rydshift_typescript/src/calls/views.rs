@@ -26,10 +26,23 @@ impl<'a> TsCodegen<'_, 'a> {
         arguments: &[&Expression],
         span: SpanId,
     ) -> JsExpression<'a> {
+        let Some(value) = self.operands(arguments).into_iter().next() else {
+            return self.rejected(span, "rydshift: a borrow without the value it borrows");
+        };
+        self.view_of(value, view, proof, span)
+    }
+
+    /// `value`, a borrow of `proof`'s `Self`, viewed by the impl `proof` selects: one of the
+    /// standard library's written out, the referent's impl through a reference that forwards to
+    /// it, and any other through its record.
+    fn view_of(
+        &self,
+        value: JsExpression<'a>,
+        view: ViewTrait,
+        proof: &Proof,
+        span: SpanId,
+    ) -> JsExpression<'a> {
         if standard_view(proof) {
-            let Some(value) = self.operands(arguments).into_iter().next() else {
-                return self.rejected(span, "rydshift: a borrow without the value it borrows");
-            };
             return match self.viewed(value, proof, view) {
                 Some(viewed) => viewed,
                 None => self.rejected(
@@ -38,12 +51,32 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
             };
         }
+        let from = &proof.trait_ref.self_ty;
+        if let Type::Reference { pointee, .. } = from
+            && matches!(proof.source, ProofSource::Standard | ProofSource::Builtin)
+            && let Some(forwarded) = proof.nested.iter().find(|nested| {
+                nested.trait_ref.trait_id == proof.trait_ref.trait_id
+                    && nested.trait_ref.self_ty == **pointee
+            })
+        {
+            // A borrow of the reference reads the reference it holds.
+            let referent = if (view.mutable() && self.reference_is_boxed(from))
+                || (!view.mutable()
+                    && matches!(from, Type::Reference { mutable: true, .. })
+                    && self.reference_is_boxed(pointee))
+            {
+                self.js.member(value, ReferenceField::Value.as_str())
+            } else {
+                value
+            };
+            return self.view_of(referent, view, forwarded, span);
+        }
         let Some(record) = self.trait_record(proof, span) else {
             return self.js.undefined();
         };
         self.js.call(
             self.js.member(record, TraitMethod::of_view(view).as_str()),
-            self.operands(arguments),
+            [value],
         )
     }
 

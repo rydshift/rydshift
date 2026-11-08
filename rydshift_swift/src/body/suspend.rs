@@ -109,6 +109,7 @@ impl<'ir> Lowering<'ir, '_> {
             .filter(|param| !param.inout)
             .collect();
         inputs.extend(taken.copies.iter().map(|(_, name, ty)| Param {
+            escaping: true,
             label: None,
             name: name.clone(),
             ty: ty.clone(),
@@ -136,6 +137,7 @@ impl<'ir> Lowering<'ir, '_> {
         // The resumption each step reads is the machine's, which `step` sets for the poll, and
         // so is each flag of what the body owns, which the machine is made with.
         let mut provided = vec![Param {
+            escaping: true,
             label: None,
             name: resumed.clone(),
             ty: Runtime::Resumption.ty(Vec::new()),
@@ -156,6 +158,7 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             };
             provided.push(Param {
+                escaping: true,
                 label: None,
                 name: name.clone(),
                 ty,

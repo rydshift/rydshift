@@ -86,6 +86,18 @@ public protocol UpperExpWitness {
 public protocol CloneWitness {
     associatedtype Value
     static func clone(_ value: Value, at location: Location) -> Value
+    static func cloneFrom(_ value: inout Value, _ source: Value, at location: Location)
+}
+
+extension CloneWitness {
+    /// `Clone::clone_from`'s default replaces the target with a clone of the source.
+    public static func cloneFrom(
+        _ value: inout Value,
+        _ source: Value,
+        at location: Location
+    ) {
+        value = clone(source, at: location)
+    }
 }
 
 /// `PartialEq<Other>` of `Value`.

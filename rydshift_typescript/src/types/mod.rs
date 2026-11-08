@@ -287,7 +287,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.ty_union(vec![js.ty_number(), js.ty_bigint()])
             }
             Type::Int(_) | Type::Float(_) => js.ty_number(),
-            Type::Parameter(param) => js.ty_ref(&self.generic_parameter(param), Vec::new()),
+            Type::Parameter(param) => {
+                let try_fold = self.try_fold.borrow().clone();
+                match try_fold {
+                    Some((result, accumulated)) if result == *param => self
+                        .runtime_type_with_arguments(
+                            RuntimeType::ControlFlow,
+                            vec![
+                                js.ty_ref(&self.generic_parameter(param), Vec::new()),
+                                self.compile_type(&accumulated),
+                            ],
+                        ),
+                    Some(_) | None => js.ty_ref(&self.generic_parameter(param), Vec::new()),
+                }
+            }
             // An associated type of a trait object is what the object fixes it at.
             Type::Projection {
                 trait_ref,

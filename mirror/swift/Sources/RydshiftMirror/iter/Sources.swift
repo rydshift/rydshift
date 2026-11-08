@@ -38,7 +38,7 @@ public final class Elements<Item>: Iter<Item> {
     }
 
     /// The drop: the elements it has not given up, as `vec::IntoIter`'s drops them.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         let left = front..<back
         front = back
         try dropped(left)
@@ -46,31 +46,31 @@ public final class Elements<Item>: Iter<Item> {
 
     var left: Swift.UInt { Swift.UInt(back - front) }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         guard front < back else { return nil }
         defer { front += 1 }
         return elements[front]
     }
 
-    override public func nextBack() throws(Panic) -> Item? {
+    override func nextBackImpl() throws(Panic) -> Item? {
         guard front < back else { return nil }
         back -= 1
         return elements[back]
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint { (left, left) }
-    override public func len() throws(Panic) -> Swift.UInt { left }
-    override public var trustedLen: Swift.Bool { true }
-    override public var access: Access { reading }
-    override public var sideEffects: Swift.Bool { false }
-    override var inPlace: VecBuffer? { buffer }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { (left, left) }
+    override func lenImpl() throws(Panic) -> Swift.UInt { left }
+    override var trustedLenImpl: Swift.Bool { true }
+    override var accessImpl: Access { reading }
+    override var sideEffectsImpl: Swift.Bool { false }
+    override var inPlaceImpl: VecBuffer? { buffer }
 
-    override public func item(at index: Swift.UInt) throws(Panic) -> Item {
+    override func itemImpl(at index: Swift.UInt) throws(Panic) -> Item {
         elements[front + Swift.Int(index)]
     }
 
     /// `advance_by`: the elements passed over, which an owning one drops once it is past them.
-    override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    override func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         let step = Swift.min(count, left)
         let passed = front..<(front + Swift.Int(step))
         front += Swift.Int(step)
@@ -78,7 +78,7 @@ public final class Elements<Item>: Iter<Item> {
         return count - step
     }
 
-    override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         let step = Swift.min(count, left)
         let passed = (back - Swift.Int(step))..<back
         back -= Swift.Int(step)
@@ -145,11 +145,11 @@ public final class FromFn<Item>: Iter<Item> {
     }
 
     /// The drop: the closure, where it owns a value with a destructor.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         if let remaking { try remaking.drop() } else { try dropClosure() }
     }
 
-    override public func next() throws(Panic) -> Item? { try producer() }
+    override func nextImpl() throws(Panic) -> Item? { try producer() }
 }
 
 /// `iter::repeat`: a clone of the value, again and again. Skipping clones nothing, and it has
@@ -172,32 +172,32 @@ public final class Repeat<Item>: Iter<Item> {
         self.reached = reached
     }
 
-    override public func next() throws(Panic) -> Item? { try clone(value) }
-    override public func nextBack() throws(Panic) -> Item? { try clone(value) }
-    override public func sizeHint() throws(Panic) -> SizeHint { (Swift.UInt.max, nil) }
-    override public var trustedLen: Swift.Bool { true }
-    override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { 0 }
-    override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { 0 }
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> Item? { try clone(value) }
-    override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? { try clone(value) }
-    override public func last(at location: Location) throws(Panic) -> Item? { try Panics.raise("iterator is infinite", at: location) }
-    override public func count(at location: Location) throws(Panic) -> Swift.UInt { try Panics.raise("iterator is infinite", at: location) }
+    override func nextImpl() throws(Panic) -> Item? { try clone(value) }
+    override func nextBackImpl() throws(Panic) -> Item? { try clone(value) }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { (Swift.UInt.max, nil) }
+    override var trustedLenImpl: Swift.Bool { true }
+    override func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { 0 }
+    override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { 0 }
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> Item? { try clone(value) }
+    override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Item? { try clone(value) }
+    override func lastImpl(at location: Location) throws(Panic) -> Item? { try Panics.raise("iterator is infinite", at: location) }
+    override func countImpl(at location: Location) throws(Panic) -> Swift.UInt { try Panics.raise("iterator is infinite", at: location) }
 
-    override public func count() throws(Panic) -> Swift.UInt {
+    override func countImpl() throws(Panic) -> Swift.UInt {
         switch reached {
-        case .directly: return try super.count()
+        case .directly: return try super.countImpl()
         case .copied: return try count(at: StdLocations.current.iterators.copiedCountSource)
         }
     }
 
-    override public func last() throws(Panic) -> Item? {
+    override func lastImpl() throws(Panic) -> Item? {
         switch reached {
-        case .directly: return try super.last()
+        case .directly: return try super.lastImpl()
         case .copied: return try last(at: StdLocations.current.iterators.copiedLastSource)
         }
     }
 
-    override public func copied() -> CopiedIter<Item> {
+    override func copiedImpl() -> CopiedIter<Item> {
         CopiedIter(Repeat(value, clone, reached: .copied))
     }
 
@@ -234,7 +234,7 @@ public final class RepeatN<Item>: Iter<Item> {
         return held
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         guard let held = value else { return nil }
         if remaining > 1 {
             let copy = try clone(held)
@@ -244,12 +244,12 @@ public final class RepeatN<Item>: Iter<Item> {
         return taken()
     }
 
-    override public func nextBack() throws(Panic) -> Item? { try next() }
-    override public func sizeHint() throws(Panic) -> SizeHint { (remaining, remaining) }
-    override public func len() throws(Panic) -> Swift.UInt { remaining }
-    override public var trustedLen: Swift.Bool { true }
+    override func nextBackImpl() throws(Panic) -> Item? { try next() }
+    override func sizeHintImpl() throws(Panic) -> SizeHint { (remaining, remaining) }
+    override func lenImpl() throws(Panic) -> Swift.UInt { remaining }
+    override var trustedLenImpl: Swift.Bool { true }
 
-    override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    override func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         guard value != nil else { return count }
         if count < remaining {
             remaining -= count
@@ -261,26 +261,26 @@ public final class RepeatN<Item>: Iter<Item> {
     }
 
     /// The drop: the value, while it still holds it.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         if let left = taken() { try discard(left) }
     }
 
-    override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { try advanceBy(count) }
-    override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? { try nth(index) }
-    override public func last() throws(Panic) -> Item? { taken() }
-    override public func count() throws(Panic) -> Swift.UInt {
+    override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { try advanceBy(count) }
+    override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> Item? { try nth(index) }
+    override func lastImpl() throws(Panic) -> Item? { taken() }
+    override func countImpl() throws(Panic) -> Swift.UInt {
         let counted = remaining
         if let left = taken() { try discard(left) }
         return counted
     }
 
-    override public func rfold<Accumulated>(
+    override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         try fold(initial, folder)
     }
 
-    override public func tryRfold<Accumulated, Stop>(
+    override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try tryFold(initial, folder)
@@ -306,19 +306,19 @@ public final class Successors<Item>: Iter<Item> {
         self.remaking = remaking
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         guard let current = pending else { return nil }
         pending = nil
         pending = try successor(current)
         return current
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         pending == nil ? (0, 0) : (1, nil)
     }
 
     /// The drop: the value it holds, then the closure, as its Rust type's fields drop.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         let left = pending
         pending = nil
         try Panics.withCleanup({ () throws(Panic) in if let left { try discard(left) } }) { () throws(Panic) in
@@ -382,19 +382,19 @@ public final class Listed<Item>: Iter<Item> {
         back = items.count
     }
 
-    override public func next() throws(Panic) -> Item? {
+    override func nextImpl() throws(Panic) -> Item? {
         guard front < back else { return nil }
         defer { front += 1 }
         return items[front]
     }
 
-    override public func nextBack() throws(Panic) -> Item? {
+    override func nextBackImpl() throws(Panic) -> Item? {
         guard front < back else { return nil }
         back -= 1
         return items[back]
     }
 
-    override public func sizeHint() throws(Panic) -> SizeHint {
+    override func sizeHintImpl() throws(Panic) -> SizeHint {
         guard counted else { return (0, nil) }
         let left = Swift.UInt(back - front)
         return (left, left)
@@ -402,7 +402,7 @@ public final class Listed<Item>: Iter<Item> {
 
     /// The drop of what a hash table gives up: the items it still holds, in order, the rest
     /// undropped once one panics, as hashbrown's `RawIntoIter` drops them.
-    override public func drop() throws(Panic) {
+    override func dropImpl() throws(Panic) {
         let left = items[front..<back]
         front = back
         for item in left { try discard(item) }

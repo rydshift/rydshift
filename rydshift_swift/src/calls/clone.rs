@@ -93,11 +93,6 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if !self.module.clones_from_by_default(proof) {
-            return self
-                .module
-                .unsupported(Some(span), "`clone_from` of this type");
-        }
         let [target, source] = arguments else {
             self.module.error(
                 span,
@@ -120,7 +115,7 @@ impl<'ir> Lowering<'ir, '_> {
         let object = mutable_reference_is_object(pointee);
         // These take what replaces them in place; a deque's own `clone_from` keeps where its
         // ring starts, which a clone does not.
-        if object
+        let object_uses_witness = object
             && !matches!(
                 **pointee,
                 Type::Std(
@@ -133,11 +128,17 @@ impl<'ir> Lowering<'ir, '_> {
                         | StdType::BTreeSet,
                     _
                 )
-            )
-        {
-            return self
-                .module
-                .unsupported(Some(span), "`clone_from` of this type");
+            );
+        if !self.module.clones_from_by_default(proof) || object_uses_witness {
+            let witness = self.witness(proof, span)?;
+            let values = self.operands([target, source].into_iter(), out)?;
+            let called = witness.member("cloneFrom").call(values).tried();
+            let called = match caller {
+                Some(caller) => self.hand_runtime_caller(called, caller, span)?,
+                None => called,
+            };
+            out.push(Statement::Expression(called));
+            return Some(SwiftExpression::Tuple(Vec::new()));
         }
         let witness = self.witness(proof, span)?;
         let mut values = self
@@ -315,7 +316,7 @@ impl SwiftCodegen<'_> {
     /// Whether `clone_from` by the impl `proof` selects is its default, `*self = source.clone()`:
     /// an impl of the crate's that writes none, or the standard library's of a type it holds
     /// nothing of the crate's in, whose own `clone_from` does nothing a program can tell apart.
-    fn clones_from_by_default(&self, proof: &Proof) -> bool {
+    pub(crate) fn clones_from_by_default(&self, proof: &Proof) -> bool {
         match &proof.source {
             ProofSource::Local(symbol) => {
                 let context = self.context;

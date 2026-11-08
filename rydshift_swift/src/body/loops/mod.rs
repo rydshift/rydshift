@@ -3,9 +3,10 @@
 //! a loop over what its impl's `next` gives. One over values with a destructor owns them
 //! (`owned.rs`).
 
+mod crate_iterators;
 mod owned;
 
-use rydshift_ir::call::{CallItem, Proof, ProofSource, StdTraitMethodName, TraitMethodId};
+use rydshift_ir::call::{CallItem, Proof, StdTraitMethodName, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::collection::CollectionKind;
@@ -176,6 +177,11 @@ impl<'ir> Lowering<'ir, '_> {
                 let value = self.value(iterable, out)?;
                 Some(Iterated::Elements(elements(value, &iterable.ty)))
             }
+            // A boxed slice, given up or borrowed, gives its elements as an array does.
+            (_, ty) if boxed_slice(ty.peel_references()) => {
+                let value = self.value(iterable, out)?;
+                Some(Iterated::Elements(value.member("value")))
+            }
             (
                 _,
                 Type::Reference {
@@ -214,16 +220,21 @@ impl<'ir> Lowering<'ir, '_> {
                 let vector = self.spill(value, out);
                 Some(Iterated::Places(vector))
             }
-            // An iterator of the runtime's, an option's, a collection's, a channel's receiver's,
-            // the places of an array a `&mut` lends, and what an iterator of the crate's gives
-            // through an adapter, are stepped by the runtime.
+            // An iterator of the runtime's or a box of one, an option's, a collection's, a
+            // channel's receiver's, the places of an array or a slice a `&mut` lends, and what an
+            // iterator of the crate's gives through an adapter, are stepped by the runtime.
             (_, ty)
                 if yielded(ty.peel_references()).is_some()
+                    || matches!(ty.peel_references(), Type::Std(StdType::Box, held)
+                        if held.first().and_then(yielded).is_some())
                     || CollectionKind::of(ty).is_some()
                     || matches!(ty.peel_references(), Type::Std(StdType::Receiver, _))
-                    || matches!(ty.peel_references(), Type::Std(StdType::Option, _))
+                    || matches!(
+                        ty.peel_references(),
+                        Type::Std(StdType::Option | StdType::Result, _)
+                    )
                     || matches!(ty, Type::Reference { mutable: true, pointee }
-                        if matches!(**pointee, Type::Array { .. })) =>
+                        if matches!(**pointee, Type::Array { .. } | Type::Slice(_))) =>
             {
                 let value = self.value(iterable, out)?;
                 let iterator = self.iterator_of(value, ty, &[], span)?;
@@ -232,62 +243,6 @@ impl<'ir> Lowering<'ir, '_> {
             _ => self
                 .module
                 .unsupported(Some(span), "a `for` loop over this iterable"),
-        }
-    }
-
-    /// The loop over the iterator of the crate's `taken`, which `proof` says how to step.
-    fn crate_iterator(
-        &mut self,
-        proof: &'ir Proof,
-        taken: &'ir Expression,
-        out: &mut Vec<Statement>,
-    ) -> Option<Iterated<'ir>> {
-        let span = taken.span;
-        match (&proof.source, &taken.ty) {
-            (ProofSource::Local(_), Type::Adt(..))
-            | (ProofSource::EnclosingBound { .. }, Type::Parameter(_))
-            // What the `into_iter` of an `IntoIterator` a bound hands in makes is stepped by the
-            // impl of `Iterator` its witness names.
-            | (ProofSource::AssociatedTypeBound { .. }, Type::Projection { .. }) => {
-                let value = self.value(taken, out)?;
-                let name = self.fresh("iterator");
-                let ty = self.ty(&taken.ty, span)?;
-                out.push(Statement::Var {
-                    name: name.clone(),
-                    ty: Some(ty),
-                    value: Some(value),
-                });
-                Some(Iterated::Next {
-                    proof,
-                    place: Place::Owned(SwiftExpression::Name(name)),
-                })
-            }
-            // `&mut I` steps the `I` it borrows, by the impl of `I` the proof holds.
-            (
-                ProofSource::Standard,
-                Type::Reference {
-                    mutable: true,
-                    pointee,
-                },
-            ) if matches!(**pointee, Type::Adt(..)) => {
-                let Some(inner) = proof
-                    .nested
-                    .first()
-                    .filter(|inner| matches!(inner.source, ProofSource::Local(_)))
-                else {
-                    return self
-                        .module
-                        .unsupported(Some(span), "a `for` loop over this iterator");
-                };
-                let reference = self.value(taken, out)?;
-                Some(Iterated::Next {
-                    proof: inner,
-                    place: Place::Borrowed(reference),
-                })
-            }
-            _ => self
-                .module
-                .unsupported(Some(span), "a `for` loop over this iterator"),
         }
     }
 
@@ -447,4 +402,9 @@ fn assign(variable: &str, value: SwiftExpression) -> Statement {
         target: SwiftExpression::Name(variable.to_owned()),
         value,
     }
+}
+
+/// Whether `ty` is a box of a slice, which Swift holds as a box of its elements.
+fn boxed_slice(ty: &Type) -> bool {
+    matches!(ty, Type::Std(StdType::Box, held) if matches!(held.first(), Some(Type::Slice(_))))
 }

@@ -186,6 +186,8 @@ pub enum StdType {
     TryFromCharError,
     /// `char::CharTryFromError`: a `u32` that is no `char`.
     CharTryFromError,
+    /// `char::TryFromCharError`: a `char` that does not fit an integer.
+    TryFromCharError,
     Duration,
     ParseFloatError,
     ParseBoolError,

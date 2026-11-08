@@ -347,6 +347,7 @@ impl SwiftCodegen<'_> {
         }
         statements.extend(drop_each(drops));
         let mut params = vec![Param {
+            escaping: true,
             label: None,
             name: "value".to_owned(),
             ty: self_type,
@@ -377,6 +378,7 @@ impl SwiftCodegen<'_> {
             generics.push(generic);
             requirements.push(requirement);
             params.push(Param {
+                escaping: true,
                 label: None,
                 name: name.clone(),
                 ty: SwiftType::Metatype(Box::new(drop_glue_parameter(param))),
@@ -420,6 +422,7 @@ impl SwiftCodegen<'_> {
             is_static: true,
             generics: Vec::new(),
             params: vec![Param {
+                escaping: true,
                 label: None,
                 name: "value".to_owned(),
                 ty: SwiftType::Conforming,

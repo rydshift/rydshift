@@ -98,6 +98,9 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let label = match borrowed {
             Type::Std(StdType::Vec, _) => "vector",
+            Type::Std(StdType::Box, held) if matches!(held.first(), Some(Type::Slice(_))) => {
+                "boxed"
+            }
             Type::Array { .. } => "array",
             Type::Slice(_) => return Some(lent),
             Type::Std(..)

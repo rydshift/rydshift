@@ -117,15 +117,6 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        // Rust drops each entry once it is written, and what made them once they end.
-        for ty in call.type_arguments.iter().chain([&entries.ty]) {
-            if self.module.has_glue(ty, span)? {
-                return self.module.unsupported(
-                    Some(span),
-                    "the entries of a `Debug` builder that drop a value with a destructor",
-                );
-            }
-        }
         // The `Debug` of each part of an entry, in the order the call proves them.
         let shows: Vec<&Proof> = call
             .proofs

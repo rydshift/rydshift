@@ -1,8 +1,9 @@
 //! `join` of a slice, by the impl of `Join` its parts and separator select: text joined by text
-//! into a `String`, and vectors or slices joined by an element or a slice into a `Vec`.
+//! into a `String`, and values borrowing slices joined by an element or a slice into a `Vec`.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -29,17 +30,54 @@ impl<'ir> Lowering<'ir, '_> {
         };
         if is_text(part) {
             if !is_shared(&separator.ty, &Type::Str) {
-                return self
-                    .module
-                    .unsupported(Some(span), "`join` of text by a separator of this type");
+                self.module.error(
+                    span,
+                    "rydshift: resolved text joining has a separator other than `&str`",
+                );
+                return None;
             }
             let values = self.operands(arguments.iter(), out)?;
             return Some(Runtime::Str.value().member("join").call(values).tried());
         }
-        let Some(element) = elements_of(part) else {
-            return self
-                .module
-                .unsupported(Some(span), "`join` of parts of this type");
+        let borrowing = proof_of(&call.proofs, StdTrait::View(ViewTrait::Borrow));
+        let borrowed = borrowing.and_then(|proof| proof.trait_ref.arguments.first());
+        if borrowed == Some(&Type::Str) {
+            if !is_shared(&separator.ty, &Type::Str) {
+                self.module.error(
+                    span,
+                    "rydshift: resolved text joining has a separator other than `&str`",
+                );
+                return None;
+            }
+            let Some(borrowing) = borrowing else {
+                self.module.error(
+                    span,
+                    "rydshift: text joining without its `Borrow<str>` impl",
+                );
+                return None;
+            };
+            let mut values = self.operands(arguments.iter(), out)?;
+            values.push(SwiftExpression::Metatype(
+                self.module.witness_type(borrowing, span)?,
+            ));
+            return Some(
+                Runtime::Str
+                    .value()
+                    .member("joinBorrowed")
+                    .call(values)
+                    .tried(),
+            );
+        }
+        let (element, borrowed_parts) = match (elements_of(part), borrowed) {
+            (Some(element), _) => (element, false),
+            (None, Some(Type::Slice(element))) => (element.as_ref(), true),
+            (None, Some(_) | None) => {
+                self.module.error(
+                    span,
+                    "rydshift: resolved slice joining has parts that do not borrow text or a slice",
+                );
+                return None;
+            }
         };
         // An element is joined by itself, and a slice by its elements.
         let name = if is_shared(&separator.ty, element) {
@@ -47,17 +85,12 @@ impl<'ir> Lowering<'ir, '_> {
         } else if is_shared(&separator.ty, &Type::Slice(Box::new(element.clone()))) {
             "joinSlice"
         } else {
-            return self
-                .module
-                .unsupported(Some(span), "`join` by a separator of this type");
-        };
-        // What was cloned is dropped as a clone panics, which the runtime does not do.
-        if self.module.has_glue(element, span)? {
-            return self.module.unsupported(
-                Some(span),
-                "`join` of elements with a destructor into a vector",
+            self.module.error(
+                span,
+                "rydshift: resolved slice joining has a separator of the wrong type",
             );
-        }
+            return None;
+        };
         let Some(proof) = proof_of(&call.proofs, StdTrait::Clone) else {
             self.module
                 .error(span, "rydshift: `join` without the `Clone` it clones by");
@@ -66,8 +99,28 @@ impl<'ir> Lowering<'ir, '_> {
         let witness = self.module.witness_type(proof, span)?;
         let slices = Runtime::Slices.ty(vec![self.ty(part, span)?]);
         let mut values = self.operands(arguments.iter(), out)?;
+        let name = if borrowed_parts {
+            let Some(borrowing) = borrowing else {
+                self.module.error(
+                    span,
+                    "rydshift: slice joining without its `Borrow<[T]>` impl",
+                );
+                return None;
+            };
+            values.push(SwiftExpression::Metatype(
+                self.module.witness_type(borrowing, span)?,
+            ));
+            if name == "join" {
+                "joinBorrowed"
+            } else {
+                "joinBorrowedSlice"
+            }
+        } else {
+            name
+        };
         values.push(SwiftExpression::Metatype(witness));
         values.push(self.vec_growth(call.layouts, span)?);
+        values.extend(self.glue_drop(element, span)?);
         Some(
             SwiftExpression::TypeName(slices)
                 .member(name)
@@ -87,7 +140,7 @@ fn is_shared(ty: &Type, pointee: &Type) -> bool {
     matches!(ty, Type::Reference { mutable: false, pointee: referred } if **referred == *pointee)
 }
 
-/// The elements of a vector or a slice a slice of it is joined into a `Vec` from.
+/// The elements of a vector, array or slice a slice of it is joined into a `Vec` from.
 fn elements_of(part: &Type) -> Option<&Type> {
     if let Type::Std(StdType::Vec, arguments) = part {
         return arguments.first();
@@ -98,6 +151,9 @@ fn elements_of(part: &Type) -> Option<&Type> {
     } = part
         && let Type::Slice(element) = pointee.as_ref()
     {
+        return Some(element.as_ref());
+    }
+    if let Type::Array { element, .. } = part {
         return Some(element.as_ref());
     }
     None

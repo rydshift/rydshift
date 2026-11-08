@@ -28,11 +28,20 @@ import Testing
 }
 
 @Test(.stdLocations) func spliceGivesUpTheRangeAndPutsTheReplacementsIn() throws {
-    let values = Vec(elements: [Int32(1), 2, 3, 4])
-    let removed = try values.splice(RustRange<Swift.UInt>(1, 3), [7, 8, 9])
+    let values = Vec(elements: [Int32(1), 2, 3, 4], growth: VecGrowth(size: 4, align: 4))
+    let removed = try values.splice(RustRange<Swift.UInt>(1, 3), { () throws(Panic) -> Iter<Int32> in
+        Elements([7, 8, 9], .sequential)
+    })
     #expect(try taken(removed) == [2, 3])
+    #expect(values.elements == [1, 4])
+    try removed.drop()
     #expect(values.elements == [1, 7, 8, 9, 4])
-    #expect(panicMessage { () throws(Panic) in _ = try values.splice(RustRange<Swift.UInt>(4, 9), []) } != nil)
+    #expect(values.capacity == 8)
+    #expect(panicMessage { () throws(Panic) in
+        _ = try values.splice(RustRange<Swift.UInt>(4, 9), { () throws(Panic) -> Iter<Int32> in
+            Elements([], .sequential)
+        })
+    } != nil)
 }
 
 /// Each chunk as an array Swift compares.
@@ -67,9 +76,74 @@ enum FragileClone: CloneWitness {
     }
 }
 
+enum ChangedClone: CloneWitness {
+    typealias Value = Int32
+
+    static func clone(_ value: Int32, at location: Location) throws(Panic) -> Int32 {
+        value + 100
+    }
+
+    static func cloneFrom(
+        _ value: inout Int32, _ source: Int32, at location: Location
+    ) throws(Panic) {
+        value = source + 10
+    }
+}
+
+@Test(.stdLocations) func fillUsesCloneFromUntilTheLastElement() throws {
+    let defaulted = Vec(elements: [Int32(1), 2, 3])
+    try MutSlice(vector: defaulted).fillCloned(5, Integer<Int32>.Clone.self)
+    #expect(defaulted.elements == [5, 5, 5])
+
+    let changed = Vec(elements: [Int32(1), 2, 3])
+    try MutSlice(vector: changed).fillFrom(5, ChangedClone.self)
+    #expect(changed.elements == [15, 15, 5])
+
+    var dropped: [Int32] = []
+    let empty = Vec<Int32>()
+    try MutSlice(vector: empty).fillCloned(7, Integer<Int32>.Clone.self) {
+        (value: Int32) throws(Panic) in dropped.append(value)
+    }
+    #expect(dropped == [7])
+
+    let failing = Vec(elements: [Int32(1), 2])
+    let message = panicMessage { () throws(Panic) in
+        try MutSlice(vector: failing).fillCloned(3, FragileClone.self) {
+            (value: Int32) throws(Panic) in dropped.append(value)
+        }
+    }
+    #expect(message == "clone of 3")
+    #expect(failing.elements == [1, 2])
+    #expect(dropped == [7, 3])
+}
+
+@Test(.stdLocations) func mutableGetAndCloneFromSliceKeepTheirViewsAndCloneOrder() throws {
+    let values = Vec(elements: [Int32(1), 2, 3, 4])
+    let slice = MutSlice(vector: values)
+    let middle = try #require(slice.getRange(1, 3))
+    middle[0] = 8
+    #expect(values.elements == [1, 8, 3, 4])
+    #expect(slice.getRange(3, 2) == nil)
+    #expect(slice.getThrough(0, 4) == nil)
+
+    try middle.cloneFromSlice([5, 6], ChangedClone.self, at: testPanicLocation)
+    #expect(values.elements == [1, 15, 16, 4])
+    try middle.cloneFromSliceCloned([7, 9], Integer<Int32>.Clone.self, at: testPanicLocation)
+    #expect(values.elements == [1, 7, 9, 4])
+    #expect(
+        panicMessage {
+            () throws(Panic) in
+            try middle.cloneFromSlice([1], ChangedClone.self, at: testPanicLocation)
+        } == "destination and source slices have different lengths")
+}
+
 @Test(.stdLocations) func concatClonesEachPartAndDropsTheClonesAsOnePanics() throws {
     let parts: ArraySlice<Vec<Int32>> = [Vec(elements: [1]), Vec(elements: [2, 4])]
     #expect(try Slices<Vec<Int32>>.concat(parts, Integer<Int32>.Clone.self, .unknown).elements == [1, 2, 4])
+    #expect(
+        try Slices<Vec<Int32>>.concatBorrowed(
+            parts, Vec<Int32>.AsSlice.self, Integer<Int32>.Clone.self, .unknown
+        ).elements == [1, 2, 4])
     let failing: ArraySlice<[Int32]> = [[1], [2, 3]]
     var dropped: [Int32] = []
     let message = panicMessage { () throws(Panic) in

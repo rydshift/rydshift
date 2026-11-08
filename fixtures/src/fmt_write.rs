@@ -4,6 +4,34 @@
 //! through `&mut`, plus the standard impls for `String` and a mutable writer reference.
 
 use std::fmt::{self, Write};
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+static ENTRY_DROPS: AtomicUsize = AtomicUsize::new(0);
+
+struct Entry(&'static str);
+
+impl fmt::Debug for Entry {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str(self.0)
+    }
+}
+
+impl Drop for Entry {
+    fn drop(&mut self) {
+        ENTRY_DROPS.fetch_add(1, Ordering::Relaxed);
+    }
+}
+
+struct OwnedEntries;
+
+impl fmt::Debug for OwnedEntries {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_list()
+            .entries([Entry("first"), Entry("second")])
+            .finish()
+    }
+}
 
 #[derive(Default)]
 struct Pieces {
@@ -74,4 +102,6 @@ pub fn main() {
     println!("string {:?}", emit(&mut text));
     println!("string reference {:?}", through_reference(&mut text));
     println!("string text {text:?}");
+    println!("owned entries {OwnedEntries:?}");
+    println!("entry drops {}", ENTRY_DROPS.load(Ordering::Relaxed));
 }

@@ -100,12 +100,22 @@ public final class DebugMap {
     public func entries<Key: DebugWitness, Value: DebugWitness>(
         _ items: Iter<(Key.Value, Value.Value)>, _ key: Key.Type, _ value: Value.Type
     ) -> DebugMap {
-        while let item = items.next() {
-            entry(
-                DynDebug { (inner: Formatter) -> FmtResult in Key.fmt(item.0, inner) },
-                DynDebug { (inner: Formatter) -> FmtResult in Value.fmt(item.1, inner) })
+        let result = items.owning { () -> DebugMap in
+            while let item = items.next() {
+                _ = items.discarding(item) { () in
+                    entry(
+                        DynDebug { (inner: Formatter) -> FmtResult in
+                            Key.fmt(item.0, inner)
+                        },
+                        DynDebug { (inner: Formatter) -> FmtResult in
+                            Value.fmt(item.1, inner)
+                        })
+                }
+            }
+            return self
         }
-        return self
+        items.drop()
+        return result
     }
 
     /// `finish_non_exhaustive`: `..` where the entries end.

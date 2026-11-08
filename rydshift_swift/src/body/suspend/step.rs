@@ -173,6 +173,7 @@ pub(super) fn machine_step(
         is_static: false,
         generics: Vec::new(),
         params: vec![Param {
+            escaping: true,
             label: None,
             name: names.resumption.clone(),
             ty: Runtime::Resumption.ty(Vec::new()),

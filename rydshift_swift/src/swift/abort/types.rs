@@ -8,6 +8,7 @@ pub(super) fn params(taken: Vec<Param>) -> Vec<Param> {
     taken
         .into_iter()
         .map(|param| Param {
+            escaping: true,
             ty: ty(param.ty),
             ..param
         })

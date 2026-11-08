@@ -57,6 +57,7 @@ export interface SlicesLocations {
 	readonly slicePartialCompareElement: Location;
 	readonly sliceIsSortedCompare: Location;
 	readonly sliceExtendFromSliceClone: Location;
+	readonly sliceFillCloneFrom: Location;
 	readonly sliceJoinSeparatorClone: Location;
 	readonly sliceSortCompare: Location;
 	readonly sliceSortByKeyCompare: Location;
@@ -286,6 +287,7 @@ export interface LibraryLocations {
 	readonly trySendErrorCloneValue: Location;
 	readonly trySendErrorEqValue: Location;
 	readonly boxCloneValue: Location;
+	readonly boxFromSliceElement: Location;
 	readonly boxEqValue: Location;
 	readonly boxPartialCmpValue: Location;
 	readonly boxLtValue: Location;

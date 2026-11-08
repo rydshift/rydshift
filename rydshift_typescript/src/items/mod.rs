@@ -242,16 +242,61 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.decided().bounds == Bounds::Unchecked
     }
 
-    fn function(&self, function: &'ir Function, parent: Option<&Generics>) -> JsFunction<'a> {
-        self.within_item(function.symbol, || self.function_code(function, parent))
+    fn function(
+        &self,
+        function: &'ir Function,
+        parent: Option<&Generics>,
+        located_callables: bool,
+    ) -> JsFunction<'a> {
+        self.within_item(function.symbol, || {
+            self.function_code(function, parent, located_callables)
+        })
     }
 
-    fn function_code(&self, function: &'ir Function, parent: Option<&Generics>) -> JsFunction<'a> {
+    fn function_code(
+        &self,
+        function: &'ir Function,
+        parent: Option<&Generics>,
+        located_callables: bool,
+    ) -> JsFunction<'a> {
         self.start_function_names();
+        self.located_callable_parameters.set(located_callables);
         let (parameters, function_body) = match &function.code {
             Code::Body { params, body } => (params, body),
             Code::Island(island) => return self.island_binding(function, island),
         };
+        let is_try_fold = self
+            .krate
+            .symbols
+            .get(function.symbol)
+            .is_some_and(|symbol| symbol.name == "try_fold");
+        let try_fold = if is_try_fold {
+            match &function.output {
+                Type::Parameter(result) => parameters
+                    .get(1)
+                    .map(|initial| (result.clone(), initial.ty.clone())),
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Projection { .. }
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Host(_)
+                | Type::Adt(_, _)
+                | Type::Std(_, _) => None,
+            }
+        } else {
+            None
+        };
+        self.try_fold.replace(try_fold);
         // A const parameter is bound under its own name, which no temporary may take.
         for param in parent
             .into_iter()
@@ -414,7 +459,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         } else {
             Visibility::Local
         };
-        let generated = self.function(function, None);
+        let generated = self.function(function, None, true);
         let promised = self
             .naming
             .promised
@@ -433,6 +478,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         &self,
         function: &'ir Function,
         generics: &Generics,
+        located_callables: bool,
     ) -> Option<Statement<'a>> {
         let name = self.naming.symbols.get(&function.symbol)?;
         Some(self.js.function_decl(
@@ -442,7 +488,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             } else {
                 Visibility::Local
             },
-            self.function(function, Some(generics)),
+            self.function(function, Some(generics), located_callables),
         ))
     }
 }

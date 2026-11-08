@@ -126,7 +126,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let overrides = IteratorOverride::ALL
             .into_iter()
             .filter_map(|overridden| {
-                let function = method(overridden.as_str())?;
+                let rust_name = if overridden == IteratorOverride::TryFold {
+                    "try_fold"
+                } else {
+                    overridden.as_str()
+                };
+                let function = method(rust_name)?;
                 let iterator = RecordParameter::Iterator.as_str();
                 let index = RecordParameter::Index.as_str();
                 let mut params = vec![JsParam {
@@ -146,6 +151,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                     IteratorOverride::Fold => {
                         return Some(self.own_fold_member(
+                            params,
+                            arguments,
+                            callee(function),
+                            &instantiate_type(&item_type.ty, &bound.type_arguments),
+                        ));
+                    }
+                    IteratorOverride::TryFold => {
+                        return Some(self.own_try_fold_member(
                             params,
                             arguments,
                             callee(function),
@@ -280,6 +293,72 @@ impl<'a> TsCodegen<'_, 'a> {
                 }],
                 params,
                 Some(accumulated()),
+                call,
+            ),
+        )
+    }
+
+    /// `tryFold<A, B>(iterator, initial, folder)` of a record: the impl's own `try_fold`.
+    fn own_try_fold_member(
+        &self,
+        mut params: Vec<JsParam<'a>>,
+        mut arguments: Vec<JsExpression<'a>>,
+        callee: JsExpression<'a>,
+        item: &Type,
+    ) -> (String, JsExpression<'a>) {
+        let accumulated = "Accumulated";
+        let stop = "Stop";
+        let accumulated_type = || self.js.ty_ref(accumulated, Vec::new());
+        let stop_type = || self.js.ty_ref(stop, Vec::new());
+        let flow = || {
+            self.runtime_type_with_arguments(
+                crate::runtime::RuntimeType::ControlFlow,
+                vec![stop_type(), accumulated_type()],
+            )
+        };
+        let folder = self.js.ty_function(
+            vec![
+                JsParam {
+                    name: "accumulated".to_string(),
+                    ty: Some(accumulated_type()),
+                    optional: false,
+                },
+                JsParam {
+                    name: RecordParameter::Value.as_str().to_string(),
+                    ty: Some(self.compile_type(item)),
+                    optional: false,
+                },
+            ],
+            flow(),
+        );
+        params.push(JsParam {
+            name: "initial".to_string(),
+            ty: Some(accumulated_type()),
+            optional: false,
+        });
+        params.push(JsParam {
+            name: "folder".to_string(),
+            ty: Some(folder),
+            optional: false,
+        });
+        arguments.push(self.js.ident("initial"));
+        arguments.push(self.js.ident("folder"));
+        let call = self.js.call(callee, arguments);
+        (
+            IteratorOverride::TryFold.as_str().to_string(),
+            self.js.constrained_arrow_expr(
+                vec![
+                    TypeParam {
+                        name: accumulated.to_string(),
+                        constraint: None,
+                    },
+                    TypeParam {
+                        name: stop.to_string(),
+                        constraint: None,
+                    },
+                ],
+                params,
+                Some(flow()),
                 call,
             ),
         )

@@ -1,5 +1,5 @@
-//! `VecDeque`: each method the runtime's. One that drops elements is handed their drop, where
-//! they have glue.
+//! `VecDeque`: each method the runtime's, including its contiguous mutable view. One that drops
+//! elements is handed their drop, where they have glue.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -107,7 +107,11 @@ impl<'ir> Lowering<'ir, '_> {
             CollectionOperation::Drain => {
                 let range = arguments.get(1).map(|range| &range.ty);
                 if !range.is_some_and(slice_bounds) {
-                    return self.module.unsupported(Some(span), "a drain by this range");
+                    self.module.error(
+                        span,
+                        "rydshift: a resolved deque drain range was not normalized to slice bounds",
+                    );
+                    return None;
                 }
                 let drained = called("drain", values.collect()).tried();
                 match element {
@@ -119,6 +123,7 @@ impl<'ir> Lowering<'ir, '_> {
             CollectionOperation::Append => called("append", values.collect()).tried(),
             CollectionOperation::RotateLeft => called("rotateLeft", values.collect()).tried(),
             CollectionOperation::RotateRight => called("rotateRight", values.collect()).tried(),
+            CollectionOperation::MakeContiguous => called("makeContiguous", Vec::new()),
             CollectionOperation::Contains => {
                 let Some(proof) = call.proofs.first() else {
                     self.module
@@ -171,17 +176,19 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionOperation::LastKeyValue
             | CollectionOperation::PopFirst
             | CollectionOperation::PopLast
-            | CollectionOperation::MakeContiguous
             | CollectionOperation::Push
             | CollectionOperation::Pop
             | CollectionOperation::Peek
             | CollectionOperation::PeekMut
             | CollectionOperation::IntoSortedVec
             | CollectionOperation::IntoVec => {
-                return self.module.unsupported(
-                    Some(span),
-                    &format!("the standard library's `VecDeque::{operation:?}`"),
+                self.module.error(
+                    span,
+                    format!(
+                        "rydshift: the resolver handed VecDeque lowering an unrelated `{operation:?}` operation"
+                    ),
                 );
+                return None;
             }
         };
         self.dropping_owned_after_made(made, owned, output, span)
@@ -242,10 +249,13 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionFunction::AssertUnwindSafeNew
             | CollectionFunction::PeekMutPop
             | CollectionFunction::PeekMutRefresh => {
-                return self.module.unsupported(
-                    Some(span),
-                    &format!("the standard library's `{function:?}`"),
+                self.module.error(
+                    span,
+                    format!(
+                        "rydshift: the resolver handed VecDeque lowering an unrelated `{function:?}` function"
+                    ),
                 );
+                return None;
             }
         };
         self.dropping_owned_after_made(made, owned, output, span)

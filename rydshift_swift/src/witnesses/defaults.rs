@@ -145,6 +145,18 @@ impl SwiftCodegen<'_> {
                 }
                 runtime_type(Runtime::TupleDefault, witnesses)
             }
+            Type::Tuple(fields) if fields.len() == 1 => {
+                let Some(inner) = proof.nested.first() else {
+                    self.error(
+                        span,
+                        "rydshift: an impl of a generic type without its parameter's",
+                    );
+                    return None;
+                };
+                let witness = self.witness_type(inner, span)?;
+                self.swift_type(ty, Some(span))?
+                    .member("Default", vec![witness])
+            }
             Type::Never
             | Type::Str
             | Type::Reference { .. }

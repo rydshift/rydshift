@@ -1,5 +1,7 @@
 //! Option and Result calls dispatched from the standard-call entry point.
 
+mod deref;
+
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
@@ -10,12 +12,9 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::calls::option_result::option_result_method;
-use super::super::calls::string_objects::STRING_TEXT;
-use super::super::js::Param as JsParam;
 use super::super::place::may_be_nullish;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::option_result::OptionResultMethod;
-use super::super::runtime::ordering::TraitMethod;
-use super::super::runtime::{RuntimeType, RuntimeValue};
 use super::super::types::boxed_mutable_reference;
 
 /// `bool::then` in the runtime's `Option` namespace.
@@ -62,6 +61,9 @@ impl<'a> TsCodegen<'_, 'a> {
             js.bool(part.is_some_and(|held| boxed_mutable_reference(held, self.index)))
         };
         match function {
+            OptionResultFunction::TryFromOutput => {
+                self.rejected(span, "rydshift: `Try::from_output` without one value")
+            }
             function @ (OptionResultFunction::OptionInsert
             | OptionResultFunction::OptionGetOrInsert
             | OptionResultFunction::OptionIterMut
@@ -246,52 +248,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
                 values,
             ),
-            // A type of the crate is dereferenced through its own `Deref`; any other is the
-            // value it dereferences to.
-            OptionResultFunction::OptionAsDeref => match impls.first() {
-                Some(proof) => {
-                    // Through the impl's record, which holds what its bounds hand it.
-                    let Some(record) = self.trait_record(proof, span) else {
-                        return self
-                            .rejected(span, "rydshift: the selected `Deref` impl is unavailable");
-                    };
-                    let held = self.temp("held");
-                    let dereferenced = self.js.call(
-                        self.js.member(record, TraitMethod::Deref.as_str()),
-                        [self.js.ident(&held)],
-                    );
-                    self.js.call(
-                        self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
-                        values.chain([self.js.arrow_expr(
-                            vec![JsParam {
-                                name: held,
-                                ty: Some(self.compile_type(&proof.trait_ref.self_ty)),
-                                optional: false,
-                            }],
-                            dereferenced,
-                        )]),
-                    )
-                }
-                // A `String` held as an object dereferences to its text.
-                None if held.first().is_some_and(|part| self.string_object(part)) => {
-                    let string = self.temp("held");
-                    self.js.call(
-                        self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
-                        values.chain([self.js.arrow_expr(
-                            vec![JsParam {
-                                name: string.clone(),
-                                ty: Some(self.runtime_type(RuntimeType::RustString)),
-                                optional: false,
-                            }],
-                            self.js.member(self.js.ident(&string), STRING_TEXT),
-                        )]),
-                    )
-                }
-                None => self.js.call(
-                    self.runtime_member(RuntimeValue::Option, OptionResultMethod::AsDeref.as_str()),
-                    values,
-                ),
-            },
+            OptionResultFunction::OptionAsDeref => {
+                self.option_as_deref(impls.first(), held, span, values)
+            }
             OptionResultFunction::OptionIter => self.js.call_typed(
                 self.runtime_member(RuntimeValue::Option, OptionResultMethod::Iter.as_str()),
                 held.iter().map(|part| self.compile_type(part)).collect(),

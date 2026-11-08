@@ -66,6 +66,7 @@ impl<'ir> Lowering<'ir, '_> {
         for capture in captures {
             let name = self.fresh("taken");
             taking.push(SwiftParam {
+                escaping: true,
                 label: None,
                 name: name.clone(),
                 ty: self.named_ty(&capture.value.ty, span)?,

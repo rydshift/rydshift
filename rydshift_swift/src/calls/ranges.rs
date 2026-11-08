@@ -1,5 +1,7 @@
 //! Ranges: of integers or `char`s the runtime's, each its own iterator, and of anything else
-//! values, whose ends are compared by the impl of `PartialOrd` a call is handed.
+//! values, whose ends are compared by the impl of `PartialOrd` a call is handed. Every standard
+//! `RangeBounds` impl is a runtime range, a range of references held as its values, `RangeFull`,
+//! or a pair of bounds handled by `witnesses/ranges.rs`.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -138,22 +140,25 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     None
                 };
-                let (Some(item), Some(given), Some(end)) = (item, arguments.get(1), end) else {
+                let (Some(item), Some(_given), Some(end)) = (item, arguments.get(1), end) else {
                     self.module
                         .error(span, "rydshift: `contains` of a range without its item");
                     return None;
                 };
-                if given.ty.peel_references() != end.peel_references() {
-                    return self.module.unsupported(
-                        Some(span),
-                        "`contains` of a range of an item of another type than its ends",
+                let Some(item_proof) = call.proofs.get(1) else {
+                    self.module.error(
+                        span,
+                        "rydshift: a heterogeneous range comparison without both impls",
                     );
-                }
+                    return None;
+                };
                 let bounds = self.module.std_range_bounds(ranged, end, span)?;
+                let item_compared =
+                    SwiftExpression::Metatype(self.module.witness_type(item_proof, span)?);
                 Some(
                     SwiftExpression::TypeName(bounds)
                         .member("contains")
-                        .call(vec![range, item, compared.clone(), compared])
+                        .call(vec![range, item, compared, item_compared])
                         .tried(),
                 )
             }

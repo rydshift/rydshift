@@ -20,6 +20,12 @@ import Testing
         [(0, 1), (0, 4), (0, 9)][...], 5, { (pair: (Int32, Int32)) throws(Panic) in pair.1 },
         Integer<Int32>.Ord.self)
     #expect(keyed == .err(2))
+    var dropped: [Int32] = []
+    let dropping = try Slices<Int32>.binarySearchByKey(
+        [1, 3, 5, 7, 9][...], 6, { (value: Int32) throws(Panic) in value },
+        Integer<Int32>.Ord.self, { (key: Int32) throws(Panic) in dropped.append(key) })
+    #expect(dropping == .err(3))
+    #expect(dropped == [5, 7, 7, 5])
 }
 
 @Test(.stdLocations) func aMutableSliceSplitsAtEitherEnd() throws {

@@ -119,7 +119,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 let (source, target) = self.conversion(target, arguments, span)?;
                 let value = self.one(arguments, span, out)?;
-                self.converted(value, source, target, call.layouts, span)
+                self.converted(value, source, target, &call.proofs, call.layouts, span)
             }
             StdTraitMethodName::TryFrom | StdTraitMethodName::TryInto => {
                 let target = if method.method == StdTraitMethodName::TryFrom {
@@ -146,9 +146,11 @@ impl<'ir> Lowering<'ir, '_> {
             StdTraitMethodName::ToString => {
                 let Some(display) = call.proofs.first().and_then(|proof| proof.nested.first())
                 else {
-                    return self
-                        .module
-                        .unsupported(Some(span), "`to_string` without the `Display` it writes by");
+                    self.module.error(
+                        span,
+                        "rydshift: a standard `ToString` call has no nested `Display` proof",
+                    );
+                    return None;
                 };
                 let witness = self.module.witness_type(display, span)?;
                 let value = self.one(arguments, span, out)?;
@@ -211,6 +213,20 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     lent
                 })
+            }
+            // A box is an object whose `value` is the place it owns. A mutable borrow of an
+            // object held there is the object; one of a value is a `MutRef` to the field.
+            StdTraitMethodName::DerefMut
+                if let Some(Type::Std(StdType::Box, held)) = self_type
+                    && let Some(held) = held.first() =>
+            {
+                let boxed = self.one(arguments, span, out)?;
+                let place = boxed.member("value");
+                if changed_in_place(held) {
+                    Some(place)
+                } else {
+                    self.place_reference(place, held, span)
+                }
             }
             StdTraitMethodName::Deref
                 if let Some(asserted @ Type::Std(StdType::AssertUnwindSafe, _)) = self_type =>
@@ -331,6 +347,16 @@ impl<'ir> Lowering<'ir, '_> {
                 let iterable = arguments.first().map(|iterable| &iterable.ty)?;
                 self.result_items(value, iterable, true, span, out)
             }
+            // A standard mutable view, of what its impl views as.
+            StdTraitMethodName::View(view) if view.mutable() => {
+                let Some(proof) = call.proofs.first() else {
+                    self.module
+                        .error(span, "rydshift: a mutable view without its impl");
+                    return None;
+                };
+                let lent = self.one(arguments, span, out)?;
+                self.mutable_view(lent, view, proof, span)
+            }
             StdTraitMethodName::IntoIterator => {
                 let value = self.one(arguments, span, out)?;
                 let iterable = arguments.first().map(|iterable| &iterable.ty)?;
@@ -434,15 +460,29 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::View(_)
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
-            | StdTraitMethodName::Extend
-            | StdTraitMethodName::TypeId
-            | StdTraitMethodName::RangeBounds(_) => self.module.unsupported(
+            | StdTraitMethodName::Extend => self.module.unsupported(
                 Some(span),
                 &format!(
                     "the standard library's `{:?}::{:?}`",
                     method.trait_id, method.method
                 ),
             ),
+            // `witnessed_call` handles every valid `Any::type_id` before this match. rustc
+            // always selects its `Any` impl, so reaching here means the IR lost that proof.
+            StdTraitMethodName::TypeId => {
+                self.module.error(
+                    span,
+                    "rydshift: an `Any::type_id` call reached Swift without its proof",
+                );
+                None
+            }
+            StdTraitMethodName::RangeBounds(_) => {
+                self.module.error(
+                    span,
+                    "rydshift: a resolved `RangeBounds` method bypassed witness dispatch",
+                );
+                None
+            }
         }
     }
 
@@ -485,17 +525,5 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         Some((source, target))
-    }
-
-    /// A `String` of `value`, text of the type `ty`: a copy of a `str`'s bytes, or of a
-    /// `String`'s.
-    pub(super) fn owned_text(&self, value: SwiftExpression, ty: Option<&Type>) -> SwiftExpression {
-        let text =
-            if ty.is_some_and(|ty| matches!(ty.peel_references(), Type::Std(StdType::String, _))) {
-                value.member("str")
-            } else {
-                value
-            };
-        Runtime::RustString.value().call(vec![text])
     }
 }

@@ -310,10 +310,18 @@ public final class DebugList {
     @discardableResult
     public func entries<Element: DebugWitness>(_ items: Iter<Element.Value>, _ element: Element.Type)-> DebugList
     {
-        while let item = items.next() {
-            entry(DynDebug { (inner: Formatter) -> FmtResult in Element.fmt(item, inner) })
+        let result = items.owning { () -> DebugList in
+            while let item = items.next() {
+                _ = items.discarding(item) { () in
+                    entry(DynDebug { (inner: Formatter) -> FmtResult in
+                        Element.fmt(item, inner)
+                    })
+                }
+            }
+            return self
         }
-        return self
+        items.drop()
+        return result
     }
 
     func written(_ value: DynDebug) -> FmtResult {

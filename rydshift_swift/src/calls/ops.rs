@@ -1,7 +1,7 @@
 //! The methods of the operator traits and of `PartialEq`, called by name, and the discriminant an
 //! enum's derived comparisons read.
 
-use rydshift_ir::call::{Call, Proof, TraitId};
+use rydshift_ir::call::{Call, Proof, StdTraitMethod, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::cmp::CmpFunction;
@@ -92,10 +92,11 @@ impl<'ir> Lowering<'ir, '_> {
                     place,
                 } = &target.kind
                 else {
-                    return self.module.unsupported(
-                        Some(span),
-                        "a compound assignment through a mutable reference",
+                    self.module.error(
+                        span,
+                        "rydshift: a compound assignment without its mutable receiver borrow",
                     );
+                    return None;
                 };
                 if timed(&place.ty) {
                     self.assign_operated(op, place, value, handed_location(call), span, out)?;
@@ -133,13 +134,61 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 self.unary_by(op, operand, proof, handed_location(call), span, out)
             }
-            OpsFunction::Index
-            | OpsFunction::IndexMut
-            | OpsFunction::DerefMut
-            | OpsFunction::AsRef => self.module.unsupported(
-                Some(span),
-                &format!("the standard library's `{function:?}`"),
+            OpsFunction::Index => self.std_trait_method(
+                StdTraitMethod {
+                    trait_id: StdTrait::Index,
+                    method: StdTraitMethodName::Index,
+                },
+                call,
+                arguments,
+                span,
+                out,
             ),
+            OpsFunction::IndexMut => self.std_trait_method(
+                StdTraitMethod {
+                    trait_id: StdTrait::IndexMut,
+                    method: StdTraitMethodName::IndexMut,
+                },
+                call,
+                arguments,
+                span,
+                out,
+            ),
+            OpsFunction::DerefMut => self.std_trait_method(
+                StdTraitMethod {
+                    trait_id: StdTrait::DerefMut,
+                    method: StdTraitMethodName::DerefMut,
+                },
+                call,
+                arguments,
+                span,
+                out,
+            ),
+            OpsFunction::AsRef => {
+                let Some(view) = call.proofs.first().and_then(|proof| {
+                    if let TraitId::Std(StdTrait::View(view)) = proof.trait_ref.trait_id {
+                        Some(view)
+                    } else {
+                        None
+                    }
+                }) else {
+                    self.module.error(
+                        span,
+                        "rydshift: a view operation without the impl of its view trait",
+                    );
+                    return None;
+                };
+                self.std_trait_method(
+                    StdTraitMethod {
+                        trait_id: StdTrait::View(view),
+                        method: StdTraitMethodName::View(view),
+                    },
+                    call,
+                    arguments,
+                    span,
+                    out,
+                )
+            }
         }
     }
 

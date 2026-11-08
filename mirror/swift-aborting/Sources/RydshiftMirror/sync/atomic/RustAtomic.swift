@@ -186,3 +186,20 @@ extension RustAtomic where T == Swift.Bool {
         modified(ordering) { (held: Swift.Bool) in !held }
     }
 }
+
+extension RustAtomic {
+    /// `mem::replace` of the atomic a `&mut` is, and an assignment through one: nothing else
+    /// reaches either while it is borrowed.
+    public func replace(with other: RustAtomic<T>) -> RustAtomic<T> {
+        let old = RustAtomic(T.atomicLoad(self, .Relaxed))
+        T.atomicStore(self, T.atomicLoad(other, .Relaxed), .Relaxed)
+        return old
+    }
+
+    /// `mem::swap` of two atomics.
+    public func swap(with other: RustAtomic<T>) {
+        let held = T.atomicLoad(self, .Relaxed)
+        T.atomicStore(self, T.atomicLoad(other, .Relaxed), .Relaxed)
+        T.atomicStore(other, held, .Relaxed)
+    }
+}

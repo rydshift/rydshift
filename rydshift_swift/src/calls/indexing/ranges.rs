@@ -26,6 +26,7 @@ pub(super) enum Lent {
     Shared,
     Mutable,
     Got,
+    GotMutable,
 }
 
 /// An end of a pair of `Bound`s written in place.
@@ -289,7 +290,9 @@ impl<'ir> Lowering<'ir, '_> {
             let held = self.whole(base, &range, span, out)?;
             let slice = self.lent_slice(held, indexed, &base.ty, lent, span)?;
             return Some(match lent {
-                Lent::Got => SwiftExpression::Implicit("some".to_owned()).call(vec![slice]),
+                Lent::Got | Lent::GotMutable => {
+                    SwiftExpression::Implicit("some".to_owned()).call(vec![slice])
+                }
                 Lent::Shared | Lent::Mutable => slice,
             });
         };
@@ -339,6 +342,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .member(&super::got(member))
                     .call(std::iter::once(slice).chain(arguments).collect())
             }
+            Lent::GotMutable => slice.member(&super::got(member)).call(arguments),
         })
     }
 
@@ -385,7 +389,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match lent {
             Lent::Shared | Lent::Got => Some(indexed.slice(held)),
-            Lent::Mutable => {
+            Lent::Mutable | Lent::GotMutable => {
                 let Type::Reference {
                     mutable: true,
                     pointee,

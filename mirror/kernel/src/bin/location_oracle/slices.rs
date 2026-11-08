@@ -10,6 +10,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "slicePartialCompareElement" => Some("slices.slicePartialCompareElement"),
         "sliceIsSortedCompare" => Some("slices.sliceIsSortedCompare"),
         "sliceExtendFromSliceClone" => Some("slices.sliceExtendFromSliceClone"),
+        "sliceFillCloneFrom" => Some("slices.sliceFillCloneFrom"),
         "sliceJoinSeparatorClone" => Some("slices.sliceJoinSeparatorClone"),
         "sliceSortCompare" => Some("slices.sliceSortCompare"),
         "sliceSortByKeyCompare" => Some("slices.sliceSortByKeyCompare"),
@@ -79,6 +80,31 @@ pub(super) fn slice_extend_from_slice_clone() {
     let _borrow = values.first().map(std::cell::RefCell::borrow_mut);
     let mut cloned = Vec::new();
     cloned.extend_from_slice(&values);
+}
+
+struct SliceFillProbe(std::rc::Rc<std::cell::RefCell<u8>>);
+
+impl Clone for SliceFillProbe {
+    fn clone(&self) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new(*self.0.borrow())))
+    }
+
+    #[track_caller]
+    fn clone_from(&mut self, source: &Self) {
+        *self.0.borrow_mut() = *source.0.borrow();
+    }
+}
+
+pub(super) fn slice_fill_clone_from() {
+    let borrowed = std::rc::Rc::new(std::cell::RefCell::new(0_u8));
+    let mut values = [
+        SliceFillProbe(std::rc::Rc::clone(&borrowed)),
+        SliceFillProbe(std::rc::Rc::new(std::cell::RefCell::new(1_u8))),
+    ];
+    let _borrow = borrowed.borrow_mut();
+    values.fill(SliceFillProbe(std::rc::Rc::new(std::cell::RefCell::new(
+        2_u8,
+    ))));
 }
 
 pub(super) fn slice_join_separator_clone() {

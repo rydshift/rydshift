@@ -107,6 +107,7 @@ const fn sourceless(std_type: StdType) -> bool {
             | StdType::TryFromIntError
             | StdType::TryFromCharError
             | StdType::CharTryFromError
+            | StdType::TryFromCharError
             | StdType::ParseFloatError
             | StdType::ParseBoolError
             | StdType::ParseCharError

@@ -112,6 +112,7 @@ impl Lowering<'_, '_> {
         for (index, must) in needs.into_iter().enumerate() {
             generics.push(layout_kind_generic(index, Wanted::from(must)));
             params.push(Param {
+                escaping: true,
                 label: None,
                 name: self.fresh(&layout_parameter(index)),
                 ty: Type::Metatype(Box::new(layout_kind_parameter(index))),

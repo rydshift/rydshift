@@ -8,6 +8,7 @@ mod closures;
 mod coercions;
 pub(crate) mod comparisons;
 pub(crate) mod construction;
+mod conversions;
 mod crossings;
 mod literals;
 pub(super) mod numeric;
