@@ -62,35 +62,36 @@ export function enumeration(
 /** The enum tagged in the niche of its largest variant, where every other fits around it. */
 function nicheFilling(variants: readonly (readonly RustLayout[])[], repr: LayoutRepr): RustLayout | undefined {
 	if (fixesLayout(repr) || variants.length < 2) return undefined;
-	const laid = variants.map((fields) => laidOut(fields, repr, ALWAYS_SIZED).layout);
-	const align = laid.reduce((largest, variant) => Math.max(largest, variant.align), 1);
+	const laid = variants.map((fields) => laidOut(fields, repr, ALWAYS_SIZED));
+	const align = laid.reduce((largest, variant) => Math.max(largest, variant.layout.align), 1);
 	// The last of the largest, as `max_by_key` takes it.
 	let largest = 0;
 	let largestSize: LayoutSize = 0;
 	laid.forEach((variant, index) => {
-		if (exactSize(variant.size) >= exactSize(largestSize)) {
+		if (exactSize(variant.layout.size) >= exactSize(largestSize)) {
 			largest = index;
-			largestSize = variant.size;
+			largestSize = variant.layout.size;
 		}
 	});
 	const needsTag = (fields: readonly RustLayout[], index: number) => index !== largest && !absent(fields);
 	const start = variants.findIndex(needsTag);
 	const last = variants.findLastIndex(needsTag);
-	const niche = laid[largest]?.niche;
+	const niche = laid[largest]?.layout.niche;
 	if (start < 0 || niche === undefined) return undefined;
 	const reserved = reserveNiche(niche, BigInt(last - start + 1));
 	if (reserved === undefined) return undefined;
 	const size = aligned(largestSize, align);
 	for (const [index, variant] of laid.entries()) {
-		if (index === largest || exactSize(variant.size) <= exactSize(niche.offset)) continue;
-		const offset = aligned(exactSize(niche.offset) + BigInt(niche.bytes), variant.align);
-		if (exactSize(offset) + exactSize(variant.size) > exactSize(size)) return undefined;
+		if (index === largest || exactSize(variant.layout.size) <= exactSize(niche.offset)) continue;
+		const offset = aligned(exactSize(niche.offset) + BigInt(niche.bytes), variant.layout.align);
+		if (exactSize(offset) + exactSize(variant.layout.size) > exactSize(size)) return undefined;
 	}
 	return rustLayout(
 		size,
 		align,
 		nicheOf(niche.offset, niche.bytes, reserved.niche.start, reserved.niche.end),
-		laid.every((variant) => variant.uninhabited === true),
+		laid.every((variant) => variant.layout.uninhabited === true),
+		laid.map((variant) => variant.offsets),
 	);
 }
 
@@ -134,8 +135,10 @@ function taggedLayout(
 	let size: LayoutSize = 0;
 	let align = 1;
 	let startAlign = 256;
+	const fieldOffsets: (readonly LayoutSize[])[] = [];
 	for (const fields of variants) {
 		const laid = laidOut(fields, repr, { kind: "prefixed", size: minimal, align: prefixAlign });
+		fieldOffsets.push(laid.offsets);
 		const firstField = laid.order.map((index) => fields[index]).find((field) => field !== undefined && !isOneZeroSized(field));
 		if (firstField !== undefined) startAlign = Math.min(startAlign, firstField.align);
 		if (exactSize(laid.layout.size) > exactSize(size)) size = laid.layout.size;
@@ -152,6 +155,7 @@ function taggedLayout(
 		align,
 		nicheOf(0, tag, range.start, range.end),
 		variants.every((fields) => fields.some((field) => field.uninhabited === true)),
+		fieldOffsets,
 	);
 }
 

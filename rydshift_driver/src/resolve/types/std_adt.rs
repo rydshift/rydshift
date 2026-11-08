@@ -126,6 +126,7 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::Lines => 0,
                     StdType::FmtError
                     | StdType::Formatter
+                    | StdType::Layout
                     | StdType::DebugStruct
                     | StdType::DebugTuple
                     | StdType::DebugList

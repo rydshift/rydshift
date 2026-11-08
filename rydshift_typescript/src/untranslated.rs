@@ -125,6 +125,7 @@ impl Untranslated {
             | StdItem::Hint(_)
             | StdItem::Iter(_)
             | StdItem::Io(_)
+            | StdItem::Layout(_)
             | StdItem::Mem(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
@@ -240,6 +241,7 @@ impl Untranslated {
             | StdType::Lines
             | StdType::FmtError
             | StdType::Formatter
+            | StdType::Layout
             | StdType::DebugStruct
             | StdType::DebugTuple
             | StdType::DebugList

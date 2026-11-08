@@ -1,5 +1,5 @@
 //! `format_args!` under `formatting = "template"`: one template literal, made where the
-//! arguments are, of templates whose every placeholder is a plain `{}` of `Display`.
+//! arguments are. A placeholder a template cannot write is rendered by the exact formatter.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Call, CallItem, Proof};
@@ -11,7 +11,9 @@ use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::fmt::FmtMethod;
+use super::super::runtime::format_spec::{FormatField, FormatValue};
 
 /// Whether `placeholder` asks for nothing but its argument's `Display`.
 fn plain(placeholder: &Placeholder) -> bool {
@@ -91,6 +93,7 @@ fn written_as_it_is(ty: &Type) -> bool {
 struct Displayed<'e> {
     value: &'e Expression,
     proof: Option<&'e Proof>,
+    through: FmtTrait,
     span: SpanId,
 }
 
@@ -110,18 +113,13 @@ fn displayed_argument(element: &Expression) -> Result<Displayed<'_>, String> {
             "rydshift: an argument of a template is not one `format_args!` makes".to_owned(),
         );
     };
-    if *through != FmtTrait::Display {
-        return Err(format!(
-            "rydshift: `formatting = \"template\"` writes `{{}}` of `Display` alone: `{}` is written by `formatting = \"exact\"`",
-            through.placeholder()
-        ));
-    }
     let Some(value) = arguments.first() else {
         return Err("rydshift: an argument of a template has no value".to_owned());
     };
     Ok(Displayed {
         value,
         proof: proofs.first(),
+        through: *through,
         span: element.span,
     })
 }
@@ -156,6 +154,9 @@ impl<'a> TsCodegen<'_, 'a> {
         arguments: &Expression,
         span: SpanId,
     ) -> JsExpression<'a> {
+        if self.needs_exact_placeholder(template, arguments) {
+            return self.mixed_template_arguments(template, arguments, span);
+        }
         let js = &self.js;
         let mut texts = Vec::new();
         let mut placeholders = Vec::new();
@@ -163,15 +164,9 @@ impl<'a> TsCodegen<'_, 'a> {
         for piece in template {
             match piece {
                 Piece::Literal(text) => pending.push_str(text),
-                Piece::Placeholder(placeholder) if plain(placeholder) => {
+                Piece::Placeholder(placeholder) => {
                     texts.push(std::mem::take(&mut pending));
                     placeholders.push(placeholder.argument);
-                }
-                Piece::Placeholder(_) => {
-                    return self.rejected(
-                        span,
-                        "rydshift: `formatting = \"template\"` writes a plain `{}` alone: a width, a precision, a fill, an alignment, a sign, `0` or `#` is written by `formatting = \"exact\"`",
-                    );
                 }
             }
         }
@@ -233,6 +228,185 @@ impl<'a> TsCodegen<'_, 'a> {
             values
         };
         self.fmt_call(FmtMethod::Text, vec![js.template(&texts, values)])
+    }
+
+    /// Whether any placeholder needs the exact formatter.
+    fn needs_exact_placeholder(&self, template: &[Piece], arguments: &Expression) -> bool {
+        let elements = match argument_array(arguments) {
+            Some(Made::Array(elements)) => Some(elements.to_vec()),
+            Some(Made::Bound(local)) => self.template_arguments.borrow().get(&local).cloned(),
+            None => None,
+        };
+        template.iter().any(|piece| match piece {
+            Piece::Literal(_) => false,
+            Piece::Placeholder(placeholder) if !plain(placeholder) => true,
+            Piece::Placeholder(placeholder) => elements
+                .as_ref()
+                .and_then(|values| values.get(placeholder.argument))
+                .and_then(|value| displayed_argument(value).ok())
+                .is_none_or(|argument| argument.through != FmtTrait::Display),
+        })
+    }
+
+    /// A template whose unsupported placeholders are individually rendered exactly.
+    fn mixed_template_arguments(
+        &self,
+        template: &[Piece],
+        arguments: &Expression,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let elements = match argument_array(arguments) {
+            Some(Made::Array(elements)) => Some(elements.to_vec()),
+            Some(Made::Bound(local)) => self.template_arguments.borrow_mut().remove(&local),
+            None => None,
+        };
+        let Some(elements) = elements else {
+            return self.rejected(
+                span,
+                "rydshift: the arguments of a template are not the array `format_args!` makes",
+            );
+        };
+
+        let mut displayed = Vec::with_capacity(elements.len());
+        let mut exact_names = Vec::with_capacity(elements.len());
+        for element in &elements {
+            let exact = match displayed_argument(element) {
+                Ok(argument) => {
+                    let value_name = self.temp("value");
+                    let value = self.compile_expr(argument.value);
+                    self.push(js.let_decl(&value_name, None, Some(value), true));
+                    let formatter = argument
+                        .proof
+                        .and_then(|proof| self.fmt_formatter(proof, argument.span));
+                    let Some(formatter) = formatter else {
+                        return js.undefined();
+                    };
+                    let exact =
+                        self.fmt_call(FmtMethod::Arg, vec![js.ident(&value_name), formatter]);
+                    displayed.push(Some((value_name, argument)));
+                    exact
+                }
+                Err(_) => {
+                    displayed.push(None);
+                    self.compile_expr(element)
+                }
+            };
+            let exact_name = self.temp("formatArgument");
+            self.push(js.let_decl(&exact_name, None, Some(exact), true));
+            exact_names.push(exact_name);
+        }
+        let arguments_name = self.temp("formatArguments");
+        self.push(js.let_decl(
+            &arguments_name,
+            None,
+            Some(js.array(exact_names.iter().map(|name| js.ident(name)))),
+            true,
+        ));
+
+        let mut texts = Vec::new();
+        let mut values = Vec::new();
+        let mut pending = String::new();
+        for piece in template {
+            match piece {
+                Piece::Literal(text) => pending.push_str(text),
+                Piece::Placeholder(placeholder) => {
+                    texts.push(std::mem::take(&mut pending));
+                    let direct = displayed.get(placeholder.argument).and_then(Option::as_ref);
+                    if plain(placeholder)
+                        && direct.is_some_and(|(_, argument)| argument.through == FmtTrait::Display)
+                    {
+                        let Some((name, argument)) = direct else {
+                            return self.rejected(
+                                span,
+                                "rydshift: a placeholder of a template names no argument",
+                            );
+                        };
+                        values.push(self.written(argument, js.ident(name)));
+                    } else {
+                        let composed = self.fmt_call(
+                            FmtMethod::Compose,
+                            vec![
+                                js.array(vec![js.string(""), js.string("")]),
+                                js.ident(&arguments_name),
+                                js.array(vec![self.placeholder_spec(placeholder)]),
+                            ],
+                        );
+                        values.push(js.call(self.runtime(RuntimeValue::Format), [composed]));
+                    }
+                }
+            }
+        }
+        texts.push(pending);
+        self.fmt_call(FmtMethod::Text, vec![js.template(&texts, values)])
+    }
+
+    /// A placeholder in the exact formatter's runtime schema.
+    fn placeholder_spec(&self, placeholder: &Placeholder) -> JsExpression<'a> {
+        let js = &self.js;
+        let count = |count| match count {
+            None => js.null(),
+            Some(rydshift_ir::format::Count::Literal(value)) => js.number(f64::from(value)),
+            Some(rydshift_ir::format::Count::Argument(index)) => js.object(vec![(
+                FormatField::Arg.as_str().to_string(),
+                js.number(f64::from(index)),
+            )]),
+        };
+        let align = placeholder.align.map_or_else(
+            || js.null(),
+            |align| {
+                js.string(match align {
+                    rydshift_ir::format::Align::Left => FormatValue::Left.as_str(),
+                    rydshift_ir::format::Align::Right => FormatValue::Right.as_str(),
+                    rydshift_ir::format::Align::Center => FormatValue::Center.as_str(),
+                })
+            },
+        );
+        let sign = if placeholder.sign_plus {
+            js.string(FormatValue::Plus.as_str())
+        } else if placeholder.sign_minus {
+            js.string(FormatValue::Minus.as_str())
+        } else {
+            js.null()
+        };
+        let debug_hex = placeholder.debug_hex.map_or_else(
+            || js.null(),
+            |hex| {
+                js.string(match hex {
+                    rydshift_ir::format::DebugHex::Lower => FormatValue::Lower.as_str(),
+                    rydshift_ir::format::DebugHex::Upper => FormatValue::Upper.as_str(),
+                })
+            },
+        );
+        js.object(vec![
+            (
+                FormatField::Arg.as_str().to_string(),
+                js.number(super::super::index_number(placeholder.argument)),
+            ),
+            (
+                FormatField::Fill.as_str().to_string(),
+                js.string(&placeholder.fill.to_string()),
+            ),
+            (FormatField::Align.as_str().to_string(), align),
+            (FormatField::Sign.as_str().to_string(), sign),
+            (
+                FormatField::Alternate.as_str().to_string(),
+                js.bool(placeholder.alternate),
+            ),
+            (
+                FormatField::ZeroPad.as_str().to_string(),
+                js.bool(placeholder.zero_pad),
+            ),
+            (
+                FormatField::Width.as_str().to_string(),
+                count(placeholder.width),
+            ),
+            (
+                FormatField::Precision.as_str().to_string(),
+                count(placeholder.precision),
+            ),
+            (FormatField::DebugHex.as_str().to_string(), debug_hex),
+        ])
     }
 
     /// The text of `value`, an argument of a template: as it is, or written by its `Display`.

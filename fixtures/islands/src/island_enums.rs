@@ -1,10 +1,12 @@
 //! Enums of plain data across an island's boundary: one of names alone, and one whose
 //! variants hold values, by position and by name.
 
-/// Asks for a layout, which is what sets the function around it aside.
+/// Reads through a raw pointer, which sets the function around it aside.
 macro_rules! set_aside {
     () => {
-        let _ = std::mem::size_of::<u8>();
+        let value = 0_u8;
+        let pointer = &value as *const u8;
+        let _ = unsafe { pointer.read() };
     };
 }
 

@@ -1,5 +1,5 @@
 //! `formatting = "template"`, set for the module by its table: `format_args!` is one template
-//! literal of plain `{}`s, written as Rust's `Display` writes each value.
+//! literal, with unsupported placeholders rendered individually by the exact formatter.
 
 use std::cell::Cell;
 use std::fmt::{self, Write};
@@ -8,6 +8,13 @@ use std::fmt::{self, Write};
 struct Point {
     x: i32,
     y: f64,
+}
+
+#[derive(Debug)]
+#[expect(dead_code, reason = "the fields are observed through derived Debug")]
+struct DebugPoint {
+    x: i32,
+    y: i32,
 }
 
 impl fmt::Display for Point {
@@ -51,6 +58,9 @@ pub fn main() {
     let written = write!(text, "{} of {}", 3, name);
     println!("{} {text}", written.is_ok());
     println!("{}", padded(42));
+    println!("mixed {name} {name:?} [{count:>#22x}] {small:+05} {ratio:.3}");
+    println!("dynamic [{name:*^width$}]", width = 9);
+    println!("debug {:#?}", DebugPoint { x: 3, y: -4 });
     let joined = format!("{}-{}", String::from("left"), 'r');
     println!("{joined}");
 }

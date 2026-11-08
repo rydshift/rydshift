@@ -391,6 +391,7 @@ fn coercion_symbols(kind: &CoercionKind, symbols: &mut dyn References) {
             trait_id,
             proof,
             owned,
+            ..
         } => {
             if let TraitId::User(symbol) = trait_id {
                 symbols.symbol(*symbol);

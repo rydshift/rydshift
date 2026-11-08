@@ -18,13 +18,13 @@ pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
     BTreeSet::from([HostPlatform::Web])
 }
 
-/// The needs TypeScript expresses: none.
+/// The needs TypeScript expresses.
 pub(crate) fn expressed() -> BTreeSet<Need> {
-    BTreeSet::new()
+    BTreeSet::from([Need::LayoutQuery])
 }
 
-/// TypeScript has values, references and calls, and nothing of memory: every need is set
-/// aside, as a WebAssembly island when the build opted in.
+/// TypeScript has values, references, calls and rustc-composed layouts. Every other need is set
+/// aside as a WebAssembly island when the build opted in.
 pub(super) fn capabilities(islands: Islands) -> Capabilities {
     Capabilities {
         name: "typescript".to_owned(),
@@ -32,7 +32,7 @@ pub(super) fn capabilities(islands: Islands) -> Capabilities {
         ir_version: IR_VERSION.to_owned(),
         conventions: CONVENTIONS,
         expresses: expressed(),
-        // The TypeScript runtime composes no layout yet: each type is handed whole.
+        // Generic code composes rustc's layout recipe from the layouts it is handed.
         layouts: LayoutHanding::Composed,
         islands: match islands {
             Islands::Enabled => IslandSupport::Enabled(Box::new(IslandHost {

@@ -54,3 +54,6 @@ the text of `mirror/island`'s sources.
 diagnostic items and represented without a run-time record. `StdType::AssertUnwindSafe` is the
 one-field standard type; its constructor and field remain explicit in the IR so a back end can
 preserve its dereference, callable, formatting, default and future behavior.
+`StdItem::Layout` names the standard memory-layout queries and `StdType::Layout` their size and
+alignment result. A trait-object coercion carries its concrete `LayoutSite`, preserving the
+dynamic metadata that `size_of_val` and `align_of_val` read after unsizing.

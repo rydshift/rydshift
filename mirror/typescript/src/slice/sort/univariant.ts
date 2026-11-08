@@ -31,6 +31,7 @@ type NicheBias = "start" | "end";
 /** A univariant layout and the fields' indexes by increasing offset. */
 export interface LaidVariant {
 	readonly layout: RustLayout;
+	readonly offsets: readonly LayoutSize[];
 	readonly order: readonly number[];
 }
 
@@ -126,6 +127,7 @@ function biased(fields: readonly RustLayout[], repr: LayoutRepr, kind: StructKin
 		order.splice(0, end, ...optimizing);
 	}
 	let offset = 0n;
+	const offsets: LayoutSize[] = fields.map(() => 0);
 	let largestNiche: LayoutNiche | undefined;
 	let largestNicheAvailable = 0n;
 	if (kind.kind === "prefixed") {
@@ -138,6 +140,7 @@ function biased(fields: readonly RustLayout[], repr: LayoutRepr, kind: StructKin
 		if (field === undefined) continue;
 		const fieldAlign = pack === undefined ? field.align : Math.min(field.align, pack);
 		offset = exactSize(aligned(offset, fieldAlign));
+		offsets[index] = layoutSize(offset);
 		align = Math.max(align, fieldAlign);
 		const niche = field.niche;
 		if (niche !== undefined) {
@@ -151,8 +154,14 @@ function biased(fields: readonly RustLayout[], repr: LayoutRepr, kind: StructKin
 		offset += exactSize(field.size);
 	}
 	if (repr.align !== undefined) align = Math.max(align, repr.align);
-	const layout = rustLayout(aligned(offset, align), align, largestNiche, fields.some((field) => field.uninhabited === true));
-	return { layout, order };
+	const layout = rustLayout(
+		aligned(offset, align),
+		align,
+		largestNiche,
+		fields.some((field) => field.uninhabited === true),
+		[offsets],
+	);
+	return { layout, offsets, order };
 }
 
 /** `indexes` sorted by `before`, equal ones kept in order, as Rust's `sort_by_key` keeps them. */

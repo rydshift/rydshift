@@ -12,6 +12,7 @@ import { bufferOf } from "./capacity.ts";
 import { of } from "../iter/sources.ts";
 import { indexedRange, type SliceRange, sliceIndexFail, tryIndexedRange } from "../slice/range.ts";
 import { stdLocations } from "../lang/std-locations.ts";
+import type { Integer } from "../num/integer/spec.ts";
 
 /** `&mut [T]`: a whole array, or a view of part of one. */
 export type MutSlice<T> = T[] | SliceMut<T>;
@@ -20,9 +21,10 @@ export type Slice<T> = MutSlice<T>;
 export function length<T>(slice: Slice<T>): number {
   return slice.length;
 }
-export function set<T>(slice: Slice<T>, index: number, value: T): undefined {
-  if (slice instanceof SliceMut) slice.array[slice.start + index] = value;
-  else slice[index] = value;
+export function set<T>(slice: Slice<T>, index: Integer, value: T): undefined {
+  const position = Number(index);
+  if (slice instanceof SliceMut) slice.array[slice.start + position] = value;
+  else slice[position] = value;
 }
 export function arrayOf<T>(slice: Slice<T>): T[] {
   return slice instanceof SliceMut
@@ -36,16 +38,17 @@ function isElement<T>(
 ): element is T {
   return Number.isInteger(index) && index >= 0 && index < length;
 }
-export function checked<T>(slice: Slice<T>, index: number, at?: Location): T {
+export function checked<T>(slice: Slice<T>, index: Integer, at?: Location): T {
+  const numeric = Number(index);
   if (slice instanceof SliceMut) {
     if (index >= 0 && index < slice.length) {
-      const position = slice.start + index;
+      const position = slice.start + numeric;
       const value = slice.array[position];
       if (hasElement(slice.array, position, value)) return value;
     }
   } else {
-    const value = slice[index];
-    if (isElement(value, index, slice.length)) return value;
+    const value = slice[numeric];
+    if (isElement(value, numeric, slice.length)) return value;
   }
   return panic(
     `index out of bounds: the len is ${slice.length} but the index is ${index}`,
@@ -67,26 +70,39 @@ export const index = checked;
  * The element at `index`, on the author's word that it is there (`bounds = "unchecked"`):
  * nothing is checked, as `get_unchecked` checks nothing.
  */
-export function indexUnchecked<T>(values: Slice<T>, index: number): T;
-export function indexUnchecked(values: Slice<unknown>, index: number): unknown {
-  return values instanceof SliceMut ? values.array[values.start + index] : values[index];
+export function indexUnchecked<T>(values: Slice<T>, index: Integer): T;
+export function indexUnchecked(
+  values: Slice<unknown>,
+  index: Integer,
+): unknown {
+  const numeric = Number(index);
+  return values instanceof SliceMut ? values.array[values.start + numeric] : values[numeric];
 }
 
 /** A reference to the element at `index`, on the author's word that it is there. */
-export function indexMutUnchecked<T>(values: T[] | SliceMut<T>, index: number): Ref<T> {
-  return values instanceof SliceMut
-    ? indexRef(values.array, values.start + index)
-    : indexRef(values, index);
+export function indexMutUnchecked<T>(
+  values: T[] | SliceMut<T>,
+  index: Integer,
+): Ref<T> {
+  const numeric = Number(index);
+  return values instanceof SliceMut ? indexRef(values.array, values.start + numeric) : indexRef(values, numeric);
 }
 
-export function indexMut<T>(values: T[] | SliceMut<T>, index: number, at?: Location): Ref<T> {
+export function indexMut<T>(
+  values: T[] | SliceMut<T>,
+  index: Integer,
+  at?: Location,
+): Ref<T> {
   checked(values, index, at);
-  return values instanceof SliceMut
-    ? indexRef(values.array, values.start + index)
-    : indexRef(values, index);
+  const numeric = Number(index);
+  return values instanceof SliceMut ? indexRef(values.array, values.start + numeric) : indexRef(values, numeric);
 }
 
-export function indexRange<T>(values: Slice<T>, range: SliceRange, at?: Location): T[] {
+export function indexRange<T>(
+  values: Slice<T>,
+  range: SliceRange,
+  at?: Location,
+): T[] {
   const [start, end] = indexedRange(range, length(values), at);
   return slice(values, start, end);
 }
@@ -118,11 +134,14 @@ export function indexMutRangeInclusive<T>(
 
 export function setIndex<T>(
   values: Slice<T>,
-  index: number,
+  index: Integer,
   value: T,
   at?: Location,
 ): undefined {
-  if (!Number.isInteger(index) || index < 0 || index >= values.length) {
+  if (
+    (typeof index === "number" && !Number.isInteger(index)) || index < 0 ||
+    index >= values.length
+  ) {
     return panic(
       `index out of bounds: the len is ${values.length} but the index is ${index}`,
       FORMATTED,
@@ -130,14 +149,13 @@ export function setIndex<T>(
       at,
     );
   }
-  if (values instanceof SliceMut) values.array[values.start + index] = value;
-  else values[index] = value;
+  const numeric = Number(index);
+  if (values instanceof SliceMut) values.array[values.start + numeric] = value;
+  else values[numeric] = value;
 }
 
-export function get<T>(values: Slice<T>, index: number): Option<T> {
-  return index < 0 || index >= length(values)
-    ? null
-    : some(checked(values, index));
+export function get<T>(values: Slice<T>, index: Integer): Option<T> {
+  return index < 0 || index >= length(values) ? null : some(checked(values, index));
 }
 
 export function getRange<T>(values: Slice<T>, range: SliceRange): Option<T[]> {
@@ -155,13 +173,12 @@ export function getMutRange<T>(
 
 export function getMut<T>(
   values: T[] | SliceMut<T>,
-  index: number,
+  index: Integer,
 ): Option<Ref<T>> {
   if (index < 0 || index >= length(values)) return null;
+  const numeric = Number(index);
   return some(
-    values instanceof SliceMut
-      ? indexRef(values.array, values.start + index)
-      : indexRef(values, index),
+    values instanceof SliceMut ? indexRef(values.array, values.start + numeric) : indexRef(values, numeric),
   );
 }
 
@@ -186,7 +203,11 @@ export function contains<T>(
   target: T,
   eq: PartialEq<T>,
 ): boolean {
-  for (const value of values) if (eq.eq(value, target, stdLocations().slices.sliceContainsCompare)) return true;
+  for (const value of values) {
+    if (eq.eq(value, target, stdLocations().slices.sliceContainsCompare)) {
+      return true;
+    }
+  }
   return false;
 }
 
@@ -199,17 +220,16 @@ export function iterMut<T>(values: T[] | SliceMut<T>): ArrayIter<Ref<T>> {
   return of(
     Array.from(
       { length: length(values) },
-      (_unused, index) =>
-        values instanceof SliceMut
-          ? indexRef(values.array, values.start + index)
-          : indexRef(values, index),
+      (_unused, index) => values instanceof SliceMut ? indexRef(values.array, values.start + index) : indexRef(values, index),
     ),
     undefined,
     "coercible",
   );
 }
 
-export function iterMutObjects<T extends object>(values: Slice<T>): ArrayIter<T> {
+export function iterMutObjects<T extends object>(
+  values: Slice<T>,
+): ArrayIter<T> {
   return of(arrayOf(values), undefined, "coercible");
 }
 
@@ -227,7 +247,11 @@ export function intoIter<T>(
   return iterator;
 }
 
-export function splitAt<T>(values: Slice<T>, middle: number, at?: Location): [T[], T[]] {
+export function splitAt<T>(
+  values: Slice<T>,
+  middle: number,
+  at?: Location,
+): [T[], T[]] {
   const array = arrayOf(values);
   if (middle > array.length) panic(`mid > len`, LITERAL, "report", at);
   return [array.slice(0, middle), array.slice(middle)];
@@ -263,9 +287,7 @@ export function splitFirstMut<T>(
   values: T[] | SliceMut<T>,
 ): Option<[Ref<T>, SliceMut<T>]> {
   if (length(values) === 0) return null;
-  const first = values instanceof SliceMut
-    ? indexRef(values.array, values.start)
-    : indexRef(values, 0);
+  const first = values instanceof SliceMut ? indexRef(values.array, values.start) : indexRef(values, 0);
   return some([first, sliceMut(values, 1, length(values))]);
 }
 
@@ -281,9 +303,7 @@ export function splitLastMut<T>(
 ): Option<[Ref<T>, SliceMut<T>]> {
   if (length(values) === 0) return null;
   const lastIndex = length(values) - 1;
-  const last = values instanceof SliceMut
-    ? indexRef(values.array, values.start + lastIndex)
-    : indexRef(values, lastIndex);
+  const last = values instanceof SliceMut ? indexRef(values.array, values.start + lastIndex) : indexRef(values, lastIndex);
   return some([last, sliceMut(values, 0, lastIndex)]);
 }
 
@@ -309,9 +329,7 @@ export function sliceMut<T>(
   end: number,
 ): SliceMut<T> {
   checkRange(length(values), start, end);
-  return values instanceof SliceMut
-    ? new SliceMut(values.array, values.start + start, values.start + end)
-    : new SliceMut(values, start, end);
+  return values instanceof SliceMut ? new SliceMut(values.array, values.start + start, values.start + end) : new SliceMut(values, start, end);
 }
 
 export function copyFromSlice<T>(
@@ -321,9 +339,7 @@ export function copyFromSlice<T>(
 ): undefined {
   if (length(values) !== length(source)) {
     panic(
-      `copy_from_slice: source slice length (${
-        length(source)
-      }) does not match destination slice length (${length(values)})`,
+      `copy_from_slice: source slice length (${length(source)}) does not match destination slice length (${length(values)})`,
       FORMATTED,
       "report",
       at,
@@ -343,7 +359,12 @@ export function cloneFromSlice<T>(
   at?: Location,
 ): undefined {
   if (length(values) !== length(source)) {
-    panic("destination and source slices have different lengths", LITERAL, "report", at);
+    panic(
+      "destination and source slices have different lengths",
+      LITERAL,
+      "report",
+      at,
+    );
   }
   const sourceValues = arrayOf(source);
   for (let index = 0; index < sourceValues.length; index += 1) {
@@ -353,7 +374,11 @@ export function cloneFromSlice<T>(
 
 /** `chunks_mut`: windows of `size` elements that each change the slice in place, the last
  * shorter where the length is not a multiple. */
-export function chunksMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<SliceMut<T>> {
+export function chunksMut<T>(
+  values: T[] | SliceMut<T>,
+  size: number,
+  at?: Location,
+): ArrayIter<SliceMut<T>> {
   if (size === 0) panic("chunk size must be non-zero", LITERAL, "report", at);
   const result: SliceMut<T>[] = [];
   const total = length(values);

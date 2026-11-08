@@ -1,5 +1,6 @@
 //! Coercions to trait objects.
 
+use crate::resolve::layouts::DemandKind;
 use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::Span;
@@ -151,6 +152,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             );
             return CoercionKind::Unsize;
         };
+        let layout =
+            self.resolver
+                .layout_site(self.owner, span, DemandKind::Standard(vec![concrete]));
         // An object of auto traits alone is only dropped: its vtable holds the drop glue.
         let Some(principal) = predicates.principal() else {
             let Some(auto) = predicates.auto_traits().next() else {
@@ -163,6 +167,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return CoercionKind::TraitObject {
                 trait_id: proof.trait_ref.trait_id,
                 proof: Box::new(proof),
+                layout,
                 owned: boxed.then(|| self.ty(concrete, span)),
             };
         };
@@ -257,6 +262,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 return CoercionKind::TraitObject {
                     trait_id: proof.trait_ref.trait_id,
                     proof: Box::new(proof),
+                    layout,
                     owned: boxed.then(|| self.ty(concrete, span)),
                 };
             }
@@ -274,6 +280,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         CoercionKind::TraitObject {
             trait_id: proof.trait_ref.trait_id,
             proof: Box::new(proof),
+            layout,
             owned: boxed.then(|| self.ty(concrete, span)),
         }
     }

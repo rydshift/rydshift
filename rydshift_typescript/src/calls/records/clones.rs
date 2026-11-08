@@ -206,6 +206,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::Pin
                 | StdType::FmtError
                 | StdType::Formatter
+                | StdType::Layout
                 | StdType::DebugStruct
                 | StdType::DebugTuple
                 | StdType::DebugList

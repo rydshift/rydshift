@@ -54,6 +54,7 @@ fn discard(item: StdItem) -> Option<Discard> {
         | StdItem::Hint(_)
         | StdItem::Iter(_)
         | StdItem::Io(_)
+        | StdItem::Layout(_)
         | StdItem::Mem(_)
         | StdItem::Num(_)
         | StdItem::Ops(_)

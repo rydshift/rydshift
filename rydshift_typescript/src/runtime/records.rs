@@ -95,11 +95,14 @@ impl RefRecordMethod {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum HasherForwarding {
     Of,
+    /// For the default exact number-or-bigint pointer-sized representation.
+    OfHybrid,
     /// For a program whose `isize` and `usize` are bigints, which its impl's methods take.
     OfWide,
     /// Takes the program's hasher back out of its runtime wrapper.
     Original,
     Dynamic,
+    DynamicHybrid,
     DynamicWide,
 }
 
@@ -107,9 +110,11 @@ impl HasherForwarding {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Of => "of",
+            Self::OfHybrid => "ofHybrid",
             Self::OfWide => "ofWide",
             Self::Original => "original",
             Self::Dynamic => "dynamic",
+            Self::DynamicHybrid => "dynamicHybrid",
             Self::DynamicWide => "dynamicWide",
         }
     }
@@ -117,18 +122,16 @@ impl HasherForwarding {
     /// The one for a crate that holds `isize` and `usize` as `holding` says.
     pub const fn held(holding: crate::decisions::IntegerHolding) -> Self {
         match holding {
-            crate::decisions::IntegerHolding::Exact | crate::decisions::IntegerHolding::Number => {
-                Self::Of
-            }
+            crate::decisions::IntegerHolding::Exact => Self::OfHybrid,
+            crate::decisions::IntegerHolding::Number => Self::Of,
             crate::decisions::IntegerHolding::Bigint => Self::OfWide,
         }
     }
 
     pub const fn dynamic(holding: crate::decisions::IntegerHolding) -> Self {
         match holding {
-            crate::decisions::IntegerHolding::Exact | crate::decisions::IntegerHolding::Number => {
-                Self::Dynamic
-            }
+            crate::decisions::IntegerHolding::Exact => Self::DynamicHybrid,
+            crate::decisions::IntegerHolding::Number => Self::Dynamic,
             crate::decisions::IntegerHolding::Bigint => Self::DynamicWide,
         }
     }

@@ -60,6 +60,7 @@ pub mod hint;
 pub mod io;
 pub mod iter;
 pub mod iterator_type;
+pub mod layout;
 pub mod library;
 pub mod mem;
 pub mod non_zero;
@@ -95,6 +96,7 @@ use future::FutureFunction;
 use hint::HintFunction;
 use io::IoFunction;
 use iter::IterFunction;
+use layout::LayoutFunction;
 use library::LibraryFunction;
 use mem::MemFunction;
 use num::NumFunction;
@@ -218,6 +220,8 @@ pub enum StdType {
     Lines,
     FmtError,
     Formatter,
+    /// `alloc::Layout`, held as its size and alignment.
+    Layout,
     /// The builders a `Formatter` gives for writing a value's `Debug` by its parts.
     DebugStruct,
     DebugTuple,
@@ -401,6 +405,7 @@ pub enum StdItem {
     Hint(HintFunction),
     Iter(IterFunction),
     Io(IoFunction),
+    Layout(LayoutFunction),
     Mem(MemFunction),
     Num(NumFunction),
     OptionResult(OptionResultFunction),
@@ -438,6 +443,7 @@ impl StdItem {
                     .or_else(|| VecFunction::parse(path).map(Self::Vec))
                     .or_else(|| IterFunction::parse(path).map(Self::Iter))
                     .or_else(|| IoFunction::parse(path).map(Self::Io))
+                    .or_else(|| LayoutFunction::parse(path).map(Self::Layout))
                     .or_else(|| MemFunction::parse(path).map(Self::Mem))
                     .or_else(|| NumFunction::parse(path).map(Self::Num))
                     .or_else(|| OptionResultFunction::parse(path).map(Self::OptionResult))

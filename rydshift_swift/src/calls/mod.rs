@@ -22,6 +22,7 @@ pub(crate) mod indexing;
 mod io;
 mod iterators;
 mod joins;
+mod layout;
 mod lending;
 mod library;
 mod map_halves;
@@ -238,6 +239,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             StdItem::Iter(function) => self.iter_call(function, call, arguments, expression, out),
             StdItem::Io(function) => self.io_call(function, call, arguments, span, out),
+            StdItem::Layout(function) => self.layout_call(function, call, arguments, span, out),
             StdItem::OptionResult(function) => {
                 self.option_result_call(function, call, arguments, &expression.ty, span, out)
             }

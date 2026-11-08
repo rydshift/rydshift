@@ -288,7 +288,14 @@ impl<'a> TsCodegen<'_, 'a> {
                             return None;
                         };
                         // The box owns the value it is made from.
-                        self.trait_object(self.js.ident(parameter), *trait_id, proof, source, span)
+                        self.trait_object(
+                            self.js.ident(parameter),
+                            *trait_id,
+                            proof,
+                            bound.layouts,
+                            source,
+                            span,
+                        )
                     };
                     let parameter_ty = bound
                         .trait_ref

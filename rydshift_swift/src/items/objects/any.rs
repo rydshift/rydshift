@@ -65,6 +65,7 @@ impl<'ir> Lowering<'ir, '_> {
             concrete: owned,
             pointer: Pointer::Boxed,
             held,
+            layout: None,
             glue,
         };
         self.any_value(proof, &made, span)

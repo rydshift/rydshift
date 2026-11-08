@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { RustPanic } from "../src/lang/panic.ts";
 import type { Dyn as DynValue } from "../src/lang/index.ts";
 import type { Debug } from "../src/lang/traits.ts";
+import { UNREAD_IDENTITY } from "./layouts.ts";
 import {
 	Formatter,
 	type FormatSpec,
@@ -142,7 +143,8 @@ describe("formatting", () => {
 	});
 
 	it("formats dynamic Debug values used by derived helpers", () => {
-		const dynamic: DynValue<{ readonly Debug: Debug<number> }> = { data: 9, vtable: { Debug: I32.Debug } };
+		const layout = { size: 4, align: 4, copy: true, freeze: true, name: "i32", identity: UNREAD_IDENTITY };
+		const dynamic: DynValue<{ readonly Debug: Debug<number> }> = { data: 9, layout, vtable: { Debug: I32.Debug } };
 		const formatter = new Formatter();
 		debugStructField1FinishFormatter(formatter, "Nine", "value", dynamic);
 		expect(toStringFormatter(formatter)).toBe("Nine { value: 9 }");
@@ -154,6 +156,7 @@ describe("formatting", () => {
 	it("formats a trait object behind a wrapper through its own vtable", () => {
 		const held: DynValue<{ readonly Debug: Debug<number> }, { readonly held: unknown }> = {
 			data: { held: 9 },
+			layout: { size: 4, align: 4, copy: true, freeze: true, name: "i32", identity: UNREAD_IDENTITY },
 			vtable: { Debug: I32.Debug },
 		};
 		const record = Dyn.wrapped("Debug", (inner) => ({

@@ -38,6 +38,11 @@ pub const fn is_bigint(int: IntType, holding: IntegerHolding) -> bool {
     }
 }
 
+/// Whether a pointer-sized integer has the default number-or-bigint representation.
+pub const fn is_hybrid(int: IntType, holding: IntegerHolding) -> bool {
+    matches!(int, IntType::Isize | IntType::Usize) && matches!(holding, IntegerHolding::Exact)
+}
+
 pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
     // A box, `MaybeUninit` and `ManuallyDrop` are the value they hold, so a borrow of one is a
     // borrow of that value.
@@ -276,6 +281,9 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Bool => js.ty_boolean(),
             Type::Char | Type::Str => js.ty_string(),
             Type::Int(int) if is_bigint(*int, self.held_integers()) => js.ty_bigint(),
+            Type::Int(int) if is_hybrid(*int, self.held_integers()) => {
+                js.ty_union(vec![js.ty_number(), js.ty_bigint()])
+            }
             Type::Int(_) | Type::Float(_) => js.ty_number(),
             Type::Parameter(param) => js.ty_ref(&self.generic_parameter(param), Vec::new()),
             Type::Projection { .. } => match self.projections.borrow().get(ty).cloned() {

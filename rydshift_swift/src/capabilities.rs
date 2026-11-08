@@ -18,14 +18,13 @@ pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
     BTreeSet::from([HostPlatform::Apple])
 }
 
-/// The needs Swift expresses: threads, Swift's own.
+/// The needs Swift expresses: layout queries and threads, Swift's own.
 pub(crate) fn expressed() -> BTreeSet<Need> {
-    BTreeSet::from([Need::Threads])
+    BTreeSet::from([Need::LayoutQuery, Need::Threads])
 }
 
-/// Swift has values, references, calls and threads of its own, and nothing of memory: every
-/// other need is set aside, as an island rustc compiles for the machine the program runs on when
-/// the build opted in.
+/// Swift has values, references, calls, layouts and threads of its own. Every other need is set
+/// aside as an island rustc compiles for the machine the program runs on when the build opted in.
 pub(super) fn capabilities(islands: Islands) -> Result<Capabilities, String> {
     Ok(Capabilities {
         name: "swift".to_owned(),

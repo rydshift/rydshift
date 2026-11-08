@@ -75,12 +75,16 @@ pub fn width() -> u32 {
 }
 
 pub fn label(text: &str) -> String {
-    let _ = std::mem::size_of::<u8>();
+    let value = 0_u8;
+    let pointer = &value as *const u8;
+    let _ = unsafe { pointer.read() };
     format!("<{text}>")
 }
 
 pub fn translated() -> u32 {
-    width() * 2
+    let value = 0_u32;
+    let pointer = &value as *const u32;
+    width() * 2 + unsafe { pointer.read() }
 }
 "#;
 
@@ -128,7 +132,9 @@ fn width() -> u32 {
 }
 
 fn checked(value: u32) -> u32 {
-    let _ = std::mem::size_of::<u8>();
+    let marker = 0_u8;
+    let pointer = &marker as *const u8;
+    let _ = unsafe { pointer.read() };
     assert!(value < 10, "{value} is too large");
     value
 }

@@ -17,6 +17,7 @@ mod iterator_arguments;
 mod iterator_functions;
 mod iterator_records;
 mod iterators;
+mod layout;
 mod locals;
 mod map_glue;
 mod memory;

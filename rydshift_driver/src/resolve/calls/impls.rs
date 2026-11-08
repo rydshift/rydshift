@@ -34,6 +34,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Vec<Proof> {
         let span = site.span;
         match item {
+            StdItem::Layout(_) => Vec::new(),
             // What a type's identity is read of: `TypeId::of`'s and a downcast's type argument,
             // the last of `Box::downcast`'s, after its allocator.
             StdItem::Any(function) => match function {

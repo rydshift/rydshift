@@ -161,6 +161,7 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::IoErrorKind, _) => SwiftType::named("Swift", &["String"]),
             Type::Std(StdType::Duration, _) => Runtime::RustDuration.ty(Vec::new()),
             Type::Std(StdType::TypeId, _) => Runtime::TypeId.ty(Vec::new()),
+            Type::Std(StdType::Layout, _) => Runtime::RustLayout.ty(Vec::new()),
             Type::Std(StdType::Rc, arguments) => Runtime::Rc.ty(self.swift_types(arguments, span)?),
             Type::Std(StdType::Weak, arguments) => {
                 Runtime::Weak.ty(self.swift_types(arguments, span)?)

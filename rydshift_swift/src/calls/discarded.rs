@@ -71,6 +71,7 @@ impl Discarding {
             | StdItem::Hint(_)
             | StdItem::Io(_)
             | StdItem::Iter(_)
+            | StdItem::Layout(_)
             | StdItem::Mem(_)
             | StdItem::Num(_)
             | StdItem::Ops(_)

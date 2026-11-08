@@ -9,7 +9,7 @@ use rydshift_ir::types::{IntType, Type};
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::process::TimeConstant;
-use super::super::types::is_bigint;
+use super::super::types::{is_bigint, is_hybrid};
 use super::casts::signed_number;
 use crate::decisions::IntegerHolding;
 
@@ -54,26 +54,31 @@ impl<'a> TsCodegen<'_, 'a> {
                 Type::Int(int) if is_bigint(*int, self.program.integers) => {
                     js.bigint(&format!("{}{magnitude}", if *negative { "-" } else { "" }))
                 }
+                Type::Int(int) if is_hybrid(*int, self.program.integers) => {
+                    let text = format!("{}{magnitude}", if *negative { "-" } else { "" });
+                    if *magnitude <= MAX_EXACT_NUMBER {
+                        js.number(signed_number(*magnitude, *negative))
+                    } else {
+                        js.bigint(&text)
+                    }
+                }
                 Type::Int(int) => {
-                    // The runtime holds pointer-sized maxima as their rounded power of two, and a
-                    // program that holds every integer as a number holds any value rounded.
+                    // A program that holds every integer as a number rounds wide values.
                     let exact = *magnitude <= MAX_EXACT_NUMBER
                         || self.program.integers == IntegerHolding::Number
                         || match int {
-                            IntType::Usize => *magnitude == u128::from(u64::MAX),
-                            IntType::Isize => {
-                                *magnitude == if *negative { 1 << 63 } else { (1 << 63) - 1 }
-                            }
                             IntType::I8
                             | IntType::I16
                             | IntType::I32
                             | IntType::I64
                             | IntType::I128
+                            | IntType::Isize
                             | IntType::U8
                             | IntType::U16
                             | IntType::U32
                             | IntType::U64
-                            | IntType::U128 => false,
+                            | IntType::U128
+                            | IntType::Usize => false,
                         };
                     if !exact {
                         self.error(

@@ -18,6 +18,18 @@ export const BIGINTS: PointerSized<bigint> = {
 	signed: (bits) => BigInt.asIntN(64, bits),
 };
 
+/** As canonical numbers while safe, and bigints otherwise. */
+export const HYBRIDS: PointerSized<number | bigint> = {
+	unsigned: (bits) => bits <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(bits) : bits,
+	signed: (bits) => {
+		const signed = BigInt.asIntN(64, bits);
+		return signed >= BigInt(Number.MIN_SAFE_INTEGER) &&
+				signed <= BigInt(Number.MAX_SAFE_INTEGER)
+			? Number(signed)
+			: signed;
+	},
+};
+
 /**
  * The record of a program's own `Hasher`: the methods its impl writes, each taking the hasher
  * first. Each it leaves out is Rust's default. `P` is how the program holds an `isize` or a
@@ -82,7 +94,10 @@ class ForwardingHasher<T, P extends number | bigint> extends Hasher {
 
 	override writeUsize(value: number | bigint): undefined {
 		return this.record.writeUsize
-			? this.record.writeUsize(this.target, this.pointer.unsigned(BigInt.asUintN(64, BigInt(value))))
+			? this.record.writeUsize(
+				this.target,
+				this.pointer.unsigned(BigInt.asUintN(64, BigInt(value))),
+			)
 			: super.writeUsize(value);
 	}
 
@@ -108,13 +123,19 @@ class ForwardingHasher<T, P extends number | bigint> extends Hasher {
 
 	override writeIsize(value: number | bigint): undefined {
 		return this.record.writeIsize
-			? this.record.writeIsize(this.target, this.pointer.signed(BigInt.asUintN(64, BigInt(value))))
+			? this.record.writeIsize(
+				this.target,
+				this.pointer.signed(BigInt.asUintN(64, BigInt(value))),
+			)
 			: super.writeIsize(value);
 	}
 
 	override writeLengthPrefix(length: number): undefined {
 		return this.record.writeLengthPrefix
-			? this.record.writeLengthPrefix(this.target, this.pointer.unsigned(BigInt(length)))
+			? this.record.writeLengthPrefix(
+				this.target,
+				this.pointer.unsigned(BigInt(length)),
+			)
 			: super.writeLengthPrefix(length);
 	}
 
@@ -124,9 +145,7 @@ class ForwardingHasher<T, P extends number | bigint> extends Hasher {
 
 	/** An `isize` or a length written as a `usize` reaches the impl's `write_usize` as the program holds it. */
 	protected override usizeBits(bits: bigint): undefined {
-		return this.record.writeUsize
-			? this.record.writeUsize(this.target, this.pointer.unsigned(bits))
-			: super.usizeBits(bits);
+		return this.record.writeUsize ? this.record.writeUsize(this.target, this.pointer.unsigned(bits)) : super.usizeBits(bits);
 	}
 }
 
@@ -145,6 +164,14 @@ export function of<T>(target: T, record: HasherRecord<T>): Hasher {
 	return new ForwardingHasher(target, record, NUMBERS);
 }
 
+/** `of`, for the default exact pointer-sized integer representation. */
+export function ofHybrid<T>(
+	target: T,
+	record: HasherRecord<T, number | bigint>,
+): Hasher {
+	return new ForwardingHasher(target, record, HYBRIDS);
+}
+
 /** `of`, for a build whose `isize` and `usize` are bigints. */
 export function ofWide<T>(target: T, record: HasherRecord<T, bigint>): Hasher {
 	return new ForwardingHasher(target, record, BIGINTS);
@@ -155,21 +182,37 @@ interface DynamicHasher<P extends number | bigint> {
 	readonly vtable: HasherRecord<unknown, P>;
 }
 
-function isDynamicHasher<P extends number | bigint>(value: unknown): value is DynamicHasher<P> {
-	if (typeof value !== "object" || value === null || !("data" in value) || !("vtable" in value)) return false;
+function isDynamicHasher<P extends number | bigint>(
+	value: unknown,
+): value is DynamicHasher<P> {
+	if (
+		typeof value !== "object" || value === null || !("data" in value) ||
+		!("vtable" in value)
+	) return false;
 	const record = value.vtable;
-	return typeof record === "object" && record !== null && "write" in record && typeof record.write === "function"
-		&& "finish" in record && typeof record.finish === "function";
+	return typeof record === "object" && record !== null && "write" in record &&
+		typeof record.write === "function" &&
+		"finish" in record && typeof record.finish === "function";
 }
 
-function dynamicWith<P extends number | bigint>(value: unknown, pointer: PointerSized<P>): Hasher {
-	if (!isDynamicHasher<P>(value)) throw new Error("rydshift: a dynamic hasher has no Hasher vtable");
+function dynamicWith<P extends number | bigint>(
+	value: unknown,
+	pointer: PointerSized<P>,
+): Hasher {
+	if (!isDynamicHasher<P>(value)) {
+		throw new Error("rydshift: a dynamic hasher has no Hasher vtable");
+	}
 	return new ForwardingHasher(value.data, value.vtable, pointer);
 }
 
 /** A `dyn Hasher` as the runtime's hasher. */
 export function dynamic(value: unknown): Hasher {
 	return dynamicWith(value, NUMBERS);
+}
+
+/** `dynamic`, for the default exact pointer-sized integer representation. */
+export function dynamicHybrid(value: unknown): Hasher {
+	return dynamicWith(value, HYBRIDS);
 }
 
 /** `dynamic`, for a build whose `isize` and `usize` are bigints. */

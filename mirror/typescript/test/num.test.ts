@@ -23,6 +23,7 @@ import {
   type FloatNamespace,
   type IntegerNamespace,
 } from "../src/index.ts";
+import type { Integer } from "../src/num/integer/spec.ts";
 import { DebugParseFloatError } from "../src/num/float/parse.ts";
 import { DebugParseIntError } from "../src/num/integer/errors.ts";
 
@@ -49,11 +50,13 @@ function rendered<T>(
 
 describe("numeric modules", () => {
   it("have every member their namespace is declared to have", () => {
-    const numbers: IntegerNamespace<number>[] = [I8, I16, I32, Isize, U8, U16, U32, Usize];
+    const numbers: IntegerNamespace<number>[] = [I8, I16, I32, U8, U16, U32];
+    const pointers: IntegerNamespace<Integer>[] = [Isize, Usize];
     const bigints: IntegerNamespace<bigint>[] = [I64, I128, U64, U128];
     const single: FloatNamespace<number> = F32;
     const double: FloatNamespace<bigint> = F64;
-    expect(numbers.map((namespace) => namespace.kind)).toEqual(["i8", "i16", "i32", "isize", "u8", "u16", "u32", "usize"]);
+    expect(numbers.map((namespace) => namespace.kind)).toEqual(["i8", "i16", "i32", "u8", "u16", "u32"]);
+    expect(pointers.map((namespace) => namespace.kind)).toEqual(["isize", "usize"]);
     expect(bigints.map((namespace) => namespace.BITS)).toEqual([64, 128, 64, 128]);
     expect([single.MANTISSA_DIGITS, double.MANTISSA_DIGITS]).toEqual([24, 53]);
   });

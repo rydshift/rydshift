@@ -26,6 +26,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::String | StdType::TypeId, _) => js.ty_string(),
             Type::Std(StdType::PhantomData, _) => js.ty_undefined(),
             Type::Std(StdType::Discriminant, _) => self.runtime_type(RuntimeType::Discriminant),
+            Type::Std(StdType::Layout, _) => self.runtime_type(RuntimeType::SortLayout),
             Type::Std(StdType::IoError, _) => self.runtime_type(RuntimeType::IoError),
             Type::Std(StdType::IoErrorKind, _) => self.runtime_type(RuntimeType::ErrorKind),
             Type::Std(StdType::RangeView, arguments) => self.runtime_type_with_arguments(
@@ -330,6 +331,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::Lines
                     | StdType::FmtError
                     | StdType::Formatter
+                    | StdType::Layout
                     | StdType::DebugStruct
                     | StdType::DebugTuple
                     | StdType::DebugList

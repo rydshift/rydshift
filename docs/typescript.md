@@ -144,6 +144,10 @@ those of its parts, as rustc lays the type out (`Layouts`, `slice/sort/compose.t
 rustc's by `pixi run test:layouts`); a composed layout has no identity, since generic code that
 names a type is handed it whole. A size or offset through `2^53` is a number; a larger one is a
 bigint, and composition converts both to bigint for exact arithmetic.
+`size_of`, `align_of`, their `*_val` forms, and `Layout::new` read that same layout. Concrete
+queries use rustc's known answer and generic queries read the handed `SortLayout`. A trait
+object retains the concrete layout from its unsizing coercion for dynamic `*_val` queries;
+`offset_of!` remains the constant rustc resolves.
 The same layout carries a reader for `mem::Discriminant`: standard enums and type parameters
 therefore produce the discriminant integer whose `Debug`, `PartialEq` and `Hash` records Rust
 uses, without depending on the TypeScript representation of a particular enum.

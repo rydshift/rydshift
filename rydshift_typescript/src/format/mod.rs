@@ -145,6 +145,10 @@ impl<'a> TsCodegen<'_, 'a> {
             (Some(_), Some(holder)) => js.object([
                 (DynField::Data.as_str().to_string(), result),
                 (
+                    DynField::Layout.as_str().to_string(),
+                    js.member(js.ident(&holder), DynField::Layout.as_str()),
+                ),
+                (
                     DynField::Vtable.as_str().to_string(),
                     js.member(js.ident(&holder), DynField::Vtable.as_str()),
                 ),
@@ -367,6 +371,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.iter_call(function, call, arguments, output, span, values)
             }
             StdItem::Io(function) => self.io_call(function, impls, values, span),
+            StdItem::Layout(function) => {
+                self.layout_call(function, layouts, arguments, span, values)
+            }
             StdItem::Mem(function) => {
                 self.memory_call(function, impls, layouts, arguments, span, values)
             }

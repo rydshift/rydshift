@@ -42,6 +42,9 @@ const fn held_as_bigint(int: IntType, holding: IntegerHolding) -> bool {
 /// of a number wider than 32 bits, which JavaScript reads as 32 bits, and of a bigint, whose
 /// bits are never dropped.
 fn inline(op: BinaryOp, int: IntType, holding: IntegerHolding) -> Option<Inline> {
+    if matches!(holding, IntegerHolding::Exact) && matches!(int, IntType::Isize | IntType::Usize) {
+        return None;
+    }
     if held_as_bigint(int, holding) {
         return match op {
             BinaryOp::Add => Some(Inline::Plain(BinaryOperator::Addition)),

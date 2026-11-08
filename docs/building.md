@@ -58,7 +58,8 @@ and through `TsCodegen::decided`. TypeScript declares `f32`, `exact` or `f64`, w
 arithmetic, casts and operator records are not rounded; `formatting`, `exact` or `template`, where
 `format_args!` is one template literal (`rydshift_typescript/src/format/template.rs`): the array of
 arguments the macro binds to a local is kept for it (`keeps_template_arguments`) in place of
-being emitted; `holding`, how integers are held (below); `imports`, `ts` (the default), `js` or
+being emitted, and a placeholder the template cannot write is inserted after the exact formatter
+writes it; `holding`, how integers are held (below); `imports`, `ts` (the default), `js` or
 `none`: how the output's modules name one another, by their files, by the `.js` files they are
 compiled to, or by their paths alone (a worker is still started from its `.ts` file then, which a
 bundler finds); `runtime`, the specifier generated code imports the runtime by; and `strings`,
@@ -80,7 +81,8 @@ with `RYDSHIFT_STRING_CAPACITY` set, and generates the dependencies deciding it 
 
 How a TypeScript program holds its integers is `holding` (`IntegerHolding`). Under `bigint`,
 `isize` and `usize` are bigints (the runtime's `UsizeWide` and `IsizeWide`), and the runtime still
-counts in numbers; under `number`, the 64- and 128-bit integers are numbers (`U64Number`, `I128Number`:
+counts in numbers. Under the default `exact`, pointer-sized integers are numbers while they are
+safe integers and canonical bigints otherwise. Under `number`, the 64- and 128-bit integers are numbers (`U64Number`, `I128Number`:
 exact up to 2^53, each bound the power of two nearest it, as `usize`'s is), and the runtime
 still holds them as bigints. The resolver notes where the signature of each standard function a
 call reaches has an integer of its own (`resolve/crossing.rs`: in its parameters, its output, the

@@ -81,12 +81,17 @@ public struct RustLayout: Equatable, Sendable {
     public let align: Int
     public let niche: LayoutNiche?
     public let uninhabited: Bool
+    public let fieldOffsets: [[Int]]
 
-    public init(size: Int, align: Int, niche: LayoutNiche? = nil, uninhabited: Bool = false) {
+    public init(
+        size: Int, align: Int, niche: LayoutNiche? = nil, uninhabited: Bool = false,
+        fieldOffsets: [[Int]] = []
+    ) {
         self.size = size
         self.align = align
         self.niche = niche
         self.uninhabited = uninhabited
+        self.fieldOffsets = fieldOffsets
     }
 
     var isZeroSized: Bool { size == 0 }
@@ -105,7 +110,12 @@ public struct RustLayout: Equatable, Sendable {
     /// The same, its niche hidden: what an `UnsafeCell` holds, which may change behind a shared
     /// reference, so no enum may tag itself in it.
     public var withoutNiche: RustLayout {
-        RustLayout(size: size, align: align, uninhabited: uninhabited)
+        RustLayout(size: size, align: align, uninhabited: uninhabited, fieldOffsets: fieldOffsets)
+    }
+
+    /// The offset of `field` in `variant`, as supplied by the `offset_of` intrinsic.
+    public func fieldOffset(_ variant: UInt32, _ field: UInt32) -> Int {
+        fieldOffsets[Int(variant)][Int(field)]
     }
 }
 

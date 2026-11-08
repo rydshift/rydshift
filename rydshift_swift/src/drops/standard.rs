@@ -181,6 +181,7 @@ impl Held {
             | StdType::Lines
             | StdType::FmtError
             | StdType::Formatter
+            | StdType::Layout
             | StdType::DebugStruct
             | StdType::DebugTuple
             | StdType::DebugList

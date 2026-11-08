@@ -14,7 +14,7 @@ import { checkedByteCapacity, exactCount } from "../vec/capacity.ts";
 import { newString, push, pushStr } from "./basics.ts";
 import { RustString } from "./rust-string.ts";
 
-function replacementCapacity(value: string, pattern: StrPattern, replacement: string, count: number | null): RustString {
+function replacementCapacity(value: string, pattern: StrPattern, replacement: string, count: Count | null): RustString {
 	const output = count === null ? replacePrimitive(value, pattern, replacement) : replacenPrimitive(value, pattern, replacement, count);
 	if (count === null && typeof pattern === "string" && textLength(pattern) === 1 && textLength(replacement) === 1) {
 		return new RustString(output, textLength(output), textLength(output));
@@ -66,7 +66,7 @@ function replacementCapacity(value: string, pattern: StrPattern, replacement: st
 }
 
 export function replace(value: string, pattern: StrPattern, replacement: string): RustString { return replacementCapacity(value, pattern, replacement, null); }
-export function replacen(value: string, pattern: StrPattern, replacement: string, count: number): RustString { return replacementCapacity(value, pattern, replacement, count); }
+export function replacen(value: string, pattern: StrPattern, replacement: string, count: Count): RustString { return replacementCapacity(value, pattern, replacement, count); }
 export const replaceChar = replace;
 export const replaceStr = replace;
 export const replaceFn = replace;

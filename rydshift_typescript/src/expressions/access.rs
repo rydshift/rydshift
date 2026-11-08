@@ -99,6 +99,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.member(js.member(js.ident(&pair), DynField::Data.as_str()), key),
             ),
             (
+                DynField::Layout.as_str().to_string(),
+                js.member(js.ident(&pair), DynField::Layout.as_str()),
+            ),
+            (
                 DynField::Vtable.as_str().to_string(),
                 js.member(js.ident(&pair), DynField::Vtable.as_str()),
             ),

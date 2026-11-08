@@ -114,6 +114,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::Lines
         | StdType::FmtError
         | StdType::Formatter
+        | StdType::Layout
         | StdType::DebugStruct
         | StdType::DebugTuple
         | StdType::DebugList

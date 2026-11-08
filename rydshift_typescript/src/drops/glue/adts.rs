@@ -242,6 +242,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     Some(held) if *held == ty => js.object([
                         (DynField::Data.as_str().to_string(), js.member(data(), key)),
                         (
+                            DynField::Layout.as_str().to_string(),
+                            js.member(js.ident(value), DynField::Layout.as_str()),
+                        ),
+                        (
                             DynField::Vtable.as_str().to_string(),
                             js.member(js.ident(value), DynField::Vtable.as_str()),
                         ),

@@ -344,6 +344,7 @@ pub(crate) fn hands_drop_glue(item: StdItem) -> bool {
         | StdItem::Fmt(_)
         | StdItem::Future(_)
         | StdItem::Hint(_)
+        | StdItem::Layout(_)
         | StdItem::Mem(_)
         | StdItem::Num(_)
         | StdItem::Ops(_)

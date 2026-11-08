@@ -209,13 +209,12 @@ one that keeps exact parity.
   with what it holds. Divergent wherever the rounding shows.
 - **Default:** `checked` or `wrapping` according to the crate's `overflow-checks`
   setting, so debug builds panic and release builds wrap exactly as rustc's
-  output does. Widths up to 32 bits, `isize` and `usize` are `number`; 64 and 128
-  bit integers are `bigint`; `f32` rounds through `Math.fround`, and a 64 or 128
+  output does. Widths up to 32 bits are `number`; `isize` and `usize` are numbers
+  while safe and canonical bigints otherwise; 64 and 128 bit integers are `bigint`;
+  `f32` rounds through `Math.fround`, and a 64 or 128
   bit integer or a decimal read as one rounds once, deciding the rare `f64` that
-  lands on a tie of two `f32`s by the exact value. An `isize` or `usize` value
-  beyond 2^53 other than `MIN` and `MAX` cannot be held exactly by a `number` and
-  panics when it arises, a checked operation included: overflow is only past the
-  type's own range.
+  lands on a tie of two `f32`s by the exact value. Pointer-sized arithmetic stays
+  exact across the safe-number boundary and overflows only past the type's own range.
 - **Float functions:** `sin`, `exp`, `ln`, `powf`, `hypot`, `mul_add` and the
   rest are a TypeScript port of Rust's own `libm`, for `f64` and `f32`. Native Rust
   calls the host's math library, so its last digit varies by platform; the
@@ -476,10 +475,10 @@ one that keeps exact parity.
   a `char` and text are written into it as they are, which is what their `Display` writes, and
   any other value by its `Display` (`Fmt.shown`), once for each placeholder and in their order,
   as Rust's formatting writes them, so a float is written as Rust writes it. A placeholder with a
-  width, a precision, a fill, an alignment, a sign, `0` or `#`, and one of any trait but
-  `Display`, is an error under `template`. What differs is when the text is made: where the
-  arguments are, not where they are written, so an implementation that fails on its own panics
-  there.
+  width, a precision, a fill, an alignment, a sign, `0` or `#`, or one of any trait but
+  `Display`, is rendered by the exact formatter and inserted into the template. What differs is
+  when the text is made: where the arguments are, not where they are written, so an implementation
+  that fails on its own panics there.
 - **Default:** `exact`. An implementation that fails on its own, giving `fmt::Error` where
   nothing it wrote to did, ends the write there: `write!` into a `String` gives the error with
   what was written kept, and `format!`, `to_string` and printing panic, with Rust's messages.

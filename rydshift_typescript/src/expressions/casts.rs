@@ -12,7 +12,7 @@ use super::super::runtime::integer::IntMethod;
 use super::super::runtime::javascript::{CastSource, JavaScriptGlobal, MathMethod};
 use super::super::runtime::vec::VecMethod;
 use super::super::runtime::{CharMethod, FloatMethod, RuntimeValue};
-use super::super::types::is_bigint;
+use super::super::types::{is_bigint, is_hybrid};
 use crate::decisions::IntegerHolding;
 use crate::decisions::Single;
 use crate::runtime::collection_method::collection_member;
@@ -272,6 +272,9 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Float(target) => {
                 let number = match from.peel_references() {
+                    Type::Int(int) if is_hybrid(*int, self.program.integers) => self
+                        .js
+                        .call(self.js.ident(JavaScriptGlobal::Number.as_str()), [value]),
                     Type::Float(_) | Type::Int(_) => value,
                     Type::Unit
                     | Type::Never

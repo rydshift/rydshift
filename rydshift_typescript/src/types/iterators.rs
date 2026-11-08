@@ -38,7 +38,8 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             StdType::CharIndices => {
                 let offset = match self.program.integers {
-                    IntegerHolding::Exact | IntegerHolding::Number => js.ty_number(),
+                    IntegerHolding::Exact => js.ty_union(vec![js.ty_number(), js.ty_bigint()]),
+                    IntegerHolding::Number => js.ty_number(),
                     IntegerHolding::Bigint => js.ty_bigint(),
                 };
                 js.ty_tuple(vec![offset, js.ty_string()])
@@ -112,6 +113,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::Pin
             | StdType::FmtError
             | StdType::Formatter
+            | StdType::Layout
             | StdType::DebugStruct
             | StdType::DebugTuple
             | StdType::DebugList
@@ -252,6 +254,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::Pin
             | StdType::FmtError
             | StdType::Formatter
+            | StdType::Layout
             | StdType::DebugStruct
             | StdType::DebugTuple
             | StdType::DebugList
@@ -344,9 +347,11 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::Scan => (RuntimeType::ScanIter, vec![part(1), part(2), item]),
             StdIterator::Zip => (RuntimeType::ZipIter, vec![pair(0), pair(1)]),
             StdIterator::Enumerate => match self.program.integers {
-                IntegerHolding::Exact | IntegerHolding::Number => {
-                    (RuntimeType::EnumerateIter, vec![pair(1)])
-                }
+                IntegerHolding::Number => (RuntimeType::EnumerateIter, vec![pair(1)]),
+                IntegerHolding::Exact => (
+                    RuntimeType::EnumerateIter,
+                    vec![pair(1), js.ty_union(vec![js.ty_number(), js.ty_bigint()])],
+                ),
                 IntegerHolding::Bigint => {
                     (RuntimeType::EnumerateIter, vec![pair(1), js.ty_bigint()])
                 }

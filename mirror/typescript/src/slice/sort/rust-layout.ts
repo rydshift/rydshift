@@ -21,6 +21,7 @@ export interface RustLayout {
 	readonly align: number;
 	readonly niche?: LayoutNiche;
 	readonly uninhabited?: true;
+	readonly fieldOffsets?: readonly (readonly LayoutSize[])[];
 }
 
 /** A byte count, exact past the largest exactly represented JavaScript number. */
@@ -99,9 +100,24 @@ export function reserveNiche(niche: LayoutNiche, count: bigint): { readonly star
 }
 
 /** A layout of `size` and `align`, with its niche and whether it has no value where it has either. */
-export function rustLayout(size: LayoutSize, align: number, niche: LayoutNiche | undefined, uninhabited: boolean): RustLayout {
-	if (niche === undefined) return uninhabited ? { size, align, uninhabited } : { size, align };
-	return uninhabited ? { size, align, niche, uninhabited } : { size, align, niche };
+export function rustLayout(
+	size: LayoutSize,
+	align: number,
+	niche: LayoutNiche | undefined,
+	uninhabited: boolean,
+	fieldOffsets?: readonly (readonly LayoutSize[])[],
+): RustLayout {
+	const inhabited = niche === undefined ? { size, align } : { size, align, niche };
+	const laid = fieldOffsets === undefined ? inhabited : { ...inhabited, fieldOffsets };
+	return uninhabited ? { ...laid, uninhabited } : laid;
+}
+
+/** The offset of `field` in `variant`, as supplied by the `offset_of` intrinsic. */
+export function fieldOffset(layout: RustLayout, variant: number, field: number): LayoutSize {
+	const offsets = layout.fieldOffsets?.[variant];
+	const offset = offsets?.[field];
+	if (offset === undefined) throw new Error("rydshift: an offset query outside its type's fields");
+	return offset;
 }
 
 /** `[element; count]`. */
@@ -119,7 +135,7 @@ export function arrayLayout(element: RustLayout, count: LayoutSize): RustLayout 
  * reference, so no enum may tag itself in it.
  */
 export function withoutNiche(layout: RustLayout): RustLayout {
-	return rustLayout(layout.size, layout.align, undefined, layout.uninhabited === true);
+	return rustLayout(layout.size, layout.align, undefined, layout.uninhabited === true, layout.fieldOffsets);
 }
 
 /** An integer of the target as a tag or a discriminant, by its width in bytes: rustc's `Integer`. */

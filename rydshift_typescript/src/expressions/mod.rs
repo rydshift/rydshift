@@ -8,6 +8,7 @@ mod closures;
 mod coercions;
 pub(crate) mod comparisons;
 pub(crate) mod construction;
+mod crossings;
 mod literals;
 pub(super) mod numeric;
 mod operands;
@@ -22,15 +23,11 @@ use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::coercion::CoercionKind;
-use rydshift_ir::crossing::{CrossingStep, IntegerSite, StdCallee};
+use rydshift_ir::crossing::{CrossingStep, IntegerSite};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::ConstantRead;
 use rydshift_ir::operator::BinaryOp;
-use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::iter::IterFunction;
-use rydshift_ir::std_item::library::LibraryFunction;
-use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::types::Type;
 
 use super::TsCodegen;
@@ -154,6 +151,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 if let CoercionKind::TraitObject {
                     trait_id,
                     proof,
+                    layout,
                     owned,
                 } = kind
                 {
@@ -161,6 +159,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         value,
                         *trait_id,
                         proof,
+                        Some(*layout),
                         owned.as_ref(),
                         expression.span,
                     );
@@ -483,8 +482,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 // Where `isize` and `usize` are bigints, an iterator the runtime counts in them
                 // itself (`enumerateWide`, `charIndicesWide`, ...) gives its items as they are
                 // held, and keeps the iterator it is.
-                let counted =
-                    self.program.integers == IntegerHolding::Bigint && counts_held_items(*callee);
+                let counted = self.program.integers == IntegerHolding::Bigint
+                    && crossings::counts_held_items(*callee);
                 let sites: Vec<&IntegerSite> = sites
                     .iter()
                     .filter(|site| !counted || site.steps.first() != Some(&CrossingStep::Item))
@@ -493,20 +492,4 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         }
     }
-}
-
-/// Whether `callee` makes an iterator whose items' integers the runtime counts as a crate whose
-/// `usize` is a bigint holds them: `enumerate`, `char_indices`, `match_indices` and
-/// `rmatch_indices`, each of which has a form of its own for one.
-fn counts_held_items(callee: StdCallee) -> bool {
-    matches!(
-        callee,
-        StdCallee::Item(
-            StdItem::Iter(IterFunction::Enumerate)
-                | StdItem::String(StringFunction::CharIndices)
-                | StdItem::Library(
-                    LibraryFunction::StrMatchIndices | LibraryFunction::StrRmatchIndices
-                )
-        )
-    )
 }

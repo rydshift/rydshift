@@ -48,7 +48,9 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     anything is resolved: it reads each item's needs (`rydshift_ir`'s `need.rs`) off rustc's
     types and THIR. Selection tells the resolver which needs the back end expresses
     (`host::Reach`, from its `Capabilities`), and a call of the standard library with one of
-    those is resolved as any other is (`calls/mod.rs`). `thread_local.rs` reads a
+    those is resolved as any other is (`calls/mod.rs`). Layout queries record a hard layout
+    demand at their call, and a trait-object coercion records the concrete layout that becomes
+    its dynamic size and alignment. `thread_local.rs` reads a
     `thread_local!`: the constant of its `LocalKey` is one `ConstantKind::ThreadLocal`,
     valued by the item the standard library's expansion writes the initializer into, each
     use of it a read of that constant; the rest of the expansion is no item of the IR and

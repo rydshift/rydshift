@@ -41,6 +41,7 @@ export function numberState(kind: IntKindName, bits: number, signed: boolean): I
     bits,
     signed,
     useBigInt: false,
+    hybrid: false,
     minimum,
     maximum,
     exposedMinimum: Number(minimum),
@@ -51,9 +52,8 @@ export function numberState(kind: IntKindName, bits: number, signed: boolean): I
 }
 
 /**
- * A type of 64 bits or more kept as a JavaScript number, exact up to 2^53: `isize` and `usize`,
- * and every width where every integer is a number. Its maximum (and a signed type's minimum) is
- * the power of two the number nearest it is.
+ * A type of 64 bits or more kept as a JavaScript number because every integer is a number. Its
+ * maximum, and a signed type's minimum, is the power of two the number nearest it is.
  */
 export function pointerState(kind: IntKindName, bits: number, signed: boolean): IntegerState<number> {
   const { minimum, maximum } = bounds(bits, signed);
@@ -62,11 +62,33 @@ export function pointerState(kind: IntKindName, bits: number, signed: boolean): 
     bits,
     signed,
     useBigInt: false,
+    hybrid: false,
     minimum,
     maximum,
     exposedMinimum: signed ? -(2 ** (bits - 1)) : 0,
     exposedMaximum: signed ? 2 ** (bits - 1) : 2 ** bits,
     convert: Number,
+    convertNumber: Number,
+  });
+}
+
+/** A pointer-sized integer: a number while safe, and otherwise its exact bigint. */
+export function hybridState(kind: IntKindName, bits: number, signed: boolean): IntegerState<Integer> {
+  const { minimum, maximum } = bounds(bits, signed);
+  return integerState({
+    kind,
+    bits,
+    signed,
+    useBigInt: false,
+    hybrid: true,
+    minimum,
+    maximum,
+    exposedMinimum: signed ? minimum : 0,
+    exposedMaximum: maximum,
+    convert: (value) => {
+      const numeric = Number(value);
+      return Number.isSafeInteger(numeric) ? numeric : value;
+    },
     convertNumber: Number,
   });
 }
@@ -79,6 +101,7 @@ export function bigintState(kind: IntKindName, bits: number, signed: boolean): I
     bits,
     signed,
     useBigInt: true,
+    hybrid: false,
     minimum,
     maximum,
     exposedMinimum: minimum,

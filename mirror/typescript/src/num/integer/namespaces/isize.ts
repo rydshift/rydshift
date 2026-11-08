@@ -22,13 +22,16 @@ import {
 	trailingZeros as generalTrailingZeros,
 } from "../bits.ts";
 import {
+	safeHybrid,
+} from "../hybrid.ts";
+import {
 	binary, display, hash, lowerHex, octal, ord, parse, partialEq, upperHex,
 } from "../representation.ts";
 import {
 	productAt as generalProductAt, sumAt as generalSumAt,
 } from "../sites.ts";
 import {
-	pointerState,
+	hybridState,
 } from "../state.ts";
 import {
 	absDiff as generalAbsDiff, cast as generalCast, checkedIlog as generalCheckedIlog,
@@ -64,234 +67,233 @@ import {
 	wrappingShr as generalWrappingShr, wrappingSub as generalWrappingSub,
 } from "../variants.ts";
 
-type Members = IntegerNamespace<number>;
-const STATE = /* @__PURE__ */ pointerState("isize", 64, true);
+type Members = IntegerNamespace<Integer>;
+const STATE = /* @__PURE__ */ hybridState("isize", 64, true);
 
-export function add(left: number, right: number, at?: Location): number {
-	const result = left + right;
-	if (
-		true
-			? (left | 0) === left && (right | 0) === right
-			: (left >>> 0) === left && (right >>> 0) === right
-	) return result;
-	return Number.isSafeInteger(left) && left >= Number.MIN_SAFE_INTEGER &&
-			left <= Number.MAX_SAFE_INTEGER && Number.isSafeInteger(right) &&
-			right >= Number.MIN_SAFE_INTEGER && right <= Number.MAX_SAFE_INTEGER &&
-			Number.isSafeInteger(result) && result >= Number.MIN_SAFE_INTEGER &&
-			result <= Number.MAX_SAFE_INTEGER
-		? result
-		: generalAdd(STATE, left, right, at);
+export function add(left: Integer, right: Integer, at?: Location): Integer {
+	if (typeof left === "number" && typeof right === "number") {
+		const result = left + right;
+		if (
+			safeHybrid(left, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(right, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(result, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER)
+		) return result;
+	}
+	return generalAdd(STATE, left, right, at);
 }
-export function sub(left: number, right: number, at?: Location): number {
-	const result = left - right;
-	if (
-		true
-			? (left | 0) === left && (right | 0) === right
-			: (left >>> 0) === left && (right >>> 0) === right && result >= 0
-	) return result;
-	return Number.isSafeInteger(left) && left >= Number.MIN_SAFE_INTEGER &&
-			left <= Number.MAX_SAFE_INTEGER && Number.isSafeInteger(right) &&
-			right >= Number.MIN_SAFE_INTEGER && right <= Number.MAX_SAFE_INTEGER &&
-			Number.isSafeInteger(result) && result >= Number.MIN_SAFE_INTEGER &&
-			result <= Number.MAX_SAFE_INTEGER
-		? result
-		: generalSub(STATE, left, right, at);
+export function sub(left: Integer, right: Integer, at?: Location): Integer {
+	if (typeof left === "number" && typeof right === "number") {
+		const result = left - right;
+		if (
+			safeHybrid(left, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(right, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(result, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER)
+		) return result;
+	}
+	return generalSub(STATE, left, right, at);
 }
-export function mul(left: number, right: number, at?: Location): number {
-	const result = left * right;
-	return Number.isSafeInteger(left) && left >= Number.MIN_SAFE_INTEGER &&
-			left <= Number.MAX_SAFE_INTEGER && Number.isSafeInteger(right) &&
-			right >= Number.MIN_SAFE_INTEGER && right <= Number.MAX_SAFE_INTEGER &&
-			Number.isSafeInteger(result) && result >= Number.MIN_SAFE_INTEGER &&
-			result <= Number.MAX_SAFE_INTEGER
-		? result
-		: generalMul(STATE, left, right, at);
+export function mul(left: Integer, right: Integer, at?: Location): Integer {
+	if (typeof left === "number" && typeof right === "number") {
+		const result = left * right;
+		if (
+			safeHybrid(left, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(right, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(result, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER)
+		) return result;
+	}
+	return generalMul(STATE, left, right, at);
 }
-export function div(left: number, right: number, at?: Location): number {
-	const result = Math.trunc(left / right);
-	if (
-		Number.isSafeInteger(left) && left >= Number.MIN_SAFE_INTEGER &&
-		left <= Number.MAX_SAFE_INTEGER && Number.isSafeInteger(right) &&
-		right >= Number.MIN_SAFE_INTEGER && right <= Number.MAX_SAFE_INTEGER && right !== 0 &&
-		Number.isSafeInteger(result) && result >= Number.MIN_SAFE_INTEGER &&
-		result <= Number.MAX_SAFE_INTEGER
-	) return result === 0 ? 0 : result;
+export function div(left: Integer, right: Integer, at?: Location): Integer {
+	if (typeof left === "number" && typeof right === "number") {
+		const result = Math.trunc(left / right);
+		if (
+			safeHybrid(left, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(right, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) && right !== 0 &&
+			safeHybrid(result, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER)
+		) return result === 0 ? 0 : result;
+	}
 	return generalDiv(STATE, left, right, at);
 }
-export function rem(left: number, right: number, at?: Location): number {
-	const result = left % right;
-	if (
-		Number.isSafeInteger(left) && left >= Number.MIN_SAFE_INTEGER &&
-		left <= Number.MAX_SAFE_INTEGER && Number.isSafeInteger(right) &&
-		right >= Number.MIN_SAFE_INTEGER && right <= Number.MAX_SAFE_INTEGER && right !== 0 &&
-		Number.isSafeInteger(result) && result >= Number.MIN_SAFE_INTEGER &&
-		result <= Number.MAX_SAFE_INTEGER
-	) return result === 0 ? 0 : result;
+export function rem(left: Integer, right: Integer, at?: Location): Integer {
+	if (typeof left === "number" && typeof right === "number") {
+		const result = left % right;
+		if (
+			safeHybrid(left, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(right, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) && right !== 0 &&
+			safeHybrid(result, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER)
+		) return result === 0 ? 0 : result;
+	}
 	return generalRem(STATE, left, right, at);
 }
-export function neg(value: number, at?: Location): number {
-	const result = -value;
-	return Number.isSafeInteger(value) && value >= Number.MIN_SAFE_INTEGER &&
-			value <= Number.MAX_SAFE_INTEGER && Number.isSafeInteger(result) &&
-			result >= Number.MIN_SAFE_INTEGER && result <= Number.MAX_SAFE_INTEGER
-		? result
-		: generalNeg(STATE, value, at);
+export function neg(value: Integer, at?: Location): Integer {
+	if (typeof value === "number") {
+		const result = -value;
+		if (
+			safeHybrid(value, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(result, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER)
+		) return result;
+	}
+	return generalNeg(STATE, value, at);
 }
-export function not(value: number): number { return generalNot(STATE, value); }
-export function bitAnd(left: number, right: number): number { return generalBitAnd(STATE, left, right); }
-export function bitOr(left: number, right: number): number { return generalBitOr(STATE, left, right); }
-export function bitXor(left: number, right: number): number { return generalBitXor(STATE, left, right); }
-export function shl(value: number, amount: number | bigint, at?: Location): number { return generalShl(STATE, value, amount, at); }
-export function shr(value: number, amount: number | bigint, at?: Location): number { return generalShr(STATE, value, amount, at); }
-export function pow(value: number, exponent: number): number { return generalPow(STATE, value, exponent); }
-export function abs(value: number): number { return generalAbs(STATE, value); }
-export function checkedAbs(value: number): number | null { return generalCheckedAbs(STATE, value); }
-export function wrappingAbs(value: number): number { return generalWrappingAbs(STATE, value); }
-export function saturatingAbs(value: number): number { return generalSaturatingAbs(STATE, value); }
-export function overflowingAbs(value: number): [number, boolean] { return generalOverflowingAbs(STATE, value); }
-export function wrappingAdd(left: number, right: number): number {
-	const result = left + right;
-	if (
-		Number.isSafeInteger(left) && left >= Number.MIN_SAFE_INTEGER &&
-		left <= Number.MAX_SAFE_INTEGER && Number.isSafeInteger(right) &&
-		right >= Number.MIN_SAFE_INTEGER && right <= Number.MAX_SAFE_INTEGER &&
-		Number.isSafeInteger(result) && result >= Number.MIN_SAFE_INTEGER &&
-		result <= Number.MAX_SAFE_INTEGER
-	) return result === 0 ? 0 : result;
+export function not(value: Integer): Integer { return generalNot(STATE, value); }
+export function bitAnd(left: Integer, right: Integer): Integer { return generalBitAnd(STATE, left, right); }
+export function bitOr(left: Integer, right: Integer): Integer { return generalBitOr(STATE, left, right); }
+export function bitXor(left: Integer, right: Integer): Integer { return generalBitXor(STATE, left, right); }
+export function shl(value: Integer, amount: number | bigint, at?: Location): Integer { return generalShl(STATE, value, amount, at); }
+export function shr(value: Integer, amount: number | bigint, at?: Location): Integer { return generalShr(STATE, value, amount, at); }
+export function pow(value: Integer, exponent: number): Integer { return generalPow(STATE, value, exponent); }
+export function abs(value: Integer): Integer { return generalAbs(STATE, value); }
+export function checkedAbs(value: Integer): Integer | null { return generalCheckedAbs(STATE, value); }
+export function wrappingAbs(value: Integer): Integer { return generalWrappingAbs(STATE, value); }
+export function saturatingAbs(value: Integer): Integer { return generalSaturatingAbs(STATE, value); }
+export function overflowingAbs(value: Integer): [Integer, boolean] { return generalOverflowingAbs(STATE, value); }
+export function wrappingAdd(left: Integer, right: Integer): Integer {
+	if (typeof left === "number" && typeof right === "number") {
+		const result = left + right;
+		if (
+			safeHybrid(left, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(right, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(result, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER)
+		) return result === 0 ? 0 : result;
+	}
 	return generalWrappingAdd(STATE, left, right);
 }
-export function wrappingSub(left: number, right: number): number {
-	const result = left - right;
-	if (
-		Number.isSafeInteger(left) && left >= Number.MIN_SAFE_INTEGER &&
-		left <= Number.MAX_SAFE_INTEGER && Number.isSafeInteger(right) &&
-		right >= Number.MIN_SAFE_INTEGER && right <= Number.MAX_SAFE_INTEGER &&
-		Number.isSafeInteger(result) && result >= Number.MIN_SAFE_INTEGER &&
-		result <= Number.MAX_SAFE_INTEGER
-	) return result === 0 ? 0 : result;
+export function wrappingSub(left: Integer, right: Integer): Integer {
+	if (typeof left === "number" && typeof right === "number") {
+		const result = left - right;
+		if (
+			safeHybrid(left, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(right, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(result, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER)
+		) return result === 0 ? 0 : result;
+	}
 	return generalWrappingSub(STATE, left, right);
 }
-export function wrappingMul(left: number, right: number): number {
-	const result = left * right;
-	if (
-		Number.isSafeInteger(left) && left >= Number.MIN_SAFE_INTEGER &&
-		left <= Number.MAX_SAFE_INTEGER && Number.isSafeInteger(right) &&
-		right >= Number.MIN_SAFE_INTEGER && right <= Number.MAX_SAFE_INTEGER &&
-		Number.isSafeInteger(result) && result >= Number.MIN_SAFE_INTEGER &&
-		result <= Number.MAX_SAFE_INTEGER
-	) return result === 0 ? 0 : result;
+export function wrappingMul(left: Integer, right: Integer): Integer {
+	if (typeof left === "number" && typeof right === "number") {
+		const result = left * right;
+		if (
+			safeHybrid(left, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(right, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(result, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER)
+		) return result === 0 ? 0 : result;
+	}
 	return generalWrappingMul(STATE, left, right);
 }
-export function wrappingDiv(left: number, right: number, at?: Location): number { return generalWrappingDiv(STATE, left, right, at); }
-export function wrappingRem(left: number, right: number, at?: Location): number { return generalWrappingRem(STATE, left, right, at); }
-export function wrappingNeg(value: number): number { return generalWrappingNeg(STATE, value); }
-export function wrappingShl(value: number, amount: number | bigint): number { return generalWrappingShl(STATE, value, amount); }
-export function wrappingShr(value: number, amount: number | bigint): number { return generalWrappingShr(STATE, value, amount); }
-export function wrappingPow(value: number, exponent: number): number { return generalWrappingPow(STATE, value, exponent); }
-export function checkedAdd(left: number, right: number): number | null { return generalCheckedAdd(STATE, left, right); }
-export function checkedSub(left: number, right: number): number | null { return generalCheckedSub(STATE, left, right); }
-export function checkedMul(left: number, right: number): number | null { return generalCheckedMul(STATE, left, right); }
-export function checkedDiv(left: number, right: number): number | null { return generalCheckedDiv(STATE, left, right); }
-export function checkedRem(left: number, right: number): number | null { return generalCheckedRem(STATE, left, right); }
-export function checkedDivEuclid(left: number, right: number): number | null { return generalCheckedDivEuclid(STATE, left, right); }
-export function checkedRemEuclid(left: number, right: number): number | null { return generalCheckedRemEuclid(STATE, left, right); }
-export function checkedNeg(value: number): number | null { return generalCheckedNeg(STATE, value); }
-export function checkedShl(value: number, amount: number | bigint): number | null { return generalCheckedShl(STATE, value, amount); }
-export function checkedShr(value: number, amount: number | bigint): number | null { return generalCheckedShr(STATE, value, amount); }
-export function checkedPow(value: number, exponent: number): number | null { return generalCheckedPow(STATE, value, exponent); }
-export function saturatingAdd(left: number, right: number): number { return generalSaturatingAdd(STATE, left, right); }
-export function saturatingSub(left: number, right: number): number { return generalSaturatingSub(STATE, left, right); }
-export function saturatingMul(left: number, right: number): number { return generalSaturatingMul(STATE, left, right); }
-export function saturatingDiv(left: number, right: number, at?: Location): number { return generalSaturatingDiv(STATE, left, right, at); }
-export function saturatingNeg(value: number): number { return generalSaturatingNeg(STATE, value); }
-export function saturatingPow(value: number, exponent: number): number { return generalSaturatingPow(STATE, value, exponent); }
-export function overflowingAdd(left: number, right: number): [number, boolean] {
-	const result = left + right;
-	if (
-		Number.isSafeInteger(left) && left >= Number.MIN_SAFE_INTEGER &&
-		left <= Number.MAX_SAFE_INTEGER && Number.isSafeInteger(right) &&
-		right >= Number.MIN_SAFE_INTEGER && right <= Number.MAX_SAFE_INTEGER &&
-		Number.isSafeInteger(result) && result >= Number.MIN_SAFE_INTEGER &&
-		result <= Number.MAX_SAFE_INTEGER
-	) return [result === 0 ? 0 : result, false];
+export function wrappingDiv(left: Integer, right: Integer, at?: Location): Integer { return generalWrappingDiv(STATE, left, right, at); }
+export function wrappingRem(left: Integer, right: Integer, at?: Location): Integer { return generalWrappingRem(STATE, left, right, at); }
+export function wrappingNeg(value: Integer): Integer { return generalWrappingNeg(STATE, value); }
+export function wrappingShl(value: Integer, amount: number | bigint): Integer { return generalWrappingShl(STATE, value, amount); }
+export function wrappingShr(value: Integer, amount: number | bigint): Integer { return generalWrappingShr(STATE, value, amount); }
+export function wrappingPow(value: Integer, exponent: number): Integer { return generalWrappingPow(STATE, value, exponent); }
+export function checkedAdd(left: Integer, right: Integer): Integer | null { return generalCheckedAdd(STATE, left, right); }
+export function checkedSub(left: Integer, right: Integer): Integer | null { return generalCheckedSub(STATE, left, right); }
+export function checkedMul(left: Integer, right: Integer): Integer | null { return generalCheckedMul(STATE, left, right); }
+export function checkedDiv(left: Integer, right: Integer): Integer | null { return generalCheckedDiv(STATE, left, right); }
+export function checkedRem(left: Integer, right: Integer): Integer | null { return generalCheckedRem(STATE, left, right); }
+export function checkedDivEuclid(left: Integer, right: Integer): Integer | null { return generalCheckedDivEuclid(STATE, left, right); }
+export function checkedRemEuclid(left: Integer, right: Integer): Integer | null { return generalCheckedRemEuclid(STATE, left, right); }
+export function checkedNeg(value: Integer): Integer | null { return generalCheckedNeg(STATE, value); }
+export function checkedShl(value: Integer, amount: number | bigint): Integer | null { return generalCheckedShl(STATE, value, amount); }
+export function checkedShr(value: Integer, amount: number | bigint): Integer | null { return generalCheckedShr(STATE, value, amount); }
+export function checkedPow(value: Integer, exponent: number): Integer | null { return generalCheckedPow(STATE, value, exponent); }
+export function saturatingAdd(left: Integer, right: Integer): Integer { return generalSaturatingAdd(STATE, left, right); }
+export function saturatingSub(left: Integer, right: Integer): Integer { return generalSaturatingSub(STATE, left, right); }
+export function saturatingMul(left: Integer, right: Integer): Integer { return generalSaturatingMul(STATE, left, right); }
+export function saturatingDiv(left: Integer, right: Integer, at?: Location): Integer {
+	return generalSaturatingDiv(STATE, left, right, at);
+}
+export function saturatingNeg(value: Integer): Integer { return generalSaturatingNeg(STATE, value); }
+export function saturatingPow(value: Integer, exponent: number): Integer { return generalSaturatingPow(STATE, value, exponent); }
+export function overflowingAdd(left: Integer, right: Integer): [Integer, boolean] {
+	if (typeof left === "number" && typeof right === "number") {
+		const result = left + right;
+		if (
+			safeHybrid(left, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(right, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(result, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER)
+		) return [result === 0 ? 0 : result, false];
+	}
 	return generalOverflowingAdd(STATE, left, right);
 }
-export function overflowingSub(left: number, right: number): [number, boolean] {
-	const result = left - right;
-	if (
-		Number.isSafeInteger(left) && left >= Number.MIN_SAFE_INTEGER &&
-		left <= Number.MAX_SAFE_INTEGER && Number.isSafeInteger(right) &&
-		right >= Number.MIN_SAFE_INTEGER && right <= Number.MAX_SAFE_INTEGER &&
-		Number.isSafeInteger(result) && result >= Number.MIN_SAFE_INTEGER &&
-		result <= Number.MAX_SAFE_INTEGER
-	) return [result === 0 ? 0 : result, false];
+export function overflowingSub(left: Integer, right: Integer): [Integer, boolean] {
+	if (typeof left === "number" && typeof right === "number") {
+		const result = left - right;
+		if (
+			safeHybrid(left, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(right, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) &&
+			safeHybrid(result, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER)
+		) return [result === 0 ? 0 : result, false];
+	}
 	return generalOverflowingSub(STATE, left, right);
 }
-export function overflowingMul(left: number, right: number): [number, boolean] { return generalOverflowingMul(STATE, left, right); }
-export function overflowingDiv(left: number, right: number, at?: Location): [number, boolean] {
+export function overflowingMul(left: Integer, right: Integer): [Integer, boolean] { return generalOverflowingMul(STATE, left, right); }
+export function overflowingDiv(left: Integer, right: Integer, at?: Location): [Integer, boolean] {
 	return generalOverflowingDiv(STATE, left, right, at);
 }
-export function overflowingRem(left: number, right: number, at?: Location): [number, boolean] {
+export function overflowingRem(left: Integer, right: Integer, at?: Location): [Integer, boolean] {
 	return generalOverflowingRem(STATE, left, right, at);
 }
-export function overflowingNeg(value: number): [number, boolean] { return generalOverflowingNeg(STATE, value); }
-export function overflowingShl(value: number, amount: number | bigint): [number, boolean] {
+export function overflowingNeg(value: Integer): [Integer, boolean] { return generalOverflowingNeg(STATE, value); }
+export function overflowingShl(value: Integer, amount: number | bigint): [Integer, boolean] {
 	return generalOverflowingShl(STATE, value, amount);
 }
-export function overflowingShr(value: number, amount: number | bigint): [number, boolean] {
+export function overflowingShr(value: Integer, amount: number | bigint): [Integer, boolean] {
 	return generalOverflowingShr(STATE, value, amount);
 }
-export function overflowingPow(value: number, exponent: number): [number, boolean] { return generalOverflowingPow(STATE, value, exponent); }
-export function divEuclid(left: number, right: number, at?: Location): number { return generalDivEuclid(STATE, left, right, at); }
-export function remEuclid(left: number, right: number, at?: Location): number { return generalRemEuclid(STATE, left, right, at); }
-export function isPositive(value: number): boolean { return generalIsPositive(STATE, value); }
-export function isNegative(value: number): boolean { return generalIsNegative(STATE, value); }
-export function signum(value: number): number { return generalSignum(STATE, value); }
-export function countOnes(value: number): number { return generalCountOnes(STATE, value); }
-export function countZeros(value: number): number { return generalCountZeros(STATE, value); }
-export function leadingOnes(value: number): number { return generalLeadingOnes(STATE, value); }
-export function leadingZeros(value: number): number { return generalLeadingZeros(STATE, value); }
-export function trailingOnes(value: number): number { return generalTrailingOnes(STATE, value); }
-export function trailingZeros(value: number): number { return generalTrailingZeros(STATE, value); }
-export function rotateLeft(value: number, amount: number): number { return generalRotateLeft(STATE, value, amount); }
-export function rotateRight(value: number, amount: number): number { return generalRotateRight(STATE, value, amount); }
-export function swapBytes(value: number): number { return generalSwapBytes(STATE, value); }
-export function reverseBits(value: number): number { return generalReverseBits(STATE, value); }
-export function toBe(value: number): number { return generalToBe(STATE, value); }
-export function toLe(value: number): number { return generalToLe(value); }
-export function fromBe(value: number): number { return generalFromBe(STATE, value); }
-export function fromLe(value: number): number { return generalFromLe(value); }
-export function min(left: number, right: number): number { return generalMin(STATE, left, right); }
-export function max(left: number, right: number): number { return generalMax(STATE, left, right); }
-export function clamp(value: number, minimum: number, maximum: number): number { return generalClamp(STATE, value, minimum, maximum); }
-export function absDiff(left: number, right: number): number { return generalAbsDiff(STATE, left, right); }
-export function isPowerOfTwo(value: number): boolean { return generalIsPowerOfTwo(STATE, value); }
-export function isMultipleOf(value: number, divisor: number): boolean { return generalIsMultipleOf(STATE, value, divisor); }
-export function nextPowerOfTwo(value: number): number { return generalNextPowerOfTwo(STATE, value); }
-export function checkedNextPowerOfTwo(value: number): number | null { return generalCheckedNextPowerOfTwo(STATE, value); }
-export function wrappingNextPowerOfTwo(value: number): number { return generalWrappingNextPowerOfTwo(STATE, value); }
-export function isqrt(value: number, at?: Location): number { return generalIsqrt(STATE, value, at); }
-export function checkedIsqrt(value: number): number | null { return generalCheckedIsqrt(STATE, value); }
-export function ilog(value: number, base: number, at?: Location): number { return generalIlog(STATE, value, base, at); }
-export function ilog2(value: number, at?: Location): number { return generalIlog2(STATE, value, at); }
-export function ilog10(value: number, at?: Location): number { return generalIlog10(STATE, value, at); }
-export function checkedIlog(value: number, base: number, at?: Location): number | null {
+export function overflowingPow(value: Integer, exponent: number): [Integer, boolean] {
+	return generalOverflowingPow(STATE, value, exponent);
+}
+export function divEuclid(left: Integer, right: Integer, at?: Location): Integer { return generalDivEuclid(STATE, left, right, at); }
+export function remEuclid(left: Integer, right: Integer, at?: Location): Integer { return generalRemEuclid(STATE, left, right, at); }
+export function isPositive(value: Integer): boolean { return generalIsPositive(STATE, value); }
+export function isNegative(value: Integer): boolean { return generalIsNegative(STATE, value); }
+export function signum(value: Integer): Integer { return generalSignum(STATE, value); }
+export function countOnes(value: Integer): number { return generalCountOnes(STATE, value); }
+export function countZeros(value: Integer): number { return generalCountZeros(STATE, value); }
+export function leadingOnes(value: Integer): number { return generalLeadingOnes(STATE, value); }
+export function leadingZeros(value: Integer): number { return generalLeadingZeros(STATE, value); }
+export function trailingOnes(value: Integer): number { return generalTrailingOnes(STATE, value); }
+export function trailingZeros(value: Integer): number { return generalTrailingZeros(STATE, value); }
+export function rotateLeft(value: Integer, amount: number): Integer { return generalRotateLeft(STATE, value, amount); }
+export function rotateRight(value: Integer, amount: number): Integer { return generalRotateRight(STATE, value, amount); }
+export function swapBytes(value: Integer): Integer { return generalSwapBytes(STATE, value); }
+export function reverseBits(value: Integer): Integer { return generalReverseBits(STATE, value); }
+export function toBe(value: Integer): Integer { return generalToBe(STATE, value); }
+export function toLe(value: Integer): Integer { return generalToLe(value); }
+export function fromBe(value: Integer): Integer { return generalFromBe(STATE, value); }
+export function fromLe(value: Integer): Integer { return generalFromLe(value); }
+export function min(left: Integer, right: Integer): Integer { return generalMin(STATE, left, right); }
+export function max(left: Integer, right: Integer): Integer { return generalMax(STATE, left, right); }
+export function clamp(value: Integer, minimum: Integer, maximum: Integer): Integer { return generalClamp(STATE, value, minimum, maximum); }
+export function absDiff(left: Integer, right: Integer): Integer { return generalAbsDiff(STATE, left, right); }
+export function isPowerOfTwo(value: Integer): boolean { return generalIsPowerOfTwo(STATE, value); }
+export function isMultipleOf(value: Integer, divisor: Integer): boolean { return generalIsMultipleOf(STATE, value, divisor); }
+export function nextPowerOfTwo(value: Integer): Integer { return generalNextPowerOfTwo(STATE, value); }
+export function checkedNextPowerOfTwo(value: Integer): Integer | null { return generalCheckedNextPowerOfTwo(STATE, value); }
+export function wrappingNextPowerOfTwo(value: Integer): Integer { return generalWrappingNextPowerOfTwo(STATE, value); }
+export function isqrt(value: Integer, at?: Location): Integer { return generalIsqrt(STATE, value, at); }
+export function checkedIsqrt(value: Integer): Integer | null { return generalCheckedIsqrt(STATE, value); }
+export function ilog(value: Integer, base: Integer, at?: Location): number { return generalIlog(STATE, value, base, at); }
+export function ilog2(value: Integer, at?: Location): number { return generalIlog2(STATE, value, at); }
+export function ilog10(value: Integer, at?: Location): number { return generalIlog10(STATE, value, at); }
+export function checkedIlog(value: Integer, base: Integer, at?: Location): number | null {
 	return generalCheckedIlog(STATE, value, base, at);
 }
-export function checkedIlog2(value: number): number | null { return generalCheckedIlog2(STATE, value); }
-export function checkedIlog10(value: number): number | null { return generalCheckedIlog10(STATE, value); }
-export function unsignedAbs(value: number): number { return generalUnsignedAbs(STATE, value); }
-export function toString(value: number): string { return generalToString(STATE, value); }
-export function fromStr(value: string): Result<number, ParseIntError> { return generalFromStr(STATE, value); }
-export function fromStrRadix(value: string, radix: number): Result<number, ParseIntError> { return parse(STATE, value, radix); }
-export function toLeBytes(value: number): number[] { return generalToLeBytes(STATE, value); }
-export function toBeBytes(value: number): number[] { return generalToBeBytes(STATE, value); }
-export function toNeBytes(value: number): number[] { return generalToNeBytes(STATE, value); }
-export function fromLeBytes(bytes: number[]): number { return generalFromLeBytes(STATE, bytes); }
-export function fromBeBytes(bytes: number[]): number { return generalFromBeBytes(STATE, bytes); }
-export function fromNeBytes(bytes: number[]): number { return generalFromNeBytes(STATE, bytes); }
-export function cast(value: Integer | string | boolean, fromKind: CastSourceKind): number { return generalCast(STATE, value, fromKind); }
-export function tryCast(value: Integer | string | boolean, fromKind: CastSourceKind): Result<number, TryFromIntError> {
+export function checkedIlog2(value: Integer): number | null { return generalCheckedIlog2(STATE, value); }
+export function checkedIlog10(value: Integer): number | null { return generalCheckedIlog10(STATE, value); }
+export function unsignedAbs(value: Integer): Integer { return generalUnsignedAbs(STATE, value); }
+export function toString(value: Integer): string { return generalToString(STATE, value); }
+export function fromStr(value: string): Result<Integer, ParseIntError> { return generalFromStr(STATE, value); }
+export function fromStrRadix(value: string, radix: number): Result<Integer, ParseIntError> { return parse(STATE, value, radix); }
+export function toLeBytes(value: Integer): number[] { return generalToLeBytes(STATE, value); }
+export function toBeBytes(value: Integer): number[] { return generalToBeBytes(STATE, value); }
+export function toNeBytes(value: Integer): number[] { return generalToNeBytes(STATE, value); }
+export function fromLeBytes(bytes: number[]): Integer { return generalFromLeBytes(STATE, bytes); }
+export function fromBeBytes(bytes: number[]): Integer { return generalFromBeBytes(STATE, bytes); }
+export function fromNeBytes(bytes: number[]): Integer { return generalFromNeBytes(STATE, bytes); }
+export function cast(value: Integer | string | boolean, fromKind: CastSourceKind): Integer { return generalCast(STATE, value, fromKind); }
+export function tryCast(value: Integer | string | boolean, fromKind: CastSourceKind): Result<Integer, TryFromIntError> {
 	return generalTryCast(STATE, value, fromKind);
 }
 export function sumAt(): Location { return generalSumAt(STATE); }
@@ -308,8 +310,8 @@ export const BitOr: Members["BitOr"] = { bitor: bitOr };
 export const BitXor: Members["BitXor"] = { bitxor: bitXor };
 export const Shl: Members["Shl"] = { shl };
 export const Shr: Members["Shr"] = { shr };
-export const MIN: Members["MIN"] = -(2 ** 63);
-export const MAX: Members["MAX"] = 2 ** 63;
+export const MIN: Members["MIN"] = -9223372036854775808n;
+export const MAX: Members["MAX"] = 9223372036854775807n;
 export const BITS: Members["BITS"] = 64;
 export const kind: Members["kind"] = "isize";
 export const signed: Members["signed"] = true;

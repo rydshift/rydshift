@@ -200,12 +200,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 {
                     return self.expr(*source);
                 }
-                PointerCoercion::Unsize if contains_dynamic(expr.ty) => {
-                    ExpressionKind::Coerce {
-                        kind: self.trait_object_coercion(thir[*source].ty, expr.ty, span),
-                        operand: Box::new(self.expr(*source)),
-                    }
-                }
+                PointerCoercion::Unsize if contains_dynamic(expr.ty) => ExpressionKind::Coerce {
+                    kind: self.trait_object_coercion(thir[*source].ty, expr.ty, span),
+                    operand: Box::new(self.expr(*source)),
+                },
                 PointerCoercion::Unsize => ExpressionKind::Coerce {
                     kind: CoercionKind::Unsize,
                     operand: Box::new(self.expr(*source)),

@@ -29,8 +29,8 @@ strategies! {
     /// program holds them otherwise (`lowering.rs`).
     #[derive(Default)]
     pub IntegerHolding {
-        /// Widths to 32 bits, `isize` and `usize` as numbers, exact up to 2^53; 64 and 128
-        /// bits as bigints.
+        /// Widths to 32 bits as numbers, `isize` and `usize` as numbers while safe and bigints
+        /// otherwise, and 64- and 128-bit integers as bigints.
         #[default]
         Exact => "exact";
         /// `isize` and `usize` as bigints too, so every integer is exact.
@@ -97,8 +97,8 @@ strategies! {
 
 strategies! {
     /// How `format_args!` is written: by the runtime, which implements Rust's format
-    /// specification, or as one template literal where every placeholder is a plain `{}` of
-    /// `Display`, made where the arguments are.
+    /// specification, or as one template literal made where the arguments are, with exact
+    /// formatting for each placeholder the template cannot write itself.
     #[derive(Default)]
     pub Formatting {
         #[default]

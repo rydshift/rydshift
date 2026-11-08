@@ -2,6 +2,7 @@
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, Type};
@@ -42,6 +43,7 @@ pub(super) struct Made<'made> {
     pub(super) concrete: &'made Type,
     pub(super) pointer: Pointer,
     pub(super) held: SwiftExpression,
+    pub(super) layout: Option<SwiftExpression>,
     pub(super) glue: SwiftExpression,
 }
 
@@ -52,7 +54,13 @@ pub(super) struct Making<'ty> {
     pub(super) pointer_type: &'ty Type,
     pub(super) concrete: &'ty Type,
     pub(super) owned: Option<&'ty Type>,
+    pub(super) layout: Option<SwiftExpression>,
     pub(super) value: SwiftExpression,
+}
+
+pub(crate) struct ObjectMetadata<'ty> {
+    pub(crate) layout: LayoutSite,
+    pub(crate) owned: Option<&'ty Type>,
 }
 
 /// The pointer `source` and `target` both are, with what `source` points to, where `target`
@@ -124,11 +132,12 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         operand: &'ir Expression,
         proof: &Proof,
-        owned: Option<&Type>,
+        metadata: ObjectMetadata<'_>,
         ty: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let ObjectMetadata { layout, owned } = metadata;
         let Some(principal) = Principal::of(proof.trait_ref.trait_id) else {
             return self
                 .module
@@ -147,11 +156,14 @@ impl<'ir> Lowering<'ir, '_> {
                 .unsupported(Some(span), "a trait object of a boxed function");
         }
         let value = self.value(operand, out)?;
+        let layout =
+            SwiftExpression::TypeName(self.module.handed_layout_kind(layout, span)?).member("rust");
         let making = Making {
             pointer,
             pointer_type: &operand.ty,
             concrete,
             owned,
+            layout: Some(layout),
             value,
         };
         self.made_trait_object(principal, proof, making, ty, span, out)
@@ -172,6 +184,7 @@ impl<'ir> Lowering<'ir, '_> {
             pointer_type,
             concrete,
             owned,
+            layout,
             value,
         } = making;
         let owning = match (pointer, owned) {
@@ -206,6 +219,7 @@ impl<'ir> Lowering<'ir, '_> {
             concrete,
             pointer,
             held,
+            layout,
             glue,
         };
         let object = self.made_object(principal, proof, &made, fixed, span)?;
@@ -284,7 +298,11 @@ impl<'ir> Lowering<'ir, '_> {
             .module
             .object_namespace_type(symbol, Some(span))?
             .member(holder, vec![witness]);
-        let made = SwiftExpression::TypeName(conformer).call(vec![value, made.glue.clone()]);
+        let made = SwiftExpression::TypeName(conformer).call(vec![
+            value,
+            made.layout.clone()?,
+            made.glue.clone(),
+        ]);
         let object = self.module.object_type_of(symbol, fixed, Some(span))?;
         Some(SwiftExpression::Cast {
             value: Box::new(made),

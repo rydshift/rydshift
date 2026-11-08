@@ -15,6 +15,7 @@ use self::support::{
     any_implementation, any_requirement, drop_implementation, drop_requirement,
     format_implementation, format_requirement, format_witness, receiver,
 };
+use super::layout::{LAYOUT, LAYOUT_FIELD, layout_implementation, layout_requirement};
 use super::shape::{Formatted, Inherited, ObjectMethod, ObjectShape, Receiver, fixing};
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
@@ -225,6 +226,7 @@ impl<'ir> SwiftCodegen<'ir> {
             members.push(Declaration::Function(any_requirement()));
         }
         members.push(Declaration::Function(drop_requirement()));
+        members.push(Declaration::Function(layout_requirement()));
         Some(Declaration::Protocol {
             name,
             primary_associated: shape
@@ -268,12 +270,24 @@ impl<'ir> SwiftCodegen<'ir> {
                 name: GLUE.to_owned(),
                 ty: glue_type(),
             },
+            Declaration::Stored {
+                name: LAYOUT_FIELD.to_owned(),
+                ty: Runtime::RustLayout.ty(Vec::new()),
+            },
             Declaration::Initializer {
-                params: vec![param(VALUE_FIELD, stored), param(GLUE, glue_type())],
+                params: vec![
+                    param(VALUE_FIELD, stored),
+                    param(LAYOUT, Runtime::RustLayout.ty(Vec::new())),
+                    param(GLUE, glue_type()),
+                ],
                 body: vec![
                     Statement::Assign {
                         target: Expression::SelfValue.member(VALUE_FIELD),
                         value: Expression::name(VALUE_FIELD),
+                    },
+                    Statement::Assign {
+                        target: Expression::SelfValue.member(LAYOUT_FIELD),
+                        value: Expression::name(LAYOUT),
                     },
                     Statement::Assign {
                         target: Expression::SelfValue.member(GLUE),
@@ -296,6 +310,7 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         self.conformer_members(shape, &conformer, &mut BTreeSet::new(), &mut members)?;
         members.push(Declaration::Function(drop_implementation()));
+        members.push(Declaration::Function(layout_implementation()));
         let (_, protocol_name) = self.object_protocol_name(shape.symbol, Some(place))?;
         let name = match holder {
             Holder::Boxed => "Boxed",

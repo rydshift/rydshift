@@ -322,6 +322,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::Pin
         | StdType::FmtError
         | StdType::Formatter
+        | StdType::Layout
         | StdType::DebugStruct
         | StdType::DebugTuple
         | StdType::DebugList

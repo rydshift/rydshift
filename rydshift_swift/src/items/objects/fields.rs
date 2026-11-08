@@ -237,6 +237,7 @@ impl<'ir> Lowering<'ir, '_> {
             concrete,
             pointer,
             held,
+            layout: None,
             glue,
         };
         let mut value = self.made_object(

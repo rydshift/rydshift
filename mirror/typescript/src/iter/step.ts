@@ -24,7 +24,12 @@ export type IntegerStep<T extends RangeValue> = {
 };
 
 /** `value` plus `count` in the integer type `integer` names, wrapped into it as Rust's `Step` does. */
-export function integerBy<T extends RangeValue>(integer: IntegerStep<T>, value: T, count: number, make: (exact: bigint) => T): [T, boolean] {
+export function integerBy<T extends RangeValue>(
+  integer: IntegerStep<T>,
+  value: T,
+  count: number,
+  make: (exact: bigint) => T,
+): [T, boolean] {
   const minimum = BigInt(integer.MIN);
   const exact = BigInt(value) + BigInt(count);
   const modulus = 1n << BigInt(integer.BITS);
@@ -33,21 +38,23 @@ export function integerBy<T extends RangeValue>(integer: IntegerStep<T>, value: 
 }
 
 export function isNumberIntegerStep(
-  integer: IntegerStep<number> | IntegerStep<bigint>,
+  integer: IntegerStep<RangeValue>,
 ): integer is IntegerStep<number> {
-  return typeof integer.productIdentity === "number";
+  return typeof integer.MIN === "number" && typeof integer.MAX === "number";
 }
 
 export function isBigintIntegerStep(
-  integer: IntegerStep<number> | IntegerStep<bigint>,
+  integer: IntegerStep<RangeValue>,
 ): integer is IntegerStep<bigint> {
-  return typeof integer.productIdentity === "bigint";
+  return typeof integer.MIN === "bigint" && typeof integer.MAX === "bigint";
 }
 const SURROGATE_FIRST = 0xd800;
 const SURROGATE_LAST = 0xdfff;
 export const CHAR_MAX = 0x10ffff;
 
-function scalarOf(character: string): number { return character.codePointAt(0) ?? 0; }
+function scalarOf(character: string): number {
+  return character.codePointAt(0) ?? 0;
+}
 function scalarAfter(scalar: number): number {
   if (scalar === CHAR_MAX) return CHAR_MAX;
   return scalar === SURROGATE_FIRST - 1 ? SURROGATE_LAST + 1 : scalar + 1;
@@ -64,7 +71,8 @@ const SURROGATES = SURROGATE_LAST - SURROGATE_FIRST + 1;
 /** The scalar `count` scalars from `scalar`, past the surrogates, and whether that passed the end. */
 function scalarBy(scalar: number, count: number): [number, boolean] {
   // Counted as if the surrogates were not there, then put back.
-  const packed = (scalar > SURROGATE_LAST ? scalar - SURROGATES : scalar) + count;
+  const packed = (scalar > SURROGATE_LAST ? scalar - SURROGATES : scalar) +
+    count;
   const last = CHAR_MAX - SURROGATES;
   if (packed < 0) return [0, true];
   if (packed > last) return [CHAR_MAX, true];

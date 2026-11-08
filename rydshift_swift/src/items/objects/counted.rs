@@ -98,6 +98,7 @@ impl Lowering<'_, '_> {
             concrete,
             pointer: Pointer::Mutable,
             held,
+            layout: None,
             glue,
         };
         let made_object = self.made_object(principal, proof, &made, &object.associated, span)?;

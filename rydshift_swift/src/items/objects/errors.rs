@@ -235,6 +235,7 @@ impl<'ir> Lowering<'ir, '_> {
             pointer_type: &boxed,
             concrete: source,
             owned: Some(source),
+            layout: None,
             value: SwiftExpression::TypeName(self.ty(&boxed, span)?).call(vec![value]),
         };
         self.made_trait_object(

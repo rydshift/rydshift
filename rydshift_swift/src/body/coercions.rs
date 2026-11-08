@@ -13,6 +13,7 @@ use rydshift_ir::types::{Captures, Type};
 
 use super::Lowering;
 use crate::host::future::PolledBy;
+use crate::items::objects::ObjectMetadata;
 use crate::items::objects::object_behind;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -87,9 +88,22 @@ impl<'ir> Lowering<'ir, '_> {
                 proof,
                 ..
             } => self.iterator_object(operand, proof, ty, span, out),
-            CoercionKind::TraitObject { proof, owned, .. } => {
-                self.trait_object(operand, proof, owned.as_ref(), ty, span, out)
-            }
+            CoercionKind::TraitObject {
+                proof,
+                layout,
+                owned,
+                ..
+            } => self.trait_object(
+                operand,
+                proof,
+                ObjectMetadata {
+                    layout: *layout,
+                    owned: owned.as_ref(),
+                },
+                ty,
+                span,
+                out,
+            ),
             CoercionKind::TraitObjectUpcast { proof } => {
                 self.upcast_object(operand, proof, ty, span, out)
             }

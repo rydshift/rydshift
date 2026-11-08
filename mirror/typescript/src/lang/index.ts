@@ -22,7 +22,11 @@ export type { PanicHook, PanicHookInfo } from "./panic.ts";
  * trait's methods directly and every trait's record (principal and supertraits) under the
  * trait's name, so `Debug::fmt` and `Display::fmt` of one object stay distinct.
  */
-export interface Dyn<Vtable, Data = unknown> { readonly data: Data; readonly vtable: Vtable; }
+export interface Dyn<Vtable, Data = unknown> {
+	readonly data: Data;
+	readonly layout: import("../slice/sort/layout.ts").SortLayout;
+	readonly vtable: Vtable;
+}
 
 export { abortImmediatelyOnPanic, abortOnPanic, continued, continueUnwinding, LITERAL, panic, panicFormatted, panicLiteral, RustPanic, unwinding } from "./panic.ts";
 export { asRef, assignInPlace, assignThrough, cell, deref, fieldRef, indexRef, isRef, ref, REF_BRAND } from "./ref.ts";

@@ -105,6 +105,7 @@ impl StdType {
             "core::str::iter::Lines" => Self::Lines,
             "core::fmt::Error" => Self::FmtError,
             "core::fmt::Formatter" => Self::Formatter,
+            "core::alloc::layout::Layout" => Self::Layout,
             "core::fmt::builders::DebugStruct" => Self::DebugStruct,
             "core::fmt::builders::DebugTuple" => Self::DebugTuple,
             "core::fmt::builders::DebugList" => Self::DebugList,

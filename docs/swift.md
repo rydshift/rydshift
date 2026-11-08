@@ -97,7 +97,11 @@ composes theirs as rustc lays the type out (`_Composed<index>`, `layouts/kinds.r
 item is handed is only its atoms' layouts, finite whatever types reach it. One only a hash
 map's growth reads, which may be missing, is a type of the runtime's `TableItemsKind`, whose
 layout is optional (`TableItems.Of`, `TableItems.Missing`); one composed of such atoms binds
-each and is missing where any is. A trait impl's witness is generic at
+each and is missing where any is.
+`size_of`, `align_of`, their `*_val` forms, and `Layout::new` read these layouts directly:
+concrete queries use rustc's known answer and generic queries read the handed layout type. A
+trait object retains the concrete `RustLayout` from its unsizing coercion for dynamic `*_val`
+queries; `offset_of!` remains the constant rustc resolves. A trait impl's witness is generic at
 each one its record is handed, which a proof's site gives, and at the drop glue of each type
 parameter whose values it may drop (`DropGlue`, `drops/glues.rs`), as a protocol's requirement
 takes no more than its own, and at a type of each const parameter of its impl (`ConstValue`,

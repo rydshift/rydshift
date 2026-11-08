@@ -1,6 +1,7 @@
 //! How a coercion changes a value's representation.
 
 use super::call::{Proof, TraitId};
+use super::layout::LayoutSite;
 use super::types::Type;
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
@@ -15,6 +16,8 @@ pub enum CoercionKind {
     TraitObject {
         trait_id: TraitId,
         proof: Box<Proof>,
+        /// The concrete value's layout, carried by the trait object for dynamic layout queries.
+        layout: LayoutSite,
         /// The concrete type, when the trait object owns its value and so drops it.
         owned: Option<Type>,
     },

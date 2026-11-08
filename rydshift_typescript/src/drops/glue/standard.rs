@@ -50,6 +50,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.object([
                     (DynField::Data.as_str().to_string(), value),
                     (
+                        DynField::Layout.as_str().to_string(),
+                        js.member(read(), DynField::Layout.as_str()),
+                    ),
+                    (
                         DynField::Vtable.as_str().to_string(),
                         js.member(read(), DynField::Vtable.as_str()),
                     ),

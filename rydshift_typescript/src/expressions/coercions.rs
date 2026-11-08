@@ -2,6 +2,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -20,9 +21,15 @@ impl<'a> TsCodegen<'_, 'a> {
         data: JsExpression<'a>,
         trait_id: TraitId,
         proof: &Proof,
+        layout: Option<LayoutSite>,
         owned: Option<&Type>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        let layout = self
+            .site_layouts(layout, span)
+            .into_iter()
+            .next()
+            .unwrap_or_else(|| self.js.undefined());
         if matches!(
             trait_id,
             TraitId::Std(
@@ -45,6 +52,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 });
             return self.js.object([
                 (DynField::Data.as_str().to_string(), data),
+                (DynField::Layout.as_str().to_string(), layout),
                 (
                     DynField::Vtable.as_str().to_string(),
                     self.js.object_with_computed(None, Vec::new(), glue),
@@ -84,6 +92,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .object_with_computed(Some(self.js.ident(&record_name)), keyed, glue);
         self.js.object([
             (DynField::Data.as_str().to_string(), data),
+            (DynField::Layout.as_str().to_string(), layout),
             (DynField::Vtable.as_str().to_string(), vtable),
         ])
     }
@@ -196,6 +205,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 DynField::Data.as_str().to_string(),
                 self.js
                     .member(self.js.ident(&object_name), DynField::Data.as_str()),
+            ),
+            (
+                DynField::Layout.as_str().to_string(),
+                self.js
+                    .member(self.js.ident(&object_name), DynField::Layout.as_str()),
             ),
             (
                 DynField::Vtable.as_str().to_string(),

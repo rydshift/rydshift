@@ -12,9 +12,12 @@ mod declaration;
 pub(crate) mod errors;
 mod fields;
 mod iterators;
+mod layout;
 mod made;
 mod shape;
 mod standard;
+
+pub(crate) use made::ObjectMetadata;
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::item::Trait;

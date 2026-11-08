@@ -3,6 +3,7 @@
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum DynField {
     Data,
+    Layout,
     Vtable,
 }
 
@@ -10,6 +11,7 @@ impl DynField {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Data => "data",
+            Self::Layout => "layout",
             Self::Vtable => "vtable",
         }
     }

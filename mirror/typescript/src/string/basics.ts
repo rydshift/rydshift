@@ -17,6 +17,7 @@ import {
 import { ref, type Ref } from "../lang/ref.ts";
 import { textLength } from "../str/utf8.ts";
 import type { Count } from "../vec/capacity.ts";
+import type { Integer } from "../num/integer/spec.ts";
 import { exactReservedCapacity, reservedCapacity, withCapacityValue } from "./capacity.ts";
 import { RustString } from "./rust-string.ts";
 
@@ -46,15 +47,15 @@ function appended(value: RustString, suffix: string): RustString {
 export function push(value: RustString, character: string): RustString { return appended(value, character); }
 export function pushStr(value: RustString, text: string): RustString { return appended(value, text); }
 export function add(value: RustString, text: string): RustString { return appended(value, text); }
-export function insert(value: RustString, byteIndex: number, character: string, at?: Location): RustString {
+export function insert(value: RustString, byteIndex: Integer, character: string, at?: Location): RustString {
 	const text = insertPrimitive(value.text, byteIndex, character, at);
 	return new RustString(text, value.len + textLength(character), reservedCapacity(value, textLength(character)));
 }
-export function insertStr(value: RustString, byteIndex: number, inserted: string, at?: Location): RustString {
+export function insertStr(value: RustString, byteIndex: Integer, inserted: string, at?: Location): RustString {
 	const text = insertStrPrimitive(value.text, byteIndex, inserted, at);
 	return new RustString(text, value.len + textLength(inserted), reservedCapacity(value, textLength(inserted)));
 }
-export function remove(value: RustString, byteIndex: number, at?: Location): [RustString, string] {
+export function remove(value: RustString, byteIndex: Integer, at?: Location): [RustString, string] {
 	const [text, character] = removePrimitive(value.text, byteIndex, at);
 	return [new RustString(text, value.len - textLength(character), value.cap), character];
 }
@@ -62,7 +63,7 @@ export function pop(value: RustString): [RustString, Option<string>] {
 	const [text, character] = popPrimitive(value.text);
 	return [new RustString(text, textLength(text), value.cap), character];
 }
-export function truncate(value: RustString, byteLength: number, at?: Location): RustString {
+export function truncate(value: RustString, byteLength: Integer, at?: Location): RustString {
 	const text = truncatePrimitive(value.text, byteLength, at);
 	return new RustString(text, textLength(text), value.cap);
 }
@@ -71,7 +72,7 @@ export function retain(value: RustString, predicate: (character: string) => bool
 	const text = retainPrimitive(value.text, predicate);
 	return new RustString(text, textLength(text), value.cap);
 }
-export function splitOff(value: RustString, byteIndex: number, at?: Location): [RustString, RustString] {
+export function splitOff(value: RustString, byteIndex: Integer, at?: Location): [RustString, RustString] {
 	const [head, tail] = splitOffPrimitive(value.text, byteIndex, at);
 	const split = from(tail);
 	return [new RustString(head, textLength(head), value.cap), byteIndex === 0 ? new RustString(tail, split.len, value.cap) : split];
@@ -80,13 +81,13 @@ export function drain(value: RustString, start: number, end: number): [RustStrin
 	const [text, drained] = drainPrimitive(value.text, start, end);
 	return [new RustString(text, textLength(text), value.cap), drained];
 }
-export function drainRange(value: RustString, range: RangeBounds<number>, at?: Location): [RustString, string] {
+export function drainRange(value: RustString, range: RangeBounds<Integer>, at?: Location): [RustString, string] {
 	const [text, drained] = drainRangePrimitive(value.text, range, at);
 	return [new RustString(text, textLength(text), value.cap), drained];
 }
 
 /** `String::drain` as generated code takes it: the string afterwards, which keeps its buffer, and the drained chars. */
-export function drainIterRange(value: RustString, range: RangeBounds<number>, at?: Location): [RustString, Iter<string>] {
+export function drainIterRange(value: RustString, range: RangeBounds<Integer>, at?: Location): [RustString, Iter<string>] {
 	const [text, drained] = drainIterRangePrimitive(value.text, range, at);
 	return [new RustString(text, textLength(text), value.cap), drained];
 }

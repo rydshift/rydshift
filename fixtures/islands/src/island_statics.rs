@@ -4,10 +4,12 @@
 
 use std::sync::Mutex;
 
-/// Asks for a layout, which is what sets the function around it aside.
+/// Reads through a raw pointer, which sets the function around it aside.
 macro_rules! set_aside {
     () => {
-        let _ = std::mem::size_of::<u8>();
+        let value = 0_u8;
+        let pointer = &value as *const u8;
+        let _ = unsafe { pointer.read() };
     };
 }
 

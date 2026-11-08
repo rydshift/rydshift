@@ -7,6 +7,7 @@ export interface IntegerSpec<T extends Integer> {
   bits: number;
   signed: boolean;
   useBigInt: boolean;
+  hybrid: boolean;
   minimum: bigint;
   maximum: bigint;
   exposedMinimum: T;
