@@ -116,6 +116,8 @@ public struct LibraryLocations: Sendable {
     public let resultCloneErr: Location
     public let resultEqOk: Location
     public let resultEqErr: Location
+    public let resultPartialCmpOk: Location
+    public let resultPartialCmpErr: Location
     public let durationMulScalar: Location
     public let cellEqValue: Location
     public let cellPartialCmpValue: Location
@@ -308,6 +310,8 @@ public struct LibraryLocations: Sendable {
         resultCloneErr: Location,
         resultEqOk: Location,
         resultEqErr: Location,
+        resultPartialCmpOk: Location,
+        resultPartialCmpErr: Location,
         durationMulScalar: Location,
         cellEqValue: Location,
         cellPartialCmpValue: Location,
@@ -499,6 +503,8 @@ public struct LibraryLocations: Sendable {
         self.resultCloneErr = resultCloneErr
         self.resultEqOk = resultEqOk
         self.resultEqErr = resultEqErr
+        self.resultPartialCmpOk = resultPartialCmpOk
+        self.resultPartialCmpErr = resultPartialCmpErr
         self.durationMulScalar = durationMulScalar
         self.cellEqValue = cellEqValue
         self.cellPartialCmpValue = cellPartialCmpValue

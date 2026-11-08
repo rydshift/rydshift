@@ -22,6 +22,7 @@ public struct CollectionsLocations: Sendable {
     public let btreeMapCloneInternalKey: Location
     public let btreeMapCloneInternalValue: Location
     public let btreeSetFromIterLt: Location
+    public let btreeSetGetOrInsertWithEq: Location
     public let hashMapEquivalentKey: Location
     public let hashMapEqValue: Location
     public let hashMapCloneState: Location
@@ -64,6 +65,7 @@ public struct CollectionsLocations: Sendable {
         btreeMapCloneInternalKey: Location,
         btreeMapCloneInternalValue: Location,
         btreeSetFromIterLt: Location,
+        btreeSetGetOrInsertWithEq: Location,
         hashMapEquivalentKey: Location,
         hashMapEqValue: Location,
         hashMapCloneState: Location,
@@ -105,6 +107,7 @@ public struct CollectionsLocations: Sendable {
         self.btreeMapCloneInternalKey = btreeMapCloneInternalKey
         self.btreeMapCloneInternalValue = btreeMapCloneInternalValue
         self.btreeSetFromIterLt = btreeSetFromIterLt
+        self.btreeSetGetOrInsertWithEq = btreeSetGetOrInsertWithEq
         self.hashMapEquivalentKey = hashMapEquivalentKey
         self.hashMapEqValue = hashMapEqValue
         self.hashMapCloneState = hashMapCloneState

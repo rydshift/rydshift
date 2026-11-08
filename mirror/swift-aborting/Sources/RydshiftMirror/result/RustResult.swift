@@ -98,6 +98,27 @@ extension RustResult {
             }
         }
     }
+
+    public enum PartialOrd<Held: PartialOrdWitness, Failure: PartialOrdWitness>: PartialOrdWitness
+    where Held.Value == T, Held.Other == T, Failure.Value == E, Failure.Other == E {
+        public typealias Value = RustResult<T, E>
+        public typealias Other = RustResult<T, E>
+
+        public static func partialCmp(
+            _ value: Value, _ other: Other, at location: Location
+        ) -> Ordering? {
+            switch (value, other) {
+            case (.ok(let left), .ok(let right)):
+                return Held.partialCmp(
+                    left, right, at: StdLocations.current.library.resultPartialCmpOk)
+            case (.err(let left), .err(let right)):
+                return Failure.partialCmp(
+                    left, right, at: StdLocations.current.library.resultPartialCmpErr)
+            case (.ok, .err): return .Less
+            case (.err, .ok): return .Greater
+            }
+        }
+    }
 }
 
 extension RustResult {
