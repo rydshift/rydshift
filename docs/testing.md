@@ -5,10 +5,11 @@ The conformance runner, the fixtures, the oracles that hold the runtimes to Rust
 ## Verify
 
 `pixi run verify` runs every check the repository holds itself to as named steps, in order:
-`fmt`, `build`, `mirror`, `mirror-swift`, `typescript`, `swift`, `snapshots`, `clippy`, `unit`
-and `playground` (`tooling/src/verify/`). It formats the code, writes the aborting runtime from the runtime
-and accepts the generated code's snapshots; `--check` changes nothing and only reports. Each run keeps its progress in
-`.verify/<id>.json`, saved as each step starts and ends, so a run stopped partway, by a failure
+`fmt`, `build`, `mirror`, `mirror-swift`, `mirror-swift-aborting`, `typescript`, `swift`,
+`snapshots`, `clippy`, `unit` and `playground` (`tooling/src/verify/`). It formats the code,
+writes the aborting runtime from the runtime and accepts the generated code's snapshots;
+`--check` changes nothing and only reports. Each run keeps its progress in `.verify/<id>.json`,
+saved as each step starts and ends, so a run stopped partway, by a failure
 or by its process ending, resumes with `--resume [id]` (the latest by default): every step it
 did not pass runs again, a parity suite that was stopped going on where it stopped
 (`test-runner --resume`) and one that failed running what failed (`test-runner --failed`).

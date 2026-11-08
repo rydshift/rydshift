@@ -34,6 +34,7 @@ pub(crate) enum Step {
     Build,
     Mirror,
     MirrorSwift,
+    MirrorSwiftAborting,
     Typescript,
     Swift,
     Snapshots,
@@ -45,11 +46,12 @@ pub(crate) enum Step {
 impl Step {
     /// Every step, in the order a full run takes them: what builds before what uses it, and
     /// the snapshots after the suites, which keep the code they compare.
-    pub(crate) const ALL: [Step; 10] = [
+    pub(crate) const ALL: [Step; 11] = [
         Step::Fmt,
         Step::Build,
         Step::Mirror,
         Step::MirrorSwift,
+        Step::MirrorSwiftAborting,
         Step::Typescript,
         Step::Swift,
         Step::Snapshots,
@@ -65,6 +67,7 @@ impl Step {
             Step::Build => "build",
             Step::Mirror => "mirror",
             Step::MirrorSwift => "mirror-swift",
+            Step::MirrorSwiftAborting => "mirror-swift-aborting",
             Step::Typescript => "typescript",
             Step::Swift => "swift",
             Step::Snapshots => "snapshots",
@@ -81,6 +84,7 @@ impl Step {
             Step::Fmt | Step::Build => true,
             Step::Mirror
             | Step::MirrorSwift
+            | Step::MirrorSwiftAborting
             | Step::Typescript
             | Step::Swift
             | Step::Snapshots
@@ -100,6 +104,7 @@ impl Step {
             Step::Build => "the workspace, the TypeScript runtime and the aborting runtime",
             Step::Mirror => "the TypeScript runtime's tests",
             Step::MirrorSwift => "the Swift runtime's tests",
+            Step::MirrorSwiftAborting => "the aborting Swift runtime's tests",
             Step::Typescript => "the parity suite, TypeScript",
             Step::Swift => "the parity suite, Swift",
             Step::Snapshots => "the generated code's snapshots",
@@ -131,6 +136,7 @@ impl Step {
             }
             Step::Mirror => passes(pixi("test:mirror")),
             Step::MirrorSwift => passes(pixi("test:mirror-swift")),
+            Step::MirrorSwiftAborting => passes(pixi("test:mirror-swift-aborting")),
             Step::Typescript => passes(suite(root, "typescript", attempt)),
             Step::Swift => passes(suite(root, "swift", attempt)),
             Step::Snapshots => {
