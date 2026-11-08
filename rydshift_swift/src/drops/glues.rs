@@ -6,7 +6,7 @@
 use std::cell::RefCell;
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamId};
+use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind};
 use rydshift_ir::item::{Function, Impl, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -19,10 +19,11 @@ use crate::paths;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation, Requirement,
-    Statement, Type as SwiftType,
+    Type as SwiftType,
 };
 use crate::types::parameter;
-use crate::witnesses::associated::associated_drop;
+
+mod associated;
 
 /// What drops a value of a type parameter of the code being generated.
 #[derive(Clone, Debug)]
@@ -58,9 +59,21 @@ pub(crate) fn drops_self(trait_item: &Trait) -> bool {
         .any(|method| method.default.is_some())
 }
 
-/// The enum beside the protocol `protocol` that drops a value of a witness of it.
-fn default_glue_name(protocol: &str) -> String {
-    format!("{protocol}_Glue")
+/// Whether defaults of `trait_item` may drop values of its type parameters. A default can take
+/// any of them by value, so every parameter that may need drop is handed glue through the
+/// protocol's witness.
+pub(crate) fn drops_parameter(trait_item: &Trait, param: &GenericParam) -> bool {
+    !param.id.is_self
+        && param.may_need_drop
+        && matches!(param.kind, GenericParamKind::Type)
+        && (trait_item
+            .methods
+            .iter()
+            .any(|method| method.default.is_some())
+            || trait_item
+                .associated_constants
+                .iter()
+                .any(|constant| constant.default.is_some()))
 }
 
 /// The enum that drops a value of the `index`th type whose glue a module hands on.
@@ -217,84 +230,6 @@ impl SwiftCodegen<'_> {
             .collect()
     }
 
-    /// What a default of `trait_item` drops a value of its `Self` with: the impl's witness, where
-    /// its defaults take one by value, and nothing otherwise, where it may have glue.
-    pub(crate) fn default_glues(&self, trait_item: &Trait) -> Vec<(GenericParamId, HeldGlue)> {
-        trait_item
-            .generics
-            .params
-            .iter()
-            .filter(|param| param.id.is_self && param.may_need_drop)
-            .map(|param| {
-                let glue = match self.default_glue(trait_item) {
-                    Some(glue) => HeldGlue::Kind(glue),
-                    None => HeldGlue::Unhanded,
-                };
-                (param.id.clone(), glue)
-            })
-            .collect()
-    }
-
-    /// The glue a default of `trait_item` drops a value of `Self` with, where its impls' witnesses
-    /// drop one: the enum beside the trait's protocol (`default_glue_declaration`) of `Self`.
-    fn default_glue(&self, trait_item: &Trait) -> Option<SwiftType> {
-        if !drops_self(trait_item) {
-            return None;
-        }
-        let mut path = self
-            .context
-            .index
-            .path(self.context.krate, trait_item.symbol)?;
-        let last = path.pop()?;
-        path.push(default_glue_name(&last));
-        Some(SwiftType::Named {
-            path,
-            arguments: vec![SwiftType::Conforming],
-        })
-    }
-
-    /// The enum beside the protocol `protocol` of a trait whose impls' witnesses drop a value of
-    /// `Self`: the glue of a witness's values, which its `_dropValue` drops.
-    pub(crate) fn default_glue_declaration(protocol: &str) -> Declaration {
-        let witness = SwiftType::named("Witness", &[]);
-        let value = witness.clone().member(VALUE, Vec::new());
-        Declaration::Witness {
-            name: default_glue_name(protocol),
-            generics: vec![Generic {
-                name: "Witness".to_owned(),
-                conforms: Some(SwiftType::named(protocol, &[])),
-            }],
-            conforms: vec![Runtime::DropGlue.ty(Vec::new())],
-            requirements: Vec::new(),
-            members: vec![
-                Declaration::TypeAlias {
-                    name: VALUE.to_owned(),
-                    ty: value.clone(),
-                },
-                Declaration::Function(SwiftFunction {
-                    name: "drop".to_owned(),
-                    is_static: true,
-                    generics: Vec::new(),
-                    params: vec![Param {
-                        label: None,
-                        name: "value".to_owned(),
-                        ty: value,
-                        inout: false,
-                    }],
-                    throws: Some(panics()),
-                    output: SwiftType::unit(),
-                    requirements: Vec::new(),
-                    body: Some(vec![Statement::Expression(
-                        Expression::TypeName(witness)
-                            .member(&associated_drop(VALUE))
-                            .call(vec![Expression::name("value")])
-                            .tried(),
-                    )]),
-                }),
-            ],
-        }
-    }
-
     /// The glues a witness of `implementation` is handed at `arguments`, its type arguments, one
     /// for each type parameter whose values it may drop. A parameter it is handed none for, but
     /// one it takes as a function, may not be of a type with glue.
@@ -310,8 +245,11 @@ impl SwiftCodegen<'_> {
             if dropped.iter().any(|held| held.id == param.id) {
                 glues.push(self.drop_glue_type(argument, span)?);
             } else if param.may_need_drop && self.glue(argument) != Glue::Nothing {
-                return self
-                    .unsupported(Some(span), "generic code handed a type with a destructor");
+                self.error(
+                    span,
+                    "rydshift: a plainly named witness was requested with an unhanded drop glue",
+                );
+                return None;
             }
         }
         Some(glues)
@@ -324,6 +262,14 @@ impl SwiftCodegen<'_> {
             return Some(Runtime::NoGlue.ty(vec![self.swift_type(ty, Some(span))?]));
         }
         if let Some(glue) = self.projected_drop_glue(ty) {
+            return Some(glue);
+        }
+        if let Type::Projection {
+            trait_ref,
+            associated,
+        } = ty
+            && let Some(glue) = self.associated_glue_type(trait_ref, associated, span)?
+        {
             return Some(glue);
         }
         if let Type::Parameter(param) = ty {

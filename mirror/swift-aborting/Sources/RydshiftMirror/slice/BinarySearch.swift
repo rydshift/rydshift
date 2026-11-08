@@ -3,6 +3,22 @@
 /// without stopping at an equal element, so its steps depend only on the length and which of
 /// several equal elements it finds is Rust's.
 extension Slices {
+    /// `partition_point`: probes the same elements, in the same order, as Rust.
+    public static func partitionPoint(
+        _ slice: ArraySlice<T>, _ predicate: (T) -> Swift.Bool
+    ) -> Swift.UInt {
+        var size = slice.count
+        if size == 0 { return 0 }
+        var base = 0
+        while size > 1 {
+            let half = size / 2
+            let middle = base + half
+            if predicate(slice[slice.startIndex + middle]) { base = middle }
+            size -= half
+        }
+        return Swift.UInt(base + (predicate(slice[slice.startIndex + base]) ? 1 : 0))
+    }
+
     /// `binary_search_by`: `compare` tells how each element it probes stands to what is sought.
     public static func binarySearchBy(
         _ slice: ArraySlice<T>, _ compare: (T) -> Ordering

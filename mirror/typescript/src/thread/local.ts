@@ -36,11 +36,26 @@ type Slot<T> = { readonly alive: true; value: T } | { readonly alive: false };
 export class LocalKey<T> {
 	slot: Slot<T> | undefined = undefined;
 
-	constructor(readonly initializer: () => T, readonly dropValue?: (value: T) => void) {}
+	/**
+	 * `made` says when the thread has its value: as it first reads it, or, for a `const { .. }`
+	 * one, from the start, so that a `set` replaces it rather than stands in for it.
+	 */
+	constructor(readonly initializer: () => T, readonly dropValue?: (value: T) => void, readonly made: "lazily" | "constantly" = "lazily") {}
 }
 
 export function newLocalKey<T>(initializer: () => T, dropValue?: (value: T) => void): LocalKey<T> {
 	return new LocalKey(initializer, dropValue);
+}
+
+/** The key of a `const { .. }` value with glue. */
+export function newConstantLocalKey<T>(initializer: () => T, dropValue: (value: T) => void): LocalKey<T> {
+	return new LocalKey(initializer, dropValue, "constantly");
+}
+
+/** The thread's slot for a `set`: a `const { .. }` value is the thread's before it is first read, so it is made for the `set` to replace. */
+function settingSlot<T>(key: LocalKey<T>): Slot<T> | undefined {
+	if (key.made === "constantly" && key.slot === undefined) accessed(key);
+	return key.slot;
 }
 
 /** Makes `value` the thread's, which has none yet: one with glue is dropped as the main thread
@@ -130,7 +145,7 @@ export function tryWith<T, R>(key: LocalKey<T>, body: (value: T) => R): Result<R
 
 /** `set` of a key of a `Cell`: the value is made of `value` without the initializer where the thread has none yet. */
 export function setCell<T>(key: LocalKey<Cell<T>>, value: T, dropValue?: Glue<T>): undefined {
-	const slot = key.slot;
+	const slot = settingSlot(key);
 	if (slot === undefined) return store(key, newCell(value));
 	if (!slot.alive) return refusedSet(key, () => newCell(value));
 	setCellValue(slot.value, value, dropValue);
@@ -156,7 +171,7 @@ export function update<T>(key: LocalKey<Cell<T>>, change: (value: T) => T): unde
 
 /** `set` of a key of a `RefCell`: written through a mutable borrow where the thread has a value. */
 export function setRefCell<T>(key: LocalKey<RefCell<T>>, value: T, dropValue?: Glue<T>): undefined {
-	const slot = key.slot;
+	const slot = settingSlot(key);
 	if (slot === undefined) return store(key, newRefCell(value));
 	if (!slot.alive) return refusedSet(key, () => newRefCell(value));
 	let previous: T;

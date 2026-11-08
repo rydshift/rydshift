@@ -1,6 +1,7 @@
 // The `LocalKey` namespace: exactly the functions generated code reaches through it.
 export {
 	newLocalKey as new,
+	newConstantLocalKey as newConstant,
 	withKey as with,
 	tryWith,
 	setCell,

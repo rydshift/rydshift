@@ -13,6 +13,7 @@ use rydshift_ir::types::Type;
 use super::cells::held;
 use super::proof_of;
 use crate::body::Lowering;
+use crate::calls::iterators::owning::Called;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 use crate::types::changed_in_place;
@@ -31,7 +32,17 @@ impl<'ir> Lowering<'ir, '_> {
         // check where the runtime runs it: Rust's `Send` holds it to nothing bound to the main
         // thread, and only the main thread is given a `MainThread`.
         let threads = || Runtime::Threads.value();
-        let values = self.operands(arguments.iter(), out)?;
+        let mut values = self.operands(arguments.iter(), out)?;
+        let owned = if matches!(
+            function,
+            ThreadFunction::LocalKeyUpdate
+                | ThreadFunction::LocalKeyWithBorrow
+                | ThreadFunction::LocalKeyWithBorrowMut
+        ) {
+            self.owned_closures(&mut values, arguments, None, Called::ByValue, span, out)?
+        } else {
+            Vec::new()
+        };
         let mut rest = values.clone().into_iter();
         let first = rest.next();
         let rest: Vec<SwiftExpression> = rest.collect();
@@ -47,7 +58,7 @@ impl<'ir> Lowering<'ir, '_> {
         let method = |lowering: &Self, name: &str, handed: Vec<SwiftExpression>| {
             Some(receiver(lowering)?.member(name).call(handed))
         };
-        Some(match function {
+        let made = match function {
             ThreadFunction::AvailableParallelism => {
                 threads().member("availableParallelism").call(Vec::new())
             }
@@ -119,7 +130,8 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 method(self, name, rest)?.tried()
             }
-        })
+        };
+        self.dropping_owned_after_made(made, owned, output, span)
     }
 
     /// `receiver`'s `name` of `handed`, which starts a thread or runs a scope, handed the glue of

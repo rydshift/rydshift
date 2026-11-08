@@ -6,7 +6,6 @@
 //! asks of it.
 
 use rydshift_ir::adt::{Adt, AdtKind, Opaque, Representation};
-use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -17,6 +16,7 @@ use crate::SwiftCodegen;
 use crate::body::references::mut_ref;
 use crate::drops::glues::{drop_glue_generic, drop_glue_parameter};
 use crate::drops::projected::{Projected, ProjectedGlue};
+use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{Witnesses, drop_glue_value_name, type_params};
 use crate::index::Owner;
 use crate::island::wire::HANDLE;
@@ -95,17 +95,27 @@ impl SwiftCodegen<'_> {
         if type_params(&adt.generics).next().is_none() {
             return glue;
         }
-        if let Some(what) = self.untranslated_destructor(adt) {
-            return Glue::Untranslated(what);
+        if adt.destructor.is_some()
+            && adt
+                .destructor
+                .and_then(|destructor| self.destructor_impl(destructor))
+                .is_none()
+        {
+            self.error_unplaced(
+                "rydshift: a type declares a destructor that is in no impl of the crate's",
+            );
+            return Glue::Nothing;
         }
         // The value is dropped by its type's `_drop`, which the type has where its glue at its
         // own parameters is generated.
         match self.declared_glue(adt, visiting) {
             Glue::Runs => Glue::Runs,
             Glue::Nothing => {
-                Glue::Untranslated("the drop of a generic type whose own glue it cannot follow")
+                self.error_unplaced(
+                    "rydshift: a generic type's concrete glue runs when its declared glue does not",
+                );
+                Glue::Nothing
             }
-            untranslated @ Glue::Untranslated(_) => untranslated,
         }
     }
 
@@ -126,12 +136,14 @@ impl SwiftCodegen<'_> {
             .cloned()
             .collect();
         following.push(marker);
+        let erased = self.erased.replace(erased(&adt.generics, ErasedOf::Parent));
         let outer = self.dropping.replace(self.type_dropping(adt));
         let projected = self.projected.replace(projected_glues(adt));
         let fields = declared_fields(adt);
         let glue = destructor_glue(adt).and(self.parts_glue(&fields, &mut following));
         self.dropping.replace(outer);
         self.projected.replace(projected);
+        self.erased.replace(erased);
         glue
     }
 
@@ -144,23 +156,6 @@ impl SwiftCodegen<'_> {
                     .index
                     .adt(*symbol)
                     .is_some_and(|adt| type_params(&adt.generics).next().is_some()))
-    }
-
-    /// Why the destructor of `adt`, a generic type, is not called: its impl is handed what no
-    /// witness carries.
-    fn untranslated_destructor(&self, adt: &Adt) -> Option<&'static str> {
-        let destructor = adt.destructor?;
-        let Some(implementation) = self.destructor_impl(destructor) else {
-            return Some("the drop of a type whose destructor is in no impl of the crate's");
-        };
-        let bounds = &implementation.generics.bounds;
-        let unwitnessed = bounds.iter().any(|bound| {
-            !matches!(bound.trait_id, TraitId::Std(std_trait) if std_trait.is_marker())
-                && !self.witnessed(bound)
-        });
-        unwitnessed.then_some(
-            "the drop of a generic type whose `Drop` impl has a bound by a trait that is no marker",
-        )
     }
 
     /// The impl of `Drop` whose method `destructor` is.
@@ -231,11 +226,13 @@ impl SwiftCodegen<'_> {
     /// generic type has none where that glue is not generated, and a value of it with glue is
     /// refused where it is dropped.
     pub(crate) fn type_drop(&self, adt: &Adt, span: SpanId) -> Option<Option<Declaration>> {
+        let erased = self.erased.replace(erased(&adt.generics, ErasedOf::Parent));
         let outer = self.dropping.replace(self.type_dropping(adt));
         let projected = self.projected.replace(projected_glues(adt));
         let declared = self.type_drop_within(adt, span);
         self.dropping.replace(outer);
         self.projected.replace(projected);
+        self.erased.replace(erased);
         declared
     }
 

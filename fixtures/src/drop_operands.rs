@@ -2,6 +2,8 @@
 //! when that operand returns early or panics, last made first and ahead of the locals, and an
 //! assignment computes its new value before it drops the old one.
 
+use std::future::ready;
+
 struct Noisy(&'static str);
 
 impl Drop for Noisy {
@@ -47,6 +49,10 @@ fn take_two(left: Noisy, right: Noisy, count: u32) {
     println!("take {} {} {count}", left.0, right.0);
 }
 
+fn take_borrowed(value: Noisy, borrowed: &Noisy, count: u32) {
+    println!("take borrowed {} {} {count}", value.0, borrowed.0);
+}
+
 fn fallible(fail: bool) -> Result<u32, String> {
     if fail {
         Err("failed".to_string())
@@ -80,6 +86,23 @@ fn later_operands_complete() {
     take(make("fifth"), limit.count);
 }
 
+fn interleaved_early_return(fail: bool) -> Result<(), String> {
+    take_borrowed(
+        make("interleaved operand"),
+        &make("interleaved temporary"),
+        fallible(fail)?,
+    );
+    Ok(())
+}
+
+async fn awaited_operand() {
+    take_borrowed(
+        make("async operand"),
+        &make("async temporary"),
+        ready(9).await,
+    );
+}
+
 fn assignments() {
     let mut value = make("old");
     println!("holding {}", value.0);
@@ -104,10 +127,13 @@ fn overwrite(value: &mut Noisy) {
     *value = make("through a reference");
 }
 
-pub fn main() {
+pub async fn main() {
     println!("{:?}", early_return(false));
     println!("{:?}", early_return(true));
+    println!("interleaved {:?}", interleaved_early_return(true));
+    println!("interleaved {:?}", interleaved_early_return(false));
     later_operands_complete();
+    awaited_operand().await;
     assignments();
     println!("end");
 }
@@ -128,6 +154,10 @@ pub fn panic_case_temporary() {
 pub fn panic_case_two_held() {
     let first = Noisy("first");
     take_two(first, make("second"), boom());
+}
+
+pub fn panic_case_interleaved_temporary() {
+    take_borrowed(make("panic operand"), &make("panic temporary"), boom());
 }
 
 pub fn panic_case_struct_field() {

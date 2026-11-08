@@ -9,8 +9,10 @@ use rydshift_ir::symbol::SpanId;
 
 use super::proved;
 use crate::body::Lowering;
-use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::calls::iterators::owning::Called;
+use crate::drops::drop_each;
+use crate::runtime::{Runtime, panics};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
 /// Which of the four a call is.
 #[derive(Clone, Copy)]
@@ -49,7 +51,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a choice of two values without the values");
             return None;
         };
-        let ordering = match chooser {
+        let key_drop = match chooser {
             Chooser::MaxBy | Chooser::MinBy => None,
             Chooser::MaxByKey | Chooser::MinByKey => {
                 let Some(proof) = proved(call, StdTrait::PartialOrd) else {
@@ -59,27 +61,56 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                // The keys are temporaries of the comparison, which the runtime does not drop.
-                if self.module.has_glue(&proof.trait_ref.self_ty, span)? {
-                    return self
-                        .module
-                        .unsupported(Some(span), "a choice by a key that has a destructor");
-                }
-                Some(SwiftExpression::Metatype(
-                    self.module.witness_type(proof, span)?,
+                Some((
+                    SwiftExpression::Metatype(self.module.witness_type(proof, span)?),
+                    self.glue_drop(&proof.trait_ref.self_ty, span)?,
                 ))
             }
         };
         let dropping = self.glue_drop(&chosen.ty, span)?;
         let mut values = self.operands(arguments.iter(), out)?;
-        values.extend(ordering);
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
+        if let Some((ordering, key_drop)) = key_drop {
+            values.push(ordering);
+            if key_drop.is_none() && dropping.is_some() {
+                values.push(SwiftExpression::Literal(crate::swift::Literal::Nil));
+            } else {
+                values.extend(key_drop);
+            }
+            if dropping.is_none() && values.len() == 5 {
+                values.push(SwiftExpression::Literal(crate::swift::Literal::Nil));
+            }
+        }
         values.extend(dropping);
-        Some(
-            Runtime::Cmp
-                .value()
-                .member(chooser.method())
-                .call(values)
-                .tried(),
-        )
+        if !owned.is_empty() {
+            let fixed = match chooser {
+                Chooser::MaxBy | Chooser::MinBy => 4,
+                Chooser::MaxByKey | Chooser::MinByKey => 6,
+            };
+            while values.len() < fixed {
+                values.push(SwiftExpression::Literal(Literal::Nil));
+            }
+            let drops = owned
+                .into_iter()
+                .map(|value| {
+                    vec![Statement::Expression(
+                        value.member("drop").call(Vec::new()).tried(),
+                    )]
+                })
+                .collect();
+            values.push(SwiftExpression::Closure {
+                params: Vec::new(),
+                throws: Some(panics()),
+                output: SwiftType::unit(),
+                body: drop_each(drops),
+            });
+        }
+        let made = Runtime::Cmp
+            .value()
+            .member(chooser.method())
+            .call(values)
+            .tried();
+        Some(made)
     }
 }

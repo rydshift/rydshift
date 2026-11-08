@@ -3,6 +3,8 @@
 //! holds part by part, each part in the order Rust declares them, of the variant an enum is, and
 //! an array's elements as Rust's drop elaboration orders them. A box is what it holds.
 
+mod structure;
+
 use rydshift_ir::adt::{AdtKind, Variant};
 use rydshift_ir::body::{MoveSite, PartStep, StdPayload};
 use rydshift_ir::constructor::TaggedVariant;
@@ -13,12 +15,12 @@ use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{ArrayLength, Type};
 
 use super::Lowering;
-use super::adts::standard::{entry_held, std_field_member};
 use super::expressions::tuple_field;
 use crate::drops::drop_each;
 use crate::items::adts::field_name;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use structure::{Case, Run, entry_parts, std_fields};
 
 /// The flag of a part of a local, by the local and the part's path.
 pub(super) type PartFlag = ((LocalId, Vec<PartStep>), String);
@@ -114,13 +116,12 @@ impl Lowering<'_, '_> {
         value: SwiftExpression,
         span: SpanId,
     ) -> Option<Vec<Statement>> {
-        if let Some(held) = self.box_held(ty) {
-            return self.part_drops(local, path, held, value.member("value"), span);
-        }
         let moves_inside = self.part_flags.keys().any(|(owner, flagged)| {
             *owner == local && flagged.len() > path.len() && flagged.starts_with(path)
         });
-        let drops = if moves_inside && let Type::Array { element, length } = ty {
+        let drops = if moves_inside && let Some(held) = self.box_held(ty) {
+            return self.part_drops(local, path, held, value.member("value"), span);
+        } else if moves_inside && let Type::Array { element, length } = ty {
             self.element_drops(local, path, element, length, &value, span)?
         } else if moves_inside {
             let mut cases = Vec::new();
@@ -174,15 +175,18 @@ impl Lowering<'_, '_> {
         span: SpanId,
     ) -> Option<Vec<Statement>> {
         let ArrayLength::Constant(length) = length else {
-            return self.module.unsupported(
-                Some(span),
-                "a part moved out of an array of a generic length",
+            self.module.error(
+                span,
+                "rydshift: a partial move from a generic-length array reached Swift lowering",
             );
+            return None;
         };
         let Ok(length) = usize::try_from(*length) else {
-            return self
-                .module
-                .unsupported(Some(span), "a part moved out of an array of this length");
+            self.module.error(
+                span,
+                "rydshift: a partial-move array length does not fit Swift indexing",
+            );
+            return None;
         };
         let moved = self.body.moved_parts(local);
         let depth = path.len();
@@ -243,9 +247,11 @@ impl Lowering<'_, '_> {
             .find(|(candidate, _, _)| candidate == step)
             .map(|(_, part, _)| part);
         let Some(part) = part else {
-            return self
-                .module
-                .unsupported(Some(span), "a part moved out of a value of this type");
+            self.module.error(
+                span,
+                "rydshift: a partial-move path did not match its owner's type",
+            );
+            return None;
         };
         self.part_type(&part, rest, span)
     }
@@ -261,9 +267,12 @@ impl Lowering<'_, '_> {
         depth: usize,
         span: SpanId,
     ) -> Option<Vec<Case>> {
-        let unsupported = || {
-            self.module
-                .unsupported(Some(span), "a part moved out of a value of this type")
+        let invalid_shape = || {
+            self.module.error(
+                span,
+                "rydshift: a partial-move owner has no decomposable shape",
+            );
+            None
         };
         let step = |variant: usize, field: usize| PartStep::Field { variant, field };
         // A variant's fields are read through what its case binds, each at its step.
@@ -375,7 +384,7 @@ impl Lowering<'_, '_> {
                     .and_then(|adt| Some((adt, adt.fields()?)))
                     .filter(|(adt, _)| adt.destructor.is_none())
                 else {
-                    return unsupported();
+                    return invalid_shape();
                 };
                 let types = |variant: &Variant| -> Vec<Type> {
                     variant
@@ -433,63 +442,7 @@ impl Lowering<'_, '_> {
             | Type::Projection { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Function { .. } => unsupported(),
+            | Type::Function { .. } => invalid_shape(),
         }
     }
-}
-
-/// A stretch of an array's elements as its drop orders them: those no part of which moves,
-/// dropped together, or one a part of which moves.
-enum Run {
-    Dropped(std::ops::Range<usize>),
-    Kept(usize),
-}
-
-/// The fields `fields` of a struct of the standard library's, `value`, each of the type its one
-/// argument is, read at its member.
-fn std_fields(fields: &[StdField], arguments: &[Type], value: &SwiftExpression) -> Case {
-    Case {
-        variant: None,
-        fields: arguments
-            .first()
-            .into_iter()
-            .flat_map(|held| {
-                fields.iter().filter_map(move |field| {
-                    Some((
-                        PartStep::StdField(*field),
-                        held.clone(),
-                        value.clone().member(std_field_member(*field)?),
-                    ))
-                })
-            })
-            .collect(),
-    }
-}
-
-/// The parts of an entry: the entry each variant holds, read as the entry itself.
-fn entry_parts(map: CollectionKind, arguments: &[Type], value: &SwiftExpression) -> Vec<Case> {
-    let fields = [
-        (StdPayload::Vacant, EntryVariant::Vacant),
-        (StdPayload::Occupied, EntryVariant::Occupied),
-    ]
-    .into_iter()
-    .filter_map(|(payload, variant)| {
-        Some((
-            PartStep::Payload(payload),
-            entry_held(map, variant, arguments)?,
-            value.clone(),
-        ))
-    })
-    .collect();
-    vec![Case {
-        variant: None,
-        fields,
-    }]
-}
-
-/// A variant of what a value is made of: the case that matches it and the names it binds, where
-/// the value is an enum, and each field, with its step, its type and how it is read.
-struct Case {
-    variant: Option<(String, Vec<String>)>,
-    fields: Vec<(PartStep, Type, SwiftExpression)>,
 }

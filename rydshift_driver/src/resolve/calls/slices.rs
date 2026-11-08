@@ -31,6 +31,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | SliceFunction::SelectNthUnstableBy
             | SliceFunction::IsSortedBy
             | SliceFunction::BinarySearchBy
+            | SliceFunction::PartitionPoint
             | SliceFunction::RotateLeft
             | SliceFunction::Windows
             | SliceFunction::Chunks

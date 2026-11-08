@@ -11,6 +11,7 @@ use rydshift_ir::types::Type;
 
 use super::vecs::slice_bounds;
 use crate::body::Lowering;
+use crate::calls::iterators::owning::Called;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
@@ -32,7 +33,9 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let values = self.operands(arguments.iter(), out)?;
+        let mut values = self.operands(arguments.iter(), out)?;
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
         // A deque made empty or with room grows by the layout of its elements.
         if operation == CollectionOperation::New {
             let growth = self.vec_growth(call.layouts, span)?;
@@ -71,7 +74,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 Some(handed)
             };
-        Some(match operation {
+        let made = match operation {
             CollectionOperation::Len => receiver.member("len"),
             CollectionOperation::IsEmpty => receiver.member("isEmpty"),
             CollectionOperation::PushBack => called("pushBack", values.collect()).tried(),
@@ -180,7 +183,8 @@ impl<'ir> Lowering<'ir, '_> {
                     &format!("the standard library's `VecDeque::{operation:?}`"),
                 );
             }
-        })
+        };
+        self.dropping_owned_after_made(made, owned, output, span)
     }
 
     pub(super) fn deque_function(
@@ -192,7 +196,10 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let mut values = self.operands(arguments.iter(), out)?;
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
+        let mut values = values.into_iter();
         let Some(receiver) = values.next() else {
             self.module.error(
                 span,
@@ -200,7 +207,7 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        Some(match function {
+        let made = match function {
             CollectionFunction::From(_) | CollectionFunction::Collect(_) => {
                 let iterable = arguments.first().map(|iterable| &iterable.ty)?;
                 let iterator = self.iterator_of(receiver, iterable, &call.proofs, span)?;
@@ -240,6 +247,7 @@ impl<'ir> Lowering<'ir, '_> {
                     &format!("the standard library's `{function:?}`"),
                 );
             }
-        })
+        };
+        self.dropping_owned_after_made(made, owned, output, span)
     }
 }

@@ -11,6 +11,7 @@ use rydshift_ir::types::Type;
 
 use self::searched::Searched;
 use super::indexing::TextSlice;
+use super::iterators::owning::Called;
 use super::vecs::slice_bounds;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
@@ -32,7 +33,12 @@ impl<'ir> Lowering<'ir, '_> {
         {
             return self.text_sliced(text, range, TextSlice::Get, None, span, out);
         }
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let mut values = self.operands(arguments.iter(), out)?;
+        // A closure pattern that owns a value is dropped once the search ends, or held by the
+        // split that steps it.
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
+        let mut values = values.into_iter();
         let mut receiver = || {
             let receiver = values.next();
             if receiver.is_none() {
@@ -42,7 +48,7 @@ impl<'ir> Lowering<'ir, '_> {
             receiver
         };
         // A method of `str` is called with a `&str`, which a `String` derefs to before.
-        Some(match function {
+        let made = match function {
             StringFunction::New => Runtime::RustString.value().call(Vec::new()),
             // `as_mut_str` lends the text to be written; `as_str` and `Deref` read it.
             StringFunction::Deref if matches!(output, Type::Reference { mutable: true, .. }) => {
@@ -188,27 +194,25 @@ impl<'ir> Lowering<'ir, '_> {
                 text.member("splitOff").call(values.collect()).tried()
             }
             StringFunction::Split => {
-                return self.searched(Searched::Split, values.collect(), arguments, span);
+                self.searched(Searched::Split, values.collect(), arguments, span)?
             }
             StringFunction::SplitOnce => {
-                return self.searched(Searched::SplitOnce, values.collect(), arguments, span);
+                self.searched(Searched::SplitOnce, values.collect(), arguments, span)?
             }
             StringFunction::Replace => {
-                return self.searched(Searched::Replace, values.collect(), arguments, span);
+                self.searched(Searched::Replace, values.collect(), arguments, span)?
             }
             StringFunction::TrimMatches => {
-                return self.searched(Searched::TrimMatches, values.collect(), arguments, span);
+                self.searched(Searched::TrimMatches, values.collect(), arguments, span)?
             }
-            StringFunction::TrimStartMatches => {
-                return self.searched(
-                    Searched::TrimStartMatches,
-                    values.collect(),
-                    arguments,
-                    span,
-                );
-            }
+            StringFunction::TrimStartMatches => self.searched(
+                Searched::TrimStartMatches,
+                values.collect(),
+                arguments,
+                span,
+            )?,
             StringFunction::TrimEndMatches => {
-                return self.searched(Searched::TrimEndMatches, values.collect(), arguments, span);
+                self.searched(Searched::TrimEndMatches, values.collect(), arguments, span)?
             }
             StringFunction::Index | StringFunction::Get => {
                 return self.module.unsupported(
@@ -216,7 +220,8 @@ impl<'ir> Lowering<'ir, '_> {
                     &format!("the standard library's `String::{function:?}`"),
                 );
             }
-        })
+        };
+        self.patterns_released(made, owned, function == StringFunction::Split, output, span)
     }
 
     /// `text`'s method `name` of a pattern: a `char`, text or a closure of a `char`, which the

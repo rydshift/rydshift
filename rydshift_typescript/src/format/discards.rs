@@ -239,13 +239,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 vec![js.if_stmt(js.ident(&unused), second(), None)]
             }
             Discard::Unpaired => {
-                // Neither is given back: each is dropped, the receiver first.
+                // Neither is given back: each is dropped, the receiver first, and the second as a
+                // panic of the first's drop unwinds.
                 let nothing = js.binary(js.ident(&slot), BinaryOperator::StrictEquality, js.null());
-                let mut both: Vec<Statement<'a>> = self
+                let first: Vec<Statement<'a>> = self
                     .drop_call(receiver_ty, js.ident(receiver))
                     .into_iter()
                     .collect();
-                both.extend(second());
+                let rest = second();
+                let both = if first.is_empty() || rest.is_empty() {
+                    first.into_iter().chain(rest).collect()
+                } else {
+                    vec![self.cleanup(first, rest)]
+                };
                 body.push(js.if_stmt(nothing, both, None));
                 Vec::new()
             }

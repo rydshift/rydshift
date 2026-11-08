@@ -53,6 +53,7 @@ pub(crate) fn drop_glue_value_name(param: &GenericParamId) -> String {
 fn runtime_bound(trait_id: TraitId) -> bool {
     match trait_id {
         TraitId::User(_) => true,
+        TraitId::Std(StdTrait::Drop) => false,
         TraitId::Std(trait_id) => !trait_id.is_marker() && !callable(TraitId::Std(trait_id)),
     }
 }
@@ -151,10 +152,15 @@ impl SwiftCodegen<'_> {
     pub(crate) fn witness_protocol(&self, trait_id: TraitId, span: SpanId) -> Option<SwiftType> {
         match self.protocol(trait_id, span)? {
             Protocol::Of(protocol) => Some(protocol),
-            Protocol::Unwitnessed => self.unsupported(
-                Some(span),
-                &format!("a bound by the standard library's `{trait_id:?}`"),
-            ),
+            Protocol::Unwitnessed => {
+                self.error(
+                    span,
+                    format!(
+                        "rydshift: an unwitnessed bound `{trait_id:?}` reached witness generation"
+                    ),
+                );
+                None
+            }
         }
     }
 
@@ -315,7 +321,7 @@ impl SwiftCodegen<'_> {
         generics
             .params
             .iter()
-            .filter(|param| self.holds_droppable(param, generics.bounds.iter()))
+            .filter(|param| self.drops_values(param, generics.bounds.iter()))
             .collect()
     }
 
@@ -365,10 +371,11 @@ impl SwiftCodegen<'_> {
                     && !owning.contains(&param.id)
                     && self.glue(argument) != Glue::Nothing
                 {
-                    return self.unsupported(
-                        Some(span),
-                        "generic code handed a closure with a destructor",
+                    self.error(
+                        span,
+                        "rydshift: a droppable callable parameter was not classified as owning",
                     );
+                    return None;
                 }
                 continue;
             }
@@ -394,8 +401,11 @@ impl SwiftCodegen<'_> {
                 && !owning.contains(&param.id)
                 && self.glue(argument) != Glue::Nothing
             {
-                return self
-                    .unsupported(Some(span), "generic code handed a type with a destructor");
+                self.error(
+                    span,
+                    "rydshift: a glue-free method parameter was not classified as self-owning",
+                );
+                return None;
             }
         }
         Some(())
@@ -418,10 +428,13 @@ impl SwiftCodegen<'_> {
         proofs: &[Proof],
         span: SpanId,
     ) -> Option<Vec<Expression>> {
-        // A proof of a bound a closure meets hands on nothing.
+        // A proof of a marker, `Drop`, or a bound a closure meets hands on nothing.
         let proofs: Vec<&Proof> = proofs
             .iter()
-            .filter(|proof| !callable(proof.trait_ref.trait_id))
+            .filter(|proof| {
+                !callable(proof.trait_ref.trait_id)
+                    && proof.trait_ref.trait_id != TraitId::Std(StdTrait::Drop)
+            })
             .collect();
         if bounds.filter(|bound| self.witnessed(bound)).count() != proofs.len() {
             self.error(

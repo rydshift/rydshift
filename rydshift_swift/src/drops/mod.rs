@@ -39,16 +39,11 @@ pub(crate) const KEPT_DESTRUCTOR: &str = "_destructor";
 pub(crate) enum Glue {
     Nothing,
     Runs,
-    /// Glue the Swift back end does not generate.
-    Untranslated(&'static str),
 }
 
 impl Glue {
     fn and(self, other: Glue) -> Glue {
         match (self, other) {
-            (Glue::Untranslated(what), _) | (_, Glue::Untranslated(what)) => {
-                Glue::Untranslated(what)
-            }
             (Glue::Runs, _) | (_, Glue::Runs) => Glue::Runs,
             (Glue::Nothing, Glue::Nothing) => Glue::Nothing,
         }
@@ -81,7 +76,12 @@ impl SwiftCodegen<'_> {
         let glue = match ty {
             Type::Adt(symbol, arguments) => match self.context.index.adt(*symbol) {
                 Some(adt) => self.adt_glue(adt, arguments, visiting),
-                None => Glue::Untranslated("the drop of a type of another crate"),
+                None => {
+                    self.error_unplaced(
+                        "rydshift: drop analysis reached an ADT absent from the crate index",
+                    );
+                    Glue::Nothing
+                }
             },
             Type::Tuple(fields) => self.parts_glue(fields, visiting),
             Type::Array { element, .. } => self.glue_within(element, visiting),
@@ -108,9 +108,10 @@ impl SwiftCodegen<'_> {
                 } else if self.witness_drops(trait_ref, *associated) {
                     Glue::Runs
                 } else {
-                    Glue::Untranslated(
-                        "the drop of what a bound by the standard library gives, in code handed nothing that drops it",
-                    )
+                    self.error_unplaced(
+                        "rydshift: standard projection drop analysis found neither its handed glue nor its witness glue",
+                    );
+                    Glue::Nothing
                 }
             }
             // What a bound by a trait of the crate's gives is dropped by the glue the code is
@@ -147,9 +148,12 @@ impl SwiftCodegen<'_> {
                         .find(|(dropped, _)| dropped == param)
                     {
                         Some((_, HeldGlue::Kind(_))) => Glue::Runs,
-                        Some((_, HeldGlue::Unhanded)) => Glue::Untranslated(
-                            "the drop of `Self` in a default of a trait whose defaults take no `Self` by value",
-                        ),
+                        Some((_, HeldGlue::Unhanded)) => {
+                            self.error_unplaced(
+                                "rydshift: a trait default drops a parameter its protocol does not hand glue for",
+                            );
+                            Glue::Nothing
+                        }
                         None => Glue::Nothing,
                     }
                 }
@@ -190,12 +194,8 @@ impl SwiftCodegen<'_> {
     }
 
     /// Whether a value of `ty` has glue to run, reporting at `span` glue that is not generated.
-    pub(crate) fn has_glue(&self, ty: &Type, span: SpanId) -> Option<bool> {
-        match self.glue(ty) {
-            Glue::Nothing => Some(false),
-            Glue::Runs => Some(true),
-            Glue::Untranslated(what) => self.unsupported(Some(span), what),
-        }
+    pub(crate) fn has_glue(&self, ty: &Type, _span: SpanId) -> Option<bool> {
+        Some(self.glue(ty) == Glue::Runs)
     }
 
     /// What drops `value`, of `ty`: nothing where it has no glue.

@@ -19,8 +19,12 @@ that owns an otherwise outermost holder. Their generated `try`/`finally` blocks 
 construction order. An earlier call operand that must wait while a later operand constructs a
 longer-lived temporary is dropped first if that later operand unwinds, before the temporary's
 own scope drops it. Standard-library operations that can
-discard an owned value are handed its generated glue; a replacement stores the new value
-before running the old value's destructor.
+discard an owned value are handed its generated glue; a replacement holds the new value once
+the old value's destructor has run, or panicked. A closure that owns a value with a destructor,
+handed by value to a standard function that keeps no hold of it (it is in neither the output
+nor another argument, nor handed to a thread or the panic hook), is dropped once the call
+returns or as it panics (`format/released.rs`); a function that calls it once by value drops it
+as that call ends in the runtime, as `cmp::max_by` and `Ordering::then_with` do.
 
 ## `mirror/typescript/`
 
@@ -39,6 +43,8 @@ path, never in a catch-all. A namespace (`Vec`, `Option`, `I32`) is a module of 
 so a bundler keeps only what a program calls. A runtime type
 (`HashMap`, `Rc`, `Formatter`) is a class of fields only; what it does is functions of the
 namespace with its name, each taking the value first (`HashMap.insert(map, key, value)`).
+Slice algorithms are functions of `Vec`; `partitionPoint` uses Rust's binary-search probe
+sequence, including the final repeated probe.
 An iterator is the same (`Iter.map(iterator, f)`), so generated code wraps calls where Rust
 chains them; the iterator class keeps only what an adapter overrides (`next`, `nextBack`,
 `sizeHint`, `len`, `drop`). Each function gives the exact class it makes (`Iter.map` a
@@ -88,7 +94,8 @@ each thread asks through a port (`threads.ts`). Only the program's side starts t
 that start each other. Every read of a shared memory asks for a view
 as large as it reads (`memory.ts`'s `buffer`), since another thread may have grown it. The
 design, and where a thread may wait, is `docs/multithreading.md`. A `thread_local!` of
-translated code is a `LocalKey` (`thread/local.ts`) handed its value's glue where it has any:
+translated code is a `LocalKey` (`thread/local.ts`) handed its value's glue where it has any,
+a `const { .. }` one's value made for a `set` to replace and drop rather than stand in for:
 its value is dropped as the main thread ends (`process/main-thread-end.ts`, once `main` returns
 or panics), the last made first, and the key gives no value from then on, as Rust's; an
 island's main thread ends then too. A panic that ends the main thread has its payload dropped

@@ -7,7 +7,7 @@ use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::symbol::{LocalId, ScopeId, SpanId};
 use rydshift_ir::types::Type;
 
-use super::{Matched, binds_in_place, contains_let, is_local_place, not, tested, writes_through};
+use super::{Matched, binds_in_place, contains_let, not, tested, writes_through};
 use crate::body::{Dest, Lowering};
 use crate::drops::drop_each;
 use crate::runtime::Runtime;
@@ -28,7 +28,7 @@ impl<'ir> Lowering<'ir, '_> {
             body.local(local)
                 .is_some_and(|declared| writes_through(&declared.ty))
         };
-        // What moves out of anything but a local or a temporary would be dropped with it.
+        // Every legal partial move is assigned to a local or synthetic temporary by the driver.
         if self
             .body
             .unsupported_move_at(scrutinee.span)
@@ -40,13 +40,11 @@ impl<'ir> Lowering<'ir, '_> {
             })
             && self.module.has_glue(&scrutinee.ty, span)?
         {
-            if matches!(held(scrutinee).kind, ExpressionKind::Temporary { .. }) {
-                return self.taken_from_temporary(span);
-            }
-            return self.module.unsupported(
-                Some(span),
-                "a pattern that moves a part with a destructor out of this place",
+            self.module.error(
+                span,
+                "rydshift: a pattern partial move was not assigned an owner",
             );
+            return None;
         }
         if patterns.any(|pattern| binds_in_place(pattern, &writes)) {
             return self.place(scrutinee, out);
@@ -70,7 +68,11 @@ impl<'ir> Lowering<'ir, '_> {
         // What a pattern leaves of a local stays the local's, and of a temporary its scope's;
         // what it leaves of any other value would be dropped as the statement ends.
         if !keeps_rest(initializer) && self.leaves_glue(pattern, &initializer.ty, span)? {
-            return self.taken_from_temporary(span);
+            self.module.error(
+                span,
+                "rydshift: a pattern left a destructor outside its scrutinee's owner",
+            );
+            return None;
         }
         let place = self.matched(initializer, std::iter::once(pattern), span, out)?;
         let mut matched = Matched::default();
@@ -178,7 +180,11 @@ impl<'ir> Lowering<'ir, '_> {
                 && !keeps_rest(scrutinee)
                 && self.leaves_glue(&arm.pattern, &scrutinee.ty, scrutinee.span)?
             {
-                return self.taken_from_temporary(scrutinee.span);
+                self.module.error(
+                    scrutinee.span,
+                    "rydshift: a pattern left a destructor outside its scrutinee's owner",
+                );
+                return None;
             }
             if let Some(guard) = &arm.guard {
                 let Some(holds) = self.value(guard, &mut arm_statements) else {
@@ -354,7 +360,11 @@ impl<'ir> Lowering<'ir, '_> {
                 && !keeps_rest(scrutinee)
                 && self.leaves_glue(pattern, &scrutinee.ty, scrutinee.span)?
             {
-                return self.taken_from_temporary(scrutinee.span);
+                self.module.error(
+                    scrutinee.span,
+                    "rydshift: a pattern left a destructor outside its scrutinee's owner",
+                );
+                return None;
             }
             bound.extend(binds);
             return Some(());
@@ -367,27 +377,19 @@ impl<'ir> Lowering<'ir, '_> {
         });
         Some(())
     }
-
-    /// Refuses a pattern that binds a value with glue out of a temporary: what it leaves would be
-    /// dropped as the statement ends, which nothing here does.
-    fn taken_from_temporary<T>(&self, span: SpanId) -> Option<T> {
-        self.module.unsupported(
-            Some(span),
-            "a pattern that takes apart a temporary with a destructor",
-        )
-    }
 }
 
 /// The value `scrutinee` holds, past the scope of its temporaries.
 fn held(scrutinee: &Expression) -> &Expression {
-    if let ExpressionKind::Scope { value, .. } = &scrutinee.kind {
-        return value;
+    let mut held = scrutinee;
+    while let ExpressionKind::Scope { value, .. } = &held.kind {
+        held = value;
     }
-    scrutinee
+    held
 }
 
 /// Whether what a pattern leaves of `scrutinee` is dropped as Rust drops it: by a local, of which
 /// it is a part, or by the scope of a temporary.
 fn keeps_rest(scrutinee: &Expression) -> bool {
-    is_local_place(scrutinee) || matches!(held(scrutinee).kind, ExpressionKind::Temporary { .. })
+    held(scrutinee).part_of_local().is_some()
 }

@@ -94,13 +94,15 @@ public final class BTreeMap<K, V> {
     }
 
     /// Inserts the pair, or replaces the value of an equal key, which keeps its key: the key given
-    /// is dropped when the entry is made, before the value is set. A comparison that panics drops
-    /// the key given, then the value.
+    /// is dropped when the entry is made, before the value is set, and a panic of that drop drops
+    /// the value as it unwinds. A comparison that panics drops the key given, then the value.
     public func insert(_ key: K, _ value: V) -> V? {
         let found = searching(key) { () in drops.dropPair(key, value) }
         switch found {
         case .kv(let kv):
-            drops.dropKey(key)
+            do {
+                drops.dropKey(key)
+            }
             let previous = kv.value
             kv.node.values[kv.index] = value
             return previous

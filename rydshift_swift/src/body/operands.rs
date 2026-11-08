@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 use super::Lowering;
 use crate::drops::drop_each;
 use crate::runtime::panic_type;
-use crate::swift::throws::{expression_throws, may_leave, may_throw};
+use crate::swift::throws::{expression_throws, may_throw};
 use crate::swift::{Catch, Expression as SwiftExpression, Statement};
 
 /// Where an operand that owns a value is: the name of the optional it would be held in, until a
@@ -43,6 +43,8 @@ struct OwningOperand<'ir> {
     ty: &'ir Type,
     span: SpanId,
     holding: Holding,
+    declaration: Option<usize>,
+    cleanup: bool,
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -58,11 +60,13 @@ impl<'ir> Lowering<'ir, '_> {
         // saved as.
         let mut types: Vec<(&'ir Type, SpanId)> = Vec::new();
         let mut owned: Vec<OwningOperand<'ir>> = Vec::new();
-        // How many values the open scopes held where the first operand that owns one was made.
-        let mut held_before = 0;
         for operand in operands {
             let waiting = !owned.is_empty();
             if waiting {
+                // A nested expression can panic before this operand's outer lowering knows that
+                // it throws. Hold every owning predecessor before lowering it, so nested cleanup
+                // names storage already declared outside that expression.
+                self.hold_earlier(&mut values, &types, &mut owned, Exit::Leaves, out)?;
                 self.open_operands(
                     owned
                         .iter()
@@ -88,20 +92,17 @@ impl<'ir> Lowering<'ir, '_> {
             // it leaves.
             let unwinds =
                 waiting && (may_throw(&needed) || value.as_ref().is_some_and(expression_throws));
-            // An async body suspends where it may leave; a temporary made since the first
-            // operand that owns a value would be dropped after it, where Rust drops it first.
-            if (waiting && self.suspending && may_leave(&needed))
-                || (matches!(exit, Exit::Leaves) && self.held_count() > held_before)
-            {
-                return self.module.unsupported(
-                    Some(operand.span),
-                    "an operand that leaves early while one before it holds a value with a destructor",
-                );
+            let suspends = waiting && self.suspending && super::resume::suspends_in(&needed);
+            let holding_exit = if suspends { Exit::Leaves } else { exit };
+            if unwinds || matches!(holding_exit, Exit::Leaves) {
+                for earlier in &mut owned {
+                    earlier.cleanup = true;
+                }
             }
-            if !needed.is_empty() || unwinds {
-                self.hold_earlier(&mut values, &types, &mut owned, exit, out)?;
+            if !needed.is_empty() || unwinds || suspends {
+                self.hold_earlier(&mut values, &types, &mut owned, holding_exit, out)?;
             }
-            if unwinds {
+            if unwinds || suspends {
                 value = Some(self.unwinding_owned(value?, operand, needed, &values, &owned, out)?);
             } else {
                 out.extend(needed);
@@ -111,20 +112,20 @@ impl<'ir> Lowering<'ir, '_> {
             if !matches!(operand.ty, Type::TraitObject(_))
                 && self.module.has_glue(&operand.ty, operand.span)?
             {
-                if owned.is_empty() {
-                    held_before = self.held_count();
-                }
                 let holder = self.fresh("operand");
                 owned.push(OwningOperand {
                     position: values.len(),
                     ty: &operand.ty,
                     span: operand.span,
                     holding: Holding::Unheld(holder),
+                    declaration: None,
+                    cleanup: false,
                 });
             }
             values.push(value?);
             types.push((&operand.ty, operand.span));
         }
+        self.constant_unused_holders(&owned, out)?;
         Some(values)
     }
 
@@ -146,6 +147,7 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 if let Holding::Unheld(name) = &entry.holding {
                     let name = name.clone();
+                    entry.declaration = Some(out.len());
                     out.push(self.operand_holder(&name, entry.ty, entry.span, earlier.clone())?);
                     *earlier =
                         SwiftExpression::Forced(Box::new(SwiftExpression::Name(name.clone())));
@@ -160,6 +162,40 @@ impl<'ir> Lowering<'ir, '_> {
                     Some(_) | None => self.spill(earlier.clone(), out),
                 };
             }
+        }
+        Some(())
+    }
+
+    /// Makes a holder immutable where no later operand can leave or unwind through it.
+    fn constant_unused_holders(
+        &mut self,
+        owned: &[OwningOperand<'ir>],
+        out: &mut [Statement],
+    ) -> Option<()> {
+        for operand in owned.iter().filter(|operand| !operand.cleanup) {
+            let Some(position) = operand.declaration else {
+                continue;
+            };
+            let Some(Statement::Var { name, ty, value }) = out.get(position) else {
+                self.module.error(
+                    operand.span,
+                    "rydshift: an operand holder declaration was lost while it was lowered",
+                );
+                return None;
+            };
+            let constant = Statement::Let {
+                name: name.clone(),
+                ty: ty.clone(),
+                value: value.clone(),
+            };
+            let Some(statement) = out.get_mut(position) else {
+                self.module.error(
+                    operand.span,
+                    "rydshift: an operand holder declaration was lost while it was lowered",
+                );
+                return None;
+            };
+            *statement = constant;
         }
         Some(())
     }
@@ -187,10 +223,8 @@ impl<'ir> Lowering<'ir, '_> {
         });
         let mut dropped = Vec::new();
         for earlier in owned.iter().rev() {
-            match &earlier.holding {
-                Holding::Held(holder) => {
-                    dropped.push(self.operand_drop(holder, earlier.ty, earlier.span)?);
-                }
+            let statements = match &earlier.holding {
+                Holding::Held(holder) => self.operand_drop(holder, earlier.ty, earlier.span)?,
                 Holding::Unheld(_) => {
                     let Some(read) = values.get(earlier.position) else {
                         self.module.error(
@@ -199,13 +233,13 @@ impl<'ir> Lowering<'ir, '_> {
                         );
                         return None;
                     };
-                    dropped.push(
-                        self.module
-                            .drop_value(earlier.ty, read.clone(), earlier.span)?,
-                    );
+                    self.module
+                        .drop_value(earlier.ty, read.clone(), earlier.span)?
                 }
-            }
+            };
+            dropped.push(statements);
         }
+        dropped.extend(self.current_held_drops()?);
         let panic = self.fresh("panic");
         out.push(Statement::Do {
             label: None,

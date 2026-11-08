@@ -48,7 +48,16 @@ pub enum ConstantKind {
     },
     /// A `thread_local!`: its type is the `LocalKey` of each thread's value, and its body is the
     /// initializer that makes a thread's value the first time the thread reads it.
-    ThreadLocal,
+    ThreadLocal(ThreadLocalInit),
+}
+
+/// How a `thread_local!` gives each thread its value: by its initializer the first time the thread
+/// reads it, or, for one written `const { .. }`, as the thread starts, so that a `set` replaces
+/// and drops that value rather than stands in for it.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ThreadLocalInit {
+    Lazy,
+    Const,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]

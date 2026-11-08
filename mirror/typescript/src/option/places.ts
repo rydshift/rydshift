@@ -142,8 +142,13 @@ export function optionInsert<T>(
 	boxed: boolean,
 	dropValue?: (value: T) => void,
 ): T | Ref<T> {
-	if (place.v !== null) dropValue?.(unwrapSome<T>(place.v));
-	place.v = some(value);
+	// As an assignment does, the place holds the new value even where the old one's drop panics.
+	const old = place.v;
+	try {
+		if (old !== null) dropValue?.(unwrapSome<T>(old));
+	} finally {
+		place.v = some(value);
+	}
 	return boxed ? mutablePayload(place, true) : mutablePayload(place, false);
 }
 

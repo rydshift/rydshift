@@ -39,15 +39,36 @@ extension Iter {
 
     /// `scan`: the closure is handed the state, which it may change, and each item.
     public func scan<State, Mapped>(
-        _ state: State, _ step: @escaping (MutRef<State>, Item) throws(Panic) -> Mapped?
+        _ state: State, _ step: @escaping (MutRef<State>, Item) throws(Panic) -> Mapped?,
+        _ dropState: ((State) throws(Panic) -> Void)? = nil
     ) -> ScanIter<Item, State, Mapped> {
-        ScanIter(self, state, step)
+        ScanIter(self, state, step, dropState)
     }
 
     public func scan<State, Mapped>(
-        _ state: State, _ step: Owning<MutRef<State>, Item, Mapped?>
+        _ state: State, _ step: Owning<MutRef<State>, Item, Mapped?>,
+        _ dropState: ((State) throws(Panic) -> Void)? = nil
     ) -> ScanIter<Item, State, Mapped> {
-        ScanIter(self, state, step)
+        ScanIter(self, state, step, dropState)
+    }
+
+    /// A scan whose state is a runtime object: its mutable borrow is the object itself.
+    public func scanObject<State: AnyObject, Mapped>(
+        _ state: State, _ step: @escaping (State, Item) throws(Panic) -> Mapped?,
+        _ dropState: ((State) throws(Panic) -> Void)? = nil
+    ) -> ScanIter<Item, State, Mapped> {
+        ScanIter(self, state, { (place: MutRef<State>, item: Item) throws(Panic) in
+            try step(place.value, item)
+        }, dropState)
+    }
+
+    public func scanObject<State: AnyObject, Mapped>(
+        _ state: State, _ step: Owning<State, Item, Mapped?>,
+        _ dropState: ((State) throws(Panic) -> Void)? = nil
+    ) -> ScanIter<Item, State, Mapped> {
+        ScanIter(self, state, { (place: MutRef<State>, item: Item) throws(Panic) in
+            try step.call(place.value, item)
+        }, dropState).holding(step)
     }
 
     public func enumerate() -> EnumerateIter<Item> {

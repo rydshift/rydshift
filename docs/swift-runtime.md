@@ -37,13 +37,16 @@ only where nothing can hand it (a destructor's, an island's, a framework's array
 reading the capacity fails, saying so; the same arithmetic grows a deque's cap beside its ring
 and a heap's vector, which `BinaryHeap` holds as Rust's does; a `collect`
 takes the path Rust's `SpecFromIter` takes, a vector's own `IntoIter` kept and an
-`InPlaceIterable` adapter of one gathered in its buffer (`Iter.inPlace`); its iterators (`iter/`) are subclasses of `Iter`, each adapter
+`InPlaceIterable` adapter of one gathered in its buffer (`Iter.inPlace`), and drops what it
+gathered as a panic of the iterator's drop unwinds, as `Vec::from_iter` does; its iterators (`iter/`) are subclasses of `Iter`, each adapter
 and source ported from the standard library of the pinned toolchain, which is what they are
 held to: each overrides the methods of `Iterator` its Rust type overrides (`advance_by`,
 `nth`, `fold`, `try_fold` and their kin) and forwards them as it does, so the program's
 closures run on the items and in the order Rust's do, and says whether it is `TrustedLen` and
 how it may be read by position (`Access`, Rust's `TrustedRandomAccess`), which choose the
-paths Rust's `zip`, `eq` and `collect` take; a type's `Hash` is its `HashWitness`, handed the
+paths Rust's `zip`, `eq` and `collect` take; a tuple clone witness whose fields have glue pairs
+each field's clone witness with that glue, recording completed clones and dropping them last
+first if a later clone panics (`lang/Tuples.swift`); a type's `Hash` is its `HashWitness`, handed the
 witness of the hasher, a `HasherWitness` whose methods the program does not write are Rust's
 defaults, so a hasher is asked what Rust's is; a `dyn Hasher` is `DynHasher`, whose calls dispatch
 through the concrete witness it was made with; and `DefaultHasher` is Rust's SipHash-1-3
@@ -57,6 +60,7 @@ holds is handed the `EntryDrops` of its keys and values, and its drain is a `Tab
 drop drops what it still holds until one panics, leaving the table no buckets, as hashbrown's
 `RawDrain` does; a `VecDeque` is a ring, and its
 sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
+and slice binary search and partition point preserve Rust's probe sequence;
 a heap's `PeekMut` setting the rest of the heap aside as it lends the greatest mutably, as
 Rust's leaks it, and sifting the greatest down as it drops,
 the layout a sort reads of a type built of parts generic code is handed composed of theirs as
@@ -97,7 +101,8 @@ Rust's does, including through a crate's `FmtWriteWitness`, so fills, signs and 
 formatting call `write_char` while text calls `write_str`, its builders (`fmt/Builders.swift`)
 too, and text is searched by a pattern as
 Rust's `Pattern` searches it, a char, a set of chars, a closure or text each a searcher of
-Rust's (`str/Pattern.swift`), which its splits and matches step (`str/Split.swift`), and a float
+Rust's (`str/Pattern.swift`), which its splits and matches step (`str/Split.swift`), each
+dropping as it drops a closure pattern it holds, and a float
 as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
 further from zero, and every rounding on the float's exact decimal expansion
 (`Decimal.swift`), written in the parts Rust's `flt2dec` renders, each by its own `write_str`

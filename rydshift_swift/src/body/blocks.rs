@@ -6,7 +6,7 @@ use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::symbol::{LocalId, ScopeId};
 use rydshift_ir::types::Type;
 
-use super::temporaries::hoisted;
+use super::temporaries::{hoisted, some};
 use super::{Dest, Lowering};
 use crate::drops::drop_each;
 use crate::swift::throws::may_throw;
@@ -202,6 +202,14 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<Vec<(LocalId, String)>> {
         match (pattern, initializer, otherwise) {
+            (
+                Pattern::Binding {
+                    read: BindingRead::Mutable,
+                    ..
+                },
+                Some(initializer),
+                None,
+            ) => self.destructure(pattern, initializer, None, scope, out),
             (Pattern::Binding { .. }, _, None) => self.binding(pattern, initializer, out),
             (Pattern::Wildcard, Some(initializer), None) => {
                 self.ignored(initializer, out)?;
@@ -291,9 +299,11 @@ impl<'ir> Lowering<'ir, '_> {
         match read {
             BindingRead::Move | BindingRead::Copy { .. } | BindingRead::Shared => {}
             BindingRead::Mutable => {
-                return self
-                    .module
-                    .unsupported(Some(span), "a binding by mutable reference");
+                self.module.error(
+                    span,
+                    "rydshift: a binding by mutable reference was not lowered as a pattern",
+                );
+                return None;
             }
         }
         if self.place_only.contains(local)
@@ -350,11 +360,16 @@ impl<'ir> Lowering<'ir, '_> {
                 self.extended.push((self.depth, (*local, name.clone())));
                 Vec::new()
             }
-            (true, Some(TemporaryScope::Scope(_))) => {
-                return self.module.unsupported(
-                    Some(span),
-                    "a `super let` of a value with a destructor that a temporary's scope drops",
-                );
+            (true, Some(TemporaryScope::Scope(scope))) => {
+                self.hold_scope_local(*local, name.clone(), ty, scope, span)?;
+                self.unset.insert(name.clone());
+                if let Some(value) = value {
+                    out.push(Statement::Assign {
+                        target: SwiftExpression::name(&name),
+                        value: some(value),
+                    });
+                }
+                return Some(Vec::new());
             }
         };
         // A local declared without a value is a variable: Swift does not follow its one

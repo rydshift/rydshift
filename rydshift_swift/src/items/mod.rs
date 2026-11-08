@@ -327,25 +327,28 @@ impl<'ir> SwiftCodegen<'ir> {
                     continue;
                 }
                 let place_name = lowering.fresh(&format!("{}_place", bound.name));
-                let held = lowering.fresh(&format!("{}_held", bound.name));
-                let written = lowering.fresh("written");
-                statements.push(Statement::Var {
-                    name: held.clone(),
-                    ty: Some(held_type.clone()),
-                    value: Some(SwiftExpression::Name(place_name.clone())),
-                });
-                statements.push(Statement::Defer(vec![Statement::Assign {
-                    target: SwiftExpression::Name(place_name.clone()),
-                    value: SwiftExpression::Name(held.clone()),
-                }]));
+                // A `&mut` of a runtime object or of a slice is written as the object or the
+                // window itself, which reaches the place.
+                let reference = if ty == held_type {
+                    SwiftExpression::Name(place_name.clone())
+                } else {
+                    let held = lowering.fresh(&format!("{}_held", bound.name));
+                    let written = lowering.fresh("written");
+                    statements.push(Statement::Var {
+                        name: held.clone(),
+                        ty: Some(held_type.clone()),
+                        value: Some(SwiftExpression::Name(place_name.clone())),
+                    });
+                    statements.push(Statement::Defer(vec![Statement::Assign {
+                        target: SwiftExpression::Name(place_name.clone()),
+                        value: SwiftExpression::Name(held.clone()),
+                    }]));
+                    mut_ref(SwiftExpression::Name(held), held_type.clone(), written)
+                };
                 statements.push(Statement::Let {
                     name: bound.name.clone(),
                     ty: Some(ty),
-                    value: Some(mut_ref(
-                        SwiftExpression::Name(held),
-                        held_type.clone(),
-                        written,
-                    )),
+                    value: Some(reference),
                 });
                 statements.extend(bound.statements);
                 layers.push(Layer::parameter(

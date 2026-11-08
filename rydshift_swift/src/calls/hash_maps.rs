@@ -13,6 +13,7 @@ use rydshift_ir::types::Type;
 
 use super::map_halves::Half;
 use crate::body::Lowering;
+use crate::calls::iterators::owning::Called;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 use crate::types::changed_in_place;
@@ -49,14 +50,26 @@ impl<'ir> Lowering<'ir, '_> {
     /// drops what a hash that panics leaves unplaced; a drain's iterator drops what it holds.
     pub(super) fn hashed_method(
         &mut self,
-        hashed: Hashed,
         method: CollectionCall,
         call: &'ir Call,
         arguments: &'ir [Expression],
+        output: &'ir Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let hashed = match method.kind {
+            CollectionKind::HashMap => Hashed::Map,
+            CollectionKind::HashSet => Hashed::Set,
+            _ => {
+                self.module
+                    .error(span, "rydshift: a hashed call of another collection");
+                return None;
+            }
+        };
+        let mut values = self.operands(arguments.iter(), out)?;
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
+        let mut values = values.into_iter();
         let Some(receiver) = values.next() else {
             self.module.error(
                 span,
@@ -91,7 +104,7 @@ impl<'ir> Lowering<'ir, '_> {
                 handed.extend(lowering.entry_glue(hashed, parts, span)?.drops());
                 Some(handed)
             };
-        Some(match (hashed, method.operation) {
+        let made = match (hashed, method.operation) {
             (Hashed::Map | Hashed::Set, CollectionOperation::Len) => receiver.member("len"),
             (Hashed::Map | Hashed::Set, CollectionOperation::IsEmpty) => receiver.member("isEmpty"),
             (Hashed::Map | Hashed::Set, CollectionOperation::Capacity) => {
@@ -266,7 +279,8 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::IntoVec
                 | CollectionOperation::ReserveExact,
             ) => return unsupported(self),
-        })
+        };
+        self.dropping_owned_after_made(made, owned, output, span)
     }
 
     /// A map or a set made empty, with how its keys hash and compare, what makes its hashers,

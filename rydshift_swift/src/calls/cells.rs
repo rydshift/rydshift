@@ -12,6 +12,7 @@ use rydshift_ir::types::Type;
 
 use super::proof_of;
 use crate::body::Lowering;
+use crate::calls::iterators::owning::Called;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
@@ -61,7 +62,15 @@ impl<'ir> Lowering<'ir, '_> {
         if function == CellFunction::WeakNew {
             return Some(made(self, Some(output))?.call(Vec::new()));
         }
-        let values: Vec<SwiftExpression> = self.operands(arguments.iter(), out)?;
+        let mut values: Vec<SwiftExpression> = self.operands(arguments.iter(), out)?;
+        let owned = if matches!(
+            function,
+            CellFunction::RefCellReplaceWith | CellFunction::RefMutMap
+        ) {
+            self.owned_closures(&mut values, arguments, None, Called::ByValue, span, out)?
+        } else {
+            Vec::new()
+        };
         let mut rest = values.clone().into_iter();
         let Some(receiver) = rest.next() else {
             self.module.error(
@@ -73,7 +82,7 @@ impl<'ir> Lowering<'ir, '_> {
         let method =
             |name: &str, handed: Vec<SwiftExpression>| receiver.clone().member(name).call(handed);
         let rest: Vec<SwiftExpression> = rest.collect();
-        Some(match function {
+        let made = match function {
             CellFunction::RcNew | CellFunction::CellNew | CellFunction::RefCellNew => {
                 made(self, Some(output))?.call(values)
             }
@@ -126,7 +135,17 @@ impl<'ir> Lowering<'ir, '_> {
             CellFunction::WeakNew => made(self, Some(output))?.call(Vec::new()),
             CellFunction::WeakUpgrade => made(self, first)?.member("upgrade").call(values),
             CellFunction::CellGet => method("get", rest),
-            CellFunction::CellSet => method("set", rest),
+            CellFunction::CellSet => {
+                let mut handed = rest;
+                if let Some(held) = first.and_then(held)
+                    && let Some(dropping) = self.glue_drop(held, span)?
+                {
+                    handed.push(dropping);
+                    method("set", handed).tried()
+                } else {
+                    method("set", handed)
+                }
+            }
             CellFunction::CellTake | CellFunction::RefCellTake => {
                 let making = witness(self, StdTrait::Default)?;
                 method("take", vec![making]).tried()
@@ -161,6 +180,15 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 method(name, rest)
             }
-        })
+        };
+        // The location `replace_with` tracks is its own call's, not the cleanup's around it.
+        let made = if owned.is_empty() {
+            made
+        } else {
+            let located = self.caller_handed(made, call, span)?;
+            self.caller_consumed = true;
+            located
+        };
+        self.dropping_owned_after_made(made, owned, output, span)
     }
 }

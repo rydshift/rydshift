@@ -45,6 +45,23 @@ export function binarySearchByKey<T, K>(
   return binarySearchBy(values, (value) => ord.cmp(project(value), key));
 }
 
+/** The first index whose element does not satisfy `predicate`, probing exactly as Rust does. */
+export function partitionPoint<T>(
+  values: Slice<T>,
+  predicate: (value: T) => boolean,
+): number {
+  let size = length(values);
+  if (size === 0) return 0;
+  let base = 0;
+  while (size > 1) {
+    const half = Math.floor(size / 2);
+    const middle = base + half;
+    if (predicate(checked(values, middle))) base = middle;
+    size -= half;
+  }
+  return base + (predicate(checked(values, base)) ? 1 : 0);
+}
+
 export function reverse<T>(values: Slice<T>): undefined {
   for (
     let left = 0, right = length(values) - 1;

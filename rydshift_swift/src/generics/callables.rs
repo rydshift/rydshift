@@ -1,7 +1,6 @@
 //! Type parameters bound by a trait a closure meets, which generic code takes as functions. A
-//! function's own, whose values may have glue, is the runtime's `Owning`, which drops what the
-//! closure it was made of owns; an impl's or a trait's is a Swift function, as the types that hold
-//! its values name it.
+//! parameter whose values may have glue is the runtime's `Owning`, which drops what the closure
+//! it was made of owns; any other one is a Swift function.
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId, Generics, TraitRef};
@@ -25,7 +24,7 @@ pub(crate) fn callable(trait_id: TraitId) -> bool {
 /// Whose type parameters are taken as functions.
 #[derive(Clone, Copy)]
 pub(crate) enum ErasedOf {
-    /// An impl's or a trait's: the types that hold their values name them as Swift functions.
+    /// An impl's or a trait's.
     Parent,
     /// A function's own, which a call hands as the function's signature takes it.
     Function,
@@ -48,6 +47,8 @@ pub(crate) struct Erased {
     pub(crate) params: Vec<Type>,
     pub(crate) output: Type,
     pub(crate) held: ErasedAs,
+    /// Whether calls carry the caller and function-trait locations.
+    pub(crate) located: bool,
 }
 
 /// Whether `param` is taken as a function by the item `bounds` are of: a bound of it by a trait a
@@ -89,15 +90,16 @@ pub(crate) fn erased(generics: &Generics, of: ErasedOf) -> Vec<Erased> {
             .params
             .iter()
             .any(|declared| declared.id == *param && declared.may_need_drop);
-        let held = match of {
-            ErasedOf::Function if droppable => ErasedAs::Owning,
-            ErasedOf::Function | ErasedOf::Parent => ErasedAs::Function,
+        let held = match (of, droppable) {
+            (ErasedOf::Function | ErasedOf::Parent, true) => ErasedAs::Owning,
+            (ErasedOf::Function | ErasedOf::Parent, false) => ErasedAs::Function,
         };
         erased.push(Erased {
             param: param.clone(),
             params,
             output,
             held,
+            located: matches!(of, ErasedOf::Function),
         });
     }
     erased
@@ -150,12 +152,23 @@ impl SwiftCodegen<'_> {
         self.erased_as(param) == Some(ErasedAs::Owning)
     }
 
+    /// Whether calls of `param` carry the caller and function-trait locations.
+    pub(crate) fn located_erased(&self, param: &GenericParamId) -> bool {
+        self.erased
+            .borrow()
+            .iter()
+            .find(|erased| erased.param == *param)
+            .is_some_and(|erased| erased.located)
+    }
+
     /// The Swift type of a value of the type parameter `erased`.
     pub(crate) fn erased_type(&self, erased: &Erased, span: Option<SpanId>) -> Option<SwiftType> {
         match erased.held {
             ErasedAs::Function => {
                 let mut function = self.function_type(&erased.params, &erased.output, span)?;
-                if let SwiftType::Function { params, .. } = &mut function {
+                if erased.located
+                    && let SwiftType::Function { params, .. } = &mut function
+                {
                     params.push(Runtime::Location.ty(Vec::new()));
                     params.push(Runtime::Location.ty(Vec::new()));
                 }
@@ -166,8 +179,10 @@ impl SwiftCodegen<'_> {
                 for param in &erased.params {
                     parts.push(self.swift_type(param, span)?);
                 }
-                parts.push(Runtime::Location.ty(Vec::new()));
-                parts.push(Runtime::Location.ty(Vec::new()));
+                if erased.located {
+                    parts.push(Runtime::Location.ty(Vec::new()));
+                    parts.push(Runtime::Location.ty(Vec::new()));
+                }
                 parts.push(self.swift_type(&erased.output, span)?);
                 Some(Runtime::Owning.ty(parts))
             }

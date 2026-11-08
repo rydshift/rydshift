@@ -383,17 +383,6 @@ pub(crate) fn lends_itself(pointee: &Type) -> bool {
     changed_in_place(pointee) || matches!(pointee, Type::Slice(_))
 }
 
-/// Whether `expression` is a local, or a part of one, which a pattern moves parts out of while
-/// the rest stays the local's.
-pub(crate) fn is_local_place(expression: &Expression) -> bool {
-    if let ExpressionKind::Field { base, .. } | ExpressionKind::TupleField { base, .. } =
-        &expression.kind
-    {
-        return is_local_place(base);
-    }
-    matches!(expression.kind, ExpressionKind::Local(_))
-}
-
 /// Whether a local of `ty` binds a place to write it: a mutable reference of what is no object
 /// of the runtime's, which is its `MutRef`, or of a slice, whose `MutSlice` a pattern lends only
 /// of a place, where a `&mut` of an object is the object.

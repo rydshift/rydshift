@@ -11,6 +11,7 @@ mod operators;
 mod option_result;
 mod ranges;
 mod records;
+mod released;
 mod template;
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
@@ -114,14 +115,16 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return result;
         }
-        let values = self.operands(arguments);
+        let mut values = self.operands(arguments);
+        let released = self.released_closures(item, arguments, output, &mut values);
         let receiver_ty = arguments
             .first()
             .map(|receiver| receiver.ty.peel_references());
         let on_fat_pointer =
             receiver_ty.is_some_and(|ty| self.fat_tail(ty).is_some()) && wrapper_method(item);
         if !on_fat_pointer {
-            return self.std_call_with(call, arguments, output, span, values);
+            let made = self.std_call_with(call, arguments, output, span, values);
+            return self.closures_released(made, &released, output);
         }
         // A method of a fat pointer works on the wrapper it holds. What comes back still
         // points to the trait object, so it takes the vtable along.
@@ -139,7 +142,8 @@ impl<'a> TsCodegen<'_, 'a> {
             })
             .collect();
         let outer = self.erase_dyn.replace(true);
-        let result = self.std_call_with(call, arguments, output, span, values);
+        let made = self.std_call_with(call, arguments, output, span, values);
+        let result = self.closures_released(made, &released, output);
         self.erase_dyn.set(outer);
         match (self.dyn_tail(output), vtable) {
             (Some(_), Some(holder)) => js.object([

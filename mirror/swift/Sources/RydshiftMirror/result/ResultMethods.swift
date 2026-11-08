@@ -178,6 +178,28 @@ extension RustResult {
         return held
     }
 
+    /// `unwrap_or_default` where its error has glue. The error stays live while the default is
+    /// made, then drops before the default is returned; a panic of that drop leaks the default,
+    /// which is already Rust's return value.
+    public func unwrapOrDefault<Defaulted: DefaultWitness>(
+        _ defaulted: Defaulted.Type, _ dropError: (E) throws(Panic) -> Void
+    ) throws(Panic) -> T where Defaulted.Value == T {
+        let error: E
+        switch self {
+        case .ok(let held): return held
+        case .err(let held): error = held
+        }
+        let made: T
+        do {
+            made = try Defaulted.default()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try dropError(error) }
+            throw panic
+        }
+        try dropError(error)
+        return made
+    }
+
     /// `cloned` of a `Result<&T, E>`, by `Cloning`.
     public func cloned<Cloning: CloneWitness>(_ cloning: Cloning.Type) throws(Panic) -> RustResult<T, E>
     where Cloning.Value == T {

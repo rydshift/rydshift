@@ -30,9 +30,18 @@ pub fn main() {
         (Some(left), _) => println!("left {}", left.0),
         (None, other) => println!("other {}", other.0),
     }
+    let boxed = Box::new(pair(9, 10));
+    let (boxed_left, _) = *boxed;
+    println!("boxed left {}", boxed_left.0);
     println!("{}", pair(7, 8).1.0);
     boxes();
     println!("end of main");
+}
+
+pub fn panic_case_pattern_temporary() {
+    let (left, _) = pair(17, 18);
+    println!("panicking with {}", left.0);
+    panic!("panic after temporary pattern");
 }
 
 /// Holds a box beside a value.

@@ -38,10 +38,20 @@ public final class LocalKey<Value>: @unchecked Sendable {
     let initializer: () -> Value
     /// The glue of the value, where it has any.
     let drop: ((Value) -> Void)?
+    /// When a thread has its value: as it first reads it, or, for a `const { .. }` one, from the
+    /// start, so that a `set` replaces it rather than stands in for it.
+    let made: Made
+
+    /// When a thread has the value of a key.
+    enum Made {
+        case lazily
+        case constantly
+    }
 
     public init(_ initializer: @escaping () -> Value) {
         self.initializer = initializer
         drop = nil
+        made = .lazily
     }
 
     /// A key of a value with glue, which `drop` runs.
@@ -51,6 +61,26 @@ public final class LocalKey<Value>: @unchecked Sendable {
     ) {
         self.initializer = initializer
         self.drop = drop
+        made = .lazily
+    }
+
+    /// A key of a `const { .. }` value with glue, which `drop` runs.
+    public init(
+        constant initializer: @escaping () -> Value,
+        drop: @escaping (Value) -> Void
+    ) {
+        self.initializer = initializer
+        self.drop = drop
+        made = .constantly
+    }
+
+    /// The calling thread's slot for a `set`: a `const { .. }` value is the thread's before it is
+    /// first read, so it is made for the `set` to replace.
+    private func settingSlot() -> LocalSlot<Value>? {
+        if made == .constantly, slot == nil {
+            _ = accessed()
+        }
+        return slot
     }
 
     /// The calling thread's slot, where it has one.
@@ -200,7 +230,7 @@ extension LocalKey {
     /// `set`: the value the thread's cell holds, which is made of it without the initializer
     /// running where the thread has none yet, and the value it held dropped once replaced.
     public func set<Held>(_ replacement: Held) where Value == Cell<Held> {
-        guard let slot else { return store(Cell(replacement)) }
+        guard let slot = settingSlot() else { return store(Cell(replacement)) }
         guard let cell = slot.value else { refused(Cell(replacement)) }
         let replaced = cell.replace(replacement)
         drop?(Cell(replaced))
@@ -233,7 +263,7 @@ extension LocalKey {
     /// `set`, as `*cell.borrow_mut() = value`: the value is dropped where the borrow panics, and
     /// the value held is dropped in its place, which takes the new one however that drop ends.
     public func set<Held>(_ replacement: Held) where Value == RefCell<Held> {
-        guard let slot else { return store(RefCell(replacement)) }
+        guard let slot = settingSlot() else { return store(RefCell(replacement)) }
         guard let cell = slot.value else { refused(RefCell(replacement)) }
         let borrowed: RefMut<Held>
         do {

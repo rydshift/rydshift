@@ -141,15 +141,20 @@ export function insertUndropped<K, V>(self: BTreeMap<K, V>, key: K, value: V): O
 
 /**
  * Inserts the pair, or replaces the value of an equal key, which keeps its key: the key given
- * is dropped when the entry is made, before the value is set. A comparison that panics drops
- * the key given, then the value.
+ * is dropped when the entry is made, before the value is set, and a panic of that drop drops the
+ * value as it unwinds. A comparison that panics drops the key given, then the value.
  */
 export function insert<K, V>(self: BTreeMap<K, V>, key: K, value: V, drops?: EntryDrops<K, V>): Option<V> {
   const result = searching(self, key, () => {
     withCleanup(() => drops?.key?.(key), () => drops?.value?.(value));
   });
   if (result.found) {
-    drops?.key?.(key);
+    try {
+      drops?.key?.(key);
+    } catch (error) {
+      unwinding(error, () => drops?.value?.(value));
+      throw error;
+    }
     const previous = valueAt(result.kv);
     result.kv.node.values[result.kv.index] = value;
     return some(previous);

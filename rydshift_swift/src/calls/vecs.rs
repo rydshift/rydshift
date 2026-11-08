@@ -10,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
+use crate::calls::iterators::owning::Called;
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
@@ -78,7 +79,10 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Some(_) | None => None,
         };
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let mut values = self.operands(arguments.iter(), out)?;
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
+        let mut values = values.into_iter();
         let mut receiver = || {
             let receiver = values.next();
             if receiver.is_none() {
@@ -87,7 +91,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             receiver
         };
-        Some(match function {
+        let made = match function {
             VecFunction::New => {
                 let growth = self.vec_growth(call.layouts, span)?;
                 made(self)?.call_labelled("growth", growth)
@@ -471,6 +475,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(values.chain(element_drop).collect())
                     .tried()
             }
-        })
+        };
+        self.dropping_owned_after_made(made, owned, ty, span)
     }
 }

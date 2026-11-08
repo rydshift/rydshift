@@ -44,21 +44,25 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     (what is translated) → `Resolved` (the IR) → `Generated` (files).
   - `src/resolve/`: rustc's THIR to the IR. The only code that touches rustc. Every
     decision about what the Rust means is made here: which impl a call selects, what
-    a pattern moves, what a closure or a future owns. `classify/` runs first, before
+    a pattern moves, what a closure or a future owns. Pattern move analysis peels IR scope
+    wrappers before assigning every partial move to its local or synthetic temporary.
+    `classify/` runs first, before
     anything is resolved: it reads each item's needs (`rydshift_ir`'s `need.rs`) off rustc's
     types and THIR. Selection tells the resolver which needs the back end expresses
     (`host::Reach`, from its `Capabilities`), and a call of the standard library with one of
     those is resolved as any other is (`calls/mod.rs`). Layout queries record a hard layout
     demand at their call, and a trait-object coercion records the concrete layout that becomes
     its dynamic size and alignment. `thread_local.rs` reads a
-    `thread_local!`: the constant of its `LocalKey` is one `ConstantKind::ThreadLocal`,
-    valued by the item the standard library's expansion writes the initializer into, each
+    `thread_local!`: the constant of its `LocalKey` is one `ConstantKind::ThreadLocal`, which
+    says whether the initializer is a `const { .. }` (the expansion's constant, not its
+    function), valued by the item the standard library's expansion writes the initializer into, each
     use of it a read of that constant; the rest of the expansion is no item of the IR and
     is not classified, and the key holds state. `types/projected.rs` finds the projections a
     type's fields name by resolving them once, quietly, in its own typing environment, and
     names the type at each of them, normalized where it is named; a standard adapter a type
-    holds at a parameter it does not bound by `Iterator` yields that parameter's item
-    (`types/std_adt.rs`). `deferred.rs` keeps what cannot be
+    holds at a parameter it does not bound by `Iterator` yields that parameter's item, and an
+    opaque type nested in a standard adapter is revealed before its item and owned types are
+    resolved (`types/std_adt.rs`). `deferred.rs` keeps what cannot be
     translated in a dependency with the item it is in. `host/` reads each platform's attribute, `#[rydshift_tool::web(..)]` and
     `#[rydshift_tool::apple(..)]` (`attribute/`: every attribute of the crate once, whether its
     item is used or not, and a vocabulary per platform), checks that the back end reaches the

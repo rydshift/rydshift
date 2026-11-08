@@ -224,6 +224,8 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
         let wanted = match self.body.local(local) {
             // Swift reserves `self`, which a method's receiver is named in Rust.
             Some(declared) if declared.name == "self" => "this".to_owned(),
+            // A parameter a wildcard takes is still owned, and dropped, by its name.
+            Some(declared) if declared.name == "_" => "ignored".to_owned(),
             Some(declared) => declared.name.clone(),
             None => {
                 self.module.error(

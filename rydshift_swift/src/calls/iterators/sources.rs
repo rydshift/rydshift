@@ -10,7 +10,7 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::calls::proof_of;
 use crate::runtime::Runtime;
-use crate::swift::Expression as SwiftExpression;
+use crate::swift::{Argument, Expression as SwiftExpression};
 use crate::types::yielded;
 
 impl Lowering<'_, '_> {
@@ -60,17 +60,41 @@ impl Lowering<'_, '_> {
             IterFunction::Successors => {
                 typed(self, Runtime::Successors).map(|made| made.call(values.collect()))
             }
+            // Each drops the value it repeats where it has a destructor: as the iterator drops,
+            // and `repeat_n` at once where it repeats it no times.
             IterFunction::Repeat | IterFunction::RepeatN => (|| {
                 let cloned = cloning(self)?;
                 let iter = typed(self, Runtime::Iter)?;
                 let mut handed: Vec<SwiftExpression> = values.collect();
                 handed.push(cloned);
-                let name = if function == IterFunction::Repeat {
-                    "repeat"
-                } else {
-                    "repeatN"
+                let Some(repeated) = item() else {
+                    self.module
+                        .error(span, "rydshift: a source of iterators that yields nothing");
+                    return None;
                 };
-                Some(iter.member(name).call(handed))
+                if function == IterFunction::Repeat {
+                    return self.module.items_dropped(
+                        iter.member("repeat").call(handed),
+                        &repeated,
+                        span,
+                    );
+                }
+                if !self.module.has_glue(&repeated, span)? {
+                    return Some(iter.member("repeatN").call(handed));
+                }
+                let mut arguments: Vec<Argument> =
+                    handed.into_iter().map(Argument::unlabelled).collect();
+                arguments.push(Argument {
+                    label: Some("dropping".to_owned()),
+                    value: self.module.dropping_closure(&repeated, span)?,
+                });
+                Some(
+                    SwiftExpression::Call {
+                        callee: Box::new(iter.member("repeatN")),
+                        arguments,
+                    }
+                    .tried(),
+                )
             })(),
             IterFunction::Enumerate
             | IterFunction::Filter

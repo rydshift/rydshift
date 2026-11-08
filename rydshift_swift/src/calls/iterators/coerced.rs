@@ -78,22 +78,14 @@ impl Lowering<'_, '_> {
         &self,
         value: SwiftExpression,
         item: &Type,
-        holder: &Type,
+        _holder: &Type,
         proof: &Proof,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let made = self
             .module
             .given_type(proof, StdAssociatedType::IntoIter, span)?;
-        // The IR types what holds the iterator by what it was made of, so where only what it
-        // makes has glue, nothing would drop it.
         let dropped = self.module.has_glue(&made, span)?;
-        if dropped && !self.module.has_glue(holder, span)? {
-            return self.module.unsupported(
-                Some(span),
-                "an iterator with a destructor made of a value without one",
-            );
-        }
         let witness = self.module.witness_type(proof, span)?;
         let stepping = witness.clone().member(
             &associated_bound_member(StdAssociatedType::IntoIter.as_str(), 0),

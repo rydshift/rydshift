@@ -58,9 +58,11 @@ impl<'ir> Lowering<'ir, '_> {
                 (witness.member("next").call(vec![receiver]).tried(), dropped)
             }
             Iterated::Elements(_) | Iterated::Places(_) | Iterated::Integers(_) => {
-                return self
-                    .module
-                    .unsupported(Some(span), "a `for` loop over values with a destructor");
+                self.module.error(
+                    span,
+                    "rydshift: an owned loop reached an iteration form without owned cleanup",
+                );
+                return None;
             }
         };
         let held = if dropped.is_empty() {

@@ -141,10 +141,12 @@ impl<'ir> Lowering<'ir, '_> {
             &self.module.needed_layouts(symbol),
             span,
         )?);
+        let mut owning: Vec<_> = parent.into_iter().flat_map(owning_params).collect();
+        owning.extend(owning_params(&function.generics));
         values.extend(self.module.drop_glue_arguments(
             params.iter(),
             bounds(),
-            &owning_params(&function.generics),
+            &owning,
             &call.type_arguments,
             span,
         )?);

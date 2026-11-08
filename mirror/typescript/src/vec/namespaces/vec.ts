@@ -94,6 +94,7 @@ export {
 	binarySearch,
 	binarySearchBy,
 	binarySearchByKey,
+	partitionPoint,
 	reverse,
 	swap,
 	fill,

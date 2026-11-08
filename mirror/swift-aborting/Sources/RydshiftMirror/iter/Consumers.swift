@@ -131,11 +131,12 @@ extension Iter {
     /// have a destructor.
     public func maxByKey<Compared: OrdWitness>(
         _ key: (Item) -> Compared.Value, _ compared: Compared.Type,
-        _ dropKey: ((Compared.Value) -> Void)? = nil
+        _ dropKey: ((Compared.Value) -> Void)? = nil,
+        _ dropKeyer: (() -> Void)? = nil
     ) -> Item? {
-        bestByKey(key, dropKey) { (best: Compared.Value, next: Compared.Value) in
-            Compared.Comparing.lt(
-                next, best, at: StdLocations.current.library.iteratorMaxByKeyCompare)
+        bestByKey(key, dropKey, dropKeyer) {
+            (best: Compared.Value, next: Compared.Value) in
+            Compared.Comparing.lt(next, best, at: StdLocations.current.library.iteratorMaxByKeyCompare)
         }
     }
 
@@ -143,9 +144,10 @@ extension Iter {
     /// next one's key is `lt` its own.
     public func minByKey<Compared: OrdWitness>(
         _ key: (Item) -> Compared.Value, _ compared: Compared.Type,
-        _ dropKey: ((Compared.Value) -> Void)? = nil
+        _ dropKey: ((Compared.Value) -> Void)? = nil,
+        _ dropKeyer: (() -> Void)? = nil
     ) -> Item? {
-        bestByKey(key, dropKey) { (best: Compared.Value, next: Compared.Value) in
+        bestByKey(key, dropKey, dropKeyer) { (best: Compared.Value, next: Compared.Value) in
             !(Compared.Comparing.lt(
                 next, best, at: StdLocations.current.library.iteratorMinByKeyCompare))
         }
@@ -154,9 +156,10 @@ extension Iter {
     /// `map(key).max()` or `.min()` over Rust's `KeyAndValue`: the first item beside its key, then
     /// `Ord::max` or `Ord::min` of the best so far and each next one, as `keepsBest` judges their
     /// keys. A pair drops its key, then its item: the one not kept once it is judged, both as the
-    /// judgement or the next key panics, and the key of the one given once it is chosen.
+    /// judgement or the next key panics. `dropKeyer` drops the closure before the final key.
     func bestByKey<Key>(
         _ key: (Item) -> Key, _ dropKey: ((Key) -> Void)?,
+        _ dropKeyer: (() -> Void)?,
         _ keepsBest: (Key, Key) -> Swift.Bool
     ) -> Item? {
         func dropPair(_ pair: (Key, Item)) {
@@ -167,8 +170,13 @@ extension Iter {
         func keyed(_ item: Item) -> (Key, Item) {
             (guarding(item) { () in key(item) }, item)
         }
-        guard let first = next() else { return nil }
-        let best = fold(keyed(first)) { (best: (Key, Item), item: Item) -> (Key, Item) in
+        guard let first = next() else {
+            dropKeyer?()
+            return nil
+        }
+        let best: (Key, Item)
+        do {
+            best = fold(keyed(first)) { (best: (Key, Item), item: Item) -> (Key, Item) in
             let next: (Key, Item)
             do {
                 next = keyed(item)
@@ -182,6 +190,10 @@ extension Iter {
                 dropPair(other)
             }
             return kept
+            }
+        }
+        do {
+            dropKeyer?()
         }
         do {
             dropKey?(best.0)

@@ -132,6 +132,7 @@ impl<'a> TsCodegen<'_, 'a> {
             SliceFunction::IsSortedBy => VecMethod::IsSortedBy,
             SliceFunction::IsSortedByKey => VecMethod::IsSortedByKey,
             SliceFunction::BinarySearchBy => VecMethod::BinarySearchBy,
+            SliceFunction::PartitionPoint => VecMethod::PartitionPoint,
             SliceFunction::BinarySearchByKey => VecMethod::BinarySearchByKey,
             SliceFunction::RotateLeft => VecMethod::RotateLeft,
             SliceFunction::BinarySearch => VecMethod::BinarySearch,
@@ -197,6 +198,7 @@ fn sorted_layouts(function: SliceFunction) -> usize {
         | SliceFunction::SplitAt
         | SliceFunction::IterMut
         | SliceFunction::BinarySearchBy
+        | SliceFunction::PartitionPoint
         | SliceFunction::RotateLeft
         | SliceFunction::BinarySearch
         | SliceFunction::Contains

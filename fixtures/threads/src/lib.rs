@@ -5,6 +5,7 @@
 #![feature(thread_id_value)]
 
 pub mod threads_channels_generic;
+pub mod threads_closure_cleanup;
 pub mod threads_local_drops;
 pub mod threads_output;
 pub mod threads_panics;

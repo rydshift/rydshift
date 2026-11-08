@@ -156,6 +156,21 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         Some(cleaned_up(made, self.ty(output, span)?, dropped))
     }
+
+    /// `made`, followed by any owning closures the standard-library call has finished with.
+    pub(crate) fn dropping_owned_after_made(
+        &self,
+        made: SwiftExpression,
+        owned: Vec<SwiftExpression>,
+        output: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        if owned.is_empty() {
+            Some(made)
+        } else {
+            self.dropping_after_made(made, owned, output, span)
+        }
+    }
 }
 
 /// `made`, of `output`, then the drop of each of `dropped`, the runtime's `Owning`s, once it is

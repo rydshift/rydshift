@@ -155,28 +155,33 @@ impl<'ir> Lowering<'ir, '_> {
         let mut clones: Vec<(String, &'ir Type)> = Vec::new();
         for ((capture, proof), (_, held, _)) in captures.iter().zip(proofs).zip(&taken.copies) {
             let ty = &capture.value.ty;
-            // A tuple's witness clones its fields with nothing to drop those made as one panics.
-            if let Type::Tuple(fields) = ty
+            let mut computing = Vec::new();
+            let cloned = if let Type::Tuple(fields) = ty
                 && self.module.drops_partial_clones(fields, span)?
             {
-                return self.module.unsupported(
-                    Some(span),
-                    "a clone of a closure that holds a tuple of values with a destructor",
-                );
-            }
-            // A closure's clone is the compiler's, which reports its captures' clones at its site.
-            let cloned = SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
-                .member("clone")
-                .call_with(vec![
-                    Argument::unlabelled(SwiftExpression::name(held)),
-                    Argument {
-                        label: Some("at".to_owned()),
-                        value: std_location(StdPanicSite::Library(
-                            LibrarySite::ClosureCloneCapture,
-                        )),
-                    },
-                ])
-                .tried();
+                self.tuple_clone_value(
+                    proof,
+                    fields,
+                    SwiftExpression::name(held),
+                    span,
+                    &mut computing,
+                )?
+            } else {
+                // A closure's clone is the compiler's, which reports its captures' clones at its
+                // site.
+                SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
+                    .member("clone")
+                    .call_with(vec![
+                        Argument::unlabelled(SwiftExpression::name(held)),
+                        Argument {
+                            label: Some("at".to_owned()),
+                            value: std_location(StdPanicSite::Library(
+                                LibrarySite::ClosureCloneCapture,
+                            )),
+                        },
+                    ])
+                    .tried()
+            };
             let mut drops = Vec::new();
             for (earlier, earlier_ty) in clones.iter().rev() {
                 drops.push(self.module.drop_value(
@@ -189,11 +194,12 @@ impl<'ir> Lowering<'ir, '_> {
             let name = self.fresh("cloned");
             let swift_ty = Some(self.ty(ty, span)?);
             if drops.is_empty() {
-                body.push(Statement::Let {
+                computing.push(Statement::Let {
                     name: name.clone(),
                     ty: swift_ty,
                     value: Some(cloned),
                 });
+                body.extend(computing);
             } else {
                 let panic = self.fresh("panic");
                 body.push(Statement::Let {
@@ -201,12 +207,13 @@ impl<'ir> Lowering<'ir, '_> {
                     ty: swift_ty,
                     value: None,
                 });
+                computing.push(Statement::Assign {
+                    target: SwiftExpression::name(&name),
+                    value: cloned,
+                });
                 body.push(Statement::Do {
                     label: None,
-                    body: vec![Statement::Assign {
-                        target: SwiftExpression::name(&name),
-                        value: cloned,
-                    }],
+                    body: computing,
                     catch: Some(Catch {
                         name: panic.clone(),
                         thrown: panic_type(),

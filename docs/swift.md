@@ -43,9 +43,12 @@ and every impl, so a protocol and its witnesses agree. A body that uses the para
 part of it out makes a `MutRef` over a copy, which a `defer` writes back as the function ends,
 unwinding included. A local `let r = &mut place` likewise names `place` directly while every use
 of `r` is through `*r` or forwarded immediately to another `inout`; storing, returning or otherwise
-using the reference keeps it a `MutRef`. `mem::swap`, `replace` and `take` hand such value places
+using the reference keeps it a `MutRef`; a direct `let ref mut r = place` takes the same
+place-binding path as a destructuring pattern. `mem::swap`, `replace` and `take` hand such value places
 to the runtime as Swift `inout`. A slice hands its mutable view `inout`; a runtime object hands
-its class reference `inout`, so mutation still reaches the same object; and a type parameter,
+its class reference `inout`, so mutation still reaches the same object, and a body that names
+such a parameter through a reference names the object or the window itself, which is what a
+`&mut` of one is written as; and a type parameter,
 projection, function value or existential hands its Swift value `inout`. Where
 two arguments of one call are places of one root Swift checks dynamically, each after the first
 goes through a temporary written back in a `do { defer }`, so their accesses do not overlap. A
@@ -60,7 +63,10 @@ a compound assignment's the `AddAssigning` of its operator; a conversion's `From
 `IntoWitness` and `FromStrWitness`, `convert/`; a view's `AsRefWitness`, `BorrowWitness` and
 `DerefWitness`, `borrow/Views.swift`; and `IntoIteratorWitness`, `FromIteratorWitness`,
 `SumWitness` and their kin, `iter/Iterables.swift` and `iter/Accumulations.swift`, each chosen
-in `witnesses/conversions.rs`). Each type parameter and associated
+in `witnesses/conversions.rs`); an impl's method that takes a place `inout` meets the runtime's
+requirement through a member that forwards to it, handed a `MutRef`'s place, or a copy of the
+object or window a `&mut` of a runtime object or a slice is (`items/standard.rs`). Each type
+parameter and associated
 type of a trait is an associated type of its protocol, and so is the witness of each bound the
 trait or an associated type declares that is no marker (`Bound<index>`, `<Name>Bound<index>`,
 `witnesses/associated.rs`), which each impl's witness names from the impl's proofs, so a
@@ -122,6 +128,10 @@ declaring the impl's type parameters the type does not hold in their places, whi
 call names gives (`items/inherent.rs`); what a projection a type holds gives is dropped by the
 glue the type is handed for it, whatever trait the projection is of. `PhantomData`'s `Debug` writes the name of the type
 it marks, which a caseless enum of the module gives (`witnesses/names.rs`).
+When a generic type holds a parameter bounded by a function trait, its `_drop` sees that
+parameter as the same runtime `Owning` used by its methods and drops the closure's captures.
+An explicit bound by `Drop` hands no separate witness: the generic value's ordinary drop-glue
+parameter performs the drop.
 A trait impl is its witness, a caseless enum named for the impl's place among its module's
 impls (`impl0`, renumbered where an item of the module has the name) that
 conforms to the protocol, generic at the impl's type parameters and the witnesses of its
@@ -142,8 +152,10 @@ otherwise the runtime's. One over values with glue (`loops/owned.rs`) steps an i
 loop owns, which its scope drops once the loop ends, as a panic unwinds and on each way out,
 and each item is owned by the body it runs. What a parameter's, a closure parameter's or a
 loop item's pattern binds is owned inside what owns the parameter, so it is dropped before what
-the pattern leaves of it (`owned.rs`'s `owning_layers`). Every iterator of the standard library
-is a subclass of the runtime's `Iter` of its items. An iterator whose concrete class is
+the pattern leaves of it (`owned.rs`'s `owning_layers`). Arrays and vectors given up to such a
+loop are runtime-stepped, while element, place and integer loops borrow or hold only values with
+no glue; a glue-bearing item or iterable therefore always enters the owned path. Every iterator
+of the standard library is a subclass of the runtime's `Iter` of its items. An iterator whose concrete class is
 observable through `Debug` keeps that class as its generated type (`Peekable` does too), while
 other iterators are written as `Iter`. Their `Debug` is Rust's (`iter/Debug.swift`): a `Zip`
 of two `TrustedRandomAccessNoCoerce` iterators writes `Zip` alone, as rustc's specialization
@@ -177,9 +189,11 @@ nothing a clone copies, and is refused otherwise. `cycle` is the runtime's `Cycl
 runs the iterator, then clone after clone of the one it cloned as it was made. An iterator of
 items with glue is made with their drop (`Iter.dropping`), which the runtime's methods run
 wherever Rust's drop an item they pass over, reject or replace, and an owning one runs on what
-it still holds as it drops; each adapter's drop
-is what it adapts', and a method that consumes an iterator with glue drops it once it is done,
-and as it panics (`calls/iterators/mod.rs`). A shared borrow of a slice is a Swift
+it still holds as it drops; every runtime iterator has glue that calls its `drop`, including an
+adapter whose closure and a witness-made iterator are absent from its visible IR arguments. A
+scan is handed the drop of its state, and lends a runtime object as that object. Each adapter's drop
+is what it adapts', and a method drops a closure argument before the iterator it consumed, once
+it is done and as it panics (`calls/iterators/mod.rs`). A shared borrow of a slice is a Swift
 `ArraySlice` of what it borrows, which counts from where it begins, so the runtime's `Slices`
 reads it by position and slices it at a range as Rust's `Index` checks one
 (`calls/indexing.rs`); a mutable one is the runtime's `MutSlice`, a window of the vector, the
@@ -189,18 +203,25 @@ runtime's `Sorts` by the layout of what they are (`calls/sorts.rs`); a slice pat
 length and reads its elements by position, its rest a slice of the same kind
 (`patterns/slices.rs`). A `&mut` of a value that is not changed in place
 is formatted, compared and hashed by its value's impls, through the runtime's `MutRef`'s
-witnesses. A type's drop glue (`drops/`) is its `_drop`
+witnesses. A slice's `partition_point` uses Rust's exact binary-search probe sequence.
+A type's drop glue (`drops/`) is its `_drop`
 for a struct or an enum (`drops/adts.rs`), its destructor then its fields, a generic type's
 handed the drop glue of each type parameter, as generic code is, which it hands its destructor, and each part's for a tuple, an array
 or a collection, the rest running as a panic unwinds once one panics; a type of the standard
-library's is classed by what it holds (`drops/standard.rs`), and a standard function that drops
-a value with glue inside the library is refused, but for an unwrap or an expect of a `Result`,
+library's is classed by what it holds (`drops/standard.rs`). Standard calls are handed the glue
+they need at each supported cleanup point: `Cell::set` drops the old value after installing its
+replacement, default `Clone::clone_from` installs the clone and then drops the old target, an
+unwrap or an expect of a `Result`,
 handed the drop of the part it gives up as it panics, `vec![value; n]`, which drops the
 value where no element takes it and the clones made so far as a clone panics, a vector's
 `truncate`, `clear`, `retain`, `dedup` and their kin, `resize` and `drain`, handed the drop of
-its elements, which drop what they remove as they remove it, as Rust's do, a tuple's clone,
+its elements, which drop what they remove as they remove it, as Rust's do, an option's
+`get_or_insert`, which drops an unused fallback before returning the existing place, a result's
+`into_iter`, which drops an error before returning an empty iterator, and `unwrap_or_default`,
+which keeps its error live while making the default and drops it before returning, a tuple's clone,
 which drops the clones it made, last first, as a later one panics (`calls/clone.rs`), the methods of
-an iterator that drops its items itself, those of a B-tree, a deque or a heap that drop what
+an iterator that drops its items itself, array `map`, slice `fill_with`, keyed choices, sorts and
+selections, and those of a B-tree, a deque or a heap that drop what
 it holds, each where Rust's does, and those of a hash map or set that drop what it holds, handed the runtime's `EntryDrops` of its keys and values (`calls/hash_drops.rs`), which
 drop them where hashbrown's do: an insert the key it is given where an equal one is held, and
 the value then the key as a hash or a comparison panics; a removal the key it held; an entry
@@ -220,22 +241,30 @@ and a `return`, `break` or `continue` drops it before it leaves. A local that ma
 a flag, read through `Live.holds` so Swift does not warn of a drop a move left unreachable on
 one path. A local a part of which moves out on its own has a flag of each such part with glue,
 cleared where it moves, and drops what it still holds part by part, of the variant it is where
-it is an enum (`body/parts.rs`); what a
-pattern binds with glue is owned by the code it guards, and one that takes apart a temporary
-is refused where it leaves a part with glue behind (`patterns/left.rs`). A function of a module
+it is an enum; arrays use rustc's fixed pattern length and preserve its element cleanup order
+(`body/parts.rs`); what a
+pattern binds with glue is owned by the code it guards. A pattern that takes apart a temporary
+clears the per-part flags of what it binds, so the temporary's scope drops only what remains
+(`patterns/matching.rs`, `patterns/left.rs`). A function of a module
 or of a type's own impl is handed, after its witnesses, the drop glue of each type parameter
 whose values it may drop, as a witness is: a type parameter of the runtime's `DropGlue`
 (`DropT: DropGlue`, `DropT.Value == T`) and its metatype (`_ dropT: DropT.Type`), which its drops
 call (`DropT.drop(value)`), so it can hand its own glue on to a witness it names; and so is a
 destructor, by its type's `_drop`. In a trait's default, `Self` drops through the trait's glue
-enum beside its protocol (`<Trait>_Glue<Self>`, which calls the witness's `_dropValue`); any
+enum beside its protocol (`<Trait>_Glue<Self>`, which calls the witness's `_dropValue`), and each
+trait type parameter drops through its own `<Trait>_<Parameter>_Glue<Self>` and witness
+requirement; any
 other trait's method is handed none, but a crate's `Sum::sum`, `Product::product`,
 `FromIterator::from_iter` and `Extend::extend` drop the iterator or the iterable they take
 through the witness of its bound (`IteratedGlue`, `IntoIteratedGlue`,
 `drops/glues.rs::iterated_glues`), and a parameter of a protocol of Swift's needs none. It is
-handed the same for what each bound by `Iterator` or `Future` of a type parameter gives
-(`DropItem0`, `DropOutput1`, `drops/projected.rs`), which a call makes of the type its proof's
-impl gives, or hands on from its own; where the type the bound is of is known, what it gives is
+handed the same for what each bound by `Iterator`, `Future`, `IntoIterator`, `Deref`, `ToOwned`,
+`Index` or `BuildHasher` of a type parameter gives (`DropItem0`, `DropOutput1`,
+`drops/projected.rs`), which a call makes of the type its proof's impl gives, or hands on from
+its own. Projection glue follows user and standard supertrait paths,
+and a call selects the proof at the end of the same path. A bound on a user associated type
+exposes its projections through requirements and glue enums beside the trait protocol
+(`drops/projected/associated.rs`). Where the type the bound is of is known, what it gives is
 dropped as that type, and where it is an associated type of the crate's, as what that type's
 bound fixes it to. A witness holds that glue for its impl's bounds (`Drop<Name><index>`,
 `drops/projected/witnesses.rs`), and a trait's default reaches what its bounds on `Self` give
@@ -249,8 +278,14 @@ held in an optional declared before the scope it names, whose code is a `do` tha
 made so far as a panic unwinds; they are dropped in reverse once the scope ends, and a jump
 out of it drops those of the scopes it leaves (`body/temporaries.rs`); one a `let` extends is
 owned by the `let`'s scope from where it is made, one whose parts move out drops the rest part
-by part, and those of an `if` live through its `then` and are dropped before its `else`
-(`body/branches.rs`). A local with glue declared without its value is an optional whose flag
+by part under per-part live flags, including a lifetime-extended destructuring `let`, and those
+of an `if` live through its `then` and are dropped before its `else`
+(`body/branches.rs`). The glue-free temporary path is reached only after the caller tests the
+type and sends every temporary with glue through that scoped ownership path. A named temporary's
+IR scope is open while it is lowered, and a block-extended temporary is lowered while its `let`
+initializer owns an open scope. A `super let` local dropped by a named temporary scope uses that
+scope's optional holder and cleanup, while one extended to a block is owned by the enclosing block.
+A local with glue declared without its value is an optional whose flag
 starts false. A deref pattern runs its `deref` once the tests before it hold
 (`patterns/derefs.rs`). An assignment to a place
 with glue drops what the place still holds, then writes it, which a destructor that panics
@@ -259,26 +294,45 @@ written (`body/reassigned.rs`). A struct whose `Drop` impl has a bound that hand
 keeps its destructor, a closure made where the value is, from the proofs the IR records there,
 that calls the impl's witness (`_destructor`, `drops/kept.rs`); an enum's is refused. A bound
 by `FromStr`, `TryFrom` or `TryInto` hands the drop of the error it gives through its witness
-(`_dropErr`, `_dropError`). What is not generated yet (a trait's method handed a temporary
-with glue, and a closure with glue the standard library would call) is an error at its span.
+(`_dropErr`, `_dropError`). A trait's method handed a temporary with glue that the selected
+implementation may keep is an error at its span.
 A closure that owns a value with
 glue, and a `dyn Fn…`, is the runtime's `Owning`, generic at what it takes and gives
 (`lang/Owning.swift`: Swift does not compile a closure that throws `Panic` held as a value of a
 generic type): its drop drops each capture it still holds, under a flag a move in its body
 clears, and a call that consumes it drops what it still holds once the call ends
 (`body/closures.rs`); a box of, or a reference to, a function coerced to a `dyn Fn…` wraps it in
-one with nothing to drop (`body/coercions.rs`). A type parameter bound by `Fn…` that may need
+one with nothing to drop. A boxed array coerced to a boxed slice keeps a view of its storage, and
+the box's glue drops every element of that view (`body/coercions.rs`). A type parameter bound by `Fn…` that may need
 drop is an `Owning` too (`generics/callables.rs`), which the callee owns and drops: a call hands
 a closure with glue as itself, and any other, or a borrow of one, as an `Owning` with nothing to
-drop that calls it (`generics/handed.rs`). A closure whose clone copies what it holds is an
+drop that calls it. An owning closure stored behind an impl's callable parameter keeps its
+ordinary unlocated representation, while a function's own erased callable carries its two
+function-trait caller locations (`generics/handed.rs`). A closure whose clone copies what it holds is an
 `Owning` too, made by a local function of its captures, which its clone (`OwningClone`) calls
-with their clones and a copy of it with them as they are (`body/closures/remade.rs`); a call
-reads it in its place. An iterator of the standard library's holds one it
+with their clones and a copy of it with them as they are; a tuple capture clones field by field
+and drops the fields already cloned if a later clone panics (`body/closures/remade.rs`). A tuple's
+`Clone` witness pairs each field witness with its drop glue, and the runtime drops completed
+clones last first if a later field panics (`witnesses/standard.rs`); a call reads the closure in
+its place. An iterator of the standard library's holds one it
 is handed (`Iter.holding`) and drops it after what it adapts, as Rust's adapters do, and a
 consumer or a sort drops it once it ends (`calls/iterators/owning.rs`); a method of an option, a
 result or a `bool`, which takes its closures by value, drops one as the call of it ends, or as
-the method returns where it never calls it. Operands evaluated
-before one that leaves early are held in optionals the jump drops (`body/operands.rs`). A value
+the method returns where it never calls it, as do a result's `map_or_else`, `unwrap_or_else` and
+`inspect`, `Ref::map` and `Ordering::then_with`, and one a result's `is_ok_and`, `is_err_and` or
+`map_or` never calls drops before the half of the result it discards, as Rust drops its
+parameters last to first (`calls/library/called.rs`, `calls/discarded/library.rs`). Vector methods, collection `retain` methods, map
+entry methods, cell projections and replacements, condition-variable predicates and thread-local
+cell callbacks likewise drop an owning closure once the call returns or panics. An option's or result's eager fallback, or the half
+of a result it discards, is dropped after what it gives back is made, and if that drop panics,
+what it gives back is leaked, as Rust's return value is. `iter::repeat` and `iter::repeat_n` are
+handed the drop of the value they repeat, which the iterator drops as it drops, and `repeat_n`
+at once where it repeats it no times (`calls/iterators/sources.rs`). Operands evaluated
+before one that leaves early are held in optionals. A jump or panic drops those operands before
+the scoped temporaries made while evaluating the later operand. Their storage is declared before
+lowering the later operand, so cleanup generated inside a nested expression reaches it. An operand live across a
+suspension is lifted in that holder, whose active unwind handler drops it when the future is
+cancelled (`body/operands.rs`). A value
 the standard library takes as `impl RangeBounds` that is no range of the runtime's is its
 `RangeView`, asked its ends as Rust's are and dropped once they are checked, as `slice::range`
 drops what it takes (`ops/RangeView.swift`). An adapter Rust's `Clone` clones the closure of
@@ -295,7 +349,9 @@ next poll runs, what follows a construct that holds one is another private metho
 holds one runs its iterations without recursing, and a `do` that holds one
 runs its body and its catch as functions every step inside it enters again, so the drop of a
 suspended future (`Panic.droppedFuture`) unwinds through the scopes it stopped in, their
-`catch` handing on a destructor's panic (`Panics.unwound`). A local one method binds and another
+`catch` handing on a destructor's panic (`Panics.unwound`). A temporary with glue uses the same
+optional holder as it does in a synchronous body; that holder and its live flag are lifted when
+the temporary survives a suspension. A local one method binds and another
 reads is an optional field every read unwraps, or a `Place` where a closure names it, so both
 reach one place (`resume/lifted.rs`). Its every read is renamed to the field, which is exact only
 where one binding has that name, so a saved name bound twice is an internal error. A future of the
@@ -356,7 +412,8 @@ Swift's requirement that the type is a `RustAtomicValue` (`witnesses/atomics.rs`
 has started, every `MutSlice` reads and writes its elements under one lock
 (`slice/SharedElements.swift`), as threads may be lent disjoint parts of one vector and a
 Swift array is not written from two at once; a `thread_local!` is a static of the runtime's
-`LocalKey` over its initializer and, where its value has glue, that glue (`items/constants.rs`):
+`LocalKey` over its initializer and, where its value has glue, that glue (`items/constants.rs`),
+a `const { .. }` one's made for a `set` to replace and drop rather than stand in for:
 each thread drops its values as it exits, the last made first and those a destructor makes too,
 before its join returns, and the thread that ends the process drops its own as the C library's
 `exit` does (`ThreadState` in `thread/RustThread.swift`), a key whose value is dropped giving no

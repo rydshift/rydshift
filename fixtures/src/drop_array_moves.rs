@@ -65,6 +65,13 @@ pub fn main() {
     println!("end of main");
 }
 
+pub fn panic_case_array_partial_move() {
+    let array = [Noisy(26), Noisy(27), Noisy(28)];
+    let [first, ..] = array;
+    println!("panicking with {}", first.0);
+    panic!("panic after array partial move");
+}
+
 /// An or-pattern whose alternatives move different parts: what moved is what the alternative
 /// that matched moved, and the rest of the value drops where it would have.
 fn either(pair: (Option<Noisy>, Option<Noisy>)) {

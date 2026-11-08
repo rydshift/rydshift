@@ -3,6 +3,7 @@
 //! methods drop it by; a heap's method that drops its values is handed their drop. A tree's
 //! `range` is searched between the ends of a range (`range.rs`).
 
+mod ordered;
 mod range;
 
 use rydshift_ir::call::Call;
@@ -17,6 +18,7 @@ use super::collections::collection_parts;
 use super::hash_maps::Hashed;
 use super::map_halves::Half;
 use crate::body::Lowering;
+use crate::calls::iterators::owning::Called;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
@@ -75,7 +77,9 @@ impl<'ir> Lowering<'ir, '_> {
                 &format!("the standard library's `{operation:?}` of this collection"),
             )
         };
-        let values = self.operands(arguments.iter(), out)?;
+        let mut values = self.operands(arguments.iter(), out)?;
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
         if operation == CollectionOperation::New {
             let mut handed = vec![self.handed(call, ordered.comparing(), span)?];
             // A heap grows as its vector does, by the layout of its elements.
@@ -136,7 +140,7 @@ impl<'ir> Lowering<'ir, '_> {
         let keyed = |lowering: &Self, value: Option<SwiftExpression>| {
             lowering.key_argument(value, arguments, parts, span)
         };
-        Some(match (ordered, operation) {
+        let made = match (ordered, operation) {
             (Ordered::Map | Ordered::Set | Ordered::Heap, CollectionOperation::Len) => {
                 receiver.member("len")
             }
@@ -335,7 +339,8 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::IntoSortedVec
                 | CollectionOperation::IntoVec,
             ) => return unsupported(self),
-        })
+        };
+        self.dropping_owned_after_made(made, owned, output, span)
     }
 
     /// A function of one of the three that is not its own method: made from values, given up as
@@ -355,7 +360,10 @@ impl<'ir> Lowering<'ir, '_> {
                 &format!("the standard library's `{function:?}`"),
             )
         };
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let mut values = self.operands(arguments.iter(), out)?;
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
+        let mut values = values.into_iter();
         let Some(receiver) = values.next() else {
             self.module.error(
                 span,
@@ -377,7 +385,7 @@ impl<'ir> Lowering<'ir, '_> {
                 value
             }
         };
-        Some(match function {
+        let made = match function {
             CollectionFunction::From(_) | CollectionFunction::Collect(_) => {
                 let iterable = arguments.first().map(|iterable| &iterable.ty)?;
                 let iterator = self.iterator_of(receiver, iterable, &call.proofs, span)?;
@@ -474,24 +482,7 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionFunction::WrappingNew
             | CollectionFunction::SaturatingNew
             | CollectionFunction::AssertUnwindSafeNew => return unsupported(self),
-        })
-    }
-}
-
-impl Ordered {
-    /// Which of the three `kind` is, where the dispatcher sent it here.
-    fn of(kind: CollectionKind, lowering: &Lowering<'_, '_>, span: SpanId) -> Option<Ordered> {
-        match kind {
-            CollectionKind::BTreeMap => Some(Ordered::Map),
-            CollectionKind::BTreeSet => Some(Ordered::Set),
-            CollectionKind::BinaryHeap => Some(Ordered::Heap),
-            CollectionKind::HashMap | CollectionKind::HashSet | CollectionKind::VecDeque => {
-                lowering.module.error(
-                    span,
-                    "rydshift: an ordered collection's call of another collection",
-                );
-                None
-            }
-        }
+        };
+        self.dropping_owned_after_made(made, owned, output, span)
     }
 }

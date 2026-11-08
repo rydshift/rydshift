@@ -1,6 +1,4 @@
-//! Iterators: the sources of `iter`, and the adapters and consumers of `Iterator`, each a method
-//! of the runtime's `Iter` on the iterator it is called on; and what `collect`, `sum` and
-//! `product` gather.
+//! Iterator sources, adapters and consumers, and what `collect`, `sum` and `product` gather.
 
 mod accumulated;
 mod coerced;
@@ -24,7 +22,7 @@ use self::owning::Called;
 use self::receivers::trait_proof;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panics};
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 use crate::types::{changed_in_place, integer, yielded};
 
 /// How a method of the runtime's `Iter` is called: whether it may panic, and so is tried.
@@ -47,7 +45,7 @@ impl<'ir> Lowering<'ir, '_> {
         let output = &expression.ty;
         let mut values = self.operands(arguments.iter(), out)?;
         self.called_through(&mut values, arguments, span, out)?;
-        let owned = self.owned_closures(
+        let mut owned = self.owned_closures(
             &mut values,
             arguments,
             Some(function),
@@ -55,12 +53,19 @@ impl<'ir> Lowering<'ir, '_> {
             span,
             out,
         )?;
-        // What drops an iterator is what its type says it holds, which a closure is not.
-        if !owned.is_empty() && yielded(output).is_some() && !self.module.has_glue(output, span)? {
-            return self.module.unsupported(
-                Some(span),
-                "an iterator that holds a closure that owns a value with a destructor, of a type that says it holds none",
-            );
+        // `max_by_key` and `min_by_key` drop their closure before the key of the item they give.
+        // Hand its owning wrapper to the runtime so that cleanup remains inside the method.
+        if matches!(function, IterFunction::MaxByKey | IterFunction::MinByKey)
+            && let Some(owner) = owned.pop()
+        {
+            values.push(SwiftExpression::Closure {
+                params: Vec::new(),
+                throws: Some(panics()),
+                output: SwiftType::unit(),
+                body: vec![Statement::Expression(
+                    owner.member("drop").call(Vec::new()).tried(),
+                )],
+            });
         }
         let mut values = values.into_iter();
         if function == IterFunction::IntoIter {
@@ -69,7 +74,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .error(span, "rydshift: `into_iter` without what it is of");
                 return None;
             };
-            return self.iterator_of(value, &iterable.ty, &call.proofs, span);
+            return self.owned_into_iter(value, &iterable.ty, &call.proofs, span, out);
         }
         if let Some(source) = self.iter_source(function, call, output, &mut values, span) {
             let made = held_by(source?, owned);
@@ -155,14 +160,6 @@ impl<'ir> Lowering<'ir, '_> {
         if consumes {
             iterator = self.spill(iterator, out);
         }
-        // Where a consumer drops the closure it is handed beside what it consumes of the iterator
-        // is its own, which the runtime's methods do not follow.
-        if consumes && !owned.is_empty() {
-            return self.module.unsupported(
-                Some(span),
-                "a closure that owns a value with a destructor handed to a method that consumes an iterator with one",
-            );
-        }
         let mut rest = rest.into_iter();
         let mut dropped = Vec::new();
         let other = if compares_iterators(function) {
@@ -184,6 +181,11 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             None
         };
+        // Function arguments drop from last to first: closures handed after the receiver, then
+        // the iterator itself. Iterator comparisons put their other iterator before both.
+        if yielded(output).is_none() {
+            dropped.extend(owned.iter().cloned());
+        }
         // Rust's comparisons drop the other iterator, then their own: their parameters.
         if consumes {
             dropped.push(iterator.clone());
@@ -192,7 +194,6 @@ impl<'ir> Lowering<'ir, '_> {
         let owned = if yielded(output).is_some() {
             owned
         } else {
-            dropped.extend(owned);
             Vec::new()
         };
         let made = self.iter_method(

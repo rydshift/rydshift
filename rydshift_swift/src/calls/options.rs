@@ -1,7 +1,7 @@
 //! The methods of `Option` and `Result`, and `bool::then`: each a method of the runtime's on the
 //! value, or on a `&mut` of an option for those that change it in place.
 
-use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
+use rydshift_ir::call::{Call, Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
@@ -10,9 +10,9 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::iterators::owning::Called;
+use super::option_parts::{deref_call, payload};
 use crate::body::Lowering;
 use crate::calls::proof_of;
-use crate::items::names::method_name;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::{changed_in_place, substituted};
 
@@ -113,12 +113,27 @@ impl<'ir> Lowering<'ir, '_> {
                 self.caller_consumed = true;
                 method("unwrapOrElse", rest, Panics::May)
             }
-            OptionResultFunction::OptionUnwrapOrDefault
-            | OptionResultFunction::ResultUnwrapOrDefault => method(
+            OptionResultFunction::OptionUnwrapOrDefault => method(
                 "unwrapOrDefault",
                 vec![witness(self, StdTrait::Default)?],
                 Panics::May,
             ),
+            OptionResultFunction::ResultUnwrapOrDefault => {
+                let mut handed = vec![witness(self, StdTrait::Default)?];
+                let Type::Std(StdType::Result, parts) = &held.ty else {
+                    self.module.error(
+                        span,
+                        "rydshift: `Result::unwrap_or_default` called on no result",
+                    );
+                    return None;
+                };
+                if let Some(error) = parts.get(1)
+                    && self.module.has_glue(error, span)?
+                {
+                    handed.push(self.module.dropping_closure(error, span)?);
+                }
+                method("unwrapOrDefault", handed, Panics::May)
+            }
             OptionResultFunction::OptionOkOr => method("okOr", rest, Panics::Never),
             OptionResultFunction::OptionOkOrElse => method("okOrElse", rest, Panics::May),
             OptionResultFunction::OptionZip => method("zip", rest, Panics::Never),
@@ -155,7 +170,16 @@ impl<'ir> Lowering<'ir, '_> {
                 lent(self, "insert", handed, panics)?
             }
             OptionResultFunction::OptionGetOrInsert => {
-                lent(self, "getOrInsert", rest, Panics::Never)?
+                let mut handed = rest;
+                let panics = if let Some(payload) = payload(&held.ty)
+                    && self.module.has_glue(payload, span)?
+                {
+                    handed.push(self.module.dropping_closure(payload, span)?);
+                    Panics::May
+                } else {
+                    Panics::Never
+                };
+                lent(self, "getOrInsert", handed, panics)?
             }
             OptionResultFunction::OptionGetOrInsertWith => {
                 lent(self, "getOrInsertWith", rest, Panics::May)?
@@ -164,7 +188,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.iterator_of(receiver, &held.ty, &call.proofs, span)?
             }
             OptionResultFunction::ResultIntoIter => {
-                self.result_items(receiver, &held.ty, call, span)?
+                self.result_items(receiver, &held.ty, true, span, out)?
             }
             OptionResultFunction::ResultUnwrap => {
                 method("unwrap", failing(self, Vec::new(), 1)?, Panics::May)
@@ -452,41 +476,5 @@ impl<'ir> Lowering<'ir, '_> {
                     body: vec![Statement::Return(Some(lent))],
                 }]),
         )
-    }
-
-    /// An iterator of what `Ok` holds of `result`, of `ty`: its `iter`, and its `into_iter`,
-    /// which are one where a borrow is what it borrows.
-    pub(super) fn result_items(
-        &mut self,
-        result: SwiftExpression,
-        ty: &Type,
-        call: &'ir Call,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let Type::Std(StdType::Result, parts) = ty.peel_references() else {
-            self.module
-                .error(span, "rydshift: an iterator of a result of no result");
-            return None;
-        };
-        let ok = result.member("ok").call(Vec::new());
-        let option = Type::Std(StdType::Option, parts.iter().take(1).cloned().collect());
-        self.iterator_of(ok, &option, &call.proofs, span)
-    }
-}
-
-/// `Deref::deref` of `value` by `witness`, the impl's or a bound's.
-fn deref_call(witness: SwiftType, value: SwiftExpression) -> SwiftExpression {
-    SwiftExpression::TypeName(witness)
-        .member(&method_name("deref", TraitId::Std(StdTrait::Deref)))
-        .call(vec![value])
-        .tried()
-}
-
-/// What an option of `ty`, behind any references, holds.
-fn payload(ty: &Type) -> Option<&Type> {
-    if let Type::Std(StdType::Option, parts) = ty.peel_references() {
-        parts.first()
-    } else {
-        None
     }
 }

@@ -9,6 +9,7 @@ import type {
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "./index.ts";
+import { drop as dropClosure } from "../lang/closure.ts";
 import { LITERAL, panic, unwinding, withCleanup } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { type LibraryLocations, stdLocations } from "../lang/std-locations.ts";
@@ -226,30 +227,35 @@ export function clamp<T>(value: T, low: T, high: T, ord: Ord<T>, order: PartialO
 
 /** `cmp::max_by`: the first when `compare` finds it greater, else the second. */
 export function maxBy<T>(left: T, right: T, compare: (left: T, right: T) => Ordering, dropValue?: (value: T) => void): T {
-  const keepLeft = holding([right, left], () => compare(left, right) === "Greater", dropValue);
+  const keepLeft = holding([right, left], () => compared(left, right, compare) === "Greater", dropValue);
   dropRest([keepLeft ? right : left], dropValue);
   return keepLeft ? left : right;
 }
 
 /** `cmp::min_by`: the first unless `compare` finds it greater. */
 export function minBy<T>(left: T, right: T, compare: (left: T, right: T) => Ordering, dropValue?: (value: T) => void): T {
-  const keepRight = holding([right, left], () => compare(left, right) === "Greater", dropValue);
+  const keepRight = holding([right, left], () => compared(left, right, compare) === "Greater", dropValue);
   dropRest([keepRight ? left : right], dropValue);
   return keepRight ? right : left;
 }
 
+/** `compare(left, right)`, which it takes by value: what the closure owns drops as that call ends. */
+function compared<T>(left: T, right: T, compare: (left: T, right: T) => Ordering): Ordering {
+  return withCleanup(() => compare(left, right), () => dropClosure(compare));
+}
+
 /**
  * `f(&v2) < f(&v1)`: the second's key made first, then the first's, compared by `lt`, and both
- * dropped, the first's first, before either value is.
+ * dropped, the first's first, then the closure, the last parameter, before either value is.
  */
 function secondKeyLess<T, K>(left: T, right: T, key: (value: T) => K, order: PartialOrd<K>, at: Location, dropValue?: (value: T) => void, dropKey?: (key: K) => void): boolean {
-  return holding([right, left], () => {
+  return holding([right, left], () => withCleanup(() => {
     const rightKey = key(right);
     return withCleanup(() => {
       const leftKey = key(left);
       return withCleanup(() => lessThan(order, rightKey, leftKey, at), () => dropKey?.(leftKey));
     }, () => dropKey?.(rightKey));
-  }, dropValue);
+  }, () => dropClosure(key)), dropValue);
 }
 
 /** `cmp::max_by_key`: the second unless its key is less than the first's. */

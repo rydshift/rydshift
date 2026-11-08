@@ -8,6 +8,7 @@ use rydshift_ir::std_item::sync::SyncFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::iterators::owning::Called as ClosureCall;
 use super::library::called::{Called, Panics};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
@@ -81,7 +82,21 @@ impl<'ir> Lowering<'ir, '_> {
                 return self.received_items("tryIter", arguments, span, out);
             }
         };
-        self.runtime_call(called, panics, arguments, span, out)
+        if matches!(
+            function,
+            SyncFunction::CondvarWaitWhile | SyncFunction::CondvarWaitTimeoutWhile
+        ) {
+            self.library_runtime_call(
+                (called, panics),
+                ClosureCall::ByReference,
+                arguments,
+                output,
+                span,
+                out,
+            )
+        } else {
+            self.runtime_call(called, panics, arguments, span, out)
+        }
     }
 
     /// `mpsc::channel` or `mpsc::sync_channel`: the runtime's `Receiver<T>.channel` or

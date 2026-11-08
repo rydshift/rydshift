@@ -8,7 +8,7 @@
 //! it. What is made once is made on whichever thread first reads it, so only a constant made at
 //! each read may be made by code of the main actor's, and is the main actor's then.
 
-use rydshift_ir::item::{Constant, ConstantKind, ConstantRead};
+use rydshift_ir::item::{Constant, ConstantKind, ConstantRead, ThreadLocalInit};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
 
@@ -28,7 +28,7 @@ impl<'ir> SwiftCodegen<'ir> {
             );
         }
         let read = match constant.kind {
-            ConstantKind::ThreadLocal => return self.thread_local(constant),
+            ConstantKind::ThreadLocal(init) => return self.thread_local(constant, init),
             ConstantKind::Const(read) => Some(read),
             ConstantKind::Static { .. } => None,
         };
@@ -59,7 +59,7 @@ impl<'ir> SwiftCodegen<'ir> {
     /// A `thread_local!`: the runtime's `LocalKey`, a static of the module, of the initializer of
     /// each thread's value, and of its glue where it has any, which the runtime runs as the
     /// thread exits, the main thread's as the process ends.
-    fn thread_local(&self, constant: &'ir Constant) -> Option<Declaration> {
+    fn thread_local(&self, constant: &'ir Constant, init: ThreadLocalInit) -> Option<Declaration> {
         let span = self.symbol_span(constant.symbol);
         let Type::Std(StdType::LocalKey, arguments) = &constant.ty else {
             self.error_at(
@@ -77,13 +77,26 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         let output = self.swift_type(held, span)?;
         let (name, ty, body) = self.constant_value(constant)?;
-        let mut handed = vec![Argument::unlabelled(Expression::Closure {
+        // A key whose value has glue says when a thread gets its value, which a `set` then
+        // replaces and drops or stands in for.
+        let glued = self.has_glue(held, constant.body.value.span)?;
+        let initializer = Expression::Closure {
             params: Vec::new(),
             throws: Some(panics()),
             output,
             body,
-        })];
-        if self.has_glue(held, constant.body.value.span)? {
+        };
+        let mut handed = vec![match (glued, init) {
+            (true, ThreadLocalInit::Const) => Argument {
+                label: Some("constant".to_owned()),
+                value: initializer,
+            },
+            (true, ThreadLocalInit::Lazy)
+            | (false, ThreadLocalInit::Lazy | ThreadLocalInit::Const) => {
+                Argument::unlabelled(initializer)
+            }
+        }];
+        if glued {
             handed.push(Argument {
                 label: Some("drop".to_owned()),
                 value: self.dropping_closure(held, constant.body.value.span)?,

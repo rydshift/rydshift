@@ -4,9 +4,12 @@
 use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::calls::iterators::owning::Called as ClosureCall;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
@@ -26,6 +29,26 @@ pub(in crate::calls) enum Panics {
 }
 
 impl<'ir> Lowering<'ir, '_> {
+    /// A general library call, including the lifetime of closures that own values with glue,
+    /// which the library calls as `closures` says.
+    pub(in crate::calls) fn library_runtime_call(
+        &mut self,
+        (called, panics): (Called, Panics),
+        closures: ClosureCall,
+        arguments: &'ir [Expression],
+        output: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let mut values = self.operands(arguments.iter(), out)?;
+        let owned = self.owned_closures(&mut values, arguments, None, closures, span, out)?;
+        let made = self.runtime_call_values(called, panics, values, span)?;
+        if owned.is_empty() {
+            return Some(made);
+        }
+        self.dropping_after_made(made, owned, output, span)
+    }
+
     pub(in crate::calls) fn runtime_call(
         &mut self,
         called: Called,
@@ -34,7 +57,19 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let values = self.operands(arguments.iter(), out)?;
+        self.runtime_call_values(called, panics, values, span)
+    }
+
+    /// A call of the runtime handed already-lowered `values`.
+    pub(in crate::calls) fn runtime_call_values(
+        &self,
+        called: Called,
+        panics: Panics,
+        values: Vec<SwiftExpression>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let mut values = values.into_iter();
         let call = match called {
             Called::Made(runtime, name) => runtime.value().member(name).call(values.collect()),
             Called::Method(name) => {
@@ -52,6 +87,24 @@ impl<'ir> Lowering<'ir, '_> {
             Panics::May => call.tried(),
             Panics::Never => call,
         })
+    }
+}
+
+/// How `function` calls a closure it is handed: once at most, by value, for those that take an
+/// `FnOnce`, whose captures drop as that call ends; by reference otherwise.
+pub(in crate::calls) fn closure_call(function: LibraryFunction) -> ClosureCall {
+    if matches!(
+        function,
+        LibraryFunction::OptionInspect
+            | LibraryFunction::ResultMapOrElse
+            | LibraryFunction::ResultInspect
+            | LibraryFunction::ResultInspectErr
+            | LibraryFunction::ResultUnwrapOrElse
+            | LibraryFunction::RefMap
+    ) {
+        ClosureCall::ByValue
+    } else {
+        ClosureCall::ByReference
     }
 }
 

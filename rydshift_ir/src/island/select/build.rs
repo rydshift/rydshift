@@ -65,15 +65,11 @@ pub(super) fn build<'selection>(
             && let HandleHosting::Local(place) = &handle.hosting
         {
             released.push(export.clone());
-            modules
-                .entry(place)
-                .or_default()
-                .released
-                .push(Released {
-                    export,
-                    function: format!("drop_{}", symbol.index),
-                    name: &handle.name,
-                });
+            modules.entry(place).or_default().released.push(Released {
+                export,
+                function: format!("drop_{}", symbol.index),
+                name: &handle.name,
+            });
         }
     }
     let mut injections: Vec<Injection> = modules

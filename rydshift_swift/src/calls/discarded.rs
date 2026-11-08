@@ -11,12 +11,13 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::chosen::Choice;
+use super::iterators::owning::Called;
 use crate::body::Lowering;
 use crate::drops::drop_each;
-use crate::runtime::panic_type;
-use crate::swift::{Catch, Expression as SwiftExpression, Statement};
+use crate::swift::{Expression as SwiftExpression, Statement};
 use library::{LibraryKept, library_kept_of};
 
+mod cleanup;
 mod library;
 
 /// A function of the standard library this translates with what it drops.
@@ -229,81 +230,6 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// The drop of what `of` holds, of `ty`, where it is its `case`: nothing where that has no glue.
-    fn dropped_case(
-        &mut self,
-        case: &str,
-        of: &SwiftExpression,
-        ty: Option<&Type>,
-        span: SpanId,
-    ) -> Option<Vec<Statement>> {
-        let Some(ty) = ty else {
-            return Some(Vec::new());
-        };
-        let payload = self.fresh("payload");
-        let then = self
-            .module
-            .drop_value(ty, SwiftExpression::name(&payload), span)?;
-        if then.is_empty() {
-            return Some(Vec::new());
-        }
-        Some(vec![Statement::IfCase {
-            case: case.to_owned(),
-            bindings: vec![Some(payload)],
-            value: of.clone(),
-            then,
-        }])
-    }
-
-    /// `then` where `of` is its `case`, whatever that holds: nothing where `then` is empty.
-    fn when_case(case: &str, of: &SwiftExpression, then: Vec<Statement>) -> Vec<Statement> {
-        if then.is_empty() {
-            return Vec::new();
-        }
-        vec![Statement::IfCase {
-            case: case.to_owned(),
-            bindings: Vec::new(),
-            value: of.clone(),
-            then,
-        }]
-    }
-
-    /// `called`, a call that may panic, held in a constant of `ty`; its panic runs `unwinding`.
-    fn called_holding(
-        &mut self,
-        called: SwiftExpression,
-        ty: &Type,
-        unwinding: Vec<Statement>,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let given = self.fresh("given");
-        out.push(Statement::Let {
-            name: given.clone(),
-            ty: Some(self.named_ty(ty, span)?),
-            value: None,
-        });
-        let assigned = Statement::Assign {
-            target: SwiftExpression::name(&given),
-            value: called,
-        };
-        if unwinding.is_empty() {
-            out.push(assigned);
-        } else {
-            let panic = self.fresh("panic");
-            out.push(Statement::Do {
-                label: None,
-                body: vec![assigned],
-                catch: Some(Catch {
-                    name: panic.clone(),
-                    thrown: panic_type(),
-                    body: self.unwinding_catch(&panic, unwinding),
-                }),
-            });
-        }
-        Some(SwiftExpression::name(&given))
-    }
-
     /// `kept` of `arguments`, the receiver first, which gives a value of `ty`: the runtime's
     /// method of the values once each is held, and the drop of what it does not give back.
     fn kept_call(
@@ -315,7 +241,9 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
-        let values = self.operands(arguments.iter(), out)?;
+        let mut values = self.operands(arguments.iter(), out)?;
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByValue, span, out)?;
         let mut held = Vec::new();
         for value in values {
             held.push(if self.settled(&value) {
@@ -330,7 +258,7 @@ impl<'ir> Lowering<'ir, '_> {
         let receiver = receiver.clone();
         let rest: Vec<SwiftExpression> = held.iter().skip(1).cloned().collect();
         let method = |name: &str| receiver.clone().member(name).call(rest.clone());
-        Some(match kept {
+        let made = match kept {
             Kept::ThenSome => {
                 let Some((value, value_type)) = argument(&held, &types, 1) else {
                     return self.missing_values(span);
@@ -346,6 +274,8 @@ impl<'ir> Lowering<'ir, '_> {
                 });
                 method("thenSome")
             }
+            // What is given back is already Rust's return value, which a panic of the fallback's
+            // drop leaks rather than drops.
             Kept::Fallback(name) => {
                 let Some((fallback, fallback_type)) = argument(&held, &types, 1) else {
                     return self.missing_values(span);
@@ -449,10 +379,31 @@ impl<'ir> Lowering<'ir, '_> {
                 out.extend(self.dropped_case("err", &receiver, error, span)?);
                 method("unwrapOr")
             }
+            // A closure the library function never calls drops before what its receiver held.
             Kept::Library(library) => {
-                return self.library_kept(library, &held, &types, ty, span, out);
+                let (made, after) = self.library_kept(library, &held, &types, ty, span, out)?;
+                if after.is_empty() {
+                    made
+                } else {
+                    let mut drops: Vec<Vec<Statement>> = owned
+                        .iter()
+                        .map(|owning| {
+                            vec![Statement::Expression(
+                                owning.clone().member("drop").call(Vec::new()).tried(),
+                            )]
+                        })
+                        .collect();
+                    drops.push(after);
+                    out.extend(drop_each(drops));
+                    return Some(made);
+                }
             }
-        })
+        };
+        if owned.is_empty() {
+            Some(made)
+        } else {
+            self.dropping_after_made(made, owned, ty, span)
+        }
     }
 
     /// A method of an option, a result or a `bool` handed fewer values than it takes.

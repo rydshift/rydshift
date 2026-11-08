@@ -108,6 +108,36 @@ extension Arrays {
 }
 
 extension Arrays {
+    /// `array::map`: input elements move into `map` in order. A panic drops the outputs already
+    /// made, then the input elements not yet moved, as the destination and source guards unwind.
+    public static func map<Mapped>(
+        _ values: [T], _ mapper: (T) throws(Panic) -> Mapped,
+        _ dropInput: ((T) throws(Panic) -> Void)? = nil,
+        _ dropOutput: ((Mapped) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> [Mapped] {
+        var made: [Mapped] = []
+        made.reserveCapacity(values.count)
+        var position = 0
+        while position < values.count {
+            do throws(Panic) {
+                made.append(try mapper(values[position]))
+            } catch let panic {
+                let outputs = made
+                let remaining = Swift.Array(values[(position + 1)...])
+                Panics.unwinding(panic) { () throws(Panic) in
+                    try Panics.withCleanup({ () throws(Panic) in
+                        if let dropOutput { try Panics.dropAll(outputs, dropOutput) }
+                    }) { () throws(Panic) in
+                        if let dropInput { try Panics.dropAll(remaining, dropInput) }
+                    }
+                }
+                throw panic
+            }
+            position += 1
+        }
+        return made
+    }
+
     /// `array::from_fn`: `make` called at each index from zero, in order. `dropping` is the
     /// elements' glue, where they have any: a call that panics drops the elements made before it,
     /// in order, as the guard of `from_fn` does.

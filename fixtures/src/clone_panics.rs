@@ -1,7 +1,8 @@
 //! A clone of a collection that panics part way drops the clones it already made, as Rust's
-//! guards drop them: a vector's in order, a tuple's last first, a map's with the key it cloned
-//! for the entry that panicked first. And `to_vec` clones each element, so the copy and the
-//! original are two, where a clone of a borrow is the borrow.
+//! guards drop them: a vector's in order, a tuple's last first, including through a generic
+//! witness, and a map's with the key it cloned for the entry that panicked first. And `to_vec`
+//! clones each element, so the copy and the original are two, where a clone of a borrow is the
+//! borrow.
 
 use std::cell::Cell;
 use std::collections::{BTreeMap, HashMap};
@@ -67,6 +68,11 @@ pub fn main() {
     let cell = Cell::new(1);
     duplicate(&&cell).set(7);
     println!("cell {}", cell.get());
+    let tuple = (fragile(6), fragile(7), fragile(8));
+    let copied = duplicate(&tuple);
+    println!("tuple witness cloned");
+    drop(copied);
+    drop(tuple);
 }
 
 pub fn panic_case_vec_clone() {
@@ -93,6 +99,12 @@ pub fn panic_case_tuple_clone() {
     let tuple = (fragile(1), fragile(2), fragile(3));
     panic_on(3);
     let _copy = tuple.clone();
+}
+
+pub fn panic_case_tuple_clone_witness() {
+    let tuple = (fragile(1), fragile(2), fragile(3));
+    panic_on(3);
+    let _copy = duplicate(&tuple);
 }
 
 pub fn panic_case_hash_map_clone() {

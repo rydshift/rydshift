@@ -10,6 +10,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::iterators::owning::Called;
 use crate::body::Lowering;
 use crate::body::operators::{BinaryOperation, assign_method, by_witness, operator_method};
 use crate::items::DISCRIMINANT;
@@ -193,8 +194,20 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(witness.member(method).call(values).tried())
             }
             Comparison::Ordering(method, handed) => {
-                if let Handed::Closure = handed {}
-                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let mut values = self.operands(arguments.iter(), out)?;
+                // A closure that owns a value is dropped as `then_with` returns, called or not.
+                let owned = match handed {
+                    Handed::Values => Vec::new(),
+                    Handed::Closure => self.owned_closures(
+                        &mut values,
+                        arguments,
+                        None,
+                        Called::ByValue,
+                        span,
+                        out,
+                    )?,
+                };
+                let mut values = values.into_iter();
                 let Some(ordering) = values.next() else {
                     self.module.error(
                         span,
@@ -203,10 +216,15 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 let called = ordering.member(method).call(values.collect());
-                Some(match handed {
-                    Handed::Values => called,
-                    Handed::Closure => called.tried(),
-                })
+                match handed {
+                    Handed::Values => Some(called),
+                    Handed::Closure => self.dropping_owned_after_made(
+                        called.tried(),
+                        owned,
+                        &Type::Std(StdType::Ordering, Vec::new()),
+                        span,
+                    ),
+                }
             }
             Comparison::Discriminant => {
                 let value = self.one(arguments, span, out)?;

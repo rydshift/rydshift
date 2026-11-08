@@ -284,15 +284,17 @@ impl SwiftCodegen<'_> {
                     return unsupported();
                 }
             },
-            // A tuple's clone drops the clones it made as a later field's panics, which no
-            // witness can be handed the drops of.
             Type::Tuple(fields)
                 if witnessed == Witnessed::Clone && self.drops_partial_clones(fields, span)? =>
             {
-                return self.unsupported(
-                    Some(span),
-                    "a clone of a tuple whose fields have a destructor handed on as a witness",
-                );
+                let mut witnesses = Vec::new();
+                for (index, field) in fields.iter().enumerate() {
+                    witnesses.push(
+                        Runtime::DroppingClone
+                            .ty(vec![nested(index)?, self.drop_glue_type(field, span)?]),
+                    );
+                }
+                runtime_type(Runtime::DroppingTupleClone, witnesses)
             }
             Type::Tuple(fields) if fields.len() > 1 => {
                 let runtime = match witnessed {

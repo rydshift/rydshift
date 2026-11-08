@@ -80,10 +80,12 @@ fixtures::binder_bounds
 fixtures::boxes
 fixtures::btree_order
 fixtures::capacity_requests
+fixtures::cleanup_temporaries
 fixtures::clone_drops
 fixtures::clone_panics
 fixtures::closure_captures
 fixtures::closure_clones
+fixtures::closure_tuple_clones
 fixtures::closure_copies
 fixtures::closure_panic_drops
 fixtures::closure_part_drops
@@ -149,6 +151,7 @@ fixtures::formatter_debug_builders
 fixtures::formatting
 fixtures::from_iterator_drops
 fixtures::function_values
+fixtures::generic_callable_drops
 fixtures::generic_copy
 fixtures::generic_drops
 fixtures::generic_items
@@ -200,6 +203,7 @@ fixtures::iterator_consumers_rest
 fixtures::iterator_debug
 fixtures::iterator_default_drops
 fixtures::iterator_drops
+fixtures::iterator_opaque_adapter
 fixtures::iterator_protocol
 fixtures::iterator_steps
 fixtures::iterators
@@ -230,6 +234,7 @@ fixtures::option_result
 fixtures::option_result_rest
 fixtures::option_types
 fixtures::ordered_ranges
+fixtures::ownership_outside_calls
 fixtures::owning_closures
 fixtures::param_pattern_drops
 fixtures::parameter_destructuring
@@ -275,6 +280,7 @@ fixtures::simple_functions
 fixtures::simple_macro_test
 fixtures::size_hints
 fixtures::slice_pattern_test
+fixtures::slice_partition_point
 fixtures::slice_ranges
 fixtures::smart_pointers
 fixtures::sort_order
@@ -286,6 +292,16 @@ fixtures::std_bounds
 fixtures::std_bounds_more
 fixtures::std_cells
 fixtures::std_coverage
+fixtures::std_drop_cells
+fixtures::std_drop_choices
+fixtures::std_drop_clone_from
+fixtures::std_drop_closures_rest
+fixtures::std_drop_fallbacks
+fixtures::std_drop_hooks
+fixtures::std_drop_keyed
+fixtures::std_drop_options
+fixtures::std_drop_room
+fixtures::std_drop_sequences
 fixtures::std_durations
 fixtures::std_formatters
 fixtures::std_forwarded_locations
@@ -303,6 +319,7 @@ fixtures::sync_poisoning
 fixtures::template_literal_issues
 fixtures::temporary_drops
 fixtures::temporary_scopes
+fixtures::trait_default_generic_drop
 fixtures::test_macros
 fixtures::text_boundaries
 fixtures::text_case_mapping
@@ -373,6 +390,7 @@ fixtures_islands::island_wide_integers
 fixtures_islands::runtime_kernels
 fixtures_threads::bin::threads_detached
 fixtures_threads::threads_channels_generic
+fixtures_threads::threads_closure_cleanup
 fixtures_threads::threads_local_drops
 fixtures_threads::threads_output
 fixtures_threads::threads_panics

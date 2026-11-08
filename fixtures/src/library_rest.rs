@@ -173,6 +173,45 @@ impl Drop for Loud {
     }
 }
 
+struct MaybePanics {
+    name: &'static str,
+    panics: bool,
+}
+
+impl MaybePanics {
+    fn quiet(name: &'static str) -> Self {
+        Self {
+            name,
+            panics: false,
+        }
+    }
+
+    fn panicking(name: &'static str) -> Self {
+        Self { name, panics: true }
+    }
+}
+
+impl Drop for MaybePanics {
+    fn drop(&mut self) {
+        println!("drop {}", self.name);
+        if self.panics {
+            panic!("drop {} panics", self.name);
+        }
+    }
+}
+
+fn held(value: MaybePanics) -> Option<MaybePanics> {
+    Some(value)
+}
+
+fn succeeded(value: MaybePanics) -> Result<MaybePanics, MaybePanics> {
+    Ok(value)
+}
+
+fn failed(error: MaybePanics) -> Result<MaybePanics, MaybePanics> {
+    Err(error)
+}
+
 fn named(result: Result<Loud, Loud>) -> Result<&'static str, &'static str> {
     result.map(|loud| loud.0).map_err(|loud| loud.0)
 }
@@ -220,4 +259,68 @@ pub fn main() {
     text();
     hashers();
     slices();
+}
+
+pub fn panic_case_option_and_drop_panics() {
+    let first = held(MaybePanics::panicking("option and first"));
+    let second = held(MaybePanics::quiet("option and second while unwinding"));
+    let _ = first.and(second);
+}
+
+pub fn panic_case_result_and_value_drop_panics() {
+    let first = succeeded(MaybePanics::panicking("result and value"));
+    let second = succeeded(MaybePanics::quiet("result and second while unwinding"));
+    let _ = first.and(second);
+}
+
+pub fn panic_case_result_and_other_drop_panics() {
+    let first = failed(MaybePanics::quiet("result and error while unwinding"));
+    let second = succeeded(MaybePanics::panicking("result and unused other"));
+    let _ = first.and(second);
+}
+
+pub fn panic_case_result_or_other_drop_panics() {
+    let first = succeeded(MaybePanics::quiet("result or value while unwinding"));
+    let second = failed(MaybePanics::panicking("result or unused other"));
+    let _ = first.or(second);
+}
+
+pub fn panic_case_result_or_error_drop_panics() {
+    let first = failed(MaybePanics::panicking("result or error"));
+    let second = succeeded(MaybePanics::quiet("result or second while unwinding"));
+    let _ = first.or(second);
+}
+
+pub fn panic_case_result_map_or_fallback_drop_panics() {
+    let first = succeeded(MaybePanics::quiet("result map input"));
+    let _ = first.map_or(MaybePanics::panicking("result map fallback"), |input| {
+        println!("mapping {}", input.name);
+        drop(input);
+        MaybePanics::quiet("result mapped output while unwinding")
+    });
+}
+
+pub fn panic_case_result_is_ok_and_drop_panics() {
+    let value = failed(MaybePanics::panicking("is_ok_and error"));
+    let _ = value.is_ok_and(|_| true);
+}
+
+pub fn panic_case_result_is_err_and_drop_panics() {
+    let value = succeeded(MaybePanics::panicking("is_err_and value"));
+    let _ = value.is_err_and(|_| true);
+}
+
+pub fn panic_case_slice_fill_with_panics() {
+    let mut values = [
+        MaybePanics::quiet("fill old first"),
+        MaybePanics::quiet("fill old second"),
+    ];
+    let mut made = 0_u8;
+    values.fill_with(|| {
+        made = made.saturating_add(1);
+        if made == 2 {
+            panic!("fill maker panics");
+        }
+        MaybePanics::quiet("fill new first")
+    });
 }

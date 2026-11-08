@@ -78,10 +78,12 @@ impl<'ir> Lowering<'ir, '_> {
                     .chain(&function.generics.projections)
                     .cloned()
                     .collect();
+                let mut owning: Vec<_> = parent.into_iter().flat_map(owning_params).collect();
+                owning.extend(owning_params(&function.generics));
                 let mut drops = self.module.drop_glue_arguments(
                     params(),
                     bounds(),
-                    &owning_params(&function.generics),
+                    &owning,
                     &call.type_arguments,
                     span,
                 )?;
@@ -121,20 +123,10 @@ impl<'ir> Lowering<'ir, '_> {
                     }
                 }
             }
-            // A default drops none of its trait's type parameters but `Self`, which its witness
-            // drops, and is handed the drops of its own as its requirement is.
+            // A default drops its trait's type parameters through the protocol witness, and is
+            // handed the drops of its own as its requirement is.
             Owner::Trait(trait_item) => {
                 let held = type_params(&trait_item.generics).count();
-                self.module.refuse_glue_but_owning(
-                    trait_item
-                        .generics
-                        .params
-                        .iter()
-                        .filter(|param| !param.id.is_self),
-                    &[],
-                    call.type_arguments.get(..held).unwrap_or_default(),
-                    span,
-                )?;
                 self.module.method_drop_glues(
                     trait_item,
                     &function.generics,

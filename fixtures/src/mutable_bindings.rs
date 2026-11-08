@@ -36,6 +36,15 @@ fn bump(slot: &mut Option<i32>) {
 }
 
 pub fn main() {
+    let mut direct = 4;
+    #[expect(
+        clippy::toplevel_ref_arg,
+        reason = "the fixture exercises a direct mutable-reference binding"
+    )]
+    let ref mut direct_borrow = direct;
+    *direct_borrow += 3;
+    println!("{direct}");
+
     let mut count = Some(1);
     if let Some(value) = &mut count {
         *value += 1;

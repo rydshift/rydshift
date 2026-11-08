@@ -109,6 +109,25 @@ extension Arrays {
 }
 
 extension Arrays {
+    /// `array::map`: input elements move into `map` in order. A panic drops the outputs already
+    /// made, then the input elements not yet moved, as the destination and source guards unwind.
+    public static func map<Mapped>(
+        _ values: [T], _ mapper: (T) -> Mapped,
+        _ dropInput: ((T) -> Void)? = nil,
+        _ dropOutput: ((Mapped) -> Void)? = nil
+    ) -> [Mapped] {
+        var made: [Mapped] = []
+        made.reserveCapacity(values.count)
+        var position = 0
+        while position < values.count {
+            do {
+                made.append(mapper(values[position]))
+            }
+            position += 1
+        }
+        return made
+    }
+
     /// `array::from_fn`: `make` called at each index from zero, in order. `dropping` is the
     /// elements' glue, where they have any: a call that panics drops the elements made before it,
     /// in order, as the guard of `from_fn` does.

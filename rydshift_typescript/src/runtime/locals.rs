@@ -5,6 +5,8 @@
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum LocalKeyMember {
     New,
+    /// The key of a `const { .. }` value with glue.
+    NewConstant,
     With,
     TryWith,
     SetCell,
@@ -27,6 +29,7 @@ impl LocalKeyMember {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::New => "new",
+            Self::NewConstant => "newConstant",
             Self::With => "with",
             Self::TryWith => "tryWith",
             Self::SetCell => "setCell",

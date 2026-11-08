@@ -76,11 +76,8 @@ impl<'ir> Lowering<'ir, '_> {
             return self.made(method.operation, call, values, output, span);
         }
         match method.kind {
-            CollectionKind::HashMap => {
-                self.hashed_method(Hashed::Map, method, call, arguments, span, out)
-            }
-            CollectionKind::HashSet => {
-                self.hashed_method(Hashed::Set, method, call, arguments, span, out)
+            CollectionKind::HashMap | CollectionKind::HashSet => {
+                self.hashed_method(method, call, arguments, output, span, out)
             }
             CollectionKind::VecDeque => {
                 self.deque_method(method.operation, call, arguments, output, span, out)

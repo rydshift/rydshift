@@ -111,21 +111,16 @@ impl<'ir> Lowering<'ir, '_> {
             }
             IterFunction::Scan => {
                 let state = others.first().map(|state| &state.ty);
-                if state.is_some_and(changed_in_place) {
-                    return self.module.unsupported(
-                        Some(span),
-                        "a `scan` whose state is an object of the runtime's",
-                    );
+                let mut handed = rest;
+                if let Some(state) = state {
+                    handed.extend(self.glue_drop(state, span)?);
                 }
-                // The runtime's scan does not drop its state.
-                if let Some(state) = state
-                    && self.module.has_glue(state, span)?
-                {
-                    return self
-                        .module
-                        .unsupported(Some(span), "a `scan` whose state has a destructor");
-                }
-                call_method("scan", rest, Panics::Never)
+                let name = if state.is_some_and(changed_in_place) {
+                    "scanObject"
+                } else {
+                    "scan"
+                };
+                call_method(name, handed, Panics::Never)
             }
             IterFunction::Flatten
             | IterFunction::FlattenFused
@@ -198,20 +193,18 @@ impl<'ir> Lowering<'ir, '_> {
             }
             IterFunction::MaxByKey | IterFunction::MinByKey => {
                 let key_drop = self.key_drop(call, StdTrait::Ord, span)?;
-                // Rust's drops the closure inside the method, before the key of the item it gives.
-                if key_drop.is_some()
-                    && others
-                        .first()
-                        .is_some_and(|key| self.module.is_owning(&key.ty))
-                {
-                    return self.module.unsupported(
-                        Some(span),
-                        "a key with a destructor made by a closure that owns a value with one",
-                    );
-                }
                 let mut handed = rest;
+                let drop_keyer = if handed.len() == 2 {
+                    handed.pop()
+                } else {
+                    None
+                };
                 handed.push(witness(self, StdTrait::Ord)?);
+                if key_drop.is_none() && drop_keyer.is_some() {
+                    handed.push(SwiftExpression::Literal(Literal::Nil));
+                }
                 handed.extend(key_drop);
+                handed.extend(drop_keyer);
                 let name = if function == IterFunction::MaxByKey {
                     "maxByKey"
                 } else {

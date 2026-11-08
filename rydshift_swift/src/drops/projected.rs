@@ -21,8 +21,11 @@ use crate::swift::{
 use crate::types::{runtime_future_output, substituted, yielded};
 use crate::witnesses::associated::associated_drop;
 
+mod associated;
 mod defaults;
 mod known;
+mod standard;
+mod supertraits;
 mod witnesses;
 
 /// What a bound of the code being generated gives, and how that code reaches its glue.
@@ -44,13 +47,17 @@ pub(crate) enum ProjectedGlue {
 
 /// The associated types a bound by `trait_id` gives values of, where it is one of the standard
 /// library's whose values generic code drops: what `into_iter` makes, then what that gives.
-fn given(trait_id: TraitId) -> &'static [StdAssociatedType] {
+pub(super) fn given(trait_id: TraitId) -> &'static [StdAssociatedType] {
     match trait_id {
         TraitId::Std(StdTrait::Iterator) => &[StdAssociatedType::Item],
         TraitId::Std(StdTrait::Future) => &[StdAssociatedType::Output],
         TraitId::Std(StdTrait::IntoIterator) => {
             &[StdAssociatedType::IntoIter, StdAssociatedType::Item]
         }
+        TraitId::Std(StdTrait::Deref) => &[StdAssociatedType::Target],
+        TraitId::Std(StdTrait::ToOwned) => &[StdAssociatedType::Owned],
+        TraitId::Std(StdTrait::Index) => &[StdAssociatedType::Output],
+        TraitId::Std(StdTrait::BuildHasher) => &[StdAssociatedType::Hasher],
         TraitId::Std(_) | TraitId::User(_) => &[],
     }
 }
@@ -174,13 +181,13 @@ impl SwiftCodegen<'_> {
         bounds: impl Iterator<Item = &'bound TraitRef>,
         projections: &[ProjectionEquality],
     ) -> Vec<Projected> {
-        projected_bounds(bounds, projections)
+        self.expanded_projected_bounds(bounds, projections)
             .into_iter()
-            .map(|(index, bound, associated)| Projected {
-                projection: projection(bound, associated),
+            .map(|projected| Projected {
+                projection: projection(&projected.trait_ref, projected.associated),
                 glue: ProjectedGlue::Handed {
-                    param: projected_drop_parameter(index, associated),
-                    glue: projected_glue_name(index, associated),
+                    param: projected_drop_parameter(projected.index, projected.associated),
+                    glue: projected_glue_name(projected.index, projected.associated),
                 },
             })
             .collect()
@@ -279,10 +286,10 @@ impl SwiftCodegen<'_> {
             .filter(|proof| !callable(proof.trait_ref.trait_id))
             .collect();
         let mut glues = Vec::new();
-        for (index, _, associated) in projected_bounds(bounds, projections) {
+        for projected in self.expanded_projected_bounds(bounds, projections) {
             let Some(proof) = witnessed
                 .iter()
-                .position(|witness| *witness == index)
+                .position(|witness| *witness == projected.index)
                 .and_then(|position| proofs.get(position))
             else {
                 self.error(
@@ -291,18 +298,24 @@ impl SwiftCodegen<'_> {
                 );
                 return None;
             };
-            glues.push(self.given_glue(proof, associated, span)?);
+            let mut proof = *proof;
+            for supertrait in &projected.supertraits {
+                let Some(inherited) = proof
+                    .supertraits
+                    .iter()
+                    .find(|inherited| inherited.trait_ref.trait_id == *supertrait)
+                else {
+                    self.error(
+                        span,
+                        "rydshift: a proof without the proof of a supertrait its bound declares",
+                    );
+                    return None;
+                };
+                proof = inherited;
+            }
+            glues.push(self.given_glue(proof, projected.associated, span)?);
         }
         Some(glues)
-    }
-
-    /// The bound at `index` of the item being generated.
-    fn enclosing_bound(&self, index: usize) -> Option<TraitRef> {
-        self.bounds
-            .borrow()
-            .iter()
-            .find(|(position, _)| *position == index)
-            .map(|(_, bound)| bound.clone())
     }
 
     /// The glue type of what the impl `proof` selects gives.
@@ -313,21 +326,34 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<SwiftType> {
         // This code's own bound: the glue type it was handed for it.
-        if let ProofSource::EnclosingBound { index, supertraits } = &proof.source
-            && supertraits.is_empty()
-        {
-            if let Some(bound) = self.enclosing_bound(*index) {
-                let projected = projection(&bound, associated);
-                if let Some(glue) = self.projected_drop_glue(&projected) {
-                    return Some(glue);
-                }
-                if let Some(known) = self.known_projection(&projected) {
-                    return self.drop_glue_type(&known, span);
-                }
+        if let ProofSource::EnclosingBound { .. } = &proof.source {
+            let projected = projection(&proof.trait_ref, associated);
+            if let Some(glue) = self.projected_drop_glue(&projected) {
+                return Some(glue);
             }
-            return self.unsupported(
-                Some(span),
-                "generic code handed what a bound of the standard library's gives, where nothing drops it",
+            if let Some(known) = self.known_projection(&projected) {
+                return self.drop_glue_type(&known, span);
+            }
+            self.error(
+                span,
+                "rydshift: an enclosing bound's projection has neither declared nor known drop glue",
+            );
+            return None;
+        }
+        if let ProofSource::AssociatedTypeBound {
+            source,
+            associated: source_associated,
+            bound_index,
+            supertraits: _,
+        } = &proof.source
+            && matches!(source.trait_ref.trait_id, TraitId::User(_))
+        {
+            return self.associated_projection_glue_type(
+                source,
+                source_associated,
+                *bound_index,
+                associated,
+                span,
             );
         }
         let given = self.given_type(proof, associated, span)?;
@@ -386,55 +412,54 @@ impl SwiftCodegen<'_> {
                     | StdAssociatedType::Err
                     | StdAssociatedType::Error
                     | StdAssociatedType::Hasher
-                    | StdAssociatedType::Owned => self.unsupported(
-                        Some(span),
-                        "generic code handed what this impl of the standard library's gives",
-                    ),
+                    | StdAssociatedType::Owned => {
+                        self.error(
+                            span,
+                            "rydshift: IntoIterator drop analysis requested an unrelated associated type",
+                        );
+                        None
+                    }
                 }
             }
             ProofSource::Standard | ProofSource::Builtin => {
-                let known = match associated {
-                    StdAssociatedType::Output => {
-                        runtime_future_output(&proof.trait_ref.self_ty).cloned()
-                    }
-                    StdAssociatedType::Item => yielded(&proof.trait_ref.self_ty),
-                    StdAssociatedType::Target
-                    | StdAssociatedType::IntoIter
-                    | StdAssociatedType::Err
-                    | StdAssociatedType::Error
-                    | StdAssociatedType::Hasher
-                    | StdAssociatedType::Owned => None,
-                };
+                let known =
+                    self.standard_given_type(proof, associated)
+                        .or_else(|| match associated {
+                            StdAssociatedType::Output => {
+                                runtime_future_output(&proof.trait_ref.self_ty).cloned()
+                            }
+                            StdAssociatedType::Item => yielded(&proof.trait_ref.self_ty),
+                            StdAssociatedType::Target
+                            | StdAssociatedType::IntoIter
+                            | StdAssociatedType::Err
+                            | StdAssociatedType::Error
+                            | StdAssociatedType::Hasher
+                            | StdAssociatedType::Owned => None,
+                        });
                 let Some(known) = known else {
-                    return self.unsupported(
-                        Some(span),
-                        "generic code handed what this impl of the standard library's gives",
+                    self.error(
+                        span,
+                        "rydshift: a standard projected drop proof does not reveal its associated type",
                     );
+                    return None;
                 };
                 Some(known)
             }
             // A bound this code is handed: what it gives, which the function it was handed drops.
-            ProofSource::EnclosingBound { index, supertraits } if supertraits.is_empty() => {
-                let Some(bound) = self.enclosing_bound(*index) else {
-                    self.error(
-                        span,
-                        "rydshift: a proof by a bound the item does not declare",
-                    );
-                    return None;
-                };
-                Some(projection(&bound, associated))
-            }
-            ProofSource::EnclosingBound { .. }
-            | ProofSource::AssociatedTypeBound { .. }
+            ProofSource::EnclosingBound { .. } => Some(projection(&proof.trait_ref, associated)),
+            ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
             | ProofSource::OpaqueZip
-            | ProofSource::HandedTypeIdentity(_) => self.unsupported(
-                Some(span),
-                "generic code handed what this impl of the standard library's gives",
-            ),
+            | ProofSource::HandedTypeIdentity(_) => {
+                self.error(
+                    span,
+                    "rydshift: projected drop analysis received a proof source without an associated type",
+                );
+                None
+            }
         }
     }
 }

@@ -2,15 +2,13 @@
 //! what it holds; a pointer's, a borrow's or a guard's gives back what it holds; an iterator's is
 //! what it still holds of what it owns, and a map's vacant entry's its key.
 
-use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::TraitRef;
-use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
+use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::Type;
 
 use super::{Glue, drop_each};
 use crate::SwiftCodegen;
-use crate::swift::{Expression, Statement};
+use crate::swift::{Expression, Statement, Type as SwiftType};
 use crate::types::runtime_future_output;
 
 /// How the glue of a type of the standard library's is made.
@@ -236,12 +234,16 @@ impl SwiftCodegen<'_> {
             | Held::Ready
             | Held::Payload
             | Held::Cases
-            | Held::Boxed
             | Held::Pinned
             | Held::Contents
             | Held::Table
             | Held::Poisoned
             | Held::TryLocked => self.parts_glue(arguments, visiting),
+            // A slice itself is borrowed and has no glue. A boxed slice owns its elements.
+            Held::Boxed => match arguments.first() {
+                Some(Type::Slice(element)) => self.glue_within(element, visiting),
+                Some(_) | None => self.parts_glue(arguments, visiting),
+            },
             Held::Channel => Glue::Runs.and(self.parts_glue(arguments, visiting)),
             Held::Counted | Held::Weak | Held::Guard | Held::Joined => {
                 Glue::Runs.and(self.parts_glue(arguments, visiting))
@@ -249,14 +251,9 @@ impl SwiftCodegen<'_> {
             Held::Sifting => Glue::Runs,
             Held::IoError => Glue::Runs,
             Held::Suspended => self.parts_glue(arguments.get(1..).unwrap_or_default(), visiting),
-            Held::Iterated => {
-                self.parts_glue(Type::owned_by_iterator(std_type, arguments), visiting)
-            }
-            Held::Made => Type::owned_by_iterator(std_type, arguments)
-                .iter()
-                .fold(Glue::Nothing, |glue, made_of| {
-                    glue.and(self.made_glue(made_of, visiting))
-                }),
+            // Every runtime iterator has a `drop` operation. Adapter closures and iterators made
+            // through witnesses are not always present in the IR type's arguments.
+            Held::Iterated | Held::Made => Glue::Runs,
             Held::VacantKey | Held::TreeKey => {
                 self.parts_glue(arguments.get(..1).unwrap_or_default(), visiting)
             }
@@ -376,6 +373,14 @@ impl SwiftCodegen<'_> {
                 dropped(value)
             }
             // What the box holds is dropped, and Swift frees the box once nothing holds it.
+            Held::Boxed if let Some(Type::Slice(element)) = first => {
+                let elements = Expression::TypeName(SwiftType::Named {
+                    path: ["Swift", "Array"].map(str::to_owned).to_vec(),
+                    arguments: vec![self.swift_type(element, Some(span))?],
+                })
+                .call(vec![value.member("value")]);
+                self.drop_all(element, elements, span)?
+            }
             Held::Boxed => match first {
                 Some(held) => self.drop_value(held, value.member("value"), span)?,
                 None => Vec::new(),
@@ -412,26 +417,5 @@ impl SwiftCodegen<'_> {
                 return self.no_glue(span);
             }
         })
-    }
-
-    /// What an iterator made of a value of `made_of` by its `IntoIterator` drops: the glue of what
-    /// that makes, where it is known or this code is handed its drop, and otherwise the value's,
-    /// as an iterator, or a collection's iterator that drops what it gives up, holds it.
-    fn made_glue(&self, made_of: &Type, visiting: &mut Vec<Type>) -> Glue {
-        let made = Type::Projection {
-            trait_ref: Box::new(TraitRef {
-                trait_id: TraitId::Std(StdTrait::IntoIterator),
-                self_ty: made_of.clone(),
-                arguments: Vec::new(),
-            }),
-            associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
-        };
-        if self.projected_drop_glue(&made).is_some() {
-            return Glue::Runs;
-        }
-        match self.known_projection(&made) {
-            Some(known) if known != *made_of => self.glue_within(&known, visiting),
-            Some(_) | None => self.glue_within(made_of, visiting),
-        }
     }
 }

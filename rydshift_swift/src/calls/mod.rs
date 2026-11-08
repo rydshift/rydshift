@@ -30,6 +30,7 @@ mod mem;
 mod non_zero;
 mod numbers;
 mod ops;
+mod option_parts;
 mod options;
 mod panic;
 mod passed;
@@ -48,18 +49,12 @@ mod vecs;
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
-use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::hint::HintFunction;
-use rydshift_ir::std_item::slice::SliceFunction;
-use rydshift_ir::std_item::thread::ThreadFunction;
-use rydshift_ir::std_item::unwind::UnwindFunction;
-use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdItem, StdTrait};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use self::discarded::Discarding;
-use self::dropped::drops_given_up;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -170,51 +165,6 @@ impl<'ir> Lowering<'ir, '_> {
         {
             return self.discarding_call(discarding, call, arguments, &expression.ty, span, out);
         }
-        // A closure that owns a value with glue, which the library would call and drop where it
-        // lets go of it: boxing one, `std::mem`'s moves of one, what the iterators' methods, the
-        // slices' sorts and the methods of an option or a result are handed, and what a thread, a
-        // scope, a thread's own value or a catch runs, which drop it where Rust's do, are
-        // translated.
-        if !matches!(
-            item,
-            StdItem::Vec(VecFunction::BoxNew)
-                | StdItem::Mem(_)
-                | StdItem::Iter(_)
-                | StdItem::OptionResult(_)
-                | StdItem::Thread(
-                    ThreadFunction::Spawn
-                        | ThreadFunction::Scope
-                        | ThreadFunction::ScopeSpawn
-                        | ThreadFunction::BuilderSpawn
-                        | ThreadFunction::BuilderSpawnScoped
-                        | ThreadFunction::LocalKeyWith
-                )
-                | StdItem::Unwind(UnwindFunction::CatchUnwind)
-                | StdItem::Collection(CollectionFunction::OrInsertWith(CollectionKind::HashMap))
-                | StdItem::Slice(
-                    SliceFunction::SortBy
-                        | SliceFunction::SortByKey
-                        | SliceFunction::SortUnstableBy
-                        | SliceFunction::SortUnstableByKey
-                        | SliceFunction::SortByCachedKey
-                        | SliceFunction::SelectNthUnstableBy
-                        | SliceFunction::SelectNthUnstableByKey
-                )
-        ) && arguments.iter().any(|argument| {
-            matches!(argument.ty, Type::Function { .. } | Type::Parameter(_))
-                && self.module.is_owning(&argument.ty)
-        }) {
-            return self.module.unsupported(
-                Some(span),
-                "a closure that owns a value with a destructor handed to the standard library",
-            );
-        }
-        if !drops_given_up(item) && self.drops_glue(item, call, arguments, expression)? {
-            return self.module.unsupported(
-                Some(span),
-                "a function of the standard library that drops a value with a destructor",
-            );
-        }
         match item {
             StdItem::Fmt(function) => self.fmt_call(function, call, arguments, span, out),
             StdItem::Panic(function) => self.panic_call(function, call, arguments, span, out),
@@ -233,7 +183,9 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::String(function) => {
                 self.string_call(function, call, arguments, &expression.ty, span, out)
             }
-            StdItem::Slice(function) => self.slice_call(function, call, arguments, span, out),
+            StdItem::Slice(function) => {
+                self.slice_call(function, call, arguments, &expression.ty, span, out)
+            }
             StdItem::Vec(function) => {
                 self.vec_call(function, call, arguments, &expression.ty, span, out)
             }

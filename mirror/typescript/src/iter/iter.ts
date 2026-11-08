@@ -446,12 +446,20 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
     this.dropValue?.(value);
     return undefined;
   }
+  /** Drops what is left, in order; once one panics, the rest drop as it unwinds, as a slice does. */
   override drop(): undefined {
-    if (this.dropValue === undefined) return undefined;
+    const dropValue = this.dropValue;
+    if (dropValue === undefined) return undefined;
     while (this.front < this.back) {
       const entry = this.values[this.front];
       this.front += 1;
-      if (entry !== undefined) this.dropValue(entry.value);
+      if (entry === undefined) continue;
+      try {
+        dropValue(entry.value);
+      } catch (error) {
+        unwinding(error, () => this.drop());
+        throw error;
+      }
     }
     return undefined;
   }

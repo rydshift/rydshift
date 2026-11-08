@@ -90,6 +90,7 @@ impl<'ir> Lowering<'ir, '_> {
         sorting: Sorting,
         call: &'ir Call,
         arguments: &'ir [Expression],
+        output: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -128,12 +129,6 @@ impl<'ir> Lowering<'ir, '_> {
                 span,
                 out,
             )?;
-            if sorting.selects() && !owned.is_empty() {
-                return self.module.unsupported(
-                    Some(span),
-                    "a selection by a closure that owns a value with a destructor",
-                );
-            }
             handed.extend(value);
         }
         let mut key_drop = None;
@@ -186,7 +181,7 @@ impl<'ir> Lowering<'ir, '_> {
             .call(handed)
             .tried();
         if !owned.is_empty() {
-            return self.dropping_after_made(sorted, owned, &Type::Unit, span);
+            return self.dropping_after_made(sorted, owned, output, span);
         }
         // A selection gives the element it put in place as a `&mut`: the element where it is an
         // object of the runtime's.

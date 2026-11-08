@@ -629,11 +629,24 @@ internal: rydshift: an impl of `Error` without the proofs of its supertraits
 internal: rydshift: `contains` without its comparisons
 internal: rydshift: a call of `ToOwned` without its impl
 internal: rydshift: a call of `Error::source` without its impl
+internal: rydshift: a block-extended temporary was lowered outside a let initializer
+internal: rydshift: a temporary's named scope was not open while it was lowered
 internal: rydshift: a temporary's scope closed while it was made
+internal: rydshift: a temporary with a destructor reached glue-free lowering
+internal: rydshift: a synthetic temporary local was recorded as moving whole
 internal: rydshift: a value handed to a scope that is not open
 internal: rydshift: a deref pattern lends a local its body does not declare
 internal: rydshift: a part moved through an or-pattern no pattern matched
+internal: rydshift: a pattern left a destructor outside its scrutinee's owner
+internal: rydshift: a pattern partial move was not assigned an owner
 internal: rydshift: a part moved through an alternative its or-pattern does not have
+internal: rydshift: a partial move from a generic-length array reached Swift lowering
+internal: rydshift: a partial-move array length does not fit Swift indexing
+internal: rydshift: a partial-move owner has no decomposable shape
+internal: rydshift: a partial-move path did not match its owner's type
+internal: rydshift: an owned loop reached an iteration form without owned cleanup
+internal: rydshift: a glue-bearing parameter pattern reached unowned binding lowering
+internal: rydshift: an operand holder declaration was lost while it was lowered
 internal: rydshift: a function of a map taken for a method of an occupied or a vacant entry
 internal: rydshift: a range compared without its ends or the `PartialOrd` of them
 internal: rydshift: `contains` of a range without its item
@@ -678,6 +691,21 @@ internal: rydshift: a binary entry has no symbol
 internal: rydshift: a binary entry the crate does not declare
 internal: rydshift: a pattern that reads no value had no spilled value
 internal: rydshift: a binding's call without its caller location
+internal: rydshift: a binding by mutable reference was not lowered as a pattern
+internal: rydshift: an unwitnessed bound `{}` reached witness generation
+internal: rydshift: a droppable callable parameter was not classified as owning
+internal: rydshift: a type declares a destructor that is in no impl of the crate's
+internal: rydshift: a generic type's concrete glue runs when its declared glue does not
+internal: rydshift: drop analysis reached an ADT absent from the crate index
+internal: rydshift: a trait default drops a parameter its protocol does not hand glue for
+internal: rydshift: an enclosing bound's projection has neither declared nor known drop glue
+internal: rydshift: IntoIterator drop analysis requested an unrelated associated type
+internal: rydshift: a standard projected drop proof does not reveal its associated type
+internal: rydshift: projected drop analysis received a proof source without an associated type
+internal: rydshift: a glue-free method parameter was not classified as self-owning
+internal: rydshift: a plainly named witness was requested with an unhanded drop glue
+internal: rydshift: standard projection drop analysis found neither its handed glue nor its witness glue
+internal: rydshift: user projection drop analysis found no associated declaration
 environment: rydshift: the standard library's panic locations were written for rustc {COMMIT}, not {version}: run `pixi run generate:locations`
 environment: rydshift: the session names no source of the standard library's panic locations
 internal: rydshift: a division by a `NonZero` of no unsigned integer

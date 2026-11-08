@@ -130,6 +130,11 @@ public final class StrSplit: Iter<Str> {
         try step(from.opposite)
     }
 
+    /// The drop: the closure its pattern is, where that owns a value with a destructor.
+    override public func drop() throws(Panic) {
+        try dropClosure()
+    }
+
     /// `Clone` of a split, which its pattern's searcher being `Clone` makes it: where it is, with
     /// a clone of its searcher.
     public enum Clone: CloneWitness {
@@ -205,6 +210,11 @@ public final class StrMatches: Iter<Str> {
 
     override public func next() throws(Panic) -> Str? { try step(from) }
     override public func nextBack() throws(Panic) -> Str? { try step(from.opposite) }
+
+    /// The drop: the closure its pattern is, where that owns a value with a destructor.
+    override public func drop() throws(Panic) {
+        try dropClosure()
+    }
 }
 
 /// `MatchIndices` and `RMatchIndices`: where each match starts, and its text.
@@ -223,4 +233,9 @@ public final class StrMatchIndices: Iter<(Swift.UInt, Str)> {
 
     override public func next() throws(Panic) -> (Swift.UInt, Str)? { located(try matches.next()) }
     override public func nextBack() throws(Panic) -> (Swift.UInt, Str)? { located(try matches.nextBack()) }
+
+    /// The drop: the closure its pattern is, where that owns a value with a destructor.
+    override public func drop() throws(Panic) {
+        try dropClosure()
+    }
 }

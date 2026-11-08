@@ -350,10 +350,11 @@ impl<'ir> Lowering<'ir, '_> {
     pub(super) fn param_binding(&mut self, item: &'ir Param) -> Option<(String, Vec<Statement>)> {
         let bound = self.bound_param(item)?;
         if !bound.bindings.is_empty() {
-            return self.module.unsupported(
-                Some(item.span),
-                "a pattern of a loop's item or a closure's parameter that binds a value with a destructor",
+            self.module.error(
+                item.span,
+                "rydshift: a glue-bearing parameter pattern reached unowned binding lowering",
             );
+            return None;
         }
         Some((bound.name, bound.statements))
     }

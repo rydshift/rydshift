@@ -81,7 +81,8 @@ fn record_taken<'pattern>(
     locals: &mut [Local],
     moves: &mut Moves,
 ) -> bool {
-    let Some((local, base)) = scrutinee.part_of_local() else {
+    // Scope expressions do not change the place whose parts a pattern takes.
+    let Some((local, base)) = scoped_value(scrutinee).part_of_local() else {
         return false;
     };
     let patterns: Vec<(&Pattern, MoveSite)> = patterns.into_iter().collect();

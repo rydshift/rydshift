@@ -104,6 +104,17 @@ extension Iter {
         if let dropItem { try Panics.dropAll(vector.elements, dropItem) }
     }
 
+    /// The drop of the iterator once `vector` has gathered it, which drops what was gathered as
+    /// a panic of it unwinds out of `Vec::from_iter`, where the vector is still its own.
+    func dropGathered(_ vector: Vec<Item>) throws(Panic) {
+        do {
+            try drop()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try abandon(vector) }
+            throw panic
+        }
+    }
+
     /// `gather`, which pushes onto `vector`; a panic of it drops the iterator, then what was
     /// gathered, as they unwind out of `Vec::from_iter`.
     func gathering(_ vector: Vec<Item>, _ gather: () throws(Panic) -> Void) throws(Panic) {
@@ -131,7 +142,7 @@ extension Iter {
             try gathering(vector) { () throws(Panic) in
                 try forEach { (item: Item) throws(Panic) in vector.elements.append(item) }
             }
-            try drop()
+            try dropGathered(vector)
             return vector
         }
         if trustedLen {
@@ -142,7 +153,7 @@ extension Iter {
             try gathering(vector) { () throws(Panic) in
                 try forEach { (item: Item) throws(Panic) in vector.elements.append(item) }
             }
-            try drop()
+            try dropGathered(vector)
             return vector
         }
         guard let first = try owning({ () throws(Panic) in try next() }) else {
@@ -160,7 +171,7 @@ extension Iter {
         }
         vector.elements.append(first)
         try gathering(vector) { () throws(Panic) in try vector.extendDesugared(self) }
-        try drop()
+        try dropGathered(vector)
         return vector
     }
 

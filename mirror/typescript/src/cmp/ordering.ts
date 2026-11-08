@@ -3,6 +3,8 @@ import type { Clone, Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/tra
 import { writeI8 as writeI8Hasher } from "../hash/hash.ts";
 import type { Ordering } from "./index.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
+import { drop as dropClosure } from "../lang/closure.ts";
+import { withCleanup } from "../lang/panic.ts";
 
 export const partialEqRecord: PartialEq<Ordering> = {
   eq: (left, right) => left === right,
@@ -44,8 +46,9 @@ export function thenOrdering(value: Ordering, other: Ordering): Ordering {
     return value === "Equal" ? other : value;
   }
 
+/** `then_with`, which takes the closure by value: it drops as its call ends, or uncalled as the method returns. */
 export function thenWith(value: Ordering, operation: () => Ordering): Ordering {
-    return value === "Equal" ? operation() : value;
+    return withCleanup(() => (value === "Equal" ? operation() : value), () => dropClosure(operation));
   }
 
 export function isLt(value: Ordering): boolean {

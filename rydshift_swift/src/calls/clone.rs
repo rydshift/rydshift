@@ -83,9 +83,8 @@ impl<'ir> Lowering<'ir, '_> {
         Some(witness.member(method).call(values).tried())
     }
 
-    /// `clone_from`'s default, `*self = source.clone()`: the clone made, then written to the
-    /// place, which an object of the runtime's takes in place. A target with glue never reaches
-    /// here: the drop of what it held is refused before.
+    /// `clone_from`'s default, `*self = source.clone()`: the clone replaces the target, then the
+    /// old target is dropped. If that drop unwinds, the clone remains installed in the target.
     fn clone_from(
         &mut self,
         proof: &'ir Proof,
@@ -117,6 +116,7 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        let drops = self.module.has_glue(pointee, span)?;
         let object = changed_in_place(pointee);
         // These take what replaces them in place; a deque's own `clone_from` keeps where its
         // ring starts, which a clone does not.
@@ -160,17 +160,49 @@ impl<'ir> Lowering<'ir, '_> {
             Some(caller) => self.hand_runtime_caller(clone, caller, span)?,
             None => clone,
         };
-        out.push(if object {
-            Statement::Assign {
-                target: SwiftExpression::name("_"),
-                value: place.member("replace").call_labelled("with", clone),
+        if drops {
+            let replacement = self.fresh("cloned");
+            out.push(Statement::Let {
+                name: replacement.clone(),
+                ty: Some(self.ty(pointee, span)?),
+                value: Some(clone),
+            });
+            let old = self.fresh("replaced");
+            out.push(Statement::Let {
+                name: old.clone(),
+                ty: Some(self.ty(pointee, span)?),
+                value: Some(if object {
+                    place
+                        .clone()
+                        .member("replace")
+                        .call_labelled("with", SwiftExpression::name(&replacement))
+                } else {
+                    place.clone().member("value")
+                }),
+            });
+            if !object {
+                out.push(Statement::Assign {
+                    target: place.member("value"),
+                    value: SwiftExpression::name(&replacement),
+                });
             }
+            out.extend(
+                self.module
+                    .drop_value(pointee, SwiftExpression::name(&old), span)?,
+            );
         } else {
-            Statement::Assign {
-                target: place.member("value"),
-                value: clone,
-            }
-        });
+            out.push(if object {
+                Statement::Assign {
+                    target: SwiftExpression::name("_"),
+                    value: place.member("replace").call_labelled("with", clone),
+                }
+            } else {
+                Statement::Assign {
+                    target: place.member("value"),
+                    value: clone,
+                }
+            });
+        }
         Some(SwiftExpression::Tuple(Vec::new()))
     }
 
@@ -194,6 +226,18 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             self.spill(value, out)
         };
+        self.tuple_clone_value(proof, fields, source, span, out)
+    }
+
+    /// Clones the fields of tuple `source`, dropping earlier clones if a later clone panics.
+    pub(crate) fn tuple_clone_value(
+        &mut self,
+        proof: &Proof,
+        fields: &[Type],
+        source: SwiftExpression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
         let mut made: Vec<(String, Option<SwiftExpression>)> = Vec::new();
         for (index, field) in fields.iter().enumerate() {
             let Some(nested) = proof.nested.get(index) else {

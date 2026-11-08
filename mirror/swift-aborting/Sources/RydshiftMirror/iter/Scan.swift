@@ -20,30 +20,44 @@ public final class ScanIter<Source, State, Item>: Iter<Item> {
     let step: (MutRef<State>, Source) -> Item?
     let mapped: MapWhileIter<Source, Item>
     let remaking: Owning<MutRef<State>, Source, Item?>?
+    let dropState: ((State) -> Void)?
 
-    init(_ source: Iter<Source>, _ state: State, _ step: @escaping (MutRef<State>, Source) -> Item?) {
+    init(
+        _ source: Iter<Source>, _ state: State,
+        _ step: @escaping (MutRef<State>, Source) -> Item?,
+        _ dropState: ((State) -> Void)? = nil
+    ) {
         let held = ScanState(state)
         let place = MutRef(get: { held.state }, set: { (written: State) in held.state = written })
         self.held = held
         self.step = step
         remaking = nil
+        self.dropState = dropState
         mapped = MapWhileIter(source) { (value: Source) in step(place, value) }
     }
 
-    init(_ source: Iter<Source>, _ state: State, _ remaking: Owning<MutRef<State>, Source, Item?>) {
+    init(
+        _ source: Iter<Source>, _ state: State,
+        _ remaking: Owning<MutRef<State>, Source, Item?>,
+        _ dropState: ((State) -> Void)? = nil
+    ) {
         let held = ScanState(state)
         let place = MutRef(get: { held.state }, set: { (written: State) in held.state = written })
         self.held = held
         step = { (state: MutRef<State>, value: Source) in remaking.call(state, value) }
         self.remaking = remaking
+        self.dropState = dropState
         mapped = MapWhileIter(source) { (value: Source) in remaking.call(place, value) }
     }
 
-    /// The drop: what it adapts, then the closure, as its Rust type's fields drop; a state with a
-    /// destructor is never scanned.
+    /// The drop: what it adapts, then the closure, then its state, as its Rust fields drop.
     override public func drop() {
         Panics.withCleanup({ () in mapped.source.drop() }) { () in
-            if let remaking { remaking.drop() } else { dropClosure() }
+            Panics.withCleanup({ () in
+                if let remaking { remaking.drop() } else { dropClosure() }
+            }) { () in
+                dropState?(held.state)
+            }
         }
     }
 
@@ -78,7 +92,7 @@ extension ScanIter {
                 guard let remaking = value.remaking else {
                     let state = StateClone.clone(
                         value.held.state, at: StdLocations.current.iterators.scanCloneState)
-                    return ScanIter(source, state, value.step).dropsAs(value)
+                return ScanIter(source, state, value.step, value.dropState).dropsAs(value)
                 }
                 let closure = remaking.cloned()
                 let state: State
@@ -86,7 +100,7 @@ extension ScanIter {
                     state = StateClone.clone(
                         value.held.state, at: StdLocations.current.iterators.scanCloneState)
                 }
-                return ScanIter(source, state, closure).dropsAs(value)
+                return ScanIter(source, state, closure, value.dropState).dropsAs(value)
             }
         }
     }

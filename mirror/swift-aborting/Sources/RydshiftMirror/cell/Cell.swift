@@ -13,6 +13,11 @@ public final class Cell<T> {
 
     public func set(_ replacement: T) { value = replacement }
 
+    public func set(_ replacement: T, _ dropping: (T) -> Void) {
+        let previous = replace(replacement)
+        dropping(previous)
+    }
+
     public func replace(_ replacement: T) -> T {
         let previous = value
         value = replacement

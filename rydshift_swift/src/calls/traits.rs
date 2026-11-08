@@ -307,6 +307,13 @@ impl<'ir> Lowering<'ir, '_> {
                 let lent = self.one(arguments, span, out)?;
                 self.mutable_slice(lent, vector, span)
             }
+            StdTraitMethodName::IntoIterator
+                if matches!(self_type, Some(Type::Std(StdType::Result, _))) =>
+            {
+                let value = self.one(arguments, span, out)?;
+                let iterable = arguments.first().map(|iterable| &iterable.ty)?;
+                self.result_items(value, iterable, true, span, out)
+            }
             StdTraitMethodName::IntoIterator => {
                 let value = self.one(arguments, span, out)?;
                 let iterable = arguments.first().map(|iterable| &iterable.ty)?;

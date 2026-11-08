@@ -154,3 +154,13 @@ pub fn main() {
     if_let(None);
     reassign_field();
 }
+
+pub fn panic_case_aggregate_partial_move() {
+    let pair = Pair {
+        left: Noisy("panic-left"),
+        right: Noisy("panic-right"),
+    };
+    let Pair { left, .. } = pair;
+    println!("panicking with {}", left.0);
+    panic!("panic after aggregate partial move");
+}

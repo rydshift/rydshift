@@ -26,22 +26,45 @@ pub fn main() {
     values.truncate(1);
     marker("vec truncate");
     let mut values = vec![Noisy("vec-retain-a"), Noisy("vec-retain-b")];
-    values.retain(|value| value.0.ends_with('b'));
+    let capture = Noisy("vec retain closure");
+    values.retain(move |value| {
+        let _ = &capture;
+        value.0.ends_with('b')
+    });
     marker("vec retain");
     let mut values = vec![Noisy("vec-retain-mut-a"), Noisy("vec-retain-mut-b")];
-    values.retain_mut(|value| value.0.ends_with('b'));
+    let capture = Noisy("vec retain mut closure");
+    values.retain_mut(move |value| {
+        let _ = &capture;
+        value.0.ends_with('b')
+    });
     marker("vec retain_mut");
     let mut values = vec![Noisy("same"), Noisy("same"), Noisy("different")];
     values.dedup();
     marker("vec dedup");
     let mut values = vec![Noisy("key-a"), Noisy("key-a"), Noisy("key-b")];
-    values.dedup_by_key(|value| value.0);
+    let capture = Noisy("vec dedup key closure");
+    values.dedup_by_key(move |value| {
+        let _ = &capture;
+        value.0
+    });
     marker("vec dedup_by_key");
+    let mut values = vec![Noisy("by-a"), Noisy("by-a"), Noisy("by-b")];
+    let capture = Noisy("vec dedup by closure");
+    values.dedup_by(move |later, earlier| {
+        let _ = &capture;
+        later.0 == earlier.0
+    });
+    marker("vec dedup_by");
     let mut values = vec![Noisy("resize-keep"), Noisy("resize-drop")];
     values.resize(1, Noisy("resize-value"));
     marker("vec resize");
     let mut values = vec![Noisy("resize-with-keep"), Noisy("resize-with-drop")];
-    values.resize_with(1, || Noisy("unused"));
+    let capture = Noisy("vec resize with closure");
+    values.resize_with(1, move || {
+        let _ = &capture;
+        Noisy("unused")
+    });
     marker("vec resize_with");
     {
         let mut values = vec![Noisy("splice-a"), Noisy("splice-b"), Noisy("splice-c")];
@@ -65,7 +88,11 @@ pub fn main() {
     deque.truncate(1);
     marker("deque truncate");
     let mut deque = VecDeque::from([Noisy("deque-retain-a"), Noisy("deque-retain-b")]);
-    deque.retain(|value| value.0.ends_with('b'));
+    let capture = Noisy("deque retain closure");
+    deque.retain(move |value| {
+        let _ = &capture;
+        value.0.ends_with('b')
+    });
     marker("deque retain");
     {
         let mut deque = VecDeque::from([Noisy("deque-drain-a"), Noisy("deque-drain-b")]);
@@ -83,13 +110,41 @@ pub fn main() {
     marker("hash clear");
     let mut map = HashMap::new();
     map.insert(Noisy("hash-retain-a"), Noisy("hash-retain-value-a"));
-    map.retain(|key, _value| key.0.ends_with('z'));
+    let capture = Noisy("hash retain closure");
+    map.retain(move |key, _value| {
+        let _ = &capture;
+        key.0.ends_with('z')
+    });
     marker("hash retain");
+    let capture = Noisy("hash or insert closure");
+    let _ = map.entry(Noisy("hash vacant")).or_insert_with(move || {
+        let _ = &capture;
+        Noisy("hash inserted")
+    });
+    marker("hash or_insert_with");
+    let capture = Noisy("hash modify closure");
+    drop(map.entry(Noisy("hash vacant")).and_modify(move |value| {
+        let _ = &capture;
+        value.0 = "hash modified";
+    }));
+    marker("hash and_modify");
     let mut map = BTreeMap::new();
     map.insert(Noisy("btree-key-a"), Noisy("btree-value-a"));
     map.insert(Noisy("btree-key-b"), Noisy("btree-value-b"));
-    map.retain(|key, _value| key.0.ends_with('b'));
+    let capture = Noisy("btree retain closure");
+    map.retain(move |key, _value| {
+        let _ = &capture;
+        key.0.ends_with('b')
+    });
     marker("btree retain");
+    let capture = Noisy("btree key closure");
+    let _ = map
+        .entry(Noisy("btree vacant"))
+        .or_insert_with_key(move |key| {
+            let _ = (&capture, key);
+            Noisy("btree inserted")
+        });
+    marker("btree or_insert_with_key");
     map.extend([(Noisy("btree-key-b"), Noisy("btree-value-new"))]);
     marker("btree extend");
     let mut other = BTreeMap::new();
@@ -109,6 +164,12 @@ pub fn main() {
     hash_set.insert(Noisy("hash-set-same"));
     hash_set.extend([Noisy("hash-set-same")]);
     marker("hash set extend");
+    let capture = Noisy("hash set retain closure");
+    hash_set.retain(move |value| {
+        let _ = &capture;
+        value.0.ends_with("same")
+    });
+    marker("hash set retain");
     hash_set.clear();
     marker("hash set clear");
 
@@ -118,7 +179,11 @@ pub fn main() {
     marker("set insert");
     set.extend([Noisy("set-same"), Noisy("set-other")]);
     marker("set extend");
-    set.retain(|value| value.0.ends_with("other"));
+    let capture = Noisy("set retain closure");
+    set.retain(move |value| {
+        let _ = &capture;
+        value.0.ends_with("other")
+    });
     marker("set retain");
     set.clear();
     marker("set clear");
@@ -128,7 +193,11 @@ pub fn main() {
     marker("set append");
 
     let mut heap = BinaryHeap::from([Noisy("heap-a"), Noisy("heap-b")]);
-    heap.retain(|value| value.0.ends_with('b'));
+    let capture = Noisy("heap retain closure");
+    heap.retain(move |value| {
+        let _ = &capture;
+        value.0.ends_with('b')
+    });
     marker("heap retain");
     heap.clear();
     marker("heap clear");

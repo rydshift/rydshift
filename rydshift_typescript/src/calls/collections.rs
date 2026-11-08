@@ -293,7 +293,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             CollectionFunction::AndModify(kind) => (
                 kind,
-                if boxed_entry_output(output) {
+                if boxed_entry_output(output, self.index) {
                     CollectionMethod::AndModify
                 } else {
                     CollectionMethod::AndModifyValue
@@ -392,8 +392,16 @@ fn boxed_output(output: &Type, index: &CrateIndex<'_>) -> bool {
     matches!(output, Type::Reference { pointee, .. } if boxed_mutable_reference(pointee, index))
 }
 
-fn boxed_entry_output(output: &Type) -> bool {
-    !matches!(output.peel_references(), Type::Std(StdType::HashMap, _))
+/// Whether `and_modify` of an entry `output` is of hands its closure a reference object: where
+/// the closure's `&mut V` is one, as it is not of a value changed in place through itself.
+fn boxed_entry_output(output: &Type, index: &CrateIndex<'_>) -> bool {
+    let Type::Std(StdType::HashEntry(_) | StdType::BTreeEntry(_), parts) = output.peel_references()
+    else {
+        return true;
+    };
+    parts
+        .get(1)
+        .is_some_and(|value| boxed_mutable_reference(value, index))
 }
 
 /// The runtime's constant for a group of control bytes.

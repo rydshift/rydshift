@@ -200,6 +200,11 @@ public final class Repeat<Item>: Iter<Item> {
     override public func copied() -> CopiedIter<Item> {
         CopiedIter(Repeat(value, clone, reached: .copied))
     }
+
+    /// The drop: the value it repeats.
+    override public func drop() throws(Panic) {
+        try discard(value)
+    }
 }
 
 /// `iter::repeat_n`: clones of the value, then the value itself last.
@@ -251,14 +256,23 @@ public final class RepeatN<Item>: Iter<Item> {
             return 0
         }
         let held = remaining
-        _ = taken()
+        if let left = taken() { try discard(left) }
         return count - held
+    }
+
+    /// The drop: the value, while it still holds it.
+    override public func drop() throws(Panic) {
+        if let left = taken() { try discard(left) }
     }
 
     override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { try advanceBy(count) }
     override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? { try nth(index) }
     override public func last() throws(Panic) -> Item? { taken() }
-    override public func count() throws(Panic) -> Swift.UInt { remaining }
+    override public func count() throws(Panic) -> Swift.UInt {
+        let counted = remaining
+        if let left = taken() { try discard(left) }
+        return counted
+    }
 
     override public func rfold<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
@@ -340,6 +354,16 @@ extension Iter {
         RepeatN(value, count) { (held: Item) throws(Panic) in
             try Cloning.clone(held, at: StdLocations.current.iterators.repeatNNextClone)
         }
+    }
+
+    /// `iter::repeat_n` of values with a destructor, which `dropItem` drops: the value at once
+    /// where it is repeated no times.
+    public static func repeatN<Cloning: CloneWitness>(
+        _ value: Item, _ count: Swift.UInt, _ cloning: Cloning.Type,
+        dropping dropItem: @escaping (Item) throws(Panic) -> Void
+    ) throws(Panic) -> RepeatN<Item> where Cloning.Value == Item {
+        if count == 0 { try dropItem(value) }
+        return repeatN(value, count, cloning).dropping(dropItem)
     }
 }
 

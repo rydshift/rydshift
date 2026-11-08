@@ -330,6 +330,18 @@ fn count_owners<T>(shared: Rc<T>) -> usize {
     Rc::strong_count(&shared)
 }
 
+#[expect(
+    drop_bounds,
+    reason = "the explicit Drop bound exercises its drop-glue lowering"
+)]
+fn explicitly_drop<T: Drop>(value: T, panic_first: bool) {
+    println!("explicit Drop bound");
+    if panic_first {
+        panic!("explicit Drop bound panic");
+    }
+    drop(value);
+}
+
 pub fn main() {
     consume(Noisy("a"));
     println!("after consume");
@@ -444,6 +456,11 @@ pub fn main() {
     run_and_drop(async { 5 });
 
     through_factory(&NoisyFactory);
+    explicitly_drop(Noisy("explicit"), false);
 
     println!("end of main");
+}
+
+pub fn panic_case_explicit_drop_bound() {
+    explicitly_drop(Noisy("explicit panic"), true);
 }

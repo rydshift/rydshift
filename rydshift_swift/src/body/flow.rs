@@ -377,9 +377,11 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<(String, SwiftType, SwiftExpression)> {
         if self.module.has_glue(&value.ty, span)? {
-            return self
-                .module
-                .unsupported(Some(span), "a temporary with a destructor");
+            self.module.error(
+                span,
+                "rydshift: a temporary with a destructor reached glue-free lowering",
+            );
+            return None;
         }
         let held = self.value(value, out)?;
         let name = self.declare(local, span);

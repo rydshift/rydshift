@@ -8,7 +8,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::drops::glues::{VALUE, drops_self};
+use crate::drops::glues::{VALUE, drops_parameter, drops_self};
 use crate::generics::own_bound;
 use crate::runtime::panics;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Type as SwiftType};
@@ -46,12 +46,11 @@ impl<'ir> SwiftCodegen<'ir> {
             .iter()
             .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type));
         for (param, argument) in params.zip(arguments) {
-            members.extend(self.associated_alias(
-                parameter(&param.id),
-                argument,
-                &own_params,
-                place,
-            )?);
+            let name = parameter(&param.id);
+            members.extend(self.associated_alias(name.clone(), argument, &own_params, place)?);
+            if drops_parameter(trait_item, param) {
+                members.push(self.associated_drop_function(&name, argument, place)?);
+            }
         }
         for declaration in &trait_item.associated_types {
             let (Some(name), Some(value)) = (
@@ -124,6 +123,7 @@ impl<'ir> SwiftCodegen<'ir> {
             members.push(self.associated_drop_function(VALUE, &implementation.self_ty, place)?);
         }
         members.extend(self.self_projection_drops(implementation, trait_item, place)?);
+        members.extend(self.associated_projection_drops(implementation, trait_item, place)?);
         Some(members)
     }
 

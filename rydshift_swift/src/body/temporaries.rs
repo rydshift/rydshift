@@ -6,6 +6,9 @@
 //! is made, as a local is. The operands of an expression a later one waits for are held the same
 //! way while it is lowered, in a frame of their own (`operands.rs`).
 
+mod cleanup;
+mod values;
+
 use rydshift_ir::expression::{Expression, TemporaryScope};
 use rydshift_ir::symbol::{LocalId, ScopeId, SpanId};
 use rydshift_ir::types::Type;
@@ -14,7 +17,10 @@ use super::{Dest, Lowering};
 use crate::drops::drop_each;
 use crate::runtime::panic_type;
 use crate::swift::throws::may_throw;
-use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement};
+
+use values::optional;
+pub(super) use values::some;
 
 /// What a held value is dropped as: a temporary, as the local it is, or an operand a later one
 /// waits for, as a value of its type.
@@ -80,11 +86,6 @@ impl<'ir> Lowering<'ir, '_> {
     /// Closes the frame `open_operands` opened, and gives whether a jump left it.
     pub(super) fn close_operands(&mut self, span: SpanId) -> Option<bool> {
         Some(self.close_temporaries(span)?.left)
-    }
-
-    /// How many values with glue the open frames hold.
-    pub(super) fn held_count(&self) -> usize {
-        self.temporaries.iter().map(|frame| frame.held.len()).sum()
     }
 
     /// The optional `name` that holds an operand of `ty`, made at `span`, from `value`, its
@@ -246,18 +247,17 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if self.suspending {
-            return self
-                .module
-                .unsupported(Some(span), "a temporary with a destructor in an async body");
-        }
-        // A temporary moved out whole would be dropped with its scope all the same.
+        // Synthetic temporary locals occur only on `Temporary`, which move analysis unwraps.
         if self
             .body
             .local(local)
             .is_some_and(|declared| !declared.usage.moves.is_empty())
         {
-            return self.moved_temporary(span);
+            self.module.error(
+                span,
+                "rydshift: a synthetic temporary local was recorded as moving whole",
+            );
+            return None;
         }
         match scope {
             TemporaryScope::Scope(named) => self.scope_temporary(value, local, *named, span, out),
@@ -265,15 +265,7 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    fn moved_temporary<T>(&self, span: SpanId) -> Option<T> {
-        self.module.unsupported(
-            Some(span),
-            "a temporary with a destructor that a value moves out of",
-        )
-    }
-
-    /// A temporary its scope's frame holds: what moves out of it on its own is not dropped with
-    /// it, by the flag of each such part.
+    /// Holds a temporary in its scope with flags for parts moved out of it.
     fn scope_temporary(
         &mut self,
         value: &'ir Expression,
@@ -282,25 +274,57 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let Some(position) = self
-            .temporaries
-            .iter()
-            .rposition(|frame| frame.scope == Some(named))
-        else {
-            return self.module.unsupported(
-                Some(span),
-                "a temporary with a destructor outside the scope it names",
-            );
-        };
+        let position = self.named_scope_position(named, span)?;
         let made = self.value(value, out)?;
         let name = self.declare(local, span);
-        let mut flags = Vec::new();
-        let parts = self.declare_part_flags(local, &value.ty, span, &mut flags)?;
-        self.part_flags.extend(parts);
+        self.hold_local_at(position, local, name.clone(), &value.ty, span)?;
         out.push(Statement::Assign {
             target: SwiftExpression::name(&name),
             value: some(made),
         });
+        Some(SwiftExpression::Forced(Box::new(SwiftExpression::Name(
+            name,
+        ))))
+    }
+
+    /// Holds a `super let` local in its named temporary scope.
+    pub(super) fn hold_scope_local(
+        &mut self,
+        local: LocalId,
+        name: String,
+        ty: &Type,
+        named: ScopeId,
+        span: SpanId,
+    ) -> Option<()> {
+        let position = self.named_scope_position(named, span)?;
+        self.hold_local_at(position, local, name, ty, span)
+    }
+
+    fn named_scope_position(&self, named: ScopeId, span: SpanId) -> Option<usize> {
+        let position = self
+            .temporaries
+            .iter()
+            .rposition(|frame| frame.scope == Some(named));
+        if position.is_none() {
+            self.module.error(
+                span,
+                "rydshift: a temporary's named scope was not open while it was lowered",
+            );
+        }
+        position
+    }
+
+    fn hold_local_at(
+        &mut self,
+        position: usize,
+        local: LocalId,
+        name: String,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<()> {
+        let mut flags = Vec::new();
+        let parts = self.declare_part_flags(local, ty, span, &mut flags)?;
+        self.part_flags.extend(parts);
         let Some(frame) = self.temporaries.get_mut(position) else {
             self.module.error(
                 span,
@@ -309,15 +333,13 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         frame.held.push(Held {
-            name: name.clone(),
-            ty: value.ty.clone(),
+            name,
+            ty: ty.clone(),
             span,
             held_as: HeldAs::Local(local),
             flags,
         });
-        Some(SwiftExpression::Forced(Box::new(SwiftExpression::Name(
-            name,
-        ))))
+        Some(())
     }
 
     /// A temporary a `let` extends to the rest of its block, which the scope of that `let` owns
@@ -330,16 +352,17 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let Some(scope) = self.letting.last().copied() else {
-            return self.module.unsupported(
-                Some(span),
-                "a temporary with a destructor that lives to the end of its block",
+            self.module.error(
+                span,
+                "rydshift: a block-extended temporary was lowered outside a let initializer",
             );
+            return None;
         };
-        if !self.body.moved_parts(local).is_empty() {
-            return self.moved_temporary(span);
-        }
         let made = self.value(value, out)?;
         let name = self.declare(local, span);
+        let mut flags = Vec::new();
+        let parts = self.declare_part_flags(local, &value.ty, span, &mut flags)?;
+        self.part_flags.extend(parts);
         out.push(Statement::Assign {
             target: SwiftExpression::name(&name),
             value: some(made),
@@ -349,11 +372,14 @@ impl<'ir> Lowering<'ir, '_> {
             ty: value.ty.clone(),
             span,
             held_as: HeldAs::Local(local),
-            flags: Vec::new(),
+            flags,
         };
         let declared = self.held_declaration(&held)?;
         let dropped = self.held_drop(&held)?;
-        self.own_extended(scope, name.clone(), vec![declared], dropped, span)?;
+        let declarations = std::iter::once(declared)
+            .chain(held.flags.iter().cloned())
+            .collect();
+        self.own_extended(scope, name.clone(), declarations, dropped, span)?;
         Some(SwiftExpression::Forced(Box::new(SwiftExpression::Name(
             name,
         ))))
@@ -458,18 +484,4 @@ pub(super) fn hoisted(body: Vec<Statement>) -> (Vec<Statement>, Vec<Statement>) 
         }
     }
     (declarations, statements)
-}
-
-/// Swift's optional of `ty`.
-fn optional(ty: SwiftType) -> SwiftType {
-    SwiftType::Named {
-        path: vec!["Swift".to_owned(), "Optional".to_owned()],
-        arguments: vec![ty],
-    }
-}
-
-/// `.some(made)`: what a temporary holds is written as the optional's case, so Swift infers what
-/// made it at the temporary's type, never at an optional of it, where that is an optional too.
-fn some(made: SwiftExpression) -> SwiftExpression {
-    SwiftExpression::Implicit("some".to_owned()).call(vec![made])
 }

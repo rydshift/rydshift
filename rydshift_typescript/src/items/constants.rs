@@ -1,7 +1,7 @@
 //! Constants and statics, each the function that gives its value.
 
 use oxc_ast::ast::{BinaryOperator, Expression, Statement};
-use rydshift_ir::item::{Constant, ConstantKind, ConstantRead};
+use rydshift_ir::item::{Constant, ConstantKind, ConstantRead, ThreadLocalInit};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -41,9 +41,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             ),
         };
         let (computed, value) = match constant.kind {
-            ConstantKind::ThreadLocal => {
-                (Vec::new(), self.thread_local_key(constant, computed, value))
-            }
+            ConstantKind::ThreadLocal(init) => (
+                Vec::new(),
+                self.thread_local_key(constant, init, computed, value),
+            ),
             ConstantKind::Const(_) | ConstantKind::Static { .. } => (computed, value),
         };
         let visibility = if exported {
@@ -116,6 +117,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     fn thread_local_key(
         &self,
         constant: &'ir Constant,
+        init: ThreadLocalInit,
         computed: Vec<Statement<'a>>,
         value: Expression<'a>,
     ) -> Expression<'a> {
@@ -129,8 +131,13 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let glue = held.and_then(|held| self.drop_function(held));
         let mut initializer = computed;
         initializer.push(js.ret(Some(value)));
+        // A key of a `const { .. }` value with glue makes it before a `set` replaces it.
+        let member = match (init, glue.is_some()) {
+            (ThreadLocalInit::Const, true) => LocalKeyMember::NewConstant,
+            (ThreadLocalInit::Lazy, _) | (ThreadLocalInit::Const, false) => LocalKeyMember::New,
+        };
         js.call(
-            self.runtime_member(RuntimeValue::LocalKey, LocalKeyMember::New.as_str()),
+            self.runtime_member(RuntimeValue::LocalKey, member.as_str()),
             std::iter::once(js.arrow(Vec::new(), output, initializer)).chain(glue),
         )
     }

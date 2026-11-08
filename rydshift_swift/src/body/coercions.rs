@@ -136,19 +136,13 @@ impl<'ir> Lowering<'ir, '_> {
                 let array = self.value(operand, out)?;
                 self.mutable_slice(array, pointee, span)
             }
-            // A box of an array as one of a slice is a box of a view of all of it; a slice's glue
-            // drops nothing, so one of values with glue is refused.
+            // A box of an array as one of a slice is a box of a view of all of it. The box's glue
+            // drops the view's elements where they have glue.
             CoercionKind::Unsize
                 if let (Type::Std(StdType::Box, held), Type::Std(StdType::Box, _)) =
                     (&operand.ty, ty)
-                    && let Some(Type::Array { element, .. }) = held.first() =>
+                    && let Some(Type::Array { .. }) = held.first() =>
             {
-                if self.module.has_glue(element, span)? {
-                    return self.module.unsupported(
-                        Some(span),
-                        "a box of an array of values with a destructor as one of a slice",
-                    );
-                }
                 let boxed = self.value(operand, out)?;
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![
                     SwiftExpression::Whole(Box::new(boxed.member("value"))),

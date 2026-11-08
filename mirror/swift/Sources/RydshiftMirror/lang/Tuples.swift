@@ -24,6 +24,83 @@ public struct TupleClone<each Field: CloneWitness>: CloneWitness {
     }
 }
 
+/// A clone witness that can drop a clone it made.
+public protocol DroppingCloneWitness {
+    associatedtype Value
+    static func clone(_ value: Value) throws(Panic) -> Value
+    static func drop(_ value: Value) throws(Panic)
+}
+
+/// A clone witness paired with the glue that drops a clone it made.
+public enum DroppingClone<Cloning: CloneWitness, Glue: DropGlue>: DroppingCloneWitness
+where Cloning.Value == Glue.Value {
+    public typealias Value = Cloning.Value
+
+    public static func clone(_ value: Value) throws(Panic) -> Value {
+        try Cloning.clone(value, at: StdLocations.current.library.tupleCloneField)
+    }
+
+    public static func drop(_ value: Value) throws(Panic) {
+        try Glue.drop(value)
+    }
+}
+
+/// Completed heterogeneous field clones, as cleanup closures in their construction order.
+private final class TupleCloneCleanup {
+    private var drops: [() throws(Panic) -> Void] = []
+
+    func clone<Witness: DroppingCloneWitness>(
+        _ witness: Witness.Type, _ value: Witness.Value
+    ) throws(Panic) -> Witness.Value {
+        let cloned = try Witness.clone(value)
+        let box = TupleCloneBox<Witness>(cloned)
+        drops.append(box.drop)
+        return cloned
+    }
+
+    func forget() {
+        drops.removeAll()
+    }
+
+    func unwind(_ panic: Panic) {
+        Panics.unwinding(panic) { () throws(Panic) -> Void in
+            for drop in drops.reversed() {
+                try drop()
+            }
+        }
+    }
+}
+
+/// One completed clone, boxed before its drop is type-erased as a cleanup function.
+private final class TupleCloneBox<Witness: DroppingCloneWitness> {
+    private let value: Witness.Value
+
+    init(_ value: Witness.Value) {
+        self.value = value
+    }
+
+    func drop() throws(Panic) {
+        try Witness.drop(value)
+    }
+}
+
+/// A tuple clone that drops completed fields, last first, if a later field's clone panics.
+public struct DroppingTupleClone<each Field: DroppingCloneWitness>: CloneWitness {
+    public typealias Value = (repeat (each Field).Value)
+
+    public static func clone(_ value: Value, at location: Location) throws(Panic) -> Value {
+        let cleanup = TupleCloneCleanup()
+        do throws(Panic) {
+            let cloned: Value = (repeat try cleanup.clone((each Field).self, each value))
+            cleanup.forget()
+            return cloned
+        } catch let panic {
+            cleanup.unwind(panic)
+            throw panic
+        }
+    }
+}
+
 public struct TupleDefault<each Field: DefaultWitness>: DefaultWitness {
     public typealias Value = (repeat (each Field).Value)
 

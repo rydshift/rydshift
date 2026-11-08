@@ -43,7 +43,10 @@ pub(super) fn library_kept_of(function: LibraryFunction) -> Option<Kept> {
 }
 
 impl Lowering<'_, '_> {
-    /// `kept` of `held`, the receiver first, of `types`, which gives a value of `ty`.
+    /// `kept` of `held`, the receiver first, of `types`, which gives a value of `ty`, and the
+    /// drop of what the receiver held that follows the call: what a closure the function owns
+    /// drops before, as Rust drops its parameters last to first. What is given back is already
+    /// Rust's return value, which a panic of a later drop leaks rather than drops.
     pub(super) fn library_kept(
         &mut self,
         kept: LibraryKept,
@@ -52,9 +55,9 @@ impl Lowering<'_, '_> {
         ty: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
+    ) -> Option<(SwiftExpression, Vec<Statement>)> {
         let (Some(receiver), Some(receiver_type)) = (held.first(), types.first()) else {
-            return self.missing_values(span);
+            return self.missing_values(span).map(|made| (made, Vec::new()));
         };
         let receiver = receiver.clone();
         let rest: Vec<SwiftExpression> = held.iter().skip(1).cloned().collect();
@@ -64,7 +67,7 @@ impl Lowering<'_, '_> {
         Some(match kept {
             LibraryKept::OptionAnd | LibraryKept::ResultAnd => {
                 let Some((other, other_type)) = argument(held, types, 1) else {
-                    return self.missing_values(span);
+                    return self.missing_values(span).map(|made| (made, Vec::new()));
                 };
                 let (held_case, empty_case) = match kept {
                     LibraryKept::OptionAnd => ("some", "none"),
@@ -77,20 +80,20 @@ impl Lowering<'_, '_> {
                 out.extend(self.dropped_case(held_case, &receiver, value, span)?);
                 let dropped = self.module.drop_value(other_type, other.clone(), span)?;
                 out.extend(Self::when_case(empty_case, &receiver, dropped));
-                method("and")
+                (method("and"), Vec::new())
             }
             LibraryKept::ResultOr => {
                 let Some((other, other_type)) = argument(held, types, 1) else {
-                    return self.missing_values(span);
+                    return self.missing_values(span).map(|made| (made, Vec::new()));
                 };
                 let dropped = self.module.drop_value(other_type, other.clone(), span)?;
                 out.extend(Self::when_case("ok", &receiver, dropped));
                 out.extend(self.dropped_case("err", &receiver, error, span)?);
-                method("or")
+                (method("or"), Vec::new())
             }
             LibraryKept::ResultMapOr => {
                 let Some((fallback, fallback_type)) = argument(held, types, 1) else {
-                    return self.missing_values(span);
+                    return self.missing_values(span).map(|made| (made, Vec::new()));
                 };
                 let dropped = self
                     .module
@@ -98,20 +101,17 @@ impl Lowering<'_, '_> {
                 let given =
                     self.called_holding(method("mapOr").tried(), ty, dropped.clone(), span, out)?;
                 out.extend(Self::when_case("ok", &receiver, dropped));
-                out.extend(self.dropped_case("err", &receiver, error, span)?);
-                given
+                (given, self.dropped_case("err", &receiver, error, span)?)
             }
             LibraryKept::ResultIsOkAnd => {
                 let given =
                     self.called_holding(method("isOkAnd").tried(), ty, Vec::new(), span, out)?;
-                out.extend(self.dropped_case("err", &receiver, error, span)?);
-                given
+                (given, self.dropped_case("err", &receiver, error, span)?)
             }
             LibraryKept::ResultIsErrAnd => {
                 let given =
                     self.called_holding(method("isErrAnd").tried(), ty, Vec::new(), span, out)?;
-                out.extend(self.dropped_case("ok", &receiver, value, span)?);
-                given
+                (given, self.dropped_case("ok", &receiver, value, span)?)
             }
         })
     }

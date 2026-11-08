@@ -98,6 +98,9 @@ pub fn main() {
     println!("{:?}", largest(Picky(3), Picky(5)));
     println!("{:?}", std::cmp::max(Picky(4), Picky(5)));
     println!("{:?}", std::cmp::max(Noisy(7), Noisy(7)));
+    println!("{:?}", std::cmp::min(Noisy(7), Noisy(8)));
+    println!("{:?}", Noisy(6).max(Noisy(9)));
+    println!("{:?}", Noisy(6).min(Noisy(9)));
     println!("{:?}", Noisy(9).clamp(Noisy(1), Noisy(4)));
     println!(
         "{:?}",

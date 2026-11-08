@@ -195,6 +195,19 @@ extension MutRef {
         return payload()
     }
 
+    /// `get_or_insert` where the payload has glue: an unused value is dropped before the place
+    /// of the existing payload is returned.
+    public func getOrInsert<Payload>(
+        _ inserted: Payload, _ dropInserted: @escaping (Payload) -> Void
+    ) -> MutRef<Payload> where T == Payload? {
+        if value == nil {
+            value = inserted
+        } else {
+            dropInserted(inserted)
+        }
+        return payload()
+    }
+
     public func getOrInsertWith<Payload>(_ operation: () -> Payload) -> MutRef<Payload>
     where T == Payload? {
         if value == nil { value = operation() }

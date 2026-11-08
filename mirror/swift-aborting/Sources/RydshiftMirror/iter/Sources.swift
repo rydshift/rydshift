@@ -194,6 +194,11 @@ public final class Repeat<Item>: Iter<Item> {
     override public func copied() -> CopiedIter<Item> {
         CopiedIter(Repeat(value, clone, reached: .copied))
     }
+
+    /// The drop: the value it repeats.
+    override public func drop() {
+        discard(value)
+    }
 }
 
 /// `iter::repeat_n`: clones of the value, then the value itself last.
@@ -245,14 +250,23 @@ public final class RepeatN<Item>: Iter<Item> {
             return 0
         }
         let held = remaining
-        _ = taken()
+        if let left = taken() { discard(left) }
         return count - held
+    }
+
+    /// The drop: the value, while it still holds it.
+    override public func drop() {
+        if let left = taken() { discard(left) }
     }
 
     override public func advanceBackBy(_ count: Swift.UInt) -> Swift.UInt { advanceBy(count) }
     override public func nthBack(_ index: Swift.UInt) -> Item? { nth(index) }
     override public func last() -> Item? { taken() }
-    override public func count() -> Swift.UInt { remaining }
+    override public func count() -> Swift.UInt {
+        let counted = remaining
+        if let left = taken() { discard(left) }
+        return counted
+    }
 
     override public func rfold<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
@@ -334,6 +348,16 @@ extension Iter {
         RepeatN(value, count) { (held: Item) in
             Cloning.clone(held, at: StdLocations.current.iterators.repeatNNextClone)
         }
+    }
+
+    /// `iter::repeat_n` of values with a destructor, which `dropItem` drops: the value at once
+    /// where it is repeated no times.
+    public static func repeatN<Cloning: CloneWitness>(
+        _ value: Item, _ count: Swift.UInt, _ cloning: Cloning.Type,
+        dropping dropItem: @escaping (Item) -> Void
+    ) -> RepeatN<Item> where Cloning.Value == Item {
+        if count == 0 { dropItem(value) }
+        return repeatN(value, count, cloning).dropping(dropItem)
     }
 }
 

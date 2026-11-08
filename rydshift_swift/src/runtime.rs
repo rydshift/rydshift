@@ -160,6 +160,8 @@ pub(crate) enum Runtime {
     TableItems,
     Tuple1,
     TupleClone,
+    DroppingClone,
+    DroppingTupleClone,
     TupleCopy,
     TupleDefault,
     TupleDebug,

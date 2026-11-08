@@ -102,6 +102,14 @@ extension Iter {
         if let dropItem { Panics.dropAll(vector.elements, dropItem) }
     }
 
+    /// The drop of the iterator once `vector` has gathered it, which drops what was gathered as
+    /// a panic of it unwinds out of `Vec::from_iter`, where the vector is still its own.
+    func dropGathered(_ vector: Vec<Item>) {
+        do {
+            drop()
+        }
+    }
+
     /// `gather`, which pushes onto `vector`; a panic of it drops the iterator, then what was
     /// gathered, as they unwind out of `Vec::from_iter`.
     func gathering(_ vector: Vec<Item>, _ gather: () -> Void) {
@@ -124,7 +132,7 @@ extension Iter {
             gathering(vector) { () in
                 forEach { (item: Item) in vector.elements.append(item) }
             }
-            drop()
+            dropGathered(vector)
             return vector
         }
         if trustedLen {
@@ -135,7 +143,7 @@ extension Iter {
             gathering(vector) { () in
                 forEach { (item: Item) in vector.elements.append(item) }
             }
-            drop()
+            dropGathered(vector)
             return vector
         }
         guard let first = owning({ () in next() }) else {
@@ -153,7 +161,7 @@ extension Iter {
         }
         vector.elements.append(first)
         gathering(vector) { () in vector.extendDesugared(self) }
-        drop()
+        dropGathered(vector)
         return vector
     }
 

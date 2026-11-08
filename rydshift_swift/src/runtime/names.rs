@@ -243,6 +243,8 @@ impl Runtime {
             Runtime::TableItems => "TableItems",
             Runtime::Tuple1 => "Tuple1",
             Runtime::TupleClone => "TupleClone",
+            Runtime::DroppingClone => "DroppingClone",
+            Runtime::DroppingTupleClone => "DroppingTupleClone",
             Runtime::TupleCopy => "TupleCopy",
             Runtime::TupleDefault => "TupleDefault",
             Runtime::TupleDebug => "TupleDebug",

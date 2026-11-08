@@ -24,7 +24,7 @@ use super::shims::requirement_shim;
 use super::{Member, Placed};
 use crate::SwiftCodegen;
 use crate::body::locations::CALLER;
-use crate::drops::glues::{VALUE, drop_glue_parameter, drops_self};
+use crate::drops::glues::{VALUE, drop_glue_parameter, drops_parameter, drops_self};
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{drop_glue_value_name, own_bound};
 use crate::runtime::{Runtime, panics};
@@ -36,28 +36,9 @@ use crate::witnesses::associated::{
     associated_bound_member, associated_drop, bound_member, copied,
 };
 
-/// `associatedtype name where ..` of a protocol.
-fn associated_type(name: String, requirements: Vec<Requirement>) -> Declaration {
-    Declaration::AssociatedType {
-        name,
-        conforms: None,
-        requirements,
-    }
-}
+mod declarations;
 
-/// A static requirement `name` of a protocol, of `params`, giving `output`.
-fn static_requirement(name: String, params: Vec<Param>, output: SwiftType) -> Declaration {
-    Declaration::Function(SwiftFunction {
-        name,
-        is_static: true,
-        generics: Vec::new(),
-        params,
-        throws: Some(panics()),
-        output,
-        requirements: Vec::new(),
-        body: None,
-    })
-}
+use declarations::{associated_type, static_requirement};
 
 impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn trait_protocol(&self, trait_item: &'ir Trait) -> Option<Vec<Placed>> {
@@ -176,7 +157,33 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         }
         let glue = drops_self(trait_item).then(|| SwiftCodegen::default_glue_declaration(&name));
+        let parameter_glues: Vec<_> = trait_item
+            .generics
+            .params
+            .iter()
+            .filter(|param| drops_parameter(trait_item, param))
+            .map(|param| SwiftCodegen::default_parameter_glue_declaration(&name, &param.id))
+            .collect();
+        let mut associated_glues = Vec::new();
+        for associated in &trait_item.associated_types {
+            if copied(associated) {
+                continue;
+            }
+            let Some(associated_name) = self.associated_name(&associated.id) else {
+                self.error(
+                    place,
+                    "rydshift: an associated type the symbol table does not name",
+                );
+                return None;
+            };
+            associated_glues.push(SwiftCodegen::associated_glue_declaration(
+                &name,
+                &associated_name,
+            ));
+        }
         let given_glues = SwiftCodegen::self_projection_glues(&name, trait_item);
+        let associated_projection_glues =
+            self.associated_projection_glues(&name, trait_item, place);
         let mut placed = vec![Placed::Member(Declaration::Protocol {
             name,
             primary_associated: Vec::new(),
@@ -184,7 +191,10 @@ impl<'ir> SwiftCodegen<'ir> {
             members,
         })];
         placed.extend(glue.map(Placed::Member));
+        placed.extend(parameter_glues.into_iter().map(Placed::Member));
+        placed.extend(associated_glues.into_iter().map(Placed::Member));
         placed.extend(given_glues.into_iter().map(Placed::Member));
+        placed.extend(associated_projection_glues.into_iter().map(Placed::Member));
         placed.extend(self.trait_object(trait_item));
         if !defaults.is_empty() {
             let Some(path) = self
@@ -217,14 +227,6 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut types = Vec::new();
         let mut drops = Vec::new();
         let mut names = vec!["Value".to_owned()];
-        let defaulted = trait_item
-            .methods
-            .iter()
-            .any(|method| method.default.is_some())
-            || trait_item
-                .associated_constants
-                .iter()
-                .any(|constant| constant.default.is_some());
         for param in trait_item
             .generics
             .params
@@ -235,15 +237,21 @@ impl<'ir> SwiftCodegen<'ir> {
                 return self
                     .unsupported(Some(place), "a trait generic over a type a closure meets");
             }
-            // A default is handed nothing that drops a value of a type parameter of its trait's.
-            if defaulted && param.may_need_drop {
-                return self.unsupported(
-                    Some(place),
-                    "a generic trait whose defaults may drop a value of its type parameter",
-                );
+            let name = parameter(&param.id);
+            if drops_parameter(trait_item, param) {
+                drops.push(static_requirement(
+                    associated_drop(&name),
+                    vec![Param {
+                        label: None,
+                        name: "param0".to_owned(),
+                        ty: SwiftType::named(&name, &[]),
+                        inout: false,
+                    }],
+                    SwiftType::unit(),
+                ));
             }
-            names.push(parameter(&param.id));
-            types.push(associated_type(parameter(&param.id), Vec::new()));
+            names.push(name.clone());
+            types.push(associated_type(name, Vec::new()));
         }
         for declaration in &trait_item.associated_types {
             let Some(name) = self.associated_name(&declaration.id) else {
@@ -337,6 +345,7 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         // And so does it what the trait's bounds on `Self` give that a default holds.
         drops.extend(Self::self_projection_requirements(trait_item));
+        drops.extend(self.associated_projection_requirements(trait_item, place));
         let mut declarations = vec![associated_type(VALUE.to_owned(), value)];
         declarations.extend(types);
         declarations.extend(drops);

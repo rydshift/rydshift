@@ -10,6 +10,7 @@ use rydshift_ir::types::Type;
 
 use super::entries::{KEY, VALUE};
 use crate::body::Lowering;
+use crate::calls::iterators::owning::Called;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
@@ -30,7 +31,10 @@ impl<'ir> Lowering<'ir, '_> {
                 &format!("the standard library's `{function:?}`"),
             )
         };
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let mut values = self.operands(arguments.iter(), out)?;
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
+        let mut values = values.into_iter();
         let Some(receiver) = values.next() else {
             self.module.error(
                 span,
@@ -85,7 +89,7 @@ impl<'ir> Lowering<'ir, '_> {
             handed.extend(lowering.glue_drop(dropped, span)?);
             Some(handed)
         };
-        Some(match function {
+        let made = match function {
             CollectionFunction::From(_) | CollectionFunction::Collect(_) => {
                 let iterable = arguments.first().map(|iterable| &iterable.ty)?;
                 let iterator = self.iterator_of(receiver, iterable, &call.proofs, span)?;
@@ -164,6 +168,7 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionFunction::AssertUnwindSafeNew
             | CollectionFunction::PeekMutPop
             | CollectionFunction::PeekMutRefresh => return unsupported(self),
-        })
+        };
+        self.dropping_owned_after_made(made, owned, output, span)
     }
 }

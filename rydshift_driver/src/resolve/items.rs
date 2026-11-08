@@ -6,7 +6,8 @@ use rustc_middle::ty::{Ty as RustTy, TypingEnv, Unnormalized};
 use rydshift_ir::host::web::{RuntimeOperation, WebOperation};
 use rydshift_ir::island::home::{Island, IslandParam};
 use rydshift_ir::item::{
-    CallerKind, Code, Constant, ConstantKind, ConstantRead, Function, FunctionKind, Item, TypeAlias,
+    CallerKind, Code, Constant, ConstantKind, ConstantRead, Function, FunctionKind, Item,
+    ThreadLocalInit, TypeAlias,
 };
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
@@ -173,7 +174,13 @@ fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Const
         .skip_normalization();
     let ty = resolver.resolve_type(rust_ty, tcx.def_span(def_id));
     let kind = match tcx.def_kind(def_id) {
-        DefKind::Const if thread_local.is_some() => ConstantKind::ThreadLocal,
+        DefKind::Const if let Some(initializer) = thread_local => {
+            // A `const { .. }` initializer is the expansion's constant; any other its function.
+            ConstantKind::ThreadLocal(match tcx.def_kind(initializer) {
+                DefKind::Const => ThreadLocalInit::Const,
+                _ => ThreadLocalInit::Lazy,
+            })
+        }
         DefKind::Const | DefKind::AssocConst => {
             ConstantKind::Const(constant_read(resolver, rust_ty, &ty))
         }

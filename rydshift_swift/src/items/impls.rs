@@ -146,7 +146,7 @@ impl<'ir> SwiftCodegen<'ir> {
             }
             if let TraitId::Std(std_trait) = trait_id
                 && std_trait != StdTrait::Drop
-                && let Some(adapter) = self.standard_inout_adapter(&declared)
+                && let Some(adapter) = self.standard_inout_adapter(function, &declared)
             {
                 members.push(adapter);
             }

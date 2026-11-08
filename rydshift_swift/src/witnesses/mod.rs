@@ -17,6 +17,7 @@ mod operators;
 mod owning;
 mod places;
 mod primitives;
+mod projection_drops;
 mod ranges;
 mod requirements;
 mod shared;

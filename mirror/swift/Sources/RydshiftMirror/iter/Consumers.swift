@@ -137,11 +137,12 @@ extension Iter {
     /// have a destructor.
     public func maxByKey<Compared: OrdWitness>(
         _ key: (Item) throws(Panic) -> Compared.Value, _ compared: Compared.Type,
-        _ dropKey: ((Compared.Value) throws(Panic) -> Void)? = nil
+        _ dropKey: ((Compared.Value) throws(Panic) -> Void)? = nil,
+        _ dropKeyer: (() throws(Panic) -> Void)? = nil
     ) throws(Panic) -> Item? {
-        try bestByKey(key, dropKey) { (best: Compared.Value, next: Compared.Value) throws(Panic) in
-            try Compared.Comparing.lt(
-                next, best, at: StdLocations.current.library.iteratorMaxByKeyCompare)
+        try bestByKey(key, dropKey, dropKeyer) {
+            (best: Compared.Value, next: Compared.Value) throws(Panic) in
+            try Compared.Comparing.lt(next, best, at: StdLocations.current.library.iteratorMaxByKeyCompare)
         }
     }
 
@@ -149,9 +150,10 @@ extension Iter {
     /// next one's key is `lt` its own.
     public func minByKey<Compared: OrdWitness>(
         _ key: (Item) throws(Panic) -> Compared.Value, _ compared: Compared.Type,
-        _ dropKey: ((Compared.Value) throws(Panic) -> Void)? = nil
+        _ dropKey: ((Compared.Value) throws(Panic) -> Void)? = nil,
+        _ dropKeyer: (() throws(Panic) -> Void)? = nil
     ) throws(Panic) -> Item? {
-        try bestByKey(key, dropKey) { (best: Compared.Value, next: Compared.Value) throws(Panic) in
+        try bestByKey(key, dropKey, dropKeyer) { (best: Compared.Value, next: Compared.Value) throws(Panic) in
             !(try Compared.Comparing.lt(
                 next, best, at: StdLocations.current.library.iteratorMinByKeyCompare))
         }
@@ -160,9 +162,10 @@ extension Iter {
     /// `map(key).max()` or `.min()` over Rust's `KeyAndValue`: the first item beside its key, then
     /// `Ord::max` or `Ord::min` of the best so far and each next one, as `keepsBest` judges their
     /// keys. A pair drops its key, then its item: the one not kept once it is judged, both as the
-    /// judgement or the next key panics, and the key of the one given once it is chosen.
+    /// judgement or the next key panics. `dropKeyer` drops the closure before the final key.
     func bestByKey<Key>(
         _ key: (Item) throws(Panic) -> Key, _ dropKey: ((Key) throws(Panic) -> Void)?,
+        _ dropKeyer: (() throws(Panic) -> Void)?,
         _ keepsBest: (Key, Key) throws(Panic) -> Swift.Bool
     ) throws(Panic) -> Item? {
         func dropPair(_ pair: (Key, Item)) throws(Panic) {
@@ -173,8 +176,13 @@ extension Iter {
         func keyed(_ item: Item) throws(Panic) -> (Key, Item) {
             (try guarding(item) { () throws(Panic) in try key(item) }, item)
         }
-        guard let first = try next() else { return nil }
-        let best = try fold(try keyed(first)) { (best: (Key, Item), item: Item) throws(Panic) -> (Key, Item) in
+        guard let first = try next() else {
+            try dropKeyer?()
+            return nil
+        }
+        let best: (Key, Item)
+        do throws(Panic) {
+            best = try fold(try keyed(first)) { (best: (Key, Item), item: Item) throws(Panic) -> (Key, Item) in
             let next: (Key, Item)
             do throws(Panic) {
                 next = try keyed(item)
@@ -201,6 +209,16 @@ extension Iter {
                 throw panic
             }
             return kept
+            }
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try dropKeyer?() }
+            throw panic
+        }
+        do throws(Panic) {
+            try dropKeyer?()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try dropPair(best) }
+            throw panic
         }
         do throws(Panic) {
             try dropKey?(best.0)

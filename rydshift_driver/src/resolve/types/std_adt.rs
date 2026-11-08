@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 
 use super::super::Resolver;
 use super::super::paths::{is_cow, is_transparent_wrapper, std_path};
-use super::super::selection::{select_impl, std_trait_def};
+use super::super::selection::{reveal_opaque, select_impl, std_trait_def};
 
 impl<'tcx> Resolver<'tcx> {
     pub(super) fn std_adt_type(
@@ -209,6 +209,7 @@ impl<'tcx> Resolver<'tcx> {
     /// is not an iterator.
     fn std_iterator_type(&self, kind: StdType, ty: Ty<'tcx>, span: Span) -> Option<Type> {
         let tcx = self.tcx;
+        let ty = reveal_opaque(tcx, ty);
         let typing_env = self.typing_env();
         let item = self.iterator_item(ty)?;
         let item_type = self.resolve_type(item, span);

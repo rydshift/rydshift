@@ -5,9 +5,10 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::slice::SliceFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use self::queries::Compared;
+use super::iterators::owning::Called;
 use super::proof_of;
 use super::sorts::Sorting;
 use crate::body::Lowering;
@@ -32,6 +33,7 @@ impl<'ir> Lowering<'ir, '_> {
         function: SliceFunction,
         call: &'ir Call,
         arguments: &'ir [Expression],
+        output: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -96,37 +98,78 @@ impl<'ir> Lowering<'ir, '_> {
                 values.push(SwiftExpression::Metatype(witness));
                 Some(slices.member("contains").call(values).tried())
             }
-            SliceFunction::Sort => self.slice_sort(Sorting::Sort, call, arguments, span, out),
-            SliceFunction::SortBy => self.slice_sort(Sorting::SortBy, call, arguments, span, out),
+            SliceFunction::Sort => {
+                self.slice_sort(Sorting::Sort, call, arguments, output, span, out)
+            }
+            SliceFunction::SortBy => {
+                self.slice_sort(Sorting::SortBy, call, arguments, output, span, out)
+            }
             SliceFunction::SortByKey => {
-                self.slice_sort(Sorting::SortByKey, call, arguments, span, out)
+                self.slice_sort(Sorting::SortByKey, call, arguments, output, span, out)
             }
             SliceFunction::SortUnstable => {
-                self.slice_sort(Sorting::SortUnstable, call, arguments, span, out)
+                self.slice_sort(Sorting::SortUnstable, call, arguments, output, span, out)
             }
             SliceFunction::SortUnstableBy => {
-                self.slice_sort(Sorting::SortUnstableBy, call, arguments, span, out)
+                self.slice_sort(Sorting::SortUnstableBy, call, arguments, output, span, out)
             }
-            SliceFunction::SortUnstableByKey => {
-                self.slice_sort(Sorting::SortUnstableByKey, call, arguments, span, out)
-            }
+            SliceFunction::SortUnstableByKey => self.slice_sort(
+                Sorting::SortUnstableByKey,
+                call,
+                arguments,
+                output,
+                span,
+                out,
+            ),
             SliceFunction::SortByCachedKey => {
-                self.slice_sort(Sorting::SortByCachedKey, call, arguments, span, out)
+                self.slice_sort(Sorting::SortByCachedKey, call, arguments, output, span, out)
             }
-            SliceFunction::SelectNthUnstable => {
-                self.slice_sort(Sorting::SelectNthUnstable, call, arguments, span, out)
-            }
-            SliceFunction::SelectNthUnstableBy => {
-                self.slice_sort(Sorting::SelectNthUnstableBy, call, arguments, span, out)
-            }
-            SliceFunction::SelectNthUnstableByKey => {
-                self.slice_sort(Sorting::SelectNthUnstableByKey, call, arguments, span, out)
-            }
+            SliceFunction::SelectNthUnstable => self.slice_sort(
+                Sorting::SelectNthUnstable,
+                call,
+                arguments,
+                output,
+                span,
+                out,
+            ),
+            SliceFunction::SelectNthUnstableBy => self.slice_sort(
+                Sorting::SelectNthUnstableBy,
+                call,
+                arguments,
+                output,
+                span,
+                out,
+            ),
+            SliceFunction::SelectNthUnstableByKey => self.slice_sort(
+                Sorting::SelectNthUnstableByKey,
+                call,
+                arguments,
+                output,
+                span,
+                out,
+            ),
             SliceFunction::BinarySearch => {
                 self.binary_search(Searched::Order, call, arguments, element, span, out)
             }
             SliceFunction::BinarySearchBy => {
                 self.binary_search(Searched::Closure, call, arguments, element, span, out)
+            }
+            SliceFunction::PartitionPoint => {
+                let slices = Runtime::Slices.ty(vec![self.ty(element, span)?]);
+                let mut values = self.operands(arguments.iter(), out)?;
+                let owned = self.owned_closures(
+                    &mut values,
+                    arguments,
+                    None,
+                    Called::ByReference,
+                    span,
+                    out,
+                )?;
+                let made = SwiftExpression::TypeName(slices)
+                    .member("partitionPoint")
+                    .call(values)
+                    .tried();
+                self.dropping_owned_after_made(made, owned, &Type::Int(IntType::Usize), span)
             }
             SliceFunction::BinarySearchByKey => {
                 self.binary_search(Searched::Key, call, arguments, element, span, out)
@@ -285,13 +328,17 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let slices = Runtime::Slices.ty(vec![self.ty(element, span)?]);
         let mut values = self.operands(arguments.iter(), out)?;
+        // A closure that owns a value is dropped once the search returns or panics.
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
         values.extend(witness);
-        Some(
-            SwiftExpression::TypeName(slices)
-                .member(method)
-                .call(values)
-                .tried(),
-        )
+        let made = SwiftExpression::TypeName(slices)
+            .member(method)
+            .call(values)
+            .tried();
+        let index = Type::Int(IntType::Usize);
+        let found = Type::Std(StdType::Result, vec![index.clone(), index]);
+        self.dropping_owned_after_made(made, owned, &found, span)
     }
 
     /// `[V]::concat()` of a slice whose parts are `part`: text into a `String`, joined by no

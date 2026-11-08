@@ -78,7 +78,7 @@ impl<'ir> Lowering<'ir, '_> {
         let mut arguments: Vec<SwiftExpression> = values.collect();
         // A `#[track_caller]` closure is handed where it is called.
         let located = matches!(called.ty.peel_references(), Type::Function { caller, .. } if caller.tracks())
-            || matches!(called.ty.peel_references(), Type::Parameter(param) if self.module.is_erased(param));
+            || matches!(called.ty.peel_references(), Type::Parameter(param) if self.module.located_erased(param));
         if located {
             let Some(caller) = *caller else {
                 self.module.error(

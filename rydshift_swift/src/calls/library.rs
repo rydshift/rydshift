@@ -9,13 +9,13 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use self::called::{Called, Panics, proved};
+use self::called::{Called, Panics, closure_call, proved};
 use self::choices::Chooser;
 use self::pieces::{Split, Trimmed};
 use super::strings::searched::Searched;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::changed_in_place;
 
 pub(super) mod called;
@@ -33,7 +33,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let (called, panics) = match function {
+        let runtime = match function {
             // `thread::panicking`: whether a destructor a panic unwinds through runs.
             LibraryFunction::ThreadPanicking => {
                 return Some(Runtime::Panics.value().member("panicking"));
@@ -43,40 +43,40 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // What searches text by a pattern is made of the searcher its pattern is.
             LibraryFunction::StrRsplit => {
-                return self.text_search(Searched::Rsplit, arguments, span, out);
+                return self.text_search(Searched::Rsplit, arguments, output, span, out);
             }
             LibraryFunction::StrSplitn => {
-                return self.text_search(Searched::Splitn, arguments, span, out);
+                return self.text_search(Searched::Splitn, arguments, output, span, out);
             }
             LibraryFunction::StrRsplitn => {
-                return self.text_search(Searched::Rsplitn, arguments, span, out);
+                return self.text_search(Searched::Rsplitn, arguments, output, span, out);
             }
             LibraryFunction::StrSplitTerminator => {
-                return self.text_search(Searched::SplitTerminator, arguments, span, out);
+                return self.text_search(Searched::SplitTerminator, arguments, output, span, out);
             }
             LibraryFunction::StrRsplitTerminator => {
-                return self.text_search(Searched::RsplitTerminator, arguments, span, out);
+                return self.text_search(Searched::RsplitTerminator, arguments, output, span, out);
             }
             LibraryFunction::StrSplitInclusive => {
-                return self.text_search(Searched::SplitInclusive, arguments, span, out);
+                return self.text_search(Searched::SplitInclusive, arguments, output, span, out);
             }
             LibraryFunction::StrMatches => {
-                return self.text_search(Searched::Matches, arguments, span, out);
+                return self.text_search(Searched::Matches, arguments, output, span, out);
             }
             LibraryFunction::StrRmatches => {
-                return self.text_search(Searched::Rmatches, arguments, span, out);
+                return self.text_search(Searched::Rmatches, arguments, output, span, out);
             }
             LibraryFunction::StrMatchIndices => {
-                return self.text_search(Searched::MatchIndices, arguments, span, out);
+                return self.text_search(Searched::MatchIndices, arguments, output, span, out);
             }
             LibraryFunction::StrRmatchIndices => {
-                return self.text_search(Searched::RmatchIndices, arguments, span, out);
+                return self.text_search(Searched::RmatchIndices, arguments, output, span, out);
             }
             LibraryFunction::StrRsplitOnce => {
-                return self.text_search(Searched::RsplitOnce, arguments, span, out);
+                return self.text_search(Searched::RsplitOnce, arguments, output, span, out);
             }
             LibraryFunction::StrReplacen => {
-                return self.text_search(Searched::Replacen, arguments, span, out);
+                return self.text_search(Searched::Replacen, arguments, output, span, out);
             }
             // A borrow of what a result holds is what it holds, and a copy of a shared one Swift's
             // own.
@@ -147,8 +147,6 @@ impl<'ir> Lowering<'ir, '_> {
             LibraryFunction::CharEscapeDebug => {
                 (Called::Made(Runtime::Char, "escapeDebug"), Panics::Never)
             }
-            // Each element mapped in order, by Swift's own `map`; what a panic leaves is dropped
-            // by Rust's guard, which no element here has glue for.
             LibraryFunction::ArrayMap => {
                 let (
                     Some(Type::Array { element, .. }),
@@ -161,18 +159,43 @@ impl<'ir> Lowering<'ir, '_> {
                         .module
                         .unsupported(Some(span), "`map` of an array of this type");
                 };
-                if self.module.has_glue(element, span)? || self.module.has_glue(mapped, span)? {
-                    return self.module.unsupported(
-                        Some(span),
-                        "`map` of an array whose elements have a destructor",
-                    );
+                let input_drops = self.module.has_glue(element, span)?;
+                let output_drops = self.module.has_glue(mapped, span)?;
+                if input_drops || output_drops {
+                    let mut values = self.operands(arguments.iter(), out)?;
+                    let owned = self.owned_closures(
+                        &mut values,
+                        arguments,
+                        None,
+                        crate::calls::iterators::owning::Called::ByReference,
+                        span,
+                        out,
+                    )?;
+                    if input_drops {
+                        values.push(self.module.dropping_closure(element, span)?);
+                    } else if output_drops {
+                        values.push(SwiftExpression::Literal(Literal::Nil));
+                    }
+                    if output_drops {
+                        values.push(self.module.dropping_closure(mapped, span)?);
+                    }
+                    let made = SwiftExpression::TypeName(
+                        Runtime::Arrays.ty(vec![self.ty(element, span)?]),
+                    )
+                    .member("map")
+                    .call(values)
+                    .tried();
+                    if owned.is_empty() {
+                        return Some(made);
+                    }
+                    return self.dropping_after_made(made, owned, output, span);
                 }
                 (Called::Method("map"), Panics::May)
             }
             LibraryFunction::ResultIter => {
                 let result = arguments.first()?;
                 let value = self.one(arguments, span, out)?;
-                return self.result_items(value, &result.ty, call, span);
+                return self.result_items(value, &result.ty, false, span, out);
             }
             // A `Cow` of `str` is the `String` it owns or made of what it borrowed, which
             // `into_owned` gives and a `&mut` of which `to_mut` is.
@@ -470,6 +493,7 @@ impl<'ir> Lowering<'ir, '_> {
                 return self.split_end(Split::Last, arguments, span, out);
             }
         };
-        self.runtime_call(called, panics, arguments, span, out)
+        let closures = closure_call(function);
+        self.library_runtime_call(runtime, closures, arguments, output, span, out)
     }
 }

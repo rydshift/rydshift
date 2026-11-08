@@ -3,7 +3,7 @@
 //! from its items and drops, and sets collected from values with destructors.
 
 use std::cmp::Ordering;
-use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, VecDeque};
 use std::hash::{Hash, Hasher};
 use std::hint::black_box;
 
@@ -106,7 +106,9 @@ pub fn main() {
 
 pub fn panic_case_vec_retain_panics() {
     let mut values = noisy(0..5);
-    values.retain(|noisy| {
+    let capture = Noisy(100);
+    values.retain(move |noisy| {
+        let _ = &capture;
         if black_box(noisy.0) == 3 {
             panic!("retained {}", noisy.0);
         }
@@ -117,7 +119,9 @@ pub fn panic_case_vec_retain_panics() {
 
 pub fn panic_case_vec_retain_mut_panics() {
     let mut values = noisy(10..15);
-    values.retain_mut(|noisy| {
+    let capture = Noisy(101);
+    values.retain_mut(move |noisy| {
+        let _ = &capture;
         if black_box(noisy.0) == 13 {
             panic!("retained {}", noisy.0);
         }
@@ -128,7 +132,9 @@ pub fn panic_case_vec_retain_mut_panics() {
 
 pub fn panic_case_vec_dedup_by_panics() {
     let mut values = Vec::from([Noisy(20), Noisy(20), Noisy(21), Noisy(21), Noisy(22)]);
-    values.dedup_by(|later, earlier| {
+    let capture = Noisy(102);
+    values.dedup_by(move |later, earlier| {
+        let _ = &capture;
         if black_box(later.0) == 21 && earlier.0 == 21 {
             panic!("compared {} {}", later.0, earlier.0);
         }
@@ -137,9 +143,39 @@ pub fn panic_case_vec_dedup_by_panics() {
     println!("unreachable {}", values.len());
 }
 
+pub fn panic_case_vec_dedup_by_key_panics() {
+    let mut values = noisy(23..28);
+    let capture = Noisy(103);
+    values.dedup_by_key(move |noisy| {
+        let _ = &capture;
+        if black_box(noisy.0) == 26 {
+            panic!("keyed {}", noisy.0);
+        }
+        Key(noisy.0 / 2)
+    });
+    println!("unreachable {}", values.len());
+}
+
+pub fn panic_case_vec_resize_with_panics() {
+    let mut values = Vec::new();
+    let capture = Noisy(104);
+    let mut made = 0_u8;
+    values.resize_with(2, move || {
+        let _ = &capture;
+        made = made.saturating_add(1);
+        if made == 2 {
+            panic!("resize maker");
+        }
+        Noisy(105)
+    });
+    println!("unreachable {}", values.len());
+}
+
 pub fn panic_case_deque_retain_panics() {
     let mut values: VecDeque<Noisy> = noisy(30..35).into_iter().collect();
-    values.retain(|noisy| {
+    let capture = Noisy(106);
+    values.retain(move |noisy| {
+        let _ = &capture;
         if black_box(noisy.0) == 33 {
             panic!("retained {}", noisy.0);
         }
@@ -150,7 +186,9 @@ pub fn panic_case_deque_retain_panics() {
 
 pub fn panic_case_btree_map_retain_panics() {
     let mut values: BTreeMap<u8, Noisy> = (40..45).map(|key| (key, Noisy(key))).collect();
-    values.retain(|key, _| {
+    let capture = Noisy(107);
+    values.retain(move |key, _| {
+        let _ = &capture;
         if black_box(*key) == 43 {
             panic!("retained {key}");
         }
@@ -161,17 +199,69 @@ pub fn panic_case_btree_map_retain_panics() {
 
 pub fn panic_case_hash_map_retain_panics() {
     let mut values = HashMap::from([(50u8, Noisy(50))]);
-    values.retain(|key, _| black_box(*key) != 50 || panic!("retained {key}"));
+    let capture = Noisy(108);
+    values.retain(move |key, _| {
+        let _ = &capture;
+        black_box(*key) != 50 || panic!("retained {key}")
+    });
     println!("unreachable {}", values.len());
 }
 
 pub fn panic_case_btree_set_retain_panics() {
     let mut values: BTreeSet<Tagged> = (60..65).map(|value| Tagged(value, value)).collect();
-    values.retain(|tagged| {
+    let capture = Noisy(109);
+    values.retain(move |tagged| {
+        let _ = &capture;
         if black_box(tagged.0) == 63 {
             panic!("retained {}", tagged.0);
         }
         tagged.0 % 2 == 0
+    });
+    println!("unreachable {}", values.len());
+}
+
+pub fn panic_case_hash_set_retain_panics() {
+    let mut values: HashSet<Tagged> = (65..70).map(|value| Tagged(value, value)).collect();
+    let capture = Noisy(110);
+    values.retain(move |tagged| {
+        let _ = &capture;
+        if black_box(tagged.0) == 67 {
+            panic!("retained {}", tagged.0);
+        }
+        true
+    });
+    println!("unreachable {}", values.len());
+}
+
+pub fn panic_case_heap_retain_panics() {
+    let mut values: BinaryHeap<Tagged> = (70..75).map(|value| Tagged(value, value)).collect();
+    let capture = Noisy(111);
+    values.retain(move |tagged| {
+        let _ = &capture;
+        if black_box(tagged.0) == 72 {
+            panic!("retained {}", tagged.0);
+        }
+        true
+    });
+    println!("unreachable {}", values.len());
+}
+
+pub fn panic_case_hash_entry_closure_panics() {
+    let mut values = HashMap::<u8, Noisy>::new();
+    let capture = Noisy(112);
+    let _ = values.entry(1).or_insert_with(move || {
+        let _ = &capture;
+        panic!("hash entry maker")
+    });
+    println!("unreachable {}", values.len());
+}
+
+pub fn panic_case_btree_entry_closure_panics() {
+    let mut values = BTreeMap::<u8, Noisy>::new();
+    let capture = Noisy(113);
+    let _ = values.entry(1).or_insert_with_key(move |key| {
+        let _ = &capture;
+        panic!("tree entry maker {key}")
     });
     println!("unreachable {}", values.len());
 }

@@ -413,7 +413,7 @@ fn constant_node(item: &Item, constant: &Constant, bound: &BTreeSet<SymbolId>) -
         ),
         ConstantKind::Const(ConstantRead::Shared | ConstantRead::Copied)
         | ConstantKind::Static { .. }
-        | ConstantKind::ThreadLocal => (NodeKind::Made, named.calls_main),
+        | ConstantKind::ThreadLocal(_) => (NodeKind::Made, named.calls_main),
     };
     Node {
         symbol: constant.symbol,

@@ -4,18 +4,20 @@
 //! forms of its own `max`, `min` and `clamp` that generic code of values with glue asks.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::item::{AssociatedTypeValue, CallerKind, Impl};
+use rydshift_ir::item::{AssociatedTypeValue, CallerKind, Function, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type as RustType};
 
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
+use crate::items::inout::passed_place;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation,
     Requirement, Statement, Type,
 };
+use crate::types::changed_in_place;
 
 /// The methods of `Ord` an impl may write, each with the parameters generic code hands it beside
 /// its receiver, and the form generic code of values with glue asks.
@@ -26,10 +28,13 @@ const CHOICES: [(&str, &[&str], &str); 3] = [
 ];
 
 impl SwiftCodegen<'_> {
-    /// The runtime protocols predate `inout`. Their `MutRef` requirement forwards immediately to
-    /// the impl's `inout` overload, so the Rust method itself and every direct call use a place.
+    /// The runtime protocols predate `inout`. Their requirement forwards immediately to the
+    /// impl's `inout` overload of `rust`, so the Rust method itself and every direct call use a
+    /// place. The requirement takes a `MutRef`, but a runtime object or a slice's window, which
+    /// a `&mut` of one is written as: a copy of it reaches the same place.
     pub(super) fn standard_inout_adapter(
         &self,
+        rust: &Function,
         declared: &Declaration,
     ) -> Option<Declaration> {
         let Declaration::Function(function) = declared else {
@@ -40,17 +45,30 @@ impl SwiftCodegen<'_> {
         }
         let mut adapter = function.clone();
         let mut arguments = Vec::with_capacity(adapter.params.len());
-        for param in &mut adapter.params {
+        let mut copies = Vec::new();
+        for (position, param) in adapter.params.iter_mut().enumerate() {
             let value = Expression::name(&param.name);
+            let value = if !param.inout {
+                value
+            } else if passed_place(rust, position).is_some_and(|pointee| {
+                changed_in_place(pointee) || matches!(pointee, RustType::Slice(_))
+            }) {
+                param.inout = false;
+                let copy = format!("{}_passed", param.name);
+                copies.push(Statement::Var {
+                    name: copy.clone(),
+                    ty: Some(param.ty.clone()),
+                    value: Some(value),
+                });
+                Expression::InOut(Box::new(Expression::name(&copy)))
+            } else {
+                param.ty = Runtime::MutRef.ty(vec![param.ty.clone()]);
+                param.inout = false;
+                Expression::InOut(Box::new(value.member("value")))
+            };
             arguments.push(Argument {
                 label: param.label.clone(),
-                value: if param.inout {
-                    param.ty = Runtime::MutRef.ty(vec![param.ty.clone()]);
-                    param.inout = false;
-                    Expression::InOut(Box::new(value.member("value")))
-                } else {
-                    value
-                },
+                value,
             });
         }
         let called = Expression::Call {
@@ -58,7 +76,8 @@ impl SwiftCodegen<'_> {
             arguments,
         }
         .tried();
-        adapter.body = Some(vec![Statement::Return(Some(called))]);
+        copies.push(Statement::Return(Some(called)));
+        adapter.body = Some(copies);
         Some(Declaration::Function(adapter))
     }
 

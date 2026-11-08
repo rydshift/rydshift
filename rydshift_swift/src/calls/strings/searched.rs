@@ -7,6 +7,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Cloning, Type};
 
 use crate::body::Lowering;
+use crate::calls::iterators::owning::Called;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 /// A method of `str` that searches by a pattern.
@@ -62,6 +63,14 @@ impl Searched {
             Self::TrimMatches => ("trimMatches", Searching::AtOnce),
             Self::TrimStartMatches => ("trimStartMatches", Searching::AtOnce),
             Self::TrimEndMatches => ("trimEndMatches", Searching::AtOnce),
+        }
+    }
+
+    /// Whether the search runs as the iterator it gives is stepped.
+    pub(in crate::calls) fn stepped(self) -> bool {
+        match self.method().1 {
+            Searching::Stepped => true,
+            Searching::AtOnce => false,
         }
     }
 
@@ -171,16 +180,40 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
-    /// `searched` of a call whose arguments are not yet evaluated.
+    /// `searched` of a call whose arguments are not yet evaluated, which gives a value of
+    /// `output`. A closure pattern that owns a value is dropped as the search ends, or held by
+    /// the iterator that searches as it is stepped.
     pub(in crate::calls) fn text_search(
         &mut self,
         searched: Searched,
         arguments: &'ir [Expression],
+        output: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let values = self.operands(arguments.iter(), out)?;
-        self.searched(searched, values, arguments, span)
+        let mut values = self.operands(arguments.iter(), out)?;
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
+        let made = self.searched(searched, values, arguments, span)?;
+        self.patterns_released(made, owned, searched.stepped(), output, span)
+    }
+
+    /// `made`, a search by each closure of `owned`: one an iterator that steps the search holds,
+    /// where `stepped`, and one dropped once the search ends otherwise.
+    pub(in crate::calls) fn patterns_released(
+        &self,
+        made: SwiftExpression,
+        owned: Vec<SwiftExpression>,
+        stepped: bool,
+        output: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        if !stepped {
+            return self.dropping_owned_after_made(made, owned, output, span);
+        }
+        Some(owned.into_iter().fold(made, |made, owning| {
+            made.member("holding").call(vec![owning])
+        }))
     }
 
     /// How a pattern of `ty` is made the runtime's: a `&mut` of a closure, and a pattern of any
