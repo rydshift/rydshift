@@ -6,6 +6,7 @@
     deref_pure_trait,
     async_fn_track_caller,
     closure_track_caller,
+    btree_set_entry,
     stmt_expr_attributes,
     binary_heap_peek_mut_refresh
 )]
@@ -342,6 +343,7 @@ pub mod std_bounds;
 pub mod std_bounds_more;
 pub mod std_coverage;
 pub mod std_durations;
+pub mod std_forwarded_locations;
 pub mod std_objects;
 pub mod sum_drops;
 pub mod sum_wrapped;
@@ -353,6 +355,8 @@ pub mod text_slicing_panics;
 pub mod text_utf8_conversion;
 pub mod thread_local_drops;
 pub mod thread_locals;
+pub mod track_caller_closures;
+pub mod track_caller_values;
 pub mod trait_own_consts;
 pub mod trait_own_layouts;
 pub mod trait_self_bounds;

@@ -43,6 +43,7 @@ impl Lowering<'_, '_> {
         match caller {
             CallerLocation::At(location) => self.panic_location(location, span),
             CallerLocation::Inherited => Some(Expression::name(&self.caller)),
+            CallerLocation::Handed => Some(Expression::name(&self.caller)),
             CallerLocation::Std(site) => Some(std_location(site)),
             CallerLocation::Unlocated { definition } => self.panic_location(definition, span),
         }

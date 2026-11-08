@@ -343,6 +343,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 // A `#[track_caller]` closure is handed its caller's location last.
                 if caller.tracks() {
                     parameters.push(self.caller_param());
+                    let mut trait_caller = self.caller_param();
+                    trait_caller.name = "traitCaller".to_owned();
+                    parameters.push(trait_caller);
                 }
                 let output = self.compile_type(output);
                 let function = if params.iter().any(|param| self.generic_reference(param)) {

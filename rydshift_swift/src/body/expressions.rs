@@ -11,6 +11,7 @@ use super::adts::VariantOf;
 use super::operators::BinaryOperation;
 use super::{Dest, Lowering};
 use crate::calls::indexing::Access;
+use crate::generics::values::TraitFunctionValue;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal as SwiftLiteral, Statement};
 
@@ -134,9 +135,21 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Deref(inner) => self.dereference(inner, span, out),
             ExpressionKind::Function(call) => self.function_value(call, span),
             ExpressionKind::Item(symbol) => self.named_function(*symbol, span),
-            ExpressionKind::TraitFunction { method, proof, own } => {
-                self.trait_function_value(*method, proof, own, &expression.ty, span)
-            }
+            ExpressionKind::TraitFunction {
+                method,
+                proof,
+                own,
+                caller,
+            } => self.trait_function_value(
+                TraitFunctionValue {
+                    method: *method,
+                    proof,
+                    own,
+                    caller: *caller,
+                },
+                &expression.ty,
+                span,
+            ),
             ExpressionKind::Constructor {
                 symbol,
                 variant,
@@ -228,13 +241,6 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Range { start, end } => {
                 let ends = self.operands([start.as_ref(), end.as_ref()].into_iter(), out)?;
                 Some(SwiftExpression::TypeName(self.ty(&expression.ty, span)?).call(ends))
-            }
-            // A struct or enum generic over a closure calls it with no location.
-            ExpressionKind::Adt { .. } if expression.ty.contains_tracked_closure() => {
-                self.module.unsupported(
-                    Some(span),
-                    "a `#[track_caller]` closure held by a struct or an enum",
-                )
             }
             ExpressionKind::Adt {
                 symbol,

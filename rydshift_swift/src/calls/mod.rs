@@ -73,19 +73,6 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = expression.span;
-        // Generic code calls what it is handed with no location, where Rust hands a tracked
-        // closure the location of that call.
-        if arguments
-            .iter()
-            .map(|argument| &argument.ty)
-            .chain(&call.type_arguments)
-            .any(Type::contains_tracked_closure)
-        {
-            return self.module.unsupported(
-                Some(span),
-                "a `#[track_caller]` closure handed to generic code, which Rust hands the location of its own call of it",
-            );
-        }
         // Whether this call handed on its caller's location: each call is judged alone, so a call
         // lowered among its operands neither consumes nor hides this one's.
         let outer = std::mem::replace(&mut self.caller_consumed, false);

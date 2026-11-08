@@ -316,45 +316,4 @@ impl Type {
             | Type::Host(_) => false,
         }
     }
-
-    /// Whether it holds a `#[track_caller]` closure, anywhere in it.
-    pub fn contains_tracked_closure(&self) -> bool {
-        match self {
-            Type::Function {
-                params,
-                output,
-                caller,
-                ..
-            } => {
-                caller.tracks()
-                    || params.iter().any(Type::contains_tracked_closure)
-                    || output.contains_tracked_closure()
-            }
-            Type::Projection { trait_ref, .. } => {
-                trait_ref.self_ty.contains_tracked_closure()
-                    || trait_ref
-                        .arguments
-                        .iter()
-                        .any(Type::contains_tracked_closure)
-            }
-            Type::Reference { pointee, .. } | Type::Slice(pointee) => {
-                pointee.contains_tracked_closure()
-            }
-            Type::Tuple(fields) => fields.iter().any(Type::contains_tracked_closure),
-            Type::Array { element, .. } => element.contains_tracked_closure(),
-            Type::Adt(_, arguments) | Type::Std(_, arguments) => {
-                arguments.iter().any(Type::contains_tracked_closure)
-            }
-            Type::Host(host) => host.arguments().iter().any(Type::contains_tracked_closure),
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::TraitObject(_)
-            | Type::Parameter(_) => false,
-        }
-    }
 }

@@ -4,8 +4,9 @@ use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::call::{MethodArguments, Proof};
 use rydshift_ir::expression::{CallReceiver, Capture, ClosureKind, Expression};
 use rydshift_ir::item::Param;
-use rydshift_ir::symbol::{CallerLocation, LocalId, SpanId, SymbolId};
-use rydshift_ir::types::Type;
+use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::symbol::{CallerLocation, LocalId, SpanId, StdPanicSite, SymbolId};
+use rydshift_ir::types::{Captures, Type};
 
 use super::super::body::Dest;
 use super::super::js::Param as JsParam;
@@ -17,15 +18,27 @@ use super::super::runtime::{FutureMethod, RuntimeType, RuntimeValue};
 use super::super::{TsCodegen, index_number};
 use super::trait_calls::OwnArguments;
 
+/// A method of a trait as a value, and where it reports a panic where it tracks its caller.
+pub(crate) struct TraitFunctionValue<'value> {
+    pub method: SymbolId,
+    pub proof: &'value Proof,
+    pub own: &'value MethodArguments,
+    pub caller: Option<CallerLocation>,
+}
+
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn trait_function(
         &self,
-        method: SymbolId,
-        proof: &Proof,
-        own: &MethodArguments,
+        value: TraitFunctionValue<'_>,
         ty: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
+        let TraitFunctionValue {
+            method,
+            proof,
+            own,
+            caller,
+        } = value;
         let Type::Function { params, output, .. } = ty else {
             return self.rejected(
                 span,
@@ -39,7 +52,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(record) = self.trait_record(proof, span) else {
             return self.js.undefined();
         };
-        let parameters: Vec<_> = params
+        let mut parameters: Vec<_> = params
             .iter()
             .enumerate()
             .map(|(index, ty)| JsParam {
@@ -48,8 +61,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 optional: false,
             })
             .collect();
+        if caller == Some(CallerLocation::Handed) {
+            let mut call_site = self.caller_param();
+            call_site.name = "callSite".to_owned();
+            parameters.push(call_site);
+            parameters.push(self.caller_param());
+        }
         let mut arguments: Vec<_> = parameters
             .iter()
+            .take(params.len())
             .map(|parameter| self.js.ident(&parameter.name))
             .collect();
         arguments.extend(self.method_generic_arguments(
@@ -59,7 +79,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 const_arguments: &own.const_arguments,
                 proofs: &own.proofs,
                 layouts: own.layouts,
-                caller: None,
+                // Where the value's use says a method that tracks its caller reports a panic.
+                caller,
                 type_arguments: &own.type_arguments,
             },
             span,
@@ -250,7 +271,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.call_typed(
                     self.runtime_member(RuntimeValue::Tuple, TraitRecordMember::Clone.as_str()),
                     vec![self.compile_type(&tuple)],
-                    [js.array(records), js.array(drops)],
+                    [
+                        js.array(records),
+                        js.array(drops),
+                        self.std_location(StdPanicSite::Library(LibrarySite::ClosureCloneCapture)),
+                    ],
                 ),
                 TraitMethod::Clone.as_str(),
             ),
@@ -301,7 +326,7 @@ impl<'a> TsCodegen<'_, 'a> {
         callee: &Expression,
         arguments: &[Expression],
         receiver: CallReceiver,
-        caller: Option<CallerLocation>,
+        callers: (Option<CallerLocation>, Option<CallerLocation>),
         output: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
@@ -309,8 +334,13 @@ impl<'a> TsCodegen<'_, 'a> {
         let called = self.compile_expr(callee);
         let arguments: Vec<&Expression> = arguments.iter().collect();
         // A `#[track_caller]` closure is handed the location of its call.
+        let tracked = matches!(callee.ty.peel_references(), Type::Function { caller, captures, .. } if caller.tracks() || *captures == Captures::Unknown)
+            || matches!(callee.ty.peel_references(), Type::Parameter(_));
         let located = |mut values: Vec<JsExpression<'a>>| {
-            values.extend(self.handed_caller(caller, span));
+            if tracked {
+                values.extend(self.handed_caller(callers.0, span));
+                values.extend(self.handed_caller(callers.1, span));
+            }
             values
         };
         if receiver == CallReceiver::Borrowed || !self.needs_drop(&callee.ty) {
@@ -361,6 +391,9 @@ impl<'a> TsCodegen<'_, 'a> {
             .collect();
         if tracks {
             emitted.push(self.caller_param());
+            let mut trait_caller = self.caller_param();
+            trait_caller.name = "traitCaller".to_owned();
+            emitted.push(trait_caller);
         }
         // A `#[track_caller]` async body's caller is where the poll resuming it was called; a
         // closure's is its own.

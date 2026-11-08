@@ -30,13 +30,13 @@ type TupleDrops<T extends TupleValue> = { readonly [K in keyof T]: ((value: T[K]
  * Each part cloned in order. When one panics, the parts already cloned are dropped, the last
  * first, as the operands of a tuple expression are.
  */
-function cloneTuple<T extends TupleValue>(value: T, records: readonly Clone<unknown>[], drops: TupleDrops<T> | undefined): T;
-function cloneTuple(value: TupleValue, records: readonly Clone<unknown>[], drops: PartDrops | undefined): TupleValue {
+function cloneTuple<T extends TupleValue>(value: T, records: readonly Clone<unknown>[], drops: TupleDrops<T> | undefined, site: Location): T;
+function cloneTuple(value: TupleValue, records: readonly Clone<unknown>[], drops: PartDrops | undefined, site: Location): TupleValue {
 	const made: unknown[] = [];
 	try {
 		value.forEach((entry, index) => {
 			const record = records[index];
-			made.push(record === undefined ? entry : record.clone(entry, stdLocations().library.tupleCloneField));
+			made.push(record === undefined ? entry : record.clone(entry, site));
 		});
 	} catch (error) {
 		unwinding(error, () => {
@@ -107,7 +107,7 @@ export function Ord<T extends TupleValue>(records: readonly Ord<unknown>[]): Ord
 
 export function Hash<T extends TupleValue>(records: readonly Hash<unknown>[]): Hash<T> { return { hash: (value, state: Hasher) => { for (let index = 0; index < records.length; index += 1) records[index]?.hash(value[index], state); return undefined; } }; }
 
-export function Clone<T extends TupleValue>(records: readonly Clone<unknown>[], drops?: TupleDrops<T>): Clone<T> { return { clone: (value) => cloneTuple(value, records, drops) }; }
+export function Clone<T extends TupleValue>(records: readonly Clone<unknown>[], drops?: TupleDrops<T>, site: Location = stdLocations().library.tupleCloneField): Clone<T> { return { clone: (value) => cloneTuple(value, records, drops, site) }; }
 
 export function Default<T extends TupleValue>(records: { [K in keyof T]: Default<T[K]> }): Default<T> { return { default: () => defaultTuple(records) }; }
 

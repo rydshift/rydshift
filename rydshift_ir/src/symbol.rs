@@ -71,6 +71,8 @@ pub enum CallerLocation {
     At(PanicLocation),
     /// The caller's of the `#[track_caller]` function the site is in.
     Inherited,
+    /// The location handed to a tracked callable value when it is eventually called.
+    Handed,
     /// A site of the standard library's own, which reports where Rust's does: a check inside the
     /// library that the IR writes in the program, as `NonZero`'s negation calls the integer's.
     Std(StdPanicSite),

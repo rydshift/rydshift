@@ -9,7 +9,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::host::HostCall;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
@@ -383,13 +383,13 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.rejected(span, "rydshift: a function value that is not a function");
         };
         let handed = self.generic_arguments(call, *symbol, span);
-        if handed.is_empty() {
+        if handed.is_empty() && call.caller != Some(CallerLocation::Handed) {
             return self.symbol(*symbol, span);
         }
         let Type::Function { params, output, .. } = ty else {
             return self.rejected(span, "rydshift: function value without a function type");
         };
-        let parameters: Vec<_> = params
+        let mut parameters: Vec<_> = params
             .iter()
             .enumerate()
             .map(|(index, ty)| JsParam {
@@ -398,10 +398,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 optional: false,
             })
             .collect();
+        if call.caller == Some(CallerLocation::Handed) {
+            let mut call_site = self.caller_param();
+            call_site.name = "callSite".to_owned();
+            parameters.push(call_site);
+            parameters.push(self.caller_param());
+        }
         let values: Vec<_> = parameters
             .iter()
+            .take(params.len())
             .map(|parameter| self.js.ident(&parameter.name))
             .chain(handed)
+            .chain(
+                (call.caller == Some(CallerLocation::Handed))
+                    .then(|| self.js.ident(&crate::locations::caller_parameter())),
+            )
             .collect();
         let called = self.js.call_typed(
             self.symbol(*symbol, span),

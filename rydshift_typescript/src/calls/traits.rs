@@ -4,12 +4,15 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::{CollectionsSite, LibrarySite, SlicesSite};
+use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::ordering::TraitRecordMember;
+use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::records::RecordParameter;
+use crate::js::Param as JsParam;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn nested_std_record(
@@ -162,16 +165,46 @@ impl<'a> TsCodegen<'_, 'a> {
                     arguments,
                 ))
             }
-            Type::Array { element, .. } | Type::Slice(element) => self.sequence_record(
+            Type::Array { element, .. } => self.sequence_record(
                 member,
                 records,
                 cloning.then(|| glue(Some(element))).flatten(),
+                cloning.then_some(StdPanicSite::Slices(SlicesSite::ArrayCloneElement)),
+            ),
+            Type::Slice(element) => self.sequence_record(
+                member,
+                records,
+                cloning.then(|| glue(Some(element))).flatten(),
+                cloning.then_some(StdPanicSite::Collections(CollectionsSite::VecCloneElement)),
             ),
             Type::Std(StdType::Vec, arguments) => self.sequence_record(
                 member,
                 records,
                 cloning.then(|| glue(arguments.first())).flatten(),
+                cloning.then_some(StdPanicSite::Collections(CollectionsSite::VecCloneElement)),
             ),
+            Type::Std(StdType::Box, _) if cloning => {
+                let record = records.into_iter().next()?;
+                let value = RecordParameter::Value.as_str();
+                let called = self.js.call(
+                    self.js.member(record, TraitMethod::Clone.as_str()),
+                    [
+                        self.js.ident(value),
+                        self.std_location(StdPanicSite::Library(LibrarySite::BoxCloneValue)),
+                    ],
+                );
+                Some(self.js.object([(
+                    TraitMethod::Clone.as_str().to_string(),
+                    self.js.arrow_expr(
+                        vec![JsParam {
+                            name: value.to_string(),
+                            ty: Some(self.compile_type(ty)),
+                            optional: false,
+                        }],
+                        called,
+                    ),
+                )]))
+            }
             Type::Std(StdType::Box, _) => records.into_iter().next(),
             // The value it holds, whose impls its derived ones are, but for `Debug`.
             Type::Std(StdType::ManuallyDrop, _) if member != TraitRecordMember::Debug => {
@@ -256,10 +289,18 @@ impl<'a> TsCodegen<'_, 'a> {
         member: TraitRecordMember,
         records: Vec<JsExpression<'a>>,
         element_glue: Option<JsExpression<'a>>,
+        clone_site: Option<StdPanicSite>,
     ) -> Option<JsExpression<'a>> {
         let record = records.into_iter().next()?;
         let mut arguments = vec![record];
-        arguments.extend(element_glue);
+        if member == TraitRecordMember::PartialEq {
+            arguments.push(self.std_location(StdPanicSite::Slices(SlicesSite::SliceNeElement)));
+        } else if let Some(site) = clone_site {
+            arguments.push(element_glue.unwrap_or_else(|| self.js.undefined()));
+            arguments.push(self.std_location(site));
+        } else {
+            arguments.extend(element_glue);
+        }
         Some(self.js.call(
             self.runtime_member(RuntimeValue::Vec, member.as_str()),
             arguments,

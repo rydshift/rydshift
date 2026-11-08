@@ -22,9 +22,14 @@ conformance runner holds each panic's header to Rust's.
   `NonZero`'s `into` gives the integer itself, hands its location to nothing.
 - **A `#[track_caller]` function as a value.** Rust reports the method of the `Fn` trait it is
   called through (`ops/function.rs`'s `call`, `call_mut`, `call_once`, std sites), or its
-  definition where it is called through a reification shim. The driver notes each argument a
-  callee takes as a type parameter bounded by an `Fn` trait (`note_called_through`); every other
-  reified value carries its definition location.
+  definition where it is called through a reification shim. A function's value holds nothing,
+  so each use of a local holding one is the function again, made for that use; the driver notes
+  how each is called (`resolve/calls/function_uses.rs`): handed to a type parameter bounded by
+  an `Fn` trait, coerced to a `dyn` of one (borrowed or boxed), or answered as an `impl` of one,
+  through that trait's method; reified, through the definition. A method of a trait as a value
+  carries the same (`ExpressionKind::TraitFunction`'s `caller`). A value stored before generic
+  code calls it takes the location at that later call, so the call can supply the line of the
+  `Fn` method it uses.
 - **A trait's method that an impl tracks.** `TraitMethod::caller` (`RequirementCaller`) says
   whether a call of it hands the location: `Tracked` where the trait declares it
   `#[track_caller]`, `ImplTracked` where only an impl in the trait's own crate does (for a
@@ -38,10 +43,13 @@ conformance runner holds each panic's header to Rust's.
   method what its trait's calls hand, so an impl of another crate's trait whose calls hand none
   cannot be tracked.
 - **A `#[track_caller]` closure.** Its type says it tracks (`Type::Function`'s `caller`), and a
-  call of it (`ExpressionKind::CallValue`'s `caller`) hands the location of the call, which Swift
-  passes as the closure's last parameter. Handed to generic code, Rust hands it the location of
-  that code's own call; made a function pointer or a trait object, its shim hands its
-  definition. The Swift back end refuses those, and a struct or enum that holds one.
+  call of it (`ExpressionKind::CallValue`'s `caller`) hands the location of the call. A callable
+  value carries that and the line of the `Fn` method as trailing parameters, so a tracked closure
+  selects the former and a tracked function item selects the latter. Handed to generic code, Rust hands it the location of
+  that code's own call; made a trait object, its shim hands the function trait method's line.
+  Swift represents a tracked callable with a trailing location while it is stored, and adapts it
+  at generic and existential boundaries. A function-pointer coercion remains refused because
+  rustc itself crashes while compiling it.
 - **A `#[track_caller]` async body.** It reports, at each step, the location the poll that
   resumed it was handed (`ClosureKind::Coroutine`'s `caller`). Every call of `Future::poll`,
   the one `.await` desugars to included, carries one: its own site, or the line of `Pin<P>`'s
@@ -100,6 +108,10 @@ first one loaded (`rydshift_typescript/src/std_locations.rs`). The runtime reads
 `stdLocations().<family>.<site>`, and reading it before the table is set throws. A
 `#[track_caller]` async body reads its caller as `Future.caller()`: the location of the poll
 resuming it, which `poll` records while the body runs.
+
+Runtime records also fix the caller at standard-library forwarding sites. This includes wrapper
+and sequence comparisons and clones, set insertion checks, iterator adapter fields, and each
+variant field selected by `Result`.
 
 ## Holding the table to Rust's
 

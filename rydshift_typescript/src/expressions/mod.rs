@@ -41,7 +41,7 @@ use super::runtime::vec::VecMethod;
 use crate::decisions::IntegerHolding;
 use crate::expressions::construction::binary::OperatorDispatch;
 use access::without_copy;
-use closures::Closure;
+use closures::{Closure, TraitFunctionValue};
 use values::AdtParts;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -122,9 +122,21 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                 }
             }
-            ExpressionKind::TraitFunction { method, proof, own } => {
-                self.trait_function(*method, proof, own, &expression.ty, expression.span)
-            }
+            ExpressionKind::TraitFunction {
+                method,
+                proof,
+                own,
+                caller,
+            } => self.trait_function(
+                TraitFunctionValue {
+                    method: *method,
+                    proof,
+                    own,
+                    caller: *caller,
+                },
+                &expression.ty,
+                expression.span,
+            ),
             ExpressionKind::Unary {
                 op,
                 operand,
@@ -255,11 +267,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 arguments,
                 receiver,
                 caller,
+                trait_caller,
             } => self.call_value(
                 callee,
                 arguments,
                 *receiver,
-                *caller,
+                (*caller, *trait_caller),
                 &expression.ty,
                 expression.span,
             ),

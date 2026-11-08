@@ -43,7 +43,7 @@ fail::swiftui_opaque_unnameable
 fail::swiftui_requirements
 fail::swiftui_view_with_cell
 fail::swiftui_view_with_drop
-fail::track_caller_closure_escapes
+fail::track_caller_closure_function_pointer
 fail::track_caller_dependency_trait
 fail::track_caller_untracked_requirement
 fail::track_caller_value_unlocated
@@ -286,6 +286,7 @@ fixtures::std_cells
 fixtures::std_coverage
 fixtures::std_durations
 fixtures::std_formatters
+fixtures::std_forwarded_locations
 fixtures::std_numerics
 fixtures::std_objects
 fixtures::std_sources
@@ -312,6 +313,8 @@ fixtures::trait_objects
 fixtures::trait_own_consts
 fixtures::trait_own_layouts
 fixtures::trait_self_bounds
+fixtures::track_caller_closures
+fixtures::track_caller_values
 fixtures::traits_generics
 fixtures::try_operator
 fixtures::type_id_traits
@@ -361,6 +364,7 @@ fixtures_islands::island_slices
 fixtures_islands::island_statics
 fixtures_islands::island_structs
 fixtures_islands::island_text
+fixtures_islands::island_thread_locals
 fixtures_islands::island_tuples_arrays
 fixtures_islands::island_wide_integers
 fixtures_islands::runtime_kernels

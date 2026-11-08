@@ -195,7 +195,7 @@ export function PartialEq<T, E>(okRecord: PartialEq<T>, errorRecord: PartialEq<E
 
 export function Ord<T, E>(okRecord: Ord<T>, errorRecord: Ord<E>): Ord<Result<T, E>> { return { cmp: (left, right) => left.ok ? (right.ok ? okRecord.cmp(left.value, right.value) : "Less") : right.ok ? "Greater" : errorRecord.cmp(left.error, right.error) }; }
 
-export function PartialOrd<T, E>(okRecord: PartialOrd<T>, errorRecord: PartialOrd<E>): PartialOrd<Result<T, E>> { return { partialCmp: (left, right) => left.ok ? (right.ok ? okRecord.partialCmp(left.value, right.value) : "Less") : right.ok ? "Greater" : errorRecord.partialCmp(left.error, right.error) }; }
+export function PartialOrd<T, E>(okRecord: PartialOrd<T>, errorRecord: PartialOrd<E>): PartialOrd<Result<T, E>> { return { partialCmp: (left, right) => left.ok ? (right.ok ? okRecord.partialCmp(left.value, right.value, stdLocations().library.resultPartialCmpOk) : "Less") : right.ok ? "Greater" : errorRecord.partialCmp(left.error, right.error, stdLocations().library.resultPartialCmpErr) }; }
 
 export function Debug<T, E>(okRecord: Debug<T>, errorRecord: Debug<E>): Debug<Result<T, E>> { return { fmt: (value, formatter) => { if (value.ok) finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Ok"), value.value, okRecord)); else finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Err"), value.error, errorRecord)); } }; }
 

@@ -102,7 +102,7 @@ export function getOrInsertWith<T>(
   const result = search(self.map, value);
   if (result.found) return keyAt(result.kv);
   const made = producer(value);
-  if (eq !== undefined && !eq.eq(made, value)) {
+  if (eq !== undefined && !eq.eq(made, value, stdLocations().collections.btreeSetGetOrInsertWithEq)) {
     withCleanup(() => panic("new value is not equal"), () => dropValue?.(made));
   }
   insertAtEdge(self.map, result.edge, made, true);

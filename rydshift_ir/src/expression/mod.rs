@@ -145,6 +145,8 @@ pub enum ExpressionKind {
         proof: Box<super::call::Proof>,
         /// What the method is handed for the generics it declares itself.
         own: super::call::MethodArguments,
+        /// Where a method that tracks its caller reports a panic, as the value's use says.
+        caller: Option<CallerLocation>,
     },
     Unary {
         op: UnaryOp,
@@ -190,6 +192,8 @@ pub enum ExpressionKind {
         receiver: CallReceiver,
         /// The location it hands a `#[track_caller]` closure it calls.
         caller: Option<CallerLocation>,
+        /// The location a tracked function item reports when called through an `Fn` trait.
+        trait_caller: Option<CallerLocation>,
     },
     Closure {
         kind: ClosureKind,

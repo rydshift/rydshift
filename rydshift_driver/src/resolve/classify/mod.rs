@@ -14,7 +14,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{LOCAL_CRATE, LocalDefId};
-use rustc_middle::ty::{Ty, TypingEnv};
+use rustc_middle::ty::{Ty, TyKind, TypingEnv};
 use rustc_span::Span;
 use rydshift_ir::backend::IslandMemory;
 use rydshift_ir::island::classification::{
@@ -121,6 +121,25 @@ impl<'tcx> Found<'_, 'tcx> {
         } else {
             Reach::Everywhere
         }
+    }
+
+    /// Whether `def` is the key of a `thread_local!` whose value has a destructor.
+    fn drops_thread_local(&self, def: LocalDefId) -> bool {
+        let tcx = self.resolver.tcx;
+        if !matches!(
+            self.resolver.thread_local_part(def),
+            Some(ThreadLocalPart::Key { .. })
+        ) {
+            return false;
+        }
+        let key = tcx.type_of(def).instantiate_identity().skip_normalization();
+        let TyKind::Adt(_, arguments) = key.kind() else {
+            return false;
+        };
+        arguments
+            .types()
+            .next()
+            .is_some_and(|value| value.needs_drop(tcx, TypingEnv::post_analysis(tcx, def)))
     }
 
     /// Whether `def` is a static that holds state: one that is `mut`, one of each thread, the
@@ -341,6 +360,17 @@ pub fn classify(
             )
         })
         .collect();
+    // Each key of a `thread_local!` whose value has a destructor.
+    let thread_local_drops: BTreeSet<SymbolId> = resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter(|(def, _)| {
+            def.as_local()
+                .is_some_and(|local| found.drops_thread_local(local))
+        })
+        .map(|(_, symbol)| *symbol)
+        .collect();
     // Every item that names one of those, which runs in the island once island code names it.
     let sharing: BTreeSet<SymbolId> = stateful
         .values()
@@ -459,6 +489,7 @@ pub fn classify(
         candidates,
         reach,
         stateful,
+        thread_local_drops,
         records: crosser.records,
         trait_impls: trait_impls(resolver, &handles),
         destructors: destructors(resolver, &handles),

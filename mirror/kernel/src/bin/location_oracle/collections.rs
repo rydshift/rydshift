@@ -147,6 +147,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "btreeMapCloneInternalKey" => Some("collections.btreeMapCloneInternalKey"),
         "btreeMapCloneInternalValue" => Some("collections.btreeMapCloneInternalValue"),
         "btreeSetFromIterLt" => Some("collections.btreeSetFromIterLt"),
+        "btreeSetGetOrInsertWithEq" => Some("collections.btreeSetGetOrInsertWithEq"),
         "hashMapEquivalentKey" => Some("collections.hashMapEquivalentKey"),
         "hashMapEqValue" => Some("collections.hashMapEqValue"),
         "hashMapCloneState" => Some("collections.hashMapCloneState"),
@@ -252,6 +253,12 @@ pub(super) fn record() -> io::Result<()> {
     super::record_caught("btreeSetFromIterLt", || {
         panicking(1, || {
             let _set: BTreeSet<_> = [OracleValue(2), OracleValue(1)].into_iter().collect();
+        });
+    })?;
+    super::record_caught("btreeSetGetOrInsertWithEq", || {
+        let mut set = BTreeSet::new();
+        panicking(1, || {
+            let _value = set.get_or_insert_with(&OracleValue(1), |_| OracleValue(1));
         });
     })?;
     super::record_caught("hashMapEquivalentKey", || {

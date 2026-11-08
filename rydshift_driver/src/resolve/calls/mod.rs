@@ -5,6 +5,7 @@ mod arguments;
 mod caller;
 mod cells;
 mod collection;
+mod function_uses;
 mod held_objects;
 mod impls;
 mod iterator;
@@ -34,10 +35,11 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::special::SpecialCall;
 use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
-use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::symbol::{CallerLocation, StdPanicSite, SymbolId};
 use rydshift_ir::types::Type;
 
-use super::body::BodyResolver;
+use super::body::{BodyResolver, FnTrait};
 use super::host::{AppleItem, HostItem, WebItem};
 use super::layouts::DemandKind;
 use super::paths::std_key;
@@ -54,6 +56,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
                     receiver: CallReceiver::Borrowed,
                     caller: None,
+                    trait_caller: None,
                 },
                 ty: self.ty(thir[id].ty, span),
                 span: self.resolver.span(span),
@@ -71,7 +74,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             } else {
                 CallReceiver::Borrowed
             };
-            return self.call_function_value(id, args, receiver);
+            let through = self
+                .resolver
+                .tcx
+                .trait_of_assoc(*def_id)
+                .and_then(|trait_id| self.fn_trait(trait_id));
+            return self.call_function_value(id, args, receiver, through);
         }
         let site = self.thir_call_site(id, args, fn_span);
         self.call_item(&site, *def_id, generic_args, CallOperands::Thir(args))
@@ -86,9 +94,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         operands: CallOperands<'_>,
     ) -> Expression {
         let span = site.span;
-        if let CallOperands::Thir(args) = &operands {
-            self.note_called_through(def_id, args);
-        }
         let external_path =
             (!self.resolver.is_user(def_id)).then(|| std_key(self.resolver.tcx, def_id));
         let resolved_trait_method = self.resolved_trait_method(def_id, generic_args);
@@ -430,6 +435,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         id: ExprId,
         args: &[ExprId],
         receiver: CallReceiver,
+        through: Option<FnTrait>,
     ) -> Expression {
         let span = self.thir[id].span;
         let (Some(callee), Some(tuple)) = (args.first(), args.get(1)) else {
@@ -439,19 +445,50 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let ExprKind::Tuple { fields } = &self.thir[tuple].kind else {
             return self.unresolved(id, "a closure call with a dynamic argument tuple");
         };
-        // A `#[track_caller]` closure is handed where it is called.
-        let caller = match self.thir[*callee].ty.peel_refs().kind() {
+        // A `#[track_caller]` closure is handed where it is called: as itself, through generic
+        // code or an opaque type; through a `dyn`, by its vtable's shim, which hands the line of
+        // the trait's method. Any other callable takes no location and ignores it.
+        let callee_ty = self.thir[*callee].ty.peel_refs();
+        let held = callee_ty.boxed_ty().unwrap_or(callee_ty);
+        let caller = match held.kind() {
             TyKind::Closure(definition, _) if self.resolver.tracks(*definition) => {
                 Some(self.caller(span))
             }
+            TyKind::FnDef(definition, arguments)
+                if self.requires_caller(*definition, arguments.skip_binder()) =>
+            {
+                through.map(|through| {
+                    CallerLocation::Std(StdPanicSite::Library(match through {
+                        FnTrait::Fn => LibrarySite::FnCall,
+                        FnTrait::FnMut => LibrarySite::FnMutCallMut,
+                        FnTrait::FnOnce => LibrarySite::FnOnceCallOnce,
+                    }))
+                })
+            }
+            TyKind::Param(_) | TyKind::Alias(..) => Some(self.caller(span)),
+            TyKind::Dynamic(..) => through.map(|through| {
+                CallerLocation::Std(StdPanicSite::Library(match through {
+                    FnTrait::Fn => LibrarySite::FnCall,
+                    FnTrait::FnMut => LibrarySite::FnMutCallMut,
+                    FnTrait::FnOnce => LibrarySite::FnOnceCallOnce,
+                }))
+            }),
             _ => None,
         };
+        let trait_caller = through.map(|through| {
+            CallerLocation::Std(StdPanicSite::Library(match through {
+                FnTrait::Fn => LibrarySite::FnCall,
+                FnTrait::FnMut => LibrarySite::FnMutCallMut,
+                FnTrait::FnOnce => LibrarySite::FnOnceCallOnce,
+            }))
+        });
         Expression {
             kind: ExpressionKind::CallValue {
                 callee: Box::new(self.expr(*callee)),
                 arguments: fields.iter().map(|field| self.expr(*field)).collect(),
                 receiver,
                 caller,
+                trait_caller,
             },
             ty: self.ty(self.thir[id].ty, span),
             span: self.resolver.span(span),

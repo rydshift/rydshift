@@ -135,12 +135,21 @@ impl SwiftCodegen<'_> {
     /// The Swift type of a value of the type parameter `erased`.
     pub(crate) fn erased_type(&self, erased: &Erased, span: Option<SpanId>) -> Option<SwiftType> {
         match erased.held {
-            ErasedAs::Function => self.function_type(&erased.params, &erased.output, span),
+            ErasedAs::Function => {
+                let mut function = self.function_type(&erased.params, &erased.output, span)?;
+                if let SwiftType::Function { params, .. } = &mut function {
+                    params.push(Runtime::Location.ty(Vec::new()));
+                    params.push(Runtime::Location.ty(Vec::new()));
+                }
+                Some(function)
+            }
             ErasedAs::Owning => {
                 let mut parts = Vec::new();
                 for param in &erased.params {
                     parts.push(self.swift_type(param, span)?);
                 }
+                parts.push(Runtime::Location.ty(Vec::new()));
+                parts.push(Runtime::Location.ty(Vec::new()));
                 parts.push(self.swift_type(&erased.output, span)?);
                 Some(Runtime::Owning.ty(parts))
             }

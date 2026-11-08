@@ -48,6 +48,8 @@ sites! {
         TakeWhileClone,
         SkipWhileClone,
         RepeatClone,
+        SuccessorsClone,
+        FromFnClone,
         RepeatNInnerCloneElement,
         ScanClone,
         ScanCloneState,

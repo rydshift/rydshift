@@ -22,6 +22,7 @@ pub mod island_slices;
 pub mod island_statics;
 pub mod island_structs;
 pub mod island_text;
+pub mod island_thread_locals;
 pub mod island_tuples_arrays;
 pub mod island_wide_integers;
 pub mod runtime_kernels;

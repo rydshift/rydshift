@@ -6,6 +6,10 @@ use super::RuntimeValue;
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum CloneFunction {
     Array,
+    VecArray,
+    RustArray,
+    OptionArray,
+    VecDequeArray,
     Uncounted,
     Text,
     Record,
@@ -65,6 +69,10 @@ impl CloneFunction {
             Self::Uppercase => RuntimeValue::ToUppercase,
             Self::Remade | Self::Shared => RuntimeValue::Closure,
             Self::Array
+            | Self::VecArray
+            | Self::RustArray
+            | Self::OptionArray
+            | Self::VecDequeArray
             | Self::Uncounted
             | Self::Text
             | Self::Record
@@ -104,6 +112,10 @@ impl CloneFunction {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Array => "cloneArray",
+            Self::VecArray => "cloneVecArray",
+            Self::RustArray => "cloneRustArray",
+            Self::OptionArray => "cloneOptionArray",
+            Self::VecDequeArray => "cloneVecDequeArray",
             Self::Uncounted => "cloneUncounted",
             Self::Text => "cloneText",
             Self::Record => "cloneRecord",

@@ -1,5 +1,12 @@
 //! The locations of panics raised inside Rust's standard library rather than at a tracked caller.
-#![feature(async_fn_track_caller, fmt_helpers_for_derive, iter_advance_by)]
+#![feature(
+    async_fn_track_caller,
+    btree_set_entry,
+    fmt_helpers_for_derive,
+    fn_traits,
+    iter_advance_by,
+    unboxed_closures
+)]
 /// The field of `family` a site records, for a family whose sites each record the field of their
 /// own name.
 macro_rules! same_named_fields {
@@ -453,6 +460,7 @@ fn main() -> io::Result<()> {
     library::record_sites()?;
     for (name, operation) in [
         ("arrayCloneElement", slices::array_clone_element as fn()),
+        ("sliceNeElement", slices::slice_ne_element),
         ("sliceContainsCompare", slices::slice_contains_compare),
         (
             "slicePartialCompareElement",

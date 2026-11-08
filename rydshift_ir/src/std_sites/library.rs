@@ -120,6 +120,8 @@ sites! {
         ResultCloneErr,
         ResultEqOk,
         ResultEqErr,
+        ResultPartialCmpOk,
+        ResultPartialCmpErr,
         DurationMulScalar,
         CellEqValue,
         CellPartialCmpValue,

@@ -3,7 +3,7 @@
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::std_item::iterator_type::{ClonePart, StdIterator};
+use rydshift_ir::std_item::iterator_type::{ClonePart, Owner, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Cloning, Type};
@@ -307,11 +307,17 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::Repeat => (CloneFunction::Repeat, class_arguments),
             StdIterator::RepeatN => (CloneFunction::RepeatN, class_arguments),
             StdIterator::Cloned | StdIterator::Copied => (CloneFunction::Copied, vec![item()]),
-            StdIterator::Empty
-            | StdIterator::Once
-            | StdIterator::Owning(_)
-            | StdIterator::Borrowing(_)
-            | StdIterator::HashDrain => (CloneFunction::Array, vec![item()]),
+            StdIterator::Once | StdIterator::Owning(Owner::Option | Owner::Result) => {
+                (CloneFunction::OptionArray, vec![item()])
+            }
+            StdIterator::Owning(Owner::Vec | Owner::BinaryHeap) => {
+                (CloneFunction::VecArray, vec![item()])
+            }
+            StdIterator::Owning(Owner::Array) => (CloneFunction::RustArray, vec![item()]),
+            StdIterator::Owning(Owner::VecDeque) => (CloneFunction::VecDequeArray, vec![item()]),
+            StdIterator::Empty | StdIterator::Borrowing(_) | StdIterator::HashDrain => {
+                (CloneFunction::Array, vec![item()])
+            }
             StdIterator::BTreeSetRange | StdIterator::StrPieces => {
                 (CloneFunction::Uncounted, vec![item()])
             }

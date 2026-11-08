@@ -80,7 +80,9 @@ island holds it, and every item that names it is set aside with it (`select/shar
 those that translated code reaches and that cannot be an island function is an error, since the
 static would be held twice. A method of a trait's impl that names one is no function translated
 code calls, so the type it is an impl for is set aside with it: its values stay in the island,
-where the method runs, and translated code holds them by handles. A
+where the method runs, and translated code holds them by handles. A thread drops its
+`thread_local!` values in one list, the last made first, so once the island holds one whose value
+has a destructor it holds every such key of the crate, and what names them runs there too. A
 set-aside item is never silently absent otherwise. `usize` and `isize` do not cross while the island's pointers are not as
 wide as the ones the crate was analysed with. A layout query whose answer in the island
 is not the answer of the analysis stops the island's build at the query: both sessions

@@ -313,6 +313,7 @@ impl<'ir> Lowering<'ir, '_> {
         let outer = if tracked {
             let name = self.fresh(CALLER);
             swift_params.push((name.clone(), Runtime::Location.ty(Vec::new())));
+            swift_params.push((self.fresh("trait_caller"), Runtime::Location.ty(Vec::new())));
             Some(std::mem::replace(&mut self.caller, name))
         } else {
             None
@@ -411,7 +412,13 @@ impl<'ir> Lowering<'ir, '_> {
                     params.push((name.clone(), self.ty(&ty, span)?));
                     arguments.push(handed(function, position, SwiftExpression::Name(name)));
                 }
-                arguments.push(self.caller_location(caller, span)?);
+                if caller == rydshift_ir::symbol::CallerLocation::Handed {
+                    params.push((self.fresh("call_site"), Runtime::Location.ty(Vec::new())));
+                    params.push((self.caller.clone(), Runtime::Location.ty(Vec::new())));
+                    arguments.push(SwiftExpression::Name(self.caller.clone()));
+                } else {
+                    arguments.push(self.caller_location(caller, span)?);
+                }
                 Some(SwiftExpression::Closure {
                     params,
                     throws: Some(panics()),

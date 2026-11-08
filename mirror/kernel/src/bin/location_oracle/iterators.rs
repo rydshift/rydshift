@@ -26,7 +26,8 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "takeClone", "skipClone", "enumerateClone", "revClone", "stepByClone", "peekableClone",
         "mapClone", "filterClone", "filterMapClone", "mapWhileClone", "inspectClone",
         "takeWhileClone", "skipWhileClone", "repeatClone", "repeatNInnerCloneElement",
-        "scanClone", "cycleClone", "cycleNewClone", "cycleNextClone", "cycleTryFoldClone",
+        "successorsClone", "fromFnClone", "scanClone", "cycleClone", "cycleNewClone",
+        "cycleNextClone", "cycleTryFoldClone",
         "cycleAdvanceByClone", "clonedItemClone", "clonedOptionClone", "clonedFoldClone",
         "clonedRfoldClone", "clonedTryFoldClone", "repeatNextClone", "repeatNNextClone",
         "iteratorEqItem", "iteratorPartialCmpItem", "peekableNextIfEq", "iteratorCountAdd",
@@ -44,6 +45,43 @@ impl Clone for TrackedClone {
     #[track_caller]
     fn clone(&self) -> Self {
         Self(Rc::new(self.0.as_ref().clone()))
+    }
+}
+
+struct TrackedCallable(Rc<RefCell<u8>>);
+
+impl Clone for TrackedCallable {
+    #[track_caller]
+    fn clone(&self) -> Self {
+        Self(Rc::new(self.0.as_ref().clone()))
+    }
+}
+
+impl FnOnce<()> for TrackedCallable {
+    type Output = Option<()>;
+
+    extern "rust-call" fn call_once(self, _arguments: ()) -> Self::Output {
+        None
+    }
+}
+
+impl FnMut<()> for TrackedCallable {
+    extern "rust-call" fn call_mut(&mut self, _arguments: ()) -> Self::Output {
+        None
+    }
+}
+
+impl<'value> FnOnce<(&'value (),)> for TrackedCallable {
+    type Output = Option<()>;
+
+    extern "rust-call" fn call_once(self, _arguments: (&'value (),)) -> Self::Output {
+        None
+    }
+}
+
+impl<'value> FnMut<(&'value (),)> for TrackedCallable {
+    extern "rust-call" fn call_mut(&mut self, _arguments: (&'value (),)) -> Self::Output {
+        None
     }
 }
 
@@ -208,6 +246,12 @@ fn record_clone_sites() -> io::Result<()> {
     })?;
     record_clone("repeatClone", |cell| {
         std::iter::repeat(TrackedClone(Rc::clone(cell)))
+    })?;
+    record_clone("successorsClone", |cell| {
+        std::iter::successors(Some(()), TrackedCallable(Rc::clone(cell)))
+    })?;
+    record_clone("fromFnClone", |cell| {
+        std::iter::from_fn(TrackedCallable(Rc::clone(cell)))
     })?;
     record_clone("repeatNInnerCloneElement", |cell| {
         std::iter::repeat_n(TrackedClone(Rc::clone(cell)), 1)

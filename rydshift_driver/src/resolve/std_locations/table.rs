@@ -540,6 +540,11 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Collections(CollectionsSite::BtreeSetFromIterLt) => {
             (File::Library("library/core/src/ops/function.rs"), 166, 5)
         }
+        StdPanicSite::Collections(CollectionsSite::BtreeSetGetOrInsertWithEq) => (
+            File::Library("library/alloc/src/collections/btree/map.rs"),
+            357,
+            25,
+        ),
         StdPanicSite::Collections(CollectionsSite::HashMapEquivalentKey) => {
             (File::Library("library/core/src/cmp.rs"), 2431, 13)
         }
@@ -652,6 +657,16 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Iterators(IteratorsSite::RepeatClone) => (
             File::Library("library/core/src/iter/sources/repeat.rs"),
             71,
+            10,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::SuccessorsClone) => (
+            File::Library("library/core/src/iter/sources/successors.rs"),
+            40,
+            10,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::FromFnClone) => (
+            File::Library("library/core/src/iter/sources/from_fn.rs"),
+            59,
             10,
         ),
         StdPanicSite::Iterators(IteratorsSite::RepeatNInnerCloneElement) => (
@@ -1045,6 +1060,12 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Library(LibrarySite::ResultEqErr) => {
             (File::Library("library/core/src/cmp.rs"), 2431, 13)
         }
+        StdPanicSite::Library(LibrarySite::ResultPartialCmpOk) => {
+            (File::Library("library/core/src/result.rs"), 554, 27)
+        }
+        StdPanicSite::Library(LibrarySite::ResultPartialCmpErr) => {
+            (File::Library("library/core/src/result.rs"), 554, 27)
+        }
         StdPanicSite::Library(LibrarySite::DurationMulScalar) => {
             (File::Library("library/core/src/time.rs"), 1385, 31)
         }
@@ -1272,6 +1293,9 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         }
         StdPanicSite::Slices(SlicesSite::ArrayCloneElement) => {
             (File::Library("library/core/src/array/mod.rs"), 486, 21)
+        }
+        StdPanicSite::Slices(SlicesSite::SliceNeElement) => {
+            (File::Library("library/core/src/slice/cmp.rs"), 123, 25)
         }
         StdPanicSite::Slices(SlicesSite::SliceContainsCompare) => {
             (File::Library("library/core/src/cell.rs"), 1482, 15)

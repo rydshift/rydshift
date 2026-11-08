@@ -8,7 +8,7 @@ pub(in crate::resolve) mod proofs;
 mod temporaries;
 
 use rustc_ast::ByRef;
-use rustc_data_structures::fx::FxHashMap;
+use rustc_data_structures::fx::{FxHashMap, FxHashSet};
 use rustc_hir::def_id::DefId;
 use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::middle::region;
@@ -41,13 +41,14 @@ pub struct BodyResolver<'r, 'tcx> {
     pub(super) temporary_scopes: FxHashMap<region::Scope, ScopeId>,
     /// The parts of enclosing locals that this closure body, or one it is in, took by value.
     pub(in crate::resolve) captured_places: Vec<CapturedPlace>,
-    /// Each function value handed where a bound by an `Fn` trait takes it, by the trait it is
-    /// called through: what a `#[track_caller]` function as a value reports.
-    pub(in crate::resolve) called_through: FxHashMap<ExprId, FnTrait>,
+    /// Each function value reified to a function pointer, whose shim reports the definition.
+    pub(in crate::resolve) reified: FxHashSet<ExprId>,
+    /// Each place an assignment writes, which stays the place it names.
+    pub(in crate::resolve) assigned: FxHashSet<ExprId>,
 }
 
 /// The trait of the `Fn` family a function value is called through.
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 pub(in crate::resolve) enum FnTrait {
     Fn,
     FnMut,
@@ -90,7 +91,8 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             next_target: 0,
             temporary_scopes: FxHashMap::default(),
             captured_places: Vec::new(),
-            called_through: FxHashMap::default(),
+            reified: FxHashSet::default(),
+            assigned: FxHashSet::default(),
         }
     }
 

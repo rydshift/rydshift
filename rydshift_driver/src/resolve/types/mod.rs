@@ -222,6 +222,13 @@ impl<'tcx> Resolver<'tcx> {
                 let signature = self
                     .tcx
                     .instantiate_bound_regions_with_erased(ty.fn_sig(self.tcx));
+                let caller = if let TyKind::FnDef(definition, ..) = ty.kind()
+                    && self.tracks(*definition)
+                {
+                    CallerTracking::Tracked
+                } else {
+                    CallerTracking::Own
+                };
                 Type::Function {
                     params: signature
                         .inputs()
@@ -231,7 +238,7 @@ impl<'tcx> Resolver<'tcx> {
                     output: Box::new(self.resolve_type(signature.output(), span)),
                     captures: Captures::None,
                     cloning: Cloning::Shares,
-                    caller: CallerTracking::Own,
+                    caller,
                 }
             }
             TyKind::Closure(definition, closure_args) => {

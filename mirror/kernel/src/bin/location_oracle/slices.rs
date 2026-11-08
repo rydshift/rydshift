@@ -5,6 +5,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "sortOrderViolation" => Some("slices.sortOrderViolation"),
         "sliceRotateLeft" => Some("slices.rotateLeft"),
         "arrayCloneElement" => Some("slices.arrayCloneElement"),
+        "sliceNeElement" => Some("slices.sliceNeElement"),
         "sliceContainsCompare" => Some("slices.sliceContainsCompare"),
         "slicePartialCompareElement" => Some("slices.slicePartialCompareElement"),
         "sliceIsSortedCompare" => Some("slices.sliceIsSortedCompare"),
@@ -26,6 +27,31 @@ pub(super) fn array_clone_element() {
     let values = [std::cell::RefCell::new(0_u8)];
     let _borrow = values.first().map(std::cell::RefCell::borrow_mut);
     let _cloned = values.clone();
+}
+
+struct SliceEqProbe(std::cell::RefCell<u8>);
+
+impl PartialEq for SliceEqProbe {
+    fn eq(&self, other: &Self) -> bool {
+        self.0 == other.0
+    }
+
+    #[expect(
+        clippy::partialeq_ne_impl,
+        reason = "the oracle locates a tracked override of PartialEq::ne"
+    )]
+    #[track_caller]
+    fn ne(&self, other: &Self) -> bool {
+        let _borrow = self.0.borrow_mut();
+        self.0 != other.0
+    }
+}
+
+pub(super) fn slice_ne_element() {
+    let values = [SliceEqProbe(std::cell::RefCell::new(0_u8))];
+    let other = [SliceEqProbe(std::cell::RefCell::new(0_u8))];
+    let _borrow = values.first().map(|value| value.0.borrow_mut());
+    let _equal = values.as_slice() == other.as_slice();
 }
 
 pub(super) fn slice_contains_compare() {

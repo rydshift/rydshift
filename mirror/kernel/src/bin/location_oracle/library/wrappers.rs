@@ -153,6 +153,12 @@ pub(super) fn wrapper_sites() -> io::Result<()> {
     site("resultEqErr", 2, 1, || {
         let _value = Result::<Probe, Probe>::Err(Probe(0)) == Err(Probe(0));
     })?;
+    site("resultPartialCmpOk", 3, 1, || {
+        let _value = Result::<Probe, Probe>::Ok(Probe(0)).partial_cmp(&Ok(Probe(0)));
+    })?;
+    site("resultPartialCmpErr", 3, 1, || {
+        let _value = Result::<Probe, Probe>::Err(Probe(0)).partial_cmp(&Err(Probe(0)));
+    })?;
     site("durationMulScalar", 0, 1, || {
         let _value = u32::MAX * Duration::MAX;
     })?;

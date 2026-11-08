@@ -12,7 +12,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
-use super::callables::owning_params;
+use super::callables::{ErasedOf, erased, owning_params};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, owning_of, panics};
@@ -145,8 +145,9 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
+        let erased = erased(callee.own, ErasedOf::Function);
         let owning = owning_params(callee.own);
-        if owning.is_empty() {
+        if erased.is_empty() {
             return Some(());
         }
         let params: Vec<GenericParam> = callee
@@ -164,6 +165,12 @@ impl<'ir> Lowering<'ir, '_> {
         for ((value, argument), declared) in
             values.iter_mut().zip(argument_types).zip(&callee.params)
         {
+            if let Type::Parameter(param) = &**declared
+                && erased.iter().any(|callable| callable.param == *param)
+                && !matches!(argument.peel_references(), Type::Function { caller, .. } if caller.tracks())
+            {
+                *value = self.located_callable(value.clone(), argument, span, out)?;
+            }
             *value = match &**declared {
                 Type::Parameter(param) if owning.contains(param) => {
                     self.owning_moved_in(value.clone(), argument, span, out)?
@@ -207,6 +214,69 @@ impl<'ir> Lowering<'ir, '_> {
             return self.refuse_held_otherwise(span);
         }
         Some(())
+    }
+
+    /// An ordinary callable as the caller-taking value generic code uses. The extra location is
+    /// ignored, so the ordinary closure itself keeps its native calling convention.
+    fn located_callable(
+        &mut self,
+        value: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let Some((params, output)) = self.module.called_signature(ty) else {
+            return self
+                .module
+                .unsupported(Some(span), "this value handed to generic code as a closure");
+        };
+        let target = if self.settled(&value) {
+            value
+        } else {
+            self.spill(value, out)
+        };
+        let mut taken = Vec::new();
+        for param in &params {
+            taken.push((self.fresh("argument"), self.ty(param, span)?));
+        }
+        taken.push((self.fresh("caller"), Runtime::Location.ty(Vec::new())));
+        taken.push((self.fresh("trait_caller"), Runtime::Location.ty(Vec::new())));
+        let arguments = taken
+            .iter()
+            .take(params.len())
+            .map(|(name, _)| SwiftExpression::Name(name.clone()))
+            .collect();
+        let called = if self.module.is_owning(ty) {
+            target.clone().member("call").call(arguments).tried()
+        } else {
+            target.clone().call(arguments).tried()
+        };
+        let function = SwiftExpression::Closure {
+            params: taken,
+            throws: Some(panics()),
+            output: self.ty(&output, span)?,
+            body: vec![Statement::Return(Some(called))],
+        };
+        if !self.module.is_owning(ty) {
+            return Some(function);
+        }
+        Some(Runtime::Owning.value().call_with(vec![
+            Argument {
+                label: None,
+                value: function,
+            },
+            Argument {
+                label: Some("drop".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: Some(panics()),
+                    output: SwiftType::unit(),
+                    body: vec![Statement::Expression(
+                        target.member("drop").call(Vec::new()).tried(),
+                    )],
+                },
+            },
+        ]))
     }
 
     fn refuse_held_otherwise<T>(&self, span: SpanId) -> Option<T> {

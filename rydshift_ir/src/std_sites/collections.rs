@@ -20,6 +20,7 @@ sites! {
         BtreeMapCloneInternalKey,
         BtreeMapCloneInternalValue,
         BtreeSetFromIterLt,
+        BtreeSetGetOrInsertWithEq,
         HashMapEquivalentKey,
         HashMapEqValue,
         HashMapCloneState,

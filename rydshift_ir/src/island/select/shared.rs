@@ -11,9 +11,17 @@ use crate::symbol::{SymbolId, SymbolTable};
 /// names one: such a static is one value of the program, which the island holds once island
 /// code names it, so whatever else names it runs in the island too. A method of a trait's impl
 /// is no function translated code calls, so the type it is an impl for is set aside with it:
-/// its values stay in the island, where the method runs.
+/// its values stay in the island, where the method runs. A thread drops its `thread_local!`
+/// values in one list, so once the island holds one that has a destructor it holds them all.
 pub(super) fn share_state(classification: &Classification, set_aside: &mut BTreeSet<SymbolId>) {
     loop {
+        if classification
+            .thread_local_drops
+            .iter()
+            .any(|key| set_aside.contains(key))
+        {
+            set_aside.extend(classification.thread_local_drops.iter().copied());
+        }
         let sharing: Vec<SymbolId> = classification
             .stateful
             .iter()

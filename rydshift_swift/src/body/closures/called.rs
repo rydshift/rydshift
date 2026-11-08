@@ -26,6 +26,7 @@ impl<'ir> Lowering<'ir, '_> {
             arguments,
             receiver,
             caller,
+            trait_caller,
         } = &expression.kind
         else {
             self.module.error(
@@ -82,9 +83,9 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let mut arguments: Vec<SwiftExpression> = values.collect();
         // A `#[track_caller]` closure is handed where it is called.
-        if let Type::Function { caller: kind, .. } = called.ty.peel_references()
-            && kind.tracks()
-        {
+        let located = matches!(called.ty.peel_references(), Type::Function { caller, .. } if caller.tracks())
+            || matches!(called.ty.peel_references(), Type::Parameter(param) if self.module.is_erased(param));
+        if located {
             let Some(caller) = *caller else {
                 self.module.error(
                     span,
@@ -93,6 +94,14 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             };
             arguments.push(self.caller_location(caller, span)?);
+            let Some(trait_caller) = *trait_caller else {
+                self.module.error(
+                    span,
+                    "rydshift: a tracked callable without its function-trait location",
+                );
+                return None;
+            };
+            arguments.push(self.caller_location(trait_caller, span)?);
         } else {
             self.caller_consumed |= caller.is_some();
         }

@@ -176,7 +176,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .fn_trait_kind_from_def_id(principal.def_id)
             .is_some()
         {
-            return CoercionKind::FunctionTraitObject;
+            let Some(trait_id) = StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id))
+            else {
+                self.resolver.error(
+                    span,
+                    "rydshift: function trait object has no function trait",
+                );
+                return CoercionKind::Unsize;
+            };
+            return CoercionKind::FunctionTraitObject { trait_id };
         }
         let iterating = |trait_id| {
             matches!(

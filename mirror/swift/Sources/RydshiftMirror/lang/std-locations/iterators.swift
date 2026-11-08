@@ -49,6 +49,8 @@ public struct IteratorsLocations: Sendable {
     public let takeWhileClone: Location
     public let skipWhileClone: Location
     public let repeatClone: Location
+    public let successorsClone: Location
+    public let fromFnClone: Location
     public let repeatNInnerCloneElement: Location
     public let scanClone: Location
     public let scanCloneState: Location
@@ -146,6 +148,8 @@ public struct IteratorsLocations: Sendable {
         takeWhileClone: Location,
         skipWhileClone: Location,
         repeatClone: Location,
+        successorsClone: Location,
+        fromFnClone: Location,
         repeatNInnerCloneElement: Location,
         scanClone: Location,
         scanCloneState: Location,
@@ -242,6 +246,8 @@ public struct IteratorsLocations: Sendable {
         self.takeWhileClone = takeWhileClone
         self.skipWhileClone = skipWhileClone
         self.repeatClone = repeatClone
+        self.successorsClone = successorsClone
+        self.fromFnClone = fromFnClone
         self.repeatNInnerCloneElement = repeatNInnerCloneElement
         self.scanClone = scanClone
         self.scanCloneState = scanCloneState

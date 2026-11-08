@@ -17,6 +17,7 @@ import { writeLengthPrefix as writeLengthPrefixHasher } from "../hash/hash.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { layoutOf, made } from "./capacity.ts";
+import type { Location } from "../lang/location.ts";
 
 function lexCmp<T>(
   left: readonly T[],
@@ -41,11 +42,16 @@ export function map<T, U>(values: readonly T[], mapper: (value: T) => U): U[] {
   return values.map(mapper);
 }
 
-export function PartialEq<T, U = T>(element: PartialEq<T, U>): PartialEq<T[], U[]> {
+export function PartialEq<T, U = T>(element: PartialEq<T, U>, site: Location = stdLocations().slices.sliceNeElement): PartialEq<T[], U[]> {
   return {
     eq: (left, right) =>
       left.length === right.length &&
-      left.every((value, index) => element.eq(value, checked(right, index))),
+      !left.some((value, index) => {
+        const other = checked(right, index);
+        return element.ne === undefined
+          ? !element.eq(value, other, stdLocations().library.partialEqNeEq)
+          : element.ne(value, other, site);
+      }),
   };
 }
 
@@ -87,9 +93,9 @@ export function Hash<T>(element: Hash<T>): Hash<T[]> {
 
 /** Each element cloned in order; a clone that panics drops the clones already made. */
 /** A clone has room for exactly what it holds, as `to_vec` makes it. */
-export function Clone<T>(element: Clone<T>, dropElement?: (value: T) => void): Clone<T[]> {
+export function Clone<T>(element: Clone<T>, dropElement?: (value: T) => void, site: Location = stdLocations().collections.vecCloneElement): Clone<T[]> {
   return {
-    clone: (values) => made(cloneEach(values, (value) => element.clone(value), dropElement), layoutOf(values)),
+    clone: (values) => made(cloneEach(values, (value) => element.clone(value, site), dropElement), layoutOf(values)),
   };
 }
 

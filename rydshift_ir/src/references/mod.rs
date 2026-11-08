@@ -409,7 +409,7 @@ fn coercion_symbols(kind: &CoercionKind, symbols: &mut dyn References) {
         | CoercionKind::ReifyFunctionPointer
         | CoercionKind::ClosureFunctionPointer
         | CoercionKind::UnsafeFunctionPointer
-        | CoercionKind::FunctionTraitObject => {}
+        | CoercionKind::FunctionTraitObject { .. } => {}
     }
 }
 

@@ -22,8 +22,8 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(try hinted(Elements<Int32>([1, 2, 3], .coercible).filter { (_: Int32) in true }) == [0, 3])
     #expect(try hinted(Elements<Int32>([1, 2, 3], .coercible).take(2)) == [2, 2])
     #expect(try hinted(Elements<Int32>([1, 2, 3], .coercible).skip(5)) == [0, 0])
-    #expect(try hinted(Elements<Int32>([1, 2, 3, 4, 5], .coercible).stepBy(2)) == [3, 3])
-    #expect(try hinted(RustRange<Int32>(0, 10).zip(Elements<Int32>([1, 2], .coercible))) == [2, 2])
+    #expect(hinted(Elements<Int32>([1, 2, 3, 4, 5], .coercible).stepBy(2)) == [3, 3])
+    #expect(hinted(RustRange<Int32>(0, 10).zip(Elements<Int32>([1, 2], .coercible))) == [2, 2])
     #expect(try hinted(Chars(Str("héllo"))) == [2, 6])
     #expect(try hinted(RustRangeInclusive<UInt8>(0, 255)) == [256, 256])
     #expect(try hinted(RustRange<UInt64>(0, UInt64.max)) == [Swift.UInt(UInt64.max), Swift.UInt(UInt64.max)])
@@ -71,7 +71,7 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(back?.0 == 2 && back?.1 == 9)
     #expect(try taken(Elements<Int32>([1, 2, 3, 4, 5], .coercible).take(3).rev()) == [3, 2, 1])
     #expect(try taken(Elements<Int32>([1, 2, 3, 4, 5], .coercible).skip(2).rev()) == [5, 4, 3])
-    #expect(try taken(Elements<Int32>([1, 2, 3, 4, 5, 6], .coercible).stepBy(4).rev()) == [5, 1])
+    #expect(taken(Elements<Int32>([1, 2, 3, 4, 5, 6], .coercible).stepBy(4).rev()) == [5, 1])
     #expect(try taken(Chars(Str("aé€😀")).rev()) == ["😀", "€", "é", "a"])
 }
 

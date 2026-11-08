@@ -202,7 +202,7 @@ pub(super) fn residual_type<'tcx>(thir: &Thir<'tcx>, arms: &[ArmId]) -> Option<T
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// A constructor of a standard enum named as a function, `Some` in `map(Some)`: a closure
     /// that takes the fields and constructs the value.
-    pub(super) fn constructor_function(
+    pub(in crate::resolve) fn constructor_function(
         &mut self,
         path: &str,
         function: Ty<'tcx>,

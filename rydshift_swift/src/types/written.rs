@@ -422,6 +422,7 @@ impl SwiftCodegen<'_> {
                 let mut parts = self.swift_types(params, span)?;
                 if caller.tracks() {
                     parts.push(Runtime::Location.ty(Vec::new()));
+                    parts.push(Runtime::Location.ty(Vec::new()));
                 }
                 parts.push(self.swift_type(output, span)?);
                 Runtime::Owning.ty(parts)
@@ -436,6 +437,7 @@ impl SwiftCodegen<'_> {
                 if caller.tracks()
                     && let SwiftType::Function { params, .. } = &mut function
                 {
+                    params.push(Runtime::Location.ty(Vec::new()));
                     params.push(Runtime::Location.ty(Vec::new()));
                 }
                 function

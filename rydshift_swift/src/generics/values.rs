@@ -8,7 +8,7 @@ use std::borrow::Cow;
 use rydshift_ir::call::{Call, MethodArguments, Proof, ProofSource, TraitId};
 use rydshift_ir::generics::GenericParam;
 use rydshift_ir::item::CallerKind;
-use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::callables::owning_params;
@@ -20,6 +20,14 @@ use crate::items::inout::handed;
 use crate::runtime::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{changed_in_place, substituted};
+
+/// A method of a trait as a value, and where it reports a panic where it tracks its caller.
+pub(crate) struct TraitFunctionValue<'ir> {
+    pub method: SymbolId,
+    pub proof: &'ir Proof,
+    pub own: &'ir MethodArguments,
+    pub caller: Option<CallerLocation>,
+}
 
 impl<'ir> Lowering<'ir, '_> {
     /// The generic function `symbol`, of a module or of a type's own impl, as a value at what
@@ -153,7 +161,19 @@ impl<'ir> Lowering<'ir, '_> {
             span,
         )?);
         if let Some(caller) = call.caller {
-            values.push(self.caller_location(caller, span)?);
+            if caller == CallerLocation::Handed {
+                taken.push((
+                    self.fresh("call_site"),
+                    crate::runtime::Runtime::Location.ty(Vec::new()),
+                ));
+                taken.push((
+                    self.caller.clone(),
+                    crate::runtime::Runtime::Location.ty(Vec::new()),
+                ));
+                values.push(SwiftExpression::Name(self.caller.clone()));
+            } else {
+                values.push(self.caller_location(caller, span)?);
+            }
         }
         let output = substituted(&function.output, &params, &call.type_arguments);
         body.push(Statement::Return(Some(callee.call(values).tried())));
@@ -172,12 +192,16 @@ impl<'ir> Lowering<'ir, '_> {
     /// drops of its own type parameters at what `own` names them.
     pub(crate) fn trait_function_value(
         &mut self,
-        method: SymbolId,
-        proof: &Proof,
-        own: &'ir MethodArguments,
+        value: TraitFunctionValue<'ir>,
         ty: &Type,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        let TraitFunctionValue {
+            method,
+            proof,
+            own,
+            caller,
+        } = value;
         let Some(declared) = self.module.context.index.trait_method(method) else {
             self.module.error(
                 span,
@@ -303,8 +327,24 @@ impl<'ir> Lowering<'ir, '_> {
             own.type_arguments.get(held..).unwrap_or_default(),
             span,
         )?);
+        // An impl that tracks its caller is handed where the value's use says it reports a
+        // panic, and its definition, as Rust's shim reports it, where nothing says.
         if let Some(definition) = definition {
-            arguments.push(self.panic_location(definition, span)?);
+            arguments.push(match caller {
+                Some(CallerLocation::Handed) => {
+                    taken.push((
+                        self.fresh("call_site"),
+                        crate::runtime::Runtime::Location.ty(Vec::new()),
+                    ));
+                    taken.push((
+                        self.caller.clone(),
+                        crate::runtime::Runtime::Location.ty(Vec::new()),
+                    ));
+                    SwiftExpression::Name(self.caller.clone())
+                }
+                Some(caller) => self.caller_location(caller, span)?,
+                None => self.panic_location(definition, span)?,
+            });
         }
         body.push(Statement::Return(Some(member.call(arguments).tried())));
         Some(SwiftExpression::Closure {

@@ -42,6 +42,9 @@ pub struct Classification {
     pub reach: BTreeMap<SymbolId, Reach>,
     /// Each static that holds state, and what names it.
     pub stateful: BTreeMap<SymbolId, BTreeSet<Owner>>,
+    /// Each `thread_local!` key whose value has a destructor: a thread drops them in one list,
+    /// in the reverse of the order it made them.
+    pub thread_local_drops: BTreeSet<SymbolId>,
     /// The structs and enums of the crate that a candidate's values are made of.
     pub records: BTreeMap<SymbolId, Record>,
     /// Each struct, enum and union of the crate that has a need: what it is when its values

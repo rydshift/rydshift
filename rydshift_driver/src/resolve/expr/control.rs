@@ -84,10 +84,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 self.labelled_block(*block, ty, self.resolver.span(span))
             }
             ExprKind::Block { block } => ExpressionKind::Block(self.block(*block)),
-            ExprKind::Assign { lhs, rhs } => ExpressionKind::Assign {
-                target: Box::new(self.expr(*lhs)),
-                value: Box::new(self.expr(*rhs)),
-            },
+            ExprKind::Assign { lhs, rhs } => {
+                let written = self.strip_scopes(*lhs);
+                self.assigned.insert(written);
+                ExpressionKind::Assign {
+                    target: Box::new(self.expr(*lhs)),
+                    value: Box::new(self.expr(*rhs)),
+                }
+            }
             ExprKind::AssignOp { op, lhs, rhs } => match binary_op(BinOp::from(*op)) {
                 Some(op) => ExpressionKind::AssignOp {
                     op,

@@ -17,6 +17,7 @@ use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::operator::{BinaryOp, LogicalOp, UnaryOp};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::constant::StdConstant;
+use rydshift_ir::types::Type;
 
 use super::body::BodyResolver;
 use super::classify::scan::static_mut_place;
@@ -147,87 +148,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     }
                 }
             }
-            ExprKind::ZstLiteral { .. } => match expr.ty.kind() {
-                TyKind::FnDef(def_id, arguments) if self.resolver.is_user(*def_id) => {
-                    match self.resolver.symbol_of(*def_id) {
-                        // A method of a trait is the method of the impl its arguments select.
-                        Some(symbol)
-                            if let Some(trait_def) = self.resolver.tcx.trait_of_assoc(*def_id) =>
-                        {
-                            let arguments = arguments.skip_binder();
-                            ExpressionKind::TraitFunction {
-                                method: symbol,
-                                proof: Box::new(self.selected_proof(
-                                    RustTraitRef::from_assoc(
-                                        self.resolver.tcx,
-                                        trait_def,
-                                        arguments,
-                                    ),
-                                    span,
-                                )),
-                                own: self.method_arguments(*def_id, arguments, span),
-                            }
-                        }
-                        // A generic function carries the arguments that choose what it is
-                        // handed: its dictionaries and the drop glue of its type arguments.
-                        Some(symbol)
-                            if arguments
-                                .skip_binder()
-                                .non_erasable_generics()
-                                .next()
-                                .is_some() =>
-                        {
-                            let arguments = arguments.skip_binder();
-                            ExpressionKind::Function(
-                                self.reified_function_call(id, symbol, *def_id, arguments, span),
-                            )
-                        }
-                        Some(symbol) if self.requires_caller(*def_id, arguments.skip_binder()) => {
-                            ExpressionKind::Function(self.reified_function_call(
-                                id,
-                                symbol,
-                                *def_id,
-                                arguments.skip_binder(),
-                                span,
-                            ))
-                        }
-                        Some(symbol) => ExpressionKind::Item(symbol),
-                        None => {
-                            let signature = self
-                                .resolver
-                                .tcx
-                                .fn_sig(*def_id)
-                                .instantiate_identity()
-                                .skip_binder();
-                            let TyKind::Adt(adt, _) = signature.output().kind() else {
-                                return self.unresolved(id, "a local function value");
-                            };
-                            let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
-                                return self.unresolved(id, "a local constructor value");
-                            };
-                            ExpressionKind::Constructor {
-                                symbol,
-                                variant: adt.variant_index_with_ctor_id(*def_id).as_usize(),
-                                destructor: self.destructor_proofs(
-                                    adt.did(),
-                                    arguments.skip_binder(),
-                                    span,
-                                ),
-                            }
-                        }
-                    }
-                }
-                // A constructor of the standard library's builds its value; any other function
-                // is a closure that calls it.
-                TyKind::FnDef(def_id, arguments) if !self.resolver.is_user(*def_id) => {
-                    let path = super::paths::std_key(self.resolver.tcx, *def_id);
-                    match self.constructor_function(&path, expr.ty, span) {
-                        Some(constructor) => constructor,
-                        None => self.function_value(id, *def_id, arguments.skip_binder()),
-                    }
-                }
-                _ => return self.unresolved(id, "this zero-sized value"),
-            },
+            ExprKind::ZstLiteral { .. } => self.function_item(id, expr.ty, span),
+            // A function a local holds is the function again, made for this use.
+            ExprKind::VarRef { .. } | ExprKind::UpvarRef { .. }
+                if self.tracked_function(expr.ty) && !self.assigned.contains(&id) =>
+            {
+                self.function_item(id, expr.ty, span)
+            }
             ExprKind::VarRef { id: var } => match self.local(*var) {
                 Some(local) => ExpressionKind::Local(local),
                 None => return self.unresolved(id, "a variable bound by an unresolved pattern"),
@@ -273,22 +200,40 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 {
                     return self.expr(*source);
                 }
-                PointerCoercion::Unsize if contains_dynamic(expr.ty) => ExpressionKind::Coerce {
-                    kind: self.trait_object_coercion(thir[*source].ty, expr.ty, span),
-                    operand: Box::new(self.expr(*source)),
-                },
+                PointerCoercion::Unsize if contains_dynamic(expr.ty) => {
+                    ExpressionKind::Coerce {
+                        kind: self.trait_object_coercion(thir[*source].ty, expr.ty, span),
+                        operand: Box::new(self.expr(*source)),
+                    }
+                }
                 PointerCoercion::Unsize => ExpressionKind::Coerce {
                     kind: CoercionKind::Unsize,
                     operand: Box::new(self.expr(*source)),
                 },
-                PointerCoercion::ReifyFnPointer(_) => ExpressionKind::Coerce {
-                    kind: CoercionKind::ReifyFunctionPointer,
-                    operand: Box::new(self.expr(*source)),
-                },
-                PointerCoercion::ClosureFnPointer(_) => ExpressionKind::Coerce {
-                    kind: CoercionKind::ClosureFunctionPointer,
-                    operand: Box::new(self.expr(*source)),
-                },
+                PointerCoercion::ReifyFnPointer(_) => {
+                    self.note_reified(*source);
+                    ExpressionKind::Coerce {
+                        kind: CoercionKind::ReifyFunctionPointer,
+                        operand: Box::new(self.expr(*source)),
+                    }
+                }
+                PointerCoercion::ClosureFnPointer(_) => {
+                    let operand = self.expr(*source);
+                    // rustc's pointer to such a closure hands it no location, and the program
+                    // crashes when it calls it.
+                    if let Type::Function { caller, .. } = &operand.ty
+                        && caller.tracks()
+                    {
+                        self.resolver.error(
+                            span,
+                            "rydshift: a `#[track_caller]` closure made a function pointer, which Rust compiles into a program that crashes when it calls it",
+                        );
+                    }
+                    ExpressionKind::Coerce {
+                        kind: CoercionKind::ClosureFunctionPointer,
+                        operand: Box::new(operand),
+                    }
+                }
                 PointerCoercion::UnsafeFnPointer => ExpressionKind::Coerce {
                     kind: CoercionKind::UnsafeFunctionPointer,
                     operand: Box::new(self.expr(*source)),

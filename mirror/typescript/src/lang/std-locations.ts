@@ -22,6 +22,7 @@ export interface CollectionsLocations {
 	readonly btreeMapCloneInternalKey: Location;
 	readonly btreeMapCloneInternalValue: Location;
 	readonly btreeSetFromIterLt: Location;
+	readonly btreeSetGetOrInsertWithEq: Location;
 	readonly hashMapEquivalentKey: Location;
 	readonly hashMapEqValue: Location;
 	readonly hashMapCloneState: Location;
@@ -51,6 +52,7 @@ export interface SlicesLocations {
 	readonly sortOrderViolation: Location;
 	readonly rotateLeft: Location;
 	readonly arrayCloneElement: Location;
+	readonly sliceNeElement: Location;
 	readonly sliceContainsCompare: Location;
 	readonly slicePartialCompareElement: Location;
 	readonly sliceIsSortedCompare: Location;
@@ -115,6 +117,8 @@ export interface IteratorsLocations {
 	readonly takeWhileClone: Location;
 	readonly skipWhileClone: Location;
 	readonly repeatClone: Location;
+	readonly successorsClone: Location;
+	readonly fromFnClone: Location;
 	readonly repeatNInnerCloneElement: Location;
 	readonly scanClone: Location;
 	readonly scanCloneState: Location;
@@ -294,6 +298,8 @@ export interface LibraryLocations {
 	readonly resultCloneErr: Location;
 	readonly resultEqOk: Location;
 	readonly resultEqErr: Location;
+	readonly resultPartialCmpOk: Location;
+	readonly resultPartialCmpErr: Location;
 	readonly durationMulScalar: Location;
 	readonly cellEqValue: Location;
 	readonly cellPartialCmpValue: Location;

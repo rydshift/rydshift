@@ -6,7 +6,9 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, StdPanicSite};
 use rydshift_ir::types::{Captures, Type};
 
 use super::Lowering;
@@ -17,6 +19,50 @@ use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::runtime_future_output;
 
 impl<'ir> Lowering<'ir, '_> {
+    /// A tracked callable behind a trait object, whose shim supplies the line of the trait method.
+    fn trait_object_callable(
+        &mut self,
+        function: SwiftExpression,
+        ty: &Type,
+        trait_id: StdTrait,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let Some((params, output)) = self.module.callable_signature(ty) else {
+            return self
+                .module
+                .unsupported(Some(span), "this value made into a `dyn Fn`");
+        };
+        let site = if trait_id == StdTrait::Fn {
+            LibrarySite::FnCall
+        } else if trait_id == StdTrait::FnMut {
+            LibrarySite::FnMutCallMut
+        } else if trait_id == StdTrait::FnOnce {
+            LibrarySite::FnOnceCallOnce
+        } else {
+            return self
+                .module
+                .unsupported(Some(span), "a function object of a non-function trait");
+        };
+        let mut taken = Vec::new();
+        for param in &params {
+            taken.push((self.fresh("argument"), self.ty(param, span)?));
+        }
+        let mut arguments: Vec<_> = taken
+            .iter()
+            .map(|(name, _)| SwiftExpression::Name(name.clone()))
+            .collect();
+        let location =
+            self.caller_location(CallerLocation::Std(StdPanicSite::Library(site)), span)?;
+        arguments.push(location.clone());
+        arguments.push(location);
+        Some(SwiftExpression::Closure {
+            params: taken,
+            throws: Some(crate::runtime::panics()),
+            output: self.ty(&output, span)?,
+            body: vec![Statement::Return(Some(function.call(arguments).tried()))],
+        })
+    }
+
     pub(crate) fn coerce(
         &mut self,
         kind: &'ir CoercionKind,
@@ -25,14 +71,6 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        // Rust's shim calls a tracked closure made a function pointer or a trait object with its
-        // definition's location.
-        if operand.ty.contains_tracked_closure() {
-            return self.module.unsupported(
-                Some(span),
-                "a `#[track_caller]` closure made a function pointer or a trait object",
-            );
-        }
         match kind {
             CoercionKind::TraitObject {
                 trait_id: TraitId::Std(StdTrait::Future),
@@ -102,7 +140,9 @@ impl<'ir> Lowering<'ir, '_> {
                     SwiftExpression::Whole(Box::new(boxed.member("value"))),
                 ]))
             }
-            CoercionKind::FunctionTraitObject => self.function_object(operand, ty, span, out),
+            CoercionKind::FunctionTraitObject { trait_id } => {
+                self.function_object(operand, *trait_id, ty, span, out)
+            }
             CoercionKind::RangeBounds { proof } => self.range_view(operand, proof, ty, span, out),
             CoercionKind::IntoIterator { proof } => {
                 let value = self.value(operand, out)?;
@@ -188,11 +228,15 @@ impl<'ir> Lowering<'ir, '_> {
     fn function_object(
         &mut self,
         operand: &'ir Expression,
+        trait_id: StdTrait,
         ty: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let value = self.value(operand, out)?;
+        let mut value = self.value(operand, out)?;
+        if matches!(&operand.ty, Type::Function { caller, .. } if caller.tracks()) {
+            value = self.trait_object_callable(value, &operand.ty, trait_id, span)?;
+        }
         let (held, function) = match (&operand.ty, ty) {
             // A box of a function is its `Owning` already, and so is a `dyn Fn…` a reference
             // reaches, which a shared borrow of it is.

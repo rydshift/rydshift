@@ -9,7 +9,9 @@ pub enum CoercionKind {
     ReifyFunctionPointer,
     ClosureFunctionPointer,
     UnsafeFunctionPointer,
-    FunctionTraitObject,
+    FunctionTraitObject {
+        trait_id: super::std_item::StdTrait,
+    },
     TraitObject {
         trait_id: TraitId,
         proof: Box<Proof>,

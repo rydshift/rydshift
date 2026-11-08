@@ -9,6 +9,7 @@ import { some, unwrapSome } from "../option/option.ts";
 import { cloneEach } from "../vec/element.ts";
 import { cloneShared } from "../lang/closure.ts";
 import { stdLocations } from "../lang/std-locations.ts";
+import type { Location } from "../lang/location.ts";
 import {
   ArrayIter,
   ChainIter,
@@ -59,13 +60,13 @@ function cloneMapped<T, V>(record: Clone<MapIter<T, V>>, mapped: MapIter<T, V> |
 }
 
 /** What is left of what a collection gives. What it owns `element` clones in order, as `to_vec` does; what it borrows is shared. */
-export function cloneArray<T>(element?: Clone<T>): Clone<ArrayIter<T>> {
+function cloneArrayAt<T>(element: Clone<T> | undefined, site: Location | undefined): Clone<ArrayIter<T>> {
   return {
     clone: (iterator) => {
       const left = iterator.values.slice(iterator.front, iterator.back).map((entry) => entry.value);
       const values = element === undefined
         ? left
-        : cloneEach(left, (value) => element.clone(value), iterator.dropValue);
+        : cloneEach(left, (value) => element.clone(value, site), iterator.dropValue);
       // A clone holds a buffer of what it holds, which a `collect` may reuse in place, but is
       // no vector's own `IntoIter`.
       const made = new ArrayIter(values, iterator.dropValue, iterator.reading);
@@ -73,6 +74,26 @@ export function cloneArray<T>(element?: Clone<T>): Clone<ArrayIter<T>> {
       return made;
     },
   };
+}
+
+export function cloneArray<T>(element?: Clone<T>): Clone<ArrayIter<T>> {
+  return cloneArrayAt(element, undefined);
+}
+
+export function cloneVecArray<T>(element: Clone<T>): Clone<ArrayIter<T>> {
+  return cloneArrayAt(element, stdLocations().collections.vecCloneElement);
+}
+
+export function cloneRustArray<T>(element: Clone<T>): Clone<ArrayIter<T>> {
+  return cloneArrayAt(element, stdLocations().slices.arrayCloneElement);
+}
+
+export function cloneOptionArray<T>(element: Clone<T>): Clone<ArrayIter<T>> {
+  return cloneArrayAt(element, stdLocations().library.optionCloneValue);
+}
+
+export function cloneVecDequeArray<T>(element: Clone<T>): Clone<ArrayIter<T>> {
+  return cloneArrayAt(element, stdLocations().iterators.clonedOptionClone);
 }
 
 /** What is left of the pieces of a string, or of a tree's range: borrowed, and shared. */
@@ -93,7 +114,7 @@ export function cloneText<T>(): Clone<TextIter<T>> {
 
 /** An iterator of the program's, cloned by its own `Clone`. */
 export function cloneRecord<I, T>(inner: Clone<I>): Clone<RecordIter<I, T>> {
-  return { clone: (iterator) => new RecordIter(inner.clone(iterator.iterator), iterator.record, iterator.dropIterator) };
+  return { clone: (iterator, at) => new RecordIter(inner.clone(iterator.iterator, at), iterator.record, iterator.dropIterator) };
 }
 
 /** `Map<I, F>`: `I: Clone, F: Clone`. */
@@ -101,7 +122,7 @@ export function cloneMap<T, U>(source: Clone<Iter<T>>, mapper: Clone<(value: T) 
   return {
     clone: (iterator) => new MapIter(
       source.clone(iterator.source, stdLocations().iterators.mapClone),
-      mapper.clone(iterator.mapper),
+      mapper.clone(iterator.mapper, stdLocations().iterators.mapClone),
       iterator.trackedMapper,
     ),
   };
@@ -110,7 +131,7 @@ export function cloneMap<T, U>(source: Clone<Iter<T>>, mapper: Clone<(value: T) 
 /** `Filter<I, P>`: `I: Clone, P: Clone`. */
 export function cloneFilter<T>(source: Clone<Iter<T>>, predicate: Clone<(value: T) => boolean>): Clone<FilterIter<T>> {
   return {
-    clone: (iterator) => new FilterIter(source.clone(iterator.source, stdLocations().iterators.filterClone), predicate.clone(iterator.predicate), iterator.dropItem),
+    clone: (iterator) => new FilterIter(source.clone(iterator.source, stdLocations().iterators.filterClone), predicate.clone(iterator.predicate, stdLocations().iterators.filterClone), iterator.dropItem),
   };
 }
 
@@ -119,7 +140,7 @@ export function cloneFilterMap<T, U>(
   source: Clone<Iter<T>>,
   mapper: Clone<(value: T) => Option<U>>,
 ): Clone<FilterMapIter<T, U>> {
-  return { clone: (iterator) => new FilterMapIter(source.clone(iterator.source, stdLocations().iterators.filterMapClone), mapper.clone(iterator.mapper)) };
+  return { clone: (iterator) => new FilterMapIter(source.clone(iterator.source, stdLocations().iterators.filterMapClone), mapper.clone(iterator.mapper, stdLocations().iterators.filterMapClone)) };
 }
 
 /** `Enumerate<I>`: `I: Clone`. */
@@ -176,7 +197,7 @@ export function cloneTakeWhile<T>(
 ): Clone<TakeWhileIter<T>> {
   return {
     clone: (iterator) => {
-      const made = new TakeWhileIter(source.clone(iterator.source, stdLocations().iterators.takeWhileClone), predicate.clone(iterator.predicate), iterator.dropItem);
+      const made = new TakeWhileIter(source.clone(iterator.source, stdLocations().iterators.takeWhileClone), predicate.clone(iterator.predicate, stdLocations().iterators.takeWhileClone), iterator.dropItem);
       made.done = iterator.done;
       return made;
     },
@@ -190,7 +211,7 @@ export function cloneSkipWhile<T>(
 ): Clone<SkipWhileIter<T>> {
   return {
     clone: (iterator) => {
-      const made = new SkipWhileIter(source.clone(iterator.source, stdLocations().iterators.skipWhileClone), predicate.clone(iterator.predicate), iterator.dropItem);
+      const made = new SkipWhileIter(source.clone(iterator.source, stdLocations().iterators.skipWhileClone), predicate.clone(iterator.predicate, stdLocations().iterators.skipWhileClone), iterator.dropItem);
       made.skipping = iterator.skipping;
       return made;
     },
@@ -202,7 +223,7 @@ export function cloneMapWhile<T, U>(
   source: Clone<Iter<T>>,
   mapper: Clone<(value: T) => Option<U>>,
 ): Clone<MapWhileIter<T, U>> {
-  return { clone: (iterator) => new MapWhileIter(source.clone(iterator.source, stdLocations().iterators.mapWhileClone), mapper.clone(iterator.mapper)) };
+  return { clone: (iterator) => new MapWhileIter(source.clone(iterator.source, stdLocations().iterators.mapWhileClone), mapper.clone(iterator.mapper, stdLocations().iterators.mapWhileClone)) };
 }
 
 /** `StepBy<I>`: `I: Clone`. */
@@ -271,14 +292,14 @@ export function cloneScan<T, S, U>(
     clone: (iterator) => new ScanIter(
       source.clone(iterator.source, stdLocations().iterators.scanClone),
       state.clone(iterator.state.v, stdLocations().iterators.scanCloneState),
-      mapper.clone(iterator.mapper),
+      mapper.clone(iterator.mapper, stdLocations().iterators.scanClone),
     ),
   };
 }
 
 /** `Inspect<I, F>`: `I: Clone, F: Clone`. */
 export function cloneInspect<T>(source: Clone<Iter<T>>, inspector: Clone<(value: T) => void>): Clone<InspectIter<T>> {
-  return { clone: (iterator) => new InspectIter(source.clone(iterator.source, stdLocations().iterators.inspectClone), inspector.clone(iterator.inspector)) };
+  return { clone: (iterator) => new InspectIter(source.clone(iterator.source, stdLocations().iterators.inspectClone), inspector.clone(iterator.inspector, stdLocations().iterators.inspectClone)) };
 }
 
 /** `Fuse<I>`: `I: Clone`. One that ended holds nothing. */
@@ -317,13 +338,13 @@ export function cloneSuccessors<T>(
 ): Clone<SuccessorsIter<T>> {
   return {
     clone: (iterator) =>
-      new SuccessorsIter(cloneHeld(value, iterator.pending), successor.clone(iterator.successor), iterator.dropValue),
+      new SuccessorsIter(cloneHeld(value, iterator.pending), successor.clone(iterator.successor, stdLocations().iterators.successorsClone), iterator.dropValue),
   };
 }
 
 /** `FromFn<F>`: `F: Clone`. */
 export function cloneFromFn<T>(producer: Clone<() => Option<T>>): Clone<FromFnIter<T>> {
-  return { clone: (iterator) => new FromFnIter(producer.clone(iterator.producer)) };
+  return { clone: (iterator) => new FromFnIter(producer.clone(iterator.producer, stdLocations().iterators.fromFnClone)) };
 }
 
 /** `Repeat<A>`: `A: Clone`. */

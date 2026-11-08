@@ -7,7 +7,7 @@
 pub(crate) mod callables;
 pub(crate) mod handed;
 mod methods;
-mod values;
+pub(crate) mod values;
 
 use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef};

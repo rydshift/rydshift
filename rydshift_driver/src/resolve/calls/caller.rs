@@ -1,15 +1,14 @@
 //! Which calls hand their callee the caller's location, as a `#[track_caller]` callee takes it.
 
 use rustc_attr_ir::LangItem;
-use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
-use rustc_middle::ty::{GenericArgs, GenericArgsRef, Instance, TyKind};
+use rustc_middle::ty::{GenericArgsRef, Instance};
 use rustc_span::Span;
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{CallerLocation, StdPanicSite};
 
-use super::super::body::{BodyResolver, FnTrait};
+use super::super::body::BodyResolver;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     pub(in crate::resolve) fn call_caller(
@@ -52,60 +51,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return None;
         }
         let id = self.strip_scopes(id);
-        let site = |site| CallerLocation::Std(StdPanicSite::Library(site));
-        Some(match self.called_through.get(&id) {
-            Some(FnTrait::Fn) => site(LibrarySite::FnCall),
-            Some(FnTrait::FnMut) => site(LibrarySite::FnMutCallMut),
-            Some(FnTrait::FnOnce) => site(LibrarySite::FnOnceCallOnce),
-            None => CallerLocation::Unlocated {
+        Some(if self.reified.contains(&id) {
+            CallerLocation::Unlocated {
                 definition: self
                     .resolver
                     .caller_location(self.resolver.tcx.def_span(def_id)),
-            },
-        })
-    }
-
-    /// Notes each of `args` that the callee `def_id` takes as a type parameter bounded by a trait
-    /// of the `Fn` family, by the trait a call of it goes through: the first of `Fn`, `FnMut` and
-    /// `FnOnce` the bounds name, as Rust's call operator chooses.
-    pub(in crate::resolve) fn note_called_through(&mut self, def_id: DefId, args: &[ExprId]) {
-        let tcx = self.resolver.tcx;
-        if !matches!(tcx.def_kind(def_id), DefKind::Fn | DefKind::AssocFn) {
-            return;
-        }
-        let identity = GenericArgs::identity_for_item(tcx, def_id);
-        let signature = tcx.instantiate_bound_regions_with_erased(
-            tcx.fn_sig(def_id)
-                .instantiate(tcx, identity)
-                .skip_normalization(),
-        );
-        let clauses = self.resolver.clauses(def_id, identity);
-        let lang = tcx.lang_items();
-        for (input, argument) in signature.inputs().iter().zip(args) {
-            if !matches!(input.kind(), TyKind::Param(_)) {
-                continue;
             }
-            let bounded = |trait_id: Option<DefId>| {
-                clauses
-                    .iter()
-                    .filter_map(|clause| clause.as_trait_clause())
-                    .any(|clause| {
-                        let predicate = clause.skip_binder();
-                        Some(predicate.def_id()) == trait_id && predicate.self_ty() == *input
-                    })
-            };
-            let through = if bounded(lang.fn_trait()) {
-                FnTrait::Fn
-            } else if bounded(lang.fn_mut_trait()) {
-                FnTrait::FnMut
-            } else if bounded(lang.fn_once_trait()) {
-                FnTrait::FnOnce
-            } else {
-                continue;
-            };
-            let value = self.strip_scopes(*argument);
-            self.called_through.insert(value, through);
-        }
+        } else {
+            CallerLocation::Handed
+        })
     }
 
     pub(in crate::resolve) fn requires_caller(
