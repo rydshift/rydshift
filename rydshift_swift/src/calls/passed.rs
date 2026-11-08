@@ -9,6 +9,7 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::body::references::without_copy;
 use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::changed_in_place;
 
 pub(crate) struct PassedArguments {
     pub(crate) values: Vec<SwiftExpression>,
@@ -178,7 +179,11 @@ impl<'ir> Lowering<'ir, '_> {
             };
             if *passed {
                 let held = self.spill(value, out);
-                if deferred.get(position) == Some(&true) {
+                let passed_directly = matches!(argument.ty, Type::Reference { ref pointee, .. }
+                    if changed_in_place(pointee) || matches!(**pointee, Type::Slice(_)));
+                if passed_directly {
+                    values.push(SwiftExpression::InOut(Box::new(held)));
+                } else if deferred.get(position) == Some(&true) {
                     let temporary = self.fresh("inout");
                     writebacks.push((temporary.clone(), held));
                     values.push(SwiftExpression::InOut(Box::new(SwiftExpression::Name(

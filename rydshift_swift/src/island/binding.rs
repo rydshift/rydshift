@@ -184,7 +184,10 @@ impl SwiftCodegen<'_> {
             params.push(Param {
                 label: None,
                 name: bound.clone(),
-                ty: self.swift_type(passed.unwrap_or(&param.ty), Some(place))?,
+                ty: match passed {
+                    Some(pointee) => self.swift_inout_type(pointee, Some(place))?,
+                    None => self.swift_type(&param.ty, Some(place))?,
+                },
                 inout: passed.is_some(),
             });
             let lending = if passed.is_some() {

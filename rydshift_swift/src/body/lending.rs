@@ -13,6 +13,7 @@ use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
 use crate::items::inout::{member_place, requirement_place};
+use crate::types::changed_in_place;
 
 /// Parameters used only through a dereference can name their `inout` place directly.
 pub(super) fn clean_parameters(module: &SwiftCodegen<'_>, body: &Body) -> BTreeSet<LocalId> {
@@ -46,7 +47,7 @@ pub(super) fn clean_parameters(module: &SwiftCodegen<'_>, body: &Body) -> BTreeS
             mutable: true,
             place,
         } = &expression.kind
-            && let Some(local) = referent_root(place)
+            && let Some(local) = borrowed_root(place)
         {
             let count = borrows.entry(local).or_default();
             *count = count.saturating_add(1);
@@ -58,6 +59,10 @@ pub(super) fn clean_parameters(module: &SwiftCodegen<'_>, body: &Body) -> BTreeS
                 {
                     let count = forwarded.entry(local).or_default();
                     *count = count.saturating_add(1);
+                    if borrowed_binding(argument) == Some(local) {
+                        let count = dereferences.entry(local).or_default();
+                        *count = count.saturating_add(1);
+                    }
                 } else if call_passes(module, &call.item, position)
                     && matches!(argument.ty, Type::Reference { mutable: true, .. })
                     && let Some(local) = copied_local(argument)
@@ -68,11 +73,18 @@ pub(super) fn clean_parameters(module: &SwiftCodegen<'_>, body: &Body) -> BTreeS
             }
         }
     });
+    let direct_reference = |local: &LocalId| {
+        body.local(*local).is_some_and(|declared| {
+            matches!(&declared.ty, Type::Reference { mutable: true, pointee }
+                if changed_in_place(pointee) || matches!(**pointee, Type::Slice(_)))
+        })
+    };
     let alias_candidate = |local: &LocalId| {
         !captured.contains(local)
-            && uses
-                .get(local)
-                .is_none_or(|count| dereferences.get(local) == Some(count))
+            && (direct_reference(local)
+                || uses
+                    .get(local)
+                    .is_none_or(|count| dereferences.get(local) == Some(count)))
     };
     let mut aliases = body.value.clone();
     rydshift_ir::walk::expression_tree(&mut aliases, &mut |expression| {
@@ -102,9 +114,10 @@ pub(super) fn clean_parameters(module: &SwiftCodegen<'_>, body: &Body) -> BTreeS
         .map(|(position, _)| LocalId(position))
         .filter(|local| {
             !captured.contains(local)
-                && uses
-                    .get(local)
-                    .is_none_or(|count| dereferences.get(local) == Some(count))
+                && (direct_reference(local)
+                    || uses
+                        .get(local)
+                        .is_none_or(|count| dereferences.get(local) == Some(count)))
                 && borrows
                     .get(local)
                     .is_none_or(|count| forwarded.get(local) == Some(count))
@@ -153,13 +166,35 @@ fn borrowed_local(expression: &Expression) -> Option<LocalId> {
     else {
         return None;
     };
-    referent_root(place)
+    borrowed_root(place)
+}
+
+/// A local reference binding borrowed as a place itself, as in `&mut p`.
+fn borrowed_binding(expression: &Expression) -> Option<LocalId> {
+    if let ExpressionKind::Scope { value, .. } = &expression.kind {
+        return borrowed_binding(value);
+    }
+    let ExpressionKind::Borrow {
+        mutable: true,
+        place,
+    } = &expression.kind
+    else {
+        return None;
+    };
+    copied_local(place)
+}
+
+fn borrowed_root(place: &Expression) -> Option<LocalId> {
+    copied_local(place).or_else(|| referent_root(place))
 }
 
 /// The local whose referent `place` is in: `*p`, or a field, an element or a further referent of
 /// it. A `&mut` of any such place the body does not hand straight to an `inout` is a reference
 /// that holds the parameter, which no `inout` place can be.
 fn referent_root(place: &Expression) -> Option<LocalId> {
+    if let ExpressionKind::Scope { value, .. } = &place.kind {
+        return referent_root(value);
+    }
     match place.place_step()? {
         PlaceStep::Deref(inner) => copied_local(inner).or_else(|| referent_root(inner)),
         PlaceStep::Field(base)
@@ -173,7 +208,9 @@ fn referent_root(place: &Expression) -> Option<LocalId> {
 fn copied_local(expression: &Expression) -> Option<LocalId> {
     match &expression.kind {
         ExpressionKind::Local(local) => Some(*local),
-        ExpressionKind::Copy { operand, .. } => copied_local(operand),
+        ExpressionKind::Copy { operand, .. } | ExpressionKind::Scope { value: operand, .. } => {
+            copied_local(operand)
+        }
         ExpressionKind::Literal(_)
         | ExpressionKind::Item(_)
         | ExpressionKind::Static(_)
@@ -193,7 +230,6 @@ fn copied_local(expression: &Expression) -> Option<LocalId> {
         | ExpressionKind::Closure { .. }
         | ExpressionKind::Yield(_)
         | ExpressionKind::Try { .. }
-        | ExpressionKind::Scope { .. }
         | ExpressionKind::Temporary { .. }
         | ExpressionKind::If { .. }
         | ExpressionKind::Match { .. }

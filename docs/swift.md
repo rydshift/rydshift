@@ -35,7 +35,7 @@ of. An impl of no trait extends its
 type. A shared reference is the value it refers to, and a `&mut` of a place the runtime's
 `MutRef`, which reads and writes the place through closures that capture its variable
 (`body/references.rs`). A `&mut T` parameter whose borrow ends with the call (`Lending::Passed`)
-is Swift's `inout T` where `T` is a value Swift copies and the function names whole: one decision
+is Swift's `inout T`: one decision
 per member (`items/inout.rs`'s `member_place`), a trait's requirement deciding for its default
 and every impl, so a protocol and its witnesses agree. A body that uses the parameter only as
 `*p`, or hands `&mut *p` straight to another `inout`, names the place itself
@@ -44,7 +44,9 @@ part of it out makes a `MutRef` over a copy, which a `defer` writes back as the 
 unwinding included. A local `let r = &mut place` likewise names `place` directly while every use
 of `r` is through `*r` or forwarded immediately to another `inout`; storing, returning or otherwise
 using the reference keeps it a `MutRef`. `mem::swap`, `replace` and `take` hand such value places
-to the runtime as Swift `inout`. Slices, objects of the runtime's and type parameters stay references. Where
+to the runtime as Swift `inout`. A slice hands its mutable view `inout`; a runtime object hands
+its class reference `inout`, so mutation still reaches the same object; and a type parameter,
+projection, function value or existential hands its Swift value `inout`. Where
 two arguments of one call are places of one root Swift checks dynamically, each after the first
 goes through a temporary written back in a `do { defer }`, so their accesses do not overlap. A
 trait is a protocol whose `Value` is its `Self` and whose methods are static requirements taking the receiver first: the crate's own (`items/traits.rs`, its
@@ -236,8 +238,9 @@ bound fixes it to. A witness holds that glue for its impl's bounds (`Drop<Name><
 through an enum beside its protocol that calls the witness's `_dropBound<index><Name>`
 (`drops/projected/defaults.rs`). A type's glue as a type is `drop_glue_type` (`drops/glues.rs`): a type
 parameter's, the runtime's `NoGlue`, or a glue enum of the module. A `&mut` of an object of the
-runtime's handed to generic code is a `MutRef` whose writes the object takes in place
-(`replace(with:)`), as an assignment through one does. A temporary with glue is
+runtime's that is stored remains a `MutRef` whose writes the object takes in place
+(`replace(with:)`), as an assignment through one does; one used only for a call is `inout` like
+every other passed mutable borrow. A temporary with glue is
 held in an optional declared before the scope it names, whose code is a `do` that drops those
 made so far as a panic unwinds; they are dropped in reverse once the scope ends, and a jump
 out of it drops those of the scopes it leaves (`body/temporaries.rs`); one a `let` extends is

@@ -309,7 +309,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 Member::Platform(_) => None,
             };
             if let Some(pointee) = passed {
-                let held_type = self.swift_type(pointee, Some(param.span))?;
+                let held_type = self.swift_inout_type(pointee, Some(param.span))?;
                 if param.pattern.is_none() && lowering.declare_inout_place(param.local) {
                     statements.extend(bound.statements);
                     layers.push(Layer::parameter(

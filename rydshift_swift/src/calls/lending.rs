@@ -30,7 +30,12 @@ impl<'ir> Lowering<'ir, '_> {
         let Code::Body { params, .. } = &function.code else {
             return Some(());
         };
-        for ((value, argument), param) in values.iter_mut().zip(arguments).zip(params) {
+        for (position, ((value, argument), param)) in
+            values.iter_mut().zip(arguments).zip(params).enumerate()
+        {
+            if crate::items::inout::passed_place(function, position).is_some() {
+                continue;
+            }
             let (Some(generic), Some(pointee)) = (lent(&param.ty), lent(&argument.ty)) else {
                 continue;
             };

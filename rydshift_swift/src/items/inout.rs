@@ -4,18 +4,15 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::item::{Code, Function, Lending, TraitMethod};
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::Type;
 
 use crate::CrateContext;
 use crate::index::Owner;
 use crate::swift::Expression as SwiftExpression;
-use crate::types::changed_in_place;
 
 /// The type of the place the parameter at `position` of `function`, a function of a module or of
 /// a type's own impl, is handed `inout`. None where it takes a reference: it is no `&mut` the call
-/// only passes, or what it refers to is an object Swift changes in place, a slice, or a type the
-/// function is generic at.
+/// only passes.
 pub(crate) fn passed_place(function: &Function, position: usize) -> Option<&Type> {
     let ty = match &function.code {
         Code::Body { params, .. } => &params.get(position)?.ty,
@@ -27,8 +24,7 @@ pub(crate) fn passed_place(function: &Function, position: usize) -> Option<&Type
 /// The type of the place the parameter at `position` of `function` is handed `inout`, as every
 /// declaration and call of it agrees: its own for a function of a module, of a type's own impl,
 /// or a destructor; the requirement's for a method of a trait of the crate's, its default and
-/// each impl's, so a protocol and its witnesses agree; and none for an impl's method of another
-/// trait of the standard library's, whose runtime protocol takes a reference.
+/// each impl's, so a protocol and its witnesses agree.
 pub(crate) fn member_place<'ir>(
     context: &CrateContext<'ir>,
     function: &'ir Function,
@@ -57,8 +53,7 @@ pub(crate) fn member_place<'ir>(
                     })?;
                 requirement_place(method, position).and(passed_place(function, position))
             }
-            TraitId::Std(StdTrait::Drop) => passed_place(function, position),
-            TraitId::Std(_) => None,
+            TraitId::Std(_) => passed_place(function, position),
         },
     }
 }
@@ -79,23 +74,7 @@ fn passed_type<'ty>(ty: &'ty Type, lending: Option<&Lending>) -> Option<&'ty Typ
     else {
         return None;
     };
-    held_as_value(pointee).then_some(&**pointee)
-}
-
-/// Whether a place of `ty` is a value Swift copies, of a type the function names whole.
-fn held_as_value(ty: &Type) -> bool {
-    let mut parameters = Vec::new();
-    ty.collect_parameters(&mut parameters);
-    parameters.is_empty()
-        && !changed_in_place(ty)
-        && !matches!(
-            ty,
-            Type::Slice(_)
-                | Type::Projection { .. }
-                | Type::Function { .. }
-                | Type::TraitObject(_)
-                | Type::Host(_)
-        )
+    Some(pointee)
 }
 
 /// What a closure that stands for `function` hands its parameter at `position` from `value`, the

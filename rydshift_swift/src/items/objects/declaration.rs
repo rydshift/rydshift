@@ -108,8 +108,13 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut params = Vec::new();
         for (position, ty) in method.method.params.iter().enumerate().skip(1) {
             let passed = requirement_place(method.method, position);
+            let fixed = fixing(passed.unwrap_or(ty), symbol, fixed);
             params.push((
-                self.swift_type(&fixing(passed.unwrap_or(ty), symbol, fixed), span)?,
+                if passed.is_some() {
+                    self.swift_inout_type(&fixed, span)?
+                } else {
+                    self.swift_type(&fixed, span)?
+                },
                 passed.is_some(),
             ));
         }

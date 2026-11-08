@@ -431,7 +431,10 @@ impl<'ir> SwiftCodegen<'ir> {
             params.push(Param {
                 label: None,
                 name: format!("param{position}"),
-                ty: self.swift_type(passed.unwrap_or(ty), span)?,
+                ty: match passed {
+                    Some(pointee) => self.swift_inout_type(pointee, span)?,
+                    None => self.swift_type(ty, span)?,
+                },
                 inout: passed.is_some(),
             });
         }

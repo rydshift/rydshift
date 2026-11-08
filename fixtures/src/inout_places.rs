@@ -1,7 +1,10 @@
 //! Places a function takes through a `&mut` it only passes: fields, elements and boxes handed
 //! to functions, trait methods, defaults and destructors; two disjoint fields of one value at
 //! once, captured by a closure too; a reference handed on through recursion; and what a place
-//! holds as it is dropped after a callee writes it and then panics.
+//! holds as it is dropped after a callee writes it and then panics. Generic, projected,
+//! existential, slice, callable and runtime-object pointees are passed the same way.
+
+use std::collections::HashMap;
 
 struct Pair {
     left: i32,
@@ -51,6 +54,71 @@ fn memory_parameter(value: &mut i32) -> (i32, i32) {
 
 fn first_of<T: Copy>(values: &mut [T]) -> T {
     values[0]
+}
+
+fn replace_generic<T>(value: &mut T, replacement: T) -> T {
+    std::mem::replace(value, replacement)
+}
+
+trait Slot {
+    type Value;
+}
+
+struct NumberSlot;
+
+impl Slot for NumberSlot {
+    type Value = i32;
+}
+
+fn replace_projected<S: Slot>(_: &S, value: &mut S::Value, replacement: S::Value) -> S::Value {
+    std::mem::replace(value, replacement)
+}
+
+trait MutableNumber {
+    fn add(&mut self, by: i32);
+    fn get(&self) -> i32;
+}
+
+struct Number(i32);
+
+impl MutableNumber for Number {
+    fn add(&mut self, by: i32) {
+        self.0 += by;
+    }
+
+    fn get(&self) -> i32 {
+        self.0
+    }
+}
+
+fn change_object(value: &mut dyn MutableNumber) {
+    value.add(4);
+}
+
+fn change_slice(values: &mut [i32]) {
+    values[0] += 5;
+}
+
+fn call_closure(callback: &mut dyn FnMut(i32) -> i32) -> i32 {
+    callback(6)
+}
+
+fn plus_one(value: i32) -> i32 {
+    value + 1
+}
+
+fn plus_two(value: i32) -> i32 {
+    value + 2
+}
+
+fn change_function(function: &mut fn(i32) -> i32) {
+    *function = plus_two;
+}
+
+fn change_runtime_objects(values: &mut Vec<i32>, text: &mut String, map: &mut HashMap<i32, i32>) {
+    values.push(8);
+    text.push('!');
+    map.insert(9, 10);
 }
 
 fn kept(value: &mut i32) -> &mut i32 {
@@ -155,6 +223,41 @@ pub fn main() {
     );
 
     println!("first {}", first_of(&mut holder.values));
+
+    let mut generic = 11;
+    let old_generic = replace_generic(&mut generic, 12);
+    let mut projected = 13;
+    let old_projected = replace_projected(&NumberSlot, &mut projected, 14);
+    println!("generic {old_generic} {generic} projected {old_projected} {projected}");
+
+    let mut number = Number(15);
+    change_object(&mut number);
+    println!("object {}", number.get());
+
+    let mut sliced = [16, 17];
+    change_slice(&mut sliced);
+    println!("slice {} {}", sliced[0], sliced[1]);
+
+    let mut closure_total = 18;
+    let mut closure = |by| {
+        closure_total += by;
+        closure_total
+    };
+    let closure_result = call_closure(&mut closure);
+    println!("closure {closure_result} {closure_total}");
+
+    let mut function: fn(i32) -> i32 = plus_one;
+    change_function(&mut function);
+    println!("function {}", function(20));
+
+    let mut runtime_values = vec![21];
+    let mut runtime_text = String::from("runtime");
+    let mut runtime_map = HashMap::new();
+    change_runtime_objects(&mut runtime_values, &mut runtime_text, &mut runtime_map);
+    println!(
+        "runtime {} {} {}",
+        runtime_values[1], runtime_text, runtime_map[&9]
+    );
 
     let mut held = 1;
     let through = kept(&mut held);

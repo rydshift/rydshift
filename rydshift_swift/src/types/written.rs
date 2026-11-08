@@ -16,6 +16,20 @@ use super::{changed_in_place, float, integer, parameter, runtime_future_output, 
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 impl SwiftCodegen<'_> {
+    /// The Swift value a call passes for an `inout` Rust pointee. A slice's mutable view is the
+    /// value passed, while every sized pointee is written as the pointee itself.
+    pub(crate) fn swift_inout_type(
+        &self,
+        pointee: &Type,
+        span: Option<SpanId>,
+    ) -> Option<SwiftType> {
+        if let Type::Slice(element) = pointee {
+            Some(Runtime::MutSlice.ty(vec![self.swift_type(element, span)?]))
+        } else {
+            self.swift_type(pointee, span)
+        }
+    }
+
     /// The Swift type of `ty`, or `None` once what it cannot write is reported at `span`.
     pub(crate) fn swift_type(&self, ty: &Type, span: Option<SpanId>) -> Option<SwiftType> {
         Some(match ty {

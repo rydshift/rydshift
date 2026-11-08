@@ -90,9 +90,14 @@ impl<'ir> SwiftCodegen<'ir> {
             for (position, ty) in method.method.params.iter().enumerate().skip(1) {
                 let name = format!("param{position}");
                 let passed = requirement_place(method.method, position);
+                let fixed = fixing(passed.unwrap_or(ty), shape.symbol, &opened);
                 let mut parameter = param(
                     &name,
-                    self.swift_type(&fixing(passed.unwrap_or(ty), shape.symbol, &opened), span)?,
+                    if passed.is_some() {
+                        self.swift_inout_type(&fixed, span)?
+                    } else {
+                        self.swift_type(&fixed, span)?
+                    },
                 );
                 parameter.inout = passed.is_some();
                 params.push(parameter);

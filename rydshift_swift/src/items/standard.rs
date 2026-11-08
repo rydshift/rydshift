@@ -26,6 +26,42 @@ const CHOICES: [(&str, &[&str], &str); 3] = [
 ];
 
 impl SwiftCodegen<'_> {
+    /// The runtime protocols predate `inout`. Their `MutRef` requirement forwards immediately to
+    /// the impl's `inout` overload, so the Rust method itself and every direct call use a place.
+    pub(super) fn standard_inout_adapter(
+        &self,
+        declared: &Declaration,
+    ) -> Option<Declaration> {
+        let Declaration::Function(function) = declared else {
+            return None;
+        };
+        if !function.params.iter().any(|param| param.inout) {
+            return None;
+        }
+        let mut adapter = function.clone();
+        let mut arguments = Vec::with_capacity(adapter.params.len());
+        for param in &mut adapter.params {
+            let value = Expression::name(&param.name);
+            arguments.push(Argument {
+                label: param.label.clone(),
+                value: if param.inout {
+                    param.ty = Runtime::MutRef.ty(vec![param.ty.clone()]);
+                    param.inout = false;
+                    Expression::InOut(Box::new(value.member("value")))
+                } else {
+                    value
+                },
+            });
+        }
+        let called = Expression::Call {
+            callee: Box::new(Expression::TypeName(Type::Conforming).member(&adapter.name)),
+            arguments,
+        }
+        .tried();
+        adapter.body = Some(vec![Statement::Return(Some(called))]);
+        Some(Declaration::Function(adapter))
+    }
+
     /// What the witness of `implementation`, an impl of `trait_id`, names for the runtime's
     /// protocol beyond what the trait declares.
     pub(super) fn standard_members(

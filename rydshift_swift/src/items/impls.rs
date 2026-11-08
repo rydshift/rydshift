@@ -144,6 +144,12 @@ impl<'ir> SwiftCodegen<'ir> {
             {
                 members.extend(located_overload(&declared));
             }
+            if let TraitId::Std(std_trait) = trait_id
+                && std_trait != StdTrait::Drop
+                && let Some(adapter) = self.standard_inout_adapter(&declared)
+            {
+                members.push(adapter);
+            }
             members.push(declared);
         }
         // Each default handed constants or layouts the impl takes is reached through a member that
