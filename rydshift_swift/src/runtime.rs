@@ -266,6 +266,8 @@ pub(crate) enum Runtime {
     Sourceless,
     AnyWitness,
     AssertUnwindSafe,
+    AssertUnwindSafeFunctionDeref,
+    AssertUnwindSafeFunctionDerefMut,
     Identified,
     TypeId,
     Unspecialized,

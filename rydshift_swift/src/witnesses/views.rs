@@ -191,10 +191,14 @@ impl SwiftCodegen<'_> {
                 vec![self.swift_type(pointee, Some(span))?],
             ));
         }
-        if crate::types::erased_assertion(held) {
-            return self.unsupported(
+        if let Type::Std(StdType::AssertUnwindSafe, arguments) = held
+            && crate::types::erased_assertion(held)
+            && let Some(function) = arguments.first()
+        {
+            return self.callable_wrapper_type(
+                Runtime::AssertUnwindSafeFunctionDeref,
+                function,
                 Some(span),
-                "an `AssertUnwindSafe` of a function handed to generic code as `Deref`: Swift 6.4 cannot compile a function of typed throws as a generic argument",
             );
         }
         if matches!(held, Type::Std(StdType::AssertUnwindSafe, _)) {

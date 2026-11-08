@@ -26,7 +26,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let read = field_of(self.value(base, out)?, field, &base.ty);
+        let read = field_of(self.module, self.value(base, out)?, field, &base.ty);
         self.mark_moved_parts(MoveSite::Evaluated(span), span, out)?;
         Some(read)
     }
@@ -45,7 +45,13 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        Some(field_of(self.place(base, out)?, *field, &base.ty))
+        let place = self.place(base, out)?;
+        if *field == StdField::AssertUnwindSafeValue {
+            self.module
+                .asserted_field_place(place, &base.ty, expression.span)
+        } else {
+            Some(field_of(self.module, place, *field, &base.ty))
+        }
     }
 
     /// A value of a type of the standard library built by `constructor`.
@@ -224,7 +230,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             StdConstructor::AssertUnwindSafe => (
                 None,
-                Some(crate::types::asserted(
+                Some(self.module.asserted_field(
                     place,
                     &Type::Std(StdType::AssertUnwindSafe, arguments.to_vec()),
                 )),
@@ -322,11 +328,15 @@ pub(in crate::body) fn entry_held(
     Some(Type::Std(entry, arguments.to_vec()))
 }
 
-/// `field` of `value`, of `ty`: the member that holds it, or the value itself where Swift holds the
-/// type as what it holds: a `Wrapping`, a `Saturating`, and an `AssertUnwindSafe` of a function.
-fn field_of(value: SwiftExpression, field: StdField, ty: &Type) -> SwiftExpression {
+/// `field` of `value`, of `ty`: its stored member or its lowered representation.
+fn field_of(
+    codegen: &crate::SwiftCodegen<'_>,
+    value: SwiftExpression,
+    field: StdField,
+    ty: &Type,
+) -> SwiftExpression {
     match field {
-        StdField::AssertUnwindSafeValue => crate::types::asserted(value, ty.peel_references()),
+        StdField::AssertUnwindSafeValue => codegen.asserted_field(value, ty.peel_references()),
         StdField::RangeStart
         | StdField::RangeEnd
         | StdField::ReverseValue

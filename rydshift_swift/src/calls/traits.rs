@@ -201,18 +201,17 @@ impl<'ir> Lowering<'ir, '_> {
             StdTraitMethodName::Deref
                 if let Some(asserted @ Type::Std(StdType::AssertUnwindSafe, _)) = self_type =>
             {
-                Some(crate::types::asserted(
-                    self.one(arguments, span, out)?,
-                    asserted,
-                ))
+                Some(
+                    self.module
+                        .asserted_field(self.one(arguments, span, out)?, asserted),
+                )
             }
             StdTraitMethodName::DerefMut
                 if let Some(asserted @ Type::Std(StdType::AssertUnwindSafe, held)) = self_type =>
             {
                 let lent = self.one(arguments, span, out)?;
-                // A reference to one Swift holds as what it holds is a reference to that.
                 if crate::types::erased_assertion(asserted) {
-                    Some(lent)
+                    self.module.asserted_field_place(lent, asserted, span)
                 } else if held.first().is_some_and(changed_in_place) {
                     Some(lent.member("value").member("_0"))
                 } else {

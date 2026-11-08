@@ -93,6 +93,8 @@ impl Runtime {
             Runtime::RevIter => "RevIter",
             Runtime::Reverse => "Reverse",
             Runtime::AssertUnwindSafe => "AssertUnwindSafe",
+            Runtime::AssertUnwindSafeFunctionDeref => "AssertUnwindSafeFunctionDeref",
+            Runtime::AssertUnwindSafeFunctionDerefMut => "AssertUnwindSafeFunctionDerefMut",
             Runtime::SkipIter => "SkipIter",
             Runtime::SkipWhileIter => "SkipWhileIter",
             Runtime::StepByIter => "StepByIter",

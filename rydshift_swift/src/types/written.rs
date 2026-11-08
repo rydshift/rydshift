@@ -257,7 +257,7 @@ impl SwiftCodegen<'_> {
                 if crate::types::erased_assertion(ty)
                     && let Some(held) = arguments.first() =>
             {
-                self.swift_type(held, span)?
+                self.callable_wrapper_type(Runtime::Owning, held, span)?
             }
             Type::Std(StdType::AssertUnwindSafe, arguments) => {
                 Runtime::AssertUnwindSafe.ty(self.swift_types(arguments, span)?)

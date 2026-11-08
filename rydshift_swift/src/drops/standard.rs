@@ -292,7 +292,7 @@ impl SwiftCodegen<'_> {
             Held::Tree | Held::TreeKey => dropped(value),
             Held::Wrapped => match first {
                 Some(wrapped) if std_type == StdType::AssertUnwindSafe => {
-                    let held = crate::types::asserted(
+                    let held = self.asserted_field(
                         value,
                         &Type::Std(StdType::AssertUnwindSafe, vec![wrapped.clone()]),
                     );

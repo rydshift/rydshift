@@ -10,9 +10,12 @@ use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind};
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, FloatType, IntType, StdAssociatedType, Type};
 
-use crate::swift::{Expression as SwiftExpression, Type as SwiftType};
+use crate::SwiftCodegen;
+use crate::runtime::{Runtime, owning_of};
+use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// The Swift type of an integer type.
 pub(crate) fn integer(ty: IntType) -> SwiftType {
@@ -71,10 +74,9 @@ pub(crate) fn substituted(ty: &Type, params: &[GenericParam], arguments: &[Type]
     })
 }
 
-/// Whether `ty` is an `AssertUnwindSafe` of a function or a closure, which Swift holds as what it
-/// holds. The wrapper adds nothing a function can be asked for (it has no `Debug`, `Default` or
-/// `Future`), and Swift 6.4 cannot compile a function type that throws a typed error as a generic
-/// argument of a type of its own, which the runtime's `AssertUnwindSafe` would be.
+/// Whether `ty` is an `AssertUnwindSafe` of a function or a closure. Swift holds the wrapper as
+/// an `Owning` generic at the callable's arguments and result because Swift 6.4 cannot compile
+/// the typed-throwing function type itself as a generic argument of the ordinary wrapper.
 pub(crate) fn erased_assertion(ty: &Type) -> bool {
     matches!(ty, Type::Std(StdType::AssertUnwindSafe, held)
         if held.first().is_some_and(|held| matches!(held, Type::Function { .. })))
@@ -89,13 +91,74 @@ pub(crate) fn wrapped_integer(ty: &Type) -> Option<&Type> {
     }
 }
 
-/// What `value`, an `AssertUnwindSafe` of `ty`, holds: its field, or the value itself where
-/// Swift holds it as what it holds.
-pub(crate) fn asserted(value: SwiftExpression, ty: &Type) -> SwiftExpression {
-    if erased_assertion(ty) {
-        value
-    } else {
-        value.member("_0")
+impl SwiftCodegen<'_> {
+    /// The field of `value`, an `AssertUnwindSafe` of `ty`, read as its Rust held type.
+    pub(crate) fn asserted_field(&self, value: SwiftExpression, ty: &Type) -> SwiftExpression {
+        if let Type::Std(StdType::AssertUnwindSafe, arguments) = ty.peel_references()
+            && let Some(held) = arguments.first()
+            && erased_assertion(ty.peel_references())
+        {
+            if self.is_owning(held) {
+                value
+            } else {
+                value.member("function")
+            }
+        } else {
+            value.member("_0")
+        }
+    }
+
+    /// The field of `value`, a mutable place of an `AssertUnwindSafe` of `ty`.
+    pub(crate) fn asserted_field_place(
+        &self,
+        value: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let Type::Std(StdType::AssertUnwindSafe, arguments) = ty.peel_references() else {
+            return self.unsupported(Some(span), "a mutable asserted field of another type");
+        };
+        let Some(held) = arguments.first() else {
+            return self.unsupported(Some(span), "a mutable asserted field of nothing");
+        };
+        if !erased_assertion(ty.peel_references()) {
+            return Some(
+                Runtime::AssertUnwindSafe
+                    .value()
+                    .member("lent")
+                    .call(vec![value]),
+            );
+        }
+        if self.is_owning(held) {
+            return Some(value);
+        }
+        let held_type = self.swift_type(held, Some(span))?;
+        let written = "written".to_owned();
+        Some(Runtime::MutRef.value().call_with(vec![
+            Argument {
+                label: Some("get".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: None,
+                    output: held_type.clone(),
+                    body: vec![Statement::Return(Some(
+                        value.clone().member("value").member("function"),
+                    ))],
+                },
+            },
+            Argument {
+                label: Some("set".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: vec![(written.clone(), held_type)],
+                    throws: None,
+                    output: SwiftType::unit(),
+                    body: vec![Statement::Assign {
+                        target: value.member("value"),
+                        value: owning_of(SwiftExpression::Name(written)),
+                    }],
+                },
+            },
+        ]))
     }
 }
 

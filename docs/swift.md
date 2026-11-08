@@ -325,7 +325,13 @@ fixture module so (`fixtures`' `abort` strategy) and runs `fixtures_abort`'s bin
 `UnwindSafe` and `RefUnwindSafe` are marker bounds and hand Swift no witness. An
 `AssertUnwindSafe<T>` is the runtime's one-field value: dereferencing and calling it reach its
 field, and its runtime witnesses forward `Debug`, `Default`, `Deref`, `DerefMut` and `Future`
-to that field. Its ordinary field glue drops what it holds.
+to that field. An asserted function or closure is instead an `Owning` generic at its arguments
+and result, with `Deref` and `DerefMut` witnesses of the same shape; the typed-throwing function
+stays in the class's property rather than becoming a generic argument, which Swift 6.4 cannot
+compile. Reading `.0` keeps that wrapper for a closure with drop glue and reads its `function`
+otherwise. A mutable projection of a plain function reads the property and replaces the whole
+`Owning` with one whose drop is nil, so assigning through `.0` or `DerefMut` replaces only that
+place. Its ordinary field glue drops what it holds.
 A local is a Swift variable where Rust changes it as itself (`assigned.rs`). A binary's root
 file declares the program's `@main` (`entry.rs`), which runs `main` through the runtime's
 `Process` and ends the process by what it gives, as Rust's `Termination` impls do. An inherent

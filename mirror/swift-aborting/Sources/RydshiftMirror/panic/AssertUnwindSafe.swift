@@ -21,6 +21,24 @@ public struct AssertUnwindSafe<HeldValue> {
     }
 }
 
+/// `Deref` for an asserted callable. Its typed-throwing function stays inside `Owning`, while
+/// this witness is generic only at the callable's arguments and result.
+public final class AssertUnwindSafeFunctionDeref<each Argument, Output>: DerefWitness {
+    public typealias Value = Owning<repeat each Argument, Output>
+    public typealias Target = Value
+
+    public static func deref(_ value: Value) -> Target { value }
+}
+
+/// `DerefMut` for an asserted callable, lending the place that holds its `Owning`.
+public final class AssertUnwindSafeFunctionDerefMut<each Argument, Output>: DerefMutWitness {
+    public typealias Value = Owning<repeat each Argument, Output>
+    public typealias Lent = MutRef<Value>
+    public typealias Bound0 = AssertUnwindSafeFunctionDeref<repeat each Argument, Output>
+
+    public static func derefMut(_ value: MutRef<Value>) -> Lent { value }
+}
+
 extension AssertUnwindSafe {
     public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == HeldValue {
         public typealias Value = AssertUnwindSafe<HeldValue>

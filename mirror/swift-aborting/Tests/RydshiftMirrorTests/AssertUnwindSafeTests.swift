@@ -39,6 +39,19 @@ private enum AssertedFutureWitness: FutureWitness {
     #expect(wrapper._0 == 9)
 }
 
+@Test func assertedFunctionWitnessesKeepTypedThrowsOutOfGenericArguments() throws {
+    var callable = RydshiftMirror.Owning<Int32, Int32>(
+        { (value: Int32) in value + 1 }, drop: nil)
+    #expect(AssertUnwindSafeFunctionDeref<Int32, Int32>.deref(callable).call(4) == 5)
+    let place = MutRef(
+        get: { callable },
+        set: { (written: RydshiftMirror.Owning<Int32, Int32>) in callable = written })
+    let lent = AssertUnwindSafeFunctionDerefMut<Int32, Int32>.derefMut(place)
+    lent.value = RydshiftMirror.Owning<Int32, Int32>(
+        { (value: Int32) in value + 2 }, drop: nil)
+    #expect(callable.call(4) == 6)
+}
+
 @Test(.stdLocations) func assertUnwindSafePollsItsFutureInPlace() throws {
     var wrapper = AssertUnwindSafe(AssertedFutureWitness.Value(polls: 0))
     let result = AssertUnwindSafe<AssertedFutureWitness.Value>

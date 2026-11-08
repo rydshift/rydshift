@@ -113,6 +113,24 @@ pub(crate) fn owning_params(generics: &Generics) -> Vec<GenericParamId> {
 }
 
 impl SwiftCodegen<'_> {
+    /// The runtime `wrapper` of callable `ty`, generic at its arguments and result.
+    pub(crate) fn callable_wrapper_type(
+        &self,
+        wrapper: Runtime,
+        ty: &Type,
+        span: Option<SpanId>,
+    ) -> Option<SwiftType> {
+        let Some((params, output)) = self.callable_signature(ty) else {
+            return self.unsupported(span, "a callable wrapper without a callable signature");
+        };
+        let mut parts = Vec::new();
+        for param in &params {
+            parts.push(self.swift_type(param, span)?);
+        }
+        parts.push(self.swift_type(&output, span)?);
+        Some(wrapper.ty(parts))
+    }
+
     /// What the item being generated takes `param` as, where it takes it as a function.
     fn erased_as(&self, param: &GenericParamId) -> Option<ErasedAs> {
         self.erased
@@ -200,9 +218,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Box, held) => held
                 .first()
                 .is_some_and(|held| self.callable_signature(held).is_some()),
-            Type::Std(StdType::AssertUnwindSafe, held) => {
-                held.first().is_some_and(|held| self.is_owning(held))
-            }
+            Type::Std(StdType::AssertUnwindSafe, held) => held.first().is_some_and(|held| {
+                self.callable_signature(held).is_some() || self.is_owning(held)
+            }),
             Type::Unit
             | Type::Never
             | Type::Bool

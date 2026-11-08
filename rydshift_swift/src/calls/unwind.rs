@@ -79,15 +79,15 @@ impl<'ir> Lowering<'ir, '_> {
             UnwindFunction::HookInfoPayload => |value| value.member("payload"),
             UnwindFunction::HookInfoPayloadAsStr => |value| value.member("payloadAsStr"),
         };
-        // `catch_unwind` calls what it is handed, and an `AssertUnwindSafe` called calls what it
-        // holds: one made where it is handed is what it is made of, and any other its field.
+        // `catch_unwind` calls what it is handed. An asserted callable made here is its held
+        // expression; one already held is its `Owning`, which the runtime consumes directly.
         if let UnwindFunction::CatchUnwind = function
             && let [argument] = arguments
             && let Type::Std(StdType::AssertUnwindSafe, _) = argument.ty
         {
             let value = match asserted(argument) {
                 Some(held) => self.one(std::slice::from_ref(held), span, out)?,
-                None => crate::types::asserted(self.one(arguments, span, out)?, &argument.ty),
+                None => self.one(arguments, span, out)?,
             };
             return Some(lowered(value));
         }

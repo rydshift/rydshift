@@ -2,7 +2,6 @@
 //! as one.
 
 use rydshift_ir::expression::{CallReceiver, Expression, ExpressionKind};
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -75,12 +74,7 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             function
         };
-        let function = if let Type::Std(StdType::AssertUnwindSafe, _) = called.ty.peel_references()
-        {
-            crate::types::asserted(function, called.ty.peel_references())
-        } else {
-            function
-        };
+        // An asserted callable is already its `Owning`; calling it must keep ownership attached.
         let mut arguments: Vec<SwiftExpression> = values.collect();
         // A `#[track_caller]` closure is handed where it is called.
         let located = matches!(called.ty.peel_references(), Type::Function { caller, .. } if caller.tracks())

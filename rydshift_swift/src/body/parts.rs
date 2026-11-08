@@ -313,12 +313,20 @@ impl Lowering<'_, '_> {
                 arguments,
                 value,
             )]),
-            Type::Std(StdType::AssertUnwindSafe, _) if crate::types::erased_assertion(ty) => None,
-            Type::Std(StdType::AssertUnwindSafe, arguments) => Some(vec![std_fields(
-                &[StdField::AssertUnwindSafeValue],
-                arguments,
-                value,
-            )]),
+            Type::Std(StdType::AssertUnwindSafe, arguments) => Some(vec![Case {
+                variant: None,
+                fields: arguments
+                    .first()
+                    .map(|held| {
+                        (
+                            PartStep::StdField(StdField::AssertUnwindSafeValue),
+                            held.clone(),
+                            self.module.asserted_field(value.clone(), ty),
+                        )
+                    })
+                    .into_iter()
+                    .collect(),
+            }]),
             // A range's ends are its fields, in the order Rust declares them.
             Type::Std(StdType::Range, arguments) => Some(vec![std_fields(
                 &[StdField::RangeStart, StdField::RangeEnd],

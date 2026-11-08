@@ -295,10 +295,8 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if let Type::Std(StdType::AssertUnwindSafe, arguments) = ty
-            && let Some(held) = arguments.first()
-        {
-            return self.owning_moved_in(crate::types::asserted(value, ty), held, span, out);
+        if crate::types::erased_assertion(ty) {
+            return Some(value);
         }
         if self.module.is_owning(ty) {
             return Some(value);

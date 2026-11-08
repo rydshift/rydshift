@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 
 use super::hash_maps::Hashed;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panics};
+use crate::runtime::{Runtime, owning_of, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// The collection `function` is of.
@@ -122,8 +122,22 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 let mut values = self.operands(arguments.iter(), out)?;
                 // One Swift holds as what it holds is that.
-                if (crate::types::erased_assertion(output)
-                    || crate::types::wrapped_integer(output).is_some())
+                if crate::types::erased_assertion(output)
+                    && arguments.len() == 1
+                    && let Some(held) = values.pop()
+                {
+                    return Some(
+                        if arguments
+                            .first()
+                            .is_some_and(|argument| self.module.is_owning(&argument.ty))
+                        {
+                            held
+                        } else {
+                            owning_of(held)
+                        },
+                    );
+                }
+                if crate::types::wrapped_integer(output).is_some()
                     && arguments.len() == 1
                     && let Some(held) = values.pop()
                 {

@@ -113,7 +113,10 @@ holds them in a program of one thread and otherwise a copy written back under th
 as its options (`Island.formatter`, `Island.formatted`).
 `panic/AssertUnwindSafe.swift` holds the marked value and supplies the witnesses for its
 formatting, default, dereference and future impls; its mutable projection writes the field back
-through the wrapper's place.
+through the wrapper's place. Its asserted-callable witnesses use `Owning`, generic at the
+callable's arguments and result, so no typed-throwing function type is a generic argument. The
+back end reads a non-owning callable through `Owning.function` and lends it through a proxy that
+replaces the enclosing `Owning` when written.
 
 ## `mirror/swift-aborting/`
 
