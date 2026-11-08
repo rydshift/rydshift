@@ -1,6 +1,6 @@
-//! Parity fixtures for atomics of 128 bits, which every Apple target has and WebAssembly does
-//! not, so only a back end that expresses threads itself builds them. Each `pub mod` is a
-//! fixture module, as in `fixtures`.
+//! Parity fixtures for atomics of 128 bits and atomics over a type parameter. TypeScript sets
+//! the functions that start threads aside in an island. Each `pub mod` is a fixture module, as
+//! in `fixtures`.
 
 #![feature(integer_atomics, generic_atomic, atomic_internals)]
 #![expect(

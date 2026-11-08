@@ -193,9 +193,11 @@ table, every index in it in range, and one item sets `checked` back. `decided/`
 and `f32`) for a module by its table: a suite names the back end's decisions its settings set
 (`Suite::decides`), and only a back end that declares them all (`Description::decisions`)
 builds it, as `bigint/`, `numbers/` and `strings/` are TypeScript's `holding` and `strings`.
-`wide_atomics/` (`fixtures_wide_atomics`) runs atomics of 128 bits, which every Apple target
-has and WebAssembly does not: a suite names the needs only a back end that expresses them can
-build (`Suite::needs`), and only one that does (`Description::expresses`) builds it.
+`wide_atomics/` (`fixtures_wide_atomics`) runs atomics of 128 bits and atomics over type
+parameters. TypeScript translates the atomic operations and sets the functions that start
+threads aside in the package's island; Swift expresses both directly. A suite names the needs
+only a back end that expresses them can build (`Suite::needs`), and only one that does
+(`Description::expresses`) builds it.
 `edition2021/` (`fixtures_edition2021`) is of edition 2021, whose temporaries outlive
 2024's: a block's tail expression's outlive its locals, an `if let` scrutinee's its `else`.
 `dependent/` (`fixtures_dependent`) reaches into `dependency/` and `dependency_base/`, one of

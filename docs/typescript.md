@@ -147,6 +147,11 @@ bigint, and composition converts both to bigint for exact arithmetic.
 The same layout carries a reader for `mem::Discriminant`: standard enums and type parameters
 therefore produce the discriminant integer whose `Debug`, `PartialEq` and `Hash` records Rust
 uses, without depending on the TypeScript representation of a particular enum.
+An `Atomic<T>` is an `AtomicCell<T>` whose concrete construction stores the integer namespace
+that implements its wrapping and bitwise operations. The cell itself does not constrain `T` in
+TypeScript, so a Rust `AtomicPrimitive` type parameter or associated type can occur in generic
+functions and data types; rustc has already enforced that bound. The bigint namespaces give
+`AtomicI128` and `AtomicU128` the same operations as every narrower integer atomic.
 A hasher of translated code is wrapped when generic code takes it through a `Hasher` bound, so
 the runtime can call the translated impl's methods, and is taken back out when that code returns
 it. A `BuildHasher` record keeps `build_hasher` and an overridden `hash_one` separately: maps use

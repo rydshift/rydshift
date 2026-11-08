@@ -11,7 +11,7 @@ import { stdLocations } from "../../lang/std-locations.ts";
 
 export type AtomicOrdering = "Relaxed" | "Release" | "Acquire" | "AcqRel" | "SeqCst";
 
-interface AtomicOperations<T extends Integer | boolean> {
+interface AtomicOperations<T> {
 	wrappingAdd(left: T, right: T): T;
 	wrappingSub(left: T, right: T): T;
 	bitAnd(left: T, right: T): T;
@@ -22,7 +22,7 @@ interface AtomicOperations<T extends Integer | boolean> {
 	min(left: T, right: T): T;
 }
 
-export class AtomicCell<T extends Integer | boolean> {
+export class AtomicCell<T> {
 	constructor(public value: T, public readonly operations: AtomicOperations<T>) {}
 }
 

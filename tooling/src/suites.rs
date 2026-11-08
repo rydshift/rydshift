@@ -140,14 +140,15 @@ pub const SUITES: &[Suite] = &[
         decides: &[],
         needs: &[],
     },
-    // Atomics of 128 bits, which WebAssembly has no instruction for.
+    // Atomics of 128 bits. TypeScript translates the atomics and sets its thread functions
+    // aside in the package's island.
     Suite {
         package: "fixtures_wide_atomics",
         directory: "fixtures/wide_atomics",
         run: Run::Compared,
         platform: None,
         decides: &[],
-        needs: &[Need::Threads],
+        needs: &[],
     },
     // Compiled without overflow checks, as a release build is.
     Suite {
