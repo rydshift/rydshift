@@ -72,6 +72,9 @@ the text of `mirror/island`'s sources.
     (`Crate::relink`), so a link file is never written twice. A plugin is built against one
     `rydshift_ir` (`IR_VERSION`), and the driver runs only one built against its own.
     `conformance.rs` is what a plugin tells the conformance runner of its output.
+    `rydshift_kotlin/` and `rydshift_csharp/` are the smallest plugins there are: each answers
+    its capabilities (no need expressed, no islands hosted, no platform called) and refuses
+    every crate, island and package it is asked for, until its back end is written.
   - `src/link.rs`: what a crate hands the crates that link it: its modules and items, where
     its spans are, the key of each item (rustc's hash of its path), what cannot be
     translated in it, where its generated code is and how its island is built.

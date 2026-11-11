@@ -11,7 +11,7 @@ version = "0.1.0"
 
 [tasks]
 build = "cargo build"
-"build:compiler" = "cargo build --quiet -p rydshift_driver -p cargo_rydshift -p rydshift_typescript -p rydshift_swift"
+"build:compiler" = "cargo build --quiet -p rydshift_driver -p cargo_rydshift -p rydshift_typescript -p rydshift_swift -p rydshift_kotlin -p rydshift_csharp"
 # The launcher, the driver and the back ends' plugins built from the tree:
 # `pixi run rydshift build --manifest-path <Cargo.toml> --backend <name> --out <dir>`.
 # Each plugin of the tree, installed for `cargo rydshift` under RYDSHIFT_HOME.

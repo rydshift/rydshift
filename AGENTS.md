@@ -3,9 +3,9 @@
 Rydshift compiles Rust to other languages. It is a rustc driver: it runs inside the compiler,
 reads each body's THIR after analysis, resolves it to an IR of its own, and a back end, a plugin
 the driver runs in a process of its own, turns that IR into an output language. This repository
-has two: TypeScript, through an oxc AST, and Swift. The generated code must behave exactly like
-the Rust source; anything that cannot be translated exactly is an error at its span. The design
-is in `docs/whitepaper.md`.
+has two: TypeScript, through an oxc AST, and Swift, and stubs for Kotlin and C#. The generated
+code must behave exactly like the Rust source; anything that cannot be translated exactly is an
+error at its span. The design is in `docs/whitepaper.md`.
 
 This file is a map. What each part does in detail is in `docs/`, listed at the end; read the
 doc of the part you change, and keep detail there rather than here.
@@ -32,6 +32,8 @@ runtime is a SwiftPM package tested with Swift Testing, on the Swift `.swift-ver
   `@rydshift/mirror` (`docs/typescript.md`).
 - `rydshift_swift/` and `mirror/swift/`: the Swift back end and its runtimes, `RydshiftMirror`
   and `RydshiftApple` (`docs/swift.md`, `docs/swift-runtime.md`, `docs/apple.md`).
+- `rydshift_kotlin/` and `rydshift_csharp/`: stub back ends, plugins that a build can name and
+  that refuse every crate, island and package (`docs/ir.md`).
 - `mirror/swift-aborting/` and `tooling/aborting/`: the runtime of a program that aborts on a
   panic, which `pixi run generate:aborting` writes from `mirror/swift` (`docs/swift-runtime.md`).
 - `rydshift/`: the platforms for translated Rust, `rydshift::web` and `rydshift::apple`, much of

@@ -1,0 +1,15 @@
+[package]
+name = "rydshift_csharp"
+version = "0.1.0"
+edition = "2024"
+description = "The C# back end of Rydshift, a stub that generates nothing yet"
+
+[[bin]]
+name = "rydshift-csharp"
+path = "src/main.rs"
+
+[dependencies]
+rydshift_ir = { path = "../rydshift_ir" }
+
+[lints]
+workspace = true

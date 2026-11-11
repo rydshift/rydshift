@@ -18,6 +18,12 @@ environment: rydshift: cannot write {}: {error}
 environment: rydshift: cargo compiles the binary `{}` of an island as no `bin`
 environment: rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}
 environment: rydshift: the Swift back end hosts islands on macOS on x86_64 and aarch64, and this is {os} on {arch}
+environment: rydshift: the Kotlin back end cannot translate this Rust ({need}) and hosts no islands yet
+environment: rydshift: the Kotlin back end generates no code yet, and the build asked it for the crate `{}`: build with another back end
+environment: rydshift: the Kotlin back end writes no Maven package yet
+environment: rydshift: the C# back end cannot translate this Rust ({need}) and hosts no islands yet
+environment: rydshift: the C# back end generates no code yet, and the build asked it for the crate `{}`: build with another back end
+environment: rydshift: the C# back end writes no NuGet package yet
 environment: rydshift: rustc does not know the island's target `{triple}`: {error}
 environment: rydshift: rustc's specification of `{triple}` is not an object
 environment: rydshift: RUSTFLAGS is not text, which cargo reads it as
@@ -171,6 +177,8 @@ internal: rydshift: a binding `let` of a pattern that is no binding
 internal: rydshift: a binding of a local its body does not declare
 internal: rydshift: a binding of Apple's platforms came to the TypeScript back end, which does not reach them
 internal: rydshift: a binding of {} came to the Swift back end, which does not reach it
+internal: rydshift: the Kotlin back end hosts no islands, and was asked to check one
+internal: rydshift: the C# back end hosts no islands, and was asked to check one
 internal: rydshift: a bound by a trait the crate does not have
 internal: rydshift: a box written with nothing
 internal: rydshift: a call of `Clone` or `Default` without its impl
