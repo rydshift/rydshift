@@ -319,11 +319,12 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::ToString) => return self.text_record(bound, span),
             TraitId::Std(StdTrait::ToOwned) => return self.owned_record(bound, span),
             TraitId::Std(StdTrait::DoubleEndedIterator) => {
-                return Some(self.iterator_extension_record(
+                return self.iterator_extension_record(
                     bound,
                     IteratorRecordMethod::NextBack,
                     IterMethod::NextBack,
-                ));
+                    span,
+                );
             }
             TraitId::Std(StdTrait::Sum | StdTrait::Product) => {
                 return self.accumulated_record(bound, span);
@@ -333,11 +334,12 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::FromIterator) => return self.collection_record(bound, span),
             TraitId::Std(StdTrait::Any) => return self.any_record(bound, span),
             TraitId::Std(StdTrait::ExactSizeIterator) => {
-                return Some(self.iterator_extension_record(
+                return self.iterator_extension_record(
                     bound,
                     IteratorRecordMethod::Len,
                     IterMethod::Len,
-                ));
+                    span,
+                );
             }
             TraitId::Std(
                 StdTrait::Eq

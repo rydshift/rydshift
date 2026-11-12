@@ -267,7 +267,24 @@ impl<'a> TsCodegen<'_, 'a> {
         bound: &Proof,
         member: IteratorRecordMethod,
         method: IterMethod,
-    ) -> JsExpression<'a> {
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        // The impls for `Box<I>` and `&mut I` forward to `I`'s, a box being what it holds and a
+        // `&mut` of an iterator the iterator.
+        let held = if let Type::Std(StdType::Box, held) = &bound.trait_ref.self_ty {
+            held.first()
+        } else if let Type::Reference { mutable: true, pointee } = &bound.trait_ref.self_ty {
+            Some(&**pointee)
+        } else {
+            None
+        };
+        if let Some(held) = held
+            && let Some(inner) = bound.nested.iter().find(|nested| {
+                nested.trait_ref.trait_id == bound.trait_ref.trait_id && nested.trait_ref.self_ty == *held
+            })
+        {
+            return self.trait_record(inner, span);
+        }
         // A double-ended or exact-size object steps what it holds through its vtable, which
         // holds that trait's own method by its name.
         let principal = match (bound.trait_ref.self_ty.peel_references(), member) {
@@ -307,7 +324,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | IteratorRecordMethod::SizeHint => stepped,
             }
         });
-        self.js.object([(member.as_str().to_string(), stepped)])
+        Some(self.js.object([(member.as_str().to_string(), stepped)]))
     }
 
     fn iterator_member(

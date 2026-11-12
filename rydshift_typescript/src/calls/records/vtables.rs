@@ -36,16 +36,18 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Future) => self.forwarding_poll(bound, steps, span),
             // An iterator object is the runtime's iterator, whose records it has itself.
             TraitId::Std(StdTrait::Iterator) => self.iterator_record(bound, span),
-            TraitId::Std(StdTrait::DoubleEndedIterator) => Some(self.iterator_extension_record(
+            TraitId::Std(StdTrait::DoubleEndedIterator) => self.iterator_extension_record(
                 bound,
                 IteratorRecordMethod::NextBack,
                 IterMethod::NextBack,
-            )),
-            TraitId::Std(StdTrait::ExactSizeIterator) => Some(self.iterator_extension_record(
+                span,
+            ),
+            TraitId::Std(StdTrait::ExactSizeIterator) => self.iterator_extension_record(
                 bound,
                 IteratorRecordMethod::Len,
                 IterMethod::Len,
-            )),
+                span,
+            ),
             TraitId::Std(StdTrait::IoWrite) => Some(self.io_write_vtable_record(bound)),
             TraitId::Std(StdTrait::IoRead | StdTrait::BufRead | StdTrait::Seek) => {
                 self.io_read_vtable_record(bound)
