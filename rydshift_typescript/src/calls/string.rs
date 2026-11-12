@@ -9,6 +9,8 @@ use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Type;
 
+mod compound_assign;
+
 use super::super::TsCodegen;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::javascript::ReferenceField;
@@ -24,6 +26,8 @@ enum StrCall {
     Capacity,
     /// What only a string held as an object observes: the room it is given back.
     Room(StrMethod),
+    /// `try_reserve` and `try_reserve_exact`: the room, and whether it fits.
+    TryRoom(StrMethod),
     /// `Str.method(operands)`.
     Value(StrMethod),
     /// `text = Str.method(text, operands)`: the runtime returns the text as it is afterwards.
@@ -43,6 +47,8 @@ fn str_call(function: StringFunction) -> StrCall {
         StringFunction::Capacity => StrCall::Capacity,
         StringFunction::Reserve => StrCall::Room(StrMethod::Reserve),
         StringFunction::ReserveExact => StrCall::Room(StrMethod::ReserveExact),
+        StringFunction::TryReserve => StrCall::TryRoom(StrMethod::TryReserve),
+        StringFunction::TryReserveExact => StrCall::TryRoom(StrMethod::TryReserveExact),
         StringFunction::ShrinkToFit => StrCall::Room(StrMethod::ShrinkToFit),
         StringFunction::ShrinkTo => StrCall::Room(StrMethod::ShrinkTo),
         StringFunction::New => StrCall::Empty,
@@ -163,6 +169,27 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
             StrCall::Room(_) => self.unobserved(values.collect()),
+            // A string held as an object is changed through the `&mut` that names it; text is
+            // read for its length in bytes, whose room alone is checked.
+            StrCall::TryRoom(method) => {
+                let (Some(receiver), Some(additional)) = (values.next(), values.next()) else {
+                    return self.rejected(span, "rydshift: a reservation without its operands");
+                };
+                if objects {
+                    js.call(
+                        self.runtime_member(RuntimeValue::RustString, method.as_str()),
+                        [receiver, additional],
+                    )
+                } else {
+                    js.call(
+                        self.runtime_member(RuntimeValue::Str, StrMethod::TryReserve.as_str()),
+                        [
+                            js.member(receiver, ReferenceField::Value.as_str()),
+                            additional,
+                        ],
+                    )
+                }
+            }
             // A slice of text is read at the range it is indexed by.
             StrCall::Value(StrMethod::SliceRange) => {
                 let values = self.texts(values, arguments);
@@ -377,92 +404,4 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// `AddAssign::add_assign(&mut target, value)` and its like: the target is read through
-    /// its reference, combined, and written back.
-    pub(crate) fn compound_assign_call(
-        &self,
-        op: BinaryOp,
-        impls: &[Proof],
-        arguments: &[&Expression],
-        mut values: std::vec::IntoIter<JsExpression<'a>>,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let (Some(receiver), Some(operand), Some(argument)) =
-            (values.next(), values.next(), arguments.first())
-        else {
-            return self.rejected(span, "rydshift: compound assignment without its operands");
-        };
-        let target_ty = argument.ty.peel_references();
-        // A type parameter assigns through the record of its bound, and a `Wrapping` or a
-        // `Saturating` through the record of its impl, whose operator is its integer's function.
-        if matches!(
-            target_ty,
-            Type::Parameter(_)
-                | Type::Projection { .. }
-                | Type::Std(StdType::Wrapping | StdType::Saturating, _)
-        ) {
-            let (Some(record), Some(method)) = (
-                impls
-                    .first()
-                    .and_then(|proof| self.trait_record(proof, span)),
-                TraitMethod::of_assign(op),
-            ) else {
-                return self.rejected(span, "rydshift: compound assignment without its record");
-            };
-            return self
-                .js
-                .call(self.js.member(record, method.as_str()), [receiver, operand]);
-        }
-        let name = self.spill("target", receiver, &argument.ty);
-        let current = self
-            .js
-            .member(self.js.ident(&name), ReferenceField::Value.as_str());
-        let value = match (op, target_ty) {
-            (BinaryOp::Add, Type::Std(StdType::String, _)) => self.js.call(
-                self.runtime_member(self.string_namespace(), StrMethod::PushStr.as_str()),
-                [
-                    current,
-                    self.text_of(
-                        operand,
-                        arguments.get(1).map_or(&Type::Str, |text| &text.ty),
-                    ),
-                ],
-            ),
-            (_, Type::Int(_) | Type::Float(_) | Type::Bool) => self.binary(
-                op,
-                current,
-                operand,
-                target_ty,
-                OperatorDispatch::default(),
-                span,
-            ),
-            (_, Type::Std(StdType::Duration | StdType::Instant | StdType::SystemTime, _)) => {
-                let (Some(namespace), Some(record), Some(method)) = (
-                    fixed_namespace(target_ty, self.program),
-                    TraitRecordMember::of_binary(op),
-                    TraitMethod::of_binary(op),
-                ) else {
-                    return self.rejected(span, "rydshift: a comparison is not an assignment");
-                };
-                self.js.call(
-                    self.js.member(
-                        self.runtime_member(namespace, record.as_str()),
-                        method.as_str(),
-                    ),
-                    [current, operand],
-                )
-            }
-            _ => {
-                return self.rejected(
-                    span,
-                    "rydshift: this compound assignment on a standard type is not generated",
-                );
-            }
-        };
-        let target = self
-            .js
-            .target_member(self.js.ident(&name), ReferenceField::Value.as_str());
-        self.push(self.js.expr_stmt(self.js.assign(target, value)));
-        self.js.undefined()
-    }
 }

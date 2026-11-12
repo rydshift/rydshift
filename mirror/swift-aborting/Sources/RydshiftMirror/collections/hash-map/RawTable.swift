@@ -50,6 +50,21 @@ final class RawTable<T> {
         return ofBuckets(group, itemSize, capacityToBuckets(capacity, group, itemSize))
     }
 
+    /// The table with each item made another by `each`, in the same bucket.
+    func mapped<Mapped>(_ each: (T) -> Mapped) -> RawTable<Mapped> {
+        var slots: [Mapped?] = []
+        slots.reserveCapacity(self.slots.count)
+        for slot in self.slots {
+            if let item = slot {
+                slots.append(each(item))
+            } else {
+                slots.append(nil)
+            }
+        }
+        return RawTable<Mapped>(
+            group, itemSize, bucketMask, ctrl, slots, items: items, growthLeft: growthLeft)
+    }
+
     var buckets: Swift.Int { bucketMask + 1 }
 
     var capacity: Swift.Int { items + growthLeft }
@@ -273,20 +288,35 @@ final class RawTable<T> {
 
     /// Makes room for `additional` more items (`reserve`). Without it, a table at most half full
     /// of its capacity rehashes in place, and any other moves to one of the next size; only a
-    /// rehash in place drops items, those a hash that panics leaves unplaced.
+    /// rehash in place drops items, those a hash that panics leaves unplaced. Room that cannot be
+    /// counted or laid out panics as hashbrown's does.
     func reserve(
-        _ additional: Swift.Int, _ hasher: (T) -> UInt64,
+        _ additional: Swift.UInt, _ hasher: (T) -> UInt64,
         _ dropItem: ((T) -> Void)? = nil
     ) {
-        if additional <= growthLeft { return }
-        let (newItems, overflowed) = items.addingReportingOverflow(additional)
-        if overflowed { capacityOverflow() }
+        if !tryReserve(additional, hasher, dropItem) { capacityOverflow() }
+    }
+
+    /// `try_reserve`: as `reserve`, but whether the room fits, the table left as it was where it
+    /// does not.
+    func tryReserve(
+        _ additional: Swift.UInt, _ hasher: (T) -> UInt64,
+        _ dropItem: ((T) -> Void)? = nil
+    ) -> Swift.Bool {
+        if additional <= Swift.UInt(growthLeft) { return true }
+        let (newItems, overflowed) = Swift.UInt(items).addingReportingOverflow(additional)
+        if overflowed { return false }
         let fullCapacity = bucketMaskToCapacity(bucketMask)
-        if newItems <= fullCapacity / 2 {
+        if newItems <= Swift.UInt(fullCapacity / 2) {
             rehashInPlace(hasher, dropItem)
-        } else {
-            resize(Swift.max(newItems, fullCapacity + 1), hasher)
+            return true
         }
+        let capacity = Swift.max(newItems, Swift.UInt(fullCapacity + 1))
+        guard checkedBuckets(capacity, group, itemSize) != nil, let counted = Swift.Int(exactly: capacity) else {
+            return false
+        }
+        resize(counted, hasher)
+        return true
     }
 
     /// Shrinks the table as far as it holds `minimum` and its items (`shrink_to`).
@@ -328,10 +358,11 @@ func capacityOverflow() -> Never {
     Panics.raise("Hash table capacity overflow", at: StdLocations.current.collections.hashTableCapacityOverflow)
 }
 
-/// The buckets a table needs for `capacity` items (`capacity_to_buckets`).
-func capacityToBuckets(
-    _ capacity: Swift.Int, _ group: TableGroup, _ itemSize: Swift.Int?
-) -> Swift.Int {
+/// `capacity_to_buckets`, then `calculate_layout_for`: the buckets a table needs for `capacity`
+/// items, or nil where the count of them or the table's bytes overflow, in `usize` as Rust counts
+/// them. A table whose items' size was not handed is laid out unchecked, as a vector's room is.
+func checkedBuckets(_ capacity: Swift.UInt, _ group: TableGroup, _ itemSize: Swift.Int?) -> Swift.Int? {
+    var buckets: Swift.UInt
     if capacity < 15 {
         // A small table of small items rounds up so its buckets fill a group.
         let size = itemSize ?? 4
@@ -339,16 +370,29 @@ func capacityToBuckets(
             group.width == 16 && size <= 1
             ? 14
             : (group.width == 16 && size <= 3) || (group.width == 8 && size <= 1) ? 7 : 3
-        let wanted = Swift.max(minimum, capacity)
-        return wanted < 4 ? 4 : wanted < 8 ? 8 : 16
+        let wanted = Swift.max(minimum, Swift.Int(capacity))
+        buckets = wanted < 4 ? 4 : wanted < 8 ? 8 : 16
+    } else {
+        let (eightfold, overflowed) = capacity.multipliedReportingOverflow(by: 8)
+        if overflowed { return nil }
+        let adjusted = eightfold / 7
+        buckets = 1
+        while buckets < adjusted { buckets <<= 1 }
     }
-    let (eightfold, overflowed) = capacity.multipliedReportingOverflow(by: 8)
-    if overflowed { capacityOverflow() }
-    let adjusted = eightfold / 7
-    var buckets = 1
-    while buckets < adjusted {
-        if buckets > Swift.Int.max / 2 { capacityOverflow() }
-        buckets *= 2
+    if let itemSize {
+        // The control bytes are aligned to a group, past the items.
+        let align = Swift.UInt(group.width)
+        let (items, itemsOverflowed) = Swift.UInt(itemSize).multipliedReportingOverflow(by: buckets)
+        let (padded, paddedOverflowed) = items.addingReportingOverflow(align - 1)
+        if itemsOverflowed || paddedOverflowed { return nil }
+        let (length, lengthOverflowed) = (padded & ~(align - 1)).addingReportingOverflow(buckets + align)
+        if lengthOverflowed || length > Swift.UInt(Swift.Int.max) - (align - 1) { return nil }
     }
+    return Swift.Int(exactly: buckets)
+}
+
+/// The buckets a table needs for `capacity` items, panicking as hashbrown does where they overflow.
+func capacityToBuckets(_ capacity: Swift.Int, _ group: TableGroup, _ itemSize: Swift.Int?) -> Swift.Int {
+    guard let buckets = checkedBuckets(Swift.UInt(capacity), group, itemSize) else { capacityOverflow() }
     return buckets
 }

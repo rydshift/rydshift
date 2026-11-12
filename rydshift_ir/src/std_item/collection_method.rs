@@ -22,6 +22,10 @@ pub enum CollectionOperation {
     Reserve,
     /// A deque's or a heap's room made exactly what it is asked for, as a vector's is.
     ReserveExact,
+    /// Room as `reserve` and `reserve_exact` make it, or a `TryReserveError` where it cannot be
+    /// counted or laid out.
+    TryReserve,
+    TryReserveExact,
     ShrinkTo,
     ShrinkToFit,
     /// The state a hash map or set makes its hashers with.
@@ -109,7 +113,20 @@ impl CollectionCall {
             return None;
         }
         // A hash table reserves room by its own rule, and has no exact reservation.
-        if operation == CollectionOperation::ReserveExact && hash_table {
+        if matches!(
+            operation,
+            CollectionOperation::ReserveExact | CollectionOperation::TryReserveExact
+        ) && hash_table
+        {
+            return None;
+        }
+        // Only a deque has these, and a tree map besides lends a range mutably.
+        if operation.of_deques() && kind != CollectionKind::VecDeque {
+            return None;
+        }
+        if operation == CollectionOperation::RangeMut
+            && !matches!(kind, CollectionKind::VecDeque | CollectionKind::BTreeMap)
+        {
             return None;
         }
         Some(Self { kind, operation })
@@ -140,6 +157,11 @@ impl CollectionCall {
                 | CollectionOperation::IntoValues
                 | CollectionOperation::Reserve
                 | CollectionOperation::ReserveExact
+                | CollectionOperation::TryReserve
+                | CollectionOperation::TryReserveExact
+                | CollectionOperation::RetainMut
+                | CollectionOperation::Resize
+                | CollectionOperation::ResizeWith
         );
         // A keyed collection drops the key or element it already holds, or the one it is
         // given: an entry the key of an occupied one.
@@ -158,6 +180,95 @@ impl CollectionCall {
 }
 
 impl CollectionOperation {
+    /// The impl a deque's method of this operation is handed, where it is handed one.
+    pub const fn deque_bound(self) -> Option<DequeBound> {
+        Some(match self {
+            Self::Contains => DequeBound::ElementEquality,
+            Self::BinarySearch => DequeBound::ElementOrder,
+            Self::BinarySearchByKey => DequeBound::KeyOrder,
+            Self::Resize => DequeBound::ElementClone,
+            Self::New
+            | Self::WithCapacity
+            | Self::WithHasher
+            | Self::WithCapacityAndHasher
+            | Self::Capacity
+            | Self::Reserve
+            | Self::ReserveExact
+            | Self::TryReserve
+            | Self::TryReserveExact
+            | Self::ShrinkTo
+            | Self::ShrinkToFit
+            | Self::Hasher
+            | Self::From
+            | Self::Insert
+            | Self::Get
+            | Self::GetMut
+            | Self::GetOrInsertWith
+            | Self::Remove
+            | Self::RemoveEntry
+            | Self::ContainsKey
+            | Self::Len
+            | Self::IsEmpty
+            | Self::Clear
+            | Self::Keys
+            | Self::Values
+            | Self::IntoKeys
+            | Self::IntoValues
+            | Self::ValuesMut
+            | Self::Iter
+            | Self::IterMut
+            | Self::Drain
+            | Self::Retain
+            | Self::Extend
+            | Self::Entry
+            | Self::Union
+            | Self::Intersection
+            | Self::Difference
+            | Self::SymmetricDifference
+            | Self::IsSubset
+            | Self::IsSuperset
+            | Self::IsDisjoint
+            | Self::Range
+            | Self::First
+            | Self::Last
+            | Self::FirstKeyValue
+            | Self::LastKeyValue
+            | Self::PopFirst
+            | Self::PopLast
+            | Self::SplitOff
+            | Self::Append
+            | Self::Front
+            | Self::Back
+            | Self::PushFront
+            | Self::PushBack
+            | Self::PopFront
+            | Self::PopBack
+            | Self::RotateLeft
+            | Self::RotateRight
+            | Self::Truncate
+            | Self::MakeContiguous
+            | Self::Push
+            | Self::Pop
+            | Self::Peek
+            | Self::PeekMut
+            | Self::IntoSortedVec
+            | Self::IntoVec
+            | Self::AsSlices
+            | Self::AsMutSlices
+            | Self::Swap
+            | Self::SwapRemoveFront
+            | Self::SwapRemoveBack
+            | Self::FrontMut
+            | Self::BackMut
+            | Self::RangeMut
+            | Self::RetainMut
+            | Self::ResizeWith
+            | Self::BinarySearchBy
+            | Self::PartitionPoint
+            | Self::PopFrontIf
+            | Self::PopBackIf => return None,
+        })
+    }
     /// Whether it is an operation only a hash map or set has: of its hasher.
     const fn of_hash_tables(self) -> bool {
         matches!(
@@ -173,6 +284,8 @@ impl CollectionOperation {
             Self::Capacity
                 | Self::Reserve
                 | Self::ReserveExact
+                | Self::TryReserve
+                | Self::TryReserveExact
                 | Self::ShrinkTo
                 | Self::ShrinkToFit
         )
@@ -187,6 +300,8 @@ impl CollectionOperation {
             "capacity" => Self::Capacity,
             "reserve" => Self::Reserve,
             "reserve_exact" => Self::ReserveExact,
+            "try_reserve" => Self::TryReserve,
+            "try_reserve_exact" => Self::TryReserveExact,
             "shrink_to" => Self::ShrinkTo,
             "shrink_to_fit" => Self::ShrinkToFit,
             "hasher" => Self::Hasher,

@@ -27,6 +27,7 @@ import {
   newHashMap,
   remove as removeHashMap,
   reserveFor,
+  tryReserve as tryReserveHashMap,
   retainValue as retainHashMap,
   shrinkTo as shrinkToHashMap,
   storedKeyHashMap,
@@ -35,6 +36,9 @@ import {
   withDefaultHasher,
   withHasher as withHasherHashMap,
 } from "../hash-map/hash-map.ts";
+import type { TryReserveError } from "../try-reserve-error/try-reserve-error.ts";
+import type { Count } from "../../vec/capacity.ts";
+import type { Result } from "../../result/index.ts";
 import {
   type Borrow,
   containsKeyBorrowed,
@@ -129,6 +133,11 @@ export function hasher<T, S>(self: HashSet<T, S>): S {
 
 export function reserve<T, S>(self: HashSet<T, S>, additional: number, dropValue?: (value: T) => void): undefined {
   reserveFor(self.map, additional, dropValue === undefined ? undefined : { key: dropValue });
+}
+
+/** `try_reserve`: its map's. */
+export function tryReserve<T, S>(self: HashSet<T, S>, additional: Count, dropValue?: (value: T) => void): Result<undefined, TryReserveError> {
+  return tryReserveHashMap(self.map, additional, dropValue === undefined ? undefined : { key: dropValue });
 }
 
 export function shrinkTo<T, S>(self: HashSet<T, S>, minimum: number): undefined {

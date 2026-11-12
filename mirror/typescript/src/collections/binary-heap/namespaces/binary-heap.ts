@@ -18,6 +18,8 @@ export {
 	withCapacity,
 	reserve,
 	reserveExact,
+	tryReserve,
+	tryReserveExact,
 	capacityBinaryHeap as capacity,
 	shrinkTo,
 	shrinkToFit,

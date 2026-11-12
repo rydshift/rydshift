@@ -100,5 +100,5 @@ export {
 export { fromUtf8, fromUtf8Str, fromUtf8Unchecked, fromUtf8Lossy } from "../utf8-error.ts";
 export { chars, charIndices, charIndicesWide, escapeDebug, cloneEscapeDebug, DisplayEscapeDebug } from "../iterators.ts";
 export { WriteString as FmtWrite } from "../../fmt/write.ts";
-export { reserve, withCapacity } from "../room.ts";
+export { reserve, tryReserve, withCapacity } from "../room.ts";
 export { sliceRangeMut } from "../range-mut.ts";

@@ -16,6 +16,7 @@ import {
   insertNoGrow,
   reserve,
   shrinkTo,
+  tryReserve,
 } from "../raw/table.ts";
 import { EMPTY } from "../raw/group.ts";
 import type { Located, Pair, Rehash, Store } from "./store.ts";
@@ -74,8 +75,8 @@ export class ProbedStore<K, V> implements Store<K, V> {
     return fullIndices(this.table).map((index) => this.held(index));
   }
 
-  reserve(additional: number, rehash: Rehash<K, V>, drop?: (pair: Pair<K, V>) => void): undefined {
-    reserve(this.table, additional, rehash, drop);
+  tryReserve(additional: Count, rehash: Rehash<K, V>, drop?: (pair: Pair<K, V>) => void): boolean {
+    return tryReserve(this.table, additional, rehash, drop);
   }
 
   shrinkTo(minimum: number, rehash: Rehash<K, V>): undefined {

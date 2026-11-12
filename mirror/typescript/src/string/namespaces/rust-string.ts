@@ -84,3 +84,4 @@ export {
 	ToOwnedStr,
 	IndexRustString as Index,
 } from "../records.ts";
+export { tryReserve, tryReserveExact } from "../capacity.ts";

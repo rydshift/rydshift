@@ -28,8 +28,16 @@ import { of } from "../../iter/sources.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../../fmt/builders.ts";
 import { consume } from "../../iter/consume.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
-import { reserveRing, room } from "../../vec/room.ts";
-import { bufferOf, capacity, capacityOverflow, type Count, exactCount, full, grownByOne, layoutOf, made, moved, reserved, reservedExactly, shrunk } from "../../vec/capacity.ts";
+import { fits, reserveRing } from "../../vec/room.ts";
+import { reservation, type TryReserveError } from "../try-reserve-error/try-reserve-error.ts";
+import type { Result } from "../../result/index.ts";
+import { DequeIter } from "./iter.ts";
+import {
+  type Buffer, bufferOf, capacity as bufferCapacity, type Count, exactCount, growBufferByOne, layoutOf, madeBuffer,
+  made, moved, reserveBuffer, reserveBufferExactly, shrinkBuffer, triedBuffer, zeroSizedBuffer,
+} from "../../vec/capacity.ts";
+
+const USIZE_MAX = (1n << 64n) - 1n;
 
 export class VecDeque<T> implements Iterable<T> {
   values: T[];
@@ -60,8 +68,62 @@ export function reserve<T>(deque: VecDeque<T>, additional: Count, layout: SortLa
 
 /** `reserve_exact`: as `reserve`, grown to exactly the room asked for. */
 export function reserveExact<T>(deque: VecDeque<T>, additional: Count, layout: SortLayout | undefined): undefined {
-  reserveRing(deque.values.length, additional, layout, stdLocations().collections.vecDequeReserveExact);
-  return reservedExactly(deque.values, additional);
+  reserveRing(deque.len, additional, layout, stdLocations().collections.vecDequeReserveExact);
+  return reserved(deque, additional, (buffer) => reserveBufferExactly(buffer, deque.len, additional));
+}
+
+/**
+ * `try_reserve` and `try_reserve_exact`: room as `reserve` makes it, or, where its length and
+ * what is asked for overflow or cannot be laid out, a `TryReserveError` and the deque as it was.
+ */
+export function tryReserve<T>(deque: VecDeque<T>, additional: Count, layout: SortLayout | undefined): Result<undefined, TryReserveError> {
+  return reservation(triedRing(deque, additional, layout, false));
+}
+
+export function tryReserveExact<T>(deque: VecDeque<T>, additional: Count, layout: SortLayout | undefined): Result<undefined, TryReserveError> {
+  return reservation(triedRing(deque, additional, layout, true));
+}
+
+function triedRing<T>(deque: VecDeque<T>, additional: Count, layout: SortLayout | undefined, exactly: boolean): boolean {
+  const wanted = BigInt(deque.len) + exactCount(additional);
+  if (wanted > USIZE_MAX) return false;
+  if (zeroSized(deque) || wanted <= BigInt(deque.ring.length)) return true;
+  if (deque.buffer === undefined ? layout !== undefined && !fits(wanted, layout.size) : !triedBuffer(deque.buffer, deque.len, additional, exactly)) {
+    return false;
+  }
+  const oldCapacity = deque.ring.length;
+  capacityIncreased(deque, oldCapacity, deque.len + Number(exactCount(additional)));
+  return true;
+}
+
+/** `shrink_to_fit` and `shrink_to`: what is past the new capacity moved into it first, as Rust
+ * moves it. */
+export function shrinkToFit<T>(deque: VecDeque<T>): undefined {
+  return shrinkTo(deque, 0);
+}
+
+export function shrinkTo<T>(deque: VecDeque<T>, minimum: number): undefined {
+  const buffer = deque.buffer;
+  if (buffer === undefined || zeroSized(deque)) return undefined;
+  const target = Math.max(minimum, deque.len);
+  if (buffer.cap <= target) return undefined;
+  const end = deque.head + deque.len;
+  const tailOutside = end > target && end <= deque.ring.length;
+  if (deque.len === 0) {
+    deque.head = 0;
+  } else if (deque.head >= target && tailOutside) {
+    copySlots(deque, deque.head, 0, deque.len);
+    deque.head = 0;
+  } else if (deque.head < target && tailOutside) {
+    copySlots(deque, target, 0, end - target);
+  } else if (deque.head > deque.ring.length - deque.len) {
+    const headLength = deque.ring.length - deque.head;
+    const newHead = target - headLength;
+    copySlots(deque, deque.head, newHead, headLength);
+    deque.head = newHead;
+  }
+  deque.ring.length = target;
+  return shrinkBuffer(buffer, deque.len, minimum);
 }
 
 /**
@@ -248,106 +310,4 @@ export function retain<T>(self: VecDeque<T>, predicate: (value: T) => boolean, d
     kept += 1;
   }
   for (const rejected of values.splice(kept)) dropValue?.(rejected);
-}
-
-/**
- * `extend`: a vector's own `IntoIter` reserved for by what it holds, a `TrustedLen` iterator by
- * its upper bound, and any other by its hint's lower bound and one more, each time the deque
- * fills, as Rust's `SpecExtend` reserves.
- */
-export function extend<T>(self: VecDeque<T>, values: Iterable<T>): undefined {
-  if (!(values instanceof Iter)) return consume(values, (value) => pushBack(self, value));
-  if (values instanceof ArrayIter && values.direct && values.buffer !== undefined) {
-    reserved(self.values, values.len());
-  } else if (values.trustedLen) {
-    const upper = values.sizeHint()[1];
-    if (!isPresent(upper)) capacityOverflow();
-    reserved(self.values, unwrapSome(upper));
-  } else {
-    return consume(values, (value) => {
-      if (full(self.values)) reserved(self.values, values.sizeHint()[0] + 1);
-      self.values.push(value);
-    });
-  }
-  return consume(values, (value) => pushBack(self, value));
-}
-
-export function drain<T>(self: VecDeque<T>, bounds: RangeBounds<number>, dropValue?: (value: T) => void): ArrayIter<T> {
-  const [start, end] = sliceRange(bounds, self.values.length, stdLocations().collections.vecDequeDrainRange);
-  return of(self.values.splice(start, end - start), dropValue);
-}
-
-/** The elements from `at` on, moved into a deque of their own. */
-export function splitOff<T>(self: VecDeque<T>, at: number): VecDeque<T> {
-  if (at > self.values.length) panic("`at` out of bounds", LITERAL, "report", stdLocations().collections.vecDequeSplitOff);
-  return new VecDeque(made(self.values.splice(at), layoutOf(self.values)));
-}
-
-/** Moves every element of `other` to the back of `self`, leaving `other` empty. */
-export function append<T>(self: VecDeque<T>, other: VecDeque<T>): undefined {
-  reserved(self.values, other.values.length);
-  for (const value of other.values.splice(0)) self.values.push(value);
-  return undefined;
-}
-
-export function PartialEqVecDeque<T>(element: PartialEq<T>): PartialEq<VecDeque<T>> {
-  return {
-    eq: (left, right) =>
-      left.values.length === right.values.length &&
-      left.values.every((value, index) =>
-        element.eq(value, indexVecDeque(right, index), stdLocations().collections.vecDequeEqSlice)
-      ),
-  };
-}
-
-export function PartialOrdVecDeque<T>(element: PartialOrd<T>): PartialOrd<VecDeque<T>> {
-  return {
-    partialCmp: (left, right) =>
-      partialOrdVec(element).partialCmp(left.values, right.values),
-  };
-}
-
-export function OrdVecDeque<T>(element: Ord<T>): Ord<VecDeque<T>> {
-  return {
-    cmp: (left, right) => ordVec(element).cmp(left.values, right.values),
-  };
-}
-
-/** Its length, then each element by itself: a deque's halves can split equal deques differently, so it hashes no slice at once. */
-export function HashVecDeque<T>(element: Hash<T>): Hash<VecDeque<T>> {
-  return {
-    hash: (deque, state) => {
-      writeLengthPrefixHasher(state, deque.values.length);
-      for (const value of deque.values) element.hash(value, state);
-      return undefined;
-    },
-  };
-}
-
-/** Each element cloned in order; a clone that panics drops the clones already made. */
-export function CloneVecDeque<T>(element: Clone<T>, dropElement?: (value: T) => void): Clone<VecDeque<T>> {
-  const cloned = (value: T) => element.clone(value, stdLocations().collections.clonedIteratorElement);
-  return {
-    clone: (source) => new VecDeque(made(cloneEach(source.values, cloned, dropElement), layoutOf(source.values))),
-    /** Rust's: the deque cleared, then extended by a clone of each of the source's, its buffer kept. */
-    cloneFrom: (target: VecDeque<T>, source: VecDeque<T>) => {
-      clear(target, dropElement);
-      for (const value of source.values) pushBack(target, cloned(value));
-      return undefined;
-    },
-  };
-}
-
-export function DebugVecDeque<T>(element: Debug<T>): Debug<VecDeque<T>> {
-  return {
-    fmt: (deque, formatter: Formatter) => {
-      const builder = debugListFormatter(formatter);
-      entriesDebugList(builder, deque, element);
-      finishDebugList(builder);
-    },
-  };
-}
-
-export function DefaultVecDeque<T>(layout?: SortLayout): Default<VecDeque<T>> {
-  return { default: () => newVecDeque(layout) };
 }

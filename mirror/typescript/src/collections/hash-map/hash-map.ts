@@ -20,7 +20,11 @@ import { stdLocations } from "../../lang/std-locations.ts";
 import { BuildHasherRandomState, type RandomState, newRandomState } from "../../hash/random.ts";
 import { type HashDrain, drainStore } from "./drain.ts";
 import type { Group } from "./raw/group.ts";
-import { bucketMaskToCapacity, capacityToBuckets, withCapacity as tableWithCapacity } from "./raw/table.ts";
+import { bucketMaskToCapacity, withCapacity as tableWithCapacity } from "./raw/table.ts";
+import { bucketsFor, hashCapacityOverflow } from "./raw/capacity.ts";
+import { type Count, exactCount } from "../../vec/capacity.ts";
+import { reservation as reservationResult, type TryReserveError } from "../try-reserve-error/try-reserve-error.ts";
+import type { Result } from "../../result/index.ts";
 import { InsertedStore } from "./store/inserted.ts";
 import { ProbedStore } from "./store/probed.ts";
 import type { Located, Pair, Store } from "./store/store.ts";
@@ -62,8 +66,9 @@ function made<K, V, S>(
   const size = layout === undefined ? undefined : Number(layout.size);
   let store: Store<K, V>;
   if (build.random === true) {
-    const buckets = capacity === 0 ? 1 : capacityToBuckets(capacity, group, size);
-    const room = capacity === 0 ? 0 : bucketMaskToCapacity(buckets - 1);
+    const empty = exactCount(capacity) === 0n;
+    const buckets = empty ? 1 : bucketsFor(capacity, group, size);
+    const room = empty ? 0 : bucketMaskToCapacity(buckets - 1);
     store = new InsertedStore<K, V>(group, size, keyHash.primitiveKey === true, buckets - 1, room);
   } else {
     store = new ProbedStore<K, V>(tableWithCapacity<Pair<K, V>>(capacity, group, size));
@@ -137,8 +142,13 @@ function pairDrop<K, V>(drops: EntryDrops<K, V> | undefined): ((pair: Pair<K, V>
 }
 
 /** Makes room for `additional` entries, hashing every key again when entries move. */
-export function reserveFor<K, V, S>(self: HashMap<K, V, S>, additional: number, drops?: EntryDrops<K, V>): undefined {
-  self.store.reserve(additional, rehash(self), pairDrop(drops));
+export function reserveFor<K, V, S>(self: HashMap<K, V, S>, additional: Count, drops?: EntryDrops<K, V>): undefined {
+  if (!self.store.tryReserve(additional, rehash(self), pairDrop(drops))) hashCapacityOverflow();
+}
+
+/** `try_reserve`: room as `reserve` makes it, or a `TryReserveError` and the map as it was. */
+export function tryReserve<K, V, S>(self: HashMap<K, V, S>, additional: Count, drops?: EntryDrops<K, V>): Result<undefined, TryReserveError> {
+  return reservationResult(self.store.tryReserve(additional, rehash(self), pairDrop(drops)));
 }
 
 /** Whether a stored key is `key`, asked of `key` (`equivalent_key`), as all but `entry` ask it. */

@@ -174,6 +174,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     | VecFunction::WithCapacity
                     | VecFunction::Reserve
                     | VecFunction::ReserveExact
+                    | VecFunction::TryReserve
+                    | VecFunction::TryReserveExact
                     | VecFunction::FromElem
                     | VecFunction::ToVec
                     | VecFunction::IntoVec
@@ -194,6 +196,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     | CollectionOperation::WithCapacity
                     | CollectionOperation::Reserve
                     | CollectionOperation::ReserveExact
+                    | CollectionOperation::TryReserve
+                    | CollectionOperation::TryReserveExact
             )
         {
             return Some(vec![types.next()?]);

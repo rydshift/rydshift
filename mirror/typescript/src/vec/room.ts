@@ -8,18 +8,22 @@ import type { Location } from "../lang/location.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { exactSize, type LayoutSize } from "../slice/sort/rust-layout.ts";
-import { type Count, exactCount, layoutOf, made, reserved, reservedExactly, shrunk } from "./capacity.ts";
+import { type Count, exactCount, layoutOf, made, reserved, reservedExactly, shrunk, triedReserved } from "./capacity.ts";
+import { reservation, type TryReserveError } from "../collections/try-reserve-error/try-reserve-error.ts";
+import type { Result } from "../result/index.ts";
 
 const ISIZE_MAX = (1n << 63n) - 1n;
 const USIZE_MAX = (1n << 64n) - 1n;
 
-/**
- * Room for `count` elements of `size` bytes: a capacity overflow where they do not fit an
- * `isize`, or, zero-sized, where they do not fit a `usize`.
- */
-export function room(count: bigint, size: LayoutSize): undefined {
+/** Whether `count` elements of `size` bytes fit an `isize`, or, zero-sized, a `usize`. */
+export function fits(count: bigint, size: LayoutSize): boolean {
   const exact = exactSize(size);
-  if (exact === 0n ? count > USIZE_MAX : count * exact > ISIZE_MAX) panic("capacity overflow", LITERAL, "report", stdLocations().collections.capacityOverflow);
+  return exact === 0n ? count <= USIZE_MAX : count * exact <= ISIZE_MAX;
+}
+
+/** Room for `count` elements of `size` bytes: a capacity overflow where they do not fit. */
+export function room(count: bigint, size: LayoutSize): undefined {
+  if (!fits(count, size)) panic("capacity overflow", LITERAL, "report", stdLocations().collections.capacityOverflow);
   return undefined;
 }
 
@@ -44,6 +48,24 @@ export function reserveExact<T>(values: readonly T[], additional: Count, layout:
   if (layoutOf(values) !== undefined) return reservedExactly(values, additional);
   if (layout === undefined) return undefined;
   return room(BigInt(values.length) + exactCount(additional), layout.size);
+}
+
+/**
+ * `try_reserve` and `try_reserve_exact`: grown as `reserve` grows, or, where the room asked for
+ * cannot be laid out, a `TryReserveError` and the vector as it was.
+ */
+export function tryReserve<T>(values: readonly T[], additional: Count, layout: SortLayout | undefined): Result<undefined, TryReserveError> {
+  return reservation(triedRoom(values, additional, layout, false));
+}
+
+export function tryReserveExact<T>(values: readonly T[], additional: Count, layout: SortLayout | undefined): Result<undefined, TryReserveError> {
+  return reservation(triedRoom(values, additional, layout, true));
+}
+
+function triedRoom<T>(values: readonly T[], additional: Count, layout: SortLayout | undefined, exactly: boolean): boolean {
+  if (layoutOf(values) !== undefined) return triedReserved(values, additional, exactly);
+  const wanted = BigInt(values.length) + exactCount(additional);
+  return wanted <= USIZE_MAX && (layout === undefined || fits(wanted, layout.size));
 }
 
 /** `shrink_to_fit`. */

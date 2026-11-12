@@ -37,8 +37,11 @@ export interface Store<K, V> {
   remove(entry: Located<K, V>): undefined;
   /** The entries in the order the map iterates. */
   entries(): Located<K, V>[];
-  /** Makes room for `additional` more entries, hashing each key again when entries move. */
-  reserve(additional: number, rehash: Rehash<K, V>, drop?: (pair: Pair<K, V>) => void): undefined;
+  /**
+   * Makes room for `additional` more entries, hashing each key again when entries move: whether
+   * the room can be counted and laid out, the store left as it was where it cannot.
+   */
+  tryReserve(additional: Count, rehash: Rehash<K, V>, drop?: (pair: Pair<K, V>) => void): boolean;
   shrinkTo(minimum: number, rehash: Rehash<K, V>): undefined;
   /** Forgets every entry and keeps the room. */
   clearNoDrop(): undefined;

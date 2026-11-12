@@ -41,6 +41,9 @@ pub enum VecFunction {
     Capacity,
     Reserve,
     ReserveExact,
+    /// Room as `reserve` makes it, or a `TryReserveError` where it cannot be laid out.
+    TryReserve,
+    TryReserveExact,
     ShrinkToFit,
     ShrinkTo,
 }
@@ -92,6 +95,8 @@ impl VecFunction {
             "alloc::vec::Vec::capacity" => Self::Capacity,
             "alloc::vec::Vec::reserve" => Self::Reserve,
             "alloc::vec::Vec::reserve_exact" => Self::ReserveExact,
+            "alloc::vec::Vec::try_reserve" => Self::TryReserve,
+            "alloc::vec::Vec::try_reserve_exact" => Self::TryReserveExact,
             "alloc::vec::Vec::shrink_to_fit" => Self::ShrinkToFit,
             "alloc::vec::Vec::shrink_to" => Self::ShrinkTo,
             _ => return None,

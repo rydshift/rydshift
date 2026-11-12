@@ -29,6 +29,7 @@ export {
 	capacity,
 	hasher,
 	reserve,
+	tryReserve,
 	shrinkTo,
 	shrinkToFit,
 	from,

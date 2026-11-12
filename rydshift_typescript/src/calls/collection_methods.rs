@@ -56,6 +56,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | CollectionOperation::WithCapacity
                 | CollectionOperation::Reserve
                 | CollectionOperation::ReserveExact
+                | CollectionOperation::TryReserve
+                | CollectionOperation::TryReserveExact
         );
         // A collection is built with the records its keys or elements hash and compare by.
         if matches!(
@@ -256,6 +258,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | CollectionOperation::Append
                 | CollectionOperation::Reserve
                 | CollectionOperation::ReserveExact
+                | CollectionOperation::TryReserve
+                | CollectionOperation::TryReserveExact
         );
         match call.kind {
             CollectionKind::HashMap | CollectionKind::BTreeMap => {

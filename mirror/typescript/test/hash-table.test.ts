@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { EMPTY, GENERIC, GENERIC_NARROW, NEON, WIDE, matchTag } from "../src/collections/hash-map/raw/group.ts";
 import {
   capacity,
-  capacityToBuckets,
   erase,
   find,
   fullIndices,
@@ -10,6 +9,7 @@ import {
   reserve,
   withCapacity,
 } from "../src/collections/hash-map/raw/table.ts";
+import { bucketsFor } from "../src/collections/hash-map/raw/capacity.ts";
 
 /** A hash whose `h1` is `at` and whose tag is `tag`. */
 function hashOf(at: number, tag = 0): bigint {
@@ -40,12 +40,12 @@ describe("a group of control bytes, as hashbrown matches one", () => {
 
 describe("the room of a table, as hashbrown sizes one", () => {
   it("starts a small table of small items with a group's worth of buckets", () => {
-    expect(capacityToBuckets(1, WIDE, 1)).toBe(16);
-    expect(capacityToBuckets(1, WIDE, 2)).toBe(8);
-    expect(capacityToBuckets(1, NEON, 1)).toBe(8);
-    expect(capacityToBuckets(1, NEON, 2)).toBe(4);
-    expect(capacityToBuckets(1, GENERIC_NARROW, 1)).toBe(4);
-    expect(capacityToBuckets(15, WIDE, 8)).toBe(32);
+    expect(bucketsFor(1, WIDE, 1)).toBe(16);
+    expect(bucketsFor(1, WIDE, 2)).toBe(8);
+    expect(bucketsFor(1, NEON, 1)).toBe(8);
+    expect(bucketsFor(1, NEON, 2)).toBe(4);
+    expect(bucketsFor(1, GENERIC_NARROW, 1)).toBe(4);
+    expect(bucketsFor(15, WIDE, 8)).toBe(32);
     expect(capacity(withCapacity(15, WIDE, 8))).toBe(28);
   });
 });

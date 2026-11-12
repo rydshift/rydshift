@@ -5,7 +5,9 @@
 
 import { unwinding } from "../../../lang/panic.ts";
 import type { Group } from "../raw/group.ts";
-import { bucketMaskToCapacity, capacityToBuckets } from "../raw/table.ts";
+import { bucketMaskToCapacity } from "../raw/table.ts";
+import { bucketsFor, hashCapacityOverflow, reservation } from "../raw/capacity.ts";
+import type { Count } from "../../../vec/capacity.ts";
 import type { Located, Pair, Rehash, Store } from "./store.ts";
 
 export class InsertedStore<K, V> implements Store<K, V> {
@@ -77,7 +79,7 @@ export class InsertedStore<K, V> implements Store<K, V> {
   }
 
   insert(hash: bigint, pair: Pair<K, V>, rehash: Rehash<K, V>): Located<K, V> {
-    if (this.growthLeft === 0) this.reserve(1, rehash);
+    if (this.growthLeft === 0 && !this.tryReserve(1, rehash)) hashCapacityOverflow();
     return this.insertNoGrow(hash, pair);
   }
 
@@ -97,12 +99,17 @@ export class InsertedStore<K, V> implements Store<K, V> {
     return Array.from(this.pairs, (pair) => ({ pair, index: -1 }));
   }
 
-  /** Grows as Rust's table grows, hashing every key first: a hash that panics leaves it as it was. */
-  reserve(additional: number, rehash: Rehash<K, V>): undefined {
-    if (additional <= this.growthLeft) return;
-    const items = this.pairs.size;
-    const fullCapacity = bucketMaskToCapacity(this.bucketMask);
-    this.resize(Math.max(items + additional, fullCapacity + 1), rehash);
+  /**
+   * Grows as Rust's table grows, hashing every key first: a hash that panics leaves it as it was.
+   * Its removals leave no tombstones, so it never rehashes in place.
+   */
+  tryReserve(additional: Count, rehash: Rehash<K, V>): boolean {
+    const reserved = reservation(
+      this.pairs.size, this.growthLeft, bucketMaskToCapacity(this.bucketMask), additional, this.group, this.entrySize,
+    );
+    if (reserved.kind === "overflow") return false;
+    if (reserved.kind === "resize") this.resize(reserved.capacity, rehash);
+    return true;
   }
 
   shrinkTo(minimum: number, rehash: Rehash<K, V>): undefined {
@@ -112,13 +119,13 @@ export class InsertedStore<K, V> implements Store<K, V> {
       this.growthLeft = 0;
       return;
     }
-    if (capacityToBuckets(wanted, this.group, this.entrySize) >= this.bucketMask + 1) return;
+    if (bucketsFor(wanted, this.group, this.entrySize) >= this.bucketMask + 1) return;
     this.resize(wanted, rehash);
   }
 
   private resize(capacity: number, rehash: Rehash<K, V>): undefined {
     for (const pair of this.pairs) rehash(pair);
-    const buckets = capacityToBuckets(capacity, this.group, this.entrySize);
+    const buckets = bucketsFor(capacity, this.group, this.entrySize);
     this.bucketMask = buckets - 1;
     this.growthLeft = bucketMaskToCapacity(buckets - 1) - this.pairs.size;
   }

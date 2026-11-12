@@ -3,6 +3,8 @@
 // it iterates in. A map whose hasher a program sees iterates in this order, as Rust's does.
 
 import { unwinding } from "../../../lang/panic.ts";
+import { type Count, exactCount } from "../../../vec/capacity.ts";
+import { bucketsFor, hashCapacityOverflow, reservation } from "./capacity.ts";
 import {
   DELETED,
   EMPTY,
@@ -85,9 +87,9 @@ function tableOfBuckets<T>(group: Group, itemSize: number | undefined, buckets: 
 }
 
 /** A table for `capacity` items (`with_capacity`). */
-export function withCapacity<T>(capacity: number, group: Group, itemSize: number | undefined): RawTable<T> {
-  if (capacity === 0) return emptyTable(group, itemSize);
-  return tableOfBuckets(group, itemSize, capacityToBuckets(capacity, group, itemSize));
+export function withCapacity<T>(capacity: Count, group: Group, itemSize: number | undefined): RawTable<T> {
+  if (exactCount(capacity) === 0n) return emptyTable(group, itemSize);
+  return tableOfBuckets(group, itemSize, bucketsFor(capacity, group, itemSize));
 }
 
 export function capacity(table: RawTable<unknown>): number {
@@ -352,11 +354,23 @@ export function reserve<T>(
   hasher: (item: T) => bigint,
   drop?: (item: T) => void,
 ): undefined {
-  if (additional <= table.growthLeft) return;
-  const newItems = table.items + additional;
-  const fullCapacity = bucketMaskToCapacity(table.bucketMask);
-  if (newItems <= Math.floor(fullCapacity / 2)) rehashInPlace(table, hasher, drop);
-  else resize(table, Math.max(newItems, fullCapacity + 1), hasher);
+  if (!tryReserve(table, additional, hasher, drop)) hashCapacityOverflow();
+}
+
+/** `try_reserve`: as `reserve`, but whether the room fits, the table left as it was where it does not. */
+export function tryReserve<T>(
+  table: RawTable<T>,
+  additional: Count,
+  hasher: (item: T) => bigint,
+  drop?: (item: T) => void,
+): boolean {
+  const reserved = reservation(
+    table.items, table.growthLeft, bucketMaskToCapacity(table.bucketMask), additional, table.group, table.itemSize,
+  );
+  if (reserved.kind === "overflow") return false;
+  if (reserved.kind === "inPlace") rehashInPlace(table, hasher, drop);
+  else if (reserved.kind === "resize") resize(table, reserved.capacity, hasher);
+  return true;
 }
 
 /** Shrinks the table as far as it holds `minimum` and its items (`shrink_to`). */
@@ -366,7 +380,7 @@ export function shrinkTo<T>(table: RawTable<T>, minimum: number, hasher: (item: 
     forsake(table);
     return;
   }
-  if (capacityToBuckets(wanted, table.group, table.itemSize) >= bucketsOf(table)) return;
+  if (bucketsFor(wanted, table.group, table.itemSize) >= bucketsOf(table)) return;
   if (table.items === 0) adopt(table, withCapacity(wanted, table.group, table.itemSize));
   else resize(table, wanted, hasher);
 }

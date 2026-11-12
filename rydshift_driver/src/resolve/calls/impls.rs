@@ -208,6 +208,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StringFunction::Len
                 | StringFunction::Capacity
                 | StringFunction::Reserve
+                | StringFunction::TryReserve
+                | StringFunction::TryReserveExact
                 | StringFunction::ReserveExact
                 | StringFunction::ShrinkToFit
                 | StringFunction::ShrinkTo
@@ -279,6 +281,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | VecFunction::Capacity
                 | VecFunction::Reserve
                 | VecFunction::ReserveExact
+                | VecFunction::TryReserve
+                | VecFunction::TryReserveExact
                 | VecFunction::ShrinkToFit
                 | VecFunction::ShrinkTo,
             ) => Vec::new(),

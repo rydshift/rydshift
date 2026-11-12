@@ -17,7 +17,9 @@ import { of } from "../../iter/sources.ts";
 import { debugList as debugListFormatter, debugTuple as debugTupleFormatter, entriesDebugList, fieldDebugTuple, finishDebugList, finishDebugTuple } from "../../fmt/builders.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
 import { stdLocations } from "../../lang/std-locations.ts";
-import { reserveExact as reserveExactVec, reserve as reserveVec, room } from "../../vec/room.ts";
+import { reserveExact as reserveExactVec, reserve as reserveVec, room, tryReserve as tryReserveVec, tryReserveExact as tryReserveExactVec } from "../../vec/room.ts";
+import type { TryReserveError } from "../try-reserve-error/try-reserve-error.ts";
+import type { Result } from "../../result/index.ts";
 import { bufferOf, capacity, type Count, exactCount, grownByOne, layoutOf, made, moved, reserved, shrunk } from "../../vec/capacity.ts";
 
 export class BinaryHeap<T> implements Iterable<T> {
@@ -51,6 +53,15 @@ export function reserve<T>(heap: BinaryHeap<T>, additional: Count, layout: SortL
 /** `reserve_exact`: its vector's. */
 export function reserveExact<T>(heap: BinaryHeap<T>, additional: Count, layout: SortLayout | undefined): undefined {
   return reserveExactVec(heap.values, additional, layout);
+}
+
+/** `try_reserve` and `try_reserve_exact`: its vector's. */
+export function tryReserve<T>(heap: BinaryHeap<T>, additional: Count, layout: SortLayout | undefined): Result<undefined, TryReserveError> {
+  return tryReserveVec(heap.values, additional, layout);
+}
+
+export function tryReserveExact<T>(heap: BinaryHeap<T>, additional: Count, layout: SortLayout | undefined): Result<undefined, TryReserveError> {
+  return tryReserveExactVec(heap.values, additional, layout);
 }
 
 /** `capacity`: its vector's. */

@@ -116,6 +116,8 @@ impl StrMethod {
         match self {
             Self::Reserve => "reserve",
             Self::ReserveExact => "reserveExact",
+            Self::TryReserve => "tryReserve",
+            Self::TryReserveExact => "tryReserveExact",
             Self::ShrinkToFit => "shrinkToFit",
             Self::ShrinkTo => "shrinkTo",
             Self::Capacity => "capacity",
@@ -198,4 +200,135 @@ impl FmtMethod {
             Self::ToString => "toString",
         }
     }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FutureMethod {
+    FromCoroutine,
+    Ready,
+    Record,
+    Noop,
+    FromWaker,
+    Waker,
+    Wake,
+    /// What drives a future to the promise a JavaScript caller gets.
+    Promise,
+    /// The caller's location of a `#[track_caller]` async body: the poll's resuming it.
+    Caller,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum DurationMethod {
+    FromSecs,
+    FromMillis,
+    AsSecs,
+    SubsecMillis,
+    AsMillis,
+    Sum,
+    /// A sum of options of durations, which ends at the first `None`.
+    SumSome,
+    /// A sum of results of durations, which ends at the first `Err`.
+    SumOk,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum MemMethod {
+    Swap,
+    SwapObjects,
+    Replace,
+    ReplaceObject,
+    ReplaceArray,
+    /// The forms for a reference to a type parameter, which is a `Ref` or an object in place.
+    SwapThrough,
+    ReplaceThrough,
+}
+
+/// A function of a floating-point namespace.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FloatMethod {
+    FromStr,
+    /// An integer held as a `bigint` cast to the float.
+    FromBigInt,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum TupleMethod {
+    Copy,
+}
+
+/// A function of the `Str` namespace.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum StrMethod {
+    Contains,
+    Reserve,
+    /// The forms of a `String` held as an object (`RustString`), which keeps its capacity.
+    ReserveExact,
+    /// `try_reserve` and `try_reserve_exact`, which report what does not fit.
+    TryReserve,
+    TryReserveExact,
+    ShrinkToFit,
+    ShrinkTo,
+    Capacity,
+    New,
+    /// A `&mut str` of a `String` held as an object: its writes are the string's.
+    LentStr,
+    /// A `String` made from text, with room for exactly it.
+    From,
+    /// A `String` made from a `char`.
+    FromChar,
+    /// The byte vector a `String` hands its buffer to.
+    IntoBytes,
+    /// Text with each of an iterable's items appended.
+    Extend,
+    /// `String == str` and `str == String`, of a `String` held as an object.
+    PartialEqStr,
+    StrPartialEq,
+    /// A `Display` record without the `to_string` the standard library specializes its type's
+    /// by: a reference's, which writes through `Display`.
+    Unspecialized,
+    Trim,
+    IsEmpty,
+    StartsWith,
+    Len,
+    ToUppercase,
+    StripPrefix,
+    Push,
+    Chars,
+    PushStr,
+    Insert,
+    CharIndices,
+    /// `char_indices` for a crate whose `usize` is a bigint.
+    CharIndicesWide,
+    Bytes,
+    GetRange,
+    Find,
+    Rfind,
+    Split,
+    SplitWhitespace,
+    Lines,
+    TrimStart,
+    TrimEnd,
+    TrimMatches,
+    StripSuffix,
+    Replace,
+    ToLowercase,
+    EndsWith,
+    Repeat,
+    SplitOnce,
+    AsBytes,
+    ToAsciiUppercase,
+    ToAsciiLowercase,
+    EqIgnoreAsciiCase,
+    SliceRange,
+    SliceRangeMut,
+    Truncate,
+    Clear,
+    InsertStr,
+    Retain,
+    Remove,
+    Pop,
+    SplitOff,
+    DrainIterRange,
+    TrimStartMatches,
+    TrimEndMatches,
 }

@@ -3,14 +3,14 @@
 //! string's capacity at no cost carries it only for a program that can.
 
 use crate::Module;
-use crate::call::{CallItem, StdTraitMethodName, TraitMethodId};
+use crate::call::{CallItem, Proof, StdTraitMethodName, TraitId, TraitMethodId};
 use crate::expression::{Expression, ExpressionKind};
 use crate::std_item::collection::CollectionKind;
 use crate::std_item::collection_method::CollectionOperation;
 use crate::std_item::library::LibraryFunction;
 use crate::std_item::string::StringFunction;
 use crate::std_item::vec::VecFunction;
-use crate::std_item::{StdItem, StdType};
+use crate::std_item::{StdItem, StdTrait, StdType};
 use crate::types::{IntType, Type};
 use crate::walk::module_expressions;
 
@@ -72,6 +72,10 @@ impl CapacityReads {
         let ExpressionKind::Call { call, arguments } = &expression.kind else {
             return;
         };
+        // A conversion of a string into a vector handed to generic code converts as a call does.
+        if call.proofs.iter().any(hands_string_buffer) {
+            self.string_buffer = true;
+        }
         match &call.item {
             CallItem::Std(StdItem::String(StringFunction::Capacity)) => self.string = true,
             CallItem::Std(StdItem::Library(LibraryFunction::StringIntoBytes)) => {
@@ -124,4 +128,20 @@ fn of_bytes(ty: &Type) -> bool {
 
 fn owned_string(ty: &Type) -> bool {
     matches!(ty, Type::Std(StdType::String, _))
+}
+
+/// Whether `proof`, or a proof it holds, converts a `String` into a vector, which keeps its
+/// buffer.
+fn hands_string_buffer(proof: &Proof) -> bool {
+    let trait_ref = &proof.trait_ref;
+    let vector = |ty: &Type| matches!(ty, Type::Std(StdType::Vec, _));
+    let converts = (trait_ref.trait_id == TraitId::Std(StdTrait::From)
+        && vector(&trait_ref.self_ty)
+        && trait_ref.arguments.first().is_some_and(owned_string))
+        || (trait_ref.trait_id == TraitId::Std(StdTrait::Into)
+            && owned_string(&trait_ref.self_ty)
+            && trait_ref.arguments.first().is_some_and(vector));
+    converts
+        || proof.nested.iter().any(hands_string_buffer)
+        || proof.supertraits.iter().any(hands_string_buffer)
 }

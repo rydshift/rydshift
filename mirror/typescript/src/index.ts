@@ -214,6 +214,7 @@ export type {
 } from "./collections/btree-set/index.ts";
 export { VecDeque } from "./collections/vec-deque/index.ts";
 export { BinaryHeap, PeekMut } from "./collections/binary-heap/index.ts";
+export { TryReserveError } from "./collections/try-reserve-error/index.ts";
 
 export {
   BorrowError,

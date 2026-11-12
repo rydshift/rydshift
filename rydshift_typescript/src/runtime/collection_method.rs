@@ -11,6 +11,8 @@ pub fn collection_member(operation: CollectionOperation) -> &'static str {
         CollectionOperation::Capacity => "capacity",
         CollectionOperation::Reserve => "reserve",
         CollectionOperation::ReserveExact => "reserveExact",
+        CollectionOperation::TryReserve => "tryReserve",
+        CollectionOperation::TryReserveExact => "tryReserveExact",
         CollectionOperation::ShrinkTo => "shrinkTo",
         CollectionOperation::ShrinkToFit => "shrinkToFit",
         CollectionOperation::Hasher => "hasher",

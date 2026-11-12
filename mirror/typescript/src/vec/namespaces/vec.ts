@@ -126,5 +126,5 @@ export {
 	ArrayDefault,
 } from "../records.ts";
 export { dropEach } from "../element.ts";
-export { reserve, reserveExact, shrinkTo, shrinkToFit, withCapacity } from "../room.ts";
+export { reserve, reserveExact, shrinkTo, shrinkToFit, tryReserve, tryReserveExact, withCapacity } from "../room.ts";
 export { adopt, capacity, made } from "../capacity.ts";

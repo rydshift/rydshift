@@ -119,15 +119,21 @@ impl<'a> TsCodegen<'_, 'a> {
         // Room is granted, and refused where the layout of the elements cannot hold it.
         if matches!(
             function,
-            VecFunction::WithCapacity | VecFunction::Reserve | VecFunction::ReserveExact
+            VecFunction::WithCapacity
+                | VecFunction::Reserve
+                | VecFunction::ReserveExact
+                | VecFunction::TryReserve
+                | VecFunction::TryReserveExact
         ) {
-            let method = if function == VecFunction::WithCapacity {
-                VecMethod::WithCapacity
-            } else if function == VecFunction::ReserveExact {
-                VecMethod::ReserveExact
-            } else {
-                VecMethod::Reserve
-            };
+            let method = [
+                (VecFunction::WithCapacity, VecMethod::WithCapacity),
+                (VecFunction::ReserveExact, VecMethod::ReserveExact),
+                (VecFunction::TryReserve, VecMethod::TryReserve),
+                (VecFunction::TryReserveExact, VecMethod::TryReserveExact),
+            ]
+            .into_iter()
+            .find_map(|(named, method)| (named == function).then_some(method))
+            .unwrap_or(VecMethod::Reserve);
             let Some(layout) = self.site_layouts(layouts, span).into_iter().next() else {
                 return self.rejected(
                     span,
@@ -153,7 +159,10 @@ impl<'a> TsCodegen<'_, 'a> {
             VecFunction::Capacity => VecMethod::Capacity,
             VecFunction::ShrinkToFit => VecMethod::ShrinkToFit,
             VecFunction::ShrinkTo => VecMethod::ShrinkTo,
-            VecFunction::Reserve | VecFunction::ReserveExact => {
+            VecFunction::Reserve
+            | VecFunction::ReserveExact
+            | VecFunction::TryReserve
+            | VecFunction::TryReserveExact => {
                 return self.rejected(
                     span,
                     "rydshift: a reservation without the layout of what it holds",
@@ -371,6 +380,8 @@ pub(crate) fn hands_element_glue(function: VecFunction) -> bool {
         | VecFunction::Capacity
         | VecFunction::Reserve
         | VecFunction::ReserveExact
+        | VecFunction::TryReserve
+        | VecFunction::TryReserveExact
         | VecFunction::ShrinkToFit
         | VecFunction::ShrinkTo => false,
     }

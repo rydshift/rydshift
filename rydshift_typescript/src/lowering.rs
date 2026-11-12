@@ -111,7 +111,36 @@ fn takes_as_held(callee: StdCallee) -> bool {
     if let StdCallee::Item(StdItem::Vec(function)) = callee {
         return matches!(
             function,
-            VecFunction::WithCapacity | VecFunction::Reserve | VecFunction::ReserveExact
+            VecFunction::WithCapacity
+                | VecFunction::Reserve
+                | VecFunction::ReserveExact
+                | VecFunction::TryReserve
+                | VecFunction::TryReserveExact
+        );
+    }
+    // A string's room, which is its bytes', is checked as a vector's is.
+    if let StdCallee::Item(StdItem::String(function)) = callee {
+        return matches!(
+            function,
+            StringFunction::Reserve
+                | StringFunction::ReserveExact
+                | StringFunction::TryReserve
+                | StringFunction::TryReserveExact
+        );
+    }
+    if let StdCallee::Item(StdItem::Library(LibraryFunction::StringWithCapacity)) = callee {
+        return true;
+    }
+    // A hash table's room is counted in `usize`, as hashbrown counts it.
+    if let StdCallee::Item(StdItem::CollectionMethod(call)) = callee
+        && matches!(call.kind, CollectionKind::HashMap | CollectionKind::HashSet)
+    {
+        return matches!(
+            call.operation,
+            CollectionOperation::WithCapacity
+                | CollectionOperation::WithCapacityAndHasher
+                | CollectionOperation::Reserve
+                | CollectionOperation::TryReserve
         );
     }
     if let StdCallee::Item(StdItem::CollectionMethod(call)) = callee {
@@ -123,6 +152,8 @@ fn takes_as_held(callee: StdCallee) -> bool {
             CollectionOperation::WithCapacity
                 | CollectionOperation::Reserve
                 | CollectionOperation::ReserveExact
+                | CollectionOperation::TryReserve
+                | CollectionOperation::TryReserveExact
         );
     }
     match callee {

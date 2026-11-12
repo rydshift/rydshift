@@ -44,23 +44,29 @@ export function capacityOverflow(): never {
 	return panic("capacity overflow", LITERAL, "report", stdLocations().collections.capacityOverflow);
 }
 
-/** `RawVec::grow_amortized(len, additional)`. */
-function amortized(buffer: Buffer, length: number, additional: Count): number {
+/** `RawVec::grow_amortized(len, additional)`: the cap it grows to, or `undefined` where that overflows. */
+function amortizedChecked(buffer: Buffer, length: number, additional: Count): number | undefined {
 	const required = BigInt(length) + exactCount(additional);
-	if (zeroSized(buffer.layout) || required > USIZE_MAX_EXACT) capacityOverflow();
+	if (zeroSized(buffer.layout) || required > USIZE_MAX_EXACT) return undefined;
 	const doubled = BigInt(buffer.cap) * 2n;
 	const minimum = BigInt(minimumNonZeroCap(buffer.layout));
 	const grown = doubled > required ? (doubled > minimum ? doubled : minimum) : required > minimum ? required : minimum;
-	if (overflows(grown, buffer.layout)) capacityOverflow();
-	return Number(grown);
+	return overflows(grown, buffer.layout) ? undefined : Number(grown);
 }
 
-/** `RawVec::grow_exact(len, additional)`. */
-function exact(buffer: Buffer, length: number, additional: Count): number {
+/** `RawVec::grow_exact(len, additional)`: the cap it grows to, or `undefined` where that overflows. */
+function exactChecked(buffer: Buffer, length: number, additional: Count): number | undefined {
 	const required = BigInt(length) + exactCount(additional);
-	if (zeroSized(buffer.layout) || required > USIZE_MAX_EXACT) capacityOverflow();
-	if (overflows(required, buffer.layout)) capacityOverflow();
-	return Number(required);
+	if (zeroSized(buffer.layout) || required > USIZE_MAX_EXACT) return undefined;
+	return overflows(required, buffer.layout) ? undefined : Number(required);
+}
+
+function amortized(buffer: Buffer, length: number, additional: Count): number {
+	return amortizedChecked(buffer, length, additional) ?? capacityOverflow();
+}
+
+function exact(buffer: Buffer, length: number, additional: Count): number {
+	return exactChecked(buffer, length, additional) ?? capacityOverflow();
 }
 
 /** `RawVec<u8>`'s amortized capacity, for an immutable owner of a byte buffer. */
@@ -137,6 +143,24 @@ export function reservedExactly<T>(values: readonly T[], additional: Count): und
 	return undefined;
 }
 
+/**
+ * `try_reserve` and `try_reserve_exact` of `values`, grown as `RawVec` grows them: whether the
+ * room asked for fits, which leaves the cap as it was where it does not.
+ */
+export function triedReserved<T>(values: readonly T[], additional: Count, exactly: boolean): boolean {
+	const buffer = buffers.get(values);
+	return buffer === undefined || triedBuffer(buffer, values.length, additional, exactly);
+}
+
+/** `try_reserve` and `try_reserve_exact` of a buffer that holds `length` elements apart from any array. */
+export function triedBuffer(buffer: Buffer, length: number, additional: Count, exactly: boolean): boolean {
+	if (!needsToGrow(buffer, length, additional)) return true;
+	const grown = exactly ? exactChecked(buffer, length, additional) : amortizedChecked(buffer, length, additional);
+	if (grown === undefined) return false;
+	buffer.cap = grown;
+	return true;
+}
+
 /** `RawVec::grow_one`, before `push` or `insert` adds to `values`. */
 export function grownByOne<T>(values: readonly T[]): undefined {
 	const buffer = buffers.get(values);
@@ -152,6 +176,41 @@ export function shrunk<T>(values: readonly T[], minimum: number): undefined {
 	if (buffer !== undefined && !zeroSized(buffer.layout) && buffer.cap > minimum) {
 		buffer.cap = Math.max(values.length, minimum);
 	}
+	return undefined;
+}
+
+/** A buffer of `layout` with room for `cap` elements, refused as Rust's is where they cannot be laid out. */
+export function madeBuffer<L extends RustLayout>(layout: L, cap: Count): Buffer {
+	if (!zeroSized(layout) && overflows(cap, layout)) capacityOverflow();
+	return { layout, cap: Number(exactCount(cap)) };
+}
+
+/** Whether `buffer`'s elements take no room. */
+export function zeroSizedBuffer(buffer: Buffer): boolean {
+	return zeroSized(buffer.layout);
+}
+
+/** `reserve` of a buffer that holds `length` elements apart from any array: a deque's ring. */
+export function reserveBuffer(buffer: Buffer, length: number, additional: Count): undefined {
+	if (needsToGrow(buffer, length, additional)) buffer.cap = amortized(buffer, length, additional);
+	return undefined;
+}
+
+/** `reserve_exact` of such a buffer. */
+export function reserveBufferExactly(buffer: Buffer, length: number, additional: Count): undefined {
+	if (needsToGrow(buffer, length, additional)) buffer.cap = exact(buffer, length, additional);
+	return undefined;
+}
+
+/** `RawVec::grow_one` of such a buffer, full at `length`. */
+export function growBufferByOne(buffer: Buffer, length: number): undefined {
+	if (zeroSized(buffer.layout) || length === buffer.cap) buffer.cap = amortized(buffer, length, 1);
+	return undefined;
+}
+
+/** `shrink_to(minimum)` of such a buffer. */
+export function shrinkBuffer(buffer: Buffer, length: number, minimum: number): undefined {
+	if (!zeroSized(buffer.layout) && buffer.cap > minimum) buffer.cap = Math.max(length, minimum);
 	return undefined;
 }
 
