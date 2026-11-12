@@ -43,4 +43,6 @@ export type LineWriter<W> = LineWriterObject<W>;
 export * as IntoInnerError from "./namespaces/into-inner-error.ts";
 export type IntoInnerError<W> = IntoInnerErrorObject<W>;
 export * as WriterPanicked from "./namespaces/writer-panicked.ts";
+export * as Stdin from "./namespaces/stdin.ts";
+export * as StdinLock from "./namespaces/stdin-lock.ts";
 export type WriterPanicked = WriterPanickedObject;

@@ -103,6 +103,15 @@ impl SwiftCodegen<'_> {
                 runtime(Reading::DequeRead, Vec::new())
             }
             (Type::Std(StdType::IoEmpty, _), _) => runtime(Reading::EmptyRead, Vec::new()),
+            // Standard input reads the one buffer the process keeps of it.
+            (Type::Std(StdType::Stdin, _), Read::Read) => runtime(Reading::StdinRead, Vec::new()),
+            (Type::Reference { mutable: false, pointee }, Read::Read)
+                if matches!(**pointee, Type::Std(StdType::Stdin, _)) =>
+            {
+                runtime(Reading::StdinRead, Vec::new())
+            }
+            (Type::Std(StdType::StdinLock, _), Read::Read) => runtime(Reading::StdinLockRead, Vec::new()),
+            (Type::Std(StdType::StdinLock, _), Read::BufRead) => runtime(Reading::StdinLockBufRead, Vec::new()),
             (Type::Std(StdType::IoRepeat, _), Read::Read) => runtime(Reading::RepeatRead, Vec::new()),
             (Type::Std(StdType::IoTake, _), Read::Read) => runtime(Reading::TakeRead, vec![nested(0)?]),
             (Type::Std(StdType::IoTake, _), Read::BufRead) => {

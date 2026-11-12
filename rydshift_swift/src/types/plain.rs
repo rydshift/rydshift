@@ -30,6 +30,8 @@ pub(super) fn plain(std_type: StdType) -> Option<(Runtime, Holds)> {
         (StdType::TryReserveError, Runtime::TryReserveError, Holds::Nothing),
         (StdType::Stdout, Runtime::Stdout, Holds::Nothing),
         (StdType::StdoutLock, Runtime::StdoutLock, Holds::Nothing),
+        (StdType::Stdin, Runtime::Reading(Reading::Stdin), Holds::Nothing),
+        (StdType::StdinLock, Runtime::Reading(Reading::StdinLock), Holds::Nothing),
         (StdType::Stderr, Runtime::Stderr, Holds::Nothing),
         (StdType::StderrLock, Runtime::StderrLock, Holds::Nothing),
         (

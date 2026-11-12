@@ -143,8 +143,13 @@ impl<'a> TsCodegen<'_, 'a> {
             IoFunction::IntoInner => "intoInner",
             // A handle of a stream, and its lock, are nothing of their own: what makes one is
             // still evaluated.
-            IoFunction::Stream(_) => return self.js.undefined(),
-            IoFunction::Lock(_) => {
+            IoFunction::Stream(_) | IoFunction::Stdin => return self.js.undefined(),
+            IoFunction::StdinReadLine => "stdinReadLine",
+            // A line is a string, held as the program holds one.
+            IoFunction::StdinLines => {
+                return io("stdinLines", values.chain(std::iter::once(self.text_holding())).collect());
+            }
+            IoFunction::Lock(_) | IoFunction::StdinLock => {
                 return values.next().map_or_else(
                     || self.js.undefined(),
                     |writer| {

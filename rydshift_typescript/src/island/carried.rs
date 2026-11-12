@@ -210,6 +210,7 @@ pub(super) fn carried(standard: StdType) -> Carried {
         StdType::AtomicOrdering => Carried::Value(Value::AtomicOrdering),
         StdType::Stdout => Carried::Value(Value::Stream),
         StdType::Stderr => Carried::Value(Value::Stream),
+        StdType::Stdin => Carried::Value(Value::Stream),
         StdType::CharToLowercase => Carried::Value(Value::CaseMapping),
         StdType::CharToUppercase => Carried::Value(Value::CaseMapping),
         StdType::SliceIter
@@ -283,6 +284,7 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::IoSlice
         | StdType::IoSliceMut
         | StdType::StdoutLock
+        | StdType::StdinLock
         | StdType::StderrLock
         | StdType::PanicHookInfo
         // A lazy cell holds the closure that makes its value, which no message carries.

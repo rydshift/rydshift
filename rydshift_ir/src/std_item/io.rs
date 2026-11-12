@@ -17,6 +17,12 @@ pub enum IoFunction {
     Stream(IoStream),
     /// `Stdout::lock` or `Stderr::lock`: the stream's reentrant lock, held until it is dropped.
     Lock(IoStream),
+    /// `io::stdin`, `Stdin::lock`, `Stdin::read_line` and `Stdin::lines`: a handle of standard
+    /// input, its lock, a line of it read and its lines.
+    Stdin,
+    StdinLock,
+    StdinReadLine,
+    StdinLines,
     /// A method of `io::Write` on a handle of a stream or its lock, which the resolver tells
     /// from the writer's type.
     Write(IoStream, IoWriteMethod),
@@ -139,6 +145,10 @@ impl IoFunction {
             "std::io::stdio::stderr" => Self::Stream(IoStream::Err),
             "std::io::stdio::Stdout::lock" => Self::Lock(IoStream::Out),
             "std::io::stdio::Stderr::lock" => Self::Lock(IoStream::Err),
+            "std::io::stdio::stdin" => Self::Stdin,
+            "std::io::stdio::Stdin::lock" => Self::StdinLock,
+            "std::io::stdio::Stdin::read_line" => Self::StdinReadLine,
+            "std::io::stdio::Stdin::lines" => Self::StdinLines,
             "core::io::cursor::Cursor::new" => Self::CursorNew,
             "core::io::cursor::Cursor::position" => Self::CursorPosition,
             "core::io::cursor::Cursor::set_position" => Self::CursorSetPosition,

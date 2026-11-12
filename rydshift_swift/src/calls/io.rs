@@ -48,6 +48,10 @@ impl<'ir> Lowering<'ir, '_> {
                 self.runtime_call(Called::Made(Runtime::IoError, "intoInner"), Panics::Never, arguments, span, out)
             }
             IoFunction::Stream(IoStream::Out) => self.stream_call("stdout", Panics::Never, arguments, out),
+            IoFunction::Stdin => self.stream_call("stdin", Panics::Never, arguments, out),
+            IoFunction::StdinLock => self.stream_call("lockStdin", Panics::Never, arguments, out),
+            IoFunction::StdinReadLine => self.stream_call("stdinReadLine", Panics::May, arguments, out),
+            IoFunction::StdinLines => self.stream_call("stdinLines", Panics::Never, arguments, out),
             IoFunction::Stream(IoStream::Err) => self.stream_call("stderr", Panics::Never, arguments, out),
             IoFunction::Lock(IoStream::Out) => self.stream_call("lockStdout", Panics::Never, arguments, out),
             IoFunction::Lock(IoStream::Err) => self.stream_call("lockStderr", Panics::Never, arguments, out),

@@ -312,6 +312,7 @@ fn parts(standard: StdType) -> Parts {
         | StdType::Assume
         | StdType::Stdout
         | StdType::Stderr
+        | StdType::Stdin
         | StdType::PanicLocation
         | StdType::Layout
         | StdType::Discriminant
@@ -388,6 +389,7 @@ fn parts(standard: StdType) -> Parts {
         | StdType::PeekMut
         | StdType::StdoutLock
         | StdType::StderrLock
+        | StdType::StdinLock
         | StdType::JoinHandle
         | StdType::ScopedJoinHandle
         | StdType::ThreadScope

@@ -79,6 +79,8 @@ pub(super) fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::TryReserveError
         | StdType::Stdout
         | StdType::StdoutLock
+        | StdType::Stdin
+        | StdType::StdinLock
         | StdType::Stderr
         | StdType::StderrLock
         | StdType::Instant

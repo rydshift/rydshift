@@ -207,6 +207,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::TryReserveError
                 | StdType::Stdout
                 | StdType::StdoutLock
+                | StdType::Stdin
+                | StdType::StdinLock
                 | StdType::Stderr
                 | StdType::StderrLock
                 | StdType::Instant

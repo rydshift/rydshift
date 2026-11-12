@@ -252,6 +252,8 @@ impl Plain {
                     &[DEBUG, DISPLAY, Witnessed::Clone, Witnessed::PartialEq],
                 ),
             ),
+            (StdType::Stdin, library(Runtime::Reading(Reading::Stdin), &[DEBUG])),
+            (StdType::StdinLock, library(Runtime::Reading(Reading::StdinLock), &[DEBUG])),
             (
                 StdType::WriterPanicked,
                 library(Runtime::Reading(Reading::WriterPanicked), &[DEBUG, DISPLAY]),

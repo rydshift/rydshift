@@ -119,7 +119,9 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::Stdout
                     | StdType::StdoutLock
                     | StdType::Stderr
-                    | StdType::StderrLock => 0,
+                    | StdType::StderrLock
+                    | StdType::Stdin
+                    | StdType::StdinLock => 0,
                     StdType::ParseIntError
                     | StdType::Utf8Error
                     | StdType::FromUtf8Error

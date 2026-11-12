@@ -61,6 +61,8 @@ impl StdType {
             "core::io::util::Chain" => Self::IoChain,
             "std::io::stdio::Stdout" => Self::Stdout,
             "std::io::stdio::StdoutLock" => Self::StdoutLock,
+            "std::io::stdio::Stdin" => Self::Stdin,
+            "std::io::stdio::StdinLock" => Self::StdinLock,
             "std::io::stdio::Stderr" => Self::Stderr,
             "std::io::stdio::StderrLock" => Self::StderrLock,
             "core::net::ip_addr::IpAddr" => Self::IpAddr,

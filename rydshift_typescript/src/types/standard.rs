@@ -30,13 +30,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.ty_boolean(),
             ]),
             // A handle of a standard stream, and its lock, hold nothing: the runtime has one
-            // of each stream.
+            // of each stream, and one buffer of standard input.
             Type::Std(
                 StdType::PhantomData
                 | StdType::Stdout
                 | StdType::StdoutLock
                 | StdType::Stderr
-                | StdType::StderrLock,
+                | StdType::StderrLock
+                | StdType::Stdin
+                | StdType::StdinLock,
                 _,
             ) => js.ty_undefined(),
             Type::Std(StdType::Discriminant, _) => self.runtime_type(RuntimeType::Discriminant),

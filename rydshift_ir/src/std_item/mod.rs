@@ -316,6 +316,10 @@ pub enum StdType {
     Stderr,
     /// `io::StderrLock`, standard error's reentrant lock, released as it is dropped.
     StderrLock,
+    /// `io::Stdin`, a handle of standard input, and `io::StdinLock`, its lock: each reads the one
+    /// buffer the process keeps of it.
+    Stdin,
+    StdinLock,
     /// `net::IpAddr`, either a version-four or version-six address.
     IpAddr,
     /// `net::Ipv4Addr`, held as its 32 network-order bits.

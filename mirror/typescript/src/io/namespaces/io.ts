@@ -41,5 +41,6 @@ export {
 	advance as ioSliceAdvance, advanceMut as ioSliceMutAdvance, advanceSlices as ioSlicesAdvance,
 	advanceSlicesMut as ioSlicesMutAdvance, defaultReadVectored, defaultWriteAllVectored, defaultWriteVectored,
 } from "../vectored.ts";
+export { DebugStdin, DebugStdinLock, StdinBufRead, StdinRead, stdinLines, stdinReadLine } from "../stdin.ts";
 export { bufReaderHint, chainHint, emptyHint, placeHint, repeatHint, sliceHint, takeHint } from "../read/hints.ts";
 export type { IoWriteRecord } from "../write.ts";

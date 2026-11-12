@@ -250,6 +250,8 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::IoSliceMut
         | StdType::Stdout
         | StdType::StdoutLock
+        | StdType::Stdin
+        | StdType::StdinLock
         | StdType::Stderr
         | StdType::StderrLock
         | StdType::Instant

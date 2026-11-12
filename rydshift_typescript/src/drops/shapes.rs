@@ -199,6 +199,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::TryReserveError
         | StdType::Stdout
         | StdType::StdoutLock
+        | StdType::Stdin
+        | StdType::StdinLock
         | StdType::Stderr
         | StdType::StderrLock => StdDrop::Nothing,
         StdType::PoisonError => StdDrop::Poisoned,

@@ -73,6 +73,8 @@ runtime_names! {
         LineWriter => "LineWriter",
         IntoInnerError => "IntoInnerError",
         WriterPanicked => "WriterPanicked",
+        Stdin => "Stdin",
+        StdinLock => "StdinLock",
         Process => "Process",
         Thread => "Thread",
         LocalKey => "LocalKey",

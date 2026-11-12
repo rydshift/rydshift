@@ -315,6 +315,8 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::AddrParseError, _) => RuntimeValue::AddrParseError,
         Type::Std(StdType::TryReserveError, _) => RuntimeValue::TryReserveError,
         Type::Std(StdType::WriterPanicked, _) => RuntimeValue::WriterPanicked,
+        Type::Std(StdType::Stdin, _) => RuntimeValue::Stdin,
+        Type::Std(StdType::StdinLock, _) => RuntimeValue::StdinLock,
         // Its `Display` is the error's, whatever writer it holds.
         Type::Std(StdType::IntoInnerError, _) => RuntimeValue::IntoInnerError,
         Type::Reference { .. }

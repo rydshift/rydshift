@@ -142,7 +142,8 @@ impl Held {
             | StdType::RwLockReadGuard
             | StdType::RwLockWriteGuard
             | StdType::StdoutLock
-            | StdType::StderrLock => Held::Guard,
+            | StdType::StderrLock
+            | StdType::StdinLock => Held::Guard,
             StdType::PeekMut => Held::Sifting,
             StdType::Future => Held::Suspended,
             StdType::JoinHandle | StdType::ScopedJoinHandle => Held::Joined,
@@ -173,6 +174,7 @@ impl Held {
             | StdType::IoSliceMut
             | StdType::Stdout
             | StdType::Stderr
+            | StdType::Stdin
             | StdType::SliceIter
             | StdType::SliceIterMut
             | StdType::OptionIter

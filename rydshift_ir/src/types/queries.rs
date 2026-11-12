@@ -290,7 +290,9 @@ impl Type {
             | StdType::Stdout
             | StdType::StdoutLock
             | StdType::Stderr
-            | StdType::StderrLock => 0,
+            | StdType::StderrLock
+            | StdType::Stdin
+            | StdType::StdinLock => 0,
         };
         arguments.get(named.saturating_add(1)..).unwrap_or_default()
     }

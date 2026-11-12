@@ -45,6 +45,9 @@ enum RuntimeReader {
     Deque,
     Empty,
     Repeat,
+    /// A handle of standard input, or a shared one.
+    Stdin,
+    StdinLock,
 }
 
 impl RuntimeReader {
@@ -63,6 +66,11 @@ impl RuntimeReader {
             }
             Type::Std(StdType::IoEmpty, _) => Some(Self::Empty),
             Type::Std(StdType::IoRepeat, _) => Some(Self::Repeat),
+            Type::Std(StdType::Stdin, _) => Some(Self::Stdin),
+            Type::Reference { mutable: false, pointee } if matches!(**pointee, Type::Std(StdType::Stdin, _)) => {
+                Some(Self::Stdin)
+            }
+            Type::Std(StdType::StdinLock, _) => Some(Self::StdinLock),
             Type::Reference { .. }
             | Type::Std(..)
             | Type::Unit
@@ -95,7 +103,10 @@ impl RuntimeReader {
             (Self::Empty, Reading::BufRead) => Some("EmptyBufRead"),
             (Self::Empty, Reading::Seek) => Some("EmptySeek"),
             (Self::Repeat, Reading::Read) => Some("RepeatRead"),
-            (Self::Slice | Self::Deque | Self::Repeat, Reading::Seek) | (Self::Repeat, Reading::BufRead) => None,
+            (Self::Stdin | Self::StdinLock, Reading::Read) => Some("StdinRead"),
+            (Self::StdinLock, Reading::BufRead) => Some("StdinBufRead"),
+            (Self::Slice | Self::Deque | Self::Repeat | Self::Stdin | Self::StdinLock, Reading::Seek)
+            | (Self::Repeat | Self::Stdin, Reading::BufRead) => None,
         }
     }
 }

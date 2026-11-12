@@ -74,6 +74,11 @@ pub(crate) enum Reading {
     VecCopy,
     BufWriterCopy,
     IoSlices,
+    Stdin,
+    StdinLock,
+    StdinRead,
+    StdinLockRead,
+    StdinLockBufRead,
 }
 
 impl Reading {
@@ -148,6 +153,11 @@ impl Reading {
             Self::VecCopy => "VecCopy",
             Self::BufWriterCopy => "BufWriterCopy",
             Self::IoSlices => "IoSlices",
+            Self::Stdin => "Stdin",
+            Self::StdinLock => "StdinLock",
+            Self::StdinRead => "StdinRead",
+            Self::StdinLockRead => "StdinLockRead",
+            Self::StdinLockBufRead => "StdinLockBufRead",
         }
     }
 }
