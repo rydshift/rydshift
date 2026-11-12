@@ -93,6 +93,29 @@ impl<'a> TsCodegen<'_, 'a> {
                 ],
             );
         }
+        // `()` extends by units, each of which it takes and drops, as collecting them does.
+        if function == VecFunction::Extend
+            && arguments
+                .first()
+                .is_some_and(|receiver| *receiver.ty.peel_references() == Type::Unit)
+        {
+            let mut values = values;
+            let (Some(target), Some(items)) = (values.next(), values.next()) else {
+                return self.rejected(span, "rydshift: a unit extension without its operands");
+            };
+            let iterated = self
+                .js
+                .call(self.runtime_member(RuntimeValue::Iter, "from"), [items]);
+            let collected = self.js.call(
+                self.runtime_member(RuntimeValue::Iter, IterMethod::CollectUnit.as_str()),
+                [iterated],
+            );
+            return if is_inert(&target) {
+                collected
+            } else {
+                self.js.sequence([target, collected])
+            };
+        }
         let mut values: Vec<JsExpression<'a>> = values.collect();
         if function == VecFunction::Extend
             && let Some(kind) = arguments
