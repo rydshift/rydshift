@@ -211,11 +211,10 @@ function cursorSliceWrite(cursor: Cursor<MutSlice<number>>, bytes: Slice<number>
 	return amount;
 }
 
-/** `Write` of `io::Sink` and `io::Empty`: every byte taken, none kept. */
+/** `Write` of `io::Sink` and `io::Empty`: every byte taken, none kept, and nothing formatted. */
 export const SinkWrite: IoWriteRecord<Sink> = {
 	write: (_sink, bytes) => ok(bytes.length),
 	flush: () => OK,
 	writeAll: () => OK,
-	// The arguments are still formatted, as Rust's default `write_fmt` formats them.
-	writeFmt: (sink, argumentsValue) => defaultWriteFmt(SinkWrite, sink, argumentsValue),
+	writeFmt: () => OK,
 };

@@ -407,8 +407,7 @@ public enum RepeatRead: IoReadWitness {
     }
 }
 
-/// `Write` of `io::Sink` and `io::Empty`: every byte taken, none kept; formatted arguments are
-/// still formatted, as Rust's default `write_fmt` formats them.
+/// `Write` of `io::Sink` and `io::Empty`: every byte taken, none kept, and nothing formatted.
 public enum SinkWrite<Taking>: IoWriteWitness {
     public typealias Value = Taking
 
@@ -416,6 +415,18 @@ public enum SinkWrite<Taking>: IoWriteWitness {
         -> RustResult<Swift.UInt, IoError>
     {
         .ok(Swift.UInt(bytes.count))
+    }
+
+    public static func writeAll(_ writer: MutRef<Taking>, _ bytes: ArraySlice<UInt8>) throws(Panic)
+        -> RustResult<(), IoError>
+    {
+        .ok(())
+    }
+
+    public static func writeFmt(_ writer: MutRef<Taking>, _ arguments: Arguments) throws(Panic)
+        -> RustResult<(), IoError>
+    {
+        .ok(())
     }
 
     public static func flush(_ writer: MutRef<Taking>) throws(Panic) -> RustResult<(), IoError> { .ok(()) }
