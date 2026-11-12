@@ -8,7 +8,7 @@ use rustc_span::ErrorGuaranteed;
 use rydshift_ir::decisions::Decisions;
 use rydshift_ir::island::home::IslandHome;
 use rydshift_ir::layout::IdentityEntry;
-use rydshift_ir::link::{Failure, ItemKey, ItemPath, PortableNeed, PortableTemplate};
+use rydshift_ir::link::{Failure, ItemKey, ItemPath, PortableNeed, PortableTemplate, PortableType};
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::{Crate, CrateKind, Entry, Module, Origin, TargetFamily};
 

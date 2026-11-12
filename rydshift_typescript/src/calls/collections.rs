@@ -122,6 +122,32 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
+    /// `From` of the collection `output`, of the `kind`: `value`, an array or a vector, built
+    /// with the records among `impls` and the layout at `layouts`.
+    pub(crate) fn collection_from(
+        &self,
+        kind: CollectionKind,
+        value: JsExpression<'a>,
+        impls: &[Proof],
+        layouts: Option<LayoutSite>,
+        output: &Type,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let mut values = vec![value];
+        for bound in collection_proofs(CollectionFunction::From(kind), impls) {
+            values.extend(self.trait_record(bound, span));
+        }
+        values.extend(self.built_layout(kind, layouts, span));
+        // A deque made from a vector or an array drops nothing.
+        if kind != CollectionKind::VecDeque {
+            values.extend(self.replaced_glue(kind, output));
+        }
+        self.js.call(
+            self.runtime_member(collection_namespace(kind), CollectionMethod::From.as_str()),
+            values,
+        )
+    }
+
     pub(crate) fn collection_call(
         &self,
         function: CollectionFunction,
@@ -239,15 +265,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
             }
             CollectionFunction::From(kind) => {
-                for bound in collection_proofs(function, impls) {
-                    values.extend(self.trait_record(bound, span));
-                }
-                values.extend(self.built_layout(kind, layouts, span));
-                // A deque made from a vector or an array drops nothing.
-                if kind != CollectionKind::VecDeque {
-                    values.extend(self.replaced_glue(kind, output));
-                }
-                (kind, CollectionMethod::From)
+                let Some(value) = values.into_iter().next() else {
+                    return self
+                        .rejected(span, "rydshift: collection conversion without a receiver");
+                };
+                return self.collection_from(kind, value, impls, layouts, output, span);
             }
             // A map by value drops what it still holds as it drops.
             CollectionFunction::IntoIter(

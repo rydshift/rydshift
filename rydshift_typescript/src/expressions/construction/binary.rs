@@ -11,7 +11,8 @@ use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::integer::IntMethod;
 use super::super::super::runtime::javascript::{JavaScriptGlobal, MathMethod};
-use super::super::super::runtime::ordering::{CmpRelation, TraitMethod};
+use super::super::super::runtime::ordering::CmpRelation;
+use super::super::super::runtime::trait_records::TraitMethod;
 use super::unchecked::is_inline;
 use crate::decisions::Single;
 

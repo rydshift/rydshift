@@ -144,6 +144,19 @@ pub fn library_member(function: LibraryFunction) -> (RuntimeValue, &'static str)
         LibraryFunction::CharToAsciiLowercase => (RuntimeValue::Char, "toAsciiLowercase"),
         LibraryFunction::CharLenUtf16 => (RuntimeValue::Char, "lenUtf16"),
         LibraryFunction::CharEscapeDebug => (RuntimeValue::Char, "escapeDebug"),
+        LibraryFunction::CharEscapeDefault => (RuntimeValue::Char, "escapeDefault"),
+        LibraryFunction::CharEscapeUnicode => (RuntimeValue::Char, "escapeUnicode"),
+        LibraryFunction::CharDecodeUtf16 => (RuntimeValue::Char, "decodeUtf16"),
+        LibraryFunction::DecodeUtf16ErrorUnpairedSurrogate => {
+            (RuntimeValue::DecodeUtf16Error, "unpairedSurrogate")
+        }
+        LibraryFunction::StrEscapeDefault => (RuntimeValue::Str, "escapeDefault"),
+        LibraryFunction::StrEscapeUnicode => (RuntimeValue::Str, "escapeUnicode"),
+        LibraryFunction::StrEncodeUtf16 => (RuntimeValue::Str, "encodeUtf16"),
+        LibraryFunction::SliceEscapeAscii => (RuntimeValue::Vec, "escapeAscii"),
+        LibraryFunction::SliceUtf8Chunks => (RuntimeValue::Vec, "utf8Chunks"),
+        LibraryFunction::Utf8ChunkValid => (RuntimeValue::Utf8Chunk, "valid"),
+        LibraryFunction::Utf8ChunkInvalid => (RuntimeValue::Utf8Chunk, "invalid"),
         LibraryFunction::CharFromU32 => (RuntimeValue::Char, "fromU32"),
         LibraryFunction::DurationNew => (RuntimeValue::Duration, "new"),
         LibraryFunction::DurationFromMicros => (RuntimeValue::Duration, "fromMicros"),

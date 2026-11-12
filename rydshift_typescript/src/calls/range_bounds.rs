@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 
 /// A range a standard call takes by value, held where the call drops it once it returns: the
 /// local that holds it, the flag set once it does, and its type.

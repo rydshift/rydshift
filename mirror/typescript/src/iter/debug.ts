@@ -20,9 +20,17 @@ import { Debug as DebugU8 } from "../num/integer/namespaces/u8.ts";
 import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
 import type { Option } from "../option/index.ts";
 import { Debug as DebugOption, some } from "../option/option.ts";
+import { ArrayIter } from "./iter.ts";
 import type {
-	ArrayIter,
 	ChainIter,
+	CycleIter,
+	FlatMapIter,
+	Flattening,
+	FlattenIter,
+	FromFnIter,
+	MapWhileIter,
+	ScanIter,
+	SuccessorsIter,
 	EnumerateIter,
 	FilterIter,
 	FilterMapIter,
@@ -44,12 +52,12 @@ import type {
 } from "./iter.ts";
 
 /** What an iterator over values still holds, front to back. */
-function remaining<T>(iterator: ArrayIter<T>): T[] {
+export function remaining<T>(iterator: ArrayIter<T>): T[] {
 	return iterator.values.slice(iterator.front, iterator.back).map((entry) => entry.value);
 }
 
 /** The record of a list of `item`s. */
-function listOf<T>(item: Debug<T>): Debug<readonly T[]> {
+export function listOf<T>(item: Debug<T>): Debug<readonly T[]> {
 	return { fmt: (values, formatter) => finishDebugList(entriesDebugList(debugList(formatter), values, item)) };
 }
 
@@ -94,6 +102,17 @@ export const arrayIntoIter = <T>(item: Debug<T>): Debug<ArrayIter<T>> => tupleOf
 
 export function optionIntoIter<T>(item: Debug<T>): Debug<ArrayIter<T>> {
 	return { fmt: (iterator, formatter) => optionIterator("IntoIter", front(iterator), item, formatter) };
+}
+
+/** An option's `IterMut`, whose item is the place of what it holds or the object it is. */
+export function optionIterMut<T>(item: Debug<T>): Debug<Iter<T | Ref<T>>> {
+	const lent: Debug<T | Ref<T>> = { fmt: (value, formatter) => item.fmt(deref(value), formatter) };
+	return {
+		fmt: (iterator, formatter) => {
+			if (iterator instanceof ArrayIter) return optionIterator("IterMut", front(iterator), lent, formatter);
+			throw new Error("rydshift: the `Debug` of an option's `IterMut` that no option made");
+		},
+	};
 }
 
 export function optionIter<T>(item: Debug<T>): Debug<ArrayIter<T>> {
@@ -295,4 +314,80 @@ export function repeatN<T>(item: Debug<T>): Debug<RepeatNIter<T>> {
 			return finishDebugStruct(fieldDebugStruct(builder, "element", held === null ? null : some(held.value), DebugOption(item)));
 		},
 	};
+}
+
+/** `Cycle { orig, iter }`: the iterator it began with and the one it is running through. */
+export function cycle<T>(source: Debug<Iter<T>>): Debug<CycleIter<T>> {
+	return {
+		fmt: (iterator, formatter) => {
+			const builder = fieldDebugStruct(debugStruct(formatter, "Cycle"), "orig", iterator.original, source);
+			return finishDebugStruct(fieldDebugStruct(builder, "iter", iterator.running, source));
+		},
+	};
+}
+
+export const mapWhile = <T, U>(source: Debug<Iter<T>>): Debug<MapWhileIter<T, U>> => adapter("MapWhile", "iter", source);
+
+/** `Scan { iter, state }`: the iterator it adapts and the state its closure changes. */
+export function scan<T, S, U, B>(source: Debug<Iter<T>>, state: Debug<S>): Debug<ScanIter<T, S, U, B>> {
+	return adapterWith("Scan", source, "state", (iterator: ScanIter<T, S, U, B>) => deref(iterator.state), state);
+}
+
+/** `FromFn`: Rust's writes the closure as nothing. */
+export const fromFn: Debug<FromFnIter<unknown>> = { fmt: (_iterator, formatter) => finishDebugStruct(debugStruct(formatter, "FromFn")) };
+
+/** `Successors { next }`: the item it gives next, if any. */
+export function successors<T>(item: Debug<T>): Debug<SuccessorsIter<T>> {
+	return {
+		fmt: (iterator, formatter) =>
+			finishDebugStruct(fieldDebugStruct(debugStruct(formatter, "Successors"), "next", iterator.pending, DebugOption(item))),
+	};
+}
+
+/** `FlattenCompat { iter: Fuse { iter }, frontiter, backiter }`: what a flattening adapts, as
+ * `source` writes it, while it holds it, and the inner iterators it is in the middle of. */
+function flattenCompat<S, T, F extends Flattening<S, T>>(
+	adapted: Debug<F>["fmt"],
+	inner: Debug<Iter<T>>,
+): Debug<F> {
+	const held = (value: Iter<T> | null): Option<Iter<T>> => (value === null ? null : some(value));
+	return {
+		fmt: (iterator, formatter) => {
+			const fused: Debug<F> = {
+				fmt: (value, nested) => {
+					const iter: Debug<F> = {
+						fmt: (flattening, written) => {
+							if (flattening.source === null) return writeStrFormatter(written, "None");
+							const shown: Debug<F> = { fmt: adapted };
+							return finishDebugTuple(fieldDebugTuple(debugTuple(written, "Some"), flattening, shown));
+						},
+					};
+					return finishDebugStruct(fieldDebugStruct(debugStruct(nested, "Fuse"), "iter", value, iter));
+				},
+			};
+			const builder = fieldDebugStruct(debugStruct(formatter, "FlattenCompat"), "iter", iterator, fused);
+			const front = fieldDebugStruct(builder, "frontiter", held(iterator.front), DebugOption(inner));
+			return finishDebugStruct(fieldDebugStruct(front, "backiter", held(iterator.back), DebugOption(inner)));
+		},
+	};
+}
+
+/** `FlatMap { inner }`, whose adapted iterator is the `Map` of what it was made of. */
+export function flatMap<T, V, U>(source: Debug<Iter<T>>, inner: Debug<Iter<U>>): Debug<FlatMapIter<T, V, U>> {
+	const compat = flattenCompat<V, U, FlatMapIter<T, V, U>>((iterator, formatter) => {
+		const mapped = iterator.source;
+		if (mapped === null) return writeStrFormatter(formatter, "None");
+		return finishDebugStruct(fieldDebugStruct(debugStruct(formatter, "Map"), "iter", mapped.source, source));
+	}, inner);
+	return { fmt: (iterator, formatter) => finishDebugStruct(fieldDebugStruct(debugStruct(formatter, "FlatMap"), "inner", iterator, compat)) };
+}
+
+/** `Flatten { inner }`. */
+export function flatten<S, T>(source: Debug<Iter<S>>, inner: Debug<Iter<T>>): Debug<FlattenIter<S, T>> {
+	const compat = flattenCompat<S, T, FlattenIter<S, T>>((iterator, formatter) => {
+		const adapted = iterator.source;
+		if (adapted === null) return writeStrFormatter(formatter, "None");
+		return source.fmt(adapted, formatter);
+	}, inner);
+	return { fmt: (iterator, formatter) => finishDebugStruct(fieldDebugStruct(debugStruct(formatter, "Flatten"), "inner", iterator, compat)) };
 }

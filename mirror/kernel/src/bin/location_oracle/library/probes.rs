@@ -128,6 +128,21 @@ impl PartialEq for NonEqProbe {
     }
 }
 
+/// A probe whose `clone_from` is its own and tracks its caller.
+pub(super) struct CloneFromProbe(pub(super) i8);
+
+impl Clone for CloneFromProbe {
+    fn clone(&self) -> Self {
+        Self(self.0)
+    }
+
+    #[track_caller]
+    fn clone_from(&mut self, source: &Self) {
+        trip(12);
+        self.0 = source.0;
+    }
+}
+
 /// What a probe converts to, by a `From` and a `TryFrom` that track their callers and trip.
 pub(super) struct Converted;
 

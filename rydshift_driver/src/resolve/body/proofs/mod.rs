@@ -17,7 +17,7 @@ use rydshift_ir::call::{
 };
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::iterator_type::StdIterator;
+use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
@@ -120,6 +120,10 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     nested = building;
                     layouts = sorted;
                 }
+                if let Some((building, built)) = self.converted(selected, span) {
+                    nested.extend(building);
+                    layouts = built;
+                }
                 if let Some((building, built)) = self.set_operation(selected, span) {
                     nested.extend(building);
                     layouts = built;
@@ -210,6 +214,22 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             self.resolver.error(
                 span,
                 "rydshift: the standard library's `fmt::Pointer` writes the address of a value, which no value of the translated program has",
+            );
+        }
+        // `Debug` of `chunks_mut` and its kin writes the address of the slice it windows.
+        if trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug))
+            && matches!(source, ProofSource::Standard)
+            && matches!(
+                trait_ref.self_ty,
+                Type::Std(
+                    StdType::Iterated(StdIterator::Borrowing(Lender::ChunksMut)),
+                    _
+                )
+            )
+        {
+            self.resolver.error(
+                span,
+                "rydshift: the standard library's `Debug` of a slice's mutable chunks writes the address of the slice, which no value of the translated program has",
             );
         }
         let eq = self.eq_capability(selected, trait_ref.trait_id);
@@ -364,6 +384,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     | StdTrait::Sum
                     | StdTrait::Product
                     | StdTrait::Extend
+                    | StdTrait::Termination
                     | StdTrait::RangeBounds
             )
         ) || self.resolver.is_user(trait_id)

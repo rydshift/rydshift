@@ -11,9 +11,10 @@ use rydshift_ir::types::{IntType, Type};
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::javascript::{RcField, ReferenceField};
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::records::RecordParameter;
-use super::super::runtime::{RuntimeValue, StrMethod};
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::methods::StrMethod;
 use super::string_objects::STRING_TEXT;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -43,7 +44,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         if standard_view(proof) {
-            return match self.viewed(value, proof, view) {
+            return match self.viewed(value, proof, view, span) {
                 Some(viewed) => viewed,
                 None => self.rejected(
                     span,
@@ -139,7 +140,7 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             self.js.ident(parameter)
         };
-        let Some(viewed) = self.viewed(value, bound, view) else {
+        let Some(viewed) = self.viewed(value, bound, view, span) else {
             self.error(
                 span,
                 "rydshift: this impl of a standard trait is not generated",
@@ -171,6 +172,7 @@ impl<'a> TsCodegen<'_, 'a> {
         value: JsExpression<'a>,
         bound: &Proof,
         view: ViewTrait,
+        span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let from = &bound.trait_ref.self_ty;
         let to = bound.trait_ref.arguments.first()?;
@@ -220,6 +222,10 @@ impl<'a> TsCodegen<'_, 'a> {
             (Type::Array { element: held, .. }, Type::Slice(element)) => held == element,
             (Type::Std(StdType::Rc, held), _) if !mutable && held.first() == Some(to) => {
                 return Some(self.js.member(value, RcField::Value.as_str()));
+            }
+            // A `Cow` views what it dereferences to, by the `ToOwned` of what it borrows.
+            (Type::Std(StdType::Cow, held), _) if !mutable && held.first() == Some(to) => {
+                return Some(self.cow_deref(bound, value, span));
             }
             (Type::Std(StdType::String, _) | Type::Str, Type::Slice(element))
                 if !mutable && element.as_ref() == &Type::Int(IntType::U8) =>

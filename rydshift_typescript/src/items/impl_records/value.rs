@@ -16,7 +16,7 @@ use crate::drops::carries_associated_glue;
 use crate::index::CrateIndex;
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
-use crate::runtime::ordering::TraitMethod;
+use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::records::RecordParameter;
 use crate::runtime::{RuntimeType, RuntimeValue};
 use crate::types::{boxed_mutable_reference, held_as_runtime_hasher};

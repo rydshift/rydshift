@@ -36,14 +36,25 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(element) = cow_element(from, to) {
             return Ok(self.owned_cow(value, element, to, impls, layouts, span));
         }
-        // Owned text takes the text a `Cow<str>` owns or borrows.
+        // Owned text takes the text a `Cow<str>` owns or borrows, and shared text shares it.
+        let owned_text = matches!(to, Type::Std(StdType::Box, held) if held.first() == Some(&Type::Str))
+            || matches!(to, Type::Std(StdType::String, _));
+        let shared_text =
+            matches!(to, Type::Std(StdType::Rc, held) if held.first() == Some(&Type::Str));
         if matches!(from, Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str))
-            && (matches!(to, Type::Std(StdType::Box, held) if held.first() == Some(&Type::Str))
-                || matches!(to, Type::Std(StdType::String, _)))
+            && (owned_text || shared_text)
         {
-            return Ok(self
+            let text = self
                 .js
-                .call(self.runtime_member(RuntimeValue::Cow, "intoText"), [value]));
+                .call(self.runtime_member(RuntimeValue::Cow, "intoText"), [value]);
+            return Ok(if shared_text {
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Rc, CollectionMethod::New.as_str()),
+                    [text],
+                )
+            } else {
+                text
+            });
         }
         // A tuple and an array of its parts contain the same values.
         if let (Type::Tuple(parts), Type::Array { element, .. }) = (from, to)

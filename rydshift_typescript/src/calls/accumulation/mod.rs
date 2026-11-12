@@ -2,7 +2,7 @@
 //! items, or one that takes them in. Each method is generic over what it takes, so a record's is handed that, its
 //! record and its glue, as a method of the crate's is.
 
-mod records;
+pub(super) mod records;
 mod types;
 
 use oxc_ast::ast::Expression as JsExpression;
@@ -12,7 +12,7 @@ use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::records::RecordParameter;
 
 /// The type parameters of a record's method: what it takes, and what that makes an iterator of.
@@ -70,7 +70,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
-            | StdTraitMethodName::RangeBounds(_) => {
+            | StdTraitMethodName::RangeBounds(_)
+            | StdTraitMethodName::Report => {
                 return self.rejected(span, "rydshift: an accumulation of another trait");
             }
             StdTraitMethodName::Write(_) | StdTraitMethodName::IoWrite(_)

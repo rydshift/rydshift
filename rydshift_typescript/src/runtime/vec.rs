@@ -114,6 +114,12 @@ pub enum VecMethod {
     SplitLastMutObjects,
     From,
     FromStringBytes,
+    /// `TryFrom<&[T]>` of an array of `Copy` elements.
+    ArrayOfSlice,
+    /// `TryFrom<&[T]>` of a shared borrow of an array.
+    ArrayRefOfSlice,
+    /// `TryFrom` of an array, or a boxed one, of a vector or a boxed slice.
+    ArrayOfOwned,
 }
 
 impl VecMethod {
@@ -225,6 +231,9 @@ impl VecMethod {
             Self::SplitLastMutObjects => "splitLastMutObjects",
             Self::From => "from",
             Self::FromStringBytes => "fromStringBytes",
+            Self::ArrayOfSlice => "arrayOfSlice",
+            Self::ArrayRefOfSlice => "arrayRefOfSlice",
+            Self::ArrayOfOwned => "arrayOfOwned",
         }
     }
 }

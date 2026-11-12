@@ -49,6 +49,10 @@ export const TEST_STD_LOCATIONS: StdLocations = {
 		vecDequeDrainRange: TEST_LOCATION,
 		vecDequeReserve: TEST_LOCATION,
 		vecDequeReserveExact: TEST_LOCATION,
+		vecDequeSwapFirst: TEST_LOCATION,
+		vecDequeSwapSecond: TEST_LOCATION,
+		vecDequeInsert: TEST_LOCATION,
+		vecDequeSliceRanges: TEST_LOCATION,
 	},
 	slices: {
 		repeatCapacityOverflow: TEST_LOCATION,

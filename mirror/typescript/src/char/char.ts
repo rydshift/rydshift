@@ -33,6 +33,7 @@ import { of } from "../iter/sources.ts";
 import { failed, pad as padFormatter, writeChar as writeCharFormatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { fromChar as rustStringFromChar } from "../string/basics.ts";
 import { writeU32 as writeU32Hasher } from "../hash/hash.ts";
+import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 
 export function codePoint(character: string): number {
 	return character.codePointAt(0) ?? 0;
@@ -182,6 +183,27 @@ export const DisplayEscapeDebug = {
 		);
 	},
 } satisfies Display<ArrayIter<string>>;
+
+/** `char::EscapeDebug`'s `Debug`: `EscapeDebug(EscapeIterInner('..'))`, what its `Display` writes,
+ * quoted. */
+export const DebugEscapeDebug = {
+	fmt: (escape: ArrayIter<string>, formatter: Formatter) => {
+		const quoted = {
+			fmt: (value: ArrayIter<string>, inner: Formatter) => {
+				const opened = writeStrFormatter(inner, "'");
+				if (failed(opened)) return opened;
+				const written = DisplayEscapeDebug.fmt(value, inner);
+				if (failed(written)) return written;
+				return writeStrFormatter(inner, "'");
+			},
+		} satisfies Debug<ArrayIter<string>>;
+		const iterInner = {
+			fmt: (value: ArrayIter<string>, inner: Formatter) =>
+				finishDebugTuple(fieldDebugTuple(debugTuple(inner, "EscapeIterInner"), value, quoted)),
+		} satisfies Debug<ArrayIter<string>>;
+		return finishDebugTuple(fieldDebugTuple(debugTuple(formatter, "EscapeDebug"), escape, iterInner));
+	},
+} satisfies Debug<ArrayIter<string>>;
 
 export const PartialEqChar = { eq: (left: string, right: string) => left === right } satisfies PartialEq<string>;
 

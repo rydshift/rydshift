@@ -8,7 +8,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
-use super::super::super::runtime::ordering::TraitRecordMember;
+use super::super::super::runtime::trait_records::TraitRecordMember;
 use super::super::super::runtime::{RuntimeType, RuntimeValue};
 
 impl<'a> TsCodegen<'_, 'a> {

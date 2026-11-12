@@ -12,7 +12,8 @@ use super::super::TsCodegen;
 use super::super::runtime::fmt::{FmtMethod, WriterMethod};
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::methods::member_case;
-use super::super::runtime::{RuntimeValue, StrMethod};
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::methods::StrMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn format_std_call(

@@ -9,9 +9,10 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::vec::VecMethod;
-use super::super::runtime::{RuntimeValue, StrMethod};
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::methods::StrMethod;
 use super::StdCall;
 use crate::expressions::construction::binary::OperatorDispatch;
 

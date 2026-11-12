@@ -16,6 +16,8 @@ pub(super) fn iter_method(function: IterFunction) -> Option<IterMethod> {
         IterFunction::Once => IterMethod::Once,
         IterFunction::Empty => IterMethod::Empty,
         IterFunction::FromFn => IterMethod::FromFn,
+        IterFunction::OnceWith => IterMethod::OnceWith,
+        IterFunction::RepeatWith => IterMethod::RepeatWith,
         IterFunction::Successors => IterMethod::Successors,
         IterFunction::Enumerate => IterMethod::Enumerate,
         IterFunction::Filter => IterMethod::Filter,
@@ -110,6 +112,8 @@ pub(super) fn is_source(function: IterFunction) -> bool {
             | IterFunction::Once
             | IterFunction::Empty
             | IterFunction::FromFn
+            | IterFunction::OnceWith
+            | IterFunction::RepeatWith
             | IterFunction::Successors
     )
 }

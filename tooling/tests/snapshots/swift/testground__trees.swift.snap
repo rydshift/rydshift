@@ -1045,7 +1045,7 @@ extension crate {
                     }
                     try crate.kit.Loud._drop(dropped.1)
                 }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                    return RydshiftMirror.RandomState()
+                    return try RydshiftMirror.RandomState.Default.`default`()
                 }, crate.kit.impl3.self, RydshiftMirror.EqPartialEq<crate.kit.impl6>.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<crate.kit.Loud, crate.kit.Loud>(key: { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
                     try crate.kit.Loud._drop(dropped)
                 }, value: { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
@@ -1254,7 +1254,7 @@ extension crate {
                                     }
                                     try crate.kit.Loud._drop(dropped.1)
                                 }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                                    return RydshiftMirror.RandomState()
+                                    return try RydshiftMirror.RandomState.Default.`default`()
                                 }, crate.kit.impl3.self, RydshiftMirror.EqPartialEq<crate.kit.impl6>.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<crate.kit.Loud, crate.kit.Loud>(key: { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
                                     try crate.kit.Loud._drop(dropped)
                                 }, value: { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
@@ -1307,7 +1307,7 @@ extension crate {
                                             }
                                             try crate.kit.Loud._drop(dropped.1)
                                         }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                                            return RydshiftMirror.RandomState()
+                                            return try RydshiftMirror.RandomState.Default.`default`()
                                         }, crate.kit.impl3.self, RydshiftMirror.EqPartialEq<crate.kit.impl6>.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<crate.kit.Loud, crate.kit.Loud>(key: { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
                                             try crate.kit.Loud._drop(dropped)
                                         }, value: { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in

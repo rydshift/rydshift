@@ -53,6 +53,7 @@ impl<'tcx> Resolver<'tcx> {
                 .std_iterator_type(kind, ty, span)
                 .unwrap_or_else(|| self.unresolved_type(ty, span)),
             Some(std_type) => {
+                // An address of either version is one of the two it may hold.
                 if std_type == StdType::IpAddr {
                     return Type::Std(
                         StdType::IpAddr,
@@ -125,10 +126,13 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::TryFromIntError
                     | StdType::TryFromCharError
                     | StdType::CharTryFromError
+                    | StdType::TryFromSliceError
                     | StdType::Duration
                     | StdType::ParseFloatError
                     | StdType::ParseBoolError
                     | StdType::ParseCharError
+                    | StdType::DecodeUtf16Error
+                    | StdType::Utf8Chunk
                     | StdType::FpCategory
                     | StdType::Ordering
                     | StdType::TypeId
@@ -324,6 +328,7 @@ impl<'tcx> Resolver<'tcx> {
         let named = match iterator.named_types() {
             NamedTypes::Item => Vec::new(),
             NamedTypes::Source => vec![self.iterator_item(types.next()?)?],
+            NamedTypes::Held => vec![types.next()?],
             NamedTypes::SourceAndOutput | NamedTypes::SourceAndState => {
                 let source = self.iterator_item(types.next()?)?;
                 vec![source, types.next()?]
@@ -339,8 +344,8 @@ impl<'tcx> Resolver<'tcx> {
 
     /// The types of the values a standard iterator owns: those of its type arguments that are
     /// dropped with it. An iterator it adapts counts for what that one owns, and so does the one
-    /// a flattening adapter makes of each item; a closure counts for nothing, since what a
-    /// closure captures is dropped where it was made.
+    /// a flattening adapter makes of each item; a closure counts where it owns what it captured,
+    /// which the iterator drops as it is dropped.
     fn owned_by_iterator(&self, ty: Ty<'tcx>, span: Span, owned: &mut Vec<Type>) {
         let tcx = self.tcx;
         let typing_env = self.typing_env();
@@ -392,7 +397,6 @@ impl<'tcx> Resolver<'tcx> {
     fn owned_by_iterator_part(&self, argument: Ty<'tcx>, span: Span, owned: &mut Vec<Type>) {
         let tcx = self.tcx;
         match argument.kind() {
-            TyKind::Closure(..) | TyKind::FnDef(..) | TyKind::FnPtr(..) => {}
             TyKind::Adt(inner, _)
                 if !self.is_user(inner.did())
                     && StdType::parse(&std_path(tcx, inner.did()))

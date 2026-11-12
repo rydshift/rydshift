@@ -11,7 +11,8 @@ use rydshift_ir::types::Type;
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::integer::IntMethod;
-use super::super::super::runtime::ordering::{CmpChoice, OrderingMethod, TraitMethod};
+use super::super::super::runtime::ordering::{CmpChoice, OrderingMethod};
+use super::super::super::runtime::trait_records::TraitMethod;
 use super::ComparisonCall;
 
 impl<'a> TsCodegen<'_, 'a> {

@@ -318,7 +318,6 @@ internal: rydshift: an `IntoIterator` proof without the proof of what it makes
 internal: rydshift: an `Into` proof without its `From` proof
 internal: rydshift: an accumulation of another trait
 internal: rydshift: an accumulation without its proofs
-internal: rydshift: an array length that does not fit an index
 internal: rydshift: an array pattern without the length of its array
 internal: rydshift: an assignment to a value that is no place
 internal: rydshift: an entry's variant without its entry
@@ -351,7 +350,6 @@ internal: rydshift: an operator with other than two operands
 internal: rydshift: an ordered choice without a value
 internal: rydshift: arithmetic call without two operands
 internal: rydshift: arithmetic on this type is not generated
-internal: rydshift: array repeat length does not fit an index
 internal: rydshift: as_ref without a value
 internal: rydshift: assert failure without its Debug impl
 internal: rydshift: assignment field has no output name
@@ -903,7 +901,7 @@ internal: rydshift: the standard Error impl of a shared reference lacks its refe
 internal: rydshift: a standard Error proof names none of the standard error representations
 internal: rydshift: a standard trait-object supertrait traversal is not Error formatting
 internal: rydshift: a ToOwned impl's Owned type lacks its Borrow proof
-internal: rydshift: a standard FromStr proof has a self type outside rustc's supported primitives, String and NonZero integers
+internal: rydshift: a standard FromStr proof has a self type outside rustc's supported primitives, String, NonZero integers and addresses
 internal: rydshift: a vector's Clone proof lacks its element's
 internal: rydshift: a trait object of the crate's made without its value's layout
 internal: rydshift: a trait object's type that is no existential of its protocol

@@ -9,7 +9,7 @@ use rydshift_ir::types::{IntType, Type};
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
-use crate::runtime::ordering::TraitMethod;
+use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::{RuntimeType, RuntimeValue};
 
 /// What the runtime makes a default of `fmt::Write` or `io::Write` with.

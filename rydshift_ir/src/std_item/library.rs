@@ -129,6 +129,17 @@ parsed_items! {
         CharToAsciiLowercase = "core::char::char::to_ascii_lowercase",
         CharLenUtf16 = "core::char::char::len_utf16",
         CharEscapeDebug = "core::char::char::escape_debug",
+        CharEscapeDefault = "core::char::char::escape_default",
+        CharEscapeUnicode = "core::char::char::escape_unicode",
+        CharDecodeUtf16 = "core::char::char::decode_utf16" | "core::char::decode_utf16",
+        DecodeUtf16ErrorUnpairedSurrogate = "core::char::decode::DecodeUtf16Error::unpaired_surrogate",
+        StrEscapeDefault = "core::str::str::escape_default",
+        StrEscapeUnicode = "core::str::str::escape_unicode",
+        StrEncodeUtf16 = "core::str::str::encode_utf16",
+        SliceEscapeAscii = "core::slice::slice::escape_ascii",
+        SliceUtf8Chunks = "core::slice::slice::utf8_chunks",
+        Utf8ChunkValid = "core::str::lossy::Utf8Chunk::valid",
+        Utf8ChunkInvalid = "core::str::lossy::Utf8Chunk::invalid",
         CharFromU32 = "core::char::char::from_u32"
             | "core::char::convert::from_u32"
             | "core::char::from_u32",

@@ -33,6 +33,7 @@ impl TsCodegen<'_, '_> {
                 let length = match length {
                     ArrayLength::Constant(length) => length.to_string(),
                     ArrayLength::Parameter(parameter) => parameter.name.clone(),
+                    ArrayLength::Computed(computed) => computed.key.clone(),
                 };
                 format!("[{}; {length}]", self.drop_type_name(element))
             }

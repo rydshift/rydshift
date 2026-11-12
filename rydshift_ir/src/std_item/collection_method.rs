@@ -87,6 +87,30 @@ pub enum CollectionOperation {
     PeekMut,
     IntoSortedVec,
     IntoVec,
+    /// A deque's ring as the two slices it holds, from its head to the end of its buffer and
+    /// from the buffer's start on.
+    AsSlices,
+    AsMutSlices,
+    /// What a deque swaps, removes by swapping with an end, and lends at its ends.
+    Swap,
+    SwapRemoveFront,
+    SwapRemoveBack,
+    FrontMut,
+    BackMut,
+    /// A deque's or a tree map's elements in a range of positions or keys, lent mutably.
+    RangeMut,
+    RetainMut,
+    /// A deque made a length, of clones of a value or of what a closure makes.
+    Resize,
+    ResizeWith,
+    /// A sorted deque searched across the two slices of its ring.
+    BinarySearch,
+    BinarySearchBy,
+    BinarySearchByKey,
+    PartitionPoint,
+    /// An end of a deque removed where a predicate holds of it.
+    PopFrontIf,
+    PopBackIf,
 }
 
 impl CollectionCall {
@@ -177,6 +201,16 @@ impl CollectionCall {
             );
         !(removes || replaces)
     }
+}
+
+/// What a deque's method is handed the impl of: its elements' `PartialEq`, `Ord` or `Clone`, or
+/// the `Ord` of the key it seeks.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum DequeBound {
+    ElementEquality,
+    ElementOrder,
+    KeyOrder,
+    ElementClone,
 }
 
 impl CollectionOperation {
@@ -277,6 +311,29 @@ impl CollectionOperation {
         )
     }
 
+    /// Whether it is an operation only a deque has.
+    const fn of_deques(self) -> bool {
+        matches!(
+            self,
+            Self::AsSlices
+                | Self::AsMutSlices
+                | Self::Swap
+                | Self::SwapRemoveFront
+                | Self::SwapRemoveBack
+                | Self::FrontMut
+                | Self::BackMut
+                | Self::RetainMut
+                | Self::Resize
+                | Self::ResizeWith
+                | Self::BinarySearch
+                | Self::BinarySearchBy
+                | Self::BinarySearchByKey
+                | Self::PartitionPoint
+                | Self::PopFrontIf
+                | Self::PopBackIf
+        )
+    }
+
     /// Whether it reads or changes how much room the collection has.
     const fn of_room(self) -> bool {
         matches!(
@@ -360,6 +417,23 @@ impl CollectionOperation {
             "peek_mut" => Self::PeekMut,
             "into_sorted_vec" => Self::IntoSortedVec,
             "into_vec" => Self::IntoVec,
+            "as_slices" => Self::AsSlices,
+            "as_mut_slices" => Self::AsMutSlices,
+            "swap" => Self::Swap,
+            "swap_remove_front" => Self::SwapRemoveFront,
+            "swap_remove_back" => Self::SwapRemoveBack,
+            "front_mut" => Self::FrontMut,
+            "back_mut" => Self::BackMut,
+            "range_mut" => Self::RangeMut,
+            "retain_mut" => Self::RetainMut,
+            "resize" => Self::Resize,
+            "resize_with" => Self::ResizeWith,
+            "binary_search" => Self::BinarySearch,
+            "binary_search_by" => Self::BinarySearchBy,
+            "binary_search_by_key" => Self::BinarySearchByKey,
+            "partition_point" => Self::PartitionPoint,
+            "pop_front_if" => Self::PopFrontIf,
+            "pop_back_if" => Self::PopBackIf,
             _ => return None,
         })
     }

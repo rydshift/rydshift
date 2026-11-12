@@ -11,6 +11,7 @@ mod held_objects;
 mod impls;
 mod iterator;
 mod layouts;
+mod library_impls;
 mod non_zero;
 mod option_deref;
 mod proofs;

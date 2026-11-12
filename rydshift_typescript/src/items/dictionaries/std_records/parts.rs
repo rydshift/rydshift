@@ -2,7 +2,7 @@
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
-use crate::runtime::ordering::TraitMethod;
+use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::records::RecordParameter;
 use oxc_ast::ast::TSType;
 use rydshift_ir::generics::TraitRef;

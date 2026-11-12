@@ -10,8 +10,9 @@ use rydshift_ir::types::Type;
 
 use super::super::js::Param as JsParam;
 use super::super::runtime::javascript::ArrayMember;
-use super::super::runtime::ordering::TraitMethod;
-use super::super::runtime::{RuntimeValue, StrMethod};
+use super::super::runtime::trait_records::TraitMethod;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::methods::StrMethod;
 use super::super::{TsCodegen, index_number};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -183,6 +184,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::TryFromIntError
                 | StdType::TryFromCharError
                 | StdType::CharTryFromError
+                | StdType::TryFromSliceError
                 | StdType::Ipv4Addr
                 | StdType::Ipv6Addr
                 // A socket address is replaced whole by its setters, never changed in place.

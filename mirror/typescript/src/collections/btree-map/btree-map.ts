@@ -62,7 +62,7 @@ export function compareOf<K, V>(self: BTreeMap<K, V>): Compare<K> {
 }
 
 /** The pairs right of `from` up to the edge `to`, in order. */
-function between<K, V>(from: Handle<K, V>, to: Handle<K, V> | null): Handle<K, V>[] {
+export function between<K, V>(from: Handle<K, V>, to: Handle<K, V> | null): Handle<K, V>[] {
   const found: Handle<K, V>[] = [];
   let edge = from;
   while (to === null || edge.node !== to.node || edge.index !== to.index) {
@@ -389,51 +389,6 @@ export function extend<K, V>(self: BTreeMap<K, V>, entries: Iterable<[K, V]>, dr
     const previous = insert(self, key, value, drops);
     if (previous !== null && drops?.value !== undefined) drops.value(unwrapSome<V>(previous));
   });
-}
-
-/**
- * The pairs in `bounds`. Ends that are both excluded and equal, by `PartialEq::eq`, panic, then a
- * start past the end, as `PartialOrd::gt` of the bounds says; then the tree is searched for both
- * ends at once, comparing nothing once they part.
- */
-export function range<K, V>(
-  self: BTreeMap<K, V>,
-  bounds: RangeBounds<K>,
-  order: PartialOrd<K>,
-  equal: PartialEq<K>,
-): UncountedIter<[K, V]> {
-  return rangeIn(self, bounds, "BTreeMap", order, equal);
-}
-
-/** `range` of the map, or of the set it holds the elements of, whose name a panic says. */
-export function rangeIn<K, V>(
-  self: BTreeMap<K, V>,
-  bounds: RangeBounds<K>,
-  collectionName: "BTreeMap" | "BTreeSet",
-  order: PartialOrd<K>,
-  equal: PartialEq<K>,
-): UncountedIter<[K, V]> {
-  // A map that has never held a pair has no tree, and its range checks nothing.
-  if (self.root === null) return uncounted<[K, V]>([]);
-  const start = startOf(bounds);
-  const end = endOf(bounds);
-  const sites = stdLocations().collections;
-  const map = collectionName === "BTreeMap";
-  if (start.tag === "Excluded" && end.tag === "Excluded" && equal.eq(start[0], end[0], sites.btreeRangeEqualCompare)) {
-    panic(`range start and end are equal and excluded in ${collectionName}`, FORMATTED, "report", map ? sites.btreeRangeEqualExcluded : sites.btreeSetRangeEqualExcluded);
-  }
-  if (start.tag !== "Unbounded" && end.tag !== "Unbounded" && greaterThan(order, start[0], end[0], sites.btreeRangeGreaterCompare)) {
-    panic(`range start is greater than range end in ${collectionName}`, FORMATTED, "report", map ? sites.btreeRangeReversed : sites.btreeSetRangeReversed);
-  }
-  const edges = leafEdgesSpanning(self.root, searchBound(start), searchBound(end), compareOf(self));
-  if (edges === null) return uncounted<[K, V]>([]);
-  return uncounted(between(edges[0], edges[1]).map((kv): [K, V] => [keyAt(kv), valueAt(kv)]));
-}
-
-/** What the tree is searched for at one end of a range. */
-function searchBound<K>(bound: Bound<K>): SearchBound<K> {
-  if (bound.tag === "Unbounded") return { kind: "all included" };
-  return bound.tag === "Included" ? { kind: "included", key: bound[0] } : { kind: "excluded", key: bound[0] };
 }
 
 function firstKv<K, V>(self: BTreeMap<K, V>): Handle<K, V> | null {

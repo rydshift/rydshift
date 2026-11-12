@@ -15,7 +15,7 @@ use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::cells::GuardMember;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 use super::numeric::Numeric;
 
 /// What the runtime's `Iter` namespace makes a shunted total with.

@@ -10,6 +10,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::StdAssociatedType;
 
 use super::super::super::paths::std_path;
+use super::super::super::selection::{select_impl, std_trait_def};
 use super::ProofCx;
 use crate::resolve::layouts::DemandKind;
 
@@ -45,16 +46,17 @@ impl<'tcx> ProofCx<'_, 'tcx> {
     }
 
     /// The proof of `Iterator` of what a standard impl of `IntoIterator` makes, which its record
-    /// steps. None where the impl's bounds already prove it: the impl every iterator has.
+    /// steps, where the impl's bounds do not already prove it as the impl every iterator has
+    /// does; and of an iterator of the crate's, the proofs of its own extensions.
     pub(super) fn made_iterator_proof(
         &self,
         selected: RustTraitRef<'tcx>,
         nested: &[Proof],
         span: Span,
-    ) -> Option<Proof> {
+    ) -> Vec<Proof> {
         let tcx = self.resolver.tcx;
         if tcx.get_diagnostic_item(sym::IntoIterator) != Some(selected.def_id) {
-            return None;
+            return Vec::new();
         }
         let into_iter = tcx
             .associated_item_def_ids(selected.def_id)
@@ -63,20 +65,44 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             .find(|associated| {
                 StdAssociatedType::parse(tcx.item_name(*associated).as_str())
                     == Some(StdAssociatedType::IntoIter)
-            })?;
+            });
+        let (Some(into_iter), Some(iterator)) = (into_iter, tcx.get_diagnostic_item(sym::Iterator))
+        else {
+            return Vec::new();
+        };
         let made = self.normalize(Ty::new_projection(
             tcx,
             IsRigid::No,
             into_iter,
             selected.args,
         ));
-        let iterator = tcx.get_diagnostic_item(sym::Iterator)?;
         let proof = self.selected_proof(RustTraitRef::new(tcx, iterator, [made]), span);
         let proved = nested.iter().any(|bound| {
             bound.trait_ref.trait_id == proof.trait_ref.trait_id
                 && bound.trait_ref.self_ty == proof.trait_ref.self_ty
         });
-        (!proved).then_some(proof)
+        let mut made_proofs: Vec<Proof> = (!proved).then_some(proof).into_iter().collect();
+        // An iterator of the crate's is stepped from the back and asked its length by what wraps
+        // it through its own impls of these, where it has them.
+        if let TyKind::Adt(adt, _) = made.kind()
+            && self.resolver.is_user(adt.did())
+        {
+            for extension in [StdTrait::DoubleEndedIterator, StdTrait::ExactSizeIterator] {
+                if let Some(definition) = std_trait_def(tcx, extension)
+                    && select_impl(
+                        tcx,
+                        self.typing_env,
+                        RustTraitRef::new(tcx, definition, [made]),
+                    )
+                    .is_some()
+                {
+                    made_proofs.push(
+                        self.selected_proof(RustTraitRef::new(tcx, definition, [made]), span),
+                    );
+                }
+            }
+        }
+        made_proofs
     }
 
     /// An empty map, set or heap is built with the proofs its keys are hashed or ordered by,

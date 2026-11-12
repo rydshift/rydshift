@@ -39,14 +39,14 @@ use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 use super::TsCodegen;
-use super::calls::collection_methods::hands_drop_glue;
+use super::calls::handed_glue::hands_drop_glue;
 use super::calls::shunted::shunted;
 use super::calls::string::StringCall;
 use super::expressions::comparisons::ComparisonCall;
 use super::runtime::dynamic::DynField;
 use super::runtime::fmt::FmtMethod;
 use super::runtime::methods::member_case;
-use super::runtime::ordering::TraitMethod;
+use super::runtime::trait_records::TraitMethod;
 use super::runtime::process::ProcessMethod;
 use super::runtime::scalars::CharMethod;
 use super::runtime::RuntimeValue;
@@ -396,7 +396,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Iter(function) => {
                 self.iter_call(function, call, arguments, output, span, values)
             }
-            StdItem::Io(function) => self.io_call(function, impls, values, span),
+            StdItem::Io(function) => self.io_call(function, impls, arguments, values, span),
             StdItem::Layout(function) => {
                 self.layout_call(function, layouts, arguments, span, values)
             }

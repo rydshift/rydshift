@@ -11,6 +11,7 @@ import { BinaryHeap, from as fromBinaryHeap } from "../collections/binary-heap/b
 import type { Default, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import type { RustLayout } from "../slice/sort/rust-layout.ts";
+import type { Cow } from "../borrow/cow.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
@@ -116,8 +117,9 @@ function collectedBack<T>(self: ArrayIter<T>, buffer: Buffer, layout: RustLayout
   return values;
 }
 
-export function collectString(self: Iter<string>): string {
-  return fold(self, "", (text, part) => text + part);
+/** `FromIterator` of text into a `String`: of `char`s, `&str`s, `String`s, or `Cow<str>`s. */
+export function collectString(self: Iter<string | Cow<string, string>>): string {
+  return fold(self, "", (text, part) => text + (typeof part === "string" ? part : part[0]));
 }
 
 /**

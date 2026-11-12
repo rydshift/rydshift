@@ -92,3 +92,22 @@ export function reportResult<T, E>(ok: (value: T) => number, debug: Debug<E>): (
 		return 1;
 	};
 }
+
+/** A record of `Termination`: the status the value ends the process with, its `ExitCode`. */
+export interface Termination<T> {
+	report(value: T): number;
+}
+
+/** `Termination` of `()`: success. */
+export const TerminationUnit: Termination<undefined> = { report: reportUnit };
+
+/** `Termination` of an `ExitCode`: the status it holds. */
+export const TerminationExitCode: Termination<number> = { report: reportExitCode };
+
+/** `Termination` of `!` and `Infallible`, which no value has. */
+export const TerminationNever: Termination<never> = { report: (value) => value };
+
+/** `Termination` of a `Result`: what `ok` reports of its value, or 1 after the error is printed. */
+export function terminationResult<T, E>(ok: Termination<T>, debug: Debug<E>): Termination<Result<T, E>> {
+	return { report: reportResult((value: T) => ok.report(value), debug) };
+}

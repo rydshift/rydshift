@@ -19,10 +19,20 @@ impl<'a> TsCodegen<'_, 'a> {
         arguments: &[&Expression],
         values: std::vec::IntoIter<JsExpression<'a>>,
     ) -> JsExpression<'a> {
-        let element = arguments
-            .first()
-            .map(|argument| argument.ty.peel_references());
-        let mut range_arguments: Vec<JsExpression<'a>> = values.collect();
+        self.inclusive_range_of(
+            arguments.first().map(|argument| &argument.ty),
+            values.collect(),
+        )
+    }
+
+    /// `start..=end` of the values `values`, of the type `element`.
+    pub(crate) fn inclusive_range_of(
+        &self,
+        element: Option<&Type>,
+        values: Vec<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        let element = element.map(Type::peel_references);
+        let mut range_arguments = values;
         let method = match element {
             Some(Type::Int(int)) => {
                 range_arguments
@@ -70,20 +80,29 @@ impl<'a> TsCodegen<'_, 'a> {
         mut values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let js = &self.js;
         let Some(argument) = arguments.first() else {
             return self.rejected(span, "rydshift: RangeFrom without an argument type");
         };
         let Some(start) = values.next() else {
             return self.rejected(span, "rydshift: RangeFrom without a start value");
         };
-        match argument.ty.peel_references() {
+        self.range_from_of(&argument.ty, start)
+    }
+
+    /// `start..` of the value `start`, of the type `element`.
+    pub(crate) fn range_from_of(
+        &self,
+        element: &Type,
+        start: JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        match element.peel_references() {
             Type::Int(int) => {
                 let namespace = self.runtime(RuntimeValue::of_int(*int, self.program.integers));
                 let maximum = js.member(namespace, IntField::Maximum.as_str());
                 js.call_typed(
                     self.runtime_member(RuntimeValue::RangeFrom, RangeMethod::New.as_str()),
-                    vec![self.compile_type(&argument.ty)],
+                    vec![self.compile_type(element)],
                     [start, maximum],
                 )
             }
@@ -108,7 +127,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Projection { .. }
             | Type::Std(_, _) => js.call_typed(
                 self.runtime_member(RuntimeValue::RangeFrom, RangeMethod::Bounds.as_str()),
-                vec![self.compile_type(&argument.ty)],
+                vec![self.compile_type(element)],
                 [start],
             ),
         }
@@ -152,6 +171,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let namespace = match kind {
             RangeKind::Exclusive => RuntimeValue::Range,
             RangeKind::Inclusive => RuntimeValue::RangeInclusive,
+            RangeKind::From => RuntimeValue::RangeFrom,
+            RangeKind::To => RuntimeValue::RangeTo,
+            RangeKind::ToInclusive => RuntimeValue::RangeToInclusive,
         };
         let method = match item {
             StdItem::Range(RangeFunction::Contains(_)) => RangeMethod::ContainsWith,
@@ -170,6 +192,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdItem::Io(_)
             | StdItem::Layout(_)
             | StdItem::Mem(_)
+            | StdItem::Net(_)
             | StdItem::Num(_)
             | StdItem::Ops(_)
             | StdItem::OptionResult(_)
@@ -227,6 +250,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdItem::Io(_)
             | StdItem::Layout(_)
             | StdItem::Mem(_)
+            | StdItem::Net(_)
             | StdItem::Num(_)
             | StdItem::Ops(_)
             | StdItem::OptionResult(_)

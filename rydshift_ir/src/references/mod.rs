@@ -5,13 +5,18 @@ use std::collections::BTreeSet;
 
 use crate::body::{Block, Body, Statement};
 use crate::call::TraitId;
-use crate::call::{Call, CallItem, Proof, ProofSource};
+use crate::call::{Call, CallItem};
 use crate::coercion::CoercionKind;
 use crate::expression::{Expression, ExpressionKind, MatchArm};
 use crate::item::{Code, Item};
 use crate::symbol::SymbolId;
 
+pub mod coercions;
+pub mod proofs;
 pub mod shapes;
+
+use self::coercions::coercion_symbols;
+use self::proofs::{proof_symbols, proofs_symbols};
 
 use shapes::{pattern_symbols, type_symbols};
 
@@ -402,63 +407,6 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
             expression_symbols(arguments, symbols);
         }
         ExpressionKind::IntegerCrossing { value, .. } => expression_symbols(value, symbols),
-    }
-}
-
-/// A value made a trait object names the impl its vtable is made of.
-fn coercion_symbols(kind: &CoercionKind, symbols: &mut dyn References) {
-    match kind {
-        CoercionKind::TraitObject {
-            trait_id,
-            proof,
-            owned,
-            ..
-        } => {
-            if let TraitId::User(symbol) = trait_id {
-                symbols.symbol(*symbol);
-            }
-            proof_symbols(proof, symbols);
-            if let Some(owned) = owned {
-                type_symbols(owned, symbols);
-            }
-        }
-        CoercionKind::TraitObjectUpcast { proof }
-        | CoercionKind::IntoIterator { proof }
-        | CoercionKind::RangeBounds { proof } => {
-            proof_symbols(proof, symbols);
-        }
-        CoercionKind::Unsize
-        | CoercionKind::ReifyFunctionPointer
-        | CoercionKind::ClosureFunctionPointer
-        | CoercionKind::UnsafeFunctionPointer
-        | CoercionKind::FunctionTraitObject { .. } => {}
-    }
-}
-
-pub(super) fn proofs_symbols(proofs: &[Proof], symbols: &mut dyn References) {
-    for proof in proofs {
-        proof_symbols(proof, symbols);
-    }
-}
-
-fn proof_symbols(proof: &Proof, symbols: &mut dyn References) {
-    match &proof.source {
-        ProofSource::Local(symbol) => {
-            symbols.symbol(*symbol);
-        }
-        ProofSource::AssociatedTypeBound { source, .. } => proof_symbols(source, symbols),
-        ProofSource::Standard
-        | ProofSource::Builtin
-        | ProofSource::EnclosingBound { .. }
-        | ProofSource::Vtable { .. }
-        | ProofSource::TypeName(_)
-        | ProofSource::HandedTypeName(_)
-        | ProofSource::TypeIdentity(_)
-        | ProofSource::OpaqueZip
-        | ProofSource::HandedTypeIdentity(_) => {}
-    }
-    for nested in proof.nested.iter().chain(&proof.supertraits) {
-        proof_symbols(nested, symbols);
     }
 }
 

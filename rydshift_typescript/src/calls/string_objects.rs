@@ -14,8 +14,9 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::javascript::ReferenceField;
-use super::super::runtime::ordering::TraitRecordMember;
-use super::super::runtime::{RuntimeValue, StrMethod};
+use super::super::runtime::trait_records::TraitRecordMember;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::methods::StrMethod;
 use crate::decisions::StringHolding;
 
 mod borrowed;

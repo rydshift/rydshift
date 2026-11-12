@@ -13,7 +13,7 @@ import {
 	retain as retainPrimitive,
 	splitOff as splitOffPrimitive,
 	truncate as truncatePrimitive,
-} from "../str/str.ts";
+} from "../str/mutation.ts";
 import { assignInPlace, deref, isRef, ref, type Ref } from "../lang/ref.ts";
 import { textLength } from "../str/utf8.ts";
 import type { Count } from "../vec/capacity.ts";

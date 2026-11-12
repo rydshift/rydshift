@@ -7,7 +7,8 @@ use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::crossing::CrossingMethod;
-use super::super::super::runtime::{RuntimeValue, StrMethod};
+use super::super::super::runtime::RuntimeValue;
+use super::super::super::runtime::methods::StrMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The operands of a map or set call with `String` keys represented as objects.

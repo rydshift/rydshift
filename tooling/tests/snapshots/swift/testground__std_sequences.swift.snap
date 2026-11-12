@@ -634,7 +634,7 @@ extension crate {
                         let value_8: RydshiftMirror.Iter<(Swift.Int32, crate.kit.Brittle)> = (try RydshiftMirror.HashMap<Swift.Int32, crate.kit.Brittle, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([((1 as Swift.Int32), try crate.std_sequences.quiet(RydshiftMirror.Str("map only value")))], .sequential).dropping({ (dropped: (Swift.Int32, crate.kit.Brittle)) throws(RydshiftMirror.Panic) -> () in
                             try crate.kit.Brittle._drop(dropped.1)
                         }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                            return RydshiftMirror.RandomState()
+                            return try RydshiftMirror.RandomState.Default.`default`()
                         }, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<Swift.Int32, crate.kit.Brittle>(key: nil, value: { (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
                             try crate.kit.Brittle._drop(dropped)
                         }), nil)).intoIter().dropping({ (dropped: (Swift.Int32, crate.kit.Brittle)) throws(RydshiftMirror.Panic) -> () in
@@ -645,7 +645,7 @@ extension crate {
                     let iterator: RydshiftMirror.Iter<crate.kit.Brittle> = (try RydshiftMirror.HashSet<crate.kit.Brittle, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([try crate.std_sequences.quiet(RydshiftMirror.Str("set only element"))], .sequential).dropping({ (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
                         try crate.kit.Brittle._drop(dropped)
                     }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                        return RydshiftMirror.RandomState()
+                        return try RydshiftMirror.RandomState.Default.`default`()
                     }, crate.kit.impl12.self, RydshiftMirror.EqPartialEq<crate.kit.impl15>.self, RydshiftMirror.RandomState.BuildHasher.self, (24 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<crate.kit.Brittle, ()>(key: { (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
                         try crate.kit.Brittle._drop(dropped)
                     }, value: nil), nil)).intoIter().dropping({ (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
@@ -681,7 +681,7 @@ extension crate {
                             let iterator_1: RydshiftMirror.Iter<(Swift.Int32, crate.kit.Brittle)> = (try RydshiftMirror.HashMap<Swift.Int32, crate.kit.Brittle, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([((1 as Swift.Int32), try crate.std_sequences.quiet(RydshiftMirror.Str("map value left")))], .sequential).dropping({ (dropped: (Swift.Int32, crate.kit.Brittle)) throws(RydshiftMirror.Panic) -> () in
                                 try crate.kit.Brittle._drop(dropped.1)
                             }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                                return RydshiftMirror.RandomState()
+                                return try RydshiftMirror.RandomState.Default.`default`()
                             }, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<Swift.Int32, crate.kit.Brittle>(key: nil, value: { (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
                                 try crate.kit.Brittle._drop(dropped)
                             }), nil)).intoIter().dropping({ (dropped: (Swift.Int32, crate.kit.Brittle)) throws(RydshiftMirror.Panic) -> () in
@@ -1634,7 +1634,7 @@ extension crate {
                 let value: RydshiftMirror.Iter<(Swift.Int32, crate.kit.Brittle)> = (try RydshiftMirror.HashMap<Swift.Int32, crate.kit.Brittle, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([((1 as Swift.Int32), try crate.kit.Brittle.panicking(RydshiftMirror.Str("map left panics")))], .sequential).dropping({ (dropped: (Swift.Int32, crate.kit.Brittle)) throws(RydshiftMirror.Panic) -> () in
                     try crate.kit.Brittle._drop(dropped.1)
                 }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                    return RydshiftMirror.RandomState()
+                    return try RydshiftMirror.RandomState.Default.`default`()
                 }, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<Swift.Int32, crate.kit.Brittle>(key: nil, value: { (dropped: crate.kit.Brittle) throws(RydshiftMirror.Panic) -> () in
                     try crate.kit.Brittle._drop(dropped)
                 }), nil)).intoIter().dropping({ (dropped: (Swift.Int32, crate.kit.Brittle)) throws(RydshiftMirror.Panic) -> () in

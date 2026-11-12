@@ -1643,7 +1643,7 @@ extension crate {
             let map: RydshiftMirror.HashMap<Swift.Int32, crate.kit.Cloned, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.Int32, crate.kit.Cloned, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([((1 as Swift.Int32), crate.kit.Cloned((10 as Swift.UInt32)))], .sequential).dropping({ (dropped: (Swift.Int32, crate.kit.Cloned)) throws(RydshiftMirror.Panic) -> () in
                 try crate.kit.Cloned._drop(dropped.1)
             }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                return RydshiftMirror.RandomState()
+                return try RydshiftMirror.RandomState.Default.`default`()
             }, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (8 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<Swift.Int32, crate.kit.Cloned>(key: nil, value: { (dropped: crate.kit.Cloned) throws(RydshiftMirror.Panic) -> () in
                 try crate.kit.Cloned._drop(dropped)
             }), nil)

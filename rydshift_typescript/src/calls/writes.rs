@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::javascript::ReferenceField;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `member` of the writer `arguments` borrows first, of the impl of `trait_id` `proof`

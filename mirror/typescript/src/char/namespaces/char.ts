@@ -51,3 +51,5 @@ export {
 	tryIntoInteger,
 	tryFromU32,
 } from "../convert.ts";
+export { DisplayCharEscape, escapeDefault, escapeUnicode } from "../escapes.ts";
+export { cloneDecodeUtf16, decodeUtf16 } from "../../str/utf16.ts";

@@ -7,7 +7,7 @@ use rydshift_ir::symbol::SpanId;
 use super::super::super::TsCodegen;
 use super::super::super::names::value_case;
 use super::super::super::runtime::fmt::fmt_record;
-use super::super::super::runtime::ordering::{IteratorSupertrait, TraitRecordMember};
+use super::super::super::runtime::trait_records::{IteratorSupertrait, TraitRecordMember};
 
 impl TsCodegen<'_, '_> {
     pub(crate) fn vtable_member(&self, trait_id: TraitId, span: SpanId) -> Option<String> {
@@ -67,12 +67,9 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(
                 StdTrait::Clone
                 | StdTrait::Copy
-                | StdTrait::PartialEq
                 | StdTrait::Eq
-                | StdTrait::PartialOrd
                 | StdTrait::Ord
                 | StdTrait::Hash
-                | StdTrait::FmtWrite
                 | StdTrait::BuildHasher
                 | StdTrait::Default
                 | StdTrait::StructuralPartialEq
@@ -91,13 +88,9 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::ConstParamTy
                 | StdTrait::DerefPure
                 | StdTrait::AtomicPrimitive
+                | StdTrait::Termination
                 | StdTrait::Binary(_)
-                | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
-                | StdTrait::Deref
-                | StdTrait::DerefMut
-                | StdTrait::Index
-                | StdTrait::IndexMut
                 | StdTrait::From
                 | StdTrait::FromStr
                 | StdTrait::TryFrom
@@ -112,8 +105,6 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
                 | StdTrait::Destruct
-                | StdTrait::View(_)
-                | StdTrait::ToString
                 | StdTrait::ToOwned
                 | StdTrait::Sum
                 | StdTrait::Product
@@ -156,6 +147,7 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::FromStr) => TraitRecordMember::FromStr.as_str(),
             TraitId::Std(StdTrait::Future) => TraitRecordMember::Future.as_str(),
             TraitId::Std(StdTrait::Any) => TraitRecordMember::Any.as_str(),
+            TraitId::Std(StdTrait::Termination) => TraitRecordMember::Termination.as_str(),
             TraitId::Std(StdTrait::Iterator) => IteratorSupertrait::Iterator.as_str(),
             TraitId::Std(StdTrait::DoubleEndedIterator) => IteratorSupertrait::DoubleEnded.as_str(),
             TraitId::Std(StdTrait::ExactSizeIterator) => IteratorSupertrait::ExactSize.as_str(),
@@ -258,6 +250,7 @@ pub(crate) fn runtime_bound(trait_id: TraitId) -> bool {
                     | StdTrait::TryFrom
                     | StdTrait::TryInto
                     | StdTrait::FromIterator
+                    | StdTrait::Termination
             )
     )
 }
@@ -302,6 +295,7 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::Product
             | StdTrait::Extend
             | StdTrait::RangeBounds
+            | StdTrait::Termination
             | StdTrait::Deref
             | StdTrait::DerefMut
             | StdTrait::IndexMut

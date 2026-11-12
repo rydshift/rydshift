@@ -10,7 +10,8 @@ use crate::adt::Adt;
 use crate::call::{Call, CallItem, TraitId};
 use crate::host::{HostCall, HostType};
 use crate::item::{Code, Constant, ConstantKind, ConstantRead, Function, Impl, Item, Trait};
-use crate::references::{References, function_symbols, item_symbols, proofs_symbols};
+use crate::references::proofs::proofs_symbols;
+use crate::references::{References, function_symbols, item_symbols};
 use crate::symbol::{SymbolId, SymbolTable};
 use crate::types::Type;
 

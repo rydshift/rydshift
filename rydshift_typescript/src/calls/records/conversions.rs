@@ -2,17 +2,100 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
+use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
-use super::super::super::runtime::ordering::TraitMethod;
+use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::super::runtime::records::RecordParameter;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The record of a standard impl of `From`: a box of a trait object made of the value, a
+    /// collection built of an array or a vector as a call of `from` builds it, a `Cow` of what it
+    /// borrows or owns, or the conversion between standard types a call of it makes.
+    pub(super) fn from_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+        let parameter = RecordParameter::Value.as_str();
+        let Some(source) = bound.trait_ref.arguments.first() else {
+            self.error(
+                span,
+                "rydshift: a `From` proof without the type it converts",
+            );
+            return None;
+        };
+        let converted = self.standard_from(bound, source, self.js.ident(parameter), span)?;
+        Some(self.js.object([(
+            TraitMethod::From.as_str().to_string(),
+            self.js.arrow_expr(
+                vec![JsParam {
+                    name: parameter.to_string(),
+                    ty: Some(self.compile_type(source)),
+                    optional: false,
+                }],
+                converted,
+            ),
+        )]))
+    }
+
+    /// `value`, a `source`, as the standard impl of `From` `bound` proves makes it.
+    fn standard_from(
+        &self,
+        bound: &Proof,
+        source: &Type,
+        value: JsExpression<'a>,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let target = &bound.trait_ref.self_ty;
+        Some(if let Type::Std(StdType::Box, arguments) = target
+            && let Some(Type::TraitObject(object)) = arguments.first()
+        {
+            if matches!(
+                source.peel_references(),
+                Type::Str | Type::Std(StdType::String, _)
+            ) {
+                self.text_error(self.text_of(value, source.peel_references()))
+            } else {
+                let Some(proof) = bound
+                    .nested
+                    .iter()
+                    .find(|proof| proof.trait_ref.trait_id == object.trait_id)
+                else {
+                    self.error(
+                        span,
+                        "rydshift: `?` conversion to a trait object lacks its implementation proof",
+                    );
+                    return None;
+                };
+                // The box owns the value it is made from.
+                self.trait_object(
+                    value,
+                    object.trait_id,
+                    proof,
+                    bound.layouts,
+                    Some(source),
+                    span,
+                )
+            }
+        } else if let Type::Std(StdType::Cow, _) = target {
+            self.cow_made(source, value)
+        } else if let Some(kind) = CollectionKind::of(target) {
+            self.collection_from(kind, value, &bound.nested, bound.layouts, target, span)
+        } else {
+            self.converted(
+                value,
+                source,
+                target,
+                std::slice::from_ref(bound),
+                bound.layouts,
+                span,
+            )
+        })
+    }
+
     /// The record of a standard impl of `TryFrom`: the fallible conversion a call of it makes.
     pub(super) fn try_from_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         let parameter = RecordParameter::Value.as_str();
@@ -132,14 +215,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let parameter = RecordParameter::Value.as_str();
         let converted = match (&from.source, from.trait_ref.arguments.first()) {
             // A `From` of the standard library is a conversion the back end knows.
-            (ProofSource::Standard | ProofSource::Builtin, Some(source)) => self.converted(
-                self.js.ident(parameter),
-                source,
-                &from.trait_ref.self_ty,
-                std::slice::from_ref(from),
-                from.layouts,
-                span,
-            ),
+            (ProofSource::Standard | ProofSource::Builtin, Some(source)) => {
+                self.standard_from(from, source, self.js.ident(parameter), span)?
+            }
             // `into` tracks its caller and hands its location to the `from` it calls.
             _ => self.js.call(
                 self.js

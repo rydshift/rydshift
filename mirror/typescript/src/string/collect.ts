@@ -36,7 +36,7 @@ export function extendStrings(value: RustString, items: Iterable<RustString>): R
 }
 
 export function collectChars(items: Iter<string>): RustString { return extendChars(newString(), items); }
-export function collectStrs(items: Iter<string>): RustString { return extendStrs(newString(), items); }
+export function collectStrs(items: Iter<StrView>): RustString { return extendStrs(newString(), items); }
 export function collectStrings(items: Iter<RustString>): RustString {
 	const first = items.next();
 	if (!isPresent(first)) { items.drop(); return newString(); }

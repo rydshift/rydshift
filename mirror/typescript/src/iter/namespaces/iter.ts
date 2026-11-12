@@ -38,7 +38,6 @@ export {
 	cloneVecDequeArray,
 	cloneUncounted,
 	cloneText,
-	cloneCrossedUncounted,
 	cloneCrossedText,
 	cloneCrossedEnumerate,
 	cloneRecord,
@@ -188,3 +187,4 @@ export {
 	repeatN,
 } from "../sources.ts";
 export { shuntedSome, shuntedOk } from "../shunt.ts";
+export { cloneOnceWith, cloneRepeatWith, onceWith, repeatWith } from "../with.ts";

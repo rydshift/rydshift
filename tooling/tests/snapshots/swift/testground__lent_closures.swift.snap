@@ -933,7 +933,7 @@ extension crate {
             let values: RydshiftMirror.HashMap<Swift.UInt8, crate.kit.Tick, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.UInt8, crate.kit.Tick, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([((50 as Swift.UInt8), crate.kit.Tick((50 as Swift.UInt8)))], .sequential).dropping({ (dropped: (Swift.UInt8, crate.kit.Tick)) throws(RydshiftMirror.Panic) -> () in
                 try crate.kit.Tick._drop(dropped.1)
             }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                return RydshiftMirror.RandomState()
+                return try RydshiftMirror.RandomState.Default.`default`()
             }, RydshiftMirror.Integer<Swift.UInt8>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (2 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<Swift.UInt8, crate.kit.Tick>(key: nil, value: { (dropped: crate.kit.Tick) throws(RydshiftMirror.Panic) -> () in
                 try crate.kit.Tick._drop(dropped)
             }), nil)

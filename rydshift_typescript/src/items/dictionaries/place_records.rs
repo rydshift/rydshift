@@ -11,7 +11,7 @@ use rydshift_ir::types::{StdAssociatedType, Type};
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
 use crate::runtime::RuntimeType;
-use crate::runtime::ordering::TraitMethod;
+use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::records::RecordParameter;
 
 impl<'a> TsCodegen<'_, 'a> {

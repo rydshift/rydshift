@@ -85,6 +85,47 @@ impl<'value> FnMut<(&'value (),)> for TrackedCallable {
     }
 }
 
+/// What a slice is split by, whose clone panics at the caller's location while the cell is
+/// borrowed.
+struct TrackedPredicate(Rc<RefCell<u8>>);
+
+impl Clone for TrackedPredicate {
+    #[track_caller]
+    fn clone(&self) -> Self {
+        Self(Rc::new(self.0.as_ref().clone()))
+    }
+}
+
+impl<'value> FnOnce<(&'value (),)> for TrackedPredicate {
+    type Output = bool;
+
+    extern "rust-call" fn call_once(self, _arguments: (&'value (),)) -> Self::Output {
+        false
+    }
+}
+
+impl<'value> FnMut<(&'value (),)> for TrackedPredicate {
+    extern "rust-call" fn call_mut(&mut self, _arguments: (&'value (),)) -> Self::Output {
+        false
+    }
+}
+
+impl<'left, 'right> FnOnce<(&'left (), &'right ())> for TrackedPredicate {
+    type Output = bool;
+    extern "rust-call" fn call_once(self, _arguments: (&'left (), &'right ())) -> bool {
+        false
+    }
+}
+
+impl<'left, 'right> FnMut<(&'left (), &'right ())> for TrackedPredicate {
+    extern "rust-call" fn call_mut(&mut self, _arguments: (&'left (), &'right ())) -> bool {
+        false
+    }
+}
+
+/// The slice the predicate splits.
+static UNITS: [(); 1] = [()];
+
 /// An iterator whose clone, once it has no items left, clones the cell its clones share, which
 /// panics at the caller's location while the cell is borrowed.
 struct TrackedIterator {
@@ -258,9 +299,15 @@ fn record_clone_sites() -> io::Result<()> {
     record_clone("fromFnClone", |cell| {
         std::iter::from_fn(TrackedCallable(Rc::clone(cell)))
     })?;
-    record_clone("repeatWithClone", |cell| std::iter::repeat_with(TrackedCallable(Rc::clone(cell))))?;
-    record_clone("chunkByClone", |cell| UNITS.chunk_by(TrackedPredicate(Rc::clone(cell))))?;
-    record_clone("sliceSplitClone", |cell| UNITS.split(TrackedPredicate(Rc::clone(cell))))?;
+    record_clone("repeatWithClone", |cell| {
+        std::iter::repeat_with(TrackedCallable(Rc::clone(cell)))
+    })?;
+    record_clone("chunkByClone", |cell| {
+        UNITS.chunk_by(TrackedPredicate(Rc::clone(cell)))
+    })?;
+    record_clone("sliceSplitClone", |cell| {
+        UNITS.split(TrackedPredicate(Rc::clone(cell)))
+    })?;
     record_clone("sliceSplitInclusiveClone", |cell| {
         UNITS.split_inclusive(TrackedPredicate(Rc::clone(cell)))
     })?;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { charIndices } from "../src/str/iterators.ts";
-import { find, get, insert, isCharBoundary, slice } from "../src/str/str.ts";
+import { find, get, isCharBoundary, slice } from "../src/str/str.ts";
+import { insert } from "../src/str/mutation.ts";
 import { measureInUtf16, textLength } from "../src/str/utf8.ts";
 
 // The measure is the program's, set once by its modules, so these run in order: bytes first.

@@ -37,7 +37,6 @@ import {
   tryIndexedRange,
 } from "../slice/range.ts";
 import type { Integer } from "../num/integer/spec.ts";
-import { matches, matchIndices } from "./operations.ts";
 
 export type StrPattern =
   | string

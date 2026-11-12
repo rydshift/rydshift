@@ -29,7 +29,6 @@ export {
 	retain,
 	retainValue,
 	extend,
-	range,
 	firstKeyValue,
 	lastKeyValue,
 	popFirst,
@@ -41,6 +40,7 @@ export {
 	iterMutValue,
 } from "../btree-map.ts";
 export { append } from "../append.ts";
+export { range, rangeMut } from "../range.ts";
 export {
 	entryBTreeMap as entry,
 	getOrInsertWith,

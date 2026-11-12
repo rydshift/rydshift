@@ -12,7 +12,7 @@ use super::super::js::Param as JsParam;
 use super::super::runtime::cells::GuardMember;
 use super::super::runtime::javascript::RcField;
 use super::super::runtime::option_result::OptionResultMethod;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::{RuntimeType, RuntimeValue};
 
 impl<'a> TsCodegen<'_, 'a> {

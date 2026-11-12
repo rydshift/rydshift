@@ -16,6 +16,11 @@ export {
 	endsWith,
 	find,
 	rfind,
+	trimStartPattern as trimStartMatches,
+	trimEndPattern as trimEndMatches,
+	compare as cmp,
+} from "../str.ts";
+export {
 	split,
 	rsplit,
 	rmatches,
@@ -29,6 +34,16 @@ export {
 	splitTerminator,
 	rsplitTerminator,
 	lines,
+	matches,
+	matchIndices,
+	matchIndicesWide,
+	debugStrPieces,
+	cloneStrPieces,
+	cloneStrMatchIndices,
+	cloneStrMatchIndicesWide,
+	cloneCrossedMatchIndices,
+} from "../pieces.ts";
+export {
 	trim,
 	trimStart,
 	trimEnd,
@@ -36,8 +51,6 @@ export {
 	trimAsciiStart,
 	trimAsciiEnd,
 	trimMatches,
-	trimStartPattern as trimStartMatches,
-	trimEndPattern as trimEndMatches,
 	stripPrefix,
 	stripSuffix,
 	stripCircumfix,
@@ -50,11 +63,7 @@ export {
 	toAsciiUppercase,
 	toAsciiLowercase,
 	repeat,
-	compare as cmp,
 	eqIgnoreAsciiCase,
-	matches,
-	matchIndices,
-	matchIndicesWide,
 	splitOnce,
 	rsplitOnce,
 	concat,
@@ -63,6 +72,8 @@ export {
 	joinBorrowed,
 	pushStr,
 	push,
+} from "../operations.ts";
+export {
 	insert,
 	insertStr,
 	remove,
@@ -79,7 +90,7 @@ export {
 	splitAt,
 	splitAtChecked,
 	extend,
-} from "../str.ts";
+} from "../mutation.ts";
 export {
 	PartialEqStr as PartialEq,
 	PartialOrdStr as PartialOrd,
@@ -98,7 +109,9 @@ export {
 	isAscii,
 } from "../utf8.ts";
 export { fromUtf8, fromUtf8Str, fromUtf8Unchecked, fromUtf8Lossy } from "../utf8-error.ts";
-export { chars, charIndices, charIndicesWide, escapeDebug, cloneEscapeDebug, DisplayEscapeDebug } from "../iterators.ts";
+export { chars, charIndices, charIndicesWide, escapeDebug, cloneTextEscape } from "../iterators.ts";
+export { DisplayTextEscape, escapeDefaultText as escapeDefault, escapeUnicodeText as escapeUnicode } from "../../char/escapes.ts";
 export { WriteString as FmtWrite } from "../../fmt/write.ts";
 export { reserve, tryReserve, withCapacity } from "../room.ts";
 export { sliceRangeMut } from "../range-mut.ts";
+export { cloneEncodeUtf16, encodeUtf16 } from "../utf16.ts";

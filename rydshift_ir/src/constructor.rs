@@ -386,6 +386,11 @@ pub enum TaggedVariant {
     TryLockWouldBlock,
     IpV4,
     IpV6,
+    SocketV4,
+    SocketV6,
+    SeekStart,
+    SeekEnd,
+    SeekCurrent,
 }
 
 impl TaggedVariant {
@@ -403,6 +408,11 @@ impl TaggedVariant {
             Self::TryLockWouldBlock => "WouldBlock",
             Self::IpV4 => "V4",
             Self::IpV6 => "V6",
+            Self::SocketV4 => "V4",
+            Self::SocketV6 => "V6",
+            Self::SeekStart => "Start",
+            Self::SeekEnd => "End",
+            Self::SeekCurrent => "Current",
         }
     }
 
@@ -411,12 +421,17 @@ impl TaggedVariant {
         match self {
             Self::IpV4
             | Self::IpV6
+            | Self::SocketV4
+            | Self::SocketV6
             | Self::PollReady
             | Self::BoundIncluded
             | Self::BoundExcluded
             | Self::CowBorrowed
             | Self::CowOwned
-            | Self::TryLockPoisoned => true,
+            | Self::TryLockPoisoned
+            | Self::SeekStart
+            | Self::SeekEnd
+            | Self::SeekCurrent => true,
             Self::PollPending | Self::BoundUnbounded | Self::TryLockWouldBlock => false,
         }
     }

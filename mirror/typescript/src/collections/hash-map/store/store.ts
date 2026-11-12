@@ -2,6 +2,8 @@
 // were inserted (`inserted.ts`); any other keeps them where Rust's table would (`probed.ts`). Both
 // hash and compare keys, and grow, exactly when Rust's map does.
 
+import type { Count } from "../../../vec/capacity.ts";
+
 /** An entry of a map. */
 export type Pair<K, V> = { key: K; value: V; readonly hash: bigint };
 

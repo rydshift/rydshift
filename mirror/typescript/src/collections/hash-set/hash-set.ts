@@ -66,7 +66,7 @@ export function newHashSet<T>(hash: Hash<T>, eq: PartialEq<T>, layout: SortLayou
 }
 
 export function withCapacity<T>(
-  capacity: number,
+  capacity: Count,
   hash: Hash<T>,
   eq: PartialEq<T>,
   layout: SortLayout | undefined,
@@ -87,7 +87,7 @@ export function withHasher<T, S>(
 }
 
 export function withCapacityAndHasher<T, S>(
-  capacity: number,
+  capacity: Count,
   state: S,
   hash: Hash<T>,
   eq: PartialEq<T>,
@@ -131,7 +131,7 @@ export function hasher<T, S>(self: HashSet<T, S>): S {
   return hasherHashMap(self.map);
 }
 
-export function reserve<T, S>(self: HashSet<T, S>, additional: number, dropValue?: (value: T) => void): undefined {
+export function reserve<T, S>(self: HashSet<T, S>, additional: Count, dropValue?: (value: T) => void): undefined {
   reserveFor(self.map, additional, dropValue === undefined ? undefined : { key: dropValue });
 }
 

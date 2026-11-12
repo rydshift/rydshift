@@ -462,6 +462,20 @@ extension crate {
                 }
             }
 
+            public enum Witness: crate.objects.Counter {
+                public typealias Value = any crate.objects.Object_Counter
+
+                public typealias Bound1 = Debug
+
+                public static func bump(_ param0: RydshiftMirror.MutRef<any crate.objects.Object_Counter>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try param0.value.Counter_bump()
+                }
+
+                public static func total(_ param0: any crate.objects.Object_Counter) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try param0.Counter_total()
+                }
+            }
+
             public enum Debug: RydshiftMirror.DebugWitness {
                 public typealias Value = any crate.objects.Object_Counter
 

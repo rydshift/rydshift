@@ -8,6 +8,13 @@ use crate::operator::{BinaryOp, UnaryOp};
 use crate::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 impl StdTrait {
+    /// A trait whose object no call reaches into, which only holds and drops what it was made
+    /// of: a marker, or an operator or `Termination`, whose methods take their receiver by value,
+    /// which an unsized value cannot be.
+    pub const fn object_only_holds(self) -> bool {
+        self.is_marker() || matches!(self, Self::Binary(_) | Self::Unary(_) | Self::Termination)
+    }
+
     /// A trait no record stands for: nothing translated calls a method of it, so a bound by it
     /// hands nothing on.
     pub const fn is_marker(self) -> bool {
@@ -77,7 +84,8 @@ impl StdTrait {
             | Self::Sum
             | Self::Product
             | Self::Extend
-            | Self::RangeBounds => false,
+            | Self::RangeBounds
+            | Self::Termination => false,
         }
     }
 
@@ -175,6 +183,7 @@ impl StdTrait {
             "core::iter::traits::collect::Extend" => Self::Extend,
             "core::ops::range::RangeBounds" => Self::RangeBounds,
             "core::sync::atomic::AtomicPrimitive" => Self::AtomicPrimitive,
+            "std::process::Termination" => Self::Termination,
             _ => return ViewTrait::parse(path).map(Self::View),
         })
     }
@@ -287,6 +296,7 @@ impl StdTrait {
             | Self::ConstParamTy
             | Self::DerefPure
             | Self::Any
+            | Self::Termination
             | Self::View(_)
             | Self::ToString
             | Self::ToOwned

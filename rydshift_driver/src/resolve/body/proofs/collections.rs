@@ -199,11 +199,12 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             }
             _ => selected.self_ty(),
         };
-        // A vector, a boxed slice and a cow of a slice grow the vector that owns their elements.
+        // A vector, a boxed or shared slice and a cow of a slice grow the vector that owns their
+        // elements.
         if let TyKind::Adt(adt, arguments) = collection.kind()
             && matches!(
                 StdType::parse(&std_path(tcx, adt.did())),
-                Some(StdType::Vec | StdType::Box | StdType::Cow)
+                Some(StdType::Vec | StdType::Box | StdType::Rc | StdType::Cow)
             )
         {
             let held = arguments.types().next()?;
@@ -228,6 +229,37 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         let Some(element) = arguments.types().next() else {
             return Some((Vec::new(), None));
         };
+        let mut proofs = self.building_proofs(kind, element, span);
+        proofs.extend(self.gathered_hasher_proofs(collection, span));
+        Some((proofs, self.building_layouts(kind, collection, span)))
+    }
+}
+
+impl<'tcx> ProofCx<'_, 'tcx> {
+    /// A standard impl of `From` that makes a collection of values, or a vector, is handed what
+    /// the collection is built with beside what the impl is bound by: the proofs that build it,
+    /// as gathering it builds it, and the layout it reads, as a call of `from` is.
+    pub(super) fn converted(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Option<(Vec<Proof>, Option<LayoutSite>)> {
+        let tcx = self.resolver.tcx;
+        if tcx.get_diagnostic_item(sym::From) != Some(selected.def_id) {
+            return None;
+        }
+        let collection = selected.self_ty();
+        let TyKind::Adt(adt, arguments) = collection.kind() else {
+            return None;
+        };
+        let element = arguments.types().next()?;
+        if StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::Vec) {
+            return Some((
+                Vec::new(),
+                Some(self.resolver.growth_layout_site(self.owner, span, element)),
+            ));
+        }
+        let kind = CollectionKind::of(&self.ty(collection, span))?;
         let mut proofs = self.building_proofs(kind, element, span);
         proofs.extend(self.gathered_hasher_proofs(collection, span));
         Some((proofs, self.building_layouts(kind, collection, span)))

@@ -11,8 +11,8 @@ use rydshift_ir::need::Need;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::{
-    ArrayLength, AssociatedTypeId, CallerTracking, Captures, Cloning, FloatType, IntType,
-    StdAssociatedType, TraitObject, Type,
+    ArrayLength, AssociatedTypeId, CallerTracking, Captures, Cloning, ComputedLength, FloatType,
+    IntType, StdAssociatedType, TraitObject, Type,
 };
 
 use super::Resolver;
@@ -102,7 +102,17 @@ impl<'tcx> Resolver<'tcx> {
                         element: Box::new(self.resolve_type(*element, span)),
                         length: ArrayLength::Constant(length),
                     },
-                    None => self.unresolved_type(ty, span),
+                    // A length generic code computes, under `generic_const_exprs`.
+                    None => match self.const_expression(*length, span) {
+                        Some(expression) => Type::Array {
+                            element: Box::new(self.resolve_type(*element, span)),
+                            length: ArrayLength::Computed(ComputedLength {
+                                expression: Box::new(expression),
+                                key: length.to_string(),
+                            }),
+                        },
+                        None => self.unresolved_type(ty, span),
+                    },
                 },
             },
             TyKind::Slice(element) => Type::Slice(Box::new(self.resolve_type(*element, span))),

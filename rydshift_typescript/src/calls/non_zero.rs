@@ -17,7 +17,7 @@ use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::methods::member_case;
-use super::super::runtime::ordering::TraitRecordMember;
+use super::super::runtime::trait_records::TraitRecordMember;
 use super::super::types::is_bigint;
 
 /// What the runtime's `TryFromIntError` namespace makes an error with.

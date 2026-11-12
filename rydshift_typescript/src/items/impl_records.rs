@@ -2,6 +2,7 @@
 
 mod defaults;
 mod member_bounds;
+mod reads;
 mod value;
 mod writes;
 

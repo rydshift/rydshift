@@ -44,6 +44,10 @@ export interface CollectionsLocations {
 	readonly vecDequeDrainRange: Location;
 	readonly vecDequeReserve: Location;
 	readonly vecDequeReserveExact: Location;
+	readonly vecDequeSwapFirst: Location;
+	readonly vecDequeSwapSecond: Location;
+	readonly vecDequeInsert: Location;
+	readonly vecDequeSliceRanges: Location;
 }
 
 /** The standard-library locations the slices runtime family reads. */

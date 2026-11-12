@@ -3,7 +3,6 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
@@ -12,13 +11,13 @@ use rydshift_ir::types::Type;
 mod compound_assign;
 
 use super::super::TsCodegen;
+use super::text_patterns::pattern_form;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::javascript::ReferenceField;
-use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
-use super::super::runtime::{FloatMethod, RuntimeValue, StrMethod};
-use super::records::fixed::fixed_namespace;
+use super::super::runtime::trait_records::TraitMethod;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::methods::{FloatMethod, StrMethod};
 use crate::decisions::IntegerHolding;
-use crate::expressions::construction::binary::OperatorDispatch;
 
 /// How a string function reaches the runtime.
 enum StrCall {
@@ -216,10 +215,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     RuntimeValue::Str
                 };
-                js.call(
-                    self.runtime_member(namespace, method.as_str()),
-                    self.texts(values, arguments),
-                )
+                let mut operands = self.texts(values, arguments);
+                // A split by a pattern is handed which of Rust's patterns it is, which picks its
+                // searcher.
+                if method == StrMethod::Split {
+                    let Some(form) = arguments.last().and_then(|pattern| pattern_form(&pattern.ty)) else {
+                        return self.rejected(span, "rydshift: a search of text by a pattern of no `Pattern` impl");
+                    };
+                    operands.push(js.string(form));
+                }
+                js.call(self.runtime_member(namespace, method.as_str()), operands)
             }
             StrCall::Update(method) => self.string_updated(method, arguments, values, caller, span),
             StrCall::UpdateWithResult(method) => {

@@ -1,5 +1,6 @@
 //! The drops of the standard library's types: what each owns, and how it gives it up.
 
+use crate::calls::once::once_namespace;
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 use oxc_span::SPAN;
 use rydshift_ir::constructor::TaggedVariant;

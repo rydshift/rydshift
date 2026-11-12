@@ -219,6 +219,7 @@ fn main() -> io::Result<()> {
     record_caught("ioWriteAllSlice", || {
         let _written = std::io::Write::write_all(&mut OverCounting, b"x");
     })?;
+    text::record_io_sites()?;
     record_caught("ioWriteFmtFormatterError", || {
         let _written = std::io::Write::write_fmt(&mut OverCounting, format_args!("{BadDisplay}"));
     })?;
@@ -241,6 +242,18 @@ fn main() -> io::Result<()> {
     record_caught("vecDequeReserveExact", || {
         let mut deque = VecDeque::from([1_u8]);
         deque.reserve_exact(std::hint::black_box(usize::MAX));
+    })?;
+    record_caught("vecDequeSwapFirst", || {
+        VecDeque::from([1_u8]).swap(std::hint::black_box(1), 0);
+    })?;
+    record_caught("vecDequeSwapSecond", || {
+        VecDeque::from([1_u8]).swap(0, std::hint::black_box(1));
+    })?;
+    record_caught("vecDequeInsert", || {
+        VecDeque::<u8>::new().insert(std::hint::black_box(1), 0);
+    })?;
+    record_caught("vecDequeSliceRanges", || {
+        let _range = VecDeque::<u8>::new().range(std::hint::black_box(1)..);
     })?;
     record_caught("vecDequeRotateLeft", || {
         VecDeque::<u8>::new().rotate_left(std::hint::black_box(1));

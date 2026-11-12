@@ -2,7 +2,9 @@
 
 use super::super::BodyResolver;
 use super::{ProofCx, copy_parts};
-use rustc_middle::ty::{TraitRef as RustTraitRef, Ty};
+use crate::resolve::Resolver;
+use rustc_hir::def_id::DefId;
+use rustc_middle::ty::{TraitRef as RustTraitRef, Ty, TypingEnv};
 use rustc_span::Span;
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdTrait;
@@ -57,5 +59,24 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         self.resolver
             .tcx
             .type_is_copy_modulo_regions(self.typing_env, ty)
+    }
+}
+
+impl<'tcx> Resolver<'tcx> {
+    /// The proof that `self_ty` implements `trait_id`, where `owner`, a body or an item, sees it,
+    /// if it does.
+    pub(in crate::resolve) fn try_prove_in(
+        &self,
+        owner: DefId,
+        trait_id: StdTrait,
+        self_ty: Ty<'tcx>,
+        span: Span,
+    ) -> Option<Proof> {
+        ProofCx::of(self, TypingEnv::post_analysis(self.tcx, owner), owner).try_prove(
+            trait_id,
+            self_ty,
+            &[],
+            span,
+        )
     }
 }

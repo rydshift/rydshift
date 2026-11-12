@@ -7,6 +7,11 @@ pub enum ProcessMethod {
     ReportUnit,
     ReportExitCode,
     ReportResult,
+    /// The records of `Termination` of `()`, an `ExitCode`, `!` and a `Result`.
+    TerminationUnit,
+    TerminationExitCode,
+    TerminationNever,
+    TerminationResult,
     Exit,
     Abort,
 }
@@ -19,6 +24,10 @@ impl ProcessMethod {
             Self::ReportUnit => "reportUnit",
             Self::ReportExitCode => "reportExitCode",
             Self::ReportResult => "reportResult",
+            Self::TerminationUnit => "TerminationUnit",
+            Self::TerminationExitCode => "TerminationExitCode",
+            Self::TerminationNever => "TerminationNever",
+            Self::TerminationResult => "terminationResult",
             Self::Exit => "exit",
             Self::Abort => "abort",
         }

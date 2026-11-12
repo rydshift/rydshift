@@ -60,25 +60,6 @@ export function bucketMaskToCapacity(bucketMask: number): number {
   return bucketMask < 8 ? bucketMask : ((bucketMask + 1) / 8) * 7;
 }
 
-/** The buckets a table needs for `capacity` items (`capacity_to_buckets`). */
-export function capacityToBuckets(capacity: number, group: Group, itemSize: number | undefined): number {
-  if (capacity < 15) {
-    // A small table of small items rounds up so its buckets fill a group.
-    const size = itemSize ?? 4;
-    const minimum = group.width === 16 && size <= 1
-      ? 14
-      : (group.width === 16 && size <= 3) || (group.width === 8 && size <= 1)
-      ? 7
-      : 3;
-    const wanted = Math.max(minimum, capacity);
-    return wanted < 4 ? 4 : wanted < 8 ? 8 : 16;
-  }
-  const adjusted = Math.floor((capacity * 8) / 7);
-  let buckets = 1;
-  while (buckets < adjusted) buckets *= 2;
-  return buckets;
-}
-
 /** A table of `buckets` buckets, all of them `EMPTY`. */
 function tableOfBuckets<T>(group: Group, itemSize: number | undefined, buckets: number): RawTable<T> {
   const ctrl = new Uint8Array(buckets + group.width).fill(EMPTY);
@@ -346,11 +327,12 @@ function rehashInPlace<T>(table: RawTable<T>, hasher: (item: T) => bigint, drop?
 
 /**
  * Makes room for `additional` more items (`reserve`). Without it, a table at most half full of
- * its capacity rehashes in place, and any other moves to one of the next size.
+ * its capacity rehashes in place, and any other moves to one of the next size; room that cannot
+ * be counted or laid out panics as hashbrown's does.
  */
 export function reserve<T>(
   table: RawTable<T>,
-  additional: number,
+  additional: Count,
   hasher: (item: T) => bigint,
   drop?: (item: T) => void,
 ): undefined {

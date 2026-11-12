@@ -5,6 +5,7 @@ use rydshift_ir::call::{Proof, ProofSource, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::num::NumFunction;
+use rydshift_ir::std_item::once::OnceFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
@@ -13,8 +14,9 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::format::StdCall;
+use super::accumulation::records::gathering_type;
 use super::super::runtime::dynamic::AnyMember;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 use super::std_trait_items::{
     deref_item, from_item, from_iterator_item, index_item, into_iterator_item,
 };
@@ -60,6 +62,16 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.rejected(span, "rydshift: standard trait method without its proof");
         };
         match method {
+            // `report` is the record's, which the impl of the value's type makes.
+            StdTraitMethodName::Report => {
+                let Some(record) = self.trait_record(proof, span) else {
+                    return self.js.undefined();
+                };
+                return self.js.call(
+                    self.js.member(record, TraitMethod::Report.as_str()),
+                    self.operands(arguments),
+                );
+            }
             StdTraitMethodName::Write(written) => {
                 return self.write_call(
                     StdTrait::FmtWrite,
@@ -117,8 +129,10 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // A collection whose impl a bound hands in or the crate writes is made by that impl,
             // handed the iterable's record.
+            // A tuple's is each field's default extended, which its record spells out.
             StdTraitMethodName::FromIterator
-                if !matches!(proof.source, ProofSource::Standard | ProofSource::Builtin) =>
+                if !matches!(proof.source, ProofSource::Standard | ProofSource::Builtin)
+                    || matches!(proof.trait_ref.self_ty, Type::Tuple(_)) =>
             {
                 return self.accumulation_call(method, proofs, arguments, span);
             }
@@ -176,6 +190,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::Extend => TraitMethod::Extend.as_str(),
                 StdTraitMethodName::TypeId => AnyMember::TypeId.as_str(),
                 StdTraitMethodName::Source => TraitMethod::Source.as_str(),
+                StdTraitMethodName::Report => TraitMethod::Report.as_str(),
                 StdTraitMethodName::Into => {
                     return self.rejected(span, "rydshift: Into must dispatch through From");
                 }
@@ -199,11 +214,14 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             return self.js.call(self.js.member(record, member), values);
         }
-        // What a bound proves is the record's: no standard impl stands for a type parameter.
+        // What a bound proves is the record's: no standard impl stands for a type parameter. A
+        // trait object's is the record of its vtable.
         if let Some(member) = bound_member(method)
             && matches!(
                 proof.source,
-                ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
+                ProofSource::EnclosingBound { .. }
+                    | ProofSource::AssociatedTypeBound { .. }
+                    | ProofSource::Vtable { .. }
             )
         {
             let Some(record) = self.trait_record(proof, span) else {
@@ -354,7 +372,10 @@ impl<'a> TsCodegen<'_, 'a> {
             .chain(proofs.get(1..).unwrap_or_default())
             .cloned()
             .collect();
-        self.std_call(
+        let gathering = (method == StdTraitMethodName::FromIterator)
+            .then(|| gathering_type(&proof.trait_ref.self_ty))
+            .flatten();
+        let made = self.std_call(
             StdCall {
                 item,
                 impls: &implementations,
@@ -363,9 +384,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 site: site.filter(|_| located),
             },
             arguments,
-            output,
+            gathering.as_ref().unwrap_or(output),
             span,
-        )
+        );
+        if method == StdTraitMethodName::FromIterator {
+            return self.gathered_as(&proof.trait_ref.self_ty, made);
+        }
+        made
     }
 }
 
@@ -396,6 +421,7 @@ fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
         | StdTraitMethodName::Source
         | StdTraitMethodName::Hasher(_)
         | StdTraitMethodName::RangeBounds(_) => None,
+        StdTraitMethodName::Report => Some(TraitMethod::Report),
         StdTraitMethodName::Write(written) => Some(TraitMethod::of_written(written)),
         StdTraitMethodName::IoWrite(written) => Some(TraitMethod::of_io_written(written)),
         StdTraitMethodName::IoRead(read) => TraitMethod::of_io_read(read),

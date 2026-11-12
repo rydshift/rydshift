@@ -29,7 +29,6 @@ import {
   newBTreeMap,
   popFirst as popFirstBTreeMap,
   popLast as popLastBTreeMap,
-  rangeIn,
   remove as removeBTreeMap,
   removeBorrowed as removeBTreeMapBorrowed,
   retainValue as retainValueBTreeMap,
@@ -38,6 +37,7 @@ import {
   storedKey as storedKeyBTreeMap,
   storedKeyBorrowed,
 } from "../btree-map/btree-map.ts";
+import { rangeIn } from "../btree-map/range.ts";
 import { append as appendBTreeMap } from "../btree-map/append.ts";
 import { CloneBTreeMap, PartialEqBTreeMap } from "../btree-map/records.ts";
 import { keyAt } from "../btree-map/tree/node.ts";

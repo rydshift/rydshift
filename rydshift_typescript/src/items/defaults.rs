@@ -11,9 +11,10 @@ use rydshift_ir::types::{Cloning, Type};
 use super::super::calls::instantiate::instantiate_type;
 use super::super::js::Param as JsParam;
 use super::super::runtime::javascript::{ArrayMember, ResultField};
-use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RefRecordMethod;
-use super::super::runtime::{RuntimeValue, StrMethod, TupleMethod};
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::methods::{StrMethod, TupleMethod};
 use super::super::types::is_bigint;
 use super::super::{TsCodegen, index_number};
 use super::copies::{ResultVariantCopy, bound_part};
@@ -248,6 +249,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::TryFromIntError
                 | StdType::TryFromCharError
                 | StdType::CharTryFromError
+                | StdType::TryFromSliceError
                 | StdType::NonZero
                 | StdType::Wrapping
                 | StdType::Saturating

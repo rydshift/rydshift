@@ -12,7 +12,16 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn range(&self, start: &Expression, end: &Expression) -> JsExpression<'a> {
         let arguments = [start, end];
         let values = self.operands(&arguments);
-        let method = match start.ty.peel_references() {
+        self.range_of(&start.ty, values)
+    }
+
+    /// `start..end` of the values `values`, of the type `element`.
+    pub(crate) fn range_of(
+        &self,
+        element: &Type,
+        values: Vec<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        let method = match element.peel_references() {
             Type::Char => RangeMethod::Chars,
             Type::Int(_) => RangeMethod::New,
             Type::Unit
@@ -35,7 +44,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let type_arguments = if method == RangeMethod::Chars {
             Vec::new()
         } else {
-            vec![self.compile_type(&start.ty)]
+            vec![self.compile_type(element)]
         };
         self.js.call_typed(
             self.runtime_member(RuntimeValue::Range, method.as_str()),

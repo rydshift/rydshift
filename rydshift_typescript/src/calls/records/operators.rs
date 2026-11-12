@@ -17,7 +17,7 @@ use super::super::super::runtime::collection::CollectionMethod;
 use super::super::super::runtime::integer::IntMethod;
 use super::super::super::runtime::iterator::IterMethod;
 use super::super::super::runtime::javascript::ReferenceField;
-use super::super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::super::runtime::records::RecordParameter;
 use crate::calls::std_trait_items::from_iterator_item;
 use crate::decisions::Single;

@@ -1,7 +1,7 @@
-// A trait object of a standard trait for which the runtime has no vtable.
+// A trait object of a standard trait for which the runtime has no vtable: an allocator hands out
+// raw memory, which neither output language lets a program address.
 
-pub fn viewed() -> usize {
-    let text: Box<dyn AsRef<str>> = Box::new(String::from("text"));
-    //~^ ERROR rydshift: standard trait object `dyn AsRef` is not supported
-    text.as_ref().as_ref().len()
+pub fn allocator() -> &'static dyn std::alloc::GlobalAlloc {
+    &std::alloc::System
+    //~^ ERROR rydshift: standard trait object `dyn GlobalAlloc` is not supported
 }

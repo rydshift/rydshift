@@ -11,7 +11,7 @@ use std::sync::mpsc::{SendError, TrySendError};
 use std::task::Poll;
 use std::time::Duration;
 
-use super::probes::{CopyProbe, NonEqProbe, Probe, site};
+use super::probes::{CloneFromProbe, CopyProbe, NonEqProbe, Probe, site};
 
 pub(super) fn reference_sites() -> io::Result<()> {
     site("mutRefEqValue", 2, 1, || {

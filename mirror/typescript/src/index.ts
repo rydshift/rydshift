@@ -117,8 +117,8 @@ export {
   ToUppercase,
   TryFromCharError,
 } from "./char/index.ts";
-export { FromUtf8Error, measureInUtf16, Str, Utf8Error } from "./str/index.ts";
-export type { StrPattern } from "./str/index.ts";
+export { DecodeUtf16Error, FromUtf8Error, measureInUtf16, Str, Utf8Chunk, Utf8Error } from "./str/index.ts";
+export type { DecodeUtf16, EncodeUtf16, StrPattern, Utf8Chunks } from "./str/index.ts";
 export { RustString } from "./string/index.ts";
 export type { RustString as RustStringType } from "./string/index.ts";
 export { Ascii, Cast } from "./num/index.ts";
@@ -170,6 +170,8 @@ export type {
   FlatMapIter,
   FlattenIter,
   FromFnIter,
+  OnceWith,
+  RepeatWith,
   FuseIter,
   InspectIter,
   IteratorRecord,
@@ -276,5 +278,5 @@ export { ExitCode, Process } from "./process/index.ts";
 export { AddrParseError, IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, SocketAddrV4, SocketAddrV6 } from "./net/index.ts";
 export { Island } from "./island/index.ts";
 export type { Handle } from "./island/index.ts";
-export { Layouts } from "./slice/index.ts";
+export { Layouts, TryFromSliceError } from "./slice/index.ts";
 export type { RustLayout, SortLayout } from "./slice/index.ts";

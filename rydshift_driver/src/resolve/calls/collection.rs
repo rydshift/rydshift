@@ -5,7 +5,7 @@ use rustc_span::{Span, sym};
 use rydshift_ir::call::{Proof, StdTraitMethodName};
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
-use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation, DequeBound};
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 
@@ -98,10 +98,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let TyKind::Adt(adt, arguments) = made.kind() else {
             return None;
         };
-        if StdType::parse(&std_path(tcx, adt.did())) != Some(StdType::Vec) {
-            return None;
-        }
-        let element = arguments.types().next()?;
+        let held = arguments.types().next()?;
+        // A `Cow` of a slice gathered owns the vector it gathers.
+        let element = match StdType::parse(&std_path(tcx, adt.did())) {
+            Some(StdType::Vec) => held,
+            Some(StdType::Cow) if gathered && let TyKind::Slice(element) = held.kind() => *element,
+            Some(_) | None => return None,
+        };
         Some(self.resolver.growth_layout_site(self.owner, span, element))
     }
 
@@ -155,6 +158,35 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         CollectionKind::of(&self.ty(collection, span)).map(|kind| (kind, collection))
     }
 
+    /// What a query of a hash or tree collection by a key it borrows as is handed: the key's
+    /// `Borrow` of the query's type, and the query's `Hash` and equality, or its order, and what
+    /// makes a hash collection's hashers.
+    pub(super) fn borrowed_query_proofs(
+        &mut self,
+        kind: CollectionKind,
+        site: &CallSite<'tcx>,
+        span: Span,
+    ) -> Vec<Proof> {
+        let receiver = site.operands.first().copied().map(Ty::peel_refs);
+        let key = receiver.and_then(|collection| self.container_element(collection));
+        let query = site.underlying.get(1).copied().map(Ty::peel_refs);
+        let (Some(key), Some(query)) = (key, query) else {
+            return Vec::new();
+        };
+        let mut proofs = vec![self.prove(StdTrait::View(ViewTrait::Borrow), key, &[query], span)];
+        if matches!(kind, CollectionKind::HashMap | CollectionKind::HashSet) {
+            proofs.push(self.prove(StdTrait::Hash, query, &[], span));
+            proofs.push(self.prove(StdTrait::PartialEq, query, &[], span));
+            proofs.push(self.prove(StdTrait::Eq, query, &[], span));
+            if let Some(collection) = receiver {
+                proofs.extend(self.hasher_proofs(collection, &[StdTrait::BuildHasher], span));
+            }
+        } else {
+            proofs.push(self.prove(StdTrait::Ord, query, &[], span));
+        }
+        proofs
+    }
+
     pub(super) fn collection_method_impls(
         &mut self,
         call: CollectionCall,
@@ -191,8 +223,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if matches!(
             call.kind,
             CollectionKind::BTreeMap | CollectionKind::BTreeSet
-        ) && call.operation == CollectionOperation::Range
-        {
+        ) && matches!(
+            call.operation,
+            CollectionOperation::Range | CollectionOperation::RangeMut
+        ) {
             let key = generic_args.types().next();
             let bound = generic_args.types().rev().nth(1);
             return match (key, bound) {
@@ -223,25 +257,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     | CollectionKind::BTreeSet
             )
         {
-            let receiver = site.operands.first().copied().map(Ty::peel_refs);
-            let key = receiver.and_then(|collection| self.container_element(collection));
-            let query = site.underlying.get(1).copied().map(Ty::peel_refs);
-            let (Some(key), Some(query)) = (key, query) else {
-                return Vec::new();
-            };
-            let mut proofs =
-                vec![self.prove(StdTrait::View(ViewTrait::Borrow), key, &[query], span)];
-            if matches!(call.kind, CollectionKind::HashMap | CollectionKind::HashSet) {
-                proofs.push(self.prove(StdTrait::Hash, query, &[], span));
-                proofs.push(self.prove(StdTrait::PartialEq, query, &[], span));
-                proofs.push(self.prove(StdTrait::Eq, query, &[], span));
-                if let Some(collection) = receiver {
-                    proofs.extend(self.hasher_proofs(collection, &[StdTrait::BuildHasher], span));
-                }
-            } else {
-                proofs.push(self.prove(StdTrait::Ord, query, &[], span));
-            }
-            return proofs;
+            return self.borrowed_query_proofs(call.kind, site, span);
         }
         // A set's `get_or_insert_with` asserts the value made equals the one sought, by the
         // `PartialEq` of what it is sought by.
@@ -257,13 +273,25 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .into_iter()
                 .collect();
         }
-        // A deque is searched by comparing its elements.
-        if call.kind == CollectionKind::VecDeque && call.operation == CollectionOperation::Contains
-        {
-            return generic_args
-                .types()
-                .next()
-                .map(|element| self.prove(StdTrait::PartialEq, element, &[], span))
+        if call.kind == CollectionKind::VecDeque {
+            let element = generic_args.types().next();
+            // A deque is searched by comparing its elements, a sorted one by their order or by
+            // that of the key sought, and grows by clones of a value.
+            let proved = match call.operation.deque_bound() {
+                Some(DequeBound::ElementEquality) => {
+                    element.map(|element| (StdTrait::PartialEq, element))
+                }
+                Some(DequeBound::ElementOrder) => element.map(|element| (StdTrait::Ord, element)),
+                Some(DequeBound::KeyOrder) => site
+                    .underlying
+                    .get(1)
+                    .copied()
+                    .map(|sought| (StdTrait::Ord, sought.peel_refs())),
+                Some(DequeBound::ElementClone) => element.map(|element| (StdTrait::Clone, element)),
+                None => None,
+            };
+            return proved
+                .map(|(trait_id, ty)| self.prove(trait_id, ty, &[], span))
                 .into_iter()
                 .collect();
         }

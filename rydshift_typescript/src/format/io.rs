@@ -11,13 +11,14 @@ use rydshift_ir::symbol::SpanId;
 use super::super::TsCodegen;
 use super::super::expressions::properties::is_inert;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn io_call(
         &self,
         function: IoFunction,
         impls: &[Proof],
+        arguments: &[&Expression],
         mut values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {

@@ -2,9 +2,11 @@
 //! of the records the proof nests of what the iterator holds, its items' or its source's.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Proof, ProofSource, TrustedCapability};
+use rydshift_ir::call::{Proof, ProofSource, TraitId, TrustedCapability};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
+use rydshift_ir::std_item::iterator_type::{Drainer, Lender, Owner, StdIterator};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -193,11 +195,20 @@ impl IterDebugRecord {
     }
 }
 
-/// The record of a standard iterator of type `ty` and the positions among its proof's nested
-/// proofs of the records it is made of; `None` for a type that is no such iterator.
-fn record_of(ty: &Type) -> Option<(IterDebugRecord, &'static [usize])> {
-    const NONE: &[usize] = &[];
-    const FIRST: &[usize] = &[0];
+/// Which of a proof's nested proofs a record is made of.
+#[derive(Clone, Copy)]
+enum Parts {
+    /// Those at these positions.
+    At(&'static [usize]),
+    /// Each of `Debug`, in order: the impl bounds traits of other kinds among them.
+    Debugs,
+}
+
+/// The record of a standard iterator of type `ty` and which of its proof's nested proofs the
+/// records it is made of are; `None` for a type that is no such iterator.
+fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
+    const NONE: Parts = Parts::At(&[]);
+    const FIRST: Parts = Parts::At(&[0]);
     Some(match ty {
         Type::Std(StdType::SliceIter, _) => (IterDebugRecord::SliceIter, FIRST),
         Type::Std(StdType::SliceIterMut, _) => (IterDebugRecord::SliceIterMut, FIRST),
@@ -206,7 +217,21 @@ fn record_of(ty: &Type) -> Option<(IterDebugRecord, &'static [usize])> {
         Type::Std(StdType::Chars, _) => (IterDebugRecord::Chars, NONE),
         Type::Std(StdType::CharIndices, _) => (IterDebugRecord::CharIndices, NONE),
         // The iterator it holds, then what it took a peek at.
-        Type::Std(StdType::Peekable, _) => (IterDebugRecord::Peekable, &[0, 2]),
+        Type::Std(StdType::Peekable, _) => (IterDebugRecord::Peekable, Parts::At(&[0, 2])),
+        // The elements of the slice each windows.
+        Type::Std(StdType::Chunks | StdType::Windows, _) => (IterDebugRecord::SliceWindows, FIRST),
+        // A search of text writes its searcher's state, by the runtime's class it is.
+        Type::Std(StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines, _) => {
+            (IterDebugRecord::StrPieces, NONE)
+        }
+        // A map's pairs, by the keys' and the values' records; its keys or its values.
+        Type::Std(StdType::HashMapIter | StdType::HashMapIntoIter | StdType::BTreeMapRange, _) => {
+            (IterDebugRecord::Entries, Parts::At(&[0, 1]))
+        }
+        Type::Std(StdType::MapKeys | StdType::MapValues, _) => (IterDebugRecord::Listed, FIRST),
+        Type::Std(StdType::MapIntoKeys | StdType::MapIntoValues, _) => {
+            (IterDebugRecord::HalfListed, FIRST)
+        }
         Type::Std(StdType::Iterated(kind), _) => match kind {
             StdIterator::Owning(Owner::Vec) => (IterDebugRecord::VecIntoIter, FIRST),
             StdIterator::Owning(Owner::Array) => (IterDebugRecord::ArrayIntoIter, FIRST),
@@ -229,21 +254,39 @@ fn record_of(ty: &Type) -> Option<(IterDebugRecord, &'static [usize])> {
             StdIterator::Fuse => (IterDebugRecord::Fuse, FIRST),
             StdIterator::Repeat => (IterDebugRecord::Repeat, FIRST),
             StdIterator::RepeatN => (IterDebugRecord::RepeatN, FIRST),
-            StdIterator::Chain => (IterDebugRecord::Chain, &[0, 1]),
-            StdIterator::Zip => (IterDebugRecord::Zip, &[0, 1]),
-            StdIterator::Cycle
-            | StdIterator::MapWhile
-            | StdIterator::Scan
-            | StdIterator::FromFn
-            | StdIterator::Successors
-            | StdIterator::FlatMap
-            | StdIterator::Flatten
-            | StdIterator::Owning(Owner::Result | Owner::VecDeque | Owner::BinaryHeap)
-            | StdIterator::Borrowing(_)
-            | StdIterator::HashDrain
-            | StdIterator::BTreeSetRange
-            | StdIterator::StrPieces
-            | StdIterator::HashSetDifference
+            StdIterator::Chain => (IterDebugRecord::Chain, Parts::At(&[0, 1])),
+            StdIterator::Zip => (IterDebugRecord::Zip, Parts::At(&[0, 1])),
+            StdIterator::Owning(Owner::Result) => (IterDebugRecord::ResultIntoIter, FIRST),
+            // A deque's iterator writes what each of its two slices' iterators has left; a heap's
+            // its elements in the heap's order, as a slice's and a vector's write theirs.
+            StdIterator::Borrowing(Lender::VecDeque) => (IterDebugRecord::DequeIter, FIRST),
+            StdIterator::Owning(Owner::VecDeque | Owner::BinaryHeap) => {
+                (IterDebugRecord::VecIntoIter, FIRST)
+            }
+            StdIterator::Borrowing(Lender::BinaryHeap) => (IterDebugRecord::SliceIter, FIRST),
+            // What lends mutably writes what each place it lends holds.
+            StdIterator::Borrowing(Lender::VecDequeMut) => (IterDebugRecord::DequeIterMut, FIRST),
+            StdIterator::Borrowing(Lender::OptionMut) => (IterDebugRecord::OptionIterMut, FIRST),
+            StdIterator::Borrowing(Lender::ResultMut) => (IterDebugRecord::ResultIterMut, FIRST),
+            StdIterator::Borrowing(Lender::MapMut | Lender::BTreeMapRangeMut) => {
+                (IterDebugRecord::EntriesMut, Parts::At(&[0, 1]))
+            }
+            StdIterator::Borrowing(Lender::MapValuesMut) => (IterDebugRecord::ListedMut, FIRST),
+            StdIterator::Owning(Owner::BTreeSet) => (IterDebugRecord::SetIntoIter, FIRST),
+            StdIterator::Owning(Owner::HashSet) => (IterDebugRecord::Listed, FIRST),
+            StdIterator::Draining(Drainer::Vec) => (IterDebugRecord::VecDrain, FIRST),
+            StdIterator::Draining(Drainer::BinaryHeap) => (IterDebugRecord::HeapDrain, FIRST),
+            // A string's drain writes the text it has left, a deque's the counts it keeps.
+            StdIterator::Draining(Drainer::String) => (IterDebugRecord::StringDrain, NONE),
+            StdIterator::Draining(Drainer::VecDeque) => (IterDebugRecord::DequeDrain, NONE),
+            StdIterator::Borrowing(Lender::Result) => (IterDebugRecord::ResultIter, FIRST),
+            StdIterator::Borrowing(Lender::HashSet) => (IterDebugRecord::Listed, FIRST),
+            // A B-tree set's iterator writes itself as a slice's does.
+            StdIterator::Borrowing(Lender::BTreeSet) => (IterDebugRecord::SliceIter, FIRST),
+            StdIterator::BTreeSetRange => (IterDebugRecord::SetRange, FIRST),
+            // A hash table's drain of pairs is handed the keys' and the values' records.
+            StdIterator::HashDrain => (IterDebugRecord::HashDrainListed, Parts::Debugs),
+            StdIterator::HashSetDifference
             | StdIterator::HashSetIntersection
             | StdIterator::HashSetUnion
             | StdIterator::HashSetSymmetricDifference => {
@@ -327,11 +370,11 @@ impl<'a> TsCodegen<'_, 'a> {
         bound: &Proof,
         span: SpanId,
     ) -> Option<Option<JsExpression<'a>>> {
-        const ZIP_PARTS: &[usize] = &[0, 1];
+        const ZIP_PARTS: Parts = Parts::At(&[0, 1]);
         // A `Zip` of two iterators Rust reads by position writes its name alone.
         let (record, nested) = match bound.trusted {
             TrustedCapability::Yes if matches!(bound.source, ProofSource::OpaqueZip) => {
-                (IterDebugRecord::OpaqueZip, &[][..])
+                (IterDebugRecord::OpaqueZip, Parts::At(&[]))
             }
             TrustedCapability::Handed
                 if matches!(
@@ -345,15 +388,35 @@ impl<'a> TsCodegen<'_, 'a> {
                 record_of(&bound.trait_ref.self_ty)?
             }
         };
-        let mut records = Vec::with_capacity(nested.len());
-        for index in nested {
-            let Some(proof) = bound.nested.get(*index) else {
-                self.error(
-                    span,
-                    "rydshift: an iterator's `Debug` without its nested proof",
-                );
-                return Some(None);
-            };
+        let parts: Vec<&Proof> = match nested {
+            Parts::At(positions) => {
+                let mut parts = Vec::with_capacity(positions.len());
+                for index in positions {
+                    let Some(proof) = bound.nested.get(*index) else {
+                        self.error(
+                            span,
+                            "rydshift: an iterator's `Debug` without its nested proof",
+                        );
+                        return Some(None);
+                    };
+                    parts.push(proof);
+                }
+                parts
+            }
+            Parts::Debugs => bound
+                .nested
+                .iter()
+                .filter(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)))
+                .collect(),
+        };
+        // A hash map's drain is handed the keys' and the values' records, a hash set's its items'.
+        let record = if record == IterDebugRecord::HashDrainListed && parts.len() == 2 {
+            IterDebugRecord::HashDrainEntries
+        } else {
+            record
+        };
+        let mut records = Vec::with_capacity(parts.len());
+        for proof in parts.iter().copied() {
             let Some(mut made) = self.fmt_record_for_bound(proof, span) else {
                 return Some(None);
             };
@@ -384,7 +447,7 @@ impl<'a> TsCodegen<'_, 'a> {
             records.push(made);
         }
         let member = self.runtime_member(RuntimeValue::IterDebug, record.as_str());
-        let made = if nested.is_empty() {
+        let made = if matches!(nested, Parts::At([])) {
             member
         } else {
             self.js.call(member, records)

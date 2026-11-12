@@ -17,7 +17,7 @@ use super::super::runtime::dynamic::DynField;
 use super::super::runtime::iterator::{
     IterMethod, IteratorMethod, IteratorOverride, IteratorRecordMethod,
 };
-use super::super::runtime::ordering::IteratorSupertrait;
+use super::super::runtime::trait_records::IteratorSupertrait;
 use super::super::runtime::records::RecordParameter;
 use super::instantiate::instantiate_type;
 use super::records::members::runtime_bound;

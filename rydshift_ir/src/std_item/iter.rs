@@ -78,6 +78,8 @@ pub enum IterFunction {
     Rfind,
     Rfold,
     Once,
+    OnceWith,
+    RepeatWith,
     Empty,
     FromFn,
     Successors,
@@ -142,6 +144,8 @@ impl IterFunction {
         matches!(
             self,
             Self::Once
+                | Self::OnceWith
+                | Self::RepeatWith
                 | Self::Empty
                 | Self::FromFn
                 | Self::Successors
@@ -171,6 +175,8 @@ impl IterFunction {
         Some(match path {
             "core::iter::sources::repeat_n::repeat_n" => Self::RepeatN,
             "core::iter::sources::once::once" => Self::Once,
+            "core::iter::sources::once_with::once_with" => Self::OnceWith,
+            "core::iter::sources::repeat_with::repeat_with" => Self::RepeatWith,
             "core::iter::sources::empty::empty" => Self::Empty,
             "core::iter::sources::from_fn::from_fn" => Self::FromFn,
             "core::iter::sources::successors::successors" => Self::Successors,

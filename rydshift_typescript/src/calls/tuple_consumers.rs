@@ -11,7 +11,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::IterMethod;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The glue of the items of an iterator generic code holds: what the record of its bound

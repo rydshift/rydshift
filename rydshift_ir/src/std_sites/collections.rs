@@ -42,5 +42,11 @@ sites! {
         VecDequeDrainRange,
         VecDequeReserve,
         VecDequeReserveExact,
+        /// `VecDeque::swap`'s assertions of each position, `insert`'s of its position, and the
+        /// range `range` and `range_mut` take.
+        VecDequeSwapFirst,
+        VecDequeSwapSecond,
+        VecDequeInsert,
+        VecDequeSliceRanges,
     }
 }

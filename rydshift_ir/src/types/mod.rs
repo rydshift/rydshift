@@ -59,6 +59,31 @@ impl FloatType {
 pub enum ArrayLength {
     Constant(u64),
     Parameter(GenericParamId),
+    /// A length computed of const parameters and constants where the code is generic, as
+    /// `N + 1` or `T::SIZE` under `generic_const_exprs`.
+    Computed(ComputedLength),
+}
+
+/// An array length that is a const expression: the operation over its operands rustc retained,
+/// a `usize`, which rustc's canonical spelling identifies.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct ComputedLength {
+    pub expression: Box<crate::expression::Expression>,
+    pub key: String,
+}
+
+impl PartialEq for ComputedLength {
+    fn eq(&self, other: &Self) -> bool {
+        self.key == other.key
+    }
+}
+
+impl Eq for ComputedLength {}
+
+impl std::hash::Hash for ComputedLength {
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        self.key.hash(state);
+    }
 }
 
 /// The type of a value. Lifetimes are checked by rustc and are not part of it.

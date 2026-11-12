@@ -90,10 +90,12 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdItem::Io(_)
             | StdItem::Layout(_)
             | StdItem::Mem(_)
+            | StdItem::Net(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
             | StdItem::Panic(_)
             | StdItem::Range(_)
+            | StdItem::Once(_)
             | StdItem::Slice(_)
             | StdItem::SliceRuns(_)
             | StdItem::String(_)
@@ -256,6 +258,7 @@ pub fn bound_hands_location(trait_id: StdTrait) -> bool {
         | StdTrait::Product
         | StdTrait::Extend
         | StdTrait::RangeBounds
-        | StdTrait::AtomicPrimitive => false,
+        | StdTrait::AtomicPrimitive
+        | StdTrait::Termination => false,
     }
 }

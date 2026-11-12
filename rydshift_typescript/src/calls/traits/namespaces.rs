@@ -94,9 +94,12 @@ pub(super) fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::TryFromIntError
         | StdType::TryFromCharError
         | StdType::CharTryFromError
+        | StdType::TryFromSliceError
         | StdType::ParseFloatError
         | StdType::ParseBoolError
         | StdType::ParseCharError
+        | StdType::DecodeUtf16Error
+        | StdType::Utf8Chunk
         | StdType::FpCategory
         | StdType::Ordering
         | StdType::TypeId

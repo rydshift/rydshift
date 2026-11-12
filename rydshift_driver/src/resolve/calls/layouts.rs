@@ -135,6 +135,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdItem::Library(_)
             | StdItem::Layout(_)
             | StdItem::Mem(_)
+            | StdItem::Net(_)
             | StdItem::Num(_)
             | StdItem::Ops(_)
             | StdItem::OptionResult(_)

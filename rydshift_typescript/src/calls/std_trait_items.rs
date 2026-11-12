@@ -7,6 +7,7 @@ use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::num::NumFunction;
+use rydshift_ir::std_item::once::OnceFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::string::StringFunction;
@@ -122,6 +123,13 @@ pub(super) fn from_iterator_item(ty: &Type) -> Option<StdItem> {
         }
         Type::Std(StdType::String, _) => IterFunction::CollectString,
         Type::Std(StdType::Vec, _) => IterFunction::CollectVec,
+        // A shared slice gathers the vector it shares.
+        Type::Std(StdType::Rc, parts) if matches!(parts.first(), Some(Type::Slice(_))) => {
+            IterFunction::CollectVec
+        }
+        Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str) => {
+            IterFunction::CollectString
+        }
         Type::Std(StdType::Box, parts) => match parts.first() {
             Some(Type::Str) => IterFunction::CollectString,
             Some(Type::Slice(_)) => IterFunction::CollectVec,
@@ -179,11 +187,21 @@ pub(super) fn fallible_collect_item(option: bool, gathered: &Type) -> Option<Std
             CollectionFunction::CollectResult(kind)
         }));
     }
+    // A boxed, shared or copied-on-write slice gathers the vector it holds, and boxed text and a
+    // `Cow` of text the string.
+    let elements = matches!(gathered, Type::Std(StdType::Vec, _))
+        || matches!(gathered, Type::Std(StdType::Box | StdType::Rc | StdType::Cow, parts) if matches!(parts.first(), Some(Type::Slice(_))));
+    let text = matches!(gathered, Type::Std(StdType::String, _))
+        || matches!(gathered, Type::Std(StdType::Box | StdType::Cow, parts) if parts.first() == Some(&Type::Str));
+    if elements || text {
+        return Some(StdItem::Iter(match (elements, option) {
+            (true, true) => IterFunction::CollectOptionVec,
+            (true, false) => IterFunction::CollectResultVec,
+            (false, true) => IterFunction::CollectOptionString,
+            (false, false) => IterFunction::CollectResultString,
+        }));
+    }
     let function = match (gathered.peel_references(), option) {
-        (Type::Std(StdType::Vec, _), true) => IterFunction::CollectOptionVec,
-        (Type::Std(StdType::Vec, _), false) => IterFunction::CollectResultVec,
-        (Type::Std(StdType::String, _), true) => IterFunction::CollectOptionString,
-        (Type::Std(StdType::String, _), false) => IterFunction::CollectResultString,
         (Type::Unit, true) => IterFunction::CollectOptionUnit,
         (Type::Unit, false) => IterFunction::CollectResultUnit,
         (

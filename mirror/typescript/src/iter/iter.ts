@@ -414,6 +414,8 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
   direct = false;
   /** The buffer of the deque it gives up the elements of, which a deque collected from it keeps. */
   dequeBuffer: Buffer | undefined = undefined;
+  /** Where that deque began in its buffer, which a deque collected from it keeps. */
+  dequeHead = 0n;
   readonly values: readonly { readonly value: T }[];
   constructor(
     values: readonly T[],
@@ -452,6 +454,11 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
   }
   override get inPlace(): Buffer | undefined {
     return this.buffer;
+  }
+  /** An iterator of `values`, what this one still holds, made as this one is: a clone keeps
+   * what its kind knows beside its items. */
+  remade(values: readonly T[]): ArrayIter<T> {
+    return new ArrayIter(values, this.dropValue, this.reading);
   }
   /** Whether it has given up any of its elements from the front. */
   get advanced(): boolean {
@@ -520,20 +527,8 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
  * A search by a closure owns it, which it drops with what it has left.
  */
 export class UncountedIter<T> extends ArrayIter<T> {
-  constructor(
-    values: readonly T[],
-    dropValue?: (value: T) => void,
-    readonly pattern?: object,
-  ) {
+  constructor(values: readonly T[], dropValue?: (value: T) => void) {
     super(values, dropValue);
-  }
-  override drop(): undefined {
-    try {
-      super.drop();
-    } finally {
-      dropClosure(this.pattern);
-    }
-    return undefined;
   }
   override sizeHint(): [number, Option<number>] {
     return [0, null];

@@ -6,5 +6,9 @@ export {
 	reportUnit,
 	reportExitCode,
 	reportResult,
+	TerminationExitCode,
+	TerminationNever,
+	terminationResult,
+	TerminationUnit,
 } from "../process.ts";
 export { endMainThread, endPanickedMainThread } from "../main-thread-end.ts";

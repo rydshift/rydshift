@@ -669,7 +669,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_7)
             }
             let set: RydshiftMirror.HashSet<crate.keys.Sided, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<crate.keys.Sided, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([crate.keys.Sided(RydshiftMirror.Str("member"))], .sequential), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                return RydshiftMirror.RandomState()
+                return try RydshiftMirror.RandomState.Default.`default`()
             }, crate.keys.impl28.self, RydshiftMirror.EqPartialEq<crate.keys.impl26>.self, RydshiftMirror.RandomState.BuildHasher.self, (16 as Swift.Int), RydshiftMirror.TableGroup.wide)
             do {
                 var value_9: RydshiftMirror.Arguments
@@ -690,7 +690,7 @@ extension crate {
 
         public static func option_values() throws(RydshiftMirror.Panic) -> () {
             let scores: RydshiftMirror.HashMap<RydshiftMirror.Str, Swift.Optional<Swift.UInt32>, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<RydshiftMirror.Str, Swift.Optional<Swift.UInt32>, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(RydshiftMirror.Str("ada"), Swift.Optional<Swift.UInt32>.`some`((3 as Swift.UInt32))), (RydshiftMirror.Str("bob"), Swift.Optional<Swift.UInt32>.none)], .positional), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                return RydshiftMirror.RandomState()
+                return try RydshiftMirror.RandomState.Default.`default`()
             }, RydshiftMirror.Str.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.self, RydshiftMirror.RandomState.BuildHasher.self, (24 as Swift.Int), RydshiftMirror.TableGroup.wide)
             do {
                 var value: RydshiftMirror.Arguments
@@ -903,10 +903,10 @@ extension crate {
 
         public static func operators() throws(RydshiftMirror.Panic) -> () {
             let hash_left: RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], .positional), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                return RydshiftMirror.RandomState()
+                return try RydshiftMirror.RandomState.Default.`default`()
             }, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (4 as Swift.Int), RydshiftMirror.TableGroup.wide)
             let hash_right: RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32)], .positional), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                return RydshiftMirror.RandomState()
+                return try RydshiftMirror.RandomState.Default.`default`()
             }, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (4 as Swift.Int), RydshiftMirror.TableGroup.wide)
             block: for result: RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState> in [try RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.BitAnd<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.FromIterator<RydshiftMirror.Integer<Swift.Int32>.Hash, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>, RydshiftMirror.RandomState.Default, RydshiftMirror.RandomState.BuildHasher, RydshiftMirror.NoGlue<RydshiftMirror.RandomState>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.keys._Layout3>>>.bitand(hash_left, hash_right), try RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.BitOr<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.FromIterator<RydshiftMirror.Integer<Swift.Int32>.Hash, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>, RydshiftMirror.RandomState.Default, RydshiftMirror.RandomState.BuildHasher, RydshiftMirror.NoGlue<RydshiftMirror.RandomState>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.keys._Layout3>>>.bitor(hash_left, hash_right), try RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.BitXor<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.FromIterator<RydshiftMirror.Integer<Swift.Int32>.Hash, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>, RydshiftMirror.RandomState.Default, RydshiftMirror.RandomState.BuildHasher, RydshiftMirror.NoGlue<RydshiftMirror.RandomState>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.keys._Layout3>>>.bitxor(hash_left, hash_right), try RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.Sub<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.FromIterator<RydshiftMirror.Integer<Swift.Int32>.Hash, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>, RydshiftMirror.RandomState.Default, RydshiftMirror.RandomState.BuildHasher, RydshiftMirror.NoGlue<RydshiftMirror.RandomState>, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.keys._Layout3>>>.sub(hash_left, hash_right, at: RydshiftMirror.Location(file: "tooling/testground/src/keys.rs", line: (226 as Swift.UInt32), column: (9 as Swift.UInt32)))] {
                 let values: RydshiftMirror.Vec<Swift.Int32> = try result.intoIter().collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))

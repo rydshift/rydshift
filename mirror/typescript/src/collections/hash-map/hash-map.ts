@@ -55,7 +55,7 @@ export class HashMap<K, V, S> implements Iterable<[K, V]> {
 
 /** A map for `capacity` entries, kept where `build` says a map of its hashes keeps them. */
 function made<K, V, S>(
-  capacity: number,
+  capacity: Count,
   state: S,
   keyHash: Hash<K>,
   keyEq: PartialEq<K>,
@@ -81,7 +81,7 @@ export function newHashMap<K, V>(keyHash: Hash<K>, keyEq: PartialEq<K>, layout: 
 }
 
 export function withCapacity<K, V>(
-  capacity: number,
+  capacity: Count,
   keyHash: Hash<K>,
   keyEq: PartialEq<K>,
   layout: SortLayout | undefined,
@@ -102,7 +102,7 @@ export function withHasher<K, V, S>(
 }
 
 export function withCapacityAndHasher<K, V, S>(
-  capacity: number,
+  capacity: Count,
   state: S,
   keyHash: Hash<K>,
   keyEq: PartialEq<K>,
@@ -282,7 +282,7 @@ export function hasher<K, V, S>(self: HashMap<K, V, S>): S {
 }
 
 /** Makes room for `additional` more entries (`HashMap::reserve`). */
-export function reserve<K, V, S>(self: HashMap<K, V, S>, additional: number, drops?: EntryDrops<K, V>): undefined {
+export function reserve<K, V, S>(self: HashMap<K, V, S>, additional: Count, drops?: EntryDrops<K, V>): undefined {
   reserveFor(self, additional, drops);
 }
 

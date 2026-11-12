@@ -259,10 +259,10 @@ apart the branches of an `if` of Swift's.
 
 What a binding gives as `impl View` is a type only SwiftUI knows: a struct with `opaque =
 "SwiftUI.View"` (`SomeView`), which the binding gives natively and which every opaque type of the
-platform's reveals, is Swift's `some SwiftUI.View`. A function that gives one gives `some View`, a
-local bound to one is inferred, and where Swift must be told a value's type, a closure's parameter
-or a value declared before it is made, one is inferred without an annotation: only the
-declaration that gives an opaque type can spell it. Rust-only bounds beside its Swift protocols
+platform's reveals, is Swift's `some SwiftUI.View`. A function that gives one gives `some View`
+and a local bound to one is inferred. Only the declaration that gives an opaque type can spell
+it, so a value of one where Swift must be told its type, a closure's parameter or a value
+declared before it is made, is an error at the binding (`fixtures/fail/swiftui_opaque_types.rs`). Rust-only bounds beside its Swift protocols
 are proved by Rust and do not appear in Swift.
 
 ### Actions, timers and notifications

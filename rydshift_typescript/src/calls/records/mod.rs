@@ -4,12 +4,15 @@ mod clones;
 mod conversions;
 mod defaults;
 pub(crate) mod fixed;
+pub(crate) mod held;
 mod implied;
 mod io_reads;
 mod io_writes;
+mod net;
 pub(crate) mod members;
 mod operators;
 mod references;
+mod termination;
 mod standard;
 mod vtables;
 
@@ -20,11 +23,10 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
-use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::{IterMethod, IteratorRecordMethod};
-use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
-use super::super::runtime::records::{RecordParameter, RefRecordMethod};
+use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
+use super::super::runtime::records::RefRecordMethod;
 use members::runtime_bound;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -284,6 +286,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let member = match bound.trait_ref.trait_id {
             TraitId::Std(StdTrait::Fmt(_)) => return self.fmt_record_for_bound(bound, span),
+            TraitId::Std(StdTrait::Termination) => return self.termination_record(bound, span),
             TraitId::Std(StdTrait::FmtWrite) => TraitRecordMember::FmtWrite,
             TraitId::Std(StdTrait::IoWrite) => return self.io_write_record(bound, span),
             TraitId::Std(StdTrait::IoRead | StdTrait::BufRead | StdTrait::Seek) => {
@@ -296,89 +299,7 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Hash) => TraitRecordMember::Hash,
             TraitId::Std(StdTrait::BuildHasher) => TraitRecordMember::BuildHasher,
             TraitId::Std(StdTrait::Default) => TraitRecordMember::Default,
-            TraitId::Std(StdTrait::From) => {
-                if let Type::Std(StdType::Box, arguments) = &bound.trait_ref.self_ty
-                    && let Some(Type::TraitObject(object)) = arguments.first()
-                {
-                    let trait_id = &object.trait_id;
-                    let parameter = RecordParameter::Value.as_str();
-                    let source = bound.trait_ref.arguments.first();
-                    let from_text = matches!(
-                        source.map(Type::peel_references),
-                        Some(Type::Str | Type::Std(StdType::String, _))
-                    );
-                    let converted = if from_text {
-                        self.text_error(self.text_of(
-                            self.js.ident(parameter),
-                            source.map_or(&Type::Str, Type::peel_references),
-                        ))
-                    } else {
-                        let Some(proof) = bound
-                            .nested
-                            .iter()
-                            .find(|proof| proof.trait_ref.trait_id == *trait_id)
-                        else {
-                            self.error(
-                                span,
-                                "rydshift: `?` conversion to a trait object lacks its implementation proof",
-                            );
-                            return None;
-                        };
-                        // The box owns the value it is made from.
-                        self.trait_object(
-                            self.js.ident(parameter),
-                            *trait_id,
-                            proof,
-                            bound.layouts,
-                            source,
-                            span,
-                        )
-                    };
-                    let parameter_ty = bound
-                        .trait_ref
-                        .arguments
-                        .first()
-                        .map_or_else(|| self.js.ty_unknown(), |ty| self.compile_type(ty));
-                    return Some(self.js.object([(
-                        TraitMethod::From.as_str().to_string(),
-                        self.js.arrow_expr(
-                            vec![JsParam {
-                                name: parameter.to_string(),
-                                ty: Some(parameter_ty),
-                                optional: false,
-                            }],
-                            converted,
-                        ),
-                    )]));
-                }
-                let parameter = RecordParameter::Value.as_str();
-                let Some(source) = bound.trait_ref.arguments.first() else {
-                    self.error(
-                        span,
-                        "rydshift: a `From` proof without the type it converts",
-                    );
-                    return None;
-                };
-                let converted = self.converted(
-                    self.js.ident(parameter),
-                    source,
-                    &bound.trait_ref.self_ty,
-                    std::slice::from_ref(bound),
-                    bound.layouts,
-                    span,
-                );
-                return Some(self.js.object([(
-                    TraitMethod::From.as_str().to_string(),
-                    self.js.arrow_expr(
-                        vec![JsParam {
-                            name: parameter.to_string(),
-                            ty: Some(self.compile_type(source)),
-                            optional: false,
-                        }],
-                        converted,
-                    ),
-                )]));
-            }
+            TraitId::Std(StdTrait::From) => return self.from_record(bound, span),
             TraitId::Std(StdTrait::Into) => return self.conversion_record(bound, span),
             TraitId::Std(StdTrait::TryFrom) => return self.try_from_record(bound, span),
             TraitId::Std(StdTrait::TryInto) => return self.try_into_record(bound, span),

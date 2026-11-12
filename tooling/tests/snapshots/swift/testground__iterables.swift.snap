@@ -746,7 +746,7 @@ extension crate {
                 }
             }
             let table: RydshiftMirror.HashMap<Swift.Int32, Swift.Int32, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.Int32, Swift.Int32, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([((1 as Swift.Int32), (7 as Swift.Int32)), ((2 as Swift.Int32), (8 as Swift.Int32))], .positional), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                return RydshiftMirror.RandomState()
+                return try RydshiftMirror.RandomState.Default.`default`()
             }, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (8 as Swift.Int), RydshiftMirror.TableGroup.wide)
             do {
                 let value_6 = table.iterMut()

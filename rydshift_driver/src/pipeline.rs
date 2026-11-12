@@ -27,6 +27,7 @@ use rydshift_ir::island::select::select;
 use rydshift_ir::layout::IdentityEntry;
 use rydshift_ir::link::{
     Failure, ItemKey, ItemPath, Library, LibraryRef, PackageId, PortableNeed, PortableTemplate,
+    PortableType,
 };
 use rydshift_ir::reach::{UnitIndex, reach_from};
 use rydshift_ir::references::item_symbols;

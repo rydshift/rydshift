@@ -15,9 +15,10 @@ use super::super::super::TsCodegen;
 use super::super::super::format::StdCall;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
+use super::super::super::runtime::collection::CollectionMethod;
 use super::super::super::runtime::iterator::{IterMethod, IteratorMethod};
 use super::super::super::runtime::javascript::AdtField;
-use super::super::super::runtime::ordering::TraitMethod;
+use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::numeric::Numeric;
 use super::super::std_trait_items::from_iterator_item;
@@ -215,22 +216,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     site: None,
                 },
                 &[&iterator],
-                collected,
+                gathering_type(collected).as_ref().unwrap_or(collected),
                 span,
                 vec![iterated],
             );
-            let gathered = if matches!(collected, Type::Std(StdType::Cow, _)) {
-                self.js.object([
-                    (
-                        AdtField::Tag.as_str().to_string(),
-                        self.js.string(TaggedVariant::CowOwned.tag()),
-                    ),
-                    ("0".to_string(), gathered),
-                ])
-            } else {
-                gathered
-            };
-            self.push(self.js.ret(Some(gathered)));
+            self.push(self.js.ret(Some(self.gathered_as(collected, gathered))));
         });
         let params = vec![
             JsParam {
@@ -254,6 +244,80 @@ impl<'a> TsCodegen<'_, 'a> {
                 body,
             ),
         )]))
+    }
+
+    /// `gathered`, the vector or the string a `FromIterator` into `collected` gathers, as what
+    /// `collected` holds it in: a `Cow` owns it, and an `Rc` shares it.
+    pub(crate) fn gathered_as(
+        &self,
+        collected: &Type,
+        gathered: JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        // An option or a result of what wraps it wraps what it holds.
+        if let Type::Std(residual @ (StdType::Option | StdType::Result), parts) = collected
+            && let Some(held) = parts.first()
+            && wraps_gathered(held)
+        {
+            let name = "gathered";
+            let namespace = if *residual == StdType::Option {
+                RuntimeValue::Option
+            } else {
+                RuntimeValue::Result
+            };
+            return self.js.call(
+                self.runtime_member(namespace, "map"),
+                [
+                    gathered,
+                    self.js.arrow_expr(
+                        vec![JsParam {
+                            name: name.to_string(),
+                            ty: None,
+                            optional: false,
+                        }],
+                        self.gathered_as(held, self.js.ident(name)),
+                    ),
+                ],
+            );
+        }
+        match collected {
+            Type::Std(StdType::Cow, _) => self.js.object([
+                (
+                    AdtField::Tag.as_str().to_string(),
+                    self.js.string(TaggedVariant::CowOwned.tag()),
+                ),
+                ("0".to_string(), gathered),
+            ]),
+            // Shared or boxed text is the text of the string gathered.
+            Type::Std(StdType::Rc, parts) if parts.first() == Some(&Type::Str) => self.js.call(
+                self.runtime_member(RuntimeValue::Rc, CollectionMethod::New.as_str()),
+                [self.text_of(gathered, &Type::Std(StdType::String, Vec::new()))],
+            ),
+            Type::Std(StdType::Box, parts) if parts.first() == Some(&Type::Str) => {
+                self.text_of(gathered, &Type::Std(StdType::String, Vec::new()))
+            }
+            Type::Std(StdType::Rc, _) => self.js.call(
+                self.runtime_member(RuntimeValue::Rc, CollectionMethod::New.as_str()),
+                [gathered],
+            ),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(..)
+            | Type::Std(_, _)
+            | Type::Parameter(_)
+            | Type::Projection { .. } => gathered,
+        }
     }
 
     /// The record of a tuple's `FromIterator`: each field's default extended by the matching
@@ -355,5 +419,69 @@ fn type_operand(ty: Type, span: SpanId) -> Expression {
         kind: ExpressionKind::Literal(Literal::Unit),
         ty,
         span,
+    }
+}
+
+/// Whether what `collected` holds is gathered wrapped: a `Cow` owns it and an `Rc` shares it.
+fn wraps_gathered(collected: &Type) -> bool {
+    match collected {
+        Type::Std(StdType::Cow | StdType::Rc, _) => true,
+        Type::Std(StdType::Box, parts) => parts.first() == Some(&Type::Str),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. } => false,
+    }
+}
+
+/// What a `FromIterator` into `collected` gathers before `gathered_as` holds it, where that is
+/// not `collected` itself: text in a `Cow`, a box or an `Rc` is gathered as a `String`.
+pub(crate) fn gathering_type(collected: &Type) -> Option<Type> {
+    match collected {
+        Type::Std(StdType::Cow | StdType::Box | StdType::Rc, parts)
+            if parts.first() == Some(&Type::Str) =>
+        {
+            Some(Type::Std(StdType::String, Vec::new()))
+        }
+        Type::Std(residual @ (StdType::Option | StdType::Result), parts) => {
+            let (held, rest) = parts.split_first()?;
+            let gathered = gathering_type(held)?;
+            Some(Type::Std(
+                *residual,
+                std::iter::once(gathered).chain(rest.iter().cloned()).collect(),
+            ))
+        }
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. } => None,
     }
 }

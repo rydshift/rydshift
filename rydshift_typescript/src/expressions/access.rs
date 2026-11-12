@@ -9,7 +9,7 @@ use rydshift_ir::types::Type;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
 use super::super::runtime::javascript::std_field_member;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::vec::VecMethod;
 use super::super::{TsCodegen, index_number};
 

@@ -13,7 +13,8 @@ use rydshift_ir::symbol::{CallerLocation, PanicLocation, SpanId, StdPanicSite};
 use super::TsCodegen;
 use super::js::Param as JsParam;
 use super::names::Positional;
-use super::runtime::{FutureMethod, RuntimeType, RuntimeValue};
+use super::runtime::{RuntimeType, RuntimeValue};
+use super::runtime::methods::FutureMethod;
 
 /// A member of the runtime's `Location` namespace.
 #[derive(Clone, Copy)]

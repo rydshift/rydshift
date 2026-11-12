@@ -12,7 +12,7 @@ use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
 use super::super::runtime::dynamic::DynRecord;
-use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -116,6 +116,7 @@ const fn sourceless(std_type: StdType) -> bool {
             | StdType::TryFromIntError
             | StdType::TryFromCharError
             | StdType::CharTryFromError
+            | StdType::TryFromSliceError
             | StdType::ParseFloatError
             | StdType::ParseBoolError
             | StdType::ParseCharError

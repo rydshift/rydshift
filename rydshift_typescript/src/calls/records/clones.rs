@@ -10,7 +10,7 @@ use rydshift_ir::types::{Cloning, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::clones::CloneFunction;
-use super::super::super::runtime::ordering::TraitMethod;
+use super::super::super::runtime::trait_records::TraitMethod;
 use crate::decisions::IntegerHolding;
 
 /// How the runtime clones a type: the function, its type arguments, and what each bound of the
@@ -158,10 +158,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     ],
                 ),
                 StdType::Chars | StdType::CharIndices => plain(CloneFunction::Text, vec![item()]),
-                StdType::StrSplit
-                | StdType::SplitWhitespace
-                | StdType::Lines
-                | StdType::BTreeMapRange => plain(CloneFunction::Uncounted, vec![item()]),
+                // A search of text clones its searcher, by the runtime's class it is.
+                StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines => {
+                    plain(CloneFunction::StrPieces, Vec::new())
+                }
+                StdType::BTreeMapRange => plain(CloneFunction::Uncounted, vec![item()]),
                 StdType::CharToLowercase => plain(CloneFunction::Lowercase, Vec::new()),
                 StdType::CharToUppercase => plain(CloneFunction::Uppercase, Vec::new()),
                 StdType::Peekable => RuntimeClone {
@@ -235,10 +236,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::TryFromIntError
                 | StdType::TryFromCharError
                 | StdType::CharTryFromError
+                | StdType::TryFromSliceError
                 | StdType::Duration
                 | StdType::ParseFloatError
                 | StdType::ParseBoolError
                 | StdType::ParseCharError
+                | StdType::DecodeUtf16Error
+                | StdType::Utf8Chunk
                 | StdType::FpCategory
                 | StdType::Ordering
                 | StdType::TypeId
@@ -392,17 +396,26 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::Empty | StdIterator::Borrowing(_) | StdIterator::HashDrain => {
                 (CloneFunction::Array, vec![item()])
             }
+            // A search of text clones its searcher, by the runtime's class it is; match indices
+            // whose offsets cross out of the runtime are a mapping of its own.
             StdIterator::StrPieces
                 if arguments
                     .first()
                     .and_then(|item| self.crossed_item_types(item))
                     .is_some() =>
             {
-                (CloneFunction::CrossedUncounted, class_arguments)
+                (CloneFunction::CrossedMatchIndices, class_arguments)
             }
-            StdIterator::BTreeSetRange | StdIterator::StrPieces => {
-                (CloneFunction::Uncounted, vec![item()])
+            StdIterator::StrPieces if matches!(arguments.first(), Some(Type::Tuple(_))) => {
+                match self.program.integers {
+                    IntegerHolding::Bigint => (CloneFunction::StrMatchIndicesWide, Vec::new()),
+                    IntegerHolding::Exact | IntegerHolding::Number => {
+                        (CloneFunction::StrMatchIndices, Vec::new())
+                    }
+                }
             }
+            StdIterator::StrPieces => (CloneFunction::StrPieces, Vec::new()),
+            StdIterator::BTreeSetRange => (CloneFunction::Uncounted, vec![item()]),
             StdIterator::HashSetDifference | StdIterator::HashSetIntersection => {
                 (CloneFunction::HashSetDifference, vec![item()])
             }

@@ -489,7 +489,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_1)
             }
             let ranges: RydshiftMirror.HashMap<RydshiftMirror.RustRange<Swift.Int32>, RydshiftMirror.Str, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<RydshiftMirror.RustRange<Swift.Int32>, RydshiftMirror.Str, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(RydshiftMirror.RustRange<Swift.Int32>((1 as Swift.Int32), (4 as Swift.Int32)), RydshiftMirror.Str("first")), (RydshiftMirror.RustRange<Swift.Int32>((5 as Swift.Int32), (8 as Swift.Int32)), RydshiftMirror.Str("second"))], .sequential), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                return RydshiftMirror.RandomState()
+                return try RydshiftMirror.RandomState.Default.`default`()
             }, RydshiftMirror.RustRange<Swift.Int32>.Hash<RydshiftMirror.Integer<Swift.Int32>.Hash>.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustRange<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (24 as Swift.Int), RydshiftMirror.TableGroup.wide)
             do {
                 var value_9: RydshiftMirror.Arguments

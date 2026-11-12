@@ -5,7 +5,7 @@ import { fromRecordWide } from "../src/iter/sources.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 import { iterator, narrow, narrowRange, narrowSigned, pair, range, same, triple, tuple, wide, wideSigned } from "../src/num/integer/crossing.ts";
 import { charIndicesWide } from "../src/str/iterators.ts";
-import { matchIndicesWide, rmatchIndicesWide } from "../src/str/str.ts";
+import { matchIndicesWide, rmatchIndicesWide } from "../src/str/pieces.ts";
 
 describe("a pointer-sized integer crossing between a crate of bigints and the runtime", () => {
 	it("crosses exactly up to 2^53, and at each type's ends", () => {
@@ -54,8 +54,8 @@ describe("the iterators whose items hold a usize, for a crate of bigints", () =>
 
 	it("give the byte offsets of text as bigints", () => {
 		expect([...charIndicesWide("aé€")]).toStrictEqual([[0n, "a"], [1n, "é"], [3n, "€"]]);
-		expect([...matchIndicesWide("abcabc", "bc")]).toStrictEqual([[1n, "bc"], [4n, "bc"]]);
-		expect([...rmatchIndicesWide("abcabc", "bc")]).toStrictEqual([[4n, "bc"], [1n, "bc"]]);
+		expect([...matchIndicesWide("abcabc", "bc", "str")]).toStrictEqual([[1n, "bc"], [4n, "bc"]]);
+		expect([...rmatchIndicesWide("abcabc", "bc", "str")]).toStrictEqual([[4n, "bc"], [1n, "bc"]]);
 	});
 
 	it("make an iterator of a record whose hints are bigints, counting them in numbers", () => {

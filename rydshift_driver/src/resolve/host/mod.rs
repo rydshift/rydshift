@@ -5,7 +5,7 @@
 
 mod apple;
 mod attribute;
-mod web;
+pub(in crate::resolve) mod web;
 
 use std::collections::BTreeSet;
 

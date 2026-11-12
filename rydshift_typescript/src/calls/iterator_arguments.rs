@@ -10,7 +10,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
 use super::super::runtime::iterator::{IteratorMethod, IteratorRecordMethod};
 use super::super::runtime::option_result::OptionResultMethod;
-use super::super::runtime::ordering::IteratorSupertrait;
+use super::super::runtime::trait_records::IteratorSupertrait;
 use rydshift_ir::symbol::SpanId;
 
 impl<'a> TsCodegen<'_, 'a> {

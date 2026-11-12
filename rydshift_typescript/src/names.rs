@@ -126,7 +126,7 @@ pub enum Positional {
 }
 
 impl Positional {
-    const ALL: [Self; 11] = [
+    const ALL: [Self; 12] = [
         Self::Dictionary,
         Self::Supertrait,
         Self::Argument,

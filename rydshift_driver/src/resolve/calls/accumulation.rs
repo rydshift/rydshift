@@ -2,7 +2,7 @@
 //! the crate's.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{GenericArgsRef, TraitRef, Ty};
+use rustc_middle::ty::{GenericArgsRef, TraitRef, Ty, TyKind};
 use rustc_span::{Span, sym};
 use rydshift_ir::call::{
     Call, CallItem, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId, TraitMethodId,
@@ -134,7 +134,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let tcx = self.resolver.tcx;
         let definition = std_trait_def(tcx, method.trait_id)?;
         let proof = self.selected_proof(TraitRef::new(tcx, definition, [self_ty, argument]), span);
-        if matches!(proof.source, ProofSource::Standard | ProofSource::Builtin) {
+        // A tuple's standard impl is each field's `Default` and `Extend`, which its record steps
+        // through as any other's.
+        if matches!(proof.source, ProofSource::Standard | ProofSource::Builtin)
+            && !matches!(self_ty.kind(), TyKind::Tuple(fields) if !fields.is_empty())
+        {
             return None;
         }
         let taken_proof = self.prove(taken_trait, taken, &[], span);

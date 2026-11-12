@@ -185,7 +185,15 @@ fn fragments(message: &str) -> Vec<String> {
 /// of it.
 fn made_by(expectation: &str, pieces: &[String]) -> bool {
     pieces.split_first().is_some_and(|(first, rest)| {
-        matches_from(expectation, first, rest, Before { literal: 0, absorbed: None })
+        matches_from(
+            expectation,
+            first,
+            rest,
+            Before {
+                literal: 0,
+                absorbed: None,
+            },
+        )
     })
 }
 
@@ -200,21 +208,34 @@ struct Before {
 /// Whether `expectation` starts the message from the text `first`, then a placeholder and the
 /// rest of `pieces`.
 fn matches_from(expectation: &str, first: &str, rest: &[String], before: Before) -> bool {
-    let bounded = before.absorbed.is_none_or(|absorbed| {
-        absorbed <= before.literal || absorbed <= expectation.len()
-    });
+    let bounded = before
+        .absorbed
+        .is_none_or(|absorbed| absorbed <= before.literal || absorbed <= expectation.len());
     if !expectation.is_empty() && first.starts_with(expectation) && bounded {
         return true;
     }
-    let Some(after) = expectation.strip_prefix(first.as_str()) else {
+    let Some(after) = expectation.strip_prefix(first) else {
         return false;
     };
-    if rest.is_empty() {
+    let Some((next, remaining)) = rest.split_first() else {
         return after.is_empty();
-    }
+    };
+    let literal = before.literal.saturating_add(first.len());
     after
         .char_indices()
         .map(|(index, _)| index)
         .chain(std::iter::once(after.len()))
-        .any(|split| made_by(&after[split..], rest))
+        .any(|split| {
+            after.get(split..).is_some_and(|tail| {
+                matches_from(
+                    tail,
+                    next,
+                    remaining,
+                    Before {
+                        literal,
+                        absorbed: Some(split),
+                    },
+                )
+            })
+        })
 }

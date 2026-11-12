@@ -7,7 +7,7 @@ import {
 	toAsciiUppercase as asciiUpperPrimitive,
 	toLowercase as lowerPrimitive,
 	toUppercase as upperPrimitive,
-} from "../str/str.ts";
+} from "../str/operations.ts";
 import { textLength } from "../str/utf8.ts";
 import type { Count } from "../vec/capacity.ts";
 import { checkedByteCapacity, exactCount } from "../vec/capacity.ts";

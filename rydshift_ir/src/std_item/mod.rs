@@ -1,48 +1,8 @@
 //! Items of the standard library, as enums. `resolve` parses a definition path into one of
 //! these once; nothing after it sees the path.
 
-/// An enum of standard items, each parsed from the names Rust gives it.
-macro_rules! parsed_items {
-    ($(#[$attribute:meta])* $visibility:vis enum $name:ident { $($(#[$variant_attribute:meta])* $variant:ident = $rust:literal $(| $alias:literal)*,)* }) => {
-        $(#[$attribute])*
-        #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
-        $visibility enum $name {
-            $($(#[$variant_attribute])* $variant,)*
-        }
-
-        impl $name {
-            pub fn parse(name: &str) -> Option<Self> {
-                Some(match name {
-                    $($rust $(| $alias)* => Self::$variant,)*
-                    _ => return None,
-                })
-            }
-        }
-    };
-}
-
-/// An enum of methods that keeps the name Rust gives each: parsed into a variant once and
-/// printed from it, with no string compared in between.
-macro_rules! named_methods {
-    ($(#[$attribute:meta])* $visibility:vis enum $name:ident { $($(#[$variant_attribute:meta])* $variant:ident = $rust:literal,)* }) => {
-        parsed_items! {
-            $(#[$attribute])*
-            $visibility enum $name {
-                $($(#[$variant_attribute])* $variant = $rust,)*
-            }
-        }
-
-        impl $name {
-            /// The method's name in Rust.
-            pub const fn name(self) -> &'static str {
-                match self {
-                    $(Self::$variant => $rust,)*
-                }
-            }
-        }
-    };
-}
-
+#[macro_use]
+mod macros;
 pub mod any;
 pub mod atomic;
 pub mod cell;
@@ -53,6 +13,7 @@ pub mod collection;
 pub mod collection_method;
 pub mod constant;
 pub mod duration;
+mod item_paths;
 pub mod fmt;
 pub mod future;
 pub mod hasher;
@@ -60,10 +21,13 @@ pub mod hint;
 pub mod io;
 pub mod io_buffered;
 pub mod iter;
+pub mod iterator_display;
 pub mod iterator_type;
 pub mod layout;
 pub mod library;
 pub mod mem;
+pub mod net;
+pub mod net_conversions;
 pub mod non_zero;
 pub mod num;
 pub mod ops;
@@ -72,6 +36,7 @@ pub mod ownership;
 pub mod panic;
 pub mod range;
 mod saturating;
+pub mod once;
 pub mod slice;
 pub mod slice_runs;
 pub mod special;
@@ -107,6 +72,7 @@ use ops::OpsFunction;
 use option_result::OptionResultFunction;
 use panic::PanicFunction;
 use range::RangeFunction;
+use once::OnceFunction;
 use slice::SliceFunction;
 use slice_runs::SliceRunsFunction;
 use string::StringFunction;
@@ -200,10 +166,14 @@ pub enum StdType {
     TryFromCharError,
     /// `char::CharTryFromError`: a `u32` that is no `char`.
     CharTryFromError,
+    /// `array::TryFromSliceError`: a slice whose length is not the array's.
+    TryFromSliceError,
     Duration,
     ParseFloatError,
     ParseBoolError,
     ParseCharError,
+    DecodeUtf16Error,
+    Utf8Chunk,
     /// `num::FpCategory`, held by its variant's name.
     FpCategory,
     Ordering,
@@ -468,6 +438,8 @@ pub enum StdTrait {
     /// `AtomicPrimitive`: what an atomic holds. Generic code calls no method of it and only holds
     /// an atomic of its type parameter.
     AtomicPrimitive,
+    /// `process::Termination`: the status a value ends the process with, as `main` returns it.
+    Termination,
 }
 
 /// A function, method or constructor of the standard library.
@@ -494,6 +466,7 @@ pub enum StdItem {
     Ops(OpsFunction),
     Panic(PanicFunction),
     Range(RangeFunction),
+    Once(OnceFunction),
     Slice(SliceFunction),
     SliceRuns(SliceRunsFunction),
     String(StringFunction),
@@ -504,42 +477,4 @@ pub enum StdItem {
     Sync(SyncFunction),
     Atomic(AtomicFunction),
     Unwind(UnwindFunction),
-}
-
-impl StdItem {
-    /// The item a definition path names.
-    pub fn parse(path: &str) -> Option<Self> {
-        AnyFunction::parse(path)
-            .map(Self::Any)
-            .or_else(|| CellFunction::parse(path).map(Self::Cell))
-            .or_else(|| CharFunction::parse(path).map(Self::Char))
-            .or_else(|| {
-                FmtFunction::parse(path)
-                    .map(Self::Fmt)
-                    .or_else(|| CloneFunction::parse(path).map(Self::Clone))
-                    .or_else(|| CollectionFunction::parse(path).map(Self::Collection))
-                    .or_else(|| CmpFunction::parse(path).map(Self::Cmp))
-                    .or_else(|| DurationFunction::parse(path).map(Self::Duration))
-                    .or_else(|| FutureFunction::parse(path).map(Self::Future))
-                    .or_else(|| HintFunction::parse(path).map(Self::Hint))
-                    .or_else(|| StringFunction::parse(path).map(Self::String))
-                    .or_else(|| VecFunction::parse(path).map(Self::Vec))
-                    .or_else(|| IterFunction::parse(path).map(Self::Iter))
-                    .or_else(|| IoFunction::parse(path).map(Self::Io))
-                    .or_else(|| LayoutFunction::parse(path).map(Self::Layout))
-                    .or_else(|| MemFunction::parse(path).map(Self::Mem))
-                    .or_else(|| NumFunction::parse(path).map(Self::Num))
-                    .or_else(|| OptionResultFunction::parse(path).map(Self::OptionResult))
-                    .or_else(|| OpsFunction::parse(path).map(Self::Ops))
-                    .or_else(|| PanicFunction::parse(path).map(Self::Panic))
-                    .or_else(|| RangeFunction::parse(path).map(Self::Range))
-                    .or_else(|| SliceFunction::parse(path).map(Self::Slice))
-                    .or_else(|| LibraryFunction::parse(path).map(Self::Library))
-                    .or_else(|| CollectionCall::parse(path).map(Self::CollectionMethod))
-                    .or_else(|| ThreadFunction::parse(path).map(Self::Thread))
-                    .or_else(|| SyncFunction::parse(path).map(Self::Sync))
-                    .or_else(|| AtomicFunction::parse(path).map(Self::Atomic))
-                    .or_else(|| UnwindFunction::parse(path).map(Self::Unwind))
-            })
-    }
 }

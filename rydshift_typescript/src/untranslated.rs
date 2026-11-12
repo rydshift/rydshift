@@ -127,6 +127,7 @@ impl Untranslated {
             | StdItem::Io(_)
             | StdItem::Layout(_)
             | StdItem::Mem(_)
+            | StdItem::Net(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
             | StdItem::Ops(_)
@@ -245,10 +246,13 @@ impl Untranslated {
             | StdType::TryFromIntError
             | StdType::TryFromCharError
             | StdType::CharTryFromError
+            | StdType::TryFromSliceError
             | StdType::Duration
             | StdType::ParseFloatError
             | StdType::ParseBoolError
             | StdType::ParseCharError
+            | StdType::DecodeUtf16Error
+            | StdType::Utf8Chunk
             | StdType::FpCategory
             | StdType::Ordering
             | StdType::Alignment

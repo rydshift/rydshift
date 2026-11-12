@@ -1,0 +1,140 @@
+//! The standard library's trait methods a call names, parsed from their paths.
+
+use super::{RangeBoundsMethod, StdTraitMethod, StdTraitMethodName};
+use crate::std_item::StdTrait;
+use crate::std_item::fmt::{FmtTrait, Written};
+use crate::std_item::hasher::HasherMethod;
+use crate::std_item::io::{BufReadMethod, IoReadMethod, IoWriteMethod, SeekMethod};
+use crate::std_item::traits::ViewTrait;
+
+impl StdTraitMethod {
+    pub fn parse(path: &str) -> Option<Self> {
+        Some(match path {
+            "core::convert::From::from" => Self {
+                trait_id: StdTrait::From,
+                method: StdTraitMethodName::From,
+            },
+            "core::convert::Into::into" => Self {
+                trait_id: StdTrait::Into,
+                method: StdTraitMethodName::Into,
+            },
+            "core::convert::TryFrom::try_from" => Self {
+                trait_id: StdTrait::TryFrom,
+                method: StdTraitMethodName::TryFrom,
+            },
+            "core::convert::TryInto::try_into" => Self {
+                trait_id: StdTrait::TryInto,
+                method: StdTraitMethodName::TryInto,
+            },
+            "core::ops::deref::Deref::deref" => Self {
+                trait_id: StdTrait::Deref,
+                method: StdTraitMethodName::Deref,
+            },
+            "core::ops::deref::DerefMut::deref_mut" => Self {
+                trait_id: StdTrait::DerefMut,
+                method: StdTraitMethodName::DerefMut,
+            },
+            "core::iter::traits::collect::IntoIterator::into_iter" => Self {
+                trait_id: StdTrait::IntoIterator,
+                method: StdTraitMethodName::IntoIterator,
+            },
+            "core::iter::traits::collect::FromIterator::from_iter"
+            | "core::iter::traits::iterator::Iterator::collect" => Self {
+                trait_id: StdTrait::FromIterator,
+                method: StdTraitMethodName::FromIterator,
+            },
+            "core::ops::index::Index::index" => Self {
+                trait_id: StdTrait::Index,
+                method: StdTraitMethodName::Index,
+            },
+            "core::ops::index::IndexMut::index_mut" => Self {
+                trait_id: StdTrait::IndexMut,
+                method: StdTraitMethodName::IndexMut,
+            },
+            "core::str::traits::FromStr::from_str" => Self {
+                trait_id: StdTrait::FromStr,
+                method: StdTraitMethodName::FromStr,
+            },
+            "core::hash::Hash::hash" => Self {
+                trait_id: StdTrait::Hash,
+                method: StdTraitMethodName::Hash,
+            },
+            "core::fmt::Display::fmt" => Self {
+                trait_id: StdTrait::Fmt(FmtTrait::Display),
+                method: StdTraitMethodName::Format(FmtTrait::Display),
+            },
+            "std::process::Termination::report" => Self {
+                trait_id: StdTrait::Termination,
+                method: StdTraitMethodName::Report,
+            },
+            "core::error::Error::source" => Self {
+                trait_id: StdTrait::Error,
+                method: StdTraitMethodName::Source,
+            },
+            "core::any::Any::type_id" => Self {
+                trait_id: StdTrait::Any,
+                method: StdTraitMethodName::TypeId,
+            },
+            "alloc::string::ToString::to_string" => Self {
+                trait_id: StdTrait::ToString,
+                method: StdTraitMethodName::ToString,
+            },
+            "alloc::borrow::ToOwned::to_owned" => Self {
+                trait_id: StdTrait::ToOwned,
+                method: StdTraitMethodName::ToOwned,
+            },
+            "core::fmt::Debug::fmt" => Self {
+                trait_id: StdTrait::Fmt(FmtTrait::Debug),
+                method: StdTraitMethodName::Format(FmtTrait::Debug),
+            },
+            "core::fmt::Write::write_fmt" => Self {
+                trait_id: StdTrait::FmtWrite,
+                method: StdTraitMethodName::Write(Written::Arguments),
+            },
+            "core::fmt::Write::write_str" => Self {
+                trait_id: StdTrait::FmtWrite,
+                method: StdTraitMethodName::Write(Written::Text),
+            },
+            "core::fmt::Write::write_char" => Self {
+                trait_id: StdTrait::FmtWrite,
+                method: StdTraitMethodName::Write(Written::Char),
+            },
+            _ if let Some(method) = path
+                .strip_prefix("core::ops::range::RangeBounds::")
+                .and_then(RangeBoundsMethod::parse) =>
+            {
+                Self {
+                    trait_id: StdTrait::RangeBounds,
+                    method: StdTraitMethodName::RangeBounds(method),
+                }
+            }
+            _ if let Some(method) = IoWriteMethod::parse(path) => Self {
+                trait_id: StdTrait::IoWrite,
+                method: StdTraitMethodName::IoWrite(method),
+            },
+            _ if let Some(method) = IoReadMethod::parse(path) => Self {
+                trait_id: StdTrait::IoRead,
+                method: StdTraitMethodName::IoRead(method),
+            },
+            _ if let Some(method) = BufReadMethod::parse(path) => Self {
+                trait_id: StdTrait::BufRead,
+                method: StdTraitMethodName::BufRead(method),
+            },
+            _ if let Some(method) = SeekMethod::parse(path) => Self {
+                trait_id: StdTrait::Seek,
+                method: StdTraitMethodName::Seek(method),
+            },
+            _ if let Some(method) = HasherMethod::of_path(path) => Self {
+                trait_id: StdTrait::Hasher,
+                method: StdTraitMethodName::Hasher(method),
+            },
+            _ => {
+                let view = ViewTrait::of_method(path)?;
+                Self {
+                    trait_id: StdTrait::View(view),
+                    method: StdTraitMethodName::View(view),
+                }
+            }
+        })
+    }
+}

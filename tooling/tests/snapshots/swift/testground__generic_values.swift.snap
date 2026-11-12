@@ -1689,6 +1689,28 @@ extension crate {
                 }
             }
 
+            public enum Witness: crate.generic_values.Scaled {
+                public typealias Value = any crate.generic_values.Object_Scaled
+
+                public typealias Bound1 = Debug
+
+                public static func scale(_ param0: any crate.generic_values.Object_Scaled, _ param1: Swift.UInt32, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try Self.scale(param0, param1)
+                }
+
+                public static func _shim_scale(_ param0: any crate.generic_values.Object_Scaled, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try Self.scale(param0, param1)
+                }
+
+                public static func scale(_ param0: any crate.generic_values.Object_Scaled, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try param0.Scaled_scale(param1)
+                }
+
+                public static func _dropValue(_ dropped: any crate.generic_values.Object_Scaled) throws(RydshiftMirror.Panic) -> () {
+                    try dropped.drop()
+                }
+            }
+
             public enum Debug: RydshiftMirror.DebugWitness {
                 public typealias Value = any crate.generic_values.Object_Scaled
 

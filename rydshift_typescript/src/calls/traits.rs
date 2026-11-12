@@ -11,13 +11,12 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::std_sites::{CollectionsSite, LibrarySite, SlicesSite};
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
-use rydshift_ir::types::{ArrayLength, IntType, Type};
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
-use crate::index_number;
 use crate::js::Param as JsParam;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -176,7 +175,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdTrait::Sum
                     | StdTrait::Product
                     | StdTrait::Extend
-                    | StdTrait::RangeBounds,
+                    | StdTrait::RangeBounds
+                    | StdTrait::Termination,
                 )
                 | TraitId::User(_) => self.trait_record(proof, span),
             })
@@ -205,19 +205,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Array { element, length } if member == TraitRecordMember::Default => {
                 let record = records.into_iter().next()?;
-                let count = match length {
-                    ArrayLength::Constant(count) => match usize::try_from(*count) {
-                        Ok(count) => self.js.number(index_number(count)),
-                        Err(_) => {
-                            self.error(span, "rydshift: an array length does not fit an index");
-                            return None;
-                        }
-                    },
-                    ArrayLength::Parameter(parameter) => self.runtime_index(
-                        self.js.ident(&self.const_parameter(parameter)),
-                        &Type::Int(IntType::Usize),
-                    ),
-                };
+                let count = self.array_length(length, span)?;
                 let mut arguments = vec![record, count];
                 arguments.extend(glue(Some(element)));
                 Some(self.js.call(

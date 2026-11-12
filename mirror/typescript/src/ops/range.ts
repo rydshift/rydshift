@@ -271,6 +271,10 @@ export class RangeInclusiveImpl<T> extends Iter<T>
       (accumulated, value) => proceed(folder(accumulated, value)),
     )[0];
   }
+  /** The same range, exhausted, as a copy of an exhausted one is. */
+  exhaustedCopy(): RangeInclusive<T> {
+    return new RangeInclusiveImpl(this.currentStart, this.currentEnd, this.step, true);
+  }
   cloneWith(element: Clone<T>): RangeInclusive<T> {
     return new RangeInclusiveImpl(
       element.clone(

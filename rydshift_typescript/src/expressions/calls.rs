@@ -19,7 +19,7 @@ use super::super::js::Param as JsParam;
 use super::super::names::Positional;
 use super::super::names::value_case;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 use super::trait_calls::OwnArguments;
 use crate::calls::records::members::runtime_dictionary;
 use crate::calls::std_traits::StdTraitCall;
@@ -310,7 +310,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// What a function of the crate is handed after its operands for its generics: its const
     /// arguments, the record of each of its bounds, and the glue of its type arguments.
-    fn generic_arguments(
+    pub(crate) fn generic_arguments(
         &self,
         call: &Call,
         symbol: SymbolId,

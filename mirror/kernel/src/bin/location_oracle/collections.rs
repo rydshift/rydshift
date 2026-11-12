@@ -169,6 +169,10 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "vecDequeDrainRange" => Some("collections.vecDequeDrainRange"),
         "vecDequeReserve" => Some("collections.vecDequeReserve"),
         "vecDequeReserveExact" => Some("collections.vecDequeReserveExact"),
+        "vecDequeSwapFirst" => Some("collections.vecDequeSwapFirst"),
+        "vecDequeSwapSecond" => Some("collections.vecDequeSwapSecond"),
+        "vecDequeInsert" => Some("collections.vecDequeInsert"),
+        "vecDequeSliceRanges" => Some("collections.vecDequeSliceRanges"),
         _ => None,
     }
 }

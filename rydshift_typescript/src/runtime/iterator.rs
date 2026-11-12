@@ -173,6 +173,8 @@ impl IteratorOverride {
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum IterMethod {
+    OnceWith,
+    RepeatWith,
     RepeatN,
     Enumerate,
     /// `enumerate` for a crate whose `usize` is a bigint.
@@ -394,6 +396,8 @@ impl IterMethod {
             Self::Once => "once",
             Self::Empty => "empty",
             Self::FromFn => "fromFn",
+            Self::OnceWith => "onceWith",
+            Self::RepeatWith => "repeatWith",
             Self::Successors => "successors",
             Self::Repeat => "repeat",
             Self::Cycle => "cycle",

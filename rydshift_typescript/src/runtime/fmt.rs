@@ -3,7 +3,7 @@
 
 use rydshift_ir::std_item::fmt::FmtTrait;
 
-use super::ordering::TraitRecordMember;
+use super::trait_records::TraitRecordMember;
 
 /// A function of the `Fmt` namespace.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

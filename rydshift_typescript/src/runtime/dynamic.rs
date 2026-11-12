@@ -104,6 +104,13 @@ pub enum DynRecord {
     UnwrapRc,
     /// The concrete layout of a sized trait object.
     Layout,
+    /// The record of a comparison, dereference or indexing trait of a trait object of it.
+    ObjectPartialEq,
+    ObjectPartialOrd,
+    ObjectDeref,
+    ObjectDerefMut,
+    ObjectIndex,
+    ObjectIndexMut,
 }
 
 impl DynRecord {
@@ -113,6 +120,12 @@ impl DynRecord {
             Self::IsWrappedRc => "isWrappedRc",
             Self::DropWrappedRc => "dropWrappedRc",
             Self::UnwrapRc => "unwrapRc",
+            Self::ObjectPartialEq => "objectPartialEq",
+            Self::ObjectPartialOrd => "objectPartialOrd",
+            Self::ObjectDeref => "objectDeref",
+            Self::ObjectDerefMut => "objectDerefMut",
+            Self::ObjectIndex => "objectIndex",
+            Self::ObjectIndexMut => "objectIndexMut",
             Self::Layout => "layout",
         }
     }

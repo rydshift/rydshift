@@ -34,6 +34,33 @@ pub(super) struct AdtParts<'ir> {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The number of elements an array of `length` holds: a constant, or a const parameter, a
+    /// `usize` as the crate holds it, as the number a length is.
+    pub(crate) fn array_length(
+        &self,
+        length: &ArrayLength,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        match length {
+            ArrayLength::Constant(count) => match usize::try_from(*count) {
+                Ok(count) => Some(self.js.number(index_number(count))),
+                Err(_) => {
+                    self.error(span, "rydshift: an array length does not fit an index");
+                    None
+                }
+            },
+            ArrayLength::Parameter(parameter) => Some(self.runtime_index(
+                self.js.ident(&self.const_parameter(parameter)),
+                &Type::Int(IntType::Usize),
+            )),
+            // A length generic code computes is computed where the array is made.
+            ArrayLength::Computed(computed) => Some(self.runtime_index(
+                self.compile_expr(&computed.expression),
+                &Type::Int(IntType::Usize),
+            )),
+        }
+    }
+
     pub(super) fn constructor(
         &self,
         symbol: SymbolId,
@@ -141,23 +168,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 (Vec::new(), copy)
             }
         };
-        let length = match length {
-            ArrayLength::Constant(length) => match usize::try_from(*length) {
-                Ok(length) => self.js.number(index_number(length)),
-                Err(_) => {
-                    self.error(
-                        expression.span,
-                        "rydshift: array repeat length does not fit an index",
-                    );
-                    self.js.number(0.0)
-                }
-            },
-            // A const parameter is a `usize` as the crate holds it; a length is a number.
-            ArrayLength::Parameter(parameter) => self.runtime_index(
-                self.js.ident(&self.const_parameter(parameter)),
-                &Type::Int(IntType::Usize),
-            ),
-        };
+        let length = self
+            .array_length(length, expression.span)
+            .unwrap_or_else(|| self.js.number(0.0));
         let shape = self
             .js
             .object([(ArrayMember::Length.as_str().to_string(), length)]);

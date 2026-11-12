@@ -1,32 +1,23 @@
-import type {
-  Clone,
-  Debug,
-  Default,
-  Hash,
-  Ord,
-  PartialEq,
-  PartialOrd,
-} from "../../lang/traits.ts";
-import { cloneEach, hasElement } from "../../vec/element.ts";
-import { checked } from "../../vec/indexing.ts";
-import type { Formatter } from "../../fmt/fmt.ts";
+// `VecDeque<T>`: Rust's ring. Its buffer is the deque's capacity of slots, its elements from `head`
+// on, wrapping round, and each operation moves them where Rust's moves them, so the two slices
+// `as_slices` shows, and what reads them, are Rust's. Where nothing handed the elements' layout the
+// capacity is unknown and nothing can read where the elements are: the ring then grows as the
+// runtime likes. Zero-sized elements take no room: they are held in order, and the head is kept as
+// Rust keeps it in a capacity of `usize::MAX`, which the slices read. A slot no element is in is a
+// hole of the array.
+import { hasElement } from "../../vec/element.ts";
 import type { Option } from "../../option/index.ts";
-import { some, unwrapSome } from "../../option/option.ts";
+import { some } from "../../option/option.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
 import type { Location } from "../../lang/location.ts";
 import { stdLocations } from "../../lang/std-locations.ts";
-import type { Ref } from "../../lang/ref.ts";
-import { ref } from "../../lang/ref.ts";
-import { ArrayIter, Iter, isPresent } from "../../iter/iter.ts";
+import { ref, type Ref } from "../../lang/ref.ts";
+import { ArrayIter, Iter } from "../../iter/iter.ts";
 import { collectVec } from "../../iter/collect.ts";
 import type { RangeBounds } from "../../ops/range.ts";
-import { Ord as ordVec, PartialOrd as partialOrdVec } from "../../vec/records.ts";
-import { writeLengthPrefix as writeLengthPrefixHasher } from "../../hash/hash.ts";
 import { sliceRange } from "../../slice/range.ts";
 import { SliceMut } from "../../vec/slice-mut.ts";
 import { of } from "../../iter/sources.ts";
-import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../../fmt/builders.ts";
-import { consume } from "../../iter/consume.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
 import { fits, reserveRing } from "../../vec/room.ts";
 import { reservation, type TryReserveError } from "../try-reserve-error/try-reserve-error.ts";
@@ -40,30 +31,151 @@ import {
 const USIZE_MAX = (1n << 64n) - 1n;
 
 export class VecDeque<T> implements Iterable<T> {
-  values: T[];
-  constructor(values: T[]) {
-    this.values = values;
+  constructor(
+    /** The ring of slots; a deque of zero-sized elements holds them in order here. */
+    public ring: T[],
+    public head: number,
+    public len: number,
+    /** What it grows by, and its cap, where the code that made it handed its elements' layout. */
+    public buffer: Buffer | undefined,
+    /** Where a deque of zero-sized elements begins, in Rust's capacity of `usize::MAX`. */
+    public zeroHead: bigint = 0n,
+  ) {}
+
+  *[Symbol.iterator](): Generator<T, undefined, undefined> {
+    for (let index = 0; index < this.len; index += 1) yield element(this, index);
+    return undefined;
   }
-  [Symbol.iterator](): Iterator<T> {
-    return this.values[Symbol.iterator]();
+}
+
+/** `elements` from `head` on, in a buffer of `buffer`'s cap, as a vector's buffer or a deque's own
+ * becomes a deque's: a ring the size of the capacity where it is known. */
+export function ringOf<T>(elements: readonly T[], head: number, buffer: Buffer | undefined): VecDeque<T> {
+  if (buffer !== undefined && zeroSizedBuffer(buffer)) return new VecDeque([...elements], 0, elements.length, buffer);
+  const size = buffer === undefined ? head + elements.length : buffer.cap;
+  const ring: T[] = [];
+  ring.length = size;
+  elements.forEach((value, offset) => {
+    const position = head + offset;
+    ring[position < size ? position : position - size] = value;
+  });
+  return new VecDeque(ring, head, elements.length, buffer);
+}
+
+/** Whether the deque's elements take no room. */
+export function zeroSized<T>(deque: VecDeque<T>): boolean {
+  return deque.buffer !== undefined && zeroSizedBuffer(deque.buffer);
+}
+
+/** `index`, at most twice round the ring, brought into it. */
+export function wrap<T>(deque: VecDeque<T>, index: number): number {
+  return index >= deque.ring.length ? index - deque.ring.length : index;
+}
+
+/** `wrap_sub`: `index` moved back `amount` round the ring. */
+export function wrapSub<T>(deque: VecDeque<T>, index: number, amount: number): number {
+  const moved = index - amount;
+  return moved < 0 ? moved + deque.ring.length : moved;
+}
+
+/** Where the element `index` from the front is in the ring. */
+export function slot<T>(deque: VecDeque<T>, index: number): number {
+  return zeroSized(deque) ? index : wrap(deque, deque.head + index);
+}
+
+/** The element in the slot `position`, which holds one. */
+export function held<T>(deque: VecDeque<T>, position: number): T {
+  const value = deque.ring[position];
+  if (hasElement(deque.ring, position, value)) return value;
+  throw new Error("rydshift: a deque's element is missing");
+}
+
+/** The element `index` from the front, which there is. */
+export function element<T>(deque: VecDeque<T>, index: number): T {
+  return held(deque, slot(deque, index));
+}
+
+/** The elements, front to back. */
+export function elements<T>(deque: VecDeque<T>): T[] {
+  return Array.from({ length: deque.len }, (_slot, index) => element(deque, index));
+}
+
+/** `wrap_copy`: `length` elements from the slot `source` on to the slot `destination` on, both
+ * wrapping round the ring, as a move of overlapping places moves them. */
+export function wrapCopy<T>(deque: VecDeque<T>, source: number, destination: number, length: number): undefined {
+  if (zeroSized(deque) || source === destination || length === 0) return undefined;
+  const taken = Array.from({ length }, (_slot, offset) => held(deque, wrap(deque, source + offset)));
+  taken.forEach((value, offset) => {
+    deque.ring[wrap(deque, destination + offset)] = value;
+  });
+  return undefined;
+}
+
+/** `copy`: `length` slots from `source` on to `destination` on, none wrapping. */
+export function copySlots<T>(deque: VecDeque<T>, source: number, destination: number, length: number): undefined {
+  if (source === destination || length === 0) return undefined;
+  const taken = Array.from({ length }, (_slot, offset) => held(deque, source + offset));
+  taken.forEach((value, offset) => {
+    deque.ring[destination + offset] = value;
+  });
+  return undefined;
+}
+
+/** The ring brought to the deque's capacity, where it is known, or to `needed` slots at least where
+ * it is not, then its elements moved as Rust's `handle_capacity_increase` moves them. */
+function capacityIncreased<T>(deque: VecDeque<T>, oldCapacity: number, needed: number): undefined {
+  if (zeroSized(deque)) return undefined;
+  const size = deque.buffer === undefined ? Math.max(needed, deque.ring.length * 2, 4) : deque.buffer.cap;
+  if (size <= deque.ring.length) return undefined;
+  deque.ring.length = size;
+  if (deque.head <= oldCapacity - deque.len) return undefined;
+  const headLength = oldCapacity - deque.head;
+  const tailLength = deque.len - headLength;
+  if (headLength > tailLength && size - oldCapacity >= tailLength) {
+    copySlots(deque, 0, oldCapacity, tailLength);
+  } else {
+    const newHead = size - headLength;
+    copySlots(deque, deque.head, newHead, headLength);
+    deque.head = newHead;
   }
+  return undefined;
+}
+
+/** Whether the deque holds as many elements as it has room for. */
+function isFull<T>(deque: VecDeque<T>): boolean {
+  return zeroSized(deque) ? BigInt(deque.len) === USIZE_MAX : deque.len === deque.ring.length;
+}
+
+/** `grow`: the buffer grown as `RawVec::grow_one` grows a full one. */
+export function grow<T>(deque: VecDeque<T>): undefined {
+  const oldCapacity = deque.ring.length;
+  if (deque.buffer !== undefined) growBufferByOne(deque.buffer, deque.len);
+  return capacityIncreased(deque, oldCapacity, deque.len + 1);
 }
 
 /** `VecDeque::new`, which grows by `layout`, where the code that made it handed one. */
 export function newVecDeque<T>(layout?: SortLayout): VecDeque<T> {
-  return new VecDeque(made([], layout, 0));
+  return ringOf<T>([], 0, layout === undefined ? undefined : madeBuffer(layout, 0));
 }
 
 /** `with_capacity`: room as a vector's, laid out as `layout` says. */
 export function withCapacity<T>(capacity: Count, layout: SortLayout | undefined): VecDeque<T> {
-  if (layout !== undefined) room(exactCount(capacity), layout.size);
-  return new VecDeque(made([], layout, capacity));
+  return ringOf<T>([], 0, layout === undefined ? undefined : madeBuffer(layout, capacity));
+}
+
+/** Room for `additional` more by `grown`, where the deque has less: zero-sized elements always
+ * have it. */
+function reserved<T>(deque: VecDeque<T>, additional: Count, grown: (buffer: Buffer) => undefined): undefined {
+  if (zeroSized(deque) || BigInt(deque.len) + exactCount(additional) <= BigInt(deque.ring.length)) return undefined;
+  const oldCapacity = deque.ring.length;
+  if (deque.buffer !== undefined) grown(deque.buffer);
+  return capacityIncreased(deque, oldCapacity, deque.len + Number(exactCount(additional)));
 }
 
 /** `reserve`: its length and what is asked for must fit a `usize`, then room as a vector's. */
 export function reserve<T>(deque: VecDeque<T>, additional: Count, layout: SortLayout | undefined): undefined {
-  reserveRing(deque.values.length, additional, layout, stdLocations().collections.vecDequeReserve);
-  return reserved(deque.values, additional);
+  reserveRing(deque.len, additional, layout, stdLocations().collections.vecDequeReserve);
+  return reserved(deque, additional, (buffer) => reserveBuffer(buffer, deque.len, additional));
 }
 
 /** `reserve_exact`: as `reserve`, grown to exactly the room asked for. */
@@ -129,73 +241,130 @@ export function shrinkTo<T>(deque: VecDeque<T>, minimum: number): undefined {
 /**
  * `From` of a vector, whose buffer the deque takes, of an array, which has room for exactly what
  * it holds, and `FromIterator` of anything else: a vector's own `IntoIter` and a deque's become
- * the deque in the buffer they hold, and any other iterator is gathered as a vector is.
+ * the deque in the buffer they hold, from where what they have left begins, and any other
+ * iterator is gathered as a vector is.
  */
 export function from<T>(values: Iterable<T>, layout?: SortLayout, dropValue?: (value: T) => void): VecDeque<T> {
-  if (Array.isArray(values)) return new VecDeque(layoutOf(values) === undefined ? made(values, layout) : values);
-  if (values instanceof ArrayIter) {
-    const buffer = values.direct ? values.buffer : values.dequeBuffer;
-    if (buffer !== undefined) return new VecDeque(made(values.takeRest(), buffer.layout, buffer.cap));
+  if (Array.isArray(values)) {
+    return ringOf(values, 0, bufferOf(layoutOf(values) === undefined ? made(values, layout) : values));
   }
-  if (values instanceof Iter) return new VecDeque(collectVec(values, dropValue, layout));
-  return new VecDeque(made(Array.from(values), layout));
+  if (values instanceof ArrayIter) {
+    if (values.direct && values.buffer !== undefined) {
+      const head = values.front;
+      return ringOf(values.takeRest(), head, values.buffer);
+    }
+    if (values.dequeBuffer !== undefined) {
+      const consumed = values.front;
+      const buffer = values.dequeBuffer;
+      const deque = ringOf(values.takeRest(), 0, buffer);
+      if (zeroSized(deque)) {
+        deque.zeroHead = zeroWrapAdd(values.dequeHead, BigInt(consumed));
+        return deque;
+      }
+      const size = deque.ring.length;
+      return ringOf(elements(deque), size === 0 ? 0 : (Number(values.dequeHead) + consumed) % size, buffer);
+    }
+  }
+  if (values instanceof Iter) {
+    const vector = collectVec(values, dropValue, layout);
+    return ringOf(vector, 0, bufferOf(vector));
+  }
+  const gathered = made(Array.from(values), layout);
+  return ringOf(gathered, 0, bufferOf(gathered));
 }
 
-/** `into_iter`: an iterator that holds the deque's buffer, which a deque collected from it keeps. */
+/** `into_iter`: an iterator that holds the deque's buffer and where its elements begin, which a
+ * deque collected from it keeps. */
 export function intoIter<T>(deque: VecDeque<T>, dropValue?: (value: T) => void): ArrayIter<T> {
-  const iterator = of(deque.values.splice(0), dropValue);
-  iterator.dequeBuffer = bufferOf(deque.values);
+  const iterator = of(elements(deque), dropValue);
+  iterator.dequeBuffer = deque.buffer === undefined ? undefined : { layout: deque.buffer.layout, cap: deque.buffer.cap };
+  iterator.dequeHead = zeroSized(deque) ? deque.zeroHead : BigInt(deque.head);
+  forget(deque);
   return iterator;
 }
 
-/** `Vec::from` of the deque: its elements, in its buffer. */
+/** `Vec::from` of the deque: its elements, made contiguous, in its buffer. */
 export function intoVec<T>(deque: VecDeque<T>): T[] {
-  return moved(deque.values, deque.values.splice(0));
+  const vector = elements(deque);
+  if (deque.buffer !== undefined) made(vector, deque.buffer.layout, deque.buffer.cap);
+  forget(deque);
+  return vector;
+}
+
+/** Forgets every element without dropping one, for what moved them elsewhere; the buffer stays. */
+export function forget<T>(deque: VecDeque<T>): undefined {
+  const size = zeroSized(deque) ? 0 : deque.ring.length;
+  deque.ring = [];
+  deque.ring.length = size;
+  deque.head = 0;
+  deque.zeroHead = 0n;
+  deque.len = 0;
+  return undefined;
 }
 
 /** `capacity`: its buffer's, `usize::MAX` for zero-sized elements. */
 export function capacityVecDeque<T>(deque: VecDeque<T>): number {
-  return capacity(deque.values);
+  if (deque.buffer === undefined) return bufferCapacity([]);
+  return zeroSized(deque) ? 2 ** 64 : deque.buffer.cap;
 }
 
-export function shrinkToFit<T>(deque: VecDeque<T>): undefined {
-  return shrunk(deque.values, 0);
+/** `wrap_add` and `wrap_sub` of zero-sized elements, in Rust's capacity of `usize::MAX`. */
+export function zeroWrapAdd(index: bigint, amount: bigint): bigint {
+  const moved = BigInt.asUintN(64, index + amount);
+  return moved >= USIZE_MAX ? moved - USIZE_MAX : moved;
 }
 
-export function shrinkTo<T>(deque: VecDeque<T>, minimum: number): undefined {
-  return shrunk(deque.values, minimum);
-}
-
-export function iterMutValue<T>(deque: VecDeque<T>): ArrayIter<T> {
-  return iter(deque);
-}
-
-export function at<T>(self: VecDeque<T>, index: number): T | null {
-  const value = self.values[index];
-  return hasElement(self.values, index, value) ? value : null;
+export function zeroWrapSub(index: bigint, amount: bigint): bigint {
+  return zeroWrapAdd(BigInt.asUintN(64, index - amount), USIZE_MAX);
 }
 
 export function pushBack<T>(self: VecDeque<T>, value: T): undefined {
-  grownByOne(self.values);
-  self.values.push(value);
+  if (isFull(self)) grow(self);
+  if (zeroSized(self)) self.ring.push(value);
+  else self.ring[slot(self, self.len)] = value;
+  self.len += 1;
+  return undefined;
 }
 
 export function pushFront<T>(self: VecDeque<T>, value: T): undefined {
-  grownByOne(self.values);
-  self.values.unshift(value);
+  if (isFull(self)) grow(self);
+  if (zeroSized(self)) {
+    self.zeroHead = zeroWrapSub(self.zeroHead, 1n);
+    self.ring.unshift(value);
+  } else {
+    self.head = wrapSub(self, self.head, 1);
+    self.ring[self.head] = value;
+  }
+  self.len += 1;
+  return undefined;
 }
 
 export function popBack<T>(self: VecDeque<T>): Option<T> {
-  if (self.values.length === 0) return null;
-  const value = indexVecDeque(self, self.values.length - 1);
-  self.values.length -= 1;
+  if (self.len === 0) return null;
+  self.len -= 1;
+  if (zeroSized(self)) {
+    const value = held(self, self.ring.length - 1);
+    self.ring.pop();
+    return some(value);
+  }
+  const position = slot(self, self.len);
+  const value = held(self, position);
+  delete self.ring[position];
   return some(value);
 }
 
 export function popFront<T>(self: VecDeque<T>): Option<T> {
-  if (self.values.length === 0) return null;
-  const value = indexVecDeque(self, 0);
-  self.values.splice(0, 1);
+  if (self.len === 0) return null;
+  self.len -= 1;
+  if (zeroSized(self)) {
+    self.zeroHead = zeroWrapAdd(self.zeroHead, 1n);
+    const value = held(self, 0);
+    self.ring.shift();
+    return some(value);
+  }
+  const value = held(self, self.head);
+  delete self.ring[self.head];
+  self.head = wrap(self, self.head + 1);
   return some(value);
 }
 
@@ -204,110 +373,111 @@ export function front<T>(self: VecDeque<T>): Option<T> {
 }
 
 export function back<T>(self: VecDeque<T>): Option<T> {
-  return get(self, self.values.length - 1);
+  return self.len === 0 ? null : get(self, self.len - 1);
 }
 
 export function get<T>(self: VecDeque<T>, index: number): Option<T> {
-  return index < 0 || index >= self.values.length
-    ? null
-    : some(indexVecDeque(self, index));
+  return index < 0 || index >= self.len ? null : some(element(self, index));
+}
+
+/** The place of the element `index` from the front, which there is. */
+export function place<T>(self: VecDeque<T>, index: number): Ref<T> {
+  return ref(() => element(self, index), (value: T) => {
+    self.ring[slot(self, index)] = value;
+  });
+}
+
+export function getMut<T>(self: VecDeque<T>, index: number): Option<Ref<T>> {
+  return index < 0 || index >= self.len ? null : some(place(self, index));
+}
+
+export function frontMut<T>(self: VecDeque<T>): Option<Ref<T>> {
+  return getMut(self, 0);
+}
+
+export function backMut<T>(self: VecDeque<T>): Option<Ref<T>> {
+  return self.len === 0 ? null : getMut(self, self.len - 1);
 }
 
 /** The element at `index`, an exact `usize` the program may hold past 2^53, which no deque reaches. */
 export function indexVecDeque<T>(self: VecDeque<T>, index: number | bigint, at?: Location): T {
   const position = Number(index);
-  const value = self.values[position];
-  if (hasElement(self.values, position, value)) return value;
+  if (position >= 0 && position < self.len) return element(self, position);
   return panic("out of bounds access", LITERAL, "report", at);
 }
 
 /** The element at `index` as a place to write, which panics where there is none. */
 export function indexMutVecDeque<T>(self: VecDeque<T>, index: number | bigint, at?: Location): Ref<T> {
   indexVecDeque(self, index, at);
-  const position = Number(index);
-  return ref(
-    () => indexVecDeque(self, position),
-    (value: T) => {
-      self.values[position] = value;
-    },
-  );
+  return place(self, Number(index));
 }
 
 export function len<T>(self: VecDeque<T>): number {
-  return self.values.length;
+  return self.len;
 }
 
 export function isEmpty<T>(self: VecDeque<T>): boolean {
-  return self.values.length === 0;
+  return self.len === 0;
 }
 
 export function iter<T>(self: VecDeque<T>): ArrayIter<T> {
-  return of(self.values);
+  return new DequeIter(elements(self), firstLength(self, 0, self.len), "Iter");
 }
 
 export function iterMut<T>(self: VecDeque<T>): ArrayIter<Ref<T>> {
-  return of(
-    self.values.map((_value, index) =>
-      ref(() => indexVecDeque(self, index), (value) => {
-        self.values[index] = value;
-      })
-    ),
-  );
+  const places = Array.from({ length: self.len }, (_slot, index) => place(self, index));
+  return new DequeIter(places, firstLength(self, 0, self.len), "IterMut");
 }
 
-export function rotateLeft<T>(self: VecDeque<T>, middle: number): undefined {
-  if (middle > self.values.length) {
-    panic(`assertion failed: n <= self.len()`, LITERAL, "report", stdLocations().collections.vecDequeRotateLeft);
+/** `iter_mut` of a deque of objects, which are changed where they are. */
+export function iterMutValue<T>(deque: VecDeque<T>): ArrayIter<T> {
+  return new DequeIter(elements(deque), firstLength(deque, 0, deque.len), "IterMut");
+}
+
+/** `slice_ranges`: where the elements `start..end` are in the ring, before its end and from its
+ * start. */
+function sliceRanges<T>(deque: VecDeque<T>, start: number, end: number): [[number, number], [number, number]] {
+  const length = end - start;
+  if (length === 0) return [[0, 0], [0, 0]];
+  if (zeroSized(deque)) {
+    const headLength = USIZE_MAX - zeroWrapAdd(deque.zeroHead, BigInt(start));
+    if (BigInt(length) <= headLength) return [[start, end], [0, 0]];
+    const split = start + Number(headLength);
+    return [[start, split], [split, end]];
   }
-  self.values.push(...self.values.splice(0, middle));
+  const wrappedStart = slot(deque, start);
+  const headLength = deque.ring.length - wrappedStart;
+  if (headLength >= length) return [[wrappedStart, wrappedStart + length], [0, 0]];
+  return [[wrappedStart, deque.ring.length], [0, length - headLength]];
 }
 
-export function rotateRight<T>(self: VecDeque<T>, middle: number): undefined {
-  if (middle > self.values.length) {
-    panic(`assertion failed: n <= self.len()`, LITERAL, "report", stdLocations().collections.vecDequeRotateRight);
-  }
-  rotateLeft(self, self.values.length - middle);
+/** How many of the elements `start..end` are before the ring's end: where a deque's iterator of
+ * them splits. */
+function firstLength<T>(deque: VecDeque<T>, start: number, end: number): number {
+  const [front] = sliceRanges(deque, start, end);
+  return front[1] - front[0];
 }
 
-export function makeContiguous<T>(self: VecDeque<T>): SliceMut<T> {
-  return new SliceMut(self.values, 0, self.values.length);
+/** `as_slices`: the elements before the ring's end, then those from its start. */
+export function asSlices<T>(self: VecDeque<T>): [SliceMut<T>, SliceMut<T>] {
+  const [front, back] = sliceRanges(self, 0, self.len);
+  return [new SliceMut(self.ring, front[0], front[1]), new SliceMut(self.ring, back[0], back[1])];
 }
 
-export function contains<T>(self: VecDeque<T>, value: T, eq: PartialEq<T>): boolean {
-  return self.values.some((candidate) => eq.eq(candidate, value, stdLocations().collections.vecDequeContainsElement));
+/** `as_mut_slices`: the same slices, written where they are. */
+export function asMutSlices<T>(self: VecDeque<T>): [SliceMut<T>, SliceMut<T>] {
+  return asSlices(self);
 }
 
-export function clear<T>(self: VecDeque<T>, dropValue?: (value: T) => void): undefined {
-  truncate(self, 0, dropValue);
+/** `range` and `range_mut`: the elements at the positions `bounds` names, which must be in it. */
+export function range<T>(self: VecDeque<T>, bounds: RangeBounds<number>): ArrayIter<T> {
+  const [start, end] = sliceRange(bounds, self.len, stdLocations().collections.vecDequeSliceRanges);
+  const elementsIn = Array.from({ length: end - start }, (_slot, offset) => element(self, start + offset));
+  return new DequeIter(elementsIn, firstLength(self, start, end), "Iter");
 }
 
-export function truncate<T>(self: VecDeque<T>, length: number, dropValue?: (value: T) => void): undefined {
-  if (length >= self.values.length) return undefined;
-  const removed = self.values.splice(Math.max(0, length));
-  if (dropValue !== undefined) for (const value of removed) dropValue(value);
-}
-
-/**
- * Rust's: the values kept are swapped toward the front past the first one rejected, and the
- * rejected ones are dropped together once every value is tested. A panic of `predicate` leaves
- * the deque as the swaps have left it.
- */
-export function retain<T>(self: VecDeque<T>, predicate: (value: T) => boolean, dropValue?: (value: T) => void): undefined {
-  const values = self.values;
-  let kept = 0;
-  let current = 0;
-  while (current < values.length) {
-    const keep = predicate(checked(values, current));
-    current += 1;
-    if (!keep) break;
-    kept += 1;
-  }
-  for (; current < values.length; current += 1) {
-    if (!predicate(checked(values, current))) continue;
-    const moved = checked(values, current);
-    values[current] = checked(values, kept);
-    values[kept] = moved;
-    kept += 1;
-  }
-  for (const rejected of values.splice(kept)) dropValue?.(rejected);
+export function rangeMut<T>(self: VecDeque<T>, bounds: RangeBounds<number>): ArrayIter<Ref<T>> {
+  const [start, end] = sliceRange(bounds, self.len, stdLocations().collections.vecDequeSliceRanges);
+  const places = Array.from({ length: end - start }, (_slot, offset) => place(self, start + offset));
+  return new DequeIter(places, firstLength(self, start, end), "IterMut");
 }

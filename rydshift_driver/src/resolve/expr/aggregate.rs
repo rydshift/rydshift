@@ -10,7 +10,7 @@ use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::std_item::collection::CollectionFunction;
 use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::std_item::{StdItem, StdType};
-use rydshift_ir::types::ArrayLength;
+use rydshift_ir::types::{ArrayLength, ComputedLength};
 
 use super::super::body::BodyResolver;
 use super::super::paths::{is_transparent_wrapper, std_path};
@@ -121,7 +121,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     })),
                     _ => count
                         .try_to_target_usize(self.resolver.tcx)
-                        .map(ArrayLength::Constant),
+                        .map(ArrayLength::Constant)
+                        .or_else(|| {
+                            // A count generic code computes, under `generic_const_exprs`.
+                            self.resolver
+                                .const_expression(*count, span)
+                                .map(|expression| {
+                                    ArrayLength::Computed(ComputedLength {
+                                        expression: Box::new(expression),
+                                        key: count.to_string(),
+                                    })
+                                })
+                        }),
                 };
                 match length {
                     Some(length) => {

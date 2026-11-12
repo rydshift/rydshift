@@ -6,7 +6,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 
 use super::super::TsCodegen;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn clone_call(

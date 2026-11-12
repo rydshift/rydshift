@@ -219,17 +219,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             if !self.resolver.is_user(principal.def_id)
                 && !iterating(principal.def_id)
-                && !matches!(
-                    StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),
-                    Some(
-                        StdTrait::Error
-                            | StdTrait::Fmt(_)
-                            | StdTrait::Future
-                            | StdTrait::Any
-                            | StdTrait::Hasher
-                            | StdTrait::IoWrite
-                    )
-                )
+                && !StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id))
+                    .is_some_and(standard_object)
             {
                 self.resolver.error(
                     span,
@@ -247,17 +238,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
         if !self.resolver.is_user(principal.def_id) {
             if iterating(principal.def_id)
-                || matches!(
-                    StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),
-                    Some(
-                        StdTrait::Error
-                            | StdTrait::Fmt(_)
-                            | StdTrait::Future
-                            | StdTrait::Any
-                            | StdTrait::Hasher
-                            | StdTrait::IoWrite
-                    )
-                )
+                || StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id))
+                    .is_some_and(standard_object)
             {
                 let selected = principal.with_self_ty(self.resolver.tcx, concrete);
                 let proof = self.selected_proof(selected, span);

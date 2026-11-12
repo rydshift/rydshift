@@ -9,7 +9,8 @@ use rydshift_ir::symbol::SpanId;
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
-use super::super::super::runtime::ordering::{CmpRelation, TraitMethod};
+use super::super::super::runtime::ordering::CmpRelation;
+use super::super::super::runtime::trait_records::TraitMethod;
 use super::ComparisonCall;
 
 impl<'a> TsCodegen<'_, 'a> {

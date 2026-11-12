@@ -2,7 +2,7 @@
 
 use oxc_ast::ast::TSType;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use super::super::runtime::records::AssertKind;
 use super::super::{TsCodegen, runtime::RuntimeType};
@@ -274,6 +274,9 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::CharTryFromError, _) => {
                 self.runtime_type(RuntimeType::CharTryFromError)
             }
+            Type::Std(StdType::TryFromSliceError, _) => {
+                self.runtime_type(RuntimeType::TryFromSliceError)
+            }
             Type::Std(StdType::Duration, _) => self.runtime_type(RuntimeType::Duration),
             Type::Std(StdType::ExitCode, _) => js.ty_number(),
             Type::Std(StdType::ParseFloatError, _) => {
@@ -282,6 +285,8 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::ParseBoolError, _) => self.runtime_type(RuntimeType::ParseBoolError),
             Type::Std(StdType::AccessError, _) => self.runtime_type(RuntimeType::AccessError),
             Type::Std(StdType::ParseCharError, _) => self.runtime_type(RuntimeType::ParseCharError),
+            Type::Std(StdType::DecodeUtf16Error, _) => self.runtime_type(RuntimeType::DecodeUtf16Error),
+            Type::Std(StdType::Utf8Chunk, _) => self.runtime_type(RuntimeType::Utf8Chunk),
             Type::Std(StdType::Ordering, _) => self.runtime_type(RuntimeType::Ordering),
             Type::Std(StdType::Alignment, _) => self.runtime_type(RuntimeType::Alignment),
             Type::Std(StdType::AssertKind, _) => js.ty_union(vec![

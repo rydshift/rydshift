@@ -195,57 +195,6 @@ export const eqIgnoreAsciiCase = (left: string, right: string): boolean =>
   left.replace(/[A-Z]/g, (character) => character.toLowerCase()) ===
     right.replace(/[A-Z]/g, (character) => character.toLowerCase());
 
-export function matches(
-  value: string,
-  pattern: StrPattern,
-): UncountedIter<string> {
-  if (typeof pattern === "string" && [...pattern].length !== 1) {
-    if (pattern === "") {
-      return uncounted(new Array([...value].length + 1).fill(""));
-    }
-    const found: string[] = [];
-    let offset = 0;
-    while (offset <= value.length) {
-      const index = value.indexOf(pattern, offset);
-      if (index < 0) break;
-      found.push(pattern);
-      offset = index + pattern.length;
-    }
-    return uncounted(found);
-  }
-  return uncounted(
-    ranges(value).filter((entry) => matchesCharacter(entry[1], pattern)).map((
-      entry,
-    ) => entry[1]),
-  );
-}
-
-export function matchIndices(
-  value: string,
-  pattern: StrPattern,
-): UncountedIter<[number, string]> {
-  if (typeof pattern === "string" && [...pattern].length !== 1) {
-    if (pattern === "") {
-      const boundaries = ranges(value).map<[number, string]>((
-        [index, character],
-      ) => [index + textLength(character), ""]);
-      return uncounted([[0, ""], ...boundaries]);
-    }
-    const found: Array<[number, string]> = [];
-    let offset = 0;
-    while (offset <= value.length) {
-      const index = value.indexOf(pattern, offset);
-      if (index < 0) break;
-      found.push([byteIndexFromUtf16(value, index), pattern]);
-      offset = index + pattern.length;
-    }
-    return uncounted(found);
-  }
-  return uncounted(
-    ranges(value).filter((entry) => matchesCharacter(entry[1], pattern)),
-  );
-}
-
 export function splitOnce(
   value: string,
   pattern: StrPattern,
@@ -308,5 +257,3 @@ export const pushStr = (value: string, suffix: string): string =>
 
 export const push = (value: string, character: string): string =>
   value + character;
-
-export * from "./mutation.ts";

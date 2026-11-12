@@ -71,6 +71,23 @@ pub fn collection_member(operation: CollectionOperation) -> &'static str {
         CollectionOperation::PeekMut => "peekMut",
         CollectionOperation::IntoSortedVec => "intoSortedVec",
         CollectionOperation::IntoVec => "intoVec",
+        CollectionOperation::AsSlices => "asSlices",
+        CollectionOperation::AsMutSlices => "asMutSlices",
+        CollectionOperation::Swap => "swap",
+        CollectionOperation::SwapRemoveFront => "swapRemoveFront",
+        CollectionOperation::SwapRemoveBack => "swapRemoveBack",
+        CollectionOperation::FrontMut => "frontMut",
+        CollectionOperation::BackMut => "backMut",
+        CollectionOperation::RangeMut => "rangeMut",
+        CollectionOperation::RetainMut => "retainMut",
+        CollectionOperation::Resize => "resize",
+        CollectionOperation::ResizeWith => "resizeWith",
+        CollectionOperation::BinarySearch => "binarySearch",
+        CollectionOperation::BinarySearchBy => "binarySearchBy",
+        CollectionOperation::BinarySearchByKey => "binarySearchByKey",
+        CollectionOperation::PartitionPoint => "partitionPoint",
+        CollectionOperation::PopFrontIf => "popFrontIf",
+        CollectionOperation::PopBackIf => "popBackIf",
     }
 }
 
@@ -83,6 +100,7 @@ pub enum ValueMember {
     ValuesMut,
     IterMut,
     Retain,
+    RangeMut,
 }
 
 impl ValueMember {
@@ -93,6 +111,7 @@ impl ValueMember {
             Self::ValuesMut => "valuesMutValue",
             Self::IterMut => "iterMutValue",
             Self::Retain => "retainValue",
+            Self::RangeMut => "range",
         }
     }
 }

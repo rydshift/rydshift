@@ -18,6 +18,7 @@ import {
   shrinkTo,
   tryReserve,
 } from "../raw/table.ts";
+import type { Count } from "../../../vec/capacity.ts";
 import { EMPTY } from "../raw/group.ts";
 import type { Located, Pair, Rehash, Store } from "./store.ts";
 

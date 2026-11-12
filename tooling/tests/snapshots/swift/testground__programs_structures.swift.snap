@@ -2546,7 +2546,7 @@ extension crate {
 
         public static func tokenizer() throws(RydshiftMirror.Panic) -> () {
             let environment: RydshiftMirror.HashMap<RydshiftMirror.Str, Swift.Int64, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<RydshiftMirror.Str, Swift.Int64, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(RydshiftMirror.Str("apples"), (12 as Swift.Int64)), (RydshiftMirror.Str("boxes"), (4 as Swift.Int64)), (RydshiftMirror.Str("tax"), (3 as Swift.Int64))], .positional), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                return RydshiftMirror.RandomState()
+                return try RydshiftMirror.RandomState.Default.`default`()
             }, RydshiftMirror.Str.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.self, RydshiftMirror.RandomState.BuildHasher.self, (24 as Swift.Int), RydshiftMirror.TableGroup.wide)
             block: for source: RydshiftMirror.Str in [RydshiftMirror.Str("2 + 3 * 4"), RydshiftMirror.Str("(2 + 3) * 4"), RydshiftMirror.Str("apples / boxes + tax"), RydshiftMirror.Str("-apples + boxes * 5"), RydshiftMirror.Str("missing + 1"), RydshiftMirror.Str("8 / (3 - 3)"), RydshiftMirror.Str("1 +"), RydshiftMirror.Str("2 3"), RydshiftMirror.Str("1 @ 2"), RydshiftMirror.Str("(1 2")] {
                 do {

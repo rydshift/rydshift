@@ -9,8 +9,9 @@ import { collectBTreeMap, collectBTreeSet, collectHashMap, collectVec } from "..
 import { of as iterOf } from "../src/iter/sources.ts";
 import { from as fromBinaryHeap, intoSortedVec as intoSortedVecBinaryHeap } from "../src/collections/binary-heap/binary-heap.ts";
 import { append as appendBTreeMap } from "../src/collections/btree-map/append.ts";
-import { clear as clearBTreeMap, extend as extendBTreeMap, insert as insertBTreeMap, insertUndropped as insertUndroppedBTreeMap, isEmpty as isEmptyBTreeMap, iter as iterBTreeMap, newBTreeMap, range as rangeBTreeMap, remove as removeBTreeMap, splitOff as splitOffBTreeMap } from "../src/collections/btree-map/btree-map.ts";
+import { clear as clearBTreeMap, extend as extendBTreeMap, insert as insertBTreeMap, insertUndropped as insertUndroppedBTreeMap, isEmpty as isEmptyBTreeMap, iter as iterBTreeMap, newBTreeMap, remove as removeBTreeMap, splitOff as splitOffBTreeMap } from "../src/collections/btree-map/btree-map.ts";
 import { DebugBTreeMap } from "../src/collections/btree-map/records.ts";
+import { range as rangeBTreeMap } from "../src/collections/btree-map/range.ts";
 import { from as fromBTreeMap } from "../src/collections/btree-map/building.ts";
 import { append as appendBTreeSet, extend as extendBTreeSet, from as fromBTreeSet, isEmpty as isEmptyBTreeSet, iter as iterBTreeSet, newBTreeSet, splitOff as splitOffBTreeSet } from "../src/collections/btree-set/btree-set.ts";
 import { borrowMut as borrowMutRefCell, borrowRefCell, dropBorrowRef, dropBorrowRefMut, newCell, newRefCell, replaceCell } from "../src/cell/cell.ts";
@@ -21,7 +22,9 @@ import { WIDE } from "../src/collections/hash-map/raw/group.ts";
 import { BuildHasherRandomState, DefaultRandomState, type RandomState } from "../src/hash/random.ts";
 import { extend as extendHashSet, newHashSet, union as unionHashSet } from "../src/collections/hash-set/hash-set.ts";
 import { clone as cloneRc, newRc, ptrEq as ptrEqRc, strongCountRc } from "../src/rc/rc.ts";
-import { drain as drainVecDeque, from as fromVecDeque, retain as retainVecDeque, pushBack as pushBackVecDeque, pushFront as pushFrontVecDeque, rotateLeft as rotateLeftVecDeque, rotateRight as rotateRightVecDeque } from "../src/collections/vec-deque/vec-deque.ts";
+import { from as fromVecDeque, pushBack as pushBackVecDeque, pushFront as pushFrontVecDeque } from "../src/collections/vec-deque/vec-deque.ts";
+import { drain as drainVecDeque } from "../src/collections/vec-deque/drain.ts";
+import { retain as retainVecDeque, rotateLeft as rotateLeftVecDeque, rotateRight as rotateRightVecDeque } from "../src/collections/vec-deque/moves.ts";
 import { writeI32 as writeI32Hasher } from "../src/hash/hash.ts";
 import { UNREAD_IDENTITY } from "./layouts.ts";
 
@@ -360,7 +363,7 @@ describe("a deque's retain, as Rust's", () => {
       events.push(`test ${value}`);
       return value % 2 === 0;
     }, (value) => events.push(`drop ${value}`));
-    expect([...deque.values]).toEqual([0, 2]);
+    expect([...deque]).toEqual([0, 2]);
     expect(events).toEqual(["test 0", "test 1", "test 2", "test 3", "drop 1", "drop 3"]);
   });
   it("is left as the swaps left it when the predicate panics", () => {
@@ -369,6 +372,6 @@ describe("a deque's retain, as Rust's", () => {
       if (value === 3) throw new Error("panicked");
       return value % 2 === 0;
     })).toThrow("panicked");
-    expect([...deque.values]).toEqual([0, 2, 1, 3, 4]);
+    expect([...deque]).toEqual([0, 2, 1, 3, 4]);
   });
 });

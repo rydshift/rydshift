@@ -16,8 +16,10 @@ use super::super::runtime::javascript::{
 };
 use super::super::runtime::scalars::CharMethod;
 use super::super::runtime::vec::VecMethod;
-use super::super::runtime::{FloatMethod, RuntimeValue};
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::methods::FloatMethod;
 use super::super::types::{is_bigint, is_hybrid};
+use crate::calls::once::once_namespace;
 use crate::decisions::IntegerHolding;
 use crate::decisions::Single;
 use crate::runtime::collection_method::collection_member;
@@ -74,6 +76,10 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let value = match self.non_zero_try_cast(value, from, to, span) {
+            Ok(made) => return made,
+            Err(value) => value,
+        };
+        let value = match self.array_try_cast(value, from, to, span) {
             Ok(made) => return made,
             Err(value) => value,
         };

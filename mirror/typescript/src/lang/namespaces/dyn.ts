@@ -19,3 +19,11 @@ export {
   unwrapRc,
   wrapped,
 } from "../dyn.ts";
+export {
+  objectDeref,
+  objectDerefMut,
+  objectIndex,
+  objectIndexMut,
+  objectPartialEq,
+  objectPartialOrd,
+} from "../dyn-records.ts";

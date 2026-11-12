@@ -2,6 +2,7 @@
 
 mod calls;
 pub mod dynamic;
+mod iterated;
 mod iterators;
 mod standard;
 

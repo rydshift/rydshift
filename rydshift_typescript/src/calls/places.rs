@@ -14,7 +14,7 @@ use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::cells::{CellMember, GuardMember, PeekMutMember};
 use super::super::runtime::javascript::RcField;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::records::RecordParameter;
 use super::string_objects::STRING_TEXT;
 use crate::index_number;
@@ -242,6 +242,12 @@ fn standard_target(ty: &Type, objects: bool) -> Option<(Held, Type)> {
         return None;
     };
     let first = || held.first().cloned();
+    // A pin is the pointer it pins, which dereferences as that pointer does.
+    if *std_type == StdType::Pin {
+        return held
+            .first()
+            .and_then(|pinned| standard_target(pinned, objects));
+    }
     if *std_type == StdType::String && objects {
         return Some((Held::Field(STRING_TEXT), Type::Str));
     }

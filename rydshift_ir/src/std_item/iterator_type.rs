@@ -43,6 +43,9 @@ pub enum StdIterator {
     /// A tree's range of a set, and the pieces a search of a string finds.
     BTreeSetRange,
     StrPieces,
+    /// The runs a predicate splits a slice into, shared or mutable.
+    SlicePieces,
+    SlicePiecesMut,
     HashSetDifference,
     HashSetIntersection,
     HashSetUnion,
@@ -95,6 +98,8 @@ pub enum Owner {
     Result,
     VecDeque,
     BinaryHeap,
+    BTreeSet,
+    HashSet,
 }
 
 /// What lends its elements to a borrowing iterator.
@@ -113,6 +118,14 @@ pub enum Lender {
     /// each changed in place.
     ChunksMut,
     CharEscapeDebug,
+    /// What an option, a result and a deque lend mutably, a map's pairs with their values lent
+    /// mutably, its values, and a B-tree map's range of them.
+    OptionMut,
+    ResultMut,
+    VecDequeMut,
+    MapMut,
+    MapValuesMut,
+    BTreeMapRangeMut,
 }
 
 /// What a part an iterator's `Clone` clones is.
@@ -283,6 +296,8 @@ impl StdIterator {
             | Self::HashDrain
             | Self::BTreeSetRange
             | Self::StrPieces
+            | Self::SlicePieces
+            | Self::SlicePiecesMut
             | Self::HashSetDifference
             | Self::HashSetIntersection
             | Self::HashSetUnion
@@ -339,6 +354,7 @@ impl StdIterator {
             | Self::HashDrain
             | Self::BTreeSetRange
             | Self::StrPieces
+            | Self::SlicePiecesMut
             | Self::HashSetDifference
             | Self::HashSetIntersection
             | Self::HashSetUnion
@@ -375,6 +391,8 @@ pub enum NamedTypes {
     SourceAndOutput,
     /// What the iterator it adapts gives, and the state a scan keeps.
     SourceAndState,
+    /// What it holds and steps through: the reader of `bytes`, `lines` and `split`.
+    Held,
 }
 
 impl NamedTypes {
@@ -382,7 +400,7 @@ impl NamedTypes {
     pub fn count(self) -> usize {
         match self {
             Self::Item => 0,
-            Self::Source => 1,
+            Self::Source | Self::Held => 1,
             Self::SourceAndOutput | Self::SourceAndState => 2,
         }
     }

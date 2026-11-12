@@ -883,10 +883,10 @@ extension crate {
             }
             let key: crate.programs_types.UserKey = crate.programs_types.UserKey(tenant: RydshiftMirror.RustString(RydshiftMirror.Str("acme")), id: (7 as Swift.UInt32))
             let users: RydshiftMirror.HashMap<crate.programs_types.UserKey, RydshiftMirror.Str, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<crate.programs_types.UserKey, RydshiftMirror.Str, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(try crate.programs_types.impl42.clone(key, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_types.rs", line: (265 as Swift.UInt32), column: (37 as Swift.UInt32))), RydshiftMirror.Str("Ada"))], .sequential), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                return RydshiftMirror.RandomState()
+                return try RydshiftMirror.RandomState.Default.`default`()
             }, crate.programs_types.impl45.self, RydshiftMirror.EqPartialEq<crate.programs_types.impl47>.self, RydshiftMirror.RandomState.BuildHasher.self, (48 as Swift.Int), RydshiftMirror.TableGroup.wide)
             let keys: RydshiftMirror.HashSet<crate.programs_types.UserKey, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<crate.programs_types.UserKey, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([try crate.programs_types.impl42.clone(key, at: RydshiftMirror.Location(file: "tooling/testground/src/programs_types.rs", line: (267 as Swift.UInt32), column: (13 as Swift.UInt32))), crate.programs_types.UserKey(tenant: RydshiftMirror.RustString(RydshiftMirror.Str("acme")), id: (8 as Swift.UInt32))], .sequential), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                return RydshiftMirror.RandomState()
+                return try RydshiftMirror.RandomState.Default.`default`()
             }, crate.programs_types.impl45.self, RydshiftMirror.EqPartialEq<crate.programs_types.impl47>.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide)
             do {
                 var value_24: RydshiftMirror.Arguments

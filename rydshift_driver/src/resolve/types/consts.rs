@@ -72,7 +72,11 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// An abstract const argument as the operation over its const parameters rustc retained.
-    fn const_expression(&self, constant: ty::Const<'tcx>, span: Span) -> Option<Expression> {
+    pub(in crate::resolve) fn const_expression(
+        &self,
+        constant: ty::Const<'tcx>,
+        span: Span,
+    ) -> Option<Expression> {
         if let ty::ConstKind::Alias(_, alias) = constant.kind() {
             let ty::AliasConstKind::Anon { def_id } = alias.kind else {
                 return None;
@@ -80,8 +84,17 @@ impl<'tcx> Resolver<'tcx> {
             let local = def_id.as_local()?;
             let (thir, root) = self.tcx.thir_body(local).ok()?;
             let thir = thir.borrow();
-            let _owner = self.enter(def_id);
-            let mut body = BodyResolver::new(self, &thir, def_id);
+            // The constant is computed in the function it is written in, which is handed what it
+            // reads of layouts and bounds: it has no generics of its own. One a type names is
+            // its own body.
+            let enclosing = self.tcx.typeck_root_def_id(def_id);
+            let item = if self.tcx.def_kind(enclosing).is_fn_like() {
+                enclosing
+            } else {
+                def_id
+            };
+            let _owner = self.enter(item);
+            let mut body = BodyResolver::new(self, &thir, item);
             return Some(body.expr(root));
         }
         let ty::ConstKind::Expr(expression) = constant.kind() else {

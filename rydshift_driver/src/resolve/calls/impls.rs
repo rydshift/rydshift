@@ -10,7 +10,6 @@ use rydshift_ir::std_item::cmp::CmpFunction;
 use rydshift_ir::std_item::fmt::{BuilderMethod, DebugBuilder, FmtFunction, FmtTrait};
 use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::std_item::hint::HintFunction;
-use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
@@ -79,7 +78,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             StdItem::CollectionMethod(call) => {
                 self.collection_method_impls(call, generic_args, site, span)
             }
-            StdItem::Duration(_) => Vec::new(),
+            StdItem::Duration(_) | StdItem::Net(_) => Vec::new(),
             StdItem::Io(_) => self.call_proofs(def_id, generic_args, span),
             StdItem::Cell(function) => self.cell_impls(function, generic_args, span),
             StdItem::Char(
@@ -149,31 +148,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | CmpFunction::DiscriminantValue,
             ) => self.call_proofs(def_id, generic_args, span),
             StdItem::Hint(HintFunction::BlackBox | HintFunction::SpinLoop) => Vec::new(),
-            // These take nothing but their operands, and a record to order a key by.
-            // `max_by_key` and `min_by_key` compare the keys by `PartialOrd::lt`.
-            // A `Cow` owns by the `ToOwned` of what it borrows.
-            StdItem::Library(LibraryFunction::CowIntoOwned | LibraryFunction::CowToMut) => {
-                generic_args
-                    .types()
-                    .next()
-                    .map(|borrowed| self.prove(StdTrait::ToOwned, borrowed, &[], span))
-                    .into_iter()
-                    .collect()
-            }
-            // `Bound::cloned` clones what its bound borrows.
-            StdItem::Library(LibraryFunction::BoundCloned) => generic_args
-                .types()
-                .next()
-                .map(|value| self.prove(StdTrait::Clone, value, &[], span))
-                .into_iter()
-                .collect(),
-            StdItem::Library(function) => generic_args
-                .types()
-                .nth(2)
-                .filter(|_| function.orders_by_key())
-                .map(|key| self.prove(StdTrait::PartialOrd, key, &[], span))
-                .into_iter()
-                .collect(),
+            StdItem::Library(function) => self.library_impls(function, generic_args, span),
             // `Argument::new_debug<T: Debug>(&T)`: the bound is on `T`, which a
             // coercion to a trait object can hide behind the argument type.
             StdItem::Fmt(FmtFunction::ArgumentNew(_)) => {

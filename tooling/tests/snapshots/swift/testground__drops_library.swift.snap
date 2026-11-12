@@ -1944,7 +1944,7 @@ extension crate {
                                 let hash_set: RydshiftMirror.HashSet<crate.kit.Loud, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<crate.kit.Loud, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([crate.kit.Loud(RydshiftMirror.Str("hash set same"))], .sequential).dropping({ (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
                                     try crate.kit.Loud._drop(dropped)
                                 }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                                    return RydshiftMirror.RandomState()
+                                    return try RydshiftMirror.RandomState.Default.`default`()
                                 }, crate.kit.impl3.self, RydshiftMirror.EqPartialEq<crate.kit.impl6>.self, RydshiftMirror.RandomState.BuildHasher.self, (16 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<crate.kit.Loud, ()>(key: { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
                                     try crate.kit.Loud._drop(dropped)
                                 }, value: nil), nil)

@@ -164,21 +164,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .into_boxed_slice();
             }
             (StdTraitMethodName::FromIterator, None) => proof.nested = Box::new([]),
-            (StdTraitMethodName::From, Some((kind, collection))) => {
-                proof.nested = self
-                    .collection_impls(CollectionFunction::From(kind), collection, span)
-                    .into_boxed_slice();
-            }
-            // `Into` is the `From` it holds.
-            (StdTraitMethodName::Into, Some((kind, collection))) => {
-                let nested =
-                    self.collection_impls(CollectionFunction::From(kind), collection, span);
-                for from in &mut proof.nested {
-                    if from.trait_ref.trait_id == TraitId::Std(StdTrait::From) {
-                        from.nested = nested.clone().into_boxed_slice();
-                    }
-                }
-            }
             (
                 StdTraitMethodName::From
                 | StdTraitMethodName::Into

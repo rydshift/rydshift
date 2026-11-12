@@ -11,9 +11,9 @@ use super::super::super::TsCodegen;
 use super::super::super::items::substitutions::substitute_trait_type;
 use super::super::super::js::Param as JsParam;
 use super::super::super::names::value_case;
-use super::super::super::runtime::dynamic::DynField;
+use super::super::super::runtime::dynamic::{DynField, DynRecord};
 use super::super::super::runtime::iterator::{IterMethod, IteratorRecordMethod};
-use super::super::super::runtime::ordering::TraitMethod;
+use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::{RuntimeType, RuntimeValue};
 
@@ -94,6 +94,124 @@ impl<'a> TsCodegen<'_, 'a> {
                 None
             }
         }
+    }
+
+    /// `{ method }` of a view or of `ToString` of a trait object, borrowed mutably where `lent`:
+    /// the object's own, through the record its vtable holds, handed the object's data.
+    fn forwarding_unary(
+        &self,
+        bound: &Proof,
+        method: TraitMethod,
+        lent: bool,
+        steps: &[TraitId],
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let js = &self.js;
+        let object = RecordParameter::Value.as_str();
+        // A vtable spreads its own trait's record, and holds a supertrait's by name.
+        let mut holder = js.member(js.ident(object), DynField::Vtable.as_str());
+        if let Some(step) = steps.last() {
+            holder = js.member(holder, &self.vtable_member(*step, span)?);
+        }
+        let called = js.call(
+            js.member(holder, method.as_str()),
+            [js.member(js.ident(object), DynField::Data.as_str())],
+        );
+        let borrowed = Type::Reference {
+            mutable: lent,
+            pointee: Box::new(bound.trait_ref.self_ty.clone()),
+        };
+        Some(js.object([(
+            method.as_str().to_string(),
+            js.arrow_expr(
+                vec![JsParam {
+                    name: object.to_string(),
+                    ty: Some(self.compile_type(&borrowed)),
+                    optional: false,
+                }],
+                called,
+            ),
+        )]))
+    }
+
+    /// `{ method }` of a compound assignment of a trait object: the object's own, through the
+    /// record its vtable holds, handed the object's data and the right side.
+    fn forwarding_assign(
+        &self,
+        bound: &Proof,
+        method: TraitMethod,
+        steps: &[TraitId],
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let js = &self.js;
+        let object = RecordParameter::Left.as_str();
+        let right = RecordParameter::Right.as_str();
+        let mut holder = js.member(js.ident(object), DynField::Vtable.as_str());
+        if let Some(step) = steps.last() {
+            holder = js.member(holder, &self.vtable_member(*step, span)?);
+        }
+        let called = js.call(
+            js.member(holder, method.as_str()),
+            [js.member(js.ident(object), DynField::Data.as_str()), js.ident(right)],
+        );
+        let target = Type::Reference {
+            mutable: true,
+            pointee: Box::new(bound.trait_ref.self_ty.clone()),
+        };
+        let Some(operand) = bound.trait_ref.arguments.first() else {
+            self.error(span, "rydshift: a compound assignment's object without its right side's type");
+            return None;
+        };
+        Some(js.object([(
+            method.as_str().to_string(),
+            js.arrow_expr(
+                vec![
+                    JsParam {
+                        name: object.to_string(),
+                        ty: Some(self.compile_type(&target)),
+                        optional: false,
+                    },
+                    JsParam {
+                        name: right.to_string(),
+                        ty: Some(self.compile_type(operand)),
+                        optional: false,
+                    },
+                ],
+                called,
+            ),
+        )]))
+    }
+
+    /// `function` of the runtime's `Dyn` made of where the object's vtable holds the record of
+    /// `bound`: each method the object's own, borrowed mutably where `lent`.
+    fn forwarding_object(
+        &self,
+        bound: &Proof,
+        function: DynRecord,
+        lent: bool,
+        steps: &[TraitId],
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let js = &self.js;
+        let object = RecordParameter::Value.as_str();
+        // A vtable spreads its own trait's record, and holds a supertrait's by name.
+        let mut holder = js.member(js.ident(object), DynField::Vtable.as_str());
+        if let Some(step) = steps.last() {
+            holder = js.member(holder, &self.vtable_member(*step, span)?);
+        }
+        let borrowed = Type::Reference {
+            mutable: lent,
+            pointee: Box::new(bound.trait_ref.self_ty.clone()),
+        };
+        let held = js.arrow_expr(
+            vec![JsParam {
+                name: object.to_string(),
+                ty: Some(self.compile_type(&borrowed)),
+                optional: false,
+            }],
+            holder,
+        );
+        Some(js.call(self.runtime_member(RuntimeValue::Dyn, function.as_str()), [held]))
     }
 
     /// `{ poll }` for a future that is a trait object: the object's own, through its vtable.

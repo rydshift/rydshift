@@ -1,0 +1,64 @@
+//! What a coercion names: the impl a trait object's vtable is made of, and the function a worker
+//! runs where a function becomes a value.
+
+use super::proofs::{proof_symbols, proofs_symbols};
+use super::shapes::type_symbols;
+use super::{References, expression_symbols};
+use crate::call::TraitId;
+use crate::coercion::CoercionKind;
+use crate::host::web::workers::{WorkerFunction, WorkerRuns};
+
+/// A value made a trait object names the impl its vtable is made of.
+pub(super) fn coercion_symbols(kind: &CoercionKind, symbols: &mut dyn References) {
+    match kind {
+        CoercionKind::TraitObject {
+            trait_id,
+            proof,
+            owned,
+            ..
+        } => {
+            if let TraitId::User(symbol) = trait_id {
+                symbols.symbol(*symbol);
+            }
+            proof_symbols(proof, symbols);
+            if let Some(owned) = owned {
+                type_symbols(owned, symbols);
+            }
+        }
+        CoercionKind::TraitObjectUpcast { proof }
+        | CoercionKind::IntoIterator { proof }
+        | CoercionKind::RangeBounds { proof } => {
+            proof_symbols(proof, symbols);
+        }
+        CoercionKind::ReifyFunctionPointer { worker }
+        | CoercionKind::ClosureFunctionPointer { worker } => {
+            if let Some(worker) = worker {
+                worker_symbols(worker, symbols);
+            }
+        }
+        CoercionKind::Unsize
+        | CoercionKind::UnsafeFunctionPointer
+        | CoercionKind::FunctionTraitObject { .. } => {}
+    }
+}
+
+/// What a worker function's entries name: the records its messages' collections keep, and at
+/// each instance, what it runs and what the enclosing function is handed.
+pub fn worker_symbols(worker: &WorkerFunction, symbols: &mut dyn References) {
+    for entry in worker.entries() {
+        proofs_symbols(&entry.proofs, symbols);
+    }
+    if let WorkerFunction::Instances(instances) = worker {
+        for instance in &instances.instances {
+            match &instance.runs {
+                WorkerRuns::Function(runs) => {
+                    expression_symbols(runs, symbols);
+                }
+                // The enclosing function is not called: only what its call hands is written.
+                WorkerRuns::Closure { enclosing } => {
+                    proofs_symbols(&enclosing.proofs, symbols);
+                }
+            }
+        }
+    }
+}

@@ -47,7 +47,9 @@ use rydshift_ir::island::home::has_island_functions;
 use rydshift_ir::island::select::Export;
 use rydshift_ir::item::Item;
 use rydshift_ir::layout::IdentityEntry;
-use rydshift_ir::link::{Failure, ItemKey, ItemPath, Library, PortableNeed, PortableTemplate};
+use rydshift_ir::link::{
+    Failure, ItemKey, ItemPath, Library, PortableNeed, PortableTemplate, PortableType,
+};
 use rydshift_ir::need::Need;
 use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::symbol::{CrateKey, ModuleId, PanicLocation, SpanId, SymbolId, SymbolTable};
@@ -281,19 +283,7 @@ impl<'tcx> Resolver<'tcx> {
     /// stay in that crate's island: only code set aside there reads, builds or matches its
     /// fields. Whether it was reported.
     pub fn reject_linked_fields(&self, def_id: DefId, span: Span) -> bool {
-        let Some(symbol) = self.linked_symbol(def_id) else {
-            return false;
-        };
-        let opaque = self
-            .linked_crates
-            .iter()
-            .flat_map(|linked| &linked.modules)
-            .flat_map(|module| &module.items)
-            .any(|item| {
-                matches!(item, Item::Adt(adt)
-                    if adt.symbol == symbol
-                        && matches!(adt.representation, Representation::Opaque(_)))
-            });
+        let opaque = self.linked_opaque(def_id);
         if opaque {
             self.error(
                 span,

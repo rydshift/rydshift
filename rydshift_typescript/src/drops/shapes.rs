@@ -105,10 +105,13 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::TryFromIntError
         | StdType::TryFromCharError
         | StdType::CharTryFromError
+        | StdType::TryFromSliceError
         | StdType::Duration
         | StdType::ParseFloatError
         | StdType::ParseBoolError
         | StdType::ParseCharError
+        | StdType::DecodeUtf16Error
+        | StdType::Utf8Chunk
         | StdType::FpCategory
         | StdType::Ordering
         | StdType::IoErrorKind

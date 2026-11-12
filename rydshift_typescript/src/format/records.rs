@@ -5,7 +5,7 @@ use oxc_span::SPAN;
 use rydshift_ir::TargetFamily;
 use rydshift_ir::call::{Proof, ProofSource, TraitId, TrustedCapability};
 use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
+use rydshift_ir::std_item::iterator_display::IteratorDisplay;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -16,9 +16,10 @@ use super::super::calls::string_objects::{Specialization, specializes_to_string}
 use super::super::js::Param as JsParam;
 use super::super::runtime::dynamic::DynRecord;
 use super::super::runtime::fmt::{WriterMethod, fmt_record};
-use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::vec::SortLayoutField;
-use super::super::runtime::{RuntimeType, RuntimeValue, StrMethod};
+use super::super::runtime::{RuntimeType, RuntimeValue};
+use super::super::runtime::methods::StrMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The function a formatting bound formats through: `$I32.Display.fmt`.
@@ -226,6 +227,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::ConstParamTy
                 | StdTrait::DerefPure
                 | StdTrait::AtomicPrimitive
+                | StdTrait::Termination
                 | StdTrait::Any
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
@@ -286,28 +288,18 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             return Some(self.runtime_member(RuntimeValue::ExitCode, record.as_str()));
         }
-        // The escapes of a `char` and of text write what they have left.
-        if formatting == FmtTrait::Display {
-            let escaped = ty.peel_references();
-            let escape = if matches!(
-                escaped,
-                Type::Std(
-                    StdType::Iterated(StdIterator::Borrowing(Lender::CharEscapeDebug)),
-                    _
-                )
-            ) {
-                Some(RuntimeValue::Char)
-            } else if matches!(
-                escaped,
-                Type::Std(StdType::Iterated(StdIterator::StrEscapeDebug), _)
-            ) {
-                Some(RuntimeValue::Str)
-            } else {
-                None
+        // The escapes of a `char`, of text and of bytes write what they have left.
+        if formatting == FmtTrait::Display
+            && let Type::Std(StdType::Iterated(kind), _) = ty.peel_references()
+            && let Some(display) = kind.display()
+        {
+            let (namespace, record) = match display {
+                IteratorDisplay::CharEscapeDebug => (RuntimeValue::Char, "DisplayEscapeDebug"),
+                IteratorDisplay::CharEscape => (RuntimeValue::Char, "DisplayCharEscape"),
+                IteratorDisplay::TextEscape => (RuntimeValue::Str, "DisplayTextEscape"),
+                IteratorDisplay::EscapeAscii => (RuntimeValue::Vec, "DisplayEscapeAscii"),
             };
-            if let Some(namespace) = escape {
-                return Some(self.runtime_member(namespace, ESCAPE_DISPLAY));
-            }
+            return Some(self.runtime_member(namespace, record));
         }
         // A discriminant's `Debug` names the integer it is, which generic code is handed alike.
         if matches!(ty.peel_references(), Type::Std(StdType::Discriminant, _))
@@ -354,9 +346,6 @@ impl<'a> TsCodegen<'_, 'a> {
         Some(self.runtime_member(namespace, fmt_record(formatting).as_str()))
     }
 }
-
-/// The `Display` record of a `char`'s or text's escape, in the `Char` or `Str` namespace.
-const ESCAPE_DISPLAY: &str = "DisplayEscapeDebug";
 
 /// The `Debug` records of the runtime's `ExitCode`, one for each way a target holds the status.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

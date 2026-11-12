@@ -3,7 +3,7 @@
 // slice of them and the standard streams.
 import { type Arguments, asStr } from "../fmt/arguments.ts";
 import type { VecDeque } from "../collections/vec-deque/vec-deque.ts";
-import { pushBack } from "../collections/vec-deque/vec-deque.ts";
+import { pushBack, reserve as reserveDeque } from "../collections/vec-deque/vec-deque.ts";
 import { DEFAULT_SPEC, FmtError, type FmtResult, Formatter, OK_UNIT, writeFmt as formatInto } from "../fmt/fmt.ts";
 import { STREAM_DID_NOT } from "../fmt/text.ts";
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
@@ -11,7 +11,7 @@ import { stdLocations } from "../lang/std-locations.ts";
 import type { Result } from "../result/index.ts";
 import { err, ok } from "../result/result.ts";
 import { extendFromSlice } from "../vec/basics.ts";
-import { arrayOf, type MutSlice, set, type Slice } from "../vec/indexing.ts";
+import { arrayOf, length, type MutSlice, set, type Slice } from "../vec/indexing.ts";
 import { SliceMut } from "../vec/slice-mut.ts";
 import type { Ref } from "../lang/ref.ts";
 import { IoError, kind, writeAllEof } from "./error.ts";
@@ -96,15 +96,22 @@ export const VecWrite: IoWriteRecord<number[]> = {
 	writeFmt: (writer, argumentsValue) => defaultWriteFmt(VecWrite, writer, argumentsValue),
 };
 
-/** `impl io::Write for VecDeque<u8>`: every byte pushed at the back, which never fails. */
+/** `impl io::Write for VecDeque<u8>`: as `Extend<&u8>` of a slice's iterator, room for every byte
+ * at once, then each pushed at the back, which never fails. */
+function extendBytes(writer: VecDeque<number>, bytes: Slice<number>): undefined {
+	reserveDeque(writer, length(bytes), undefined);
+	for (const byte of arrayOf(bytes)) pushBack(writer, byte);
+	return undefined;
+}
+
 export const VecDequeWrite: IoWriteRecord<VecDeque<number>> = {
 	write: (writer, bytes) => {
-		for (const byte of arrayOf(bytes)) pushBack(writer, byte);
-		return ok(bytes.length);
+		extendBytes(writer, bytes);
+		return ok(length(bytes));
 	},
 	flush: () => OK,
 	writeAll: (writer, bytes) => {
-		for (const byte of arrayOf(bytes)) pushBack(writer, byte);
+		extendBytes(writer, bytes);
 		return OK;
 	},
 	writeFmt: (writer, argumentsValue) => defaultWriteFmt(VecDequeWrite, writer, argumentsValue),

@@ -154,11 +154,14 @@ runtime_names! {
         TryRecvError => "TryRecvError",
         RecvTimeoutError => "RecvTimeoutError",
         ParseCharError => "ParseCharError",
+        DecodeUtf16Error => "DecodeUtf16Error",
+        Utf8Chunk => "Utf8Chunk",
         Never => "Never",
         TypeId => "TypeId",
         TryFromIntError => "TryFromIntError",
         TryFromCharError => "TryFromCharError",
         CharTryFromError => "CharTryFromError",
+        TryFromSliceError => "TryFromSliceError",
         Ordering => "Ordering",
         RangeFull => "RangeFull",
         FmtError => "FmtError",
@@ -261,11 +264,14 @@ runtime_names! {
         TryFromIntError => "TryFromIntError",
         TryFromCharError => "TryFromCharError",
         CharTryFromError => "CharTryFromError",
+        TryFromSliceError => "TryFromSliceError",
         Duration => "Duration",
         ParseFloatError => "ParseFloatError",
         ParseBoolError => "ParseBoolError",
         AccessError => "AccessError",
         ParseCharError => "ParseCharError",
+        DecodeUtf16Error => "DecodeUtf16Error",
+        Utf8Chunk => "Utf8Chunk",
         Formatter => "Formatter",
         DebugStruct => "DebugStruct",
         DebugTuple => "DebugTuple",
@@ -337,6 +343,11 @@ runtime_names! {
         TextIter => "TextIter",
         SpliceIter => "SpliceIter",
         FromFnIter => "FromFnIter",
+        OnceWith => "OnceWith",
+        RepeatWith => "RepeatWith",
+        EncodeUtf16 => "EncodeUtf16",
+        DecodeUtf16 => "DecodeUtf16",
+        Utf8Chunks => "Utf8Chunks",
         RepeatIter => "RepeatIter",
         RepeatNIter => "RepeatNIter",
         SuccessorsIter => "SuccessorsIter",
@@ -371,35 +382,6 @@ runtime_names! {
     }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum FutureMethod {
-    FromCoroutine,
-    Ready,
-    Record,
-    Noop,
-    FromWaker,
-    Waker,
-    Wake,
-    /// What drives a future to the promise a JavaScript caller gets.
-    Promise,
-    /// The caller's location of a `#[track_caller]` async body: the poll's resuming it.
-    Caller,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum DurationMethod {
-    FromSecs,
-    FromMillis,
-    AsSecs,
-    SubsecMillis,
-    AsMillis,
-    Sum,
-    /// A sum of options of durations, which ends at the first `None`.
-    SumSome,
-    /// A sum of results of durations, which ends at the first `Err`.
-    SumOk,
-}
-
 pub mod collection;
 pub mod collection_method;
 pub mod crossing;
@@ -414,106 +396,9 @@ pub mod library;
 pub mod locals;
 pub mod option_result;
 pub mod ordering;
+pub mod trait_records;
 pub mod poll;
 pub mod process;
 pub mod records;
 pub mod vec;
 
-/// A function of the `Str` namespace.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum StrMethod {
-    Contains,
-    Reserve,
-    /// The forms of a `String` held as an object (`RustString`), which keeps its capacity.
-    ReserveExact,
-    ShrinkToFit,
-    ShrinkTo,
-    Capacity,
-    New,
-    /// A `&mut str` of a `String` held as an object: its writes are the string's.
-    LentStr,
-    /// A `String` made from text, with room for exactly it.
-    From,
-    /// A `String` made from a `char`.
-    FromChar,
-    /// The byte vector a `String` hands its buffer to.
-    IntoBytes,
-    /// Text with each of an iterable's items appended.
-    Extend,
-    /// `String == str` and `str == String`, of a `String` held as an object.
-    PartialEqStr,
-    StrPartialEq,
-    /// A `Display` record without the `to_string` the standard library specializes its type's
-    /// by: a reference's, which writes through `Display`.
-    Unspecialized,
-    Trim,
-    IsEmpty,
-    StartsWith,
-    Len,
-    ToUppercase,
-    StripPrefix,
-    Push,
-    Chars,
-    PushStr,
-    Insert,
-    CharIndices,
-    /// `char_indices` for a crate whose `usize` is a bigint.
-    CharIndicesWide,
-    Bytes,
-    GetRange,
-    Find,
-    Rfind,
-    Split,
-    SplitWhitespace,
-    Lines,
-    TrimStart,
-    TrimEnd,
-    TrimMatches,
-    StripSuffix,
-    Replace,
-    ToLowercase,
-    EndsWith,
-    Repeat,
-    SplitOnce,
-    AsBytes,
-    ToAsciiUppercase,
-    ToAsciiLowercase,
-    EqIgnoreAsciiCase,
-    SliceRange,
-    SliceRangeMut,
-    Truncate,
-    Clear,
-    InsertStr,
-    Retain,
-    Remove,
-    Pop,
-    SplitOff,
-    DrainIterRange,
-    TrimStartMatches,
-    TrimEndMatches,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum MemMethod {
-    Swap,
-    SwapObjects,
-    Replace,
-    ReplaceObject,
-    ReplaceArray,
-    /// The forms for a reference to a type parameter, which is a `Ref` or an object in place.
-    SwapThrough,
-    ReplaceThrough,
-}
-
-/// A function of a floating-point namespace.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum FloatMethod {
-    FromStr,
-    /// An integer held as a `bigint` cast to the float.
-    FromBigInt,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum TupleMethod {
-    Copy,
-}

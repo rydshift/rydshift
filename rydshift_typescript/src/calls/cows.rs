@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::AdtField;
-use super::super::runtime::ordering::TraitRecordMember;
+use super::super::runtime::trait_records::TraitRecordMember;
 use super::super::types::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -83,6 +83,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(value) = self.operands(arguments).into_iter().next() else {
             return self.rejected(span, "rydshift: `Cow::from` without its value");
         };
+        self.cow_made(source, value)
+    }
+
+    /// `Cow::from` of `value`, of `source`: owned where it is a `String` or a vector, and
+    /// borrowed where it is what a `Cow` borrows.
+    pub(crate) fn cow_made(&self, source: &Type, value: JsExpression<'a>) -> JsExpression<'a> {
         let (variant, value) = if matches!(source, Type::Std(StdType::Vec | StdType::String, _)) {
             (TaggedVariant::CowOwned, value)
         } else {

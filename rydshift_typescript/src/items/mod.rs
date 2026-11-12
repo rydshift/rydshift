@@ -20,6 +20,7 @@ use std::collections::HashMap;
 use oxc_ast::ast::Statement;
 use rydshift_ir::body::Body;
 use rydshift_ir::call::TraitId;
+use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Code, Function, TypeAlias};
@@ -37,6 +38,13 @@ use super::names::{Positional, value_case};
 use super::runtime::RuntimeType;
 use super::types::held_as_runtime_hasher;
 use crate::decisions::Decided;
+
+/// What a generated function returns: its own body, or an expression written in it.
+#[derive(Clone, Copy)]
+enum FunctionBody<'e> {
+    Whole,
+    Returning(&'e Expression),
+}
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
     pub fn type_alias_declaration(&self, alias: &TypeAlias) -> Option<Statement<'a>> {
@@ -242,7 +250,20 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         located_callables: bool,
     ) -> JsFunction<'a> {
         self.within_item(function.symbol, || {
-            self.function_code(function, parent, located_callables)
+            self.function_code(function, parent, located_callables, FunctionBody::Whole)
+        })
+    }
+
+    /// `function` with its parameters bound as its declaration binds them, and `body` in place
+    /// of its body: what a closure written in it is generated within, apart from it.
+    pub(crate) fn function_returning(
+        &self,
+        function: &'ir Function,
+        parent: Option<&Generics>,
+        body: &Expression,
+    ) -> JsFunction<'a> {
+        self.within_item(function.symbol, || {
+            self.function_code(function, parent, true, FunctionBody::Returning(body))
         })
     }
 
@@ -251,6 +272,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         function: &'ir Function,
         parent: Option<&Generics>,
         located_callables: bool,
+        returned: FunctionBody<'_>,
     ) -> JsFunction<'a> {
         self.start_function_names();
         self.located_callable_parameters.set(located_callables);
@@ -376,8 +398,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         }
         params.extend(self.bind_codecs(function.symbol));
         params.extend(self.bind_parameter_glue(parent, &function.generics));
-        let body = self.bind_parameters(parameters, || {
-            self.expression_into(&function_body.value, &Dest::Return);
+        let body = self.bind_parameters(parameters, || match returned {
+            FunctionBody::Whole => self.expression_into(&function_body.value, &Dest::Return),
+            FunctionBody::Returning(value) => self.expression_into(value, &Dest::Return),
         });
         JsFunction {
             type_params: parent

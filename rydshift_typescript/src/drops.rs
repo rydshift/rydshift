@@ -101,6 +101,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::Table
                 | StdDrop::Cell
                 | StdDrop::RefCell
+                | StdDrop::Once
+                | StdDrop::Lazy
+                | StdDrop::Members(_)
                 | StdDrop::Ends
                 | StdDrop::Lock
                 | StdDrop::Poisoned

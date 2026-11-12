@@ -13,7 +13,7 @@ use super::super::format::StdCall;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::IteratorMethod;
-use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::records::RecordParameter;
 use super::std_trait_items::into_iterator_item;
 

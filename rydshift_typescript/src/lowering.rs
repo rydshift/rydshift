@@ -11,6 +11,8 @@ use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::std_item::num::{NumFunction, Numeric};
 use rydshift_ir::std_item::ops::OpsFunction;
+use rydshift_ir::std_item::library::LibraryFunction;
+use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::walk::module_expressions;
 use rydshift_ir::{Crate, Module};
@@ -106,7 +108,8 @@ fn through_program_record(value: &Expression) -> bool {
 /// Whether `callee` takes and gives every integer as the program holds it: an integer's own
 /// functions, a `NonZero`'s and the conversions between integers are the namespace of each type. A float's are
 /// the runtime's, and `to_bits` gives a `u64` the runtime holds. Room asked of a vector, a deque
-/// or a heap is checked exactly against what can be laid out, however large the count.
+/// or a heap is checked exactly against what can be laid out, however large the count. A seek
+/// takes and gives positions as the program holds them.
 fn takes_as_held(callee: StdCallee) -> bool {
     if let StdCallee::Item(StdItem::Vec(function)) = callee {
         return matches!(

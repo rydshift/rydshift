@@ -4,7 +4,7 @@
 use crate::generics::GenericParamId;
 use crate::std_item::StdType;
 
-use super::{Captures, Type};
+use super::{ArrayLength, Captures, Type};
 
 impl Type {
     /// The type parameters the type mentions, in the order it mentions them, after `found`.
@@ -169,10 +169,13 @@ impl Type {
             | StdType::TryFromIntError
             | StdType::TryFromCharError
             | StdType::CharTryFromError
+            | StdType::TryFromSliceError
             | StdType::Duration
             | StdType::ParseFloatError
             | StdType::ParseBoolError
             | StdType::ParseCharError
+            | StdType::DecodeUtf16Error
+            | StdType::Utf8Chunk
             | StdType::FpCategory
             | StdType::Ordering
             | StdType::TypeId

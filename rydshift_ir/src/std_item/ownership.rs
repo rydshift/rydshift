@@ -43,6 +43,7 @@ impl StdItem {
     pub fn drops(self) -> Drops {
         match self {
             Self::Cell(function) => Drops::unless(function.keeps_values()),
+            Self::Once(function) => Drops::unless(function.keeps_values()),
             Self::Cmp(function) => Drops::unless(function.keeps_values()),
             Self::Collection(function) => Drops::unless(function.keeps_values()),
             Self::Iter(function) => function.drops(),
@@ -67,6 +68,7 @@ impl StdItem {
             | Self::Io(_)
             | Self::Layout(_)
             | Self::Mem(_)
+            | Self::Net(_)
             | Self::Num(_)
             | Self::Ops(_)
             | Self::Panic(_)
@@ -313,6 +315,8 @@ impl IterFunction {
             | Self::Unzip
             | Self::Partition
             | Self::Once
+            | Self::OnceWith
+            | Self::RepeatWith
             | Self::Empty
             | Self::FromFn
             | Self::Successors

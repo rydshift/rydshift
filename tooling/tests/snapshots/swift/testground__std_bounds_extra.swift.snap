@@ -937,7 +937,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_26)
             }
             let hashed: RydshiftMirror.HashMap<RydshiftMirror.RustString, Swift.UInt8, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<RydshiftMirror.RustString, Swift.UInt8, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(RydshiftMirror.RustString(RydshiftMirror.Str("one")), (1 as Swift.UInt8))], .sequential), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
-                return RydshiftMirror.RandomState()
+                return try RydshiftMirror.RandomState.Default.`default`()
             }, RydshiftMirror.RustString.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide)
             let ordered: RydshiftMirror.BTreeMap<RydshiftMirror.RustString, Swift.UInt8> = try RydshiftMirror.BTreeMap<RydshiftMirror.RustString, Swift.UInt8>.gathered(RydshiftMirror.Elements([(RydshiftMirror.RustString(RydshiftMirror.Str("two")), (2 as Swift.UInt8))], .sequential), RydshiftMirror.RustString.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.self, RydshiftMirror.SortLayout(size: (32 as Swift.Int), copy: false, freeze: true))
             do {
@@ -994,7 +994,7 @@ extension crate {
             let allocated: RydshiftMirror.RustString = try RydshiftMirror.RustString.withCapacity((20 as Swift.UInt))
             try allocated.pushStr(RydshiftMirror.Str("abc"))
             let bytes: RydshiftMirror.Vec<Swift.UInt8> = try crate.std_bounds_extra.converted(allocated, RydshiftMirror.StringIntoVec.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt8>>.self)
-            let boxed_text: RydshiftMirror.Box<RydshiftMirror.Str> = try crate.std_bounds_extra.converted(RydshiftMirror.Str("box"), RydshiftMirror.BoxStrFromStr.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self, RydshiftMirror.NoGlue<RydshiftMirror.Box<RydshiftMirror.Str>>.self)
+            let boxed_text: RydshiftMirror.Box<RydshiftMirror.Str> = try crate.std_bounds_extra.converted(RydshiftMirror.Str("box"), RydshiftMirror.BoxOfText<RydshiftMirror.ReadStr>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self, RydshiftMirror.NoGlue<RydshiftMirror.Box<RydshiftMirror.Str>>.self)
             let boxed_value: RydshiftMirror.Box<Swift.UInt16> = try crate.std_bounds_extra.converted((9 as Swift.UInt16), RydshiftMirror.BoxFromValue<Swift.UInt16>.self, RydshiftMirror.NoGlue<Swift.UInt16>.self, RydshiftMirror.NoGlue<RydshiftMirror.Box<Swift.UInt16>>.self)
             do {
                 var value_10: RydshiftMirror.Arguments

@@ -40,8 +40,9 @@ pub(super) fn select_impl<'tcx>(
     let source = selection.select(&obligation).ok().flatten()?;
     Some(match source {
         ImplSource::UserDefined(data) => {
+            // The old solver leaves the impl's regions as variables, which are erased below.
             let arguments = infcx.deeply_resolve_ignoring_regions(data.args);
-            if arguments.has_infer() {
+            if arguments.has_non_region_infer() {
                 return None;
             }
             let arguments = tcx.erase_and_anonymize_regions(arguments);
@@ -237,6 +238,7 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
         StdTrait::DerefPure => lang.deref_pure_trait(),
         StdTrait::Freeze => lang.get(LangItem::Freeze),
         StdTrait::Tuple => lang.get(LangItem::Tuple),
+        StdTrait::Termination => lang.get(LangItem::Termination),
         StdTrait::Any => tcx.get_diagnostic_item(Symbol::intern("Any")),
         StdTrait::ToString => tcx.get_diagnostic_item(Symbol::intern("ToString")),
         StdTrait::BuildHasher => tcx.get_diagnostic_item(Symbol::intern("BuildHasher")),

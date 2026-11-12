@@ -9,10 +9,11 @@ use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
-use super::super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::vec::VecMethod;
-use super::super::super::runtime::{FutureMethod, RuntimeValue};
+use super::super::super::runtime::RuntimeValue;
+use super::super::super::runtime::methods::FutureMethod;
 use crate::decisions::{StringHolding, TsProgram};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -161,11 +162,13 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::PartialEqAdaptive
             | TraitRecordMember::Debug
             | TraitRecordMember::Deref
+            | TraitRecordMember::DerefMut
             | TraitRecordMember::Display
             | TraitRecordMember::Error
             | TraitRecordMember::FromStr
             | TraitRecordMember::Future
             | TraitRecordMember::Index
+            | TraitRecordMember::IndexMut
             | TraitRecordMember::Mul
             | TraitRecordMember::Neg
             | TraitRecordMember::Octal
@@ -174,7 +177,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::LowerHex
             | TraitRecordMember::UpperExp
             | TraitRecordMember::UpperHex
-            | TraitRecordMember::Pointer => return None,
+            | TraitRecordMember::Pointer
+            | TraitRecordMember::Termination => return None,
         };
         Some(js.object([(method.as_str().to_string(), js.arrow_expr(params, value))]))
     }
@@ -275,10 +279,13 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::TryRecvError, _) => RuntimeValue::TryRecvError,
         Type::Std(StdType::RecvTimeoutError, _) => RuntimeValue::RecvTimeoutError,
         Type::Std(StdType::ParseCharError, _) => RuntimeValue::ParseCharError,
+        Type::Std(StdType::DecodeUtf16Error, _) => RuntimeValue::DecodeUtf16Error,
+        Type::Std(StdType::Utf8Chunk, _) => RuntimeValue::Utf8Chunk,
         Type::Never => RuntimeValue::Never,
         Type::Std(StdType::TryFromIntError, _) => RuntimeValue::TryFromIntError,
         Type::Std(StdType::TryFromCharError, _) => RuntimeValue::TryFromCharError,
         Type::Std(StdType::CharTryFromError, _) => RuntimeValue::CharTryFromError,
+        Type::Std(StdType::TryFromSliceError, _) => RuntimeValue::TryFromSliceError,
         Type::Std(StdType::FmtError, _) => RuntimeValue::FmtError,
         Type::Std(StdType::PoisonError, _) => RuntimeValue::PoisonError,
         Type::Std(StdType::TryLockError, _) => RuntimeValue::TryLockError,

@@ -15,7 +15,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use super::super::TsCodegen;
 use super::super::index::FunctionDeclaration;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::HasherForwarding;
 
 /// The function of the runtime's `Hasher` namespace a method of `Hasher` is.

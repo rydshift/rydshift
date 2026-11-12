@@ -13,8 +13,9 @@ use super::super::TsCodegen;
 use super::super::expressions::properties::is_inert;
 use super::super::names::value_case;
 use super::super::runtime::methods::DiscriminantMember;
-use super::super::runtime::ordering::TraitMethod;
-use super::super::runtime::{MemMethod, RuntimeValue};
+use super::super::runtime::trait_records::TraitMethod;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::methods::MemMethod;
 use super::super::types::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {

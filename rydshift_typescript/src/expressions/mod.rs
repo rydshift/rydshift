@@ -2,6 +2,7 @@
 
 mod access;
 mod arguments;
+mod array_casts;
 mod calls;
 mod casts;
 mod closures;
@@ -35,7 +36,7 @@ use super::body::Dest;
 use super::calls::crossing::Narrowing;
 use super::runtime::RuntimeValue;
 use super::runtime::javascript::{ArrayMember, ReferenceField};
-use super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::runtime::vec::VecMethod;
 use crate::decisions::IntegerHolding;
 use crate::expressions::construction::binary::OperatorDispatch;

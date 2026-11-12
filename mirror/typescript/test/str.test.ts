@@ -14,7 +14,7 @@ describe("UTF-8 strings and chars", () => {
 	});
 
 	it("supports patterns and pure String mutation", () => {
-		expect([...Str.split("a,b,c", ",")]).toEqual(["a", "b", "c"]);
+		expect([...Str.split("a,b,c", ",", "str")]).toEqual(["a", "b", "c"]);
 		expect(Str.trimMatches("xyxyhelloxy", "xy")).toBe("hello");
 		expect(Str.remove("aéz", 1)).toEqual(["az", "é"]);
 		expect(Str.drain("aéz", 1, 3)).toEqual(["az", "é"]);

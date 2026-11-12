@@ -110,6 +110,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::Once
             | IterFunction::Empty
             | IterFunction::FromFn
+            | IterFunction::OnceWith
+            | IterFunction::RepeatWith
             | IterFunction::Successors
             | IterFunction::Repeat
             | IterFunction::NextIf
@@ -211,13 +213,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             if self.program_iterable(receiver) {
                 impls.push(self.prove(StdTrait::Iterator, receiver, &[], span));
-                // Whatever wraps the iterator steps it from the back and asks its length
-                // through these, where it has them.
-                for extension in [StdTrait::DoubleEndedIterator, StdTrait::ExactSizeIterator] {
-                    if self.implements(extension, receiver) {
-                        impls.push(self.prove(extension, receiver, &[], span));
-                    }
-                }
+                impls.extend(self.iterator_extensions(receiver, span));
             }
         }
         let ordered = match function {
@@ -301,6 +297,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::Once
             | IterFunction::Empty
             | IterFunction::FromFn
+            | IterFunction::OnceWith
+            | IterFunction::RepeatWith
             | IterFunction::Successors
             | IterFunction::Repeat
             | IterFunction::Cycle
@@ -358,6 +356,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     /// Whether a value of type `ty` is iterated through its own impls rather than as a type of
     /// the standard library's: a type of the program's, a type parameter, or an associated type
     /// generic code names.
+    /// The proofs of what wraps `iterator` steps it from the back and asks its length through,
+    /// where it has them.
+    fn iterator_extensions(&self, iterator: Ty<'tcx>, span: Span) -> Vec<Proof> {
+        [StdTrait::DoubleEndedIterator, StdTrait::ExactSizeIterator]
+            .into_iter()
+            .filter(|extension| self.implements(*extension, iterator))
+            .map(|extension| self.prove(extension, iterator, &[], span))
+            .collect()
+    }
+
     pub(super) fn program_iterable(&self, ty: Ty<'tcx>) -> bool {
         match ty.kind() {
             TyKind::Param(_) | TyKind::Alias(..) => true,

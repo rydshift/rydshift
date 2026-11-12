@@ -7,7 +7,7 @@ import type { Option } from "../option/index.ts";
 import type { Ref } from "../lang/ref.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import { cloneEach } from "../vec/element.ts";
-import { cloned, cloneShared } from "../lang/closure.ts";
+import { cloneShared } from "../lang/closure.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
 import {
@@ -69,7 +69,7 @@ function cloneArrayAt<T>(element: Clone<T> | undefined, site: Location | undefin
         : cloneEach(left, (value) => element.clone(value, site), iterator.dropValue);
       // A clone holds a buffer of what it holds, which a `collect` may reuse in place, but is
       // no vector's own `IntoIter`.
-      const made = new ArrayIter(values, iterator.dropValue, iterator.reading);
+      const made = iterator.remade(values);
       made.buffer = iterator.buffer;
       return made;
     },
@@ -96,17 +96,13 @@ export function cloneVecDequeArray<T>(element: Clone<T>): Clone<ArrayIter<T>> {
   return cloneArrayAt(element, stdLocations().iterators.clonedOptionClone);
 }
 
-/**
- * What is left of the pieces of a string, or of a tree's range: borrowed, and shared, with a clone
- * of the closure a search owns.
- */
+/** What is left of a tree's range: borrowed, and shared. */
 export function cloneUncounted<T>(): Clone<UncountedIter<T>> {
   return {
     clone: (iterator) =>
       new UncountedIter(
         iterator.values.slice(iterator.front, iterator.back).map((entry) => entry.value),
         iterator.dropValue,
-        iterator.pattern === undefined ? undefined : cloned(iterator.pattern),
       ),
   };
 }
@@ -133,17 +129,6 @@ export function cloneCrossedText<T, U>(): Clone<MapIter<T, U>> {
 /** A number-counted enumerator whose index is mapped into the program's representation. */
 export function cloneCrossedEnumerate<T, U>(source: Clone<Iter<T>>): Clone<MapIter<[number, T], U>> {
   return cloneMap(cloneEnumerate<T>(source), { clone: (mapper) => mapper });
-}
-
-/** An uncounted iterator whose pointer-sized item field is mapped into the program's representation. */
-export function cloneCrossedUncounted<T, U>(): Clone<MapIter<T, U>> {
-  const source: Clone<Iter<T>> = {
-    clone: (iterator) => {
-      if (!(iterator instanceof UncountedIter)) throw new TypeError("a crossed uncounted iterator lost its source");
-      return cloneUncounted<T>().clone(iterator);
-    },
-  };
-  return cloneMap(source, { clone: (mapper) => mapper });
 }
 
 /** An iterator of the program's, cloned by its own `Clone`. */

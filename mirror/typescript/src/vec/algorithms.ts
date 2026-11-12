@@ -4,10 +4,9 @@ import { LITERAL, panic, unwinding } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import { dropEach } from "./element.ts";
-import { type ArrayIter, Iter } from "../iter/iter.ts";
+import { Iter } from "../iter/iter.ts";
 import { extendFromSlice } from "./basics.ts";
 import { arrayOf, checked, length, set, type Slice } from "./indexing.ts";
-import { of } from "../iter/sources.ts";
 
 export function binarySearch<T>(
   values: Slice<T>,
@@ -129,35 +128,6 @@ export function rotateLeft<T>(values: Slice<T>, amount: number): undefined {
 export function rotateRight<T>(values: Slice<T>, amount: number): undefined {
   if (amount > length(values)) panic("assertion failed: k <= self.len()", LITERAL, "report", stdLocations().library.sliceRotateRight);
   if (length(values) !== 0) rotateLeft(values, length(values) - amount);
-}
-
-export function windows<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<T[]> {
-  if (size === 0) panic("window size must be non-zero", LITERAL, "report", at);
-  const result: T[][] = [];
-  for (let index = 0; index + size <= length(values); index += 1) {
-    result.push(arrayOf(values).slice(index, index + size));
-  }
-  return of(result);
-}
-
-export function chunks<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<T[]> {
-  if (size === 0) panic("chunk size must be non-zero", LITERAL, "report", at);
-  const result: T[][] = [];
-  const array = arrayOf(values);
-  for (let index = 0; index < array.length; index += size) {
-    result.push(array.slice(index, index + size));
-  }
-  return of(result);
-}
-
-export function chunksExact<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<Slice<T>> {
-  if (size === 0) panic("chunk size must be non-zero", LITERAL, "report", at);
-  const result: T[][] = [];
-  const array = arrayOf(values);
-  for (let index = 0; index + size <= array.length; index += size) {
-    result.push(array.slice(index, index + size));
-  }
-  return of<Slice<T>>(result);
 }
 
 /** Builds a vector by `fill`; a clone that panics drops what was built, in order. */

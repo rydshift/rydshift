@@ -4,6 +4,7 @@ mod iterator_types;
 mod objects;
 mod place_records;
 mod std_records;
+mod std_vtables;
 
 use oxc_ast::ast::{TSSignature, TSType};
 use rydshift_ir::call::TraitId;
@@ -20,7 +21,7 @@ use super::super::names::value_case;
 use super::super::naming::associated_bound_member;
 use super::super::runtime::dynamic::{AnyMember, DynDrop};
 use super::super::runtime::iterator::IteratorRecordMethod;
-use super::super::runtime::ordering::{IteratorSupertrait, TraitMethod, TraitRecordMember};
+use super::super::runtime::trait_records::{IteratorSupertrait, TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::{RuntimeType, RuntimeValue};
 use super::substitutions::{renamed, renamed_apart, substitute_trait_ref, substitute_trait_type};
@@ -119,6 +120,17 @@ impl<'a> TsCodegen<'_, 'a> {
             // Its record, spread and by name, its formatting records and its glue.
             TraitId::Std(StdTrait::Error) => Some(self.runtime_type(RuntimeType::ErrorVtable)),
             // Its record by name, of a writer it erases, and its glue.
+            TraitId::Std(StdTrait::FmtWrite) => Some(self.js.ty_intersection(vec![
+                self.js.ty_object(vec![(
+                    TraitRecordMember::FmtWrite.as_str().to_string(),
+                    self.runtime_type_with_arguments(
+                        RuntimeType::WriteRecord,
+                        vec![self.js.ty_unknown()],
+                    ),
+                    true,
+                )]),
+                self.js.ty_literal(vec![self.dyn_drop_signature()]),
+            ])),
             TraitId::Std(StdTrait::IoWrite) => Some(self.js.ty_intersection(vec![
                 self.js.ty_object(vec![(
                     TraitRecordMember::IoWrite.as_str().to_string(),
@@ -134,10 +146,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.ty_literal(vec![self.dyn_drop_signature()]),
             ])),
             // An object of auto traits alone is only dropped.
-            TraitId::Std(marker) if marker.is_marker() => {
+            TraitId::Std(held) if held.object_only_holds() => {
                 Some(self.js.ty_literal(vec![self.dyn_drop_signature()]))
             }
-            TraitId::Std(_) => None,
+            // A comparison's, a dereference's, an index's, a view's or `ToString`'s.
+            TraitId::Std(_) => self.std_object_vtable_type(object),
         }
     }
 

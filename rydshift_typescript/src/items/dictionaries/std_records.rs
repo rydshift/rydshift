@@ -15,7 +15,7 @@ use crate::js::Param as JsParam;
 use crate::runtime::RuntimeType;
 use crate::runtime::dynamic::AnyMember;
 use crate::runtime::iterator::IteratorRecordMethod;
-use crate::runtime::ordering::TraitMethod;
+use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::records::RecordParameter;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -69,6 +69,13 @@ impl<'a> TsCodegen<'_, 'a> {
             )]),
             // A conversion through a bound hands its location to an impl that tracks its caller
             // (`rydshift_ir::located::bound_hands_location`).
+            // The status the value ends the process with.
+            TraitId::Std(StdTrait::Termination) => self.unary_record(
+                TraitMethod::Report,
+                self_ty,
+                &Type::Std(StdType::ExitCode, Vec::new()),
+                false,
+            ),
             TraitId::Std(StdTrait::From) => self.unary_record(
                 TraitMethod::From,
                 bound.arguments.first().unwrap_or(self_ty),

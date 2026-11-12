@@ -12,7 +12,10 @@ pub enum CloneFunction {
     VecDequeArray,
     Uncounted,
     Text,
-    CrossedUncounted,
+    StrPieces,
+    StrMatchIndices,
+    StrMatchIndicesWide,
+    CrossedMatchIndices,
     CrossedText,
     CrossedEnumerate,
     Record,
@@ -98,7 +101,6 @@ impl CloneFunction {
             | Self::VecDequeArray
             | Self::Uncounted
             | Self::Text
-            | Self::CrossedUncounted
             | Self::CrossedText
             | Self::CrossedEnumerate
             | Self::Record
@@ -124,6 +126,8 @@ impl CloneFunction {
             | Self::Peekable
             | Self::Successors
             | Self::FromFn
+            | Self::OnceWith
+            | Self::RepeatWith
             | Self::Repeat
             | Self::RepeatN
             | Self::Copied => RuntimeValue::Iter,
@@ -144,7 +148,10 @@ impl CloneFunction {
             Self::VecDequeArray => "cloneVecDequeArray",
             Self::Uncounted => "cloneUncounted",
             Self::Text => "cloneText",
-            Self::CrossedUncounted => "cloneCrossedUncounted",
+            Self::StrPieces => "cloneStrPieces",
+            Self::StrMatchIndices => "cloneStrMatchIndices",
+            Self::StrMatchIndicesWide => "cloneStrMatchIndicesWide",
+            Self::CrossedMatchIndices => "cloneCrossedMatchIndices",
             Self::CrossedText => "cloneCrossedText",
             Self::CrossedEnumerate => "cloneCrossedEnumerate",
             Self::Record => "cloneRecord",
