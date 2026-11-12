@@ -9,6 +9,7 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use crate::calls::records::held::Counting;
 use crate::TsCodegen;
 use crate::calls::records::members::runtime_bound;
 use crate::drops::carries_associated_glue;
@@ -379,6 +380,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 record_name,
                 &mut properties,
             );
+        }
+
+        if let Some(counting) = Counting::of(trait_ref.trait_id) {
+            self.read_defaults(counting, &implementation.self_ty, record_name, &mut properties);
         }
 
         // An error has no source where its impl of `Error` does not give one.

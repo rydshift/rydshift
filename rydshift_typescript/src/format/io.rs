@@ -19,6 +19,31 @@ impl<'a> TsCodegen<'_, 'a> {
         mut values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        let io = |member: &str, handed: Vec<JsExpression<'a>>| {
+            self.js.call(self.runtime_member(RuntimeValue::Io, member), handed)
+        };
+        let record_of = |trait_id: StdTrait| {
+            impls
+                .iter()
+                .find(|proof| proof.trait_ref.trait_id == TraitId::Std(trait_id))
+                .and_then(|proof| self.runtime_record(proof, span))
+        };
+        // Whether the `&mut` of what a cursor or an adapter holds at `index` among its type's
+        // arguments is a place, as it is of what is no object.
+        let place_held = |held_by: StdType, index: usize| {
+            arguments
+                .first()
+                .and_then(|receiver| {
+                    if let Type::Std(std_type, held) = receiver.ty.peel_references()
+                        && *std_type == held_by
+                    {
+                        held.get(index)
+                    } else {
+                        None
+                    }
+                })
+                .is_some_and(|held| self.reference_is_boxed(held))
+        };
         let method = match function {
             IoFunction::Buffered(buffered) => {
                 return self.buffered_call(buffered, impls, arguments, values, span);

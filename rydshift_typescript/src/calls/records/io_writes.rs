@@ -12,7 +12,8 @@ use super::super::super::TsCodegen;
 use super::super::super::decisions::IntegerHolding;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::dynamic::DynField;
-use super::super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
+use super::super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
+use super::held::Counting;
 use super::super::super::runtime::{RuntimeType, RuntimeValue};
 
 /// A writer of the standard library whose record the runtime holds.
@@ -97,15 +98,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.trait_record(held, span);
         }
         let record = self.runtime_io_write_record(bound, span)?;
-        // The runtime counts in numbers, and a program that holds `usize` as a bigint reads its
-        // counts so.
-        Some(match self.program.integers {
-            IntegerHolding::Exact | IntegerHolding::Number => record,
-            IntegerHolding::Bigint => self.js.call(
-                self.runtime_member(RuntimeValue::Io, "wideWrites"),
-                [record],
-            ),
-        })
+        Some(self.held_record(Counting::Write, record))
     }
 
     /// The runtime's own record of `io::Write` for the writer `bound`, a proof of the standard

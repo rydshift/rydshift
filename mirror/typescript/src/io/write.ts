@@ -146,15 +146,38 @@ export const StdoutWrite: IoWriteRecord<unknown> = streamRecord(false);
 /** `io::Write` of standard error's handle and its lock. */
 export const StderrWrite: IoWriteRecord<unknown> = streamRecord(true);
 
-/** A record of the runtime's, its counts held as bigints, as a program that holds `usize` so reads them. */
-export function wideWrites<W>(record: IoWriteRecord<W>): IoWriteRecord<W, bigint> {
-	return {
-		write: (writer, bytes) => {
-			const written = record.write(writer, bytes);
-			return written.ok ? ok(BigInt(written.value)) : written;
-		},
-		flush: (writer) => record.flush(writer),
-		writeAll: (writer, bytes) => record.writeAll(writer, bytes),
-		writeFmt: (writer, argumentsValue) => record.writeFmt(writer, argumentsValue),
-	};
+/** `Write` of a cursor of a vector, or of a `&mut` of one: the bytes written at its place, the
+ * vector grown and padded with zeros up to the place first, as `vec_write_all` does. */
+export const CursorVecWrite: IoWriteRecord<Cursor<number[]>> = {
+	write(cursor, bytes) {
+		const written = cursorVecWriteAll(cursor, bytes);
+		return written.ok ? ok(bytes.length) : written;
+	},
+	flush: () => OK,
+	writeAll(cursor, bytes) {
+		const written = cursorVecWriteAll(cursor, bytes);
+		return written.ok ? OK : written;
+	},
+	writeFmt: (cursor, argumentsValue) => defaultWriteFmt(CursorVecWrite, cursor, argumentsValue),
+};
+
+const USIZE_LIMIT = BigInt(Number.MAX_SAFE_INTEGER);
+
+function cursorVecWriteAll(cursor: Cursor<number[]>, bytes: Slice<number>): Result<number, IoError> {
+	const vec = cursor.inner;
+	if (cursor.pos > USIZE_LIMIT) {
+		return err(new IoError({
+			tag: "SimpleMessage",
+			kind: "InvalidInput",
+			message: "cursor position exceeds maximum possible vector length",
+		}));
+	}
+	const pos = Number(cursor.pos);
+	const source = arrayOf(bytes);
+	const desired = pos + source.length;
+	if (desired > capacity(vec)) reserve(vec, desired - vec.length, undefined);
+	while (vec.length < pos) vec.push(0);
+	for (let index = 0; index < source.length; index += 1) vec[pos + index] = source[index] ?? 0;
+	cursor.pos += BigInt(source.length);
+	return ok(source.length);
 }

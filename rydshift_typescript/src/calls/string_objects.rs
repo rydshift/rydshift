@@ -29,6 +29,12 @@ impl<'a> TsCodegen<'_, 'a> {
         self.program.string_holding == StringHolding::Object
     }
 
+    /// The runtime's mark of how the program holds the text a read makes.
+    pub(crate) fn text_holding(&self) -> JsExpression<'a> {
+        let holding = if self.holds_string_objects() { "TEXT_OBJECTS" } else { "PLAIN_TEXT" };
+        self.runtime_member(RuntimeValue::Io, holding)
+    }
+
     /// Whether a value of `ty` is a string the program holds as an object: a `String`, or a
     /// shared reference to one, which is the string itself.
     pub(crate) fn string_object(&self, ty: &Type) -> bool {

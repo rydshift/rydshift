@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { Formatter, toString } from "../src/fmt/fmt.ts";
 import { Display, fromKind } from "../src/io/error.ts";
-import { defaultWriteAll, type IoWriteRecord, SliceWrite, VecWrite, wideWrites } from "../src/io/write.ts";
+import { defaultWriteAll, type IoWriteRecord, SliceWrite, VecWrite } from "../src/io/write.ts";
+import { wideWrites } from "../src/io/held.ts";
 import { ref } from "../src/lang/ref.ts";
 import type { MutSlice } from "../src/vec/indexing.ts";
 import { err, ok } from "../src/result/result.ts";
