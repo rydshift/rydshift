@@ -35,7 +35,6 @@ import {
   matchesCharacter,
   prefixLength,
   ranges,
-  rsplit,
   slice,
   splitInclusivePattern,
   splitPattern,
@@ -44,44 +43,6 @@ import {
   trimEndPattern,
   trimStartPattern,
 } from "./str.ts";
-
-export function splitWhitespace(value: string): UncountedIter<string> {
-  return uncounted(
-    splitPattern(value, isRustWhitespace).filter((piece) => piece !== ""),
-  );
-}
-
-export function splitAsciiWhitespace(value: string): UncountedIter<string> {
-  return uncounted(
-    splitPattern(value, isAsciiWhitespace).filter((piece) => piece !== ""),
-  );
-}
-
-export function splitTerminator(
-  value: string,
-  pattern: StrPattern,
-): UncountedIter<string> {
-  const pieces = splitPattern(value, pattern);
-  if (pieces.at(-1) === "") pieces.pop();
-  return uncounted(pieces);
-}
-
-export function rsplitTerminator(
-  value: string,
-  pattern: StrPattern,
-): UncountedIter<string> {
-  const pieces = [...rsplit(value, pattern)];
-  if (pieces[0] === "") pieces.shift();
-  return uncounted(pieces);
-}
-
-export function lines(value: string): UncountedIter<string> {
-  const lines = value.split("\n");
-  if (lines.at(-1) === "") lines.pop();
-  return uncounted(
-    lines.map((line) => line.endsWith("\r") ? line.slice(0, -1) : line),
-  );
-}
 
 export const trim = (value: string): string =>
   trimEndPattern(trimStartPattern(value, isRustWhitespace), isRustWhitespace);

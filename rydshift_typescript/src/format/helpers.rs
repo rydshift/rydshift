@@ -159,6 +159,8 @@ pub(super) fn wrapper_method(item: StdItem) -> bool {
         | StdItem::Panic(_)
         | StdItem::Range(_)
         | StdItem::Slice(_)
+        | StdItem::SliceRuns(_)
+        | StdItem::Once(_)
         | StdItem::String(_)
         | StdItem::Vec(_)
         | StdItem::Thread(_)

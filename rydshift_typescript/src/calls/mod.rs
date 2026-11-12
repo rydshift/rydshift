@@ -2,6 +2,7 @@
 
 mod accumulation;
 mod any;
+mod slice_runs;
 mod atomics;
 mod cells;
 pub(super) mod collection_methods;

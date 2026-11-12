@@ -48,7 +48,18 @@ pub enum CloneFunction {
     BTreeSetIntersection,
     BTreeSetUnion,
     BTreeSetSymmetricDifference,
-    StrEscapeDebug,
+    /// Text's escapes, each character's in turn.
+    TextEscape,
+    EncodeUtf16,
+    DecodeUtf16,
+    EscapeAscii,
+    Utf8Chunks,
+    /// The runs a predicate cuts a slice into, which clones the predicate.
+    SlicePieces,
+    /// The runs whose neighbours a predicate joins, which clones the predicate.
+    ChunkBy,
+    OnceWith,
+    RepeatWith,
     Lowercase,
     Uppercase,
     /// A closure that holds values a clone copies.
@@ -67,7 +78,16 @@ impl CloneFunction {
             | Self::BTreeSetIntersection
             | Self::BTreeSetUnion
             | Self::BTreeSetSymmetricDifference => RuntimeValue::BTreeSet,
-            Self::StrEscapeDebug => RuntimeValue::Str,
+            Self::TextEscape
+            | Self::EncodeUtf16
+            | Self::StrPieces
+            | Self::StrMatchIndices
+            | Self::StrMatchIndicesWide
+            | Self::CrossedMatchIndices => RuntimeValue::Str,
+            Self::SlicePieces | Self::ChunkBy | Self::EscapeAscii | Self::Utf8Chunks => {
+                RuntimeValue::Vec
+            }
+            Self::DecodeUtf16 => RuntimeValue::Char,
             Self::Lowercase => RuntimeValue::ToLowercase,
             Self::Uppercase => RuntimeValue::ToUppercase,
             Self::Remade | Self::Shared => RuntimeValue::Closure,
@@ -159,7 +179,15 @@ impl CloneFunction {
                 "cloneSymmetricDifference"
             }
             Self::BTreeSetIntersection => "cloneIntersection",
-            Self::StrEscapeDebug => "cloneEscapeDebug",
+            Self::TextEscape => "cloneTextEscape",
+            Self::EncodeUtf16 => "cloneEncodeUtf16",
+            Self::DecodeUtf16 => "cloneDecodeUtf16",
+            Self::EscapeAscii => "cloneEscapeAscii",
+            Self::Utf8Chunks => "cloneUtf8Chunks",
+            Self::SlicePieces => "cloneSlicePieces",
+            Self::ChunkBy => "cloneChunkBy",
+            Self::OnceWith => "cloneOnceWith",
+            Self::RepeatWith => "cloneRepeatWith",
             Self::Lowercase | Self::Uppercase => "Clone",
             Self::Remade => "cloneRemade",
             Self::Shared => "cloneShared",

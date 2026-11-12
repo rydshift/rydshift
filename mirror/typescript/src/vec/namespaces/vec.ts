@@ -74,6 +74,17 @@ export {
 } from "../indexing.ts";
 export { arrayViewMut } from "../array-view.ts";
 export {
+	chunks,
+	chunksExact,
+	chunksExactMut,
+	chunksMut,
+	rchunks,
+	rchunksExact,
+	rchunksExactMut,
+	rchunksMut,
+	windows,
+} from "../windows.ts";
+export {
 	sort,
 	sortUnstable,
 	sortBy,
@@ -128,3 +139,25 @@ export {
 export { dropEach } from "../element.ts";
 export { reserve, reserveExact, shrinkTo, shrinkToFit, tryReserve, tryReserveExact, withCapacity } from "../room.ts";
 export { adopt, capacity, made } from "../capacity.ts";
+export { arrayOfOwned, arrayOfSlice, arrayRefOfSlice } from "../arrays.ts";
+export {
+	asArray,
+	cloneSlicePieces,
+	firstChunk,
+	lastChunk,
+	rsplit,
+	rsplitMut,
+	rsplitn,
+	rsplitnMut,
+	split,
+	splitFirstChunk,
+	splitInclusive,
+	splitInclusiveMut,
+	splitLastChunk,
+	splitMut,
+	splitn,
+	splitnMut,
+} from "../pieces.ts";
+export { cloneEscapeAscii, DisplayEscapeAscii, escapeAscii } from "../ascii.ts";
+export { chunkBy, chunkByMut, cloneChunkBy } from "../chunk-by.ts";
+export { cloneUtf8Chunks, utf8Chunks } from "../../str/lossy.ts";

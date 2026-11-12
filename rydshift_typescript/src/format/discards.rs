@@ -61,6 +61,8 @@ fn discard(item: StdItem) -> Option<Discard> {
         | StdItem::Panic(_)
         | StdItem::Range(_)
         | StdItem::Slice(_)
+        | StdItem::SliceRuns(_)
+        | StdItem::Once(_)
         | StdItem::String(_)
         | StdItem::Sync(_)
         | StdItem::Thread(_)

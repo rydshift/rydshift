@@ -91,6 +91,7 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdItem::Panic(_)
             | StdItem::Range(_)
             | StdItem::Slice(_)
+            | StdItem::SliceRuns(_)
             | StdItem::String(_)
             | StdItem::Vec(_)
             | StdItem::Library(_)

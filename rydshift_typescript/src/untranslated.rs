@@ -133,6 +133,8 @@ impl Untranslated {
             | StdItem::Panic(_)
             | StdItem::Range(_)
             | StdItem::Slice(_)
+            | StdItem::SliceRuns(_)
+            | StdItem::Once(_)
             | StdItem::String(_)
             | StdItem::Vec(_)
             | StdItem::Library(_)

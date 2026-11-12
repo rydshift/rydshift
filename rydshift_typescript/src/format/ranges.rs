@@ -186,6 +186,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | RangeFunction::IntoInner,
             )
             | StdItem::Slice(_)
+            | StdItem::SliceRuns(_)
+            | StdItem::Once(_)
             | StdItem::String(_)
             | StdItem::Vec(_)
             | StdItem::Thread(_)
@@ -240,6 +242,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | RangeFunction::IsEmpty(_),
             )
             | StdItem::Slice(_)
+            | StdItem::SliceRuns(_)
+            | StdItem::Once(_)
             | StdItem::String(_)
             | StdItem::Vec(_)
             | StdItem::Thread(_)

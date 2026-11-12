@@ -402,7 +402,30 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::BTreeSetSymmetricDifference => {
                 (CloneFunction::BTreeSetSymmetricDifference, vec![item()])
             }
-            StdIterator::StrEscapeDebug => (CloneFunction::StrEscapeDebug, Vec::new()),
+            StdIterator::StrEscapeDebug
+            | StdIterator::StrEscapeDefault
+            | StdIterator::StrEscapeUnicode => (CloneFunction::TextEscape, Vec::new()),
+            // A `char`'s escape is the array of what it writes.
+            StdIterator::CharEscapeDefault | StdIterator::CharEscapeUnicode => {
+                (CloneFunction::Array, vec![item()])
+            }
+            StdIterator::EncodeUtf16 => (CloneFunction::EncodeUtf16, Vec::new()),
+            StdIterator::DecodeUtf16 => (CloneFunction::DecodeUtf16, Vec::new()),
+            StdIterator::EscapeAscii => (CloneFunction::EscapeAscii, Vec::new()),
+            StdIterator::Utf8Chunks => (CloneFunction::Utf8Chunks, Vec::new()),
+            StdIterator::OnceWith => (CloneFunction::OnceWith, vec![item()]),
+            StdIterator::RepeatWith => (CloneFunction::RepeatWith, vec![item()]),
+            StdIterator::SlicePieces => (CloneFunction::SlicePieces, Vec::new()),
+            StdIterator::ChunkBy => (CloneFunction::ChunkBy, Vec::new()),
+            // Rust gives the mutable pieces and runs, a reader's iterators, the drains and what a
+            // set gives up by value no `Clone`, so rustc never asks for theirs.
+            StdIterator::SlicePiecesMut
+            | StdIterator::ChunkByMut
+            | StdIterator::IoBytes
+            | StdIterator::IoLines
+            | StdIterator::IoSplit
+            | StdIterator::Owning(Owner::BTreeSet | Owner::HashSet)
+            | StdIterator::Draining(_) => (CloneFunction::SlicePieces, Vec::new()),
         };
         RuntimeClone {
             function,

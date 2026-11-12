@@ -96,3 +96,20 @@ impl<'a> TsCodegen<'_, 'a> {
         js.call(self.runtime_member(namespace, member), operands)
     }
 }
+
+/// Whether `function` searches text by its last argument, a pattern, with a searcher of it.
+fn searches_by_pattern(function: LibraryFunction) -> bool {
+    matches!(
+        function,
+        LibraryFunction::StrRsplit
+            | LibraryFunction::StrRmatches
+            | LibraryFunction::StrRmatchIndices
+            | LibraryFunction::StrSplitn
+            | LibraryFunction::StrRsplitn
+            | LibraryFunction::StrSplitInclusive
+            | LibraryFunction::StrSplitTerminator
+            | LibraryFunction::StrRsplitTerminator
+            | LibraryFunction::StrMatches
+            | LibraryFunction::StrMatchIndices
+    )
+}

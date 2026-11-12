@@ -122,6 +122,10 @@ export interface IteratorsLocations {
 	readonly repeatClone: Location;
 	readonly successorsClone: Location;
 	readonly fromFnClone: Location;
+	readonly repeatWithClone: Location;
+	readonly chunkByClone: Location;
+	readonly sliceSplitClone: Location;
+	readonly sliceSplitInclusiveClone: Location;
 	readonly repeatNInnerCloneElement: Location;
 	readonly scanClone: Location;
 	readonly scanCloneState: Location;

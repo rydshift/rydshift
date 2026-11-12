@@ -72,6 +72,7 @@ pub mod panic;
 pub mod range;
 mod saturating;
 pub mod slice;
+pub mod slice_runs;
 pub mod special;
 pub mod string;
 pub mod sync;
@@ -106,6 +107,7 @@ use option_result::OptionResultFunction;
 use panic::PanicFunction;
 use range::RangeFunction;
 use slice::SliceFunction;
+use slice_runs::SliceRunsFunction;
 use string::StringFunction;
 use sync::SyncFunction;
 use thread::ThreadFunction;
@@ -471,6 +473,7 @@ pub enum StdItem {
     Panic(PanicFunction),
     Range(RangeFunction),
     Slice(SliceFunction),
+    SliceRuns(SliceRunsFunction),
     String(StringFunction),
     Vec(VecFunction),
     Library(LibraryFunction),

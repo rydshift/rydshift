@@ -26,7 +26,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "takeClone", "skipClone", "enumerateClone", "revClone", "stepByClone", "peekableClone",
         "mapClone", "mapClosureCall", "filterClone", "filterMapClone", "mapWhileClone", "inspectClone",
         "takeWhileClone", "skipWhileClone", "repeatClone", "repeatNInnerCloneElement",
-        "successorsClone", "fromFnClone", "scanClone", "cycleClone", "cycleNewClone",
+        "successorsClone", "fromFnClone", "repeatWithClone", "chunkByClone", "sliceSplitClone", "sliceSplitInclusiveClone", "scanClone", "cycleClone", "cycleNewClone",
         "cycleNextClone", "cycleTryFoldClone",
         "cycleAdvanceByClone", "clonedItemClone", "clonedOptionClone", "clonedFoldClone",
         "clonedRfoldClone", "clonedTryFoldClone", "repeatNextClone", "repeatNNextClone",
@@ -257,6 +257,12 @@ fn record_clone_sites() -> io::Result<()> {
     })?;
     record_clone("fromFnClone", |cell| {
         std::iter::from_fn(TrackedCallable(Rc::clone(cell)))
+    })?;
+    record_clone("repeatWithClone", |cell| std::iter::repeat_with(TrackedCallable(Rc::clone(cell))))?;
+    record_clone("chunkByClone", |cell| UNITS.chunk_by(TrackedPredicate(Rc::clone(cell))))?;
+    record_clone("sliceSplitClone", |cell| UNITS.split(TrackedPredicate(Rc::clone(cell))))?;
+    record_clone("sliceSplitInclusiveClone", |cell| {
+        UNITS.split_inclusive(TrackedPredicate(Rc::clone(cell)))
     })?;
     record_clone("repeatNInnerCloneElement", |cell| {
         std::iter::repeat_n(TrackedClone(Rc::clone(cell)), 1)

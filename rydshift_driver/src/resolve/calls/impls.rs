@@ -34,7 +34,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Vec<Proof> {
         let span = site.span;
         match item {
-            StdItem::Layout(_) => Vec::new(),
+            // A slice's runs hold the predicate they are handed, as a value.
+            StdItem::Layout(_) | StdItem::SliceRuns(_) => Vec::new(),
+            // A cell's closures are values it is handed, and its records the program's.
+            StdItem::Once(_) => Vec::new(),
             // What a type's identity is read of: `TypeId::of`'s and a downcast's type argument,
             // the last of `Box::downcast`'s, after its allocator.
             StdItem::Any(function) => match function {

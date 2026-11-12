@@ -678,6 +678,20 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
             59,
             10,
         ),
+        StdPanicSite::Iterators(IteratorsSite::RepeatWithClone) => (
+            File::Library("library/core/src/iter/sources/repeat_with.rs"),
+            75,
+            16,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::ChunkByClone) => {
+            (File::Library("library/core/src/slice/iter.rs"), 3101, 61)
+        }
+        StdPanicSite::Iterators(IteratorsSite::SliceSplitClone) => {
+            (File::Library("library/core/src/slice/iter.rs"), 448, 44)
+        }
+        StdPanicSite::Iterators(IteratorsSite::SliceSplitInclusiveClone) => {
+            (File::Library("library/core/src/slice/iter.rs"), 592, 53)
+        }
         StdPanicSite::Iterators(IteratorsSite::RepeatNInnerCloneElement) => (
             File::Library("library/core/src/iter/sources/repeat_n.rs"),
             63,

@@ -19,10 +19,10 @@ describe("UTF-8 strings and chars", () => {
 		expect(Str.remove("aéz", 1)).toEqual(["az", "é"]);
 		expect(Str.drain("aéz", 1, 3)).toEqual(["az", "é"]);
 		expect(Str.replace("ab", "", ".")).toBe(".a.b.");
-		expect([...Str.matchIndices("aéa", "a")]).toEqual([[0, "a"], [3, "a"]]);
-		expect([...Str.splitInclusive("a,b,", ",")]).toEqual(["a,", "b,"]);
-		expect([...Str.rsplit("ababa", "aba")]).toEqual(["", "ab"]);
-		expect([...Str.rmatchIndices("ababa", "aba")]).toEqual([[2, "aba"]]);
+		expect([...Str.matchIndices("aéa", "a", "str")]).toEqual([[0, "a"], [3, "a"]]);
+		expect([...Str.splitInclusive("a,b,", ",", "str")]).toEqual(["a,", "b,"]);
+		expect([...Str.rsplit("ababa", "aba", "str")]).toEqual(["", "ab"]);
+		expect([...Str.rmatchIndices("ababa", "aba", "str")]).toEqual([[2, "aba"]]);
 		expect(Str.splitOff("aéz", 3)).toEqual(["aé", "z"]);
 		expect(Str.pop("a🦀")).toEqual(["a", "🦀"]);
 		expect(Str.sliceRange("aéz", Range.new(1, 3))).toBe("é");

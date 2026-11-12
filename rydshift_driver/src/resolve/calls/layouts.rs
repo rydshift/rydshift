@@ -117,6 +117,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 vec![pair(tcx.types.u32), pair(tcx.types.usize)]
             }
             StdItem::Slice(_)
+            | StdItem::SliceRuns(_)
+            | StdItem::Once(_)
             | StdItem::Cell(_)
             | StdItem::Any(_)
             | StdItem::Char(_)

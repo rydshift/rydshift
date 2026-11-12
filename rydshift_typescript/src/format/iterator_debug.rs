@@ -46,6 +46,56 @@ enum IterDebugRecord {
     Peekable,
     Repeat,
     RepeatN,
+    IoBytes,
+    IoLines,
+    IoSplit,
+    SlicePieces,
+    SliceWindows,
+    StrPieces,
+    StrEscapeDebug,
+    DequeIter,
+    DequeIterMut,
+    OptionIterMut,
+    ResultIterMut,
+    EntriesMut,
+    ListedMut,
+    SetIntoIter,
+    VecDrain,
+    StringDrain,
+    DequeDrain,
+    HeapDrain,
+    CharEscapeDebug,
+    Entries,
+    Listed,
+    HalfListed,
+    HashDrainEntries,
+    HashDrainListed,
+    HashSetOperation,
+    SetRange,
+    ResultIter,
+    ResultIntoIter,
+    BTreeSetDifference,
+    BTreeSetIntersection,
+    BTreeSetUnion,
+    BTreeSetSymmetricDifference,
+    Cycle,
+    MapWhile,
+    Scan,
+    FromFn,
+    Successors,
+    FlatMap,
+    Flatten,
+    CharEscapeDefault,
+    CharEscapeUnicode,
+    StrEscapeDefault,
+    StrEscapeUnicode,
+    EncodeUtf16,
+    DecodeUtf16,
+    Utf8Chunks,
+    EscapeAscii,
+    ChunkBy,
+    OnceWith,
+    RepeatWith,
     /// The `Debug` of a program's iterator, as an adapter holding it writes it.
     Program,
     /// The `Debug` of a standard iterator the program holds as a mapping of the runtime's own.
@@ -87,6 +137,56 @@ impl IterDebugRecord {
             Self::Peekable => "peekable",
             Self::Repeat => "repeat",
             Self::RepeatN => "repeatN",
+            Self::IoBytes => "ioBytes",
+            Self::IoLines => "ioLines",
+            Self::IoSplit => "ioSplit",
+            Self::SlicePieces => "slicePieces",
+            Self::SliceWindows => "sliceWindows",
+            Self::StrPieces => "strPieces",
+            Self::StrEscapeDebug => "strEscapeDebug",
+            Self::DequeIter => "dequeIter",
+            Self::DequeIterMut => "dequeIterMut",
+            Self::OptionIterMut => "optionIterMut",
+            Self::ResultIterMut => "resultIterMut",
+            Self::EntriesMut => "entriesMut",
+            Self::ListedMut => "listedMut",
+            Self::SetIntoIter => "setIntoIter",
+            Self::VecDrain => "vecDrain",
+            Self::StringDrain => "stringDrain",
+            Self::DequeDrain => "dequeDrain",
+            Self::HeapDrain => "heapDrain",
+            Self::CharEscapeDebug => "charEscapeDebug",
+            Self::Entries => "entries",
+            Self::Listed => "listed",
+            Self::HalfListed => "halfListed",
+            Self::HashDrainEntries => "hashDrainEntries",
+            Self::HashDrainListed => "hashDrainListed",
+            Self::HashSetOperation => "hashSetOperation",
+            Self::SetRange => "setRange",
+            Self::ResultIter => "resultIter",
+            Self::ResultIntoIter => "resultIntoIter",
+            Self::BTreeSetDifference => "btreeSetDifference",
+            Self::BTreeSetIntersection => "btreeSetIntersection",
+            Self::BTreeSetUnion => "btreeSetUnion",
+            Self::BTreeSetSymmetricDifference => "btreeSetSymmetricDifference",
+            Self::Cycle => "cycle",
+            Self::MapWhile => "mapWhile",
+            Self::Scan => "scan",
+            Self::FromFn => "fromFn",
+            Self::Successors => "successors",
+            Self::FlatMap => "flatMap",
+            Self::Flatten => "flatten",
+            Self::CharEscapeDefault => "charEscapeDefault",
+            Self::CharEscapeUnicode => "charEscapeUnicode",
+            Self::StrEscapeDefault => "strEscapeDefault",
+            Self::StrEscapeUnicode => "strEscapeUnicode",
+            Self::EncodeUtf16 => "encodeUtf16",
+            Self::DecodeUtf16 => "decodeUtf16",
+            Self::Utf8Chunks => "utf8Chunks",
+            Self::EscapeAscii => "escapeAscii",
+            Self::ChunkBy => "chunkBy",
+            Self::OnceWith => "onceWith",
+            Self::RepeatWith => "repeatWith",
             Self::Program => "program",
             Self::Crossed => "crossed",
         }
@@ -146,12 +246,57 @@ fn record_of(ty: &Type) -> Option<(IterDebugRecord, &'static [usize])> {
             | StdIterator::HashSetDifference
             | StdIterator::HashSetIntersection
             | StdIterator::HashSetUnion
-            | StdIterator::HashSetSymmetricDifference
-            | StdIterator::BTreeSetDifference
-            | StdIterator::BTreeSetIntersection
-            | StdIterator::BTreeSetUnion
-            | StdIterator::BTreeSetSymmetricDifference
-            | StdIterator::StrEscapeDebug => return None,
+            | StdIterator::HashSetSymmetricDifference => {
+                (IterDebugRecord::HashSetOperation, Parts::Debugs)
+            }
+            StdIterator::BTreeSetDifference => (IterDebugRecord::BTreeSetDifference, Parts::Debugs),
+            StdIterator::BTreeSetIntersection => {
+                (IterDebugRecord::BTreeSetIntersection, Parts::Debugs)
+            }
+            StdIterator::BTreeSetUnion => (IterDebugRecord::BTreeSetUnion, Parts::Debugs),
+            StdIterator::BTreeSetSymmetricDifference => {
+                (IterDebugRecord::BTreeSetSymmetricDifference, Parts::Debugs)
+            }
+            StdIterator::Cycle => (IterDebugRecord::Cycle, FIRST),
+            StdIterator::MapWhile => (IterDebugRecord::MapWhile, FIRST),
+            // The iterator it adapts, then its state.
+            StdIterator::Scan => (IterDebugRecord::Scan, Parts::At(&[0, 1])),
+            StdIterator::FromFn => (IterDebugRecord::FromFn, NONE),
+            StdIterator::Successors => (IterDebugRecord::Successors, FIRST),
+            // The iterator it adapts, then the inner iterator it holds.
+            StdIterator::FlatMap => (IterDebugRecord::FlatMap, Parts::Debugs),
+            StdIterator::Flatten => (IterDebugRecord::Flatten, Parts::Debugs),
+            // The reader each holds.
+            StdIterator::IoBytes => (IterDebugRecord::IoBytes, FIRST),
+            StdIterator::IoLines => (IterDebugRecord::IoLines, FIRST),
+            StdIterator::IoSplit => (IterDebugRecord::IoSplit, FIRST),
+            // The elements of the slice each cuts.
+            StdIterator::SlicePieces | StdIterator::SlicePiecesMut => {
+                (IterDebugRecord::SlicePieces, FIRST)
+            }
+            StdIterator::Borrowing(Lender::ChunksExact | Lender::RChunks | Lender::RChunksExact) => {
+                (IterDebugRecord::SliceWindows, FIRST)
+            }
+            StdIterator::StrPieces => (IterDebugRecord::StrPieces, NONE),
+            // The characters it has left and the escape part way through.
+            StdIterator::StrEscapeDebug => (IterDebugRecord::StrEscapeDebug, NONE),
+            // What its `Display` writes, quoted.
+            StdIterator::Borrowing(Lender::CharEscapeDebug) => (IterDebugRecord::CharEscapeDebug, NONE),
+            StdIterator::CharEscapeDefault => (IterDebugRecord::CharEscapeDefault, NONE),
+            StdIterator::CharEscapeUnicode => (IterDebugRecord::CharEscapeUnicode, NONE),
+            StdIterator::StrEscapeDefault => (IterDebugRecord::StrEscapeDefault, NONE),
+            StdIterator::StrEscapeUnicode => (IterDebugRecord::StrEscapeUnicode, NONE),
+            StdIterator::EncodeUtf16 => (IterDebugRecord::EncodeUtf16, NONE),
+            // The units' iterator it decodes.
+            StdIterator::DecodeUtf16 => (IterDebugRecord::DecodeUtf16, FIRST),
+            StdIterator::Utf8Chunks => (IterDebugRecord::Utf8Chunks, NONE),
+            StdIterator::EscapeAscii => (IterDebugRecord::EscapeAscii, NONE),
+            // The elements of the slice it has left.
+            StdIterator::ChunkBy | StdIterator::ChunkByMut => (IterDebugRecord::ChunkBy, FIRST),
+            StdIterator::OnceWith => (IterDebugRecord::OnceWith, NONE),
+            StdIterator::RepeatWith => (IterDebugRecord::RepeatWith, NONE),
+            // The driver refuses its `Debug`, which writes the slice's address.
+            StdIterator::Borrowing(Lender::ChunksMut) => return None,
         },
         Type::Unit
         | Type::Never

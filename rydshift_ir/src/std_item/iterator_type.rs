@@ -52,6 +52,37 @@ pub enum StdIterator {
     BTreeSetUnion,
     BTreeSetSymmetricDifference,
     StrEscapeDebug,
+    /// What `Read::bytes`, `BufRead::lines` and `BufRead::split` give of a reader.
+    IoBytes,
+    IoLines,
+    IoSplit,
+    /// What a vector's, a string's, a deque's or a heap's `drain` takes out of it.
+    Draining(Drainer),
+    /// Text's UTF-16 units, a `char`'s and text's default and Unicode escapes, what UTF-16 units
+    /// decode to, a byte slice's ASCII escape and its UTF-8 chunks.
+    EncodeUtf16,
+    CharEscapeDefault,
+    CharEscapeUnicode,
+    StrEscapeDefault,
+    StrEscapeUnicode,
+    DecodeUtf16,
+    EscapeAscii,
+    Utf8Chunks,
+    /// The runs of a slice whose neighbours a predicate joins, shared or mutable.
+    ChunkBy,
+    ChunkByMut,
+    OnceWith,
+    RepeatWith,
+}
+
+/// What a `drain` takes its elements out of.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
+pub enum Drainer {
+    Vec,
+    String,
+    VecDeque,
+    BinaryHeap,
 }
 
 /// What gives up its elements to an owning iterator.
@@ -76,6 +107,11 @@ pub enum Lender {
     BTreeSet,
     HashSet,
     ChunksExact,
+    RChunks,
+    RChunksExact,
+    /// The windows `chunks_mut`, `chunks_exact_mut`, `rchunks_mut` and `rchunks_exact_mut` lend,
+    /// each changed in place.
+    ChunksMut,
     CharEscapeDebug,
 }
 
@@ -140,6 +176,22 @@ impl StdIterator {
                 Self::HashDrain
             }
             "core::slice::iter::ChunksExact" => Self::Borrowing(Lender::ChunksExact),
+            "core::slice::iter::RChunks" => Self::Borrowing(Lender::RChunks),
+            "core::slice::iter::RChunksExact" => Self::Borrowing(Lender::RChunksExact),
+            "core::slice::iter::ChunksMut"
+            | "core::slice::iter::ChunksExactMut"
+            | "core::slice::iter::RChunksMut"
+            | "core::slice::iter::RChunksExactMut" => Self::Borrowing(Lender::ChunksMut),
+            "core::slice::iter::Split"
+            | "core::slice::iter::RSplit"
+            | "core::slice::iter::SplitN"
+            | "core::slice::iter::RSplitN"
+            | "core::slice::iter::SplitInclusive" => Self::SlicePieces,
+            "core::slice::iter::SplitMut"
+            | "core::slice::iter::RSplitMut"
+            | "core::slice::iter::SplitNMut"
+            | "core::slice::iter::RSplitNMut"
+            | "core::slice::iter::SplitInclusiveMut" => Self::SlicePiecesMut,
             "core::char::EscapeDebug" => Self::Borrowing(Lender::CharEscapeDebug),
             "alloc::collections::btree::set::Range" => Self::BTreeSetRange,
             "core::str::iter::SplitN"
@@ -164,6 +216,36 @@ impl StdIterator {
                 Self::BTreeSetSymmetricDifference
             }
             "core::str::iter::EscapeDebug" => Self::StrEscapeDebug,
+            "alloc::io::util::Bytes" => Self::IoBytes,
+            "alloc::io::util::Lines" => Self::IoLines,
+            "alloc::io::util::Split" => Self::IoSplit,
+            "core::option::IterMut" => Self::Borrowing(Lender::OptionMut),
+            "core::result::IterMut" => Self::Borrowing(Lender::ResultMut),
+            "alloc::collections::vec_deque::iter_mut::IterMut" => Self::Borrowing(Lender::VecDequeMut),
+            "alloc::collections::btree::map::IterMut" | "std::collections::hash::map::IterMut" => {
+                Self::Borrowing(Lender::MapMut)
+            }
+            "alloc::collections::btree::map::ValuesMut"
+            | "std::collections::hash::map::ValuesMut" => Self::Borrowing(Lender::MapValuesMut),
+            "alloc::collections::btree::map::RangeMut" => Self::Borrowing(Lender::BTreeMapRangeMut),
+            "alloc::collections::btree::set::IntoIter" => Self::Owning(Owner::BTreeSet),
+            "std::collections::hash::set::IntoIter" => Self::Owning(Owner::HashSet),
+            "alloc::vec::drain::Drain" => Self::Draining(Drainer::Vec),
+            "alloc::string::Drain" => Self::Draining(Drainer::String),
+            "alloc::collections::vec_deque::drain::Drain" => Self::Draining(Drainer::VecDeque),
+            "alloc::collections::binary_heap::Drain" => Self::Draining(Drainer::BinaryHeap),
+            "core::str::iter::EncodeUtf16" => Self::EncodeUtf16,
+            "core::char::EscapeDefault" => Self::CharEscapeDefault,
+            "core::char::EscapeUnicode" => Self::CharEscapeUnicode,
+            "core::str::iter::EscapeDefault" => Self::StrEscapeDefault,
+            "core::str::iter::EscapeUnicode" => Self::StrEscapeUnicode,
+            "core::char::decode::DecodeUtf16" => Self::DecodeUtf16,
+            "core::slice::ascii::EscapeAscii" => Self::EscapeAscii,
+            "core::str::lossy::Utf8Chunks" => Self::Utf8Chunks,
+            "core::slice::iter::ChunkBy" => Self::ChunkBy,
+            "core::slice::iter::ChunkByMut" => Self::ChunkByMut,
+            "core::iter::sources::once_with::OnceWith" => Self::OnceWith,
+            "core::iter::sources::repeat_with::RepeatWith" => Self::RepeatWith,
             _ => return None,
         })
     }
@@ -209,7 +291,21 @@ impl StdIterator {
             | Self::BTreeSetIntersection
             | Self::BTreeSetUnion
             | Self::BTreeSetSymmetricDifference
-            | Self::StrEscapeDebug => NamedTypes::Item,
+            | Self::StrEscapeDebug
+            | Self::Draining(_)
+            | Self::EncodeUtf16
+            | Self::CharEscapeDefault
+            | Self::CharEscapeUnicode
+            | Self::StrEscapeDefault
+            | Self::StrEscapeUnicode
+            | Self::DecodeUtf16
+            | Self::EscapeAscii
+            | Self::Utf8Chunks
+            | Self::ChunkBy
+            | Self::ChunkByMut
+            | Self::OnceWith
+            | Self::RepeatWith => NamedTypes::Item,
+            Self::IoBytes | Self::IoLines | Self::IoSplit => NamedTypes::Held,
         }
     }
 
@@ -233,7 +329,10 @@ impl StdIterator {
             | Self::StepBy
             | Self::Take => &[Iterator],
             Self::Successors => &[Value, Callable],
-            Self::FromFn => &[Callable],
+            Self::FromFn | Self::SlicePieces | Self::ChunkBy | Self::OnceWith | Self::RepeatWith => {
+                &[Callable]
+            }
+            Self::DecodeUtf16 => &[Iterator],
             Self::Once | Self::Repeat | Self::RepeatN | Self::Owning(_) => &[Value],
             Self::Empty
             | Self::Borrowing(_)
@@ -248,7 +347,19 @@ impl StdIterator {
             | Self::BTreeSetIntersection
             | Self::BTreeSetUnion
             | Self::BTreeSetSymmetricDifference
-            | Self::StrEscapeDebug => &[],
+            | Self::StrEscapeDebug
+            | Self::IoBytes
+            | Self::IoLines
+            | Self::IoSplit
+            | Self::Draining(_)
+            | Self::EncodeUtf16
+            | Self::CharEscapeDefault
+            | Self::CharEscapeUnicode
+            | Self::StrEscapeDefault
+            | Self::StrEscapeUnicode
+            | Self::EscapeAscii
+            | Self::Utf8Chunks
+            | Self::ChunkByMut => &[],
         }
     }
 }

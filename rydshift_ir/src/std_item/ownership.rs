@@ -72,6 +72,8 @@ impl StdItem {
             | Self::Panic(_)
             | Self::Range(_)
             | Self::Slice(_)
+            // A split moves its predicate into the iterator it makes, which drops it.
+            | Self::SliceRuns(_)
             | Self::String(_)
             | Self::Sync(
                 SyncFunction::CondvarNew

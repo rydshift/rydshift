@@ -52,6 +52,13 @@ sites! {
         RepeatClone,
         SuccessorsClone,
         FromFnClone,
+        RepeatWithClone,
+        /// The clone of the predicate a slice's `ChunkBy` holds.
+        ChunkByClone,
+        /// The clone of the predicate a slice's `Split` holds, for `RSplit`, `SplitN` and
+        /// `RSplitN` too; and `SplitInclusive`'s.
+        SliceSplitClone,
+        SliceSplitInclusiveClone,
         RepeatNInnerCloneElement,
         ScanClone,
         ScanCloneState,

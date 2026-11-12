@@ -245,6 +245,12 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Library(LibraryFunction::ArrayFromFn) => {
                 self.array_from_fn(values.collect(), output, span)
             }
+            StdItem::Once(function) => {
+                self.once_call(function, arguments, output, values.collect(), span)
+            }
+            StdItem::SliceRuns(function) => {
+                self.slice_runs(function, arguments, values.collect(), output, span)
+            }
             StdItem::Library(function) => {
                 self.library_call(item, function, impls, arguments, values, span)
             }

@@ -279,6 +279,32 @@ impl Type {
         arguments.get(named.saturating_add(1)..).unwrap_or_default()
     }
 
+    /// The length of the first array this type holds, through its references, the parts of a
+    /// tuple and a standard type's arguments: the array a slice's `first_chunk` and its kin give.
+    pub fn held_array_length(&self) -> Option<&ArrayLength> {
+        match self {
+            Type::Array { length, .. } => Some(length),
+            Type::Reference { pointee, .. } => pointee.held_array_length(),
+            Type::Std(_, parts) | Type::Tuple(parts) => {
+                parts.iter().find_map(Type::held_array_length)
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Host(_) => None,
+        }
+    }
+
     /// The type behind any references.
     pub fn peel_references(&self) -> &Type {
         match self {
