@@ -126,5 +126,9 @@ const fn sourceless(std_type: StdType) -> bool {
             | StdType::RecvError
             | StdType::TryRecvError
             | StdType::RecvTimeoutError
+            | StdType::AddrParseError
+            | StdType::IntoInnerError
+            | StdType::WriterPanicked
+            | StdType::TryReserveError
     )
 }

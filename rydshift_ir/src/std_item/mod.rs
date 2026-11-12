@@ -99,6 +99,7 @@ use iter::IterFunction;
 use layout::LayoutFunction;
 use library::LibraryFunction;
 use mem::MemFunction;
+use net::NetFunction;
 use num::NumFunction;
 use ops::OpsFunction;
 use option_result::OptionResultFunction;
@@ -330,6 +331,26 @@ pub enum StdType {
     Ipv4Addr,
     /// `net::Ipv6Addr`, held as its 128 network-order bits.
     Ipv6Addr,
+    /// `net::SocketAddr`, either a version-four or version-six socket address, whose arguments
+    /// are the two.
+    SocketAddr,
+    /// `net::SocketAddrV4`, an address and a port.
+    SocketAddrV4,
+    /// `net::SocketAddrV6`, an address, a port, a flow and a scope.
+    SocketAddrV6,
+    /// `net::AddrParseError`, which kind of address text failed to parse as.
+    AddrParseError,
+    /// `collections::TryReserveError`, what a `try_reserve` reports where the room it asks for
+    /// cannot be laid out.
+    TryReserveError,
+    /// `io::BufReader`, `io::BufWriter` and `io::LineWriter`, each of the reader or writer it
+    /// wraps, and `io::IntoInnerError` of the writer a failed flush gives back.
+    BufReader,
+    BufWriter,
+    LineWriter,
+    IntoInnerError,
+    /// `io::WriterPanicked`, the bytes a writer whose inner writer panicked still buffered.
+    WriterPanicked,
     /// `panic::PanicHookInfo`, what the hook is told of a panic.
     PanicHookInfo,
     /// `panic::Location`, where in the source a panic is.
@@ -443,6 +464,7 @@ pub enum StdItem {
     Io(IoFunction),
     Layout(LayoutFunction),
     Mem(MemFunction),
+    Net(NetFunction),
     Num(NumFunction),
     OptionResult(OptionResultFunction),
     Ops(OpsFunction),

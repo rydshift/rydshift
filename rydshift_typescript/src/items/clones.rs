@@ -185,6 +185,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::CharTryFromError
                 | StdType::Ipv4Addr
                 | StdType::Ipv6Addr
+                // A socket address is replaced whole by its setters, never changed in place.
+                | StdType::SocketAddrV4
+                | StdType::SocketAddrV6
+                | StdType::AddrParseError
+                | StdType::TryReserveError
                 | StdType::FmtError,
                 _,
             ) => true,

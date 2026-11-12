@@ -46,8 +46,17 @@ impl<'a> TsCodegen<'_, 'a> {
                     StdConstant::Ipv4Localhost => {
                         return self.runtime_member(RuntimeValue::Ipv4Addr, "LOCALHOST");
                     }
+                    StdConstant::Ipv4Unspecified => {
+                        return self.runtime_member(RuntimeValue::Ipv4Addr, "UNSPECIFIED");
+                    }
+                    StdConstant::Ipv4Broadcast => {
+                        return self.runtime_member(RuntimeValue::Ipv4Addr, "BROADCAST");
+                    }
                     StdConstant::Ipv6Localhost => {
                         return self.runtime_member(RuntimeValue::Ipv6Addr, "LOCALHOST");
+                    }
+                    StdConstant::Ipv6Unspecified => {
+                        return self.runtime_member(RuntimeValue::Ipv6Addr, "UNSPECIFIED");
                     }
                 };
                 self.runtime_member(namespace, member.as_str())

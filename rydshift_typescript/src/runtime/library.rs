@@ -2,6 +2,7 @@
 //! same operands.
 
 use rydshift_ir::std_item::library::LibraryFunction;
+use rydshift_ir::std_item::net::NetType;
 
 use super::RuntimeValue;
 use crate::decisions::IntegerHolding;
@@ -63,8 +64,6 @@ pub fn library_member(function: LibraryFunction) -> (RuntimeValue, &'static str)
         LibraryFunction::PoisonErrorGetRef => (RuntimeValue::PoisonError, "getRef"),
         LibraryFunction::ThreadPanicking => (RuntimeValue::Thread, "panicking"),
         LibraryFunction::ProcessId => (RuntimeValue::Process, "id"),
-        LibraryFunction::IpAddrIsIpv4 => (RuntimeValue::IpAddr, "isIpv4"),
-        LibraryFunction::IpAddrIsIpv6 => (RuntimeValue::IpAddr, "isIpv6"),
         LibraryFunction::OptionUnwrapUnchecked => (RuntimeValue::Option, "unwrapUnchecked"),
         LibraryFunction::OptionInspect => (RuntimeValue::Option, "inspect"),
         LibraryFunction::OptionAnd => (RuntimeValue::Option, "and"),
@@ -205,5 +204,17 @@ pub fn library_member(function: LibraryFunction) -> (RuntimeValue, &'static str)
         LibraryFunction::SliceSplitLast => (RuntimeValue::Vec, "splitLast"),
         LibraryFunction::ArrayMap => (RuntimeValue::Vec, "map"),
         LibraryFunction::ArrayFromFn => (RuntimeValue::Vec, "fromFn"),
+    }
+}
+
+/// The runtime namespace that holds the functions of `ty`.
+pub const fn net_namespace(ty: NetType) -> RuntimeValue {
+    match ty {
+        NetType::IpAddr => RuntimeValue::IpAddr,
+        NetType::Ipv4Addr => RuntimeValue::Ipv4Addr,
+        NetType::Ipv6Addr => RuntimeValue::Ipv6Addr,
+        NetType::SocketAddr => RuntimeValue::SocketAddr,
+        NetType::SocketAddrV4 => RuntimeValue::SocketAddrV4,
+        NetType::SocketAddrV6 => RuntimeValue::SocketAddrV6,
     }
 }

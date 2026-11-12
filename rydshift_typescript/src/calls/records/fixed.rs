@@ -287,6 +287,17 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::PanicLocation, _) => RuntimeValue::Location,
         Type::Std(StdType::Waker, _) => RuntimeValue::Waker,
         Type::Std(StdType::Context, _) => RuntimeValue::Context,
+        Type::Std(StdType::IpAddr, _) => RuntimeValue::IpAddr,
+        Type::Std(StdType::Ipv4Addr, _) => RuntimeValue::Ipv4Addr,
+        Type::Std(StdType::Ipv6Addr, _) => RuntimeValue::Ipv6Addr,
+        Type::Std(StdType::SocketAddr, _) => RuntimeValue::SocketAddr,
+        Type::Std(StdType::SocketAddrV4, _) => RuntimeValue::SocketAddrV4,
+        Type::Std(StdType::SocketAddrV6, _) => RuntimeValue::SocketAddrV6,
+        Type::Std(StdType::AddrParseError, _) => RuntimeValue::AddrParseError,
+        Type::Std(StdType::TryReserveError, _) => RuntimeValue::TryReserveError,
+        Type::Std(StdType::WriterPanicked, _) => RuntimeValue::WriterPanicked,
+        // Its `Display` is the error's, whatever writer it holds.
+        Type::Std(StdType::IntoInnerError, _) => RuntimeValue::IntoInnerError,
         Type::Reference { .. }
         | Type::Tuple(_)
         | Type::Array { .. }

@@ -15,5 +15,8 @@ parsed_items! {
         ExitFailure = "std::process::ExitCode::FAILURE",
         Ipv4Localhost = "core::net::ip_addr::Ipv4Addr::LOCALHOST",
         Ipv6Localhost = "core::net::ip_addr::Ipv6Addr::LOCALHOST",
+        Ipv4Unspecified = "core::net::ip_addr::Ipv4Addr::UNSPECIFIED",
+        Ipv4Broadcast = "core::net::ip_addr::Ipv4Addr::BROADCAST",
+        Ipv6Unspecified = "core::net::ip_addr::Ipv6Addr::UNSPECIFIED",
     }
 }

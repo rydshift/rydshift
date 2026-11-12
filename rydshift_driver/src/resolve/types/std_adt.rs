@@ -62,6 +62,15 @@ impl<'tcx> Resolver<'tcx> {
                         ],
                     );
                 }
+                if std_type == StdType::SocketAddr {
+                    return Type::Std(
+                        StdType::SocketAddr,
+                        vec![
+                            Type::Std(StdType::SocketAddrV4, Vec::new()),
+                            Type::Std(StdType::SocketAddrV6, Vec::new()),
+                        ],
+                    );
+                }
                 let arity = match std_type {
                     StdType::Option | StdType::Discriminant | StdType::NonZero => 1,
                     StdType::Result | StdType::ControlFlow => 2,
@@ -199,6 +208,11 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::IpAddr
                     | StdType::Ipv4Addr
                     | StdType::Ipv6Addr
+                    | StdType::SocketAddr
+                    | StdType::SocketAddrV4
+                    | StdType::SocketAddrV6
+                    | StdType::AddrParseError
+                    | StdType::TryReserveError
                     | StdType::AccessError
                     | StdType::PanicHookInfo
                     | StdType::PanicLocation => 0,

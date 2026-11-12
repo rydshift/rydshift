@@ -99,8 +99,13 @@ may erase their storage wrappers, but keep the distinction that an initialized v
 `StdType::ControlFlow` uses result-shaped argument order: `Continue` is the success value and
 `Break` is the failure value. Its constructors are the corresponding result constructors.
 Standard enums whose runtime values carry a variant tag use `TaggedVariant`, including `Poll`,
-`Bound`, `Cow`, `TryLockError` and `IpAddr`; each variant records its tag and whether it has a
-payload. A `Cow` of `str` is a `Cow` like any other, whose arguments are `str` and `String`. An `IpAddr`'s arguments are its two addresses, what each variant holds. A method of
+`Bound`, `Cow`, `TryLockError`, `IpAddr` and `SocketAddr`; each variant records its tag and
+whether it has a payload. A `Cow` of `str` is a `Cow` like any other, whose arguments are `str`
+and `String`. An `IpAddr`'s arguments are its two addresses, and a `SocketAddr`'s its two socket
+addresses, what each variant holds. The functions of `core::net` are `NetFunction`, each a call of
+the runtime's named after its type (`NetType`); its impls between types, a `From` between the
+addresses, their bits, their arrays and their sockets, and an `IpAddr` compared with one
+version's address, are `NetConversion` and `NetComparison` (`std_item/net_conversions.rs`). A method of
 `io::Write` on a handle of a standard stream or its lock is `IoFunction::Write`, the stream read
 from the writer's type; on any other writer it is `StdTraitMethodName::IoWrite`, called through
 the proof of the writer's `StdTrait::IoWrite`.

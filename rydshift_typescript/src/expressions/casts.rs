@@ -173,6 +173,20 @@ impl<'a> TsCodegen<'_, 'a> {
         if target == source || matches!(target, Type::Std(StdType::String, _)) {
             return value;
         }
+        let value = match self.net_converted(value, source, target) {
+            Ok(converted) => return converted,
+            Err(value) => value,
+        };
+        // An error of a writer given back is its error, the writer dropped.
+        if matches!(target, Type::Std(StdType::IoError, _))
+            && let Type::Std(StdType::IntoInnerError, held) = source
+        {
+            let glue = held.first().and_then(|writer| self.drop_function(writer));
+            return self.js.call(
+                self.runtime_member(RuntimeValue::IntoInnerError, "intoError"),
+                std::iter::once(value).chain(glue),
+            );
+        }
         if matches!(target, Type::Std(StdType::IoError, _))
             && matches!(source, Type::Std(StdType::IoErrorKind, _))
         {

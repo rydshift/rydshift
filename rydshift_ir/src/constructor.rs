@@ -352,6 +352,21 @@ impl StdConstructor {
                 _ => None,
             };
         }
+        if ty == StdType::SocketAddr {
+            return match variant {
+                "V4" => Some(Self::Tagged(TaggedVariant::SocketV4)),
+                "V6" => Some(Self::Tagged(TaggedVariant::SocketV6)),
+                _ => None,
+            };
+        }
+        if ty == StdType::SeekFrom {
+            return match variant {
+                "Start" => Some(Self::Tagged(TaggedVariant::SeekStart)),
+                "End" => Some(Self::Tagged(TaggedVariant::SeekEnd)),
+                "Current" => Some(Self::Tagged(TaggedVariant::SeekCurrent)),
+                _ => None,
+            };
+        }
         None
     }
 }

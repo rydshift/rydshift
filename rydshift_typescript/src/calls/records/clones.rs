@@ -199,6 +199,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::IpAddr
                 | StdType::Ipv4Addr
                 | StdType::Ipv6Addr
+                | StdType::SocketAddr
+                | StdType::SocketAddrV4
+                | StdType::SocketAddrV6
+                | StdType::AddrParseError
+                | StdType::TryReserveError
                 | StdType::Stdout
                 | StdType::StdoutLock
                 | StdType::Stderr

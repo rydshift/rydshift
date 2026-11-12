@@ -265,7 +265,7 @@ export {
 } from "./time/index.ts";
 export { eprint, Io, print, ProcessExit } from "./io/index.ts";
 export { ExitCode, Process } from "./process/index.ts";
-export { IpAddr, Ipv4Addr, Ipv6Addr } from "./net/index.ts";
+export { AddrParseError, IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, SocketAddrV4, SocketAddrV6 } from "./net/index.ts";
 export { Island } from "./island/index.ts";
 export type { Handle } from "./island/index.ts";
 export { Layouts } from "./slice/index.ts";

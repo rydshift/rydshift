@@ -48,7 +48,9 @@ use super::runtime::methods::member_case;
 use super::runtime::ordering::TraitMethod;
 use super::runtime::process::ProcessMethod;
 use super::runtime::scalars::CharMethod;
-use super::runtime::{DurationMethod, RuntimeValue};
+use super::runtime::RuntimeValue;
+use super::runtime::library::net_namespace;
+use super::runtime::methods::DurationMethod;
 use super::untranslated::Untranslated;
 use helpers::wrapper_method;
 
@@ -256,6 +258,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 self.collection_call(function, call, arguments, output, span, values)
             }
+            StdItem::Net(function) => self.js.call(
+                self.runtime_member(net_namespace(function.of()), function.runtime_name()),
+                values,
+            ),
             StdItem::Duration(function) => {
                 let method = match function {
                     DurationFunction::FromSecs => DurationMethod::FromSecs,

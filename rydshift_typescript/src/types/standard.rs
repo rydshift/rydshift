@@ -46,6 +46,15 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::IpAddr, _) => self.runtime_type(RuntimeType::IpAddr),
             Type::Std(StdType::Ipv4Addr, _) => self.runtime_type(RuntimeType::Ipv4Addr),
             Type::Std(StdType::Ipv6Addr, _) => self.runtime_type(RuntimeType::Ipv6Addr),
+            Type::Std(StdType::SocketAddr, _) => self.runtime_type(RuntimeType::SocketAddr),
+            Type::Std(StdType::SocketAddrV4, _) => self.runtime_type(RuntimeType::SocketAddrV4),
+            Type::Std(StdType::SocketAddrV6, _) => self.runtime_type(RuntimeType::SocketAddrV6),
+            Type::Std(StdType::TryReserveError, _) => {
+                self.runtime_type(RuntimeType::TryReserveError)
+            }
+            Type::Std(StdType::AddrParseError, _) => {
+                self.runtime_type(RuntimeType::AddrParseError)
+            }
             Type::Std(StdType::RangeView, arguments) => self.runtime_type_with_arguments(
                 RuntimeType::RangeBounds,
                 arguments

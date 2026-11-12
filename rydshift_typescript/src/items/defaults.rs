@@ -254,12 +254,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::TypeId
                 | StdType::Ipv4Addr
                 | StdType::Ipv6Addr
+                | StdType::SocketAddrV4
+                | StdType::SocketAddrV6
                 | StdType::FmtError,
                 _,
             ) => value,
-            // An address is a tag and the bits of a number, and a binding may change those bits
-            // in place.
-            Type::Std(StdType::IpAddr, _) => self.js.object_with_spread(value, Vec::new()),
+            // An address is a tag and what the variant holds, and a binding may replace what it
+            // holds in place.
+            Type::Std(StdType::IpAddr | StdType::SocketAddr, _) => {
+                self.js.object_with_spread(value, Vec::new())
+            }
             // A `Poll` and a `Bound` are never changed in place, so one of values that are their
             // own copies is its own copy.
             Type::Std(StdType::Poll | StdType::Bound, arguments)

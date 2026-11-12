@@ -340,8 +340,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 | Type::Projection { .. }
                 | Type::Bool
                 | Type::Char
-                | Type::Std(StdType::String, _)
-                | Type::Std(StdType::NonZero, _),
+                | Type::Std(
+                    StdType::String
+                    | StdType::NonZero
+                    | StdType::IpAddr
+                    | StdType::Ipv4Addr
+                    | StdType::Ipv6Addr
+                    | StdType::SocketAddr
+                    | StdType::SocketAddrV4
+                    | StdType::SocketAddrV6,
+                    _,
+                ),
             ) => {
                 let Some(record) = impls
                     .first()

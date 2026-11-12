@@ -46,9 +46,6 @@ parsed_items! {
         ThreadPanicking = "std::thread::functions::panicking",
         // Process
         ProcessId = "std::process::id",
-        // Addresses
-        IpAddrIsIpv4 = "core::net::ip_addr::IpAddr::is_ipv4",
-        IpAddrIsIpv6 = "core::net::ip_addr::IpAddr::is_ipv6",
         // `Option` and `Result`
         OptionUnwrapUnchecked = "core::option::Option::unwrap_unchecked",
         OptionInspect = "core::option::Option::inspect",

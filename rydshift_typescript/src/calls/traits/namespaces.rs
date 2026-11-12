@@ -54,6 +54,12 @@ pub(super) fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::IpAddr
         | StdType::Ipv4Addr
         | StdType::Ipv6Addr
+        | StdType::SocketAddr
+        | StdType::SocketAddrV4
+        | StdType::SocketAddrV6
+        | StdType::AddrParseError
+        | StdType::WriterPanicked
+        | StdType::TryReserveError
         | StdType::Stdout
         | StdType::StdoutLock
         | StdType::Stderr

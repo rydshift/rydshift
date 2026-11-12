@@ -363,8 +363,14 @@ not); the runtime's for a `Vec<u8>`, a `VecDeque<u8>`, a `&mut [u8]` (which each
 and the streams, handed to generic code with their counts made bigints by `wideWrites`
 where a program holds `usize` so, and called directly with the count converted where the call
 crosses; a box's and a `&mut`'s, those of what they hold; and a
-`dyn Write`'s, through its vtable (`io/write.ts`). An `IpAddr` is tagged with its variant, a version-four address the number of its
-bits and a version-six one a bigint (`net/ip.ts`).
+`dyn Write`'s, through its vtable (`io/write.ts`). A `BufReader` keeps one zeroed buffer for its
+life and reads through the records of what it wraps, as `Take` does; a `BufWriter` and a
+`LineWriter` are made with the record of the writer they wrap, which their writes and their drop
+reach it by, so the drop flushes through it unless that writer panicked (`io/buffered/`). An address is the runtime's: a
+version-four one the number of its bits, a version-six one a bigint, an `IpAddr` and a
+`SocketAddr` tagged with their variant, and a socket address an object its setters replace whole
+through the `Ref` that borrows it, so a copy of one is itself; each parses as `core::net`'s parser
+reads and hashes the bytes Rust's `Hash` writes on a little-endian target (`net/`).
 Generic code is handed the layouts it sorts or grows by as `SortLayout` parameters after its
 bounds' records (`layouts/`), and a function that meets a trait's method also those each call
 of the method hands (`layouts/required.rs`). A direct call carries its impl record's layouts

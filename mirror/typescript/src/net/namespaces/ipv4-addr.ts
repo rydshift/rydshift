@@ -1,0 +1,43 @@
+// The `Ipv4Addr` namespace: exactly the functions and records generated code reaches through it.
+export {
+	BROADCAST_V4 as BROADCAST,
+	bitAndV4 as bitand,
+	bitOrV4 as bitor,
+	fromBitsV4 as fromBits,
+	fromOctetsV4 as fromOctets,
+	isBenchmarkingV4 as isBenchmarking,
+	isBroadcastV4 as isBroadcast,
+	isDocumentationV4 as isDocumentation,
+	isGlobalV4 as isGlobal,
+	isLinkLocalV4 as isLinkLocal,
+	isLoopbackV4 as isLoopback,
+	isMulticastV4 as isMulticast,
+	isPrivateV4 as isPrivate,
+	isReservedV4 as isReserved,
+	isSharedV4 as isShared,
+	isUnspecifiedV4 as isUnspecified,
+	LOCALHOST_V4 as LOCALHOST,
+	newIpv4 as new,
+	notV4 as not,
+	octetsV4 as asOctets,
+	octetsV4 as octets,
+	toBitsV4 as toBits,
+	toIpv6CompatibleV4 as toIpv6Compatible,
+	toIpv6MappedV4 as toIpv6Mapped,
+	UNSPECIFIED_V4 as UNSPECIFIED,
+} from "../v4.ts";
+export { parseIpv4 as parseAscii } from "../parse.ts";
+export {
+	CloneBits as Clone,
+	CloneBits as Copy,
+	EqIpv4 as PartialEq,
+	EqIpv4Ip as PartialEqIp,
+	FromStrIpv4 as FromStr,
+	HashIpv4 as Hash,
+	OrdIpv4 as Ord,
+	OrdIpv4 as PartialOrd,
+	OrdIpv4Ip as PartialOrdIp,
+	ShownIpv4 as Debug,
+	ShownIpv4 as Display,
+} from "../records.ts";
+export { BitAndIpv4 as BitAnd, BitOrIpv4 as BitOr, NotIpv4 as Not } from "../operators.ts";

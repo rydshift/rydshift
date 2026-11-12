@@ -806,7 +806,14 @@ and `flush` on either write as `print!` does and give the stream's refusal back 
 is Rust's `write_all` and `write_fmt`: a crate's impl, the runtime's `VecWrite`, `VecDequeWrite`, `SliceWrite`
 (a `&mut [u8]`, which each write leaves to what it did not fill), `StdoutWrite` and
 `StderrWrite`, `MutRefIoWrite` and `BoxIoWrite` for what a borrow or a box holds, and
-`DynIoWrite.Write` for a `dyn Write` (`io/Write.swift`, `io/DynIoWrite.swift`). An `IpAddr` is the runtime's enum of its two addresses (`net/IpAddr.swift`). A `Cow`, of `str` as
+`DynIoWrite.Write` for a `dyn Write` (`io/Write.swift`, `io/DynIoWrite.swift`). A `BufWriter`
+and a `LineWriter` are made with the witness of the writer they wrap and keep its functions, which
+their writes and their drop reach it by, so the drop flushes through it unless that writer panicked
+(`io/BufWriter.swift`, `io/LineWriter.swift`); a `BufReader` reads through the witnesses of what it
+wraps (`io/BufReader.swift`). An address is the runtime's: `Ipv4Addr` and `Ipv6Addr` hold their bits as a `UInt32` and a
+`UInt128`, `IpAddr` and `SocketAddr` are enums of what they may hold, and a socket address is set
+through the `MutRef` that borrows it; each parses as `core::net`'s parser reads and hashes the
+bytes Rust's `Hash` writes (`net/`). A `Cow`, of `str` as
 of anything else, is the runtime's enum of what it borrows and what owns one, which it borrows
 through the `ToOwned` witness (`Str.ToOwned` for text); a `Cow` of `str` compares with text of
 another type through `CowText` (`borrow/Cow.swift`).
