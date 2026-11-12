@@ -12,7 +12,7 @@ import { listOf } from "../iter/debug.ts";
 import { DebugStr } from "./records.ts";
 import { arrayOf, type Slice } from "../vec/indexing.ts";
 
-const decoder = new TextDecoder();
+const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
 
 /** `Utf8Chunk`: a run of valid UTF-8, and the invalid bytes after it. */
 export class Utf8Chunk {

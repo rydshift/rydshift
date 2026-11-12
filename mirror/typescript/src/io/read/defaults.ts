@@ -89,7 +89,7 @@ export function invalidUtf8(): IoError {
 	return new IoError({ tag: "SimpleMessage", kind: "InvalidData", message: "stream did not contain valid UTF-8" });
 }
 
-const decoder = new TextDecoder("utf-8", { fatal: true });
+const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 
 /** The text `bytes` are, where they are UTF-8. */
 export function utf8(bytes: readonly number[]): string | undefined {

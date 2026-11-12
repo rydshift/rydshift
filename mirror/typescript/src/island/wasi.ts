@@ -97,7 +97,7 @@ export function refuseToWait(host: Host): undefined {
 }
 
 function strictDecoder(): TextDecoder {
-	return new TextDecoder("utf-8", { fatal: true });
+	return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 }
 
 /** What the clock `clock` reads, in nanoseconds, or nothing for a clock the host has not. */

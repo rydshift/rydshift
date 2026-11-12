@@ -338,7 +338,7 @@ export class SplitAsciiWhitespace extends Iter<string> {
   }
 
   private static text(run: Slice<number>): string {
-    return new TextDecoder().decode(Uint8Array.from(arrayOf(run)));
+    return new TextDecoder("utf-8", { ignoreBOM: true }).decode(Uint8Array.from(arrayOf(run)));
   }
 
   next(): Option<string> {

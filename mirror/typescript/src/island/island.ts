@@ -206,7 +206,7 @@ function message(island: Island): string {
 	if (typeof length !== "bigint" || typeof pointer !== "bigint") {
 		throw new Error("the island gave no message for a call that did not return");
 	}
-	return new TextDecoder("utf-8", { fatal: true }).decode(bytes(island.instance.memory, place(pointer), place(length)));
+	return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes(island.instance.memory, place(pointer), place(length)));
 }
 
 /** Where the island's last panic began, as its hook kept it: nothing where Rust gave none. */
@@ -219,7 +219,7 @@ function panicLocation(island: Island): Location | undefined {
 		throw new Error("the island gave no location for a call that panicked");
 	}
 	if (pointer === 0n) return undefined;
-	const file = new TextDecoder("utf-8", { fatal: true }).decode(bytes(island.instance.memory, place(pointer), place(length)));
+	const file = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes(island.instance.memory, place(pointer), place(length)));
 	return at(file, line, column);
 }
 

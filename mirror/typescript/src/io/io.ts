@@ -16,7 +16,7 @@ declare const Deno: DenoRuntime;
 declare const process: ProcessRuntime;
 
 const encoder = new TextEncoder();
-const decoder = new TextDecoder();
+const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
 /** What of a line waits on standard output, as bytes: a program may write any. */
 let stdoutBuffer: Uint8Array = new Uint8Array(0);
 /** What of a line waits on a console that has no process behind it, as text. */

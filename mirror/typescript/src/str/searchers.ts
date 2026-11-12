@@ -15,7 +15,7 @@ import { charIndices } from "./iterators.ts";
 import { DebugStr } from "./records.ts";
 
 const encoder = new TextEncoder();
-const decoder = new TextDecoder();
+const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
 
 /** The UTF-8 of `text`. */
 export function utf8(text: string): Uint8Array {

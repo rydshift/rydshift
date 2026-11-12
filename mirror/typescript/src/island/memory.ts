@@ -88,7 +88,7 @@ class Cursor {
 		const length = this.number();
 		const start = this.at;
 		this.skip(length);
-		return new TextDecoder("utf-8", { fatal: true }).decode(this.bytes.subarray(start, this.at));
+		return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(this.bytes.subarray(start, this.at));
 	}
 
 	limits(): MemoryLimits {
