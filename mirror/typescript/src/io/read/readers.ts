@@ -1,5 +1,6 @@
 // The standard library's readers the runtime holds: a slice of bytes, a cursor, `io::empty` and
 // `io::repeat`, with their records of `io::Read`, `io::BufRead` and `io::Seek`.
+import { defaultReadVectored } from "../vectored.ts";
 import { FORMATTED, LITERAL, panic } from "../../lang/panic.ts";
 import { asSlices, slot, type VecDeque } from "../../collections/vec-deque/vec-deque.ts";
 import { clear as clearDeque } from "../../collections/vec-deque/moves.ts";
@@ -29,6 +30,18 @@ function sliceRead(reader: Ref<Slice<number>>, buf: MutSlice<number>): Result<nu
 
 export const SliceRead: IoReadRecord<Ref<Slice<number>>> = {
 	read: sliceRead,
+	// Each buffer read into in turn until the slice is read out.
+	readVectored(reader, buffers) {
+		let read = 0;
+		for (const buffer of arrayOf(buffers)) {
+			const taken = sliceRead(reader, buffer);
+			if (!taken.ok) return taken;
+			read += taken.value;
+			if (length(reader.v) === 0) break;
+		}
+		return ok(read);
+	},
+	isReadVectored: () => true,
 	readExact(reader, buf) {
 		const held = reader.v;
 		if (length(buf) > length(held)) {
@@ -140,6 +153,18 @@ export function cursorRead<T>(view: CursorView<T>): IoReadRecord<Cursor<T>> {
 			if (read.ok) advance(cursor, read.value);
 			return read;
 		},
+		// Each buffer read into in turn until one is not filled.
+		readVectored(cursor, buffers) {
+			let read = 0;
+			for (const buffer of arrayOf(buffers)) {
+				const taken = record.read(cursor, buffer);
+				if (!taken.ok) return taken;
+				read += taken.value;
+				if (taken.value < length(buffer)) break;
+			}
+			return ok(read);
+		},
+		isReadVectored: () => true,
 		// Past the end on failure, which reads what it holds again for its length.
 		readExact(cursor, buf) {
 			const place: Ref<Slice<number>> = { v: remaining(cursor, view) };
@@ -228,6 +253,8 @@ export class Sink {}
 export const EmptyRead: IoReadRecord<Empty> = {
 	fillsUninit: true,
 	read: () => ok(0),
+	readVectored: () => ok(0),
+	isReadVectored: () => false,
 	readExact: (_reader, buf) => (length(buf) === 0 ? OK : err(readExactEof())),
 	readToEnd: () => ok(0),
 	readToString: () => ok(0),
@@ -256,6 +283,16 @@ export const RepeatRead: IoReadRecord<Repeat> = {
 		for (let index = 0; index < length(buf); index += 1) set(buf, index, reader.byte);
 		return ok(length(buf));
 	},
+	// Every buffer filled.
+	readVectored(reader, buffers) {
+		let read = 0;
+		for (const buffer of arrayOf(buffers)) {
+			for (let index = 0; index < length(buffer); index += 1) set(buffer, index, reader.byte);
+			read += length(buffer);
+		}
+		return ok(read);
+	},
+	isReadVectored: () => true,
 	readExact(reader, buf) {
 		for (let index = 0; index < length(buf); index += 1) set(buf, index, reader.byte);
 		return OK;
@@ -298,6 +335,9 @@ export const DequeRead: IoReadRecord<VecDeque<number>> = {
 		drainedFront(deque, amount);
 		return ok(amount);
 	},
+	// Rust's default: the first buffer that holds a byte read into.
+	readVectored: (deque, buffers) => defaultReadVectored(DequeRead, deque, buffers),
+	isReadVectored: () => false,
 	// From the front slice where it fills `buf`, then from the back one; the deque cleared where
 	// both together do not.
 	readExact(deque, buf) {

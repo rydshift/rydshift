@@ -70,6 +70,10 @@ pub(crate) enum Reading {
     IntoInnerErrorDebug,
     IoErrorFromIntoInnerError,
     BufReaderHint,
+    UnbufferedCopy,
+    VecCopy,
+    BufWriterCopy,
+    IoSlices,
 }
 
 impl Reading {
@@ -140,6 +144,10 @@ impl Reading {
             Self::IntoInnerErrorDebug => "IntoInnerErrorDebug",
             Self::IoErrorFromIntoInnerError => "IoErrorFromIntoInnerError",
             Self::BufReaderHint => "BufReaderHint",
+            Self::UnbufferedCopy => "UnbufferedCopy",
+            Self::VecCopy => "VecCopy",
+            Self::BufWriterCopy => "BufWriterCopy",
+            Self::IoSlices => "IoSlices",
         }
     }
 }

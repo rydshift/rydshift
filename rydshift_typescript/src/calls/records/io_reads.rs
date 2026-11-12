@@ -237,6 +237,8 @@ impl<'a> TsCodegen<'_, 'a> {
             (TraitMethod::ReadExact, &["buf"]),
             (TraitMethod::ReadToEnd, &["buf"]),
             (TraitMethod::ReadToString, &["buf"]),
+            (TraitMethod::ReadVectored, &["buffers"]),
+            (TraitMethod::IsReadVectored, &[]),
         ];
         let buf_read: &[(TraitMethod, &[&str])] = &[
             (TraitMethod::FillBuf, &[]),

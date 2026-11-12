@@ -1,4 +1,4 @@
-use std::io::{self, BufRead, BufReader, Read, Seek, SeekFrom};
+use std::io::{self, BufRead, BufReader, IoSlice, IoSliceMut, Read, Seek, SeekFrom};
 
 use super::record_caught;
 
@@ -20,6 +20,10 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "sliceBufReadConsume" => Some("text.sliceBufReadConsume"),
         "ioTakeLimit" => Some("text.ioTakeLimit"),
         "bufReaderStreamPosition" => Some("text.bufReaderStreamPosition"),
+        "ioSliceAdvance" => Some("text.ioSliceAdvance"),
+        "ioSliceMutAdvance" => Some("text.ioSliceMutAdvance"),
+        "ioSlicesAdvance" => Some("text.ioSlicesAdvance"),
+        "ioSlicesMutAdvance" => Some("text.ioSlicesMutAdvance"),
         _ => None,
     }
 }
@@ -63,6 +67,26 @@ pub(super) fn record_io_sites() -> io::Result<()> {
         let mut reader = BufReader::with_capacity(4, Unplaced);
         let _filled = reader.fill_buf();
         let _position = reader.stream_position();
+    })?;
+    record_caught("ioSliceAdvance", || {
+        let mut slice = IoSlice::new(b"ab");
+        slice.advance(std::hint::black_box(3));
+    })?;
+    record_caught("ioSliceMutAdvance", || {
+        let mut bytes = [0_u8; 2];
+        let mut slice = IoSliceMut::new(&mut bytes);
+        slice.advance(std::hint::black_box(3));
+    })?;
+    record_caught("ioSlicesAdvance", || {
+        let mut slices = [IoSlice::new(b"ab")];
+        let mut bufs: &mut [IoSlice<'_>] = &mut slices;
+        IoSlice::advance_slices(&mut bufs, std::hint::black_box(3));
+    })?;
+    record_caught("ioSlicesMutAdvance", || {
+        let mut bytes = [0_u8; 2];
+        let mut slices = [IoSliceMut::new(&mut bytes)];
+        let mut bufs: &mut [IoSliceMut<'_>] = &mut slices;
+        IoSliceMut::advance_slices(&mut bufs, std::hint::black_box(3));
     })?;
     Ok(())
 }

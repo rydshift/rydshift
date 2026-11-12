@@ -55,7 +55,9 @@ impl<'a> TsCodegen<'_, 'a> {
             IoReadMethod::Read
             | IoReadMethod::ReadExact
             | IoReadMethod::ReadToEnd
-            | IoReadMethod::ReadToString => {
+            | IoReadMethod::ReadToString
+            | IoReadMethod::ReadVectored
+            | IoReadMethod::IsReadVectored => {
                 self.rejected(span, "rydshift: a read a record holds reached the adapters")
             }
         }

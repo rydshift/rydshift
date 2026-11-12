@@ -20,6 +20,14 @@ public enum MutRefIoRead<Held: IoReadWitness>: IoReadWitness {
         try Held.read(reader.value, buf)
     }
 
+    public static func readVectored(_ reader: MutRef<Value>, _ buffers: MutSlice<MutSlice<UInt8>>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        try Held.readVectored(reader.value, buffers)
+    }
+
+    public static func isReadVectored(_ reader: Value) -> Swift.Bool { Held.isReadVectored(reader.value) }
+
     public static func readExact(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>) throws(Panic)
         -> RustResult<(), IoError>
     {
@@ -49,6 +57,14 @@ public enum BoxIoRead<Held: IoReadWitness>: IoReadWitness {
     {
         try Held.read(Box.place(reader), buf)
     }
+
+    public static func readVectored(_ reader: MutRef<Value>, _ buffers: MutSlice<MutSlice<UInt8>>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        try Held.readVectored(Box.place(reader), buffers)
+    }
+
+    public static func isReadVectored(_ reader: Value) -> Swift.Bool { Held.isReadVectored(reader.value) }
 
     public static func readExact(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>) throws(Panic)
         -> RustResult<(), IoError>

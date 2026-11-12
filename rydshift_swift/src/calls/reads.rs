@@ -60,7 +60,8 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: an adapter of a reader without its reader");
                     return None;
                 };
-                let hinting = SwiftExpression::Metatype(self.module.reader_size_hint(&held.ty, span)?);
+                let hinting =
+                    SwiftExpression::Metatype(self.module.reader_size_hint(&held.ty, span)?);
                 let made = reading(Reading::IoBytes).call(vec![reader, witness(self)?, hinting]);
                 holding(self, made)
             }
@@ -69,8 +70,12 @@ impl<'ir> Lowering<'ir, '_> {
                 holding(self, made)
             }
             StdTraitMethodName::BufRead(BufReadMethod::Split) => {
-                let made = reading(Reading::IoSplit)
-                    .call(std::iter::once(reader).chain([witness(self)?]).chain(values).collect());
+                let made = reading(Reading::IoSplit).call(
+                    std::iter::once(reader)
+                        .chain([witness(self)?])
+                        .chain(values)
+                        .collect(),
+                );
                 holding(self, made)
             }
             StdTraitMethodName::IoRead(IoReadMethod::Take) => {
@@ -83,7 +88,9 @@ impl<'ir> Lowering<'ir, '_> {
                 IoReadMethod::Read
                 | IoReadMethod::ReadExact
                 | IoReadMethod::ReadToEnd
-                | IoReadMethod::ReadToString,
+                | IoReadMethod::ReadToString
+                | IoReadMethod::ReadVectored
+                | IoReadMethod::IsReadVectored,
             )
             | StdTraitMethodName::BufRead(
                 BufReadMethod::FillBuf

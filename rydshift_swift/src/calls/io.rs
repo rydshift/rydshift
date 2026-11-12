@@ -4,7 +4,8 @@
 
 use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::io::{CopyStrategy, IoFunction, IoStream, IoWriteMethod};
+use rydshift_ir::std_item::io::{CopyReader, CopyWriter, IoFunction, IoStream, IoWriteMethod};
+use rydshift_ir::std_item::io_slices::IoSliceFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -110,6 +111,20 @@ impl<'ir> Lowering<'ir, '_> {
                 )
             }
             IoFunction::Buffered(buffered) => self.buffered_call(buffered, call, arguments, span, out),
+            // A buffer of vectored io is the slice of bytes it views, moved through its place.
+            IoFunction::Slices(slices) => {
+                let member = match slices {
+                    IoSliceFunction::New
+                    | IoSliceFunction::MutNew
+                    | IoSliceFunction::AsSlice
+                    | IoSliceFunction::MutIntoSlice => return self.one(arguments, span, out),
+                    IoSliceFunction::Advance => "advance",
+                    IoSliceFunction::MutAdvance => "advanceMut",
+                    IoSliceFunction::AdvanceSlices => "advanceSlices",
+                    IoSliceFunction::MutAdvanceSlices => "advanceSlicesMut",
+                };
+                self.runtime_call(Called::Made(Runtime::Reading(Reading::IoSlices), member), Panics::May, arguments, span, out)
+            }
         }
     }
 
@@ -217,23 +232,78 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let reads = Runtime::Reading(Reading::IoReads).value();
-        let copied = match CopyStrategy::of(read_type, write_type) {
-            CopyStrategy::FromSlice => reads.member("copySlice").call(vec![
+        let read_witness = |lowering: &Self| lowering.io_witness(call, StdTrait::IoRead, COPY_IMPL, span);
+        let write_witness = |lowering: &Self| lowering.io_witness(call, StdTrait::IoWrite, COPY_IMPL, span);
+        // A reader held in memory copies itself; a `BufReader` decides as it copies, by the
+        // writer's priority; any other reader is copied by the writer.
+        let copied = match (CopyReader::of(read_type), CopyWriter::of(write_type)) {
+            (CopyReader::Slice, _) => reads.member("copySlice").call(vec![
                 place(reader, reader_operand),
                 place(writer, writer_operand),
-                self.io_witness(call, StdTrait::IoWrite, COPY_IMPL, span)?,
+                write_witness(self)?,
             ]),
-            // A `&mut` of a vector is the vector.
-            CopyStrategy::ToVec => reads.member("copyToVec").call(vec![
+            (CopyReader::Deque, _) => reads.member("copyDeque").call(vec![
+                reader.clone(),
+                place(writer, writer_operand),
+                write_witness(self)?,
+            ]),
+            (CopyReader::Buffered, copying) => {
+                let Some(inner) = call
+                    .proofs
+                    .iter()
+                    .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::IoRead))
+                    .and_then(|proof| {
+                        proof
+                            .nested
+                            .iter()
+                            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::IoRead))
+                    })
+                else {
+                    self.module.error(span, "rydshift: `io::copy` from a `BufReader` without its reader's `Read`");
+                    return None;
+                };
+                let inner = SwiftExpression::Metatype(self.module.witness_type(inner, span)?);
+                let spec = match copying {
+                    CopyWriter::Unbuffered => {
+                        let SwiftExpression::Metatype(writing) = write_witness(self)? else {
+                            self.module.error(span, COPY_IMPL);
+                            return None;
+                        };
+                        Runtime::Reading(Reading::UnbufferedCopy).ty(vec![writing])
+                    }
+                    CopyWriter::Vec => Runtime::Reading(Reading::VecCopy).ty(Vec::new()),
+                    CopyWriter::Buffered => {
+                        let Type::Std(StdType::BufWriter, held) = &**write_type else {
+                            self.module.error(span, COPY_IMPL);
+                            return None;
+                        };
+                        let written = held.first().and_then(|held| self.ty(held, span))?;
+                        Runtime::Reading(Reading::BufWriterCopy).ty(vec![written])
+                    }
+                };
+                reads.member("copyFromBufReader").call(vec![
+                    place(reader, reader_operand),
+                    inner,
+                    place(writer, writer_operand),
+                    SwiftExpression::Metatype(spec),
+                ])
+            }
+            (CopyReader::Unbuffered, CopyWriter::Unbuffered) => reads.member("copy").call(vec![
                 place(reader, reader_operand),
-                self.io_witness(call, StdTrait::IoRead, COPY_IMPL, span)?,
+                read_witness(self)?,
+                place(writer, writer_operand),
+                write_witness(self)?,
+            ]),
+            // A `&mut` of a vector or of a `BufWriter` is the object.
+            (CopyReader::Unbuffered, CopyWriter::Vec) => reads.member("copyToVec").call(vec![
+                place(reader, reader_operand),
+                read_witness(self)?,
                 writer.clone(),
             ]),
-            CopyStrategy::StackBuffer => reads.member("copy").call(vec![
+            (CopyReader::Unbuffered, CopyWriter::Buffered) => reads.member("copyToBufWriter").call(vec![
                 place(reader, reader_operand),
-                self.io_witness(call, StdTrait::IoRead, COPY_IMPL, span)?,
-                place(writer, writer_operand),
-                self.io_witness(call, StdTrait::IoWrite, COPY_IMPL, span)?,
+                read_witness(self)?,
+                writer.clone(),
             ]),
         };
         Some(copied.tried())
@@ -251,6 +321,11 @@ const fn stream_write(stream: IoStream, method: IoWriteMethod) -> (&'static str,
         (IoStream::Err, IoWriteMethod::WriteAll) => ("stderrWriteAll", Panics::Never),
         (IoStream::Out, IoWriteMethod::Flush) => ("stdoutFlush", Panics::Never),
         (IoStream::Err, IoWriteMethod::Flush) => ("stderrFlush", Panics::Never),
+        (IoStream::Out, IoWriteMethod::WriteVectored) => ("stdoutWriteVectored", Panics::May),
+        (IoStream::Err, IoWriteMethod::WriteVectored) => ("stderrWriteVectored", Panics::Never),
+        (IoStream::Out | IoStream::Err, IoWriteMethod::IsWriteVectored) => ("streamIsWriteVectored", Panics::Never),
+        (IoStream::Out, IoWriteMethod::WriteAllVectored) => ("stdoutWriteAllVectored", Panics::May),
+        (IoStream::Err, IoWriteMethod::WriteAllVectored) => ("stderrWriteAllVectored", Panics::May),
     }
 }
 

@@ -4,8 +4,15 @@ public protocol IoWriteWitness {
     associatedtype Value
     static func write(_ writer: MutRef<Value>, _ bytes: ArraySlice<UInt8>) throws(Panic)
         -> RustResult<Swift.UInt, IoError>
+    /// `write_vectored`, of the buffers each an `IoSlice` views.
+    static func writeVectored(_ writer: MutRef<Value>, _ buffers: ArraySlice<ArraySlice<UInt8>>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    static func isWriteVectored(_ writer: Value) -> Swift.Bool
     static func flush(_ writer: MutRef<Value>) throws(Panic) -> RustResult<(), IoError>
     static func writeAll(_ writer: MutRef<Value>, _ bytes: ArraySlice<UInt8>) throws(Panic)
+        -> RustResult<(), IoError>
+    /// `write_all_vectored`, which may move the caller's buffers past what it wrote.
+    static func writeAllVectored(_ writer: MutRef<Value>, _ buffers: MutSlice<ArraySlice<UInt8>>) throws(Panic)
         -> RustResult<(), IoError>
     static func writeFmt(_ writer: MutRef<Value>, _ arguments: Arguments) throws(Panic)
         -> RustResult<(), IoError>
@@ -103,6 +110,26 @@ public enum VecWrite: IoWriteWitness {
         vector.elements.append(contentsOf: bytes)
         return .ok(())
     }
+
+    /// Room for every buffer reserved at once, then each pushed.
+    public static func writeVectored(_ writer: MutRef<Vec<UInt8>>, _ buffers: ArraySlice<ArraySlice<UInt8>>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        let total = IoSlices.total(buffers)
+        let vector = writer.value
+        try vector.reserve(Swift.UInt(total))
+        for buffer in buffers { _ = try writeAll(writer, buffer) }
+        return .ok(Swift.UInt(total))
+    }
+
+    public static func isWriteVectored(_ writer: Vec<UInt8>) -> Swift.Bool { true }
+
+    public static func writeAllVectored(_ writer: MutRef<Vec<UInt8>>, _ buffers: MutSlice<ArraySlice<UInt8>>) throws(Panic)
+        -> RustResult<(), IoError>
+    {
+        _ = try writeVectored(writer, buffers.shared)
+        return .ok(())
+    }
 }
 
 /// `impl io::Write for VecDeque<u8>`: every byte pushed at the back, which never fails.
@@ -124,6 +151,25 @@ public enum VecDequeWrite: IoWriteWitness {
         // `Extend<&u8>` of a slice's iterator: room for every byte at once, then each pushed.
         try writer.value.reserve(Swift.UInt(bytes.count))
         for byte in bytes { try writer.value.pushBack(byte) }
+        return .ok(())
+    }
+
+    /// Room for every buffer reserved at once, then each extended.
+    public static func writeVectored(_ writer: MutRef<Value>, _ buffers: ArraySlice<ArraySlice<UInt8>>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        let total = IoSlices.total(buffers)
+        try writer.value.reserve(Swift.UInt(total))
+        for buffer in buffers { _ = try writeAll(writer, buffer) }
+        return .ok(Swift.UInt(total))
+    }
+
+    public static func isWriteVectored(_ writer: Value) -> Swift.Bool { true }
+
+    public static func writeAllVectored(_ writer: MutRef<Value>, _ buffers: MutSlice<ArraySlice<UInt8>>) throws(Panic)
+        -> RustResult<(), IoError>
+    {
+        _ = try writeVectored(writer, buffers.shared)
         return .ok(())
     }
 }
@@ -157,6 +203,26 @@ public enum SliceWrite: IoWriteWitness {
         }
         return .ok(())
     }
+
+    /// Each buffer written in turn until the slice is full.
+    public static func writeVectored(_ writer: MutRef<MutSlice<UInt8>>, _ buffers: ArraySlice<ArraySlice<UInt8>>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        var written: Swift.UInt = 0
+        for buffer in buffers {
+            if case .ok(let count) = try write(writer, buffer) { written += count }
+            if writer.value.count == 0 { break }
+        }
+        return .ok(written)
+    }
+
+    public static func isWriteVectored(_ writer: MutSlice<UInt8>) -> Swift.Bool { true }
+
+    public static func writeAllVectored(_ writer: MutRef<MutSlice<UInt8>>, _ buffers: MutSlice<ArraySlice<UInt8>>) throws(Panic)
+        -> RustResult<(), IoError>
+    {
+        try IoSlices.eachWrittenWhole(buffers) { (buffer: ArraySlice<UInt8>) throws(Panic) in try write(writer, buffer) }
+    }
 }
 
 /// `io::Write` of standard output's handle or its lock, `Writer`.
@@ -184,6 +250,15 @@ public enum StdoutWrite<Writer>: IoWriteWitness {
     {
         try Io.stdoutWriteFmt(writer.value, arguments)
     }
+
+    /// Every buffer at once, which the stream's raw handle takes whole.
+    public static func writeVectored(_ writer: MutRef<Writer>, _ buffers: ArraySlice<ArraySlice<UInt8>>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        try Io.stdoutWrite(writer.value, ArraySlice(buffers.joined()))
+    }
+
+    public static func isWriteVectored(_ writer: Writer) -> Swift.Bool { true }
 }
 
 /// `io::Write` of standard error's handle or its lock, `Writer`.
@@ -211,6 +286,15 @@ public enum StderrWrite<Writer>: IoWriteWitness {
     {
         try Io.stderrWriteFmt(writer.value, arguments)
     }
+
+    /// Every buffer at once, which the stream's raw handle takes whole.
+    public static func writeVectored(_ writer: MutRef<Writer>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        Io.stderrWrite(writer.value, ArraySlice(buffers.joined()))
+    }
+
+    public static func isWriteVectored(_ writer: Writer) -> Swift.Bool { true }
 }
 
 /// Rust's `impl io::Write for &mut W`: `W`'s, of the writer the borrow holds.
@@ -239,6 +323,22 @@ public enum MutRefIoWrite<Held: IoWriteWitness>: IoWriteWitness {
         throws(Panic) -> RustResult<(), IoError>
     {
         try Held.writeFmt(writer.value, arguments)
+    }
+
+    public static func writeVectored(_ writer: MutRef<MutRef<Held.Value>>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+        throws(Panic) -> RustResult<Swift.UInt, IoError>
+    {
+        try Held.writeVectored(writer.value, buffers)
+    }
+
+    public static func isWriteVectored(_ writer: MutRef<Held.Value>) -> Swift.Bool {
+        Held.isWriteVectored(writer.value)
+    }
+
+    public static func writeAllVectored(_ writer: MutRef<MutRef<Held.Value>>, _ buffers: MutSlice<ArraySlice<UInt8>>)
+        throws(Panic) -> RustResult<(), IoError>
+    {
+        try Held.writeAllVectored(writer.value, buffers)
     }
 }
 
@@ -273,6 +373,20 @@ public enum BoxIoWrite<Held: IoWriteWitness>: IoWriteWitness {
         throws(Panic) -> RustResult<(), IoError>
     {
         try Held.writeFmt(held(writer), arguments)
+    }
+
+    public static func writeVectored(_ writer: MutRef<Box<Held.Value>>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+        throws(Panic) -> RustResult<Swift.UInt, IoError>
+    {
+        try Held.writeVectored(held(writer), buffers)
+    }
+
+    public static func isWriteVectored(_ writer: Box<Held.Value>) -> Swift.Bool { Held.isWriteVectored(writer.value) }
+
+    public static func writeAllVectored(_ writer: MutRef<Box<Held.Value>>, _ buffers: MutSlice<ArraySlice<UInt8>>)
+        throws(Panic) -> RustResult<(), IoError>
+    {
+        try Held.writeAllVectored(held(writer), buffers)
     }
 }
 

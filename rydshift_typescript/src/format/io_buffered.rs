@@ -1,11 +1,12 @@
 //! Calls of buffered io: a `BufReader`, a `BufWriter` or a `LineWriter` made, asked what it holds
 //! and given back, a writer made with the record of the writer it wraps, which its drop flushes
-//! through, and what the errors of a writer given back hold.
+//! through, and what the errors of a writer given back hold; and the buffers of vectored io.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::io_buffered::BufferedFunction;
+use rydshift_ir::std_item::io_slices::IoSliceFunction;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -134,5 +135,32 @@ impl<'a> TsCodegen<'_, 'a> {
                 call("intoError", values.chain(glue).collect())
             }
         }
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// A function of a buffer of vectored io, which is the slice of bytes it views: made of one and
+    /// given back as one as it is, and moved past bytes through the place of it.
+    pub(super) fn io_slice_call(
+        &self,
+        function: IoSliceFunction,
+        mut values: std::vec::IntoIter<JsExpression<'a>>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let member = match function {
+            IoSliceFunction::New
+            | IoSliceFunction::MutNew
+            | IoSliceFunction::AsSlice
+            | IoSliceFunction::MutIntoSlice => {
+                return values
+                    .next()
+                    .unwrap_or_else(|| self.rejected(span, "rydshift: a buffer of vectored io of no slice"));
+            }
+            IoSliceFunction::Advance => "ioSliceAdvance",
+            IoSliceFunction::MutAdvance => "ioSliceMutAdvance",
+            IoSliceFunction::AdvanceSlices => "ioSlicesAdvance",
+            IoSliceFunction::MutAdvanceSlices => "ioSlicesMutAdvance",
+        };
+        self.js.call(self.runtime_member(RuntimeValue::Io, member), values.collect::<Vec<_>>())
     }
 }

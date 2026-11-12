@@ -223,6 +223,29 @@ public enum ChainRead<First: IoReadWitness, Second: IoReadWitness>: IoReadWitnes
         return Second.read(second, buf)
     }
 
+    /// The first reader's, until it reads nothing into buffers that hold a byte.
+    public static func readVectored(_ reader: MutRef<Value>, _ buffers: MutSlice<MutSlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        let chain = reader.value
+        if !chain.doneFirst {
+            let first = MutRef(get: { chain.first }, set: { chain.first = $0 })
+            let read = First.readVectored(first, buffers)
+            switch read {
+            case .ok(let count):
+                let holding = (0..<buffers.count).contains { buffers[$0].count > 0 }
+                if count == 0 && holding { chain.doneFirst = true } else { return read }
+            case .err: return read
+            }
+        }
+        let second = MutRef(get: { chain.second }, set: { chain.second = $0 })
+        return Second.readVectored(second, buffers)
+    }
+
+    public static func isReadVectored(_ reader: Value) -> Swift.Bool {
+        First.isReadVectored(reader.first) || Second.isReadVectored(reader.second)
+    }
+
     public static func readToEnd(_ reader: MutRef<Value>, _ buf: Vec<UInt8>)
         -> RustResult<Swift.UInt, IoError>
     {
@@ -444,54 +467,7 @@ public final class IoSplit<Reader>: Iter<RustResult<Vec<UInt8>, IoError>> {
         }
     }
 }
-
 extension IoReads {
-    /// `io::copy`: every byte the reader gives written to the writer, and their count.
-    public static func copy<Reading: IoReadWitness, Writing: IoWriteWitness>(
-        _ reader: MutRef<Reading.Value>, _ reading: Reading.Type, _ writer: MutRef<Writing.Value>,
-        _ writing: Writing.Type
-    ) -> RustResult<Swift.UInt64, IoError> {
-        let chunk = Vec<UInt8>(elements: [UInt8](repeating: 0, count: 8192), growth: .bytes, cap: 8192)
-        var copied: Swift.UInt64 = 0
-        while true {
-            switch Reading.read(reader, MutSlice(vector: chunk)) {
-            case .ok(let count):
-                if count == 0 { return .ok(copied) }
-                switch Writing.writeAll(writer, chunk.elements.prefix(Swift.Int(count))) {
-                case .ok: copied += Swift.UInt64(count)
-                case .err(let error): return .err(error)
-                }
-            case .err(let error):
-                if IoError.kind(error) == "Interrupted" { continue }
-                return .err(error)
-            }
-        }
-    }
-
-    /// `io::copy` from a byte slice, which Rust writes whole, as a reader held in memory.
-    public static func copySlice<Writing: IoWriteWitness>(
-        _ reader: MutRef<ArraySlice<UInt8>>, _ writer: MutRef<Writing.Value>, _ writing: Writing.Type
-    ) -> RustResult<Swift.UInt64, IoError> {
-        let bytes = reader.value
-        switch Writing.writeAll(writer, bytes) {
-        case .ok:
-            reader.value = bytes.suffix(0)
-            return .ok(Swift.UInt64(bytes.count))
-        case .err(let error): return .err(error)
-        }
-    }
-
-    /// `io::copy` into a vector of bytes from a reader that holds no buffer: the reader's own
-    /// `read_to_end` into it.
-    public static func copyToVec<Reading: IoReadWitness>(
-        _ reader: MutRef<Reading.Value>, _ reading: Reading.Type, _ vec: Vec<UInt8>
-    ) -> RustResult<Swift.UInt64, IoError> {
-        switch Reading.readToEnd(reader, vec) {
-        case .ok(let count): return .ok(Swift.UInt64(count))
-        case .err(let error): return .err(error)
-        }
-    }
-
     /// `io::read_to_string`: every byte the reader gives, as a string where it is UTF-8.
     public static func readToString<Reading: IoReadWitness>(
         _ reader: Reading.Value, _ reading: Reading.Type

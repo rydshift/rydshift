@@ -122,6 +122,30 @@ public enum BufReaderRead<Inner: IoReadWitness>: IoReadWitness {
         }
     }
 
+    /// Past the capacity while nothing is read ahead, the inner reader's straight; otherwise what
+    /// is read ahead, read as a byte slice reads into each buffer in turn.
+    public static func readVectored(_ reader: MutRef<Value>, _ buffers: MutSlice<MutSlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        let held = reader.value
+        let total = (0..<buffers.count).reduce(0) { $0 + buffers[$1].count }
+        if held.pos == held.filled && total >= held.buf.count {
+            held.discardBuffer()
+            return Inner.readVectored(held.innerPlace, buffers)
+        }
+        switch held.fill(Inner.self) {
+        case .err(let error): return .err(error)
+        case .ok(let ahead):
+            var rest = ahead
+            let place = MutRef(get: { rest }, set: { rest = $0 })
+            guard case .ok(let read) = SliceRead.readVectored(place, buffers) else { return .ok(0) }
+            held.consumed(read)
+            return .ok(read)
+        }
+    }
+
+    public static func isReadVectored(_ reader: Value) -> Swift.Bool { Inner.isReadVectored(reader.inner) }
+
     public static func readExact(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>)
         -> RustResult<(), IoError>
     {

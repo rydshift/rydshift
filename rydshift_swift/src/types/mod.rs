@@ -246,6 +246,8 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::TryReserveError
         | StdType::IntoInnerError
         | StdType::WriterPanicked
+        | StdType::IoSlice
+        | StdType::IoSliceMut
         | StdType::Stdout
         | StdType::StdoutLock
         | StdType::Stderr

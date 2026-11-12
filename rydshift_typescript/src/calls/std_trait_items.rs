@@ -42,10 +42,16 @@ pub(super) fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
         {
             StdItem::Cell(CellFunction::RefMutDeref)
         }
-        // A string, a vector, a box and what a `Cow` or a pinned value holds share their
-        // representation with what they dereference to.
+        // A string, a vector, a box, a buffer of vectored io and what a `Cow` or a pinned value
+        // holds share their representation with what they dereference to.
         Type::Std(
-            StdType::String | StdType::Vec | StdType::Box | StdType::ManuallyDrop | StdType::Pin,
+            StdType::String
+            | StdType::Vec
+            | StdType::Box
+            | StdType::ManuallyDrop
+            | StdType::Pin
+            | StdType::IoSlice
+            | StdType::IoSliceMut,
             _,
         )
         | Type::Str

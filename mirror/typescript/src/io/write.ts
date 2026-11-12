@@ -19,6 +19,7 @@ import type { Cursor, Sink } from "./read/readers.ts";
 import { capacity } from "../vec/capacity.ts";
 import { reserve } from "../vec/room.ts";
 import { flushStdout, writeBytes, writeCount, writeFmt as streamWriteFmt } from "./io.ts";
+import { defaultWriteAllVectored, eachWrittenWhole, totalLength } from "./vectored.ts";
 
 /**
  * The record of an impl of `io::Write`, each method taking the writer as its `&mut self` is
@@ -26,8 +27,13 @@ import { flushStdout, writeBytes, writeCount, writeFmt as streamWriteFmt } from 
  */
 export interface IoWriteRecord<W, Count = number> {
 	write(writer: W, bytes: Slice<number>): Result<Count, IoError>;
+	/** `write_vectored`, of the buffers each an `IoSlice` views. */
+	writeVectored(writer: W, buffers: Slice<Slice<number>>): Result<Count, IoError>;
+	isWriteVectored(writer: W): boolean;
 	flush(writer: W): Result<undefined, IoError>;
 	writeAll(writer: W, bytes: Slice<number>): Result<undefined, IoError>;
+	/** `write_all_vectored`, which may move the caller's buffers past what it wrote. */
+	writeAllVectored(writer: W, buffers: MutSlice<Slice<number>>): Result<undefined, IoError>;
 	writeFmt(writer: W, argumentsValue: Arguments): Result<undefined, IoError>;
 }
 
@@ -82,15 +88,29 @@ export function defaultWriteFmt<W>(record: IoWriteRecord<W, number | bigint>, wr
 	return panic(STREAM_DID_NOT, LITERAL, "report", stdLocations().text.ioWriteFmtFormatterError);
 }
 
-/** `impl io::Write for Vec<u8>`: every byte pushed, which never fails. */
+/** `impl io::Write for Vec<u8>`: every byte pushed, which never fails; a run of buffers pushed
+ * after room for all of them is reserved at once. */
+function vecWriteVectored(writer: number[], buffers: Slice<Slice<number>>): Result<number, IoError> {
+	const total = totalLength(buffers);
+	reserve(writer, total, undefined);
+	for (const buffer of arrayOf(buffers)) extendFromSlice(writer, buffer);
+	return ok(total);
+}
+
 export const VecWrite: IoWriteRecord<number[]> = {
 	write: (writer, bytes) => {
 		extendFromSlice(writer, bytes);
 		return ok(bytes.length);
 	},
+	writeVectored: vecWriteVectored,
+	isWriteVectored: () => true,
 	flush: () => OK,
 	writeAll: (writer, bytes) => {
 		extendFromSlice(writer, bytes);
+		return OK;
+	},
+	writeAllVectored: (writer, buffers) => {
+		vecWriteVectored(writer, buffers);
 		return OK;
 	},
 	writeFmt: (writer, argumentsValue) => defaultWriteFmt(VecWrite, writer, argumentsValue),
@@ -104,14 +124,27 @@ function extendBytes(writer: VecDeque<number>, bytes: Slice<number>): undefined 
 	return undefined;
 }
 
+function dequeWriteVectored(writer: VecDeque<number>, buffers: Slice<Slice<number>>): Result<number, IoError> {
+	const total = totalLength(buffers);
+	reserveDeque(writer, total, undefined);
+	for (const buffer of arrayOf(buffers)) extendBytes(writer, buffer);
+	return ok(total);
+}
+
 export const VecDequeWrite: IoWriteRecord<VecDeque<number>> = {
 	write: (writer, bytes) => {
 		extendBytes(writer, bytes);
 		return ok(length(bytes));
 	},
+	writeVectored: dequeWriteVectored,
+	isWriteVectored: () => true,
 	flush: () => OK,
 	writeAll: (writer, bytes) => {
 		extendBytes(writer, bytes);
+		return OK;
+	},
+	writeAllVectored: (writer, buffers) => {
+		dequeWriteVectored(writer, buffers);
 		return OK;
 	},
 	writeFmt: (writer, argumentsValue) => defaultWriteFmt(VecDequeWrite, writer, argumentsValue),
@@ -132,8 +165,19 @@ function fillSlice(writer: Ref<MutSlice<number>>, bytes: Slice<number>): number 
 /** `impl io::Write for &mut [u8]`: what the slice has room for, `write_all` failing once it is full. */
 export const SliceWrite: IoWriteRecord<Ref<MutSlice<number>>> = {
 	write: (writer, bytes) => ok(fillSlice(writer, bytes)),
+	// Each buffer written in turn until the slice is full.
+	writeVectored: (writer, buffers) => {
+		let written = 0;
+		for (const buffer of arrayOf(buffers)) {
+			written += fillSlice(writer, buffer);
+			if (length(writer.v) === 0) break;
+		}
+		return ok(written);
+	},
+	isWriteVectored: () => true,
 	flush: () => OK,
 	writeAll: (writer, bytes) => fillSlice(writer, bytes) === bytes.length ? OK : err(writeAllEof()),
+	writeAllVectored: (writer, buffers) => eachWrittenWhole((held, bytes) => ok(fillSlice(held, bytes)), writer, buffers),
 	writeFmt: (writer, argumentsValue) => defaultWriteFmt(SliceWrite, writer, argumentsValue),
 };
 
@@ -142,6 +186,14 @@ function streamRecord(error: boolean): IoWriteRecord<unknown> {
 		write: (writer, bytes) => {
 			return writeCount(writer, bytes, error);
 		},
+		// A stream writes every buffer at once, which its raw handle takes whole.
+		writeVectored: (writer, buffers) => writeCount(writer, arrayOf(buffers).flatMap((buffer) => arrayOf(buffer)), error),
+		isWriteVectored: () => true,
+		writeAllVectored: (writer, buffers) => defaultWriteAllVectored(
+			{ writeVectored: (held: unknown, run: Slice<Slice<number>>) => writeCount(held, arrayOf(run).flatMap((buffer) => arrayOf(buffer)), error) },
+			writer,
+			buffers,
+		),
 		flush: () => {
 			if (!error) flushStdout();
 			return OK;
@@ -163,9 +215,15 @@ export const CursorVecWrite: IoWriteRecord<Cursor<number[]>> = {
 		const written = cursorVecWriteAll(cursor, bytes);
 		return written.ok ? ok(bytes.length) : written;
 	},
+	writeVectored: (cursor, buffers) => cursorVecWriteAll(cursor, arrayOf(buffers).flatMap((buffer) => arrayOf(buffer))),
+	isWriteVectored: () => true,
 	flush: () => OK,
 	writeAll(cursor, bytes) {
 		const written = cursorVecWriteAll(cursor, bytes);
+		return written.ok ? OK : written;
+	},
+	writeAllVectored(cursor, buffers) {
+		const written = cursorVecWriteAll(cursor, arrayOf(buffers).flatMap((buffer) => arrayOf(buffer)));
 		return written.ok ? OK : written;
 	},
 	writeFmt: (cursor, argumentsValue) => defaultWriteFmt(CursorVecWrite, cursor, argumentsValue),
@@ -196,8 +254,20 @@ function cursorVecWriteAll(cursor: Cursor<number[]>, bytes: Slice<number>): Resu
  * which never grows, `write_all` failing where it does not all fit. */
 export const CursorSliceWrite: IoWriteRecord<Cursor<MutSlice<number>>> = {
 	write: (cursor, bytes) => ok(cursorSliceWrite(cursor, bytes)),
+	// Each buffer written in turn until one does not fit whole.
+	writeVectored: (cursor, buffers) => {
+		let written = 0;
+		for (const buffer of arrayOf(buffers)) {
+			const taken = cursorSliceWrite(cursor, buffer);
+			written += taken;
+			if (taken < length(buffer)) break;
+		}
+		return ok(written);
+	},
+	isWriteVectored: () => true,
 	flush: () => OK,
 	writeAll: (cursor, bytes) => (cursorSliceWrite(cursor, bytes) < bytes.length ? err(writeAllEof()) : OK),
+	writeAllVectored: (cursor, buffers) => eachWrittenWhole((held, bytes) => ok(cursorSliceWrite(held, bytes)), cursor, buffers),
 	writeFmt: (cursor, argumentsValue) => defaultWriteFmt(CursorSliceWrite, cursor, argumentsValue),
 };
 
@@ -214,7 +284,10 @@ function cursorSliceWrite(cursor: Cursor<MutSlice<number>>, bytes: Slice<number>
 /** `Write` of `io::Sink` and `io::Empty`: every byte taken, none kept, and nothing formatted. */
 export const SinkWrite: IoWriteRecord<Sink> = {
 	write: (_sink, bytes) => ok(bytes.length),
+	writeVectored: (_sink, buffers) => ok(totalLength(buffers)),
+	isWriteVectored: () => true,
 	flush: () => OK,
 	writeAll: () => OK,
+	writeAllVectored: () => OK,
 	writeFmt: () => OK,
 };

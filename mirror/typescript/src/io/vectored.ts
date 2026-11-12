@@ -1,0 +1,146 @@
+// Vectored io: `IoSlice` and `IoSliceMut`, each the slice of bytes it views, moved past what a read
+// or a write took as Rust moves them, and Rust's defaults of `read_vectored`, `write_vectored`
+// and `write_all_vectored`, which an impl that leaves them out has.
+
+import { LITERAL, panic } from "../lang/panic.ts";
+import { ref, type Ref } from "../lang/ref.ts";
+import { stdLocations } from "../lang/std-locations.ts";
+import type { Result } from "../result/index.ts";
+import { err } from "../result/result.ts";
+import { arrayOf, length, type MutSlice, set, type Slice, slice, sliceMut } from "../vec/indexing.ts";
+import { type IoError, kind, writeAllEof } from "./error.ts";
+
+const OK: Result<undefined, IoError> = Object.freeze({ ok: true, value: undefined });
+
+/** `IoSlice::advance`: the buffer moved past `n` bytes, which it must hold. */
+export function advance(buffer: Ref<Slice<number>>, n: number): undefined {
+	if (length(buffer.v) < n) {
+		return panic("advancing IoSlice beyond its length", LITERAL, "report", stdLocations().text.ioSliceAdvance);
+	}
+	buffer.v = slice(buffer.v, n, length(buffer.v));
+	return undefined;
+}
+
+/** `IoSliceMut::advance`: the buffer, still a view of what it borrows, moved past `n` bytes. */
+export function advanceMut(buffer: Ref<MutSlice<number>>, n: number): undefined {
+	if (length(buffer.v) < n) {
+		return panic("advancing IoSliceMut beyond its length", LITERAL, "report", stdLocations().text.ioSliceMutAdvance);
+	}
+	buffer.v = sliceMut(buffer.v, n, length(buffer.v));
+	return undefined;
+}
+
+/** How many of `buffers` `n` bytes pass whole, and what is left of `n` past them. */
+function passed(buffers: readonly Slice<number>[], n: number): [number, number] {
+	let remove = 0;
+	let left = n;
+	for (const buffer of buffers) {
+		if (left < length(buffer)) break;
+		left -= length(buffer);
+		remove += 1;
+	}
+	return [remove, left];
+}
+
+/** `IoSlice::advance_slices`: the buffers `n` bytes pass dropped from the front of the run the place
+ * holds, and the first left moved past what is left of `n`. */
+export function advanceSlices(buffers: Ref<MutSlice<Slice<number>>>, n: number): undefined {
+	const [remove, left] = passed(arrayOf(buffers.v), n);
+	buffers.v = sliceMut(buffers.v, remove, length(buffers.v));
+	if (length(buffers.v) === 0) {
+		if (left !== 0) {
+			return panic("advancing io slices beyond their length", LITERAL, "report", stdLocations().text.ioSlicesAdvance);
+		}
+		return undefined;
+	}
+	const first = arrayOf(buffers.v)[0] ?? [];
+	set(buffers.v, 0, slice(first, left, length(first)));
+	return undefined;
+}
+
+/** `IoSliceMut::advance_slices`, each buffer left a view of what it borrows. */
+export function advanceSlicesMut(buffers: Ref<MutSlice<MutSlice<number>>>, n: number): undefined {
+	const [remove, left] = passed(arrayOf(buffers.v), n);
+	buffers.v = sliceMut(buffers.v, remove, length(buffers.v));
+	if (length(buffers.v) === 0) {
+		if (left !== 0) {
+			return panic("advancing io slices beyond their length", LITERAL, "report", stdLocations().text.ioSlicesMutAdvance);
+		}
+		return undefined;
+	}
+	const first = arrayOf(buffers.v)[0] ?? [];
+	set(buffers.v, 0, sliceMut(first, left, length(first)));
+	return undefined;
+}
+
+/** The first buffer that holds a byte, or none, which `default_read_vectored` and
+ * `default_write_vectored` read into or write. */
+function firstHeld<T extends Slice<number>>(buffers: Slice<T>): T | number[] {
+	return arrayOf(buffers).find((buffer) => length(buffer) > 0) ?? [];
+}
+
+/** `Write::write_vectored`'s default: the first buffer that holds a byte written by `write`. */
+export function defaultWriteVectored<W, Count>(
+	record: { write(writer: W, bytes: Slice<number>): Result<Count, IoError> },
+	writer: W,
+	buffers: Slice<Slice<number>>,
+): Result<Count, IoError> {
+	return record.write(writer, firstHeld(buffers));
+}
+
+/** `Read::read_vectored`'s default: `read` into the first buffer that holds a byte. */
+export function defaultReadVectored<R, Count>(
+	record: { read(reader: R, buf: MutSlice<number>): Result<Count, IoError> },
+	reader: R,
+	buffers: MutSlice<MutSlice<number>>,
+): Result<Count, IoError> {
+	return record.read(reader, firstHeld(buffers));
+}
+
+/**
+ * `Write::write_all_vectored`'s default: the buffers moved past what each `write_vectored` took,
+ * written until none is left, an `Interrupted` error tried again and a write that takes nothing
+ * failing with `WriteZero`. The run handed in is the caller's, whose buffers it moves.
+ */
+export function defaultWriteAllVectored<W>(
+	record: { writeVectored(writer: W, buffers: Slice<Slice<number>>): Result<number | bigint, IoError> },
+	writer: W,
+	buffers: MutSlice<Slice<number>>,
+): Result<undefined, IoError> {
+	let rest = buffers;
+	const place = ref(() => rest, (value: MutSlice<Slice<number>>) => {
+		rest = value;
+	});
+	advanceSlices(place, 0);
+	while (length(rest) > 0) {
+		const written = record.writeVectored(writer, rest);
+		if (!written.ok) {
+			if (kind(written.error) === "Interrupted") continue;
+			return written;
+		}
+		const count = Number(written.value);
+		if (count === 0) return err(writeAllEof());
+		advanceSlices(place, count);
+	}
+	return OK;
+}
+
+/** `write_all_vectored` of a writer that writes each buffer once, failing where one is not taken
+ * whole: `&mut [u8]`'s and a cursor's of a slice. The buffers are not moved. */
+export function eachWrittenWhole<W>(
+	write: (writer: W, bytes: Slice<number>) => Result<number, IoError>,
+	writer: W,
+	buffers: Slice<Slice<number>>,
+): Result<undefined, IoError> {
+	for (const buffer of arrayOf(buffers)) {
+		const written = write(writer, buffer);
+		if (!written.ok) return written;
+		if (written.value < length(buffer)) return err(writeAllEof());
+	}
+	return OK;
+}
+
+/** The bytes every buffer holds, which a writer that takes them all counts. */
+export function totalLength(buffers: Slice<Slice<number>>): number {
+	return arrayOf(buffers).reduce((total, buffer) => total + length(buffer), 0);
+}

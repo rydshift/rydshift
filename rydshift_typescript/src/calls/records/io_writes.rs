@@ -224,12 +224,20 @@ impl<'a> TsCodegen<'_, 'a> {
             mutable: false,
             pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
         };
+        // A run of `IoSlice`s, shared or mutable.
+        let buffers = |mutable: bool| Type::Reference {
+            mutable,
+            pointee: Box::new(Type::Slice(Box::new(Type::Std(StdType::IoSlice, Vec::new())))),
+        };
         self.writer_vtable_record(
             bound,
             TraitRecordMember::IoWrite,
             vec![
                 (TraitMethod::Write, Some(self.compile_type(&bytes))),
                 (TraitMethod::WriteAll, Some(self.compile_type(&bytes))),
+                (TraitMethod::WriteVectored, Some(self.compile_type(&buffers(false)))),
+                (TraitMethod::WriteAllVectored, Some(self.compile_type(&buffers(true)))),
+                (TraitMethod::IsWriteVectored, None),
                 (
                     TraitMethod::WriteFmt,
                     Some(self.runtime_type(RuntimeType::Arguments)),

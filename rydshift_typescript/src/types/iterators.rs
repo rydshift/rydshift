@@ -254,6 +254,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::LineWriter
             | StdType::IntoInnerError
             | StdType::WriterPanicked
+            | StdType::IoSlice
+            | StdType::IoSliceMut
             | StdType::IoChain
             | StdType::AccessError
             | StdType::PanicHookInfo
@@ -433,6 +435,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::LineWriter
             | StdType::IntoInnerError
             | StdType::WriterPanicked
+            | StdType::IoSlice
+            | StdType::IoSliceMut
             | StdType::IoChain
             | StdType::AccessError
             | StdType::PanicHookInfo

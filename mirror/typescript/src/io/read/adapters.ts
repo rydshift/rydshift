@@ -1,5 +1,5 @@
 // The standard library's adapters of a reader: `Take` and `Chain` with their records, the
-// iterators `bytes`, `lines` and `split` give, and `io::copy` and `io::read_to_string`.
+// iterators `bytes`, `lines` and `split` give, and `io::read_to_string`.
 import { Iter } from "../../iter/iter.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
@@ -15,6 +15,7 @@ import {
 	type BufReadRecord, defaultReadExact, defaultReadLine, defaultReadToEnd, defaultReadToString, defaultReadUntil,
 	defaultSkipUntil, type IoReadRecord, OK, type SeekRecord, type TextBuffer, type TextHolding,
 } from "./defaults.ts";
+import { defaultReadVectored } from "../vectored.ts";
 import type { ReaderHint } from "./hints.ts";
 
 /** How an adapter hands its record what it holds: the value itself, where a `&mut` of it is the
@@ -100,6 +101,9 @@ export function takeRead<T, R>(inner: IoReadRecord<R>, reach: Reach<T, R>): IoRe
 			}
 			return read;
 		},
+		// Rust's default: the first buffer that holds a byte read into, up to the limit.
+		readVectored: (take, buffers) => defaultReadVectored(record, take, buffers),
+		isReadVectored: () => false,
 		readExact: (take, buf) => defaultReadExact(record, take, buf),
 		readToEnd: (take, buf) => defaultReadToEnd(record, take, buf),
 		readToString: (take, buf) => defaultReadToString(record, take, buf),
@@ -257,6 +261,17 @@ export function chainRead<T, U, R, S>(
 			}
 			return second.read(heldSecond(chain), buf);
 		},
+		// The first reader's, until it reads nothing into buffers that hold a byte.
+		readVectored(chain, buffers) {
+			if (!chain.doneFirst) {
+				const read = first.readVectored(held(chain), buffers);
+				if (!read.ok) return read;
+				if (read.value === 0 && arrayOf(buffers).some((buffer) => length(buffer) > 0)) chain.doneFirst = true;
+				else return read;
+			}
+			return second.readVectored(heldSecond(chain), buffers);
+		},
+		isReadVectored: (chain) => first.isReadVectored(held(chain)) || second.isReadVectored(heldSecond(chain)),
 		readExact: (chain, buf) => defaultReadExact(record, chain, buf),
 		readToEnd(chain, buf) {
 			let read = 0;
@@ -388,48 +403,6 @@ export class Split<H, B> extends Iter<Result<number[], IoError>> {
 		if (run[run.length - 1] === this.delimiter) run.pop();
 		return some(ok(run));
 	}
-}
-
-/** `io::copy`: every byte the reader gives written to the writer, and their count. */
-export function copy<R, W>(
-	reader: R,
-	readRecord: IoReadRecord<R>,
-	writer: W,
-	writeRecord: { writeAll(writer: W, bytes: Slice<number>): Result<undefined, IoError> },
-): Result<bigint, IoError> {
-	const chunk: number[] = new Array<number>(8192).fill(0);
-	let copied = 0n;
-	for (;;) {
-		const read = readRecord.read(reader, chunk);
-		if (!read.ok) {
-			if (kind(read.error) === "Interrupted") continue;
-			return read;
-		}
-		if (read.value === 0) return ok(copied);
-		const written = writeRecord.writeAll(writer, chunk.slice(0, read.value));
-		if (!written.ok) return written;
-		copied += BigInt(read.value);
-	}
-}
-
-/** `io::copy` from a byte slice, which Rust writes whole, as a reader held in memory. */
-export function copySlice<W>(
-	reader: Ref<Slice<number>>,
-	writer: W,
-	writeRecord: { writeAll(writer: W, bytes: Slice<number>): Result<undefined, IoError> },
-): Result<bigint, IoError> {
-	const len = length(reader.v);
-	const written = writeRecord.writeAll(writer, reader.v);
-	if (!written.ok) return written;
-	reader.v = sliceMut(reader.v, len, len);
-	return ok(BigInt(len));
-}
-
-/** `io::copy` into a vector of bytes from a reader that holds no buffer: the reader's own
- * `read_to_end` into it. */
-export function copyToVec<R>(reader: R, readRecord: IoReadRecord<R>, vec: number[]): Result<bigint, IoError> {
-	const read = readRecord.readToEnd(reader, vec);
-	return read.ok ? ok(BigInt(read.value)) : read;
 }
 
 /** `io::read_to_string`: every byte the reader gives, as text where it is UTF-8. */

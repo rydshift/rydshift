@@ -224,6 +224,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.wrapper_type(RuntimeType::IntoInnerError, arguments)
             }
             Type::Std(StdType::WriterPanicked, _) => self.runtime_type(RuntimeType::WriterPanicked),
+            // A buffer of vectored io is the slice of bytes it views.
+            Type::Std(standard @ (StdType::IoSlice | StdType::IoSliceMut), _) => self.compile_type(&Type::Reference {
+                mutable: *standard == StdType::IoSliceMut,
+                pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
+            }),
             Type::Std(StdType::IoTake, arguments) => {
                 self.wrapper_type(RuntimeType::IoTake, arguments)
             }

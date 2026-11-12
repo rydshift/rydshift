@@ -20,7 +20,8 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{EqCapability, Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -37,6 +38,12 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     fn handed_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+        // A buffer of vectored io is written, cloned and copied as the byte slice it views.
+        if matches!(bound.source, ProofSource::Standard)
+            && let Type::Std(StdType::IoSlice | StdType::IoSliceMut, _) = bound.trait_ref.self_ty
+        {
+            return self.handed_record(&viewed_bytes(bound.trait_ref.trait_id), span);
+        }
         let mut record = self.proved_record(bound, span)?;
         if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator) {
             record = self.borrowed_local_iterator(bound, record);
@@ -396,4 +403,29 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         Some(record)
     }
+}
+
+/// The standard library's proof of `trait_id` for `&[u8]`, standing on its proofs for `[u8]` and
+/// `u8`: what a buffer of vectored io's is, as the slice of bytes it views.
+fn viewed_bytes(trait_id: TraitId) -> Proof {
+    let byte = Type::Int(IntType::U8);
+    let proved = |self_ty: Type, nested: Vec<Proof>| {
+        Proof::standard(
+            TraitRef {
+                trait_id,
+                self_ty,
+                arguments: Vec::new(),
+            },
+            nested,
+        )
+    };
+    let element = proved(byte.clone(), Vec::new());
+    let slice = proved(Type::Slice(Box::new(byte.clone())), vec![element]);
+    proved(
+        Type::Reference {
+            mutable: false,
+            pointee: Box::new(Type::Slice(Box::new(byte))),
+        },
+        vec![slice],
+    )
 }

@@ -177,6 +177,8 @@ impl Untranslated {
             | StdType::LineWriter
             | StdType::IntoInnerError
             | StdType::WriterPanicked
+            | StdType::IoSlice
+            | StdType::IoSliceMut
             | StdType::IoChain
             | StdType::PanicHookInfo
             | StdType::PanicLocation

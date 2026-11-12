@@ -74,6 +74,8 @@ pub(super) fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::SocketAddrV6
         | StdType::AddrParseError
         | StdType::WriterPanicked
+        | StdType::IoSlice
+        | StdType::IoSliceMut
         | StdType::TryReserveError
         | StdType::Stdout
         | StdType::StdoutLock

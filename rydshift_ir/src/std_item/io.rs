@@ -2,6 +2,7 @@
 
 use super::StdType;
 use super::io_buffered::BufferedFunction;
+use super::io_slices::IoSliceFunction;
 use crate::types::{IntType, Type};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -50,6 +51,8 @@ pub enum IoFunction {
     ChainIntoInner,
     /// A function of buffered io.
     Buffered(BufferedFunction),
+    /// A function of the buffers of vectored io.
+    Slices(IoSliceFunction),
 }
 
 /// A standard stream of the process.
@@ -73,6 +76,12 @@ pub enum IoWriteMethod {
     WriteAll,
     /// `flush`: what the stream's buffer holds.
     Flush,
+    /// `write_vectored`: as many bytes of a run of buffers as the writer takes, and their count.
+    WriteVectored,
+    /// `is_write_vectored`: whether the writer writes a run of buffers at once.
+    IsWriteVectored,
+    /// `write_all_vectored`: every byte of a run of buffers, which it moves past what it wrote.
+    WriteAllVectored,
 }
 
 impl IoWriteMethod {
@@ -82,6 +91,15 @@ impl IoWriteMethod {
             "core::io::write::Write::write_fmt" | "std::io::Write::write_fmt" => Self::WriteFmt,
             "core::io::write::Write::write_all" | "std::io::Write::write_all" => Self::WriteAll,
             "core::io::write::Write::flush" | "std::io::Write::flush" => Self::Flush,
+            "core::io::write::Write::write_vectored" | "std::io::Write::write_vectored" => {
+                Self::WriteVectored
+            }
+            "core::io::write::Write::is_write_vectored" | "std::io::Write::is_write_vectored" => {
+                Self::IsWriteVectored
+            }
+            "core::io::write::Write::write_all_vectored" | "std::io::Write::write_all_vectored" => {
+                Self::WriteAllVectored
+            }
             _ => return None,
         })
     }
@@ -145,7 +163,11 @@ impl IoFunction {
             "core::io::util::Chain::get_ref" => Self::ChainGetRef,
             "core::io::util::Chain::get_mut" => Self::ChainGetMut,
             "core::io::util::Chain::into_inner" => Self::ChainIntoInner,
-            _ => return BufferedFunction::parse(path).map(Self::Buffered),
+            _ => {
+                return BufferedFunction::parse(path)
+                    .map(Self::Buffered)
+                    .or_else(|| IoSliceFunction::parse(path).map(Self::Slices));
+            }
         })
     }
 }
@@ -166,6 +188,10 @@ pub enum IoReadMethod {
     Bytes,
     Chain,
     Take,
+    /// `read_vectored`: as many bytes as the reader gives into a run of buffers, and their count.
+    ReadVectored,
+    /// `is_read_vectored`: whether the reader reads into a run of buffers at once.
+    IsReadVectored,
 }
 
 /// A method of `io::BufRead`.
@@ -204,6 +230,8 @@ impl IoReadMethod {
             "bytes" => Self::Bytes,
             "chain" => Self::Chain,
             "take" => Self::Take,
+            "read_vectored" => Self::ReadVectored,
+            "is_read_vectored" => Self::IsReadVectored,
             _ => return None,
         })
     }
@@ -242,35 +270,91 @@ impl SeekMethod {
     }
 }
 
-/// How `io::copy` copies, as Rust's specializations decide by the reader's and the writer's types:
-/// a reader held in memory writes itself whole, a vector of bytes has an unbuffered reader read
-/// to its end into it, and any other pair goes through a buffer of `DEFAULT_BUF_SIZE` bytes.
+/// How `io::copy` reads, by the reader's type, as Rust's `BufferedReaderSpec` specializes it
+/// (`alloc/src/io/copy/generic.rs`): a reader held in memory, whose priority is the greatest, a
+/// `BufReader`, whose priority is its capacity, and any other, whose priority is none.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum CopyStrategy {
-    /// The reader is a `&[u8]`.
-    FromSlice,
-    /// The writer is a `Vec<u8>`.
-    ToVec,
-    StackBuffer,
+pub enum CopyReader {
+    Unbuffered,
+    /// A `&[u8]`, written whole.
+    Slice,
+    /// A `VecDeque<u8>`, written whole as its two runs by `write_all_vectored`.
+    Deque,
+    /// A `BufReader`, which copies through its buffer.
+    Buffered,
 }
 
-impl CopyStrategy {
-    /// The strategy of `io::copy::<R, W>`, of `reader`, `R`, and `writer`, `W`.
-    pub fn of(reader: &Type, writer: &Type) -> Self {
-        let bytes = |ty: &Type| *ty == Type::Int(IntType::U8);
-        let slice_reader = matches!(
-            reader,
-            Type::Reference { mutable: false, pointee }
-                if matches!(&**pointee, Type::Slice(element) if bytes(element))
-        );
-        let vec_writer =
-            matches!(writer, Type::Std(StdType::Vec, elements) if elements.first().is_some_and(bytes));
-        if slice_reader {
-            Self::FromSlice
-        } else if vec_writer {
-            Self::ToVec
-        } else {
-            Self::StackBuffer
+/// How `io::copy` writes, by the writer's type, as `BufferedWriterSpec` specializes it: a vector of
+/// bytes, whose priority is its spare room and which reads to its end, a `BufWriter`, whose
+/// priority is its capacity and which reads into its spare room, and any other, whose priority is
+/// none and which copies through a buffer of `DEFAULT_BUF_SIZE` bytes.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CopyWriter {
+    Unbuffered,
+    Vec,
+    Buffered,
+}
+
+/// Whether `ty` is `u8`.
+fn byte(ty: &Type) -> bool {
+    *ty == Type::Int(IntType::U8)
+}
+
+impl CopyReader {
+    /// How `io::copy::<R, W>` reads, of `reader`, `R`.
+    pub fn of(reader: &Type) -> Self {
+        match reader {
+            Type::Reference { mutable: false, pointee } if matches!(&**pointee, Type::Slice(element) if byte(element)) => {
+                Self::Slice
+            }
+            Type::Std(StdType::VecDeque, elements) if elements.first().is_some_and(byte) => Self::Deque,
+            Type::Std(StdType::BufReader, _) => Self::Buffered,
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. } => Self::Unbuffered,
+        }
+    }
+}
+
+impl CopyWriter {
+    /// How `io::copy::<R, W>` writes, of `writer`, `W`.
+    pub fn of(writer: &Type) -> Self {
+        match writer {
+            Type::Std(StdType::Vec, elements) if elements.first().is_some_and(byte) => Self::Vec,
+            Type::Std(StdType::BufWriter, _) => Self::Buffered,
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. } => Self::Unbuffered,
         }
     }
 }

@@ -5,6 +5,9 @@ public struct DynIoWrite {
     let flushCall: () throws(Panic) -> RustResult<(), IoError>
     let writeAllCall: (ArraySlice<UInt8>) throws(Panic) -> RustResult<(), IoError>
     let writeFmtCall: (Arguments) throws(Panic) -> RustResult<(), IoError>
+    let writeVectoredCall: (ArraySlice<ArraySlice<UInt8>>) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    let isWriteVectoredCall: () -> Swift.Bool
+    let writeAllVectoredCall: (MutSlice<ArraySlice<UInt8>>) throws(Panic) -> RustResult<(), IoError>
     let glue: () throws(Panic) -> Void
 
     public init<Writing: IoWriteWitness>(
@@ -16,6 +19,13 @@ public struct DynIoWrite {
         flushCall = { () throws(Panic) in try Writing.flush(writer) }
         writeAllCall = { (bytes: ArraySlice<UInt8>) throws(Panic) in try Writing.writeAll(writer, bytes) }
         writeFmtCall = { (arguments: Arguments) throws(Panic) in try Writing.writeFmt(writer, arguments) }
+        writeVectoredCall = { (buffers: ArraySlice<ArraySlice<UInt8>>) throws(Panic) in
+            try Writing.writeVectored(writer, buffers)
+        }
+        isWriteVectoredCall = { Writing.isWriteVectored(writer.value) }
+        writeAllVectoredCall = { (buffers: MutSlice<ArraySlice<UInt8>>) throws(Panic) in
+            try Writing.writeAllVectored(writer, buffers)
+        }
         self.glue = glue
     }
 
@@ -68,6 +78,20 @@ public struct DynIoWrite {
 
         public static func flush(_ writer: MutRef<DynIoWrite>) throws(Panic) -> RustResult<(), IoError> {
             try writer.value.flushCall()
+        }
+
+        public static func writeVectored(_ writer: MutRef<DynIoWrite>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+            throws(Panic) -> RustResult<Swift.UInt, IoError>
+        {
+            try writer.value.writeVectoredCall(buffers)
+        }
+
+        public static func isWriteVectored(_ writer: DynIoWrite) -> Swift.Bool { writer.isWriteVectoredCall() }
+
+        public static func writeAllVectored(_ writer: MutRef<DynIoWrite>, _ buffers: MutSlice<ArraySlice<UInt8>>)
+            throws(Panic) -> RustResult<(), IoError>
+        {
+            try writer.value.writeAllVectoredCall(buffers)
         }
 
         public static func flush(_ writer: DynIoWrite) throws(Panic) -> RustResult<(), IoError> {

@@ -280,6 +280,8 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::LineWriter
         | StdType::IntoInnerError
         | StdType::WriterPanicked
+        | StdType::IoSlice
+        | StdType::IoSliceMut
         | StdType::StdoutLock
         | StdType::StderrLock
         | StdType::PanicHookInfo

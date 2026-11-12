@@ -81,7 +81,7 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::BufWriter
                     | StdType::LineWriter
                     | StdType::IntoInnerError => 1,
-                    StdType::WriterPanicked => 0,
+                    StdType::WriterPanicked | StdType::IoSlice | StdType::IoSliceMut => 0,
                     StdType::IoChain => 2,
                     StdType::SeekFrom | StdType::IoEmpty | StdType::IoRepeat | StdType::IoSink => 0,
                     // A lazy cell's closure is a value it holds, which its drop drops.

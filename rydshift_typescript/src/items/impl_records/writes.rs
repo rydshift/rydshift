@@ -4,7 +4,7 @@
 //! `write`, and `write_fmt`, each piece by its `write_all`.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::{IntType, Type};
 
 use crate::TsCodegen;
@@ -19,13 +19,15 @@ enum WriteDefault {
     Fmt,
     IoAll,
     IoFmt,
+    IoVectored,
+    IoAllVectored,
 }
 
 impl WriteDefault {
     /// The defaults of `io::Write` where `trait_id` is it, and of `fmt::Write` otherwise.
     fn of(trait_id: StdTrait) -> &'static [Self] {
         if trait_id == StdTrait::IoWrite {
-            &[Self::IoAll, Self::IoFmt]
+            &[Self::IoAll, Self::IoFmt, Self::IoVectored, Self::IoAllVectored]
         } else {
             &[Self::Char, Self::Fmt]
         }
@@ -36,13 +38,15 @@ impl WriteDefault {
             Self::Char => TraitMethod::WriteChar,
             Self::Fmt | Self::IoFmt => TraitMethod::WriteFmt,
             Self::IoAll => TraitMethod::WriteAll,
+            Self::IoVectored => TraitMethod::WriteVectored,
+            Self::IoAllVectored => TraitMethod::WriteAllVectored,
         }
     }
 
     const fn namespace(self) -> RuntimeValue {
         match self {
             Self::Char | Self::Fmt => RuntimeValue::Fmt,
-            Self::IoAll | Self::IoFmt => RuntimeValue::Io,
+            Self::IoAll | Self::IoFmt | Self::IoVectored | Self::IoAllVectored => RuntimeValue::Io,
         }
     }
 
@@ -51,6 +55,8 @@ impl WriteDefault {
             Self::Char => "defaultWriteChar",
             Self::Fmt | Self::IoFmt => "defaultWriteFmt",
             Self::IoAll => "defaultWriteAll",
+            Self::IoVectored => "defaultWriteVectored",
+            Self::IoAllVectored => "defaultWriteAllVectored",
         }
     }
 
@@ -59,6 +65,7 @@ impl WriteDefault {
             Self::Char => "character",
             Self::Fmt | Self::IoFmt => "argumentsValue",
             Self::IoAll => "bytes",
+            Self::IoVectored | Self::IoAllVectored => "buffers",
         }
     }
 }
@@ -89,6 +96,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     mutable: false,
                     pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
                 }),
+                // A run of `IoSlice`s, shared or mutable.
+                WriteDefault::IoVectored | WriteDefault::IoAllVectored => self.compile_type(&Type::Reference {
+                    mutable: matches!(default, WriteDefault::IoAllVectored),
+                    pointee: Box::new(Type::Slice(Box::new(Type::Std(StdType::IoSlice, Vec::new())))),
+                }),
             };
             let params = vec![
                 JsParam {
@@ -111,6 +123,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 ],
             );
             properties.push((method.to_string(), self.js.arrow_expr(params, call)));
+        }
+        // Rust's default says a writer writes no run of buffers at once.
+        let vectored = TraitMethod::IsWriteVectored.as_str();
+        if trait_id == StdTrait::IoWrite && !properties.iter().any(|(name, _)| name == vectored) {
+            let params = vec![JsParam {
+                name: writer.to_string(),
+                ty: Some(self.compile_type(self_ty)),
+                optional: false,
+            }];
+            properties.push((vectored.to_string(), self.js.arrow_expr(params, self.js.bool(false))));
         }
     }
 }

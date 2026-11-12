@@ -339,6 +339,22 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
             598,
             40,
         ),
+        StdPanicSite::Text(TextSite::IoSliceAdvance) => (
+            File::Library("library/core/src/io/io_slice/repr_iovec.rs"),
+            31,
+            13,
+        ),
+        StdPanicSite::Text(TextSite::IoSliceMutAdvance) => (
+            File::Library("library/core/src/io/io_slice/repr_iovec.rs"),
+            69,
+            13,
+        ),
+        StdPanicSite::Text(TextSite::IoSlicesAdvance) => {
+            (File::Library("library/core/src/io/io_slice.rs"), 304, 13)
+        }
+        StdPanicSite::Text(TextSite::IoSlicesMutAdvance) => {
+            (File::Library("library/core/src/io/io_slice.rs"), 143, 13)
+        }
         StdPanicSite::Text(TextSite::IoWriteFmtFormatterError) => {
             (File::Library("library/core/src/io/write.rs"), 411, 17)
         }

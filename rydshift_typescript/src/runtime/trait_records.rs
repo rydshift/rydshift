@@ -153,6 +153,11 @@ pub enum TraitMethod {
     WriteFmt,
     Write,
     WriteAll,
+    WriteVectored,
+    IsWriteVectored,
+    WriteAllVectored,
+    ReadVectored,
+    IsReadVectored,
     Read,
     ReadExact,
     ReadToEnd,
@@ -232,6 +237,11 @@ impl TraitMethod {
             Self::WriteFmt => "writeFmt",
             Self::Write => "write",
             Self::WriteAll => "writeAll",
+            Self::WriteVectored => "writeVectored",
+            Self::IsWriteVectored => "isWriteVectored",
+            Self::WriteAllVectored => "writeAllVectored",
+            Self::ReadVectored => "readVectored",
+            Self::IsReadVectored => "isReadVectored",
             Self::Read => "read",
             Self::ReadExact => "readExact",
             Self::ReadToEnd => "readToEnd",
@@ -382,6 +392,9 @@ impl TraitMethod {
             IoWriteMethod::WriteAll => Self::WriteAll,
             IoWriteMethod::WriteFmt => Self::WriteFmt,
             IoWriteMethod::Flush => Self::Flush,
+            IoWriteMethod::WriteVectored => Self::WriteVectored,
+            IoWriteMethod::IsWriteVectored => Self::IsWriteVectored,
+            IoWriteMethod::WriteAllVectored => Self::WriteAllVectored,
         }
     }
 
@@ -393,6 +406,8 @@ impl TraitMethod {
             IoReadMethod::ReadExact => Some(Self::ReadExact),
             IoReadMethod::ReadToEnd => Some(Self::ReadToEnd),
             IoReadMethod::ReadToString => Some(Self::ReadToString),
+            IoReadMethod::ReadVectored => Some(Self::ReadVectored),
+            IoReadMethod::IsReadVectored => Some(Self::IsReadVectored),
             IoReadMethod::Bytes | IoReadMethod::Chain | IoReadMethod::Take => None,
         }
     }

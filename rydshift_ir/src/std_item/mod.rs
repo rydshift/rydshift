@@ -20,6 +20,7 @@ pub mod hasher;
 pub mod hint;
 pub mod io;
 pub mod io_buffered;
+pub mod io_slices;
 pub mod iter;
 pub mod iterator_display;
 pub mod iterator_type;
@@ -341,6 +342,9 @@ pub enum StdType {
     IntoInnerError,
     /// `io::WriterPanicked`, the bytes a writer whose inner writer panicked still buffered.
     WriterPanicked,
+    /// `io::IoSlice` and `io::IoSliceMut`, a buffer of vectored io: the slice of bytes each views.
+    IoSlice,
+    IoSliceMut,
     /// `panic::PanicHookInfo`, what the hook is told of a panic.
     PanicHookInfo,
     /// `panic::Location`, where in the source a panic is.

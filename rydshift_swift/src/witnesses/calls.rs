@@ -60,10 +60,15 @@ fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str> {
         StdTraitMethodName::IoWrite(IoWriteMethod::WriteAll) => "writeAll",
         StdTraitMethodName::IoWrite(IoWriteMethod::WriteFmt) => "writeFmt",
         StdTraitMethodName::IoWrite(IoWriteMethod::Flush) => "flush",
+        StdTraitMethodName::IoWrite(IoWriteMethod::WriteVectored) => "writeVectored",
+        StdTraitMethodName::IoWrite(IoWriteMethod::IsWriteVectored) => "isWriteVectored",
+        StdTraitMethodName::IoWrite(IoWriteMethod::WriteAllVectored) => "writeAllVectored",
         StdTraitMethodName::IoRead(IoReadMethod::Read) => "read",
         StdTraitMethodName::IoRead(IoReadMethod::ReadExact) => "readExact",
         StdTraitMethodName::IoRead(IoReadMethod::ReadToEnd) => "readToEnd",
         StdTraitMethodName::IoRead(IoReadMethod::ReadToString) => "readToString",
+        StdTraitMethodName::IoRead(IoReadMethod::ReadVectored) => "readVectored",
+        StdTraitMethodName::IoRead(IoReadMethod::IsReadVectored) => "isReadVectored",
         StdTraitMethodName::BufRead(BufReadMethod::FillBuf) => "fillBuf",
         StdTraitMethodName::BufRead(BufReadMethod::Consume) => "consume",
         StdTraitMethodName::BufRead(BufReadMethod::ReadUntil) => "readUntil",
@@ -77,7 +82,9 @@ fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str> {
         StdTraitMethodName::RangeBounds(RangeBoundsMethod::EndBound) => "endBound",
         StdTraitMethodName::RangeBounds(RangeBoundsMethod::Contains) => "contains",
         // The adapters a reader is made into are the runtime's, which `read_adapter` makes.
-        StdTraitMethodName::IoRead(IoReadMethod::Bytes | IoReadMethod::Chain | IoReadMethod::Take)
+        StdTraitMethodName::IoRead(
+            IoReadMethod::Bytes | IoReadMethod::Chain | IoReadMethod::Take,
+        )
         | StdTraitMethodName::BufRead(BufReadMethod::Split | BufReadMethod::Lines)
         | StdTraitMethodName::Hash
         | StdTraitMethodName::Format(_)
@@ -184,7 +191,10 @@ impl<'ir> Lowering<'ir, '_> {
             }
             (proof, name)
         } else if handed(proof)
-            || matches!(method, StdTraitMethodName::RangeBounds(_) | StdTraitMethodName::Report)
+            || matches!(
+                method,
+                StdTraitMethodName::RangeBounds(_) | StdTraitMethodName::Report
+            )
         {
             // `report` is every impl's witness's, the standard library's among them.
             (proof, name)
@@ -256,7 +266,10 @@ impl<'ir> Lowering<'ir, '_> {
             || method == StdTraitMethodName::DerefMut
                 && matches!(proof.source, ProofSource::Vtable { .. }))
             && (changed_in_place(&proof.trait_ref.self_ty)
-                || matches!(proof.trait_ref.self_ty, rydshift_ir::types::Type::TraitObject(_)));
+                || matches!(
+                    proof.trait_ref.self_ty,
+                    rydshift_ir::types::Type::TraitObject(_)
+                ));
         let mut values = self.operands(arguments.iter(), out)?;
         if in_place_view && let Some(viewed) = values.first_mut() {
             *viewed = Runtime::MutRef

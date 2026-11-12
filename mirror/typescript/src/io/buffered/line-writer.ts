@@ -1,6 +1,8 @@
 // `io::LineWriter<W>`: a `BufWriter` written through `LineWriterShim`'s rules, so whole lines go
 // to the writer it wraps at once and a partial line waits in the buffer, as Rust's writes them.
 
+import { defaultWriteAllVectored } from "../vectored.ts";
+import { writeVectoredLineWriter } from "./vectored.ts";
 import { debugStruct, fieldDebugStruct, finishNonExhaustiveDebugStruct } from "../../fmt/builders.ts";
 import type { Arguments } from "../../fmt/arguments.ts";
 import { writeStrFormatter } from "../../fmt/fmt.ts";
@@ -63,7 +65,7 @@ function lastNewline(bytes: readonly number[]): number {
 }
 
 /** `flush_if_completed_line`: what is buffered flushed where it ends a line. */
-function flushIfCompletedLine<W>(buffer: BufWriter<W>): Result<undefined, IoError> {
+export function flushIfCompletedLine<W>(buffer: BufWriter<W>): Result<undefined, IoError> {
 	return buffer.buf.at(-1) === NEWLINE ? flushBuf(buffer) : OK;
 }
 
@@ -122,8 +124,12 @@ function writeAll<W>(writer: LineWriter<W>, bytes: Slice<number>): Result<undefi
 /** The record of `Write` of every `LineWriter`. */
 export const LineWriterWrite: IoWriteRecord<LineWriter<unknown>> = {
 	write,
+	writeVectored: (writer, buffers) => writeVectoredLineWriter(writer, buffers),
+	// What the writer it wraps says.
+	isWriteVectored: (writer) => writer.inner.target.isWriteVectored(),
 	flush: (writer) => flushBufWriter(writer.inner),
 	writeAll,
+	writeAllVectored: (writer, buffers) => defaultWriteAllVectored(LineWriterWrite, writer, buffers),
 	writeFmt: (writer, argumentsValue: Arguments) => defaultWriteFmt(LineWriterWrite, writer, argumentsValue),
 };
 

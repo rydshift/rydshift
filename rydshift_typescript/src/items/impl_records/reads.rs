@@ -28,6 +28,8 @@ enum Operand {
     Byte,
     /// `offset: i64`.
     Offset,
+    /// `bufs: &mut [IoSliceMut]`.
+    Buffers,
 }
 
 impl Operand {
@@ -36,6 +38,7 @@ impl Operand {
             Self::Bytes | Self::ByteVec | Self::Text => "buf",
             Self::Byte => "byte",
             Self::Offset => "offset",
+            Self::Buffers => "buffers",
         }
     }
 
@@ -51,6 +54,7 @@ impl Operand {
             Self::Text => borrowed(Type::Std(StdType::String, Vec::new())),
             Self::Byte => byte,
             Self::Offset => Type::Int(IntType::I64),
+            Self::Buffers => borrowed(Type::Slice(Box::new(Type::Std(StdType::IoSliceMut, Vec::new())))),
         }
     }
 }
@@ -69,8 +73,9 @@ enum Given {
 /// gives.
 type ReadDefault = (TraitMethod, &'static str, &'static [Operand], Given);
 
-const READ: [ReadDefault; 3] = [
+const READ: [ReadDefault; 4] = [
     (TraitMethod::ReadExact, "defaultReadExact", &[Operand::Bytes], Given::Nothing),
+    (TraitMethod::ReadVectored, "defaultReadVectored", &[Operand::Buffers], Given::Count),
     (TraitMethod::ReadToEnd, "defaultReadToEnd", &[Operand::ByteVec], Given::Count),
     (TraitMethod::ReadToString, "defaultReadToString", &[Operand::Text], Given::Count),
 ];
@@ -133,7 +138,12 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.runtime_member(RuntimeValue::IntegerCrossing, CrossingMethod::BigI64.as_str()),
                         [value],
                     ),
-                    Operand::Offset | Operand::Bytes | Operand::ByteVec | Operand::Text | Operand::Byte => value,
+                    Operand::Offset
+                    | Operand::Bytes
+                    | Operand::ByteVec
+                    | Operand::Text
+                    | Operand::Byte
+                    | Operand::Buffers => value,
                 }
             };
             let record = self.exact_record(counting, self.js.ident(record_name));
@@ -155,6 +165,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => call,
             };
             properties.push((method.to_string(), self.js.arrow_expr(params, call)));
+        }
+        // Rust's default says a reader reads into no run of buffers at once.
+        let vectored = TraitMethod::IsReadVectored.as_str();
+        if counting == Counting::Read && !properties.iter().any(|(name, _)| name == vectored) {
+            let params = vec![JsParam {
+                name: reader.to_string(),
+                ty: Some(self.compile_type(self_ty)),
+                optional: false,
+            }];
+            properties.push((vectored.to_string(), self.js.arrow_expr(params, self.js.bool(false))));
         }
     }
 }

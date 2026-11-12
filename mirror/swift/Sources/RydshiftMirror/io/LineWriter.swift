@@ -100,6 +100,48 @@ public enum LineWriterWrite<W>: IoWriteWitness {
         }
         return try BufWriterWrite<W>.writeAll(buffered(held), tail)
     }
+
+    /// `LineWriterShim::write_vectored`: every buffer up to the last that ends a line written
+    /// straight, what follows buffered.
+    public static func writeVectored(_ writer: MutRef<Value>, _ buffers: ArraySlice<ArraySlice<UInt8>>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        let held = writer.value
+        let buffer = held.inner
+        guard buffer.isWriteVectoredInner(buffer.inner) else {
+            guard let first = buffers.first(where: { !$0.isEmpty }) else { return .ok(0) }
+            return try write(writer, first)
+        }
+        let scanned = buffers.prefix(1024)
+        guard let last = scanned.lastIndex(where: { $0.contains(0x0A) }) else {
+            if case .err(let error) = try held.flushIfCompletedLine() { return .err(error) }
+            return try BufWriterWrite<W>.writeVectored(buffered(held), scanned)
+        }
+        if case .err(let error) = try buffer.flushBuf() { return .err(error) }
+        let lines = scanned[...last]
+        let flushed: Swift.UInt
+        switch try buffer.writeVectoredInner(buffer.innerPlace, lines) {
+        case .err(let error): return .err(error)
+        case .ok(let count): flushed = count
+        }
+        if flushed == 0 { return .ok(0) }
+        var linesLength: Swift.UInt = 0
+        for line in lines {
+            linesLength += Swift.UInt(line.count)
+            if flushed < linesLength { return .ok(flushed) }
+        }
+        var bufferedCount = 0
+        for part in scanned[(last + 1)...] where !part.isEmpty {
+            let taken = buffer.writeToBuf(part)
+            if taken == 0 { break }
+            bufferedCount += taken
+        }
+        return .ok(flushed + Swift.UInt(bufferedCount))
+    }
+
+    public static func isWriteVectored(_ writer: Value) -> Swift.Bool {
+        writer.inner.isWriteVectoredInner(writer.inner.inner)
+    }
 }
 
 /// `Debug`: the writer, and how much of the buffer is filled of its capacity, and no more.

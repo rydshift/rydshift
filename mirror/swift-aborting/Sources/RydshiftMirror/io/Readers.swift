@@ -20,6 +20,20 @@ public enum SliceRead: IoReadWitness, IoBufReadWitness {
         return .ok(Swift.UInt(amount))
     }
 
+    /// Each buffer read into in turn until the slice is read out.
+    public static func readVectored(_ reader: MutRef<ArraySlice<UInt8>>, _ buffers: MutSlice<MutSlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        var read: Swift.UInt = 0
+        for index in 0..<buffers.count {
+            if case .ok(let count) = self.read(reader, buffers[index]) { read += count }
+            if reader.value.isEmpty { break }
+        }
+        return .ok(read)
+    }
+
+    public static func isReadVectored(_ reader: ArraySlice<UInt8>) -> Swift.Bool { true }
+
     public static func readExact(_ reader: MutRef<ArraySlice<UInt8>>, _ buf: MutSlice<UInt8>)
         -> RustResult<(), IoError>
     {
@@ -137,6 +151,22 @@ where Viewing.Target == ArraySlice<UInt8> {
         if case .ok(let count) = read { cursor.pos &+= Swift.UInt64(count) }
         return read
     }
+
+    /// Each buffer read into in turn until one is not filled.
+    public static func readVectored(_ reader: MutRef<Value>, _ buffers: MutSlice<MutSlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        var read: Swift.UInt = 0
+        for index in 0..<buffers.count {
+            let buffer = buffers[index]
+            guard case .ok(let count) = self.read(reader, buffer) else { break }
+            read += count
+            if count < Swift.UInt(buffer.count) { break }
+        }
+        return .ok(read)
+    }
+
+    public static func isReadVectored(_ reader: Value) -> Swift.Bool { true }
 
     /// Past the end on failure, which reads what it holds again for its length.
     public static func readExact(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>)
@@ -263,6 +293,23 @@ public enum CursorVecWrite: IoWriteWitness {
         cursor.pos += Swift.UInt64(bytes.count)
         return .ok(())
     }
+
+    /// Every buffer written at the place once room for all of them is reserved: the bytes they
+    /// hold, as one write.
+    public static func writeVectored(_ writer: MutRef<Value>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        let joined = ArraySlice(buffers.joined())
+        return write(writer, joined)
+    }
+
+    public static func isWriteVectored(_ writer: Value) -> Swift.Bool { true }
+
+    public static func writeAllVectored(_ writer: MutRef<Value>, _ buffers: MutSlice<ArraySlice<UInt8>>)
+        -> RustResult<(), IoError>
+    {
+        writeAll(writer, ArraySlice(buffers.shared.joined()))
+    }
 }
 
 /// What a cursor that writes in place holds: a mutable slice, an array or a boxed slice, whose
@@ -318,6 +365,29 @@ public enum CursorPlaceWrite<Placed: CursorPlace>: IoWriteWitness {
     {
         written(writer, bytes) < bytes.count ? .err(IoError.writeAllEof) : .ok(())
     }
+
+    /// Each buffer written in turn until one does not fit whole.
+    public static func writeVectored(_ writer: MutRef<Value>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        var total = 0
+        for buffer in buffers {
+            let taken = written(writer, buffer)
+            total += taken
+            if taken < buffer.count { break }
+        }
+        return .ok(Swift.UInt(total))
+    }
+
+    public static func isWriteVectored(_ writer: Value) -> Swift.Bool { true }
+
+    public static func writeAllVectored(_ writer: MutRef<Value>, _ buffers: MutSlice<ArraySlice<UInt8>>)
+        -> RustResult<(), IoError>
+    {
+        IoSlices.eachWrittenWhole(buffers) { (buffer: ArraySlice<UInt8>) in
+            .ok(Swift.UInt(written(writer, buffer)))
+        }
+    }
 }
 
 /// `io::Empty`, `io::Repeat` and `io::Sink`.
@@ -342,6 +412,12 @@ public enum EmptyRead: IoReadWitness, IoBufReadWitness, IoSeekWitness {
     public static var fillsUninit: Swift.Bool { true }
 
     public static func read(_ reader: MutRef<IoEmpty>, _ buf: MutSlice<UInt8>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        .ok(0)
+    }
+
+    public static func readVectored(_ reader: MutRef<IoEmpty>, _ buffers: MutSlice<MutSlice<UInt8>>)
         -> RustResult<Swift.UInt, IoError>
     {
         .ok(0)
@@ -388,6 +464,19 @@ public enum RepeatRead: IoReadWitness {
         return .ok(Swift.UInt(buf.count))
     }
 
+    /// Every buffer filled.
+    public static func readVectored(_ reader: MutRef<IoRepeat>, _ buffers: MutSlice<MutSlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        var read: Swift.UInt = 0
+        for index in 0..<buffers.count {
+            if case .ok(let count) = self.read(reader, buffers[index]) { read += count }
+        }
+        return .ok(read)
+    }
+
+    public static func isReadVectored(_ reader: IoRepeat) -> Swift.Bool { true }
+
     public static func readExact(_ reader: MutRef<IoRepeat>, _ buf: MutSlice<UInt8>)
         -> RustResult<(), IoError>
     {
@@ -408,8 +497,7 @@ public enum RepeatRead: IoReadWitness {
     }
 }
 
-/// `Write` of `io::Sink` and `io::Empty`: every byte taken, none kept; formatted arguments are
-/// still formatted, as Rust's default `write_fmt` formats them.
+/// `Write` of `io::Sink` and `io::Empty`: every byte taken, none kept, and nothing formatted.
 public enum SinkWrite<Taking>: IoWriteWitness {
     public typealias Value = Taking
 
@@ -417,6 +505,32 @@ public enum SinkWrite<Taking>: IoWriteWitness {
         -> RustResult<Swift.UInt, IoError>
     {
         .ok(Swift.UInt(bytes.count))
+    }
+
+    public static func writeVectored(_ writer: MutRef<Taking>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        .ok(Swift.UInt(IoSlices.total(buffers)))
+    }
+
+    public static func isWriteVectored(_ writer: Taking) -> Swift.Bool { true }
+
+    public static func writeAll(_ writer: MutRef<Taking>, _ bytes: ArraySlice<UInt8>)
+        -> RustResult<(), IoError>
+    {
+        .ok(())
+    }
+
+    public static func writeAllVectored(_ writer: MutRef<Taking>, _ buffers: MutSlice<ArraySlice<UInt8>>)
+        -> RustResult<(), IoError>
+    {
+        .ok(())
+    }
+
+    public static func writeFmt(_ writer: MutRef<Taking>, _ arguments: Arguments)
+        -> RustResult<(), IoError>
+    {
+        .ok(())
     }
 
     public static func flush(_ writer: MutRef<Taking>) -> RustResult<(), IoError> { .ok(()) }

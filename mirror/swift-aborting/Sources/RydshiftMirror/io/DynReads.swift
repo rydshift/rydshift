@@ -22,9 +22,13 @@ struct ReadCalls {
     let readExact: (MutSlice<UInt8>) -> RustResult<(), IoError>
     let readToEnd: (Vec<UInt8>) -> RustResult<Swift.UInt, IoError>
     let readToString: (RustString) -> RustResult<Swift.UInt, IoError>
+    let readVectored: (MutSlice<MutSlice<UInt8>>) -> RustResult<Swift.UInt, IoError>
+    let isReadVectored: () -> Swift.Bool
 
     init<Reading: IoReadWitness>(_ reader: MutRef<Reading.Value>, _ reading: Reading.Type) {
         read = { (buf: MutSlice<UInt8>) in Reading.read(reader, buf) }
+        readVectored = { (buffers: MutSlice<MutSlice<UInt8>>) in Reading.readVectored(reader, buffers) }
+        isReadVectored = { Reading.isReadVectored(reader.value) }
         readExact = { (buf: MutSlice<UInt8>) in Reading.readExact(reader, buf) }
         readToEnd = { (buf: Vec<UInt8>) in Reading.readToEnd(reader, buf) }
         readToString = { (buf: RustString) in Reading.readToString(reader, buf) }
@@ -67,6 +71,14 @@ public struct DynIoRead {
         {
             reader.value.calls.read(buf)
         }
+
+        public static func readVectored(_ reader: MutRef<DynIoRead>, _ buffers: MutSlice<MutSlice<UInt8>>)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            reader.value.calls.readVectored(buffers)
+        }
+
+        public static func isReadVectored(_ reader: DynIoRead) -> Swift.Bool { reader.calls.isReadVectored() }
 
         public static func readExact(_ reader: MutRef<DynIoRead>, _ buf: MutSlice<UInt8>)
             -> RustResult<(), IoError>
@@ -137,6 +149,14 @@ public struct DynBufRead {
         {
             reader.value.calls.read(buf)
         }
+
+        public static func readVectored(_ reader: MutRef<DynBufRead>, _ buffers: MutSlice<MutSlice<UInt8>>)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            reader.value.calls.readVectored(buffers)
+        }
+
+        public static func isReadVectored(_ reader: DynBufRead) -> Swift.Bool { reader.calls.isReadVectored() }
 
         public static func readExact(_ reader: MutRef<DynBufRead>, _ buf: MutSlice<UInt8>)
             -> RustResult<(), IoError>

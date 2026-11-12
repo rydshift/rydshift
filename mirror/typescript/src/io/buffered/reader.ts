@@ -2,6 +2,7 @@
 // one array the reader keeps for its life, zeroed once as Rust's first read initializes it, so a
 // reader of the program's sees what an earlier fill left in it, as it does in Rust.
 
+import { totalLength } from "../vectored.ts";
 import { writeStrFormatter } from "../../fmt/fmt.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
 import { stdLocations } from "../../lang/std-locations.ts";
@@ -10,7 +11,7 @@ import type { Debug } from "../../lang/traits.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
 import type { Result } from "../../result/index.ts";
 import { err, ok } from "../../result/result.ts";
-import { length, type MutSlice, set, sliceMut } from "../../vec/indexing.ts";
+import { arrayOf, length, type MutSlice, set, sliceMut } from "../../vec/indexing.ts";
 import { extendFromSlice } from "../../vec/basics.ts";
 import type { IoError } from "../error.ts";
 import type { Reach } from "../read/adapters.ts";
@@ -111,6 +112,26 @@ export function bufReaderRead<R, H>(inner: IoReadRecord<H>, reach: Reach<R, H>):
 			consumed(reader, count);
 			return ok(count);
 		},
+		// Past the capacity while nothing is read ahead, the inner reader's straight; otherwise
+		// what is read ahead, read as a byte slice reads into each buffer in turn.
+		readVectored(reader, buffers) {
+			if (reader.pos === reader.filled && totalLength(buffers) >= reader.buf.length) {
+				discardBuffer(reader);
+				return inner.readVectored(held(reader), buffers);
+			}
+			const ahead = fill(reader, inner, held(reader));
+			if (!ahead.ok) return ahead;
+			let read = 0;
+			for (const buffer of arrayOf(buffers)) {
+				const count = Math.min(ahead.value.length - read, length(buffer));
+				for (let index = 0; index < count; index += 1) set(buffer, index, ahead.value[read + index] ?? 0);
+				read += count;
+				if (read === ahead.value.length) break;
+			}
+			consumed(reader, read);
+			return ok(read);
+		},
+		isReadVectored: (reader) => inner.isReadVectored(held(reader)),
 		readExact(reader, buf: MutSlice<number>) {
 			const wanted = length(buf);
 			if (reader.filled - reader.pos >= wanted) {

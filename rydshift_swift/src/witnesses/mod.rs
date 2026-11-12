@@ -37,7 +37,8 @@ use rydshift_ir::call::{
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::types::{IntType, Type};
 
 use conversions::Library;
 
@@ -119,6 +120,16 @@ pub(super) fn runtime_type(runtime: Runtime, arguments: Vec<SwiftType>) -> Swift
 impl SwiftCodegen<'_> {
     /// The witness of the impl `proof` selects.
     pub(crate) fn witness_type(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        // A buffer of vectored io is written, cloned and copied as the byte slice it views.
+        if matches!(proof.source, ProofSource::Standard)
+            && matches!(proof.trait_ref.self_ty, Type::Std(StdType::IoSlice | StdType::IoSliceMut, _))
+            && matches!(
+                proof.trait_ref.trait_id,
+                TraitId::Std(StdTrait::Fmt(FmtTrait::Debug) | StdTrait::Clone | StdTrait::Copy)
+            )
+        {
+            return self.witness_type(&viewed_bytes(proof.trait_ref.trait_id), span);
+        }
         let mut witness = self.unmarked_witness_type(proof, span)?;
         if proof.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq)
             && proof.eq == EqCapability::Yes
@@ -477,4 +488,29 @@ impl SwiftCodegen<'_> {
             ),
         }
     }
+}
+
+/// The standard library's proof of `trait_id` for `&[u8]`, standing on its proofs for `[u8]` and
+/// `u8`: what a buffer of vectored io's is, as the slice of bytes it views.
+fn viewed_bytes(trait_id: TraitId) -> Proof {
+    let byte = Type::Int(IntType::U8);
+    let proved = |self_ty: Type, nested: Vec<Proof>| {
+        Proof::standard(
+            TraitRef {
+                trait_id,
+                self_ty,
+                arguments: Vec::new(),
+            },
+            nested,
+        )
+    };
+    let element = proved(byte.clone(), Vec::new());
+    let slice = proved(Type::Slice(Box::new(byte.clone())), vec![element]);
+    proved(
+        Type::Reference {
+            mutable: false,
+            pointee: Box::new(Type::Slice(Box::new(byte))),
+        },
+        vec![slice],
+    )
 }

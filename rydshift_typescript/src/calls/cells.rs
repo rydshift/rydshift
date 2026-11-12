@@ -8,6 +8,7 @@ use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::super::runtime::javascript::ReferenceField;
 use super::super::TsCodegen;
 use super::super::place::may_be_nullish;
 use super::super::runtime::RuntimeValue;
@@ -195,6 +196,14 @@ impl<'a> TsCodegen<'_, 'a> {
             } else {
                 self.js.member(value, "0")
             };
+        }
+        // A buffer of vectored io lends the bytes it views, which the place of it holds.
+        if matches!(operand_ty, Some(Type::Std(StdType::IoSliceMut, _)))
+            && operand.is_some_and(|held| {
+                matches!(&held.ty, Type::Reference { mutable: true, pointee } if self.reference_is_boxed(pointee))
+            })
+        {
+            return self.js.member(value, ReferenceField::Value.as_str());
         }
         if guarded && !through_reference {
             self.js.member(value, GuardMember::Value.as_str())

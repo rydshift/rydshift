@@ -6,6 +6,9 @@ public struct DynIoWrite {
     let flushCall: () -> RustResult<(), IoError>
     let writeAllCall: (ArraySlice<UInt8>) -> RustResult<(), IoError>
     let writeFmtCall: (Arguments) -> RustResult<(), IoError>
+    let writeVectoredCall: (ArraySlice<ArraySlice<UInt8>>) -> RustResult<Swift.UInt, IoError>
+    let isWriteVectoredCall: () -> Swift.Bool
+    let writeAllVectoredCall: (MutSlice<ArraySlice<UInt8>>) -> RustResult<(), IoError>
     let glue: () -> Void
 
     public init<Writing: IoWriteWitness>(
@@ -17,6 +20,13 @@ public struct DynIoWrite {
         flushCall = { () in Writing.flush(writer) }
         writeAllCall = { (bytes: ArraySlice<UInt8>) in Writing.writeAll(writer, bytes) }
         writeFmtCall = { (arguments: Arguments) in Writing.writeFmt(writer, arguments) }
+        writeVectoredCall = { (buffers: ArraySlice<ArraySlice<UInt8>>) in
+            Writing.writeVectored(writer, buffers)
+        }
+        isWriteVectoredCall = { Writing.isWriteVectored(writer.value) }
+        writeAllVectoredCall = { (buffers: MutSlice<ArraySlice<UInt8>>) in
+            Writing.writeAllVectored(writer, buffers)
+        }
         self.glue = glue
     }
 
@@ -69,6 +79,18 @@ public struct DynIoWrite {
 
         public static func flush(_ writer: MutRef<DynIoWrite>) -> RustResult<(), IoError> {
             writer.value.flushCall()
+        }
+
+        public static func writeVectored(_ writer: MutRef<DynIoWrite>, _ buffers: ArraySlice<ArraySlice<UInt8>>)-> RustResult<Swift.UInt, IoError>
+        {
+            writer.value.writeVectoredCall(buffers)
+        }
+
+        public static func isWriteVectored(_ writer: DynIoWrite) -> Swift.Bool { writer.isWriteVectoredCall() }
+
+        public static func writeAllVectored(_ writer: MutRef<DynIoWrite>, _ buffers: MutSlice<ArraySlice<UInt8>>)-> RustResult<(), IoError>
+        {
+            writer.value.writeAllVectoredCall(buffers)
         }
 
         public static func flush(_ writer: DynIoWrite) -> RustResult<(), IoError> {

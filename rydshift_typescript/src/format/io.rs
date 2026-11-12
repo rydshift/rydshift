@@ -5,7 +5,7 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
-use rydshift_ir::std_item::io::{CopyStrategy, IoFunction, IoStream, IoWriteMethod};
+use rydshift_ir::std_item::io::{CopyReader, CopyWriter, IoFunction, IoStream, IoWriteMethod};
 use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;
@@ -51,6 +51,7 @@ impl<'a> TsCodegen<'_, 'a> {
             IoFunction::Buffered(buffered) => {
                 return self.buffered_call(buffered, impls, arguments, values, span);
             }
+            IoFunction::Slices(slices) => return self.io_slice_call(slices, values, span),
             IoFunction::CursorNew => "cursorNew",
             IoFunction::CursorPosition => "cursorPosition",
             IoFunction::CursorSetPosition => "cursorSetPosition",
@@ -99,10 +100,25 @@ impl<'a> TsCodegen<'_, 'a> {
                 else {
                     return self.rejected(span, "rydshift: `io::copy` of what is no `&mut` of a reader and a writer");
                 };
-                return match CopyStrategy::of(read_type, write_type) {
-                    CopyStrategy::FromSlice => io("copySlice", vec![reader, writer, write]),
-                    CopyStrategy::ToVec => io("copyToVec", vec![reader, read, writer]),
-                    CopyStrategy::StackBuffer => io("copy", vec![reader, read, writer, write]),
+                // A reader held in memory copies itself; a `BufReader` decides as it copies, by
+                // the writer's priority; any other reader is copied by the writer.
+                return match (CopyReader::of(read_type), CopyWriter::of(write_type)) {
+                    (CopyReader::Slice, _) => io("copySlice", vec![reader, writer, write]),
+                    (CopyReader::Deque, _) => io("copyDeque", vec![reader, writer, write]),
+                    (CopyReader::Buffered, copied) => {
+                        let spec = match copied {
+                            CopyWriter::Unbuffered => "UNBUFFERED_COPY",
+                            CopyWriter::Vec => "VEC_COPY",
+                            CopyWriter::Buffered => "BUF_WRITER_COPY",
+                        };
+                        io(
+                            "copyFromBufReader",
+                            vec![reader, read, writer, write, self.runtime_member(RuntimeValue::Io, spec)],
+                        )
+                    }
+                    (CopyReader::Unbuffered, CopyWriter::Unbuffered) => io("copy", vec![reader, read, writer, write]),
+                    (CopyReader::Unbuffered, CopyWriter::Vec) => io("copyToVec", vec![reader, read, writer]),
+                    (CopyReader::Unbuffered, CopyWriter::Buffered) => io("copyToBufWriter", vec![reader, read, writer]),
                 };
             }
             IoFunction::ReadToString => {
@@ -146,6 +162,17 @@ impl<'a> TsCodegen<'_, 'a> {
                     IoWriteMethod::WriteFmt => "writeFmt",
                     IoWriteMethod::WriteAll => "writeBytes",
                     IoWriteMethod::Flush => "flush",
+                    // The vectored writes are the stream's record's.
+                    IoWriteMethod::WriteVectored
+                    | IoWriteMethod::IsWriteVectored
+                    | IoWriteMethod::WriteAllVectored => {
+                        let record = if stream == IoStream::Err { "StderrWrite" } else { "StdoutWrite" };
+                        let member = TraitMethod::of_io_written(written).as_str();
+                        return self.js.call(
+                            self.js.member(self.runtime_member(RuntimeValue::Io, record), member),
+                            values,
+                        );
+                    }
                 };
                 let error = self.js.bool(stream == IoStream::Err);
                 return self.js.call(

@@ -76,6 +76,8 @@ impl StdType {
             "alloc::io::buffered::linewriter::LineWriter" => Self::LineWriter,
             "alloc::io::buffered::IntoInnerError" => Self::IntoInnerError,
             "alloc::io::buffered::bufwriter::WriterPanicked" => Self::WriterPanicked,
+            "core::io::io_slice::IoSlice" => Self::IoSlice,
+            "core::io::io_slice::IoSliceMut" => Self::IoSliceMut,
             "std::panic::PanicHookInfo" => Self::PanicHookInfo,
             "core::panic::location::Location" => Self::PanicLocation,
             "std::time::Instant" => Self::Instant,

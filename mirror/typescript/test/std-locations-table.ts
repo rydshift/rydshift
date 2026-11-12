@@ -196,6 +196,10 @@ export const TEST_STD_LOCATIONS: StdLocations = {
 		sliceBufReadConsume: TEST_LOCATION,
 		ioTakeLimit: TEST_LOCATION,
 		bufReaderStreamPosition: TEST_LOCATION,
+		ioSliceAdvance: TEST_LOCATION,
+		ioSliceMutAdvance: TEST_LOCATION,
+		ioSlicesAdvance: TEST_LOCATION,
+		ioSlicesMutAdvance: TEST_LOCATION,
 	},
 	library: {
 		integerPowI8Overflow: TEST_LOCATION,

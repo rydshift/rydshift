@@ -30,9 +30,16 @@ export {
 	Repeat, RepeatRead, repeat, setPosition as cursorSetPosition, Sink, sink, SliceBufRead, SliceRead,
 } from "../read/readers.ts";
 export {
-	Bytes, bytes, Chain, chain, chainBufRead, copySlice, copyToVec, heldReach, placedReach, chainGetMut, chainGetRef, chainRead, copy, Lines, lines, readToString,
+	Bytes, bytes, Chain, chain, chainBufRead, heldReach, placedReach, chainGetMut, chainGetRef, chainRead, Lines, lines, readToString,
 	Split, split, Take, take, takeBufRead, takeGetMutRef, takeGetRef, takeLimit, takePosition, takeRead, takeSeek,
 	takeSetLimit,
 } from "../read/adapters.ts";
+export {
+	BUF_WRITER_COPY, copy, copyDeque, copyFromBufReader, copySlice, copyToBufWriter, copyToVec, UNBUFFERED_COPY, VEC_COPY,
+} from "../read/copy.ts";
+export {
+	advance as ioSliceAdvance, advanceMut as ioSliceMutAdvance, advanceSlices as ioSlicesAdvance,
+	advanceSlicesMut as ioSlicesMutAdvance, defaultReadVectored, defaultWriteAllVectored, defaultWriteVectored,
+} from "../vectored.ts";
 export { bufReaderHint, chainHint, emptyHint, placeHint, repeatHint, sliceHint, takeHint } from "../read/hints.ts";
 export type { IoWriteRecord } from "../write.ts";

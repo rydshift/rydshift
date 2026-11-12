@@ -9,7 +9,7 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use super::plain::{Holds, plain};
 use super::threads::threaded;
@@ -154,6 +154,14 @@ impl SwiftCodegen<'_> {
             },
             Type::Std(StdType::Formatter, _) => Runtime::Formatter.ty(Vec::new()),
             Type::Std(StdType::String, _) => Runtime::RustString.ty(Vec::new()),
+            // A buffer of vectored io is the slice of bytes it views.
+            Type::Std(standard @ (StdType::IoSlice | StdType::IoSliceMut), _) => self.swift_type(
+                &Type::Reference {
+                    mutable: *standard == StdType::IoSliceMut,
+                    pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
+                },
+                span,
+            )?,
             Type::Std(StdType::Vec, arguments) => Runtime::Vec.ty(arguments
                 .iter()
                 .take(1)

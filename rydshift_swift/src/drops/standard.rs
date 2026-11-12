@@ -169,6 +169,8 @@ impl Held {
             | StdType::AddrParseError
             | StdType::TryReserveError
             | StdType::WriterPanicked
+            | StdType::IoSlice
+            | StdType::IoSliceMut
             | StdType::Stdout
             | StdType::Stderr
             | StdType::SliceIter

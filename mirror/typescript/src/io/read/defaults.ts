@@ -10,6 +10,7 @@ import { capacity, made } from "../../vec/capacity.ts";
 import { arrayOf, length, type MutSlice, set, type Slice, sliceMut } from "../../vec/indexing.ts";
 import { reserve } from "../../vec/room.ts";
 import { IoError, kind } from "../error.ts";
+import { defaultReadVectored } from "../vectored.ts";
 
 /** What `read_to_string` and `read_line` append to: the place of a string, plain text or a
  * string object that keeps its capacity. */
@@ -48,6 +49,9 @@ export interface IoReadRecord<R, Count = number> {
 	 * standard library's readers of slices do, which `read_to_end`'s default reads by. */
 	readonly fillsUninit: boolean;
 	read(reader: R, buf: MutSlice<number>): Result<Count, IoError>;
+	/** `read_vectored`, into the buffers each an `IoSliceMut` views. */
+	readVectored(reader: R, buffers: MutSlice<MutSlice<number>>): Result<Count, IoError>;
+	isReadVectored(reader: R): boolean;
 	readExact(reader: R, buf: MutSlice<number>): Result<undefined, IoError>;
 	readToEnd(reader: R, buf: number[]): Result<Count, IoError>;
 	readToString(reader: R, buf: TextBuffer): Result<Count, IoError>;
@@ -267,6 +271,8 @@ export function readDefaults<R>(read: (reader: R, buf: MutSlice<number>) => Resu
 	const record: IoReadRecord<R> = {
 		fillsUninit: false,
 		read,
+		readVectored: (reader, buffers) => defaultReadVectored(record, reader, buffers),
+		isReadVectored: () => false,
 		readExact: (reader, buf) => defaultReadExact(record, reader, buf),
 		readToEnd: (reader, buf) => defaultReadToEnd(record, reader, buf),
 		readToString: (reader, buf) => defaultReadToString(record, reader, buf),

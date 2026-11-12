@@ -19,5 +19,11 @@ sites! {
         IoTakeLimit,
         /// `BufReader::stream_position`'s `expect` of an inner position past what it read ahead.
         BufReaderStreamPosition,
+        /// `IoSlice::advance` and `IoSliceMut::advance` past the buffer's end.
+        IoSliceAdvance,
+        IoSliceMutAdvance,
+        /// `IoSlice::advance_slices` and `IoSliceMut::advance_slices` past every buffer's end.
+        IoSlicesAdvance,
+        IoSlicesMutAdvance,
     }
 }

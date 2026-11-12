@@ -373,10 +373,12 @@ fn parts(standard: StdType) -> Parts {
         | StdType::Cursor
         | StdType::IoTake
         | StdType::IoChain => Parts::Held(Held::All),
-        // A shared pointer, a borrow of a lock, a cell or a collection, a thread, a channel's
-        // end, what wakes a task, and what holds a formatter or a panic's payload are the place
-        // they point at, or share one.
+        // A shared pointer, a borrow of a lock, a cell or a collection, a buffer of vectored io, a
+        // thread, a channel's end, what wakes a task, and what holds a formatter or a panic's
+        // payload are the place they point at, or share one.
         StdType::Rc
+        | StdType::IoSlice
+        | StdType::IoSliceMut
         | StdType::Weak
         | StdType::MutexGuard
         | StdType::RwLockReadGuard

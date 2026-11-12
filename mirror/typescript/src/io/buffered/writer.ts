@@ -2,6 +2,8 @@
 // writer it wraps reached by the record it was made with, so its drop flushes what it buffered
 // through it unless that writer panicked; and the errors a writer given back reports.
 
+import { defaultWriteAllVectored } from "../vectored.ts";
+import { writeVectoredBufWriter } from "./vectored.ts";
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple } from "../../fmt/builders.ts";
 import { type Arguments } from "../../fmt/arguments.ts";
 import { pad, writeStrFormatter } from "../../fmt/fmt.ts";
@@ -21,6 +23,8 @@ import { DEFAULT_BUF_SIZE } from "./reader.ts";
 /** The writer a `BufWriter` wraps, reached by its record. */
 export interface InnerWriter {
 	write(bytes: Slice<number>): Result<number, IoError>;
+	writeVectored(buffers: Slice<Slice<number>>): Result<number, IoError>;
+	isWriteVectored(): boolean;
 	writeAll(bytes: Slice<number>): Result<undefined, IoError>;
 	flush(): Result<undefined, IoError>;
 }
@@ -44,6 +48,8 @@ export function withCapacityBufWriter<W, H>(
 	});
 	const writer: BufWriter<W> = new BufWriter(inner, made([], BYTE_LAYOUT, capacityValue), {
 		write: (bytes) => record.write(held(), bytes),
+		writeVectored: (buffers) => record.writeVectored(held(), buffers),
+		isWriteVectored: () => record.isWriteVectored(held()),
 		writeAll: (bytes) => record.writeAll(held(), bytes),
 		flush: () => record.flush(held()),
 	});
@@ -78,7 +84,7 @@ export function flushBuf<W>(writer: BufWriter<W>): Result<undefined, IoError> {
 	}
 }
 
-function spare<W>(writer: BufWriter<W>): number {
+export function spare<W>(writer: BufWriter<W>): number {
 	return capacity(writer.buf) - writer.buf.length;
 }
 
@@ -133,8 +139,11 @@ export function flushBufWriter<W>(writer: BufWriter<W>): Result<undefined, IoErr
 /** The record of `Write` of every `BufWriter`, which reaches its writer by the record it holds. */
 export const BufWriterWrite: IoWriteRecord<BufWriter<unknown>> = {
 	write: writeBufWriter,
+	writeVectored: (writer, buffers) => writeVectoredBufWriter(writer, buffers),
+	isWriteVectored: () => true,
 	flush: flushBufWriter,
 	writeAll: writeAllBufWriter,
+	writeAllVectored: (writer, buffers) => defaultWriteAllVectored(BufWriterWrite, writer, buffers),
 	writeFmt: (writer, argumentsValue: Arguments) => defaultWriteFmt(BufWriterWrite, writer, argumentsValue),
 };
 

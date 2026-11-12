@@ -42,6 +42,8 @@ export function exactReads<R>(record: IoReadRecord<R, number | bigint>): IoReadR
 	return {
 		fillsUninit: record.fillsUninit,
 		read: (reader, buf) => counted(record.read(reader, buf)),
+		readVectored: (reader, buffers) => counted(record.readVectored(reader, buffers)),
+		isReadVectored: (reader) => record.isReadVectored(reader),
 		readExact: (reader, buf) => record.readExact(reader, buf),
 		readToEnd: (reader, buf) => counted(record.readToEnd(reader, buf)),
 		readToString: (reader, buf) => counted(record.readToString(reader, buf)),
@@ -53,6 +55,8 @@ export function wideReads<R>(record: IoReadRecord<R>): IoReadRecord<R, bigint> {
 	return {
 		fillsUninit: record.fillsUninit,
 		read: (reader, buf) => wideCount(record.read(reader, buf)),
+		readVectored: (reader, buffers) => wideCount(record.readVectored(reader, buffers)),
+		isReadVectored: (reader) => record.isReadVectored(reader),
 		readExact: (reader, buf) => record.readExact(reader, buf),
 		readToEnd: (reader, buf) => wideCount(record.readToEnd(reader, buf)),
 		readToString: (reader, buf) => wideCount(record.readToString(reader, buf)),
@@ -119,8 +123,11 @@ export function heldSeeks<S>(record: SeekRecord<S>): SeekRecord<S, number> {
 export function exactWrites<W>(record: IoWriteRecord<W, number | bigint>): IoWriteRecord<W> {
 	return {
 		write: (writer, bytes) => counted(record.write(writer, bytes)),
+		writeVectored: (writer, buffers) => counted(record.writeVectored(writer, buffers)),
+		isWriteVectored: (writer) => record.isWriteVectored(writer),
 		flush: (writer) => record.flush(writer),
 		writeAll: (writer, bytes) => record.writeAll(writer, bytes),
+		writeAllVectored: (writer, buffers) => record.writeAllVectored(writer, buffers),
 		writeFmt: (writer, argumentsValue) => record.writeFmt(writer, argumentsValue),
 	};
 }
@@ -129,8 +136,11 @@ export function exactWrites<W>(record: IoWriteRecord<W, number | bigint>): IoWri
 export function wideWrites<W>(record: IoWriteRecord<W>): IoWriteRecord<W, bigint> {
 	return {
 		write: (writer, bytes) => wideCount(record.write(writer, bytes)),
+		writeVectored: (writer, buffers) => wideCount(record.writeVectored(writer, buffers)),
+		isWriteVectored: (writer) => record.isWriteVectored(writer),
 		flush: (writer) => record.flush(writer),
 		writeAll: (writer, bytes) => record.writeAll(writer, bytes),
+		writeAllVectored: (writer, buffers) => record.writeAllVectored(writer, buffers),
 		writeFmt: (writer, argumentsValue) => record.writeFmt(writer, argumentsValue),
 	};
 }

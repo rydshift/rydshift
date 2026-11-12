@@ -17,6 +17,10 @@ public struct TextLocations: Sendable {
     public let sliceBufReadConsume: Location
     public let ioTakeLimit: Location
     public let bufReaderStreamPosition: Location
+    public let ioSliceAdvance: Location
+    public let ioSliceMutAdvance: Location
+    public let ioSlicesAdvance: Location
+    public let ioSlicesMutAdvance: Location
 
     public init(
         charToDigitRadix: Location,
@@ -33,7 +37,11 @@ public struct TextLocations: Sendable {
         ioWriteFmtFormatterError: Location,
         sliceBufReadConsume: Location,
         ioTakeLimit: Location,
-        bufReaderStreamPosition: Location
+        bufReaderStreamPosition: Location,
+        ioSliceAdvance: Location,
+        ioSliceMutAdvance: Location,
+        ioSlicesAdvance: Location,
+        ioSlicesMutAdvance: Location
     ) {
         self.charToDigitRadix = charToDigitRadix
         self.charFromDigitRadix = charFromDigitRadix
@@ -50,5 +58,9 @@ public struct TextLocations: Sendable {
         self.sliceBufReadConsume = sliceBufReadConsume
         self.ioTakeLimit = ioTakeLimit
         self.bufReaderStreamPosition = bufReaderStreamPosition
+        self.ioSliceAdvance = ioSliceAdvance
+        self.ioSliceMutAdvance = ioSliceMutAdvance
+        self.ioSlicesAdvance = ioSlicesAdvance
+        self.ioSlicesMutAdvance = ioSlicesMutAdvance
     }
 }

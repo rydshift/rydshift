@@ -7,6 +7,10 @@ public protocol IoReadWitness {
     static var fillsUninit: Swift.Bool { get }
     static func read(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>) throws(Panic)
         -> RustResult<Swift.UInt, IoError>
+    /// `read_vectored`, into the buffers each an `IoSliceMut` views.
+    static func readVectored(_ reader: MutRef<Value>, _ buffers: MutSlice<MutSlice<UInt8>>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    static func isReadVectored(_ reader: Value) -> Swift.Bool
     static func readExact(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>) throws(Panic)
         -> RustResult<(), IoError>
     static func readToEnd(_ reader: MutRef<Value>, _ buf: Vec<UInt8>) throws(Panic)

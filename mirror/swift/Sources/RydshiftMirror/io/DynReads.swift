@@ -21,9 +21,13 @@ struct ReadCalls {
     let readExact: (MutSlice<UInt8>) throws(Panic) -> RustResult<(), IoError>
     let readToEnd: (Vec<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>
     let readToString: (RustString) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    let readVectored: (MutSlice<MutSlice<UInt8>>) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    let isReadVectored: () -> Swift.Bool
 
     init<Reading: IoReadWitness>(_ reader: MutRef<Reading.Value>, _ reading: Reading.Type) {
         read = { (buf: MutSlice<UInt8>) throws(Panic) in try Reading.read(reader, buf) }
+        readVectored = { (buffers: MutSlice<MutSlice<UInt8>>) throws(Panic) in try Reading.readVectored(reader, buffers) }
+        isReadVectored = { Reading.isReadVectored(reader.value) }
         readExact = { (buf: MutSlice<UInt8>) throws(Panic) in try Reading.readExact(reader, buf) }
         readToEnd = { (buf: Vec<UInt8>) throws(Panic) in try Reading.readToEnd(reader, buf) }
         readToString = { (buf: RustString) throws(Panic) in try Reading.readToString(reader, buf) }
@@ -66,6 +70,14 @@ public struct DynIoRead {
         {
             try reader.value.calls.read(buf)
         }
+
+        public static func readVectored(_ reader: MutRef<DynIoRead>, _ buffers: MutSlice<MutSlice<UInt8>>) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.calls.readVectored(buffers)
+        }
+
+        public static func isReadVectored(_ reader: DynIoRead) -> Swift.Bool { reader.calls.isReadVectored() }
 
         public static func readExact(_ reader: MutRef<DynIoRead>, _ buf: MutSlice<UInt8>) throws(Panic)
             -> RustResult<(), IoError>
@@ -136,6 +148,14 @@ public struct DynBufRead {
         {
             try reader.value.calls.read(buf)
         }
+
+        public static func readVectored(_ reader: MutRef<DynBufRead>, _ buffers: MutSlice<MutSlice<UInt8>>) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.calls.readVectored(buffers)
+        }
+
+        public static func isReadVectored(_ reader: DynBufRead) -> Swift.Bool { reader.calls.isReadVectored() }
 
         public static func readExact(_ reader: MutRef<DynBufRead>, _ buf: MutSlice<UInt8>) throws(Panic)
             -> RustResult<(), IoError>

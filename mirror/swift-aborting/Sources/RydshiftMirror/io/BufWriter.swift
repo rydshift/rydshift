@@ -10,28 +10,25 @@ public final class BufWriter<W> {
     let writeInner: (MutRef<W>, ArraySlice<UInt8>) -> RustResult<Swift.UInt, IoError>
     let writeAllInner: (MutRef<W>, ArraySlice<UInt8>) -> RustResult<(), IoError>
     let flushInner: (MutRef<W>) -> RustResult<(), IoError>
+    let writeVectoredInner: (MutRef<W>, ArraySlice<ArraySlice<UInt8>>) -> RustResult<Swift.UInt, IoError>
+    let isWriteVectoredInner: (W) -> Swift.Bool
 
-    init(
-        _ inner: W, _ buf: Vec<UInt8>,
-        _ writeInner: @escaping (MutRef<W>, ArraySlice<UInt8>) -> RustResult<Swift.UInt, IoError>,
-        _ writeAllInner: @escaping (MutRef<W>, ArraySlice<UInt8>) -> RustResult<(), IoError>,
-        _ flushInner: @escaping (MutRef<W>) -> RustResult<(), IoError>
-    ) {
+    init<Writing: IoWriteWitness>(_ inner: W, _ buf: Vec<UInt8>, _ writing: Writing.Type) where Writing.Value == W {
         self.inner = inner
         self.buf = buf
-        self.writeInner = writeInner
-        self.writeAllInner = writeAllInner
-        self.flushInner = flushInner
+        self.writeInner = { (place: MutRef<W>, bytes: ArraySlice<UInt8>) in Writing.write(place, bytes) }
+        self.writeAllInner = { (place: MutRef<W>, bytes: ArraySlice<UInt8>) in Writing.writeAll(place, bytes) }
+        self.flushInner = { (place: MutRef<W>) in Writing.flush(place) }
+        self.writeVectoredInner = { (place: MutRef<W>, buffers: ArraySlice<ArraySlice<UInt8>>) in
+            Writing.writeVectored(place, buffers)
+        }
+        self.isWriteVectoredInner = { (held: W) in Writing.isWriteVectored(held) }
     }
 
     public static func withCapacity<Writing: IoWriteWitness>(
         _ capacity: Swift.UInt, _ inner: W, _ writing: Writing.Type
     ) -> BufWriter<W> where Writing.Value == W {
-        BufWriter(
-            inner, Vec<UInt8>.withCapacity(capacity, .bytes),
-            { (place: MutRef<W>, bytes: ArraySlice<UInt8>) in Writing.write(place, bytes) },
-            { (place: MutRef<W>, bytes: ArraySlice<UInt8>) in Writing.writeAll(place, bytes) },
-            { (place: MutRef<W>) in Writing.flush(place) })
+        BufWriter(inner, Vec<UInt8>.withCapacity(capacity, .bytes), writing)
     }
 
     public static func new<Writing: IoWriteWitness>(_ inner: W, _ writing: Writing.Type)
@@ -147,6 +144,52 @@ public enum BufWriterWrite<W>: IoWriteWitness {
         if case .err(let error) = held.flushBuf() { return .err(error) }
         return held.flushInner(held.innerPlace)
     }
+
+    /// `BufWriter::write_vectored`: by the writer's vectored write where it has one, the
+    /// buffers buffered where they fit and written straight where they fill the buffer.
+    public static func writeVectored(_ writer: MutRef<Value>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        let held = writer.value
+        if held.isWriteVectoredInner(held.inner) {
+            var total = 0
+            for buffer in buffers {
+                total += buffer.count
+                if total > held.spare && !held.buf.elements.isEmpty,
+                    case .err(let error) = held.flushBuf()
+                {
+                    return .err(error)
+                }
+                if total >= Swift.Int(held.buf.capacity) {
+                    held.panicked = true
+                    let result = held.writeVectoredInner(held.innerPlace, buffers)
+                    held.panicked = false
+                    return result
+                }
+            }
+            for buffer in buffers { held.buf.elements.append(contentsOf: buffer) }
+            return .ok(Swift.UInt(total))
+        }
+        guard let first = buffers.firstIndex(where: { !$0.isEmpty }) else { return .ok(0) }
+        let buffer = buffers[first]
+        if buffer.count > held.spare, case .err(let error) = held.flushBuf() { return .err(error) }
+        if buffer.count >= Swift.Int(held.buf.capacity) {
+            held.panicked = true
+            let result = held.writeInner(held.innerPlace, buffer)
+            held.panicked = false
+            return result
+        }
+        held.buf.elements.append(contentsOf: buffer)
+        var total = buffer.count
+        for rest in buffers[(first + 1)...] {
+            guard rest.count <= held.spare else { break }
+            held.buf.elements.append(contentsOf: rest)
+            total += rest.count
+        }
+        return .ok(Swift.UInt(total))
+    }
+
+    public static func isWriteVectored(_ writer: Value) -> Swift.Bool { true }
 }
 
 /// `Seek`: what is buffered flushed first.

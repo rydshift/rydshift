@@ -285,6 +285,8 @@ impl Type {
             | StdType::LineWriter
             | StdType::IntoInnerError
             | StdType::WriterPanicked
+            | StdType::IoSlice
+            | StdType::IoSliceMut
             | StdType::Stdout
             | StdType::StdoutLock
             | StdType::Stderr

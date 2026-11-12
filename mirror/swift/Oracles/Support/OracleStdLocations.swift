@@ -193,7 +193,11 @@ public func oracleStdLocationsTable() -> StdLocations {
             ioWriteFmtFormatterError: oraclePanicLocation,
             sliceBufReadConsume: oraclePanicLocation,
             ioTakeLimit: oraclePanicLocation,
-            bufReaderStreamPosition: oraclePanicLocation),
+            bufReaderStreamPosition: oraclePanicLocation,
+            ioSliceAdvance: oraclePanicLocation,
+            ioSliceMutAdvance: oraclePanicLocation,
+            ioSlicesAdvance: oraclePanicLocation,
+            ioSlicesMutAdvance: oraclePanicLocation),
         library: LibraryLocations(
             integerPowI8Overflow: oraclePanicLocation,
             integerPowI16Overflow: oraclePanicLocation,

@@ -126,6 +126,34 @@ extension Io {
         }
     }
 
+    /// `io::Write`'s vectored writes on standard output or standard error, whose raw handle takes
+    /// every buffer at once.
+    public static func stdoutWriteVectored<Writer>(_ writer: Writer, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+        throws(Panic) -> RustResult<Swift.UInt, IoError>
+    {
+        try StdoutWrite<Writer>.writeVectored(MutRef.of(writer), buffers)
+    }
+
+    public static func stderrWriteVectored<Writer>(_ writer: Writer, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        StderrWrite<Writer>.writeVectored(MutRef.of(writer), buffers)
+    }
+
+    public static func streamIsWriteVectored<Writer>(_ writer: Writer) -> Swift.Bool { true }
+
+    public static func stdoutWriteAllVectored<Writer>(_ writer: Writer, _ buffers: MutSlice<ArraySlice<UInt8>>)
+        throws(Panic) -> RustResult<(), IoError>
+    {
+        try StdoutWrite<Writer>.writeAllVectored(MutRef.of(writer), buffers)
+    }
+
+    public static func stderrWriteAllVectored<Writer>(_ writer: Writer, _ buffers: MutSlice<ArraySlice<UInt8>>)
+        throws(Panic) -> RustResult<(), IoError>
+    {
+        try StderrWrite<Writer>.writeAllVectored(MutRef.of(writer), buffers)
+    }
+
     /// `flush` of standard output: what of a line waits is written.
     public static func stdoutFlush<Writer>(_ writer: Writer) -> RustResult<(), IoError> {
         stdoutLock.locked { () -> RustResult<(), IoError> in
