@@ -161,6 +161,19 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                     | StdType::BuildHasherDefault
                     | StdType::Cow
                     | StdType::RefCell
+                    | StdType::OnceCell
+                    | StdType::OnceLock
+                    | StdType::LazyCell
+                    | StdType::LazyLock
+                    | StdType::Cursor
+                    | StdType::IoTake
+                    | StdType::BufReader
+                    | StdType::BufWriter
+                    | StdType::LineWriter
+                    | StdType::IoChain
+                    | StdType::IoEmpty
+                    | StdType::IoRepeat
+                    | StdType::IoSink
                     | StdType::Ref
                     | StdType::RefMut,
                 _,

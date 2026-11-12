@@ -208,6 +208,50 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::RefCell, arguments) => {
                 self.wrapper_type(RuntimeType::RefCell, arguments)
             }
+            Type::Std(StdType::Cursor, arguments) => {
+                self.wrapper_type(RuntimeType::Cursor, arguments)
+            }
+            Type::Std(StdType::BufReader, arguments) => {
+                self.wrapper_type(RuntimeType::BufReader, arguments)
+            }
+            Type::Std(StdType::BufWriter, arguments) => {
+                self.wrapper_type(RuntimeType::BufWriter, arguments)
+            }
+            Type::Std(StdType::LineWriter, arguments) => {
+                self.wrapper_type(RuntimeType::LineWriter, arguments)
+            }
+            Type::Std(StdType::IntoInnerError, arguments) => {
+                self.wrapper_type(RuntimeType::IntoInnerError, arguments)
+            }
+            Type::Std(StdType::WriterPanicked, _) => self.runtime_type(RuntimeType::WriterPanicked),
+            Type::Std(StdType::IoTake, arguments) => {
+                self.wrapper_type(RuntimeType::IoTake, arguments)
+            }
+            Type::Std(StdType::IoChain, arguments) => self.runtime_type_with_arguments(
+                RuntimeType::IoChain,
+                arguments.iter().map(|part| self.compile_type(part)).collect(),
+            ),
+            // Its offsets as the program holds a `u64`.
+            Type::Std(StdType::SeekFrom, _) => self.runtime_type_with_arguments(
+                RuntimeType::SeekFrom,
+                vec![self.compile_type(&Type::Int(IntType::U64))],
+            ),
+            Type::Std(StdType::IoEmpty, _) => self.runtime_type(RuntimeType::IoEmpty),
+            Type::Std(StdType::IoRepeat, _) => self.runtime_type(RuntimeType::IoRepeat),
+            Type::Std(StdType::IoSink, _) => self.runtime_type(RuntimeType::IoSink),
+            Type::Std(StdType::OnceCell, arguments) => {
+                self.wrapper_type(RuntimeType::OnceCell, arguments)
+            }
+            Type::Std(StdType::OnceLock, arguments) => {
+                self.wrapper_type(RuntimeType::OnceLock, arguments)
+            }
+            // A lazy cell's type names what it makes; its closure is a value it holds.
+            Type::Std(StdType::LazyCell, arguments) => {
+                self.wrapper_type(RuntimeType::LazyCell, arguments)
+            }
+            Type::Std(StdType::LazyLock, arguments) => {
+                self.wrapper_type(RuntimeType::LazyLock, arguments)
+            }
             Type::Std(StdType::Ref, arguments) => {
                 self.wrapper_type(RuntimeType::BorrowRef, arguments)
             }

@@ -209,5 +209,18 @@ sites! {
         SaturatingDiv,
         /// `Saturating`'s `%`, the integer's own `%`, which also overflows.
         SaturatingRem,
+        /// `OnceCell::get_or_init` whose closure initialized the cell first.
+        OnceCellReentrantInit,
+        /// A `LazyCell` or a `LazyLock` forced after its closure panicked, or from within it.
+        LazyCellPoisoned,
+        LazyLockPoisoned,
+        /// `Clone` of a `OnceCell` or a `OnceLock` that holds a value, which it clones.
+        OnceCellCloneValue,
+        OnceLockCloneValue,
+        /// `Clone`, its `clone_from` and the derived `PartialEq` of an `io::Cursor`, of what it
+        /// holds.
+        CursorCloneInner,
+        CursorCloneFromInner,
+        CursorEqInner,
     }
 }

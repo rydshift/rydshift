@@ -272,6 +272,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let item = match method {
             StdTraitMethodName::From => from_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::Deref => deref_item(&proof.trait_ref.self_ty, self.index),
+            StdTraitMethodName::DerefMut
+                if matches!(
+                    proof.trait_ref.self_ty.peel_references(),
+                    Type::Std(StdType::LazyCell | StdType::LazyLock, _)
+                ) =>
+            {
+                Some(StdItem::Once(OnceFunction::LazyForceMut))
+            }
             StdTraitMethodName::DerefMut => Some(StdItem::Ops(OpsFunction::DerefMut)),
             StdTraitMethodName::IndexMut => Some(StdItem::Ops(OpsFunction::IndexMut)),
             StdTraitMethodName::TryFrom => Some(StdItem::Num(NumFunction::TryFrom)),

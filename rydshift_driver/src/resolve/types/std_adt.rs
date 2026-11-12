@@ -73,6 +73,18 @@ impl<'tcx> Resolver<'tcx> {
                 }
                 let arity = match std_type {
                     StdType::Option | StdType::Discriminant | StdType::NonZero => 1,
+                    StdType::OnceCell | StdType::OnceLock => 1,
+                    StdType::Cursor | StdType::IoTake => 1,
+                    // Each of the reader or writer it wraps, and a writer's error of its writer.
+                    StdType::BufReader
+                    | StdType::BufWriter
+                    | StdType::LineWriter
+                    | StdType::IntoInnerError => 1,
+                    StdType::WriterPanicked => 0,
+                    StdType::IoChain => 2,
+                    StdType::SeekFrom | StdType::IoEmpty | StdType::IoRepeat | StdType::IoSink => 0,
+                    // A lazy cell's closure is a value it holds, which its drop drops.
+                    StdType::LazyCell | StdType::LazyLock => 2,
                     StdType::Result | StdType::ControlFlow => 2,
                     StdType::Vec
                     | StdType::SliceIter

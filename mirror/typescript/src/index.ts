@@ -222,6 +222,10 @@ export {
   BorrowRef,
   BorrowRefMut,
   Cell,
+  LazyCell,
+  LazyLock,
+  OnceCell,
+  OnceLock,
   RefCell,
 } from "./cell/index.ts";
 export { Rc, Weak } from "./rc/index.ts";

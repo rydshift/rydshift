@@ -414,6 +414,23 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Library(LibrarySite::FuturePollAfterEnd) => {
             (File::Library("library/core/src/future/ready.rs"), 23, 35)
         }
+        StdPanicSite::Library(LibrarySite::OnceCellReentrantInit) => {
+            (File::Library("library/core/src/cell/once.rs"), 325, 66)
+        }
+        StdPanicSite::Library(LibrarySite::LazyCellPoisoned) => (
+            File::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/core/src/cell/lazy.rs",
+            ),
+            386,
+            5,
+        ),
+        StdPanicSite::Library(LibrarySite::LazyLockPoisoned) => (
+            File::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/std/src/sync/lazy_lock.rs",
+            ),
+            475,
+            5,
+        ),
         StdPanicSite::Library(LibrarySite::AtomicReleaseLoad) => {
             (File::Library("library/core/src/sync/atomic.rs"), 4322, 24)
         }
@@ -1148,6 +1165,21 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         }
         StdPanicSite::Library(LibrarySite::OptionCloneValue) => {
             (File::Library("library/core/src/option.rs"), 2280, 31)
+        }
+        StdPanicSite::Library(LibrarySite::OnceCellCloneValue) => {
+            (File::Library("library/core/src/cell/once.rs"), 406, 49)
+        }
+        StdPanicSite::Library(LibrarySite::OnceLockCloneValue) => {
+            (File::Library("library/core/src/ops/function.rs"), 250, 5)
+        }
+        StdPanicSite::Library(LibrarySite::CursorCloneInner) => {
+            (File::Library("library/core/src/io/cursor.rs"), 288, 36)
+        }
+        StdPanicSite::Library(LibrarySite::CursorCloneFromInner) => {
+            (File::Library("library/core/src/io/cursor.rs"), 293, 20)
+        }
+        StdPanicSite::Library(LibrarySite::CursorEqInner) => {
+            (File::Library("library/core/src/io/cursor.rs"), 74, 30)
         }
         StdPanicSite::Library(LibrarySite::OptionEqValue) => {
             (File::Library("library/core/src/option.rs"), 2445, 35)

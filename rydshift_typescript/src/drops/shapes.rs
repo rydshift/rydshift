@@ -72,6 +72,13 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         StdType::HashMap | StdType::HashSet => StdDrop::Table,
         StdType::Cell => StdDrop::Cell,
         StdType::RefCell => StdDrop::RefCell,
+        StdType::OnceCell | StdType::OnceLock => StdDrop::Once,
+        StdType::Cursor | StdType::IoTake | StdType::BufReader => StdDrop::Members(&["inner"]),
+        StdType::IntoInnerError => StdDrop::Members(&["writer"]),
+        StdType::BufWriter => StdDrop::Flushes(&["inner"]),
+        StdType::LineWriter => StdDrop::Flushes(&["inner", "inner"]),
+        StdType::IoChain => StdDrop::Members(&["first", "second"]),
+        StdType::LazyCell | StdType::LazyLock => StdDrop::Lazy,
         StdType::String
         | StdType::SliceIter
         | StdType::SliceIterMut

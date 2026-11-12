@@ -29,7 +29,7 @@ mod library;
 mod slices;
 mod subjects;
 mod text;
-use std::cell::RefCell;
+use std::cell::{LazyCell, OnceCell, RefCell};
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::io;
@@ -37,7 +37,7 @@ use std::ops::{Add, Mul, Sub};
 use std::panic::{AssertUnwindSafe, Location};
 use std::pin::Pin;
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering as AtomicOrdering, fence};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, LazyLock, Mutex};
 use std::task::{Context, Waker};
 use std::time::Duration;
 
@@ -309,6 +309,23 @@ fn main() -> io::Result<()> {
         let mut context = Context::from_waker(Waker::noop());
         let _first = std::future::Future::poll(Pin::new(&mut future), &mut context);
         let _second = std::future::Future::poll(Pin::new(&mut future), &mut context);
+    })?;
+    record_caught("onceCellReentrantInit", || {
+        let cell: OnceCell<u8> = OnceCell::new();
+        let _value = cell.get_or_init(|| {
+            let _inner = cell.get_or_init(|| 1);
+            2
+        });
+    })?;
+    record_caught("lazyCellPoisoned", || {
+        let lazy: LazyCell<u8> = LazyCell::new(|| panic!("location oracle probe"));
+        let _first = std::panic::catch_unwind(AssertUnwindSafe(|| *lazy));
+        let _value = *lazy;
+    })?;
+    record_caught("lazyLockPoisoned", || {
+        let lazy: LazyLock<u8> = LazyLock::new(|| panic!("location oracle probe"));
+        let _first = std::panic::catch_unwind(AssertUnwindSafe(|| *lazy));
+        let _value = *lazy;
     })?;
     record_caught("atomicReleaseLoad", || {
         let _value = AtomicU8::new(0).load(std::hint::black_box(AtomicOrdering::Release));

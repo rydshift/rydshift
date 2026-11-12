@@ -245,7 +245,10 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "integerFromStrRadixI128", "integerFromStrRadixIsize", "integerFromStrRadixU8",
         "integerFromStrRadixU16", "integerFromStrRadixU32", "integerFromStrRadixU64",
         "integerFromStrRadixU128", "integerFromStrRadixUsize", "wrappingDiv", "wrappingRem",
-        "saturatingDiv", "saturatingRem",
+        "saturatingDiv", "saturatingRem", "onceCellReentrantInit", "lazyCellPoisoned",
+        "lazyLockPoisoned", "onceCellCloneValue", "onceLockCloneValue", "cursorCloneInner",
+        "cursorCloneFromInner",
+        "cursorEqInner",
     )
 }
 

@@ -216,6 +216,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::BuildHasherDefault
                 | StdType::Cell
                 | StdType::RefCell
+                | StdType::OnceCell
+                | StdType::OnceLock
+                | StdType::LazyCell
+                | StdType::LazyLock
                 | StdType::Ref
                 | StdType::RefMut
                 | StdType::MaybeUninit

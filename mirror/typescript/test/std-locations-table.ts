@@ -386,5 +386,13 @@ export const TEST_STD_LOCATIONS: StdLocations = {
 		wrappingRem: TEST_LOCATION,
 		saturatingDiv: TEST_LOCATION,
 		saturatingRem: TEST_LOCATION,
+		onceCellReentrantInit: TEST_LOCATION,
+		lazyCellPoisoned: TEST_LOCATION,
+		lazyLockPoisoned: TEST_LOCATION,
+		onceCellCloneValue: TEST_LOCATION,
+		onceLockCloneValue: TEST_LOCATION,
+		cursorCloneInner: TEST_LOCATION,
+		cursorCloneFromInner: TEST_LOCATION,
+		cursorEqInner: TEST_LOCATION,
 	},
 };

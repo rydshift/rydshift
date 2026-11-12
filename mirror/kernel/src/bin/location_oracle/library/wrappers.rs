@@ -1,11 +1,12 @@
 //! What the library's wrappers call of what they wrap: references, `Reverse`, channels' errors,
 //! `Poll`, `Cell`, `Rc`, `Option`, `Cow`, ranges and bounds.
 use std::borrow::Cow;
-use std::cell::Cell;
+use std::cell::{Cell, OnceCell};
 use std::cmp::Reverse;
 use std::io;
 use std::ops::{Bound, RangeBounds};
 use std::rc::Rc;
+use std::sync::OnceLock;
 use std::sync::mpsc::{SendError, TrySendError};
 use std::task::Poll;
 use std::time::Duration;
@@ -233,6 +234,22 @@ fn option_sites() -> io::Result<()> {
     })?;
     site("optionCloneValue", 1, 1, || {
         let _value = Some(Probe(0)).clone();
+    })?;
+    site("onceCellCloneValue", 1, 1, || {
+        let _value = OnceCell::from(Probe(0)).clone();
+    })?;
+    site("onceLockCloneValue", 1, 1, || {
+        let _value = OnceLock::from(Probe(0)).clone();
+    })?;
+    site("cursorCloneInner", 1, 1, || {
+        let _value = Cursor::new(Probe(0)).clone();
+    })?;
+    site("cursorCloneFromInner", 12, 1, || {
+        let mut target = Cursor::new(CloneFromProbe(0));
+        target.clone_from(&Cursor::new(CloneFromProbe(1)));
+    })?;
+    site("cursorEqInner", 2, 1, || {
+        let _value = Cursor::new(Probe(0)) == Cursor::new(Probe(0));
     })?;
     site("optionEqValue", 2, 1, || {
         let _value = Some(Probe(0)) == Some(Probe(0));

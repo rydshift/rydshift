@@ -217,6 +217,13 @@ impl<'a> TsCodegen<'_, 'a> {
             if *std_type == StdType::Option && made_from_part {
                 return self.js.call(self.runtime(RuntimeValue::Some), [value]);
             }
+            // A cell written once is made holding the value.
+            if made_from_part
+                && let Some(namespace) = once_namespace(*std_type)
+                && matches!(std_type, StdType::OnceCell | StdType::OnceLock)
+            {
+                return self.js.call(self.runtime_member(namespace, "from"), [value]);
+            }
             if let Some(holder) = holder_of(*std_type).filter(|_| made_from_part) {
                 return self.js.call(
                     self.runtime_member(holder, CollectionMethod::New.as_str()),

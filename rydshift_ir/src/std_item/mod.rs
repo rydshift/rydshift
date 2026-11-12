@@ -162,6 +162,11 @@ pub enum StdType {
     BuildHasherDefault,
     Cell,
     RefCell,
+    /// The cells written once, and the lazy cells, each a `Cell` or a `Lock`.
+    OnceCell,
+    OnceLock,
+    LazyCell,
+    LazyLock,
     /// `core::cell::Ref`, the guard of a shared borrow of a `RefCell`.
     Ref,
     /// `core::cell::RefMut`, the guard of a mutable borrow of a `RefCell`.

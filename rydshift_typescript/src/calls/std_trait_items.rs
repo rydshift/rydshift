@@ -23,6 +23,8 @@ pub(super) fn from_item(ty: &Type) -> Option<StdItem> {
 pub(super) fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
     Some(match ty.peel_references() {
         Type::Std(StdType::Rc, _) => StdItem::Cell(CellFunction::RcDeref),
+        // A lazy cell dereferences to the value it makes the first time.
+        Type::Std(StdType::LazyCell | StdType::LazyLock, _) => StdItem::Once(OnceFunction::LazyForce),
         Type::Std(StdType::Ref | StdType::RwLockReadGuard | StdType::PeekMut, _) => {
             StdItem::Cell(CellFunction::RefDeref)
         }

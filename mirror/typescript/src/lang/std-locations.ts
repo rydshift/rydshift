@@ -389,6 +389,14 @@ export interface LibraryLocations {
 	readonly wrappingRem: Location;
 	readonly saturatingDiv: Location;
 	readonly saturatingRem: Location;
+	readonly onceCellReentrantInit: Location;
+	readonly lazyCellPoisoned: Location;
+	readonly lazyLockPoisoned: Location;
+	readonly onceCellCloneValue: Location;
+	readonly onceLockCloneValue: Location;
+	readonly cursorCloneInner: Location;
+	readonly cursorCloneFromInner: Location;
+	readonly cursorEqInner: Location;
 }
 
 /** Where the program's build placed the standard library's own panics. */
