@@ -13,5 +13,11 @@ sites! {
         PrintFormatterError,
         IoWriteAllSlice,
         IoWriteFmtFormatterError,
+        /// `BufRead::consume` of a byte slice past its end.
+        SliceBufReadConsume,
+        /// `Take`'s read of a reader that says it read more than it was handed room for.
+        IoTakeLimit,
+        /// `BufReader::stream_position`'s `expect` of an inner position past what it read ahead.
+        BufReaderStreamPosition,
     }
 }

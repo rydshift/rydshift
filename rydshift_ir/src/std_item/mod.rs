@@ -58,6 +58,7 @@ pub mod future;
 pub mod hasher;
 pub mod hint;
 pub mod io;
+pub mod io_buffered;
 pub mod iter;
 pub mod iterator_type;
 pub mod layout;

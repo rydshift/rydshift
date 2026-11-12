@@ -304,6 +304,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::AtomicOrdering
                 | StdType::IoError
                 | StdType::IoErrorKind
+                | StdType::Cursor
+                | StdType::SeekFrom
+                | StdType::IoEmpty
+                | StdType::IoRepeat
+                | StdType::IoSink
+                | StdType::IoTake
+                | StdType::BufReader
+                | StdType::BufWriter
+                | StdType::LineWriter
+                | StdType::IntoInnerError
+                | StdType::WriterPanicked
+                | StdType::IoChain
                 | StdType::AccessError
                 | StdType::PanicHookInfo
                 | StdType::PanicLocation => return None,

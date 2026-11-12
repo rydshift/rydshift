@@ -165,6 +165,18 @@ impl Untranslated {
             StdType::LocalKey
             | StdType::IoError
             | StdType::IoErrorKind
+            | StdType::Cursor
+            | StdType::SeekFrom
+            | StdType::IoEmpty
+            | StdType::IoRepeat
+            | StdType::IoSink
+            | StdType::IoTake
+            | StdType::BufReader
+            | StdType::BufWriter
+            | StdType::LineWriter
+            | StdType::IntoInnerError
+            | StdType::WriterPanicked
+            | StdType::IoChain
             | StdType::PanicHookInfo
             | StdType::PanicLocation
             | StdType::BorrowError

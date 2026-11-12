@@ -20,6 +20,78 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let method = match function {
+            IoFunction::Buffered(buffered) => {
+                return self.buffered_call(buffered, impls, arguments, values, span);
+            }
+            IoFunction::CursorNew => "cursorNew",
+            IoFunction::CursorPosition => "cursorPosition",
+            IoFunction::CursorSetPosition => "cursorSetPosition",
+            IoFunction::CursorGetRef => "cursorGetRef",
+            // A `&mut` of what is no object is the place of what the cursor or the adapter holds.
+            IoFunction::CursorGetMut if place_held(StdType::Cursor, 0) => "cursorGetMutRef",
+            IoFunction::CursorGetMut => "cursorGetRef",
+            IoFunction::TakeGetMut if place_held(StdType::IoTake, 0) => "takeGetMutRef",
+            IoFunction::TakeGetRef | IoFunction::TakeIntoInner | IoFunction::TakeGetMut => {
+                "takeGetRef"
+            }
+            IoFunction::TakeLimit => "takeLimit",
+            IoFunction::TakePosition => "takePosition",
+            IoFunction::TakeSetLimit => "takeSetLimit",
+            IoFunction::ChainGetRef | IoFunction::ChainIntoInner => "chainGetRef",
+            IoFunction::ChainGetMut => {
+                let places = [
+                    self.js.bool(place_held(StdType::IoChain, 0)),
+                    self.js.bool(place_held(StdType::IoChain, 1)),
+                ];
+                return io("chainGetMut", values.chain(places).collect());
+            }
+            // `by_ref` is the `&mut` it is called on.
+            IoFunction::ByRef => {
+                return values
+                    .next()
+                    .unwrap_or_else(|| self.rejected(span, "rydshift: `by_ref` without its receiver"));
+            }
+            IoFunction::CursorIntoInner => "cursorIntoInner",
+            IoFunction::Empty => "empty",
+            IoFunction::Repeat => "repeat",
+            IoFunction::Sink => "sink",
+            IoFunction::Copy => {
+                let (Some(read), Some(write)) =
+                    (record_of(StdTrait::IoRead), record_of(StdTrait::IoWrite))
+                else {
+                    return self.rejected(span, "rydshift: `io::copy` without its reader's and writer's impls");
+                };
+                let (Some(reader), Some(writer)) = (values.next(), values.next()) else {
+                    return self.rejected(span, "rydshift: `io::copy` without its reader and writer");
+                };
+                let (
+                    Some(Type::Reference { pointee: read_type, .. }),
+                    Some(Type::Reference { pointee: write_type, .. }),
+                ) = (arguments.first().map(|reader| &reader.ty), arguments.get(1).map(|writer| &writer.ty))
+                else {
+                    return self.rejected(span, "rydshift: `io::copy` of what is no `&mut` of a reader and a writer");
+                };
+                return match CopyStrategy::of(read_type, write_type) {
+                    CopyStrategy::FromSlice => io("copySlice", vec![reader, writer, write]),
+                    CopyStrategy::ToVec => io("copyToVec", vec![reader, read, writer]),
+                    CopyStrategy::StackBuffer => io("copy", vec![reader, read, writer, write]),
+                };
+            }
+            IoFunction::ReadToString => {
+                let Some(read) = record_of(StdTrait::IoRead) else {
+                    return self.rejected(span, "rydshift: `io::read_to_string` without its reader's impl");
+                };
+                let Some(reader) = values.next() else {
+                    return self.rejected(span, "rydshift: `io::read_to_string` without its reader");
+                };
+                let Some(held) = arguments.first() else {
+                    return self.rejected(span, "rydshift: `io::read_to_string` without its reader");
+                };
+                return io(
+                    "readToString",
+                    vec![reader, read, self.reach(&held.ty), self.text_holding()],
+                );
+            }
             IoFunction::New => "newError",
             IoFunction::Other => "other",
             IoFunction::Kind => "kind",

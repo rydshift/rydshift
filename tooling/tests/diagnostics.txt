@@ -989,3 +989,124 @@ internal: rydshift: this method is handed the layout of `{}`, which neither its 
 internal: rydshift: what keys the layout of `{ty}` in the program's table is not handed
 environment: rydshift: a `{}` is {} in the island and {} where the crate is analysed: what is asked of its layout here has two answers
 internal: rydshift: a coercion to a trait object through `{holder}`, which rustc unsizes through no pointer or struct
+internal: rydshift: a standard adapter's closure is of a type no closure is
+internal: rydshift: a clone of a hash map's drain, which has none
+internal: rydshift: an index of a collection that has none
+internal: rydshift: a cast to a type `as` makes only of pointers
+internal: rydshift: a cast of a type `as` casts only through pointers
+internal: rydshift: an asserted field read of what is no `AssertUnwindSafe`
+internal: rydshift: an `AssertUnwindSafe` of no type
+internal: rydshift: `as_deref_mut` of what is no `&mut` of an option whose payload has `DerefMut`
+internal: rydshift: `Result::copied` of what is no result
+internal: rydshift: `Result::copied` of a result of no reference
+internal: rydshift: `Option::as_deref_mut` giving an option of no `&mut`
+internal: rydshift: `as_deref` of what is no option or result whose payload has `Deref`
+internal: rydshift: a map indexed by a borrowed key without its impl of `Index`
+internal: rydshift: a map's owned key handed as one of another type
+internal: rydshift: `std::mem` of a place of a trait object, which is unsized
+internal: rydshift: an option or a result gathered of items that are neither
+internal: rydshift: a collection gathered of no iterable
+internal: rydshift: a function of a collection of no collection
+internal: rydshift: a collection of `std::collections` gathered into another type
+internal: rydshift: `{function:?}` reached the functions of a hash collection
+internal: rydshift: `{function:?}` reached the functions of a tree or a heap
+internal: rydshift: `{operation:?}`, which no tree or heap has, reached their methods
+internal: rydshift: `fill_with` of what rustc made no slice
+internal: rydshift: a split of what rustc made no slice
+internal: rydshift: an array's `map` of no array, or to none
+internal: rydshift: the standard library's `io::Write` of a writer the driver models none of
+internal: rydshift: the standard library's `RangeBounds` of a type it has none of
+internal: rydshift: the standard library's `Extend` of a string by what it has none of
+internal: rydshift: the standard library's `Extend` of a tuple by what is no tuple
+internal: rydshift: the standard library's `Extend` of a tuple by a tuple of other parts
+internal: rydshift: the standard library's `Extend` of a type it has none of
+internal: rydshift: an index of what is no array, vector or slice
+internal: rydshift: an index of text by what is no range of positions
+internal: rydshift: an index of a slice by what is no range of positions
+internal: rydshift: a `dyn Fn` made of what is no function or closure
+internal: rydshift: a function object of a trait that is no `Fn` trait
+internal: rydshift: an unsizing coercion of what is no array behind a pointer, or a reified function that owns what it captures
+internal: rydshift: an integer's operator handed on as a witness without the overflow behavior of the item that chose it
+internal: rydshift: a write of the standard library's to what is no formatter or string
+internal: rydshift: a copy of a value of a type that is not `Copy` while it holds a closure a copy makes again
+internal: rydshift: the rest of a slice pattern that is no binding
+internal: rydshift: an atomic of what is no `bool` or integer
+internal: rydshift: translated code matches a pattern of a type whose values stay in an island: the classifier missed it
+internal: rydshift: a `#[track_caller]` call whose Swift lowering does not hand on its caller location
+internal: rydshift: the witness of an impl whose type holds a projection, named without the type it is of
+internal: rydshift: the standard library's `DoubleEndedIterator` of what is no iterator of its own
+internal: rydshift: the standard library's `ExactSizeIterator` of what is no iterator of its own
+internal: rydshift: the standard library's `IntoIterator` of a type the driver models none of
+internal: rydshift: a sum or a product of a type the standard library has no impl of it for
+internal: rydshift: an impl of `ToOwned` without the `Clone` it owns by
+internal: rydshift: a method of a trait of the standard library's its family did not lower
+internal: rydshift: an iterator stepped without the proof of its impl
+internal: rydshift: an iterator of the standard library's that is no iterator of the runtime's
+internal: rydshift: an iterator gathered without the `FromIterator` it is gathered by
+internal: rydshift: the const argument `{constant}` is not a scalar, nor a struct, an enum, a tuple or an array of the crate's made of them
+internal: rydshift: `by_ref` without its receiver
+internal: rydshift: `io::copy` or `io::read_to_string` without its reader's or writer's impl
+internal: rydshift: `io::copy` without its reader and writer
+internal: rydshift: `io::copy` without its reader's and writer's impls
+internal: rydshift: `io::read_to_string` without its reader
+internal: rydshift: `io::read_to_string` without its reader's impl
+internal: rydshift: a `Box<dyn Error>` made of an error without its `Error` proof
+internal: rydshift: a `dyn BufRead` without the impl of `Read` it stands on
+internal: rydshift: a cell's initialization without its closure
+internal: rydshift: a chunk of a slice as an array, of a result that holds no array
+internal: rydshift: a clone of an iterator of a reader, which has none
+internal: rydshift: a clone of what lends a slice's windows to change, which has none
+internal: rydshift: a cursor's `Default` without what it holds
+internal: rydshift: a cursor's impl of reading without its `AsRef<[u8]>`
+internal: rydshift: a function of a cell written once without the cell
+internal: rydshift: a function of a cell written once, of what is no such cell
+internal: rydshift: a method of reading its witness has reached the adapters
+internal: rydshift: a read a record holds reached the adapters
+internal: rydshift: a read without its reader
+internal: rydshift: a record of reading of no trait of reading
+internal: rydshift: a record of reading without the record of what it reads
+internal: rydshift: a split of a slice without its predicate
+internal: rydshift: a split of a slice without the slice
+internal: rydshift: an adapter of a reader without its reader
+internal: rydshift: an impl of a reader of the library's without its parameter's
+internal: rydshift: an impl of reading without the impl of what it reads
+internal: rydshift: an iterator of a reader without the reader's impl
+internal: rydshift: runs of a slice handed what the runtime does not cut it by
+internal: rydshift: runs of a slice that lend no slice
+internal: rydshift: runs of a slice without the slice
+internal: rydshift: runs of what rustc made no slice
+internal: rydshift: rustc selected a standard witness for a trait the reader does not implement
+internal: rydshift: the standard library's `io::Write` of a cursor of what it writes none of
+internal: rydshift: `[island]` sets `{}` aside, and this build has no islands
+internal: rydshift: `{instantiated}`, an instance of a type whose identity this item reads, does not normalize
+internal: rydshift: `{}` has no record for one of its bounds
+internal: rydshift: `io::copy` of what is no `&mut` of a reader and a writer
+internal: rydshift: a resolved deque range was not normalized to slice bounds
+internal: rydshift: `decode_utf16` without its units
+internal: rydshift: a clone of what lends mutably, drains or gives up a set by value, which has none
+internal: rydshift: a map's half without its key and value types
+internal: rydshift: a method of a deque without its record
+internal: rydshift: a method of a slice of what rustc made no slice
+internal: rydshift: a mutable iterator's `Debug` of an item it lends no `&mut` of
+internal: rydshift: a reader's size hint without what it reads
+internal: rydshift: a resolved standard impl of reading has no runtime record
+internal: rydshift: a search of text by a pattern of no `Pattern` impl
+internal: rydshift: a slice's windows without its element type
+internal: rydshift: a view's trait object without what it views as
+internal: rydshift: an iterator's `Debug` without the `Debug` its impl is bound by
+internal: rydshift: an iterator's `Debug` without the types it names
+internal: rydshift: the standard library's impl of reading of a reader the runtime has none of
+internal: rydshift: a `Termination::report` call bypassed witness dispatch
+internal: rydshift: a `Result`'s `Termination` without what its impl is bound by
+internal: rydshift: a `Termination` of a type the standard library has no impl of it for
+internal: rydshift: a `dyn PartialOrd` without the impl of `PartialEq` it stands on
+internal: rydshift: a compound assignment's object of an operator that assigns nothing
+internal: rydshift: a compound assignment's object without its right side's type
+internal: rydshift: a trait object without the type it binds its trait's associated type to
+internal: rydshift: a reader's `seek_relative` without its reader's `Seek`
+internal: rydshift: a buffered writer made without its writer's `Write`
+internal: rydshift: a buffered writer of no writer
+internal: rydshift: `IntoInnerError::into_error` of no writer
+internal: rydshift: a `BufReader`'s `BufRead` without its reader's `Read`
+internal: rydshift: a reader's or writer's `Debug` without the `Debug` of what it wraps
+internal: rydshift: a buffered reader's record without what it wraps

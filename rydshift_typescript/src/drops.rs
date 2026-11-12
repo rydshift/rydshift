@@ -87,7 +87,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdDrop::Iterator => {
                     self.parts_support(Type::owned_by_iterator(*std_type, arguments), visiting)
                 }
-                StdDrop::Shared => {
+                // A shared pointer counts down, and a buffered writer flushes, whatever it holds.
+                StdDrop::Shared | StdDrop::Flushes(_) => {
                     merge_support(DropSupport::Plain, self.parts_support(arguments, visiting))
                 }
                 StdDrop::Boxed

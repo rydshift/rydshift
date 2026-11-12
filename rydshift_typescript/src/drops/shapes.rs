@@ -34,6 +34,16 @@ pub(super) enum StdDrop {
     Cell,
     /// A `RefCell`, whose value is taken out to be dropped.
     RefCell,
+    /// A cell written once: its value, where it holds one.
+    Once,
+    /// An object of the runtime's whose members are each the value of the type argument at the
+    /// same position: a cursor's `inner`, a `Take`'s, a `Chain`'s two readers.
+    Members(&'static [&'static str]),
+    /// A buffered writer, which flushes what it buffers as it drops unless its writer panicked,
+    /// then drops the writer it wraps at this path of members.
+    Flushes(&'static [&'static str]),
+    /// A lazy cell: its value, or the closure it has not run.
+    Lazy,
     /// An iterator, which drops the items it still holds, or a future, which drops what it
     /// captured and what it kept across its last suspension. Its arguments after the first are
     /// the types of the values it owns.
@@ -166,6 +176,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::Atomic
         | StdType::AtomicOrdering
         | StdType::IoError
+        | StdType::WriterPanicked
         | StdType::AccessError
         | StdType::PanicHookInfo
         | StdType::PanicLocation

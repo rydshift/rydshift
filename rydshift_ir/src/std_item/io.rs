@@ -1,6 +1,8 @@
 //! Errors of `core::io` and `alloc::io`, and the process's standard streams.
 
 use super::StdType;
+use super::io_buffered::BufferedFunction;
+use crate::types::{IntType, Type};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
@@ -17,6 +19,37 @@ pub enum IoFunction {
     /// A method of `io::Write` on a handle of a stream or its lock, which the resolver tells
     /// from the writer's type.
     Write(IoStream, IoWriteMethod),
+    /// `Cursor::new` and what reads and changes the cursor's place and what it holds.
+    CursorNew,
+    CursorPosition,
+    CursorSetPosition,
+    CursorGetRef,
+    CursorGetMut,
+    CursorIntoInner,
+    /// `io::empty`, `io::repeat` and `io::sink`: a reader of nothing, of one byte forever, and a
+    /// writer that keeps nothing.
+    Empty,
+    Repeat,
+    Sink,
+    /// `io::copy`: every byte a reader gives written to a writer, and their count.
+    Copy,
+    /// `io::read_to_string`: every byte a reader gives, as a string where it is UTF-8.
+    ReadToString,
+    /// `Read::by_ref` and `Write::by_ref`: the `&mut` they are called on.
+    ByRef,
+    /// What reads and changes a `Take`'s limit and what it holds.
+    TakeLimit,
+    TakePosition,
+    TakeSetLimit,
+    TakeGetRef,
+    TakeGetMut,
+    TakeIntoInner,
+    /// What a `Chain` holds, as a pair.
+    ChainGetRef,
+    ChainGetMut,
+    ChainIntoInner,
+    /// A function of buffered io.
+    Buffered(BufferedFunction),
 }
 
 /// A standard stream of the process.
@@ -88,6 +121,89 @@ impl IoFunction {
             "std::io::stdio::stderr" => Self::Stream(IoStream::Err),
             "std::io::stdio::Stdout::lock" => Self::Lock(IoStream::Out),
             "std::io::stdio::Stderr::lock" => Self::Lock(IoStream::Err),
+            "core::io::cursor::Cursor::new" => Self::CursorNew,
+            "core::io::cursor::Cursor::position" => Self::CursorPosition,
+            "core::io::cursor::Cursor::set_position" => Self::CursorSetPosition,
+            "core::io::cursor::Cursor::get_ref" => Self::CursorGetRef,
+            "core::io::cursor::Cursor::get_mut" => Self::CursorGetMut,
+            "core::io::cursor::Cursor::into_inner" => Self::CursorIntoInner,
+            "core::io::util::empty" => Self::Empty,
+            "core::io::util::repeat" => Self::Repeat,
+            "core::io::util::sink" => Self::Sink,
+            "alloc::io::copy::copy" => Self::Copy,
+            "alloc::io::read::read_to_string" => Self::ReadToString,
+            "alloc::io::read::Read::by_ref"
+            | "std::io::Read::by_ref"
+            | "core::io::write::Write::by_ref"
+            | "std::io::Write::by_ref" => Self::ByRef,
+            "core::io::util::Take::limit" => Self::TakeLimit,
+            "core::io::util::Take::position" => Self::TakePosition,
+            "core::io::util::Take::set_limit" => Self::TakeSetLimit,
+            "core::io::util::Take::get_ref" => Self::TakeGetRef,
+            "core::io::util::Take::get_mut" => Self::TakeGetMut,
+            "core::io::util::Take::into_inner" => Self::TakeIntoInner,
+            "core::io::util::Chain::get_ref" => Self::ChainGetRef,
+            "core::io::util::Chain::get_mut" => Self::ChainGetMut,
+            "core::io::util::Chain::into_inner" => Self::ChainIntoInner,
+            _ => return BufferedFunction::parse(path).map(Self::Buffered),
+        })
+    }
+}
+
+/// A method of `io::Read`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
+pub enum IoReadMethod {
+    /// `read`: as many bytes as the reader gives into a slice, and their count.
+    Read,
+    /// `read_exact`: bytes enough to fill a slice, or an `UnexpectedEof`.
+    ReadExact,
+    /// `read_to_end`: every byte left, appended to a vector.
+    ReadToEnd,
+    /// `read_to_string`: every byte left, appended to a string where it is UTF-8.
+    ReadToString,
+    /// `bytes`, `chain` and `take`: the reader in an adapter of the library's.
+    Bytes,
+    Chain,
+    Take,
+}
+
+/// A method of `io::BufRead`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
+pub enum BufReadMethod {
+    FillBuf,
+    Consume,
+    ReadUntil,
+    SkipUntil,
+    ReadLine,
+    Split,
+    Lines,
+}
+
+/// A method of `io::Seek`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
+pub enum SeekMethod {
+    Seek,
+    Rewind,
+    StreamPosition,
+    SeekRelative,
+}
+
+impl IoReadMethod {
+    pub fn parse(path: &str) -> Option<Self> {
+        let name = path
+            .strip_prefix("alloc::io::read::Read::")
+            .or_else(|| path.strip_prefix("std::io::Read::"))?;
+        Some(match name {
+            "read" => Self::Read,
+            "read_exact" => Self::ReadExact,
+            "read_to_end" => Self::ReadToEnd,
+            "read_to_string" => Self::ReadToString,
+            "bytes" => Self::Bytes,
+            "chain" => Self::Chain,
+            "take" => Self::Take,
             _ => return None,
         })
     }

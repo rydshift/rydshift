@@ -328,6 +328,17 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Text(TextSite::IoWriteAllSlice) => {
             (File::Library("library/core/src/io/write.rs"), 220, 36)
         }
+        StdPanicSite::Text(TextSite::SliceBufReadConsume) => {
+            (File::Library("library/alloc/src/io/impls.rs"), 389, 22)
+        }
+        StdPanicSite::Text(TextSite::IoTakeLimit) => {
+            (File::Library("library/alloc/src/io/util.rs"), 244, 9)
+        }
+        StdPanicSite::Text(TextSite::BufReaderStreamPosition) => (
+            File::Library("library/alloc/src/io/buffered/bufreader.rs"),
+            598,
+            40,
+        ),
         StdPanicSite::Text(TextSite::IoWriteFmtFormatterError) => {
             (File::Library("library/core/src/io/write.rs"), 411, 17)
         }

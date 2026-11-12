@@ -190,6 +190,9 @@ export interface TextLocations {
 	readonly printFormatterError: Location;
 	readonly ioWriteAllSlice: Location;
 	readonly ioWriteFmtFormatterError: Location;
+	readonly sliceBufReadConsume: Location;
+	readonly ioTakeLimit: Location;
+	readonly bufReaderStreamPosition: Location;
 }
 
 /** The standard-library locations the library runtime family reads. */

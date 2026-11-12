@@ -12,5 +12,27 @@ export {
 export {
 	Debug, Display, Error, ErrorKindDebug, ErrorKindDisplay, fromKind, getRef, intoInner, kind, newError, other, source,
 } from "../error.ts";
-export { defaultWriteAll, defaultWriteFmt, SliceWrite, StderrWrite, StdoutWrite, VecDequeWrite, VecWrite, wideWrites } from "../write.ts";
+export {
+	CursorSliceWrite, CursorVecWrite, defaultWriteAll, defaultWriteFmt, SinkWrite, SliceWrite, StderrWrite, StdoutWrite,
+	VecDequeWrite, VecWrite,
+} from "../write.ts";
+export {
+	exactBufReads, exactReads, exactSeeks, exactWrites, heldBufReads, heldPosition, heldSeeks, wideCount, wideReads, wideWrites,
+} from "../held.ts";
+export {
+	defaultReadExact, defaultReadLine, defaultReadToEnd, defaultReadToString, defaultReadUntil, defaultRewind,
+	defaultSeekRelative, defaultSkipUntil, defaultStreamPosition, PLAIN_TEXT, readDefaults, TEXT_OBJECTS,
+} from "../read/defaults.ts";
+export type { BufReadRecord, IoReadRecord, SeekFrom, SeekRecord, TextBuffer } from "../read/defaults.ts";
+export {
+	DequeBufRead, DequeRead, cursorBufRead, cursorNew, cursorRead, cursorSeek, Empty, EmptyBufRead, EmptyRead, EmptySeek, empty,
+	getMutRef as cursorGetMutRef, getRef as cursorGetRef, intoInner as cursorIntoInner, position as cursorPosition,
+	Repeat, RepeatRead, repeat, setPosition as cursorSetPosition, Sink, sink, SliceBufRead, SliceRead,
+} from "../read/readers.ts";
+export {
+	Bytes, bytes, Chain, chain, chainBufRead, copySlice, copyToVec, heldReach, placedReach, chainGetMut, chainGetRef, chainRead, copy, Lines, lines, readToString,
+	Split, split, Take, take, takeBufRead, takeGetMutRef, takeGetRef, takeLimit, takePosition, takeRead, takeSeek,
+	takeSetLimit,
+} from "../read/adapters.ts";
+export { bufReaderHint, chainHint, emptyHint, placeHint, repeatHint, sliceHint, takeHint } from "../read/hints.ts";
 export type { IoWriteRecord } from "../write.ts";

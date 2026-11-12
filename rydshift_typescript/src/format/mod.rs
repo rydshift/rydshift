@@ -5,6 +5,7 @@ mod discards;
 mod futures;
 mod helpers;
 mod io;
+mod io_buffered;
 mod iterator_debug;
 mod library_calls;
 mod operators;

@@ -68,8 +68,12 @@ impl<'a> TsCodegen<'_, 'a> {
             (false, false) => member,
             (true, true) => member,
         };
-        // A heap's guard is written by its element's `Debug` alone, though its impl bounds `Ord`.
-        let guard = matches!(ty.peel_references(), Type::Std(StdType::PeekMut, _));
+        // A heap's guard is written by its element's `Debug` alone, though its impl bounds `Ord`,
+        // and a buffered writer by its writer's, though its impl bounds `Write`.
+        let guard = matches!(
+            ty.peel_references(),
+            Type::Std(StdType::PeekMut | StdType::BufWriter | StdType::LineWriter, _)
+        );
         // `Cell`'s impls bound `Copy` beside their own trait, as reading it copies: its records
         // are built of the trait's alone, and its `Clone` of the record `Copy` gives.
         let cell = matches!(ty.peel_references(), Type::Std(StdType::Cell, _));

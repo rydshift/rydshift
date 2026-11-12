@@ -182,6 +182,48 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .into_iter()
                 .collect(),
+            StdDrop::Members(members) => members
+                .iter()
+                .zip(arguments)
+                .filter_map(|(member, part)| self.drop_call(part, js.member(read(), member)))
+                .collect(),
+            // What is buffered flushed through the writer, then the writer dropped.
+            StdDrop::Flushes(path) => {
+                let namespace = if std_type == StdType::LineWriter {
+                    RuntimeValue::LineWriter
+                } else {
+                    RuntimeValue::BufWriter
+                };
+                let flushed = js.expr_stmt(js.call(
+                    self.runtime_member(namespace, "flushOnDrop"),
+                    [read()],
+                ));
+                let writer = path.iter().fold(read(), |held, member| js.member(held, member));
+                std::iter::once(flushed)
+                    .chain(first.and_then(|inner| self.drop_call(inner, writer)))
+                    .collect()
+            }
+            // The runtime reads what a cell holds; each part drops by its own glue.
+            StdDrop::Once | StdDrop::Lazy => {
+                let Some(namespace) = once_namespace(std_type) else {
+                    return Vec::new();
+                };
+                let glue = self.trailing_optional(
+                    arguments
+                        .iter()
+                        .take(2)
+                        .map(|part| self.drop_function(part))
+                        .collect(),
+                );
+                if glue.is_empty() {
+                    Vec::new()
+                } else {
+                    vec![js.expr_stmt(js.call(
+                        self.runtime_member(namespace, "drop"),
+                        std::iter::once(read()).chain(glue),
+                    ))]
+                }
+            }
             StdDrop::Lock => first
                 .and_then(|inner| {
                     let namespace = if std_type == StdType::Mutex {

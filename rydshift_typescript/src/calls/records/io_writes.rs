@@ -115,6 +115,26 @@ impl<'a> TsCodegen<'_, 'a> {
         bound: &Proof,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        // A box, and a `&mut`, write as what they reach.
+        if let Type::Std(StdType::Box, _) | Type::Reference { mutable: true, .. } = &bound.trait_ref.self_ty
+            && let Some(held) = bound
+                .nested
+                .iter()
+                .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::IoWrite))
+        {
+            return self.runtime_record(held, span);
+        }
+        // A buffered writer reaches its writer by the record it was made with.
+        if let Type::Std(standard @ (StdType::BufWriter | StdType::LineWriter), _) =
+            bound.trait_ref.self_ty.peel_references()
+        {
+            let namespace = if *standard == StdType::BufWriter {
+                RuntimeValue::BufWriter
+            } else {
+                RuntimeValue::LineWriter
+            };
+            return Some(self.runtime_member(namespace, "Write"));
+        }
         let Some(writer) = RuntimeWriter::of(&bound.trait_ref.self_ty) else {
             self.error(
                 span,

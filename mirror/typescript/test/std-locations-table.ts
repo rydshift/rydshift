@@ -189,6 +189,9 @@ export const TEST_STD_LOCATIONS: StdLocations = {
 		printFormatterError: TEST_LOCATION,
 		ioWriteAllSlice: TEST_LOCATION,
 		ioWriteFmtFormatterError: TEST_LOCATION,
+		sliceBufReadConsume: TEST_LOCATION,
+		ioTakeLimit: TEST_LOCATION,
+		bufReaderStreamPosition: TEST_LOCATION,
 	},
 	library: {
 		integerPowI8Overflow: TEST_LOCATION,

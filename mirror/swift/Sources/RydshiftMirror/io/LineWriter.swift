@@ -1,0 +1,118 @@
+/// `io::LineWriter<W>`: a `BufWriter` written through `LineWriterShim`'s rules, so whole lines go to
+/// the writer it wraps at once and a partial line waits in the buffer, as Rust's writes them.
+public final class LineWriter<W> {
+    public let inner: BufWriter<W>
+
+    init(_ inner: BufWriter<W>) { self.inner = inner }
+
+    public static func withCapacity<Writing: IoWriteWitness>(
+        _ capacity: Swift.UInt, _ inner: W, _ writing: Writing.Type
+    ) throws(Panic) -> LineWriter<W> where Writing.Value == W {
+        LineWriter(try BufWriter.withCapacity(capacity, inner, writing))
+    }
+
+    /// `LineWriter::new`: lines are seldom long, so its buffer is a kibibyte.
+    public static func new<Writing: IoWriteWitness>(_ inner: W, _ writing: Writing.Type) throws(Panic)
+        -> LineWriter<W> where Writing.Value == W
+    {
+        try withCapacity(1024, inner, writing)
+    }
+
+    public func getRef() -> W { inner.inner }
+    public func getMut() -> MutRef<W> { inner.innerPlace }
+
+    /// `into_inner`: its `BufWriter`'s, the error's writer this line writer again.
+    public func intoInner() throws(Panic) -> RustResult<W, IntoInnerError<LineWriter<W>>> {
+        switch try inner.intoInner() {
+        case .ok(let writer): return .ok(writer)
+        case .err(let error): return .err(IntoInnerError(self, error.failure))
+        }
+    }
+
+    /// The drop of a line writer: its `BufWriter`'s.
+    public func flushOnDrop() throws(Panic) { try inner.flushOnDrop() }
+
+    /// `flush_if_completed_line`: what is buffered flushed where it ends a line.
+    func flushIfCompletedLine() throws(Panic) -> RustResult<(), IoError> {
+        inner.buf.elements.last == 0x0A ? try inner.flushBuf() : .ok(())
+    }
+}
+
+/// The witness of `Write` of every `LineWriter`.
+public enum LineWriterWrite<W>: IoWriteWitness {
+    public typealias Value = LineWriter<W>
+
+    static func buffered(_ writer: LineWriter<W>) -> MutRef<BufWriter<W>> {
+        MutRef(get: { writer.inner }, set: { _ in })
+    }
+
+    public static func write(_ writer: MutRef<Value>, _ bytes: ArraySlice<UInt8>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        let held = writer.value
+        let buffer = held.inner
+        guard let newline = bytes.lastIndex(of: 0x0A) else {
+            if case .err(let error) = try held.flushIfCompletedLine() { return .err(error) }
+            return try BufWriterWrite<W>.write(buffered(held), bytes)
+        }
+        let newlineEnd = newline - bytes.startIndex + 1
+        if case .err(let error) = try buffer.flushBuf() { return .err(error) }
+        let flushed: Swift.Int
+        switch try buffer.writeInner(buffer.innerPlace, bytes.prefix(newlineEnd)) {
+        case .err(let error): return .err(error)
+        case .ok(let count): flushed = Swift.Int(count)
+        }
+        if flushed == 0 { return .ok(0) }
+        let room = Swift.Int(buffer.capacity())
+        let tail: ArraySlice<UInt8>
+        if flushed >= newlineEnd {
+            tail = bytes.dropFirst(flushed)
+            if tail.count >= room { return .ok(Swift.UInt(flushed)) }
+        } else if newlineEnd - flushed <= room {
+            tail = bytes.dropFirst(flushed).prefix(newlineEnd - flushed)
+        } else {
+            let scanned = bytes.dropFirst(flushed).prefix(room)
+            tail = scanned.lastIndex(of: 0x0A).map { scanned[...$0] } ?? scanned
+        }
+        return .ok(Swift.UInt(flushed + buffer.writeToBuf(tail)))
+    }
+
+    public static func flush(_ writer: MutRef<Value>) throws(Panic) -> RustResult<(), IoError> {
+        try BufWriterWrite<W>.flush(buffered(writer.value))
+    }
+
+    public static func writeAll(_ writer: MutRef<Value>, _ bytes: ArraySlice<UInt8>) throws(Panic)
+        -> RustResult<(), IoError>
+    {
+        let held = writer.value
+        let buffer = held.inner
+        guard let newline = bytes.lastIndex(of: 0x0A) else {
+            if case .err(let error) = try held.flushIfCompletedLine() { return .err(error) }
+            return try BufWriterWrite<W>.writeAll(buffered(held), bytes)
+        }
+        let lines = bytes[...newline]
+        let tail = bytes[(newline + 1)...]
+        if buffer.buf.elements.isEmpty {
+            if case .err(let error) = try buffer.writeAllInner(buffer.innerPlace, lines) { return .err(error) }
+        } else {
+            if case .err(let error) = try BufWriterWrite<W>.writeAll(buffered(held), lines) { return .err(error) }
+            if case .err(let error) = try buffer.flushBuf() { return .err(error) }
+        }
+        return try BufWriterWrite<W>.writeAll(buffered(held), tail)
+    }
+}
+
+/// `Debug`: the writer, and how much of the buffer is filled of its capacity, and no more.
+public enum LineWriterDebug<Inner: DebugWitness>: DebugWitness {
+    public typealias Value = LineWriter<Inner.Value>
+
+    public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        let counted = Array("\(value.inner.buf.elements.count)/\(value.inner.buf.capacity)".utf8)
+        let builder = try DebugStruct(formatter, Str("LineWriter"))
+        try builder.field(Str("writer"), debugValue(value.inner.inner, Inner.self))
+        try builder.field(
+            Str("buffer"),
+            DynDebug { (formatter: Formatter) throws(Panic) in try formatter.writeStr(Str(bytes: counted[...])) })
+        return try builder.finishNonExhaustive()
+    }
+}

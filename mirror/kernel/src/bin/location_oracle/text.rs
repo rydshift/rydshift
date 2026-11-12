@@ -1,3 +1,7 @@
+use std::io::{self, BufRead, BufReader, Read, Seek, SeekFrom};
+
+use super::record_caught;
+
 /// The oracle field of a text site.
 pub(super) fn field(name: &str) -> Option<&'static str> {
     match name {
@@ -13,6 +17,52 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "printFormatterError" => Some("text.printFormatterError"),
         "ioWriteAllSlice" => Some("text.ioWriteAllSlice"),
         "ioWriteFmtFormatterError" => Some("text.ioWriteFmtFormatterError"),
+        "sliceBufReadConsume" => Some("text.sliceBufReadConsume"),
+        "ioTakeLimit" => Some("text.ioTakeLimit"),
+        "bufReaderStreamPosition" => Some("text.bufReaderStreamPosition"),
         _ => None,
     }
+}
+
+/// A reader that says it read one byte more than it was handed room for.
+struct OverReading;
+
+impl Read for OverReading {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        Ok(buf.len() + 1)
+    }
+}
+
+/// A reader that reads one byte at a time and says it stands at the start whatever it read.
+struct Unplaced;
+
+impl Read for Unplaced {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        buf.fill(b'x');
+        Ok(buf.len())
+    }
+}
+
+impl Seek for Unplaced {
+    fn seek(&mut self, _from: SeekFrom) -> io::Result<u64> {
+        Ok(0)
+    }
+}
+
+/// The sites of the library's readers.
+pub(super) fn record_io_sites() -> io::Result<()> {
+    record_caught("sliceBufReadConsume", || {
+        let mut bytes: &[u8] = b"x";
+        bytes.consume(std::hint::black_box(2));
+    })?;
+    record_caught("ioTakeLimit", || {
+        let mut buffer = [0_u8; 4];
+        let _read = OverReading.take(2).read(&mut buffer);
+    })?;
+    record_caught("bufReaderStreamPosition", || {
+        let mut reader = BufReader::with_capacity(4, Unplaced);
+        let _filled = reader.fill_buf();
+        let _position = reader.stream_position();
+    })?;
+    Ok(())
 }
