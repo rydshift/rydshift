@@ -76,21 +76,21 @@ pub mod platform {
         let _ = scope.spawn_untyped(super::untyped);
         //~^ ERROR rydshift: a worker without the types of its messages
     }
-
-    // A shared pointer's copy would share nothing with what it points at.
-    pub fn shared(scope: &Global) {
-        let _ = Worker::spawn(scope, super::run_shared);
-        //~^ ERROR rydshift: a worker's messages cross as copies, and `std::rc::Rc<u8>` is a place in the memory of the side that sends it, which the other side has no copy of
-    }
-
-    // Nor would a raw pointer's, inside whatever holds it.
-    pub fn pointing(scope: &Global) {
-        let _ = Worker::spawn(scope, super::run_pointing);
-        //~^ ERROR rydshift: a worker's messages cross as copies, and `*const u8` is a place in the memory of the side that sends it, which the other side has no copy of
-    }
 }
 
-use platform::WorkerScope;
+use platform::{Global, Worker, WorkerScope};
+
+// A shared pointer's copy would share nothing with what it points at.
+pub fn shared(scope: &Global) {
+    let _ = Worker::spawn(scope, run_shared);
+    //~^ ERROR rydshift: a worker's messages cross as copies, and `std::rc::Rc<u8>` is a place in the memory of the side that sends it, which the other side has no copy of
+}
+
+// Nor would a raw pointer's, inside whatever holds it.
+pub fn pointing(scope: &Global) {
+    let _ = Worker::spawn(scope, run_pointing);
+    //~^ ERROR rydshift: a worker's messages cross as copies, and `*const u8` is a place in the memory of the side that sends it, which the other side has no copy of
+}
 
 pub fn run(scope: WorkerScope<u8, u8>) {
     let _ = scope;
@@ -106,6 +106,7 @@ pub fn run_shared(scope: WorkerScope<std::rc::Rc<u8>, u8>) {
 
 pub struct Pointing {
     pub at: *const u8,
+    //~^ ERROR rydshift: Rust code too complex to compile without wasm (raw pointers): opt in to wasm, or simplify the code or its dependencies
 }
 
 pub fn run_pointing(scope: WorkerScope<Pointing, u8>) {
