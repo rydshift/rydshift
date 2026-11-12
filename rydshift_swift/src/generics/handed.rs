@@ -7,8 +7,9 @@
 
 use std::borrow::Cow;
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId, Generics};
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
@@ -59,6 +60,7 @@ impl SwiftCodegen<'_> {
         match declared {
             // The callee takes it with the locations a call hands, as `Owning` where it may drop
             // it, and the caller holds it with them only where it tracks its caller.
+            Type::Parameter(_) if instantiation.asserted_callable(declared).is_some() => true,
             Type::Parameter(param) => {
                 instantiation
                     .erased
@@ -117,7 +119,7 @@ impl SwiftCodegen<'_> {
 
     /// What a value of `ty` takes and gives, where it is a function value or a box of or a
     /// reference to one, as Rust's impls of the function traits for each reach the function.
-    fn called_signature(&self, ty: &Type) -> Option<(Vec<Type>, Type)> {
+    pub(super) fn called_signature(&self, ty: &Type) -> Option<(Vec<Type>, Type)> {
         match ty {
             Type::Std(StdType::Box, held) => {
                 held.first().and_then(|inner| self.called_signature(inner))
@@ -149,6 +151,24 @@ impl SwiftCodegen<'_> {
         for param in params {
             parts.push(self.swift_type(param, Some(span))?);
         }
+        parts.push(self.swift_type(output, Some(span))?);
+        Some(Runtime::Owning.ty(parts))
+    }
+
+    /// The runtime's `Owning` of a function that takes `params` and the two locations a call
+    /// reports, and gives `output`: generic code's of a callable it takes as a function.
+    pub(super) fn located_owning_type(
+        &self,
+        params: &[Type],
+        output: &Type,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let mut parts = Vec::new();
+        for param in params {
+            parts.push(self.swift_type(param, Some(span))?);
+        }
+        parts.push(Runtime::Location.ty(Vec::new()));
+        parts.push(Runtime::Location.ty(Vec::new()));
         parts.push(self.swift_type(output, Some(span))?);
         Some(Runtime::Owning.ty(parts))
     }
@@ -200,9 +220,42 @@ impl<'ir> Lowering<'ir, '_> {
             .chain(&callee.own.params)
             .cloned()
             .collect();
+        let asserted = callee
+            .parent
+            .into_iter()
+            .chain(std::iter::once(callee.own))
+            .flat_map(|generics| &generics.bounds)
+            .filter(|bound| {
+                matches!(
+                    bound.trait_id,
+                    TraitId::Std(StdTrait::Deref | StdTrait::DerefMut)
+                )
+            })
+            .filter_map(|bound| match &bound.self_ty {
+                Type::Parameter(param) => Some(param.clone()),
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Host(_)
+                | Type::Adt(..)
+                | Type::Std(..)
+                | Type::Projection { .. } => None,
+            })
+            .collect();
         let instantiation = Instantiation {
             owning,
             erased: functions,
+            asserted,
             params,
             arguments: type_arguments.to_vec(),
         };
@@ -330,6 +383,70 @@ impl<'ir> Lowering<'ir, '_> {
                 .member("adapted")
                 .call(vec![SwiftExpression::Closure {
                     params: vec![(adapted, owning)],
+                    throws: None,
+                    output: signature,
+                    body: vec![Statement::Return(Some(function))],
+                }]),
+        )
+    }
+
+    /// `value`, the `Owning` generic code holds of a function value of `ty` that tracks nothing,
+    /// taking the locations a call reports, as its caller holds it: handed the library's location,
+    /// which it ignores. It is adapted from `value`, so it drops it and its clone or copy is made of
+    /// `value`'s.
+    pub(super) fn unlocated_callable(
+        &mut self,
+        value: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let Some((params, output)) = self.module.called_signature(ty) else {
+            self.module.error(
+                span,
+                "rydshift: an erased callable argument reached Swift lowering without a callable signature",
+            );
+            return None;
+        };
+        let target = if self.settled(&value) {
+            value
+        } else {
+            self.spill(value, out)
+        };
+        let adapted = self.fresh("adapted");
+        let mut taken = Vec::new();
+        for param in &params {
+            taken.push((self.fresh("argument"), self.ty(param, span)?));
+        }
+        let library = || Runtime::Location.value().member("libraryCall");
+        let arguments = taken
+            .iter()
+            .map(|(name, _)| SwiftExpression::Name(name.clone()))
+            .chain([library(), library()])
+            .collect();
+        let given = self.ty(&output, span)?;
+        let signature = SwiftType::Function {
+            params: taken.iter().map(|(_, ty)| ty.clone()).collect(),
+            throws: Some(Box::new(crate::runtime::panic_type())),
+            output: Box::new(given.clone()),
+        };
+        let function = SwiftExpression::Closure {
+            params: taken,
+            throws: Some(panics()),
+            output: given,
+            body: vec![Statement::Return(Some(
+                SwiftExpression::name(&adapted)
+                    .member("call")
+                    .call(arguments)
+                    .tried(),
+            ))],
+        };
+        let located = self.module.located_owning_type(&params, &output, span)?;
+        Some(
+            target
+                .member("adapted")
+                .call(vec![SwiftExpression::Closure {
+                    params: vec![(adapted, located)],
                     throws: None,
                     output: signature,
                     body: vec![Statement::Return(Some(function))],

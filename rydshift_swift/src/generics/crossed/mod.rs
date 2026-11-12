@@ -25,6 +25,10 @@ use crate::types::{mutable_reference_is_object, substituted};
 pub(crate) struct Instantiation {
     pub(super) owning: Vec<GenericParamId>,
     pub(super) erased: Vec<Erased>,
+    /// The type parameters bound by `Deref` or `DerefMut`, through which generic code that takes
+    /// a callable as a function calls an `AssertUnwindSafe` of one with the locations a call
+    /// reports.
+    pub(super) asserted: Vec<GenericParamId>,
     pub(super) params: Vec<GenericParam>,
     pub(super) arguments: Vec<Type>,
 }
@@ -32,6 +36,22 @@ pub(crate) struct Instantiation {
 impl Instantiation {
     pub(super) fn instantiated(&self, declared: &Type) -> Type {
         substituted(declared, &self.params, &self.arguments)
+    }
+
+    /// The callable an `AssertUnwindSafe` holds, where `declared` is a parameter of `asserted`
+    /// the call instantiates at one of a callable that tracks no caller.
+    pub(super) fn asserted_callable(&self, declared: &Type) -> Option<Type> {
+        let Type::Parameter(param) = declared else {
+            return None;
+        };
+        if !self.asserted.contains(param) {
+            return None;
+        }
+        let Type::Std(StdType::AssertUnwindSafe, held) = self.instantiated(declared) else {
+            return None;
+        };
+        let function = held.into_iter().next()?;
+        (matches!(function, Type::Function { .. }) && !tracks(&function)).then_some(function)
     }
 }
 
@@ -138,6 +158,16 @@ impl<'ir> Lowering<'ir, '_> {
                     && tracks(&instantiated) =>
             {
                 Some(value.member("function"))
+            }
+            // An `AssertUnwindSafe` of a callable that tracks no caller, which the callee calls
+            // with the locations a call reports and the caller without.
+            Type::Parameter(_)
+                if let Some(function) = instantiation.asserted_callable(declared) =>
+            {
+                match toward {
+                    Toward::Callee => self.located_callable(value, &function, span, out),
+                    Toward::Caller => self.unlocated_callable(value, &function, span, out),
+                }
             }
             Type::Parameter(_) => {
                 self.crossed_function(value, declared, instantiation, toward, span, out)

@@ -29,6 +29,19 @@ impl SwiftCodegen<'_> {
                 .collect()
         };
         match declared {
+            // An `AssertUnwindSafe` of a callable, as the callee calls it.
+            Type::Parameter(_)
+                if let Some(function) = instantiation.asserted_callable(declared) =>
+            {
+                let Some((params, output)) = self.called_signature(&function) else {
+                    self.error(
+                        span,
+                        "rydshift: an asserted callable without a callable signature",
+                    );
+                    return None;
+                };
+                self.located_owning_type(&params, &output, span)
+            }
             Type::Parameter(param) => {
                 let Some(erased) = instantiation
                     .erased
