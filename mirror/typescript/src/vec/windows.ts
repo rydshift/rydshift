@@ -161,24 +161,24 @@ export function rchunksExact<T>(values: Slice<T>, size: number, at?: Location): 
 
 /** `chunks_mut`: windows of `size` elements that each change the slice in place, the last
  * shorter where the length is not a multiple. */
-export function chunksMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<SliceMut<T>> {
+export function chunksMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<T[] | SliceMut<T>> {
   nonZero(size, "chunk", at);
   const total = length(values);
-  return of(chunkStarts(total, size, false).map((start) => sliceMut(values, start, Math.min(start + size, total))));
+  return of<T[] | SliceMut<T>>(chunkStarts(total, size, false).map((start) => sliceMut(values, start, Math.min(start + size, total))));
 }
 
 /** `chunks_exact_mut`: windows of exactly `size` elements that change the slice in place. */
-export function chunksExactMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<SliceMut<T>> {
+export function chunksExactMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<T[] | SliceMut<T>> {
   nonZero(size, "chunk", at);
-  return of(chunkStarts(length(values), size, true).map((start) => sliceMut(values, start, start + size)));
+  return of<T[] | SliceMut<T>>(chunkStarts(length(values), size, true).map((start) => sliceMut(values, start, start + size)));
 }
 
-export function rchunksMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<SliceMut<T>> {
+export function rchunksMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<T[] | SliceMut<T>> {
   nonZero(size, "chunk", at);
-  return of(backRuns(values, size, false));
+  return of<T[] | SliceMut<T>>(backRuns(values, size, false));
 }
 
-export function rchunksExactMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<SliceMut<T>> {
+export function rchunksExactMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<T[] | SliceMut<T>> {
   nonZero(size, "chunk", at);
-  return of(backRuns(values, size, true));
+  return of<T[] | SliceMut<T>>(backRuns(values, size, true));
 }
