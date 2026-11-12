@@ -1,20 +1,28 @@
-//! The codec of a value that crosses to an island as bytes, as an expression: a member of the
-//! runtime's `Island` namespace for a value it knows, and for a tuple, a struct or an enum the
-//! codec written out in place over the codecs of its parts.
+//! The codec of a value that crosses as bytes, to an island or in a worker's message, as an
+//! expression: a member of the runtime's `Island` namespace for a value it knows, and for a
+//! tuple, a struct or an enum the codec written out in place over the codecs of its parts.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 use rydshift_ir::adt::{Adt, AdtKind, Representation, Variant};
+use rydshift_ir::call::Proof;
 use rydshift_ir::island::home::Scalar;
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{ArrayLength, Type};
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::island::{CodecMethod, IslandMember, codec};
-use super::super::runtime::ordering::TraitRecordMember;
 use crate::runtime::javascript::AdtField;
+
+/// Where a value crosses: to the program's island, whose Rust half of each codec is fixed, or in
+/// a worker's message, read back by the program itself with the records `Message` holds for
+/// what its collections keep.
+#[derive(Clone, Copy)]
+pub(crate) enum Crossing<'p> {
+    Island,
+    Message(&'p [Proof]),
+}
 
 /// A parameter whose type is whatever it is handed to says.
 pub(super) fn untyped<'a>(name: &str) -> JsParam<'a> {
@@ -29,10 +37,11 @@ pub(super) fn untyped<'a>(name: &str) -> JsParam<'a> {
 struct WireRecord<'ir> {
     adt: &'ir Adt,
     arguments: &'ir [Type],
+    crossing: Crossing<'ir>,
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    fn island_member(&self, member: IslandMember) -> JsExpression<'a> {
+    pub(super) fn island_member(&self, member: IslandMember) -> JsExpression<'a> {
         self.runtime_member(RuntimeValue::Island, member.as_str())
     }
 
@@ -47,10 +56,22 @@ impl<'a> TsCodegen<'_, 'a> {
             .call(self.js.member(codec, method.as_str()), arguments)
     }
 
-    fn uncrossed(&self, span: SpanId, what: &str) -> JsExpression<'a> {
+    pub(super) fn uncrossed(
+        &self,
+        span: SpanId,
+        crossing: Crossing<'_>,
+        what: &str,
+    ) -> JsExpression<'a> {
         self.rejected(
             span,
-            format!("rydshift: {what} was selected to cross to an island, and has no codec"),
+            match crossing {
+                Crossing::Island => {
+                    format!("rydshift: {what} was selected to cross to an island, and has no codec")
+                }
+                Crossing::Message(_) => {
+                    format!("rydshift: {what} is part of a worker's message, and has no codec")
+                }
+            },
         )
     }
 
@@ -59,92 +80,73 @@ impl<'a> TsCodegen<'_, 'a> {
         self.runtime_member(RuntimeValue::Island, codec(scalar, self.program.integers))
     }
 
-    /// The codec of a value of type `ty`.
+    /// The codec of a value of type `ty` that crosses to the island.
     pub(crate) fn wire(&self, ty: &Type, span: SpanId) -> JsExpression<'a> {
+        self.crossing_wire(ty, Crossing::Island, span)
+    }
+
+    /// The codec of a value of type `ty` in a worker's message, whose collections keep the
+    /// records `proofs` names.
+    pub(crate) fn message_wire(
+        &self,
+        ty: &Type,
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        self.crossing_wire(ty, Crossing::Message(proofs), span)
+    }
+
+    /// The codec of a value of type `ty` that crosses where `crossing` says.
+    pub(super) fn crossing_wire(
+        &self,
+        ty: &Type,
+        crossing: Crossing<'_>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
         if let Some(scalar) = Scalar::of(ty) {
             return self.scalar_wire(scalar);
         }
-        let first =
-            |arguments: &[Type]| arguments.first().map(|argument| self.wire(argument, span));
         match ty {
             Type::Unit => self.island_member(IslandMember::Unit),
             Type::Str => self.island_member(IslandMember::Text),
-            Type::Std(StdType::String, _) if self.holds_string_objects() => {
-                self.island_member(IslandMember::RustString)
-            }
-            Type::Std(StdType::String, _) => self.island_member(IslandMember::String),
-            Type::Std(StdType::FmtError, _) => self.island_member(IslandMember::FmtError),
-            // What is borrowed crosses as what it borrows, and so does what is boxed.
+            // What is borrowed crosses as what it borrows.
             Type::Reference {
                 mutable: false,
                 pointee,
-            } => self.wire(pointee, span),
-            Type::Std(StdType::Box, arguments) => {
-                first(arguments).unwrap_or_else(|| self.uncrossed(span, "a box of nothing"))
-            }
+            } => self.crossing_wire(pointee, crossing, span),
             Type::Slice(element) => self.js.call(
                 self.island_member(IslandMember::Vec),
-                [self.wire(element, span)],
+                [self.crossing_wire(element, crossing, span)],
             ),
-            Type::Std(StdType::Vec, arguments) => match first(arguments) {
-                Some(element) => self
-                    .js
-                    .call(self.island_member(IslandMember::OwnedVec), [element]),
-                None => self.uncrossed(span, "a vector of nothing"),
-            },
-            Type::Std(StdType::HashMap, arguments) => match arguments.as_slice() {
-                [key, value, Type::Std(StdType::RandomState, _)] => {
-                    let Some(key_hash) = self.fixed_trait_record(TraitRecordMember::Hash, key)
-                    else {
-                        return self
-                            .uncrossed(span, "a hash map whose key has no fixed hash record");
-                    };
-                    let Some(key_eq) = self.fixed_trait_record(TraitRecordMember::PartialEq, key)
-                    else {
-                        return self
-                            .uncrossed(span, "a hash map whose key has no fixed equality record");
-                    };
-                    self.js.call(
-                        self.island_member(IslandMember::HashMap),
-                        [
-                            self.wire(key, span),
-                            self.wire(value, span),
-                            key_hash,
-                            key_eq,
-                            self.table_group(),
-                        ],
-                    )
-                }
-                _ => self.uncrossed(span, "a hash map without its default randomized state"),
-            },
-            Type::Array {
-                element,
-                length: ArrayLength::Constant(length),
-            } => match u32::try_from(*length) {
-                Ok(length) => self.js.call(
+            // An array of a length generic code is handed or computes crosses at that length.
+            Type::Array { element, length } => match self.array_length(length, span) {
+                Some(length) => self.js.call(
                     self.island_member(IslandMember::Array),
-                    [self.wire(element, span), self.js.number(f64::from(length))],
+                    [self.crossing_wire(element, crossing, span), length],
                 ),
-                Err(_) => self.uncrossed(span, "an array longer than any island's memory"),
+                None => self.js.undefined(),
             },
-            Type::Std(StdType::Option, arguments) => match first(arguments) {
-                Some(payload) => self
-                    .js
-                    .call(self.island_member(IslandMember::Option), [payload]),
-                None => self.uncrossed(span, "an option of nothing"),
-            },
-            Type::Std(StdType::Result, arguments) => match arguments.as_slice() {
-                [value, failure] => self.js.call(
-                    self.island_member(IslandMember::Result),
-                    [self.wire(value, span), self.wire(failure, span)],
-                ),
-                _ => self.uncrossed(span, "a result of other than two types"),
-            },
-            Type::Tuple(fields) => self.tuple_wire(ty, fields, span),
+            Type::Std(standard, arguments) => {
+                self.standard_wire(*standard, ty, arguments, crossing, span)
+            }
+            Type::Tuple(fields) => self.tuple_wire(ty, fields, crossing, span),
             Type::Adt(symbol, _, _) => match self.index.adt(*symbol) {
-                Some(adt) => self.record_wire(ty, adt, span),
-                None => self.uncrossed(span, "a type the crate does not declare"),
+                Some(adt) => self.record_wire(ty, adt, crossing, span),
+                None => self.uncrossed(span, crossing, "a type no crate of the program declares"),
             },
+            // A type the item is handed the codec of, for the messages of a worker it spawns.
+            Type::Parameter(_) | Type::Projection { .. }
+                if matches!(crossing, Crossing::Message(_)) && self.handed_codec(ty).is_some() =>
+            {
+                match self.handed_codec(ty) {
+                    Some(codec) => self.js.member(self.js.ident(&codec), "wire"),
+                    None => self.uncrossed(span, crossing, "a type parameter with no codec"),
+                }
+            }
+            // A value of no value, which no message holds.
+            Type::Never if matches!(crossing, Crossing::Message(_)) => {
+                self.island_member(IslandMember::Never)
+            }
             Type::Never
             | Type::Bool
             | Type::Char
@@ -153,14 +155,13 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { mutable: true, .. }
-            | Type::Array {
-                length: ArrayLength::Parameter(_),
-                ..
-            }
             | Type::Function { .. }
             | Type::TraitObject(_)
-            | Type::Std(_, _)
-            | Type::Host(_) => self.uncrossed(span, "a value of a type with no bytes to cross as"),
+            | Type::Host(_) => self.uncrossed(
+                span,
+                crossing,
+                "a value of a type with no bytes to cross as",
+            ),
         }
     }
 
@@ -201,27 +202,40 @@ impl<'a> TsCodegen<'_, 'a> {
     fn write_part(
         &self,
         ty: &Type,
+        crossing: Crossing<'_>,
         writer: &str,
         part: JsExpression<'a>,
         span: SpanId,
     ) -> Statement<'a> {
         self.js.expr_stmt(self.codec_call(
-            self.wire(ty, span),
+            self.crossing_wire(ty, crossing, span),
             CodecMethod::Encode,
             [self.js.ident(writer), part],
         ))
     }
 
-    fn read_part(&self, ty: &Type, reader: &str, span: SpanId) -> JsExpression<'a> {
+    fn read_part(
+        &self,
+        ty: &Type,
+        crossing: Crossing<'_>,
+        reader: &str,
+        span: SpanId,
+    ) -> JsExpression<'a> {
         self.codec_call(
-            self.wire(ty, span),
+            self.crossing_wire(ty, crossing, span),
             CodecMethod::Decode,
             [self.js.ident(reader)],
         )
     }
 
     /// A tuple is an array of its fields, each written in order.
-    fn tuple_wire(&self, ty: &Type, fields: &[Type], span: SpanId) -> JsExpression<'a> {
+    fn tuple_wire(
+        &self,
+        ty: &Type,
+        fields: &[Type],
+        crossing: Crossing<'_>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
         self.written_wire(
             ty,
             |writer, value| {
@@ -230,7 +244,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .enumerate()
                     .map(|(index, field)| {
                         let part = self.js.member(self.js.ident(value), &index.to_string());
-                        self.write_part(field, writer, part, span)
+                        self.write_part(field, crossing, writer, part, span)
                     })
                     .collect()
             },
@@ -238,7 +252,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.array(
                     fields
                         .iter()
-                        .map(|field| self.read_part(field, reader, span)),
+                        .map(|field| self.read_part(field, crossing, reader, span)),
                 )
             },
         )
@@ -263,6 +277,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let part = self.js.member(self.js.ident(value), &key);
                 self.write_part(
                     &record.adt.field_type(&field.ty, record.arguments),
+                    record.crossing,
                     writer,
                     part,
                     span,
@@ -300,6 +315,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.field_key(record.adt.symbol, index, field_index, span),
                     self.read_part(
                         &record.adt.field_type(&field.ty, record.arguments),
+                        record.crossing,
                         reader,
                         span,
                     ),
@@ -312,18 +328,34 @@ impl<'a> TsCodegen<'_, 'a> {
     /// variant and then the variant's fields; one whose variants have no fields is the name
     /// of its variant in the program, and only the number crosses. A value that stays in the
     /// island is the handle it is held by.
-    fn record_wire(&self, ty: &Type, adt: &Adt, span: SpanId) -> JsExpression<'a> {
+    fn record_wire(
+        &self,
+        ty: &Type,
+        adt: &Adt,
+        crossing: Crossing<'_>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
         let Type::Adt(_, arguments, _) = ty else {
-            return self.uncrossed(span, "a record codec requested for another type");
+            return self.uncrossed(span, crossing, "a record codec requested for another type");
         };
-        let record = WireRecord { adt, arguments };
+        let record = WireRecord {
+            adt,
+            arguments,
+            crossing,
+        };
         let variant_number = |index: usize| {
             self.js
                 .number(f64::from(u32::try_from(index).unwrap_or(u32::MAX)))
         };
-        let fields = match &adt.representation {
-            Representation::Fields(fields) => fields,
-            Representation::Opaque(_) => return self.island_member(IslandMember::Handle),
+        let fields = match (&adt.representation, crossing) {
+            (Representation::Fields(fields), _) => fields,
+            (Representation::Opaque(_), Crossing::Island) => {
+                return self.island_member(IslandMember::Handle);
+            }
+            // A worker has an island of its own, where no handle of this one holds anything.
+            (Representation::Opaque(_), Crossing::Message(_)) => {
+                return self.uncrossed(span, crossing, "a value that stays in an island");
+            }
         };
         match (fields.kind, fields.variants.as_slice()) {
             (AdtKind::Struct, [fields]) => self.written_wire(
@@ -331,7 +363,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 |writer, value| self.write_fields(record, 0, fields, writer, value, span),
                 |reader| self.read_fields(record, 0, fields, reader, span),
             ),
-            (AdtKind::Struct, _) => self.uncrossed(span, "a struct of other than one shape"),
+            (AdtKind::Struct, _) => {
+                self.uncrossed(span, crossing, "a struct of other than one shape")
+            }
             (AdtKind::Enum, variants) if fields.is_fieldless_enum() => {
                 let names = self
                     .js

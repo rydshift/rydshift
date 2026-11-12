@@ -138,7 +138,7 @@ impl SwiftCodegen<'_> {
             | Type::Projection { .. }
             | Type::Reference { mutable: true, .. }
             | Type::Array {
-                length: ArrayLength::Parameter(_),
+                length: ArrayLength::Parameter(_) | ArrayLength::Computed(_),
                 ..
             }
             | Type::Function { .. }

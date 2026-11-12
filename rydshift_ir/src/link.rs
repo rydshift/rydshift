@@ -288,6 +288,9 @@ pub struct Library {
     /// The types each call of each of its traits' methods hands the layouts of, in the method's
     /// generics.
     pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
+    /// The types each of its functions is handed the message codecs of, in its own generics.
+    #[serde(default)]
+    pub codec_needs: Vec<(SymbolId, Vec<PortableType>)>,
     /// The composed types of its items' generics whose identities generic code reads.
     pub identity_templates: Vec<PortableTemplate>,
     /// rustc's identity of each instance of a composed type its own code instantiates.
@@ -311,6 +314,7 @@ impl Library {
             failures: self.failures,
             needs: self.needs,
             requirements: self.requirements,
+            codec_needs: self.codec_needs,
             identity_templates: self.identity_templates,
             composed_identities: self.composed_identities,
         }
@@ -325,6 +329,7 @@ pub struct LinkedParts {
     pub failures: Vec<Failure>,
     pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
     pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
+    pub codec_needs: Vec<(SymbolId, Vec<PortableType>)>,
     pub identity_templates: Vec<PortableTemplate>,
     pub composed_identities: Vec<IdentityEntry>,
 }
@@ -353,6 +358,7 @@ pub struct LibraryRef<'ir> {
     pub layouts: &'ir Layouts,
     pub needs: &'ir [(SymbolId, Vec<PortableNeed>)],
     pub requirements: &'ir [(SymbolId, Vec<PortableNeed>)],
+    pub codec_needs: &'ir [(SymbolId, Vec<PortableType>)],
     pub identity_templates: &'ir [PortableTemplate],
     pub composed_identities: &'ir [IdentityEntry],
 }

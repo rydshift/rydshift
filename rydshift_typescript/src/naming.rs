@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use rydshift_ir::adt::AdtKind;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamId;
-use rydshift_ir::host::web::WorkerEntry;
+use rydshift_ir::host::web::workers::{WorkerEntry, WorkerFunction};
 use rydshift_ir::item::{Function, FunctionKind, Item};
 use rydshift_ir::references::{self, References};
 use rydshift_ir::std_item::StdType;
@@ -34,12 +34,14 @@ struct BesideExports<'a>(&'a mut BTreeSet<SymbolId>);
 impl References for BesideExports<'_> {
     fn symbol(&mut self, _symbol: SymbolId) {}
 
-    /// A function a worker can run, which the module written for its worker imports, and what
-    /// a closure or a generic instance it is written of names.
-    fn reified(&mut self, operand: &Expression, pointer: &Type) {
-        if WorkerEntry::messages(pointer).is_none() {
+    /// A function a worker can run, which the module written for its worker imports, what a
+    /// closure or a generic instance it is written of names, and the records its messages'
+    /// collections keep.
+    fn reified(&mut self, operand: &Expression, pointer: &Type, worker: Option<&WorkerFunction>) {
+        let Some(worker) = worker else {
             return;
-        }
+        };
+        references::coercions::worker_symbols(worker, self.0);
         match WorkerEntry::named(operand, pointer) {
             Some(symbol) => {
                 self.0.insert(symbol);

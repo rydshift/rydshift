@@ -211,7 +211,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 PointerCoercion::ReifyFnPointer(_) => {
                     self.note_reified(*source);
                     ExpressionKind::Coerce {
-                        kind: CoercionKind::ReifyFunctionPointer,
+                        kind: CoercionKind::ReifyFunctionPointer {
+                            worker: self.reified_worker(expr.ty, *source, span),
+                        },
                         operand: Box::new(self.expr(*source)),
                     }
                 }
@@ -228,7 +230,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         );
                     }
                     ExpressionKind::Coerce {
-                        kind: CoercionKind::ClosureFunctionPointer,
+                        kind: CoercionKind::ClosureFunctionPointer {
+                            worker: self.reified_worker(expr.ty, *source, span),
+                        },
                         operand: Box::new(operand),
                     }
                 }

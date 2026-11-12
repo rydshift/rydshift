@@ -110,6 +110,8 @@ pub enum Positional {
     Drop,
     /// A layout a generic item is handed, by its position among what the item needs.
     Layout,
+    /// The codec of a type a generic item is handed for the messages of a worker it spawns.
+    Codec,
     /// A layout each call of a trait's method hands what meets it, by its position among what
     /// the method requires.
     Required,
@@ -131,6 +133,7 @@ impl Positional {
         Self::DropGlue,
         Self::Drop,
         Self::Layout,
+        Self::Codec,
         Self::Required,
         Self::Caller,
         Self::PanicSite,
@@ -146,6 +149,7 @@ impl Positional {
             Self::DropGlue => "dropGlue",
             Self::Drop => "drop",
             Self::Layout => "layout",
+            Self::Codec => "codec",
             Self::Required => "required",
             Self::Caller => "caller",
             Self::PanicSite => "panicSite",

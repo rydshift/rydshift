@@ -6,8 +6,9 @@
 //! A number is its bytes. A `bool` is one byte, 0 or 1. A `char` is its scalar as a `u32`.
 //! Text is its length in bytes as a `u32` and then its UTF-8. An owned string follows that with
 //! its capacity as a `u64`. A sequence is its length as a `u32` and then its elements; an owned
-//! vector follows those with its capacity, element size and element alignment as `u64`s. An
-//! array is its elements alone, since its length is its type.
+//! vector follows those with its capacity, element size and element alignment as `u64`s, both
+//! ways, so that a host that keeps no layout for a vector writes an alignment of 0. An array is
+//! its elements alone, since its length is its type.
 //! A tuple is its fields in order. An `Option` is a byte, 0 for `None` and 1 for `Some`, and
 //! then the value; a `Result` is a byte, 0 for `Ok` and 1 for `Err`, and then the value.
 //! A value that stays in the island is the address the host holds it by (`handle`), and a
@@ -285,6 +286,9 @@ impl<Element: Decode> Decode for Vec<Element> {
             elements.push(Element::decode(input)?);
         }
         let raw_capacity = u64::decode(input)?;
+        // The host's layout of the elements, which this side knows as its own.
+        let _size = u64::decode(input)?;
+        let _alignment = u64::decode(input)?;
         let capacity = if std::mem::size_of::<Element>() == 0 && raw_capacity == u64::MAX {
             usize::MAX
         } else {

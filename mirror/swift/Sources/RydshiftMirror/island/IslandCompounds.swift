@@ -46,7 +46,7 @@ extension IslandCodecs {
         return bytes
     }
 
-    /// `Vec<T>`.
+    /// `Vec<T>`: its elements, then its capacity and its element's size and alignment, both ways.
     public static func vec<Element>(_ element: IslandCodec<Element>) -> IslandCodec<Vec<Element>> {
         IslandCodec(
             encode: { (value: Vec<Element>, writer: inout IslandWriter) throws(Panic) in
@@ -56,6 +56,8 @@ extension IslandCodecs {
                 }
                 let capacity = layout.isZeroSized ? Swift.UInt.max : cap
                 writer.number(UInt64(capacity))
+                writer.number(UInt64(layout.size))
+                writer.number(UInt64(layout.align))
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> Vec<Element> in
                 let length = try reader.length()

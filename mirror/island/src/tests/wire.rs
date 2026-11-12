@@ -250,8 +250,11 @@ fn pushed(numbers: &mut Vec<u8>, value: u8) -> usize {
 
 #[test]
 fn a_vector_lent_to_change_is_read_with_its_capacity_and_written_back_with_it() {
-    // As the host writes `&mut vec![1, 2]` made with room for exactly two, then a `u8`.
-    let mut input = Input::new(&[2, 0, 0, 0, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 3]);
+    // As the host writes `&mut vec![1, 2]` made with room for exactly two, with the size and
+    // alignment of a `u8`, then a `u8`.
+    let mut input = Input::new(&[
+        2, 0, 0, 0, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 3,
+    ]);
     let held: Result<Vec<u8>, Malformed> = Decode::decode(&mut input);
     let value: Result<u8, Malformed> = Decode::decode(&mut input);
     let (Ok(mut held), Ok(value)) = (held, value) else {
@@ -340,10 +343,16 @@ fn owned_values_keep_the_capacity_the_host_wrote() {
     let text = decoded::<String>(&[3, 0, 0, 0, b'a', b'b', b'c', 12, 0, 0, 0, 0, 0, 0, 0]);
     assert_eq!(text.as_ref().map(String::capacity), Ok(12));
 
-    let numbers = decoded::<Vec<u16>>(&[2, 0, 0, 0, 1, 0, 2, 0, 10, 0, 0, 0, 0, 0, 0, 0]);
+    let numbers = decoded::<Vec<u16>>(&[
+        2, 0, 0, 0, 1, 0, 2, 0, 10, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0,
+        0, 0,
+    ]);
     assert_eq!(numbers.as_ref().map(Vec::capacity), Ok(10));
 
-    let units = decoded::<Vec<()>>(&[2, 0, 0, 0, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff]);
+    let units = decoded::<Vec<()>>(&[
+        2, 0, 0, 0, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,
+        0, 0, 0, 0, 0, 0,
+    ]);
     assert_eq!(units.as_ref().map(Vec::capacity), Ok(usize::MAX));
 }
 
@@ -354,7 +363,10 @@ fn malformed_owned_capacities_are_refused() {
         Err(Malformed::Capacity)
     );
     assert_eq!(
-        decoded::<Vec<u32>>(&[2, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]),
+        decoded::<Vec<u32>>(&[
+            2, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 4,
+            0, 0, 0, 0, 0, 0, 0,
+        ]),
         Err(Malformed::Capacity)
     );
     let overflow = u64::try_from(isize::MAX.unsigned_abs() / 2)
@@ -362,6 +374,8 @@ fn malformed_owned_capacities_are_refused() {
         .saturating_add(1);
     let mut bytes = vec![0, 0, 0, 0];
     bytes.extend(overflow.to_le_bytes());
+    bytes.extend(2u64.to_le_bytes());
+    bytes.extend(2u64.to_le_bytes());
     assert_eq!(decoded::<Vec<u16>>(&bytes), Err(Malformed::Capacity));
 }
 

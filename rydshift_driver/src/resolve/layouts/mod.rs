@@ -4,6 +4,7 @@
 //! that its sites demand, and each site hands on what it demands: the layout, where the type is
 //! known, and one of what its item needs otherwise.
 
+mod codecs;
 mod composed;
 mod concrete;
 mod demands;
@@ -87,6 +88,9 @@ pub(super) struct LayoutNeed<'tcx> {
 #[derive(Default)]
 pub(super) struct LayoutDemands<'tcx> {
     demands: Vec<Demand<'tcx>>,
+    /// The types of the messages of each worker a function spawns that its type parameters
+    /// choose, by the function (`codecs.rs`).
+    codecs: Vec<(DefId, Vec<Ty<'tcx>>)>,
 }
 
 /// What the layouts of a crate settle to: the table its IR names sites in, and the types each
@@ -96,6 +100,8 @@ pub(super) struct Settled {
     pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
     /// The types each call of each of its traits' methods hands the layouts of.
     pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
+    /// The types each of its functions is handed the message codecs of.
+    pub codec_needs: Vec<(SymbolId, Vec<rydshift_ir::link::PortableType>)>,
 }
 
 type Needs<'tcx> = FxHashMap<DefId, Vec<LayoutNeed<'tcx>>>;
@@ -104,6 +110,7 @@ impl<'tcx> Resolver<'tcx> {
     /// Settles what each item needs and each site hands on.
     pub(super) fn settle_layouts(&self) -> Settled {
         let demands = std::mem::take(&mut self.layout_demands.borrow_mut().demands);
+        let codec_demands = std::mem::take(&mut self.layout_demands.borrow_mut().codecs);
         let records = self.records();
         let mut needs: Needs<'tcx> = FxHashMap::default();
         let mut requirements: Needs<'tcx>;
@@ -171,6 +178,7 @@ impl<'tcx> Resolver<'tcx> {
             self.member_sites(record, &needs, &requirements, &mut layouts);
         }
         self.reject_unhanded(&records, &needs, &requirements);
+        let codec_needs = self.settle_codecs(&demands, codec_demands, &mut layouts);
         let mut portable = Vec::new();
         for (owner, types) in &needs {
             if types.is_empty() {
@@ -218,6 +226,7 @@ impl<'tcx> Resolver<'tcx> {
             layouts,
             needs: portable,
             requirements: required,
+            codec_needs,
         }
     }
 

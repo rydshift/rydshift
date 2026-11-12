@@ -18,6 +18,7 @@ pub fn start() {
     if let Err(error) = cards::wire(&page)
         .and_then(|()| browser::wire(&page))
         .and_then(|()| counting::wire(&page))
+        .and_then(|()| ledger::wire(&page))
         .and_then(|()| signup::wire(&page))
         .and_then(|()| threads::wire(&page))
     {

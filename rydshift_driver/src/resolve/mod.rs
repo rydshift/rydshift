@@ -102,6 +102,9 @@ pub struct Resolver<'tcx> {
     linked_requirements: FxHashMap<SymbolId, Vec<PortableNeed>>,
     /// Those rebuilt here, or what of them cannot be.
     rebuilt_requirements: RefCell<FxHashMap<DefId, Result<Vec<LayoutNeed<'tcx>>, String>>>,
+    /// The types each function of a linked crate is handed the message codecs of, as its
+    /// crate wrote them (`layouts/codecs.rs`).
+    linked_codec_needs: FxHashMap<SymbolId, Vec<PortableType>>,
     /// The composed types of the crate's items' generics whose identities generic code reads
     /// (`layouts/identities.rs`).
     identity_templates: RefCell<Vec<Template<'tcx>>>,
@@ -244,6 +247,29 @@ impl<'tcx> Resolver<'tcx> {
         own.or_else(|| self.linked_symbol(def_id))
     }
 
+    /// Whether `def_id` is a type of a crate the crate links whose values stay in that crate's
+    /// island.
+    fn linked_opaque(&self, def_id: DefId) -> bool {
+        let Some(symbol) = self.linked_symbol(def_id) else {
+            return false;
+        };
+        self.linked_crates
+            .iter()
+            .flat_map(|linked| &linked.modules)
+            .flat_map(|module| &module.items)
+            .any(|item| {
+                matches!(item, Item::Adt(adt)
+                    if adt.symbol == symbol
+                        && matches!(adt.representation, Representation::Opaque(_)))
+            })
+    }
+
+    /// Whether the values of `def_id`, a type of the crate's or of one it links, stay in an
+    /// island, held here by handles.
+    pub fn stays_in_island(&self, def_id: DefId) -> bool {
+        self.opaque(def_id).is_some() || self.linked_opaque(def_id)
+    }
+
     fn linked_symbol(&self, def_id: DefId) -> Option<SymbolId> {
         if def_id.is_local() || self.linked.is_empty() {
             return None;
@@ -357,6 +383,7 @@ pub fn declare_crate(
     let mut linked_failure_list = Vec::new();
     let mut linked_needs = FxHashMap::default();
     let mut linked_requirements = FxHashMap::default();
+    let mut linked_codec_needs = FxHashMap::default();
     let mut linked_templates = Vec::new();
     let mut linked_identities = Vec::new();
     for library in linked {
@@ -365,6 +392,7 @@ pub fn declare_crate(
         keys.extend(parts.keys);
         linked_needs.extend(parts.needs);
         linked_requirements.extend(parts.requirements);
+        linked_codec_needs.extend(parts.codec_needs);
         linked_templates.extend(parts.identity_templates);
         linked_identities.extend(parts.composed_identities);
         linked_crates.push(parts.linked);
@@ -412,6 +440,7 @@ pub fn declare_crate(
         rebuilt_needs: RefCell::default(),
         linked_requirements,
         rebuilt_requirements: RefCell::default(),
+        linked_codec_needs,
         identity_templates: RefCell::default(),
         linked_templates,
         linked_identities,

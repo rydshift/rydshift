@@ -82,6 +82,7 @@ export {
 export { Cow, Pin } from "./borrow/index.ts";
 export type { ToOwned } from "./borrow/index.ts";
 export type { BuildHasher, HasherRecord } from "./hash/index.ts";
+export type { MessageCodec } from "./island/messages.ts";
 export {
   arg,
   DebugList,

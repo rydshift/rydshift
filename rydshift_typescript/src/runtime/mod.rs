@@ -309,6 +309,7 @@ runtime_names! {
         RandomState => "RandomState",
         BuildHasherDefault => "BuildHasherDefault",
         BuildHasher => "BuildHasher",
+        MessageCodec => "MessageCodec",
         Peekable => "Peekable",
         Future => "Future",
         Context => "Context",

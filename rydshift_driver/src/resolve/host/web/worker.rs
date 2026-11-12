@@ -1,19 +1,23 @@
-//! The types of a worker's messages, read where the worker is spawned.
+//! The types of a worker's messages, read where the worker is spawned and where a function
+//! becomes a value of the type a worker is spawned with, and the records their codecs keep. A
+//! place whose messages or function its generic function's type parameters choose is written for
+//! each instance of that function (`instances.rs`).
 
-use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{self, GenericArgsRef, Ty, TyKind, Unnormalized};
+use rustc_middle::thir::ExprId;
+use rustc_middle::ty::{GenericArgsRef, Ty, TyKind, TypeVisitableExt};
 use rustc_span::Span;
-use rydshift_ir::host::web::WorkerEntry;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::expression::Expression;
+use rydshift_ir::host::web::workers::{
+    WorkerEntry, WorkerFunction, WorkerInstance, WorkerInstances, WorkerRuns,
+};
 
+use super::messages::{Handed, MessageCx, Messages, uncopied_message};
 use crate::resolve::body::BodyResolver;
-use crate::resolve::paths::std_path;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
-    /// The types of the messages of a worker spawned with the type arguments `generic_args`:
-    /// what it is sent, then what it sends. The function it runs is the one the value handed
-    /// is, which the module written beside each place a function becomes one names
-    /// (`WorkerEntry::reified`).
+    /// The messages of a worker spawned with the type arguments `generic_args`: what it is
+    /// sent, then what it sends. The function it runs is the one the value handed is, which the
+    /// module written beside each place a function becomes one names.
     pub(super) fn worker_entry(
         &self,
         generic_args: GenericArgsRef<'tcx>,
@@ -25,105 +29,138 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             resolver.error(span, "rydshift: a worker without the types of its messages");
             return None;
         };
+        // Messages the type parameters around the spawn choose cross by the codecs the function
+        // is handed of them, which each call of it hands (`layouts/codecs.rs`).
+        let handed = if sent.has_param() || answered.has_param() {
+            resolver.demand_codecs(self.instanced_owner(), vec![sent, answered]);
+            Handed::Codecs
+        } else {
+            Handed::No
+        };
+        self.reported_entry(sent, answered, handed, span)
+    }
+
+    /// Where this body reads a message's type.
+    fn message_cx(&self, handed: Handed) -> MessageCx<'_, 'tcx> {
+        MessageCx {
+            resolver: self.resolver,
+            typing_env: self.typing_env,
+            owner: self.owner,
+            handed,
+        }
+    }
+
+    /// The entry of messages `sent` and `answered`, each part of which crosses, or the error of
+    /// the first part that does not.
+    fn reported_entry(
+        &self,
+        sent: Ty<'tcx>,
+        answered: Ty<'tcx>,
+        handed: Handed,
+        span: Span,
+    ) -> Option<WorkerEntry> {
+        let resolver = self.resolver;
+        let messages = self.message_cx(handed);
+        let mut walk = Messages::new();
         for message in [sent, answered] {
-            if let Some(part) = self.uncopied(message, &mut Vec::new()) {
-                let whole = if part == message {
-                    String::new()
-                } else {
-                    format!(", in `{message}`")
-                };
-                resolver.error(
-                    span,
-                    format!(
-                        "rydshift: a worker's messages cross as bytes, and `{part}` has none{whole}"
-                    ),
-                );
-                return None;
-            }
+            let Some(uncopied) = messages.uncopied(message, &mut walk, span) else {
+                continue;
+            };
+            resolver.error(span, uncopied_message(uncopied, message));
+            return None;
         }
         Some(WorkerEntry {
             sent: self.ty(sent, span),
             answered: self.ty(answered, span),
+            proofs: walk.proofs,
         })
     }
 
-    /// The part of `ty` that has no bytes to cross as, if one: what the codec of a message
-    /// writes is a scalar, text, a vector, an option, a result, a tuple, a box, or a struct or
-    /// an enum of the crate made of those. A decoded value has the ordinary runtime shape, so
-    /// generated drop glue can run its destructor.
-    fn uncopied(&self, ty: Ty<'tcx>, within: &mut Vec<DefId>) -> Option<Ty<'tcx>> {
+    /// The entry of a worker spawned with a function of the type `pointer`, where it is the type
+    /// a worker is spawned with and its messages cross: no worker can be spawned with a value of
+    /// any other, as `worker_entry` reports at the spawn.
+    fn pointer_entry(&self, pointer: Ty<'tcx>, span: Span) -> Option<WorkerEntry> {
         let tcx = self.resolver.tcx;
-        let ty = tcx
-            .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(ty))
-            .unwrap_or(ty);
-        match ty.kind() {
-            TyKind::Bool
-            | TyKind::Char
-            | TyKind::Int(_)
-            | TyKind::Uint(_)
-            | TyKind::Float(_)
-            | TyKind::Str => None,
-            TyKind::Tuple(fields) => fields.iter().find_map(|field| self.uncopied(field, within)),
-            TyKind::Ref(_, pointee, ty::Mutability::Not) => self.uncopied(*pointee, within),
-            TyKind::Slice(element) | TyKind::Array(element, _) => self.uncopied(*element, within),
-            TyKind::Adt(adt, args) => match StdType::parse(&std_path(tcx, adt.did())) {
-                Some(StdType::String | StdType::FmtError) => None,
-                // What it holds, not the allocator a vector or a box also names.
-                Some(StdType::Vec | StdType::Option | StdType::Box) => args
-                    .types()
-                    .next()
-                    .and_then(|held| self.uncopied(held, within)),
-                Some(StdType::HashMap) => {
-                    let parts: Vec<Ty<'tcx>> = args.types().collect();
-                    match parts.as_slice() {
-                        [key, value, state, _allocator]
-                            if self.random_state(*state) && self.fixed_map_key(*key) =>
-                        {
-                            self.uncopied(*key, within)
-                                .or_else(|| self.uncopied(*value, within))
-                        }
-                        _ => Some(ty),
+        let signature = tcx.instantiate_bound_regions_with_erased(pointer.fn_sig(tcx));
+        let TyKind::Adt(_, scope) = signature.inputs().first()?.kind() else {
+            return None;
+        };
+        let mut messages = scope.types();
+        let (sent, answered) = (messages.next()?, messages.next()?);
+        let messages = self.message_cx(Handed::No);
+        let mut walk = Messages::new();
+        if [sent, answered]
+            .into_iter()
+            .any(|message| messages.uncopied(message, &mut walk, span).is_some())
+        {
+            return None;
+        }
+        Some(WorkerEntry {
+            sent: self.ty(sent, span),
+            answered: self.ty(answered, span),
+            proofs: walk.proofs,
+        })
+    }
+
+    /// What the module written for a worker function decodes, encodes and runs, where `pointer`,
+    /// the type the value of `source` is made, is the type a worker is spawned with: written
+    /// once, or for each instance of the generic function around the place where its type
+    /// parameters choose the function or its messages.
+    pub(in crate::resolve) fn reified_worker(
+        &mut self,
+        pointer: Ty<'tcx>,
+        source: ExprId,
+        span: Span,
+    ) -> Option<Box<WorkerFunction>> {
+        if !matches!(pointer.kind(), TyKind::FnPtr(..)) {
+            return None;
+        }
+        rydshift_ir::host::web::workers::WorkerEntry::messages(&self.ty(pointer, span))?;
+        let value = self.strip_scopes(source);
+        let source_ty = self.thir[value].ty;
+        if !(pointer.has_param() || source_ty.has_param()) {
+            return self
+                .pointer_entry(pointer, span)
+                .map(|entry| Box::new(WorkerFunction::Written(entry)));
+        }
+        let owner = self.instanced_owner();
+        let owner_symbol = self.resolver.symbol_of(owner);
+        let mut instances = Vec::new();
+        for arguments in self.owner_instances(owner) {
+            let Some(entry) = self.pointer_entry(self.at_instance(pointer, arguments), span) else {
+                continue;
+            };
+            let runs = match source_ty.kind() {
+                // A closure written in the function is handed what a call of the function at
+                // this instance hands it.
+                TyKind::Closure(..) => {
+                    let Some(symbol) = owner_symbol else {
+                        continue;
+                    };
+                    WorkerRuns::Closure {
+                        enclosing: Box::new(self.function_call(symbol, owner, arguments, span)),
                     }
                 }
-                Some(StdType::Result) => args
-                    .types()
-                    .take(2)
-                    .find_map(|held| self.uncopied(held, within)),
-                _ if adt.did().is_local() && !within.contains(&adt.did()) => {
-                    within.push(adt.did());
-                    let part = adt.all_fields().find_map(|field| {
-                        self.uncopied(field.ty(tcx, args).skip_normalization(), within)
-                    });
-                    let _left = within.pop();
-                    part
+                _ => {
+                    let concrete = self.at_instance(source_ty, arguments);
+                    WorkerRuns::Function(Box::new(Expression {
+                        kind: self.function_item(value, concrete, span),
+                        ty: self.ty(concrete, span),
+                        span: self.resolver.span(span),
+                    }))
                 }
-                _ => Some(ty),
-            },
-            _ => Some(ty),
+            };
+            instances.push(WorkerInstance {
+                key: self.instance_key(arguments, span),
+                entry,
+                runs,
+            });
         }
-    }
-
-    /// Whether the TypeScript runtime has fixed `Hash` and `PartialEq` records for `ty`.
-    fn fixed_map_key(&self, ty: Ty<'tcx>) -> bool {
-        let tcx = self.resolver.tcx;
-        let ty = tcx
-            .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(ty))
-            .unwrap_or(ty)
-            .peel_refs();
-        match ty.kind() {
-            TyKind::Bool | TyKind::Char | TyKind::Int(_) | TyKind::Uint(_) | TyKind::Str => true,
-            TyKind::Adt(adt, _) => {
-                StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::String)
-            }
-            _ => false,
-        }
-    }
-
-    fn random_state(&self, ty: Ty<'tcx>) -> bool {
-        let tcx = self.resolver.tcx;
-        let ty = tcx
-            .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(ty))
-            .unwrap_or(ty);
-        matches!(ty.kind(), TyKind::Adt(adt, _) if StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::RandomState))
+        let (keyed_by, consts) = self.instance_keyed_by(owner, span);
+        Some(Box::new(WorkerFunction::Instances(WorkerInstances {
+            keyed_by,
+            consts,
+            instances,
+        })))
     }
 }

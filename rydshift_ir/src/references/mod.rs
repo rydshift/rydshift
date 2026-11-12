@@ -21,8 +21,15 @@ pub trait References {
 
     fn call(&mut self, _call: &Call) {}
 
-    /// `operand`, a function or a closure, made the function pointer `pointer`.
-    fn reified(&mut self, _operand: &Expression, _pointer: &crate::types::Type) {}
+    /// `operand`, a function or a closure, made the function pointer `pointer`, with the worker
+    /// entry of a pointer a worker is spawned with.
+    fn reified(
+        &mut self,
+        _operand: &Expression,
+        _pointer: &crate::types::Type,
+        _worker: Option<&crate::host::web::workers::WorkerFunction>,
+    ) {
+    }
 
     /// The walk enters the function `symbol`, whose body declares the locals of what follows.
     fn function(&mut self, _symbol: SymbolId) {}
@@ -195,11 +202,10 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
         ExpressionKind::Coerce { kind, operand } => {
             expression_symbols(operand, symbols);
             coercion_symbols(kind, symbols);
-            if matches!(
-                kind,
-                CoercionKind::ReifyFunctionPointer | CoercionKind::ClosureFunctionPointer
-            ) {
-                symbols.reified(operand, &expression.ty);
+            if let CoercionKind::ReifyFunctionPointer { worker }
+            | CoercionKind::ClosureFunctionPointer { worker } = kind
+            {
+                symbols.reified(operand, &expression.ty, worker.as_deref());
             }
         }
         ExpressionKind::Copy {
@@ -467,6 +473,17 @@ fn expressions_symbols(expressions: &[Expression], symbols: &mut dyn References)
 fn call_item_symbols(item: &CallItem, symbols: &mut dyn References) {
     match item {
         CallItem::Function(symbol) => symbols.symbol(*symbol),
-        CallItem::TraitMethod { .. } | CallItem::Std(_) | CallItem::Host(_) => {}
+        // A worker's messages are decoded with the records of what their collections keep.
+        CallItem::Host(host) => match host.as_ref() {
+            crate::host::HostCall::Web(call) => {
+                for operand in &call.operands {
+                    if let crate::host::web::Conversion::Entry(entry) = operand {
+                        proofs_symbols(&entry.proofs, symbols);
+                    }
+                }
+            }
+            crate::host::HostCall::Swift(_) => {}
+        },
+        CallItem::TraitMethod { .. } | CallItem::Std(_) => {}
     }
 }

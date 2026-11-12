@@ -2,7 +2,11 @@
 //! export of the crate's island and reads the answer. The island is loaded by a module of
 //! its own, which every module with such a function imports it from.
 
+mod carried;
 pub(crate) mod check;
+mod codec_parameters;
+mod standard_wire;
+mod value_wire;
 pub(crate) mod wasm;
 mod wire;
 

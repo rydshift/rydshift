@@ -6,6 +6,10 @@ use super::{CallbackKind, TokenShape};
 use crate::symbol::SymbolId;
 use crate::types::Type;
 
+pub mod workers;
+
+use self::workers::WorkerEntry;
+
 /// A call of a web binding: the operation, how each operand is handed to the platform, and how
 /// what the platform gives back becomes the Rust value the binding returns.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
@@ -266,49 +270,6 @@ pub enum Conversion {
     /// The function of the crate a worker runs, written into a module of its own that the
     /// worker loads: not a value handed over.
     Entry(WorkerEntry),
-}
-
-/// The types of the messages a worker is sent and sends, each crossing as bytes. The function it
-/// runs is the value handed, whose worker module the place it became that value wrote and
-/// registered for it.
-#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
-pub struct WorkerEntry {
-    /// What the program sends the worker.
-    pub sent: Type,
-    /// What the worker sends back.
-    pub answered: Type,
-}
-
-impl WorkerEntry {
-    /// The function of the crate's a worker runs, which the module written for it imports, where
-    /// `operand`, made the function pointer `pointer`, names one as a value and `pointer` is what
-    /// a worker is spawned with.
-    pub fn named(operand: &crate::expression::Expression, pointer: &Type) -> Option<SymbolId> {
-        Self::messages(pointer)?;
-        let crate::expression::ExpressionKind::Item(symbol) = &operand.kind else {
-            return None;
-        };
-        Some(*symbol)
-    }
-
-    /// The types of the messages of a worker spawned with a function of the type `pointer`,
-    /// where it is the type a worker is spawned with.
-    pub fn messages(pointer: &Type) -> Option<&[Type]> {
-        let Type::Function { params, .. } = pointer else {
-            return None;
-        };
-        let [Type::Host(host)] = params.as_slice() else {
-            return None;
-        };
-        let super::HostType::Web(WebType::Runtime {
-            class: WebClass::WorkerScope,
-            arguments,
-        }) = host.as_ref()
-        else {
-            return None;
-        };
-        Some(arguments)
-    }
 }
 
 /// Whether every engine gives the promise an operation's specification says it gives.

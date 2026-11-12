@@ -529,6 +529,8 @@ internal: rydshift: vtable trait proof is not generated
 internal: rydshift: what a copied range or `Reverse` holds has no Copy proof
 internal: rydshift: {detail} of type `{}` is not generated for values with drop glue
 internal: rydshift: {what} was selected to cross to an island, and has no codec
+internal: rydshift: {what} is part of a worker's message, and has no codec
+internal: rydshift: a worker's messages cross as the bytes of their type, and `{part}` names no type a codec can be written of{whole}
 internal: rydshift: {} were not classified before resolution; this is a bug in rydshift
 internal: rydshift: a binding that throws gives no `Result`
 internal: rydshift: a callback argument the resolver never hands on
@@ -547,6 +549,8 @@ internal: rydshift: exceptions without their variants
 internal: rydshift: what only a binding gives is handed to the platform
 internal: rydshift: an operation's arguments are handed other than as a call's last operand
 internal: rydshift: a worker spawned without its function
+internal: rydshift: a worker's function has no module
+internal: rydshift: a worker's module is written of the function it runs where it becomes a function value, and this is an instance the type parameters around it choose
 internal: rydshift: the arguments of a template are not the array `format_args!` makes
 internal: rydshift: a placeholder of a template names no argument
 internal: rydshift: an argument of a template is not one `format_args!` makes
@@ -793,6 +797,7 @@ internal: rydshift: a sum or a product into an option or a result of items that 
 internal: rydshift: a call of what meets a trait's method without the layouts the method's calls hand
 internal: rydshift: a layout a call of a trait's method hands, read where nothing meets the method
 internal: rydshift: what this calls is handed whole the layout of a type with `{written}` in it, which a crate that calls it cannot rebuild to hand on
+internal: rydshift: what this calls is handed the codec of a type with `{written}` in it, which a crate that calls it cannot rebuild to hand on
 internal: rydshift: `mem::discriminant` without its type layout
 internal: rydshift: the TypeScript back end does not translate {}
 internal: rydshift: io::Error constructor without its error
@@ -988,6 +993,9 @@ internal: rydshift: the identity of a composed type no generic code reads
 internal: rydshift: this method is handed the layout of `{}`, which neither its impl's record nor a call through its trait hands
 internal: rydshift: what keys the layout of `{ty}` in the program's table is not handed
 environment: rydshift: a `{}` is {} in the island and {} where the crate is analysed: what is asked of its layout here has two answers
+environment: rydshift: `{}` has functions that need an island, and this build has nowhere to keep how to build it
+environment: rydshift: the island of `{name}` aborts where it should unwind: `-C panic=unwind` did not reach its build, which a `rustflags` setting for {triple} in a cargo configuration keeps from it
+environment: rydshift: {what} failed:n{}{}
 internal: rydshift: a coercion to a trait object through `{holder}`, which rustc unsizes through no pointer or struct
 internal: rydshift: a standard adapter's closure is of a type no closure is
 internal: rydshift: a clone of a hash map's drain, which has none

@@ -150,3 +150,21 @@ pub fn ask_bound_closure(scope: &Global) -> Result<Worker<u32, u32>, Error> {
     };
     Ok(Worker::spawn(scope, doubling)?)
 }
+
+/// A discriminant crosses as the integer it holds, read back with that integer's records.
+pub fn discard_discriminant(
+    scope: &Global,
+) -> Result<Worker<std::mem::Discriminant<Job>, std::mem::Discriminant<Job>>, Error> {
+    Ok(Worker::spawn(scope, std::mem::drop)?)
+}
+
+/// An array of the length generic code is handed crosses at that length.
+pub fn discard_array<const LENGTH: usize>(
+    scope: &Global,
+) -> Result<Worker<[u8; LENGTH], [u8; LENGTH]>, Error> {
+    Ok(Worker::spawn(scope, std::mem::drop)?)
+}
+
+pub fn discard_pair(scope: &Global) -> Result<Worker<[u8; 2], [u8; 2]>, Error> {
+    discard_array::<2>(scope)
+}

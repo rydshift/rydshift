@@ -230,6 +230,8 @@ pub struct TsCodegen<'ir, 'a> {
     /// The parameter that holds the drop glue of each type parameter in scope. Inside the
     /// glue function of a type, also of each associated type that the type mentions.
     parameter_glue: RefCell<HashMap<Type, String>>,
+    /// The parameter that holds the message codec of each type the item is handed one of.
+    parameter_codecs: RefCell<HashMap<Type, String>>,
     /// The bounds of the item being generated, in the order of their dictionaries.
     bounds: RefCell<Vec<TraitRef>>,
     /// The loops and labelled blocks a `break` can leave, and where each delivers its value.
@@ -316,6 +318,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             located_callable_parameters: Cell::new(true),
             try_fold: RefCell::new(None),
             parameter_glue: RefCell::default(),
+            parameter_codecs: RefCell::default(),
             bounds: RefCell::default(),
             break_targets: RefCell::default(),
             sinks: RefCell::new(vec![Vec::new()]),

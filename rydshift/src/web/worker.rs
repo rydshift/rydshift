@@ -3,8 +3,10 @@
 //!
 //! A worker shares no memory with the page that spawned it: it runs its own copy of the
 //! program, and each message is a copy of a value, written as the bytes of its Rust type and read
-//! back on the other side. A message is a value that crosses as bytes: scalars, text, vectors,
-//! options, results, tuples, and the structs and enums of the crate made of those.
+//! back on the other side. A message is a value that has a copy: scalars, text, the standard
+//! library's collections, cells and values, and the structs and enums of any crate made of those.
+//! A shared pointer, a raw pointer, a `&mut`, a closure, or anything else that is a place in the
+//! sender's memory has none.
 
 use crate::web::events::EventListener;
 use crate::web::sys::MessageEvent;

@@ -83,9 +83,13 @@ describe("the program's half of the byte codec", () => {
 		crosses("null_letter", "char", char, "\0");
 		crosses("text", "text", ownedString, "h\u{E9}llo \u{1F600}");
 		crosses("empty_text", "text", ownedString, "");
-		crosses("bytes", "vec_u8", ownedVec(u8), [1, 2, 3]);
-		crosses("no_bytes", "vec_u8", ownedVec(u8), []);
-		crosses("nested", "vec_vec_u16", ownedVec(ownedVec(u16)), [[1], [], [2, 3]]);
+		// A vector crosses with the layout its growth reads, as one the island answered has.
+		const bytes = { size: 1, align: 1 };
+		const halves = { size: 2, align: 2 };
+		const vectors = { size: 24, align: 8 };
+		crosses("bytes", "vec_u8", ownedVec(u8), made([1, 2, 3], bytes));
+		crosses("no_bytes", "vec_u8", ownedVec(u8), made([], bytes));
+		crosses("nested", "vec_vec_u16", ownedVec(ownedVec(u16)), made([made([1], halves), made([], halves), made([2, 3], halves)], vectors));
 		crosses("pair", "tuple_i8_text", pair, [-1, "a"]);
 		crosses("triple", "array_u16_3", array(u16, 3), [1, 2, 3]);
 		crosses("some", "option_u32", option(u32), 7);
@@ -95,7 +99,7 @@ describe("the program's half of the byte codec", () => {
 		crosses("ok", "result_u8_text", result(u8, ownedString), ok(9));
 		crosses("err", "result_u8_text", result(u8, ownedString), err("no"));
 		crosses("unit", "unit", unit, undefined);
-		crosses("texts", "vec_text", ownedVec(ownedString), ["", "\u{20AC}"]);
+		crosses("texts", "vec_text", ownedVec(ownedString), made(["", "\u{20AC}"], vectors));
 		expect(checked).toStrictEqual(CORPUS.map((line) => line.name));
 	});
 
@@ -120,7 +124,7 @@ describe("the program's half of the byte codec", () => {
 		expect(numbers).toStrictEqual([1, 2]);
 		expect(capacity(numbers)).toBe(10);
 		expect(bufferOf(numbers)?.layout).toStrictEqual({ size: 2, align: 2 });
-		expect(encoded(ownedVec(u16), numbers)).toBe("02000000010002000a00000000000000");
+		expect(encoded(ownedVec(u16), numbers)).toBe("02000000010002000a0000000000000002000000000000000200000000000000");
 
 		const roomy = decoded(rustString, "02000000c3a90c00000000000000");
 		expect(roomy).toStrictEqual(new RustString("é", 2, 12));
@@ -128,9 +132,15 @@ describe("the program's half of the byte codec", () => {
 		expect(decoded(ownedString, "02000000c3a90c00000000000000")).toBe("é");
 
 		const withoutLayout = [1, 2, 3];
-		expect(encoded(ownedVec(u8), withoutLayout)).toBe("030000000102030300000000000000");
+		// One that keeps no layout says so with an alignment no type has, and is read back as one.
+		expect(encoded(ownedVec(u8), withoutLayout)).toBe(`030000000102030300000000000000${"00".repeat(16)}`);
+		const unlaid = decoded(ownedVec(u8), encoded(ownedVec(u8), withoutLayout));
+		expect(unlaid).toStrictEqual([1, 2, 3]);
+		expect(bufferOf(unlaid)).toBe(undefined);
 		const withRoom = made([1], { size: 1, align: 1 }, 9);
-		expect(encoded(ownedVec(u8), withRoom)).toBe("01000000010900000000000000");
+		expect(encoded(ownedVec(u8), withRoom)).toBe("0100000001090000000000000001000000000000000100000000000000");
+		const roomAgain = decoded(ownedVec(u8), encoded(ownedVec(u8), withRoom));
+		expect(capacity(roomAgain)).toBe(9);
 	});
 
 	it("wraps an option whose payload could be taken for none", () => {

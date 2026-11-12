@@ -1,6 +1,6 @@
 // A worker runs a function of the crate, whose module is written beside the place it becomes a
 // function value and registered for that value, and its messages cross as bytes: a message is a
-// copy written by the codec of its type.
+// copy written by the codec of its type, which a place in the sending side's memory has none of.
 
 // The platform's types, in a module of their own: outside it no value of one is known to be
 // impossible to make, as outside the crate that declares them.
@@ -76,6 +76,18 @@ pub mod platform {
         let _ = scope.spawn_untyped(super::untyped);
         //~^ ERROR rydshift: a worker without the types of its messages
     }
+
+    // A shared pointer's copy would share nothing with what it points at.
+    pub fn shared(scope: &Global) {
+        let _ = Worker::spawn(scope, super::run_shared);
+        //~^ ERROR rydshift: a worker's messages cross as copies, and `std::rc::Rc<u8>` is a place in the memory of the side that sends it, which the other side has no copy of
+    }
+
+    // Nor would a raw pointer's, inside whatever holds it.
+    pub fn pointing(scope: &Global) {
+        let _ = Worker::spawn(scope, super::run_pointing);
+        //~^ ERROR rydshift: a worker's messages cross as copies, and `*const u8` is a place in the memory of the side that sends it, which the other side has no copy of
+    }
 }
 
 use platform::WorkerScope;
@@ -86,4 +98,16 @@ pub fn run(scope: WorkerScope<u8, u8>) {
 
 pub fn untyped(byte: u8) {
     let _ = byte;
+}
+
+pub fn run_shared(scope: WorkerScope<std::rc::Rc<u8>, u8>) {
+    let _ = scope;
+}
+
+pub struct Pointing {
+    pub at: *const u8,
+}
+
+pub fn run_pointing(scope: WorkerScope<Pointing, u8>) {
+    let _ = scope;
 }

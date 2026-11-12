@@ -40,6 +40,10 @@ pub(crate) enum BrowserFunction {
     SpawnLocal,
     SpawnWorker,
     WorkerEntry,
+    /// The registration of a place written for each instance of the function around it.
+    ChosenWorkerEntry,
+    /// The key of an instance: its type arguments' identities and its const arguments.
+    InstanceKey,
     ServeWorker,
     PostMessage,
     ReceiveMessage,
@@ -84,6 +88,8 @@ impl BrowserFunction {
             Self::Describe => "describe",
             Self::SpawnWorker => "spawnWorker",
             Self::WorkerEntry => "workerEntry",
+            Self::ChosenWorkerEntry => "chosenWorkerEntry",
+            Self::InstanceKey => "instanceKey",
             Self::ServeWorker => "serveWorker",
             Self::PostMessage => "postMessage",
             Self::ReceiveMessage => "receiveMessage",

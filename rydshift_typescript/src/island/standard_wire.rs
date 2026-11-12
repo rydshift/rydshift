@@ -1,0 +1,264 @@
+//! The codecs of the standard library's types. An island's half of a codec is fixed, so what
+//! crosses to one is what its Rust half reads; a worker's message is read back by the program
+//! itself, and carries the rest of the standard library's values (`island/messages.ts`).
+
+use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::call::TraitId;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::super::TsCodegen;
+use super::super::runtime::island::IslandMember;
+use super::super::runtime::trait_records::TraitRecordMember;
+use super::carried::{Carried, Message, Shared, carried};
+use super::wire::{Crossing, untyped};
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The codec of `ty`, the standard type `standard` at `arguments`.
+    pub(super) fn standard_wire(
+        &self,
+        standard: StdType,
+        ty: &Type,
+        arguments: &[Type],
+        crossing: Crossing<'_>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let part = |index: usize| match arguments.get(index) {
+            Some(argument) => self.crossing_wire(argument, crossing, span),
+            None => self.uncrossed(span, crossing, "a standard type without its type arguments"),
+        };
+        match (carried(standard), crossing) {
+            (Carried::Held, _) => part(0),
+            (Carried::Shared(shared), _) => self.shared_wire(shared, arguments, crossing, span),
+            (Carried::Message(message), Crossing::Message(proofs)) => {
+                self.message_only_wire(message, ty, arguments, proofs, span)
+            }
+            (Carried::Value(value), Crossing::Message(proofs)) => {
+                self.value_wire(value, ty, arguments, proofs, span)
+            }
+            (Carried::Message(_) | Carried::Value(_), Crossing::Island)
+            | (Carried::Uncrossed, _) => self.uncrossed(
+                span,
+                crossing,
+                "a value of the standard library with no bytes to cross as there",
+            ),
+        }
+    }
+
+    /// The codec both an island and a worker's message cross a standard type by.
+    fn shared_wire(
+        &self,
+        shared: Shared,
+        arguments: &[Type],
+        crossing: Crossing<'_>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let part = |index: usize| match arguments.get(index) {
+            Some(argument) => self.crossing_wire(argument, crossing, span),
+            None => self.uncrossed(span, crossing, "a standard type without its type arguments"),
+        };
+        let member = |member: IslandMember, parts: Vec<JsExpression<'a>>| {
+            self.js.call(self.island_member(member), parts)
+        };
+        match shared {
+            Shared::String if self.holds_string_objects() => {
+                self.island_member(IslandMember::RustString)
+            }
+            Shared::String => self.island_member(IslandMember::String),
+            Shared::FmtError => self.island_member(IslandMember::FmtError),
+            Shared::PhantomData => self.island_member(IslandMember::Unit),
+            Shared::Vec => member(IslandMember::OwnedVec, vec![part(0)]),
+            Shared::Option => member(IslandMember::Option, vec![part(0)]),
+            Shared::Result => member(IslandMember::Result, vec![part(0), part(1)]),
+            Shared::HashMap => match crossing {
+                Crossing::Island => self.island_hash_map(arguments, span),
+                Crossing::Message(proofs) => {
+                    let [key, _, state] = arguments else {
+                        return self.uncrossed(
+                            span,
+                            crossing,
+                            "a hash map of other than three types",
+                        );
+                    };
+                    member(
+                        IslandMember::CopiedHashMap,
+                        vec![
+                            part(0),
+                            part(1),
+                            part(2),
+                            self.kept_record(proofs, StdTrait::Hash, key, span),
+                            self.kept_record(proofs, StdTrait::PartialEq, key, span),
+                            self.kept_record(proofs, StdTrait::BuildHasher, state, span),
+                            self.table_group(),
+                        ],
+                    )
+                }
+            },
+        }
+    }
+
+    /// A hash map an island reads: Rust's default hasher, whose keys the runtime hashes and
+    /// compares by records of its own.
+    fn island_hash_map(&self, arguments: &[Type], span: SpanId) -> JsExpression<'a> {
+        let crossing = Crossing::Island;
+        let [key, value, Type::Std(StdType::RandomState, _)] = arguments else {
+            return self.uncrossed(
+                span,
+                crossing,
+                "a hash map without its default randomized state",
+            );
+        };
+        let Some(key_hash) = self.fixed_trait_record(TraitRecordMember::Hash, key) else {
+            return self.uncrossed(
+                span,
+                crossing,
+                "a hash map whose key has no fixed hash record",
+            );
+        };
+        let Some(key_eq) = self.fixed_trait_record(TraitRecordMember::PartialEq, key) else {
+            return self.uncrossed(
+                span,
+                crossing,
+                "a hash map whose key has no fixed equality record",
+            );
+        };
+        self.js.call(
+            self.island_member(IslandMember::HashMap),
+            [
+                self.wire(key, span),
+                self.wire(value, span),
+                key_hash,
+                key_eq,
+                self.table_group(),
+            ],
+        )
+    }
+
+    /// The record of `trait_id` for `ty` a message's collection keeps, or `undefined` where
+    /// `ty` has none and so the collection was never given a value to ask it of.
+    pub(super) fn kept_record(
+        &self,
+        proofs: &[rydshift_ir::call::Proof],
+        trait_id: StdTrait,
+        ty: &Type,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        proofs
+            .iter()
+            .find(|proof| {
+                proof.trait_ref.trait_id == TraitId::Std(trait_id) && proof.trait_ref.self_ty == *ty
+            })
+            .and_then(|proof| self.trait_record(proof, span))
+            .or_else(|| self.codec_record(ty, trait_id))
+            .unwrap_or_else(|| self.js.undefined())
+    }
+
+    /// The codec of a standard type only a worker's message carries.
+    fn message_only_wire(
+        &self,
+        message: Message,
+        ty: &Type,
+        arguments: &[Type],
+        proofs: &[rydshift_ir::call::Proof],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let crossing = Crossing::Message(proofs);
+        let part = |index: usize| match arguments.get(index) {
+            Some(argument) => self.crossing_wire(argument, crossing, span),
+            None => self.uncrossed(span, crossing, "a standard type without its type arguments"),
+        };
+        let record = |trait_id: StdTrait, index: usize| match arguments.get(index) {
+            Some(argument) => self.kept_record(proofs, trait_id, argument, span),
+            None => self.js.undefined(),
+        };
+        let member = |member: IslandMember, parts: Vec<JsExpression<'a>>| {
+            self.js.call(self.island_member(member), parts)
+        };
+        let element = arguments.first();
+        match message {
+            Message::VecDeque => member(IslandMember::VecDeque, vec![part(0)]),
+            Message::BinaryHeap => member(
+                IslandMember::BinaryHeap,
+                vec![part(0), record(StdTrait::PartialOrd, 0)],
+            ),
+            Message::HashSet => member(
+                IslandMember::CopiedHashSet,
+                vec![
+                    part(0),
+                    part(1),
+                    record(StdTrait::Hash, 0),
+                    record(StdTrait::PartialEq, 0),
+                    record(StdTrait::BuildHasher, 1),
+                    self.table_group(),
+                ],
+            ),
+            Message::BTreeMap => member(
+                IslandMember::BtreeMap,
+                vec![part(0), part(1), record(StdTrait::Ord, 0)],
+            ),
+            Message::BTreeSet => member(
+                IslandMember::BtreeSet,
+                vec![part(0), record(StdTrait::Ord, 0)],
+            ),
+            Message::Cell => member(IslandMember::Cell, vec![part(0)]),
+            Message::RefCell => member(IslandMember::RefCell, vec![part(0)]),
+            Message::OnceCell => member(IslandMember::OnceCell, vec![part(0)]),
+            Message::OnceLock => member(IslandMember::OnceLock, vec![part(0)]),
+            Message::Cursor => member(IslandMember::Cursor, vec![part(0)]),
+            Message::IoTake => member(IslandMember::IoTake, vec![part(0)]),
+            Message::IoChain => member(IslandMember::IoChain, vec![part(0), part(1)]),
+            Message::Reverse => member(IslandMember::Reverse, vec![part(0)]),
+            Message::Bound => member(IslandMember::Bound, vec![part(0)]),
+            Message::Cow => member(IslandMember::Cow, vec![part(0), part(1)]),
+            Message::Duration => self.island_member(IslandMember::Duration),
+            Message::RandomState => self.island_member(IslandMember::RandomState),
+            Message::BuildHasherDefault => self.island_member(IslandMember::BuildHasherDefault),
+            Message::RangeFull => self.island_member(IslandMember::RangeFull),
+            Message::RangeTo => member(IslandMember::RangeTo, vec![part(0)]),
+            Message::RangeToInclusive => member(IslandMember::RangeToInclusive, vec![part(0)]),
+            // A range of the ends a message carries is made as the program makes one of its type.
+            Message::Range | Message::RangeInclusive => {
+                let Some(element) = element else {
+                    return self.uncrossed(span, crossing, "a range of no type");
+                };
+                let start = self.names.borrow_mut().fresh("start");
+                let end = self.names.borrow_mut().fresh("end");
+                let values = vec![self.js.ident(&start), self.js.ident(&end)];
+                let (codec, made) = if message == Message::Range {
+                    (IslandMember::Range, self.range_of(element, values))
+                } else {
+                    (
+                        IslandMember::RangeInclusive,
+                        self.inclusive_range_of(Some(element), values),
+                    )
+                };
+                let make = self
+                    .js
+                    .arrow_expr(vec![untyped(&start), untyped(&end)], made);
+                member(codec, vec![part(0), make])
+            }
+            Message::RangeFrom => {
+                let Some(element) = element else {
+                    return self.uncrossed(span, crossing, "a range of no type");
+                };
+                let start = self.names.borrow_mut().fresh("start");
+                let made = self.range_from_of(element, self.js.ident(&start));
+                let make = self.js.arrow_expr(vec![untyped(&start)], made);
+                member(IslandMember::RangeFrom, vec![part(0), make])
+            }
+            Message::Ordering => {
+                let names = self.js.array(
+                    ["Less", "Equal", "Greater"]
+                        .into_iter()
+                        .map(|name| self.js.string(name)),
+                );
+                self.js.call_typed(
+                    self.island_member(IslandMember::Names),
+                    vec![self.compile_type(ty)],
+                    [names],
+                )
+            }
+        }
+    }
+}

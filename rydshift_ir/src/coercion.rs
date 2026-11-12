@@ -7,8 +7,15 @@ use super::types::Type;
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum CoercionKind {
     Unsize,
-    ReifyFunctionPointer,
-    ClosureFunctionPointer,
+    /// A function item made a function pointer. Where the pointer is the type a worker is
+    /// spawned with, `worker` is what the worker module written for it decodes and encodes.
+    ReifyFunctionPointer {
+        worker: Option<Box<super::host::web::workers::WorkerFunction>>,
+    },
+    /// A closure made a function pointer, with the worker entry as `ReifyFunctionPointer`'s.
+    ClosureFunctionPointer {
+        worker: Option<Box<super::host::web::workers::WorkerFunction>>,
+    },
     UnsafeFunctionPointer,
     FunctionTraitObject {
         trait_id: super::std_item::StdTrait,

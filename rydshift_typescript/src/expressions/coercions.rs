@@ -82,14 +82,15 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.trait_object_upcast(value, proof, expression.span);
         }
         // A function a worker can run is registered with the module written for its worker.
-        if matches!(
-            kind,
-            CoercionKind::ReifyFunctionPointer | CoercionKind::ClosureFunctionPointer
-        ) && let Some(spawned) = spawned(operand, &expression.ty)
+        if let CoercionKind::ReifyFunctionPointer { worker }
+        | CoercionKind::ClosureFunctionPointer { worker } = kind
+            && let Some(spawned) = spawned(operand, &expression.ty, worker.as_deref())
         {
-            return match spawned {
-                Ok(spawned) => self.worker_entry(&spawned, value),
-                Err(()) => self.rejected(
+            return match (spawned, worker.as_deref()) {
+                (Ok(spawned), Some(worker)) => {
+                    self.worker_entry(&spawned, worker, value, expression.span)
+                }
+                (Ok(_), None) | (Err(()), _) => self.rejected(
                     expression.span,
                     "rydshift: a worker's module is written of the function it runs where it becomes a function value, and this is an instance the type parameters around it choose",
                 ),

@@ -69,5 +69,15 @@ URL(..), { type: "module" })` for the value, which bundlers find workers by, and
 the worker the value was registered with.
 Both sides are runtime handles, so identity, construction and port access pass those handles
 directly and require no generated declaration for their Rust marker types.
-Message codecs compose through records, enums, tuples, sequences and default-hasher `HashMap`s;
-the map codec carries its randomized state, capacity and entries.
+A message is a copy of its value, read back on the other side as the value it was written from,
+down to what the runtime keeps beside it: the structs and enums of any translated crate, tuples,
+arrays and slices, text, `Vec`, `VecDeque` and `BinaryHeap` with their room, `HashMap` and
+`HashSet` of any key and hasher bucket for bucket with each entry's hash, `BTreeMap` and
+`BTreeSet`, `Cell`, `RefCell` with its borrows, `Option`, `Result`, `ControlFlow`, `Cow`,
+`Bound`, the ranges with an inclusive one's exhaustion, `Duration`, `Ordering`, `Reverse`,
+`RandomState` and the transparent wrappers. Making the copy calls none of the program's code: a
+decoded collection is handed the records of what it keeps (its keys' `Hash`, `PartialEq` and
+`Ord`, its hasher's `BuildHasher`, a heap's `PartialOrd`), whose proofs the driver puts in the
+worker entry (`resolve/host/web/messages.rs`). A part that is a place in the sending side's
+memory, or shares one (`Rc`, a raw pointer, a `&mut`, a closure, a guard, a thread or a channel's
+end, a value held in an island or by the platform), has no copy and is an error at the spawn.

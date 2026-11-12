@@ -132,9 +132,15 @@ export function writeF64(writer: Writer, value: number): undefined {
   writer.view.setFloat64(start, value, true);
 }
 
-function writeBytes(writer: Writer, bytes: Uint8Array): undefined {
+export function writeBytes(writer: Writer, bytes: Uint8Array): undefined {
   const start = reserve(writer, bytes.length);
   writer.bytes.set(bytes, start);
+}
+
+/** The next `count` bytes, as a copy the reader no longer holds. */
+export function readBytes(reader: Reader, count: number): Uint8Array<ArrayBuffer> {
+  const start = take(reader, count);
+  return reader.bytes.slice(start, start + count);
 }
 
 export function readU8(reader: Reader): number {
@@ -187,7 +193,7 @@ export function of<T>(wire: Wire<T>): Wire<T> {
 }
 
 /** The length of a text or a sequence, which goes before it. */
-function writeLength(writer: Writer, length: number): undefined {
+export function writeLength(writer: Writer, length: number): undefined {
   if (length > 0xFFFF_FFFF) {
     throw new Error(`a length of ${length} is too long to cross to an island`);
   }
@@ -290,19 +296,26 @@ export function vec<T, Input = T>(element: Wire<T, Input>): Wire<T[], Slice<Inpu
 
 const U64_MAX = (1n << 64n) - 1n;
 
-/** An owned `Vec<T>`, including its capacity and the layout that governs its growth. */
+/**
+ * An owned `Vec<T>`: its elements, then its capacity and the layout of its elements, which its
+ * growth reads. A vector made where nothing handed its layout keeps no cap, and crosses as one
+ * of no more room than it holds and no layout, an alignment of 0, which no type has.
+ */
 export function ownedVec<T>(element: Wire<T>): Wire<T[]> {
   return {
     encode(writer, value) {
       writeLength(writer, value.length);
       for (const item of value) element.encode(writer, item);
       const buffer = bufferOf(value);
-      const cap = buffer === undefined
-        ? BigInt(value.length)
-        : buffer.layout.size === 0
-        ? U64_MAX
-        : BigInt(buffer.cap);
-      writeU64(writer, cap);
+      if (buffer === undefined) {
+        writeU64(writer, BigInt(value.length));
+        writeU64(writer, 0n);
+        writeU64(writer, 0n);
+        return;
+      }
+      writeU64(writer, buffer.layout.size === 0 ? U64_MAX : BigInt(buffer.cap));
+      writeU64(writer, BigInt(buffer.layout.size));
+      writeU64(writer, BigInt(buffer.layout.align));
     },
     decode(reader) {
       const length = readU32(reader);
@@ -315,7 +328,7 @@ export function ownedVec<T>(element: Wire<T>): Wire<T[]> {
         size: Number(readU64(reader)),
         align: Number(readU64(reader)),
       };
-      return made(value, layout, cap);
+      return layout.align === 0 ? value : made(value, layout, cap);
     },
   };
 }

@@ -118,6 +118,14 @@ test.describe("Browser card", () => {
 		await expect(page.locator("#worker-result")).toHaveText("Worker counted 1 word");
 	});
 
+	test("a worker's messages are copies its side goes on changing as the original would be", async ({ page }) => {
+		await openPage(page);
+		await page.locator("#ledger-send").click();
+		await expect(page.locator("#ledger-result")).toHaveText(
+			"3 shelves, 4 items, gears at 9,9: true; keys a,b,c; queue [0, 1, 3]; seen 2: true; top Some(10); hits 3; notes noted!; span empty true; limit <7; label docks; waited 2s; order Greater; corners 3 from Some(Point { x: -1, y: 0 }); shape circle of radius 1.5",
+		);
+	});
+
 	test("a panic in a handler is reported and ends the program", async ({ page }) => {
 		const logged: string[] = [];
 		page.on("console", (message) => {

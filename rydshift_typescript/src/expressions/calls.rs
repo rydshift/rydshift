@@ -354,6 +354,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
             });
         }
+        values.extend(self.handed_codecs(call, span));
         if let Some(callee) = callee {
             values.extend(self.glue_arguments(
                 callee.parent_generics,

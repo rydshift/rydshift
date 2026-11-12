@@ -211,6 +211,7 @@ impl<'tcx> Selected<'tcx> {
             absent: resolution.absent,
             needs: resolution.needs,
             requirements: resolution.requirements,
+            codec_needs: resolution.codec_needs,
             identity_templates: resolution.identity_templates,
             composed_identities: resolution.composed_identities,
         }
@@ -233,6 +234,8 @@ pub struct Resolved<'tcx> {
     needs: Vec<(SymbolId, Vec<PortableNeed>)>,
     /// The types each call of each of its traits' methods hands the layouts of.
     requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
+    /// The types each function is handed the message codecs of.
+    codec_needs: Vec<(SymbolId, Vec<PortableType>)>,
     /// The composed types of its items' generics whose identities generic code reads.
     identity_templates: Vec<PortableTemplate>,
     /// rustc's identity of each instance of a composed type its own code instantiates.
@@ -273,6 +276,7 @@ impl Resolved<'_> {
             layouts: &self.krate.layouts,
             needs: &self.needs,
             requirements: &self.requirements,
+            codec_needs: &self.codec_needs,
             identity_templates: &self.identity_templates,
             composed_identities: &self.composed_identities,
         }

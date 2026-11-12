@@ -1,0 +1,291 @@
+//! How each of the standard library's types crosses: as the value it holds, by a codec an island
+//! and a worker's message share, or by one only a message has.
+
+use rydshift_ir::std_item::StdType;
+
+/// How a standard type crosses: as the values it holds, by a codec of the runtime's that is the
+/// same both ways, or by one only a worker's message has.
+pub(super) enum Carried {
+    /// As its first type argument.
+    Held,
+    Shared(Shared),
+    Message(Message),
+    Value(Value),
+    Uncrossed,
+}
+
+/// A standard type an island and a worker's message cross alike.
+pub(super) enum Shared {
+    String,
+    FmtError,
+    PhantomData,
+    Vec,
+    Option,
+    /// A `Result`, or a `ControlFlow`, which is held as one.
+    Result,
+    HashMap,
+}
+
+/// A standard type only a worker's message carries.
+#[derive(PartialEq, Eq)]
+pub(super) enum Message {
+    VecDeque,
+    BinaryHeap,
+    HashSet,
+    BTreeMap,
+    BTreeSet,
+    Cell,
+    RefCell,
+    OnceCell,
+    OnceLock,
+    Cursor,
+    IoTake,
+    IoChain,
+    Reverse,
+    Bound,
+    Cow,
+    Duration,
+    RandomState,
+    BuildHasherDefault,
+    RangeFull,
+    Range,
+    RangeInclusive,
+    RangeFrom,
+    RangeTo,
+    RangeToInclusive,
+    Ordering,
+}
+
+/// A value of the standard library only a worker's message carries, beside its collections.
+pub(super) enum Value {
+    Mutex,
+    RwLock,
+    PoisonError,
+    TryLockError,
+    Instant,
+    SystemTime,
+    SystemTimeError,
+    DefaultHasher,
+    BorrowError,
+    BorrowMutError,
+    AccessError,
+    TryFromCharError,
+    CharTryFromError,
+    TryFromSliceError,
+    /// A `mem::Discriminant`, the integer it holds.
+    Discriminant,
+    ParseBoolError,
+    ParseIntError,
+    TryFromIntError,
+    ParseFloatError,
+    ParseCharError,
+    DecodeUtf16Error,
+    Utf8Chunk,
+    Utf8Error,
+    FromUtf8Error,
+    IpAddr,
+    Ipv4Addr,
+    Ipv6Addr,
+    SocketAddr,
+    SocketAddrV4,
+    SocketAddrV6,
+    AddrParseError,
+    TryReserveError,
+    Poll,
+    Atomic,
+    AssertUnwindSafe,
+    /// A `ToLowercase` or a `ToUppercase`.
+    CaseMapping,
+    MaybeUninit,
+    Assume,
+    Location,
+    Layout,
+    ExitCode,
+    /// Held as its text: an `FpCategory`, a `TypeId`.
+    Text,
+    AssertKind,
+    Alignment,
+    IoErrorKind,
+    AtomicOrdering,
+    /// A handle of a standard stream, which holds nothing.
+    Stream,
+    SeekFrom,
+    IoEmpty,
+    IoRepeat,
+    IoSink,
+}
+
+/// How the standard type `standard` crosses.
+pub(super) fn carried(standard: StdType) -> Carried {
+    match standard {
+        // Each is the value it holds.
+        StdType::Box
+        | StdType::Pin
+        | StdType::ManuallyDrop
+        | StdType::UnsafeCell
+        | StdType::NonZero
+        | StdType::Wrapping
+        | StdType::Saturating => Carried::Held,
+        StdType::String => Carried::Shared(Shared::String),
+        StdType::FmtError => Carried::Shared(Shared::FmtError),
+        StdType::PhantomData => Carried::Shared(Shared::PhantomData),
+        StdType::Vec => Carried::Shared(Shared::Vec),
+        StdType::Option => Carried::Shared(Shared::Option),
+        StdType::Result | StdType::ControlFlow => Carried::Shared(Shared::Result),
+        StdType::HashMap => Carried::Shared(Shared::HashMap),
+        StdType::VecDeque => Carried::Message(Message::VecDeque),
+        StdType::BinaryHeap => Carried::Message(Message::BinaryHeap),
+        StdType::HashSet => Carried::Message(Message::HashSet),
+        StdType::BTreeMap => Carried::Message(Message::BTreeMap),
+        StdType::BTreeSet => Carried::Message(Message::BTreeSet),
+        StdType::Cell => Carried::Message(Message::Cell),
+        StdType::RefCell => Carried::Message(Message::RefCell),
+        StdType::OnceCell => Carried::Message(Message::OnceCell),
+        StdType::OnceLock => Carried::Message(Message::OnceLock),
+        StdType::Cursor => Carried::Message(Message::Cursor),
+        StdType::IoTake => Carried::Message(Message::IoTake),
+        StdType::IoChain => Carried::Message(Message::IoChain),
+        StdType::SeekFrom => Carried::Value(Value::SeekFrom),
+        StdType::IoEmpty => Carried::Value(Value::IoEmpty),
+        StdType::IoRepeat => Carried::Value(Value::IoRepeat),
+        StdType::IoSink => Carried::Value(Value::IoSink),
+        StdType::Reverse => Carried::Message(Message::Reverse),
+        StdType::Bound => Carried::Message(Message::Bound),
+        StdType::Cow => Carried::Message(Message::Cow),
+        StdType::Duration => Carried::Message(Message::Duration),
+        StdType::RandomState => Carried::Message(Message::RandomState),
+        StdType::BuildHasherDefault => Carried::Message(Message::BuildHasherDefault),
+        StdType::RangeFull => Carried::Message(Message::RangeFull),
+        StdType::Range => Carried::Message(Message::Range),
+        StdType::RangeInclusive => Carried::Message(Message::RangeInclusive),
+        StdType::RangeFrom => Carried::Message(Message::RangeFrom),
+        StdType::RangeTo => Carried::Message(Message::RangeTo),
+        StdType::RangeToInclusive => Carried::Message(Message::RangeToInclusive),
+        StdType::Ordering => Carried::Message(Message::Ordering),
+        StdType::Mutex => Carried::Value(Value::Mutex),
+        StdType::RwLock => Carried::Value(Value::RwLock),
+        StdType::PoisonError => Carried::Value(Value::PoisonError),
+        StdType::TryLockError => Carried::Value(Value::TryLockError),
+        StdType::Instant => Carried::Value(Value::Instant),
+        StdType::SystemTime => Carried::Value(Value::SystemTime),
+        StdType::SystemTimeError => Carried::Value(Value::SystemTimeError),
+        StdType::DefaultHasher => Carried::Value(Value::DefaultHasher),
+        StdType::BorrowError => Carried::Value(Value::BorrowError),
+        StdType::BorrowMutError => Carried::Value(Value::BorrowMutError),
+        StdType::AccessError => Carried::Value(Value::AccessError),
+        StdType::TryFromCharError => Carried::Value(Value::TryFromCharError),
+        StdType::CharTryFromError => Carried::Value(Value::CharTryFromError),
+        StdType::TryFromSliceError => Carried::Value(Value::TryFromSliceError),
+        StdType::Discriminant => Carried::Value(Value::Discriminant),
+        StdType::ParseBoolError => Carried::Value(Value::ParseBoolError),
+        StdType::ParseIntError => Carried::Value(Value::ParseIntError),
+        StdType::TryFromIntError => Carried::Value(Value::TryFromIntError),
+        StdType::ParseFloatError => Carried::Value(Value::ParseFloatError),
+        StdType::ParseCharError => Carried::Value(Value::ParseCharError),
+        StdType::DecodeUtf16Error => Carried::Value(Value::DecodeUtf16Error),
+        StdType::Utf8Chunk => Carried::Value(Value::Utf8Chunk),
+        StdType::Utf8Error => Carried::Value(Value::Utf8Error),
+        StdType::FromUtf8Error => Carried::Value(Value::FromUtf8Error),
+        StdType::IpAddr => Carried::Value(Value::IpAddr),
+        StdType::Ipv4Addr => Carried::Value(Value::Ipv4Addr),
+        StdType::Ipv6Addr => Carried::Value(Value::Ipv6Addr),
+        StdType::SocketAddr => Carried::Value(Value::SocketAddr),
+        StdType::SocketAddrV4 => Carried::Value(Value::SocketAddrV4),
+        StdType::SocketAddrV6 => Carried::Value(Value::SocketAddrV6),
+        StdType::AddrParseError => Carried::Value(Value::AddrParseError),
+        StdType::TryReserveError => Carried::Value(Value::TryReserveError),
+        StdType::Poll => Carried::Value(Value::Poll),
+        StdType::Atomic => Carried::Value(Value::Atomic),
+        StdType::AssertUnwindSafe => Carried::Value(Value::AssertUnwindSafe),
+        StdType::MaybeUninit => Carried::Value(Value::MaybeUninit),
+        StdType::Assume => Carried::Value(Value::Assume),
+        StdType::PanicLocation => Carried::Value(Value::Location),
+        StdType::Layout => Carried::Value(Value::Layout),
+        StdType::ExitCode => Carried::Value(Value::ExitCode),
+        StdType::FpCategory => Carried::Value(Value::Text),
+        StdType::TypeId => Carried::Value(Value::Text),
+        StdType::AssertKind => Carried::Value(Value::AssertKind),
+        StdType::Alignment => Carried::Value(Value::Alignment),
+        StdType::IoErrorKind => Carried::Value(Value::IoErrorKind),
+        StdType::AtomicOrdering => Carried::Value(Value::AtomicOrdering),
+        StdType::Stdout => Carried::Value(Value::Stream),
+        StdType::Stderr => Carried::Value(Value::Stream),
+        StdType::CharToLowercase => Carried::Value(Value::CaseMapping),
+        StdType::CharToUppercase => Carried::Value(Value::CaseMapping),
+        StdType::SliceIter
+        | StdType::SliceIterMut
+        | StdType::OptionIter
+        | StdType::Rc
+        | StdType::Weak
+        | StdType::MutexGuard
+        | StdType::RwLockReadGuard
+        | StdType::RwLockWriteGuard
+        | StdType::Ref
+        | StdType::RefMut
+        | StdType::FmtArguments
+        | StdType::FmtArgument
+        | StdType::Chars
+        | StdType::Future
+        | StdType::Context
+        | StdType::Waker
+        | StdType::RangeView
+        | StdType::VecSplice
+        | StdType::Windows
+        | StdType::Chunks
+        | StdType::CharIndices
+        | StdType::Bytes
+        | StdType::StrSplit
+        | StdType::SplitWhitespace
+        | StdType::Lines
+        | StdType::Formatter
+        | StdType::DebugStruct
+        | StdType::DebugTuple
+        | StdType::DebugList
+        | StdType::DebugSet
+        | StdType::DebugMap
+        | StdType::PeekMut
+        | StdType::HashMapIntoIter
+        | StdType::HashMapIter
+        | StdType::MapValues
+        | StdType::MapKeys
+        | StdType::MapIntoValues
+        | StdType::MapIntoKeys
+        | StdType::BTreeMapRange
+        | StdType::HashEntry(_)
+        | StdType::BTreeEntry(_)
+        | StdType::Peekable
+        | StdType::Iterated(_)
+        | StdType::JoinHandle
+        | StdType::ScopedJoinHandle
+        | StdType::ThreadScope
+        | StdType::ThreadBuilder
+        | StdType::Thread
+        | StdType::ThreadId
+        | StdType::LocalKey
+        | StdType::Condvar
+        | StdType::WaitTimeoutResult
+        | StdType::Barrier
+        | StdType::BarrierWaitResult
+        | StdType::Sender
+        | StdType::SyncSender
+        | StdType::Receiver
+        | StdType::SendError
+        | StdType::TrySendError
+        | StdType::RecvError
+        | StdType::TryRecvError
+        | StdType::RecvTimeoutError
+        | StdType::IoError
+        | StdType::BufReader
+        | StdType::BufWriter
+        | StdType::LineWriter
+        | StdType::IntoInnerError
+        | StdType::WriterPanicked
+        | StdType::StdoutLock
+        | StdType::StderrLock
+        | StdType::PanicHookInfo
+        // A lazy cell holds the closure that makes its value, which no message carries.
+        | StdType::LazyCell
+        | StdType::LazyLock
+        | StdType::Iterator => Carried::Uncrossed,
+    }
+}

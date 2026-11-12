@@ -8,7 +8,7 @@ use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{GenericArgs, TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::Span;
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::host::web::WorkerEntry;
+use rydshift_ir::host::web::workers::WorkerEntry;
 
 use super::super::body::{BodyResolver, FnTrait};
 use super::super::paths::std_key;

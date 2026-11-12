@@ -3,6 +3,8 @@
 mod adts;
 mod call;
 mod conversion;
+mod instances;
+pub(in crate::resolve) mod messages;
 mod worker;
 
 use rustc_middle::ty::GenericArgsRef;

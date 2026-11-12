@@ -124,9 +124,36 @@ pub struct Layouts {
     /// needs, whether each must be handed.
     #[serde(with = "pairs")]
     pub requirements: BTreeMap<SymbolId, Vec<bool>>,
+    /// The types each function is handed the codec of: each a type parameter, or a projection
+    /// of them, that the messages of a worker it spawns, or of what it calls, name.
+    #[serde(with = "pairs")]
+    pub codecs: BTreeMap<SymbolId, Vec<super::types::Type>>,
+    /// What each call of a function that is handed codecs hands it, by the call's site.
+    #[serde(with = "pairs")]
+    pub codec_sites: BTreeMap<usize, Vec<CodecArgument>>,
+}
+
+/// The codec a call hands its callee for one of its type parameters: of the type the call puts
+/// there, with the proofs of what a decoded value of it keeps and of what that type implements
+/// of `Hash`, `PartialEq`, `Ord`, `PartialOrd` and `BuildHasher`, which a collection keyed by it
+/// keeps.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct CodecArgument {
+    pub ty: super::types::Type,
+    pub proofs: Vec<super::call::Proof>,
 }
 
 impl Layouts {
+    /// The types `symbol` is handed the codecs of.
+    pub fn codecs(&self, symbol: SymbolId) -> &[super::types::Type] {
+        self.codecs.get(&symbol).map_or(&[], Vec::as_slice)
+    }
+
+    /// What the call of the site `index` hands for its callee's codecs.
+    pub fn codec_site(&self, index: usize) -> &[CodecArgument] {
+        self.codec_sites.get(&index).map_or(&[], Vec::as_slice)
+    }
+
     /// The layouts `symbol` is handed: whether each must be.
     pub fn needs(&self, symbol: SymbolId) -> &[bool] {
         self.needs.get(&symbol).map_or(&[], Vec::as_slice)

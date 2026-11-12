@@ -35,6 +35,8 @@ pub struct Resolution {
     pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
     /// The types each call of each of the crate's traits' methods hands the layouts of.
     pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
+    /// The types each function of the crate is handed the message codecs of.
+    pub codec_needs: Vec<(SymbolId, Vec<PortableType>)>,
     /// The composed types of the crate's items' generics whose identities generic code reads.
     pub identity_templates: Vec<PortableTemplate>,
     /// rustc's identity of each instance of a composed type the crate's own code instantiates.
@@ -146,6 +148,7 @@ pub fn resolve_crate<'tcx>(
         absent,
         needs: settled.needs,
         requirements: settled.requirements,
+        codec_needs: settled.codec_needs,
         identity_templates: identities.templates,
         composed_identities: identities.entries,
         krate: Crate {

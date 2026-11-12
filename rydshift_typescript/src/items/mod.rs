@@ -374,6 +374,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         if function.caller.tracks() {
             params.push(self.caller_param());
         }
+        params.extend(self.bind_codecs(function.symbol));
         params.extend(self.bind_parameter_glue(parent, &function.generics));
         let body = self.bind_parameters(parameters, || {
             self.expression_into(&function_body.value, &Dest::Return);

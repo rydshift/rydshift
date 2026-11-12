@@ -36,6 +36,43 @@ export function workerEntry<Run extends object>(run: Run, making: () => object):
 }
 
 /**
+ * The key of an instance of a generic function: the identities of its type arguments, then its
+ * const arguments' values, each written so that equal values are equal text.
+ */
+export function instanceKey(identities: readonly string[], consts: readonly unknown[]): string {
+	return `${identities.join(",")}|${consts.map(keyText).join(",")}`;
+}
+
+/** `value`, a const argument, as text equal values share: a scalar, or a struct, enum, tuple or array of them. */
+function keyText(value: unknown): string {
+	if (typeof value === "bigint" || typeof value === "number" || typeof value === "boolean") return String(value);
+	if (typeof value === "string") return JSON.stringify(value);
+	if (value === null || value === undefined) return String(value);
+	if (Array.isArray(value)) return `[${value.map(keyText).join(",")}]`;
+	if (typeof value === "object") {
+		const fields = Object.entries(value).sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0));
+		return `{${fields.map(([name, field]) => `${JSON.stringify(name)}:${keyText(field)}`).join(",")}}`;
+	}
+	return panic("a const argument is no value a key is written of");
+}
+
+/** What of `choices` the instance `key` names: each place written for each instance has one per instance rustc makes. */
+function chosen<T>(key: string, choices: readonly (readonly [string, T])[]): T {
+	for (const [instance, choice] of choices) {
+		if (instance === key) return choice;
+	}
+	return panic("rydshift: a worker's place runs at an instance of its function no crate of the program made");
+}
+
+/**
+ * `run`, a function made a value at a place written for each instance of the generic function
+ * around it, registered with the module of the instance `key` names.
+ */
+export function chosenWorkerEntry<Run extends object>(run: Run, key: string, instances: readonly (readonly [string, () => object])[]): Run {
+	return workerEntry(run, chosen(key, instances));
+}
+
+/**
  * A worker of `run`, a function value registered where it became one, made of the module
  * written for it, with the codecs of its messages.
  */

@@ -179,12 +179,31 @@ fn fragments(message: &str) -> Vec<String> {
 
 /// Whether `expectation` starts a message the format string of `pieces` makes, each placeholder
 /// standing for any text. An expectation may stop inside the text between placeholders, never
-/// where a placeholder stops: what it names would then be anything at all.
+/// where a placeholder stops: what it names would then be anything at all. Where it stops inside
+/// the text after a placeholder, the placeholder stands for no more of it than the message's own
+/// text made, before the placeholder or after it, or the placeholder could stand for nearly all
+/// of it.
 fn made_by(expectation: &str, pieces: &[String]) -> bool {
-    let Some((first, rest)) = pieces.split_first() else {
-        return expectation.is_empty();
-    };
-    if !expectation.is_empty() && first.starts_with(expectation) {
+    pieces.split_first().is_some_and(|(first, rest)| {
+        matches_from(expectation, first, rest, Before { literal: 0, absorbed: None })
+    })
+}
+
+/// What a piece of a message follows: how much of the expectation the message's own text made
+/// before it, and how much the placeholder just before it stood for, where there is one.
+#[derive(Clone, Copy)]
+struct Before {
+    literal: usize,
+    absorbed: Option<usize>,
+}
+
+/// Whether `expectation` starts the message from the text `first`, then a placeholder and the
+/// rest of `pieces`.
+fn matches_from(expectation: &str, first: &str, rest: &[String], before: Before) -> bool {
+    let bounded = before.absorbed.is_none_or(|absorbed| {
+        absorbed <= before.literal || absorbed <= expectation.len()
+    });
+    if !expectation.is_empty() && first.starts_with(expectation) && bounded {
         return true;
     }
     let Some(after) = expectation.strip_prefix(first.as_str()) else {

@@ -1,0 +1,111 @@
+//! The functions a worker runs, as a place in the program writes them where they become values.
+
+use super::{WebClass, WebType};
+use crate::symbol::SymbolId;
+use crate::types::Type;
+
+/// What a worker's function is written of where it becomes a value: one entry, or one for each
+/// instance of the generic function the place is written in, which picks its own as it runs by
+/// the identities of its type arguments.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub enum WorkerFunction {
+    Written(WorkerEntry),
+    Instances(WorkerInstances),
+}
+
+/// A place written once for each instance rustc makes of the generic function around it.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct WorkerInstances {
+    /// The layouts of the enclosing function's type parameters, in the order its instances'
+    /// keys name them: their identities are what picks an instance as the program runs.
+    pub keyed_by: crate::layout::LayoutSite,
+    /// The enclosing function's const parameters, whose values key an instance after its types.
+    pub consts: Vec<crate::generics::GenericParamId>,
+    pub instances: Vec<WorkerInstance>,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct WorkerInstance {
+    pub key: InstanceKey,
+    pub entry: WorkerEntry,
+    pub runs: WorkerRuns,
+}
+
+/// The identities of an instance's type arguments, then its const arguments, which the program
+/// keys by their values as the place keys by its own const parameters'.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct InstanceKey {
+    pub types: Vec<crate::call::TypeIdentity>,
+    pub consts: Vec<crate::call::ConstArgument>,
+}
+
+/// What a worker runs at one instance of the generic function around the place.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub enum WorkerRuns {
+    /// The function value the place makes, at this instance's arguments.
+    Function(Box<crate::expression::Expression>),
+    /// The closure the place makes, written in the enclosing function, which `enclosing`, a
+    /// call of that function at this instance's arguments, hands what its generics are.
+    Closure { enclosing: Box<crate::call::Call> },
+}
+
+impl WorkerFunction {
+    /// Every entry, one for each instance where there are instances.
+    pub fn entries(&self) -> Vec<&WorkerEntry> {
+        match self {
+            WorkerFunction::Written(entry) => vec![entry],
+            WorkerFunction::Instances(instances) => instances
+                .instances
+                .iter()
+                .map(|instance| &instance.entry)
+                .collect(),
+        }
+    }
+}
+
+/// The types of the messages a worker is sent and sends, each crossing as bytes. The function it
+/// runs is the value handed, whose worker module the place it became that value wrote and
+/// registered for it.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct WorkerEntry {
+    /// What the program sends the worker.
+    pub sent: Type,
+    /// What the worker sends back.
+    pub answered: Type,
+    /// What a decoded collection of the messages keeps to go on as the sent one did: how a
+    /// hash map's or set's keys hash and compare and what builds its hashers, how a tree's keys
+    /// order, how a heap's elements compare.
+    pub proofs: Vec<crate::call::Proof>,
+}
+
+impl WorkerEntry {
+    /// The function of the crate's a worker runs, which the module written for it imports, where
+    /// `operand`, made the function pointer `pointer`, names one as a value and `pointer` is what
+    /// a worker is spawned with.
+    pub fn named(operand: &crate::expression::Expression, pointer: &Type) -> Option<SymbolId> {
+        Self::messages(pointer)?;
+        let crate::expression::ExpressionKind::Item(symbol) = &operand.kind else {
+            return None;
+        };
+        Some(*symbol)
+    }
+
+    /// The types of the messages of a worker spawned with a function of the type `pointer`,
+    /// where it is the type a worker is spawned with.
+    pub fn messages(pointer: &Type) -> Option<&[Type]> {
+        let Type::Function { params, .. } = pointer else {
+            return None;
+        };
+        let [Type::Host(host)] = params.as_slice() else {
+            return None;
+        };
+        let crate::host::HostType::Web(WebType::Runtime {
+            class: WebClass::WorkerScope,
+            arguments,
+        }) = host.as_ref()
+        else {
+            return None;
+        };
+        Some(arguments)
+    }
+}

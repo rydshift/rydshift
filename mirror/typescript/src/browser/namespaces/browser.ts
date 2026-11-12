@@ -7,4 +7,4 @@ export { detectArguments } from "../probe.ts";
 export { attempt, isDomException, isInstance, unmatched } from "../exceptions.ts";
 export { spawnLocal } from "../executor.ts";
 export { optionalPromise, pollPromise, promise, promiseResult } from "../promise.ts";
-export { messagePort, postMessage, receiveMessage, serveWorker, spawnWorker, terminateWorker, workerEntry } from "../worker.ts";
+export { chosenWorkerEntry, instanceKey, messagePort, postMessage, receiveMessage, serveWorker, spawnWorker, terminateWorker, workerEntry } from "../worker.ts";

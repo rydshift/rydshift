@@ -269,7 +269,9 @@ module beside its own module and registers it for the value (`Browser.workerEntr
 function's identity in a `WeakMap`), so a value from anywhere, a parameter, a field or another
 crate, spawns the worker it was registered with and every module stays visible to a bundler.
 Worker codecs instantiate the fields of generic structs and enums at the message type's concrete
-arguments before composing their field codecs. A decoded crate value keeps its ordinary runtime
+arguments before composing their field codecs (`island/wire.rs`, a `Crossing::Message`); the
+standard library's types only a message carries are `island/standard_wire.rs`'s, written by the
+runtime's `island/messages.ts`, a hash map's table by `collections/hash-map/store/copy.ts`. A decoded crate value keeps its ordinary runtime
 shape, so its generated drop glue runs a destructor just as it does for a value made locally.
 A panic is a thrown `RustPanic` (`lang/panic.ts`). A program's main thread reports each one as
 it begins, as Rust's default hook does, so a panic `catch_unwind` stops is reported too, and
