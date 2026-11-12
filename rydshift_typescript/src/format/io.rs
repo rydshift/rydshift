@@ -2,8 +2,10 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::io::{IoFunction, IoStream, IoWriteMethod};
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::types::Type;
+use rydshift_ir::std_item::io::{CopyStrategy, IoFunction, IoStream, IoWriteMethod};
 use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;

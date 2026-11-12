@@ -5,6 +5,7 @@ mod conversions;
 mod defaults;
 pub(crate) mod fixed;
 mod implied;
+mod io_reads;
 mod io_writes;
 pub(crate) mod members;
 mod operators;
@@ -285,6 +286,9 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Fmt(_)) => return self.fmt_record_for_bound(bound, span),
             TraitId::Std(StdTrait::FmtWrite) => TraitRecordMember::FmtWrite,
             TraitId::Std(StdTrait::IoWrite) => return self.io_write_record(bound, span),
+            TraitId::Std(StdTrait::IoRead | StdTrait::BufRead | StdTrait::Seek) => {
+                return self.io_read_record(bound, span);
+            }
             TraitId::Std(StdTrait::Clone | StdTrait::Copy) => TraitRecordMember::Clone,
             TraitId::Std(StdTrait::PartialEq) => TraitRecordMember::PartialEq,
             TraitId::Std(StdTrait::PartialOrd) => TraitRecordMember::PartialOrd,

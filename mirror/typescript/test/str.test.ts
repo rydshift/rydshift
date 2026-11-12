@@ -103,7 +103,7 @@ describe("string iterators' size hints, as Rust's", () => {
   });
   it("knows the bytes exactly and nothing of what a search finds", () => {
     expect(Str.bytes("é").sizeHint()).toEqual([2, 2]);
-    expect(Str.split("a,b", ",").sizeHint()).toEqual([0, null]);
+    expect(Str.split("a,b", ",", "str").sizeHint()).toEqual([0, null]);
     expect(Str.lines("a\nb").sizeHint()).toEqual([0, null]);
   });
   it("escapes each character as char::escape_debug does, quotes included", () => {

@@ -325,6 +325,18 @@ pub enum StdType {
     IoError,
     /// `io::ErrorKind`, held by its variant's name.
     IoErrorKind,
+    /// `io::Cursor`: what it holds, read and written from a place it keeps.
+    Cursor,
+    /// `io::SeekFrom`: where a seek counts from, and how far.
+    SeekFrom,
+    /// `io::Empty`, `io::Repeat` and `io::Sink`.
+    IoEmpty,
+    IoRepeat,
+    IoSink,
+    /// `io::Take` and `io::Chain`: a reader read up to a limit, and two readers one after the
+    /// other.
+    IoTake,
+    IoChain,
     /// `io::Stdout`, a handle of standard output.
     Stdout,
     /// `io::StdoutLock`, standard output's reentrant lock, released as it is dropped.
@@ -386,6 +398,10 @@ pub enum StdTrait {
     FmtWrite,
     /// `io::Write`: bytes written to a sink that may take fewer than it is handed, or fail.
     IoWrite,
+    /// `io::Read`, `io::BufRead` and `io::Seek`.
+    IoRead,
+    BufRead,
+    Seek,
     /// `BuildHasher`: what a hash map makes its hashers with.
     BuildHasher,
     Default,

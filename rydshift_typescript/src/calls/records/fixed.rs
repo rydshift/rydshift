@@ -137,6 +137,14 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::Any
             | TraitRecordMember::FmtWrite
             | TraitRecordMember::IoWrite
+            | TraitRecordMember::IoRead
+            | TraitRecordMember::BufRead
+            | TraitRecordMember::Seek
+            | TraitRecordMember::AsRef
+            | TraitRecordMember::Borrow
+            | TraitRecordMember::AsMut
+            | TraitRecordMember::BorrowMut
+            | TraitRecordMember::ToString
             | TraitRecordMember::BuildHasher
             | TraitRecordMember::Hasher
             | TraitRecordMember::Sub
@@ -280,6 +288,10 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::SystemTime, _) => RuntimeValue::SystemTime,
         Type::Std(StdType::SystemTimeError, _) => RuntimeValue::SystemTimeError,
         Type::Std(StdType::IoError, _) => RuntimeValue::Io,
+        Type::Std(StdType::IoEmpty, _) => RuntimeValue::IoEmpty,
+        Type::Std(StdType::IoSink, _) => RuntimeValue::IoSink,
+        Type::Std(StdType::IoRepeat, _) => RuntimeValue::IoRepeat,
+        Type::Std(StdType::SeekFrom, _) => RuntimeValue::SeekFrom,
         Type::Std(StdType::CharToLowercase, _) => RuntimeValue::ToLowercase,
         Type::Std(StdType::CharToUppercase, _) => RuntimeValue::ToUppercase,
         Type::Std(StdType::ExitCode, _) => RuntimeValue::ExitCode,

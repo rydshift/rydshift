@@ -186,8 +186,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
-            | StdTraitMethodName::RangeBounds(_) => return None,
-            StdTraitMethodName::Write(_) | StdTraitMethodName::IoWrite(_) => return None,
+            | StdTraitMethodName::RangeBounds(_)
+            | StdTraitMethodName::Report => return None,
+            StdTraitMethodName::Write(_)
+            | StdTraitMethodName::IoWrite(_)
+            | StdTraitMethodName::IoRead(_)
+            | StdTraitMethodName::BufRead(_)
+            | StdTraitMethodName::Seek(_) => return None,
         };
         let mut types = generic_args.types();
         let (implementer, argument) = (types.next()?, types.next()?);

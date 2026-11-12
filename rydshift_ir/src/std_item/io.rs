@@ -208,3 +208,69 @@ impl IoReadMethod {
         })
     }
 }
+
+impl BufReadMethod {
+    pub fn parse(path: &str) -> Option<Self> {
+        let name = path
+            .strip_prefix("alloc::io::buf_read::BufRead::")
+            .or_else(|| path.strip_prefix("std::io::BufRead::"))?;
+        Some(match name {
+            "fill_buf" => Self::FillBuf,
+            "consume" => Self::Consume,
+            "read_until" => Self::ReadUntil,
+            "skip_until" => Self::SkipUntil,
+            "read_line" => Self::ReadLine,
+            "split" => Self::Split,
+            "lines" => Self::Lines,
+            _ => return None,
+        })
+    }
+}
+
+impl SeekMethod {
+    pub fn parse(path: &str) -> Option<Self> {
+        let name = path
+            .strip_prefix("core::io::seek::Seek::")
+            .or_else(|| path.strip_prefix("std::io::Seek::"))?;
+        Some(match name {
+            "seek" => Self::Seek,
+            "rewind" => Self::Rewind,
+            "stream_position" => Self::StreamPosition,
+            "seek_relative" => Self::SeekRelative,
+            _ => return None,
+        })
+    }
+}
+
+/// How `io::copy` copies, as Rust's specializations decide by the reader's and the writer's types:
+/// a reader held in memory writes itself whole, a vector of bytes has an unbuffered reader read
+/// to its end into it, and any other pair goes through a buffer of `DEFAULT_BUF_SIZE` bytes.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CopyStrategy {
+    /// The reader is a `&[u8]`.
+    FromSlice,
+    /// The writer is a `Vec<u8>`.
+    ToVec,
+    StackBuffer,
+}
+
+impl CopyStrategy {
+    /// The strategy of `io::copy::<R, W>`, of `reader`, `R`, and `writer`, `W`.
+    pub fn of(reader: &Type, writer: &Type) -> Self {
+        let bytes = |ty: &Type| *ty == Type::Int(IntType::U8);
+        let slice_reader = matches!(
+            reader,
+            Type::Reference { mutable: false, pointee }
+                if matches!(&**pointee, Type::Slice(element) if bytes(element))
+        );
+        let vec_writer =
+            matches!(writer, Type::Std(StdType::Vec, elements) if elements.first().is_some_and(bytes));
+        if slice_reader {
+            Self::FromSlice
+        } else if vec_writer {
+            Self::ToVec
+        } else {
+            Self::StackBuffer
+        }
+    }
+}

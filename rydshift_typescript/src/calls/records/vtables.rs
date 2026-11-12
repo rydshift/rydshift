@@ -47,6 +47,45 @@ impl<'a> TsCodegen<'_, 'a> {
                 IterMethod::Len,
             )),
             TraitId::Std(StdTrait::IoWrite) => Some(self.io_write_vtable_record(bound)),
+            TraitId::Std(StdTrait::IoRead | StdTrait::BufRead | StdTrait::Seek) => {
+                self.io_read_vtable_record(bound)
+            }
+            TraitId::Std(StdTrait::FmtWrite) => Some(self.fmt_write_vtable_record(bound)),
+            TraitId::Std(StdTrait::View(view)) => self.forwarding_unary(
+                bound,
+                TraitMethod::of_view(view),
+                view.mutable(),
+                steps,
+                span,
+            ),
+            TraitId::Std(StdTrait::ToString) => {
+                self.forwarding_unary(bound, TraitMethod::ToString, false, steps, span)
+            }
+            TraitId::Std(StdTrait::PartialEq) => {
+                self.forwarding_object(bound, DynRecord::ObjectPartialEq, false, steps, span)
+            }
+            TraitId::Std(StdTrait::PartialOrd) => {
+                self.forwarding_object(bound, DynRecord::ObjectPartialOrd, false, steps, span)
+            }
+            TraitId::Std(StdTrait::Deref) => {
+                self.forwarding_object(bound, DynRecord::ObjectDeref, false, steps, span)
+            }
+            TraitId::Std(StdTrait::DerefMut) => {
+                self.forwarding_object(bound, DynRecord::ObjectDerefMut, true, steps, span)
+            }
+            TraitId::Std(StdTrait::Index) => {
+                self.forwarding_object(bound, DynRecord::ObjectIndex, false, steps, span)
+            }
+            TraitId::Std(StdTrait::IndexMut) => {
+                self.forwarding_object(bound, DynRecord::ObjectIndexMut, true, steps, span)
+            }
+            TraitId::Std(StdTrait::Assign(op)) => match TraitMethod::of_assign(op) {
+                Some(method) => self.forwarding_assign(bound, method, steps, span),
+                None => {
+                    self.error(span, "rydshift: a compound assignment's object of an operator that assigns nothing");
+                    None
+                }
+            },
             TraitId::Std(_) => {
                 self.error(
                     span,

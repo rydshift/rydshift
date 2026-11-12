@@ -333,6 +333,9 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     | StdTrait::Hasher
                     | StdTrait::FmtWrite
                     | StdTrait::IoWrite
+                    | StdTrait::IoRead
+                    | StdTrait::BufRead
+                    | StdTrait::Seek
                     | StdTrait::BuildHasher
                     | StdTrait::Default
                     | StdTrait::Iterator

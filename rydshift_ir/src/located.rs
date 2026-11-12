@@ -71,7 +71,11 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::Write(_)
             | StdTraitMethodName::IoWrite(_)
-            | StdTraitMethodName::RangeBounds(_) => Reached::Unlocated,
+            | StdTraitMethodName::IoRead(_)
+            | StdTraitMethodName::BufRead(_)
+            | StdTraitMethodName::Seek(_)
+            | StdTraitMethodName::RangeBounds(_)
+            | StdTraitMethodName::Report => Reached::Unlocated,
         },
         CallItem::Std(
             StdItem::Any(_)
@@ -202,6 +206,9 @@ pub fn bound_hands_location(trait_id: StdTrait) -> bool {
         | StdTrait::Hasher
         | StdTrait::FmtWrite
         | StdTrait::IoWrite
+        | StdTrait::IoRead
+        | StdTrait::BufRead
+        | StdTrait::Seek
         | StdTrait::BuildHasher
         | StdTrait::Default
         | StdTrait::StructuralPartialEq

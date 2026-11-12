@@ -166,12 +166,15 @@ fn takes_as_held(callee: StdCallee) -> bool {
             | NumFunction::TryFrom
             | NumFunction::TryInto,
         )) => true,
+        // A seek is called through the record the program holds positions by, as the offsets
+        // of its `SeekFrom` are held.
         StdCallee::TraitMethod(method) => matches!(
             method.method,
             StdTraitMethodName::From
                 | StdTraitMethodName::Into
                 | StdTraitMethodName::TryFrom
                 | StdTraitMethodName::TryInto
+                | StdTraitMethodName::Seek(_)
         ),
         StdCallee::Item(_) => false,
     }

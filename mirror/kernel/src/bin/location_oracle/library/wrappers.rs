@@ -3,7 +3,7 @@
 use std::borrow::Cow;
 use std::cell::{Cell, OnceCell};
 use std::cmp::Reverse;
-use std::io;
+use std::io::{self, Cursor};
 use std::ops::{Bound, RangeBounds};
 use std::rc::Rc;
 use std::sync::OnceLock;

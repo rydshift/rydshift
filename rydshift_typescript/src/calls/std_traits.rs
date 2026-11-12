@@ -78,6 +78,19 @@ impl<'a> TsCodegen<'_, 'a> {
                     span,
                 );
             }
+            StdTraitMethodName::IoRead(read) => return self.io_read_call(read, proof, arguments, span),
+            StdTraitMethodName::BufRead(read) => {
+                return self.buf_read_call(read, proof, arguments, span);
+            }
+            StdTraitMethodName::Seek(seek) => {
+                return self.write_call(
+                    StdTrait::Seek,
+                    TraitMethod::of_seek(seek),
+                    proof,
+                    arguments,
+                    span,
+                );
+            }
             StdTraitMethodName::View(view) => return self.view_call(view, proof, arguments, span),
             StdTraitMethodName::ToString => return self.text_call(proof, arguments, span),
             StdTraitMethodName::ToOwned => return self.owned_call(proof, arguments, span),
@@ -166,7 +179,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::Into => {
                     return self.rejected(span, "rydshift: Into must dispatch through From");
                 }
-                StdTraitMethodName::Hasher(_) | StdTraitMethodName::RangeBounds(_) => {
+                StdTraitMethodName::Hasher(_)
+                | StdTraitMethodName::RangeBounds(_)
+                | StdTraitMethodName::IoRead(_)
+                | StdTraitMethodName::BufRead(_)
+                | StdTraitMethodName::Seek(_) => {
                     return self.rejected(span, "rydshift: this method dispatches before its impl");
                 }
                 StdTraitMethodName::Write(written) => TraitMethod::of_written(written).as_str(),
@@ -300,8 +317,12 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
-            | StdTraitMethodName::RangeBounds(_) => None,
-            StdTraitMethodName::Write(_) | StdTraitMethodName::IoWrite(_) => None,
+            | StdTraitMethodName::RangeBounds(_)
+            | StdTraitMethodName::Report => None,
+            StdTraitMethodName::Write(_) | StdTraitMethodName::IoWrite(_)
+ | StdTraitMethodName::IoRead(_)
+ | StdTraitMethodName::BufRead(_)
+ | StdTraitMethodName::Seek(_) => None,
         };
         let Some(item) = item else {
             return self.rejected(
@@ -377,5 +398,8 @@ fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
         | StdTraitMethodName::RangeBounds(_) => None,
         StdTraitMethodName::Write(written) => Some(TraitMethod::of_written(written)),
         StdTraitMethodName::IoWrite(written) => Some(TraitMethod::of_io_written(written)),
+        StdTraitMethodName::IoRead(read) => TraitMethod::of_io_read(read),
+        StdTraitMethodName::BufRead(read) => TraitMethod::of_buf_read(read),
+        StdTraitMethodName::Seek(seek) => Some(TraitMethod::of_seek(seek)),
     }
 }

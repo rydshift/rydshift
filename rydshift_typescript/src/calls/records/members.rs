@@ -32,6 +32,38 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::IoWrite) => {
                 Some(TraitRecordMember::IoWrite.as_str().to_string())
             }
+            TraitId::Std(StdTrait::IoRead) => Some(TraitRecordMember::IoRead.as_str().to_string()),
+            TraitId::Std(StdTrait::BufRead) => {
+                Some(TraitRecordMember::BufRead.as_str().to_string())
+            }
+            TraitId::Std(StdTrait::Seek) => Some(TraitRecordMember::Seek.as_str().to_string()),
+            TraitId::Std(StdTrait::FmtWrite) => {
+                Some(TraitRecordMember::FmtWrite.as_str().to_string())
+            }
+            TraitId::Std(StdTrait::View(view)) => {
+                Some(TraitRecordMember::of_view(view).as_str().to_string())
+            }
+            TraitId::Std(StdTrait::ToString) => {
+                Some(TraitRecordMember::ToString.as_str().to_string())
+            }
+            TraitId::Std(StdTrait::PartialEq) => {
+                Some(TraitRecordMember::PartialEq.as_str().to_string())
+            }
+            TraitId::Std(StdTrait::PartialOrd) => {
+                Some(TraitRecordMember::PartialOrd.as_str().to_string())
+            }
+            TraitId::Std(StdTrait::Deref) => Some(TraitRecordMember::Deref.as_str().to_string()),
+            TraitId::Std(StdTrait::DerefMut) => {
+                Some(TraitRecordMember::DerefMut.as_str().to_string())
+            }
+            TraitId::Std(StdTrait::Index) => Some(TraitRecordMember::Index.as_str().to_string()),
+            TraitId::Std(StdTrait::IndexMut) => {
+                Some(TraitRecordMember::IndexMut.as_str().to_string())
+            }
+            // A compound assignment's object holds its record by the trait's name, apart from the
+            // method the record spreads.
+            TraitId::Std(StdTrait::Assign(op)) => TraitRecordMember::of_binary(op)
+                .map(|member| format!("{}Assign", member.as_str())),
             TraitId::Std(
                 StdTrait::Clone
                 | StdTrait::Copy
@@ -106,6 +138,9 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::Fmt(formatting)) => fmt_record(formatting).as_str(),
             TraitId::Std(StdTrait::FmtWrite) => TraitRecordMember::FmtWrite.as_str(),
             TraitId::Std(StdTrait::IoWrite) => TraitRecordMember::IoWrite.as_str(),
+            TraitId::Std(StdTrait::IoRead) => TraitRecordMember::IoRead.as_str(),
+            TraitId::Std(StdTrait::BufRead) => TraitRecordMember::BufRead.as_str(),
+            TraitId::Std(StdTrait::Seek) => TraitRecordMember::Seek.as_str(),
             TraitId::Std(StdTrait::Error) => TraitRecordMember::Error.as_str(),
             TraitId::Std(StdTrait::Clone) => TraitRecordMember::Clone.as_str(),
             TraitId::Std(StdTrait::Copy) => TraitRecordMember::Copy.as_str(),
@@ -184,6 +219,9 @@ pub(crate) fn runtime_bound(trait_id: TraitId) -> bool {
                 StdTrait::Fmt(_)
                     | StdTrait::FmtWrite
                     | StdTrait::IoWrite
+                    | StdTrait::IoRead
+                    | StdTrait::BufRead
+                    | StdTrait::Seek
                     | StdTrait::Copy
                     | StdTrait::Clone
                     | StdTrait::PartialEq
@@ -251,6 +289,9 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::Fmt(_)
             | StdTrait::FmtWrite
             | StdTrait::IoWrite
+            | StdTrait::IoRead
+            | StdTrait::BufRead
+            | StdTrait::Seek
             | StdTrait::Any
             | StdTrait::View(_)
             | StdTrait::ToString

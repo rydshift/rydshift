@@ -287,3 +287,31 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 }
+
+/// Whether the runtimes have a trait object of `trait_id`, a trait of the standard library's.
+fn standard_object(trait_id: StdTrait) -> bool {
+    matches!(
+        trait_id,
+        StdTrait::Error
+            | StdTrait::Fmt(_)
+            | StdTrait::Future
+            | StdTrait::Any
+            | StdTrait::Hasher
+            | StdTrait::IoWrite
+            | StdTrait::IoRead
+            | StdTrait::BufRead
+            | StdTrait::Seek
+            | StdTrait::FmtWrite
+            | StdTrait::View(_)
+            | StdTrait::ToString
+            | StdTrait::PartialEq
+            | StdTrait::PartialOrd
+            | StdTrait::Deref
+            | StdTrait::DerefMut
+            | StdTrait::Index
+            | StdTrait::IndexMut
+            | StdTrait::Binary(_)
+            | StdTrait::Assign(_)
+            | StdTrait::Unary(_)
+    )
+}

@@ -1,6 +1,6 @@
-//! The records of `io::Write`: the runtime's for a vector of bytes, a mutable slice of them and the
-//! standard streams, a box's the record of what it holds, and a trait object's each method
-//! through its vtable.
+//! The records of `io::Write`: the runtime's for a vector of bytes, a mutable slice of them, the
+//! standard streams, a cursor, `io::sink` and `io::empty`, a box's the record of what it holds,
+//! and a trait object's each method through its vtable.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
@@ -24,6 +24,17 @@ enum RuntimeWriter {
     Slice,
     Stdout,
     Stderr,
+    /// A cursor of a vector or of a `&mut` of one, which grows at its place.
+    CursorVec,
+    /// A cursor of a mutable slice, an array or a boxed slice, which never grows.
+    CursorSlice,
+    /// `io::Sink` and `io::Empty`, and shared references to them.
+    Sink,
+}
+
+/// Whether `ty` is `u8`.
+fn byte(ty: &Type) -> bool {
+    *ty == Type::Int(IntType::U8)
 }
 
 impl RuntimeWriter {
@@ -44,6 +55,14 @@ impl RuntimeWriter {
                 pointee,
             } if matches!(&**pointee, Type::Slice(element) if **element == Type::Int(IntType::U8)) => {
                 Some(Self::Slice)
+            }
+            Type::Std(StdType::Cursor, held) => held.first().and_then(Self::cursor),
+            Type::Std(StdType::IoSink | StdType::IoEmpty, _) => Some(Self::Sink),
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(**pointee, Type::Std(StdType::IoSink | StdType::IoEmpty, _)) => {
+                Some(Self::Sink)
             }
             Type::Std(StdType::Stdout | StdType::StdoutLock, _) => Some(Self::Stdout),
             Type::Std(StdType::Stderr | StdType::StderrLock, _) => Some(Self::Stderr),
@@ -75,6 +94,66 @@ impl RuntimeWriter {
         }
     }
 
+    /// The writer of a cursor of `written`, where Rust has one.
+    fn cursor(written: &Type) -> Option<Self> {
+        match written {
+            Type::Std(StdType::Vec, elements) if elements.first().is_some_and(byte) => {
+                Some(Self::CursorVec)
+            }
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => match &**pointee {
+                Type::Std(StdType::Vec, elements) if elements.first().is_some_and(byte) => {
+                    Some(Self::CursorVec)
+                }
+                Type::Slice(element) if byte(element) => Some(Self::CursorSlice),
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Host(_)
+                | Type::Adt(..)
+                | Type::Std(..)
+                | Type::Parameter(_)
+                | Type::Projection { .. } => None,
+            },
+            Type::Array { element, .. } if byte(element) => Some(Self::CursorSlice),
+            Type::Std(StdType::Box, held)
+                if matches!(held.first(), Some(Type::Slice(element)) if byte(element)) =>
+            {
+                Some(Self::CursorSlice)
+            }
+            Type::Reference { mutable: false, .. }
+            | Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. } => None,
+        }
+    }
+
     const fn record(self) -> &'static str {
         match self {
             Self::Vec => "VecWrite",
@@ -82,6 +161,9 @@ impl RuntimeWriter {
             Self::Slice => "SliceWrite",
             Self::Stdout => "StdoutWrite",
             Self::Stderr => "StderrWrite",
+            Self::CursorVec => "CursorVecWrite",
+            Self::CursorSlice => "CursorSliceWrite",
+            Self::Sink => "SinkWrite",
         }
     }
 }

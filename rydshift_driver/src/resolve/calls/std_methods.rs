@@ -118,7 +118,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::Write(_)
             | StdTraitMethodName::IoWrite(_)
-            | StdTraitMethodName::RangeBounds(_) => self.ty(self_ty, span),
+            | StdTraitMethodName::IoRead(_)
+            | StdTraitMethodName::BufRead(_)
+            | StdTraitMethodName::Seek(_)
+            | StdTraitMethodName::RangeBounds(_)
+            | StdTraitMethodName::Report => self.ty(self_ty, span),
         };
         let trait_ref = TraitRef {
             trait_id: TraitId::Std(method.trait_id),
@@ -199,7 +203,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StdTraitMethodName::Hasher(_)
                 | StdTraitMethodName::Write(_)
                 | StdTraitMethodName::IoWrite(_)
-                | StdTraitMethodName::RangeBounds(_),
+                | StdTraitMethodName::IoRead(_)
+                | StdTraitMethodName::BufRead(_)
+                | StdTraitMethodName::Seek(_)
+                | StdTraitMethodName::RangeBounds(_)
+                | StdTraitMethodName::Report,
                 _,
             ) => {}
         }

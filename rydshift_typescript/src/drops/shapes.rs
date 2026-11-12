@@ -112,6 +112,10 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::FpCategory
         | StdType::Ordering
         | StdType::IoErrorKind
+        | StdType::SeekFrom
+        | StdType::IoEmpty
+        | StdType::IoRepeat
+        | StdType::IoSink
         | StdType::TypeId
         | StdType::Discriminant
         | StdType::NonZero

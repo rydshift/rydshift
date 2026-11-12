@@ -40,6 +40,9 @@ impl StdTrait {
             | Self::Hasher
             | Self::FmtWrite
             | Self::IoWrite
+            | Self::IoRead
+            | Self::BufRead
+            | Self::Seek
             | Self::BuildHasher
             | Self::Default
             | Self::Iterator
@@ -99,6 +102,9 @@ impl StdTrait {
             "core::hash::Hasher" => Self::Hasher,
             "core::fmt::Write" => Self::FmtWrite,
             "core::io::write::Write" | "std::io::Write" => Self::IoWrite,
+            "alloc::io::read::Read" | "std::io::Read" => Self::IoRead,
+            "alloc::io::buf_read::BufRead" | "std::io::BufRead" => Self::BufRead,
+            "core::io::seek::Seek" | "std::io::Seek" => Self::Seek,
             "core::hash::BuildHasher" => Self::BuildHasher,
             "core::default::Default" => Self::Default,
             "core::marker::StructuralPartialEq" => Self::StructuralPartialEq,
@@ -228,6 +234,9 @@ impl StdTrait {
             Self::Hasher => "core::hash::Hasher",
             Self::FmtWrite => "core::fmt::Write",
             Self::IoWrite => "core::io::write::Write",
+            Self::IoRead => "alloc::io::read::Read",
+            Self::BufRead => "alloc::io::buf_read::BufRead",
+            Self::Seek => "core::io::seek::Seek",
             Self::RangeBounds => "core::ops::range::RangeBounds",
             Self::AtomicPrimitive => "core::sync::atomic::AtomicPrimitive",
             Self::Try => "core::ops::try_trait::Try",

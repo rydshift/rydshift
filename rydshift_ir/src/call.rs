@@ -5,7 +5,7 @@ use super::layout::LayoutSite;
 use super::std_item::fmt::FmtTrait;
 use super::std_item::fmt::Written;
 use super::std_item::hasher::HasherMethod;
-use super::std_item::io::IoWriteMethod;
+use super::std_item::io::{BufReadMethod, IoReadMethod, IoWriteMethod, SeekMethod};
 use super::std_item::traits::ViewTrait;
 use super::std_item::{StdItem, StdTrait};
 use super::symbol::{CallerLocation, SymbolId};
@@ -102,6 +102,10 @@ pub enum StdTraitMethodName {
     Write(Written),
     /// A method of `io::Write`.
     IoWrite(IoWriteMethod),
+    /// A method of `io::Read`, `io::BufRead` or `io::Seek`.
+    IoRead(IoReadMethod),
+    BufRead(BufReadMethod),
+    Seek(SeekMethod),
     /// `RangeBounds::start_bound`, `end_bound` or `contains`.
     RangeBounds(RangeBoundsMethod),
 }

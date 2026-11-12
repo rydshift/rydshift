@@ -204,6 +204,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Hasher
                 | StdTrait::FmtWrite
                 | StdTrait::IoWrite
+                | StdTrait::IoRead
+                | StdTrait::BufRead
+                | StdTrait::Seek
                 | StdTrait::BuildHasher
                 | StdTrait::Default
                 | StdTrait::StructuralPartialEq

@@ -243,6 +243,29 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.compile_type(&Type::Int(IntType::Usize)),
                 ],
             ),
+            // Each method taking the reader as its `&mut self` is held, and counting as the
+            // program holds a `usize`, or seeking as it holds a `u64`.
+            TraitId::Std(StdTrait::IoRead) => self.runtime_type_with_arguments(
+                RuntimeType::IoReadRecord,
+                vec![
+                    self.mutable_target(self_ty),
+                    self.compile_type(&Type::Int(IntType::Usize)),
+                ],
+            ),
+            TraitId::Std(StdTrait::BufRead) => self.runtime_type_with_arguments(
+                RuntimeType::BufReadRecord,
+                vec![
+                    self.mutable_target(self_ty),
+                    self.compile_type(&Type::Int(IntType::Usize)),
+                ],
+            ),
+            TraitId::Std(StdTrait::Seek) => self.runtime_type_with_arguments(
+                RuntimeType::SeekRecord,
+                vec![
+                    self.mutable_target(self_ty),
+                    self.compile_type(&Type::Int(IntType::U64)),
+                ],
+            ),
             // The methods its impl writes; the runtime's defaults stand for the rest.
             TraitId::Std(StdTrait::Hasher) => self.runtime_type_with_arguments(
                 RuntimeType::HasherRecord,

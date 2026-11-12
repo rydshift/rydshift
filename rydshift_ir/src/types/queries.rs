@@ -259,6 +259,13 @@ impl Type {
             | StdType::AtomicOrdering
             | StdType::IoError
             | StdType::IoErrorKind
+            | StdType::Cursor
+            | StdType::SeekFrom
+            | StdType::IoEmpty
+            | StdType::IoRepeat
+            | StdType::IoSink
+            | StdType::IoTake
+            | StdType::IoChain
             | StdType::AccessError
             | StdType::PanicHookInfo
             | StdType::PanicLocation

@@ -14,7 +14,10 @@ import { extendFromSlice } from "../vec/basics.ts";
 import { arrayOf, type MutSlice, set, type Slice } from "../vec/indexing.ts";
 import { SliceMut } from "../vec/slice-mut.ts";
 import type { Ref } from "../lang/ref.ts";
-import { type IoError, kind, writeAllEof } from "./error.ts";
+import { IoError, kind, writeAllEof } from "./error.ts";
+import type { Cursor, Sink } from "./read/readers.ts";
+import { capacity } from "../vec/capacity.ts";
+import { reserve } from "../vec/room.ts";
 import { flushStdout, writeBytes, writeCount, writeFmt as streamWriteFmt } from "./io.ts";
 
 /**
@@ -181,3 +184,31 @@ function cursorVecWriteAll(cursor: Cursor<number[]>, bytes: Slice<number>): Resu
 	cursor.pos += BigInt(source.length);
 	return ok(source.length);
 }
+
+/** `Write` of a cursor of a mutable slice, an array or a boxed slice: what fits from its place,
+ * which never grows, `write_all` failing where it does not all fit. */
+export const CursorSliceWrite: IoWriteRecord<Cursor<MutSlice<number>>> = {
+	write: (cursor, bytes) => ok(cursorSliceWrite(cursor, bytes)),
+	flush: () => OK,
+	writeAll: (cursor, bytes) => (cursorSliceWrite(cursor, bytes) < bytes.length ? err(writeAllEof()) : OK),
+	writeFmt: (cursor, argumentsValue) => defaultWriteFmt(CursorSliceWrite, cursor, argumentsValue),
+};
+
+function cursorSliceWrite(cursor: Cursor<MutSlice<number>>, bytes: Slice<number>): number {
+	const target = cursor.inner;
+	const pos = cursor.pos < BigInt(target.length) ? Number(cursor.pos) : target.length;
+	const source = arrayOf(bytes);
+	const amount = Math.min(source.length, target.length - pos);
+	for (let index = 0; index < amount; index += 1) set(target, pos + index, source[index] ?? 0);
+	cursor.pos += BigInt(amount);
+	return amount;
+}
+
+/** `Write` of `io::Sink` and `io::Empty`: every byte taken, none kept. */
+export const SinkWrite: IoWriteRecord<Sink> = {
+	write: (_sink, bytes) => ok(bytes.length),
+	flush: () => OK,
+	writeAll: () => OK,
+	// The arguments are still formatted, as Rust's default `write_fmt` formats them.
+	writeFmt: (sink, argumentsValue) => defaultWriteFmt(SinkWrite, sink, argumentsValue),
+};

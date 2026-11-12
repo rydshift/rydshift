@@ -255,6 +255,9 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
         | StdTrait::RangeBounds
         | StdTrait::AtomicPrimitive => core_trait(tcx, trait_id),
         StdTrait::ToOwned => tcx.get_diagnostic_item(Symbol::intern("ToOwned")),
+        StdTrait::IoRead => tcx.get_diagnostic_item(Symbol::intern("IoRead")),
+        StdTrait::BufRead => tcx.get_diagnostic_item(Symbol::intern("IoBufRead")),
+        StdTrait::Seek => tcx.get_diagnostic_item(Symbol::intern("IoSeek")),
         StdTrait::View(ViewTrait::AsRef) => tcx.get_diagnostic_item(sym::AsRef),
         StdTrait::View(ViewTrait::AsMut) => tcx.get_diagnostic_item(sym::AsMut),
         StdTrait::View(ViewTrait::Borrow) => tcx.get_diagnostic_item(sym::Borrow),
