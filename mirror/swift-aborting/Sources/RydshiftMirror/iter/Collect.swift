@@ -293,6 +293,30 @@ extension Iter where Item == RustString {
     }
 }
 
+/// Boxed text is pushed onto a new string.
+extension Iter where Item == Box<Str> {
+    public func collectString() -> RustString {
+        let text = RustString()
+        text.extendBoxes(self)
+        return text
+    }
+}
+
+/// `Cow`s of text extend the string the first of them owns, or a copy of the text it borrows.
+extension Iter where Item == Cow<Str, RustString> {
+    public func collectString() -> RustString {
+        guard let first = next() else { return RustString() }
+        let text = first.intoString()
+        forEach { (part: Cow<Str, RustString>) in
+            switch part {
+            case .Borrowed(let borrowed): text.pushStr(borrowed)
+            case .Owned(let owned): text.pushStr(owned.str)
+            }
+        }
+        return text
+    }
+}
+
 extension Iter {
     public func collectOptionString() -> RustString? where Item == Unicode.Scalar? {
         let shunt = Shunt(self, optionBranch, someOf)

@@ -16,15 +16,17 @@ mod impls;
 mod iterables;
 mod iterators;
 pub(crate) mod names;
-mod operators;
+pub(crate) mod operators;
 mod owning;
 mod places;
 mod primitives;
 mod projection_drops;
 mod ranges;
+mod readers;
 mod requirements;
 mod shared;
 mod standard;
+mod termination;
 mod values;
 mod views;
 mod writers;
@@ -219,6 +221,11 @@ impl SwiftCodegen<'_> {
                 self.unary_witness_decided(op, &proof.trait_ref.self_ty, proof.overflow, span)
             }
             ProofSource::Standard
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Termination) =>
+            {
+                self.termination_witness(proof, span)
+            }
+            ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher) =>
             {
                 self.build_hasher_witness(&proof.trait_ref.self_ty, proof, span)
@@ -254,6 +261,9 @@ impl SwiftCodegen<'_> {
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::IoWrite) =>
             {
                 self.io_write_witness(proof, span)
+            }
+            ProofSource::Standard if let Some(reading) = readers::Read::of(proof.trait_ref.trait_id) => {
+                self.reading_witness(reading, proof, span)
             }
             ProofSource::Standard if let Some(library) = Library::of(proof.trait_ref.trait_id) => {
                 self.library_witness(library, proof, span)
@@ -428,13 +438,12 @@ impl SwiftCodegen<'_> {
                         | StdTrait::ExactSizeIterator),
                     ) = proof.trait_ref.trait_id =>
             {
-                let object = &proof.trait_ref.self_ty;
                 if library == StdTrait::DoubleEndedIterator {
-                    self.double_ended_witness(object, span)
+                    self.double_ended_witness(proof, span)
                 } else if library == StdTrait::ExactSizeIterator {
-                    self.exact_size_witness(object, span)
+                    self.exact_size_witness(proof, span)
                 } else {
-                    self.standard_iterator_witness(object, &item, span)
+                    self.standard_iterator_witness(&proof.trait_ref.self_ty, &item, span)
                 }
             }
             // A trait object is its own impl, of its trait and of what its vtable formats.

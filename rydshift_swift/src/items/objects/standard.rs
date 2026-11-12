@@ -1,117 +1,115 @@
 //! A trait object of a trait of the standard library's is the runtime's: `DynDebug` writes the
 //! value it was made of, `DynDisplay` writes it, `DynError` writes it both ways and gives its
-//! source, `DynHasher` and `DynIoWrite` write through it, `DynAny` tells it apart by its type
-//! (`any.rs`), and `DynAuto`, an object of auto traits alone, only holds it. Each drops the value
-//! where it owns it.
+//! source, `DynHasher`, `DynIoWrite` and `DynFmtWrite` write through it, `DynIoRead`, `DynBufRead`
+//! and `DynSeek` read through it, `DynAsRef`, `DynBorrow`, `DynAsMut` and `DynBorrowMut` view it,
+//! `DynToString` writes it as a string, `DynPartialEq` and `DynPartialOrd` compare it,
+//! `DynDeref`, `DynDerefMut`, `DynIndex` and `DynIndexMut` read and lend through it, `DynAny`
+//! tells it apart by its type (`any.rs`), and `DynAuto`, an object of auto traits alone, only
+//! holds it. Each drops the value where it owns it.
 
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::TraitObject;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
 
 use super::made::{Made, Pointer, shared_receiver, unwritten};
-use super::shape::Formatted;
+use super::standard_kinds::Standard;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
+use crate::body::operators::assign_method;
 use crate::runtime::Runtime;
-use crate::swift::Expression as SwiftExpression;
+use crate::swift::{Expression as SwiftExpression, Type as SwiftType};
 
-/// A trait of the standard library's whose trait object is the runtime's.
-#[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum Standard {
-    Format(FmtTrait),
-    Error,
-    Hasher,
-    IoWrite,
-    Any,
-    /// An object of auto traits alone, which Rust names by the first of them.
-    Auto,
-}
-
-impl Standard {
-    pub(super) fn of(trait_id: StdTrait) -> Option<Standard> {
-        if let StdTrait::Fmt(format) = trait_id {
-            Some(Standard::Format(format))
-        } else if trait_id == StdTrait::Error {
-            Some(Standard::Error)
-        } else if trait_id == StdTrait::Hasher {
-            Some(Standard::Hasher)
-        } else if trait_id == StdTrait::IoWrite {
-            Some(Standard::IoWrite)
-        } else if trait_id == StdTrait::Any {
-            Some(Standard::Any)
-        } else if trait_id.is_marker() {
-            Some(Standard::Auto)
-        } else {
-            None
-        }
-    }
-
-    /// The runtime's type of the object.
-    pub(super) fn runtime(self) -> Runtime {
-        match self {
-            Standard::Format(FmtTrait::Debug) => Runtime::DynDebug,
-            Standard::Format(FmtTrait::Display) => Runtime::DynDisplay,
-            Standard::Format(FmtTrait::Octal) => Runtime::DynOctal,
-            Standard::Format(FmtTrait::LowerHex) => Runtime::DynLowerHex,
-            Standard::Format(FmtTrait::UpperHex) => Runtime::DynUpperHex,
-            Standard::Format(FmtTrait::Binary) => Runtime::DynBinary,
-            Standard::Format(FmtTrait::LowerExp) => Runtime::DynLowerExp,
-            Standard::Format(FmtTrait::UpperExp) => Runtime::DynUpperExp,
-            Standard::Format(FmtTrait::Pointer) => Runtime::DynPointer,
-            Standard::Error => Runtime::DynError,
-            Standard::Hasher => Runtime::DynHasher,
-            Standard::IoWrite => Runtime::DynIoWrite,
-            Standard::Any => Runtime::DynAny,
-            Standard::Auto => Runtime::DynAuto,
-        }
-    }
-
-    /// Whether the object calls a method of the value it was made of, or reads it.
-    fn reads(self) -> bool {
-        match self {
+impl SwiftCodegen<'_> {
+    /// The runtime's type of an object of `standard`, `object`: a view's of what it views as,
+    /// that and the `&mut` of it where it lends one too.
+    pub(super) fn standard_object_type(
+        &self,
+        standard: Standard,
+        object: &TraitObject,
+        span: Option<SpanId>,
+    ) -> Option<SwiftType> {
+        let viewed = || match object.arguments.first() {
+            Some(viewed) => Some(viewed),
+            None => {
+                if let Some(span) = span {
+                    self.error(
+                        span,
+                        "rydshift: a view's trait object without what it views as",
+                    );
+                }
+                None
+            }
+        };
+        let lent = |viewed: &Type| Type::Reference {
+            mutable: true,
+            pointee: Box::new(viewed.clone()),
+        };
+        // What a dereference or an index gives, which the object's type binds.
+        let bound = |name: StdAssociatedType| match object
+            .associated
+            .iter()
+            .find(|(id, _)| *id == AssociatedTypeId::Std(name))
+        {
+            Some((_, ty)) => Some(ty),
+            None => {
+                if let Some(span) = span {
+                    self.error(span, "rydshift: a trait object without the type it binds its trait's associated type to");
+                }
+                None
+            }
+        };
+        let arguments = match standard {
+            Standard::View(ViewTrait::AsRef | ViewTrait::Borrow) => {
+                vec![self.swift_type(viewed()?, span)?]
+            }
+            Standard::View(ViewTrait::AsMut) => vec![self.swift_type(&lent(viewed()?), span)?],
+            Standard::View(ViewTrait::BorrowMut) => {
+                let viewed = viewed()?;
+                vec![
+                    self.swift_type(viewed, span)?,
+                    self.swift_type(&lent(viewed), span)?,
+                ]
+            }
+            // What the comparison's right side is, the trait's argument.
+            Standard::PartialEq | Standard::PartialOrd => vec![self.swift_type(viewed()?, span)?],
+            Standard::Deref => vec![self.swift_type(bound(StdAssociatedType::Target)?, span)?],
+            Standard::DerefMut => {
+                let target = bound(StdAssociatedType::Target)?;
+                vec![
+                    self.swift_type(target, span)?,
+                    self.swift_type(&lent(target), span)?,
+                ]
+            }
+            Standard::Index => vec![
+                self.swift_type(viewed()?, span)?,
+                self.swift_type(bound(StdAssociatedType::Output)?, span)?,
+            ],
+            Standard::IndexMut => {
+                let output = bound(StdAssociatedType::Output)?;
+                vec![
+                    self.swift_type(viewed()?, span)?,
+                    self.swift_type(output, span)?,
+                    self.swift_type(&lent(output), span)?,
+                ]
+            }
             Standard::Format(_)
             | Standard::Error
             | Standard::Hasher
             | Standard::IoWrite
-            | Standard::Any => true,
-            Standard::Auto => false,
-        }
-    }
-
-    /// The traits of `std::fmt` whose witness the object has, in the order it is made with their
-    /// `fmt`.
-    pub(super) fn formats(self) -> &'static [Formatted] {
-        match self {
-            Standard::Format(FmtTrait::Debug) => &[Formatted::Debug],
-            Standard::Format(FmtTrait::Display) => &[Formatted::Display],
-            Standard::Format(
-                FmtTrait::Octal
-                | FmtTrait::LowerHex
-                | FmtTrait::UpperHex
-                | FmtTrait::Binary
-                | FmtTrait::LowerExp
-                | FmtTrait::UpperExp
-                | FmtTrait::Pointer,
-            ) => &[],
-            Standard::Error => &[Formatted::Display, Formatted::Debug],
-            Standard::Hasher | Standard::IoWrite | Standard::Any | Standard::Auto => &[],
-        }
-    }
-
-    pub(super) fn format_witness(format: FmtTrait) -> &'static str {
-        match format {
-            FmtTrait::Display => "Display",
-            FmtTrait::Debug => "Debug",
-            FmtTrait::Octal => "Octal",
-            FmtTrait::LowerHex => "LowerHex",
-            FmtTrait::UpperHex => "UpperHex",
-            FmtTrait::Binary => "Binary",
-            FmtTrait::LowerExp => "LowerExp",
-            FmtTrait::UpperExp => "UpperExp",
-            FmtTrait::Pointer => "Pointer",
-        }
+            | Standard::IoRead
+            | Standard::BufRead
+            | Standard::Seek
+            | Standard::FmtWrite
+            | Standard::ToString
+            | Standard::Any
+            | Standard::Auto => Vec::new(),
+            // What the assignment's right side is, the trait's argument.
+            Standard::Assign(_) => vec![self.swift_type(viewed()?, span)?],
+        };
+        Some(standard.runtime().ty(arguments))
     }
 }
 
@@ -183,6 +181,71 @@ impl<'ir> Lowering<'ir, '_> {
         if standard == Standard::IoWrite {
             return self.writer_value(Runtime::DynIoWrite, proof, made, span);
         }
+        if standard == Standard::IoRead || standard == Standard::Seek {
+            return self.writer_value(standard.runtime(), proof, made, span);
+        }
+        // A `dyn BufRead` reads as its `Read` supertrait too, by the impl the proof stands on.
+        if standard == Standard::BufRead {
+            let Some(reading) = proof
+                .supertraits
+                .iter()
+                .find(|supertrait| supertrait.trait_ref.trait_id == TraitId::Std(StdTrait::IoRead))
+            else {
+                self.module.error(
+                    span,
+                    "rydshift: a `dyn BufRead` without the impl of `Read` it stands on",
+                );
+                return None;
+            };
+            let reading = SwiftExpression::Metatype(self.module.witness_type(reading, span)?);
+            return self.writer_value_with(standard.runtime(), proof, made, vec![reading], span);
+        }
+        if standard == Standard::FmtWrite {
+            return self.writer_value(Runtime::DynFmtWrite, proof, made, span);
+        }
+        // A shared view and `to_string` read the value the object was made of; a mutable view
+        // lends through the place it was made from.
+        if let Standard::View(ViewTrait::AsRef | ViewTrait::Borrow)
+        | Standard::ToString
+        | Standard::PartialEq
+        | Standard::Deref
+        | Standard::Index = standard
+        {
+            let witness = self.module.witness_type(proof, span)?;
+            return Some(standard.runtime().value().call(vec![
+                shared_receiver(made),
+                SwiftExpression::Metatype(witness),
+                made.glue.clone(),
+            ]));
+        }
+        if let Standard::View(ViewTrait::AsMut | ViewTrait::BorrowMut)
+        | Standard::DerefMut
+        | Standard::IndexMut = standard
+        {
+            return self.writer_value(standard.runtime(), proof, made, span);
+        }
+        if let Standard::Assign(op) = standard {
+            return self.assign_value(op, proof, made, span);
+        }
+        // A `dyn PartialOrd` compares for equality by the impl of `PartialEq` it stands on.
+        if standard == Standard::PartialOrd {
+            let Some(equality) = proof.supertraits.iter().find(|supertrait| {
+                supertrait.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq)
+            }) else {
+                self.module.error(
+                    span,
+                    "rydshift: a `dyn PartialOrd` without the impl of `PartialEq` it stands on",
+                );
+                return None;
+            };
+            let witness = self.module.witness_type(proof, span)?;
+            return Some(standard.runtime().value().call(vec![
+                shared_receiver(made),
+                SwiftExpression::Metatype(witness),
+                SwiftExpression::Metatype(self.module.witness_type(equality, span)?),
+                made.glue.clone(),
+            ]));
+        }
         let mut parts = Vec::new();
         for formatted in standard.formats() {
             if proof.trait_ref.trait_id == formatted.trait_id() {
@@ -199,6 +262,36 @@ impl<'ir> Lowering<'ir, '_> {
         Some(standard.runtime().value().call(parts))
     }
 
+    /// A compound assignment's object, over the mutable place it was made from, made by the
+    /// constructor of its operator.
+    fn assign_value(
+        &mut self,
+        op: BinaryOp,
+        proof: &Proof,
+        made: &Made<'_>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let method = assign_method(op);
+        let witness = self.module.witness_type(proof, span)?;
+        let constructor = match made.pointer {
+            Pointer::Mutable => method,
+            Pointer::Shared => format!("{method}Shared"),
+            Pointer::Boxed => format!("{method}Boxed"),
+        };
+        let held = if matches!(made.pointer, Pointer::Mutable)
+            && crate::types::mutable_reference_is_object(made.concrete)
+        {
+            unwritten(made.held.clone(), self.ty(made.concrete, span)?)
+        } else {
+            made.held.clone()
+        };
+        Some(Runtime::DynAssign.value().member(&constructor).call(vec![
+            held,
+            SwiftExpression::Metatype(witness),
+            made.glue.clone(),
+        ]))
+    }
+
     /// A `dyn Hasher` or a `dyn io::Write`, the runtime's `object`, over the mutable place it was
     /// made from, dispatching every method through the concrete writer's witness so its
     /// overrides and Rust's defaults are preserved.
@@ -207,6 +300,18 @@ impl<'ir> Lowering<'ir, '_> {
         object: Runtime,
         proof: &Proof,
         made: &Made<'_>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        self.writer_value_with(object, proof, made, Vec::new(), span)
+    }
+
+    /// The object, handed the witnesses of `supertraits` after `proof`'s.
+    fn writer_value_with(
+        &mut self,
+        object: Runtime,
+        proof: &Proof,
+        made: &Made<'_>,
+        supertraits: Vec<SwiftExpression>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let witness = self.module.witness_type(proof, span)?;
@@ -222,10 +327,14 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             made.held.clone()
         };
-        Some(constructor.call(vec![
-            held,
-            SwiftExpression::Metatype(witness),
-            made.glue.clone(),
-        ]))
+        Some(
+            constructor.call(
+                [held, SwiftExpression::Metatype(witness)]
+                    .into_iter()
+                    .chain(supertraits)
+                    .chain([made.glue.clone()])
+                    .collect(),
+            ),
+        )
     }
 }

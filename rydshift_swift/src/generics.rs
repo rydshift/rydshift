@@ -27,7 +27,7 @@ use self::callables::{callable, erased_by};
 use crate::SwiftCodegen;
 use crate::drops::Glue;
 use crate::drops::glues::{drop_glue_generic, drop_glue_name};
-use crate::runtime::Runtime;
+use crate::runtime::{Reading, Runtime};
 use crate::swift::{Expression, Generic, Param, Relation, Requirement, Type as SwiftType};
 use crate::types::parameter;
 use crate::witnesses::associated::{bound_member, supertrait_bounds};
@@ -212,6 +212,9 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::Hasher) => Runtime::HasherWitness,
             TraitId::Std(StdTrait::FmtWrite) => Runtime::FmtWriteWitness,
             TraitId::Std(StdTrait::IoWrite) => Runtime::IoWriteWitness,
+            TraitId::Std(StdTrait::IoRead) => Runtime::Reading(Reading::IoReadWitness),
+            TraitId::Std(StdTrait::BufRead) => Runtime::Reading(Reading::IoBufReadWitness),
+            TraitId::Std(StdTrait::Seek) => Runtime::Reading(Reading::IoSeekWitness),
             TraitId::Std(StdTrait::BuildHasher) => Runtime::BuildHasherWitness,
             TraitId::Std(StdTrait::Binary(_) | StdTrait::Assign(_) | StdTrait::Unary(_)) => {
                 return self.operator_protocol(trait_id, span).map(Protocol::Of);
@@ -232,6 +235,7 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::TryFrom) => Runtime::TryFromWitness,
             TraitId::Std(StdTrait::TryInto) => Runtime::TryIntoWitness,
             TraitId::Std(StdTrait::ToString) => Runtime::ToStringWitness,
+            TraitId::Std(StdTrait::Termination) => Runtime::TerminationWitness,
             TraitId::Std(StdTrait::ToOwned) => Runtime::ToOwnedWitness,
             TraitId::Std(StdTrait::Index) => Runtime::IndexWitness,
             TraitId::Std(StdTrait::IndexMut) => Runtime::IndexMutWitness,
@@ -241,7 +245,34 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::RangeBounds) => Runtime::RangeBoundsWitness,
             TraitId::Std(StdTrait::Error) => Runtime::ErrorWitness,
             TraitId::Std(StdTrait::Any) => Runtime::AnyWitness,
-            TraitId::Std(_) => return Some(Protocol::Unwitnessed),
+            // A marker, an operator of the language, or a trait whose impls a closure or a
+            // value's own type meets, of which no witness is handed.
+            TraitId::Std(
+                StdTrait::Eq
+                | StdTrait::StructuralPartialEq
+                | StdTrait::TrivialClone
+                | StdTrait::Freeze
+                | StdTrait::Tuple
+                | StdTrait::FusedIterator
+                | StdTrait::TrustedLen
+                | StdTrait::Sized
+                | StdTrait::MetaSized
+                | StdTrait::Drop
+                | StdTrait::Try
+                | StdTrait::FromResidual
+                | StdTrait::Fn
+                | StdTrait::FnMut
+                | StdTrait::FnOnce
+                | StdTrait::Destruct
+                | StdTrait::Send
+                | StdTrait::Sync
+                | StdTrait::UnwindSafe
+                | StdTrait::RefUnwindSafe
+                | StdTrait::Unpin
+                | StdTrait::ConstParamTy
+                | StdTrait::DerefPure
+                | StdTrait::AtomicPrimitive,
+            ) => return Some(Protocol::Unwitnessed),
         };
         Some(Protocol::Of(runtime.ty(Vec::new())))
     }

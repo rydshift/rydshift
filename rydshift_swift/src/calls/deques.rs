@@ -1,11 +1,11 @@
 //! `VecDeque`: each method the runtime's, including its contiguous mutable view. One that drops
 //! elements is handed their drop, where they have glue.
 
-use rydshift_ir::call::Call;
+use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionFunction;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -17,9 +17,12 @@ use crate::types::changed_in_place;
 
 /// The type of what the deque `receiver` is of holds.
 fn element_of(receiver: Option<&Expression>) -> Option<&Type> {
-    match receiver.map(|deque| deque.ty.peel_references()) {
-        Some(Type::Std(StdType::VecDeque, parts)) => parts.first(),
-        Some(_) | None => None,
+    if let Some(Type::Std(StdType::VecDeque, parts)) =
+        receiver.map(|deque| deque.ty.peel_references())
+    {
+        parts.first()
+    } else {
+        None
     }
 }
 
@@ -82,6 +85,8 @@ impl<'ir> Lowering<'ir, '_> {
             CollectionOperation::Capacity => receiver.member("capacity"),
             CollectionOperation::Reserve => called("reserve", values.collect()).tried(),
             CollectionOperation::ReserveExact => called("reserveExact", values.collect()).tried(),
+            CollectionOperation::TryReserve => called("tryReserve", values.collect()),
+            CollectionOperation::TryReserveExact => called("tryReserveExact", values.collect()),
             CollectionOperation::ShrinkTo => called("shrinkTo", values.collect()),
             CollectionOperation::ShrinkToFit => called("shrinkToFit", Vec::new()),
             CollectionOperation::PopBack => called("popBack", Vec::new()),
@@ -102,6 +107,105 @@ impl<'ir> Lowering<'ir, '_> {
             }
             CollectionOperation::Retain => {
                 called("retain", dropping(self, values.collect())?).tried()
+            }
+            CollectionOperation::RetainMut => {
+                let name = if objects { "retain" } else { "retainMut" };
+                called(name, dropping(self, values.collect())?).tried()
+            }
+            CollectionOperation::Insert => called("insert", values.collect()).tried(),
+            CollectionOperation::Remove => called("remove", values.collect()),
+            CollectionOperation::Swap => called("swap", values.collect()).tried(),
+            CollectionOperation::SwapRemoveFront => called("swapRemoveFront", values.collect()),
+            CollectionOperation::SwapRemoveBack => called("swapRemoveBack", values.collect()),
+            CollectionOperation::FrontMut => {
+                called(if objects { "front" } else { "frontMut" }, Vec::new())
+            }
+            CollectionOperation::BackMut => {
+                called(if objects { "back" } else { "backMut" }, Vec::new())
+            }
+            CollectionOperation::AsSlices => called("asSlices", Vec::new()),
+            CollectionOperation::AsMutSlices => called("asMutSlices", Vec::new()),
+            CollectionOperation::Range | CollectionOperation::RangeMut => {
+                let range = arguments.get(1).map(|range| &range.ty);
+                if !range.is_some_and(slice_bounds) {
+                    self.module.error(
+                        span,
+                        "rydshift: a resolved deque range was not normalized to slice bounds",
+                    );
+                    return None;
+                }
+                let name = if operation == CollectionOperation::RangeMut && !objects {
+                    "rangeMut"
+                } else {
+                    "range"
+                };
+                called(name, values.collect()).tried()
+            }
+            CollectionOperation::PopFrontIf => called(
+                if objects {
+                    "popFrontIfHeld"
+                } else {
+                    "popFrontIf"
+                },
+                values.collect(),
+            )
+            .tried(),
+            CollectionOperation::PopBackIf => called(
+                if objects {
+                    "popBackIfHeld"
+                } else {
+                    "popBackIf"
+                },
+                values.collect(),
+            )
+            .tried(),
+            // Clones of the value pushed in order, then the value; or the deque cut, then the value
+            // dropped.
+            CollectionOperation::Resize => {
+                let Some(proof) = call.proofs.first() else {
+                    self.module
+                        .error(span, "rydshift: `resize` without the `Clone` it clones by");
+                    return None;
+                };
+                let mut handed: Vec<SwiftExpression> = values.collect();
+                handed.push(SwiftExpression::Metatype(
+                    self.module.witness_type(proof, span)?,
+                ));
+                called("resize", dropping(self, handed)?).tried()
+            }
+            CollectionOperation::ResizeWith => {
+                called("resizeWith", dropping(self, values.collect())?).tried()
+            }
+            CollectionOperation::PartitionPoint => {
+                called("partitionPoint", values.collect()).tried()
+            }
+            CollectionOperation::BinarySearchBy => {
+                called("binarySearchBy", values.collect()).tried()
+            }
+            // By the `Ord` of what is sought, or of the key a closure makes of each element,
+            // which is dropped once compared.
+            CollectionOperation::BinarySearch | CollectionOperation::BinarySearchByKey => {
+                let Some(proof) = call
+                    .proofs
+                    .iter()
+                    .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Ord))
+                else {
+                    self.module.error(
+                        span,
+                        "rydshift: a binary search without the `Ord` it compares by",
+                    );
+                    return None;
+                };
+                let mut handed: Vec<SwiftExpression> = values.collect();
+                handed.push(SwiftExpression::Metatype(
+                    self.module.witness_type(proof, span)?,
+                ));
+                if operation == CollectionOperation::BinarySearch {
+                    called("binarySearch", handed).tried()
+                } else {
+                    handed.extend(self.glue_drop(&proof.trait_ref.self_ty, span)?);
+                    called("binarySearchByKey", handed).tried()
+                }
             }
             // The deque gives up the elements of the range at once.
             CollectionOperation::Drain => {
@@ -151,9 +255,7 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionOperation::WithCapacityAndHasher
             | CollectionOperation::Hasher
             | CollectionOperation::From
-            | CollectionOperation::Insert
             | CollectionOperation::GetOrInsertWith
-            | CollectionOperation::Remove
             | CollectionOperation::RemoveEntry
             | CollectionOperation::ContainsKey
             | CollectionOperation::Keys
@@ -169,7 +271,6 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionOperation::IsSubset
             | CollectionOperation::IsSuperset
             | CollectionOperation::IsDisjoint
-            | CollectionOperation::Range
             | CollectionOperation::First
             | CollectionOperation::Last
             | CollectionOperation::FirstKeyValue

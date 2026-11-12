@@ -155,6 +155,11 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 vector.member(method).call(values.collect()).tried()
             }
+            // A reservation that may fail reports it, and never panics.
+            VecFunction::TryReserve => receiver()?.member("tryReserve").call(values.collect()),
+            VecFunction::TryReserveExact => {
+                receiver()?.member("tryReserveExact").call(values.collect())
+            }
             VecFunction::ShrinkToFit => receiver()?.member("shrinkToFit").call(Vec::new()),
             // A boxed slice is its elements, which the vector made of them holds no more than.
             VecFunction::IntoVec => {

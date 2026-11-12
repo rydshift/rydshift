@@ -36,9 +36,9 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<bool> {
         let Some((element, mapped)) = mapped_elements(arguments, output) else {
-            return self
-                .module
-                .unsupported(Some(span), "`map` of an array of this type");
+            self.module
+                .error(span, "rydshift: an array's `map` of no array, or to none");
+            return None;
         };
         Some(self.module.has_glue(element, span)? || self.module.has_glue(mapped, span)?)
     }

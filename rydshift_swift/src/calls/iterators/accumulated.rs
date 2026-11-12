@@ -89,9 +89,11 @@ impl<'ir> Lowering<'ir, '_> {
             Stops::Never => {
                 // Every standard impl whose type reaches the back end returned above, and an
                 // impl of the crate's or a bound's returned through its witness.
-                return self
-                    .module
-                    .unsupported(Some(span), "a sum or a product of this type");
+                self.module.error(
+                    span,
+                    "rydshift: a sum or a product of a type the standard library has no impl of it for",
+                );
+                return None;
             }
             Stops::AtNone => "collectOption",
             Stops::AtErr => "collectResult",

@@ -71,6 +71,10 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 text.member(method).call(values.collect()).tried()
             }
+            StringFunction::TryReserve => receiver()?.member("tryReserve").call(values.collect()),
+            StringFunction::TryReserveExact => {
+                receiver()?.member("tryReserveExact").call(values.collect())
+            }
             StringFunction::ShrinkToFit => receiver()?.member("shrinkToFit").call(Vec::new()),
             StringFunction::ShrinkTo => receiver()?.member("shrinkTo").call(values.collect()),
             StringFunction::IsEmpty => receiver()?.member("isEmpty"),

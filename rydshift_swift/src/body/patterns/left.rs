@@ -5,7 +5,7 @@ use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
 use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
 use crate::body::adts::standard::entry_held;
@@ -74,9 +74,18 @@ impl Lowering<'_, '_> {
                         TaggedVariant::PollReady
                         | TaggedVariant::BoundIncluded
                         | TaggedVariant::BoundExcluded
-                        | TaggedVariant::IpV4,
+                        | TaggedVariant::IpV4
+                        | TaggedVariant::SocketV4,
                     ) => arguments.first().cloned(),
-                    StdConstructor::Tagged(TaggedVariant::IpV6) => arguments.get(1).cloned(),
+                    StdConstructor::Tagged(TaggedVariant::IpV6 | TaggedVariant::SocketV6) => {
+                        arguments.get(1).cloned()
+                    }
+                    StdConstructor::Tagged(TaggedVariant::SeekStart) => {
+                        Some(Type::Int(IntType::U64))
+                    }
+                    StdConstructor::Tagged(TaggedVariant::SeekEnd | TaggedVariant::SeekCurrent) => {
+                        Some(Type::Int(IntType::I64))
+                    }
                     StdConstructor::Tagged(TaggedVariant::TryLockPoisoned) => {
                         Some(Type::Std(StdType::PoisonError, arguments.to_vec()))
                     }

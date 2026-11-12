@@ -31,7 +31,7 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::Index | StdTrait::IndexMut)
         ) && associated == StdAssociatedType::Output
         {
-            return indexed_type(&proof.trait_ref.self_ty);
+            return indexed_type(&proof.trait_ref.self_ty, proof.trait_ref.arguments.first());
         }
         if proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher)
             && associated == StdAssociatedType::Hasher
@@ -42,7 +42,7 @@ impl SwiftCodegen<'_> {
     }
 }
 
-/// The target of a standard `Deref` impl the Swift witness path supports.
+/// The target of a standard `Deref` impl.
 fn deref_target(ty: &Type) -> Option<Type> {
     match ty {
         Type::Reference { pointee, .. } => Some((**pointee).clone()),
@@ -50,9 +50,25 @@ fn deref_target(ty: &Type) -> Option<Type> {
             .first()
             .map(|element| Type::Slice(Box::new(element.clone()))),
         Type::Std(StdType::String, _) => Some(Type::Str),
-        Type::Std(StdType::Box | StdType::Rc | StdType::AssertUnwindSafe, arguments) => {
-            arguments.first().cloned()
-        }
+        // A pointer, a guard, a `Cow` and a `ManuallyDrop` dereference to what they hold.
+        Type::Std(
+            StdType::Box
+            | StdType::Rc
+            | StdType::AssertUnwindSafe
+            | StdType::Ref
+            | StdType::RefMut
+            | StdType::MutexGuard
+            | StdType::RwLockReadGuard
+            | StdType::RwLockWriteGuard
+            | StdType::PeekMut
+            | StdType::ManuallyDrop
+            | StdType::Cow
+            | StdType::LazyCell
+            | StdType::LazyLock,
+            arguments,
+        ) => arguments.first().cloned(),
+        // A pin dereferences to what the pointer it pins does.
+        Type::Std(StdType::Pin, arguments) => arguments.first().and_then(deref_target),
         Type::Unit
         | Type::Never
         | Type::Bool
@@ -106,11 +122,27 @@ fn owned_type(proof: &Proof) -> Option<Type> {
     }
 }
 
-/// The element a supported standard `Index` impl lends.
-fn indexed_type(ty: &Type) -> Option<Type> {
+/// What a standard `Index` of `ty` by `index` gives: an element at a position, a slice or text at
+/// a range, and the value of a key.
+fn indexed_type(ty: &Type, index: Option<&Type>) -> Option<Type> {
+    let ranged = index.is_some_and(range_index);
     match ty {
-        Type::Std(StdType::Vec | StdType::VecDeque, arguments) => arguments.first().cloned(),
-        Type::Array { element, .. } | Type::Slice(element) => Some((**element).clone()),
+        Type::Std(StdType::Vec, arguments) => {
+            let element = arguments.first()?;
+            Some(if ranged {
+                Type::Slice(Box::new(element.clone()))
+            } else {
+                element.clone()
+            })
+        }
+        Type::Array { element, .. } | Type::Slice(element) => Some(if ranged {
+            Type::Slice(element.clone())
+        } else {
+            (**element).clone()
+        }),
+        Type::Std(StdType::VecDeque, arguments) => arguments.first().cloned(),
+        Type::Std(StdType::HashMap | StdType::BTreeMap, arguments) => arguments.get(1).cloned(),
+        Type::Str | Type::Std(StdType::String, _) if ranged => Some(Type::Str),
         Type::Unit
         | Type::Never
         | Type::Bool
@@ -127,6 +159,43 @@ fn indexed_type(ty: &Type) -> Option<Type> {
         | Type::Adt(..)
         | Type::Std(..)
         | Type::Host(_) => None,
+    }
+}
+
+/// Whether `index` is a range a slice or text is indexed by: one of the range types, or a pair
+/// of bounds.
+fn range_index(index: &Type) -> bool {
+    match index {
+        Type::Std(
+            StdType::Range
+            | StdType::RangeInclusive
+            | StdType::RangeFrom
+            | StdType::RangeTo
+            | StdType::RangeToInclusive
+            | StdType::RangeFull,
+            _,
+        ) => true,
+        Type::Tuple(ends) => matches!(
+            ends.as_slice(),
+            [Type::Std(StdType::Bound, _), Type::Std(StdType::Bound, _)]
+        ),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Reference { .. }
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Host(_) => false,
     }
 }
 

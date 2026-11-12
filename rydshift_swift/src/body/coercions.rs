@@ -39,10 +39,14 @@ impl<'ir> Lowering<'ir, '_> {
             Type::Std(StdType::Box, held) => held.first().unwrap_or(viewed),
             other => other,
         };
+        // What becomes a `dyn Fn` is a function or a closure, which stable Rust lets nothing else
+        // implement.
         let Some((params, output)) = self.module.callable_signature(held) else {
-            return self
-                .module
-                .unsupported(Some(span), "this value made into a `dyn Fn`");
+            self.module.error(
+                span,
+                "rydshift: a `dyn Fn` made of what is no function or closure",
+            );
+            return None;
         };
         let site = if trait_id == StdTrait::Fn {
             LibrarySite::FnCall
@@ -51,9 +55,11 @@ impl<'ir> Lowering<'ir, '_> {
         } else if trait_id == StdTrait::FnOnce {
             LibrarySite::FnOnceCallOnce
         } else {
-            return self
-                .module
-                .unsupported(Some(span), "a function object of a non-function trait");
+            self.module.error(
+                span,
+                "rydshift: a function object of a trait that is no `Fn` trait",
+            );
+            return None;
         };
         let owning = self.module.is_owning(viewed);
         // The shim and what it drops read one value.
@@ -210,17 +216,26 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // A function, and a closure that captures nothing, is the function its pointer calls,
             // which owns nothing.
-            CoercionKind::ReifyFunctionPointer | CoercionKind::ClosureFunctionPointer if !matches!(&operand.ty, Type::Function { captures, cloning, .. } if self.module.owning_closure(captures, *cloning)) => {
+            CoercionKind::ReifyFunctionPointer { .. }
+            | CoercionKind::ClosureFunctionPointer { .. }
+                if !matches!(&operand.ty, Type::Function { captures, cloning, .. } if self.module.owning_closure(captures, *cloning)) =>
+            {
                 self.value(operand, out)
             }
             // Swift's function representation does not distinguish whether calling it requires
             // an unsafe block in Rust.
             CoercionKind::UnsafeFunctionPointer => self.value(operand, out),
+            // Stable Rust unsizes an array to a slice and a value to a trait object, each above,
+            // and reifies only what owns nothing.
             CoercionKind::Unsize
-            | CoercionKind::ReifyFunctionPointer
-            | CoercionKind::ClosureFunctionPointer => self
-                .module
-                .unsupported(Some(span), "an unsizing coercion behind this pointer"),
+            | CoercionKind::ReifyFunctionPointer { .. }
+            | CoercionKind::ClosureFunctionPointer { .. } => {
+                self.module.error(
+                    span,
+                    "rydshift: an unsizing coercion of what is no array behind a pointer, or a reified function that owns what it captures",
+                );
+                None
+            }
         }
     }
 

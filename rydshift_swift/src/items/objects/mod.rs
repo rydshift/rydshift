@@ -16,21 +16,23 @@ mod layout;
 mod made;
 mod shape;
 mod standard;
+mod standard_kinds;
 mod upcast;
 
 pub(crate) use made::ObjectMetadata;
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::item::Trait;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
 use self::shape::Formatted;
-use self::standard::Standard;
+use self::standard_kinds::Standard;
 use super::Placed;
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{Reading, Runtime};
 use crate::swift::Type as SwiftType;
 
 /// The impl of a trait for a trait object of it, declared in the object's struct.
@@ -146,7 +148,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 Some(Runtime::Iter.ty(vec![self.swift_type(item, span)?]))
             }
             TraitId::Std(std_trait) => match Standard::of(std_trait) {
-                Some(standard) => Some(standard.runtime().ty(Vec::new())),
+                Some(standard) => self.standard_object_type(standard, object, span),
                 None => self.unsupported(span, "a trait object"),
             },
         }
@@ -191,6 +193,80 @@ impl<'ir> SwiftCodegen<'ir> {
             {
                 Some(
                     Runtime::DynIoWrite
+                        .ty(Vec::new())
+                        .member("Write", Vec::new()),
+                )
+            }
+            // A `dyn io::Read`, `dyn io::BufRead` and `dyn io::Seek` read through the closures
+            // captured from the concrete reader's witnesses; a `dyn BufRead` reads as its `Read`
+            // supertrait too.
+            (TraitId::Std(StdTrait::IoRead), TraitId::Std(StdTrait::IoRead))
+                if supertraits.is_empty() =>
+            {
+                Some(Runtime::Reading(Reading::DynIoRead).ty(Vec::new()).member("Read", Vec::new()))
+            }
+            (TraitId::Std(StdTrait::IoRead | StdTrait::BufRead), TraitId::Std(StdTrait::BufRead)) => {
+                let member = if proof.trait_ref.trait_id == TraitId::Std(StdTrait::IoRead) {
+                    "Read"
+                } else {
+                    "BufRead"
+                };
+                Some(Runtime::Reading(Reading::DynBufRead).ty(Vec::new()).member(member, Vec::new()))
+            }
+            (TraitId::Std(StdTrait::Seek), TraitId::Std(StdTrait::Seek)) if supertraits.is_empty() => {
+                Some(Runtime::Reading(Reading::DynSeek).ty(Vec::new()).member("Seek", Vec::new()))
+            }
+            // A view's object views through the concrete type's witness, and a `dyn BorrowMut`
+            // borrows as its `Borrow` supertrait too; a `dyn ToString` writes through its own.
+            (TraitId::Std(StdTrait::View(view)), TraitId::Std(StdTrait::View(owner)))
+                if view == owner && supertraits.is_empty() =>
+            {
+                let standard = Standard::View(owner);
+                Some(
+                    self.standard_object_type(standard, object, Some(span))?
+                        .member(view_witness(view), Vec::new()),
+                )
+            }
+            (
+                TraitId::Std(StdTrait::View(ViewTrait::Borrow)),
+                TraitId::Std(StdTrait::View(ViewTrait::BorrowMut)),
+            ) => Some(
+                self.standard_object_type(Standard::View(ViewTrait::BorrowMut), object, Some(span))?
+                    .member(view_witness(ViewTrait::Borrow), Vec::new()),
+            ),
+            (TraitId::Std(StdTrait::ToString), TraitId::Std(StdTrait::ToString))
+                if supertraits.is_empty() =>
+            {
+                Some(Runtime::DynToString.ty(Vec::new()).member("ToString", Vec::new()))
+            }
+            // A compound assignment's object assigns through its own witness of its operator.
+            (TraitId::Std(StdTrait::Assign(op)), TraitId::Std(StdTrait::Assign(owner))) if op == owner => {
+                let Some(name) = crate::witnesses::operators::assign_name(op) else {
+                    self.error(span, "rydshift: a compound assignment's object of an operator that assigns nothing");
+                    return None;
+                };
+                Some(
+                    self.standard_object_type(Standard::Assign(op), object, Some(span))?
+                        .member(&name, Vec::new()),
+                )
+            }
+            // A comparison's, a dereference's or an index's object is its own impl of its trait
+            // and of the supertrait it stands on.
+            (TraitId::Std(asked), TraitId::Std(owner))
+                if let Some(standard) = Standard::of(owner)
+                    && let Some(member) = standard.own_witness(asked) =>
+            {
+                Some(
+                    self.standard_object_type(standard, object, Some(span))?
+                        .member(member, Vec::new()),
+                )
+            }
+            // A `dyn fmt::Write` dispatches through the closures captured from its concrete witness.
+            (TraitId::Std(StdTrait::FmtWrite), TraitId::Std(StdTrait::FmtWrite))
+                if supertraits.is_empty() =>
+            {
+                Some(
+                    Runtime::DynFmtWrite
                         .ty(Vec::new())
                         .member("Write", Vec::new()),
                 )
@@ -301,5 +377,15 @@ pub(crate) fn object_behind(ty: &Type) -> Option<&TraitObject> {
         | Type::Adt(..)
         | Type::Std(..)
         | Type::Host(_) => None,
+    }
+}
+
+/// The name of the witness of `view` an object of the runtime's holds.
+const fn view_witness(view: ViewTrait) -> &'static str {
+    match view {
+        ViewTrait::AsRef => "AsRef",
+        ViewTrait::Borrow => "Borrow",
+        ViewTrait::AsMut => "AsMut",
+        ViewTrait::BorrowMut => "BorrowMut",
     }
 }

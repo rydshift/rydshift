@@ -1,5 +1,7 @@
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::super::Witnessed;
 use crate::SwiftCodegen;
@@ -79,4 +81,24 @@ pub(super) enum RuntimeValueKind {
     Location,
     Waker,
     Context,
+}
+
+impl RuntimeValueKind {
+    /// The value of the runtime's `ty` is, where it is one.
+    pub(super) fn of(ty: &Type) -> Option<Self> {
+        let Type::Std(std_type, _) = ty else {
+            return None;
+        };
+        if *std_type == StdType::FmtArguments {
+            Some(Self::Arguments)
+        } else if *std_type == StdType::PanicLocation {
+            Some(Self::Location)
+        } else if *std_type == StdType::Waker {
+            Some(Self::Waker)
+        } else if *std_type == StdType::Context {
+            Some(Self::Context)
+        } else {
+            None
+        }
+    }
 }

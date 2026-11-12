@@ -25,11 +25,14 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // A gathering into an option or a result is `collection_function`'s, and what else is
+        // left is no function of a hash collection.
         let unsupported = |lowering: &Self| {
-            lowering.module.unsupported(
-                Some(span),
-                &format!("the standard library's `{function:?}`"),
-            )
+            lowering.module.error(
+                span,
+                format!("rydshift: `{function:?}` reached the functions of a hash collection"),
+            );
+            None
         };
         let mut values = self.operands(arguments.iter(), out)?;
         let owned =

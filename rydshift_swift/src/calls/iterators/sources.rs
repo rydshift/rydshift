@@ -1,5 +1,5 @@
 //! The functions that make an iterator of values: `once`, `empty`, `from_fn`, `successors`,
-//! `repeat` and `repeat_n`, each the runtime's.
+//! `repeat`, `repeat_n`, `once_with` and `repeat_with`, each the runtime's.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::std_item::StdTrait;
@@ -56,6 +56,12 @@ impl Lowering<'_, '_> {
             }
             IterFunction::FromFn => {
                 typed(self, Runtime::FromFn).map(|made| made.call(values.collect()))
+            }
+            IterFunction::OnceWith => {
+                typed(self, Runtime::OnceWith).map(|made| made.call(values.collect()))
+            }
+            IterFunction::RepeatWith => {
+                typed(self, Runtime::RepeatWith).map(|made| made.call(values.collect()))
             }
             IterFunction::Successors => {
                 typed(self, Runtime::Successors).map(|made| made.call(values.collect()))

@@ -1,7 +1,12 @@
 //! What generated code names of the `RydshiftMirror` runtime.
 
+mod conversion;
 pub(crate) mod island;
 mod names;
+mod reading;
+
+pub(crate) use conversion::Conversion;
+pub(crate) use reading::Reading;
 
 use crate::swift::{Argument, Expression, Literal, Thrown, Throws, Type};
 
@@ -35,6 +40,7 @@ pub(crate) enum Runtime {
     Cmp,
     CharIndices,
     CharTryFromError,
+    TryFromSliceError,
     Chars,
     CloneWitness,
     ClonedIter,
@@ -83,9 +89,14 @@ pub(crate) enum Runtime {
     MutRefIoWrite,
     BoxIoWrite,
     DynIoWrite,
+    DynFmtWrite,
     Formatter,
     Holds,
     FromFn,
+    OnceWith,
+    RepeatWith,
+    DecodeUtf16Error,
+    Utf8Chunk,
     FromUtf8Error,
     HashEntry,
     HashMap,
@@ -107,6 +118,11 @@ pub(crate) enum Runtime {
     IpAddr,
     Ipv4Addr,
     Ipv6Addr,
+    SocketAddr,
+    SocketAddrV4,
+    SocketAddrV6,
+    AddrParseError,
+    TryReserveError,
     Iter,
     IterDebug,
     IteratorWitness,
@@ -233,6 +249,8 @@ pub(crate) enum Runtime {
     Windows,
     Chunks,
     Cell,
+    OnceCell,
+    LazyCell,
     Rc,
     Ref,
     RefCell,
@@ -253,6 +271,16 @@ pub(crate) enum Runtime {
     StringIdentity,
     CharEscapeDebug,
     StrEscapeDebug,
+    CharEscape,
+    StrEscape,
+    EscapeAscii,
+    DynPartialEq,
+    DynPartialOrd,
+    DynDeref,
+    DynDerefMut,
+    DynIndex,
+    DynIndexMut,
+    DynAssign,
     VecGrowth,
     DebugStruct,
     DebugTuple,
@@ -266,11 +294,8 @@ pub(crate) enum Runtime {
     BorrowWitness,
     BorrowedThrough,
     CharFromByte,
-    BoxFromValue,
-    BoxSliceFromArray,
-    BoxStrFromStr,
-    OptionFromValue,
-    StringFromString,
+    Conversion(Conversion),
+    Reading(Reading),
     VecFromDeque,
     VecFromHeap,
     IoErrorFromKind,
@@ -305,13 +330,17 @@ pub(crate) enum Runtime {
     SteppedBack,
     SteppedBackExact,
     SteppedOwning,
-    StringFromStr,
     StringFromChar,
     StringIntoVec,
     StringTryFromVec,
     SumWitness,
     Fresh,
     DynAuto,
+    DynAsRef,
+    DynBorrow,
+    DynAsMut,
+    DynBorrowMut,
+    DynToString,
     DynDisplay,
     DynError,
     TryFromWitness,
@@ -321,6 +350,7 @@ pub(crate) enum Runtime {
     IntegerTryFrom,
     CharTryFrom,
     ToStringWitness,
+    TerminationWitness,
     Displayed,
     ToOwnedWitness,
     IndexWitness,
@@ -404,21 +434,6 @@ pub(crate) enum Runtime {
     AtomicOrdering,
     IoError,
     AccessError,
-}
-
-impl Runtime {
-    /// The declaration as a value: `RydshiftMirror.Io`.
-    pub(crate) fn value(self) -> Expression {
-        Expression::path(MODULE, &[self.as_str()])
-    }
-
-    /// The declaration as a type, with `arguments`.
-    pub(crate) fn ty(self, arguments: Vec<Type>) -> Type {
-        Type::Named {
-            path: vec![MODULE.to_owned(), self.as_str().to_owned()],
-            arguments,
-        }
-    }
 }
 
 /// What every function and closure of generated code throws: a panic.

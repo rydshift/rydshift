@@ -170,22 +170,15 @@ impl SwiftCodegen<'_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Host(_) => {
-                return self.unsupported(
-                    Some(span),
-                    "the standard library's `IntoIterator` of this type handed on as a witness",
+                // Every other type the standard library makes iterable is none the driver models.
+                self.error(
+                    span,
+                    "rydshift: the standard library's `IntoIterator` of a type the driver models none of",
                 );
+                return None;
             }
         };
         if self.has_glue(element, span)? {
-            if matches!(
-                ty,
-                Type::Std(StdType::Vec | StdType::VecDeque, _) | Type::Array { .. }
-            ) {
-                return Some(runtime_type(namespace, vec![swift(element)?]).member(
-                    "IntoIteratorDropping",
-                    vec![self.drop_glue_type(element, span)?],
-                ));
-            }
             return Some(runtime_type(namespace, vec![swift(element)?]).member(
                 "IntoIteratorDropping",
                 vec![self.drop_glue_type(element, span)?],
@@ -252,10 +245,12 @@ impl SwiftCodegen<'_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Host(_) => {
-                return self.unsupported(
-                    Some(span),
-                    "the standard library's `IntoIterator` of this type handed on as a witness",
+                // Every other type the standard library makes iterable is none the driver models.
+                self.error(
+                    span,
+                    "rydshift: the standard library's `IntoIterator` of a type the driver models none of",
                 );
+                return None;
             }
         };
         Some(namespace.member("IntoIteratorShared", Vec::new()))
@@ -303,10 +298,12 @@ impl SwiftCodegen<'_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Host(_) => {
-                return self.unsupported(
-                    Some(span),
-                    "the standard library's `IntoIterator` of this type handed on as a witness",
+                // Every other type the standard library makes iterable is none the driver models.
+                self.error(
+                    span,
+                    "rydshift: the standard library's `IntoIterator` of a type the driver models none of",
                 );
+                return None;
             }
         };
         Some(namespace.member("IntoIteratorMut", Vec::new()))

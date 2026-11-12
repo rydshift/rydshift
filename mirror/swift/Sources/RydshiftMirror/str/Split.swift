@@ -30,9 +30,12 @@ final class SplitPieces {
     let matcher: any Searcher
     var allowTrailingEmpty: Swift.Bool
     var finished = false
+    /// Whether the split was made to give a last empty piece, which names its Rust type.
+    let trailing: TrailingPiece
 
     init(_ matcher: any Searcher, _ trailing: TrailingPiece) {
         self.matcher = matcher
+        self.trailing = trailing
         end = matcher.haystack.bytes.count
         switch trailing {
         case .kept: allowTrailingEmpty = true
@@ -45,6 +48,7 @@ final class SplitPieces {
         start = original.start
         end = original.end
         matcher = try original.matcher.clone()
+        trailing = original.trailing
         allowTrailingEmpty = original.allowTrailingEmpty
         finished = original.finished
     }

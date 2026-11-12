@@ -49,25 +49,31 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Some(Type::Std(StdType::String, _)) => {
                 let item = super::iterators::iterable_item(&iterable.ty)?;
+                // A string extends by characters, text, strings, boxed text and `Cow`s of text.
                 let Some(method) = text_extension(&item) else {
-                    return self.module.unsupported(
-                        Some(span),
-                        "the standard library's `Extend` of this text item",
+                    self.module.error(
+                        span,
+                        "rydshift: the standard library's `Extend` of a string by what it has none of",
                     );
+                    return None;
                 };
                 Some(extended.member(method).call(vec![iterator]).tried())
             }
             Some(Type::Tuple(fields)) => {
+                // A tuple extends each field by the part of a tuple of as many parts.
                 let Type::Tuple(items) = super::iterators::iterable_item(&iterable.ty)? else {
-                    return self.module.unsupported(
-                        Some(span),
-                        "the standard library's `Extend` of this tuple item",
+                    self.module.error(
+                        span,
+                        "rydshift: the standard library's `Extend` of a tuple by what is no tuple",
                     );
+                    return None;
                 };
                 if fields.len() != items.len() {
-                    return self
-                        .module
-                        .unsupported(Some(span), "the standard library's `Extend` of this tuple");
+                    self.module.error(
+                        span,
+                        "rydshift: the standard library's `Extend` of a tuple by a tuple of other parts",
+                    );
+                    return None;
                 }
                 let witnesses = fields
                     .iter()
@@ -95,9 +101,16 @@ impl<'ir> Lowering<'ir, '_> {
                         .tried(),
                 )
             }
-            Some(_) | None => self
-                .module
-                .unsupported(Some(span), "the standard library's `Extend` of this type"),
+            // `()` extends by units, each of which it takes and drops.
+            Some(Type::Unit) => Some(iterator.member("collectUnit").call(Vec::new()).tried()),
+            // The standard library extends nothing else the driver models.
+            Some(_) | None => {
+                self.module.error(
+                    span,
+                    "rydshift: the standard library's `Extend` of a type it has none of",
+                );
+                None
+            }
         }
     }
 }
@@ -113,6 +126,21 @@ fn text_extension(item: &Type) -> Option<&'static str> {
         {
             "extendCows"
         }
-        _ => return None,
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_) => return None,
     })
 }

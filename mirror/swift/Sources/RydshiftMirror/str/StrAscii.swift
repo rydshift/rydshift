@@ -1,11 +1,4 @@
 extension Str {
-    /// `split_ascii_whitespace`: the pieces between runs of ASCII whitespace, none empty.
-    public func splitAsciiWhitespace() -> SplitWhitespace {
-        SplitWhitespace(split(.predicate({ (character: Unicode.Scalar) throws(Panic) -> Swift.Bool in
-            Char.isAsciiWhitespace(character)
-        })))
-    }
-
     /// `trim_ascii`: without the ASCII whitespace at either end.
     public func trimAscii() -> Str {
         trimAsciiStart().trimAsciiEnd()

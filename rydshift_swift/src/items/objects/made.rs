@@ -1,7 +1,8 @@
 //! A trait object made as a witness-generic conformer over a box, a place or a lent value.
 
-use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -332,24 +333,72 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
-    /// The proof of the impl of the supertrait `trait_id` that `proof`'s impl stands on.
-    pub(super) fn supertrait_proof<'proof>(
+    /// The proof of the impl of the supertrait `trait_id` that `proof`'s impl stands on: one the
+    /// impl's proof carries, or, of a bound, the bound's own, one step further up its supertraits.
+    pub(super) fn supertrait_proof(
         &self,
-        proof: &'proof Proof,
+        proof: &Proof,
         trait_id: TraitId,
         span: SpanId,
-    ) -> Option<&'proof Proof> {
-        let found = proof
+    ) -> Option<Proof> {
+        if let Some(found) = proof
             .supertraits
             .iter()
-            .find(|inherited| inherited.trait_ref.trait_id == trait_id);
-        if found.is_none() {
-            self.module.error(
-                span,
-                "rydshift: a trait object without the impl of a supertrait of its trait",
-            );
+            .find(|inherited| inherited.trait_ref.trait_id == trait_id)
+        {
+            return Some(found.clone());
         }
-        found
+        let stepped = |steps: &[TraitId]| {
+            steps
+                .iter()
+                .copied()
+                .chain(std::iter::once(trait_id))
+                .collect::<Vec<_>>()
+        };
+        let source = match &proof.source {
+            ProofSource::EnclosingBound { index, supertraits } => ProofSource::EnclosingBound {
+                index: *index,
+                supertraits: stepped(supertraits),
+            },
+            ProofSource::AssociatedTypeBound {
+                source,
+                associated,
+                bound_index,
+                supertraits,
+            } => ProofSource::AssociatedTypeBound {
+                source: source.clone(),
+                associated: associated.clone(),
+                bound_index: *bound_index,
+                supertraits: stepped(supertraits),
+            },
+            ProofSource::Vtable { supertraits } => ProofSource::Vtable {
+                supertraits: stepped(supertraits),
+            },
+            ProofSource::Local(_)
+            | ProofSource::Standard
+            | ProofSource::Builtin
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_)
+            | ProofSource::OpaqueZip
+            | ProofSource::HandedTypeIdentity(_) => {
+                self.module.error(
+                    span,
+                    "rydshift: a trait object without the impl of a supertrait of its trait",
+                );
+                return None;
+            }
+        };
+        let mut inherited = Proof::standard(
+            TraitRef {
+                trait_id,
+                self_ty: proof.trait_ref.self_ty.clone(),
+                arguments: Vec::new(),
+            },
+            Vec::new(),
+        );
+        inherited.source = source;
+        Some(inherited)
     }
 
     /// The closure of the vtable that formats the value `made` is over by the impl of
@@ -362,7 +411,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let inherited = self.supertrait_proof(proof, formatted.trait_id(), span)?;
-        let witness = self.module.witness_type(inherited, span)?;
+        let witness = self.module.witness_type(&inherited, span)?;
         Some(self.format_closure(witness, shared_receiver(made)))
     }
 

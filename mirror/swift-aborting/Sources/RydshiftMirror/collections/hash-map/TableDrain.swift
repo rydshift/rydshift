@@ -14,6 +14,8 @@ public final class TableDrain<Item>: Iter<Item> {
         self.forsaken = forsaken
     }
 
+    override var heldItems: [Item]? { Swift.Array(items[front...]) }
+
     override func nextImpl() -> Item? {
         guard front < items.count else { return nil }
         defer { front += 1 }

@@ -120,14 +120,6 @@ public enum FloatFromFloat<Source: BinaryFloatingPoint, Target: BinaryFloatingPo
     public static func from(_ value: Source) -> Target { Target(value) }
 }
 
-/// `From<&str> for String`: a copy of the text.
-public enum StringFromStr: FromWitness {
-    public typealias Value = RustString
-    public typealias Source = Str
-
-    public static func from(_ value: Str) -> RustString { RustString(value) }
-}
-
 extension Integer {
     /// `FromStr` of an integer: decimal digits.
     public enum FromStr: FromStrWitness {

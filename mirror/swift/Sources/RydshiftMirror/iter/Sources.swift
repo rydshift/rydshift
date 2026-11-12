@@ -14,6 +14,12 @@ public final class Elements<Item>: Iter<Item> {
     /// The buffer of the deque it gives up the elements of, where it is a deque's `IntoIter`,
     /// which a deque collected from it keeps; no vector collects in it.
     var dequeBuffer: VecBuffer?
+    /// Where the deque it was made of began in its buffer, which a deque collected from it keeps.
+    var dequeHead: Swift.UInt = 0
+    /// Where a deque's `Iter` or `IterMut` gives way from its first slice's iterator to its
+    /// second's, which `next` swaps to the back once the first runs out and `next_back` to the
+    /// front once the second does, as Rust's swaps them; a fold steps through both unswapped.
+    var dequeSplit: Swift.Int?
 
     public init(_ elements: ArraySlice<Item>, _ reading: Access) {
         self.elements = elements
@@ -46,16 +52,54 @@ public final class Elements<Item>: Iter<Item> {
 
     var left: Swift.UInt { Swift.UInt(back - front) }
 
+    override var heldItems: [Item]? { Swift.Array(elements[front..<back]) }
+
+    /// The deque's split, within what is left: a fold may have stepped past it from either end.
+    var dequeBoundary: Swift.Int? {
+        dequeSplit.map { (split: Swift.Int) in Swift.min(Swift.max(split, front), back) }
+    }
+
     override func nextImpl() throws(Panic) -> Item? {
+        if dequeBoundary == front { dequeSplit = back }
         guard front < back else { return nil }
         defer { front += 1 }
         return elements[front]
     }
 
     override func nextBackImpl() throws(Panic) -> Item? {
+        if dequeBoundary == back { dequeSplit = front }
         guard front < back else { return nil }
         back -= 1
         return elements[back]
+    }
+
+    override func tryFoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        var accumulated = initial
+        while front < back {
+            let item = elements[front]
+            front += 1
+            switch try folder(accumulated, item) {
+            case .proceed(let next): accumulated = next
+            case .stop(let stop): return .stop(stop)
+            }
+        }
+        return .proceed(accumulated)
+    }
+
+    override func tryRfoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        var accumulated = initial
+        while front < back {
+            back -= 1
+            switch try folder(accumulated, elements[back]) {
+            case .proceed(let next): accumulated = next
+            case .stop(let stop): return .stop(stop)
+            }
+        }
+        return .proceed(accumulated)
     }
 
     override func sizeHintImpl() throws(Panic) -> SizeHint { (left, left) }
@@ -69,8 +113,30 @@ public final class Elements<Item>: Iter<Item> {
         elements[front + Swift.Int(index)]
     }
 
-    /// `advance_by`: the elements passed over, which an owning one drops once it is past them.
+    /// `advance_by`: the elements passed over, which an owning one drops once it is past them. A
+    /// deque's passes over its first slice, swaps, then passes over the second.
     override func advanceByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+        if let boundary = dequeBoundary, count > Swift.UInt(boundary - front) {
+            let first = Swift.UInt(boundary - front)
+            _ = try passFront(first)
+            dequeSplit = back
+            return try passFront(count - first)
+        }
+        return try passFront(count)
+    }
+
+    override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+        if let boundary = dequeBoundary, count > Swift.UInt(back - boundary) {
+            let second = Swift.UInt(back - boundary)
+            _ = try passBack(second)
+            dequeSplit = front
+            return try passBack(count - second)
+        }
+        return try passBack(count)
+    }
+
+    /// Passes over as many as `count` from the front; what is left of `count`.
+    func passFront(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         let step = Swift.min(count, left)
         let passed = front..<(front + Swift.Int(step))
         front += Swift.Int(step)
@@ -78,7 +144,8 @@ public final class Elements<Item>: Iter<Item> {
         return count - step
     }
 
-    override func advanceBackByImpl(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
+    /// Passes over as many as `count` from the back; what is left of `count`.
+    func passBack(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         let step = Swift.min(count, left)
         let passed = (back - Swift.Int(step))..<back
         back -= Swift.Int(step)
@@ -392,6 +459,8 @@ public final class Listed<Item>: Iter<Item> {
         self.counted = counted
         back = items.count
     }
+
+    override var heldItems: [Item]? { Swift.Array(items[front..<back]) }
 
     override func nextImpl() throws(Panic) -> Item? {
         guard front < back else { return nil }

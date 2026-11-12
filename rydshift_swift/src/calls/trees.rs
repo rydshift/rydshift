@@ -73,11 +73,15 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let operation = method.operation;
         let ordered = Ordered::of(method.kind, self, span)?;
+        // The driver names only a method a tree or a heap has.
         let unsupported = |lowering: &Self| {
-            lowering.module.unsupported(
-                Some(span),
-                &format!("the standard library's `{operation:?}` of this collection"),
-            )
+            lowering.module.error(
+                span,
+                format!(
+                    "rydshift: `{operation:?}`, which no tree or heap has, reached their methods"
+                ),
+            );
+            None
         };
         let mut values = self.operands(arguments.iter(), out)?;
         let owned =
@@ -111,8 +115,22 @@ impl<'ir> Lowering<'ir, '_> {
                     .tried(),
             );
         }
+        let parts = if let Some(Type::Std(_, parts)) = arguments
+            .first()
+            .map(|receiver| receiver.ty.peel_references())
+        {
+            parts.as_slice()
+        } else {
+            &[]
+        };
+        let objects = ordered == Ordered::Map && parts.get(1).is_some_and(changed_in_place);
         if operation == CollectionOperation::Range && ordered != Ordered::Heap {
-            return self.tree_range(values, call, arguments, output, span, out);
+            return self.tree_range("range", values, call, arguments, output, span, out);
+        }
+        // A `&mut` of a value that is an object is the object.
+        if operation == CollectionOperation::RangeMut && ordered == Ordered::Map {
+            let method = if objects { "range" } else { "rangeMut" };
+            return self.tree_range(method, values, call, arguments, output, span, out);
         }
         let mut values = values.into_iter();
         let Some(receiver) = values.next() else {
@@ -122,14 +140,6 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let parts = match arguments
-            .first()
-            .map(|receiver| receiver.ty.peel_references())
-        {
-            Some(Type::Std(_, parts)) => parts.as_slice(),
-            Some(_) | None => &[],
-        };
-        let objects = ordered == Ordered::Map && parts.get(1).is_some_and(changed_in_place);
         // The drop of a heap's values, where they have glue, which the method is handed last.
         let element_drop = |lowering: &Self| -> Option<Vec<SwiftExpression>> {
             match parts.first() {
@@ -313,6 +323,12 @@ impl<'ir> Lowering<'ir, '_> {
             (Ordered::Heap, CollectionOperation::ReserveExact) => {
                 called("reserveExact", values.collect()).tried()
             }
+            (Ordered::Heap, CollectionOperation::TryReserve) => {
+                called("tryReserve", values.collect())
+            }
+            (Ordered::Heap, CollectionOperation::TryReserveExact) => {
+                called("tryReserveExact", values.collect())
+            }
             (Ordered::Heap, CollectionOperation::ShrinkTo) => called("shrinkTo", values.collect()),
             (Ordered::Heap, CollectionOperation::ShrinkToFit) => called("shrinkToFit", Vec::new()),
             (
@@ -324,6 +340,8 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::Capacity
                 | CollectionOperation::Reserve
                 | CollectionOperation::ReserveExact
+                | CollectionOperation::TryReserve
+                | CollectionOperation::TryReserveExact
                 | CollectionOperation::ShrinkTo
                 | CollectionOperation::ShrinkToFit
                 | CollectionOperation::Hasher
@@ -340,6 +358,23 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::RotateLeft
                 | CollectionOperation::RotateRight
                 | CollectionOperation::Truncate
+                | CollectionOperation::AsSlices
+                | CollectionOperation::AsMutSlices
+                | CollectionOperation::Swap
+                | CollectionOperation::SwapRemoveFront
+                | CollectionOperation::SwapRemoveBack
+                | CollectionOperation::FrontMut
+                | CollectionOperation::BackMut
+                | CollectionOperation::RangeMut
+                | CollectionOperation::RetainMut
+                | CollectionOperation::Resize
+                | CollectionOperation::ResizeWith
+                | CollectionOperation::BinarySearch
+                | CollectionOperation::BinarySearchBy
+                | CollectionOperation::BinarySearchByKey
+                | CollectionOperation::PartitionPoint
+                | CollectionOperation::PopFrontIf
+                | CollectionOperation::PopBackIf
                 | CollectionOperation::MakeContiguous
                 | CollectionOperation::Insert
                 | CollectionOperation::Get

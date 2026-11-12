@@ -53,15 +53,34 @@ extension Box {
         }
     }
 
-    /// `FromIterator<&str>` of `Box<str>`: text gathered as a string, then boxed as its text.
-    public enum FromStrs: FromIteratorWitness where T == Str {
+    /// `FromIterator` of `Box<str>`: text gathered as a string by `Gathering`, then boxed as its
+    /// text.
+    public enum FromText<Gathering: FromIteratorWitness>: FromIteratorWitness
+        where T == Str, Gathering.Value == RustString
+    {
         public typealias Value = Box<Str>
-        public typealias A = Str
+        public typealias A = Gathering.A
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(
             _ iterable: I, _ witness0: Witness0.Type
-        ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == Str {
-            Box(try RustString.FromStrs.fromIter(iterable, witness0).str)
+        ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
+            Box(try Gathering.fromIter(iterable, witness0).str)
+        }
+    }
+}
+
+extension Cow {
+    /// `FromIterator` of `Cow<str>`: text gathered as a string by `Gathering`, held owned.
+    public enum FromText<Gathering: FromIteratorWitness>: FromIteratorWitness
+        where B == Str, O == RustString, Gathering.Value == RustString
+    {
+        public typealias Value = Cow<Str, RustString>
+        public typealias A = Gathering.A
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(
+            _ iterable: I, _ witness0: Witness0.Type
+        ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
+            .Owned(try Gathering.fromIter(iterable, witness0))
         }
     }
 }
@@ -211,6 +230,18 @@ extension RustString {
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
             throws(Panic) -> RustString where Witness0.Value == I, Witness0.Item == RustString
+        {
+            try madeIterator(iterable, witness0).collectString()
+        }
+    }
+
+    /// `FromIterator<Cow<str>>` of `String`.
+    public enum FromCows: FromIteratorWitness {
+        public typealias Value = RustString
+        public typealias A = Cow<Str, RustString>
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+            throws(Panic) -> RustString where Witness0.Value == I, Witness0.Item == Cow<Str, RustString>
         {
             try madeIterator(iterable, witness0).collectString()
         }

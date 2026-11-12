@@ -77,6 +77,9 @@ pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
             | StdTrait::Hasher
             | StdTrait::FmtWrite
             | StdTrait::IoWrite
+            | StdTrait::IoRead
+            | StdTrait::BufRead
+            | StdTrait::Seek
             | StdTrait::BuildHasher
             | StdTrait::Default
             | StdTrait::StructuralPartialEq
@@ -126,7 +129,8 @@ pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
             | StdTrait::Product
             | StdTrait::Extend
             | StdTrait::RangeBounds
-            | StdTrait::AtomicPrimitive,
+            | StdTrait::AtomicPrimitive
+            | StdTrait::Termination,
         )
         | TraitId::User(_) => false,
     }

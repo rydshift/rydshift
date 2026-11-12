@@ -16,7 +16,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(super) fn repeat(
         &mut self,
         value: &'ir Expression,
-        length: &ArrayLength,
+        length: &'ir ArrayLength,
         each: RepeatedValue,
         span: SpanId,
         out: &mut Vec<Statement>,
@@ -33,6 +33,9 @@ impl<'ir> Lowering<'ir, '_> {
             // A const parameter's `usize`, which Swift counts elements in an `Int` of.
             ArrayLength::Parameter(id) => SwiftExpression::TypeName(int.clone())
                 .call(vec![self.module.const_value(id, span)?]),
+            // A length generic code computes is computed where the array is made.
+            ArrayLength::Computed(computed) => SwiftExpression::TypeName(int.clone())
+                .call(vec![self.value(&computed.expression, out)?]),
         };
         let element = self.ty(&value.ty, span)?;
         match each {

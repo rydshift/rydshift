@@ -87,6 +87,16 @@ enum Held {
     IoError,
     /// The pattern a split searches by, a closure that may own values, which its searcher holds.
     Pattern,
+    /// A cell written once: its value, where it holds one.
+    Once,
+    /// A lazy cell: its value, or the closure it has not run, which it drops itself.
+    Lazy,
+    /// A struct of these fields, each of the next of its type arguments: a cursor, `Take` and
+    /// `Chain`.
+    Fields(&'static [&'static str]),
+    /// A buffered writer, which flushes what it buffers as it drops unless its writer panicked,
+    /// then drops the writer it wraps at this path of fields.
+    Flushes(&'static [&'static str]),
 }
 
 impl Held {
@@ -114,6 +124,13 @@ impl Held {
             StdType::Box => Held::Boxed,
             StdType::Pin | StdType::UnsafeCell => Held::Pinned,
             StdType::Cell | StdType::RefCell | StdType::Mutex | StdType::RwLock => Held::Contents,
+            StdType::OnceCell | StdType::OnceLock => Held::Once,
+            StdType::LazyCell | StdType::LazyLock => Held::Lazy,
+            StdType::Cursor | StdType::IoTake | StdType::BufReader => Held::Fields(&["inner"]),
+            StdType::IntoInnerError => Held::Fields(&["writer"]),
+            StdType::BufWriter => Held::Flushes(&["inner"]),
+            StdType::LineWriter => Held::Flushes(&["inner", "inner"]),
+            StdType::IoChain => Held::Fields(&["first", "second"]),
             StdType::PoisonError => Held::Poisoned,
             StdType::HashMap | StdType::HashSet => Held::Table,
             StdType::TryLockError => Held::TryLocked,
@@ -146,6 +163,12 @@ impl Held {
             | StdType::IpAddr
             | StdType::Ipv4Addr
             | StdType::Ipv6Addr
+            | StdType::SocketAddr
+            | StdType::SocketAddrV4
+            | StdType::SocketAddrV6
+            | StdType::AddrParseError
+            | StdType::TryReserveError
+            | StdType::WriterPanicked
             | StdType::Stdout
             | StdType::Stderr
             | StdType::SliceIter
@@ -169,10 +192,13 @@ impl Held {
             | StdType::TryFromIntError
             | StdType::TryFromCharError
             | StdType::CharTryFromError
+            | StdType::TryFromSliceError
             | StdType::Duration
             | StdType::ParseFloatError
             | StdType::ParseBoolError
             | StdType::ParseCharError
+            | StdType::DecodeUtf16Error
+            | StdType::Utf8Chunk
             | StdType::FpCategory
             | StdType::Ordering
             | StdType::Alignment
@@ -223,7 +249,11 @@ impl Held {
             | StdType::IoErrorKind
             | StdType::AccessError
             | StdType::PanicHookInfo
-            | StdType::PanicLocation => Held::Borrowed,
+            | StdType::PanicLocation
+            | StdType::SeekFrom
+            | StdType::IoEmpty
+            | StdType::IoRepeat
+            | StdType::IoSink => Held::Borrowed,
             StdType::IoError => Held::IoError,
         }
     }
@@ -245,11 +275,14 @@ impl SwiftCodegen<'_> {
             | Held::Wrapped
             | Held::Variants(_)
             | Held::Span(_)
+            | Held::Fields(_)
             | Held::Ready
             | Held::Payload
             | Held::Cases
             | Held::Pinned
             | Held::Contents
+            | Held::Once
+            | Held::Lazy
             | Held::Table
             | Held::Poisoned
             | Held::TryLocked => self.parts_glue(arguments, visiting),
@@ -258,7 +291,9 @@ impl SwiftCodegen<'_> {
             Held::Channel => Glue::Runs.and(self.parts_glue(arguments, visiting)),
             // An `Rc` of a slice owns its elements as a box of one does.
             Held::Counted | Held::Weak => Glue::Runs.and(self.owned_glue(arguments, visiting)),
-            Held::Guard | Held::Joined => Glue::Runs.and(self.parts_glue(arguments, visiting)),
+            Held::Guard | Held::Joined | Held::Flushes(_) => {
+                Glue::Runs.and(self.parts_glue(arguments, visiting))
+            }
             Held::Sifting => Glue::Runs,
             Held::IoError | Held::Spliced => Glue::Runs,
             Held::Pattern => self.parts_glue(arguments, visiting),
@@ -336,6 +371,24 @@ impl SwiftCodegen<'_> {
                 }
                 None => Vec::new(),
             },
+            Held::Fields(fields) => {
+                let mut drops = Vec::new();
+                for (field, held) in fields.iter().zip(arguments) {
+                    drops.push(self.drop_value(held, value.clone().member(field), span)?);
+                }
+                drop_each(drops)
+            }
+            // What is buffered flushed through the writer, then the writer dropped.
+            Held::Flushes(path) => {
+                let writer = path.iter().fold(value.clone(), |held, field| held.member(field));
+                let mut drops = vec![Statement::Expression(
+                    value.member("flushOnDrop").call(Vec::new()).tried(),
+                )];
+                if let Some(inner) = first {
+                    drops.extend(self.drop_value(inner, writer, span)?);
+                }
+                drops
+            }
             Held::Ready => match first {
                 Some(payload) => vec![Statement::IfCase {
                     case: "ready".to_owned(),
@@ -398,6 +451,26 @@ impl SwiftCodegen<'_> {
                 None => Vec::new(),
             },
             Held::Contents => self.cell_drop(first, value, span)?,
+            Held::Once => match first {
+                Some(held) if self.has_glue(held, span)? => vec![Statement::Expression(
+                    value
+                        .member("drop")
+                        .call(vec![self.dropping_closure(held, span)?])
+                        .tried(),
+                )],
+                Some(_) | None => Vec::new(),
+            },
+            Held::Lazy => {
+                let dropping = match first {
+                    Some(held) if self.has_glue(held, span)? => {
+                        self.dropping_closure(held, span)?
+                    }
+                    Some(_) | None => Expression::Name("nil".to_owned()),
+                };
+                vec![Statement::Expression(
+                    value.member("drop").call(vec![dropping]).tried(),
+                )]
+            }
             Held::Table => self.table_drop(arguments, value, span)?,
             Held::Poisoned => self.poison_drop(first, value, span)?,
             Held::TryLocked => self.try_lock_drop(arguments, value, span)?,

@@ -55,7 +55,7 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(try converted("é" as Unicode.Scalar, IntegerFromChar<UInt32>.self) == 0xE9)
     #expect(try converted(65, CharFromByte.self) == "A")
     #expect(try converted(200, FloatFromInteger<UInt8, Double>.self) == 200)
-    #expect(try converted(Str("text"), StringFromStr.self).str == Str("text"))
+    #expect(try converted(Str("text"), StringOfText<ReadStr>.self).str == Str("text"))
     #expect(try Reflexive<Int32>.from(9) == 9)
     #expect(try IntoByFrom<IntegerFrom<UInt8, UInt32>>.into(7) == 7)
 }

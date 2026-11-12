@@ -121,6 +121,8 @@ public enum VecDequeWrite: IoWriteWitness {
     public static func writeAll(_ writer: MutRef<Value>, _ bytes: ArraySlice<UInt8>) throws(Panic)
         -> RustResult<(), IoError>
     {
+        // `Extend<&u8>` of a slice's iterator: room for every byte at once, then each pushed.
+        try writer.value.reserve(Swift.UInt(bytes.count))
         for byte in bytes { try writer.value.pushBack(byte) }
         return .ok(())
     }

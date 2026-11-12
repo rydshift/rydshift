@@ -12,6 +12,8 @@ public final class TreeIntoIter<Item>: Iter<Item> {
         back = items.count
     }
 
+    override var heldItems: [Item]? { Swift.Array(items[front..<back]) }
+
     override func nextImpl() throws(Panic) -> Item? {
         guard front < back else { return nil }
         defer { front += 1 }

@@ -18,11 +18,11 @@ use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation, Requirement,
     Type as SwiftType,
 };
-use crate::types::{runtime_future_output, substituted, yielded};
 use crate::witnesses::associated::associated_drop;
 
 mod associated;
 mod defaults;
+mod given;
 mod known;
 mod standard;
 mod supertraits;
@@ -368,116 +368,5 @@ impl SwiftCodegen<'_> {
         }
         let given = self.given_type(proof, associated, span)?;
         self.drop_glue_type(&given, span)
-    }
-
-    /// The type of what the impl `proof` selects gives as `associated`: the type its impl of the
-    /// crate's names, or what the standard library's gives.
-    pub(crate) fn given_type(
-        &self,
-        proof: &Proof,
-        associated: StdAssociatedType,
-        span: SpanId,
-    ) -> Option<Type> {
-        match &proof.source {
-            ProofSource::Local(implementation) => {
-                let Some(implementation) = self.context.index.implementation(*implementation)
-                else {
-                    self.error(span, "rydshift: a trait impl the crate does not have");
-                    return None;
-                };
-                let Some(value) = implementation
-                    .associated_types
-                    .iter()
-                    .find(|value| value.id == AssociatedTypeId::Std(associated))
-                else {
-                    self.error(
-                        span,
-                        "rydshift: a trait impl without an associated type its trait declares",
-                    );
-                    return None;
-                };
-                Some(substituted(
-                    &value.ty,
-                    &implementation.generics.params,
-                    &proof.type_arguments,
-                ))
-            }
-            // What an impl of `IntoIterator` makes is the iterator its proof is handed, which
-            // gives its items.
-            ProofSource::Standard | ProofSource::Builtin
-                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator) =>
-            {
-                let Some(made) = made_iterator(proof) else {
-                    self.error(
-                        span,
-                        "rydshift: an `IntoIterator` proof without the proof of what it makes",
-                    );
-                    return None;
-                };
-                match associated {
-                    StdAssociatedType::IntoIter => Some(made.trait_ref.self_ty.clone()),
-                    StdAssociatedType::Item => self.given_type(made, StdAssociatedType::Item, span),
-                    StdAssociatedType::Output
-                    | StdAssociatedType::Target
-                    | StdAssociatedType::Err
-                    | StdAssociatedType::Error
-                    | StdAssociatedType::Hasher
-                    | StdAssociatedType::Residual
-                    | StdAssociatedType::Owned => {
-                        self.error(
-                            span,
-                            "rydshift: IntoIterator drop analysis requested an unrelated associated type",
-                        );
-                        None
-                    }
-                }
-            }
-            ProofSource::Standard | ProofSource::Builtin => {
-                let known =
-                    self.standard_given_type(proof, associated)
-                        .or_else(|| match associated {
-                            StdAssociatedType::Output => {
-                                runtime_future_output(&proof.trait_ref.self_ty).cloned()
-                            }
-                            StdAssociatedType::Item => yielded(&proof.trait_ref.self_ty),
-                            StdAssociatedType::Hasher
-                                if proof.trait_ref.trait_id
-                                    == TraitId::Std(StdTrait::BuildHasher) =>
-                            {
-                                self.known_projection(&projection(&proof.trait_ref, associated))
-                            }
-                            StdAssociatedType::Target
-                            | StdAssociatedType::IntoIter
-                            | StdAssociatedType::Err
-                            | StdAssociatedType::Error
-                            | StdAssociatedType::Hasher
-                            | StdAssociatedType::Residual
-                            | StdAssociatedType::Owned => None,
-                        });
-                let Some(known) = known else {
-                    self.error(
-                        span,
-                        "rydshift: a standard projected drop proof does not reveal its associated type",
-                    );
-                    return None;
-                };
-                Some(known)
-            }
-            // A bound this code is handed: what it gives, which the function it was handed drops.
-            ProofSource::EnclosingBound { .. } => Some(projection(&proof.trait_ref, associated)),
-            ProofSource::AssociatedTypeBound { .. }
-            | ProofSource::Vtable { .. }
-            | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_)
-            | ProofSource::TypeIdentity(_)
-            | ProofSource::OpaqueZip
-            | ProofSource::HandedTypeIdentity(_) => {
-                self.error(
-                    span,
-                    "rydshift: projected drop analysis received a proof source without an associated type",
-                );
-                None
-            }
-        }
     }
 }

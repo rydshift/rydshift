@@ -102,7 +102,6 @@ impl Expression {
         Expression::Member(Box::new(self), member.to_owned())
     }
 
-    /// A call of `self` with `arguments`, none of them labelled.
     /// A call of `self` with `arguments`, each labelled or not.
     pub fn call_with(self, arguments: Vec<Argument>) -> Expression {
         Expression::Call {
@@ -111,6 +110,7 @@ impl Expression {
         }
     }
 
+    /// A call of `self` with `arguments`, none of them labelled.
     pub fn call(self, arguments: Vec<Expression>) -> Expression {
         Expression::Call {
             callee: Box::new(self),

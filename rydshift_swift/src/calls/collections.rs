@@ -4,9 +4,9 @@
 use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -98,6 +98,33 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // `FromIterator` of an option or a result of a collection, called as a function, gathers
+        // as `collect` into one does.
+        if let CollectionFunction::CollectOption(_) | CollectionFunction::CollectResult(_) =
+            function
+        {
+            let mut values = self.operands(arguments.iter(), out)?.into_iter();
+            let (Some(receiver), Some(iterable)) = (values.next(), arguments.first()) else {
+                self.module
+                    .error(span, "rydshift: a collection gathered of no iterable");
+                return None;
+            };
+            let iterator = self.iterator_of(receiver, &iterable.ty, &call.proofs, span)?;
+            let (stops, collection) = super::iterators::collect::Stops::of(output);
+            let payload = match super::iterators::receivers::iterable_item(&iterable.ty) {
+                Some(Type::Std(StdType::Option | StdType::Result, parts)) => parts.first().cloned(),
+                Some(_) | None => None,
+            };
+            return self.gathered_into(
+                iterator,
+                stops,
+                collection,
+                payload.as_ref(),
+                &call.proofs,
+                call.layouts,
+                span,
+            );
+        }
         match function_kind(function) {
             Some(CollectionKind::HashMap | CollectionKind::HashSet) => {
                 self.hashed_function(function, call, arguments, output, span, out)
@@ -142,15 +169,19 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 Some(SwiftExpression::TypeName(self.ty(output, span)?).call(values))
             }
-            None => self.module.unsupported(
-                Some(span),
-                &format!("the standard library's `{function:?}`"),
-            ),
+            // Every other function is of a collection.
+            None => {
+                self.module.error(
+                    span,
+                    "rydshift: a function of a collection of no collection",
+                );
+                None
+            }
         }
     }
 
     /// The witness of each of `traits`, in their order, among what a collection is handed.
-    pub(super) fn handed_witnesses(
+    pub(crate) fn handed_witnesses(
         &self,
         proofs: &[Proof],
         traits: &[StdTrait],
@@ -184,9 +215,11 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let Some(kind) = CollectionKind::of(output) else {
-            return self
-                .module
-                .unsupported(Some(span), "gathering an iterator into this type");
+            self.module.error(
+                span,
+                "rydshift: a collection of `std::collections` gathered into another type",
+            );
+            return None;
         };
         let made = SwiftExpression::TypeName(self.ty(output, span)?);
         let metatypes =

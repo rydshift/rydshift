@@ -2,6 +2,26 @@
 /// The standard library's impls of `Cow`, each handed the `ToOwned` of what it borrows: all but
 /// `Clone`, `Debug`, `Display` and `Default` are those of what it dereferences to.
 extension Cow {
+    /// What it borrows, or by `Owning` a borrow of what it owns.
+    public enum Deref<Owning: ToOwnedWitness>: DerefWitness where Owning.Value == B, Owning.Owned == O {
+        public typealias Value = Cow<B, O>
+        public typealias Target = B
+
+        public static func deref(_ value: Cow<B, O>) -> B { value.deref(Owning.self) }
+    }
+
+    /// `AsRef<B>` and `Borrow<B>`: what it dereferences to.
+    public enum Viewed<Owning: ToOwnedWitness>: AsRefWitness, BorrowWitness
+    where Owning.Value == B, Owning.Owned == O {
+        public typealias Value = Cow<B, O>
+        public typealias Target = B
+        public typealias Borrowed = B
+
+        public static func asRef(_ value: Cow<B, O>) -> B { value.deref(Owning.self) }
+
+        public static func borrow(_ value: Cow<B, O>) -> B { value.deref(Owning.self) }
+    }
+
     /// A borrow stays the borrow; what it owns is `to_owned` of its borrow.
     public enum Clone<Owning: ToOwnedWitness>: CloneWitness where Owning.Value == B, Owning.Owned == O {
         public typealias Value = Cow<B, O>

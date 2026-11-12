@@ -165,6 +165,17 @@ public final class BTreeMap<K, V> {
         foundBorrowed(key, borrowing, ordered) != nil
     }
 
+    /// `Index` by a key the map's keys borrow as, which there must be.
+    public func indexBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ key: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type, at location: Location
+    ) -> V
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        guard let kv = foundBorrowed(key, borrowing, ordered) else {
+            Panics.raise("no entry found for key", at: location)
+        }
+        return kv.value
+    }
+
     public func index(_ key: K, at location: Location) -> V {
         guard let kv = found(key) else {
             Panics.raise("no entry found for key", at: location)
@@ -298,6 +309,22 @@ public final class BTreeMap<K, V> {
         ranged(start, end, .map, ordered, comparing, searching, borrowing)
     }
 
+    /// `range_mut`: the same pairs, each value lent mutably.
+    public func rangeMut<
+        Q, Ordered: PartialOrdWitness, Comparing: PartialEqWitness,
+        Searching: OrdWitness, Borrowing: BorrowWitness
+    >(
+        _ start: Bound<Q>, _ end: Bound<Q>, _ ordered: Ordered.Type, _ comparing: Comparing.Type,
+        _ searching: Searching.Type, _ borrowing: Borrowing.Type
+    ) -> Listed<(K, MutRef<V>)>
+    where
+        Ordered.Value == Q, Ordered.Other == Q, Comparing.Value == Q, Comparing.Other == Q,
+        Searching.Value == Q, Borrowing.Value == K, Borrowing.Borrowed == Q
+    {
+        let handles = rangedHandles(start, end, .map, ordered, comparing, searching, borrowing)
+        return Listed(handles.map { (kv: TreeHandle<K, V>) in (kv.key, BTreeMap.place(kv)) }, counted: false)
+    }
+
     /// `range` of the map, or of the set it holds the elements of, whose name a panic says, at
     /// the sites Rust's search panics at for each.
     func ranged<
@@ -311,8 +338,24 @@ public final class BTreeMap<K, V> {
         Ordered.Value == Q, Ordered.Other == Q, Comparing.Value == Q, Comparing.Other == Q,
         Searching.Value == Q, Borrowing.Value == K, Borrowing.Borrowed == Q
     {
+        let handles = rangedHandles(start, end, collection, ordered, comparing, searching, borrowing)
+        return Listed(handles.map { (kv: TreeHandle<K, V>) in (kv.key, kv.value) }, counted: false)
+    }
+
+    /// The pairs in the bounds, where they are in the tree.
+    func rangedHandles<
+        Q, Ordered: PartialOrdWitness, Comparing: PartialEqWitness,
+        Searching: OrdWitness, Borrowing: BorrowWitness
+    >(
+        _ start: Bound<Q>, _ end: Bound<Q>, _ collection: RangedCollection, _ ordered: Ordered.Type,
+        _ comparing: Comparing.Type, _ searching: Searching.Type, _ borrowing: Borrowing.Type
+    ) -> [TreeHandle<K, V>]
+    where
+        Ordered.Value == Q, Ordered.Other == Q, Comparing.Value == Q, Comparing.Other == Q,
+        Searching.Value == Q, Borrowing.Value == K, Borrowing.Borrowed == Q
+    {
         // A map that has never held a pair has no tree, and its range checks nothing.
-        guard let tree = root else { return Listed([], counted: false) }
+        guard let tree = root else { return [] }
         if case .Excluded(let low) = start, case .Excluded(let high) = end,
             Comparing.eq(low, high, at: StdLocations.current.collections.btreeRangeEqualCompare)
         {
@@ -332,9 +375,9 @@ public final class BTreeMap<K, V> {
         }
         guard let edges = tree.leafEdgesSpanning(
             BTreeMap.searchBound(start), BTreeMap.searchBound(end), compareBound)
-        else { return Listed([], counted: false) }
+        else { return [] }
         let (front, back) = edges
-        return Listed(BTreeMap.between(front, back).map { (kv: TreeHandle<K, V>) in (kv.key, kv.value) }, counted: false)
+        return BTreeMap.between(front, back)
     }
 
     static func endKey<Q>(_ bound: Bound<Q>) -> Q? {

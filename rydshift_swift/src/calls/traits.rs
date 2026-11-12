@@ -1,7 +1,7 @@
 //! Methods of the standard library's traits, called by name: `Index::index`, `From::from`,
 //! `ToString::to_string` and their kin, by the impl their proof selects.
 
-use rydshift_ir::call::{Call, Proof, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId};
+use rydshift_ir::call::{Call, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::fmt::Written;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -9,14 +9,14 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 mod conversions;
+mod parsed;
 
 use super::indexing::Access;
 use crate::body::Lowering;
 use crate::items::names::method_name;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
-use crate::types::mutable_reference_is_object;
-use crate::witnesses::calls::handed;
+use crate::types::{changed_in_place, mutable_reference_is_object};
 use rydshift_ir::located::handed_location;
 
 /// Whether `ty`, a type behind any references, is text: a `str` or a `String`.
@@ -67,9 +67,23 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 if method.method == StdTraitMethodName::IndexMut {
+                    // A trait object lends through its own witness, by the impl its vtable holds.
+                    if let Some(proof) = call.proofs.first()
+                        && matches!(proof.source, ProofSource::Vtable { .. })
+                    {
+                        return self.object_index_mut(base, index, handed_location(call), proof, span, out);
+                    }
                     return self.index_mut(base, index, handed_location(call), span, out);
                 }
-                self.indexed(base, index, Access::Read, handed_location(call), span, out)
+                self.indexed(
+                    base,
+                    index,
+                    Access::Read,
+                    handed_location(call),
+                    call.proofs.first(),
+                    span,
+                    out,
+                )
             }
             StdTraitMethodName::From
             | StdTraitMethodName::Into
@@ -211,6 +225,10 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             }
             StdTraitMethodName::Format(_) => self.formatted(call, arguments, span, out),
+            // What reads through its witness went through `witnessed_call`: the rest are adapters.
+            StdTraitMethodName::IoRead(_) | StdTraitMethodName::BufRead(_) => {
+                self.read_adapter(method.method, call, arguments, span, out)
+            }
             StdTraitMethodName::Write(written) => {
                 let mut values = self.operands(arguments.iter(), out)?.into_iter();
                 let (Some(writer), Some(value)) = (values.next(), values.next()) else {
@@ -280,6 +298,25 @@ impl<'ir> Lowering<'ir, '_> {
                     Some(held) if mutable_reference_is_object(held) => guard.member("value"),
                     Some(_) | None => guard.member("place"),
                 })
+            }
+            // A lazy cell derefs to the value it makes the first time.
+            StdTraitMethodName::Deref
+                if matches!(
+                    self_type,
+                    Some(Type::Std(StdType::LazyCell | StdType::LazyLock, _))
+                ) =>
+            {
+                Some(self.one(arguments, span, out)?.member("force").call(Vec::new()).tried())
+            }
+            StdTraitMethodName::DerefMut
+                if let Some(Type::Std(StdType::LazyCell | StdType::LazyLock, held)) = self_type =>
+            {
+                let name = if held.first().is_some_and(changed_in_place) {
+                    "forceMutObject"
+                } else {
+                    "forceMut"
+                };
+                Some(self.one(arguments, span, out)?.member(name).call(Vec::new()).tried())
             }
             // A `Cow` derefs to what it borrows, or to a borrow of what it owns.
             StdTraitMethodName::Deref if matches!(self_type, Some(Type::Std(StdType::Cow, _))) => {
@@ -418,13 +455,16 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend
-            | StdTraitMethodName::IoWrite(_) => self.module.unsupported(
-                Some(span),
-                &format!(
-                    "the standard library's `{:?}::{:?}`",
-                    method.trait_id, method.method
-                ),
-            ),
+            // Each of these is lowered by the family of what it is called on, or through its
+            // witness, before this match.
+            | StdTraitMethodName::IoWrite(_)
+            | StdTraitMethodName::Seek(_) => {
+                self.module.error(
+                    span,
+                    "rydshift: a method of a trait of the standard library's its family did not lower",
+                );
+                None
+            }
             // `witnessed_call` handles every valid `Any::type_id` before this match. rustc
             // always selects its `Any` impl, so reaching here means the IR lost that proof.
             StdTraitMethodName::TypeId => {
@@ -441,29 +481,14 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 None
             }
+            StdTraitMethodName::Report => {
+                self.module.error(
+                    span,
+                    "rydshift: a `Termination::report` call bypassed witness dispatch",
+                );
+                None
+            }
         }
     }
 
-    /// `text` parsed as `target` by its `FromStr`, whose impl `proofs` holds first: through its
-    /// witness where a bound hands it in or the crate writes it, and as `str::parse` parses a
-    /// type of the standard library's otherwise.
-    pub(crate) fn parsed_by(
-        &self,
-        text: SwiftExpression,
-        target: Option<&Type>,
-        proofs: &[Proof],
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        if let Some(proof) = proofs.first()
-            && handed(proof)
-        {
-            return Some(
-                self.witness(proof, span)?
-                    .member("fromStr")
-                    .call(vec![text])
-                    .tried(),
-            );
-        }
-        self.parsed(text, target, span)
-    }
 }

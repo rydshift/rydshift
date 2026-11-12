@@ -48,6 +48,7 @@ pub(crate) fn supertrait_bounds(trait_id: TraitId) -> &'static [TraitId] {
         }
         TraitId::Std(StdTrait::DerefMut) => &[TraitId::Std(StdTrait::Deref)],
         TraitId::Std(StdTrait::IndexMut) => &[TraitId::Std(StdTrait::Index)],
+        TraitId::Std(StdTrait::BufRead) => &[TraitId::Std(StdTrait::IoRead)],
         TraitId::Std(StdTrait::Error) => &[
             TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)),
             TraitId::Std(StdTrait::Fmt(FmtTrait::Display)),

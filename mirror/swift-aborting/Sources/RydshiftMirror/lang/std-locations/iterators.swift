@@ -53,6 +53,10 @@ public struct IteratorsLocations: Sendable {
     public let repeatClone: Location
     public let successorsClone: Location
     public let fromFnClone: Location
+    public let repeatWithClone: Location
+    public let chunkByClone: Location
+    public let sliceSplitClone: Location
+    public let sliceSplitInclusiveClone: Location
     public let repeatNInnerCloneElement: Location
     public let scanClone: Location
     public let scanCloneState: Location
@@ -153,6 +157,10 @@ public struct IteratorsLocations: Sendable {
         repeatClone: Location,
         successorsClone: Location,
         fromFnClone: Location,
+        repeatWithClone: Location,
+        chunkByClone: Location,
+        sliceSplitClone: Location,
+        sliceSplitInclusiveClone: Location,
         repeatNInnerCloneElement: Location,
         scanClone: Location,
         scanCloneState: Location,
@@ -252,6 +260,10 @@ public struct IteratorsLocations: Sendable {
         self.repeatClone = repeatClone
         self.successorsClone = successorsClone
         self.fromFnClone = fromFnClone
+        self.repeatWithClone = repeatWithClone
+        self.chunkByClone = chunkByClone
+        self.sliceSplitClone = sliceSplitClone
+        self.sliceSplitInclusiveClone = sliceSplitInclusiveClone
         self.repeatNInnerCloneElement = repeatNInnerCloneElement
         self.scanClone = scanClone
         self.scanCloneState = scanCloneState

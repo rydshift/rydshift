@@ -1,12 +1,12 @@
 use rydshift_ir::call::{Proof, TrustedCapability};
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
+use rydshift_ir::std_item::iterator_type::{Lender, Owner, StdIterator};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::runtime_type;
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{Reading, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
 
@@ -92,6 +92,26 @@ impl SwiftCodegen<'_> {
                         ),
                 )
             }
+            // A map's pairs, keys or values as a list; a slice's chunks and windows what is left
+            // of it.
+            Type::Std(StdType::HashMapIter | StdType::HashMapIntoIter | StdType::BTreeMapRange, _) => {
+                self.entries_debug(proof, span)
+            }
+            Type::Std(StdType::MapKeys | StdType::MapValues, _) => self.listed_debug(ty, proof, span),
+            Type::Std(StdType::MapIntoKeys | StdType::MapIntoValues, arguments) => {
+                self.half_debug(ty, arguments, proof, span)
+            }
+            Type::Std(StdType::StrSplit, _) => self.text_search_debug("StrSplit", ty, span),
+            Type::Std(StdType::SplitWhitespace, _) => {
+                self.text_search_debug("SplitWhitespace", ty, span)
+            }
+            Type::Std(StdType::Lines, _) => self.text_search_debug("StrLines", ty, span),
+            Type::Std(StdType::Chunks, arguments) => {
+                self.windows_debug("Chunks", ty, arguments, proof, span)
+            }
+            Type::Std(StdType::Windows, arguments) => {
+                self.windows_debug("Windows", ty, arguments, proof, span)
+            }
             Type::Std(StdType::Iterated(kind), arguments) => {
                 self.iterated_debug(*kind, arguments, proof, span)
             }
@@ -152,6 +172,12 @@ impl SwiftCodegen<'_> {
             self.witness_type(inner, span)
         };
         let held = |index: usize| self.held_iterator_debug(proof, index, span);
+        let reader_debug = |reading: Reading| {
+            Some(
+                runtime_type(Runtime::Reading(reading), vec![source(1)?])
+                    .member("Debug", vec![nested(0)?]),
+            )
+        };
         let one = |runtime: Runtime| {
             Some(runtime_type(runtime, vec![item.clone()]).member("Debug", vec![held(0)?]))
         };
@@ -248,6 +274,10 @@ impl SwiftCodegen<'_> {
             StdIterator::Copied => {
                 Some(runtime_type(Runtime::CopiedIter, vec![item]).member("Debug", vec![held(0)?]))
             }
+            // The `Debug` of the reader each holds.
+            StdIterator::IoBytes => reader_debug(Reading::IoBytes),
+            StdIterator::IoLines => reader_debug(Reading::IoLines),
+            StdIterator::IoSplit => reader_debug(Reading::IoSplit),
             StdIterator::Cycle
             | StdIterator::MapWhile
             | StdIterator::Scan
@@ -256,10 +286,43 @@ impl SwiftCodegen<'_> {
             | StdIterator::FlatMap
             | StdIterator::Flatten
             | StdIterator::Owning(Owner::Result | Owner::VecDeque | Owner::BinaryHeap)
-            | StdIterator::Borrowing(_)
+            | StdIterator::Borrowing(
+                Lender::Result
+                | Lender::VecDeque
+                | Lender::BinaryHeap
+                | Lender::BTreeSet
+                | Lender::HashSet
+                | Lender::ChunksExact
+                | Lender::RChunks
+                | Lender::RChunksExact
+                | Lender::ChunksMut
+                | Lender::CharEscapeDebug
+                | Lender::OptionMut
+                | Lender::ResultMut
+                | Lender::VecDequeMut
+                | Lender::MapMut
+                | Lender::MapValuesMut
+                | Lender::BTreeMapRangeMut,
+            )
+            | StdIterator::Owning(Owner::BTreeSet | Owner::HashSet)
+            | StdIterator::Draining(_)
+            | StdIterator::EncodeUtf16
+            | StdIterator::CharEscapeDefault
+            | StdIterator::CharEscapeUnicode
+            | StdIterator::StrEscapeDefault
+            | StdIterator::StrEscapeUnicode
+            | StdIterator::DecodeUtf16
+            | StdIterator::EscapeAscii
+            | StdIterator::Utf8Chunks
+            | StdIterator::ChunkBy
+            | StdIterator::ChunkByMut
+            | StdIterator::OnceWith
+            | StdIterator::RepeatWith
             | StdIterator::HashDrain
             | StdIterator::BTreeSetRange
             | StdIterator::StrPieces
+            | StdIterator::SlicePieces
+            | StdIterator::SlicePiecesMut
             | StdIterator::HashSetDifference
             | StdIterator::HashSetIntersection
             | StdIterator::HashSetUnion
@@ -268,7 +331,7 @@ impl SwiftCodegen<'_> {
             | StdIterator::BTreeSetIntersection
             | StdIterator::BTreeSetUnion
             | StdIterator::BTreeSetSymmetricDifference
-            | StdIterator::StrEscapeDebug => None,
+            | StdIterator::StrEscapeDebug => self.stateful_debug(kind, arguments, &item, proof, span),
         }
     }
 

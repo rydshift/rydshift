@@ -5,10 +5,13 @@
 public final class ChunksExact<T>: Iter<ArraySlice<T>> {
     var slice: ArraySlice<T>
     let size: Swift.Int
+    /// What is left over past the last run, which it never gives.
+    let rem: ArraySlice<T>
 
     /// The whole runs of `slice`: Rust's splits the remainder off as it is made.
     init(_ slice: ArraySlice<T>, _ size: Swift.Int) {
         self.slice = slice.prefix(slice.count - slice.count % size)
+        rem = slice.suffix(slice.count % size)
         self.size = size
     }
 

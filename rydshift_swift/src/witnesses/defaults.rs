@@ -10,7 +10,7 @@ use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use super::runtime_type;
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{Reading, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
 
@@ -202,6 +202,42 @@ impl SwiftCodegen<'_> {
                 self.swift_type(ty, Some(span))?
                     .member("Default", vec![held])
             }
+            // A cell written once is made empty, of the kind it is.
+            Type::Std(StdType::OnceCell, _) => self
+                .swift_type(ty, Some(span))?
+                .member("DefaultCell", Vec::new()),
+            Type::Std(StdType::OnceLock, _) => self
+                .swift_type(ty, Some(span))?
+                .member("DefaultLock", Vec::new()),
+            // A lazy cell is made with the default of what it makes as its closure.
+            Type::Std(standard @ (StdType::LazyCell | StdType::LazyLock), _) => {
+                let Some(held) = proof.nested.first() else {
+                    self.error(
+                        span,
+                        "rydshift: an impl of a generic type without its parameter's",
+                    );
+                    return None;
+                };
+                let name = if *standard == StdType::LazyCell {
+                    "DefaultCell"
+                } else {
+                    "DefaultLock"
+                };
+                self.swift_type(ty, Some(span))?
+                    .member(name, vec![self.witness_type(held, span)?])
+            }
+            // A cursor at the start of its type's default, and the unit structs `Empty` and `Sink`.
+            Type::Std(StdType::Cursor, _) => {
+                let Some(held) = proof.nested.first() else {
+                    self.error(span, "rydshift: a cursor's `Default` without what it holds");
+                    return None;
+                };
+                self.swift_type(ty, Some(span))?
+                    .member("Default", vec![self.witness_type(held, span)?])
+            }
+            Type::Std(StdType::IoEmpty | StdType::IoSink, _) => Runtime::Reading(Reading::UnitReaders)
+                .ty(vec![self.swift_type(ty, Some(span))?])
+                .member("Default", Vec::new()),
             // Each is represented by the value its parameter's default makes.
             Type::Std(StdType::ManuallyDrop | StdType::UnsafeCell | StdType::Pin, _) => {
                 let Some(held) = proof.nested.first() else {

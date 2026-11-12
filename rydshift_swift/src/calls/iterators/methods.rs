@@ -338,6 +338,8 @@ impl<'ir> Lowering<'ir, '_> {
             | IterFunction::Once
             | IterFunction::Empty
             | IterFunction::FromFn
+            | IterFunction::OnceWith
+            | IterFunction::RepeatWith
             | IterFunction::Successors => {
                 self.module.error(
                     span,

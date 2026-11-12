@@ -1,5 +1,6 @@
 //! Rust's types as Swift writes them.
 
+mod asserted;
 mod copied;
 pub(crate) use copied::holds_remade;
 pub(crate) mod iterators;
@@ -13,12 +14,10 @@ use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind};
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, FloatType, IntType, StdAssociatedType, Type};
 
 use crate::SwiftCodegen;
-use crate::runtime::{Runtime, owning_of};
-use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::swift::Type as SwiftType;
 
 /// The Swift type of an integer type.
 pub(crate) fn integer(ty: IntType) -> SwiftType {
@@ -105,74 +104,6 @@ impl SwiftCodegen<'_> {
             .unwrap_or_else(|| parameter(id))
     }
 
-    /// The field of `value`, an `AssertUnwindSafe` of `ty`, read as its Rust held type.
-    pub(crate) fn asserted_field(&self, value: SwiftExpression, ty: &Type) -> SwiftExpression {
-        if let Type::Std(StdType::AssertUnwindSafe, arguments) = ty.peel_references()
-            && let Some(held) = arguments.first()
-            && erased_assertion(ty.peel_references())
-        {
-            if self.is_owning(held) {
-                value
-            } else {
-                value.member("function")
-            }
-        } else {
-            value.member("_0")
-        }
-    }
-
-    /// The field of `value`, a mutable place of an `AssertUnwindSafe` of `ty`.
-    pub(crate) fn asserted_field_place(
-        &self,
-        value: SwiftExpression,
-        ty: &Type,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let Type::Std(StdType::AssertUnwindSafe, arguments) = ty.peel_references() else {
-            return self.unsupported(Some(span), "a mutable asserted field of another type");
-        };
-        let Some(held) = arguments.first() else {
-            return self.unsupported(Some(span), "a mutable asserted field of nothing");
-        };
-        if !erased_assertion(ty.peel_references()) {
-            return Some(
-                Runtime::AssertUnwindSafe
-                    .value()
-                    .member("lent")
-                    .call(vec![value]),
-            );
-        }
-        if self.is_owning(held) {
-            return Some(value);
-        }
-        let held_type = self.swift_type(held, Some(span))?;
-        let written = "written".to_owned();
-        Some(Runtime::MutRef.value().call_with(vec![
-            Argument {
-                label: Some("get".to_owned()),
-                value: SwiftExpression::Closure {
-                    params: Vec::new(),
-                    throws: None,
-                    output: held_type.clone(),
-                    body: vec![Statement::Return(Some(
-                        value.clone().member("value").member("function"),
-                    ))],
-                },
-            },
-            Argument {
-                label: Some("set".to_owned()),
-                value: SwiftExpression::Closure {
-                    params: vec![(written.clone(), held_type)],
-                    throws: None,
-                    output: SwiftType::unit(),
-                    body: vec![Statement::Assign {
-                        target: value.member("value"),
-                        value: owning_of(SwiftExpression::Name(written)),
-                    }],
-                },
-            },
-        ]))
-    }
 }
 
 /// Whether a value of `ty` is an object of the runtime's that the program changes in place, so
@@ -198,6 +129,16 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
                 | StdType::Rc
                 | StdType::Cell
                 | StdType::RefCell
+                | StdType::OnceCell
+                | StdType::OnceLock
+                | StdType::LazyCell
+                | StdType::LazyLock
+                | StdType::Cursor
+                | StdType::IoTake
+                | StdType::BufReader
+                | StdType::BufWriter
+                | StdType::LineWriter
+                | StdType::IoChain
                 | StdType::Mutex
                 | StdType::RwLock
                 | StdType::Atomic
@@ -298,6 +239,13 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::IpAddr
         | StdType::Ipv4Addr
         | StdType::Ipv6Addr
+        | StdType::SocketAddr
+        | StdType::SocketAddrV4
+        | StdType::SocketAddrV6
+        | StdType::AddrParseError
+        | StdType::TryReserveError
+        | StdType::IntoInnerError
+        | StdType::WriterPanicked
         | StdType::Stdout
         | StdType::StdoutLock
         | StdType::Stderr
@@ -310,6 +258,10 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::BuildHasherDefault
         | StdType::Cell
         | StdType::RefCell
+        | StdType::OnceCell
+        | StdType::OnceLock
+        | StdType::LazyCell
+        | StdType::LazyLock
         | StdType::Ref
         | StdType::RefMut
         | StdType::MaybeUninit
@@ -327,10 +279,13 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::TryFromIntError
         | StdType::TryFromCharError
         | StdType::CharTryFromError
+        | StdType::TryFromSliceError
         | StdType::Duration
         | StdType::ParseFloatError
         | StdType::ParseBoolError
         | StdType::ParseCharError
+        | StdType::DecodeUtf16Error
+        | StdType::Utf8Chunk
         | StdType::FpCategory
         | StdType::Ordering
         | StdType::Alignment
@@ -382,6 +337,16 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::WaitTimeoutResult
         | StdType::Barrier
         | StdType::BarrierWaitResult
+        | StdType::Cursor
+        | StdType::SeekFrom
+        | StdType::IoEmpty
+        | StdType::IoRepeat
+        | StdType::IoSink
+        | StdType::IoTake
+        | StdType::BufReader
+        | StdType::BufWriter
+        | StdType::LineWriter
+        | StdType::IoChain
         | StdType::Sender
         | StdType::SyncSender
         | StdType::Receiver
@@ -470,6 +435,16 @@ pub(crate) fn replaceable(ty: &Type) -> bool {
                 | StdType::Rc
                 | StdType::Cell
                 | StdType::RefCell
+                | StdType::OnceCell
+                | StdType::OnceLock
+                | StdType::LazyCell
+                | StdType::LazyLock
+                | StdType::Cursor
+                | StdType::IoTake
+                | StdType::BufReader
+                | StdType::BufWriter
+                | StdType::LineWriter
+                | StdType::IoChain
                 | StdType::Mutex
                 | StdType::RwLock
                 | StdType::Atomic

@@ -85,6 +85,8 @@ public final class CharEscapeDebug: Iter<Unicode.Scalar> {
 public final class StrEscapeDebug: Iter<Unicode.Scalar> {
     var chars: Chars
     var front: CharEscapeDebug?
+    /// Whether its characters ran out, which lets go of them, as Rust's `Fuse` does.
+    var fusedOut = false
 
     init(_ text: Str) {
         chars = Chars(text)
@@ -94,6 +96,7 @@ public final class StrEscapeDebug: Iter<Unicode.Scalar> {
     init(as original: StrEscapeDebug) {
         chars = Chars(as: original.chars)
         front = original.front.map { (escape: CharEscapeDebug) in CharEscapeDebug(as: escape) }
+        fusedOut = original.fusedOut
     }
 
     override func nextImpl() -> Unicode.Scalar? {
@@ -102,8 +105,23 @@ public final class StrEscapeDebug: Iter<Unicode.Scalar> {
                 if let character = escape.next() { return character }
                 front = nil
             }
-            guard let character = chars.next() else { return nil }
+            if fusedOut { return nil }
+            guard let character = chars.next() else {
+                fusedOut = true
+                return nil
+            }
             front = CharEscapeDebug(character)
+        }
+    }
+
+    /// `EscapeDebug { inner: FlatMap { inner: FlattenCompat { iter: Fuse { iter }, frontiter,
+    /// backiter } } }`, of the characters it has left and the escape part way through.
+    public enum Debug: DebugWitness {
+        public typealias Value = StrEscapeDebug
+
+        public static func fmt(_ value: StrEscapeDebug, _ formatter: Formatter) -> FmtResult {
+            let front = debugValue(value.front, Option<CharEscapeDebug>.Debug<CharEscapeDebug.Debug>.self)
+            return debugTextEscape("EscapeDebug", formatter, value.chars, value.fusedOut, front)
         }
     }
 

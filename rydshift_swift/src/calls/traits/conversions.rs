@@ -92,6 +92,9 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::Format(_)
             | StdTraitMethodName::Write(_)
             | StdTraitMethodName::IoWrite(_)
+            | StdTraitMethodName::IoRead(_)
+            | StdTraitMethodName::BufRead(_)
+            | StdTraitMethodName::Seek(_)
             | StdTraitMethodName::IntoIterator
             | StdTraitMethodName::View(_)
             | StdTraitMethodName::FromIterator
@@ -102,7 +105,8 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::Source
             | StdTraitMethodName::TypeId
-            | StdTraitMethodName::RangeBounds(_) => {
+            | StdTraitMethodName::RangeBounds(_)
+            | StdTraitMethodName::Report => {
                 self.module
                     .error(span, "rydshift: a conversion lowered for another method");
                 None

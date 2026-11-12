@@ -258,10 +258,13 @@ impl<'ir> Lowering<'ir, '_> {
         if replaceable(pointee) {
             return Some(Referred::Object);
         }
-        self.module.unsupported(
-            Some(span),
-            "`std::mem` of this object of the standard library",
-        )
+        // What else a `&mut` is the object of is a trait object, which `std::mem` takes no place of:
+        // what it moves is sized.
+        self.module.error(
+            span,
+            "rydshift: `std::mem` of a place of a trait object, which is unsized",
+        );
+        None
     }
 }
 

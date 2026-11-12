@@ -172,7 +172,10 @@ fn std_constant(constant: StdConstant) -> SwiftExpression {
         StdConstant::ExitSuccess => (Runtime::ExitCode, "SUCCESS"),
         StdConstant::ExitFailure => (Runtime::ExitCode, "FAILURE"),
         StdConstant::Ipv4Localhost => (Runtime::Ipv4Addr, "LOCALHOST"),
+        StdConstant::Ipv4Unspecified => (Runtime::Ipv4Addr, "UNSPECIFIED"),
+        StdConstant::Ipv4Broadcast => (Runtime::Ipv4Addr, "BROADCAST"),
         StdConstant::Ipv6Localhost => (Runtime::Ipv6Addr, "LOCALHOST"),
+        StdConstant::Ipv6Unspecified => (Runtime::Ipv6Addr, "UNSPECIFIED"),
     };
     runtime.value().member(name)
 }

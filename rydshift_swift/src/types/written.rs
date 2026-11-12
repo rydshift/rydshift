@@ -184,6 +184,7 @@ impl SwiftCodegen<'_> {
             Type::Std(std_type, arguments) if let Some((runtime, holds)) = plain(*std_type) => {
                 runtime.ty(match holds {
                     Holds::Arguments => self.swift_types(arguments, span)?,
+                    Holds::First => self.swift_types(arguments.get(..1).unwrap_or_default(), span)?,
                     Holds::Nothing => Vec::new(),
                 })
             }
@@ -351,6 +352,15 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Iterated(StdIterator::StrEscapeDebug), _) => {
                 Runtime::StrEscapeDebug.ty(Vec::new())
             }
+            Type::Std(
+                StdType::Iterated(StdIterator::CharEscapeDefault | StdIterator::CharEscapeUnicode),
+                _,
+            ) => Runtime::CharEscape.ty(Vec::new()),
+            Type::Std(
+                StdType::Iterated(StdIterator::StrEscapeDefault | StdIterator::StrEscapeUnicode),
+                _,
+            ) => Runtime::StrEscape.ty(Vec::new()),
+            Type::Std(StdType::Iterated(StdIterator::EscapeAscii), _) => Runtime::EscapeAscii.ty(Vec::new()),
             Type::Std(StdType::SliceIter | StdType::SliceIterMut | StdType::Bytes, _)
                 if let Some(item) = yielded(ty) =>
             {

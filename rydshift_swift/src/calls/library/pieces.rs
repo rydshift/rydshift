@@ -28,7 +28,7 @@ pub(super) enum Split {
 }
 
 /// What a slice of `ty`, behind its references, holds.
-fn element(ty: &Type) -> Option<&Type> {
+pub(super) fn element(ty: &Type) -> Option<&Type> {
     match ty.peel_references() {
         Type::Slice(element) | Type::Array { element, .. } => Some(element),
         Type::Unit
@@ -193,9 +193,10 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let Some(element) = arguments.first().and_then(|slice| element(&slice.ty)) else {
-            return self
-                .module
-                .unsupported(Some(span), "`fill_with` of what is no slice");
+            // rustc makes the receiver the slice the method is of.
+            self.module
+                .error(span, "rydshift: `fill_with` of what rustc made no slice");
+            return None;
         };
         let mut values = self.counted_operands(arguments, 2, span, out)?;
         let owned =
@@ -224,9 +225,9 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let Some(element) = arguments.first().and_then(|slice| element(&slice.ty)) else {
-            return self
-                .module
-                .unsupported(Some(span), "a split of what is no slice");
+            self.module
+                .error(span, "rydshift: a split of what rustc made no slice");
+            return None;
         };
         let values = self.counted_operands(arguments, 1, span, out)?;
         let name = match split {

@@ -1,12 +1,23 @@
-/// `slice::ChunksMut`: runs of `size` elements of a mutable slice, each a window of it the program
-/// changes in place, the last one what is left over, stepped from either end as Rust's are.
+/// `slice::ChunksMut`, `ChunksExactMut`, `RChunksMut` and `RChunksExactMut`: runs of `size`
+/// elements of a mutable slice, each a window of it the program changes in place, stepped from
+/// either end as Rust's are. The runs are counted from the end the slice is anchored at, so a
+/// short run is the one farthest from it.
 public final class ChunksMut<T>: Iter<MutSlice<T>> {
+    /// Which end the runs are counted from: the front for `chunks_mut`, the back for
+    /// `rchunks_mut`, and so the end `next` takes a run from.
+    enum Anchor {
+        case front
+        case back
+    }
+
     var rest: MutSlice<T>
     let size: Swift.Int
+    let anchor: Anchor
 
-    init(_ rest: MutSlice<T>, _ size: Swift.Int) {
+    init(_ rest: MutSlice<T>, _ size: Swift.Int, _ anchor: Anchor) {
         self.rest = rest
         self.size = size
+        self.anchor = anchor
     }
 
     /// `len().div_ceil(size)`.
@@ -15,21 +26,41 @@ public final class ChunksMut<T>: Iter<MutSlice<T>> {
         return Swift.UInt(remainder == 0 ? whole : whole + 1)
     }
 
-    override func nextImpl() throws(Panic) -> MutSlice<T>? {
-        guard rest.count > 0 else { return nil }
-        let taken = Swift.min(rest.count, size)
+    /// The first `taken` elements of what is left, which it then no longer holds.
+    func takeFront(_ taken: Swift.Int) -> MutSlice<T> {
         let chunk = rest.rest(0, rest.count - taken)
         rest = rest.rest(taken, 0)
         return chunk
     }
 
-    override func nextBackImpl() throws(Panic) -> MutSlice<T>? {
-        guard rest.count > 0 else { return nil }
-        let remainder = rest.count % size
-        let taken = remainder == 0 ? size : remainder
+    /// The last `taken` elements of what is left, which it then no longer holds.
+    func takeBack(_ taken: Swift.Int) -> MutSlice<T> {
         let chunk = rest.rest(rest.count - taken, 0)
         rest = rest.rest(0, taken)
         return chunk
+    }
+
+    /// The length of the run farthest from the anchor: what is left over, or a whole run.
+    var farthest: Swift.Int {
+        let remainder = rest.count % size
+        return remainder == 0 ? size : remainder
+    }
+
+    override func nextImpl() throws(Panic) -> MutSlice<T>? {
+        guard rest.count > 0 else { return nil }
+        let taken = Swift.min(rest.count, size)
+        switch anchor {
+        case .front: return takeFront(taken)
+        case .back: return takeBack(taken)
+        }
+    }
+
+    override func nextBackImpl() throws(Panic) -> MutSlice<T>? {
+        guard rest.count > 0 else { return nil }
+        switch anchor {
+        case .front: return takeBack(farthest)
+        case .back: return takeFront(farthest)
+        }
     }
 
     override func sizeHintImpl() throws(Panic) -> SizeHint { (left, left) }
@@ -38,18 +69,38 @@ public final class ChunksMut<T>: Iter<MutSlice<T>> {
 }
 
 extension MutSlice {
-    /// `chunks_exact_mut`: a size of zero panics and a short tail is not iterated.
-    public func chunksExactMut(
-        _ size: Swift.UInt, at location: Location
+    /// The runs of a size that must not be zero, counted from `anchor`, the short one left out
+    /// where `exact`.
+    func runs(
+        _ size: Swift.UInt, _ anchor: ChunksMut<T>.Anchor, exact: Swift.Bool, at location: Location
     ) throws(Panic) -> ChunksMut<T> {
         guard size != 0 else { try Panics.raise("chunk size must be non-zero", at: location) }
-        let exactCount = count - count % Swift.Int(clamping: size)
-        return ChunksMut(rest(0, count - exactCount), Swift.Int(clamping: size))
+        let whole = Swift.Int(clamping: size)
+        guard exact else { return ChunksMut(self, whole, anchor) }
+        let over = count % whole
+        switch anchor {
+        case .front: return ChunksMut(rest(0, over), whole, anchor)
+        case .back: return ChunksMut(rest(over, 0), whole, anchor)
+        }
     }
 
     /// `chunks_mut`: a size of zero panics.
     public func chunksMut(_ size: Swift.UInt, at location: Location) throws(Panic) -> ChunksMut<T> {
-        guard size != 0 else { try Panics.raise("chunk size must be non-zero", at: location) }
-        return ChunksMut(self, Swift.Int(clamping: size))
+        try runs(size, .front, exact: false, at: location)
+    }
+
+    /// `chunks_exact_mut`: a size of zero panics and a short tail is not iterated.
+    public func chunksExactMut(_ size: Swift.UInt, at location: Location) throws(Panic) -> ChunksMut<T> {
+        try runs(size, .front, exact: true, at: location)
+    }
+
+    /// `rchunks_mut`: runs counted from the end, the short head last.
+    public func rchunksMut(_ size: Swift.UInt, at location: Location) throws(Panic) -> ChunksMut<T> {
+        try runs(size, .back, exact: false, at: location)
+    }
+
+    /// `rchunks_exact_mut`: runs counted from the end, the short head not iterated.
+    public func rchunksExactMut(_ size: Swift.UInt, at location: Location) throws(Panic) -> ChunksMut<T> {
+        try runs(size, .back, exact: true, at: location)
     }
 }

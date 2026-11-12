@@ -105,6 +105,7 @@ enum PatternShape {
     Text,
     OwnedText,
     CharArray,
+    CharArrayRef,
     CharSlice,
     Closure,
     MutClosure,
@@ -113,17 +114,24 @@ enum PatternShape {
 
 impl PatternShape {
     fn made(self, value: SwiftExpression) -> SwiftExpression {
-        let (case, held) = match self {
-            Self::Char => ("char", value),
-            Self::Text => ("text", value),
-            Self::OwnedText => ("text", value.member("str")),
-            Self::CharArray => ("chars", SwiftExpression::Whole(Box::new(value))),
-            Self::CharSlice => ("chars", value),
-            Self::Closure => ("predicate", value),
-            Self::MutClosure => ("predicate", value.member("value")),
-            Self::Owned => ("owned", value),
+        let chars = |held: SwiftExpression, form: &str| {
+            (
+                "chars",
+                vec![held, SwiftExpression::Implicit(form.to_owned())],
+            )
         };
-        SwiftExpression::Implicit(case.to_owned()).call(vec![held])
+        let (case, held) = match self {
+            Self::Char => ("char", vec![value]),
+            Self::Text => ("text", vec![value]),
+            Self::OwnedText => ("text", vec![value.member("str")]),
+            Self::CharArray => chars(SwiftExpression::Whole(Box::new(value)), "array"),
+            Self::CharArrayRef => chars(SwiftExpression::Whole(Box::new(value)), "arrayRef"),
+            Self::CharSlice => chars(value, "slice"),
+            Self::Closure => ("predicate", vec![value]),
+            Self::MutClosure => ("predicate", vec![value.member("value")]),
+            Self::Owned => ("owned", vec![value]),
+        };
+        SwiftExpression::Implicit(case.to_owned()).call(held)
     }
 }
 
@@ -243,6 +251,12 @@ impl<'ir> Lowering<'ir, '_> {
             } else {
                 PatternShape::Closure
             });
+        }
+        // `&[char; N]` is a pattern of its own, beside `[char; N]`.
+        if let Type::Reference { pointee, .. } = ty
+            && matches!(&**pointee, Type::Array { element, .. } if **element == Type::Char)
+        {
+            return Some(PatternShape::CharArrayRef);
         }
         let shape = match ty.peel_references() {
             Type::Char => PatternShape::Char,

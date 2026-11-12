@@ -141,6 +141,10 @@ public class Iter<Item> {
     /// own `Debug` formats.
     var programIterator: Any? { nil }
 
+    /// What it still holds, front to back, where it is a list of items: what the `Debug` of a
+    /// collection's iterator writes.
+    var heldItems: [Item]? { nil }
+
     /// The buffer of the vector whose `IntoIter` it is or adapts, through adapters that are
     /// `InPlaceIterable`, which a `collect` of it into a vector may reuse as Rust's does.
     var inPlaceImpl: VecBuffer? { nil }

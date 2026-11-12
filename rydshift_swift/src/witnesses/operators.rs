@@ -92,9 +92,26 @@ impl Operation {
             Operation::Unary(UnaryOp::Neg) => false,
         }
     }
+
+    /// Whether an address has an impl of the operation: `&`, `|` and `!`, octet by octet.
+    fn of_addresses(self) -> bool {
+        match self {
+            Operation::Binary(op) | Operation::Assign(op) => {
+                matches!(op, BinaryOp::BitAnd | BinaryOp::BitOr)
+            }
+            Operation::Unary(UnaryOp::Not) => true,
+            Operation::Unary(UnaryOp::Neg) => false,
+        }
+    }
 }
 
 /// The name of the trait that overloads `op`.
+/// The name of the compound assignment of `op`, which names its witness in the namespace of a
+/// type: `AddAssign`.
+pub(crate) fn assign_name(op: BinaryOp) -> Option<String> {
+    Operation::Assign(op).name()
+}
+
 fn binary_name(op: BinaryOp) -> Option<&'static str> {
     Some(match op {
         BinaryOp::Add => "Add",
@@ -238,6 +255,12 @@ impl SwiftCodegen<'_> {
                 runtime_type(Runtime::Floating, vec![types::float(*float)])
             }
             Type::Bool if operation.of_bools() => runtime_type(Runtime::Boolean, Vec::new()),
+            Type::Std(StdType::Ipv4Addr, _) if operation.of_addresses() => {
+                runtime_type(Runtime::Ipv4Addr, Vec::new())
+            }
+            Type::Std(StdType::Ipv6Addr, _) if operation.of_addresses() => {
+                runtime_type(Runtime::Ipv6Addr, Vec::new())
+            }
             Type::Std(StdType::Duration, _)
                 if among(&[BinaryOp::Add, BinaryOp::Sub, BinaryOp::Mul, BinaryOp::Div]) =>
             {
@@ -387,11 +410,14 @@ impl SwiftCodegen<'_> {
                     .get(symbol)
                     .is_none_or(|item| item.module == self.module.id)
         });
+        // The driver records the choice of the item that selects each proof; only a proof made
+        // without one reaches here.
         if differs {
-            return self.unsupported(
-                Some(span),
-                "an integer's operator handed on as a witness in a module whose items differ in whether they check for overflow",
+            self.error(
+                span,
+                "rydshift: an integer's operator handed on as a witness without the overflow behavior of the item that chose it",
             );
+            return None;
         }
         Some(checks)
     }

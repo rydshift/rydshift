@@ -53,13 +53,15 @@ extension VecDeque {
                     element, at: StdLocations.current.collections.clonedIteratorElement))
             }
             return VecDeque(
-                elements: elements, growth: value.growth, cap: try value.growth.checked(value.len))
+                elements: elements, head: 0, growth: value.growth, cap: try value.growth.checked(value.len))
         }
 
+        /// The deque cleared, room reserved for the source's elements at once, then each cloned.
         public static func cloneFrom(
             _ value: inout VecDeque<T>, _ source: VecDeque<T>, at location: Location
         ) throws(Panic) {
             try value.clear()
+            try value.reserve(source.len)
             for element in source.elements {
                 try value.pushBack(try Element.clone(
                     element, at: StdLocations.current.collections.clonedIteratorElement))

@@ -23,11 +23,14 @@ impl SwiftCodegen<'_> {
         let collection = &proof.trait_ref.self_ty;
         let swift = |part: &Type| self.swift_type(part, Some(span));
         let glue = |part: &Type| self.drop_glue_type(part, span);
+        // The standard library extends nothing else the driver models, and a tuple by as many
+        // impls as it has fields.
         let refused = || {
-            self.unsupported(
-                Some(span),
-                "the standard library's `Extend` of this type handed on as a witness",
-            )
+            self.error(
+                span,
+                "rydshift: the standard library's `Extend` of a type it has none of",
+            );
+            None
         };
         Some(match collection {
             Type::Std(StdType::Vec, arguments) if let Some(element) = arguments.first() => {

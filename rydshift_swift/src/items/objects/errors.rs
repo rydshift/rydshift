@@ -8,7 +8,8 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::made::{Made, Making, Pointer, shared_receiver};
-use super::standard::{Principal, Standard};
+use super::standard::Principal;
+use super::standard_kinds::Standard;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
@@ -53,7 +54,9 @@ pub(crate) fn sourceless(ty: &Type) -> bool {
                 | StdType::ParseFloatError
                 | StdType::ParseBoolError
                 | StdType::ParseCharError
+                | StdType::DecodeUtf16Error
                 | StdType::CharTryFromError
+                | StdType::TryFromSliceError
                 | StdType::TryFromCharError
                 | StdType::TryFromIntError
                 | StdType::FmtError
@@ -63,7 +66,11 @@ pub(crate) fn sourceless(ty: &Type) -> bool {
                 | StdType::TrySendError
                 | StdType::RecvError
                 | StdType::TryRecvError
-                | StdType::RecvTimeoutError,
+                | StdType::RecvTimeoutError
+                | StdType::AddrParseError
+                | StdType::TryReserveError
+                | StdType::IntoInnerError
+                | StdType::WriterPanicked,
             _
         )
     )

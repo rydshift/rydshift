@@ -10,7 +10,7 @@ use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
 use crate::body::patterns::Matched;
@@ -88,15 +88,23 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::Tagged(TaggedVariant::TryLockWouldBlock) => {
                 case("wouldBlock", values, self)
             }
-            StdConstructor::Tagged(TaggedVariant::IpV4) => case("v4", values, self),
-            StdConstructor::Tagged(TaggedVariant::IpV6) => case("v6", values, self),
-            // A bound and a `Cow` are the runtime's enums, whose cases are Rust's variants.
+            StdConstructor::Tagged(TaggedVariant::IpV4 | TaggedVariant::SocketV4) => {
+                case("v4", values, self)
+            }
+            StdConstructor::Tagged(TaggedVariant::IpV6 | TaggedVariant::SocketV6) => {
+                case("v6", values, self)
+            }
+            // A bound, a `Cow` and a `SeekFrom` are the runtime's enums, whose cases are Rust's
+            // variants.
             StdConstructor::Tagged(
                 variant @ (TaggedVariant::BoundIncluded
                 | TaggedVariant::BoundExcluded
                 | TaggedVariant::BoundUnbounded
                 | TaggedVariant::CowBorrowed
-                | TaggedVariant::CowOwned),
+                | TaggedVariant::CowOwned
+                | TaggedVariant::SeekStart
+                | TaggedVariant::SeekEnd
+                | TaggedVariant::SeekCurrent),
             ) => case(variant.tag(), values, self),
             StdConstructor::PhantomData => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(Vec::new()))
@@ -197,8 +205,8 @@ impl<'ir> Lowering<'ir, '_> {
                         })
                     }
                     TaggedVariant::CowOwned => arguments.get(1).cloned(),
-                    TaggedVariant::IpV4 => arguments.first().cloned(),
-                    TaggedVariant::IpV6 => arguments.get(1).cloned(),
+                    TaggedVariant::IpV4 | TaggedVariant::SocketV4 => arguments.first().cloned(),
+                    TaggedVariant::IpV6 | TaggedVariant::SocketV6 => arguments.get(1).cloned(),
                     TaggedVariant::BoundIncluded
                     | TaggedVariant::BoundExcluded
                     | TaggedVariant::BoundUnbounded
@@ -207,6 +215,10 @@ impl<'ir> Lowering<'ir, '_> {
                     | TaggedVariant::TryLockWouldBlock => arguments.first().cloned(),
                     TaggedVariant::TryLockPoisoned => {
                         Some(Type::Std(StdType::PoisonError, arguments.to_vec()))
+                    }
+                    TaggedVariant::SeekStart => Some(Type::Int(IntType::U64)),
+                    TaggedVariant::SeekEnd | TaggedVariant::SeekCurrent => {
+                        Some(Type::Int(IntType::I64))
                     }
                 };
                 (
@@ -387,8 +399,11 @@ fn tagged_members(variant: TaggedVariant) -> (&'static str, Option<&'static str>
         TaggedVariant::CowOwned => ("isOwned", Some("ownedValue")),
         TaggedVariant::TryLockPoisoned => ("isPoisoned", Some("poisonedValue")),
         TaggedVariant::TryLockWouldBlock => ("isWouldBlock", None),
-        TaggedVariant::IpV4 => ("isV4", Some("v4Value")),
-        TaggedVariant::IpV6 => ("isV6", Some("v6Value")),
+        TaggedVariant::IpV4 | TaggedVariant::SocketV4 => ("isV4", Some("v4Value")),
+        TaggedVariant::IpV6 | TaggedVariant::SocketV6 => ("isV6", Some("v6Value")),
+        TaggedVariant::SeekStart => ("isStart", Some("startValue")),
+        TaggedVariant::SeekEnd => ("isEnd", Some("endValue")),
+        TaggedVariant::SeekCurrent => ("isCurrent", Some("currentValue")),
     }
 }
 

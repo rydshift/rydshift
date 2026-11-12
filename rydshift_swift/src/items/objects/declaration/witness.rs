@@ -14,13 +14,14 @@ use crate::drops::glues::{VALUE, drops_self};
 use crate::generics::own_bound;
 use crate::items::inout::requirement_place;
 use crate::items::objects::WITNESS;
-use crate::items::objects::shape::{ObjectShape, Receiver, fixing, opened_object};
+use crate::items::objects::shape::{ObjectShape, Receiver, fixing, formatted_bound, opened_object};
 use crate::items::shims::requirement_shim;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Literal, Relation, Requirement,
     Statement, Type as SwiftType,
 };
+use crate::witnesses::associated::bound_member;
 
 impl<'ir> SwiftCodegen<'ir> {
     pub(super) fn object_witness_declaration(
@@ -57,6 +58,21 @@ impl<'ir> SwiftCodegen<'ir> {
                     &associated.name,
                     &associated_drop_generic(index),
                 ));
+            }
+        }
+        // Each formatting supertrait is the object's own witness of it.
+        let trait_item = self.context.index.trait_item(shape.symbol)?;
+        for (position, bound) in trait_item.generics.bounds.iter().enumerate() {
+            if let Some(formatted) = formatted_bound(bound, &shape.formats) {
+                members.push(Declaration::TypeAlias {
+                    name: bound_member(position),
+                    ty: SwiftType::Named {
+                        path: vec![formatted.witness().to_owned()],
+                        arguments: (0..shape.associated.len())
+                            .map(|index| SwiftType::named(&associated_generic_usize(index), &[]))
+                            .collect(),
+                    },
+                });
             }
         }
         for method in &shape.methods {

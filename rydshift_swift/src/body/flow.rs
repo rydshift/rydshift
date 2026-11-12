@@ -1,5 +1,6 @@
 //! Where control goes: blocks' values, `if`s, loops, `break`s, `return`s and assignments.
 
+use rydshift_ir::call::ProofSource;
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::StdType;
@@ -335,11 +336,31 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Some(PlaceStep::StdField(_)) => self.std_field_place(expression, out),
             Some(PlaceStep::Index { base, index }) => {
-                let caller = match &expression.kind {
-                    ExpressionKind::Index { caller, .. } => *caller,
-                    _ => None,
-                };
-                self.indexed(base, index, Access::Write, caller, span, out)
+                // A trait object of `IndexMut` lends the place, by the impl its vtable holds.
+                if let ExpressionKind::Index {
+                    caller,
+                    mutable: Some(mutable),
+                    ..
+                } = &expression.kind
+                    && matches!(mutable.source, ProofSource::Vtable { .. })
+                {
+                    return self.object_indexed(
+                        base,
+                        index,
+                        Access::Write,
+                        *caller,
+                        mutable,
+                        span,
+                        out,
+                    );
+                }
+                let (caller, proof) =
+                    if let ExpressionKind::Index { caller, proof, .. } = &expression.kind {
+                        (*caller, Some(proof))
+                    } else {
+                        (None, None)
+                    };
+                self.indexed(base, index, Access::Write, caller, proof, span, out)
             }
             Some(PlaceStep::Deref(inner)) => self.dereferenced_place(inner, span, out),
             Some(PlaceStep::Copy(operand)) => self.place(operand, out),

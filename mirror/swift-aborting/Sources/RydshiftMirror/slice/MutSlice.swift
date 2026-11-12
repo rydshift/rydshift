@@ -3,11 +3,11 @@
 /// are, so what the program writes through it is the owner's. A copy views the same elements, as
 /// a reborrow does; Rust keeps anything else from reaching them while they are borrowed.
 public struct MutSlice<T> {
-    /// What holds the elements: a vector, a deque, a boxed slice, or the place of an array,
-    /// through its `MutRef`.
+    /// What holds the elements: a vector, a run of the slots of a deque's ring, a boxed slice,
+    /// or the place of an array, through its `MutRef`.
     enum Storage {
         case vector(Vec<T>)
-        case deque(VecDeque<T>)
+        case deque(VecDeque<T>, Range<Swift.Int>)
         case boxed(Box<ArraySlice<T>>)
         case array(MutRef<[T]>)
         case slice(MutRef<ArraySlice<T>>)
@@ -28,9 +28,9 @@ public struct MutSlice<T> {
         self.init(.vector(vector), 0, vector.elements.count)
     }
 
-    /// The contiguous elements of a deque.
-    public init(deque: VecDeque<T>) {
-        self.init(.deque(deque), 0, deque.count)
+    /// The elements in the slots `slots` of a deque's ring.
+    public init(deque: VecDeque<T>, _ slots: Range<Swift.Int>) {
+        self.init(.deque(deque, slots), 0, slots.count)
     }
 
     /// A boxed slice's owned elements.
@@ -65,7 +65,7 @@ public struct MutSlice<T> {
         SharedElements.guarded { () -> [T] in
             switch storage {
             case .vector(let vector): vector.elements
-            case .deque(let deque): deque.elements
+            case .deque(let deque, let slots): slots.map(deque.held)
             case .boxed(let boxed): Swift.Array(boxed.value)
             case .array(let array): array.value
             case .slice(let slice): Swift.Array(slice.value)
@@ -83,9 +83,9 @@ public struct MutSlice<T> {
             switch storage {
             case .vector(let vector):
                 return try change(&vector.elements)
-            case .deque(let deque):
-                var held = deque.elements
-                defer { deque.replaceElements(held) }
+            case .deque(let deque, let slots):
+                var held = slots.map(deque.held)
+                defer { for (offset, slot) in slots.enumerated() { deque.ring[slot] = held[offset] } }
                 return try change(&held)
             case .boxed(let boxed):
                 var held = Swift.Array(boxed.value)

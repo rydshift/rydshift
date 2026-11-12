@@ -116,7 +116,12 @@ impl SwiftCodegen<'_> {
             .iter()
             .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone))
         else {
-            return self.unsupported(Some(span), "this impl of `ToOwned`");
+            // Every impl of `ToOwned` but `str`'s owns by a `Clone`, which its proof carries.
+            self.error(
+                span,
+                "rydshift: an impl of `ToOwned` without the `Clone` it owns by",
+            );
+            return None;
         };
         let cloning = self.witness_type(clone, span)?;
         Some(if let Type::Slice(element) = &proof.trait_ref.self_ty {

@@ -3,9 +3,9 @@
 //! `BorrowMut`, which lend a place of it. A shared reference is the value it refers to, so its
 //! impls that forward to what it refers to are that value's.
 
-use rydshift_ir::call::Proof;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::traits::ViewTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
@@ -210,6 +210,24 @@ impl SwiftCodegen<'_> {
                 }
             };
         }
+        // A `Cow` views what it dereferences to, by the `ToOwned` of what it borrows.
+        if let Type::Std(StdType::Cow, parts) = held
+            && parts.first() == Some(target)
+            && matches!(view, ViewTrait::AsRef | ViewTrait::Borrow)
+        {
+            let Some(owning) = proof
+                .nested
+                .iter()
+                .find(|bound| bound.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned))
+            else {
+                self.error(
+                    span,
+                    "rydshift: a method of `Cow` without the `ToOwned` it owns by",
+                );
+                return None;
+            };
+            return Some(swift(held)?.member("Viewed", vec![self.owned_witness(owning, span)?]));
+        }
         let Some((runtime, part, seen)) = viewed(held, target) else {
             return unsupported();
         };
@@ -245,8 +263,13 @@ impl SwiftCodegen<'_> {
         Some(runtime_type(runtime, arguments).member(name, Vec::new()))
     }
 
-    /// The witness of the standard library's `Deref` of `held`.
-    pub(super) fn deref_witness(&self, held: &Type, span: SpanId) -> Option<SwiftType> {
+    /// The witness of the standard library's `Deref` of `held`, whose impl is bound by `nested`.
+    pub(super) fn deref_witness(
+        &self,
+        held: &Type,
+        nested: &[Proof],
+        span: SpanId,
+    ) -> Option<SwiftType> {
         let unsupported = || {
             self.unsupported(
                 Some(span),
@@ -336,7 +359,24 @@ impl SwiftCodegen<'_> {
         if let Type::Std(StdType::Pin, arguments) = held
             && let Some(pinned) = arguments.first()
         {
-            return self.deref_witness(pinned, span);
+            return self.deref_witness(pinned, nested, span);
+        }
+        // A `Cow` dereferences to what it borrows, or by the `ToOwned` of that to what it owns.
+        if let Type::Std(StdType::Cow, _) = held {
+            let Some(owning) = nested
+                .iter()
+                .find(|bound| bound.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned))
+            else {
+                self.error(
+                    span,
+                    "rydshift: a method of `Cow` without the `ToOwned` it owns by",
+                );
+                return None;
+            };
+            return Some(
+                self.swift_type(held, Some(span))?
+                    .member("Deref", vec![self.owned_witness(owning, span)?]),
+            );
         }
         let target = match held {
             Type::Std(StdType::Vec, arguments) => arguments

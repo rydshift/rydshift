@@ -28,14 +28,17 @@ mod lending;
 mod library;
 mod map_halves;
 mod mem;
+pub(crate) mod net;
 mod non_zero;
 mod numbers;
+mod once;
 mod ops;
 mod option_parts;
 mod options;
 mod panic;
 pub(crate) mod passed;
 mod ranges;
+mod reads;
 mod slices;
 mod sorts;
 mod strings;
@@ -77,11 +80,13 @@ impl<'ir> Lowering<'ir, '_> {
         let made = self.dispatched(call, arguments, expression, out);
         let consumed = std::mem::replace(&mut self.caller_consumed, outer);
         let made = made?;
+        // Every lowering of a call that tracks its caller hands the location on.
         if handed_location(call).is_some() && !consumed {
-            return self.module.unsupported(
-                Some(span),
-                "a `#[track_caller]` call whose Swift lowering does not hand on its caller location",
+            self.module.error(
+                span,
+                "rydshift: a `#[track_caller]` call whose Swift lowering does not hand on its caller location",
             );
+            return None;
         }
         Some(made)
     }
@@ -209,7 +214,14 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Library(function) => {
                 self.library_call(function, call, arguments, &expression.ty, span, out)
             }
+            StdItem::Once(function) => {
+                self.once_call(function, call, arguments, &expression.ty, span, out)
+            }
+            StdItem::SliceRuns(function) => {
+                self.slice_runs(function, arguments, &expression.ty, span, out)
+            }
             StdItem::Duration(function) => self.duration_call(function, arguments, span, out),
+            StdItem::Net(function) => self.net_call(function, arguments, span, out),
             StdItem::CollectionMethod(method) => {
                 self.collection_method(method, call, arguments, &expression.ty, span, out)
             }

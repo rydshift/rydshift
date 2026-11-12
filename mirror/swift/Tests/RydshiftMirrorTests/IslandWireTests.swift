@@ -225,7 +225,7 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     #expect(vector.capacity == 10)
     #expect(vector.growth.element == RustLayout(size: 2, align: 2))
     #expect(islandHexOf(try islandEncoded(IslandCodecs.vec(IslandCodecs.u16), vector))
-        == "02000000010002000a00000000000000")
+        == "02000000010002000a0000000000000002000000000000000200000000000000")
 
     let text = try islandDecoded(
         IslandCodecs.string, islandBytesOf("02000000c3a90c00000000000000") ?? [])

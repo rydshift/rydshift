@@ -1,0 +1,247 @@
+/// `dyn io::Read`, `dyn io::BufRead` and `dyn io::Seek`: the place each was made from, read through
+/// the concrete reader's witnesses so that its own methods and Rust's defaults are kept, and the
+/// glue that drops what it owns. A `dyn BufRead` reads as its `Read` supertrait too.
+
+/// The place a trait object reads through: what a `&mut` it was made from reaches, a place of its
+/// own for a shared one, or what its box holds.
+enum ObjectPlace {
+    static func shared<T>(_ value: T) -> MutRef<T> {
+        var held = value
+        return MutRef(get: { held }, set: { (written: T) in held = written })
+    }
+
+    static func boxed<T>(_ value: Box<T>) -> MutRef<T> {
+        MutRef(get: { value.value }, set: { (written: T) in value.value = written })
+    }
+}
+
+/// The calls of `Read` an object makes of the reader it was made from.
+struct ReadCalls {
+    let read: (MutSlice<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    let readExact: (MutSlice<UInt8>) throws(Panic) -> RustResult<(), IoError>
+    let readToEnd: (Vec<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    let readToString: (RustString) throws(Panic) -> RustResult<Swift.UInt, IoError>
+
+    init<Reading: IoReadWitness>(_ reader: MutRef<Reading.Value>, _ reading: Reading.Type) {
+        read = { (buf: MutSlice<UInt8>) throws(Panic) in try Reading.read(reader, buf) }
+        readExact = { (buf: MutSlice<UInt8>) throws(Panic) in try Reading.readExact(reader, buf) }
+        readToEnd = { (buf: Vec<UInt8>) throws(Panic) in try Reading.readToEnd(reader, buf) }
+        readToString = { (buf: RustString) throws(Panic) in try Reading.readToString(reader, buf) }
+    }
+}
+
+public struct DynIoRead {
+    let calls: ReadCalls
+    let glue: () throws(Panic) -> Void
+
+    public init<Reading: IoReadWitness>(
+        _ reader: MutRef<Reading.Value>, _ reading: Reading.Type, _ glue: @escaping () throws(Panic) -> Void
+    ) {
+        calls = ReadCalls(reader, reading)
+        self.glue = glue
+    }
+
+    public static func shared<Reading: IoReadWitness>(
+        _ value: Reading.Value, _ reading: Reading.Type, _ glue: @escaping () throws(Panic) -> Void
+    ) -> DynIoRead {
+        DynIoRead(ObjectPlace.shared(value), reading, glue)
+    }
+
+    public static func boxed<Reading: IoReadWitness>(
+        _ value: Box<Reading.Value>, _ reading: Reading.Type, _ glue: @escaping () throws(Panic) -> Void
+    ) -> DynIoRead {
+        DynIoRead(ObjectPlace.boxed(value), reading, glue)
+    }
+
+    public func drop() throws(Panic) {
+        try glue()
+    }
+
+    /// The object's own `Read`.
+    public enum Read: IoReadWitness {
+        public typealias Value = DynIoRead
+
+        public static func read(_ reader: MutRef<DynIoRead>, _ buf: MutSlice<UInt8>) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.calls.read(buf)
+        }
+
+        public static func readExact(_ reader: MutRef<DynIoRead>, _ buf: MutSlice<UInt8>) throws(Panic)
+            -> RustResult<(), IoError>
+        {
+            try reader.value.calls.readExact(buf)
+        }
+
+        public static func readToEnd(_ reader: MutRef<DynIoRead>, _ buf: Vec<UInt8>) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.calls.readToEnd(buf)
+        }
+
+        public static func readToString(_ reader: MutRef<DynIoRead>, _ buf: RustString) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.calls.readToString(buf)
+        }
+    }
+}
+
+public struct DynBufRead {
+    let calls: ReadCalls
+    let fillBufCall: () throws(Panic) -> RustResult<ArraySlice<UInt8>, IoError>
+    let consumeCall: (Swift.UInt) throws(Panic) -> Void
+    let readUntilCall: (UInt8, Vec<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    let skipUntilCall: (UInt8) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    let readLineCall: (RustString) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    let glue: () throws(Panic) -> Void
+
+    public init<Buffering: IoBufReadWitness, Reading: IoReadWitness>(
+        _ reader: MutRef<Buffering.Value>, _ buffering: Buffering.Type, _ reading: Reading.Type,
+        _ glue: @escaping () throws(Panic) -> Void
+    ) where Reading.Value == Buffering.Value {
+        calls = ReadCalls(reader, reading)
+        fillBufCall = { () throws(Panic) in try Buffering.fillBuf(reader) }
+        consumeCall = { (amount: Swift.UInt) throws(Panic) in try Buffering.consume(reader, amount) }
+        readUntilCall = { (byte: UInt8, buf: Vec<UInt8>) throws(Panic) in try Buffering.readUntil(reader, byte, buf) }
+        skipUntilCall = { (byte: UInt8) throws(Panic) in try Buffering.skipUntil(reader, byte) }
+        readLineCall = { (buf: RustString) throws(Panic) in try Buffering.readLine(reader, buf) }
+        self.glue = glue
+    }
+
+    public static func shared<Buffering: IoBufReadWitness, Reading: IoReadWitness>(
+        _ value: Buffering.Value, _ buffering: Buffering.Type, _ reading: Reading.Type,
+        _ glue: @escaping () throws(Panic) -> Void
+    ) -> DynBufRead where Reading.Value == Buffering.Value {
+        DynBufRead(ObjectPlace.shared(value), buffering, reading, glue)
+    }
+
+    public static func boxed<Buffering: IoBufReadWitness, Reading: IoReadWitness>(
+        _ value: Box<Buffering.Value>, _ buffering: Buffering.Type, _ reading: Reading.Type,
+        _ glue: @escaping () throws(Panic) -> Void
+    ) -> DynBufRead where Reading.Value == Buffering.Value {
+        DynBufRead(ObjectPlace.boxed(value), buffering, reading, glue)
+    }
+
+    public func drop() throws(Panic) {
+        try glue()
+    }
+
+    /// The object's `Read`, its supertrait's.
+    public enum Read: IoReadWitness {
+        public typealias Value = DynBufRead
+
+        public static func read(_ reader: MutRef<DynBufRead>, _ buf: MutSlice<UInt8>) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.calls.read(buf)
+        }
+
+        public static func readExact(_ reader: MutRef<DynBufRead>, _ buf: MutSlice<UInt8>) throws(Panic)
+            -> RustResult<(), IoError>
+        {
+            try reader.value.calls.readExact(buf)
+        }
+
+        public static func readToEnd(_ reader: MutRef<DynBufRead>, _ buf: Vec<UInt8>) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.calls.readToEnd(buf)
+        }
+
+        public static func readToString(_ reader: MutRef<DynBufRead>, _ buf: RustString) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.calls.readToString(buf)
+        }
+    }
+
+    /// The object's own `BufRead`.
+    public enum BufRead: IoBufReadWitness {
+        public typealias Value = DynBufRead
+        public typealias Bound0 = DynBufRead.Read
+
+        public static func fillBuf(_ reader: MutRef<DynBufRead>) throws(Panic) -> RustResult<ArraySlice<UInt8>, IoError> {
+            try reader.value.fillBufCall()
+        }
+
+        public static func consume(_ reader: MutRef<DynBufRead>, _ amount: Swift.UInt) throws(Panic) {
+            try reader.value.consumeCall(amount)
+        }
+
+        public static func readUntil(_ reader: MutRef<DynBufRead>, _ byte: UInt8, _ buf: Vec<UInt8>) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.readUntilCall(byte, buf)
+        }
+
+        public static func skipUntil(_ reader: MutRef<DynBufRead>, _ byte: UInt8) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.skipUntilCall(byte)
+        }
+
+        public static func readLine(_ reader: MutRef<DynBufRead>, _ buf: RustString) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.readLineCall(buf)
+        }
+    }
+}
+
+public struct DynSeek {
+    let seekCall: (SeekFrom) throws(Panic) -> RustResult<Swift.UInt64, IoError>
+    let rewindCall: () throws(Panic) -> RustResult<(), IoError>
+    let streamPositionCall: () throws(Panic) -> RustResult<Swift.UInt64, IoError>
+    let seekRelativeCall: (Swift.Int64) throws(Panic) -> RustResult<(), IoError>
+    let glue: () throws(Panic) -> Void
+
+    public init<Seeking: IoSeekWitness>(
+        _ stream: MutRef<Seeking.Value>, _ seeking: Seeking.Type, _ glue: @escaping () throws(Panic) -> Void
+    ) {
+        seekCall = { (from: SeekFrom) throws(Panic) in try Seeking.seek(stream, from) }
+        rewindCall = { () throws(Panic) in try Seeking.rewind(stream) }
+        streamPositionCall = { () throws(Panic) in try Seeking.streamPosition(stream) }
+        seekRelativeCall = { (offset: Swift.Int64) throws(Panic) in try Seeking.seekRelative(stream, offset) }
+        self.glue = glue
+    }
+
+    public static func shared<Seeking: IoSeekWitness>(
+        _ value: Seeking.Value, _ seeking: Seeking.Type, _ glue: @escaping () throws(Panic) -> Void
+    ) -> DynSeek {
+        DynSeek(ObjectPlace.shared(value), seeking, glue)
+    }
+
+    public static func boxed<Seeking: IoSeekWitness>(
+        _ value: Box<Seeking.Value>, _ seeking: Seeking.Type, _ glue: @escaping () throws(Panic) -> Void
+    ) -> DynSeek {
+        DynSeek(ObjectPlace.boxed(value), seeking, glue)
+    }
+
+    public func drop() throws(Panic) {
+        try glue()
+    }
+
+    /// The object's own `Seek`.
+    public enum Seek: IoSeekWitness {
+        public typealias Value = DynSeek
+
+        public static func seek(_ stream: MutRef<DynSeek>, _ from: SeekFrom) throws(Panic) -> RustResult<Swift.UInt64, IoError> {
+            try stream.value.seekCall(from)
+        }
+
+        public static func rewind(_ stream: MutRef<DynSeek>) throws(Panic) -> RustResult<(), IoError> {
+            try stream.value.rewindCall()
+        }
+
+        public static func streamPosition(_ stream: MutRef<DynSeek>) throws(Panic) -> RustResult<Swift.UInt64, IoError> {
+            try stream.value.streamPositionCall()
+        }
+
+        public static func seekRelative(_ stream: MutRef<DynSeek>, _ offset: Swift.Int64) throws(Panic)
+            -> RustResult<(), IoError>
+        {
+            try stream.value.seekRelativeCall(offset)
+        }
+    }
+}

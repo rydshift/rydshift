@@ -2,11 +2,14 @@
 //! bounds as Rust's indexing is, the slice of one at a range (`ranges.rs`), and the value of a
 //! deque's position or of a map's key.
 
+mod collections;
+mod objects;
 mod ranges;
 
+use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::translation::Bounds;
 use rydshift_ir::types::Type;
@@ -120,9 +123,17 @@ impl<'ir> Lowering<'ir, '_> {
         index: &'ir Expression,
         access: Access,
         caller: Option<CallerLocation>,
+        proof: Option<&'ir Proof>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // A trait object of `Index` indexes itself, by the impl its vtable holds.
+        if access == Access::Read
+            && let Some(proof) = proof
+            && matches!(proof.source, ProofSource::Vtable { .. })
+        {
+            return self.object_indexed(base, index, access, caller, proof, span, out);
+        }
         let location = match caller {
             Some(caller) => Some(self.caller_location(caller, span)?),
             None => None,
@@ -131,13 +142,19 @@ impl<'ir> Lowering<'ir, '_> {
             return self.text_sliced(base, index, TextSlice::Index, location, span, out);
         }
         if let Some(kind) = CollectionKind::of(&base.ty) {
-            return self.collection_index(kind, base, index, location, span, out);
+            return self.collection_index(kind, base, index, location, proof, span, out);
         }
         if !matches!(index.ty.peel_references(), Type::Int(_)) {
             return self.sliced(base, index, Lent::Shared, location, span, out);
         }
+        // What an index reaches past a deref is an array, a vector or a slice, or text or a
+        // collection, which return above.
         let Some((indexed, element)) = Indexed::of(&base.ty) else {
-            return self.module.unsupported(Some(span), "an index of this type");
+            self.module.error(
+                span,
+                "rydshift: an index of what is no array, vector or slice",
+            );
+            return None;
         };
         // The place of an array or a mutable slice written, which evaluates nothing but what
         // refers to it, is itself; anything else is held, as the base is read again for its count.
@@ -246,67 +263,6 @@ impl<'ir> Lowering<'ir, '_> {
         self.module.decided(self.item).bounds == Bounds::Unchecked
     }
 
-    /// `Index` of a deque at a position, or of a map at a key, which there must be.
-    fn collection_index(
-        &mut self,
-        kind: CollectionKind,
-        base: &'ir Expression,
-        index: &'ir Expression,
-        location: Option<SwiftExpression>,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        match kind {
-            CollectionKind::VecDeque | CollectionKind::HashMap | CollectionKind::BTreeMap => {}
-            CollectionKind::HashSet | CollectionKind::BTreeSet | CollectionKind::BinaryHeap => {
-                return self.module.unsupported(Some(span), "an index of this type");
-            }
-        }
-        let mut values = self.operands([base, index].into_iter(), out)?.into_iter();
-        let (Some(collection), Some(key)) = (values.next(), values.next()) else {
-            self.module.error(
-                span,
-                "rydshift: an index with other than a base and a position",
-            );
-            return None;
-        };
-        // A map's key may be looked up as one it borrows as, which is its own where it differs.
-        let key = match kind {
-            CollectionKind::HashMap | CollectionKind::BTreeMap => {
-                let parts = if let Type::Std(_, parts) = base.ty.peel_references() {
-                    parts.as_slice()
-                } else {
-                    &[]
-                };
-                let arguments = [base.clone(), index.clone()];
-                self.key_argument(Some(key), &arguments, parts, span)?
-            }
-            CollectionKind::VecDeque
-            | CollectionKind::HashSet
-            | CollectionKind::BTreeSet
-            | CollectionKind::BinaryHeap => key,
-        };
-        let Some(location) = location else {
-            self.module.error(
-                span,
-                "rydshift: a checked index without its caller location",
-            );
-            return None;
-        };
-        Some(
-            collection
-                .member("index")
-                .call_with(vec![
-                    Argument::unlabelled(key),
-                    Argument {
-                        label: Some("at".to_owned()),
-                        value: location,
-                    },
-                ])
-                .tried(),
-        )
-    }
-
     /// The text of `base`, a `str` or a `String`, at the range `index`, sliced at char boundaries
     /// as Rust's `SliceIndex<str>` is: by its `index`, which panics, or its `get`.
     pub(crate) fn text_sliced(
@@ -318,10 +274,14 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // Text is indexed by the ranges of `usize` and pairs of bounds, which a `SliceIndex` the
+        // driver models none of could add to.
         let Some(range) = Range::of(index) else {
-            return self
-                .module
-                .unsupported(Some(span), "an index of text by this range");
+            self.module.error(
+                span,
+                "rydshift: an index of text by what is no range of positions",
+            );
+            return None;
         };
         let owned = matches!(base.ty.peel_references(), Type::Std(StdType::String, _));
         let of_text = |text: SwiftExpression| {
@@ -346,7 +306,7 @@ impl<'ir> Lowering<'ir, '_> {
             self.module.error(span, "rydshift: an index with no base");
             return None;
         };
-        let Some(arguments) = range.arguments(values) else {
+        let Some(arguments) = self.range_arguments(&range, values, out) else {
             self.module
                 .error(span, "rydshift: an end of a range without its value");
             return None;

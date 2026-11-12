@@ -142,6 +142,9 @@ impl<'ir> Lowering<'ir, '_> {
             (Hashed::Map | Hashed::Set, CollectionOperation::Reserve) => {
                 called("reserve", dropping(self, values.collect())?).tried()
             }
+            (Hashed::Map | Hashed::Set, CollectionOperation::TryReserve) => {
+                called("tryReserve", dropping(self, values.collect())?).tried()
+            }
             (Hashed::Map | Hashed::Set, CollectionOperation::ShrinkTo) => {
                 called("shrinkTo", values.collect()).tried()
             }
@@ -295,6 +298,23 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::RotateLeft
                 | CollectionOperation::RotateRight
                 | CollectionOperation::Truncate
+                | CollectionOperation::AsSlices
+                | CollectionOperation::AsMutSlices
+                | CollectionOperation::Swap
+                | CollectionOperation::SwapRemoveFront
+                | CollectionOperation::SwapRemoveBack
+                | CollectionOperation::FrontMut
+                | CollectionOperation::BackMut
+                | CollectionOperation::RangeMut
+                | CollectionOperation::RetainMut
+                | CollectionOperation::Resize
+                | CollectionOperation::ResizeWith
+                | CollectionOperation::BinarySearch
+                | CollectionOperation::BinarySearchBy
+                | CollectionOperation::BinarySearchByKey
+                | CollectionOperation::PartitionPoint
+                | CollectionOperation::PopFrontIf
+                | CollectionOperation::PopBackIf
                 | CollectionOperation::MakeContiguous
                 | CollectionOperation::Push
                 | CollectionOperation::Pop
@@ -302,7 +322,8 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::PeekMut
                 | CollectionOperation::IntoSortedVec
                 | CollectionOperation::IntoVec
-                | CollectionOperation::ReserveExact,
+                | CollectionOperation::ReserveExact
+                | CollectionOperation::TryReserveExact,
             ) => return unrelated(self),
         };
         self.dropping_owned_after_made(made, owned, output, span)
@@ -424,7 +445,12 @@ impl<'ir> Lowering<'ir, '_> {
         if matches!((key, given), (Type::Std(StdType::String, _), Type::Str)) {
             return Some(Runtime::RustString.value().call(vec![value]));
         }
-        self.module
-            .unsupported(Some(span), "a key of a map looked up as another type")
+        // What else takes a key takes the map's own; an index by a borrowed one is
+        // `borrowed_index`'s.
+        self.module.error(
+            span,
+            "rydshift: a map's owned key handed as one of another type",
+        );
+        None
     }
 }

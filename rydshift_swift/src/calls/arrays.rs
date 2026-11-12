@@ -16,7 +16,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(super) fn array_from_fn(
         &mut self,
         arguments: &'ir [Expression],
-        output: &Type,
+        output: &'ir Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -25,16 +25,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: `array::from_fn` making what is no array");
             return None;
         };
-        let count = match length {
-            ArrayLength::Constant(count) => SwiftExpression::Typed {
-                literal: Literal::Integer {
-                    magnitude: u128::from(*count),
-                    negative: false,
-                },
-                ty: SwiftType::named("Swift", &["UInt"]),
-            },
-            ArrayLength::Parameter(param) => self.module.const_value(param, span)?,
-        };
+        let count = self.array_length_value(length, span, out)?;
         let mut values = self.operands(arguments.iter(), out)?;
         let owned =
             self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?;
@@ -55,5 +46,26 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(made);
         }
         self.dropping_after_made(made, owned, output, span)
+    }
+
+    /// An array's `length` as the `UInt` a call of the runtime is handed: a constant, a const
+    /// parameter's value, or what generic code computes where the array is made.
+    pub(super) fn array_length_value(
+        &mut self,
+        length: &'ir ArrayLength,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        Some(match length {
+            ArrayLength::Constant(count) => SwiftExpression::Typed {
+                literal: Literal::Integer {
+                    magnitude: u128::from(*count),
+                    negative: false,
+                },
+                ty: SwiftType::named("Swift", &["UInt"]),
+            },
+            ArrayLength::Parameter(param) => self.module.const_value(param, span)?,
+            ArrayLength::Computed(computed) => self.value(&computed.expression, out)?,
+        })
     }
 }

@@ -98,12 +98,25 @@ impl<'ir> Lowering<'ir, '_> {
             Type::Std(StdType::ManuallyDrop, parts) if let Some(held) = parts.first() => {
                 self.copy_of(value, held, bound, span, out)
             }
+            // A `Reverse` holds its value at `_0`, and a bound and a poll map what they hold.
+            Type::Std(StdType::Reverse, parts) if let Some(held) = parts.first() => {
+                let copied = self.copy_of(value.member("_0"), held, bound, span, out)?;
+                Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![copied]))
+            }
+            Type::Std(StdType::Bound | StdType::Poll, parts) if let Some(held) = parts.first() => {
+                let each = self.copying(held, bound, span)?;
+                Some(value.member("map").call(vec![each]).tried())
+            }
+            // A copy of a shared borrow borrows the same value.
+            Type::Reference { mutable: false, .. } => Some(value),
             Type::Adt(symbol, arguments, _) => {
                 self.copied_adt(value, (*symbol, arguments), ty, bound, span, out)
             }
             // What holds a closure a copy makes again only through a bound is copied as Swift
             // copies it where the closure is not such a closure.
             Type::Std(..) if !holds_remade(ty) => Some(value),
+            // Of the standard library's other types, only these are `Copy` while they hold what
+            // they are generic at; a `&mut` and a slice are never copied.
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -117,10 +130,13 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::TraitObject(_)
-            | Type::Host(_) => self.module.unsupported(
-                Some(span),
-                "a copy of a value of the standard library's other than a tuple, an array, an option or a result that holds a closure a copy makes again",
-            ),
+            | Type::Host(_) => {
+                self.module.error(
+                    span,
+                    "rydshift: a copy of a value of a type that is not `Copy` while it holds a closure a copy makes again",
+                );
+                None
+            }
         }
     }
 

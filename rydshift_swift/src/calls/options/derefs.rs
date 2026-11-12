@@ -51,10 +51,14 @@ impl<'ir> Lowering<'ir, '_> {
         proofs: &[Proof],
         span: SpanId,
     ) -> Option<Expression> {
+        // `as_deref` is of an option or a result whose payload has `Deref`, and gives one of a
+        // shared borrow of what it dereferences to.
         let refused = |lowering: &Self| {
-            lowering
-                .module
-                .unsupported(Some(span), "`as_deref` of an option of this type")
+            lowering.module.error(
+                span,
+                "rydshift: `as_deref` of what is no option or result whose payload has `Deref`",
+            );
+            None
         };
         let Some(held) = payload(ty) else {
             return refused(self);
@@ -203,10 +207,13 @@ impl<'ir> Lowering<'ir, '_> {
         proofs: &[Proof],
         span: SpanId,
     ) -> Option<Expression> {
+        // `as_deref_mut` takes a `&mut` of the option, whose payload a `DerefMut` lends from.
         let refused = |lowering: &Self| {
-            lowering
-                .module
-                .unsupported(Some(span), "`as_deref_mut` of an option of this type")
+            lowering.module.error(
+                span,
+                "rydshift: `as_deref_mut` of what is no `&mut` of an option whose payload has `DerefMut`",
+            );
+            None
         };
         let Type::Reference {
             mutable: true,
@@ -239,6 +246,11 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 (inner.clone(), self.lent_value(bound, inner, span)?)
             }
+            // A `&mut` lends what it refers to again.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => (pointee.as_ref().clone(), bound),
             Type::Adt(..)
             | Type::Std(..)
             | Type::Parameter(_)
@@ -253,7 +265,7 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Str
             | Type::Int(_)
             | Type::Float(_)
-            | Type::Reference { .. }
+            | Type::Reference { mutable: false, .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)
@@ -311,9 +323,11 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let Some(lent_ty @ Type::Reference { mutable: true, .. }) = payload(output) else {
-            return self
-                .module
-                .unsupported(Some(span), "`as_deref_mut` of an option of this type");
+            self.module.error(
+                span,
+                "rydshift: `Option::as_deref_mut` giving an option of no `&mut`",
+            );
+            return None;
         };
         let name = self.fresh("held");
         let witness = self.module.witness_type(proof, span)?;

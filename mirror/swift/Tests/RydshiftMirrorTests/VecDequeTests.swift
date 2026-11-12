@@ -20,7 +20,7 @@ import Testing
 }
 
 @Test(.stdLocations) func aDequeRetainsAndRotatesAsRusts() throws {
-    let deque = VecDeque<Int8>(elements: [1, 2, 3, 4, 5, 6], growth: VecGrowth(size: 1, align: 1), cap: 6)
+    let deque = VecDeque<Int8>(elements: [1, 2, 3, 4, 5, 6], head: 0, growth: VecGrowth(size: 1, align: 1), cap: 6)
     var asked: [Int8] = []
     try deque.retain { (value: Int8) throws(Panic) in
         asked.append(value)
@@ -53,14 +53,14 @@ import Testing
 }
 
 @Test(.stdLocations) func aDequeHashesEachElementAfterItsLength() throws {
-    let deque = VecDeque<UInt8>(elements: [1, 2], growth: VecGrowth(size: 1, align: 1), cap: 2)
+    let deque = VecDeque<UInt8>(elements: [1, 2], head: 0, growth: VecGrowth(size: 1, align: 1), cap: 2)
     #expect(try recorded(deque, VecDeque<UInt8>.Hash<Integer<UInt8>.Hash>.self)
         == ["[2, 0, 0, 0, 0, 0, 0, 0]", "[1]", "[2]"])
 }
 
 @Test(.stdLocations) func aDequeOrdersItsElementsFrontToBack() throws {
-    let left = VecDeque<Int32>(elements: [1, 2], growth: VecGrowth(size: 4, align: 4), cap: 2)
-    let right = VecDeque<Int32>(elements: [1, 3], growth: VecGrowth(size: 4, align: 4), cap: 2)
+    let left = VecDeque<Int32>(elements: [1, 2], head: 0, growth: VecGrowth(size: 4, align: 4), cap: 2)
+    let right = VecDeque<Int32>(elements: [1, 3], head: 0, growth: VecGrowth(size: 4, align: 4), cap: 2)
     typealias Partial = VecDeque<Int32>.PartialOrd<Integer<Int32>.PartialOrd>
     typealias Total = VecDeque<Int32>.Ord<Integer<Int32>.Ord>
     #expect(try Partial.partialCmp(left, right, at: testPanicLocation) == .Less)

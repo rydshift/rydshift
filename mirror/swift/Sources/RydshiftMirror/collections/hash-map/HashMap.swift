@@ -18,6 +18,16 @@ public final class HashMap<K, V, S> {
         self.keyEq = keyEq
         self.table = table
     }
+    /// The map as generic code on the other side of a call holds it: each value as that side
+    /// holds the value's type, in the same bucket of a table of the same state.
+    public func crossed<Crossed>(_ each: (V) throws(Panic) -> Crossed) throws(Panic) -> HashMap<K, Crossed, S> {
+        HashMap<K, Crossed, S>(
+            state, hashOf, keyEq,
+            try table.mapped { (entry: (key: K, value: V)) throws(Panic) -> (key: K, value: Crossed) in
+                (key: entry.key, value: try each(entry.value))
+            })
+    }
+
     /// A map of `state`, with room for `capacity` entries of `size` bytes.
     public static func with<Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness>(
         state: S, capacity: Swift.UInt, _ hashing: Hashing.Type, _ comparing: Comparing.Type,
@@ -264,6 +274,23 @@ public final class HashMap<K, V, S> {
     }
 
     /// `Index`: the value of `key`, which there must be.
+    /// `Index` by a key the map's keys borrow as, which there must be.
+    public func indexBorrowed<
+        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type, at location: Location
+    ) throws(Panic) -> V
+    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
+        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    {
+        guard let index = try locatedBorrowed(key, borrowing, hashing, comparing, building) else {
+            try Panics.raise("no entry found for key", at: location)
+        }
+        return table.item(index).value
+    }
+
     public func index(_ key: K, at location: Location) throws(Panic) -> V {
         guard let index = try located(key) else {
             try Panics.raise("no entry found for key", at: location)
@@ -331,7 +358,7 @@ public final class HashMap<K, V, S> {
 
     /// Makes room for `additional` more entries, hashing every key again when entries move.
     public func reserve(_ additional: Swift.UInt, _ drops: EntryDrops<K, V> = .none) throws(Panic) {
-        try table.reserve(try counted(additional), rehash, entryDrop(drops))
+        try table.reserve(additional, rehash, entryDrop(drops))
     }
 
     public func shrinkTo(_ minimum: Swift.UInt) throws(Panic) {

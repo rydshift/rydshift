@@ -70,9 +70,24 @@ impl SwiftCodegen<'_> {
                         vec![swift(element)?, self.table_items_kind(proof, span)?],
                     )
             }
-            Type::Std(StdType::Box, arguments) if arguments.first() == Some(&Type::Str) => self
-                .swift_type(&proof.trait_ref.self_ty, Some(span))?
-                .member("FromStrs", Vec::new()),
+            // Boxed text, and a `Cow` of text, gather the string their items make.
+            Type::Std(StdType::Box | StdType::Cow, arguments)
+                if arguments.first() == Some(&Type::Str) =>
+            {
+                let gathering = self.witness_from_iterator(
+                    &Proof::standard(
+                        TraitRef {
+                            trait_id: TraitId::Std(StdTrait::FromIterator),
+                            self_ty: Type::Std(StdType::String, Vec::new()),
+                            arguments: vec![item.clone()],
+                        },
+                        Vec::new(),
+                    ),
+                    span,
+                )?;
+                self.swift_type(&proof.trait_ref.self_ty, Some(span))?
+                    .member("FromText", vec![gathering])
+            }
             Type::Std(StdType::Vec, arguments) if let Some(element) = arguments.first() => {
                 runtime_type(Runtime::Vec, vec![swift(element)?])
                     .member("FromIterator", vec![self.table_items_kind(proof, span)?])
@@ -108,6 +123,9 @@ impl SwiftCodegen<'_> {
                     Type::Std(StdType::String, _) => "FromStrings",
                     Type::Std(StdType::Box, parts) if parts.first() == Some(&Type::Str) => {
                         "FromBoxes"
+                    }
+                    Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str) => {
+                        "FromCows"
                     }
                     Type::Unit
                     | Type::Never
@@ -273,12 +291,18 @@ impl SwiftCodegen<'_> {
 
     /// The witness of the standard library's `DoubleEndedIterator` of `ty`: a standard iterator,
     /// stepped from the back as the class it is.
-    pub(super) fn double_ended_witness(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
+    pub(super) fn double_ended_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let ty = held_iterator(&proof.trait_ref.self_ty);
+        // A box or a `&mut` of an iterator steps it from the back by what it reaches.
+        if let Some(inner) = super::forwarded::forwarded_impl(proof) {
+            return self.forwarding_extension_witness("DoubleEndedIterator", proof, inner, span);
+        }
         let Some(item) = yielded(ty) else {
-            return self.unsupported(
-                Some(span),
-                "the standard library's `DoubleEndedIterator` of this type handed on as a witness",
+            self.error(
+                span,
+                "rydshift: the standard library's `DoubleEndedIterator` of what is no iterator of its own",
             );
+            return None;
         };
         Some(runtime_type(
             Runtime::BackIteratingAs,
@@ -291,12 +315,18 @@ impl SwiftCodegen<'_> {
 
     /// The witness of the standard library's `ExactSizeIterator` of `ty`: a standard iterator,
     /// asked its length as the class it is.
-    pub(super) fn exact_size_witness(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
+    pub(super) fn exact_size_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let ty = held_iterator(&proof.trait_ref.self_ty);
+        // A box or a `&mut` of an iterator asks what it reaches its length.
+        if let Some(inner) = super::forwarded::forwarded_impl(proof) {
+            return self.forwarding_extension_witness("ExactSizeIterator", proof, inner, span);
+        }
         let Some(item) = yielded(ty) else {
-            return self.unsupported(
-                Some(span),
-                "the standard library's `ExactSizeIterator` of this type handed on as a witness",
+            self.error(
+                span,
+                "rydshift: the standard library's `ExactSizeIterator` of what is no iterator of its own",
             );
+            return None;
         };
         Some(runtime_type(
             Runtime::ExactIteratingAs,
@@ -395,5 +425,33 @@ impl SwiftCodegen<'_> {
         };
         let operator = self.operator_witness_decided(op, ty, None, proof.overflow, span)?;
         Some(runtime_type(accumulation, vec![operator]))
+    }
+}
+
+/// The iterator `ty` is: a `&mut` of an iterator of the runtime's is the iterator object.
+fn held_iterator(ty: &Type) -> &Type {
+    match ty {
+        Type::Reference {
+            mutable: true,
+            pointee,
+        } if crate::types::mutable_reference_is_object(pointee) => pointee,
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_) => ty,
     }
 }

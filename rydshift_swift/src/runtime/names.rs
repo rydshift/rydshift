@@ -1,12 +1,15 @@
 //! The name in the runtime of each declaration generated code names.
 
-use super::Runtime;
+use super::{MODULE, Runtime};
+use crate::swift::{Expression, Type};
 
 impl Runtime {
     pub(crate) const fn as_str(self) -> &'static str {
         match self {
             Runtime::Argument => "Argument",
             Runtime::Cell => "Cell",
+            Runtime::OnceCell => "OnceCell",
+            Runtime::LazyCell => "LazyCell",
             Runtime::Rc => "Rc",
             Runtime::Ref => "Ref",
             Runtime::RefCell => "RefCell",
@@ -42,6 +45,7 @@ impl Runtime {
             Runtime::Cmp => "Cmp",
             Runtime::CharIndices => "CharIndices",
             Runtime::CharTryFromError => "CharTryFromError",
+            Runtime::TryFromSliceError => "TryFromSliceError",
             Runtime::Chars => "Chars",
             Runtime::CloneWitness => "CloneWitness",
             Runtime::ClonedIter => "ClonedIter",
@@ -87,9 +91,14 @@ impl Runtime {
             Runtime::MutRefIoWrite => "MutRefIoWrite",
             Runtime::BoxIoWrite => "BoxIoWrite",
             Runtime::DynIoWrite => "DynIoWrite",
+            Runtime::DynFmtWrite => "DynFmtWrite",
             Runtime::Formatter => "Formatter",
             Runtime::Holds => "Holds",
             Runtime::FromFn => "FromFn",
+            Runtime::OnceWith => "OnceWith",
+            Runtime::RepeatWith => "RepeatWith",
+            Runtime::DecodeUtf16Error => "DecodeUtf16Error",
+            Runtime::Utf8Chunk => "Utf8Chunk",
             Runtime::HashEntry => "HashEntry",
             Runtime::HashMap => "HashMap",
             Runtime::HashMapIndex => "HashMapIndex",
@@ -108,6 +117,11 @@ impl Runtime {
             Runtime::IpAddr => "IpAddr",
             Runtime::Ipv4Addr => "Ipv4Addr",
             Runtime::Ipv6Addr => "Ipv6Addr",
+            Runtime::SocketAddr => "SocketAddr",
+            Runtime::SocketAddrV4 => "SocketAddrV4",
+            Runtime::SocketAddrV6 => "SocketAddrV6",
+            Runtime::AddrParseError => "AddrParseError",
+            Runtime::TryReserveError => "TryReserveError",
             Runtime::Iter => "Iter",
             Runtime::IterDebug => "IterDebug",
             Runtime::IteratorWitness => "IteratorWitness",
@@ -168,6 +182,7 @@ impl Runtime {
             Runtime::ToOwnedWitness => "ToOwnedWitness",
             Runtime::Displayed => "Displayed",
             Runtime::ToStringWitness => "ToStringWitness",
+            Runtime::TerminationWitness => "TerminationWitness",
             Runtime::CharTryFrom => "CharTryFrom",
             Runtime::IntegerTryFrom => "IntegerTryFrom",
             Runtime::TryIntoByTryFrom => "TryIntoByTryFrom",
@@ -178,9 +193,13 @@ impl Runtime {
             Runtime::DynHasher => "DynHasher",
             Runtime::DynDisplay => "DynDisplay",
             Runtime::DynAuto => "DynAuto",
+            Runtime::DynAsRef => "DynAsRef",
+            Runtime::DynBorrow => "DynBorrow",
+            Runtime::DynAsMut => "DynAsMut",
+            Runtime::DynBorrowMut => "DynBorrowMut",
+            Runtime::DynToString => "DynToString",
             Runtime::Fresh => "Fresh",
             Runtime::SumWitness => "SumWitness",
-            Runtime::StringFromStr => "StringFromStr",
             Runtime::StringFromChar => "StringFromChar",
             Runtime::StringIntoVec => "StringIntoVec",
             Runtime::StringTryFromVec => "StringTryFromVec",
@@ -215,11 +234,8 @@ impl Runtime {
             Runtime::DoubleEndedIteratorWitness => "DoubleEndedIteratorWitness",
             Runtime::DerefWitness => "DerefWitness",
             Runtime::CharFromByte => "CharFromByte",
-            Runtime::BoxFromValue => "BoxFromValue",
-            Runtime::BoxSliceFromArray => "BoxSliceFromArray",
-            Runtime::BoxStrFromStr => "BoxStrFromStr",
-            Runtime::OptionFromValue => "OptionFromValue",
-            Runtime::StringFromString => "StringFromString",
+            Runtime::Conversion(conversion) => conversion.as_str(),
+            Runtime::Reading(reading) => reading.as_str(),
             Runtime::VecFromDeque => "VecFromDeque",
             Runtime::VecFromHeap => "VecFromHeap",
             Runtime::IoErrorFromKind => "IoErrorFromKind",
@@ -240,6 +256,16 @@ impl Runtime {
             Runtime::StringIdentity => "StringIdentity",
             Runtime::CharEscapeDebug => "CharEscapeDebug",
             Runtime::StrEscapeDebug => "StrEscapeDebug",
+            Runtime::CharEscape => "CharEscape",
+            Runtime::StrEscape => "StrEscape",
+            Runtime::EscapeAscii => "EscapeAscii",
+            Runtime::DynPartialEq => "DynPartialEq",
+            Runtime::DynPartialOrd => "DynPartialOrd",
+            Runtime::DynDeref => "DynDeref",
+            Runtime::DynDerefMut => "DynDerefMut",
+            Runtime::DynIndex => "DynIndex",
+            Runtime::DynIndexMut => "DynIndexMut",
+            Runtime::DynAssign => "DynAssign",
             Runtime::VecGrowth => "VecGrowth",
             Runtime::PhantomData => "PhantomData",
             Runtime::OwnedSlice => "OwnedSlice",
@@ -396,6 +422,21 @@ impl Runtime {
             Runtime::AtomicOrdering => "AtomicOrdering",
             Runtime::IoError => "IoError",
             Runtime::AccessError => "AccessError",
+        }
+    }
+}
+
+impl Runtime {
+    /// The declaration as a value: `RydshiftMirror.Io`.
+    pub(crate) fn value(self) -> Expression {
+        Expression::path(MODULE, &[self.as_str()])
+    }
+
+    /// The declaration as a type, with `arguments`.
+    pub(crate) fn ty(self, arguments: Vec<Type>) -> Type {
+        Type::Named {
+            path: vec![MODULE.to_owned(), self.as_str().to_owned()],
+            arguments,
         }
     }
 }

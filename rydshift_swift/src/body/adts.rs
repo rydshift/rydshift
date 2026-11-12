@@ -291,10 +291,12 @@ impl<'ir> Lowering<'ir, '_> {
                 adt_fields.variants.len(),
             ))
         }) else {
-            return self.module.unsupported(
-                Some(span),
-                "a pattern of a type whose values stay in an island",
+            // The classifier sets every function that reaches such a value aside in the island.
+            self.module.error(
+                span,
+                "rydshift: translated code matches a pattern of a type whose values stay in an island: the classifier missed it",
             );
+            return None;
         };
         let arguments: &[Type] = if let Type::Adt(_, arguments, _) = ty.peel_references() {
             arguments

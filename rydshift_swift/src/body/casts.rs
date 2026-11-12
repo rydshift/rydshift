@@ -44,7 +44,12 @@ impl<'ir> Lowering<'ir, '_> {
             if let (Type::Int(IntType::U8), Type::Char) = cast {
                 return Some(SwiftExpression::TypeName(scalar).call(vec![value]));
             }
-            return self.module.unsupported(Some(span), "a cast of this type");
+            // What else `as` makes is a pointer, whose cast the driver sets aside in an island.
+            self.module.error(
+                span,
+                "rydshift: a cast to a type `as` makes only of pointers",
+            );
+            return None;
         };
         Some(match &operand.ty {
             Type::Int(_) => truncated(*to, value),
@@ -74,7 +79,13 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Std(..)
             | Type::Parameter(_)
             | Type::Projection { .. }
-            | Type::Host(_) => return self.module.unsupported(Some(span), "a cast of this type"),
+            | Type::Host(_) => {
+                self.module.error(
+                    span,
+                    "rydshift: a cast of a type `as` casts only through pointers",
+                );
+                return None;
+            }
         })
     }
 }

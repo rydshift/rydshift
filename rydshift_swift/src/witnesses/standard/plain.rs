@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 
 use super::super::{Witnessed, runtime_type};
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{Reading, Runtime};
 use crate::swift::Type as SwiftType;
 
 /// A plain value of the standard library's, by what its impls are.
@@ -54,6 +54,18 @@ pub(super) enum Plain {
 
 const DEBUG: Witnessed = Witnessed::Format(FmtTrait::Debug);
 const DISPLAY: Witnessed = Witnessed::Format(FmtTrait::Display);
+/// What an address derives or implements as its derive would: written, copied, compared,
+/// ordered and hashed.
+const ADDRESS: &[Witnessed] = &[
+    DEBUG,
+    DISPLAY,
+    Witnessed::Clone,
+    Witnessed::Copy,
+    Witnessed::PartialEq,
+    Witnessed::PartialOrd,
+    Witnessed::Ord,
+    Witnessed::Hash,
+];
 
 impl Plain {
     /// The plain value of `std_type`, where it is one.
@@ -115,6 +127,10 @@ impl Plain {
                 StdType::CharTryFromError,
                 Plain::Error(Runtime::CharTryFromError),
             ),
+            (
+                StdType::TryFromSliceError,
+                Plain::Error(Runtime::TryFromSliceError),
+            ),
             (StdType::ParseIntError, Plain::Error(Runtime::ParseIntError)),
             (
                 StdType::ParseFloatError,
@@ -127,6 +143,17 @@ impl Plain {
             (
                 StdType::ParseCharError,
                 Plain::Error(Runtime::ParseCharError),
+            ),
+            (
+                StdType::DecodeUtf16Error,
+                Plain::Error(Runtime::DecodeUtf16Error),
+            ),
+            (
+                StdType::Utf8Chunk,
+                library(
+                    Runtime::Utf8Chunk,
+                    &[DEBUG, Witnessed::Clone, Witnessed::PartialEq],
+                ),
             ),
             (StdType::Utf8Error, Plain::Error(Runtime::Utf8Error)),
             (StdType::FromUtf8Error, Plain::Error(Runtime::FromUtf8Error)),
@@ -212,6 +239,30 @@ impl Plain {
                 library(Runtime::IoError, &[DEBUG, DISPLAY]),
             ),
             (StdType::AccessError, library(Runtime::AccessError, failure)),
+            (StdType::IpAddr, library(Runtime::IpAddr, ADDRESS)),
+            (StdType::Ipv4Addr, library(Runtime::Ipv4Addr, ADDRESS)),
+            (StdType::Ipv6Addr, library(Runtime::Ipv6Addr, ADDRESS)),
+            (StdType::SocketAddr, library(Runtime::SocketAddr, ADDRESS)),
+            (StdType::SocketAddrV4, library(Runtime::SocketAddrV4, ADDRESS)),
+            (StdType::SocketAddrV6, library(Runtime::SocketAddrV6, ADDRESS)),
+            (
+                StdType::AddrParseError,
+                library(
+                    Runtime::AddrParseError,
+                    &[DEBUG, DISPLAY, Witnessed::Clone, Witnessed::PartialEq],
+                ),
+            ),
+            (
+                StdType::WriterPanicked,
+                library(Runtime::Reading(Reading::WriterPanicked), &[DEBUG, DISPLAY]),
+            ),
+            (
+                StdType::TryReserveError,
+                library(
+                    Runtime::TryReserveError,
+                    &[DEBUG, DISPLAY, Witnessed::Clone, Witnessed::PartialEq],
+                ),
+            ),
         ]
         .into_iter()
         .find(|(known, _)| *known == std_type)

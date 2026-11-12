@@ -139,10 +139,14 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::TraitObject(_)
             | Type::Adt(..)
             | Type::Std(..)
-            | Type::Host(_) => self.module.unsupported(
-                Some(span),
-                "an atomic of anything but a `bool` or an integer",
-            ),
+            // The driver models atomics of a `bool` and of each integer alone.
+            | Type::Host(_) => {
+                self.module.error(
+                    span,
+                    "rydshift: an atomic of what is no `bool` or integer",
+                );
+                None
+            }
         }
     }
 }

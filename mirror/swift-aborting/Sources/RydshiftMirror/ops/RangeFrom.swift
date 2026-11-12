@@ -27,6 +27,10 @@ public final class RustRangeFrom<T: RustStep>: Iter<T> {
 
     override var trustedLenImpl: Swift.Bool { true }
 
+    public func contains(_ value: T) -> Swift.Bool {
+        start <= value
+    }
+
     /// `RangeFrom` derives `Clone`: where it is, stepped on as the program checks overflow.
     public enum Clone: CloneWitness {
         public typealias Value = RustRangeFrom<T>

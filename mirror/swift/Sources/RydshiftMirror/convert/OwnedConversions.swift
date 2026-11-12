@@ -1,38 +1,3 @@
-/// `From<T> for Box<T>`.
-public enum BoxFromValue<Held>: FromWitness {
-    public typealias Value = Box<Held>
-    public typealias Source = Held
-
-    public static func from(_ value: Held) throws(Panic) -> Box<Held> { Box(value) }
-}
-
-/// `From<T> for Option<T>`: `Some` of the value.
-public enum OptionFromValue<Held>: FromWitness {
-    public typealias Value = Held?
-    public typealias Source = Held
-
-    @inlinable
-    public static func from(_ value: Held) throws(Panic) -> Held? { .some(value) }
-}
-
-/// `From<[T; N]> for Box<[T]>`.
-public enum BoxSliceFromArray<Element>: FromWitness {
-    public typealias Value = Box<ArraySlice<Element>>
-    public typealias Source = [Element]
-
-    public static func from(_ value: [Element]) throws(Panic) -> Box<ArraySlice<Element>> {
-        Box(value[...])
-    }
-}
-
-/// `From<&str> for Box<str>`.
-public enum BoxStrFromStr: FromWitness {
-    public typealias Value = Box<Str>
-    public typealias Source = Str
-
-    public static func from(_ value: Str) throws(Panic) -> Box<Str> { Box(value) }
-}
-
 /// `From<char> for String`.
 public enum StringFromChar: FromWitness {
     public typealias Value = RustString
@@ -66,14 +31,6 @@ public enum StringTryFromVec: TryFromWitness {
     }
 
     public static func _dropError(_ error: FromUtf8Error) throws(Panic) {}
-}
-
-/// `From<&String> for String` and `From<&mut str> for String`: a copy of the text.
-public enum StringFromString: FromWitness {
-    public typealias Value = RustString
-    public typealias Source = RustString
-
-    public static func from(_ value: RustString) throws(Panic) -> RustString { RustString(value.str) }
 }
 
 /// `From<VecDeque<T>> for Vec<T>`: the deque's buffer, its elements made contiguous.

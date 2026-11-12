@@ -1,9 +1,9 @@
 //! The standard library's `From` between the types it converts: text, vectors and what holds
 //! a value, primitives, and the clones a borrow is converted to.
 
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::std_item::non_zero::{held_integer, integer_of};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -72,7 +72,7 @@ impl Lowering<'_, '_> {
         }
         if let Type::Std(StdType::Cow, parts) = source
             && parts.first() == Some(&Type::Str)
-            && matches!(target, Type::Std(StdType::Box, held) if held.first() == Some(&Type::Str))
+            && matches!(target, Type::Std(StdType::Box | StdType::Rc, held) if held.first() == Some(&Type::Str))
         {
             let text = value.member("intoString").call(Vec::new()).member("str");
             return Some(
@@ -107,6 +107,15 @@ impl Lowering<'_, '_> {
         }
         if let Some(made) = self.reshaped(value.clone(), source, target, span) {
             return made;
+        }
+        // The error of a writer given back, the writer dropped.
+        if let (Type::Std(StdType::IntoInnerError, held), Type::Std(StdType::IoError, _)) = pair {
+            let Some(writer) = held.first() else {
+                self.module.error(span, "rydshift: `IntoInnerError::into_error` of no writer");
+                return None;
+            };
+            let glue = SwiftExpression::Metatype(self.module.drop_glue_type(writer, span)?);
+            return Some(value.member("intoError").call(vec![glue]).tried());
         }
         if let (Type::Std(StdType::IoErrorKind, _), Type::Std(StdType::IoError, _)) = pair {
             return Some(
@@ -170,10 +179,24 @@ impl Lowering<'_, '_> {
             return made;
         }
         if let Type::Std(StdType::Cow, _) = target
-            && let Some((case, held)) = cow_of(source, value)
+            && let Some((case, held)) = cow_of(source, value.clone())
         {
             let ty = self.module.swift_type(target, Some(span))?;
             return Some(SwiftExpression::TypeName(ty).member(case).call(vec![held]));
+        }
+        // What has no conversion of its own here is made by the witness of the impl, as generic
+        // code handed it makes it.
+        if let Some(proof) = proofs
+            .iter()
+            .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::From))
+        {
+            let witness = self.module.witness_type(proof, span)?;
+            return Some(
+                SwiftExpression::TypeName(witness)
+                    .member("from")
+                    .call(vec![value])
+                    .tried(),
+            );
         }
         self.module.error(
             span,

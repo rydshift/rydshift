@@ -7,10 +7,12 @@ use rydshift_ir::adt::Adt;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::item::{Function, Impl, Item, Trait, TraitMethod};
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{CrateKey, ModuleId, SymbolId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use rydshift_ir::{Crate, Module};
 
+use crate::items::projected::instantiates;
 use crate::paths;
 
 /// What a function is a member of in Swift.
@@ -338,6 +340,43 @@ impl<'ir> CrateIndex<'ir> {
                 .is_some_and(|trait_ref| trait_ref.trait_id == trait_id)
                 && implementation.self_ty == *ty
         })
+    }
+
+    /// The impls of `trait_id` of the crate and the crates it links.
+    pub(crate) fn impls_of(&self, trait_id: TraitId) -> impl Iterator<Item = &'ir Impl> + '_ {
+        self.impls.values().copied().filter(move |implementation| {
+            implementation
+                .trait_ref
+                .as_ref()
+                .is_some_and(|trait_ref| trait_ref.trait_id == trait_id)
+        })
+    }
+
+    /// What the crate's impl of `Iterator` for `ty` gives: its `Item`, at the arguments `ty`
+    /// puts in the impl's type parameters where the impl is generic.
+    pub(crate) fn iterator_item(&self, ty: &Type) -> Option<Type> {
+        self.impls_of(TraitId::Std(StdTrait::Iterator))
+            .find_map(|implementation| {
+                let wanted: Vec<Type> = implementation
+                    .generics
+                    .params
+                    .iter()
+                    .map(|param| Type::Parameter(param.id.clone()))
+                    .collect();
+                let mut found = vec![None; wanted.len()];
+                if !instantiates(&implementation.self_ty, ty, &wanted, &mut found) {
+                    return None;
+                }
+                let item = implementation.associated_types.iter().find(|associated| {
+                    associated.id == AssociatedTypeId::Std(StdAssociatedType::Item)
+                })?;
+                Some(item.ty.with_parameters(&|parameter| {
+                    wanted
+                        .iter()
+                        .position(|wanted| *wanted == Type::Parameter(parameter.clone()))
+                        .and_then(|position| found.get(position).cloned().flatten())
+                }))
+            })
     }
 
     pub(crate) fn implementation(&self, symbol: SymbolId) -> Option<&'ir Impl> {

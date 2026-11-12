@@ -6,7 +6,7 @@ use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::TraitMethod;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 
 use crate::SwiftCodegen;
@@ -20,6 +20,7 @@ use crate::witnesses::associated::copied;
 mod inherited;
 pub(crate) use inherited::inherited_object;
 mod fixed;
+mod reached;
 pub(crate) use fixed::{fixing, opened_object};
 
 /// How a method in a vtable takes the value the object was made of.
@@ -168,6 +169,12 @@ pub(crate) struct ObjectShape<'ir> {
 
 fn is_self(ty: &Type) -> bool {
     matches!(ty, Type::Parameter(id) if id.is_self)
+}
+
+/// The formatting trait `bound` is of `Self`, where the vtable holds it among `formats`.
+pub(super) fn formatted_bound(bound: &TraitRef, formats: &[Formatted]) -> Option<Formatted> {
+    let formatted = Formatted::of(bound.trait_id)?;
+    (is_self(&bound.self_ty) && formats.contains(&formatted)).then_some(formatted)
 }
 
 /// How a method takes its receiver, where a vtable can hold it.
@@ -426,6 +433,8 @@ impl<'ir> SwiftCodegen<'ir> {
                     !self.witnessed(bound) && self.direct_protocol(bound.trait_id).is_none()
                 })
             });
+        // A formatting supertrait the vtable holds is the object's own witness of it, which the
+        // object's witness names as its bound.
         let complete = associated_complete
             && trait_item
                 .generics
@@ -434,6 +443,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 .enumerate()
                 .all(|(position, bound)| {
                     Some(position) == own
+                        || formatted_bound(bound, &formats).is_some()
                         || (!self.witnessed(bound)
                             && self.direct_protocol(bound.trait_id).is_none())
                 });
@@ -466,34 +476,4 @@ impl<'ir> SwiftCodegen<'ir> {
         })
     }
 
-    /// `object_shape`, reporting at `span` why it is not translated.
-    pub(crate) fn object_shape_at(
-        &self,
-        symbol: SymbolId,
-        span: Option<SpanId>,
-    ) -> Option<ObjectShape<'ir>> {
-        match self.object_shape(symbol) {
-            Ok(shape) => Some(shape),
-            Err(ShapeRefusal::Unsupported(reason)) => self.unsupported(span, reason),
-            Err(ShapeRefusal::Internal(message)) => {
-                self.error_at(span, message);
-                None
-            }
-        }
-    }
-
-    /// Whether a trait object of the trait `symbol` calls a method of the value it is made of.
-    pub(crate) fn object_reads(&self, symbol: SymbolId) -> bool {
-        self.object_shape(symbol).is_ok_and(|shape| {
-            !shape.methods.is_empty()
-                || !shape.formats.is_empty()
-                || shape
-                    .supertraits
-                    .iter()
-                    .any(|supertrait| match supertrait.inherited {
-                        Inherited::User(symbol) => self.object_reads(symbol),
-                        Inherited::Any | Inherited::Iterator => true,
-                    })
-        })
-    }
 }

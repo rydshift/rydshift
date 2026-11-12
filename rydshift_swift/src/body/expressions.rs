@@ -275,8 +275,9 @@ impl<'ir> Lowering<'ir, '_> {
                 base,
                 index,
                 caller,
+                proof,
                 ..
-            } => self.indexed(base, index, Access::Read, *caller, span, out),
+            } => self.indexed(base, index, Access::Read, *caller, Some(proof), span, out),
             // A range of integers or `char`s is the runtime's iterator, and of anything else a
             // value; each is made of its ends.
             ExpressionKind::Range { start, end } => {

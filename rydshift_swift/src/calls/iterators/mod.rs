@@ -2,11 +2,11 @@
 
 mod accumulated;
 mod coerced;
-mod collect;
+pub(in crate::calls) mod collect;
 mod given_up;
 mod methods;
 pub(in crate::calls) mod owning;
-mod receivers;
+pub(in crate::calls) mod receivers;
 mod sources;
 mod through;
 
@@ -52,7 +52,11 @@ impl<'ir> Lowering<'ir, '_> {
             &mut values,
             arguments,
             Some(function),
-            Called::ByReference,
+            if function == IterFunction::OnceWith {
+                Called::ByValue
+            } else {
+                Called::ByReference
+            },
             span,
             out,
         )?;
@@ -125,10 +129,13 @@ impl<'ir> Lowering<'ir, '_> {
                 function == IterFunction::SizeHint,
                 span,
             )?;
+            // The driver hands the proof of each iterator of the crate's an adapter steps.
             let Some(proof) = trait_proof(&call.proofs, stepping, stepped) else {
-                return self
-                    .module
-                    .unsupported(Some(span), "an iterator of this type");
+                self.module.error(
+                    span,
+                    "rydshift: an iterator stepped without the proof of its impl",
+                );
+                return None;
             };
             let witness = self.module.witness_type(proof, span)?;
             return Some(

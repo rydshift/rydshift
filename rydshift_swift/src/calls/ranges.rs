@@ -50,10 +50,16 @@ impl SwiftCodegen<'_> {
                     .member("RangeBounds", Vec::new()),
             );
         }
-        self.unsupported(
-            Some(span),
-            "the standard library's `RangeBounds` of this type",
-        )
+        if let Some(pair) = self.pair_range_bounds(range, bounded, span) {
+            return pair;
+        }
+        // Every other impl of `RangeBounds` of the standard library's is of a range of borrows
+        // of what it bounds, or of a pair of bounds of borrows of it, which the above match.
+        self.error(
+            span,
+            "rydshift: the standard library's `RangeBounds` of a type it has none of",
+        );
+        None
     }
 }
 

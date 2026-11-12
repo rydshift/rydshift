@@ -45,8 +45,13 @@ public final class Windows<T>: Iter<ArraySlice<T>> {
         return part(slice.count - size, slice.count)
     }
 
+    /// The last window, leaving what is left as it is where none is, as Rust's does; `nth_back`
+    /// past the start empties it.
     override func nextBackImpl() throws(Panic) -> ArraySlice<T>? {
-        try nthBack(0)
+        guard size <= slice.count else { return nil }
+        let window = part(slice.count - size, slice.count)
+        slice = slice.prefix(slice.count - 1)
+        return window
     }
 
     override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> ArraySlice<T>? {

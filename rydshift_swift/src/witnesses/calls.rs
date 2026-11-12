@@ -6,7 +6,7 @@ use rydshift_ir::call::{Call, Proof, ProofSource, RangeBoundsMethod, StdTraitMet
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::Written;
-use rydshift_ir::std_item::io::IoWriteMethod;
+use rydshift_ir::std_item::io::{BufReadMethod, IoReadMethod, IoWriteMethod, SeekMethod};
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
@@ -38,6 +38,7 @@ fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str> {
         StdTraitMethodName::FromStr => "fromStr",
         StdTraitMethodName::ToString => "toString",
         StdTraitMethodName::ToOwned => "toOwned",
+        StdTraitMethodName::Report => "report",
         StdTraitMethodName::Deref => "deref",
         StdTraitMethodName::DerefMut => "derefMut",
         StdTraitMethodName::Index => "index",
@@ -59,14 +60,42 @@ fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str> {
         StdTraitMethodName::IoWrite(IoWriteMethod::WriteAll) => "writeAll",
         StdTraitMethodName::IoWrite(IoWriteMethod::WriteFmt) => "writeFmt",
         StdTraitMethodName::IoWrite(IoWriteMethod::Flush) => "flush",
+        StdTraitMethodName::IoRead(IoReadMethod::Read) => "read",
+        StdTraitMethodName::IoRead(IoReadMethod::ReadExact) => "readExact",
+        StdTraitMethodName::IoRead(IoReadMethod::ReadToEnd) => "readToEnd",
+        StdTraitMethodName::IoRead(IoReadMethod::ReadToString) => "readToString",
+        StdTraitMethodName::BufRead(BufReadMethod::FillBuf) => "fillBuf",
+        StdTraitMethodName::BufRead(BufReadMethod::Consume) => "consume",
+        StdTraitMethodName::BufRead(BufReadMethod::ReadUntil) => "readUntil",
+        StdTraitMethodName::BufRead(BufReadMethod::SkipUntil) => "skipUntil",
+        StdTraitMethodName::BufRead(BufReadMethod::ReadLine) => "readLine",
+        StdTraitMethodName::Seek(SeekMethod::Seek) => "seek",
+        StdTraitMethodName::Seek(SeekMethod::Rewind) => "rewind",
+        StdTraitMethodName::Seek(SeekMethod::StreamPosition) => "streamPosition",
+        StdTraitMethodName::Seek(SeekMethod::SeekRelative) => "seekRelative",
         StdTraitMethodName::RangeBounds(RangeBoundsMethod::StartBound) => "startBound",
         StdTraitMethodName::RangeBounds(RangeBoundsMethod::EndBound) => "endBound",
         StdTraitMethodName::RangeBounds(RangeBoundsMethod::Contains) => "contains",
-        StdTraitMethodName::Hash
+        // The adapters a reader is made into are the runtime's, which `read_adapter` makes.
+        StdTraitMethodName::IoRead(IoReadMethod::Bytes | IoReadMethod::Chain | IoReadMethod::Take)
+        | StdTraitMethodName::BufRead(BufReadMethod::Split | BufReadMethod::Lines)
+        | StdTraitMethodName::Hash
         | StdTraitMethodName::Format(_)
         | StdTraitMethodName::TypeId
         | StdTraitMethodName::Hasher(_) => return None,
     })
+}
+
+/// Whether `method` is one of `io::Write`, `io::Read`, `io::BufRead` or `io::Seek`, whose witness
+/// takes the reader or the writer as a `MutRef`.
+fn reads_or_writes(method: StdTraitMethodName) -> bool {
+    matches!(
+        method,
+        StdTraitMethodName::IoWrite(_)
+            | StdTraitMethodName::IoRead(_)
+            | StdTraitMethodName::BufRead(_)
+            | StdTraitMethodName::Seek(_)
+    )
 }
 
 /// Whether `method` makes what it gives, or extends it, of what it takes in: a collection, a
@@ -97,7 +126,11 @@ fn takes_iterated(method: StdTraitMethodName) -> bool {
         | StdTraitMethodName::Hasher(_)
         | StdTraitMethodName::Write(_)
         | StdTraitMethodName::IoWrite(_)
-        | StdTraitMethodName::RangeBounds(_) => false,
+        | StdTraitMethodName::IoRead(_)
+        | StdTraitMethodName::BufRead(_)
+        | StdTraitMethodName::Seek(_)
+        | StdTraitMethodName::RangeBounds(_)
+        | StdTraitMethodName::Report => false,
     }
 }
 
@@ -150,7 +183,22 @@ impl<'ir> Lowering<'ir, '_> {
                 return Some(None);
             }
             (proof, name)
-        } else if handed(proof) || matches!(method, StdTraitMethodName::RangeBounds(_)) {
+        } else if handed(proof)
+            || matches!(method, StdTraitMethodName::RangeBounds(_) | StdTraitMethodName::Report)
+        {
+            // `report` is every impl's witness's, the standard library's among them.
+            (proof, name)
+        } else if matches!(proof.source, ProofSource::Vtable { .. })
+            && matches!(
+                method,
+                StdTraitMethodName::View(_)
+                    | StdTraitMethodName::ToString
+                    | StdTraitMethodName::Deref
+                    | StdTraitMethodName::DerefMut
+            )
+        {
+            // An object of the runtime's views itself, dereferences itself and writes itself as
+            // a string, by its own witness.
             (proof, name)
         } else if let StdTraitMethodName::View(view) = method
             && (!view.mutable()
@@ -184,8 +232,9 @@ impl<'ir> Lowering<'ir, '_> {
             // The library's `try_from` of what is `Into` the type is its runtime witness, which
             // calls that `into` and hands it the library's line.
             (proof, name)
-        } else if matches!(method, StdTraitMethodName::IoWrite(_)) {
-            // An `io::Write` of the standard library's is its runtime witness.
+        } else if reads_or_writes(method) {
+            // An `io::Write`, `io::Read`, `io::BufRead` or `io::Seek` of the standard library's is
+            // its runtime witness.
             (proof, name)
         } else if matches!(method, StdTraitMethodName::Write(_))
             && let Some(writing) = proof
@@ -197,12 +246,17 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             return Some(None);
         };
-        // A witness takes its writer as a `MutRef`, and a `&mut` of an object of the runtime's is
-        // the object.
-        let in_place_writer = matches!(method, StdTraitMethodName::IoWrite(_))
-            && call.type_arguments.first().is_some_and(changed_in_place);
-        let in_place_view = matches!(method, StdTraitMethodName::View(view) if view.mutable())
-            && changed_in_place(&proof.trait_ref.self_ty);
+        // A witness takes its reader or writer as a `MutRef`, and a `&mut` of an object of the
+        // runtime's is the object.
+        let in_place_writer =
+            reads_or_writes(method) && call.type_arguments.first().is_some_and(changed_in_place);
+        // A `&mut` of a trait object is the object, as one of an object of the runtime's that
+        // changes in place is.
+        let in_place_view = (matches!(method, StdTraitMethodName::View(view) if view.mutable())
+            || method == StdTraitMethodName::DerefMut
+                && matches!(proof.source, ProofSource::Vtable { .. }))
+            && (changed_in_place(&proof.trait_ref.self_ty)
+                || matches!(proof.trait_ref.self_ty, rydshift_ir::types::Type::TraitObject(_)));
         let mut values = self.operands(arguments.iter(), out)?;
         if in_place_view && let Some(viewed) = values.first_mut() {
             *viewed = Runtime::MutRef

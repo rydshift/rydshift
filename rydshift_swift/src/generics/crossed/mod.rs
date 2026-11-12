@@ -172,6 +172,23 @@ impl<'ir> Lowering<'ir, '_> {
                 let each = self.crossing(element, instantiation, toward, span)?;
                 Some(value.member("map").call(vec![each]).tried())
             }
+            // A vector or a deque moves to the other side, where nothing reaches it again: each
+            // element crosses into one of the same capacity, which grows by the same layout.
+            Type::Std(StdType::Vec | StdType::VecDeque, parts)
+                if let Some(element) = parts.first() =>
+            {
+                let each = self.crossing(element, instantiation, toward, span)?;
+                Some(value.member("crossed").call(vec![each]).tried())
+            }
+            // A hash map moves too: each value crosses into the same bucket. A key never holds a
+            // closure, which has no `Hash`.
+            Type::Std(StdType::HashMap, parts)
+                if let [key, held, _] = parts.as_slice()
+                    && !self.module.held_otherwise(key, instantiation) =>
+            {
+                let each = self.crossing(held, instantiation, toward, span)?;
+                Some(value.member("crossed").call(vec![each]).tried())
+            }
             Type::Array { element, .. } => {
                 let each = self.crossing(element, instantiation, toward, span)?;
                 Some(value.member("map").call(vec![each]).tried())

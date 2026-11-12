@@ -2,13 +2,13 @@
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use self::plain::Plain;
 use self::runtime_values::RuntimeValueKind;
+use super::conversions::net::net_comparison;
 use super::shared::Shared;
 use super::values::Valued;
 use super::{Witnessed, runtime_type};
@@ -21,9 +21,12 @@ mod errors;
 mod iterator_debug;
 mod pin;
 mod plain;
+mod readers;
 mod references;
 mod runtime_values;
 mod sequences;
+mod state_debug;
+mod wrappers;
 
 use self::sequences::{cow_text_equality, sequence_witness};
 
@@ -72,24 +75,18 @@ impl SwiftCodegen<'_> {
         {
             return Some(runtime_type(Runtime::CowText, Vec::new()).member(compared, Vec::new()));
         }
+        if let Some(mixed) = net_comparison(witnessed, proof) {
+            return Some(mixed);
+        }
         if witnessed == Witnessed::Format(FmtTrait::Debug)
             && let Some(iterator) = self.iterator_debug_witness(ty, proof, span)
         {
             return Some(iterator);
         }
+        if let Some(kind) = RuntimeValueKind::of(ty) {
+            return self.runtime_value_witness(kind, witnessed, span);
+        }
         Some(match ty {
-            Type::Std(StdType::FmtArguments, _) => {
-                return self.runtime_value_witness(RuntimeValueKind::Arguments, witnessed, span);
-            }
-            Type::Std(StdType::PanicLocation, _) => {
-                return self.runtime_value_witness(RuntimeValueKind::Location, witnessed, span);
-            }
-            Type::Std(StdType::Waker, _) => {
-                return self.runtime_value_witness(RuntimeValueKind::Waker, witnessed, span);
-            }
-            Type::Std(StdType::Context, _) => {
-                return self.runtime_value_witness(RuntimeValueKind::Context, witnessed, span);
-            }
             Type::Reference { .. } => return self.reference_witness(witnessed, ty, proof, span),
             Type::Int(_) if witnessed == Witnessed::Hasher => return absent(),
             Type::Int(int) => SwiftType::Named {
@@ -406,13 +403,10 @@ impl SwiftCodegen<'_> {
                     | Witnessed::Hasher => return absent(),
                 }
             }
-            // A `char`'s escape and a string's write what they have left.
-            Type::Std(
-                StdType::Iterated(
-                    StdIterator::Borrowing(Lender::CharEscapeDebug) | StdIterator::StrEscapeDebug,
-                ),
-                _,
-            ) if witnessed == Witnessed::Format(FmtTrait::Display) => {
+            // The escapes of a `char`, of text and of bytes write what they have left.
+            Type::Std(StdType::Iterated(kind), _)
+                if kind.display().is_some() && witnessed == Witnessed::Format(FmtTrait::Display) =>
+            {
                 self.swift_type(ty, Some(span))?.member(name, Vec::new())
             }
             // A standard iterator's is the runtime's of the class it is.
@@ -470,41 +464,30 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::PoisonError | StdType::TryLockError, _) => {
                 return shared(Shared::LockError);
             }
-            // A `ManuallyDrop` is the value it holds. Only `Debug` writes the wrapper.
-            Type::Std(StdType::ManuallyDrop, held) => match witnessed {
-                Witnessed::Format(FmtTrait::Debug) if let Some(inner) = held.first() => {
-                    runtime_type(
-                        Runtime::ManuallyDrop,
-                        vec![self.swift_type(inner, Some(span))?],
-                    )
-                    .member(name, vec![nested(0)?])
-                }
-                Witnessed::Clone
-                | Witnessed::Copy
-                | Witnessed::PartialEq
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hash => nested(0)?,
-                Witnessed::Format(_) | Witnessed::Hasher => return absent(),
-            },
-            // An `UnsafeCell` is the value it holds, and shows none of it.
-            Type::Std(StdType::UnsafeCell, held) => match witnessed {
-                Witnessed::Format(FmtTrait::Debug) if let Some(inner) = held.first() => {
-                    runtime_type(
-                        Runtime::UnsafeCell,
-                        vec![self.swift_type(inner, Some(span))?],
-                    )
-                    .member(name, Vec::new())
-                }
-                Witnessed::Clone
-                | Witnessed::Copy
-                | Witnessed::PartialEq
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hash
-                | Witnessed::Format(_)
-                | Witnessed::Hasher => return absent(),
-            },
+            // What wraps one value: its witnesses are what it holds, or the runtime's of it.
+            Type::Std(
+                StdType::ManuallyDrop
+                | StdType::UnsafeCell
+                | StdType::OnceCell
+                | StdType::OnceLock
+                | StdType::LazyCell
+                | StdType::LazyLock,
+                _,
+            ) => return self.wrapped_value_witness(witnessed, ty, proof, span),
+            Type::Std(
+                StdType::Cursor
+                | StdType::SeekFrom
+                | StdType::IoEmpty
+                | StdType::IoSink
+                | StdType::IoRepeat
+                | StdType::IoTake
+                | StdType::IoChain
+                | StdType::BufReader
+                | StdType::BufWriter
+                | StdType::LineWriter
+                | StdType::IntoInnerError,
+                _,
+            ) => return self.reader_value_witness(witnessed, ty, proof, span),
             Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Tuple(_)

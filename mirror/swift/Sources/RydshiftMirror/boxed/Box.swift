@@ -174,4 +174,32 @@ extension Box {
             try Held._dropValue(iterator.value)
         }
     }
+
+    /// `impl DoubleEndedIterator for Box<I>`: `next_back` and `nth_back` are `Held`'s.
+    public enum DoubleEndedIterator<Held: DoubleEndedIteratorWitness, ItemGlue: DropGlue>:
+        DoubleEndedIteratorWitness
+    where Held.Value == T, ItemGlue.Value == Held.Bound0.Item {
+        public typealias Value = Box<T>
+        public typealias Bound0 = Iterator<Held.Bound0, ItemGlue>
+
+        public static func nextBack(_ iterator: MutRef<Box<T>>) throws(Panic) -> Held.Bound0.Item? {
+            try Held.nextBack(Iterator<Held.Bound0, ItemGlue>.place(iterator.value))
+        }
+
+        public static func nthBack(_ iterator: MutRef<Box<T>>, _ index: Swift.UInt) throws(Panic) -> Held.Bound0.Item? {
+            try Held.nthBack(Iterator<Held.Bound0, ItemGlue>.place(iterator.value), index)
+        }
+    }
+
+    /// `impl ExactSizeIterator for Box<I>`: `len` is `Held`'s.
+    public enum ExactSizeIterator<Held: ExactSizeIteratorWitness, ItemGlue: DropGlue>:
+        ExactSizeIteratorWitness
+    where Held.Value == T, ItemGlue.Value == Held.Bound0.Item {
+        public typealias Value = Box<T>
+        public typealias Bound0 = Iterator<Held.Bound0, ItemGlue>
+
+        public static func len(_ iterator: Box<T>) throws(Panic) -> Swift.UInt {
+            try Held.len(iterator.value)
+        }
+    }
 }

@@ -25,10 +25,11 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let unsupported = |lowering: &Self| {
-            lowering.module.unsupported(
-                Some(span),
-                &format!("the standard library's `{function:?}`"),
-            )
+            lowering.module.error(
+                span,
+                format!("rydshift: `{function:?}` reached the functions of a tree or a heap"),
+            );
+            None
         };
         let mut values = self.operands(arguments.iter(), out)?;
         let owned =

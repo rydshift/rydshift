@@ -313,5 +313,7 @@ fn keeps_remade(function: IterFunction) -> bool {
             | IterFunction::FlatMapFused
             | IterFunction::Successors
             | IterFunction::FromFn
+            | IterFunction::OnceWith
+            | IterFunction::RepeatWith
     )
 }

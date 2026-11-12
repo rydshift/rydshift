@@ -338,7 +338,13 @@ impl<'ir> Lowering<'ir, '_> {
             });
             return Some(vec![(*local, name)]);
         }
-        let swift_type = self.ty(ty, span)?;
+        // Swift infers an opaque type from the value that gives it, but a value declared before
+        // it is made, or a closure whose parameter is of one, gives Swift nothing to infer.
+        let swift_type = if value.is_none() || matches!(ty, Type::Function { .. }) {
+            self.named_ty(ty, span)?
+        } else {
+            self.ty(ty, span)?
+        };
         // A local nothing names and nothing drops is its value evaluated, which Swift binds to
         // no name.
         if !owns && !self.mentioned(*local) {

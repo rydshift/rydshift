@@ -19,6 +19,7 @@ impl Lowering<'_, '_> {
     /// dropped once the search is done, and as it panics.
     pub(super) fn tree_range(
         &mut self,
+        method: &str,
         values: Vec<SwiftExpression>,
         call: &Call,
         arguments: &[Expression],
@@ -26,9 +27,12 @@ impl Lowering<'_, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let key = match arguments.first().map(|tree| tree.ty.peel_references()) {
-            Some(Type::Std(_, parts)) => parts.first(),
-            Some(_) | None => None,
+        let key = if let Some(Type::Std(_, parts)) =
+            arguments.first().map(|tree| tree.ty.peel_references())
+        {
+            parts.first()
+        } else {
+            None
         };
         let mut values = values.into_iter();
         let (Some(receiver), Some(range), Some(given), Some(_key), Some(compared)) = (
@@ -83,7 +87,7 @@ impl Lowering<'_, '_> {
                 .tried(),
         };
         let searched = receiver
-            .member("range")
+            .member(method)
             .call(vec![
                 end("startBound", "0"),
                 end("endBound", "1"),

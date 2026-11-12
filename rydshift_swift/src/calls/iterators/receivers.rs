@@ -111,10 +111,14 @@ impl<'ir> Lowering<'ir, '_> {
             let stepped = self.as_iter(held_value, &inner, proofs, asked, span)?;
             return Some(Runtime::Boxed.value().call(vec![stepped]));
         }
+        // What is no iterator of the runtime's is one of the crate's or a bound's, whose proof the
+        // driver hands.
         let Some(proof) = iterator_proof(proofs, iterator) else {
-            return self
-                .module
-                .unsupported(Some(span), "an iterator of this type");
+            self.module.error(
+                span,
+                "rydshift: an iterator stepped without the proof of its impl",
+            );
+            return None;
         };
         if matches!(proof.source, ProofSource::Vtable { .. }) || has_vtable_proof(proofs) {
             let base = self.object_base(Some(ty), value, span)?;
@@ -167,9 +171,11 @@ impl<'ir> Lowering<'ir, '_> {
                 | ProofSource::EnclosingBound { .. }
                 | ProofSource::AssociatedTypeBound { .. }
         ) {
-            return self
-                .module
-                .unsupported(Some(span), "an iterator of this type");
+            self.module.error(
+                span,
+                "rydshift: an iterator of the standard library's that is no iterator of the runtime's",
+            );
+            return None;
         }
         if borrowed {
             let (holder, witnesses) = match (double_ended, exact) {

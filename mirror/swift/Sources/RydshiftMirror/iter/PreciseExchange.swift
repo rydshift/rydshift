@@ -27,6 +27,7 @@ extension Elements {
         Swift.swap(&buffer, &other.buffer)
         Swift.swap(&direct, &other.direct)
         Swift.swap(&dequeBuffer, &other.dequeBuffer)
+        Swift.swap(&dequeHead, &other.dequeHead)
     }
 }
 

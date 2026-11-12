@@ -159,14 +159,17 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                // A formatter, or a `String`, which is `fmt::Write` and never fails.
+                // A formatter, or a `String`, which is `fmt::Write` and never fails: the driver
+                // writes to any other writer through its impl.
                 if !matches!(
                     receiver.ty.peel_references(),
                     Type::Std(StdType::Formatter | StdType::String, _)
                 ) {
-                    return self
-                        .module
-                        .unsupported(Some(span), "a write to this writer");
+                    self.module.error(
+                        span,
+                        "rydshift: a write of the standard library's to what is no formatter or string",
+                    );
+                    return None;
                 }
                 let mut values = self
                     .operands([receiver, value].into_iter(), out)?

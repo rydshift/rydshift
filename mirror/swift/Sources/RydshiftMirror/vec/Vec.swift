@@ -23,6 +23,12 @@ public final class Vec<T> {
         self.init(elements: [], growth: growth, cap: 0)
     }
 
+    /// The vector as generic code on the other side of a call holds it: each element as that
+    /// side holds the element's type, in a buffer of the same capacity and growth.
+    public func crossed<Crossed>(_ each: (T) throws(Panic) -> Crossed) throws(Panic) -> Vec<Crossed> {
+        Vec<Crossed>(elements: try elements.map(each), growth: growth, cap: cap)
+    }
+
     /// `mem::replace` of the vector a `&mut` is, and an assignment through one: it holds
     /// `other`'s elements, and what it held is a vector of its own.
     public func replace(with other: Vec<T>) -> Vec<T> {

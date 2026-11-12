@@ -60,7 +60,12 @@ impl<'ir> End<'ir> {
                 | TaggedVariant::TryLockPoisoned
                 | TaggedVariant::TryLockWouldBlock
                 | TaggedVariant::IpV4
-                | TaggedVariant::IpV6,
+                | TaggedVariant::IpV6
+                | TaggedVariant::SocketV4
+                | TaggedVariant::SocketV6
+                | TaggedVariant::SeekStart
+                | TaggedVariant::SeekEnd
+                | TaggedVariant::SeekCurrent,
                 _,
             ) => None,
         }
@@ -106,6 +111,8 @@ pub(super) enum Range<'ir> {
     SpanningThrough(&'ir Expression),
     /// `(start, end)`, a pair of `Bound`s written in place.
     Bounded(End<'ir>, End<'ir>),
+    /// A pair of `Bound`s of `usize` held as a value, whose two ends are read.
+    HeldBounds(&'ir Expression),
     /// A `RangeFrom`, a `RangeTo` or a `RangeToInclusive` held as a value, whose one end is read.
     Held(&'ir Expression, Shape),
     /// A `RangeFull` held as a value, which is evaluated and names the whole.
@@ -137,9 +144,19 @@ impl<'ir> Range<'ir> {
             kind: CoercionKind::RangeBounds { .. },
             operand,
         } = &index.kind
-            && let Some(range @ Range::Bounded(..)) = Range::of(operand)
+            && let Some(range @ (Range::Bounded(..) | Range::HeldBounds(_))) = Range::of(operand)
         {
             return Some(range);
+        }
+        if let Type::Tuple(ends) = &index.ty
+            && let [
+                Type::Std(StdType::Bound, start),
+                Type::Std(StdType::Bound, end),
+            ] = ends.as_slice()
+            && matches!(start.as_slice(), [Type::Int(_)])
+            && matches!(end.as_slice(), [Type::Int(_)])
+        {
+            return Some(Range::HeldBounds(index));
         }
         if let Type::Std(StdType::Range, arguments) = &index.ty
             && let [Type::Int(_)] = arguments.as_slice()
@@ -231,6 +248,7 @@ impl<'ir> Range<'ir> {
                 "bounded",
                 start.value().into_iter().chain(end.value()).collect(),
             ),
+            Range::HeldBounds(pair) => ("bounded", vec![*pair]),
             Range::Held(range, Shape::From) => ("from", vec![*range]),
             Range::Held(range, Shape::To) => ("to", vec![*range]),
             Range::Held(range, Shape::ToThrough) => ("through", vec![*range]),
@@ -240,7 +258,7 @@ impl<'ir> Range<'ir> {
 
     /// What the runtime's member is handed of `values`, what `member` says is evaluated: a
     /// pair's ends as bounds, a held range's end read from it, and `..=end` as `0..=end`.
-    pub(super) fn arguments(
+    fn arguments(
         &self,
         mut values: impl Iterator<Item = SwiftExpression>,
     ) -> Option<Vec<SwiftExpression>> {
@@ -253,6 +271,10 @@ impl<'ir> Range<'ir> {
         };
         Some(match self {
             Range::Bounded(start, end) => vec![start.bound(&mut values)?, end.bound(&mut values)?],
+            Range::HeldBounds(_) => {
+                let pair = values.next()?;
+                vec![pair.clone().member("0"), pair.member("1")]
+            }
             Range::ToThrough(_) => vec![zero(), values.next()?],
             Range::Held(_, Shape::From) => vec![values.next()?.member("start")],
             Range::Held(_, Shape::To) => vec![values.next()?.member("end")],
@@ -270,6 +292,34 @@ impl<'ir> Range<'ir> {
 }
 
 impl<'ir> Lowering<'ir, '_> {
+    /// What the runtime's member of `range` is handed of `values`, what `member` says is
+    /// evaluated: a held pair of bounds is read twice, so it is settled first.
+    pub(super) fn range_arguments(
+        &mut self,
+        range: &Range<'ir>,
+        values: impl Iterator<Item = SwiftExpression>,
+        out: &mut Vec<Statement>,
+    ) -> Option<Vec<SwiftExpression>> {
+        let values: Vec<SwiftExpression> = values
+            .map(|value| match range {
+                Range::HeldBounds(_) if !self.settled(&value) => self.spill(value, out),
+                Range::HeldBounds(_)
+                | Range::Between(..)
+                | Range::Through(..)
+                | Range::From(_)
+                | Range::To(_)
+                | Range::ToThrough(_)
+                | Range::Full
+                | Range::Spanning(_)
+                | Range::SpanningThrough(_)
+                | Range::Bounded(..)
+                | Range::Held(..)
+                | Range::HeldFull(_) => value,
+            })
+            .collect();
+        range.arguments(values.into_iter())
+    }
+
     /// The slice of `base` at the range `index`, borrowed as `lent` says: a shared one's `base`
     /// is what holds the elements, and a mutable one's a `&mut` of it. Either panics at
     /// `location`, the index's, where the range is out of bounds; `get` gives none.
@@ -283,12 +333,18 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let Some((indexed, element)) = Indexed::of(&base.ty) else {
-            return self.module.unsupported(Some(span), "an index of this type");
+            self.module.error(
+                span,
+                "rydshift: an index of what is no array, vector or slice",
+            );
+            return None;
         };
         let Some(range) = Range::of(index) else {
-            return self
-                .module
-                .unsupported(Some(span), "an index by this range");
+            self.module.error(
+                span,
+                "rydshift: an index of a slice by what is no range of positions",
+            );
+            return None;
         };
         let Some((member, bounds)) = range.member() else {
             let held = self.whole(base, &range, span, out)?;
@@ -307,7 +363,7 @@ impl<'ir> Lowering<'ir, '_> {
             self.module.error(span, "rydshift: an index with no base");
             return None;
         };
-        let Some(arguments) = range.arguments(values) else {
+        let Some(arguments) = self.range_arguments(&range, values, out) else {
             self.module
                 .error(span, "rydshift: an end of a range without its value");
             return None;

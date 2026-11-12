@@ -3,7 +3,9 @@
 /// the closure's clone copies what it holds, owns and clones.
 public enum StrPattern {
     case char(Unicode.Scalar)
-    case chars(ArraySlice<Unicode.Scalar>)
+    /// Any of several `char`s: an array, a borrow of one, or a slice, which their searchers'
+    /// `Debug` names.
+    case chars(ArraySlice<Unicode.Scalar>, CharsPattern)
     case text(Str)
     case predicate((Unicode.Scalar) throws(Panic) -> Swift.Bool)
     /// A closure whose clone copies what it holds: the searcher owns it, a clone of the searcher a
@@ -33,21 +35,33 @@ public enum StrPattern {
     func searcher(_ haystack: Str) -> any Searcher {
         switch self {
         case .char(let needle):
-            return CharwiseSearcher(haystack) { (character: Unicode.Scalar) throws(Panic) -> Swift.Bool in
-                character == needle
-            }
-        case .chars(let needles):
-            return CharwiseSearcher(haystack) { (character: Unicode.Scalar) throws(Panic) -> Swift.Bool in
+            return CharSearcher(haystack, needle)
+        case .chars(let needles, let form):
+            let held = Swift.Array(needles)
+            let kind: ManyChars =
+                switch form {
+                case .array: .array(held)
+                case .arrayRef: .arrayRef(held)
+                case .slice: .slice(held)
+                }
+            return MultiCharEqSearcher(haystack, kind) { (character: Unicode.Scalar) throws(Panic) -> Swift.Bool in
                 needles.contains(character)
             }
         case .text(let needle):
-            return TextSearcher(haystack, needle)
+            return StrSearcher(haystack, needle)
         case .predicate(let predicate):
-            return CharwiseSearcher(haystack, predicate)
+            return MultiCharEqSearcher(haystack, .predicate, predicate)
         case .owned(let owner):
-            return CharwiseSearcher(haystack, owner: owner)
+            return MultiCharEqSearcher(haystack, owner: owner)
         }
     }
+}
+
+/// Which of Rust's patterns of several `char`s a `chars` pattern is.
+public enum CharsPattern {
+    case array
+    case arrayRef
+    case slice
 }
 
 /// `SearchStep`: where a step of a search matched, or passed over text that does not, by byte
@@ -65,9 +79,17 @@ protocol Searcher: AnyObject {
     var haystack: Str { get }
     func next() throws(Panic) -> SearchStep
     func nextBack() throws(Panic) -> SearchStep
+    /// The next match or reject from either end, which a searcher finds faster where it can, as
+    /// Rust's overrides the defaults of its `Searcher`.
+    func nextMatch() throws(Panic) -> (Swift.Int, Swift.Int)?
+    func nextReject() throws(Panic) -> (Swift.Int, Swift.Int)?
+    func nextMatchBack() throws(Panic) -> (Swift.Int, Swift.Int)?
+    func nextRejectBack() throws(Panic) -> (Swift.Int, Swift.Int)?
     func clone() throws(Panic) -> any Searcher
     /// Drops the closure it owns, where it owns one.
     func dropPattern() throws(Panic)
+    /// Its `Debug`, as Rust's type of it writes it.
+    func debug(_ formatter: Formatter) throws(Panic) -> FmtResult
 }
 
 extension Searcher {
@@ -114,161 +136,5 @@ extension Searcher {
     /// The text between two byte offsets of the haystack.
     func piece(_ start: Swift.Int, _ end: Swift.Int) -> Str {
         haystack.between(Swift.UInt(start), Swift.UInt(end))
-    }
-}
-
-/// `CharSearcher` and `MultiCharEqSearcher`: one `char` a step, from the front or the back of what
-/// neither end has passed, each handed to `matches` once, as the step reaches it.
-final class CharwiseSearcher: Searcher {
-    let haystack: Str
-    let indices: CharIndices
-    let matches: (Unicode.Scalar) throws(Panic) -> Swift.Bool
-    /// The closure it owns, which its clone clones.
-    let owner: Owning<Unicode.Scalar, Swift.Bool>?
-
-    init(_ haystack: Str, _ matches: @escaping (Unicode.Scalar) throws(Panic) -> Swift.Bool) {
-        self.haystack = haystack
-        indices = CharIndices(haystack)
-        self.matches = matches
-        owner = nil
-    }
-
-    init(_ haystack: Str, owner: Owning<Unicode.Scalar, Swift.Bool>) {
-        self.haystack = haystack
-        indices = CharIndices(haystack)
-        matches = owner.function
-        self.owner = owner
-    }
-
-    /// A clone's: as far from each end as `original`, matching by what it matches by, or by
-    /// `owner`, the clone of the closure it owns.
-    init(as original: CharwiseSearcher, owner: Owning<Unicode.Scalar, Swift.Bool>?) {
-        haystack = original.haystack
-        indices = CharIndices(as: original.indices)
-        matches = owner?.function ?? original.matches
-        self.owner = owner
-    }
-
-    func clone() throws(Panic) -> any Searcher {
-        CharwiseSearcher(as: self, owner: try owner?.cloned())
-    }
-
-    func dropPattern() throws(Panic) {
-        try owner?.drop()
-    }
-
-    func step(_ entry: (Swift.UInt, Unicode.Scalar)?) throws(Panic) -> SearchStep {
-        guard let entry else { return .done }
-        let from = Swift.Int(entry.0)
-        let to = from + Char.utf8(entry.1).count
-        return try matches(entry.1) ? .match(from, to) : .reject(from, to)
-    }
-
-    func next() throws(Panic) -> SearchStep {
-        try step(try indices.next())
-    }
-
-    func nextBack() throws(Panic) -> SearchStep {
-        try step(try indices.nextBack())
-    }
-}
-
-/// `StrSearcher`: text by its bytes, each match where the needle's bytes are, the first from the
-/// front not overlapping the last, as the two-way search finds them; a step that does not match
-/// passes over one `char`. An empty needle matches between every two `char`s, and at either end.
-final class TextSearcher: Searcher {
-    let haystack: Str
-    let needle: ArraySlice<UInt8>
-    var position = 0
-    var end: Swift.Int
-    var matchesForward = true
-    var matchesBackward = true
-    var finished = false
-
-    init(_ haystack: Str, _ needle: Str) {
-        self.haystack = haystack
-        self.needle = needle.bytes
-        end = haystack.bytes.count
-    }
-
-    /// A clone's: as far from each end as `original`.
-    init(as original: TextSearcher) {
-        haystack = original.haystack
-        needle = original.needle
-        position = original.position
-        end = original.end
-        matchesForward = original.matchesForward
-        matchesBackward = original.matchesBackward
-        finished = original.finished
-    }
-
-    func clone() throws(Panic) -> any Searcher {
-        TextSearcher(as: self)
-    }
-
-    func dropPattern() throws(Panic) {}
-
-    var length: Swift.Int { haystack.bytes.count }
-
-    /// Whether the needle's bytes are the haystack's from `start`.
-    func found(at start: Swift.Int) -> Swift.Bool {
-        guard start >= 0, start + needle.count <= length else { return false }
-        let base = haystack.bytes.startIndex + start
-        return haystack.bytes[base..<(base + needle.count)].elementsEqual(needle)
-    }
-
-    func boundary(_ offset: Swift.Int) -> Swift.Bool {
-        haystack.isCharBoundary(Swift.UInt(offset))
-    }
-
-    func next() throws(Panic) -> SearchStep {
-        if needle.isEmpty {
-            if finished { return .done }
-            let matching = matchesForward
-            matchesForward.toggle()
-            let start = position
-            if matching { return .match(start, start) }
-            guard start < length else {
-                finished = true
-                return .done
-            }
-            position += Chars.width(haystack.bytes[haystack.bytes.startIndex + start])
-            return .reject(start, position)
-        }
-        if position == length { return .done }
-        let start = position
-        if found(at: start) {
-            position += needle.count
-            return .match(start, position)
-        }
-        position += 1
-        while !boundary(position) { position += 1 }
-        return .reject(start, position)
-    }
-
-    func nextBack() throws(Panic) -> SearchStep {
-        if needle.isEmpty {
-            if finished { return .done }
-            let matching = matchesBackward
-            matchesBackward.toggle()
-            let stop = end
-            if matching { return .match(stop, stop) }
-            guard stop > 0 else {
-                finished = true
-                return .done
-            }
-            end -= 1
-            while !boundary(end) { end -= 1 }
-            return .reject(end, stop)
-        }
-        if end == 0 { return .done }
-        let stop = end
-        if found(at: stop - needle.count) {
-            end -= needle.count
-            return .match(end, stop)
-        }
-        end -= 1
-        while !boundary(end) { end -= 1 }
-        return .reject(end, stop)
     }
 }

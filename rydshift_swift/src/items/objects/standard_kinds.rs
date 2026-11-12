@@ -1,0 +1,227 @@
+//! The traits of the standard library's whose trait object is the runtime's, and what each
+//! object is made with.
+
+use rydshift_ir::operator::BinaryOp;
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
+
+use super::shape::Formatted;
+use crate::runtime::{Reading, Runtime};
+
+/// A trait of the standard library's whose trait object is the runtime's.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Standard {
+    Format(FmtTrait),
+    Error,
+    Hasher,
+    IoWrite,
+    IoRead,
+    BufRead,
+    Seek,
+    FmtWrite,
+    View(ViewTrait),
+    ToString,
+    PartialEq,
+    PartialOrd,
+    Deref,
+    DerefMut,
+    Index,
+    IndexMut,
+    /// A compound assignment, which changes the place it was made from.
+    Assign(BinaryOp),
+    Any,
+    /// An object no call reaches into: of auto traits alone, which Rust names by the first of
+    /// them, or of an operator that takes its operands by value, which an unsized value cannot be.
+    Auto,
+}
+
+impl Standard {
+    pub(super) fn of(trait_id: StdTrait) -> Option<Standard> {
+        if let StdTrait::Fmt(format) = trait_id {
+            Some(Standard::Format(format))
+        } else if trait_id == StdTrait::Error {
+            Some(Standard::Error)
+        } else if trait_id == StdTrait::Hasher {
+            Some(Standard::Hasher)
+        } else if trait_id == StdTrait::IoWrite {
+            Some(Standard::IoWrite)
+        } else if trait_id == StdTrait::IoRead {
+            Some(Standard::IoRead)
+        } else if trait_id == StdTrait::BufRead {
+            Some(Standard::BufRead)
+        } else if trait_id == StdTrait::Seek {
+            Some(Standard::Seek)
+        } else if trait_id == StdTrait::FmtWrite {
+            Some(Standard::FmtWrite)
+        } else if let StdTrait::View(view) = trait_id {
+            Some(Standard::View(view))
+        } else if trait_id == StdTrait::ToString {
+            Some(Standard::ToString)
+        } else if trait_id == StdTrait::PartialEq {
+            Some(Standard::PartialEq)
+        } else if trait_id == StdTrait::PartialOrd {
+            Some(Standard::PartialOrd)
+        } else if trait_id == StdTrait::Deref {
+            Some(Standard::Deref)
+        } else if trait_id == StdTrait::DerefMut {
+            Some(Standard::DerefMut)
+        } else if trait_id == StdTrait::Index {
+            Some(Standard::Index)
+        } else if trait_id == StdTrait::IndexMut {
+            Some(Standard::IndexMut)
+        } else if trait_id == StdTrait::Any {
+            Some(Standard::Any)
+        } else if let StdTrait::Assign(op) = trait_id {
+            Some(Standard::Assign(op))
+        } else if trait_id.object_only_holds() {
+            Some(Standard::Auto)
+        } else {
+            None
+        }
+    }
+
+    /// The runtime's type of the object.
+    pub(super) fn runtime(self) -> Runtime {
+        match self {
+            Standard::Format(FmtTrait::Debug) => Runtime::DynDebug,
+            Standard::Format(FmtTrait::Display) => Runtime::DynDisplay,
+            Standard::Format(FmtTrait::Octal) => Runtime::DynOctal,
+            Standard::Format(FmtTrait::LowerHex) => Runtime::DynLowerHex,
+            Standard::Format(FmtTrait::UpperHex) => Runtime::DynUpperHex,
+            Standard::Format(FmtTrait::Binary) => Runtime::DynBinary,
+            Standard::Format(FmtTrait::LowerExp) => Runtime::DynLowerExp,
+            Standard::Format(FmtTrait::UpperExp) => Runtime::DynUpperExp,
+            Standard::Format(FmtTrait::Pointer) => Runtime::DynPointer,
+            Standard::Error => Runtime::DynError,
+            Standard::Hasher => Runtime::DynHasher,
+            Standard::IoWrite => Runtime::DynIoWrite,
+            Standard::IoRead => Runtime::Reading(Reading::DynIoRead),
+            Standard::BufRead => Runtime::Reading(Reading::DynBufRead),
+            Standard::Seek => Runtime::Reading(Reading::DynSeek),
+            Standard::FmtWrite => Runtime::DynFmtWrite,
+            Standard::View(ViewTrait::AsRef) => Runtime::DynAsRef,
+            Standard::View(ViewTrait::Borrow) => Runtime::DynBorrow,
+            Standard::View(ViewTrait::AsMut) => Runtime::DynAsMut,
+            Standard::View(ViewTrait::BorrowMut) => Runtime::DynBorrowMut,
+            Standard::ToString => Runtime::DynToString,
+            Standard::PartialEq => Runtime::DynPartialEq,
+            Standard::PartialOrd => Runtime::DynPartialOrd,
+            Standard::Deref => Runtime::DynDeref,
+            Standard::DerefMut => Runtime::DynDerefMut,
+            Standard::Index => Runtime::DynIndex,
+            Standard::IndexMut => Runtime::DynIndexMut,
+            Standard::Assign(_) => Runtime::DynAssign,
+            Standard::Any => Runtime::DynAny,
+            Standard::Auto => Runtime::DynAuto,
+        }
+    }
+
+    /// Whether the object calls a method of the value it was made of, or reads it.
+    pub(super) fn reads(self) -> bool {
+        match self {
+            Standard::Format(_)
+            | Standard::Error
+            | Standard::Hasher
+            | Standard::IoWrite
+            | Standard::IoRead
+            | Standard::BufRead
+            | Standard::Seek
+            | Standard::FmtWrite
+            | Standard::View(_)
+            | Standard::ToString
+            | Standard::PartialEq
+            | Standard::PartialOrd
+            | Standard::Deref
+            | Standard::DerefMut
+            | Standard::Index
+            | Standard::IndexMut
+            | Standard::Assign(_)
+            | Standard::Any => true,
+            Standard::Auto => false,
+        }
+    }
+
+    /// The traits of `std::fmt` whose witness the object has, in the order it is made with their
+    /// `fmt`.
+    pub(super) fn formats(self) -> &'static [Formatted] {
+        match self {
+            Standard::Format(FmtTrait::Debug) => &[Formatted::Debug],
+            Standard::Format(FmtTrait::Display) => &[Formatted::Display],
+            Standard::Format(
+                FmtTrait::Octal
+                | FmtTrait::LowerHex
+                | FmtTrait::UpperHex
+                | FmtTrait::Binary
+                | FmtTrait::LowerExp
+                | FmtTrait::UpperExp
+                | FmtTrait::Pointer,
+            ) => &[],
+            Standard::Error => &[Formatted::Display, Formatted::Debug],
+            Standard::Hasher
+            | Standard::IoWrite
+            | Standard::IoRead
+            | Standard::BufRead
+            | Standard::Seek
+            | Standard::FmtWrite
+            | Standard::View(_)
+            | Standard::ToString
+            | Standard::PartialEq
+            | Standard::PartialOrd
+            | Standard::Deref
+            | Standard::DerefMut
+            | Standard::Index
+            | Standard::IndexMut
+            | Standard::Assign(_)
+            | Standard::Any
+            | Standard::Auto => &[],
+        }
+    }
+
+    /// The member of the object's runtime type that is its own impl of `asked`, the object's
+    /// trait or a supertrait it stands on, where it is a comparison, dereference or indexing.
+    pub(super) fn own_witness(self, asked: StdTrait) -> Option<&'static str> {
+        let owned: &[(StdTrait, &'static str)] = match self {
+            Standard::PartialEq => &[(StdTrait::PartialEq, "PartialEq")],
+            Standard::PartialOrd => &[
+                (StdTrait::PartialOrd, "PartialOrd"),
+                (StdTrait::PartialEq, "PartialEq"),
+            ],
+            Standard::Deref => &[(StdTrait::Deref, "Deref")],
+            Standard::DerefMut => &[(StdTrait::DerefMut, "DerefMut"), (StdTrait::Deref, "Deref")],
+            Standard::Index => &[(StdTrait::Index, "Index")],
+            Standard::IndexMut => &[(StdTrait::IndexMut, "IndexMut"), (StdTrait::Index, "Index")],
+            Standard::Format(_)
+            | Standard::Error
+            | Standard::Hasher
+            | Standard::IoWrite
+            | Standard::IoRead
+            | Standard::BufRead
+            | Standard::Seek
+            | Standard::FmtWrite
+            | Standard::View(_)
+            | Standard::ToString
+            | Standard::Assign(_)
+            | Standard::Any
+            | Standard::Auto => &[],
+        };
+        owned
+            .iter()
+            .find(|(trait_id, _)| *trait_id == asked)
+            .map(|(_, member)| *member)
+    }
+
+    pub(super) fn format_witness(format: FmtTrait) -> &'static str {
+        match format {
+            FmtTrait::Display => "Display",
+            FmtTrait::Debug => "Debug",
+            FmtTrait::Octal => "Octal",
+            FmtTrait::LowerHex => "LowerHex",
+            FmtTrait::UpperHex => "UpperHex",
+            FmtTrait::Binary => "Binary",
+            FmtTrait::LowerExp => "LowerExp",
+            FmtTrait::UpperExp => "UpperExp",
+            FmtTrait::Pointer => "Pointer",
+        }
+    }
+}

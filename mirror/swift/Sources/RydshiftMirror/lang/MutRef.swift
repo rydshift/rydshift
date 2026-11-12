@@ -276,4 +276,32 @@ extension MutRef {
 
         public static func _dropValue(_ iterator: MutRef<T>) throws(Panic) {}
     }
+
+    /// `impl DoubleEndedIterator for &mut I`: `next_back` and `nth_back` are `Held`'s.
+    public enum DoubleEndedIterator<Held: DoubleEndedIteratorWitness, ItemGlue: DropGlue>:
+        DoubleEndedIteratorWitness
+    where Held.Value == T, ItemGlue.Value == Held.Bound0.Item {
+        public typealias Value = MutRef<T>
+        public typealias Bound0 = Iterator<Held.Bound0, ItemGlue>
+
+        public static func nextBack(_ iterator: MutRef<MutRef<T>>) throws(Panic) -> Held.Bound0.Item? {
+            try Held.nextBack(iterator.value)
+        }
+
+        public static func nthBack(_ iterator: MutRef<MutRef<T>>, _ index: Swift.UInt) throws(Panic) -> Held.Bound0.Item? {
+            try Held.nthBack(iterator.value, index)
+        }
+    }
+
+    /// `impl ExactSizeIterator for &mut I`: `len` is `Held`'s.
+    public enum ExactSizeIterator<Held: ExactSizeIteratorWitness, ItemGlue: DropGlue>:
+        ExactSizeIteratorWitness
+    where Held.Value == T, ItemGlue.Value == Held.Bound0.Item {
+        public typealias Value = MutRef<T>
+        public typealias Bound0 = Iterator<Held.Bound0, ItemGlue>
+
+        public static func len(_ iterator: MutRef<T>) throws(Panic) -> Swift.UInt {
+            try Held.len(iterator.value)
+        }
+    }
 }

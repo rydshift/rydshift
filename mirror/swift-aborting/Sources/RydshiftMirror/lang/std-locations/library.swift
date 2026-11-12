@@ -198,6 +198,14 @@ public struct LibraryLocations: Sendable {
     public let wrappingRem: Location
     public let saturatingDiv: Location
     public let saturatingRem: Location
+    public let onceCellReentrantInit: Location
+    public let lazyCellPoisoned: Location
+    public let lazyLockPoisoned: Location
+    public let onceCellCloneValue: Location
+    public let onceLockCloneValue: Location
+    public let cursorCloneInner: Location
+    public let cursorCloneFromInner: Location
+    public let cursorEqInner: Location
 
     public init(
         integerPowI8Overflow: Location,
@@ -394,7 +402,15 @@ public struct LibraryLocations: Sendable {
         wrappingDiv: Location,
         wrappingRem: Location,
         saturatingDiv: Location,
-        saturatingRem: Location
+        saturatingRem: Location,
+        onceCellReentrantInit: Location,
+        lazyCellPoisoned: Location,
+        lazyLockPoisoned: Location,
+        onceCellCloneValue: Location,
+        onceLockCloneValue: Location,
+        cursorCloneInner: Location,
+        cursorCloneFromInner: Location,
+        cursorEqInner: Location
     ) {
         self.integerPowI8Overflow = integerPowI8Overflow
         self.integerPowI16Overflow = integerPowI16Overflow
@@ -591,5 +607,13 @@ public struct LibraryLocations: Sendable {
         self.wrappingRem = wrappingRem
         self.saturatingDiv = saturatingDiv
         self.saturatingRem = saturatingRem
+        self.onceCellReentrantInit = onceCellReentrantInit
+        self.lazyCellPoisoned = lazyCellPoisoned
+        self.lazyLockPoisoned = lazyLockPoisoned
+        self.onceCellCloneValue = onceCellCloneValue
+        self.onceLockCloneValue = onceLockCloneValue
+        self.cursorCloneInner = cursorCloneInner
+        self.cursorCloneFromInner = cursorCloneFromInner
+        self.cursorEqInner = cursorEqInner
     }
 }

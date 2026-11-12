@@ -6,7 +6,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{Reading, Runtime};
 use crate::swift::Type as SwiftType;
 
 /// What code may ask of an iterator once it is the runtime's.
@@ -100,6 +100,10 @@ impl SwiftCodegen<'_> {
             },
             StdIterator::Cloned => one(Runtime::ClonedIter),
             StdIterator::Copied => one(Runtime::CopiedIter),
+            // Generic at the reader it holds.
+            StdIterator::IoBytes => Some(Runtime::Reading(Reading::IoBytes).ty(vec![source()?])),
+            StdIterator::IoLines => Some(Runtime::Reading(Reading::IoLines).ty(vec![source()?])),
+            StdIterator::IoSplit => Some(Runtime::Reading(Reading::IoSplit).ty(vec![source()?])),
             StdIterator::Cycle
             | StdIterator::MapWhile
             | StdIterator::Scan
@@ -112,6 +116,8 @@ impl SwiftCodegen<'_> {
             | StdIterator::HashDrain
             | StdIterator::BTreeSetRange
             | StdIterator::StrPieces
+            | StdIterator::SlicePieces
+            | StdIterator::SlicePiecesMut
             | StdIterator::HashSetDifference
             | StdIterator::HashSetIntersection
             | StdIterator::HashSetUnion
@@ -120,7 +126,21 @@ impl SwiftCodegen<'_> {
             | StdIterator::BTreeSetIntersection
             | StdIterator::BTreeSetUnion
             | StdIterator::BTreeSetSymmetricDifference
-            | StdIterator::StrEscapeDebug => None,
+            | StdIterator::StrEscapeDebug
+            | StdIterator::Owning(Owner::BTreeSet | Owner::HashSet)
+            | StdIterator::Draining(_)
+            | StdIterator::EncodeUtf16
+            | StdIterator::CharEscapeDefault
+            | StdIterator::CharEscapeUnicode
+            | StdIterator::StrEscapeDefault
+            | StdIterator::StrEscapeUnicode
+            | StdIterator::DecodeUtf16
+            | StdIterator::EscapeAscii
+            | StdIterator::Utf8Chunks
+            | StdIterator::ChunkBy
+            | StdIterator::ChunkByMut
+            | StdIterator::OnceWith
+            | StdIterator::RepeatWith => None,
         }
     }
 }

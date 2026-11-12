@@ -20,7 +20,7 @@ enum IterableIntGlue: DropGlue {
 
         iterableWitnessDrops = []
         let deque = VecDeque<Int32>(
-            elements: [1, 2, 3], growth: VecGrowth(size: 4, align: 4), cap: 3)
+            elements: [1, 2, 3], head: 0, growth: VecGrowth(size: 4, align: 4), cap: 3)
         let iterator = VecDeque<Int32>.IntoIteratorDropping<IterableIntGlue>.intoIter(deque)
         #expect(iterator.next() == 1)
         iterator.drop()

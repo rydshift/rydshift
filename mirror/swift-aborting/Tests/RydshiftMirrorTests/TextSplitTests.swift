@@ -15,7 +15,7 @@ func digit(_ character: Unicode.Scalar) -> Swift.Bool {
 @Test(.stdLocations) func textIsSplitAsRustSplitsIt() throws {
     #expect(try pieces(str("a,b,,c").split(.char(","))) == ["a", "b", "", "c"])
     #expect(try pieces(str("a1b2c").split(.predicate(digit))) == ["a", "b", "c"])
-    #expect(try pieces(str("a-b c\td").split(.chars(["-", " ", "\t"]))) == ["a", "b", "c", "d"])
+    #expect(try pieces(str("a-b c\td").split(.chars(["-", " ", "\t"], .array))) == ["a", "b", "c", "d"])
     #expect(try pieces(str("🦀a🦀b🦀").split(.char("🦀"))) == ["", "a", "b", ""])
     #expect(try pieces(str("🦀a🦀b🦀").splitTerminator(.char("🦀"))) == ["", "a", "b"])
     #expect(try pieces(str("abc").split(.text(str("")))) == ["", "a", "b", "c", ""])

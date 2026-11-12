@@ -11,6 +11,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
+use crate::calls::net::net_runtime_of;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{float, integer};
@@ -94,6 +95,16 @@ impl<'ir> Lowering<'ir, '_> {
         target: &Type,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        // An array of a slice, a vector or a boxed slice checks its length as the witness of its
+        // `TryFrom` does.
+        if let Some(array) = self.module.array_try_from(source, target, span) {
+            return Some(
+                SwiftExpression::TypeName(array?)
+                    .member("tryFrom")
+                    .call(vec![value])
+                    .tried(),
+            );
+        }
         let pair = (source.peel_references(), target.peel_references());
         // A `NonZero` is made of its integer where it is not zero, and of a `NonZero` of another
         // as the integers convert, since a value that converts is the same value.
@@ -153,6 +164,9 @@ impl Lowering<'_, '_> {
             Some(Type::Bool) => Runtime::Boolean.ty(Vec::new()),
             Some(Type::Char) => Runtime::Char.ty(Vec::new()),
             Some(Type::Std(StdType::String, _)) => Runtime::RustString.ty(Vec::new()),
+            Some(Type::Std(standard, _)) if let Some(address) = net_runtime_of(*standard) => {
+                address.ty(Vec::new())
+            }
             Some(
                 Type::Unit
                 | Type::Never

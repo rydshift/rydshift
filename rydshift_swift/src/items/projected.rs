@@ -7,9 +7,11 @@
 use std::cell::RefCell;
 
 use rydshift_ir::adt::Adt;
+use rydshift_ir::call::ConstArgument;
+use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{ArrayLength, Type};
 
 use crate::SwiftCodegen;
 use crate::swift::Type as SwiftType;
@@ -95,7 +97,7 @@ fn names_any(ty: &Type, wanted: &[Type]) -> bool {
 
 /// Sets in `found` what each of `wanted`, projections `declared` names, is in `instantiated`,
 /// the same type as a use of it names it. False where the two part ways around one of them.
-fn matched(
+pub(crate) fn matched(
     declared: &Type,
     instantiated: &Type,
     wanted: &[Type],
@@ -216,11 +218,13 @@ impl SwiftCodegen<'_> {
         if projections.is_empty() {
             return Some(Vec::new());
         }
+        // A call of a trait's method hands the type the impl is of, which a proof names too.
         let Some(self_type) = self_type else {
-            return self.unsupported(
-                Some(span),
-                "a direct call of a method of an impl whose type holds a projection its bounds do not prove",
+            self.error(
+                span,
+                "rydshift: the witness of an impl whose type holds a projection, named without the type it is of",
             );
+            return None;
         };
         let mut found = vec![None; projections.len()];
         if !matched(&implementation.self_ty, self_type, &projections, &mut found) {
@@ -245,5 +249,115 @@ impl SwiftCodegen<'_> {
             arguments.push(self.drop_glue_type(value, span)?);
         }
         Some(arguments)
+    }
+}
+
+/// Sets in `found` what each of `wanted`, the parameters of an impl whose self type is
+/// `declared`, is where `instantiated` is that self type. False where `instantiated` is another
+/// type: unlike `matched`, every part that names none of `wanted` must be the same. A
+/// projection over `wanted` is what they make it, and a const parameter matches any value.
+pub(crate) fn instantiates(
+    declared: &Type,
+    instantiated: &Type,
+    wanted: &[Type],
+    found: &mut [Option<Type>],
+) -> bool {
+    if let Some(position) = wanted.iter().position(|parameter| parameter == declared) {
+        return match found.get_mut(position) {
+            Some(Some(bound)) => bound == instantiated,
+            Some(slot) => {
+                *slot = Some(instantiated.clone());
+                true
+            }
+            None => false,
+        };
+    }
+    let each = |declared: &[Type], instantiated: &[Type], found: &mut [Option<Type>]| {
+        declared.len() == instantiated.len()
+            && declared
+                .iter()
+                .zip(instantiated)
+                .all(|(declared, instantiated)| instantiates(declared, instantiated, wanted, found))
+    };
+    let wanted_constant = |constant: &GenericParamId| {
+        wanted
+            .iter()
+            .any(|parameter| *parameter == Type::Parameter(constant.clone()))
+    };
+    match (declared, instantiated) {
+        (Type::Projection { .. }, _) if names_any(declared, wanted) => true,
+        (
+            Type::Reference {
+                mutable: declared_mutable,
+                pointee: declared,
+            },
+            Type::Reference {
+                mutable: instantiated_mutable,
+                pointee: instantiated,
+            },
+        ) => {
+            declared_mutable == instantiated_mutable
+                && instantiates(declared, instantiated, wanted, found)
+        }
+        (
+            Type::Array {
+                element: declared,
+                length: declared_length,
+            },
+            Type::Array {
+                element: instantiated,
+                length: instantiated_length,
+            },
+        ) => {
+            (declared_length == instantiated_length
+                || matches!(declared_length, ArrayLength::Parameter(constant) if wanted_constant(constant)))
+                && instantiates(declared, instantiated, wanted, found)
+        }
+        (Type::Slice(declared), Type::Slice(instantiated)) => {
+            instantiates(declared, instantiated, wanted, found)
+        }
+        (Type::Tuple(declared), Type::Tuple(instantiated)) => {
+            each(declared, instantiated, found)
+        }
+        (
+            Type::Adt(declared_symbol, declared, declared_constants),
+            Type::Adt(instantiated_symbol, instantiated, instantiated_constants),
+        ) => {
+            declared_symbol == instantiated_symbol
+                && declared_constants.len() == instantiated_constants.len()
+                && declared_constants.iter().zip(instantiated_constants.iter()).all(
+                    |(declared, instantiated)| {
+                        declared == instantiated
+                            || matches!(declared, ConstArgument::Parameter(constant) if wanted_constant(constant))
+                    },
+                )
+                && each(declared, instantiated, found)
+        }
+        (Type::Std(declared_type, declared), Type::Std(instantiated_type, instantiated)) => {
+            declared_type == instantiated_type && each(declared, instantiated, found)
+        }
+        (
+            Type::Function {
+                params: declared_params,
+                output: declared_output,
+                captures: declared_captures,
+                cloning: declared_cloning,
+                caller: declared_caller,
+            },
+            Type::Function {
+                params: instantiated_params,
+                output: instantiated_output,
+                captures: instantiated_captures,
+                cloning: instantiated_cloning,
+                caller: instantiated_caller,
+            },
+        ) => {
+            declared_captures == instantiated_captures
+                && declared_cloning == instantiated_cloning
+                && declared_caller == instantiated_caller
+                && each(declared_params, instantiated_params, found)
+                && instantiates(declared_output, instantiated_output, wanted, found)
+        }
+        _ => declared == instantiated,
     }
 }

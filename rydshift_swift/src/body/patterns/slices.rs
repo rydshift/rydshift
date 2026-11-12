@@ -179,10 +179,14 @@ impl<'ir> Lowering<'ir, '_> {
             | Pattern::Slice { .. }
             | Pattern::Adt { .. }
             | Pattern::StdAdt { .. }
-            | Pattern::DerefCall { .. } => self.module.unsupported(
-                Some(rest.span),
-                "the rest of a slice pattern that is no binding",
-            ),
+            // Rust writes the rest of a slice pattern as `..` or `name @ ..` alone.
+            | Pattern::DerefCall { .. } => {
+                self.module.error(
+                    rest.span,
+                    "rydshift: the rest of a slice pattern that is no binding",
+                );
+                None
+            }
         }
     }
 }

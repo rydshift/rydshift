@@ -1,7 +1,7 @@
 //! The methods of the operator traits and of `PartialEq`, called by name, and the discriminant an
 //! enum's derived comparisons read.
 
-use rydshift_ir::call::{Call, Proof, StdTraitMethod, StdTraitMethodName, TraitId};
+use rydshift_ir::call::{Call, Proof, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::cmp::CmpFunction;
@@ -14,6 +14,7 @@ use super::iterators::owning::Called;
 use crate::body::Lowering;
 use crate::body::operators::{BinaryOperation, assign_method, by_witness, operator_method};
 use crate::items::DISCRIMINANT;
+use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::timed;
 use rydshift_ir::located::handed_location;
@@ -87,6 +88,28 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
+                // A trait object assigns through its own witness, by the impl its vtable holds,
+                // handed a `MutRef` of the object a `&mut` of it is.
+                if let Some(proof) = call.proofs.iter().find(|proof| {
+                    proof.trait_ref.trait_id == TraitId::Std(StdTrait::Assign(op))
+                        && matches!(proof.source, ProofSource::Vtable { .. })
+                }) {
+                    let witness = self.witness(proof, span)?;
+                    let mut values = self.operands(arguments.iter(), out)?;
+                    if let Some(object) = values.first_mut() {
+                        *object = Runtime::MutRef
+                            .value()
+                            .member("of")
+                            .call(vec![object.clone()]);
+                    }
+                    let called = witness.member(&assign_method(op)).call(values).tried();
+                    let called = match handed_location(call) {
+                        Some(caller) => self.hand_runtime_caller(called, caller, span)?,
+                        None => called,
+                    };
+                    out.push(Statement::Expression(called));
+                    return Some(SwiftExpression::Tuple(Vec::new()));
+                }
                 let ExpressionKind::Borrow {
                     mutable: true,
                     place,
