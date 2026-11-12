@@ -404,7 +404,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .and_then(|item| self.crossed_item_types(item))
                     .is_some() =>
             {
-                (CloneFunction::CrossedMatchIndices, class_arguments)
+                (CloneFunction::CrossedMatchIndices, vec![item()])
             }
             StdIterator::StrPieces if matches!(arguments.first(), Some(Type::Tuple(_))) => {
                 match self.program.integers {
