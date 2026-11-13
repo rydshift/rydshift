@@ -10,6 +10,7 @@ use rydshift_ir::call::{CallItem, Proof, StdTraitMethodName, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{LocalId, SpanId, TargetId};
 use rydshift_ir::types::Type;
@@ -239,6 +240,17 @@ impl<'ir> Lowering<'ir, '_> {
                 let value = self.value(iterable, out)?;
                 let iterator = self.iterator_of(value, ty, &[], span)?;
                 Some(Iterated::Stepped(self.spill(iterator, out)))
+            }
+            // A path gives its parts, each as its `OsStr`, as its `iter` does.
+            (_, ty)
+                if matches!(
+                    ty.peel_references(),
+                    Type::Std(StdType::Path(PathType::Path | PathType::PathBuf), _)
+                ) =>
+            {
+                let value = self.value(iterable, out)?;
+                let parts = Runtime::Paths.value().member("iter").call(vec![value]);
+                Some(Iterated::Stepped(self.spill(parts, out)))
             }
             _ => self
                 .module
