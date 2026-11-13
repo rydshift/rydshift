@@ -35,7 +35,12 @@ public struct StdinRaw {}
 public enum StdinRawRead: IoReadWitness {
     public typealias Value = StdinRaw
 
-    public static var fillsUninit: Swift.Bool { true }
+    /// Read into the cursor as it is, which stays as initialized as it was.
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        read(reader, buf)
+    }
 
     public static func read(_ reader: MutRef<StdinRaw>, _ buf: MutSlice<UInt8>)
         -> RustResult<Swift.UInt, IoError>
@@ -77,7 +82,11 @@ extension Io {
 public enum StdinRead: IoReadWitness {
     public typealias Value = Stdin
 
-    public static var fillsUninit: Swift.Bool { StdinRawRead.fillsUninit }
+    public static func readBuf(_ reader: MutRef<Stdin>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        locked { () in BufReaderRead<StdinRawRead>.readBuf(Io.stdinPlace, buf, cursor) }
+    }
 
     static func locked<Given>(_ read: () -> Given) -> Given {
         Io.stdinLock.locked(read)
@@ -120,7 +129,11 @@ public enum StdinRead: IoReadWitness {
 public enum StdinLockRead: IoReadWitness {
     public typealias Value = StdinLock
 
-    public static var fillsUninit: Swift.Bool { StdinRawRead.fillsUninit }
+    public static func readBuf(_ reader: MutRef<StdinLock>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        BufReaderRead<StdinRawRead>.readBuf(Io.stdinPlace, buf, cursor)
+    }
 
     public static func read(_ reader: MutRef<StdinLock>, _ buf: MutSlice<UInt8>)
         -> RustResult<Swift.UInt, IoError>

@@ -66,7 +66,7 @@ export { Cmp, Ordering, Reverse } from "./cmp/index.ts";
 export type { Ordering as OrderingType } from "./cmp/index.ts";
 export { IoError } from "./io/index.ts";
 export type { ErrorKind, IoWriteRecord } from "./io/index.ts";
-export type { BufReadRecord, IoReadRecord, SeekRecord } from "./io/index.ts";
+export type { BufReadRecord, IoReadRecord, ReadCursor, SeekRecord } from "./io/index.ts";
 export {
 	BufReader, BufWriter, Cursor, IntoInnerError, IoChain, IoEmpty, IoRepeat, IoSink, IoTake, LineWriter, SeekFrom, Stdin, StdinLock,
 	WriterPanicked,

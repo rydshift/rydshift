@@ -47,8 +47,9 @@ function readRaw(buf: MutSlice<number>): Result<number, IoError> {
 	return ok(read);
 }
 
-/** `StdinRaw`: what reads the stream itself, by Rust's defaults of its `read`. */
-const RAW: IoReadRecord<undefined> = { ...readDefaults<undefined>((_raw, buf) => readRaw(buf)), fillsUninit: true };
+/** `StdinRaw`: what reads the stream itself, by Rust's defaults of its `read`; its `read_buf`
+ * reads into the cursor as it is, which leaves it as initialized as it was. */
+const RAW: IoReadRecord<undefined> = { ...readDefaults<undefined>((_raw, buf) => readRaw(buf)), readBuf: (_raw, buf) => readRaw(buf) };
 
 const BUFFER: BufReader<undefined> = withCapacityBufReader(DEFAULT_BUF_SIZE, undefined);
 const BUFFERED_READ = bufReaderRead<undefined, undefined>(RAW, heldReach);
@@ -56,8 +57,8 @@ const BUFFERED_BUF_READ = bufReaderBufRead<undefined, undefined>(RAW, heldReach)
 
 /** `Read` of a handle of standard input, of a shared one and of its lock: the buffer's. */
 export const StdinRead: IoReadRecord<unknown> = {
-	fillsUninit: BUFFERED_READ.fillsUninit,
 	read: (_handle, buf) => BUFFERED_READ.read(BUFFER, buf),
+	readBuf: (_handle, buf, cursor) => BUFFERED_READ.readBuf(BUFFER, buf, cursor),
 	readVectored: (_handle, buffers) => BUFFERED_READ.readVectored(BUFFER, buffers),
 	isReadVectored: () => BUFFERED_READ.isReadVectored(BUFFER),
 	readExact: (_handle, buf) => BUFFERED_READ.readExact(BUFFER, buf),

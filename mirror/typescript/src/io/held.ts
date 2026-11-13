@@ -40,8 +40,8 @@ function widePosition(result: Result<number, IoError>): Result<bigint, IoError> 
 /** `Read` of the program's, as the runtime calls it. */
 export function exactReads<R>(record: IoReadRecord<R, number | bigint>): IoReadRecord<R> {
 	return {
-		fillsUninit: record.fillsUninit,
 		read: (reader, buf) => counted(record.read(reader, buf)),
+		readBuf: (reader, buf, cursor) => counted(record.readBuf(reader, buf, cursor)),
 		readVectored: (reader, buffers) => counted(record.readVectored(reader, buffers)),
 		isReadVectored: (reader) => record.isReadVectored(reader),
 		readExact: (reader, buf) => record.readExact(reader, buf),
@@ -53,8 +53,8 @@ export function exactReads<R>(record: IoReadRecord<R, number | bigint>): IoReadR
 /** `Read` of the runtime's, as a program that holds `usize` as a bigint calls it. */
 export function wideReads<R>(record: IoReadRecord<R>): IoReadRecord<R, bigint> {
 	return {
-		fillsUninit: record.fillsUninit,
 		read: (reader, buf) => wideCount(record.read(reader, buf)),
+		readBuf: (reader, buf, cursor) => wideCount(record.readBuf(reader, buf, cursor)),
 		readVectored: (reader, buffers) => wideCount(record.readVectored(reader, buffers)),
 		isReadVectored: (reader) => record.isReadVectored(reader),
 		readExact: (reader, buf) => record.readExact(reader, buf),

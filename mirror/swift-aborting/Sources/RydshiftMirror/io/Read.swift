@@ -3,10 +3,11 @@
 /// are Rust's defaults, made of its `read`.
 public protocol IoReadWitness {
     associatedtype Value
-    /// Whether its `read_buf` writes into a buffer without first filling it with zeros, as the
-    /// standard library's readers of slices do, which `read_to_end`'s default reads by.
-    static var fillsUninit: Swift.Bool { get }
     static func read(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>)
+        -> RustResult<Swift.UInt, IoError>
+    /// `read_buf`, into `buf`, which `cursor` says is initialized or not, as Rust's cursor says of
+    /// the buffer it lends; it leaves `cursor` as the read leaves the buffer.
+    static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor)
         -> RustResult<Swift.UInt, IoError>
     /// `read_vectored`, into the buffers each an `IoSliceMut` views.
     static func readVectored(_ reader: MutRef<Value>, _ buffers: MutSlice<MutSlice<UInt8>>)
@@ -20,8 +21,27 @@ public protocol IoReadWitness {
         -> RustResult<Swift.UInt, IoError>
 }
 
+/// What `read_buf`'s `BorrowedCursor` says of the buffer it lends: whether every byte of it is
+/// initialized, which Rust's default `read_buf` makes it, with zeros, before it reads.
+public final class ReadCursor {
+    public var initialized: Swift.Bool
+
+    public init(_ initialized: Swift.Bool) {
+        self.initialized = initialized
+    }
+}
+
 extension IoReadWitness {
-    public static var fillsUninit: Swift.Bool { false }
+    /// `default_read_buf`: the buffer zeroed where it is not initialized, then read into.
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        if !cursor.initialized {
+            for index in 0..<buf.count { buf[index] = 0 }
+            cursor.initialized = true
+        }
+        return read(reader, buf)
+    }
 
     /// Reads until the slice is full, `Interrupted` tried again.
     public static func readExact(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>)
@@ -237,7 +257,8 @@ public enum IoReads {
 
     /// `Read`'s default `read_to_end`: every byte left, read into the vector's spare room, which
     /// grows as Rust's does, probing with small reads where the vector has little room, and
-    /// reading more at a time as long reads fill it.
+    /// reading more at a time as long reads fill it. The spare room's initialized bytes are kept as
+    /// a read left them, so the next read into them sees them as it does in Rust.
     public static func defaultReadToEnd<Reading: IoReadWitness>(
         _ reading: Reading.Type, _ reader: MutRef<Reading.Value>, _ buf: Vec<UInt8>, sizeHint: Swift.Int?
     ) -> RustResult<Swift.UInt, IoError> {
@@ -246,7 +267,8 @@ public enum IoReads {
         var maxReadSize =
             sizeHint.map { (($0 + 1024 + defaultBufSize - 1) / defaultBufSize) * defaultBufSize }
             ?? defaultBufSize
-        var initUntil = buf.elements.count
+        // The spare room's bytes past the length up to `init_until`.
+        var initialized: [UInt8] = []
         let spareRoom = { () -> Swift.Int in Swift.Int(buf.capacity) - buf.elements.count }
         if (sizeHint == nil || sizeHint == 0) && spareRoom() < probeSize {
             switch smallProbeRead(reading, reader, buf) {
@@ -261,29 +283,27 @@ public enum IoReads {
                     if count == 0 { return .ok(Swift.UInt(buf.elements.count - startLen)) }
                 case .err(let error): return .err(error)
                 }
-                initUntil = buf.elements.count
+                initialized = []
                 continue
             }
             if spareRoom() < probeSize {
                 buf.reserve(Swift.UInt(probeSize))
-                initUntil = buf.elements.count
+                initialized = []
             }
-            let bufLen =
-                initUntil > buf.elements.count + probeSize
-                ? initUntil - buf.elements.count
-                : Swift.min(maxReadSize, spareRoom())
-            let wasInit = initUntil >= buf.elements.count + bufLen
+            let bufLen = initialized.count > probeSize ? initialized.count : Swift.min(maxReadSize, spareRoom())
+            let wasInit = initialized.count >= bufLen
             let spare = Vec<UInt8>(
-                elements: [UInt8](repeating: 0, count: bufLen), growth: .bytes, cap: Swift.UInt(bufLen))
-            var result = Reading.read(reader, MutSlice(vector: spare))
+                elements: wasInit ? Array(initialized.prefix(bufLen)) : [UInt8](repeating: 0, count: bufLen),
+                growth: .bytes, cap: Swift.UInt(bufLen))
+            let cursor = ReadCursor(wasInit)
+            var result = Reading.readBuf(reader, MutSlice(vector: spare), cursor)
             while interrupted(result) {
-                result = Reading.read(reader, MutSlice(vector: spare))
+                result = Reading.readBuf(reader, MutSlice(vector: spare), cursor)
             }
             var bytesRead = 0
             if case .ok(let count) = result { bytesRead = Swift.Int(count) }
-            // A reader that fills what it reads into leaves the whole window filled.
-            let isInit = Reading.fillsUninit ? (wasInit || bytesRead == bufLen) : true
-            if isInit { initUntil = buf.elements.count + bufLen }
+            let isInit = cursor.initialized
+            initialized = isInit ? Array(spare.elements.dropFirst(bytesRead)) : Array(initialized.dropFirst(bytesRead))
             buf.elements.append(contentsOf: spare.elements.prefix(bytesRead))
             if case .err(let error) = result { return .err(error) }
             if bytesRead == 0 { return .ok(Swift.UInt(buf.elements.count - startLen)) }

@@ -211,6 +211,7 @@ runtime_names! {
         ErrorVtable => "ErrorVtable",
         ErrorKind => "ErrorKind",
         IoError => "IoError",
+        ReadCursor => "ReadCursor",
         IpAddr => "IpAddr",
         Ipv4Addr => "Ipv4Addr",
         Ipv6Addr => "Ipv6Addr",

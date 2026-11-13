@@ -159,6 +159,8 @@ pub enum TraitMethod {
     ReadVectored,
     IsReadVectored,
     Read,
+    /// `read_buf`, which only the runtime calls: unstable, and of a cursor no program names.
+    ReadBuf,
     ReadExact,
     ReadToEnd,
     ReadToString,
@@ -243,6 +245,7 @@ impl TraitMethod {
             Self::ReadVectored => "readVectored",
             Self::IsReadVectored => "isReadVectored",
             Self::Read => "read",
+            Self::ReadBuf => "readBuf",
             Self::ReadExact => "readExact",
             Self::ReadToEnd => "readToEnd",
             Self::ReadToString => "readToString",

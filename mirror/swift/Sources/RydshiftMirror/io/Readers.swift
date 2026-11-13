@@ -7,7 +7,12 @@ public enum SliceRead: IoReadWitness, IoBufReadWitness {
     public typealias Bound0 = SliceRead
     public typealias Value = ArraySlice<UInt8>
 
-    public static var fillsUninit: Swift.Bool { true }
+    /// Read into the cursor as it is, which stays as initialized as it was.
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        try read(reader, buf)
+    }
 
     public static func read(_ reader: MutRef<ArraySlice<UInt8>>, _ buf: MutSlice<UInt8>) throws(Panic)
         -> RustResult<Swift.UInt, IoError>
@@ -138,7 +143,12 @@ where Viewing.Target == ArraySlice<UInt8> {
     public typealias Value = Cursor<Viewing.Value>
     public typealias Bound0 = CursorRead<Viewing>
 
-    public static var fillsUninit: Swift.Bool { true }
+    /// Read into the cursor as it is, which stays as initialized as it was.
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        try read(reader, buf)
+    }
 
     public static func read(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>) throws(Panic)
         -> RustResult<Swift.UInt, IoError>
@@ -408,7 +418,12 @@ public enum EmptyRead: IoReadWitness, IoBufReadWitness, IoSeekWitness {
     public typealias Bound0 = EmptyRead
     public typealias Value = IoEmpty
 
-    public static var fillsUninit: Swift.Bool { true }
+    /// Read into the cursor as it is, which stays as initialized as it was.
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        try read(reader, buf)
+    }
 
     public static func read(_ reader: MutRef<IoEmpty>, _ buf: MutSlice<UInt8>) throws(Panic)
         -> RustResult<Swift.UInt, IoError>
@@ -454,7 +469,12 @@ public enum EmptyRead: IoReadWitness, IoBufReadWitness, IoSeekWitness {
 public enum RepeatRead: IoReadWitness {
     public typealias Value = IoRepeat
 
-    public static var fillsUninit: Swift.Bool { true }
+    /// Read into the cursor as it is, which stays as initialized as it was.
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        try read(reader, buf)
+    }
 
     public static func read(_ reader: MutRef<IoRepeat>, _ buf: MutSlice<UInt8>) throws(Panic)
         -> RustResult<Swift.UInt, IoError>

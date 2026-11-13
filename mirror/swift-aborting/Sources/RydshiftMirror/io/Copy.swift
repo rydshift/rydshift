@@ -5,17 +5,18 @@
 /// a `BufReader` decides as it copies, by its capacity against the writer's priority.
 extension IoReads {
 
-    /// `stack_buffer_copy`: through a buffer of `DEFAULT_BUF_SIZE` bytes, zeroed once, which each
-    /// read sees as the last one left it.
+    /// `stack_buffer_copy`: through a buffer of `DEFAULT_BUF_SIZE` bytes, uninitialized until a read
+    /// initializes it, which each read then sees as the last one left it.
     public static func copy<Reading: IoReadWitness, Writing: IoWriteWitness>(
         _ reader: MutRef<Reading.Value>, _ reading: Reading.Type, _ writer: MutRef<Writing.Value>,
         _ writing: Writing.Type
     ) -> RustResult<Swift.UInt64, IoError> {
         let chunk = Vec<UInt8>(
             elements: [UInt8](repeating: 0, count: defaultBufSize), growth: .bytes, cap: Swift.UInt(defaultBufSize))
+        let cursor = ReadCursor(false)
         var copied: Swift.UInt64 = 0
         while true {
-            switch Reading.read(reader, MutSlice(vector: chunk)) {
+            switch Reading.readBuf(reader, MutSlice(vector: chunk), cursor) {
             case .ok(let count):
                 if count == 0 { return .ok(copied) }
                 copied += Swift.UInt64(count)
@@ -67,8 +68,8 @@ extension IoReads {
 
     /// A `BufWriter` of `DEFAULT_BUF_SIZE` bytes or more has the reader read into its spare room,
     /// flushing it where less than that is spare; a smaller one copies through a stack buffer. The
-    /// room's bytes are kept as Rust's vector keeps them: zeroed once, then as reads and flushes
-    /// left them.
+    /// room's bytes are kept as Rust's vector keeps them: uninitialized until a read initializes
+    /// them, then as reads and flushes left them.
     public static func copyToBufWriter<Reading: IoReadWitness, W>(
         _ reader: MutRef<Reading.Value>, _ reading: Reading.Type, _ writer: BufWriter<W>
     ) -> RustResult<Swift.UInt64, IoError> {
@@ -78,14 +79,18 @@ extension IoReads {
         }
         var memory = [UInt8](repeating: 0, count: capacity)
         memory.replaceSubrange(0..<writer.buf.elements.count, with: writer.buf.elements)
+        // Whether the spare room is initialized, as a read that gave bytes left it.
+        var initialized = false
         var copied: Swift.UInt64 = 0
         while true {
             let filled = writer.buf.elements.count
             if capacity - filled >= defaultBufSize {
                 let spare = MutSlice(array: MutRef(get: { memory }, set: { memory = $0 })).window(filled..<capacity)
-                switch Reading.read(reader, spare) {
+                let cursor = ReadCursor(initialized)
+                switch Reading.readBuf(reader, spare, cursor) {
                 case .ok(let count):
                     if count == 0 { return .ok(copied) }
+                    initialized = cursor.initialized
                     copied += Swift.UInt64(count)
                     writer.buf.elements.append(contentsOf: memory[filled..<(filled + Swift.Int(count))])
                 case .err(let error):

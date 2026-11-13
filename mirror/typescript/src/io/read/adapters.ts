@@ -9,11 +9,11 @@ import { some } from "../../option/option.ts";
 import type { Result } from "../../result/index.ts";
 import { err, ok } from "../../result/result.ts";
 import { RustString } from "../../string/rust-string.ts";
-import { length, type Slice, sliceMut, arrayOf } from "../../vec/indexing.ts";
+import { length, set, type Slice, sliceMut, arrayOf } from "../../vec/indexing.ts";
 import { IoError, kind } from "../error.ts";
 import {
 	type BufReadRecord, defaultReadExact, defaultReadLine, defaultReadToEnd, defaultReadToString, defaultReadUntil,
-	defaultSkipUntil, type IoReadRecord, OK, type SeekRecord, type TextBuffer, type TextHolding,
+	defaultSkipUntil, type IoReadRecord, OK, type ReadCursor, type SeekRecord, type TextBuffer, type TextHolding,
 } from "./defaults.ts";
 import { defaultReadVectored } from "../vectored.ts";
 import type { ReaderHint } from "./hints.ts";
@@ -88,7 +88,26 @@ export function takeRead<T, R>(inner: IoReadRecord<R>, reach: Reach<T, R>): IoRe
 		take.inner = value;
 	});
 	const record: IoReadRecord<Take<T>> = {
-		fillsUninit: inner.fillsUninit,
+		readBuf(take, buf, cursor) {
+			if (take.limit === 0n) return ok(0);
+			if (take.limit >= BigInt(length(buf))) {
+				const read = inner.readBuf(held(take), buf, cursor);
+				if (read.ok) take.limit -= BigInt(read.value);
+				return read;
+			}
+			// Read into the bytes up to the limit; where that initializes them, the rest of the
+			// cursor is zeroed too, so it is initialized whole.
+			const limit = Number(take.limit);
+			const wasInit = cursor.init;
+			const limited: ReadCursor = { init: wasInit };
+			const read = inner.readBuf(held(take), sliceMut(buf, 0, limit), limited);
+			if (limited.init && !wasInit) {
+				for (let index = limit; index < length(buf); index += 1) set(buf, index, 0);
+				cursor.init = true;
+			}
+			if (read.ok) take.limit -= BigInt(read.value);
+			return read;
+		},
 		read(take, buf) {
 			if (take.limit === 0n) return ok(0);
 			const max = take.limit < BigInt(length(buf)) ? Number(take.limit) : length(buf);
@@ -251,7 +270,17 @@ export function chainRead<T, U, R, S>(
 ): IoReadRecord<Chain<T, U>> {
 	const { held, heldSecond } = chainReaches(reachFirst, reachSecond);
 	const record: IoReadRecord<Chain<T, U>> = {
-		fillsUninit: first.fillsUninit && second.fillsUninit,
+		// The first reader's, until it writes nothing into a cursor with room, then the second's
+		// into the same cursor, as initialized as the first left it.
+		readBuf(chain, buf, cursor) {
+			if (length(buf) === 0) return ok(0);
+			if (!chain.doneFirst) {
+				const read = first.readBuf(held(chain), buf, cursor);
+				if (!read.ok || read.value !== 0) return read;
+				chain.doneFirst = true;
+			}
+			return second.readBuf(heldSecond(chain), buf, cursor);
+		},
 		read(chain, buf) {
 			if (!chain.doneFirst) {
 				const read = first.read(held(chain), buf);

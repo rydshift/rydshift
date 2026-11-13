@@ -1,7 +1,7 @@
 //! The members of a crate's impl of `io::Read`, `io::BufRead` or `io::Seek` that it leaves to
 //! Rust's defaults, each the runtime's default called with the impl's record counted as the runtime
-//! counts, its count or position given back as the program holds it; and the mark that its `read`
-//! reads into what is first filled with zeros, as Rust's default `read_buf` does.
+//! counts, its count or position given back as the program holds it; and its `read_buf`, Rust's
+//! default, which zeroes a buffer that is not initialized and then reads into it.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::std_item::StdType;
@@ -11,7 +11,7 @@ use crate::TsCodegen;
 use crate::calls::records::held::Counting;
 use crate::decisions::IntegerHolding;
 use crate::js::Param as JsParam;
-use crate::runtime::RuntimeValue;
+use crate::runtime::{RuntimeType, RuntimeValue};
 use crate::runtime::crossing::CrossingMethod;
 use crate::runtime::trait_records::TraitMethod;
 
@@ -104,7 +104,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) {
         let defaults: &[ReadDefault] = match counting {
             Counting::Read => {
-                properties.push(("fillsUninit".to_string(), self.js.bool(false)));
+                properties.push(self.read_buf_default(self_ty, record_name));
                 &READ
             }
             Counting::BufRead => &BUF_READ,
@@ -176,5 +176,41 @@ impl<'a> TsCodegen<'_, 'a> {
             }];
             properties.push((vectored.to_string(), self.js.arrow_expr(params, self.js.bool(false))));
         }
+    }
+
+    /// `read_buf` of the record `record_name` of an impl for `self_ty`: Rust's default, which
+    /// counts as the impl's `read` does, since only the runtime calls it, through the record
+    /// counted as it counts.
+    fn read_buf_default(&self, self_ty: &Type, record_name: &str) -> (String, JsExpression<'a>) {
+        let reader = "reader";
+        let buf = Operand::Bytes;
+        let cursor = "cursor";
+        let params = vec![
+            JsParam {
+                name: reader.to_string(),
+                ty: Some(self.mutable_target(self_ty)),
+                optional: false,
+            },
+            JsParam {
+                name: buf.name().to_string(),
+                ty: Some(self.compile_type(&buf.ty())),
+                optional: false,
+            },
+            JsParam {
+                name: cursor.to_string(),
+                ty: Some(self.runtime_type(RuntimeType::ReadCursor)),
+                optional: false,
+            },
+        ];
+        let call = self.js.call(
+            self.runtime_member(RuntimeValue::Io, "defaultReadBuf"),
+            [
+                self.js.ident(record_name),
+                self.js.ident(reader),
+                self.js.ident(buf.name()),
+                self.js.ident(cursor),
+            ],
+        );
+        (TraitMethod::ReadBuf.as_str().to_string(), self.js.arrow_expr(params, call))
     }
 }

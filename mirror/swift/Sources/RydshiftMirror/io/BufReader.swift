@@ -1,24 +1,27 @@
 /// `io::BufReader<R>`: a reader read through a buffer of its own, as Rust's reads it. The buffer is
-/// one array the reader keeps for its life, zeroed once as Rust's first read initializes it, so a
-/// reader of the program's sees what an earlier fill left in it, as it does in Rust.
+/// one array the reader keeps for its life, and whether it is initialized is kept as Rust keeps it,
+/// so a reader of the program's sees zeros or what an earlier fill left in it, as it does in Rust.
 public final class BufReader<R> {
     public var inner: R
     var buf: [UInt8]
     /// The bytes read ahead and not yet consumed are `buf[pos..<filled]`.
     var pos = 0
     var filled = 0
+    /// Whether a read has initialized the whole buffer.
+    var initialized = false
 
-    init(_ inner: R, _ buf: [UInt8], pos: Swift.Int, filled: Swift.Int) {
+    init(_ inner: R, _ buf: [UInt8], pos: Swift.Int, filled: Swift.Int, initialized: Swift.Bool) {
         self.inner = inner
         self.buf = buf
         self.pos = pos
         self.filled = filled
+        self.initialized = initialized
     }
 
     public static func new(_ inner: R) -> BufReader<R> { withCapacity(8 * 1024, inner) }
 
     public static func withCapacity(_ capacity: Swift.UInt, _ inner: R) -> BufReader<R> {
-        BufReader(inner, [UInt8](repeating: 0, count: Swift.Int(capacity)), pos: 0, filled: 0)
+        BufReader(inner, [UInt8](repeating: 0, count: Swift.Int(capacity)), pos: 0, filled: 0, initialized: false)
     }
 
     public func getRef() -> R { inner }
@@ -47,9 +50,12 @@ public final class BufReader<R> {
     where Reading.Value == R {
         if pos >= filled {
             var held = buf
-            let read = try Reading.read(innerPlace, MutSlice(array: MutRef(get: { held }, set: { held = $0 })))
+            let cursor = ReadCursor(initialized)
+            let read = try Reading.readBuf(
+                innerPlace, MutSlice(array: MutRef(get: { held }, set: { held = $0 })), cursor)
             buf = held
             pos = 0
+            initialized = cursor.initialized
             switch read {
             case .ok(let count): filled = Swift.Int(count)
             case .err(let error):
@@ -62,8 +68,8 @@ public final class BufReader<R> {
 
     /// `mem::replace` of the reader a `&mut` is, and an assignment through one.
     public func replace(with other: BufReader<R>) -> BufReader<R> {
-        let old = BufReader(inner, buf, pos: pos, filled: filled)
-        (inner, buf, pos, filled) = (other.inner, other.buf, other.pos, other.filled)
+        let old = BufReader(inner, buf, pos: pos, filled: filled, initialized: initialized)
+        (inner, buf, pos, filled, initialized) = (other.inner, other.buf, other.pos, other.filled, other.initialized)
         return old
     }
 
@@ -74,6 +80,7 @@ public final class BufReader<R> {
         Swift.swap(&buf, &other.buf)
         Swift.swap(&pos, &other.pos)
         Swift.swap(&filled, &other.filled)
+        Swift.swap(&initialized, &other.initialized)
     }
 
     /// `seek_relative`: within what is read ahead, moved there; past it, a seek of the inner reader.
@@ -101,7 +108,18 @@ public final class BufReader<R> {
 public enum BufReaderRead<Inner: IoReadWitness>: IoReadWitness {
     public typealias Value = BufReader<Inner.Value>
 
-    public static var fillsUninit: Swift.Bool { Inner.fillsUninit }
+    /// Past the capacity while nothing is read ahead, the inner reader's straight; otherwise what
+    /// is read ahead, appended to the cursor, which stays as initialized as it was.
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        let held = reader.value
+        if held.pos == held.filled && buf.count >= held.buf.count {
+            held.discardBuffer()
+            return try Inner.readBuf(held.innerPlace, buf, cursor)
+        }
+        return try read(reader, buf)
+    }
 
     public static func read(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>) throws(Panic)
         -> RustResult<Swift.UInt, IoError>

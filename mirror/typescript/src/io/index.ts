@@ -12,7 +12,7 @@ import type {
 	Repeat as RepeatObject,
 	Sink as SinkObject,
 } from "./read/readers.ts";
-export type { BufReadRecord, IoReadRecord, SeekRecord } from "./read/defaults.ts";
+export type { BufReadRecord, IoReadRecord, ReadCursor, SeekRecord } from "./read/defaults.ts";
 export * as Cursor from "./namespaces/cursor.ts";
 export type Cursor<T> = CursorObject<T>;
 export * as SeekFrom from "./namespaces/seek-from.ts";

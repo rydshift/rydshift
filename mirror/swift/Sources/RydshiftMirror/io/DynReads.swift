@@ -18,6 +18,7 @@ enum ObjectPlace {
 /// The calls of `Read` an object makes of the reader it was made from.
 struct ReadCalls {
     let read: (MutSlice<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    let readBuf: (MutSlice<UInt8>, ReadCursor) throws(Panic) -> RustResult<Swift.UInt, IoError>
     let readExact: (MutSlice<UInt8>) throws(Panic) -> RustResult<(), IoError>
     let readToEnd: (Vec<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>
     let readToString: (RustString) throws(Panic) -> RustResult<Swift.UInt, IoError>
@@ -26,6 +27,7 @@ struct ReadCalls {
 
     init<Reading: IoReadWitness>(_ reader: MutRef<Reading.Value>, _ reading: Reading.Type) {
         read = { (buf: MutSlice<UInt8>) throws(Panic) in try Reading.read(reader, buf) }
+        readBuf = { (buf: MutSlice<UInt8>, cursor: ReadCursor) throws(Panic) in try Reading.readBuf(reader, buf, cursor) }
         readVectored = { (buffers: MutSlice<MutSlice<UInt8>>) throws(Panic) in try Reading.readVectored(reader, buffers) }
         isReadVectored = { Reading.isReadVectored(reader.value) }
         readExact = { (buf: MutSlice<UInt8>) throws(Panic) in try Reading.readExact(reader, buf) }
@@ -69,6 +71,12 @@ public struct DynIoRead {
             -> RustResult<Swift.UInt, IoError>
         {
             try reader.value.calls.read(buf)
+        }
+
+        public static func readBuf(_ reader: MutRef<DynIoRead>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.calls.readBuf(buf, cursor)
         }
 
         public static func readVectored(_ reader: MutRef<DynIoRead>, _ buffers: MutSlice<MutSlice<UInt8>>) throws(Panic)
@@ -147,6 +155,12 @@ public struct DynBufRead {
             -> RustResult<Swift.UInt, IoError>
         {
             try reader.value.calls.read(buf)
+        }
+
+        public static func readBuf(_ reader: MutRef<DynBufRead>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor) throws(Panic)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            try reader.value.calls.readBuf(buf, cursor)
         }
 
         public static func readVectored(_ reader: MutRef<DynBufRead>, _ buffers: MutSlice<MutSlice<UInt8>>) throws(Panic)

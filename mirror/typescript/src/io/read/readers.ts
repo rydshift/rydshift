@@ -65,7 +65,8 @@ export const SliceRead: IoReadRecord<Ref<Slice<number>>> = {
 		if (utf8(arrayOf(held)) === undefined) return err(invalidUtf8());
 		return appendToString(buf, (bytes) => SliceRead.readToEnd(reader, bytes));
 	},
-	fillsUninit: true,
+	// Appended to the cursor, which stays as initialized as it was.
+	readBuf: (reader, buf) => SliceRead.read(reader, buf),
 };
 
 export const SliceBufRead: BufReadRecord<Ref<Slice<number>>> = {
@@ -193,7 +194,7 @@ export function cursorRead<T>(view: CursorView<T>): IoReadRecord<Cursor<T>> {
 				return ok(amount);
 			});
 		},
-		fillsUninit: true,
+		readBuf: (cursor, buf) => record.read(cursor, buf),
 	};
 	return record;
 }
@@ -251,8 +252,8 @@ export class Repeat {
 export class Sink {}
 
 export const EmptyRead: IoReadRecord<Empty> = {
-	fillsUninit: true,
 	read: () => ok(0),
+	readBuf: () => ok(0),
 	readVectored: () => ok(0),
 	isReadVectored: () => false,
 	readExact: (_reader, buf) => (length(buf) === 0 ? OK : err(readExactEof())),
@@ -278,11 +279,12 @@ export const EmptySeek: SeekRecord<Empty> = {
 
 /** `Read for Repeat`: every byte asked for, and no end to read to. */
 export const RepeatRead: IoReadRecord<Repeat> = {
-	fillsUninit: true,
 	read(reader, buf) {
 		for (let index = 0; index < length(buf); index += 1) set(buf, index, reader.byte);
 		return ok(length(buf));
 	},
+	// Every byte of the cursor filled, which stays as initialized as it was.
+	readBuf: (reader, buf) => RepeatRead.read(reader, buf),
 	// Every buffer filled.
 	readVectored(reader, buffers) {
 		let read = 0;
@@ -327,7 +329,7 @@ function drainedFront(deque: VecDeque<number>, amount: number): undefined {
 /** `impl Read for VecDeque<u8>`: what is read is the front slice of the ring, which `drain(..n)`
  * then removes, as Rust's does, so a read empties the deque back to the start of its buffer. */
 export const DequeRead: IoReadRecord<VecDeque<number>> = {
-	fillsUninit: true,
+	readBuf: (deque, buf) => DequeRead.read(deque, buf),
 	read(deque, buf) {
 		const [front] = asSlices(deque);
 		const amount = Math.min(length(front), length(buf));

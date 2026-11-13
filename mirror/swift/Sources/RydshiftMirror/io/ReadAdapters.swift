@@ -52,7 +52,30 @@ public final class IoTake<T> {
 public enum TakeRead<Inner: IoReadWitness>: IoReadWitness {
     public typealias Value = IoTake<Inner.Value>
 
-    public static var fillsUninit: Swift.Bool { Inner.fillsUninit }
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        let take = reader.value
+        if take.limit == 0 { return .ok(0) }
+        let inner = MutRef(get: { take.inner }, set: { take.inner = $0 })
+        if take.limit >= Swift.UInt64(buf.count) {
+            let read = try Inner.readBuf(inner, buf, cursor)
+            if case .ok(let count) = read { take.limit -= Swift.UInt64(count) }
+            return read
+        }
+        // Read into the bytes up to the limit; where that initializes them, the rest of the cursor
+        // is zeroed too, so it is initialized whole.
+        let limit = Swift.Int(take.limit)
+        let wasInit = cursor.initialized
+        let limited = ReadCursor(wasInit)
+        let read = try Inner.readBuf(inner, buf.rest(0, buf.count - limit), limited)
+        if limited.initialized && !wasInit {
+            for index in limit..<buf.count { buf[index] = 0 }
+            cursor.initialized = true
+        }
+        if case .ok(let count) = read { take.limit -= Swift.UInt64(count) }
+        return read
+    }
 
     public static func read(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>) throws(Panic)
         -> RustResult<Swift.UInt, IoError>
@@ -203,7 +226,22 @@ public enum TakeSeek<Inner: IoSeekWitness>: IoSeekWitness {
 public enum ChainRead<First: IoReadWitness, Second: IoReadWitness>: IoReadWitness {
     public typealias Value = IoChain<First.Value, Second.Value>
 
-    public static var fillsUninit: Swift.Bool { First.fillsUninit && Second.fillsUninit }
+    /// The first reader's, until it writes nothing into a cursor with room, then the second's into
+    /// the same cursor, as initialized as the first left it.
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        if buf.count == 0 { return .ok(0) }
+        let chain = reader.value
+        if !chain.doneFirst {
+            let first = MutRef(get: { chain.first }, set: { chain.first = $0 })
+            let read = try First.readBuf(first, buf, cursor)
+            guard case .ok(0) = read else { return read }
+            chain.doneFirst = true
+        }
+        let second = MutRef(get: { chain.second }, set: { chain.second = $0 })
+        return try Second.readBuf(second, buf, cursor)
+    }
 
     public static func read(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>) throws(Panic)
         -> RustResult<Swift.UInt, IoError>

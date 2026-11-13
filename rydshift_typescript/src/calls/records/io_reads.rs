@@ -302,8 +302,32 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             })
             .collect();
+        // `read_buf`, which only the runtime calls, the object's own.
         if held == TraitRecordMember::IoRead {
-            properties.push(("fillsUninit".to_string(), js.bool(false)));
+            let record = js.member(
+                js.member(js.ident(reader), DynField::Vtable.as_str()),
+                held.as_str(),
+            );
+            let params = std::iter::once(JsParam {
+                name: reader.to_string(),
+                ty: Some(self.mutable_target(&bound.trait_ref.self_ty)),
+                optional: false,
+            })
+            .chain(["buf", "cursor"].into_iter().map(|name| JsParam {
+                name: name.to_string(),
+                ty: None,
+                optional: false,
+            }))
+            .collect();
+            let values = [
+                js.member(js.ident(reader), DynField::Data.as_str()),
+                js.ident("buf"),
+                js.ident("cursor"),
+            ];
+            properties.push((
+                TraitMethod::ReadBuf.as_str().to_string(),
+                js.arrow_expr(params, js.call(js.member(record, TraitMethod::ReadBuf.as_str()), values)),
+            ));
         }
         Some(js.object(properties))
     }

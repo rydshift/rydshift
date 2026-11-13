@@ -20,10 +20,10 @@ export {
 	exactBufReads, exactReads, exactSeeks, exactWrites, heldBufReads, heldPosition, heldSeeks, wideCount, wideReads, wideWrites,
 } from "../held.ts";
 export {
-	defaultReadExact, defaultReadLine, defaultReadToEnd, defaultReadToString, defaultReadUntil, defaultRewind,
-	defaultSeekRelative, defaultSkipUntil, defaultStreamPosition, PLAIN_TEXT, readDefaults, TEXT_OBJECTS,
+	defaultReadBuf, defaultReadExact, defaultReadLine, defaultReadToEnd, defaultReadToString, defaultReadUntil,
+	defaultRewind, defaultSeekRelative, defaultSkipUntil, defaultStreamPosition, PLAIN_TEXT, readDefaults, TEXT_OBJECTS,
 } from "../read/defaults.ts";
-export type { BufReadRecord, IoReadRecord, SeekFrom, SeekRecord, TextBuffer } from "../read/defaults.ts";
+export type { BufReadRecord, IoReadRecord, ReadCursor, SeekFrom, SeekRecord, TextBuffer } from "../read/defaults.ts";
 export {
 	DequeBufRead, DequeRead, cursorBufRead, cursorNew, cursorRead, cursorSeek, Empty, EmptyBufRead, EmptyRead, EmptySeek, empty,
 	getMutRef as cursorGetMutRef, getRef as cursorGetRef, intoInner as cursorIntoInner, position as cursorPosition,

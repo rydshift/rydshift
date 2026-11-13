@@ -45,16 +45,36 @@ export const TEXT_OBJECTS: TextHolding<RustString> = {
 /** The record of an impl of `io::Read`, each method taking the reader as its `&mut self` is held,
  * and counting as `Count`: the runtime's in numbers, the program's as it holds a `usize`. */
 export interface IoReadRecord<R, Count = number> {
-	/** Whether its `read_buf` writes into a buffer without first filling it with zeros, as the
-	 * standard library's readers of slices do, which `read_to_end`'s default reads by. */
-	readonly fillsUninit: boolean;
 	read(reader: R, buf: MutSlice<number>): Result<Count, IoError>;
+	/** `read_buf`, into `buf`, which `cursor` says is initialized or not, as Rust's cursor says
+	 * of the buffer it lends; it leaves `cursor` as the read leaves the buffer. */
+	readBuf(reader: R, buf: MutSlice<number>, cursor: ReadCursor): Result<Count, IoError>;
 	/** `read_vectored`, into the buffers each an `IoSliceMut` views. */
 	readVectored(reader: R, buffers: MutSlice<MutSlice<number>>): Result<Count, IoError>;
 	isReadVectored(reader: R): boolean;
 	readExact(reader: R, buf: MutSlice<number>): Result<undefined, IoError>;
 	readToEnd(reader: R, buf: number[]): Result<Count, IoError>;
 	readToString(reader: R, buf: TextBuffer): Result<Count, IoError>;
+}
+
+/** What `read_buf`'s `BorrowedCursor` says of the buffer it lends: whether every byte of it is
+ * initialized, which Rust's default `read_buf` makes it, with zeros, before it reads. */
+export interface ReadCursor {
+	init: boolean;
+}
+
+/** `default_read_buf`: the buffer zeroed where it is not initialized, then read into. */
+export function defaultReadBuf<R, Count>(
+	record: IoReadRecord<R, Count>,
+	reader: R,
+	buf: MutSlice<number>,
+	cursor: ReadCursor,
+): Result<Count, IoError> {
+	if (!cursor.init) {
+		for (let index = 0; index < length(buf); index += 1) set(buf, index, 0);
+		cursor.init = true;
+	}
+	return record.read(reader, buf);
 }
 
 /** The record of an impl of `io::BufRead`, counting as `Count`. */
@@ -209,7 +229,8 @@ function smallProbeRead<R>(record: IoReadRecord<R>, reader: R, buf: number[]): R
 /**
  * `Read`'s default `read_to_end`: every byte left, read into the vector's spare room, which grows
  * as Rust's does, probing with small reads where the vector has little room, and reading more
- * at a time as long reads fill it.
+ * at a time as long reads fill it. The spare room's initialized bytes are kept as a read left
+ * them, so the next read into them sees them as it does in Rust.
  */
 export function defaultReadToEnd<R>(record: IoReadRecord<R>, reader: R, buf: number[], sizeHint?: number): Result<number, IoError> {
 	const startLen = buf.length;
@@ -217,7 +238,8 @@ export function defaultReadToEnd<R>(record: IoReadRecord<R>, reader: R, buf: num
 	let maxReadSize = sizeHint === undefined
 		? DEFAULT_BUF_SIZE
 		: Math.ceil((sizeHint + 1024) / DEFAULT_BUF_SIZE) * DEFAULT_BUF_SIZE;
-	let initUntil = buf.length;
+	// The spare room's bytes past the length up to `init_until`.
+	let initialized: number[] = [];
 	if ((sizeHint === undefined || sizeHint === 0) && capacity(buf) - buf.length < PROBE_SIZE) {
 		const read = smallProbeRead(record, reader, buf);
 		if (!read.ok) return read;
@@ -228,28 +250,28 @@ export function defaultReadToEnd<R>(record: IoReadRecord<R>, reader: R, buf: num
 			const read = smallProbeRead(record, reader, buf);
 			if (!read.ok) return read;
 			if (read.value === 0) return ok(buf.length - startLen);
-			initUntil = buf.length;
+			initialized = [];
 			continue;
 		}
 		if (capacity(buf) - buf.length < PROBE_SIZE) {
 			reserve(buf, PROBE_SIZE, undefined);
-			initUntil = buf.length;
+			initialized = [];
 		}
-		const bufLen = initUntil > buf.length + PROBE_SIZE
-			? initUntil - buf.length
+		const bufLen = initialized.length > PROBE_SIZE
+			? initialized.length
 			: Math.min(maxReadSize, capacity(buf) - buf.length);
-		const wasInit = initUntil >= buf.length + bufLen;
-		const spare: number[] = new Array<number>(bufLen).fill(0);
+		const wasInit = initialized.length >= bufLen;
+		const spare: number[] = wasInit ? initialized.slice(0, bufLen) : new Array<number>(bufLen).fill(0);
+		const cursor: ReadCursor = { init: wasInit };
 		let result: Result<number, IoError>;
 		for (;;) {
-			result = record.read(reader, spare);
+			result = record.readBuf(reader, spare, cursor);
 			if (!result.ok && kind(result.error) === "Interrupted") continue;
 			break;
 		}
 		const bytesRead = result.ok ? result.value : 0;
-		// A reader that initializes what it reads into leaves the whole window initialized.
-		const isInit = record.fillsUninit ? wasInit || bytesRead === bufLen : true;
-		if (isInit) initUntil = buf.length + bufLen;
+		const isInit = cursor.init;
+		initialized = isInit ? spare.slice(bytesRead) : initialized.slice(bytesRead);
 		extendFromSlice(buf, spare.slice(0, bytesRead));
 		if (!result.ok) return result;
 		if (bytesRead === 0) return ok(buf.length - startLen);
@@ -269,8 +291,8 @@ export function defaultReadToString<R>(record: IoReadRecord<R>, reader: R, buf: 
 /** `Read`'s defaults of a crate's impl that writes only `read`. */
 export function readDefaults<R>(read: (reader: R, buf: MutSlice<number>) => Result<number, IoError>): IoReadRecord<R> {
 	const record: IoReadRecord<R> = {
-		fillsUninit: false,
 		read,
+		readBuf: (reader, buf, cursor) => defaultReadBuf(record, reader, buf, cursor),
 		readVectored: (reader, buffers) => defaultReadVectored(record, reader, buffers),
 		isReadVectored: () => false,
 		readExact: (reader, buf) => defaultReadExact(record, reader, buf),

@@ -19,6 +19,7 @@ enum ObjectPlace {
 /// The calls of `Read` an object makes of the reader it was made from.
 struct ReadCalls {
     let read: (MutSlice<UInt8>) -> RustResult<Swift.UInt, IoError>
+    let readBuf: (MutSlice<UInt8>, ReadCursor) -> RustResult<Swift.UInt, IoError>
     let readExact: (MutSlice<UInt8>) -> RustResult<(), IoError>
     let readToEnd: (Vec<UInt8>) -> RustResult<Swift.UInt, IoError>
     let readToString: (RustString) -> RustResult<Swift.UInt, IoError>
@@ -27,6 +28,7 @@ struct ReadCalls {
 
     init<Reading: IoReadWitness>(_ reader: MutRef<Reading.Value>, _ reading: Reading.Type) {
         read = { (buf: MutSlice<UInt8>) in Reading.read(reader, buf) }
+        readBuf = { (buf: MutSlice<UInt8>, cursor: ReadCursor) in Reading.readBuf(reader, buf, cursor) }
         readVectored = { (buffers: MutSlice<MutSlice<UInt8>>) in Reading.readVectored(reader, buffers) }
         isReadVectored = { Reading.isReadVectored(reader.value) }
         readExact = { (buf: MutSlice<UInt8>) in Reading.readExact(reader, buf) }
@@ -70,6 +72,12 @@ public struct DynIoRead {
             -> RustResult<Swift.UInt, IoError>
         {
             reader.value.calls.read(buf)
+        }
+
+        public static func readBuf(_ reader: MutRef<DynIoRead>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            reader.value.calls.readBuf(buf, cursor)
         }
 
         public static func readVectored(_ reader: MutRef<DynIoRead>, _ buffers: MutSlice<MutSlice<UInt8>>)
@@ -148,6 +156,12 @@ public struct DynBufRead {
             -> RustResult<Swift.UInt, IoError>
         {
             reader.value.calls.read(buf)
+        }
+
+        public static func readBuf(_ reader: MutRef<DynBufRead>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor)
+            -> RustResult<Swift.UInt, IoError>
+        {
+            reader.value.calls.readBuf(buf, cursor)
         }
 
         public static func readVectored(_ reader: MutRef<DynBufRead>, _ buffers: MutSlice<MutSlice<UInt8>>)

@@ -6,7 +6,12 @@ public enum DequeRead: IoReadWitness, IoBufReadWitness {
     public typealias Value = VecDeque<UInt8>
     public typealias Bound0 = DequeRead
 
-    public static var fillsUninit: Swift.Bool { true }
+    /// Read into the cursor as it is, which stays as initialized as it was.
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        read(reader, buf)
+    }
 
     /// `drain(..amount)` of bytes, which nothing drops: what is left begins past them, or at the
     /// buffer's start where nothing is.

@@ -1,6 +1,6 @@
 // `io::BufReader<R>`: a reader read through a buffer of its own, as Rust's reads it. The buffer is
-// one array the reader keeps for its life, zeroed once as Rust's first read initializes it, so a
-// reader of the program's sees what an earlier fill left in it, as it does in Rust.
+// one array the reader keeps for its life, and whether it is initialized is kept as Rust keeps it,
+// so a reader of the program's sees zeros or what an earlier fill left in it, as it does in Rust.
 
 import { totalLength } from "../vectored.ts";
 import { writeStrFormatter } from "../../fmt/fmt.ts";
@@ -17,7 +17,7 @@ import type { IoError } from "../error.ts";
 import type { Reach } from "../read/adapters.ts";
 import {
 	appendToString, type BufReadRecord, defaultReadExact, defaultReadLine, defaultReadUntil, defaultSkipUntil,
-	invalidUtf8, type IoReadRecord, OK, type SeekFrom, type SeekRecord, type TextBuffer, utf8,
+	invalidUtf8, type IoReadRecord, OK, type ReadCursor, type SeekFrom, type SeekRecord, type TextBuffer, utf8,
 } from "../read/defaults.ts";
 
 /** `DEFAULT_BUF_SIZE`. */
@@ -27,6 +27,8 @@ export class BufReader<R> {
 	/** The bytes read ahead and not yet consumed are `buf[pos..filled]`. */
 	pos = 0;
 	filled = 0;
+	/** Whether a read has initialized the whole buffer. */
+	initialized = false;
 
 	constructor(public inner: R, readonly buf: number[]) {}
 }
@@ -75,9 +77,11 @@ function consumed<R>(reader: BufReader<R>, amount: number): undefined {
 /** `Buffer::fill_buf`: where every byte read ahead is consumed, the buffer read into again. */
 function fill<R, H>(reader: BufReader<R>, inner: IoReadRecord<H>, held: H): Result<number[], IoError> {
 	if (reader.pos >= reader.filled) {
-		const read = inner.read(held, sliceMut(reader.buf, 0, reader.buf.length));
+		const cursor: ReadCursor = { init: reader.initialized };
+		const read = inner.readBuf(held, sliceMut(reader.buf, 0, reader.buf.length), cursor);
 		reader.pos = 0;
 		reader.filled = read.ok ? read.value : 0;
+		reader.initialized = cursor.init;
 		if (!read.ok) return read;
 	}
 	return ok(bufferBufReader(reader));
@@ -99,7 +103,15 @@ export function bufReaderRead<R, H>(inner: IoReadRecord<H>, reach: Reach<R, H>):
 		return rest.ok ? ok(ahead.length + rest.value) : rest;
 	};
 	const record: IoReadRecord<BufReader<R>> = {
-		fillsUninit: inner.fillsUninit,
+		// Past the capacity while nothing is read ahead, the inner reader's straight; otherwise
+		// what is read ahead, appended to the cursor, which stays as initialized as it was.
+		readBuf(reader, buf, cursor) {
+			if (reader.pos === reader.filled && length(buf) >= reader.buf.length) {
+				discardBuffer(reader);
+				return inner.readBuf(held(reader), buf, cursor);
+			}
+			return record.read(reader, buf);
+		},
 		read(reader, buf) {
 			if (reader.pos === reader.filled && length(buf) >= reader.buf.length) {
 				discardBuffer(reader);

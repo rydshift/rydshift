@@ -14,17 +14,18 @@ import { kind, type IoError } from "../error.ts";
 import { type BufReader, bufferBufReader, discardBuffer } from "../buffered/reader.ts";
 import { type BufWriter, BufWriterWrite, flushBuf } from "../buffered/writer.ts";
 import type { IoWriteRecord } from "../write.ts";
-import type { IoReadRecord } from "./defaults.ts";
+import type { IoReadRecord, ReadCursor } from "./defaults.ts";
 
 const DEFAULT_BUF_SIZE = 8 * 1024;
 
-/** `stack_buffer_copy`: through a buffer of `DEFAULT_BUF_SIZE` bytes, zeroed once, which each
- * read sees as the last one left it. */
+/** `stack_buffer_copy`: through a buffer of `DEFAULT_BUF_SIZE` bytes, uninitialized until a read
+ * initializes it, which each read then sees as the last one left it. */
 export function copy<R, W>(reader: R, read: IoReadRecord<R>, writer: W, write: IoWriteRecord<W>): Result<bigint, IoError> {
 	const chunk: number[] = new Array<number>(DEFAULT_BUF_SIZE).fill(0);
+	const cursor: ReadCursor = { init: false };
 	let copied = 0n;
 	for (;;) {
-		const taken = read.read(reader, chunk);
+		const taken = read.readBuf(reader, chunk, cursor);
 		if (!taken.ok) {
 			if (kind(taken.error) === "Interrupted") continue;
 			return taken;
@@ -63,23 +64,27 @@ export function copyToVec<R>(reader: R, read: IoReadRecord<R>, vec: number[]): R
 
 /** A `BufWriter` of `DEFAULT_BUF_SIZE` bytes or more has the reader read into its spare room,
  * flushing it where less than that is spare; a smaller one copies through a stack buffer. The
- * room's bytes are kept as Rust's vector keeps them: zeroed once, then as reads and flushes left
- * them. */
+ * room's bytes are kept as Rust's vector keeps them: uninitialized until a read initializes them,
+ * then as reads and flushes left them. */
 export function copyToBufWriter<R, W>(reader: R, read: IoReadRecord<R>, writer: BufWriter<W>): Result<bigint, IoError> {
 	if (capacity(writer.buf) < DEFAULT_BUF_SIZE) return copy(reader, read, writer, BufWriterWrite);
 	const memory: number[] = new Array<number>(capacity(writer.buf)).fill(0);
 	for (let index = 0; index < writer.buf.length; index += 1) memory[index] = writer.buf[index] ?? 0;
+	// Whether the spare room is initialized, as a read that gave bytes left it.
+	let init = false;
 	let copied = 0n;
 	for (;;) {
 		const filled = writer.buf.length;
 		if (memory.length - filled >= DEFAULT_BUF_SIZE) {
 			const spare: MutSlice<number> = sliceMut(memory, filled, memory.length);
-			const taken = read.read(reader, spare);
+			const cursor: ReadCursor = { init };
+			const taken = read.readBuf(reader, spare, cursor);
 			if (!taken.ok) {
 				if (kind(taken.error) === "Interrupted") continue;
 				return taken;
 			}
 			if (taken.value === 0) return ok(copied);
+			init = cursor.init;
 			copied += BigInt(taken.value);
 			for (let index = 0; index < taken.value; index += 1) writer.buf.push(memory[filled + index] ?? 0);
 		} else {

@@ -13,12 +13,16 @@ extension Box {
 public enum MutRefIoRead<Held: IoReadWitness>: IoReadWitness {
     public typealias Value = MutRef<Held.Value>
 
-    public static var fillsUninit: Swift.Bool { Held.fillsUninit }
-
     public static func read(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>)
         -> RustResult<Swift.UInt, IoError>
     {
         Held.read(reader.value, buf)
+    }
+
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        Held.readBuf(reader.value, buf, cursor)
     }
 
     public static func readVectored(_ reader: MutRef<Value>, _ buffers: MutSlice<MutSlice<UInt8>>)
@@ -51,12 +55,16 @@ public enum MutRefIoRead<Held: IoReadWitness>: IoReadWitness {
 public enum BoxIoRead<Held: IoReadWitness>: IoReadWitness {
     public typealias Value = Box<Held.Value>
 
-    public static var fillsUninit: Swift.Bool { Held.fillsUninit }
-
     public static func read(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>)
         -> RustResult<Swift.UInt, IoError>
     {
         Held.read(Box.place(reader), buf)
+    }
+
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        Held.readBuf(Box.place(reader), buf, cursor)
     }
 
     public static func readVectored(_ reader: MutRef<Value>, _ buffers: MutSlice<MutSlice<UInt8>>)
