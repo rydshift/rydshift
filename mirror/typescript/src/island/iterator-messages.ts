@@ -1,6 +1,7 @@
 // The codecs of the library's iterators a worker's message carries: what each has left, with what
 // a collect of it reads of where its elements were, as a move of one hands them on; an adapter as
 // its source and its own state, made again as its clone is (`iter/clone.ts`).
+import { type Lent, ListIter } from "../collections/linked-list/records.ts";
 import { enumerate, enumerateWide } from "../iter/adapters.ts";
 import {
 	type Access,
@@ -18,6 +19,9 @@ import {
 import type { Buffer } from "../vec/capacity.ts";
 import { panic } from "../lang/panic.ts";
 import { of, option, type Reader, readU32, readU64, readU8, type Wire, type Writer, writeLength, writeU64, writeU8 } from "./wire.ts";
+
+/** How a list's iterator lends its elements, by the byte each crosses as, after none. */
+const LENTS: readonly Lent[] = ["Iter", "IterMut", "IntoIter"];
 
 /** The ways an iterator reads its elements, by the byte each crosses as. */
 const ACCESSES: readonly Access[] = ["sequential", "positional", "coercible"];
@@ -51,6 +55,8 @@ function readBuffer(reader: Reader): Buffer | undefined {
 export function arrayIter<T>(element: Wire<T>, dropValue: ((value: T) => void) | undefined): Wire<ArrayIter<T>> {
 	return of<ArrayIter<T>>({
 		encode(writer, value) {
+			// A list's iterator says how it lends its elements.
+			writeU8(writer, value instanceof ListIter ? LENTS.indexOf(value.lent) + 1 : 0);
 			const left = value.values.slice(value.front, value.back);
 			writeLength(writer, left.length);
 			for (const entry of left) element.encode(writer, entry.value);
@@ -61,6 +67,7 @@ export function arrayIter<T>(element: Wire<T>, dropValue: ((value: T) => void) |
 			writeU64(writer, value.dequeHead);
 		},
 		decode(reader) {
+			const listed = readU8(reader);
 			const count = readU32(reader);
 			const values: T[] = [];
 			for (let index = 0; index < count; index += 1) values.push(element.decode(reader));
@@ -68,7 +75,8 @@ export function arrayIter<T>(element: Wire<T>, dropValue: ((value: T) => void) |
 			const direct = readU8(reader) === 1;
 			const reading = ACCESSES[readU8(reader)];
 			if (reading === undefined) return panic("rydshift: a worker's message holds an iterator that reads its elements in no way there is");
-			const made = new ArrayIter(values, dropValue, reading);
+			const lent = listed === 0 ? undefined : LENTS[listed - 1];
+			const made = lent === undefined ? new ArrayIter(values, dropValue, reading) : new ListIter(values, lent, dropValue);
 			made.buffer = buffer;
 			made.direct = direct;
 			made.dequeBuffer = readBuffer(reader);

@@ -47,7 +47,8 @@ pub(super) fn is_owning(standard: StdType) -> bool {
                 | Owner::Result
                 | Owner::VecDeque
                 | Owner::BinaryHeap
-                | Owner::HashSet,
+                | Owner::HashSet
+                | Owner::LinkedList,
         ))
     )
 }

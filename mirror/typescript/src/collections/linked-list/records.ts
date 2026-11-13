@@ -17,7 +17,7 @@ import { Debug as DebugUsize } from "../../num/integer/namespaces/usize.ts";
 import { dropLinkedList, elements, LinkedList, newLinkedList, places, popBackNode, pushBack } from "./linked-list.ts";
 
 /** Rust's name of a list's iterator. */
-type Lent = "Iter" | "IterMut" | "IntoIter";
+export type Lent = "Iter" | "IterMut" | "IntoIter";
 
 export class ListIter<T> extends ArrayIter<T> {
 	constructor(values: readonly T[], readonly lent: Lent, dropValue?: (value: T) => void) {

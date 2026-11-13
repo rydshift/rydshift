@@ -225,7 +225,8 @@ pub(super) fn carried(standard: StdType) -> Carried {
             | Owner::Result
             | Owner::VecDeque
             | Owner::BinaryHeap
-            | Owner::HashSet,
+            | Owner::HashSet
+            | Owner::LinkedList,
         )) => Carried::Message(Message::OwningIter),
         StdType::Iterated(
             StdIterator::Take
