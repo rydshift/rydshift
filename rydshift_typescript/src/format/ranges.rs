@@ -3,7 +3,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdItem;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::range::{RangeFunction, RangeKind};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;

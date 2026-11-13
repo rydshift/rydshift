@@ -58,8 +58,9 @@ mod views;
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::hint::HintFunction;
-use rydshift_ir::std_item::{StdItem, StdTrait};
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 

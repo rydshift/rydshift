@@ -119,7 +119,7 @@ impl<'ir> Lowering<'ir, '_> {
                         if self.module.is_owning(held) {
                             value
                         } else {
-                            crate::runtime::owning_of(value)
+                            crate::runtime::owning::owning_of(value)
                         }
                     }
                     Some(_) | None => {

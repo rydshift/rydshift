@@ -4,9 +4,10 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator, Statement};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
-use rydshift_ir::std_item::{StdItem, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 

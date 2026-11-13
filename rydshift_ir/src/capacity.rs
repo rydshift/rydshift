@@ -7,11 +7,12 @@ use crate::call::{CallItem, Proof, StdTraitMethodName, TraitId, TraitMethodId};
 use crate::expression::{Expression, ExpressionKind};
 use crate::std_item::collection::CollectionKind;
 use crate::std_item::collection_method::CollectionOperation;
+use crate::std_item::item::StdItem;
 use crate::std_item::library::LibraryFunction;
 use crate::std_item::path::PathFunction;
 use crate::std_item::string::StringFunction;
 use crate::std_item::vec::VecFunction;
-use crate::std_item::{StdItem, StdTrait, StdType};
+use crate::std_item::{StdTrait, StdType};
 use crate::types::{IntType, Type};
 use crate::walk::module_expressions;
 

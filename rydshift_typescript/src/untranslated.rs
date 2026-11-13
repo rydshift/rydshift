@@ -6,10 +6,11 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::item::{Code, Constant, Function, Item};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fs::FsFunction;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::sync::SyncFunction;
 use rydshift_ir::std_item::thread::ThreadFunction;
-use rydshift_ir::std_item::{StdItem, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{Captures, Type};
 

@@ -8,7 +8,7 @@ use std::cell::Cell;
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::crossing::Crossing;
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::std_item::StdItem;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::thread::ThreadFunction;
 use rydshift_ir::std_item::unwind::UnwindFunction;
 use rydshift_ir::types::Type;

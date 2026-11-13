@@ -2,11 +2,11 @@
 //! they store it, return it, or hand it to a closure. The others drop one inside the library,
 //! where a back end has to run its drop glue.
 
-use super::StdItem;
 use super::cell::CellFunction;
 use super::clone::CloneFunction;
 use super::cmp::CmpFunction;
 use super::collection::{CollectionFunction, CollectionKind};
+use super::item::StdItem;
 use super::iter::IterFunction;
 use super::option_result::OptionResultFunction;
 use super::sync::SyncFunction;

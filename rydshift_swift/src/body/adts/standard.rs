@@ -2,9 +2,8 @@
 //! patterns that take them apart.
 
 use rydshift_ir::body::MoveSite;
-use rydshift_ir::constructor::{
-    FpCategory, IoErrorKind, MemoryOrdering, MulticastScope, StdConstructor, TaggedVariant,
-};
+use rydshift_ir::constructor::kinds::{FpCategory, IoErrorKind, MulticastScope};
+use rydshift_ir::constructor::{MemoryOrdering, StdConstructor, TaggedVariant};
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::collection::CollectionKind;

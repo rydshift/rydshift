@@ -3,6 +3,7 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::GenericArgsRef;
 use rydshift_ir::call::Proof;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::any::AnyFunction;
 use rydshift_ir::std_item::char::CharFunction;
 use rydshift_ir::std_item::clone::CloneFunction;
@@ -10,6 +11,7 @@ use rydshift_ir::std_item::cmp::CmpFunction;
 use rydshift_ir::std_item::fmt::{BuilderMethod, DebugBuilder, FmtFunction, FmtTrait};
 use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::std_item::hint::HintFunction;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
@@ -17,7 +19,6 @@ use rydshift_ir::std_item::panic::PanicFunction;
 use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::std_item::vec::VecFunction;
-use rydshift_ir::std_item::{StdItem, StdTrait};
 
 use super::super::body::BodyResolver;
 use super::site::CallSite;

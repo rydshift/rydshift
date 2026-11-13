@@ -6,7 +6,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use self::plain::Plain;
+use self::plain::kinds::Plain;
 use self::runtime_values::RuntimeValueKind;
 use super::conversions::net::net_comparison;
 use super::shared::Shared;
@@ -17,6 +17,7 @@ use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
 
+mod case_mappings;
 mod errors;
 mod iterator_debug;
 mod pin;
@@ -195,28 +196,8 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Ord
                 | Witnessed::Hash => return absent(),
             },
-            // `ToUppercase` and `ToLowercase` write the `char`s they have left.
             Type::Std(mapping @ (StdType::CharToLowercase | StdType::CharToUppercase), _) => {
-                match witnessed {
-                    Witnessed::Format(FmtTrait::Display) => runtime_type(Runtime::Char, Vec::new())
-                        .member("CaseMappingDisplay", Vec::new()),
-                    Witnessed::Format(FmtTrait::Debug) => {
-                        let name = if matches!(mapping, StdType::CharToLowercase) {
-                            "ToLowercaseDebug"
-                        } else {
-                            "ToUppercaseDebug"
-                        };
-                        runtime_type(Runtime::Char, Vec::new()).member(name, Vec::new())
-                    }
-                    Witnessed::Clone => return self.iterator_clone_witness(ty, proof, span),
-                    Witnessed::Format(_)
-                    | Witnessed::Copy
-                    | Witnessed::PartialEq
-                    | Witnessed::PartialOrd
-                    | Witnessed::Ord
-                    | Witnessed::Hash
-                    | Witnessed::Hasher => return absent(),
-                }
+                return self.case_mapping_witness(*mapping, witnessed, ty, proof, span);
             }
             // A box's impls are its value's, by the impl its value's proof selects.
             Type::Std(StdType::Box, _) => match witnessed {

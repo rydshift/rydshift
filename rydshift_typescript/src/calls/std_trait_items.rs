@@ -2,8 +2,10 @@
 
 use super::super::types::boxed::boxed_mutable_reference;
 use crate::index::CrateIndex;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::num::NumFunction;
@@ -13,7 +15,6 @@ use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::path::{PathFunction, PathType};
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::std_item::vec::VecFunction;
-use rydshift_ir::std_item::{StdItem, StdType};
 use rydshift_ir::types::Type;
 
 pub(super) fn from_item(ty: &Type) -> Option<StdItem> {

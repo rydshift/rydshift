@@ -5,10 +5,10 @@
 use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
 use rustc_span::Span;
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::layout::LayoutFunction;
 use rydshift_ir::std_item::mem::MemFunction;

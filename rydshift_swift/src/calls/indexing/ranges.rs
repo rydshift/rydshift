@@ -7,8 +7,9 @@ use rydshift_ir::call::CallItem;
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::range::RangeFunction;
-use rydshift_ir::std_item::{StdItem, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 

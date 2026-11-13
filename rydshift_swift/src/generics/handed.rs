@@ -13,14 +13,15 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
+mod owning;
+
 use super::callables::{ErasedAs, ErasedOf, erased};
 use super::crossed::{GivenBack, Instantiation, Toward, owns_owning, tracks};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::calls::passed::Deferred;
-use crate::runtime::{Runtime, owning_of, panics};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::mutable_reference_is_object;
 
 /// What crossing a call's arguments leaves the call: how what it gives back crosses to the caller,
 /// and the temporaries it is handed `inout` in place of the caller's places.
@@ -463,119 +464,6 @@ impl<'ir> Lowering<'ir, '_> {
                     body: vec![Statement::Return(Some(function))],
                 }]),
         )
-    }
-
-    /// `value`, of `ty`, as the `Owning` a parameter taken as one is handed, which the callee
-    /// owns: a closure that owns a value with glue moves in as itself.
-    pub(super) fn owning_moved_in(
-        &mut self,
-        value: SwiftExpression,
-        ty: &Type,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        if crate::types::erased_assertion(ty) {
-            return Some(value);
-        }
-        if self.module.is_owning(ty) {
-            return Some(value);
-        }
-        if matches!(ty, Type::Reference { .. }) {
-            return self.owning_through_borrow(value, ty, span, out);
-        }
-        if self.module.callable_signature(ty).is_none() {
-            self.module.error(
-                span,
-                "rydshift: an erased callable argument reached Swift lowering without a callable signature",
-            );
-            return None;
-        }
-        Some(owning_of(value))
-    }
-
-    /// `value`, a shared borrow of `held`, which is the value it borrows, as the `Owning` a borrow
-    /// of a parameter taken as one is handed, which the callee only calls: taking the locations a
-    /// call hands, which one that tracks nothing ignores.
-    fn owning_viewed(
-        &mut self,
-        value: SwiftExpression,
-        held: &Type,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let owned = if self.module.is_owning(held) {
-            value
-        } else {
-            self.owning_moved_in(value, held, span, out)?
-        };
-        if self.module.takes_locations(held) {
-            return Some(owned);
-        }
-        self.located_callable(owned, held, span, out)
-    }
-
-    /// `value`, a borrow `borrow` of a function value, as an `Owning` with nothing to drop that
-    /// calls the function through the borrow, as Rust's impls of the traits a closure meets for a
-    /// reference to one do.
-    fn owning_through_borrow(
-        &mut self,
-        value: SwiftExpression,
-        borrow: &Type,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        // A shared borrow is the value it borrows, and a `&mut` of an object of the runtime's is
-        // the object; any other `&mut` is a `MutRef` of its place.
-        let Type::Reference { mutable, pointee } = borrow else {
-            self.module.error(
-                span,
-                "rydshift: borrowed callable lowering received a non-reference",
-            );
-            return None;
-        };
-        let held = &**pointee;
-        let place = if *mutable && !mutable_reference_is_object(held) {
-            value.member("value")
-        } else {
-            value
-        };
-        let Some((params, output)) = self.module.called_signature(held) else {
-            self.module.error(
-                span,
-                "rydshift: an erased callable argument reached Swift lowering without a callable signature",
-            );
-            return None;
-        };
-        let target = if self.settled(&place) {
-            place
-        } else {
-            self.spill(place, out)
-        };
-        if !self.module.is_owning(held) {
-            return Some(owning_of(target));
-        }
-        let mut taken = Vec::new();
-        for param in &params {
-            taken.push((self.fresh("argument"), self.ty(param, span)?));
-        }
-        // A callable generic code holds takes the locations generic code hands, which a call
-        // through the borrow hands on.
-        if matches!(held, Type::Parameter(_)) {
-            taken.push((self.fresh("caller"), Runtime::Location.ty(Vec::new())));
-            taken.push((self.fresh("trait_caller"), Runtime::Location.ty(Vec::new())));
-        }
-        let handed = taken
-            .iter()
-            .map(|(name, _)| SwiftExpression::Name(name.clone()))
-            .collect();
-        Some(owning_of(SwiftExpression::Closure {
-            params: taken,
-            throws: Some(panics()),
-            output: self.ty(&output, span)?,
-            body: vec![Statement::Return(Some(
-                target.member("call").call(handed).tried(),
-            ))],
-        }))
     }
 }
 

@@ -13,7 +13,8 @@ use rydshift_ir::types::Type;
 use super::hash_maps::Hashed;
 use super::iterators::collect::BuiltWith;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, owning_of, panics};
+use crate::runtime::owning::owning_of;
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// The collection `function` is of.

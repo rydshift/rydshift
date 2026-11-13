@@ -9,40 +9,16 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 mod conversions;
+mod owned;
 mod parsed;
 
 use super::indexing::{Access, IndexSite};
 use crate::body::Lowering;
 use crate::items::names::method_name;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{changed_in_place, mutable_reference_is_object};
 use rydshift_ir::located::handed_location;
-
-/// Whether `ty`, a type behind any references, is text: a `str` or a `String`.
-fn text(ty: &Type) -> bool {
-    matches!(
-        ty.peel_references(),
-        Type::Str | Type::Std(StdType::String, _)
-    )
-}
-
-/// Whether the standard library's `to_string` of `ty` is its text made a string: `String`, and
-/// `str` through as many as twelve shared references.
-fn text_to_string(ty: &Type) -> bool {
-    let mut depth = 0_usize;
-    let mut current = ty;
-    while let Type::Reference {
-        mutable: false,
-        pointee,
-    } = current
-    {
-        depth = depth.saturating_add(1);
-        current = pointee;
-    }
-    (*current == Type::Str && depth <= 12)
-        || (matches!(current, Type::Std(StdType::String, _)) && depth == 0)
-}
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn std_trait_method(
@@ -97,33 +73,8 @@ impl<'ir> Lowering<'ir, '_> {
                 let text = self.one(arguments, span, out)?;
                 self.parsed(text, self_type, span)
             }
-            StdTraitMethodName::ToString if self_type.is_some_and(text_to_string) => {
-                let value = self.one(arguments, span, out)?;
-                Some(self.owned_text(value, self_type))
-            }
-            StdTraitMethodName::ToOwned if self_type.is_some_and(text) => {
-                let value = self.one(arguments, span, out)?;
-                Some(self.owned_text(value, self_type))
-            }
-            StdTraitMethodName::ToString => {
-                let Some(display) = call.proofs.first().and_then(|proof| proof.nested.first())
-                else {
-                    self.module.error(
-                        span,
-                        "rydshift: a standard `ToString` call has no nested `Display` proof",
-                    );
-                    return None;
-                };
-                let witness = self.module.witness_type(display, span)?;
-                let value = self.one(arguments, span, out)?;
-                Some(
-                    Runtime::RustString
-                        .value()
-                        .member("displayed")
-                        .call(vec![value, SwiftExpression::Metatype(witness)])
-                        .tried(),
-                )
-            }
+            StdTraitMethodName::ToString => self.std_to_string(call, arguments, span, out),
+            StdTraitMethodName::ToOwned => self.std_to_owned(call, arguments, span, out),
             // A pin of a `&mut` is the reference: what it pins is read through it, and a `&mut` of
             // the pin is a reference to the reference, whose value is the one the pin is.
             StdTraitMethodName::Deref
@@ -407,46 +358,6 @@ impl<'ir> Lowering<'ir, '_> {
                 let values = self.operands(arguments.iter(), out)?;
                 let name = method_name(hasher.name(), TraitId::Std(StdTrait::Hasher));
                 Some(witness.member(&name).call(values).tried())
-            }
-            // What the standard library's `ToOwned` makes, a clone or a vector of clones, is
-            // dropped as far as it was made where a clone panics.
-            StdTraitMethodName::ToOwned => {
-                let (Some(proof), Some(borrowed)) = (call.proofs.first(), self_type) else {
-                    self.module
-                        .error(span, "rydshift: a call of `ToOwned` without its impl");
-                    return None;
-                };
-                let owned = match borrowed {
-                    Type::Slice(element) => Type::Std(StdType::Vec, vec![element.as_ref().clone()]),
-                    Type::Unit
-                    | Type::Never
-                    | Type::Bool
-                    | Type::Char
-                    | Type::Str
-                    | Type::Int(_)
-                    | Type::Float(_)
-                    | Type::Reference { .. }
-                    | Type::Tuple(_)
-                    | Type::Array { .. }
-                    | Type::Function { .. }
-                    | Type::TraitObject(_)
-                    | Type::Adt(..)
-                    | Type::Std(..)
-                    | Type::Parameter(_)
-                    | Type::Projection { .. }
-                    | Type::Host(_) => borrowed.clone(),
-                };
-                let witness = self.module.owned_witness(proof, span)?;
-                let value = self.one(arguments, span, out)?;
-                let dropping = self
-                    .glue_drop(&owned, span)?
-                    .unwrap_or(SwiftExpression::Literal(Literal::Nil));
-                Some(
-                    SwiftExpression::TypeName(witness)
-                        .member("toOwned")
-                        .call(vec![value, dropping])
-                        .tried(),
-                )
             }
             StdTraitMethodName::Source => {
                 let Some(proof) = call.proofs.first() else {

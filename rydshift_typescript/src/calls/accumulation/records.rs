@@ -5,9 +5,10 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::vec::VecFunction;
-use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 

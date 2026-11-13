@@ -1,14 +1,16 @@
 //! What generated code names of the `RydshiftMirror` runtime.
 
+pub(crate) mod cancellation;
 mod conversion;
 pub(crate) mod island;
 mod names;
+pub(crate) mod owning;
 mod reading;
 
 pub(crate) use conversion::Conversion;
 pub(crate) use reading::Reading;
 
-use crate::swift::{Argument, Expression, Literal, Thrown, Throws, Type};
+use crate::swift::{Thrown, Throws, Type};
 
 /// The Swift module of the runtime.
 pub(crate) const MODULE: &str = "RydshiftMirror";
@@ -487,44 +489,5 @@ pub(crate) fn panics() -> Throws {
     }
 }
 
-/// What a function or a closure that reads a resumption throws: the cancellation of the future
-/// whose body it steps, as well as a panic.
-pub(crate) fn cancels() -> Throws {
-    Throws {
-        ty: panic_type(),
-        thrown: Thrown::Cancellation,
-    }
-}
-
-/// `function`, which owns nothing, as the runtime's `Owning` of a `dyn Fn…`, with nothing to drop.
-pub(crate) fn owning_of(function: Expression) -> Expression {
-    Runtime::Owning.value().call_with(vec![
-        Argument {
-            label: None,
-            value: function,
-        },
-        Argument {
-            label: Some("drop".to_owned()),
-            value: Expression::Literal(Literal::Nil),
-        },
-    ])
-}
-
 #[cfg(test)]
-mod tests {
-    use super::Runtime;
-
-    /// The runtime tells a panic's `&str` and `String` payloads apart by the identities it
-    /// declares for those types, which the back end hands the program's `Any` of each.
-    #[test]
-    fn the_runtime_declares_the_payload_identities_the_back_end_names() {
-        let panics = include_str!("../../mirror/swift/Sources/RydshiftMirror/lang/Panic.swift");
-        for identity in [Runtime::StaticStrIdentity, Runtime::StringIdentity] {
-            let declared = format!("public enum {}: TypeIdentity", identity.as_str());
-            assert!(
-                panics.contains(&declared),
-                "`{declared}` is not in Panic.swift"
-            );
-        }
-    }
-}
+mod tests;

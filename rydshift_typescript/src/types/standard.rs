@@ -2,13 +2,12 @@
 
 use oxc_ast::ast::TSType;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::env::EnvType;
-use rydshift_ir::std_item::fs::FsType;
-use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::runtime::records::AssertKind;
 use super::super::{TsCodegen, runtime::RuntimeType};
+
+mod platform;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// A runtime type that wraps one value, such as a cell or a borrow guard.
@@ -26,35 +25,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_type(RuntimeType::RustString)
             }
             Type::Std(StdType::String | StdType::TypeId | StdType::FpCategory, _) => js.ty_string(),
-            // Operating-system text and a path are their bytes, and what owns them the vector of
-            // them.
-            Type::Std(StdType::Path(path), _) => match path {
-                PathType::OsStr
-                | PathType::OsString
-                | PathType::Path
-                | PathType::PathBuf
-                | PathType::Display => js.ty_array(js.ty_number()),
-                PathType::Component => self.runtime_type(RuntimeType::PathComponent),
-                PathType::Prefix => self.runtime_type(RuntimeType::PathPrefix),
-                PathType::PrefixComponent => self.runtime_type(RuntimeType::PathPrefixComponent),
-                PathType::StripPrefixError => self.runtime_type(RuntimeType::StripPrefixError),
-                PathType::NormalizeError => self.runtime_type(RuntimeType::NormalizeError),
-            },
-            Type::Std(StdType::Fs(fs), _) => self.runtime_type(match fs {
-                FsType::File => RuntimeType::FsFile,
-                FsType::OpenOptions => RuntimeType::FsOpenOptions,
-                FsType::Metadata => RuntimeType::FsMetadata,
-                FsType::FileType => RuntimeType::FsFileType,
-                FsType::Permissions => RuntimeType::FsPermissions,
-                FsType::DirEntry => RuntimeType::FsDirEntry,
-                FsType::DirBuilder => RuntimeType::FsDirBuilder,
-                FsType::FileTimes => RuntimeType::FsFileTimes,
-                FsType::TryLockError => RuntimeType::FsTryLockError,
-            }),
-            Type::Std(StdType::Env(env), _) => match env {
-                EnvType::VarError => self.runtime_type(RuntimeType::VarError),
-                EnvType::JoinPathsError => self.runtime_type(RuntimeType::JoinPathsError),
-            },
+            Type::Std(StdType::Path(path), _) => self.path_type(*path),
+            Type::Std(StdType::Fs(fs), _) => self.fs_type(*fs),
+            Type::Std(StdType::Env(env), _) => self.env_type(*env),
             // An `Ipv6MulticastScope` is its discriminant.
             Type::Std(StdType::Ipv6MulticastScope, _) => js.ty_number(),
             Type::Std(StdType::Assume, _) => js.ty_tuple(vec![

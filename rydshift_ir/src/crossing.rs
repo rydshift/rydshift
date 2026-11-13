@@ -3,7 +3,7 @@
 //! that happens to be one is the crate's own, and is not a site.
 
 use super::call::StdTraitMethod;
-use super::std_item::StdItem;
+use super::std_item::item::StdItem;
 use super::types::IntType;
 
 /// One step into a type, to where an integer of a signature's own is.

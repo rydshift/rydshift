@@ -46,24 +46,12 @@ use std::sync::{Arc, LazyLock, Mutex};
 use std::task::{Context, Waker};
 use std::time::Duration;
 
-use subjects::{BadDisplay, BadExact, BadMapDebug, LyingExact, MismatchedFields, OverCounting};
-#[derive(PartialEq, Eq, PartialOrd, Ord)]
-struct Ranked(u8);
-struct ReentrantDefault;
-
+use subjects::{
+    BadDisplay, BadExact, BadMapDebug, LyingExact, MismatchedFields, OverCounting, Ranked,
+    TAKE_CELL,
+};
 thread_local! {
-    static TAKE_CELL: RefCell<ReentrantDefault> = const { RefCell::new(ReentrantDefault) };
     static BORROW_CELL: RefCell<u8> = const { RefCell::new(0) };
-}
-
-impl Default for ReentrantDefault {
-    fn default() -> Self {
-        TAKE_CELL.with(|cell| {
-            let borrow = cell.borrow();
-            std::mem::forget(borrow);
-        });
-        Self
-    }
 }
 
 fn caught_location(operation: impl FnOnce()) -> io::Result<String> {

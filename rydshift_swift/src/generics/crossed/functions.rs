@@ -7,7 +7,8 @@ use rydshift_ir::types::Type;
 use super::{ERASED_UNBOUND, Instantiation, Toward};
 use crate::body::Lowering;
 use crate::body::locations::std_location;
-use crate::runtime::{Runtime, owning_of, panics};
+use crate::runtime::owning::owning_of;
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl Lowering<'_, '_> {

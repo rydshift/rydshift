@@ -3,10 +3,11 @@
 
 use crate::call::{Call, CallItem, StdTraitMethodName, TraitMethodId};
 use crate::operator::{BinaryOp, UnaryOp};
+use crate::std_item::StdTrait;
 use crate::std_item::clone::CloneFunction;
 use crate::std_item::cmp::CmpFunction;
+use crate::std_item::item::StdItem;
 use crate::std_item::ops::OpsFunction;
-use crate::std_item::{StdItem, StdTrait};
 use crate::symbol::CallerLocation;
 
 /// What a call reaches in the runtime.

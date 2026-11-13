@@ -34,9 +34,10 @@ use rydshift_ir::call::{Call, CallItem, StdTraitMethod, TraitId, TraitMethodId};
 use rydshift_ir::expression::{CallReceiver, Expression, ExpressionKind, Literal};
 use rydshift_ir::need::Need;
 use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::special::SpecialCall;
-use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
 

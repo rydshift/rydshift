@@ -16,8 +16,10 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::plain::{Holds, plain};
 use super::threads::threaded;
-use super::{float, integer, parameter, runtime_future_output, stepped, yielded};
+use super::{float, integer, runtime_future_output, stepped, yielded};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
+
+mod named;
 
 impl SwiftCodegen<'_> {
     /// The Swift type of `ty`, or `None` once what it cannot write is reported at `span`.
@@ -71,66 +73,8 @@ impl SwiftCodegen<'_> {
                 mutable: true,
                 pointee,
             } => Runtime::MutRef.ty(vec![self.swift_type(pointee, span)?]),
-            Type::Adt(symbol, arguments, _) => {
-                let Some(path) = self.context.index.type_path(self.context.krate, ty) else {
-                    self.error_at(
-                        span,
-                        "rydshift: a type of the crate's the Swift back end cannot name",
-                    );
-                    return None;
-                };
-                let Some(adt) = self.context.index.adt(*symbol) else {
-                    self.error_at(
-                        span,
-                        "rydshift: a type of the crate's the Swift back end cannot find",
-                    );
-                    return None;
-                };
-                let type_count = adt.type_argument_count();
-                let mut swift_arguments = Vec::new();
-                for (param, argument) in crate::generics::type_params(&adt.generics)
-                    .zip(arguments.iter().take(type_count))
-                {
-                    if !crate::generics::callables::erased_by(param, adt.generics.bounds.iter()) {
-                        swift_arguments.push(self.swift_type(argument, span)?);
-                    }
-                }
-                for argument in arguments.iter().skip(type_count) {
-                    swift_arguments.push(self.swift_type(argument, span)?);
-                }
-                SwiftType::Named {
-                    path,
-                    arguments: swift_arguments,
-                }
-            }
-            Type::Parameter(id) => {
-                let try_fold = self.try_fold.borrow().clone();
-                if let Some((result, accumulated)) = try_fold
-                    && result == *id
-                {
-                    return Some(Runtime::Flow.ty(vec![
-                        self.swift_type(&accumulated, span)?,
-                        SwiftType::Named {
-                            path: vec![parameter(id)],
-                            arguments: Vec::new(),
-                        },
-                    ]));
-                }
-                // A parameter bound by a trait a closure meets is the function type it spells.
-                let erased = self
-                    .erased
-                    .borrow()
-                    .iter()
-                    .find(|erased| erased.param == *id)
-                    .cloned();
-                match erased {
-                    Some(erased) => self.erased_type(&erased, span)?,
-                    None => SwiftType::Named {
-                        path: vec![self.parameter_name(id)],
-                        arguments: Vec::new(),
-                    },
-                }
-            }
+            Type::Adt(symbol, arguments, _) => self.adt_type(ty, *symbol, arguments, span)?,
+            Type::Parameter(id) => self.parameter_type(id, span)?,
             Type::Std(StdType::Option, arguments) => SwiftType::Named {
                 path: vec!["Swift".to_owned(), "Optional".to_owned()],
                 arguments: self.swift_types(arguments, span)?,

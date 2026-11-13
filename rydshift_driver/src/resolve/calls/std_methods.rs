@@ -11,7 +11,8 @@ use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::collection::CollectionFunction;
 use rydshift_ir::std_item::io::{IoFunction, IoStream, IoWriteMethod};
-use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
+use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_path;

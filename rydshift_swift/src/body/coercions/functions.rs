@@ -78,7 +78,9 @@ impl<'ir> Lowering<'ir, '_> {
                 if located {
                     read = self.trait_object_callable(read, pointee, trait_id, span, &mut body)?;
                 }
-                body.push(Statement::Return(Some(crate::runtime::owning_of(read))));
+                body.push(Statement::Return(Some(crate::runtime::owning::owning_of(
+                    read,
+                ))));
                 return Some(Runtime::MutRef.value().member("unsized").call(vec![
                     value,
                     SwiftExpression::Closure {
@@ -136,7 +138,7 @@ impl<'ir> Lowering<'ir, '_> {
         let object = if owning {
             function
         } else {
-            crate::runtime::owning_of(function)
+            crate::runtime::owning::owning_of(function)
         };
         Some(object)
     }
@@ -166,7 +168,7 @@ impl<'ir> Lowering<'ir, '_> {
         let object = if self.module.is_owning(source) {
             callable
         } else {
-            crate::runtime::owning_of(callable)
+            crate::runtime::owning::owning_of(callable)
         };
         body.push(Statement::Return(Some(object)));
         Some(SwiftExpression::Closure {

@@ -1,7 +1,29 @@
 //! What the oracle's cases make the standard library meet: iterators that misreport their
-//! length, and formatting impls that fail or misuse a builder.
+//! length, formatting impls that fail or misuse a builder, an order and a reentrant default.
 
+use std::cell::RefCell;
 use std::fmt;
+
+#[derive(PartialEq, Eq, PartialOrd, Ord)]
+pub(super) struct Ranked(pub(super) u8);
+
+/// A value whose default borrows the cell that holds it and never gives the borrow back, so the
+/// cell's `take` panics inside the standard library.
+pub(super) struct ReentrantDefault;
+
+thread_local! {
+    pub(super) static TAKE_CELL: RefCell<ReentrantDefault> = const { RefCell::new(ReentrantDefault) };
+}
+
+impl Default for ReentrantDefault {
+    fn default() -> Self {
+        TAKE_CELL.with(|cell| {
+            let borrow = cell.borrow();
+            std::mem::forget(borrow);
+        });
+        Self
+    }
+}
 
 pub(super) struct BadExact;
 pub(super) struct LyingExact;

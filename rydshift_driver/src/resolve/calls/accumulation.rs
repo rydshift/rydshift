@@ -7,10 +7,11 @@ use rustc_span::{Span, sym};
 use rydshift_ir::call::{
     Call, CallItem, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId, TraitMethodId,
 };
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::vec::VecFunction;
-use rydshift_ir::std_item::{StdItem, StdTrait};
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_path;

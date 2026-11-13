@@ -2,8 +2,9 @@
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::ownership::Drops;
-use rydshift_ir::std_item::{StdItem, StdType};
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;

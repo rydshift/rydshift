@@ -96,7 +96,7 @@ impl<'ir> Lowering<'ir, '_> {
         }
         // A borrow drops nothing of what it reaches.
         if let Type::Reference { .. } = value_ty {
-            return Some(crate::runtime::owning_of(shim));
+            return Some(crate::runtime::owning::owning_of(shim));
         }
         Some(Runtime::Owning.value().call_with(vec![
             Argument {

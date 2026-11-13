@@ -48,6 +48,8 @@ fn held_object(concrete: &Type, index: &CrateIndex<'_>) -> bool {
     )
 }
 
+mod copied;
+
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn impl_record_value(
         &self,
@@ -487,32 +489,5 @@ impl<'a> TsCodegen<'_, 'a> {
             ));
         }
         Some(self.js.object(properties))
-    }
-
-    /// `clone` of a `Copy` record copies by shape. The impl's bounds are the environment.
-    fn copy_record_clone(&self, implementation: &Impl, span: SpanId) -> Option<JsExpression<'a>> {
-        let mut copied = None;
-        let mut statements = self.collect(|| {
-            copied = Some(self.copy_value(
-                self.js.ident(RecordParameter::Value.as_str()),
-                &implementation.self_ty,
-                &implementation.copy_parts,
-                span,
-            ));
-        });
-        let Some(copied) = copied else {
-            self.error(span, "rydshift: a Copy record has no clone");
-            return None;
-        };
-        statements.push(self.js.ret(Some(copied)));
-        Some(self.js.arrow(
-            vec![JsParam {
-                name: RecordParameter::Value.as_str().to_string(),
-                ty: Some(self.compile_type(&implementation.self_ty)),
-                optional: false,
-            }],
-            Some(self.compile_type(&implementation.self_ty)),
-            statements,
-        ))
     }
 }

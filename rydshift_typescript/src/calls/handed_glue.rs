@@ -1,9 +1,9 @@
 //! Which standard functions the runtime hands the drop glue of what they drop.
 
-use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::cmp::CmpFunction;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::collection_method::CollectionOperation;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;

@@ -6,7 +6,7 @@ use rydshift_ir::body::{Body, Statement};
 use rydshift_ir::call::{CallItem, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::pattern::Pattern;
-use rydshift_ir::std_item::StdItem;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::symbol::LocalId;
 use rydshift_ir::types::Type;

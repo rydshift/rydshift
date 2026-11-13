@@ -4,62 +4,13 @@
 use rydshift_ir::std_item::library::LibraryFunction;
 
 use super::called::{Called, Panics};
+use super::special::Special;
 use crate::runtime::Runtime;
 
 /// A function of the library: a call of the runtime's member, or one the lowering makes by hand.
 pub(super) enum LibraryMember {
     Called(Called, Panics),
     Special(Special),
-}
-
-/// A function of the library the lowering calls by hand, named after the first it covers.
-#[derive(Clone, Copy)]
-pub(super) enum Special {
-    CharDecodeUtf16,
-    SliceEscapeAscii,
-    SliceUtf8Chunks,
-    ThreadPanicking,
-    ProcessId,
-    DefaultHasherNew,
-    StrRsplit,
-    StrSplitn,
-    StrRsplitn,
-    StrSplitTerminator,
-    StrRsplitTerminator,
-    StrSplitInclusive,
-    StrMatches,
-    StrRmatches,
-    StrMatchIndices,
-    StrRmatchIndices,
-    StrRsplitOnce,
-    StrReplacen,
-    ResultAsRef,
-    ResultCopied,
-    ArrayFromFn,
-    WeakNew,
-    ArrayMap,
-    ResultIter,
-    CowIntoOwned,
-    CowToMut,
-    BoundAsRef,
-    BoundCloned,
-    ArcNew,
-    MutexNew,
-    MutexIsPoisoned,
-    PoisonErrorNew,
-    ResultUnwrapOrElse,
-    CmpMaxBy,
-    CmpMinBy,
-    CmpMaxByKey,
-    CmpMinByKey,
-    SliceChunksExact,
-    StrStripCircumfix,
-    StrTrimPrefix,
-    StrTrimSuffix,
-    SliceCopyFromSlice,
-    SliceFillWith,
-    SliceSplitFirst,
-    SliceSplitLast,
 }
 
 /// The runtime's member a call of `function` calls, or the call the lowering makes of it.

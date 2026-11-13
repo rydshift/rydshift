@@ -2,7 +2,8 @@
 
 use super::erased_assertion;
 use crate::SwiftCodegen;
-use crate::runtime::{Runtime, owning_of};
+use crate::runtime::Runtime;
+use crate::runtime::owning::owning_of;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;

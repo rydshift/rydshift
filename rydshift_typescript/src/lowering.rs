@@ -6,9 +6,9 @@ use rydshift_ir::call::{CallItem, ProofSource, StdTraitMethod, StdTraitMethodNam
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::crossing::{Crossing, StdCallee};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::num::{NumFunction, Numeric};
 use rydshift_ir::std_item::ops::OpsFunction;

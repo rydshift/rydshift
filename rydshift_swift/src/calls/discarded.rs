@@ -4,9 +4,10 @@
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::cmp::CmpFunction;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
-use rydshift_ir::std_item::{StdItem, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 

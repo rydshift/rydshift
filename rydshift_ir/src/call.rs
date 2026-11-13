@@ -2,12 +2,13 @@
 
 use super::generics::TraitRef;
 use super::layout::LayoutSite;
+use super::std_item::StdTrait;
 use super::std_item::fmt::FmtTrait;
 use super::std_item::fmt::Written;
 use super::std_item::hasher::HasherMethod;
 use super::std_item::io::{BufReadMethod, IoReadMethod, IoWriteMethod, SeekMethod};
+use super::std_item::item::StdItem;
 use super::std_item::traits::ViewTrait;
-use super::std_item::{StdItem, StdTrait};
 use super::symbol::{CallerLocation, SymbolId};
 use super::types::{AssociatedTypeId, Type};
 

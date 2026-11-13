@@ -1,0 +1,48 @@
+//! The TypeScript types of the standard library's paths, files and environment.
+
+use oxc_ast::ast::TSType;
+use rydshift_ir::std_item::env::EnvType;
+use rydshift_ir::std_item::fs::FsType;
+use rydshift_ir::std_item::path::PathType;
+
+use crate::TsCodegen;
+use crate::runtime::RuntimeType;
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// Operating-system text and a path are their bytes, and what owns them the vector of them.
+    pub(super) fn path_type(&self, path: PathType) -> TSType<'a> {
+        match path {
+            PathType::OsStr
+            | PathType::OsString
+            | PathType::Path
+            | PathType::PathBuf
+            | PathType::Display => self.js.ty_array(self.js.ty_number()),
+            PathType::Component => self.runtime_type(RuntimeType::PathComponent),
+            PathType::Prefix => self.runtime_type(RuntimeType::PathPrefix),
+            PathType::PrefixComponent => self.runtime_type(RuntimeType::PathPrefixComponent),
+            PathType::StripPrefixError => self.runtime_type(RuntimeType::StripPrefixError),
+            PathType::NormalizeError => self.runtime_type(RuntimeType::NormalizeError),
+        }
+    }
+
+    pub(super) fn fs_type(&self, fs: FsType) -> TSType<'a> {
+        self.runtime_type(match fs {
+            FsType::File => RuntimeType::FsFile,
+            FsType::OpenOptions => RuntimeType::FsOpenOptions,
+            FsType::Metadata => RuntimeType::FsMetadata,
+            FsType::FileType => RuntimeType::FsFileType,
+            FsType::Permissions => RuntimeType::FsPermissions,
+            FsType::DirEntry => RuntimeType::FsDirEntry,
+            FsType::DirBuilder => RuntimeType::FsDirBuilder,
+            FsType::FileTimes => RuntimeType::FsFileTimes,
+            FsType::TryLockError => RuntimeType::FsTryLockError,
+        })
+    }
+
+    pub(super) fn env_type(&self, env: EnvType) -> TSType<'a> {
+        self.runtime_type(match env {
+            EnvType::VarError => RuntimeType::VarError,
+            EnvType::JoinPathsError => RuntimeType::JoinPathsError,
+        })
+    }
+}

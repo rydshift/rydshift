@@ -18,7 +18,8 @@ use super::resume::{Machine, lifted, suspends_in};
 use super::{Dest, Lowering};
 use crate::drops::drop_each;
 use crate::paths;
-use crate::runtime::{Runtime, cancels};
+use crate::runtime::Runtime;
+use crate::runtime::cancellation::cancels;
 use crate::swift::{
     Declaration, Expression as SwiftExpression, Function, Literal, Param, Statement, Thrown,
     Type as SwiftType,

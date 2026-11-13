@@ -22,6 +22,7 @@ pub mod hint;
 pub mod io;
 pub mod io_buffered;
 pub mod io_slices;
+pub mod item;
 mod item_paths;
 pub mod iter;
 pub mod iterator_display;
@@ -53,41 +54,11 @@ pub mod unwind;
 pub mod vec;
 
 use super::operator::{BinaryOp, UnaryOp};
-use any::AnyFunction;
-use atomic::AtomicFunction;
-use cell::CellFunction;
-use char::CharFunction;
-use clone::CloneFunction;
-use cmp::CmpFunction;
-use collection::CollectionFunction;
-use collection_method::CollectionCall;
-use duration::DurationFunction;
-use env::{EnvFunction, EnvType};
-use fmt::{FmtFunction, FmtTrait};
-use fs::{FsFunction, FsType};
-use future::FutureFunction;
-use hint::HintFunction;
-use io::IoFunction;
-use iter::IterFunction;
-use layout::LayoutFunction;
-use library::LibraryFunction;
-use mem::MemFunction;
-use net::NetFunction;
-use num::NumFunction;
-use once::OnceFunction;
-use ops::OpsFunction;
-use option_result::OptionResultFunction;
-use panic::PanicFunction;
-use path::{PathFunction, PathType};
-use range::RangeFunction;
-use slice::SliceFunction;
-use slice_runs::SliceRunsFunction;
-use string::StringFunction;
-use sync::SyncFunction;
-use thread::ThreadFunction;
+use env::EnvType;
+use fmt::FmtTrait;
+use fs::FsType;
+use path::PathType;
 use traits::ViewTrait;
-use unwind::UnwindFunction;
-use vec::VecFunction;
 
 /// Which of a map's entry types a value is of: `Entry`, or the entry one of its variants holds.
 /// The three are one value in the runtime, which an entry's pattern binds as it is.
@@ -467,44 +438,4 @@ pub enum StdTrait {
     /// `slice::SliceIndex<T>`: what indexes a slice or text, a position or a range of them,
     /// whose `Output` is what it reaches. Generic code hands it to `get` and to `Index`.
     SliceIndex,
-}
-
-/// A function, method or constructor of the standard library.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
-#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
-pub enum StdItem {
-    Any(AnyFunction),
-    Cell(CellFunction),
-    Char(CharFunction),
-    Clone(CloneFunction),
-    Collection(CollectionFunction),
-    Cmp(CmpFunction),
-    Duration(DurationFunction),
-    Fmt(FmtFunction),
-    Future(FutureFunction),
-    Hint(HintFunction),
-    Iter(IterFunction),
-    Io(IoFunction),
-    Layout(LayoutFunction),
-    Mem(MemFunction),
-    Net(NetFunction),
-    Num(NumFunction),
-    OptionResult(OptionResultFunction),
-    Ops(OpsFunction),
-    Panic(PanicFunction),
-    Path(PathFunction),
-    Env(EnvFunction),
-    Fs(FsFunction),
-    Range(RangeFunction),
-    Once(OnceFunction),
-    Slice(SliceFunction),
-    SliceRuns(SliceRunsFunction),
-    String(StringFunction),
-    Vec(VecFunction),
-    Library(LibraryFunction),
-    CollectionMethod(CollectionCall),
-    Thread(ThreadFunction),
-    Sync(SyncFunction),
-    Atomic(AtomicFunction),
-    Unwind(UnwindFunction),
 }

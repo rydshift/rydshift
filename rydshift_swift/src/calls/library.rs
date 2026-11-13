@@ -11,8 +11,9 @@ use rydshift_ir::types::Type;
 
 use self::called::{Called, Panics, closure_call, proved};
 use self::choices::Chooser;
-use self::members::{LibraryMember, Special, library_member};
+use self::members::{LibraryMember, library_member};
 use self::pieces::{Split, Trimmed};
+use self::special::Special;
 use super::strings::searched::Searched;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
@@ -26,6 +27,7 @@ mod members;
 mod owned;
 mod pieces;
 mod runs;
+mod special;
 
 impl<'ir> Lowering<'ir, '_> {
     pub(super) fn library_call(

@@ -1,6 +1,5 @@
 //! The standard library's item a definition path names.
 
-use super::StdItem;
 use super::any::AnyFunction;
 use super::atomic::AtomicFunction;
 use super::cell::CellFunction;
@@ -16,6 +15,7 @@ use super::fs::FsFunction;
 use super::future::FutureFunction;
 use super::hint::HintFunction;
 use super::io::IoFunction;
+use super::item::StdItem;
 use super::iter::IterFunction;
 use super::layout::LayoutFunction;
 use super::library::LibraryFunction;

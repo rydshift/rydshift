@@ -7,9 +7,10 @@ use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::constructor::StdConstructor;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal, RepeatedValue, StdField};
 use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionFunction;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::range::RangeFunction;
-use rydshift_ir::std_item::{StdItem, StdType};
 use rydshift_ir::types::{ArrayLength, ComputedLength};
 
 use super::super::body::BodyResolver;

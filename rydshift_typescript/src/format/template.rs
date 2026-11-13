@@ -5,8 +5,9 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Call, CallItem, Proof};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::format::{Piece, Placeholder};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::{FmtFunction, FmtTrait};
-use rydshift_ir::std_item::{StdItem, StdType};
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 

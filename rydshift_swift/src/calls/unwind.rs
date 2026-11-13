@@ -4,8 +4,9 @@
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::collection::CollectionFunction;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::unwind::UnwindFunction;
-use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 

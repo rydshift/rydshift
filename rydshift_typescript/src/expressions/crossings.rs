@@ -1,8 +1,8 @@
 //! Integers crossing between crate and runtime holdings.
 
 use rydshift_ir::crossing::StdCallee;
-use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::string::StringFunction;

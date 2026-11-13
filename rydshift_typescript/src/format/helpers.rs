@@ -3,8 +3,8 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::format::{Align, Count, DebugHex, Piece};
-use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::clone::CloneFunction;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::symbol::SpanId;
 
