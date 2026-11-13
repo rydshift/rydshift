@@ -39,25 +39,18 @@ extension IoReadWitness {
             for index in 0..<buf.count { buf[index] = 0 }
             cursor.initialized = true
         }
-        return try read(reader, buf)
+        let read = try read(reader, buf)
+        // A count past the buffer fails the cursor's `advance_checked`.
+        if case .ok(let count) = read, count > Swift.UInt(buf.count) {
+            try Panics.raise("assertion failed: n <= init_unfilled", at: StdLocations.current.text.ioReadBufAdvance)
+        }
+        return read
     }
 
-    /// Reads until the slice is full, `Interrupted` tried again.
     public static func readExact(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>) throws(Panic)
         -> RustResult<(), IoError>
     {
-        var rest = buf
-        while rest.count > 0 {
-            switch try read(reader, rest) {
-            case .ok(let count):
-                if count == 0 { return .err(IoError.readExactEof) }
-                rest = rest.rest(Swift.Int(count), 0)
-            case .err(let error):
-                if IoError.kind(error) == "Interrupted" { continue }
-                return .err(error)
-            }
-        }
-        return .ok(())
+        try IoReads.defaultReadExact(Self.self, reader, buf)
     }
 
     public static func readToEnd(_ reader: MutRef<Value>, _ buf: Vec<UInt8>) throws(Panic)
@@ -237,6 +230,30 @@ public enum IoReads {
     static let probeSize = 32
 
     /// A read of up to 32 bytes into a buffer of its own, appended to `buf`.
+    /// `Read`'s default `read_exact`: reads until the slice is full, `Interrupted` tried again; a
+    /// count past what is left fails its slice.
+    public static func defaultReadExact<Reading: IoReadWitness>(
+        _ reading: Reading.Type, _ reader: MutRef<Reading.Value>, _ buf: MutSlice<UInt8>
+    ) throws(Panic) -> RustResult<(), IoError> {
+        var rest = buf
+        while rest.count > 0 {
+            switch try Reading.read(reader, rest) {
+            case .ok(let count):
+                if count == 0 { return .err(IoError.readExactEof) }
+                guard count <= Swift.UInt(rest.count) else {
+                    try Panics.raise(
+                        "range start index \(count) out of range for slice of length \(rest.count)",
+                        at: StdLocations.current.text.ioReadExactSlice)
+                }
+                rest = rest.rest(Swift.Int(count), 0)
+            case .err(let error):
+                if IoError.kind(error) == "Interrupted" { continue }
+                return .err(error)
+            }
+        }
+        return .ok(())
+    }
+
     static func smallProbeRead<Reading: IoReadWitness>(
         _ reading: Reading.Type, _ reader: MutRef<Reading.Value>, _ buf: Vec<UInt8>
     ) throws(Panic) -> RustResult<Swift.UInt, IoError> {
@@ -244,6 +261,11 @@ public enum IoReads {
         while true {
             switch try Reading.read(reader, MutSlice(vector: probe)) {
             case .ok(let count):
+                guard count <= Swift.UInt(probeSize) else {
+                    try Panics.raise(
+                        "range end index \(count) out of range for slice of length \(probeSize)",
+                        at: StdLocations.current.text.ioReadProbe)
+                }
                 try buf.reserve(count)
                 buf.elements.append(contentsOf: probe.elements.prefix(Swift.Int(count)))
                 return .ok(count)

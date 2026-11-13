@@ -201,6 +201,11 @@ export interface TextLocations {
 	readonly ioSliceMutAdvance: Location;
 	readonly ioSlicesAdvance: Location;
 	readonly ioSlicesMutAdvance: Location;
+	readonly ioReadProbe: Location;
+	readonly ioReadBufAdvance: Location;
+	readonly ioReadExactSlice: Location;
+	readonly bufWriterFlushConsumed: Location;
+	readonly lineWriterShimTail: Location;
 }
 
 /** The standard-library locations the library runtime family reads. */

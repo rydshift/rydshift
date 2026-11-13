@@ -9,6 +9,8 @@ import { extendFromSlice } from "../../vec/basics.ts";
 import { capacity, made } from "../../vec/capacity.ts";
 import { arrayOf, length, type MutSlice, set, type Slice, sliceMut } from "../../vec/indexing.ts";
 import { reserve } from "../../vec/room.ts";
+import { FORMATTED, LITERAL, panic } from "../../lang/panic.ts";
+import { stdLocations } from "../../lang/std-locations.ts";
 import { IoError, kind } from "../error.ts";
 import { defaultReadVectored } from "../vectored.ts";
 
@@ -63,8 +65,9 @@ export interface ReadCursor {
 	init: boolean;
 }
 
-/** `default_read_buf`: the buffer zeroed where it is not initialized, then read into. */
-export function defaultReadBuf<R, Count>(
+/** `default_read_buf`: the buffer zeroed where it is not initialized, then read into; a count
+ * past it fails the cursor's `advance_checked`. */
+export function defaultReadBuf<R, Count extends number | bigint>(
 	record: IoReadRecord<R, Count>,
 	reader: R,
 	buf: MutSlice<number>,
@@ -74,7 +77,11 @@ export function defaultReadBuf<R, Count>(
 		for (let index = 0; index < length(buf); index += 1) set(buf, index, 0);
 		cursor.init = true;
 	}
-	return record.read(reader, buf);
+	const read = record.read(reader, buf);
+	if (read.ok && read.value > length(buf)) {
+		panic("assertion failed: n <= init_unfilled", LITERAL, "report", stdLocations().text.ioReadBufAdvance);
+	}
+	return read;
 }
 
 /** The record of an impl of `io::BufRead`, counting as `Count`. */
@@ -193,8 +200,9 @@ export function defaultReadLine<R>(record: BufReadRecord<R>, reader: R, buf: Tex
 	return appendToString(buf, (bytes) => record.readUntil(reader, 0x0a, bytes));
 }
 
-/** `Read`'s default `read_exact`: reads until the slice is full, `Interrupted` tried again. */
-export function defaultReadExact<R>(record: IoReadRecord<R>, reader: R, buf: MutSlice<number>): Result<undefined, IoError> {
+/** `Read`'s default `read_exact`: reads until the slice is full, `Interrupted` tried again; a
+ * count past what is left fails its slice. */
+export function defaultReadExact<R>(record: IoReadRecord<R, number | bigint>, reader: R, buf: MutSlice<number>): Result<undefined, IoError> {
 	let rest: MutSlice<number> = buf;
 	while (length(rest) > 0) {
 		const read = record.read(reader, rest);
@@ -202,8 +210,17 @@ export function defaultReadExact<R>(record: IoReadRecord<R>, reader: R, buf: Mut
 			if (kind(read.error) === "Interrupted") continue;
 			return read;
 		}
-		if (read.value === 0) return err(readExactEof());
-		rest = sliceMut(rest, read.value, length(rest));
+		const count = read.value;
+		if (count === 0 || count === 0n) return err(readExactEof());
+		if (count > length(rest)) {
+			panic(
+				`range start index ${count} out of range for slice of length ${length(rest)}`,
+				FORMATTED,
+				"report",
+				stdLocations().text.ioReadExactSlice,
+			);
+		}
+		rest = sliceMut(rest, Number(count), length(rest));
 	}
 	return OK;
 }
@@ -212,8 +229,8 @@ const DEFAULT_BUF_SIZE = 8 * 1024;
 const PROBE_SIZE = 32;
 
 /** A read of up to 32 bytes into a buffer of its own, appended to `buf`, `Interrupted` tried
- * again. */
-function smallProbeRead<R>(record: IoReadRecord<R>, reader: R, buf: number[]): Result<number, IoError> {
+ * again; a count past the probe fails its slice. */
+function smallProbeRead<R>(record: IoReadRecord<R, number | bigint>, reader: R, buf: number[]): Result<number, IoError> {
 	const probe: number[] = new Array<number>(PROBE_SIZE).fill(0);
 	for (;;) {
 		const read = record.read(reader, probe);
@@ -221,8 +238,17 @@ function smallProbeRead<R>(record: IoReadRecord<R>, reader: R, buf: number[]): R
 			if (kind(read.error) === "Interrupted") continue;
 			return read;
 		}
-		extendFromSlice(buf, probe.slice(0, read.value));
-		return ok(read.value);
+		if (read.value > PROBE_SIZE) {
+			panic(
+				`range end index ${read.value} out of range for slice of length ${PROBE_SIZE}`,
+				FORMATTED,
+				"report",
+				stdLocations().text.ioReadProbe,
+			);
+		}
+		const count = Number(read.value);
+		extendFromSlice(buf, probe.slice(0, count));
+		return ok(count);
 	}
 }
 
@@ -232,7 +258,7 @@ function smallProbeRead<R>(record: IoReadRecord<R>, reader: R, buf: number[]): R
  * at a time as long reads fill it. The spare room's initialized bytes are kept as a read left
  * them, so the next read into them sees them as it does in Rust.
  */
-export function defaultReadToEnd<R>(record: IoReadRecord<R>, reader: R, buf: number[], sizeHint?: number): Result<number, IoError> {
+export function defaultReadToEnd<R>(record: IoReadRecord<R, number | bigint>, reader: R, buf: number[], sizeHint?: number): Result<number, IoError> {
 	const startLen = buf.length;
 	const startCap = capacity(buf);
 	let maxReadSize = sizeHint === undefined
@@ -263,13 +289,14 @@ export function defaultReadToEnd<R>(record: IoReadRecord<R>, reader: R, buf: num
 		const wasInit = initialized.length >= bufLen;
 		const spare: number[] = wasInit ? initialized.slice(0, bufLen) : new Array<number>(bufLen).fill(0);
 		const cursor: ReadCursor = { init: wasInit };
-		let result: Result<number, IoError>;
+		let result: Result<number | bigint, IoError>;
 		for (;;) {
 			result = record.readBuf(reader, spare, cursor);
 			if (!result.ok && kind(result.error) === "Interrupted") continue;
 			break;
 		}
-		const bytesRead = result.ok ? result.value : 0;
+		// A count is within the window: `read_buf` fails a count past it.
+		const bytesRead = result.ok ? Number(result.value) : 0;
 		const isInit = cursor.init;
 		initialized = isInit ? spare.slice(bytesRead) : initialized.slice(bytesRead);
 		extendFromSlice(buf, spare.slice(0, bytesRead));
@@ -284,7 +311,12 @@ export function defaultReadToEnd<R>(record: IoReadRecord<R>, reader: R, buf: num
 
 /** `Read`'s default `read_to_string`: `read_to_end` into the string's buffer, kept where it is
  * UTF-8. */
-export function defaultReadToString<R>(record: IoReadRecord<R>, reader: R, buf: TextBuffer, sizeHint?: number): Result<number, IoError> {
+export function defaultReadToString<R>(
+	record: IoReadRecord<R, number | bigint>,
+	reader: R,
+	buf: TextBuffer,
+	sizeHint?: number,
+): Result<number, IoError> {
 	return appendToString(buf, (bytes) => defaultReadToEnd(record, reader, bytes, sizeHint));
 }
 

@@ -1,7 +1,8 @@
 //! The members of a crate's impl of `io::Read`, `io::BufRead` or `io::Seek` that it leaves to
-//! Rust's defaults, each the runtime's default called with the impl's record counted as the runtime
-//! counts, its count or position given back as the program holds it; and its `read_buf`, Rust's
-//! default, which zeroes a buffer that is not initialized and then reads into it.
+//! Rust's defaults, each the runtime's default called with the impl's record, its count or position
+//! given back as the program holds it; and its `read_buf`, Rust's default, which zeroes a buffer
+//! that is not initialized and then reads into it. `Read`'s defaults take the record as it counts,
+//! so a count past any buffer is the one it gave; the others take it counted as the runtime counts.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::std_item::StdType;
@@ -65,6 +66,8 @@ enum Given {
     Nothing,
     /// A `usize` count.
     Count,
+    /// The count the impl's own method gave, as the program holds it.
+    Held,
     /// A `u64` position.
     Position,
 }
@@ -75,7 +78,7 @@ type ReadDefault = (TraitMethod, &'static str, &'static [Operand], Given);
 
 const READ: [ReadDefault; 4] = [
     (TraitMethod::ReadExact, "defaultReadExact", &[Operand::Bytes], Given::Nothing),
-    (TraitMethod::ReadVectored, "defaultReadVectored", &[Operand::Buffers], Given::Count),
+    (TraitMethod::ReadVectored, "defaultReadVectored", &[Operand::Buffers], Given::Held),
     (TraitMethod::ReadToEnd, "defaultReadToEnd", &[Operand::ByteVec], Given::Count),
     (TraitMethod::ReadToString, "defaultReadToString", &[Operand::Text], Given::Count),
 ];
@@ -146,7 +149,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     | Operand::Buffers => value,
                 }
             };
-            let record = self.exact_record(counting, self.js.ident(record_name));
+            let record = match counting {
+                Counting::Read => self.js.ident(record_name),
+                Counting::BufRead | Counting::Seek | Counting::Write => {
+                    self.exact_record(counting, self.js.ident(record_name))
+                }
+            };
             let call = self.js.call(
                 self.runtime_member(RuntimeValue::Io, function),
                 [record, self.js.ident(reader)]
@@ -158,7 +166,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 (Given::Position, IntegerHolding::Number) => Some("heldPosition"),
                 (Given::Count, IntegerHolding::Exact | IntegerHolding::Number)
                 | (Given::Position, IntegerHolding::Exact | IntegerHolding::Bigint)
-                | (Given::Nothing, IntegerHolding::Exact | IntegerHolding::Bigint | IntegerHolding::Number) => None,
+                | (
+                    Given::Nothing | Given::Held,
+                    IntegerHolding::Exact | IntegerHolding::Bigint | IntegerHolding::Number,
+                ) => None,
             };
             let call = match held {
                 Some(held) => self.js.call(self.runtime_member(RuntimeValue::Io, held), [call]),

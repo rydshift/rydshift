@@ -1,4 +1,5 @@
-use std::io::{self, BufRead, BufReader, IoSlice, IoSliceMut, Read, Seek, SeekFrom};
+use std::io::{self, BufRead, BufReader, BufWriter, IoSlice, IoSliceMut, LineWriter, Read, Seek, SeekFrom, Write};
+use std::mem::ManuallyDrop;
 
 use super::record_caught;
 
@@ -24,6 +25,11 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "ioSliceMutAdvance" => Some("text.ioSliceMutAdvance"),
         "ioSlicesAdvance" => Some("text.ioSlicesAdvance"),
         "ioSlicesMutAdvance" => Some("text.ioSlicesMutAdvance"),
+        "ioReadProbe" => Some("text.ioReadProbe"),
+        "ioReadBufAdvance" => Some("text.ioReadBufAdvance"),
+        "ioReadExactSlice" => Some("text.ioReadExactSlice"),
+        "bufWriterFlushConsumed" => Some("text.bufWriterFlushConsumed"),
+        "lineWriterShimTail" => Some("text.lineWriterShimTail"),
         _ => None,
     }
 }
@@ -34,6 +40,19 @@ struct OverReading;
 impl Read for OverReading {
     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
         Ok(buf.len() + 1)
+    }
+}
+
+/// A writer that says it wrote one byte more than it was handed.
+struct OverWriting;
+
+impl Write for OverWriting {
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+        Ok(buf.len() + 1)
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
     }
 }
 
@@ -87,6 +106,28 @@ pub(super) fn record_io_sites() -> io::Result<()> {
         let mut slices = [IoSliceMut::new(&mut bytes)];
         let mut bufs: &mut [IoSliceMut<'_>] = &mut slices;
         IoSliceMut::advance_slices(&mut bufs, std::hint::black_box(3));
+    })?;
+    record_caught("ioReadProbe", || {
+        let mut bytes = Vec::new();
+        let _read = OverReading.read_to_end(&mut bytes);
+    })?;
+    record_caught("ioReadBufAdvance", || {
+        let mut bytes = Vec::with_capacity(64);
+        let _read = OverReading.read_to_end(&mut bytes);
+    })?;
+    record_caught("ioReadExactSlice", || {
+        let mut buffer = [0_u8; 4];
+        let _read = OverReading.read_exact(&mut buffer);
+    })?;
+    // The writer is not dropped: its drop flushes again, which would panic while this unwinds.
+    record_caught("bufWriterFlushConsumed", || {
+        let mut writer = ManuallyDrop::new(BufWriter::new(OverWriting));
+        let _written = writer.write(b"ab");
+        let _flushed = writer.flush();
+    })?;
+    record_caught("lineWriterShimTail", || {
+        let mut writer = LineWriter::new(OverWriting);
+        let _written = writer.write(b"ab\n");
     })?;
     Ok(())
 }

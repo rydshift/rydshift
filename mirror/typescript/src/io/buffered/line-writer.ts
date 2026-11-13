@@ -6,6 +6,8 @@ import { writeVectoredLineWriter } from "./vectored.ts";
 import { debugStruct, fieldDebugStruct, finishNonExhaustiveDebugStruct } from "../../fmt/builders.ts";
 import type { Arguments } from "../../fmt/arguments.ts";
 import { writeStrFormatter } from "../../fmt/fmt.ts";
+import { FORMATTED, panic } from "../../lang/panic.ts";
+import { stdLocations } from "../../lang/std-locations.ts";
 import type { Debug } from "../../lang/traits.ts";
 import type { Ref } from "../../lang/ref.ts";
 import type { Result } from "../../result/index.ts";
@@ -87,6 +89,14 @@ function write<W>(writer: LineWriter<W>, bytes: Slice<number>): Result<number, I
 	let tail: number[];
 	const room = capacity(buffer.buf);
 	if (flushed >= newlineEnd) {
+		if (flushed > all.length) {
+			panic(
+				`range start index ${flushed} out of range for slice of length ${all.length}`,
+				FORMATTED,
+				"report",
+				stdLocations().text.lineWriterShimTail,
+			);
+		}
 		tail = all.slice(flushed);
 		if (tail.length >= room) return ok(flushed);
 	} else if (newlineEnd - flushed <= room) {

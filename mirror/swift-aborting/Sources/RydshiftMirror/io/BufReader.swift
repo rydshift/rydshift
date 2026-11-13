@@ -173,16 +173,7 @@ public enum BufReaderRead<Inner: IoReadWitness>: IoReadWitness {
             held.pos += buf.count
             return .ok(())
         }
-        var rest = buf
-        while rest.count > 0 {
-            switch read(reader, rest) {
-            case .ok(0): return .err(IoError.readExactEof)
-            case .ok(let count): rest = rest.rest(Swift.Int(count), 0)
-            case .err(let error) where IoError.kind(error) == "Interrupted": continue
-            case .err(let error): return .err(error)
-            }
-        }
-        return .ok(())
+        return IoReads.defaultReadExact(Self.self, reader, buf)
     }
 
     /// What is read ahead, then everything the inner reader gives.

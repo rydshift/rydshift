@@ -7,6 +7,8 @@ import { writeVectoredBufWriter } from "./vectored.ts";
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple } from "../../fmt/builders.ts";
 import { type Arguments } from "../../fmt/arguments.ts";
 import { pad, writeStrFormatter } from "../../fmt/fmt.ts";
+import { FORMATTED, panic } from "../../lang/panic.ts";
+import { stdLocations } from "../../lang/std-locations.ts";
 import type { Debug, Display } from "../../lang/traits.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
 import type { Result } from "../../result/index.ts";
@@ -80,6 +82,16 @@ export function flushBuf<W>(writer: BufWriter<W>): Result<undefined, IoError> {
 		}
 		return OK;
 	} finally {
+		// What was written is taken off the front, which fails where a write said it wrote more
+		// than was buffered, the buffer kept whole.
+		if (written > writer.buf.length) {
+			panic(
+				`range start index ${written} out of range for slice of length ${writer.buf.length}`,
+				FORMATTED,
+				"report",
+				stdLocations().text.bufWriterFlushConsumed,
+			);
+		}
 		if (written > 0) writer.buf.splice(0, written);
 	}
 }

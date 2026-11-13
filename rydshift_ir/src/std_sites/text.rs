@@ -25,5 +25,13 @@ sites! {
         /// `IoSlice::advance_slices` and `IoSliceMut::advance_slices` past every buffer's end.
         IoSlicesAdvance,
         IoSlicesMutAdvance,
+        /// A reader's read past its buffer: `read_to_end`'s probe of 32 bytes, `read_buf`'s
+        /// default advance of its cursor, and `read_exact`'s default.
+        IoReadProbe,
+        IoReadBufAdvance,
+        IoReadExactSlice,
+        /// A writer's write past its buffer: `BufWriter`'s flush and `LineWriter`'s write.
+        BufWriterFlushConsumed,
+        LineWriterShimTail,
     }
 }

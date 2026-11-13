@@ -21,6 +21,11 @@ public struct TextLocations: Sendable {
     public let ioSliceMutAdvance: Location
     public let ioSlicesAdvance: Location
     public let ioSlicesMutAdvance: Location
+    public let ioReadProbe: Location
+    public let ioReadBufAdvance: Location
+    public let ioReadExactSlice: Location
+    public let bufWriterFlushConsumed: Location
+    public let lineWriterShimTail: Location
 
     public init(
         charToDigitRadix: Location,
@@ -41,7 +46,12 @@ public struct TextLocations: Sendable {
         ioSliceAdvance: Location,
         ioSliceMutAdvance: Location,
         ioSlicesAdvance: Location,
-        ioSlicesMutAdvance: Location
+        ioSlicesMutAdvance: Location,
+        ioReadProbe: Location,
+        ioReadBufAdvance: Location,
+        ioReadExactSlice: Location,
+        bufWriterFlushConsumed: Location,
+        lineWriterShimTail: Location
     ) {
         self.charToDigitRadix = charToDigitRadix
         self.charFromDigitRadix = charFromDigitRadix
@@ -62,5 +72,10 @@ public struct TextLocations: Sendable {
         self.ioSliceMutAdvance = ioSliceMutAdvance
         self.ioSlicesAdvance = ioSlicesAdvance
         self.ioSlicesMutAdvance = ioSlicesMutAdvance
+        self.ioReadProbe = ioReadProbe
+        self.ioReadBufAdvance = ioReadBufAdvance
+        self.ioReadExactSlice = ioReadExactSlice
+        self.bufWriterFlushConsumed = bufWriterFlushConsumed
+        self.lineWriterShimTail = lineWriterShimTail
     }
 }

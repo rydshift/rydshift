@@ -200,6 +200,11 @@ export const TEST_STD_LOCATIONS: StdLocations = {
 		ioSliceMutAdvance: TEST_LOCATION,
 		ioSlicesAdvance: TEST_LOCATION,
 		ioSlicesMutAdvance: TEST_LOCATION,
+		ioReadProbe: TEST_LOCATION,
+		ioReadBufAdvance: TEST_LOCATION,
+		ioReadExactSlice: TEST_LOCATION,
+		bufWriterFlushConsumed: TEST_LOCATION,
+		lineWriterShimTail: TEST_LOCATION,
 	},
 	library: {
 		integerPowI8Overflow: TEST_LOCATION,

@@ -355,6 +355,27 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Text(TextSite::IoSlicesMutAdvance) => {
             (File::Library("library/core/src/io/io_slice.rs"), 143, 13)
         }
+        StdPanicSite::Text(TextSite::IoReadProbe) => {
+            (File::Library("library/alloc/src/io/read.rs"), 888, 57)
+        }
+        StdPanicSite::Text(TextSite::IoReadBufAdvance) => {
+            (File::Library("library/core/src/io/borrowed_buf.rs"), 380, 9)
+        }
+        StdPanicSite::Text(TextSite::IoReadExactSlice) => {
+            (File::Library("library/alloc/src/io/read.rs"), 1042, 31)
+        }
+        StdPanicSite::Text(TextSite::BufWriterFlushConsumed) => (
+            File::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/alloc/src/io/buffered/bufwriter.rs",
+            ),
+            251,
+            48,
+        ),
+        StdPanicSite::Text(TextSite::LineWriterShimTail) => (
+            File::Library("library/alloc/src/io/buffered/linewritershim.rs"),
+            195,
+            28,
+        ),
         StdPanicSite::Text(TextSite::IoWriteFmtFormatterError) => {
             (File::Library("library/core/src/io/write.rs"), 411, 17)
         }

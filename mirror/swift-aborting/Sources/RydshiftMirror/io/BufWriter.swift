@@ -43,16 +43,32 @@ public final class BufWriter<W> {
 
     /// `flush_buf`: every buffered byte written, those written taken off the front however it ends.
     public func flushBuf() -> RustResult<(), IoError> {
-        var written = 0
-        defer { if written > 0 { buf.elements.removeFirst(written) } }
-        while written < buf.elements.count {
+        var written: Swift.UInt = 0
+        let flushed: RustResult<(), IoError>
+        do {
+            flushed = writeBuffered(&written)
+        }
+        // What was written is taken off the front, which fails where a write said it wrote more
+        // than was buffered, the buffer kept whole.
+        guard written <= Swift.UInt(buf.elements.count) else {
+            Panics.raise(
+                "range start index \(written) out of range for slice of length \(buf.elements.count)",
+                at: StdLocations.current.text.bufWriterFlushConsumed)
+        }
+        buf.elements.removeFirst(Swift.Int(written))
+        return flushed
+    }
+
+    /// `flush_buf`'s writes, counting into `written` what each took, as Rust's guard counts.
+    func writeBuffered(_ written: inout Swift.UInt) -> RustResult<(), IoError> {
+        while written < Swift.UInt(buf.elements.count) {
             panicked = true
-            let result = writeInner(innerPlace, buf.elements[written...])
+            let result = writeInner(innerPlace, buf.elements[Swift.Int(written)...])
             panicked = false
             switch result {
             case .ok(0):
                 return .err(IoError(kind: "WriteZero", message: "failed to write the buffered data"))
-            case .ok(let count): written += Swift.Int(count)
+            case .ok(let count): written &+= count
             case .err(let error) where IoError.kind(error) == "Interrupted": continue
             case .err(let error): return .err(error)
             }

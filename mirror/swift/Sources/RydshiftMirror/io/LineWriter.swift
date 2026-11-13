@@ -57,18 +57,26 @@ public enum LineWriterWrite<W>: IoWriteWitness {
         }
         let newlineEnd = newline - bytes.startIndex + 1
         if case .err(let error) = try buffer.flushBuf() { return .err(error) }
-        let flushed: Swift.Int
+        let count: Swift.UInt
         switch try buffer.writeInner(buffer.innerPlace, bytes.prefix(newlineEnd)) {
         case .err(let error): return .err(error)
-        case .ok(let count): flushed = Swift.Int(count)
+        case .ok(let written): count = written
         }
-        if flushed == 0 { return .ok(0) }
+        if count == 0 { return .ok(0) }
         let room = Swift.Int(buffer.capacity())
         let tail: ArraySlice<UInt8>
-        if flushed >= newlineEnd {
-            tail = bytes.dropFirst(flushed)
-            if tail.count >= room { return .ok(Swift.UInt(flushed)) }
-        } else if newlineEnd - flushed <= room {
+        if count >= Swift.UInt(newlineEnd) {
+            guard count <= Swift.UInt(bytes.count) else {
+                try Panics.raise(
+                    "range start index \(count) out of range for slice of length \(bytes.count)",
+                    at: StdLocations.current.text.lineWriterShimTail)
+            }
+            tail = bytes.dropFirst(Swift.Int(count))
+            if tail.count >= room { return .ok(count) }
+            return .ok(count + Swift.UInt(buffer.writeToBuf(tail)))
+        }
+        let flushed = Swift.Int(count)
+        if newlineEnd - flushed <= room {
             tail = bytes.dropFirst(flushed).prefix(newlineEnd - flushed)
         } else {
             let scanned = bytes.dropFirst(flushed).prefix(room)
