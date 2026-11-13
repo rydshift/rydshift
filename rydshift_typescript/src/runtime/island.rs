@@ -52,6 +52,7 @@ pub enum IslandMember {
     FmtError,
     // What only a worker's messages carry (`island/messages.ts`).
     VecDeque,
+    LinkedList,
     BinaryHeap,
     /// A hash map copied bucket for bucket.
     CopiedHashMap,
@@ -156,6 +157,7 @@ impl IslandMember {
             Self::Formatted => "formatted",
             Self::FmtError => "fmtError",
             Self::VecDeque => "vecDeque",
+            Self::LinkedList => "linkedList",
             Self::BinaryHeap => "binaryHeap",
             Self::CopiedHashMap => "copiedHashMap",
             Self::CopiedHashSet => "copiedHashSet",

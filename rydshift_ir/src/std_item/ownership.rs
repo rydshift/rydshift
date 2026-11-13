@@ -174,7 +174,7 @@ fn keyed(kind: CollectionKind) -> bool {
         | CollectionKind::HashSet
         | CollectionKind::BTreeMap
         | CollectionKind::BTreeSet => true,
-        CollectionKind::VecDeque | CollectionKind::BinaryHeap => false,
+        CollectionKind::VecDeque | CollectionKind::BinaryHeap | CollectionKind::LinkedList => false,
     }
 }
 
@@ -195,8 +195,10 @@ impl CollectionFunction {
                 | CollectionKind::BTreeMap
                 | CollectionKind::BTreeSet,
             ) => false,
-            // What a deque or a heap gathered is dropped when the iterator panics.
-            Self::Collect(CollectionKind::BinaryHeap | CollectionKind::VecDeque) => false,
+            // What a deque, a heap or a list gathered is dropped when the iterator panics.
+            Self::Collect(
+                CollectionKind::BinaryHeap | CollectionKind::VecDeque | CollectionKind::LinkedList,
+            ) => false,
             // What was gathered is dropped when an item stops the collection.
             Self::CollectOption(_) | Self::CollectResult(_) => false,
             // `insert_entry` drops the value the entry held.

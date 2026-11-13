@@ -210,6 +210,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::BTreeMap
             | StdType::BTreeSet
             | StdType::VecDeque
+            | StdType::LinkedList
             | StdType::BinaryHeap
             | StdType::Reverse
             | StdType::AssertUnwindSafe
@@ -394,6 +395,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::BTreeMap
             | StdType::BTreeSet
             | StdType::VecDeque
+            | StdType::LinkedList
             | StdType::BinaryHeap
             | StdType::Reverse
             | StdType::AssertUnwindSafe

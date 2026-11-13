@@ -37,7 +37,11 @@ impl SwiftCodegen<'_> {
                 runtime_type(Runtime::Vec, vec![swift(element)?]).member("Extend", Vec::new())
             }
             Type::Std(
-                StdType::VecDeque | StdType::BinaryHeap | StdType::BTreeSet | StdType::BTreeMap,
+                StdType::VecDeque
+                | StdType::LinkedList
+                | StdType::BinaryHeap
+                | StdType::BTreeSet
+                | StdType::BTreeMap,
                 _,
             ) => swift(collection)?.member("Extend", Vec::new()),
             Type::Std(StdType::HashSet, arguments) if let Some(element) = arguments.first() => {

@@ -660,6 +660,24 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Collections(CollectionsSite::VecDequeContainsElement) => {
             (File::Library("library/core/src/slice/cmp.rs"), 355, 26)
         }
+        StdPanicSite::Collections(CollectionsSite::LinkedListContainsElement) => {
+            (File::Library("library/core/src/cmp.rs"), 2431, 13)
+        }
+        StdPanicSite::Collections(CollectionsSite::LinkedListCloneFromElement) => (
+            File::Library("library/alloc/src/collections/linked_list.rs"),
+            2227,
+            18,
+        ),
+        StdPanicSite::Collections(CollectionsSite::LinkedListSplitOff) => (
+            File::Library("library/alloc/src/collections/linked_list.rs"),
+            1015,
+            9,
+        ),
+        StdPanicSite::Collections(CollectionsSite::LinkedListRemove) => (
+            File::Library("library/alloc/src/collections/linked_list.rs"),
+            1072,
+            9,
+        ),
         StdPanicSite::Collections(CollectionsSite::VecDequeEqSlice) => {
             (File::Library("library/core/src/cmp.rs"), 279, 15)
         }

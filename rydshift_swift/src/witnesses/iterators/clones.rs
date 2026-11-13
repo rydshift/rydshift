@@ -188,7 +188,9 @@ impl SwiftCodegen<'_> {
                 runtime_type(Runtime::Elements, vec![item])
                     .member("OptionCloneEach", vec![value(0)?]),
             ),
-            StdIterator::Owning(Owner::VecDeque) => Some(
+            // A deque's and a list's `IntoIter` clone each element they have left as their
+            // collection's clone does, by its cloned iterator.
+            StdIterator::Owning(Owner::VecDeque | Owner::LinkedList) => Some(
                 runtime_type(Runtime::Elements, vec![item])
                     .member("VecDequeCloneEach", vec![value(0)?]),
             ),
@@ -250,7 +252,7 @@ impl SwiftCodegen<'_> {
             ),
             // A deque's and a heap's borrows are lent again, as are a tree's and a hash set's
             // listed snapshots, at the same position.
-            StdIterator::Borrowing(Lender::VecDeque | Lender::BinaryHeap) => {
+            StdIterator::Borrowing(Lender::VecDeque | Lender::BinaryHeap | Lender::LinkedList) => {
                 Some(runtime_type(Runtime::Elements, vec![item]).member("Clone", Vec::new()))
             }
             StdIterator::Borrowing(Lender::BTreeSet | Lender::HashSet)
@@ -344,7 +346,8 @@ impl SwiftCodegen<'_> {
                 | Lender::VecDequeMut
                 | Lender::MapMut
                 | Lender::MapValuesMut
-                | Lender::BTreeMapRangeMut,
+                | Lender::BTreeMapRangeMut
+                | Lender::LinkedListMut,
             )
             | StdIterator::Owning(Owner::BTreeSet | Owner::HashSet)
             | StdIterator::Draining(_) => {

@@ -335,6 +335,7 @@ fn parts(standard: StdType) -> Parts {
         StdType::Vec
         | StdType::Box
         | StdType::VecDeque
+        | StdType::LinkedList
         | StdType::BinaryHeap
         | StdType::BTreeSet => Parts::Held(Held::First(1)),
         StdType::BTreeMap | StdType::HashSet => Parts::Held(Held::First(2)),

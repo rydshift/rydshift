@@ -26,6 +26,7 @@ export {
   onceLock,
   reverse,
   vecDeque,
+  linkedList,
 } from "../messages.ts";
 export {
   accessError,

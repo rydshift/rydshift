@@ -68,7 +68,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             CollectionKind::BinaryHeap => {
                 vec![self.prove(StdTrait::PartialOrd, element, &[], span)]
             }
-            CollectionKind::VecDeque => Vec::new(),
+            CollectionKind::VecDeque | CollectionKind::LinkedList => Vec::new(),
         }
     }
 
@@ -123,7 +123,8 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             CollectionKind::HashMap
             | CollectionKind::HashSet
             | CollectionKind::VecDeque
-            | CollectionKind::BinaryHeap => {}
+            | CollectionKind::BinaryHeap
+            | CollectionKind::LinkedList => {}
         }
         proofs
     }
@@ -163,6 +164,8 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                         .growth_layout_site(self.owner, span, parts.next()?),
                 );
             }
+            // A list allocates a node for each element, and has no room to grow.
+            CollectionKind::LinkedList => return None,
             // A deque and a heap grow as a vector does, by the layout of their elements.
             CollectionKind::VecDeque | CollectionKind::BinaryHeap => {
                 return Some(

@@ -365,6 +365,7 @@ impl Runtime {
             Runtime::FlattenIter => "FlattenIter",
             Runtime::RepeatN => "RepeatN",
             Runtime::VecDeque => "VecDeque",
+            Runtime::LinkedList => "LinkedList",
             Runtime::ExitCode => "ExitCode",
             Runtime::Alignment => "Alignment",
             Runtime::ManuallyDrop => "ManuallyDrop",

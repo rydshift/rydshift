@@ -247,6 +247,7 @@ pub(crate) enum Runtime {
     Vec,
     VecRangeAccess,
     VecDeque,
+    LinkedList,
     Windows,
     Chunks,
     Cell,

@@ -230,6 +230,10 @@ impl SwiftCodegen<'_> {
             // A deque's iterator writes what each of its slices' iterators has left; a heap's and
             // the owning ones write their elements as a slice's and a vector's do.
             StdIterator::Borrowing(Lender::VecDeque) => elements("DequeIterDebug"),
+            // A list's iterators write what they have left as a list, the borrowing ones then how
+            // much.
+            StdIterator::Borrowing(Lender::LinkedList) => elements("ListIterDebug"),
+            StdIterator::Owning(Owner::LinkedList) => elements("ListIntoIterDebug"),
             StdIterator::Borrowing(Lender::BinaryHeap) => elements("SliceIterDebug"),
             StdIterator::Owning(Owner::VecDeque | Owner::BinaryHeap) => elements("VecIntoIterDebug"),
             StdIterator::Borrowing(Lender::HashSet) => listed("ListedDebug"),
@@ -281,6 +285,7 @@ impl SwiftCodegen<'_> {
             StdIterator::Borrowing(Lender::OptionMut) => lent_elements("OptionIterMutDebug"),
             StdIterator::Borrowing(Lender::ResultMut) => lent_elements("ResultIterMutDebug"),
             StdIterator::Borrowing(Lender::VecDequeMut) => lent_elements("DequeIterMutDebug"),
+            StdIterator::Borrowing(Lender::LinkedListMut) => lent_elements("ListIterMutDebug"),
             StdIterator::Borrowing(Lender::MapValuesMut) => Some(runtime_named(
                 "ListedDebug",
                 vec![item.clone(), self.lent_debug(arguments.first(), proof, 0, span)?],

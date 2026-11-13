@@ -296,6 +296,7 @@ impl Untranslated {
             | StdType::BTreeMap
             | StdType::BTreeSet
             | StdType::VecDeque
+            | StdType::LinkedList
             | StdType::BinaryHeap
             | StdType::Reverse
             | StdType::AssertUnwindSafe

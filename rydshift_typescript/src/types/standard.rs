@@ -348,6 +348,9 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::VecDeque, arguments) => {
                 self.wrapper_type(RuntimeType::VecDeque, arguments)
             }
+            Type::Std(StdType::LinkedList, arguments) => {
+                self.wrapper_type(RuntimeType::LinkedList, arguments)
+            }
             Type::Std(StdType::BinaryHeap, arguments) => {
                 self.wrapper_type(RuntimeType::BinaryHeap, arguments)
             }

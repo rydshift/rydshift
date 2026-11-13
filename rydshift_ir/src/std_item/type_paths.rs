@@ -165,6 +165,9 @@ impl StdType {
             "std::collections::VecDeque" | "alloc::collections::vec_deque::VecDeque" => {
                 Self::VecDeque
             }
+            "std::collections::LinkedList" | "alloc::collections::linked_list::LinkedList" => {
+                Self::LinkedList
+            }
             "std::collections::BinaryHeap" | "alloc::collections::binary_heap::BinaryHeap" => {
                 Self::BinaryHeap
             }

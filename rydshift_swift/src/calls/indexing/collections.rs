@@ -1,5 +1,7 @@
 //! An index of a collection: a map's by its key, borrowed or owned, a deque's by its position.
 
+use crate::body::Lowering;
+use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::collection::CollectionKind;
@@ -7,8 +9,6 @@ use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
-use crate::body::Lowering;
-use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
     /// `Index` of a deque at a position, or of a map at a key, which there must be.
@@ -24,8 +24,11 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match kind {
             CollectionKind::VecDeque | CollectionKind::HashMap | CollectionKind::BTreeMap => {}
-            // A set and a heap have no `Index`.
-            CollectionKind::HashSet | CollectionKind::BTreeSet | CollectionKind::BinaryHeap => {
+            // A set, a heap and a list have no `Index`.
+            CollectionKind::HashSet
+            | CollectionKind::BTreeSet
+            | CollectionKind::BinaryHeap
+            | CollectionKind::LinkedList => {
                 self.module
                     .error(span, "rydshift: an index of a collection that has none");
                 return None;
@@ -71,7 +74,8 @@ impl<'ir> Lowering<'ir, '_> {
             CollectionKind::VecDeque
             | CollectionKind::HashSet
             | CollectionKind::BTreeSet
-            | CollectionKind::BinaryHeap => key,
+            | CollectionKind::BinaryHeap
+            | CollectionKind::LinkedList => key,
         };
         Some(
             collection

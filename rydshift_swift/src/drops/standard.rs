@@ -102,7 +102,8 @@ enum Held {
 impl Held {
     fn of(std_type: StdType) -> Held {
         match std_type {
-            StdType::Vec => Held::Elements,
+            // A list's elements, front to back, as its drop pops them.
+            StdType::Vec | StdType::LinkedList => Held::Elements,
             StdType::VecDeque => Held::Ring,
             StdType::BinaryHeap => Held::Heap,
             StdType::BTreeMap | StdType::BTreeSet => Held::Tree,

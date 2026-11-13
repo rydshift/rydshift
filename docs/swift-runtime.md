@@ -92,7 +92,8 @@ each method that drops what the map
 holds is handed the `EntryDrops` of its keys and values, and its drain is a `TableDrain`, whose
 drop drops what it still holds until one panics, leaving the table no buckets, as hashbrown's
 `RawDrain` does; a `VecDeque` is a ring and orders its elements lexicographically from front to
-back. Its `make_contiguous` rewrites the ring front to back and lends that storage as a
+back; a `LinkedList` is nodes linked both ways, which drops front to back and clones into the
+nodes it has (`collections/linked-list/`). Its `make_contiguous` rewrites the ring front to back and lends that storage as a
 `MutSlice`, so writes through the result remain writes to the deque; its
 sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
 and slice binary search and partition point preserve Rust's probe sequence; slice `fill`

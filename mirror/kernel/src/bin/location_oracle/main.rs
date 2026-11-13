@@ -7,6 +7,7 @@
     fmt_helpers_for_derive,
     fn_traits,
     iter_advance_by,
+    linked_list_remove,
     stmt_expr_attributes,
     unboxed_closures
 )]

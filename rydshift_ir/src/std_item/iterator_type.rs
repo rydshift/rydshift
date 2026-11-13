@@ -100,6 +100,7 @@ pub enum Owner {
     BinaryHeap,
     BTreeSet,
     HashSet,
+    LinkedList,
 }
 
 /// What lends its elements to a borrowing iterator.
@@ -126,6 +127,9 @@ pub enum Lender {
     MapMut,
     MapValuesMut,
     BTreeMapRangeMut,
+    /// What a list lends, and lends mutably.
+    LinkedList,
+    LinkedListMut,
 }
 
 /// What a part an iterator's `Clone` clones is.
@@ -180,9 +184,11 @@ impl StdIterator {
             "core::result::IntoIter" => Self::Owning(Owner::Result),
             "alloc::collections::vec_deque::into_iter::IntoIter" => Self::Owning(Owner::VecDeque),
             "alloc::collections::binary_heap::IntoIter" => Self::Owning(Owner::BinaryHeap),
+            "alloc::collections::linked_list::IntoIter" => Self::Owning(Owner::LinkedList),
             "core::result::Iter" => Self::Borrowing(Lender::Result),
             "alloc::collections::vec_deque::iter::Iter" => Self::Borrowing(Lender::VecDeque),
             "alloc::collections::binary_heap::Iter" => Self::Borrowing(Lender::BinaryHeap),
+            "alloc::collections::linked_list::Iter" => Self::Borrowing(Lender::LinkedList),
             "alloc::collections::btree::set::Iter" => Self::Borrowing(Lender::BTreeSet),
             "std::collections::hash::set::Iter" => Self::Borrowing(Lender::HashSet),
             "std::collections::hash::map::Drain" | "std::collections::hash::set::Drain" => {
@@ -235,6 +241,7 @@ impl StdIterator {
             "core::option::IterMut" => Self::Borrowing(Lender::OptionMut),
             "core::result::IterMut" => Self::Borrowing(Lender::ResultMut),
             "alloc::collections::vec_deque::iter_mut::IterMut" => Self::Borrowing(Lender::VecDequeMut),
+            "alloc::collections::linked_list::IterMut" => Self::Borrowing(Lender::LinkedListMut),
             "alloc::collections::btree::map::IterMut" | "std::collections::hash::map::IterMut" => {
                 Self::Borrowing(Lender::MapMut)
             }

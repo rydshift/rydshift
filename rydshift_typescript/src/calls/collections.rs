@@ -38,9 +38,9 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionKind::HashSet | CollectionKind::BTreeSet => parts
                 .first()
                 .and_then(|element| self.drop_function(element)),
-            // A heap drops what it holds when a comparison panics while it is built, and a heap
-            // or a deque what it gathered when the iterator panics.
-            CollectionKind::BinaryHeap | CollectionKind::VecDeque => parts
+            // A heap drops what it holds when a comparison panics while it is built, and a heap,
+            // a deque or a list what it gathered when the iterator panics.
+            CollectionKind::BinaryHeap | CollectionKind::VecDeque | CollectionKind::LinkedList => parts
                 .first()
                 .and_then(|element| self.drop_function(element)),
         }
@@ -59,7 +59,8 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionKind::HashSet
             | CollectionKind::BTreeSet
             | CollectionKind::VecDeque
-            | CollectionKind::BinaryHeap => parts
+            | CollectionKind::BinaryHeap
+            | CollectionKind::LinkedList => parts
                 .first()
                 .and_then(|element| self.drop_function(element)),
         }
@@ -80,6 +81,8 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionKind::HashMap | CollectionKind::HashSet => {
                 "rydshift: a hash map built without the layout it grows by"
             }
+            // A list has no room to grow.
+            CollectionKind::LinkedList => return Vec::new(),
             // A deque or a heap grows by the layout of its elements where the call hands one.
             CollectionKind::VecDeque | CollectionKind::BinaryHeap => {
                 return vec![
@@ -138,8 +141,8 @@ impl<'a> TsCodegen<'_, 'a> {
             values.extend(self.trait_record(bound, span));
         }
         values.extend(self.built_layout(kind, layouts, span));
-        // A deque made from a vector or an array drops nothing.
-        if kind != CollectionKind::VecDeque {
+        // A deque made from a vector or an array, and a list from an array, drop nothing.
+        if !matches!(kind, CollectionKind::VecDeque | CollectionKind::LinkedList) {
             values.extend(self.replaced_glue(kind, output));
         }
         self.js.call(
@@ -173,6 +176,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     CollectionKind::BTreeSet => IterMethod::CollectBTreeSet,
                     CollectionKind::VecDeque => IterMethod::CollectVecDeque,
                     CollectionKind::BinaryHeap => IterMethod::CollectBinaryHeap,
+                    CollectionKind::LinkedList => IterMethod::CollectLinkedList,
                 };
                 let records: Vec<_> = collection_proofs(function, impls)
                     .into_iter()
@@ -444,6 +448,7 @@ pub(crate) fn collection_namespace(kind: CollectionKind) -> RuntimeValue {
         CollectionKind::BTreeSet => RuntimeValue::BTreeSet,
         CollectionKind::VecDeque => RuntimeValue::VecDeque,
         CollectionKind::BinaryHeap => RuntimeValue::BinaryHeap,
+        CollectionKind::LinkedList => RuntimeValue::LinkedList,
     }
 }
 
@@ -457,11 +462,13 @@ fn fallible_collect(kind: CollectionKind, option: bool) -> IterMethod {
         (CollectionKind::BTreeSet, true) => IterMethod::CollectOptionBTreeSet,
         (CollectionKind::VecDeque, true) => IterMethod::CollectOptionVecDeque,
         (CollectionKind::BinaryHeap, true) => IterMethod::CollectOptionBinaryHeap,
+        (CollectionKind::LinkedList, true) => IterMethod::CollectOptionLinkedList,
         (CollectionKind::HashMap, false) => IterMethod::CollectResultHashMap,
         (CollectionKind::HashSet, false) => IterMethod::CollectResultHashSet,
         (CollectionKind::BTreeMap, false) => IterMethod::CollectResultBTreeMap,
         (CollectionKind::BTreeSet, false) => IterMethod::CollectResultBTreeSet,
         (CollectionKind::VecDeque, false) => IterMethod::CollectResultVecDeque,
         (CollectionKind::BinaryHeap, false) => IterMethod::CollectResultBinaryHeap,
+        (CollectionKind::LinkedList, false) => IterMethod::CollectResultLinkedList,
     }
 }

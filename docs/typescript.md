@@ -289,6 +289,10 @@ trait-object operations read. Rust's `Layout` is the memory-only `RustLayout`; `
 adds the traits, name and identity used when generated collections operate on an element type.
 `Location` debug output names its three fields `file`, `line` and `column`, as the pinned
 standard library does.
+A `LinkedList` is nodes linked both ways, so its ends and `append` take no walk and `split_off`
+walks from the nearer end; its iterators snapshot what they lend, it compares, hashes and clones
+as Rust's does element by element front to back, and it drops front to back, going on where an
+element's drop panics (`collections/linked-list/`).
 A vector, a deque and a heap keep `RawVec`'s cap beside the array that holds their elements,
 grown as Rust's grows it by the layout of the elements, which the call that makes one hands
 (`vec/capacity.ts`): a push that fills it doubles it, `reserve`, `extend` and `collect` reserve

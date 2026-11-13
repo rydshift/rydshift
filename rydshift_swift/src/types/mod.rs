@@ -119,6 +119,7 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
                 | StdType::HashMap
                 | StdType::HashSet
                 | StdType::VecDeque
+                | StdType::LinkedList
                 | StdType::BTreeMap
                 | StdType::BTreeSet
                 | StdType::BinaryHeap
@@ -317,6 +318,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::BTreeMap
         | StdType::BTreeSet
         | StdType::VecDeque
+        | StdType::LinkedList
         | StdType::BinaryHeap
         | StdType::PeekMut
         | StdType::Reverse
@@ -430,6 +432,7 @@ pub(crate) fn replaceable(ty: &Type) -> bool {
                 | StdType::HashMap
                 | StdType::HashSet
                 | StdType::VecDeque
+                | StdType::LinkedList
                 | StdType::BTreeMap
                 | StdType::BTreeSet
                 | StdType::BinaryHeap

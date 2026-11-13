@@ -178,6 +178,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let element = arguments.first();
         match message {
             Message::VecDeque => member(IslandMember::VecDeque, vec![part(0)]),
+            Message::LinkedList => member(IslandMember::LinkedList, vec![part(0)]),
             Message::BinaryHeap => member(
                 IslandMember::BinaryHeap,
                 vec![part(0), record(StdTrait::PartialOrd, 0)],

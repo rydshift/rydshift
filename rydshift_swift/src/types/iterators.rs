@@ -32,7 +32,7 @@ impl SwiftCodegen<'_> {
         let source = || self.swift_type(arguments.get(1)?, span);
         let one = |runtime: Runtime| Some(runtime.ty(vec![item.clone()]));
         match kind {
-            StdIterator::Owning(Owner::Vec | Owner::Array | Owner::Option)
+            StdIterator::Owning(Owner::Vec | Owner::Array | Owner::Option | Owner::LinkedList)
             | StdIterator::Once
             | StdIterator::Empty => one(Runtime::Elements),
             StdIterator::Map => Some(Runtime::MapIter.ty(vec![source()?, item])),

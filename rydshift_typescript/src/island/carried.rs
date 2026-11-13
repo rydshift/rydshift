@@ -30,6 +30,7 @@ pub(super) enum Shared {
 #[derive(PartialEq, Eq)]
 pub(super) enum Message {
     VecDeque,
+    LinkedList,
     BinaryHeap,
     HashSet,
     BTreeMap,
@@ -136,6 +137,7 @@ pub(super) fn carried(standard: StdType) -> Carried {
         StdType::Result | StdType::ControlFlow => Carried::Shared(Shared::Result),
         StdType::HashMap => Carried::Shared(Shared::HashMap),
         StdType::VecDeque => Carried::Message(Message::VecDeque),
+        StdType::LinkedList => Carried::Message(Message::LinkedList),
         StdType::BinaryHeap => Carried::Message(Message::BinaryHeap),
         StdType::HashSet => Carried::Message(Message::HashSet),
         StdType::BTreeMap => Carried::Message(Message::BTreeMap),

@@ -73,6 +73,7 @@ export {
 	union as btreeSetUnion,
 } from "../../collections/btree-set/debug.ts";
 export { debugDequeIter as dequeIter, debugDequeIterMut as dequeIterMut } from "../../collections/vec-deque/iter.ts";
+export { debugListIter as listIter, debugListIterMut as listIterMut } from "../../collections/linked-list/records.ts";
 export { DebugEscapeDebug as charEscapeDebug } from "../../char/char.ts";
 export { debugStrPieces as strPieces } from "../../str/pieces.ts";
 export {

@@ -123,6 +123,7 @@ impl CollectionCall {
             "alloc::collections::btree::set::BTreeSet" => CollectionKind::BTreeSet,
             "alloc::collections::vec_deque::VecDeque" => CollectionKind::VecDeque,
             "alloc::collections::binary_heap::BinaryHeap" => CollectionKind::BinaryHeap,
+            "alloc::collections::linked_list::LinkedList" => CollectionKind::LinkedList,
             _ => return None,
         };
         let operation = CollectionOperation::parse(operation)?;
@@ -144,8 +145,14 @@ impl CollectionCall {
         {
             return None;
         }
-        // Only a deque has these, and a tree map besides lends a range mutably.
-        if operation.of_deques() && kind != CollectionKind::VecDeque {
+        // A list has only the operations of its own ends, its nodes and its elements.
+        let list = kind == CollectionKind::LinkedList;
+        if list && !operation.of_lists() {
+            return None;
+        }
+        // Only a deque has these, but for those of its ends a list has too, and a tree map besides
+        // lends a range mutably.
+        if operation.of_deques() && kind != CollectionKind::VecDeque && !list {
             return None;
         }
         if operation == CollectionOperation::RangeMut
@@ -163,7 +170,9 @@ impl CollectionCall {
             | CollectionKind::HashSet
             | CollectionKind::BTreeMap
             | CollectionKind::BTreeSet => true,
-            CollectionKind::VecDeque | CollectionKind::BinaryHeap => false,
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap | CollectionKind::LinkedList => {
+                false
+            }
         }
     }
 
@@ -331,6 +340,35 @@ impl CollectionOperation {
                 | Self::PartitionPoint
                 | Self::PopFrontIf
                 | Self::PopBackIf
+        )
+    }
+
+    /// Whether it is an operation a list has.
+    const fn of_lists(self) -> bool {
+        matches!(
+            self,
+            Self::New
+                | Self::Len
+                | Self::IsEmpty
+                | Self::Clear
+                | Self::Contains
+                | Self::Front
+                | Self::Back
+                | Self::FrontMut
+                | Self::BackMut
+                | Self::PushFront
+                | Self::PushBack
+                | Self::PopFront
+                | Self::PopBack
+                | Self::Append
+                | Self::SplitOff
+                | Self::Iter
+                | Self::IterMut
+                | Self::Extend
+                | Self::From
+                | Self::Retain
+                | Self::RetainMut
+                | Self::Remove
         )
     }
 

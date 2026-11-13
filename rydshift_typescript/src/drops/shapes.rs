@@ -75,9 +75,11 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         StdType::Poll | StdType::Bound | StdType::Cow => StdDrop::Tagged,
         StdType::Option => StdDrop::Payload,
         StdType::Result | StdType::ControlFlow => StdDrop::OkOrError,
-        StdType::Vec | StdType::VecDeque | StdType::BTreeSet | StdType::BinaryHeap => {
-            StdDrop::Elements
-        }
+        StdType::Vec
+        | StdType::VecDeque
+        | StdType::BTreeSet
+        | StdType::BinaryHeap
+        | StdType::LinkedList => StdDrop::Elements,
         StdType::BTreeMap => StdDrop::Entries,
         StdType::HashMap | StdType::HashSet => StdDrop::Table,
         StdType::Cell => StdDrop::Cell,

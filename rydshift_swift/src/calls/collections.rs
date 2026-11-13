@@ -82,6 +82,9 @@ impl<'ir> Lowering<'ir, '_> {
             CollectionKind::VecDeque => {
                 self.deque_method(method.operation, call, arguments, output, span, out)
             }
+            CollectionKind::LinkedList => {
+                self.list_method(method.operation, call, arguments, output, span, out)
+            }
             CollectionKind::BTreeMap | CollectionKind::BTreeSet | CollectionKind::BinaryHeap => {
                 self.ordered_method(method, call, arguments, output, span, out)
             }
@@ -131,6 +134,9 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Some(CollectionKind::VecDeque) => {
                 self.deque_function(function, call, arguments, output, span, out)
+            }
+            Some(CollectionKind::LinkedList) => {
+                self.list_function(function, call, arguments, output, span, out)
             }
             Some(
                 CollectionKind::BTreeMap | CollectionKind::BTreeSet | CollectionKind::BinaryHeap,
@@ -313,6 +319,14 @@ impl<'ir> Lowering<'ir, '_> {
             }
             CollectionKind::VecDeque => {
                 ("gathered", vec![iterator, self.vec_growth(layouts, span)?])
+            }
+            // A list drops what it gathered where the iterator panics, front to back.
+            CollectionKind::LinkedList => {
+                let mut handed = vec![iterator];
+                if let Some(element) = collection_parts(output).first() {
+                    handed.extend(self.glue_drop(element, span)?);
+                }
+                ("gathered", handed)
             }
             // A heap drops what it gathered where a comparison panics as it is built.
             CollectionKind::BinaryHeap => {

@@ -27,7 +27,9 @@ impl StdIterator {
                 | Lender::VecDequeMut
                 | Lender::MapMut
                 | Lender::MapValuesMut
-                | Lender::BTreeMapRangeMut,
+                | Lender::BTreeMapRangeMut
+                | Lender::LinkedList
+                | Lender::LinkedListMut,
             )
             | Self::Chain
             | Self::Cloned

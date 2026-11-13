@@ -187,7 +187,9 @@ impl<'ir> Lowering<'ir, '_> {
                     Borrow::Mutable => {
                         let changed = match kind {
                             CollectionKind::HashMap | CollectionKind::BTreeMap => arguments.get(1),
-                            CollectionKind::VecDeque => arguments.first(),
+                            CollectionKind::VecDeque | CollectionKind::LinkedList => {
+                                arguments.first()
+                            }
                             CollectionKind::HashSet
                             | CollectionKind::BTreeSet
                             | CollectionKind::BinaryHeap => None,

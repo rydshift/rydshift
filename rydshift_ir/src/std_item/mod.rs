@@ -224,6 +224,8 @@ pub enum StdType {
     BTreeSet,
     VecDeque,
     BinaryHeap,
+    /// `collections::LinkedList<T>`, nodes linked both ways.
+    LinkedList,
     /// `binary_heap::PeekMut<T>`, the guard of a mutable borrow of a heap's greatest element,
     /// which sifts it down as it drops where it was lent mutably.
     PeekMut,

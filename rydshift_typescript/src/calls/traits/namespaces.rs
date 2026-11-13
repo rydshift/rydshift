@@ -19,6 +19,7 @@ pub(super) fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         StdType::BTreeMap => RuntimeValue::BTreeMap,
         StdType::BTreeSet => RuntimeValue::BTreeSet,
         StdType::VecDeque => RuntimeValue::VecDeque,
+        StdType::LinkedList => RuntimeValue::LinkedList,
         StdType::BinaryHeap => RuntimeValue::BinaryHeap,
         StdType::Range => RuntimeValue::Range,
         StdType::RangeInclusive => RuntimeValue::RangeInclusive,

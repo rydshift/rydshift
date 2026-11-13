@@ -26,6 +26,7 @@ mod joins;
 mod layout;
 mod lending;
 mod library;
+mod lists;
 mod map_halves;
 mod mem;
 pub(crate) mod net;

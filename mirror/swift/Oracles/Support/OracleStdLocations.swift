@@ -53,7 +53,11 @@ public func oracleStdLocationsTable() -> StdLocations {
             vecDequeSwapFirst: oraclePanicLocation,
             vecDequeSwapSecond: oraclePanicLocation,
             vecDequeInsert: oraclePanicLocation,
-            vecDequeSliceRanges: oraclePanicLocation),
+            vecDequeSliceRanges: oraclePanicLocation,
+            linkedListContainsElement: oraclePanicLocation,
+            linkedListCloneFromElement: oraclePanicLocation,
+            linkedListSplitOff: oraclePanicLocation,
+            linkedListRemove: oraclePanicLocation),
         slices: SlicesLocations(
             repeatCapacityOverflow: oraclePanicLocation,
             sortOrderViolation: oraclePanicLocation,

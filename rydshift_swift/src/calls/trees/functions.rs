@@ -81,7 +81,8 @@ impl<'ir> Lowering<'ir, '_> {
                         | CollectionKind::BTreeSet
                         | CollectionKind::HashMap
                         | CollectionKind::HashSet
-                        | CollectionKind::VecDeque,
+                        | CollectionKind::VecDeque
+                        | CollectionKind::LinkedList,
                         Some(_) | None,
                     ) => given_up,
                 }

@@ -13,6 +13,7 @@ import type { Group } from "../collections/hash-map/raw/group.ts";
 import { readStore, writeStore } from "../collections/hash-map/store/copy.ts";
 import { HashSet } from "../collections/hash-set/hash-set.ts";
 import { elements, ringOf, type VecDeque, zeroSized } from "../collections/vec-deque/vec-deque.ts";
+import { LinkedList, pushBack as pushBackLinkedList } from "../collections/linked-list/linked-list.ts";
 import { bufferOf, made } from "../vec/capacity.ts";
 import { Cell, RefCell } from "../cell/cell.ts";
 import { fromOnce, type Kind, newOnce, OnceCell } from "../cell/once.ts";
@@ -111,6 +112,22 @@ export function vecDeque<T>(element: Wire<T>): Wire<VecDeque<T>> {
         return deque;
       }
       return ringOf(held, Number(head), bufferOf(held));
+    },
+  };
+}
+
+/** A `LinkedList<T>`: its length, then its elements front to back. */
+export function linkedList<T>(element: Wire<T>): Wire<LinkedList<T>> {
+  return {
+    encode(writer, list) {
+      writeLength(writer, list.len);
+      for (const value of list) element.encode(writer, value);
+    },
+    decode(reader) {
+      const list = new LinkedList<T>();
+      const length = readU32(reader);
+      for (let index = 0; index < length; index += 1) pushBackLinkedList(list, element.decode(reader));
+      return list;
     },
   };
 }

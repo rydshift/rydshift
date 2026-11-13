@@ -146,8 +146,9 @@ impl SwiftCodegen<'_> {
                     return absent();
                 }
             },
-            // A deque's clone drops the elements it cloned where a later clone panics.
-            Type::Std(StdType::VecDeque, arguments) => match witnessed {
+            // A deque's and a list's clone drop the elements they cloned where a later clone
+            // panics.
+            Type::Std(StdType::VecDeque | StdType::LinkedList, arguments) => match witnessed {
                 Witnessed::Clone => {
                     let Some(element) = arguments.first() else {
                         self.error(span, "rydshift: a collection without its parameters");
@@ -413,7 +414,8 @@ impl SwiftCodegen<'_> {
             }
             // The escapes of a `char`, of text and of bytes write what they have left.
             Type::Std(StdType::Iterated(kind), _)
-                if kind.display().is_some() && witnessed == Witnessed::Format(FmtTrait::Display) =>
+                if kind.display().is_some()
+                    && witnessed == Witnessed::Format(FmtTrait::Display) =>
             {
                 self.swift_type(ty, Some(span))?.member(name, Vec::new())
             }

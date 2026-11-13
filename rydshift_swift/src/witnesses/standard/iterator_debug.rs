@@ -285,10 +285,12 @@ impl SwiftCodegen<'_> {
             | StdIterator::Successors
             | StdIterator::FlatMap
             | StdIterator::Flatten
-            | StdIterator::Owning(Owner::Result | Owner::VecDeque | Owner::BinaryHeap)
+            | StdIterator::Owning(Owner::Result | Owner::VecDeque | Owner::BinaryHeap | Owner::LinkedList)
             | StdIterator::Borrowing(
                 Lender::Result
                 | Lender::VecDeque
+                | Lender::LinkedList
+                | Lender::LinkedListMut
                 | Lender::BinaryHeap
                 | Lender::BTreeSet
                 | Lender::HashSet

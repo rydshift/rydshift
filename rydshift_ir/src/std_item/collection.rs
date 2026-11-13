@@ -12,6 +12,7 @@ pub enum CollectionKind {
     BTreeSet,
     VecDeque,
     BinaryHeap,
+    LinkedList,
 }
 
 impl CollectionKind {
@@ -24,6 +25,7 @@ impl CollectionKind {
             Type::Std(StdType::BTreeSet, _) => Some(Self::BTreeSet),
             Type::Std(StdType::VecDeque, _) => Some(Self::VecDeque),
             Type::Std(StdType::BinaryHeap, _) => Some(Self::BinaryHeap),
+            Type::Std(StdType::LinkedList, _) => Some(Self::LinkedList),
             Type::Unit
             | Type::Never
             | Type::Bool

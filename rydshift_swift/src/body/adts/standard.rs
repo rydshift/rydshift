@@ -360,7 +360,8 @@ pub(in crate::body) fn entry_held(
         CollectionKind::HashSet
         | CollectionKind::BTreeSet
         | CollectionKind::VecDeque
-        | CollectionKind::BinaryHeap => return None,
+        | CollectionKind::BinaryHeap
+        | CollectionKind::LinkedList => return None,
     };
     Some(Type::Std(entry, arguments.to_vec()))
 }

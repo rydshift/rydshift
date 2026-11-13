@@ -112,6 +112,10 @@ impl SwiftCodegen<'_> {
                     .map(|payload| self.swift_type(payload, Some(span)))
                     .collect::<Option<_>>()?)
                 .member("Default", Vec::new()),
+            // An empty list, which has no room to grow.
+            Type::Std(StdType::LinkedList, _) => self
+                .swift_type(ty, Some(span))?
+                .member("Default", Vec::new()),
             // An empty vector or deque, made with the layout it grows by.
             Type::Std(StdType::Vec | StdType::VecDeque, _) => self
                 .swift_type(ty, Some(span))?
@@ -235,9 +239,11 @@ impl SwiftCodegen<'_> {
                 self.swift_type(ty, Some(span))?
                     .member("Default", vec![self.witness_type(held, span)?])
             }
-            Type::Std(StdType::IoEmpty | StdType::IoSink, _) => Runtime::Reading(Reading::UnitReaders)
-                .ty(vec![self.swift_type(ty, Some(span))?])
-                .member("Default", Vec::new()),
+            Type::Std(StdType::IoEmpty | StdType::IoSink, _) => {
+                Runtime::Reading(Reading::UnitReaders)
+                    .ty(vec![self.swift_type(ty, Some(span))?])
+                    .member("Default", Vec::new())
+            }
             // Each is represented by the value its parameter's default makes.
             Type::Std(StdType::ManuallyDrop | StdType::UnsafeCell | StdType::Pin, _) => {
                 let Some(held) = proof.nested.first() else {

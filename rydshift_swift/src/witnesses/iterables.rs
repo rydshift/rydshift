@@ -149,6 +149,10 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::VecDeque, _) => self
                 .swift_type(&proof.trait_ref.self_ty, Some(span))?
                 .member("FromIterator", vec![self.table_items_kind(proof, span)?]),
+            // A list drops what it gathered where the iterator panics.
+            Type::Std(StdType::LinkedList, parts) if let Some(element) = parts.first() => self
+                .swift_type(&proof.trait_ref.self_ty, Some(span))?
+                .member("FromIterator", vec![self.drop_glue_type(element, span)?]),
             Type::Std(StdType::BinaryHeap, parts) if let Some(element) = parts.first() => self
                 .swift_type(&proof.trait_ref.self_ty, Some(span))?
                 .member(

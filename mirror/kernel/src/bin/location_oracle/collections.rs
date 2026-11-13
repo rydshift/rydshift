@@ -1,6 +1,6 @@
 use std::cell::Cell;
 use std::cmp::Ordering;
-use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, LinkedList, VecDeque};
 use std::hash::{BuildHasher, Hash, Hasher, RandomState};
 use std::io;
 use std::ops::Bound;
@@ -24,6 +24,21 @@ impl Clone for OracleValue {
     fn clone(&self) -> Self {
         trip(self.0);
         Self(self.0)
+    }
+}
+
+/// A value whose `clone_from` is its own and tracks its caller, which trips.
+struct CloneFromValue(u8);
+
+impl Clone for CloneFromValue {
+    fn clone(&self) -> Self {
+        Self(self.0)
+    }
+
+    #[track_caller]
+    fn clone_from(&mut self, source: &Self) {
+        trip(source.0);
+        self.0 = source.0;
     }
 }
 
@@ -153,6 +168,10 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "hashMapCloneState" => Some("collections.hashMapCloneState"),
         "hashMapCloneEntry" => Some("collections.hashMapCloneEntry"),
         "vecDequeContainsElement" => Some("collections.vecDequeContainsElement"),
+        "linkedListContainsElement" => Some("collections.linkedListContainsElement"),
+        "linkedListCloneFromElement" => Some("collections.linkedListCloneFromElement"),
+        "linkedListSplitOff" => Some("collections.linkedListSplitOff"),
+        "linkedListRemove" => Some("collections.linkedListRemove"),
         "vecDequeEqSlice" => Some("collections.vecDequeEqSlice"),
         "clonedIteratorElement" => Some("collections.clonedIteratorElement"),
         "vecExtendWithClone" => Some("collections.vecExtendWithClone"),
@@ -298,6 +317,25 @@ pub(super) fn record() -> io::Result<()> {
         panicking(1, || {
             let _contains = deque.contains(&OracleValue(1));
         });
+    })?;
+    super::record_caught("linkedListContainsElement", || {
+        let list = LinkedList::from([OracleValue(1)]);
+        panicking(1, || {
+            let _contains = list.contains(&OracleValue(1));
+        });
+    })?;
+    super::record_caught("linkedListCloneFromElement", || {
+        let mut target = LinkedList::from([CloneFromValue(0)]);
+        let source = LinkedList::from([CloneFromValue(1)]);
+        panicking(1, || target.clone_from(&source));
+    })?;
+    super::record_caught("linkedListSplitOff", || {
+        let mut list = LinkedList::from([0_u8]);
+        let _split = list.split_off(std::hint::black_box(2));
+    })?;
+    super::record_caught("linkedListRemove", || {
+        let mut list = LinkedList::from([0_u8]);
+        let _removed = list.remove(std::hint::black_box(1));
     })?;
     super::record_caught("vecDequeEqSlice", || {
         let left = VecDeque::from([OracleValue(1)]);

@@ -26,7 +26,9 @@ impl Lowering<'_, '_> {
             CollectionKind::BTreeMap | CollectionKind::BTreeSet => {
                 return Some(given_up.call(Vec::new()));
             }
-            CollectionKind::VecDeque | CollectionKind::BinaryHeap => (parts.first().cloned(), None),
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap | CollectionKind::LinkedList => {
+                (parts.first().cloned(), None)
+            }
             CollectionKind::HashSet => (parts.first().cloned(), parts.get(1)),
             CollectionKind::HashMap => (
                 parts.get(..2).map(|entry| Type::Tuple(entry.to_vec())),

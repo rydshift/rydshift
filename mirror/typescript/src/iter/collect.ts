@@ -8,6 +8,7 @@ import { BTreeSet, from as fromBTreeSet } from "../collections/btree-set/btree-s
 import type { EntryDrops } from "../collections/entry-drops.ts";
 import { VecDeque, from as fromVecDeque } from "../collections/vec-deque/vec-deque.ts";
 import { BinaryHeap, from as fromBinaryHeap } from "../collections/binary-heap/binary-heap.ts";
+import { dropLinkedList, from as fromLinkedList, LinkedList, newLinkedList, pushBack as pushBackLinkedList } from "../collections/linked-list/linked-list.ts";
 import type { Default, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import type { RustLayout } from "../slice/sort/rust-layout.ts";
@@ -190,6 +191,19 @@ export function collectVecDeque<T>(self: Iter<T>, layout?: SortLayout, dropValue
   return fromVecDeque(self, layout, dropValue);
 }
 
+/** `LinkedList::from_iter`: each value pushed at the back of a new list by the iterator's own
+ * `fold`; where the iterator panics, what was gathered is dropped front to back. */
+export function collectLinkedList<T>(self: Iter<T>, dropValue?: (value: T) => void): LinkedList<T> {
+  const list = newLinkedList<T>();
+  try {
+    self.fold(undefined, (_gathered: undefined, value: T) => pushBackLinkedList(list, value));
+  } catch (error) {
+    unwinding(error, () => dropLinkedList(list, dropValue));
+    throw error;
+  }
+  return list;
+}
+
 /** `BinaryHeap::from` of what a vector collects. */
 export function collectBinaryHeap<T>(self: Iter<T>, order: PartialOrd<T>, layout?: SortLayout, dropValue?: (value: T) => void): BinaryHeap<T> {
   return fromBinaryHeap(collectVec(self, dropValue, layout), order, layout, dropValue);
@@ -338,6 +352,10 @@ export function collectOptionVecDeque<T>(self: Iter<Option<T>>, layout?: SortLay
   return gatheredOption(collectFallible(self, optionStep, gatheringFromVec(gatheringVec(self.inPlace, layout, dropValue), (values) => fromVecDeque(values, layout, dropValue)), dropValues(dropValue)));
 }
 
+export function collectOptionLinkedList<T>(self: Iter<Option<T>>, dropValue?: (value: T) => void): Option<LinkedList<T>> {
+  return gatheredOption(collectFallible(self, optionStep, gathering((values: T[]) => fromLinkedList(values), dropValue), dropValues(dropValue)));
+}
+
 export function collectOptionBinaryHeap<T>(self: Iter<Option<T>>, order: PartialOrd<T>, layout?: SortLayout, dropValue?: (value: T) => void): Option<BinaryHeap<T>> {
   return gatheredOption(collectFallible(self, optionStep, gatheringFromVec(gatheringVec(self.inPlace, layout, dropValue), (values) => fromBinaryHeap(values, order, layout, dropValue)), dropValues(dropValue)));
 }
@@ -377,6 +395,10 @@ export function collectResultBTreeSet<T, E>(self: Iter<Result<T, E>>, ord: Ord<T
 
 export function collectResultVecDeque<T, E>(self: Iter<Result<T, E>>, layout?: SortLayout, dropValue?: (value: T) => void): Result<VecDeque<T>, E> {
   return gatheredResult(collectFallible(self, resultStep<T, E>, gatheringFromVec(gatheringVec(self.inPlace, layout, dropValue), (values) => fromVecDeque(values, layout, dropValue)), dropValues(dropValue)));
+}
+
+export function collectResultLinkedList<T, E>(self: Iter<Result<T, E>>, dropValue?: (value: T) => void): Result<LinkedList<T>, E> {
+  return gatheredResult(collectFallible(self, resultStep<T, E>, gathering((values: T[]) => fromLinkedList(values), dropValue), dropValues(dropValue)));
 }
 
 export function collectResultBinaryHeap<T, E>(self: Iter<Result<T, E>>, order: PartialOrd<T>, layout?: SortLayout, dropValue?: (value: T) => void): Result<BinaryHeap<T>, E> {

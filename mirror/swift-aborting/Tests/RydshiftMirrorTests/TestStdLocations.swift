@@ -51,7 +51,11 @@ func testStdLocationsTable() -> StdLocations {
             vecDequeSwapFirst: testPanicLocation,
             vecDequeSwapSecond: testPanicLocation,
             vecDequeInsert: testPanicLocation,
-            vecDequeSliceRanges: testPanicLocation),
+            vecDequeSliceRanges: testPanicLocation,
+            linkedListContainsElement: testPanicLocation,
+            linkedListCloneFromElement: testPanicLocation,
+            linkedListSplitOff: testPanicLocation,
+            linkedListRemove: testPanicLocation),
         slices: SlicesLocations(
             repeatCapacityOverflow: testPanicLocation,
             sortOrderViolation: testPanicLocation,

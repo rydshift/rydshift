@@ -48,5 +48,11 @@ sites! {
         VecDequeSwapSecond,
         VecDequeInsert,
         VecDequeSliceRanges,
+        /// `LinkedList::contains`'s comparison, `clone_from`'s of each element, and `split_off`'s
+        /// and `remove`'s assertions of their positions.
+        LinkedListContainsElement,
+        LinkedListCloneFromElement,
+        LinkedListSplitOff,
+        LinkedListRemove,
     }
 }

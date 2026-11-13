@@ -75,6 +75,7 @@ export {
 	collectBTreeMap,
 	collectBTreeSet,
 	collectVecDeque,
+	collectLinkedList,
 	collectBinaryHeap,
 	collectUnit,
 	collectOption,
@@ -85,6 +86,7 @@ export {
 	collectOptionBTreeMap,
 	collectOptionBTreeSet,
 	collectOptionVecDeque,
+	collectOptionLinkedList,
 	collectOptionUnit,
 	collectOptionBinaryHeap,
 	collectResult,
@@ -95,6 +97,7 @@ export {
 	collectResultBTreeMap,
 	collectResultBTreeSet,
 	collectResultVecDeque,
+	collectResultLinkedList,
 	collectResultUnit,
 	collectResultBinaryHeap,
 } from "../collect.ts";

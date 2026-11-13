@@ -22,7 +22,8 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionKind::BTreeMap
             | CollectionKind::BTreeSet
             | CollectionKind::VecDeque
-            | CollectionKind::BinaryHeap => return None,
+            | CollectionKind::BinaryHeap
+            | CollectionKind::LinkedList => return None,
         };
         let Type::Std(_, parts) = table.peel_references() else {
             return None;
@@ -54,7 +55,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | CollectionKind::HashSet
                 | CollectionKind::BTreeSet
                 | CollectionKind::VecDeque
-                | CollectionKind::BinaryHeap,
+                | CollectionKind::BinaryHeap
+                | CollectionKind::LinkedList,
                 _,
                 entries,
             ) => entries.into_iter().collect(),

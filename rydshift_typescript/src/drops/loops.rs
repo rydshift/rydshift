@@ -348,6 +348,9 @@ fn lent_items(ty: &Type) -> Option<(RuntimeValue, &Type)> {
         Type::Std(StdType::VecDeque, arguments) => {
             Some((RuntimeValue::VecDeque, arguments.first()?))
         }
+        Type::Std(StdType::LinkedList, arguments) => {
+            Some((RuntimeValue::LinkedList, arguments.first()?))
+        }
         Type::Std(StdType::BTreeMap, arguments) => {
             Some((RuntimeValue::BTreeMap, arguments.get(1)?))
         }
@@ -377,7 +380,11 @@ fn owned_items(ty: &Type) -> Option<OwnedItems> {
         Type::Array { element, .. } => (element.as_ref().clone(), true),
         Type::Std(StdType::Vec, arguments) => (arguments.first()?.clone(), true),
         Type::Std(
-            StdType::VecDeque | StdType::HashSet | StdType::BTreeSet | StdType::BinaryHeap,
+            StdType::VecDeque
+            | StdType::HashSet
+            | StdType::BTreeSet
+            | StdType::BinaryHeap
+            | StdType::LinkedList,
             arguments,
         ) => (arguments.first()?.clone(), false),
         Type::Std(StdType::HashMap | StdType::BTreeMap, arguments) => {

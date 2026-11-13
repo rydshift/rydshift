@@ -16,7 +16,10 @@ impl Ordered {
             CollectionKind::BTreeMap => Some(Self::Map),
             CollectionKind::BTreeSet => Some(Self::Set),
             CollectionKind::BinaryHeap => Some(Self::Heap),
-            CollectionKind::HashMap | CollectionKind::HashSet | CollectionKind::VecDeque => {
+            CollectionKind::HashMap
+            | CollectionKind::HashSet
+            | CollectionKind::VecDeque
+            | CollectionKind::LinkedList => {
                 lowering.module.error(
                     span,
                     "rydshift: an ordered collection's call of another collection",

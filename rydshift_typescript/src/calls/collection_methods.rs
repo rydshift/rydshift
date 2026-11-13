@@ -36,8 +36,11 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionKind::BTreeSet => RuntimeValue::BTreeSet,
             CollectionKind::VecDeque => RuntimeValue::VecDeque,
             CollectionKind::BinaryHeap => RuntimeValue::BinaryHeap,
+            CollectionKind::LinkedList => RuntimeValue::LinkedList,
         };
         let operation = call.operation;
+        // A list lends and compares its elements as a deque does.
+        let sequence = matches!(call.kind, CollectionKind::VecDeque | CollectionKind::LinkedList);
         let hash_table = matches!(call.kind, CollectionKind::HashMap | CollectionKind::HashSet);
         // A deque's and a heap's room follow `RawVec`'s growth by the layout of their elements,
         // which the call that makes one hands.
@@ -127,15 +130,14 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(ValueMember::Retain)
         } else if map && operation == CollectionOperation::RangeMut {
             Some(ValueMember::RangeMut)
-        } else if (map || call.kind == CollectionKind::VecDeque)
-            && operation == CollectionOperation::IterMut
+        } else if (map || sequence) && operation == CollectionOperation::IterMut
         {
             Some(ValueMember::IterMut)
         } else {
             None
         };
-        // A `&mut` of a deque's element that is an object is the element.
-        let deque_value_member = (call.kind == CollectionKind::VecDeque && direct_values)
+        // A `&mut` of a deque's or a list's element that is an object is the element.
+        let deque_value_member = (sequence && direct_values)
             .then(|| deque_object_member(operation))
             .flatten();
         let member = match (value_member, deque_value_member) {
@@ -215,7 +217,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // A deque compares by the record of its elements' `PartialEq`, clones by their `Clone`,
         // and searches by the `Ord` of what is sought or of each key, which it drops once
         // compared.
-        if call.kind == CollectionKind::VecDeque
+        if sequence
             && let Some(bound) = operation.deque_bound()
         {
             let Some(proof) = impls.first() else {
@@ -355,6 +357,17 @@ impl<'a> TsCodegen<'_, 'a> {
                             | CollectionOperation::ResizeWith
                     )
                 {
+                    values.extend(glue(first));
+                }
+            }
+            // A list drops what it clears or a predicate rejects, front to back.
+            CollectionKind::LinkedList => {
+                if matches!(
+                    operation,
+                    CollectionOperation::Clear
+                        | CollectionOperation::Retain
+                        | CollectionOperation::RetainMut
+                ) {
                     values.extend(glue(first));
                 }
             }

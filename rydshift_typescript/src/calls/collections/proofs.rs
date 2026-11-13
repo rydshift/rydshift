@@ -27,8 +27,8 @@ pub(super) fn collection_proofs(function: CollectionFunction, proofs: &[Proof]) 
         }
         CollectionFunction::From(CollectionKind::BinaryHeap)
         | CollectionFunction::Collect(CollectionKind::BinaryHeap) => &[StdTrait::PartialOrd],
-        CollectionFunction::From(CollectionKind::VecDeque)
-        | CollectionFunction::Collect(CollectionKind::VecDeque)
+        CollectionFunction::From(CollectionKind::VecDeque | CollectionKind::LinkedList)
+        | CollectionFunction::Collect(CollectionKind::VecDeque | CollectionKind::LinkedList)
         | CollectionFunction::CollectOption(_)
         | CollectionFunction::CollectResult(_)
         | CollectionFunction::IntoIter(_)

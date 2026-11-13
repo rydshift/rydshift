@@ -53,6 +53,10 @@ export const TEST_STD_LOCATIONS: StdLocations = {
 		vecDequeSwapSecond: TEST_LOCATION,
 		vecDequeInsert: TEST_LOCATION,
 		vecDequeSliceRanges: TEST_LOCATION,
+		linkedListContainsElement: TEST_LOCATION,
+		linkedListCloneFromElement: TEST_LOCATION,
+		linkedListSplitOff: TEST_LOCATION,
+		linkedListRemove: TEST_LOCATION,
 	},
 	slices: {
 		repeatCapacityOverflow: TEST_LOCATION,

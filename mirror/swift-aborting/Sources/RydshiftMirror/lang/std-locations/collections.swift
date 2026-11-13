@@ -48,6 +48,10 @@ public struct CollectionsLocations: Sendable {
     public let vecDequeSwapSecond: Location
     public let vecDequeInsert: Location
     public let vecDequeSliceRanges: Location
+    public let linkedListContainsElement: Location
+    public let linkedListCloneFromElement: Location
+    public let linkedListSplitOff: Location
+    public let linkedListRemove: Location
 
     public init(
         capacityOverflow: Location,
@@ -94,7 +98,11 @@ public struct CollectionsLocations: Sendable {
         vecDequeSwapFirst: Location,
         vecDequeSwapSecond: Location,
         vecDequeInsert: Location,
-        vecDequeSliceRanges: Location
+        vecDequeSliceRanges: Location,
+        linkedListContainsElement: Location,
+        linkedListCloneFromElement: Location,
+        linkedListSplitOff: Location,
+        linkedListRemove: Location
     ) {
         self.capacityOverflow = capacityOverflow
         self.hashTableCapacityOverflow = hashTableCapacityOverflow
@@ -141,5 +149,9 @@ public struct CollectionsLocations: Sendable {
         self.vecDequeSwapSecond = vecDequeSwapSecond
         self.vecDequeInsert = vecDequeInsert
         self.vecDequeSliceRanges = vecDequeSliceRanges
+        self.linkedListContainsElement = linkedListContainsElement
+        self.linkedListCloneFromElement = linkedListCloneFromElement
+        self.linkedListSplitOff = linkedListSplitOff
+        self.linkedListRemove = linkedListRemove
     }
 }

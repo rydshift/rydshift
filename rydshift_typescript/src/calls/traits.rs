@@ -327,6 +327,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             | StdType::BinaryHeap
                             | StdType::HashSet
                             | StdType::BTreeSet
+                            | StdType::LinkedList
                     )
                 {
                     records.extend(glue(arguments.first()));

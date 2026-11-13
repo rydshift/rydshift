@@ -275,6 +275,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::BTreeMap
                 | StdType::BTreeSet
                 | StdType::VecDeque
+                | StdType::LinkedList
                 | StdType::BinaryHeap
                 | StdType::Reverse
                 | StdType::AssertUnwindSafe
@@ -398,6 +399,8 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             StdIterator::Owning(Owner::Array) => (CloneFunction::RustArray, vec![item()]),
             StdIterator::Owning(Owner::VecDeque) => (CloneFunction::VecDequeArray, vec![item()]),
+            // A list's `IntoIter` is an array iterator of what it has left.
+            StdIterator::Owning(Owner::LinkedList) => (CloneFunction::Array, vec![item()]),
             StdIterator::Empty | StdIterator::Borrowing(_) | StdIterator::HashDrain => {
                 (CloneFunction::Array, vec![item()])
             }

@@ -86,7 +86,13 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::Empty
             | StdIterator::Once
             | StdIterator::Owning(
-                Owner::Vec | Owner::Array | Owner::Option | Owner::Result | Owner::VecDeque | Owner::BinaryHeap,
+                Owner::Vec
+                    | Owner::Array
+                    | Owner::Option
+                    | Owner::Result
+                    | Owner::VecDeque
+                    | Owner::BinaryHeap
+                    | Owner::LinkedList,
             )
             | StdIterator::Borrowing(_) => (RuntimeType::ArrayIter, vec![item]),
             StdIterator::HashDrain => (RuntimeType::HashDrain, vec![item]),

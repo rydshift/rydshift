@@ -142,6 +142,7 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                     | StdType::BTreeMap
                     | StdType::BTreeSet
                     | StdType::VecDeque
+                    | StdType::LinkedList
                     | StdType::BinaryHeap
                     | StdType::PeekMut
                     | StdType::AssertUnwindSafe

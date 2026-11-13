@@ -56,6 +56,8 @@ enum IterDebugRecord {
     StrPieces,
     StrEscapeDebug,
     DequeIter,
+    ListIter,
+    ListIterMut,
     DequeIterMut,
     OptionIterMut,
     ResultIterMut,
@@ -147,6 +149,8 @@ impl IterDebugRecord {
             Self::StrPieces => "strPieces",
             Self::StrEscapeDebug => "strEscapeDebug",
             Self::DequeIter => "dequeIter",
+            Self::ListIter => "listIter",
+            Self::ListIterMut => "listIterMut",
             Self::DequeIterMut => "dequeIterMut",
             Self::OptionIterMut => "optionIterMut",
             Self::ResultIterMut => "resultIterMut",
@@ -260,6 +264,12 @@ fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
             // A deque's iterator writes what each of its two slices' iterators has left; a heap's
             // its elements in the heap's order, as a slice's and a vector's write theirs.
             StdIterator::Borrowing(Lender::VecDeque) => (IterDebugRecord::DequeIter, FIRST),
+            // A list's iterators write what they have left as a list, and the borrowing ones how
+            // much.
+            StdIterator::Borrowing(Lender::LinkedList) | StdIterator::Owning(Owner::LinkedList) => {
+                (IterDebugRecord::ListIter, FIRST)
+            }
+            StdIterator::Borrowing(Lender::LinkedListMut) => (IterDebugRecord::ListIterMut, FIRST),
             StdIterator::Owning(Owner::VecDeque | Owner::BinaryHeap) => {
                 (IterDebugRecord::VecIntoIter, FIRST)
             }

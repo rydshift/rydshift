@@ -48,6 +48,10 @@ export interface CollectionsLocations {
 	readonly vecDequeSwapSecond: Location;
 	readonly vecDequeInsert: Location;
 	readonly vecDequeSliceRanges: Location;
+	readonly linkedListContainsElement: Location;
+	readonly linkedListCloneFromElement: Location;
+	readonly linkedListSplitOff: Location;
+	readonly linkedListRemove: Location;
 }
 
 /** The standard-library locations the slices runtime family reads. */

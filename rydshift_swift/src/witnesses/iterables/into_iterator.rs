@@ -153,6 +153,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::VecDeque, arguments) if let Some(element) = arguments.first() => {
                 (Runtime::VecDeque, element, false)
             }
+            Type::Std(StdType::LinkedList, arguments) if let Some(element) = arguments.first() => {
+                (Runtime::LinkedList, element, false)
+            }
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -201,6 +204,7 @@ impl SwiftCodegen<'_> {
             Type::Std(
                 StdType::Vec
                 | StdType::VecDeque
+                | StdType::LinkedList
                 | StdType::BinaryHeap
                 | StdType::BTreeSet
                 | StdType::HashSet
@@ -262,7 +266,11 @@ impl SwiftCodegen<'_> {
         let swift = |part: &Type| self.swift_type(part, Some(span));
         let namespace = match collection {
             Type::Std(
-                StdType::Vec | StdType::VecDeque | StdType::BTreeMap | StdType::HashMap,
+                StdType::Vec
+                | StdType::VecDeque
+                | StdType::LinkedList
+                | StdType::BTreeMap
+                | StdType::HashMap,
                 _,
             ) => swift(collection)?,
             Type::Array { element, .. } => runtime_type(Runtime::Arrays, vec![swift(element)?]),

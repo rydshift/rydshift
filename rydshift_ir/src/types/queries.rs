@@ -220,6 +220,7 @@ impl Type {
             | StdType::BTreeMap
             | StdType::BTreeSet
             | StdType::VecDeque
+            | StdType::LinkedList
             | StdType::BinaryHeap
             | StdType::PeekMut
             | StdType::Reverse

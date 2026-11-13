@@ -93,7 +93,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 CollectionKind::BTreeMap
                 | CollectionKind::BTreeSet
                 | CollectionKind::VecDeque
-                | CollectionKind::BinaryHeap => return None,
+                | CollectionKind::BinaryHeap
+                | CollectionKind::LinkedList => return None,
             };
             return Some(self.resolver.growth_layout_site(self.owner, span, entry));
         }
