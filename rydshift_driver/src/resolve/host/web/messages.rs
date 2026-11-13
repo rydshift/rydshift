@@ -260,6 +260,7 @@ impl<'tcx> MessageCx<'_, 'tcx> {
         };
         match StdType::parse(&std_path(self.resolver.tcx, adt.did())) {
             Some(standard) if is_owning(standard) => true,
+            Some(StdType::HashMapIntoIter) => true,
             Some(standard) if is_adapter(standard) => {
                 args.types().all(|source| self.stepped_source(source))
             }

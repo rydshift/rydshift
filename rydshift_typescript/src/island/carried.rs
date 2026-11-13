@@ -72,6 +72,8 @@ pub(super) enum Message {
     FsTryLockError,
     /// What gives up a collection's elements, the runtime's iterator of them: those it has left.
     OwningIter,
+    /// What gives up a map's entries, the runtime's iterator of them as pairs.
+    MapIntoIter,
     /// An adapter that yields what its sources do, as its own state and theirs.
     SteppedIter,
     /// `Enumerate`, as the count of its next item and its source.
@@ -234,6 +236,7 @@ pub(super) fn carried(standard: StdType) -> Carried {
         )
         | StdType::Peekable => Carried::Message(Message::SteppedIter),
         StdType::Iterated(StdIterator::Enumerate) => Carried::Message(Message::EnumerateIter),
+        StdType::HashMapIntoIter => Carried::Message(Message::MapIntoIter),
         StdType::Mutex => Carried::Value(Value::Mutex),
         StdType::RwLock => Carried::Value(Value::RwLock),
         StdType::PoisonError => Carried::Value(Value::PoisonError),
@@ -339,7 +342,6 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::DebugSet
         | StdType::DebugMap
         | StdType::PeekMut
-        | StdType::HashMapIntoIter
         | StdType::HashMapIter
         | StdType::MapValues
         | StdType::MapKeys

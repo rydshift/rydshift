@@ -162,7 +162,10 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::LinkedList
         | StdType::BinaryHeap
         | StdType::BTreeSet => Parts::Held(Held::First(1)),
-        StdType::BTreeMap | StdType::HashSet => Parts::Held(Held::First(2)),
+        // A map's entries by value, which its iterator holds those it has left of.
+        StdType::BTreeMap | StdType::HashSet | StdType::HashMapIntoIter => {
+            Parts::Held(Held::First(2))
+        }
         StdType::HashMap => Parts::Held(Held::First(3)),
         StdType::Option
         | StdType::Result
@@ -259,7 +262,6 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::StrSplit
         | StdType::SplitWhitespace
         | StdType::Lines
-        | StdType::HashMapIntoIter
         | StdType::HashMapIter
         | StdType::MapValues
         | StdType::MapKeys

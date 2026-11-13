@@ -262,6 +262,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 member(made, vec![wire, glue])
             }
+            Message::MapIntoIter => {
+                let entry = Type::Tuple(arguments.get(..2).unwrap_or_default().to_vec());
+                let glue = self
+                    .drop_function(&entry)
+                    .unwrap_or_else(|| self.js.undefined());
+                member(
+                    IslandMember::ArrayIter,
+                    vec![self.crossing_wire(&entry, crossing, span), glue],
+                )
+            }
             Message::OwningIter => {
                 let glue = element
                     .and_then(|held| self.drop_function(held))
