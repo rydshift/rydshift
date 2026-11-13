@@ -253,6 +253,10 @@ impl<'tcx> MessageCx<'_, 'tcx> {
         if let (StdType::BinaryHeap, [element]) = (standard, held) {
             self.keep(StdTrait::PartialOrd, *element, messages, span);
         }
+        // A buffered writer is made again writing through its writer's record.
+        if let (StdType::BufWriter | StdType::LineWriter, [inner]) = (standard, held) {
+            self.keep(StdTrait::IoWrite, *inner, messages, span);
+        }
         held.iter()
             .find_map(|part| self.uncopied(*part, messages, span))
     }
@@ -361,7 +365,9 @@ fn parts(standard: StdType) -> Parts {
         // A thread-local's key names the same static on the other side, and an error of io's
         // custom error is a trait object that may be sent to another thread.
         | StdType::LocalKey
-        | StdType::IoError => Parts::Own,
+        | StdType::IoError
+        | StdType::WriterPanicked
+        | StdType::Fs(FsType::TryLockError) => Parts::Own,
         StdType::Vec
         | StdType::Box
         | StdType::VecDeque
@@ -405,7 +411,12 @@ fn parts(standard: StdType) -> Parts {
         | StdType::LazyLock
         | StdType::Cursor
         | StdType::IoTake
-        | StdType::IoChain => Parts::Held(Held::All),
+        | StdType::IoChain
+        // A buffered reader or writer holds what it wraps beside its buffer.
+        | StdType::BufReader
+        | StdType::BufWriter
+        | StdType::LineWriter
+        | StdType::IntoInnerError => Parts::Held(Held::All),
         // A shared pointer, a borrow of a lock, a cell or a collection, a buffer of vectored io, a
         // thread, a channel's end, what wakes a task, and what holds a formatter or a panic's
         // payload are the place they point at, or share one.
@@ -443,7 +454,9 @@ fn parts(standard: StdType) -> Parts {
         | StdType::BTreeEntry(_)
         | StdType::VecSplice
         | StdType::SliceIterMut
-        | StdType::PanicHookInfo => Parts::Place,
+        | StdType::PanicHookInfo
+        // A file is a descriptor in this side's own table of them.
+        | StdType::Fs(FsType::File) => Parts::Place,
         StdType::SliceIter
         | StdType::OptionIter
         | StdType::Chars
@@ -465,12 +478,6 @@ fn parts(standard: StdType) -> Parts {
         | StdType::BTreeMapRange
         | StdType::Peekable
         | StdType::Iterated(_)
-        | StdType::BufReader
-        | StdType::BufWriter
-        | StdType::LineWriter
-        | StdType::IntoInnerError
-        | StdType::WriterPanicked
-        | StdType::Fs(FsType::File | FsType::TryLockError)
         | StdType::Iterator => Parts::Unwritten,
     }
 }

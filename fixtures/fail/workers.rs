@@ -113,13 +113,23 @@ pub fn run_pointing(scope: WorkerScope<Pointing, u8>) {
     let _ = scope;
 }
 
-// A buffered reader holds its buffer beside what it reads, which no codec is written of yet.
-pub fn reading(scope: &Global) {
-    let _ = Worker::spawn(scope, run_reading);
-    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `std::io::BufReader<std::io::Empty>` yet
+// A vector's iterator holds what it has left, which no codec is written of yet.
+pub fn iterating(scope: &Global) {
+    let _ = Worker::spawn(scope, run_iterating);
+    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `std::vec::IntoIter<u8>` yet
 }
 
-pub fn run_reading(scope: WorkerScope<std::io::BufReader<std::io::Empty>, u8>) {
+pub fn run_iterating(scope: WorkerScope<std::vec::IntoIter<u8>, u8>) {
+    let _ = scope;
+}
+
+// A file is a descriptor in the sending side's own table of them.
+pub fn reading(scope: &Global) {
+    let _ = Worker::spawn(scope, run_reading);
+    //~^ ERROR rydshift: a worker's messages cross as copies, and `std::fs::File` is a place in the memory of the side that sends it, which the other side has no copy of
+}
+
+pub fn run_reading(scope: WorkerScope<std::fs::File, u8>) {
     let _ = scope;
 }
 

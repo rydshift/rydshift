@@ -96,6 +96,14 @@ pub enum IslandMember {
     DynObject,
     /// The codec of an `io::Error` in a message.
     IoError,
+    /// The codecs of the buffered readers and writers in a message.
+    BufReader,
+    BufWriter,
+    LineWriter,
+    IntoInnerError,
+    WriterPanicked,
+    /// The codec of a file's lock's error in a message.
+    FsTryLockError,
     Mutex,
     RwLock,
     PoisonError,
@@ -222,6 +230,12 @@ impl IslandMember {
             Self::RegisterObject => "registerObject",
             Self::DynObject => "dynObject",
             Self::IoError => "ioError",
+            Self::BufReader => "bufReader",
+            Self::BufWriter => "bufWriter",
+            Self::LineWriter => "lineWriter",
+            Self::IntoInnerError => "intoInnerError",
+            Self::WriterPanicked => "writerPanicked",
+            Self::FsTryLockError => "fsTryLockError",
             Self::Mutex => "mutex",
             Self::RwLock => "rwLock",
             Self::PoisonError => "poisonError",

@@ -60,6 +60,15 @@ pub(super) enum Message {
     Ordering,
     /// A thread-local's key, which names the same static on the other side.
     LocalKey,
+    /// A buffered reader or writer, as what it wraps, its buffer and where it is in it, and the
+    /// errors a writer's `into_inner` gives.
+    BufReader,
+    BufWriter,
+    LineWriter,
+    IntoInnerError,
+    WriterPanicked,
+    /// A file's lock's error, as the error of io it holds.
+    FsTryLockError,
 }
 
 /// A value of the standard library only a worker's message carries, beside its collections.
@@ -194,6 +203,12 @@ pub(super) fn carried(standard: StdType) -> Carried {
         StdType::RangeToInclusive => Carried::Message(Message::RangeToInclusive),
         StdType::Ordering => Carried::Message(Message::Ordering),
         StdType::LocalKey => Carried::Message(Message::LocalKey),
+        StdType::BufReader => Carried::Message(Message::BufReader),
+        StdType::BufWriter => Carried::Message(Message::BufWriter),
+        StdType::LineWriter => Carried::Message(Message::LineWriter),
+        StdType::IntoInnerError => Carried::Message(Message::IntoInnerError),
+        StdType::WriterPanicked => Carried::Message(Message::WriterPanicked),
+        StdType::Fs(FsType::TryLockError) => Carried::Message(Message::FsTryLockError),
         StdType::Mutex => Carried::Value(Value::Mutex),
         StdType::RwLock => Carried::Value(Value::RwLock),
         StdType::PoisonError => Carried::Value(Value::PoisonError),
@@ -328,13 +343,8 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::RecvError
         | StdType::TryRecvError
         | StdType::RecvTimeoutError
-        // A file is a descriptor of this side's, and its lock's error holds an `io::Error`.
-        | StdType::Fs(FsType::File | FsType::TryLockError)
-        | StdType::BufReader
-        | StdType::BufWriter
-        | StdType::LineWriter
-        | StdType::IntoInnerError
-        | StdType::WriterPanicked
+        // A file is a descriptor in this side's own table of them.
+        | StdType::Fs(FsType::File)
         | StdType::IoSlice
         | StdType::IoSliceMut
         | StdType::StdoutLock

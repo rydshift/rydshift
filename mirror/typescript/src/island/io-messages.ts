@@ -1,9 +1,11 @@
 // The codecs of the library's readers and writers a worker's message carries: a cursor, as what
 // it holds and its place; a `SeekFrom`; `io::empty`, `io::repeat` and `io::sink`; `Take` and
-// `Chain`, as what they read and where they are in it; and an `io::Error`, as what it holds.
+// `Chain`, as what they read and where they are in it; and an `io::Error` and a file's lock's
+// error, as what they hold.
 import { Chain, Take } from "../io/read/adapters.ts";
 import type { SeekFrom } from "../io/read/defaults.ts";
 import { Cursor, Empty, Repeat, Sink } from "../io/read/readers.ts";
+import type { TryLockError } from "../fs/file.ts";
 import { type ErrorKind, IoError } from "../io/error.ts";
 import type { Dyn, ErrorVtable } from "../lang/index.ts";
 import { panic } from "../lang/panic.ts";
@@ -126,6 +128,23 @@ export function ioError(kinds: Wire<ErrorKind>): Wire<IoError> {
 			if (tag === 2) return new IoError({ tag: "SimpleMessage", kind: kinds.decode(reader), message: text.decode(reader) });
 			if (tag === 3) return new IoError({ tag: "Custom", kind: kinds.decode(reader), error: custom.decode(reader) });
 			return panic(`rydshift: a worker's message holds an \`io::Error\` of no form it has (${tag})`);
+		},
+	});
+}
+
+/** A file's `TryLockError`: the error of io it holds, or that the lock is held. */
+export function fsTryLockError(errors: Wire<IoError>): Wire<TryLockError> {
+	return of<TryLockError>({
+		encode(writer, value) {
+			if (value.tag === "WouldBlock") {
+				writeU8(writer, 1);
+				return;
+			}
+			writeU8(writer, 0);
+			errors.encode(writer, value[0]);
+		},
+		decode(reader) {
+			return readU8(reader) === 1 ? { tag: "WouldBlock" } : { tag: "Error", 0: errors.decode(reader) };
 		},
 	});
 }

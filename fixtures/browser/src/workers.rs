@@ -264,3 +264,31 @@ pub fn describe_through(scope: &Global) -> Result<Worker<std::io::Error, String>
     worker.post(&std::io::Error::from(std::io::ErrorKind::NotFound));
     Ok(worker)
 }
+
+/// Runs in the worker: answers each reader it is sent with the line it reads, from the buffer it
+/// was sent with.
+fn read_line(scope: WorkerScope<std::io::BufReader<std::io::Cursor<Vec<u8>>>, String>) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |mut reader| {
+            let mut line = String::new();
+            let answer = match std::io::BufRead::read_line(&mut reader, &mut line) {
+                Ok(_) => line,
+                Err(error) => error.to_string(),
+            };
+            replying.post(&answer);
+        })
+        .forget();
+}
+
+/// Sends a worker a buffered reader that has read ahead, whose buffer crosses with it.
+pub fn read_through(
+    scope: &Global,
+) -> Result<Worker<std::io::BufReader<std::io::Cursor<Vec<u8>>>, String>, Error> {
+    let worker = Worker::spawn(scope, read_line)?;
+    let mut reader = std::io::BufReader::new(std::io::Cursor::new(b"first\nsecond\n".to_vec()));
+    let mut first = String::new();
+    let _ = std::io::BufRead::read_line(&mut reader, &mut first);
+    worker.post(&reader);
+    Ok(worker)
+}

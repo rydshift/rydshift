@@ -108,5 +108,6 @@ export {
   vec,
   writeVariant,
 } from "../wire.ts";
-export { cursor, ioChain, ioEmpty, ioError, ioRepeat, ioSink, ioTake, seekFrom } from "../io-messages.ts";
+export { cursor, fsTryLockError, ioChain, ioEmpty, ioError, ioRepeat, ioSink, ioTake, seekFrom } from "../io-messages.ts";
+export { bufReader, bufWriter, intoInnerError, lineWriter, writerPanicked } from "../buffered-messages.ts";
 export { addrParseError, ipAddr, ipv4Addr, ipv6Addr, socketAddr, socketAddrV4, socketAddrV6 } from "../net-messages.ts";

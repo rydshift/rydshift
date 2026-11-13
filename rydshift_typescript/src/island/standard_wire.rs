@@ -209,6 +209,30 @@ impl<'a> TsCodegen<'_, 'a> {
             Message::Cursor => member(IslandMember::Cursor, vec![part(0)]),
             Message::IoTake => member(IslandMember::IoTake, vec![part(0)]),
             Message::IoChain => member(IslandMember::IoChain, vec![part(0), part(1)]),
+            Message::BufReader => member(IslandMember::BufReader, vec![part(0)]),
+            // A buffered writer is made again writing through its writer's record.
+            Message::BufWriter | Message::LineWriter => {
+                let held = arguments.first();
+                let reach = held.map_or_else(|| self.js.undefined(), |held| self.reach(held));
+                let made = if message == Message::BufWriter {
+                    IslandMember::BufWriter
+                } else {
+                    IslandMember::LineWriter
+                };
+                member(made, vec![part(0), record(StdTrait::IoWrite, 0), reach])
+            }
+            Message::IntoInnerError => member(
+                IslandMember::IntoInnerError,
+                vec![
+                    part(0),
+                    self.crossing_wire(&Type::Std(StdType::IoError, Vec::new()), crossing, span),
+                ],
+            ),
+            Message::WriterPanicked => self.island_member(IslandMember::WriterPanicked),
+            Message::FsTryLockError => member(
+                IslandMember::FsTryLockError,
+                vec![self.crossing_wire(&Type::Std(StdType::IoError, Vec::new()), crossing, span)],
+            ),
             Message::Reverse => member(IslandMember::Reverse, vec![part(0)]),
             Message::Bound => member(IslandMember::Bound, vec![part(0)]),
             Message::Cow => member(IslandMember::Cow, vec![part(0), part(1)]),
