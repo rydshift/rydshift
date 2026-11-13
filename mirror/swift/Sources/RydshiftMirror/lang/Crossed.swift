@@ -7,14 +7,14 @@ extension Rc {
     /// `Rc<T>` as generic code holds it: an allocation of what `crossing` makes of this one's
     /// value, whose counts the two share. Rust changes a value behind an `Rc` only where that `Rc`
     /// is its one pointer, so the copy is what any other pointer would read.
-    public func crossed<Other>(_ crossing: (T) throws(Panic) -> Other) throws(Panic) -> Rc<Other> {
+    public func crossed<Other, Failure: Swift.Error>(_ crossing: (T) throws(Failure) -> Other) throws(Failure) -> Rc<Other> {
         Rc<Other>(allocation: RcAllocation(try crossing(allocation.value), counts: allocation.counts))
     }
 }
 
 extension Weak {
     /// `Weak<T>` as generic code holds it: the same counts, which an upgrade of either reads.
-    public func crossed<Other>(_ crossing: (T) throws(Panic) -> Other) throws(Panic) -> Weak<Other> {
+    public func crossed<Other, Failure: Swift.Error>(_ crossing: (T) throws(Failure) -> Other) throws(Failure) -> Weak<Other> {
         guard let allocation else { return Weak<Other>() }
         return Weak<Other>(allocation: RcAllocation(try crossing(allocation.value), counts: allocation.counts))
     }
@@ -55,5 +55,72 @@ extension RwLock {
         RwLock<Other>(
             placed: MutRef(get: { crossing(self.value) }, set: { (written: Other) in self.value = back(written) }),
             state: state)
+    }
+}
+
+extension OnceCell {
+    /// `OnceCell<T>` or `OnceLock<T>` as generic code holds it: what it reads and sets is this
+    /// cell's, through `crossing` and `back`.
+    public func crossed<Other>(_ crossing: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> OnceCell<Other> {
+        OnceCell<Other>(
+            placed: MutRef(
+                get: { self.slot.map(crossing) },
+                set: { (written: Other?) in self.slot = written.map(back) }),
+            kind: kind)
+    }
+}
+
+extension MutSlice {
+    /// `&mut [T]` as generic code holds it: each element read is this slice's crossed, and each
+    /// written is crossed back into this slice's place.
+    public func crossed<Other>(_ crossing: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> MutSlice<Other> {
+        let source = self
+        return MutSlice<Other>(
+            .slice(MutRef(
+                get: { ArraySlice(source.shared.map(crossing)) },
+                set: { (written: ArraySlice<Other>) in
+                    for (offset, element) in written.enumerated() { source[offset] = back(element) }
+                })),
+            0, count)
+    }
+}
+
+extension LinkedList {
+    /// The list as generic code holds it: each element as that side holds the element's type, in
+    /// the same order.
+    public func crossed<Crossed, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Crossed) throws(Failure) -> LinkedList<Crossed> {
+        let crossed = LinkedList<Crossed>()
+        for element in elements { crossed.pushBack(try each(element)) }
+        return crossed
+    }
+}
+
+extension BTreeMap {
+    /// The map as generic code holds it: each value as that side holds the value's type, in the
+    /// same place of a tree of the same shape, dropped as the original's would be.
+    public func crossed<Crossed>(_ each: @escaping (V) -> Crossed, _ back: @escaping (Crossed) -> V) -> BTreeMap<K, Crossed> {
+        var crossedValue: ((Crossed) throws(Panic) -> Void)? = nil
+        if let dropping = drops.value {
+            crossedValue = { (value: Crossed) throws(Panic) in try dropping(back(value)) }
+        }
+        let crossed = BTreeMap<K, Crossed>(compare, EntryDrops(key: drops.key, value: crossedValue))
+        crossed.root = root.map { (tree: TreeNode<K, V>) in tree.crossed(each, parent: nil) }
+        crossed.length = length
+        return crossed
+    }
+}
+
+extension TreeNode {
+    /// This node and those under it, each value crossed by `each`, under `parent`.
+    func crossed<Crossed>(_ each: (V) -> Crossed, parent: TreeNode<K, Crossed>?) -> TreeNode<K, Crossed> {
+        let crossed = TreeNode<K, Crossed>(height: height)
+        crossed.keys = keys
+        crossed.values = values.map(each)
+        crossed.parent = parent
+        crossed.parentIndex = parentIndex
+        crossed.edges = edges.map { (children: [TreeNode<K, V>]) in
+            children.map { (child: TreeNode<K, V>) in child.crossed(each, parent: crossed) }
+        }
+        return crossed
     }
 }

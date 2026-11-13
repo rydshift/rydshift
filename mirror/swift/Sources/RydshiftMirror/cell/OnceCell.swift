@@ -38,18 +38,41 @@ func waitForever() -> Swift.Never {
 /// `cell::OnceCell<T>` and `sync::OnceLock<T>`: empty, or the value set the first time one was
 /// asked of it. An object, so every reference to one reaches the same value.
 public final class OnceCell<T> {
-    var slot: T?
+    /// What it holds, where it holds it itself.
+    private var stored: T?
+    /// Where it reads and writes what it holds otherwise: the cell generic code holds as its own
+    /// type of another's, whose value the two share (`Crossed.swift`).
+    private let place: MutRef<T?>?
+    var slot: T? {
+        get { place?.value ?? stored }
+        set {
+            if let place {
+                place.value = newValue
+            } else {
+                stored = newValue
+            }
+        }
+    }
     let kind: CellKind
     var initializing = false
 
     public init(kind: CellKind) {
-        slot = nil
+        stored = nil
+        place = nil
         self.kind = kind
     }
 
     /// `From<T>`: a cell that holds `value`.
     public init(_ value: T, kind: CellKind) {
-        slot = value
+        stored = value
+        place = nil
+        self.kind = kind
+    }
+
+    /// A cell whose value is what `place` reaches.
+    init(placed place: MutRef<T?>, kind: CellKind) {
+        stored = nil
+        self.place = place
         self.kind = kind
     }
 

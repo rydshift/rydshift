@@ -6,10 +6,9 @@
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::{CROSSING, Instantiation, Toward};
+use super::{Instantiation, Toward, tried_where};
 use crate::body::Lowering;
-use crate::swift::throws::{expression_throws, may_throw};
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::swift::Expression as SwiftExpression;
 
 impl Lowering<'_, '_> {
     /// `value`, an `Rc` or a `Weak` of `element`, as the side `toward` holds it.
@@ -22,7 +21,10 @@ impl Lowering<'_, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let each = self.crossing(element, instantiation, toward, span)?;
-        Some(value.member("crossed").call(vec![each]).tried())
+        Some(tried_where(
+            &each,
+            value.member("crossed").call(vec![each.clone()]),
+        ))
     }
 
     /// `value`, a cell or a lock of `element`, as the side `toward` holds it: a view of it that
@@ -41,7 +43,8 @@ impl Lowering<'_, '_> {
     }
 
     /// The closure that makes a value of `declared` the side `toward` holds, which a cell's view
-    /// calls as its value is read or written, and so cannot throw.
+    /// calls as its value is read or written. A crossing makes what it hands of the value without
+    /// calling it, so it cannot throw.
     fn placed_crossing(
         &mut self,
         declared: &Type,
@@ -49,26 +52,20 @@ impl Lowering<'_, '_> {
         toward: Toward,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let (from, to) = self.sides(declared, instantiation, toward, span)?;
-        let name = self.fresh("crossing");
-        let mut body = Vec::new();
-        let crossed = self.crossed(
-            SwiftExpression::name(&name),
-            declared,
-            instantiation,
-            toward,
-            span,
-            &mut body,
-        )?;
-        if may_throw(&body) || expression_throws(&crossed) {
-            return self.module.unsupported(Some(span), CROSSING);
+        let crossing = self.crossing(declared, instantiation, toward, span)?;
+        if matches!(
+            crossing,
+            SwiftExpression::Closure {
+                throws: Some(_),
+                ..
+            }
+        ) {
+            self.module.error(
+                span,
+                "rydshift: a crossing of a value a cell's view reads that calls what it crosses",
+            );
+            return None;
         }
-        body.push(Statement::Return(Some(crossed)));
-        Some(SwiftExpression::Closure {
-            params: vec![(name, from)],
-            throws: None,
-            output: to,
-            body,
-        })
+        Some(crossing)
     }
 }

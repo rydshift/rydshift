@@ -25,7 +25,7 @@ public final class Vec<T> {
 
     /// The vector as generic code on the other side of a call holds it: each element as that
     /// side holds the element's type, in a buffer of the same capacity and growth.
-    public func crossed<Crossed>(_ each: (T) throws(Panic) -> Crossed) throws(Panic) -> Vec<Crossed> {
+    public func crossed<Crossed, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Crossed) throws(Failure) -> Vec<Crossed> {
         Vec<Crossed>(elements: try elements.map(each), growth: growth, cap: cap)
     }
 

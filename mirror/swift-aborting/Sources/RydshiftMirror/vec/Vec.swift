@@ -26,8 +26,8 @@ public final class Vec<T> {
 
     /// The vector as generic code on the other side of a call holds it: each element as that
     /// side holds the element's type, in a buffer of the same capacity and growth.
-    public func crossed<Crossed>(_ each: (T) -> Crossed) -> Vec<Crossed> {
-        Vec<Crossed>(elements: elements.map(each), growth: growth, cap: cap)
+    public func crossed<Crossed, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Crossed) throws(Failure) -> Vec<Crossed> {
+        Vec<Crossed>(elements: try elements.map(each), growth: growth, cap: cap)
     }
 
     /// `mem::replace` of the vector a `&mut` is, and an assignment through one: it holds

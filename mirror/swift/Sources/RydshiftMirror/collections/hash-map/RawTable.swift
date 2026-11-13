@@ -50,7 +50,7 @@ final class RawTable<T> {
     }
 
     /// The table with each item made another by `each`, in the same bucket.
-    func mapped<Mapped>(_ each: (T) throws(Panic) -> Mapped) throws(Panic) -> RawTable<Mapped> {
+    func mapped<Mapped, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Mapped) throws(Failure) -> RawTable<Mapped> {
         var slots: [Mapped?] = []
         slots.reserveCapacity(self.slots.count)
         for slot in self.slots {

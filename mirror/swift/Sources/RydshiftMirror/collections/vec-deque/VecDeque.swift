@@ -47,7 +47,7 @@ public final class VecDeque<T> {
 
     /// The deque as generic code on the other side of a call holds it: each element as that
     /// side holds the element's type, in the same places of a ring of the same capacity.
-    public func crossed<Crossed>(_ each: (T) throws(Panic) -> Crossed) throws(Panic) -> VecDeque<Crossed> {
+    public func crossed<Crossed, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Crossed) throws(Failure) -> VecDeque<Crossed> {
         var ring: [Crossed?] = []
         ring.reserveCapacity(self.ring.count)
         for slot in self.ring {

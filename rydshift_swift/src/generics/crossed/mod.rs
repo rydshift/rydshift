@@ -2,9 +2,11 @@
 //! holds what the call instantiates it at otherwise. It crosses the call as the side it reaches
 //! holds it: an argument is made the callee's and what the call gives the caller's, part by part.
 //! What the callee holds a type as is `types.rs`, how a function value crosses `functions.rs`, a
-//! struct `adts.rs`, a pointer, cell or lock `shared.rs`, and a place handed `inout` `inout.rs`.
+//! struct `adts.rs`, a pointer, cell or lock `shared.rs`, a place handed `inout` `inout.rs`, and
+//! what Swift writes alike on both sides `alike.rs`.
 
 mod adts;
+mod alike;
 mod functions;
 mod inout;
 mod shared;
@@ -19,6 +21,7 @@ use super::callables::Erased;
 use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
 use crate::runtime::{Runtime, panics};
+use crate::swift::throws::{expression_throws, may_throw};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::{mutable_reference_is_object, substituted};
 
@@ -119,9 +122,19 @@ pub(super) fn tracks(ty: &Type) -> bool {
 const ERASED_UNBOUND: &str =
     "rydshift: a parameter taken as a function without the bound that erases it";
 
-/// What crossing a call refuses: a value its two sides hold in places of their own that a copy
-/// of it would not share.
-pub(super) const CROSSING: &str = "a value of a type that holds a closure, handed to or given back by generic code that takes the closure as a function, other than in a tuple, an array, an option, a result, a reference, a vector, a deque, a hash map, an `Rc`, a `Weak`, a struct of the crate's without a destructor its type keeps, or a cell or a lock of a closure itself";
+/// What no crossing is written of yet: a value whose type holds a closure the two sides of a call
+/// hold differently, in a shape no conversion of it is made for.
+pub(super) const CROSSING: &str = "a value of a type that holds a closure, handed to or given back by generic code that takes the closure as a function, where Swift writes the closure in a trait object, a projection or a standard type no conversion is written of, as an iterator that yields closures";
+
+/// `call`, a call handed `crossing`, a crossing closure, tried where that closure can throw.
+pub(super) fn tried_where(crossing: &SwiftExpression, call: SwiftExpression) -> SwiftExpression {
+    match crossing {
+        SwiftExpression::Closure {
+            throws: Some(_), ..
+        } => call.tried(),
+        _ => call,
+    }
+}
 
 impl<'ir> Lowering<'ir, '_> {
     /// `value`, of `declared`, a type of the callee's, as the side `toward` holds it.
@@ -201,7 +214,10 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Type::Std(StdType::Option, parts) if let Some(element) = parts.first() => {
                 let each = self.crossing(element, instantiation, toward, span)?;
-                Some(value.member("map").call(vec![each]).tried())
+                Some(tried_where(
+                    &each,
+                    value.member("map").call(vec![each.clone()]),
+                ))
             }
             // A vector or a deque moves to the other side, where nothing reaches it again: each
             // element crosses into one of the same capacity, which grows by the same layout.
@@ -209,7 +225,10 @@ impl<'ir> Lowering<'ir, '_> {
                 if let Some(element) = parts.first() =>
             {
                 let each = self.crossing(element, instantiation, toward, span)?;
-                Some(value.member("crossed").call(vec![each]).tried())
+                Some(tried_where(
+                    &each,
+                    value.member("crossed").call(vec![each.clone()]),
+                ))
             }
             // A hash map moves too: each value crosses into the same bucket. A key never holds a
             // closure, which has no `Hash`.
@@ -218,11 +237,92 @@ impl<'ir> Lowering<'ir, '_> {
                     && !self.module.held_otherwise(key, instantiation) =>
             {
                 let each = self.crossing(held, instantiation, toward, span)?;
-                Some(value.member("crossed").call(vec![each]).tried())
+                Some(tried_where(
+                    &each,
+                    value.member("crossed").call(vec![each.clone()]),
+                ))
             }
             Type::Array { element, .. } => {
                 let each = self.crossing(element, instantiation, toward, span)?;
-                Some(value.member("map").call(vec![each]).tried())
+                Some(tried_where(
+                    &each,
+                    value.member("map").call(vec![each.clone()]),
+                ))
+            }
+            // A pin, a `ManuallyDrop` and an `UnsafeCell` are the value they hold.
+            Type::Std(StdType::Pin | StdType::ManuallyDrop | StdType::UnsafeCell, parts)
+                if let Some(held) = parts.first() =>
+            {
+                self.crossed(value, held, instantiation, toward, span, out)
+            }
+            // A box of anything but a callable, a `Reverse` and an `AssertUnwindSafe` move to the
+            // other side made again around what they hold, crossed.
+            Type::Std(StdType::Box, parts)
+                if let Some(held) = parts.first()
+                    && self.module.callable_signature(held).is_none() =>
+            {
+                let held_value = self.crossed(
+                    value.member("value"),
+                    held,
+                    instantiation,
+                    toward,
+                    span,
+                    out,
+                )?;
+                Some(Runtime::Box.value().call(vec![held_value]))
+            }
+            Type::Std(StdType::Reverse, parts) if let Some(held) = parts.first() => {
+                let held_value =
+                    self.crossed(value.member("_0"), held, instantiation, toward, span, out)?;
+                Some(Runtime::Reverse.value().call(vec![held_value]))
+            }
+            Type::Std(StdType::AssertUnwindSafe, parts)
+                if let Some(held) = parts.first()
+                    && !crate::types::erased_assertion(&instantiated) =>
+            {
+                let held_value =
+                    self.crossed(value.member("_0"), held, instantiation, toward, span, out)?;
+                Some(Runtime::AssertUnwindSafe.value().call(vec![held_value]))
+            }
+            Type::Std(StdType::LinkedList, parts) if let Some(element) = parts.first() => {
+                let each = self.crossing(element, instantiation, toward, span)?;
+                Some(tried_where(
+                    &each,
+                    value.member("crossed").call(vec![each.clone()]),
+                ))
+            }
+            // A tree's keys never hold a closure, which has no `Ord`.
+            Type::Std(StdType::BTreeMap, parts)
+                if let [key, held] = parts.as_slice()
+                    && !self.module.held_otherwise(key, instantiation) =>
+            {
+                self.crossed_placed(value, held, instantiation, toward, span)
+            }
+            Type::Std(StdType::OnceCell | StdType::OnceLock, parts)
+                if let Some(element) = parts.first() =>
+            {
+                self.crossed_placed(value, element, instantiation, toward, span)
+            }
+            // A shared slice is read as itself: each element crosses into a slice of its own.
+            Type::Slice(element) => {
+                let (_, to) = self.sides(element, instantiation, toward, span)?;
+                let each = self.crossing(element, instantiation, toward, span)?;
+                let mapped = tried_where(&each, value.member("map").call(vec![each.clone()]));
+                Some(
+                    SwiftExpression::TypeName(SwiftType::Named {
+                        path: vec!["Swift".to_owned(), "ArraySlice".to_owned()],
+                        arguments: vec![to],
+                    })
+                    .call(vec![mapped]),
+                )
+            }
+            // A mutable slice is a view of the caller's, each element crossed as it is read and
+            // crossed back as it is written.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if let Type::Slice(element) = &**pointee => {
+                self.crossed_placed(value, element, instantiation, toward, span)
             }
             Type::Std(StdType::Rc | StdType::Weak, parts) if let Some(element) = parts.first() => {
                 self.crossed_counted(value, element, instantiation, toward, span)
@@ -236,15 +336,11 @@ impl<'ir> Lowering<'ir, '_> {
             Type::Std(StdType::Result, parts) if let [ok, err] = parts.as_slice() => {
                 let oks = self.crossing(ok, instantiation, toward, span)?;
                 let errs = self.crossing(err, instantiation, toward, span)?;
-                Some(
-                    value
-                        .member("map")
-                        .call(vec![oks])
-                        .tried()
-                        .member("mapErr")
-                        .call(vec![errs])
-                        .tried(),
-                )
+                let mapped = tried_where(&oks, value.member("map").call(vec![oks.clone()]));
+                Some(tried_where(
+                    &errs,
+                    mapped.member("mapErr").call(vec![errs.clone()]),
+                ))
             }
             Type::Reference {
                 mutable: false,
@@ -269,6 +365,12 @@ impl<'ir> Lowering<'ir, '_> {
                 self.crossed_object_place(value, pointee, instantiation, span, out)
             }
             Type::Adt(..) => self.crossed_struct(value, declared, instantiation, toward, span, out),
+            // What Swift writes alike on both sides crosses as itself.
+            Type::Std(..) | Type::Projection { .. } | Type::TraitObject(_)
+                if self.module.written_alike(declared, instantiation, span) =>
+            {
+                Some(value)
+            }
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -277,7 +379,6 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
-            | Type::Slice(_)
             | Type::Std(..)
             | Type::Projection { .. }
             | Type::TraitObject(_)
@@ -313,6 +414,7 @@ impl<'ir> Lowering<'ir, '_> {
             span,
             &mut body,
         )?;
+        let throws = may_throw(&body) || expression_throws(&crossed);
         // Swift's compiler crashes on a closure that throws `Panic` given straight as a value of
         // a generic type, as a map's: it is held in a constant of its type first.
         let held = self.fresh("crossed");
@@ -324,7 +426,7 @@ impl<'ir> Lowering<'ir, '_> {
         body.push(Statement::Return(Some(SwiftExpression::name(&held))));
         Some(SwiftExpression::Closure {
             params: vec![(name, from)],
-            throws: Some(panics()),
+            throws: throws.then(panics),
             output: to,
             body,
         })

@@ -106,6 +106,39 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::RefCell, parts) => Some(Runtime::RefCell.ty(each(parts)?)),
             Type::Std(StdType::Mutex, parts) => Some(Runtime::Mutex.ty(each(parts)?)),
             Type::Std(StdType::RwLock, parts) => Some(Runtime::RwLock.ty(each(parts)?)),
+            Type::Std(StdType::Pin | StdType::ManuallyDrop | StdType::UnsafeCell, parts)
+                if let Some(held) = parts.first() =>
+            {
+                self.callee_type(held, instantiation, span)
+            }
+            Type::Std(StdType::Box, parts)
+                if parts
+                    .first()
+                    .is_some_and(|held| self.callable_signature(held).is_none()) =>
+            {
+                Some(Runtime::Box.ty(each(parts.get(..1).unwrap_or_default())?))
+            }
+            Type::Std(StdType::Reverse, parts) => Some(Runtime::Reverse.ty(each(parts)?)),
+            Type::Std(StdType::AssertUnwindSafe, parts)
+                if !crate::types::erased_assertion(declared) =>
+            {
+                Some(Runtime::AssertUnwindSafe.ty(each(parts)?))
+            }
+            Type::Std(StdType::OnceCell | StdType::OnceLock, parts) => {
+                Some(Runtime::OnceCell.ty(each(parts)?))
+            }
+            Type::Std(StdType::LinkedList, parts) => Some(Runtime::LinkedList.ty(each(parts)?)),
+            Type::Std(StdType::BTreeMap, parts) => Some(Runtime::BTreeMap.ty(each(parts)?)),
+            Type::Slice(element) => Some(SwiftType::Named {
+                path: vec!["Swift".to_owned(), "ArraySlice".to_owned()],
+                arguments: vec![self.callee_type(element, instantiation, span)?],
+            }),
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if let Type::Slice(element) = &**pointee => {
+                Some(Runtime::MutSlice.ty(vec![self.callee_type(element, instantiation, span)?]))
+            }
             Type::Array { element, .. } => Some(SwiftType::Named {
                 path: vec!["Swift".to_owned(), "Array".to_owned()],
                 arguments: vec![self.callee_type(element, instantiation, span)?],
@@ -147,6 +180,12 @@ impl SwiftCodegen<'_> {
                 }
                 Some(SwiftType::Named { path, arguments })
             }
+            // What Swift writes alike on both sides is the caller's.
+            Type::Std(..) | Type::Projection { .. } | Type::TraitObject(_)
+                if self.written_alike(declared, instantiation, span) =>
+            {
+                self.swift_type(&instantiation.instantiated(declared), Some(span))
+            }
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -154,7 +193,6 @@ impl SwiftCodegen<'_> {
             | Type::Str
             | Type::Int(_)
             | Type::Float(_)
-            | Type::Slice(_)
             | Type::Std(..)
             | Type::Projection { .. }
             | Type::TraitObject(_)

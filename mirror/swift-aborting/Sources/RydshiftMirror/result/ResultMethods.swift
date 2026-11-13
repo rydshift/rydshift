@@ -123,17 +123,17 @@ extension RustResult {
         return error
     }
 
-    public func map<Mapped>(_ operation: (T) -> Mapped) -> RustResult<Mapped, E> {
+    public func map<Mapped, Failure: Swift.Error>(_ operation: (T) throws(Failure) -> Mapped) throws(Failure) -> RustResult<Mapped, E> {
         switch self {
-        case .ok(let held): return .ok(operation(held))
+        case .ok(let held): return .ok(try operation(held))
         case .err(let error): return .err(error)
         }
     }
 
-    public func mapErr<Mapped>(_ operation: (E) -> Mapped) -> RustResult<T, Mapped> {
+    public func mapErr<Mapped, Failure: Swift.Error>(_ operation: (E) throws(Failure) -> Mapped) throws(Failure) -> RustResult<T, Mapped> {
         switch self {
         case .ok(let held): return .ok(held)
-        case .err(let error): return .err(operation(error))
+        case .err(let error): return .err(try operation(error))
         }
     }
 

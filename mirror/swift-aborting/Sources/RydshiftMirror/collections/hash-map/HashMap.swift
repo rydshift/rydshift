@@ -21,11 +21,11 @@ public final class HashMap<K, V, S> {
     }
     /// The map as generic code on the other side of a call holds it: each value as that side
     /// holds the value's type, in the same bucket of a table of the same state.
-    public func crossed<Crossed>(_ each: (V) -> Crossed) -> HashMap<K, Crossed, S> {
+    public func crossed<Crossed, Failure: Swift.Error>(_ each: (V) throws(Failure) -> Crossed) throws(Failure) -> HashMap<K, Crossed, S> {
         HashMap<K, Crossed, S>(
             state, hashOf, keyEq,
-            table.mapped { (entry: (key: K, value: V)) -> (key: K, value: Crossed) in
-                (key: entry.key, value: each(entry.value))
+            try table.mapped { (entry: (key: K, value: V)) throws(Failure) -> (key: K, value: Crossed) in
+                (key: entry.key, value: try each(entry.value))
             })
     }
 

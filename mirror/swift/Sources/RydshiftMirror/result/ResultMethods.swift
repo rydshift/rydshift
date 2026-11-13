@@ -128,14 +128,14 @@ extension RustResult {
         return error
     }
 
-    public func map<Mapped>(_ operation: (T) throws(Panic) -> Mapped) throws(Panic) -> RustResult<Mapped, E> {
+    public func map<Mapped, Failure: Swift.Error>(_ operation: (T) throws(Failure) -> Mapped) throws(Failure) -> RustResult<Mapped, E> {
         switch self {
         case .ok(let held): return .ok(try operation(held))
         case .err(let error): return .err(error)
         }
     }
 
-    public func mapErr<Mapped>(_ operation: (E) throws(Panic) -> Mapped) throws(Panic) -> RustResult<T, Mapped> {
+    public func mapErr<Mapped, Failure: Swift.Error>(_ operation: (E) throws(Failure) -> Mapped) throws(Failure) -> RustResult<T, Mapped> {
         switch self {
         case .ok(let held): return .ok(held)
         case .err(let error): return .err(try operation(error))
