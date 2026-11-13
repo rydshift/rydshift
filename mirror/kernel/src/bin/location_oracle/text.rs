@@ -30,6 +30,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "ioReadExactSlice" => Some("text.ioReadExactSlice"),
         "bufWriterFlushConsumed" => Some("text.bufWriterFlushConsumed"),
         "lineWriterShimTail" => Some("text.lineWriterShimTail"),
+        "bufReaderPeekCapacity" => Some("text.bufReaderPeekCapacity"),
         _ => None,
     }
 }
@@ -128,6 +129,10 @@ pub(super) fn record_io_sites() -> io::Result<()> {
     record_caught("lineWriterShimTail", || {
         let mut writer = LineWriter::new(OverWriting);
         let _written = writer.write(b"ab\n");
+    })?;
+    record_caught("bufReaderPeekCapacity", || {
+        let mut reader = BufReader::with_capacity(2, Unplaced);
+        let _peeked = reader.peek(std::hint::black_box(3));
     })?;
     Ok(())
 }

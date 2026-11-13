@@ -87,6 +87,35 @@ function fill<R, H>(reader: BufReader<R>, inner: IoReadRecord<H>, held: H): Resu
 	return ok(bufferBufReader(reader));
 }
 
+/** `peek`: the next `n` bytes, read until the buffer holds them, what is read ahead moved to the
+ * buffer's start before each read, as `Buffer::read_more` reads; what it holds once the reader
+ * gives nothing more. */
+export function peekBufReader<R, H>(reader: BufReader<R>, n: number, inner: IoReadRecord<H>, reach: Reach<R, H>): Result<number[], IoError> {
+	if (n > reader.buf.length) {
+		panic("assertion failed: n <= self.capacity()", LITERAL, "report", stdLocations().text.bufReaderPeekCapacity);
+	}
+	while (n > reader.filled - reader.pos) {
+		if (reader.pos > 0) {
+			reader.buf.copyWithin(0, reader.pos, reader.filled);
+			reader.filled -= reader.pos;
+			reader.pos = 0;
+		}
+		const cursor: ReadCursor = { init: reader.initialized };
+		const read = inner.readBuf(
+			reach(() => reader.inner, (value) => {
+				reader.inner = value;
+			}),
+			sliceMut(reader.buf, reader.filled, reader.buf.length),
+			cursor,
+		);
+		if (!read.ok) return read;
+		reader.filled += read.value;
+		reader.initialized = cursor.init;
+		if (read.value === 0) return ok(bufferBufReader(reader));
+	}
+	return ok(reader.buf.slice(reader.pos, reader.pos + n));
+}
+
 /**
  * The records of a reader of `R`: `Read`, read through the buffer but for a read past its
  * capacity while it holds nothing, which reads the inner reader straight; and `BufRead`.

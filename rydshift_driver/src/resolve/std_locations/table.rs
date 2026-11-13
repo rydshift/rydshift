@@ -376,6 +376,11 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
             195,
             28,
         ),
+        StdPanicSite::Text(TextSite::BufReaderPeekCapacity) => (
+            File::Library("library/alloc/src/io/buffered/bufreader.rs"),
+            148,
+            9,
+        ),
         StdPanicSite::Text(TextSite::IoWriteFmtFormatterError) => {
             (File::Library("library/core/src/io/write.rs"), 411, 17)
         }

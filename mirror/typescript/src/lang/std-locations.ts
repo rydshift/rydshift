@@ -206,6 +206,7 @@ export interface TextLocations {
 	readonly ioReadExactSlice: Location;
 	readonly bufWriterFlushConsumed: Location;
 	readonly lineWriterShimTail: Location;
+	readonly bufReaderPeekCapacity: Location;
 }
 
 /** The standard-library locations the library runtime family reads. */

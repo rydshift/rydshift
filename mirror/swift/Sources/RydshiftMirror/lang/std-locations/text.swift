@@ -26,6 +26,7 @@ public struct TextLocations: Sendable {
     public let ioReadExactSlice: Location
     public let bufWriterFlushConsumed: Location
     public let lineWriterShimTail: Location
+    public let bufReaderPeekCapacity: Location
 
     public init(
         charToDigitRadix: Location,
@@ -51,7 +52,8 @@ public struct TextLocations: Sendable {
         ioReadBufAdvance: Location,
         ioReadExactSlice: Location,
         bufWriterFlushConsumed: Location,
-        lineWriterShimTail: Location
+        lineWriterShimTail: Location,
+        bufReaderPeekCapacity: Location
     ) {
         self.charToDigitRadix = charToDigitRadix
         self.charFromDigitRadix = charFromDigitRadix
@@ -77,5 +79,6 @@ public struct TextLocations: Sendable {
         self.ioReadExactSlice = ioReadExactSlice
         self.bufWriterFlushConsumed = bufWriterFlushConsumed
         self.lineWriterShimTail = lineWriterShimTail
+        self.bufReaderPeekCapacity = bufReaderPeekCapacity
     }
 }

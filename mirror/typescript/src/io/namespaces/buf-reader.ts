@@ -10,6 +10,7 @@ export {
 	getRefBufReader as getRef,
 	intoInnerBufReader as intoInner,
 	newBufReader as new,
+	peekBufReader as peek,
 	seekRelativeBufReader as seekRelative,
 	withCapacityBufReader as withCapacity,
 } from "../buffered/reader.ts";

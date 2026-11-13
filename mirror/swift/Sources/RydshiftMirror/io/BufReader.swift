@@ -66,6 +66,38 @@ public final class BufReader<R> {
         return .ok(buffer())
     }
 
+    /// `peek`: the next `n` bytes, read until the buffer holds them, what is read ahead moved to the
+    /// buffer's start before each read, as `Buffer::read_more` reads; what it holds once the reader
+    /// gives nothing more.
+    public func peek<Reading: IoReadWitness>(_ n: Swift.UInt, _ reading: Reading.Type) throws(Panic)
+        -> RustResult<ArraySlice<UInt8>, IoError>
+    where Reading.Value == R {
+        guard n <= Swift.UInt(buf.count) else {
+            try Panics.raise("assertion failed: n <= self.capacity()", at: StdLocations.current.text.bufReaderPeekCapacity)
+        }
+        let wanted = Swift.Int(n)
+        while wanted > filled - pos {
+            if pos > 0 {
+                buf.replaceSubrange(0..<(filled - pos), with: buf[pos..<filled])
+                filled -= pos
+                pos = 0
+            }
+            var held = buf
+            let cursor = ReadCursor(initialized)
+            let read = try Reading.readBuf(
+                innerPlace, MutSlice(array: MutRef(get: { held }, set: { held = $0 })).window(filled..<held.count), cursor)
+            buf = held
+            switch read {
+            case .err(let error): return .err(error)
+            case .ok(let count):
+                filled += Swift.Int(count)
+                initialized = cursor.initialized
+                if count == 0 { return .ok(buffer()) }
+            }
+        }
+        return .ok(buf[pos..<(pos + wanted)])
+    }
+
     /// `mem::replace` of the reader a `&mut` is, and an assignment through one.
     public func replace(with other: BufReader<R>) -> BufReader<R> {
         let old = BufReader(inner, buf, pos: pos, filled: filled, initialized: initialized)

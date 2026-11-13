@@ -33,5 +33,7 @@ sites! {
         /// A writer's write past its buffer: `BufWriter`'s flush and `LineWriter`'s write.
         BufWriterFlushConsumed,
         LineWriterShimTail,
+        /// `BufReader::peek` of more bytes than its buffer holds.
+        BufReaderPeekCapacity,
     }
 }

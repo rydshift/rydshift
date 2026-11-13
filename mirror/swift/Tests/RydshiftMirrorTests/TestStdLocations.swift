@@ -199,7 +199,8 @@ func testStdLocationsTable() -> StdLocations {
             ioReadBufAdvance: testPanicLocation,
             ioReadExactSlice: testPanicLocation,
             bufWriterFlushConsumed: testPanicLocation,
-            lineWriterShimTail: testPanicLocation),
+            lineWriterShimTail: testPanicLocation,
+            bufReaderPeekCapacity: testPanicLocation),
         library: LibraryLocations(
             integerPowI8Overflow: testPanicLocation,
             integerPowI16Overflow: testPanicLocation,

@@ -205,6 +205,7 @@ export const TEST_STD_LOCATIONS: StdLocations = {
 		ioReadExactSlice: TEST_LOCATION,
 		bufWriterFlushConsumed: TEST_LOCATION,
 		lineWriterShimTail: TEST_LOCATION,
+		bufReaderPeekCapacity: TEST_LOCATION,
 	},
 	library: {
 		integerPowI8Overflow: TEST_LOCATION,

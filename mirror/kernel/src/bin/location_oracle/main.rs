@@ -2,6 +2,7 @@
 #![feature(
     async_fn_track_caller,
     btree_set_entry,
+    bufreader_peek,
     closure_track_caller,
     fmt_helpers_for_derive,
     fn_traits,

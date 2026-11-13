@@ -202,7 +202,8 @@ public func oracleStdLocationsTable() -> StdLocations {
             ioReadBufAdvance: oraclePanicLocation,
             ioReadExactSlice: oraclePanicLocation,
             bufWriterFlushConsumed: oraclePanicLocation,
-            lineWriterShimTail: oraclePanicLocation),
+            lineWriterShimTail: oraclePanicLocation,
+            bufReaderPeekCapacity: oraclePanicLocation),
         library: LibraryLocations(
             integerPowI8Overflow: oraclePanicLocation,
             integerPowI16Overflow: oraclePanicLocation,

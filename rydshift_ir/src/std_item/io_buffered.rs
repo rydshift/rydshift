@@ -13,6 +13,8 @@ parsed_items! {
         ReaderCapacity = "alloc::io::buffered::bufreader::BufReader::capacity",
         ReaderIntoInner = "alloc::io::buffered::bufreader::BufReader::into_inner",
         ReaderSeekRelative = "alloc::io::buffered::bufreader::BufReader::seek_relative",
+        /// Unstable (`bufreader_peek`).
+        ReaderPeek = "alloc::io::buffered::bufreader::BufReader::peek",
         WriterNew = "alloc::io::buffered::bufwriter::BufWriter::new",
         WriterWithCapacity = "alloc::io::buffered::bufwriter::BufWriter::with_capacity",
         WriterIntoInner = "alloc::io::buffered::bufwriter::BufWriter::into_inner",

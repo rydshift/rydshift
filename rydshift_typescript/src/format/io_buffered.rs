@@ -24,7 +24,8 @@ const fn buffered_namespace(function: BufferedFunction) -> RuntimeValue {
         | BufferedFunction::ReaderBuffer
         | BufferedFunction::ReaderCapacity
         | BufferedFunction::ReaderIntoInner
-        | BufferedFunction::ReaderSeekRelative => RuntimeValue::BufReader,
+        | BufferedFunction::ReaderSeekRelative
+        | BufferedFunction::ReaderPeek => RuntimeValue::BufReader,
         BufferedFunction::WriterNew
         | BufferedFunction::WriterWithCapacity
         | BufferedFunction::WriterIntoInner
@@ -106,6 +107,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 let record = call("Seek", vec![seek, self.reach(&held)]);
                 call("seekRelative", values.chain([record]).collect())
+            }
+            // The bytes ahead, read until the buffer holds them through the record of reading
+            // what it wraps.
+            BufferedFunction::ReaderPeek => {
+                let (Some(read), Some(held)) = (record_of(StdTrait::IoRead), wrapped()) else {
+                    return self.rejected(span, "rydshift: a reader's `peek` without its reader's `Read`");
+                };
+                call("peek", values.chain([read, self.reach(&held)]).collect())
             }
             BufferedFunction::WriterNew
             | BufferedFunction::WriterWithCapacity
