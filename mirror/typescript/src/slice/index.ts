@@ -2,6 +2,7 @@
 // code composes one.
 import type { TryFromSliceError as TryFromSliceErrorObject } from "./try-from-slice-error.ts";
 
+export type { SliceIndexRecord } from "./slice-index.ts";
 export type { SortLayout } from "./sort/layout.ts";
 export type { RustLayout } from "./sort/rust-layout.ts";
 export * as Layouts from "./namespaces/layouts.ts";

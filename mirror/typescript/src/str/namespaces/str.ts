@@ -113,5 +113,5 @@ export { chars, charIndices, charIndicesWide, escapeDebug, cloneTextEscape } fro
 export { DisplayTextEscape, escapeDefaultText as escapeDefault, escapeUnicodeText as escapeUnicode } from "../../char/escapes.ts";
 export { WriteString as FmtWrite } from "../../fmt/write.ts";
 export { reserve, tryReserve, withCapacity } from "../room.ts";
-export { sliceRangeMut } from "../range-mut.ts";
+export { getRangeMut, sliceRangeMut } from "../range-mut.ts";
 export { cloneEncodeUtf16, encodeUtf16 } from "../utf16.ts";

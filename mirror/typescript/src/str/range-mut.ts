@@ -1,7 +1,8 @@
 import type { Location } from "../lang/location.ts";
 import { type Ref, ref } from "../lang/ref.ts";
 import type { RangeBounds } from "../ops/range.ts";
-import { indexedText } from "./str.ts";
+import type { Option } from "../option/index.ts";
+import { getRange, indexedText } from "./str.ts";
 import { textLength, utf16IndexFromByte } from "./utf8.ts";
 
 /** A mutable borrow of the text selected by `range`, written back through the source reference. */
@@ -17,4 +18,10 @@ export function sliceRangeMut(value: Ref<string>, range: RangeBounds<number>, at
 			value.v = value.v.slice(0, startIndex) + written + value.v.slice(endIndex);
 		},
 	);
+}
+
+/** `str::get_mut` of a range: the borrow `sliceRangeMut` lends, or `None` where the range names no
+ * whole characters of the text. */
+export function getRangeMut(value: Ref<string>, range: RangeBounds<number>): Option<Ref<string>> {
+	return getRange(value.v, range) === null ? null : sliceRangeMut(value, range);
 }

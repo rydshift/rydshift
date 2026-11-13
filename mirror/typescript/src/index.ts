@@ -289,4 +289,4 @@ export {
 export { Island } from "./island/index.ts";
 export type { Handle } from "./island/index.ts";
 export { Layouts, TryFromSliceError } from "./slice/index.ts";
-export type { RustLayout, SortLayout } from "./slice/index.ts";
+export type { RustLayout, SliceIndexRecord, SortLayout } from "./slice/index.ts";
