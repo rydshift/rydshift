@@ -1,0 +1,127 @@
+/// What `Extend` and `FromIterator` make of operating-system text and paths: each item viewed as
+/// its bytes by its `AsRef`, then pushed, as Rust's `push` takes it, and dropped once pushed.
+
+/// Each item of `items`, pushed by `push` once `Viewed` views it, then dropped by `Glue`; what is
+/// left of `items` drops as a panic unwinds.
+func pushedEach<A, Viewed: AsRefWitness, Glue: DropGlue>(
+    _ items: Iter<A>, _ viewed: Viewed.Type, _ glue: Glue.Type,
+    _ push: (Vec<UInt8>) throws(Panic) -> Void
+) throws(Panic) where Viewed.Value == A, Viewed.Target == Vec<UInt8>, Glue.Value == A {
+    try items.owning { () throws(Panic) in
+        while let item = try items.next() {
+            try items.guarding(item) { () throws(Panic) in try push(try Viewed.asRef(item)) }
+            try Glue.drop(item)
+        }
+    }
+    try items.drop()
+}
+
+extension OsStrs {
+    /// `Extend` of an `OsString` by text it views.
+    public enum Extend<Item, Viewed: AsRefWitness, Glue: DropGlue>: ExtendWitness
+    where Viewed.Value == Item, Viewed.Target == Vec<UInt8>, Glue.Value == Item {
+        public typealias Value = Vec<UInt8>
+        public typealias A = Item
+
+        public static func extend<I, Witness0: IntoIteratorWitness>(
+            _ value: MutRef<Vec<UInt8>>, _ iterable: I, _ witness0: Witness0.Type
+        ) throws(Panic) where Witness0.Value == I, Witness0.Item == Item {
+            let target = value.value
+            try pushedEach(try madeIterator(iterable, witness0), Viewed.self, Glue.self) { (bytes) throws(Panic) in
+                try OsStrs.push(target, bytes)
+            }
+        }
+    }
+
+    /// `FromIterator` of borrowed text: an empty buffer extended.
+    public enum FromIteratorViewed<Item, Viewed: AsRefWitness>: FromIteratorWitness
+    where Viewed.Value == Item, Viewed.Target == Vec<UInt8> {
+        public typealias Value = Vec<UInt8>
+        public typealias A = Item
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+            throws(Panic) -> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Item
+        {
+            let target = OsStrs.new()
+            try pushedEach(try madeIterator(iterable, witness0), Viewed.self, NoGlue<Item>.self) { (bytes) throws(Panic) in
+                try OsStrs.push(target, bytes)
+            }
+            return target
+        }
+    }
+
+    /// `FromIterator<OsString>`: the first buffer, extended by the rest.
+    public enum FromIteratorOwned: FromIteratorWitness {
+        public typealias Value = Vec<UInt8>
+        public typealias A = Vec<UInt8>
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+            throws(Panic) -> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Vec<UInt8>
+        {
+            let items = try madeIterator(iterable, witness0)
+            let first = try items.owning { () throws(Panic) -> Vec<UInt8>? in
+                guard let first = try items.next() else { return nil }
+                while let item = try items.next() { try OsStrs.push(first, item) }
+                return first
+            }
+            try items.drop()
+            return first ?? OsStrs.new()
+        }
+    }
+
+    /// `FromIterator<Cow<OsStr>>`: the first owned, or a copy of the first borrowed, extended.
+    public enum FromIteratorCows: FromIteratorWitness {
+        public typealias Value = Vec<UInt8>
+        public typealias A = Cow<Vec<UInt8>, Vec<UInt8>>
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+            throws(Panic) -> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Cow<Vec<UInt8>, Vec<UInt8>>
+        {
+            let items = try madeIterator(iterable, witness0)
+            let first = try items.owning { () throws(Panic) -> Vec<UInt8>? in
+                guard let first = try items.next().map(OsStrs.fromCow) else { return nil }
+                while let item = try items.next() {
+                    try OsStrs.pushed(first, CowSide.bytes(item)[...])
+                }
+                return first
+            }
+            try items.drop()
+            return first ?? OsStrs.new()
+        }
+    }
+}
+
+extension Paths {
+    /// `Extend` of a `PathBuf`: each item pushed as a path.
+    public enum Extend<Item, Viewed: AsRefWitness, Glue: DropGlue>: ExtendWitness
+    where Viewed.Value == Item, Viewed.Target == Vec<UInt8>, Glue.Value == Item {
+        public typealias Value = Vec<UInt8>
+        public typealias A = Item
+
+        public static func extend<I, Witness0: IntoIteratorWitness>(
+            _ value: MutRef<Vec<UInt8>>, _ iterable: I, _ witness0: Witness0.Type
+        ) throws(Panic) where Witness0.Value == I, Witness0.Item == Item {
+            let target = value.value
+            try pushedEach(try madeIterator(iterable, witness0), Viewed.self, Glue.self) { (bytes) throws(Panic) in
+                try Paths.push(target, bytes)
+            }
+        }
+    }
+
+    /// `FromIterator` of a `PathBuf`: an empty buffer extended.
+    public enum FromIterator<Item, Viewed: AsRefWitness, Glue: DropGlue>: FromIteratorWitness
+    where Viewed.Value == Item, Viewed.Target == Vec<UInt8>, Glue.Value == Item {
+        public typealias Value = Vec<UInt8>
+        public typealias A = Item
+
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+            throws(Panic) -> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Item
+        {
+            let target = OsStrs.new()
+            try pushedEach(try madeIterator(iterable, witness0), Viewed.self, Glue.self) { (bytes) throws(Panic) in
+                try Paths.push(target, bytes)
+            }
+            return target
+        }
+    }
+}
