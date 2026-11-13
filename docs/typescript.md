@@ -314,6 +314,20 @@ and text from a table of the platform's codes, written by `pixi run generate:err
 Rust's own `decode_error_kind` and `strerror_r` on that platform (`io/os-errors.ts`).
 `last_os_error` gives the code the host's last failing call gave, as `errno` holds it: 0 until one
 fails.
+`std::fs` calls Node's synchronous `fs`, which Deno gives too, each path handed as its text where
+its bytes are UTF-8 and as a `Buffer` of them otherwise, and each failure the `io::Error` of its
+`errno` (`fs/`). Deno names a directory's entries by text, so there an entry's name is the UTF-8
+of that text; in a browser every call gives Rust's
+`Unsupported` error. Node names no `lseek`, so a `File` keeps its offset in the open description
+its clones share, as the kernel's is; `try_clone` opens `/dev/fd/N`. `read_dir` reads
+`opendirSync`'s stream, in the order `readdir` gives. `copy` copies from the descriptor it checked
+to one it made with the source's permissions, as Rust's `io::copy` does. Where Rust's library
+makes a call Node does not name, it takes Rust's own path for a system without that call:
+`rename_noreplace` links then unlinks. `remove_dir_all` walks the tree through `/proc/self/fd` on
+Linux, by descriptor as Rust's `openat` does, and elsewhere checks the root as Rust does and hands
+the tree to the host's recursive removal, which works by descriptor too. Node has no `flock`, so a
+lock another process held would go unseen: the back end refuses `File`'s locks where they are
+called (`untranslated.rs`).
 A vector, a deque and a heap keep `RawVec`'s cap beside the array that holds their elements,
 grown as Rust's grows it by the layout of the elements, which the call that makes one hands
 (`vec/capacity.ts`): a push that fills it doubles it, `reserve`, `extend` and `collect` reserve

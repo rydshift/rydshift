@@ -1,21 +1,23 @@
-// Standard-library items no runtime models yet: the file system, and an allocator.
+// Standard-library items no runtime models yet: a child process, a file's owner, and an allocator.
 
-use std::fs::File;
-use std::path::Path;
+use std::process::Command;
 
-fn kept(file: File) -> File {
-    //~^ ERROR rydshift: the type `std::fs::File` is not supported
-    file
+fn kept(command: Command) -> Command {
+    //~^ ERROR rydshift: the type `std::process::Command` is not supported
+    command
+    //~^ ERROR rydshift: the type `std::process::Command` is not supported
 }
 
-pub fn found() -> bool {
-    Path::new("a/b").exists()
-    //~^ ERROR rydshift: `std::path::Path::exists` is not supported
+pub fn owned() -> bool {
+    std::os::unix::fs::chown("a/b", Some(0), None).is_ok()
+    //~^ ERROR rydshift: `std::os::unix::fs::chown` is not supported
 }
 
-pub fn held(file: File) -> File {
-    //~^ ERROR rydshift: the type `std::fs::File` is not supported
-    kept(file)
+pub fn held(command: Command) -> Command {
+    //~^ ERROR rydshift: the type `std::process::Command` is not supported
+    kept(command)
+    //~^ ERROR rydshift: the type `std::process::Command` is not supported
+    //~^^ ERROR rydshift: the type `std::process::Command` is not supported
 }
 
 // An allocator hands out raw memory, which neither output language lets a program address.

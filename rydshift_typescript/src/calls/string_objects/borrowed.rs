@@ -6,8 +6,8 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
-use super::super::super::runtime::crossing::CrossingMethod;
 use super::super::super::runtime::RuntimeValue;
+use super::super::super::runtime::crossing::CrossingMethod;
 use super::super::super::runtime::methods::StrMethod;
 
 impl<'a> TsCodegen<'_, 'a> {

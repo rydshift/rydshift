@@ -13,10 +13,10 @@ use super::super::js::Param as JsParam;
 use super::super::names::value_case;
 use super::super::runtime::dynamic::ClosureMethod;
 use super::super::runtime::javascript::ReferenceField;
+use super::super::runtime::methods::FutureMethod;
 use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::trait_records::TraitRecordMember;
 use super::super::runtime::{RuntimeType, RuntimeValue};
-use super::super::runtime::methods::FutureMethod;
 use super::super::{TsCodegen, index_number};
 use super::trait_calls::OwnArguments;
 

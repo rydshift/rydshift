@@ -2,8 +2,8 @@
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
-use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::records::RecordParameter;
+use crate::runtime::trait_records::TraitMethod;
 use oxc_ast::ast::TSType;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};

@@ -58,6 +58,7 @@ impl StdItem {
             // A function handed a value it views as text by `AsRef` owns it, and drops it.
             Self::Path(function) => Drops::unless(!function.takes_viewed_value()),
             Self::Env(function) => Drops::unless(!function.takes_values()),
+            Self::Fs(function) => Drops::unless(function.viewed().is_empty() && !function.views_after_receiver()),
             // The target drops what it held.
             Self::Clone(CloneFunction::CloneFrom) => Drops::Anything,
             // These work on references, on values without drop glue, or move what they take.

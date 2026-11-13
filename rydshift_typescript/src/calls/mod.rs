@@ -2,14 +2,13 @@
 
 mod accumulation;
 mod any;
-mod slice_runs;
 mod atomics;
 mod cells;
 pub(super) mod collection_methods;
 pub(crate) mod collections;
 pub(crate) mod cows;
-mod deque_members;
 pub(crate) mod crossing;
+mod deque_members;
 mod errors;
 mod flatten;
 pub(crate) mod handed_glue;
@@ -35,6 +34,7 @@ pub(crate) mod range_bounds;
 mod reads;
 pub(crate) mod records;
 pub(crate) mod shunted;
+mod slice_runs;
 mod slices;
 mod std_trait_items;
 pub(crate) mod std_traits;

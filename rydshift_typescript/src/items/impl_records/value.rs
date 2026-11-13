@@ -9,17 +9,18 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use crate::calls::records::held::Counting;
 use crate::TsCodegen;
+use crate::calls::records::held::Counting;
 use crate::calls::records::members::runtime_bound;
 use crate::drops::carries_associated_glue;
 use crate::index::CrateIndex;
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
-use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::records::RecordParameter;
+use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::{RuntimeType, RuntimeValue};
-use crate::types::{boxed_mutable_reference, held_as_runtime_hasher};
+use crate::types::boxed::boxed_mutable_reference;
+use crate::types::held_as_runtime_hasher;
 
 use super::member_bounds::std_member_contract;
 use crate::items::substitutions::{substitute_self, substitute_trait_ref, substitute_trait_type};
@@ -396,7 +397,12 @@ impl<'a> TsCodegen<'_, 'a> {
         }
 
         if let Some(counting) = Counting::of(trait_ref.trait_id) {
-            self.read_defaults(counting, &implementation.self_ty, record_name, &mut properties);
+            self.read_defaults(
+                counting,
+                &implementation.self_ty,
+                record_name,
+                &mut properties,
+            );
         }
 
         // An error has no source where its impl of `Error` does not give one.

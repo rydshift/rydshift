@@ -1,24 +1,60 @@
-//! The namespaces of the records of `std::env`'s types: its errors and its iterators.
+//! The namespaces of the records of `std::env`'s and `std::fs`'s types: their errors, their
+//! values and their iterators.
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::env::EnvType;
+use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::iterator_type::StdIterator;
 use rydshift_ir::types::Type;
 
 use super::super::super::runtime::RuntimeValue;
 
-/// Each type of `std::env` and the namespace of its records.
-const NAMESPACES: [(StdType, RuntimeValue); 7] = [
+/// Each type of `std::env` and `std::fs` and the namespace of its records.
+const NAMESPACES: [(StdType, RuntimeValue); 17] = [
     (StdType::Env(EnvType::VarError), RuntimeValue::VarError),
-    (StdType::Env(EnvType::JoinPathsError), RuntimeValue::JoinPathsError),
+    (
+        StdType::Env(EnvType::JoinPathsError),
+        RuntimeValue::JoinPathsError,
+    ),
     (StdType::Iterated(StdIterator::Args), RuntimeValue::EnvArgs),
-    (StdType::Iterated(StdIterator::ArgsOs), RuntimeValue::EnvArgsOs),
+    (
+        StdType::Iterated(StdIterator::ArgsOs),
+        RuntimeValue::EnvArgsOs,
+    ),
     (StdType::Iterated(StdIterator::Vars), RuntimeValue::EnvVars),
-    (StdType::Iterated(StdIterator::VarsOs), RuntimeValue::EnvVarsOs),
-    (StdType::Iterated(StdIterator::SplitPaths), RuntimeValue::SplitPaths),
+    (
+        StdType::Iterated(StdIterator::VarsOs),
+        RuntimeValue::EnvVarsOs,
+    ),
+    (
+        StdType::Iterated(StdIterator::SplitPaths),
+        RuntimeValue::SplitPaths,
+    ),
+    (StdType::Fs(FsType::File), RuntimeValue::FsFile),
+    (
+        StdType::Fs(FsType::OpenOptions),
+        RuntimeValue::FsOpenOptions,
+    ),
+    (StdType::Fs(FsType::Metadata), RuntimeValue::FsMetadata),
+    (StdType::Fs(FsType::FileType), RuntimeValue::FsFileType),
+    (
+        StdType::Fs(FsType::Permissions),
+        RuntimeValue::FsPermissions,
+    ),
+    (StdType::Fs(FsType::DirEntry), RuntimeValue::FsDirEntry),
+    (StdType::Fs(FsType::DirBuilder), RuntimeValue::FsDirBuilder),
+    (StdType::Fs(FsType::FileTimes), RuntimeValue::FsFileTimes),
+    (
+        StdType::Fs(FsType::TryLockError),
+        RuntimeValue::FsTryLockError,
+    ),
+    (
+        StdType::Iterated(StdIterator::ReadDir),
+        RuntimeValue::FsReadDir,
+    ),
 ];
 
-/// The namespace of the records of a type of `std::env`.
+/// The namespace of the records of a type of `std::env` or `std::fs`.
 pub(crate) fn env_namespace(ty: &Type) -> Option<RuntimeValue> {
     let Type::Std(standard, _) = ty.peel_references() else {
         return None;

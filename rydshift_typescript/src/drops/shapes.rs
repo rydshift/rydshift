@@ -1,6 +1,7 @@
 //! How each standard type is dropped.
 
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::fs::FsType;
 
 /// What dropping a value of a standard type does.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -58,6 +59,8 @@ pub(super) enum StdDrop {
     TryLocked,
     /// A map's entry, which holds the key it was made with while it is vacant.
     VacantKey,
+    /// A file, whose descriptor the runtime closes as it drops.
+    Closes,
 }
 
 pub(super) fn std_drop(std_type: StdType) -> StdDrop {
@@ -91,6 +94,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         StdType::LineWriter => StdDrop::Flushes(&["inner", "inner"]),
         StdType::IoChain => StdDrop::Members(&["first", "second"]),
         StdType::LazyCell | StdType::LazyLock => StdDrop::Lazy,
+        StdType::Fs(FsType::File) => StdDrop::Closes,
         StdType::String
         | StdType::SliceIter
         | StdType::SliceIterMut
@@ -187,6 +191,16 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::Ipv6MulticastScope
         | StdType::Path(_)
         | StdType::Env(_)
+        | StdType::Fs(
+            FsType::OpenOptions
+            | FsType::Metadata
+            | FsType::FileType
+            | FsType::Permissions
+            | FsType::DirEntry
+            | FsType::DirBuilder
+            | FsType::FileTimes
+            | FsType::TryLockError,
+        )
         | StdType::IoError
         | StdType::WriterPanicked
         | StdType::IoSlice

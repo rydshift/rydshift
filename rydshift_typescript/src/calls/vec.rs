@@ -17,7 +17,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::IterMethod;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
-use super::super::types::boxed_mutable_reference;
+use super::super::types::boxed::boxed_mutable_reference;
 
 /// The element type of a vector, an array or a slice, behind any references.
 pub(crate) fn element_of(ty: &Type) -> Option<&Type> {

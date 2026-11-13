@@ -281,8 +281,11 @@ impl SwiftCodegen<'_> {
             StdIterator::SlicePieces => {
                 callable(0)?;
                 Some(
-                    named("SlicePieces", vec![self.lent_element(arguments, span)?, item])
-                        .member("Clone", Vec::new()),
+                    named(
+                        "SlicePieces",
+                        vec![self.lent_element(arguments, span)?, item],
+                    )
+                    .member("Clone", Vec::new()),
                 )
             }
             // Rust gives what lends windows to change in place no `Clone`.
@@ -313,6 +316,10 @@ impl SwiftCodegen<'_> {
                     span,
                     "rydshift: a clone of an iterator of the environment, which has none",
                 );
+                None
+            }
+            StdIterator::ReadDir => {
+                self.error(span, "rydshift: a clone of `ReadDir`, which has none");
                 None
             }
             // Match indices are their class's; the other pieces the IR names alike are each
@@ -370,7 +377,9 @@ impl SwiftCodegen<'_> {
                 None
             }
             // What escapes, encodes or cuts text or bytes clones where it is.
-            StdIterator::EncodeUtf16 => Some(named("EncodeUtf16", Vec::new()).member("Clone", Vec::new())),
+            StdIterator::EncodeUtf16 => {
+                Some(named("EncodeUtf16", Vec::new()).member("Clone", Vec::new()))
+            }
             StdIterator::CharEscapeDefault | StdIterator::CharEscapeUnicode => {
                 class(Runtime::CharEscape, Vec::new(), Vec::new())
             }
@@ -378,8 +387,12 @@ impl SwiftCodegen<'_> {
                 class(Runtime::StrEscape, Vec::new(), Vec::new())
             }
             StdIterator::EscapeAscii => class(Runtime::EscapeAscii, Vec::new(), Vec::new()),
-            StdIterator::Utf8Chunks => Some(named("Utf8Chunks", Vec::new()).member("Clone", Vec::new())),
-            StdIterator::DecodeUtf16 => Some(named("DecodeUtf16", Vec::new()).member("Clone", vec![held(0)?])),
+            StdIterator::Utf8Chunks => {
+                Some(named("Utf8Chunks", Vec::new()).member("Clone", Vec::new()))
+            }
+            StdIterator::DecodeUtf16 => {
+                Some(named("DecodeUtf16", Vec::new()).member("Clone", vec![held(0)?]))
+            }
             StdIterator::ChunkBy => {
                 callable(0)?;
                 Some(

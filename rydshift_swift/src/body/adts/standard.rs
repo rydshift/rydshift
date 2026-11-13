@@ -119,7 +119,9 @@ impl<'ir> Lowering<'ir, '_> {
                 | TaggedVariant::PrefixUnc
                 | TaggedVariant::PrefixDisk
                 | TaggedVariant::VarErrorNotPresent
-                | TaggedVariant::VarErrorNotUnicode),
+                | TaggedVariant::VarErrorNotUnicode
+                | TaggedVariant::FsTryLockError
+                | TaggedVariant::FsTryLockWouldBlock),
             ) => case(variant.tag(), values, self),
             StdConstructor::PhantomData => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(Vec::new()))
@@ -218,7 +220,8 @@ impl<'ir> Lowering<'ir, '_> {
             // and give what it holds; a borrowed `Cow` holds a borrow.
             StdConstructor::Tagged(variant) => {
                 let Some((case, held)) = tagged_members(*variant) else {
-                    self.module.error(span, "rydshift: a pattern of a variant of no runtime enum");
+                    self.module
+                        .error(span, "rydshift: a pattern of a variant of no runtime enum");
                     return None;
                 };
                 let held_type = match variant {
@@ -257,7 +260,9 @@ impl<'ir> Lowering<'ir, '_> {
                     | TaggedVariant::PrefixUnc
                     | TaggedVariant::PrefixDisk
                     | TaggedVariant::VarErrorNotPresent
-                    | TaggedVariant::VarErrorNotUnicode => None,
+                    | TaggedVariant::VarErrorNotUnicode
+                    | TaggedVariant::FsTryLockError
+                    | TaggedVariant::FsTryLockWouldBlock => None,
                 };
                 (
                     Some(place.clone().member(case)),

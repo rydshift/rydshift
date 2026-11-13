@@ -21,8 +21,8 @@ use super::super::names::value_case;
 use super::super::naming::associated_bound_member;
 use super::super::runtime::dynamic::{AnyMember, DynDrop};
 use super::super::runtime::iterator::IteratorRecordMethod;
-use super::super::runtime::trait_records::{IteratorSupertrait, TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
+use super::super::runtime::trait_records::{IteratorSupertrait, TraitMethod, TraitRecordMember};
 use super::super::runtime::{RuntimeType, RuntimeValue};
 use super::substitutions::{renamed, renamed_apart, substitute_trait_ref, substitute_trait_type};
 
@@ -322,17 +322,18 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                     .collect();
                 // What the method takes for the generics it declares itself.
-                let mut own = self.member_generics(
-                    &generics,
-                    &|own_bound| substitute_trait_ref(own_bound, trait_item, bound),
-                    trait_item.generics.bounds.len(),
-                    Self::glue_parameter_count(&trait_item.generics),
-                    &self.required_layouts(method.symbol),
-                    method.caller,
-                )
-                .with_codecs(self.required_codecs(method.symbol, &|ty| {
-                    substitute_trait_type(&inlined(&renamed(ty, &renaming)), trait_item, bound)
-                }));
+                let mut own = self
+                    .member_generics(
+                        &generics,
+                        &|own_bound| substitute_trait_ref(own_bound, trait_item, bound),
+                        trait_item.generics.bounds.len(),
+                        Self::glue_parameter_count(&trait_item.generics),
+                        &self.required_layouts(method.symbol),
+                        method.caller,
+                    )
+                    .with_codecs(self.required_codecs(method.symbol, &|ty| {
+                        substitute_trait_type(&inlined(&renamed(ty, &renaming)), trait_item, bound)
+                    }));
                 let selected_callables: Vec<_> = callables
                     .iter()
                     .map(|(parameter, callable)| {

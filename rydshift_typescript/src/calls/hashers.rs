@@ -15,8 +15,8 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use super::super::TsCodegen;
 use super::super::index::FunctionDeclaration;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::HasherForwarding;
+use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 
 /// The function of the runtime's `Hasher` namespace a method of `Hasher` is.
 const fn hasher_function(method: HasherMethod) -> &'static str {

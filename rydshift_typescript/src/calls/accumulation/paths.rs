@@ -40,7 +40,8 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<Option<JsExpression<'a>>> {
         let collected = &bound.trait_ref.self_ty;
-        let Type::Std(StdType::Path(path @ (PathType::OsString | PathType::PathBuf)), _) = collected
+        let Type::Std(StdType::Path(path @ (PathType::OsString | PathType::PathBuf)), _) =
+            collected
         else {
             return None;
         };
@@ -68,15 +69,25 @@ impl<'a> TsCodegen<'_, 'a> {
         let made = match (path, extends) {
             (PathType::PathBuf, true) => {
                 let operands = [self.extended_target(own), iterated, view];
-                call(RuntimeValue::Path, "extendPathsViewed", operands.into_iter().chain(glue).collect())
+                call(
+                    RuntimeValue::Path,
+                    "extendPathsViewed",
+                    operands.into_iter().chain(glue).collect(),
+                )
             }
             (_, true) => {
                 let operands = [self.extended_target(own), iterated, view];
-                call(RuntimeValue::OsStr, "extendViewed", operands.into_iter().chain(glue).collect())
+                call(
+                    RuntimeValue::OsStr,
+                    "extendViewed",
+                    operands.into_iter().chain(glue).collect(),
+                )
             }
-            (PathType::PathBuf, false) => {
-                call(RuntimeValue::Path, "collectPaths", [iterated, view].into_iter().chain(glue).collect())
-            }
+            (PathType::PathBuf, false) => call(
+                RuntimeValue::Path,
+                "collectPaths",
+                [iterated, view].into_iter().chain(glue).collect(),
+            ),
             (_, false) if owned_items => call(RuntimeValue::OsStr, "collectOwned", vec![iterated]),
             (_, false) if cow_items => call(RuntimeValue::OsStr, "collectCows", vec![iterated]),
             (_, false) => call(RuntimeValue::OsStr, "collectViewed", vec![iterated, view]),

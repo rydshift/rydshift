@@ -7,8 +7,8 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
-use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::records::RecordParameter;
+use crate::runtime::trait_records::TraitMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn iterable_record_type(&self, bound: &TraitRef) -> TSType<'a> {

@@ -7,9 +7,9 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::iterator::{IterMethod, NumericOpsField};
-use super::super::runtime::RuntimeValue;
 use super::super::runtime::methods::DurationMethod;
 
 pub(super) enum Numeric<'a> {

@@ -11,8 +11,8 @@ use rydshift_ir::types::Type;
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
-use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::super::runtime::records::RecordParameter;
+use super::super::super::runtime::trait_records::TraitMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of a standard impl of `From`: a box of a trait object made of the value, a
@@ -50,50 +50,52 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let target = &bound.trait_ref.self_ty;
-        Some(if let Type::Std(StdType::Box, arguments) = target
-            && let Some(Type::TraitObject(object)) = arguments.first()
-        {
-            if matches!(
-                source.peel_references(),
-                Type::Str | Type::Std(StdType::String, _)
-            ) {
-                self.text_error(self.text_of(value, source.peel_references()))
-            } else {
-                let Some(proof) = bound
-                    .nested
-                    .iter()
-                    .find(|proof| proof.trait_ref.trait_id == object.trait_id)
-                else {
-                    self.error(
+        Some(
+            if let Type::Std(StdType::Box, arguments) = target
+                && let Some(Type::TraitObject(object)) = arguments.first()
+            {
+                if matches!(
+                    source.peel_references(),
+                    Type::Str | Type::Std(StdType::String, _)
+                ) {
+                    self.text_error(self.text_of(value, source.peel_references()))
+                } else {
+                    let Some(proof) = bound
+                        .nested
+                        .iter()
+                        .find(|proof| proof.trait_ref.trait_id == object.trait_id)
+                    else {
+                        self.error(
                         span,
                         "rydshift: `?` conversion to a trait object lacks its implementation proof",
                     );
-                    return None;
-                };
-                // The box owns the value it is made from.
-                self.trait_object(
+                        return None;
+                    };
+                    // The box owns the value it is made from.
+                    self.trait_object(
+                        value,
+                        object.trait_id,
+                        proof,
+                        bound.layouts,
+                        Some(source),
+                        span,
+                    )
+                }
+            } else if let Type::Std(StdType::Cow, _) = target {
+                self.cow_made(source, value)
+            } else if let Some(kind) = CollectionKind::of(target) {
+                self.collection_from(kind, value, &bound.nested, bound.layouts, target, span)
+            } else {
+                self.converted(
                     value,
-                    object.trait_id,
-                    proof,
+                    source,
+                    target,
+                    std::slice::from_ref(bound),
                     bound.layouts,
-                    Some(source),
                     span,
                 )
-            }
-        } else if let Type::Std(StdType::Cow, _) = target {
-            self.cow_made(source, value)
-        } else if let Some(kind) = CollectionKind::of(target) {
-            self.collection_from(kind, value, &bound.nested, bound.layouts, target, span)
-        } else {
-            self.converted(
-                value,
-                source,
-                target,
-                std::slice::from_ref(bound),
-                bound.layouts,
-                span,
-            )
-        })
+            },
+        )
     }
 
     /// The record of a standard impl of `TryFrom`: the fallible conversion a call of it makes.

@@ -4,10 +4,10 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::once::OnceFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
 use rydshift_ir::symbol::{CallerLocation, SpanId};
@@ -15,9 +15,9 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::format::StdCall;
-use super::accumulation::records::gathering_type;
 use super::super::runtime::dynamic::AnyMember;
 use super::super::runtime::trait_records::TraitMethod;
+use super::accumulation::records::gathering_type;
 use super::std_trait_items::{
     deref_item, from_item, from_iterator_item, index_item, into_iterator_item,
 };
@@ -91,7 +91,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     span,
                 );
             }
-            StdTraitMethodName::IoRead(read) => return self.io_read_call(read, proof, arguments, span),
+            StdTraitMethodName::IoRead(read) => {
+                return self.io_read_call(read, proof, arguments, span);
+            }
             StdTraitMethodName::BufRead(read) => {
                 return self.buf_read_call(read, proof, arguments, span);
             }
@@ -343,10 +345,11 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report => None,
-            StdTraitMethodName::Write(_) | StdTraitMethodName::IoWrite(_)
- | StdTraitMethodName::IoRead(_)
- | StdTraitMethodName::BufRead(_)
- | StdTraitMethodName::Seek(_) => None,
+            StdTraitMethodName::Write(_)
+            | StdTraitMethodName::IoWrite(_)
+            | StdTraitMethodName::IoRead(_)
+            | StdTraitMethodName::BufRead(_)
+            | StdTraitMethodName::Seek(_) => None,
         };
         let Some(item) = item else {
             return self.rejected(

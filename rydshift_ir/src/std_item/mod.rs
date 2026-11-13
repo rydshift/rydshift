@@ -13,14 +13,16 @@ pub mod collection;
 pub mod collection_method;
 pub mod constant;
 pub mod duration;
-mod item_paths;
+pub mod env;
 pub mod fmt;
+pub mod fs;
 pub mod future;
 pub mod hasher;
 pub mod hint;
 pub mod io;
 pub mod io_buffered;
 pub mod io_slices;
+mod item_paths;
 pub mod iter;
 pub mod iterator_display;
 pub mod iterator_type;
@@ -31,15 +33,14 @@ pub mod net;
 pub mod net_conversions;
 pub mod non_zero;
 pub mod num;
+pub mod once;
 pub mod ops;
 pub mod option_result;
 pub mod ownership;
 pub mod panic;
 pub mod path;
-pub mod env;
 pub mod range;
 mod saturating;
-pub mod once;
 pub mod slice;
 pub mod slice_runs;
 pub mod special;
@@ -61,7 +62,9 @@ use cmp::CmpFunction;
 use collection::CollectionFunction;
 use collection_method::CollectionCall;
 use duration::DurationFunction;
+use env::{EnvFunction, EnvType};
 use fmt::{FmtFunction, FmtTrait};
+use fs::{FsFunction, FsType};
 use future::FutureFunction;
 use hint::HintFunction;
 use io::IoFunction;
@@ -71,13 +74,12 @@ use library::LibraryFunction;
 use mem::MemFunction;
 use net::NetFunction;
 use num::NumFunction;
+use once::OnceFunction;
 use ops::OpsFunction;
 use option_result::OptionResultFunction;
 use panic::PanicFunction;
-use env::{EnvFunction, EnvType};
 use path::{PathFunction, PathType};
 use range::RangeFunction;
-use once::OnceFunction;
 use slice::SliceFunction;
 use slice_runs::SliceRunsFunction;
 use string::StringFunction;
@@ -365,6 +367,8 @@ pub enum StdType {
     Path(PathType),
     /// A type of `std::env` other than an iterator.
     Env(EnvType),
+    /// A type of `std::fs` other than its iterator.
+    Fs(FsType),
     /// Any other iterator of the standard library, which cannot be cloned: a draining or a
     /// mutably borrowing one. Its first argument is the type of its items; the rest are the
     /// types of the values it owns.
@@ -490,6 +494,7 @@ pub enum StdItem {
     Panic(PanicFunction),
     Path(PathFunction),
     Env(EnvFunction),
+    Fs(FsFunction),
     Range(RangeFunction),
     Once(OnceFunction),
     Slice(SliceFunction),

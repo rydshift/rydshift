@@ -103,7 +103,6 @@ impl SwiftCodegen<'_> {
             .map(|(_, name)| name.clone())
             .unwrap_or_else(|| parameter(id))
     }
-
 }
 
 /// Whether a value of `ty` is an object of the runtime's that the program changes in place, so
@@ -249,6 +248,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::TryReserveError
         | StdType::Path(_)
         | StdType::Env(_)
+        | StdType::Fs(_)
         | StdType::IntoInnerError
         | StdType::WriterPanicked
         | StdType::IoSlice

@@ -13,6 +13,7 @@ mod defaults;
 mod env;
 mod fmt_writes;
 mod forwarded;
+mod fs;
 mod identity;
 mod impls;
 mod iterables;
@@ -38,10 +39,10 @@ mod writers;
 use rydshift_ir::call::{
     ConstArgument, EqCapability, Proof, ProofSource, TraitId, TrustedCapability,
 };
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::generics::TraitRef;
 use rydshift_ir::types::{IntType, Type};
 
 use conversions::Library;
@@ -126,7 +127,10 @@ impl SwiftCodegen<'_> {
     pub(crate) fn witness_type(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         // A buffer of vectored io is written, cloned and copied as the byte slice it views.
         if matches!(proof.source, ProofSource::Standard)
-            && matches!(proof.trait_ref.self_ty, Type::Std(StdType::IoSlice | StdType::IoSliceMut, _))
+            && matches!(
+                proof.trait_ref.self_ty,
+                Type::Std(StdType::IoSlice | StdType::IoSliceMut, _)
+            )
             && matches!(
                 proof.trait_ref.trait_id,
                 TraitId::Std(StdTrait::Fmt(FmtTrait::Debug) | StdTrait::Clone | StdTrait::Copy)
@@ -135,10 +139,11 @@ impl SwiftCodegen<'_> {
             return self.witness_type(&viewed_bytes(proof.trait_ref.trait_id), span);
         }
         // Text and paths are the runtime's vector of their bytes, whose witnesses are its own, as
-        // the environment's errors' are.
+        // the environment's errors' and the file system's types' are.
         let path_witness = if matches!(proof.source, ProofSource::Standard) {
             self.path_witness(proof, span)
                 .or_else(|| self.env_witness(proof).map(Some))
+                .or_else(|| self.fs_witness(proof).map(Some))
         } else {
             None
         };
@@ -288,7 +293,9 @@ impl SwiftCodegen<'_> {
             {
                 self.io_write_witness(proof, span)
             }
-            ProofSource::Standard if let Some(reading) = readers::Read::of(proof.trait_ref.trait_id) => {
+            ProofSource::Standard
+                if let Some(reading) = readers::Read::of(proof.trait_ref.trait_id) =>
+            {
                 self.reading_witness(reading, proof, span)
             }
             ProofSource::Standard if let Some(library) = Library::of(proof.trait_ref.trait_id) => {

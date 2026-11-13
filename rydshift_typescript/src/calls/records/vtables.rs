@@ -13,8 +13,8 @@ use super::super::super::js::Param as JsParam;
 use super::super::super::names::value_case;
 use super::super::super::runtime::dynamic::{DynField, DynRecord};
 use super::super::super::runtime::iterator::{IterMethod, IteratorRecordMethod};
-use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::super::runtime::records::RecordParameter;
+use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::super::runtime::{RuntimeType, RuntimeValue};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -154,14 +154,20 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let called = js.call(
             js.member(holder, method.as_str()),
-            [js.member(js.ident(object), DynField::Data.as_str()), js.ident(right)],
+            [
+                js.member(js.ident(object), DynField::Data.as_str()),
+                js.ident(right),
+            ],
         );
         let target = Type::Reference {
             mutable: true,
             pointee: Box::new(bound.trait_ref.self_ty.clone()),
         };
         let Some(operand) = bound.trait_ref.arguments.first() else {
-            self.error(span, "rydshift: a compound assignment's object without its right side's type");
+            self.error(
+                span,
+                "rydshift: a compound assignment's object without its right side's type",
+            );
             return None;
         };
         Some(js.object([(
@@ -213,7 +219,10 @@ impl<'a> TsCodegen<'_, 'a> {
             }],
             holder,
         );
-        Some(js.call(self.runtime_member(RuntimeValue::Dyn, function.as_str()), [held]))
+        Some(js.call(
+            self.runtime_member(RuntimeValue::Dyn, function.as_str()),
+            [held],
+        ))
     }
 
     /// `{ poll }` for a future that is a trait object: the object's own, through its vtable.

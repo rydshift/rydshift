@@ -5,16 +5,17 @@ use oxc_span::SPAN;
 use rydshift_ir::adt::{Adt, AdtKind};
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Cloning, Type};
 
 use super::super::calls::instantiate::instantiate_type;
 use super::super::js::Param as JsParam;
-use super::super::runtime::javascript::{ArrayMember, ResultField};
-use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
-use super::super::runtime::records::RefRecordMethod;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::javascript::{ArrayMember, ResultField};
 use super::super::runtime::methods::{StrMethod, TupleMethod};
+use super::super::runtime::records::RefRecordMethod;
+use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::types::is_bigint;
 use super::super::{TsCodegen, index_number};
 use super::copies::{ResultVariantCopy, bound_part};
@@ -258,7 +259,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::Ipv6Addr
                 | StdType::SocketAddrV4
                 | StdType::SocketAddrV6
-                | StdType::FmtError,
+                | StdType::FmtError
+                | StdType::Fs(FsType::FileType | FsType::FileTimes),
                 _,
             ) => value,
             // An address is a tag and what the variant holds, and a binding may replace what it

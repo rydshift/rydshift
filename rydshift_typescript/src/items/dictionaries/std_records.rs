@@ -15,8 +15,8 @@ use crate::js::Param as JsParam;
 use crate::runtime::RuntimeType;
 use crate::runtime::dynamic::AnyMember;
 use crate::runtime::iterator::IteratorRecordMethod;
-use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::records::RecordParameter;
+use crate::runtime::trait_records::TraitMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn std_record_type(&self, bound: &TraitRef) -> TSType<'a> {

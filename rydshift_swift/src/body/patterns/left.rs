@@ -116,7 +116,9 @@ impl Lowering<'_, '_> {
                         | TaggedVariant::PrefixUnc
                         | TaggedVariant::PrefixDisk
                         | TaggedVariant::VarErrorNotPresent
-                        | TaggedVariant::VarErrorNotUnicode,
+                        | TaggedVariant::VarErrorNotUnicode
+                        | TaggedVariant::FsTryLockError
+                        | TaggedVariant::FsTryLockWouldBlock,
                     )
                     | StdConstructor::OrderingLess
                     | StdConstructor::OrderingEqual

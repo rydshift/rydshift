@@ -10,12 +10,12 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
 use super::super::runtime::javascript::AdtField;
-use super::super::runtime::trait_records::TraitMethod;
-use super::super::runtime::poll::PollMethod;
-use super::super::runtime::RuntimeValue;
 use super::super::runtime::methods::FutureMethod;
+use super::super::runtime::poll::PollMethod;
+use super::super::runtime::trait_records::TraitMethod;
 use super::StdCall;
 
 impl<'a> TsCodegen<'_, 'a> {

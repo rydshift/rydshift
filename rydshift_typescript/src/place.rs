@@ -11,7 +11,7 @@ use super::runtime::RuntimeValue;
 use super::runtime::dynamic::DynField;
 use super::runtime::javascript::{ReferenceField, std_field_member};
 use super::runtime::vec::VecMethod;
-use super::types::boxed_mutable_reference;
+use super::types::boxed::boxed_mutable_reference;
 use super::{TsCodegen, index_number};
 use crate::index::CrateIndex;
 

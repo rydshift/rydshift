@@ -16,12 +16,16 @@ use super::super::super::runtime::methods::StrMethod;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::super::runtime::vec::VecMethod;
-use crate::types::boxed_mutable_reference;
+use crate::types::boxed::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of the standard impl of `SliceIndex` `bound` proves: its `get`, `getMut`,
     /// `index` and `indexMut`, each taking the slice or text, the index and where it is called.
-    pub(crate) fn slice_index_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+    pub(crate) fn slice_index_record(
+        &self,
+        bound: &Proof,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
         let index = &bound.trait_ref.self_ty;
         let Some(container) = bound.trait_ref.arguments.first() else {
             self.error(span, "rydshift: a `SliceIndex` without what it indexes");
@@ -42,7 +46,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     container.clone()
                 };
-                let vec = |method: VecMethod| self.runtime_member(RuntimeValue::Vec, method.as_str());
+                let vec =
+                    |method: VecMethod| self.runtime_member(RuntimeValue::Vec, method.as_str());
                 let get_mut = if !position {
                     VecMethod::GetMutRange
                 } else if boxed_mutable_reference(element, self.index) {
@@ -50,7 +55,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     VecMethod::Get
                 };
-                let get = if position { VecMethod::Get } else { VecMethod::GetRange };
+                let get = if position {
+                    VecMethod::Get
+                } else {
+                    VecMethod::GetRange
+                };
                 let indexing = |mutable: bool| {
                     self.index_function(
                         container,
@@ -65,29 +74,54 @@ impl<'a> TsCodegen<'_, 'a> {
                     return None;
                 };
                 let indexed = |function: JsExpression<'a>| {
-                    let at_index = if position { self.js.ident(at) } else { crossed() };
-                    self.js.call(function, [held(), at_index, self.js.ident(&location.name)])
+                    let at_index = if position {
+                        self.js.ident(at)
+                    } else {
+                        crossed()
+                    };
+                    self.js
+                        .call(function, [held(), at_index, self.js.ident(&location.name)])
                 };
                 let members = [
-                    (TraitMethod::SliceIndexGet, self.js.call(vec(get), [held(), crossed()])),
-                    (TraitMethod::SliceIndexGetMut, self.js.call(vec(get_mut), [held(), crossed()])),
+                    (
+                        TraitMethod::SliceIndexGet,
+                        self.js.call(vec(get), [held(), crossed()]),
+                    ),
+                    (
+                        TraitMethod::SliceIndexGetMut,
+                        self.js.call(vec(get_mut), [held(), crossed()]),
+                    ),
                     (TraitMethod::Index, indexed(shared)),
                     (TraitMethod::IndexMut, indexed(lent)),
                 ];
                 (output, members)
             }
             Type::Str if !position => {
-                let text = |method: StrMethod| self.runtime_member(RuntimeValue::Str, method.as_str());
+                let text =
+                    |method: StrMethod| self.runtime_member(RuntimeValue::Str, method.as_str());
                 let members = [
-                    (TraitMethod::SliceIndexGet, self.js.call(text(StrMethod::GetRange), [held(), crossed()])),
-                    (TraitMethod::SliceIndexGetMut, self.js.call(text(StrMethod::GetRangeMut), [held(), crossed()])),
+                    (
+                        TraitMethod::SliceIndexGet,
+                        self.js.call(text(StrMethod::GetRange), [held(), crossed()]),
+                    ),
+                    (
+                        TraitMethod::SliceIndexGetMut,
+                        self.js
+                            .call(text(StrMethod::GetRangeMut), [held(), crossed()]),
+                    ),
                     (
                         TraitMethod::Index,
-                        self.js.call(text(StrMethod::SliceRange), [held(), crossed(), self.js.ident(&location.name)]),
+                        self.js.call(
+                            text(StrMethod::SliceRange),
+                            [held(), crossed(), self.js.ident(&location.name)],
+                        ),
                     ),
                     (
                         TraitMethod::IndexMut,
-                        self.js.call(text(StrMethod::SliceRangeMut), [held(), crossed(), self.js.ident(&location.name)]),
+                        self.js.call(
+                            text(StrMethod::SliceRangeMut),
+                            [held(), crossed(), self.js.ident(&location.name)],
+                        ),
                     ),
                 ];
                 (Type::Str, members)
@@ -131,14 +165,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.location_param(),
             ]
         };
-        let record = self.js.object(
-            members
-                .into_iter()
-                .map(|(method, body)| {
-                    let mutable = matches!(method, TraitMethod::SliceIndexGetMut | TraitMethod::IndexMut);
-                    (method.as_str().to_string(), self.js.arrow_expr(params(mutable), body))
-                }),
-        );
+        let record = self.js.object(members.into_iter().map(|(method, body)| {
+            let mutable = matches!(
+                method,
+                TraitMethod::SliceIndexGetMut | TraitMethod::IndexMut
+            );
+            (
+                method.as_str().to_string(),
+                self.js.arrow_expr(params(mutable), body),
+            )
+        }));
         // What a position reaches is an element, whose glue the record carries.
         Some(if position {
             self.with_associated_glue(record, StdAssociatedType::Output, &output)
@@ -152,10 +188,12 @@ impl<'a> TsCodegen<'_, 'a> {
 /// of `Index` or `IndexMut` it selects.
 pub(crate) fn slice_index_proof(impls: &[Proof]) -> Option<&Proof> {
     let indexing = |proof: &&Proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::SliceIndex);
-    impls
-        .iter()
-        .find(indexing)
-        .or_else(|| impls.iter().flat_map(|proof| proof.nested.iter()).find(indexing))
+    impls.iter().find(indexing).or_else(|| {
+        impls
+            .iter()
+            .flat_map(|proof| proof.nested.iter())
+            .find(indexing)
+    })
 }
 
 impl<'a> TsCodegen<'_, 'a> {

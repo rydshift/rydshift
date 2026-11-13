@@ -12,8 +12,8 @@ use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
 use super::super::runtime::dynamic::DynRecord;
-use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
+use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of a standard impl of `Error`. A box, a shared pointer and a reference give

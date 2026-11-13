@@ -307,6 +307,7 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::TryRecvError
         | StdType::RecvTimeoutError
         | StdType::IoError
+        | StdType::Fs(_)
         | StdType::BufReader
         | StdType::BufWriter
         | StdType::LineWriter

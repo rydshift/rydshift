@@ -27,7 +27,12 @@ impl WriteDefault {
     /// The defaults of `io::Write` where `trait_id` is it, and of `fmt::Write` otherwise.
     fn of(trait_id: StdTrait) -> &'static [Self] {
         if trait_id == StdTrait::IoWrite {
-            &[Self::IoAll, Self::IoFmt, Self::IoVectored, Self::IoAllVectored]
+            &[
+                Self::IoAll,
+                Self::IoFmt,
+                Self::IoVectored,
+                Self::IoAllVectored,
+            ]
         } else {
             &[Self::Char, Self::Fmt]
         }
@@ -97,10 +102,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
                 }),
                 // A run of `IoSlice`s, shared or mutable.
-                WriteDefault::IoVectored | WriteDefault::IoAllVectored => self.compile_type(&Type::Reference {
-                    mutable: matches!(default, WriteDefault::IoAllVectored),
-                    pointee: Box::new(Type::Slice(Box::new(Type::Std(StdType::IoSlice, Vec::new())))),
-                }),
+                WriteDefault::IoVectored | WriteDefault::IoAllVectored => {
+                    self.compile_type(&Type::Reference {
+                        mutable: matches!(default, WriteDefault::IoAllVectored),
+                        pointee: Box::new(Type::Slice(Box::new(Type::Std(
+                            StdType::IoSlice,
+                            Vec::new(),
+                        )))),
+                    })
+                }
             };
             let params = vec![
                 JsParam {
@@ -132,7 +142,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 ty: Some(self.compile_type(self_ty)),
                 optional: false,
             }];
-            properties.push((vectored.to_string(), self.js.arrow_expr(params, self.js.bool(false))));
+            properties.push((
+                vectored.to_string(),
+                self.js.arrow_expr(params, self.js.bool(false)),
+            ));
         }
     }
 }

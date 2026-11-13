@@ -10,8 +10,8 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::ResultField;
-use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::poll::PollMethod;
+use super::super::runtime::trait_records::TraitMethod;
 
 /// Which of the types `?` is made of `ty` is, with the error its `Result` holds.
 fn try_type(ty: &Type) -> Option<(TryType, Option<&Type>)> {

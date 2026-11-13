@@ -1,8 +1,7 @@
 //! The standard function a standard trait's method is for a type.
 
-use super::super::types::boxed_mutable_reference;
+use super::super::types::boxed::boxed_mutable_reference;
 use crate::index::CrateIndex;
-use rydshift_ir::std_item::path::{PathFunction, PathType};
 use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::iter::IterFunction;
@@ -11,6 +10,7 @@ use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::once::OnceFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
+use rydshift_ir::std_item::path::{PathFunction, PathType};
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdItem, StdType};
@@ -26,7 +26,9 @@ pub(super) fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
     Some(match ty.peel_references() {
         Type::Std(StdType::Rc, _) => StdItem::Cell(CellFunction::RcDeref),
         // A lazy cell dereferences to the value it makes the first time.
-        Type::Std(StdType::LazyCell | StdType::LazyLock, _) => StdItem::Once(OnceFunction::LazyForce),
+        Type::Std(StdType::LazyCell | StdType::LazyLock, _) => {
+            StdItem::Once(OnceFunction::LazyForce)
+        }
         Type::Std(StdType::Ref | StdType::RwLockReadGuard | StdType::PeekMut, _) => {
             StdItem::Cell(CellFunction::RefDeref)
         }
@@ -108,7 +110,12 @@ pub(super) fn into_iterator_item(ty: &Type) -> Option<StdItem> {
         | Type::Projection { .. } => (false, false, ty),
     };
     // A borrowed path is iterated as `iter` steps it.
-    if borrowed && matches!(held, Type::Std(StdType::Path(PathType::Path | PathType::PathBuf), _)) {
+    if borrowed
+        && matches!(
+            held,
+            Type::Std(StdType::Path(PathType::Path | PathType::PathBuf), _)
+        )
+    {
         return Some(StdItem::Path(PathFunction::PathIter));
     }
     let is_option = matches!(held, Type::Std(StdType::Option, _));
@@ -248,7 +255,10 @@ pub(super) fn index_item(ty: &Type) -> Option<StdItem> {
         return Some(StdItem::Collection(CollectionFunction::Index(kind)));
     }
     // `OsString`'s only index is `..`, the text it owns.
-    if matches!(ty.peel_references(), Type::Std(StdType::Path(PathType::OsString), _)) {
+    if matches!(
+        ty.peel_references(),
+        Type::Std(StdType::Path(PathType::OsString), _)
+    ) {
         return Some(StdItem::String(StringFunction::Deref));
     }
     if matches!(

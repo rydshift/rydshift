@@ -13,12 +13,12 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
-use super::super::runtime::fmt::FmtMethod;
-use super::super::runtime::trait_records::TraitMethod;
-use super::super::runtime::records::RecordParameter;
-use super::super::runtime::vec::VecMethod;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::fmt::FmtMethod;
 use super::super::runtime::methods::StrMethod;
+use super::super::runtime::records::RecordParameter;
+use super::super::runtime::trait_records::TraitMethod;
+use super::super::runtime::vec::VecMethod;
 use super::string_objects::{Specialization, specializes_to_string};
 
 impl<'a> TsCodegen<'_, 'a> {

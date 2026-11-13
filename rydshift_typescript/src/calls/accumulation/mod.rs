@@ -13,8 +13,8 @@ use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
-use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::records::RecordParameter;
+use super::super::runtime::trait_records::TraitMethod;
 
 /// The type parameters of a record's method: what it takes, and what that makes an iterator of.
 const TAKEN: &str = "Taken";
@@ -75,10 +75,11 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Report => {
                 return self.rejected(span, "rydshift: an accumulation of another trait");
             }
-            StdTraitMethodName::Write(_) | StdTraitMethodName::IoWrite(_)
- | StdTraitMethodName::IoRead(_)
- | StdTraitMethodName::BufRead(_)
- | StdTraitMethodName::Seek(_) => {
+            StdTraitMethodName::Write(_)
+            | StdTraitMethodName::IoWrite(_)
+            | StdTraitMethodName::IoRead(_)
+            | StdTraitMethodName::BufRead(_)
+            | StdTraitMethodName::Seek(_) => {
                 return self.rejected(span, "rydshift: an accumulation of another trait");
             }
         };

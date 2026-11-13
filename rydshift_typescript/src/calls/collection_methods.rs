@@ -15,7 +15,7 @@ use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::collection_method::{EntryGlue, ValueMember, collection_member};
 use super::super::runtime::trait_records::TraitRecordMember;
-use super::super::types::boxed_mutable_reference;
+use super::super::types::boxed::boxed_mutable_reference;
 use super::deque_members::deque_object_member;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -40,7 +40,10 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let operation = call.operation;
         // A list lends and compares its elements as a deque does.
-        let sequence = matches!(call.kind, CollectionKind::VecDeque | CollectionKind::LinkedList);
+        let sequence = matches!(
+            call.kind,
+            CollectionKind::VecDeque | CollectionKind::LinkedList
+        );
         let hash_table = matches!(call.kind, CollectionKind::HashMap | CollectionKind::HashSet);
         // A deque's and a heap's room follow `RawVec`'s growth by the layout of their elements,
         // which the call that makes one hands.
@@ -105,8 +108,9 @@ impl<'a> TsCodegen<'_, 'a> {
             call.kind,
             CollectionKind::BTreeMap | CollectionKind::BTreeSet
         );
-        let parts: &[Type] = if let Some(Type::Std(_, parts)) =
-            arguments.first().map(|receiver| receiver.ty.peel_references())
+        let parts: &[Type] = if let Some(Type::Std(_, parts)) = arguments
+            .first()
+            .map(|receiver| receiver.ty.peel_references())
         {
             parts
         } else {
@@ -130,8 +134,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(ValueMember::Retain)
         } else if map && operation == CollectionOperation::RangeMut {
             Some(ValueMember::RangeMut)
-        } else if (map || sequence) && operation == CollectionOperation::IterMut
-        {
+        } else if (map || sequence) && operation == CollectionOperation::IterMut {
             Some(ValueMember::IterMut)
         } else {
             None
@@ -158,8 +161,11 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             member
         };
-        let takes_range = matches!(operation, CollectionOperation::Range | CollectionOperation::RangeMut)
-            || (operation == CollectionOperation::Drain && call.kind == CollectionKind::VecDeque);
+        let takes_range = matches!(
+            operation,
+            CollectionOperation::Range | CollectionOperation::RangeMut
+        ) || (operation == CollectionOperation::Drain
+            && call.kind == CollectionKind::VecDeque);
         if takes_range
             && !arguments.get(1).is_some_and(|range| {
                 matches!(
@@ -184,7 +190,12 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // A range of a tree compares its bounds by the records of what they are of: their order,
         // then their equality.
-        if ordered && matches!(operation, CollectionOperation::Range | CollectionOperation::RangeMut) {
+        if ordered
+            && matches!(
+                operation,
+                CollectionOperation::Range | CollectionOperation::RangeMut
+            )
+        {
             let object_text_range = self.holds_string_objects()
                 && matches!(first, Some(Type::Std(StdType::String, _)))
                 && arguments.get(1).is_some_and(|range| {
@@ -217,9 +228,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // A deque compares by the record of its elements' `PartialEq`, clones by their `Clone`,
         // and searches by the `Ord` of what is sought or of each key, which it drops once
         // compared.
-        if sequence
-            && let Some(bound) = operation.deque_bound()
-        {
+        if sequence && let Some(bound) = operation.deque_bound() {
             let Some(proof) = impls.first() else {
                 return self.rejected(span, "rydshift: a method of a deque without its record");
             };

@@ -15,8 +15,8 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
+use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use crate::js::Param as JsParam;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -71,7 +71,10 @@ impl<'a> TsCodegen<'_, 'a> {
         // and a buffered writer by its writer's, though its impl bounds `Write`.
         let guard = matches!(
             ty.peel_references(),
-            Type::Std(StdType::PeekMut | StdType::BufWriter | StdType::LineWriter, _)
+            Type::Std(
+                StdType::PeekMut | StdType::BufWriter | StdType::LineWriter,
+                _
+            )
         );
         // `Cell`'s impls bound `Copy` beside their own trait, as reading it copies: its records
         // are built of the trait's alone, and its `Clone` of the record `Copy` gives.

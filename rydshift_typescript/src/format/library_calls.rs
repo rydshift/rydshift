@@ -3,15 +3,15 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::{StdItem, StdTrait};
 use rydshift_ir::std_item::library::LibraryFunction;
+use rydshift_ir::std_item::{StdItem, StdTrait};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::calls::handed_glue::hands_drop_glue;
-use super::super::calls::text_patterns::pattern_form;
 use super::super::calls::string_objects::ObjectStringLibrary;
+use super::super::calls::text_patterns::pattern_form;
 use super::super::calls::vec::element_of;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::library::library_member_held;
@@ -79,8 +79,14 @@ impl<'a> TsCodegen<'_, 'a> {
         // A search of text by a pattern is handed which of Rust's patterns it is, which picks its
         // searcher.
         if searches_by_pattern(function) {
-            let Some(form) = arguments.last().and_then(|pattern| pattern_form(&pattern.ty)) else {
-                self.error(span, "rydshift: a search of text by a pattern of no `Pattern` impl");
+            let Some(form) = arguments
+                .last()
+                .and_then(|pattern| pattern_form(&pattern.ty))
+            else {
+                self.error(
+                    span,
+                    "rydshift: a search of text by a pattern of no `Pattern` impl",
+                );
                 return js.undefined();
             };
             operands.push(js.string(form));

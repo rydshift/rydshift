@@ -17,7 +17,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::cells::PeekMutMember;
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::iterator::IterMethod;
-use super::super::types::boxed_mutable_reference;
+use super::super::types::boxed::boxed_mutable_reference;
 use crate::index::CrateIndex;
 
 mod proofs;
@@ -40,9 +40,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 .and_then(|element| self.drop_function(element)),
             // A heap drops what it holds when a comparison panics while it is built, and a heap,
             // a deque or a list what it gathered when the iterator panics.
-            CollectionKind::BinaryHeap | CollectionKind::VecDeque | CollectionKind::LinkedList => parts
-                .first()
-                .and_then(|element| self.drop_function(element)),
+            CollectionKind::BinaryHeap | CollectionKind::VecDeque | CollectionKind::LinkedList => {
+                parts
+                    .first()
+                    .and_then(|element| self.drop_function(element))
+            }
         }
     }
 

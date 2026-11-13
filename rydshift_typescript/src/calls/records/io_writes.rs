@@ -4,6 +4,7 @@
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -12,8 +13,8 @@ use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::dynamic::DynField;
 use super::super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
-use super::held::Counting;
 use super::super::super::runtime::{RuntimeType, RuntimeValue};
+use super::held::Counting;
 
 /// A writer of the standard library whose record the runtime holds.
 #[derive(Clone, Copy)]
@@ -29,6 +30,8 @@ enum RuntimeWriter {
     CursorSlice,
     /// `io::Sink` and `io::Empty`, and shared references to them.
     Sink,
+    /// A file, or a shared one.
+    File,
 }
 
 /// Whether `ty` is `u8`.
@@ -42,17 +45,13 @@ impl RuntimeWriter {
             Type::Std(StdType::Vec, arguments) if matches!(arguments.as_slice(), [element] if byte(element)) => {
                 Some(Self::Vec)
             }
-            Type::Std(StdType::VecDeque, arguments)
-                if matches!(arguments.as_slice(), [element] if byte(element)) =>
-            {
+            Type::Std(StdType::VecDeque, arguments) if matches!(arguments.as_slice(), [element] if byte(element)) => {
                 Some(Self::VecDeque)
             }
             Type::Reference {
                 mutable: true,
                 pointee,
-            } if matches!(&**pointee, Type::Slice(element) if byte(element)) => {
-                Some(Self::Slice)
-            }
+            } if matches!(&**pointee, Type::Slice(element) if byte(element)) => Some(Self::Slice),
             Type::Std(StdType::Cursor, held) => held.first().and_then(Self::cursor),
             Type::Std(StdType::IoSink | StdType::IoEmpty, _) => Some(Self::Sink),
             Type::Reference {
@@ -61,6 +60,11 @@ impl RuntimeWriter {
             } if matches!(**pointee, Type::Std(StdType::IoSink | StdType::IoEmpty, _)) => {
                 Some(Self::Sink)
             }
+            Type::Std(StdType::Fs(FsType::File), _) => Some(Self::File),
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(**pointee, Type::Std(StdType::Fs(FsType::File), _)) => Some(Self::File),
             Type::Std(StdType::Stdout | StdType::StdoutLock, _) => Some(Self::Stdout),
             Type::Std(StdType::Stderr | StdType::StderrLock, _) => Some(Self::Stderr),
             // `impl Write for &Stdout` and `&Stderr`: the stream's.
@@ -125,9 +129,7 @@ impl RuntimeWriter {
                 | Type::Projection { .. } => None,
             },
             Type::Array { element, .. } if byte(element) => Some(Self::CursorSlice),
-            Type::Std(StdType::Box, held)
-                if matches!(held.first(), Some(Type::Slice(element)) if byte(element)) =>
-            {
+            Type::Std(StdType::Box, held) if matches!(held.first(), Some(Type::Slice(element)) if byte(element)) => {
                 Some(Self::CursorSlice)
             }
             Type::Reference { mutable: false, .. }
@@ -161,6 +163,22 @@ impl RuntimeWriter {
             Self::CursorVec => "CursorVecWrite",
             Self::CursorSlice => "CursorSliceWrite",
             Self::Sink => "SinkWrite",
+            Self::File => "IoWrite",
+        }
+    }
+
+    /// The namespace that holds this writer's record.
+    const fn namespace(self) -> RuntimeValue {
+        match self {
+            Self::File => RuntimeValue::FsFile,
+            Self::Vec
+            | Self::VecDeque
+            | Self::Slice
+            | Self::Stdout
+            | Self::Stderr
+            | Self::CursorVec
+            | Self::CursorSlice
+            | Self::Sink => RuntimeValue::Io,
         }
     }
 }
@@ -188,7 +206,8 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         // A box, and a `&mut`, write as what they reach.
-        if let Type::Std(StdType::Box, _) | Type::Reference { mutable: true, .. } = &bound.trait_ref.self_ty
+        if let Type::Std(StdType::Box, _) | Type::Reference { mutable: true, .. } =
+            &bound.trait_ref.self_ty
             && let Some(held) = bound
                 .nested
                 .iter()
@@ -214,7 +233,7 @@ impl<'a> TsCodegen<'_, 'a> {
             );
             return None;
         };
-        Some(self.runtime_member(RuntimeValue::Io, writer.record()))
+        Some(self.runtime_member(writer.namespace(), writer.record()))
     }
 
     /// The record of `io::Write` of a trait object: each method the object's own, through the
@@ -227,7 +246,10 @@ impl<'a> TsCodegen<'_, 'a> {
         // A run of `IoSlice`s, shared or mutable.
         let buffers = |mutable: bool| Type::Reference {
             mutable,
-            pointee: Box::new(Type::Slice(Box::new(Type::Std(StdType::IoSlice, Vec::new())))),
+            pointee: Box::new(Type::Slice(Box::new(Type::Std(
+                StdType::IoSlice,
+                Vec::new(),
+            )))),
         };
         self.writer_vtable_record(
             bound,
@@ -235,8 +257,14 @@ impl<'a> TsCodegen<'_, 'a> {
             vec![
                 (TraitMethod::Write, Some(self.compile_type(&bytes))),
                 (TraitMethod::WriteAll, Some(self.compile_type(&bytes))),
-                (TraitMethod::WriteVectored, Some(self.compile_type(&buffers(false)))),
-                (TraitMethod::WriteAllVectored, Some(self.compile_type(&buffers(true)))),
+                (
+                    TraitMethod::WriteVectored,
+                    Some(self.compile_type(&buffers(false))),
+                ),
+                (
+                    TraitMethod::WriteAllVectored,
+                    Some(self.compile_type(&buffers(true))),
+                ),
                 (TraitMethod::IsWriteVectored, None),
                 (
                     TraitMethod::WriteFmt,

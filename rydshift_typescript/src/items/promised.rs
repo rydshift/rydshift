@@ -9,8 +9,8 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::js::{Function as JsFunction, Param as JsParam, TypeParam};
-use super::super::runtime::javascript::JavaScriptGlobal;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::javascript::JavaScriptGlobal;
 use super::super::runtime::methods::FutureMethod;
 
 impl<'a> TsCodegen<'_, 'a> {

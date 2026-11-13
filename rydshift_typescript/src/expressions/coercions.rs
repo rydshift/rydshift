@@ -15,8 +15,8 @@ use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{DynDrop, DynField};
 use super::super::runtime::iterator::IteratorMethod;
-use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RecordParameter;
+use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::vec::VecMethod;
 
 impl<'a> TsCodegen<'_, 'a> {

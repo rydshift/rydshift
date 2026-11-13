@@ -220,6 +220,17 @@ runtime_names! {
         SplitPaths => "SplitPaths",
         VarError => "VarError",
         JoinPathsError => "JoinPathsError",
+        Fs => "Fs",
+        FsFile => "FsFile",
+        FsOpenOptions => "FsOpenOptions",
+        FsMetadata => "FsMetadata",
+        FsFileType => "FsFileType",
+        FsPermissions => "FsPermissions",
+        FsDirEntry => "FsDirEntry",
+        FsReadDir => "FsReadDir",
+        FsDirBuilder => "FsDirBuilder",
+        FsFileTimes => "FsFileTimes",
+        FsTryLockError => "FsTryLockError",
     }
 }
 
@@ -260,6 +271,16 @@ runtime_names! {
         SplitPaths => "SplitPaths",
         VarError => "VarError",
         JoinPathsError => "JoinPathsError",
+        FsFile => "FsFile",
+        FsOpenOptions => "FsOpenOptions",
+        FsMetadata => "FsMetadata",
+        FsFileType => "FsFileType",
+        FsPermissions => "FsPermissions",
+        FsDirEntry => "FsDirEntry",
+        FsReadDir => "FsReadDir",
+        FsDirBuilder => "FsDirBuilder",
+        FsFileTimes => "FsFileTimes",
+        FsTryLockError => "FsTryLockError",
         Option => "Option",
         Result => "Result",
         Arguments => "Arguments",
@@ -436,9 +457,8 @@ pub mod library;
 pub mod locals;
 pub mod option_result;
 pub mod ordering;
-pub mod trait_records;
 pub mod poll;
 pub mod process;
 pub mod records;
+pub mod trait_records;
 pub mod vec;
-

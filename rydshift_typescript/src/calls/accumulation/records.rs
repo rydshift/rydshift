@@ -18,8 +18,8 @@ use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::collection::CollectionMethod;
 use super::super::super::runtime::iterator::{IterMethod, IteratorMethod};
 use super::super::super::runtime::javascript::AdtField;
-use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::super::runtime::records::RecordParameter;
+use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::numeric::Numeric;
 use super::super::std_trait_items::from_iterator_item;
 use super::{MADE, TAKEN, TAKEN_GLUE, TAKEN_RECORD};
@@ -468,7 +468,9 @@ pub(crate) fn gathering_type(collected: &Type) -> Option<Type> {
             let gathered = gathering_type(held)?;
             Some(Type::Std(
                 *residual,
-                std::iter::once(gathered).chain(rest.iter().cloned()).collect(),
+                std::iter::once(gathered)
+                    .chain(rest.iter().cloned())
+                    .collect(),
             ))
         }
         Type::Unit

@@ -2,6 +2,8 @@
 
 mod calls;
 mod discards;
+mod env;
+mod fs;
 mod futures;
 mod helpers;
 mod io;
@@ -12,14 +14,14 @@ mod operators;
 mod option_deref;
 mod option_result;
 mod paired;
-mod env;
+mod panics;
 mod paths;
 mod ranges;
 mod records;
 mod released;
 mod template;
 
-use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{CallItem, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
@@ -33,7 +35,6 @@ use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::ownership::Drops;
-use rydshift_ir::std_item::panic::PanicFunction;
 use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
 use rydshift_ir::std_sites::IteratorsSite;
@@ -45,15 +46,13 @@ use super::calls::handed_glue::hands_drop_glue;
 use super::calls::shunted::shunted;
 use super::calls::string::StringCall;
 use super::expressions::comparisons::ComparisonCall;
-use super::runtime::dynamic::DynField;
-use super::runtime::fmt::FmtMethod;
-use super::runtime::methods::member_case;
-use super::runtime::trait_records::TraitMethod;
-use super::runtime::process::ProcessMethod;
-use super::runtime::scalars::CharMethod;
 use super::runtime::RuntimeValue;
+use super::runtime::dynamic::DynField;
 use super::runtime::library::net_namespace;
 use super::runtime::methods::DurationMethod;
+use super::runtime::methods::member_case;
+use super::runtime::scalars::CharMethod;
+use super::runtime::trait_records::TraitMethod;
 use super::untranslated::Untranslated;
 use helpers::wrapper_method;
 
@@ -273,6 +272,9 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Env(function) => {
                 self.env_call(function, impls, arguments, output, values.collect(), span)
             }
+            StdItem::Fs(function) => {
+                self.fs_call(function, impls, arguments, output, values.collect(), span)
+            }
             StdItem::Net(function) => self.js.call(
                 self.runtime_member(net_namespace(function.of()), function.runtime_name()),
                 values,
@@ -303,68 +305,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.rejected(span, "rydshift: black_box without a value"),
             },
             StdItem::Hint(HintFunction::SpinLoop) => js.undefined(),
-            StdItem::Panic(PanicFunction::Format) => match values.next() {
-                Some(arguments) => js.call(
-                    self.runtime(RuntimeValue::PanicArguments),
-                    std::iter::once(arguments).chain(self.handed_caller(caller, span)),
-                ),
-                None => self.rejected(span, "rydshift: formatted panic without arguments"),
-            },
-            StdItem::Panic(PanicFunction::Message) => match values.next() {
-                Some(message) => self.literal_panic(message, self.handed_caller(caller, span)),
-                None => self.rejected(span, "rydshift: a panic without its message"),
-            },
-            StdItem::Panic(PanicFunction::AssertFailed) => {
-                let mut arguments: Vec<_> = values.collect();
-                for implementation in impls.iter().take(2) {
-                    let Some(record) = self.fmt_record_for_bound(implementation, span) else {
-                        return self
-                            .rejected(span, "rydshift: assert failure without its Debug impl");
-                    };
-                    arguments.push(record);
-                }
-                arguments.extend(self.handed_caller(caller, span));
-                self.fmt_call(FmtMethod::AssertFailed, arguments)
-            }
-            StdItem::Panic(PanicFunction::Exit) => self.js.call(
-                self.runtime_member(RuntimeValue::Io, ProcessMethod::Exit.as_str()),
-                values,
-            ),
-            StdItem::Panic(PanicFunction::Abort) => self.js.call(
-                self.runtime_member(RuntimeValue::Io, ProcessMethod::Abort.as_str()),
-                values,
-            ),
-            StdItem::Panic(PanicFunction::Unreachable) => self.literal_panic(
-                self.js.string("internal error: entered unreachable code"),
-                self.handed_caller(caller, span),
-            ),
-            StdItem::Panic(PanicFunction::Explicit) => self.literal_panic(
-                self.js.string("explicit panic"),
-                self.handed_caller(caller, span),
-            ),
-            StdItem::Panic(
-                function @ (PanicFunction::Display | PanicFunction::UnreachableDisplay),
-            ) => {
-                let (Some(value), Some(formatter)) = (
-                    values.next(),
-                    impls
-                        .first()
-                        .and_then(|bound| self.fmt_formatter(bound, span)),
-                ) else {
-                    return self.rejected(span, "rydshift: a displayed panic without its value");
-                };
-                let shown = self.fmt_call(FmtMethod::Render, vec![value, formatter]);
-                let message = if function == PanicFunction::UnreachableDisplay {
-                    js.binary(
-                        js.string("internal error: entered unreachable code: "),
-                        BinaryOperator::Addition,
-                        shown,
-                    )
-                } else {
-                    shown
-                };
-                self.formatted_panic(message, self.handed_caller(caller, span))
-            }
+            StdItem::Panic(function) => self.panic_std_call(function, impls, values, caller, span),
             StdItem::Clone(CloneFunction::Clone) => {
                 let location = impls
                     .first()

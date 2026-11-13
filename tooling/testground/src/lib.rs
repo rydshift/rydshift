@@ -12,6 +12,7 @@
     closure_track_caller,
     deref_patterns,
     deref_pure_trait,
+    file_buffered,
     freeze,
     generic_const_items,
     guard_patterns,
@@ -41,6 +42,7 @@ pub mod assignments;
 pub mod basics;
 pub mod bound_impls;
 pub mod bound_witnesses;
+pub mod buffered;
 pub mod callable_values;
 pub mod callables;
 pub mod caller_sites;
@@ -63,6 +65,7 @@ pub mod drops_library;
 pub mod enums;
 pub mod exchanges;
 pub mod fields_and_names;
+pub mod files;
 pub mod floats;
 pub mod flow;
 pub mod format_specs;
@@ -88,9 +91,6 @@ pub mod iterator_shapes;
 pub mod iterator_states;
 pub mod keys;
 pub mod kit;
-pub mod net;
-pub mod reservations;
-pub mod buffered;
 pub mod layout_generics;
 pub mod layouts;
 pub mod lent_closures;
@@ -98,6 +98,7 @@ pub mod library;
 pub mod matching;
 pub mod modules;
 pub mod moves;
+pub mod net;
 pub mod nonzero;
 pub mod nonzero_operators;
 pub mod number_methods;
@@ -125,6 +126,7 @@ pub mod programs_text;
 pub mod programs_types;
 pub mod projections_owned;
 pub mod ranges;
+pub mod reservations;
 pub mod slices;
 pub mod sorting;
 pub mod std_bounds_extra;

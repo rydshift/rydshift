@@ -7,8 +7,8 @@ use rydshift_ir::std_item::StdTrait;
 use super::super::calls::records::members::runtime_dictionary;
 use super::super::js::Param as JsParam;
 use super::super::names::Positional;
-use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::records::RecordParameter;
+use super::super::runtime::trait_records::TraitMethod;
 use super::super::{BoundDictionary, TsCodegen};
 
 impl<'a> TsCodegen<'_, 'a> {

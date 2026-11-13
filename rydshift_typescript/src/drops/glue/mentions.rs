@@ -33,7 +33,8 @@ pub(super) fn glue_function_drops(ty: &Type) -> bool {
             | StdDrop::Poisoned
             | StdDrop::TryLocked
             | StdDrop::Ends
-            | StdDrop::VacantKey => true,
+            | StdDrop::VacantKey
+            | StdDrop::Closes => true,
         },
         Type::Adt(..) | Type::Tuple(_) | Type::Array { .. } | Type::Slice(_) => true,
         Type::Unit

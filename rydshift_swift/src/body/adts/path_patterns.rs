@@ -1,6 +1,6 @@
-//! The patterns of `path::Component`, `path::Prefix` and `env::VarError`: the runtime's enums,
-//! whose `variant` is their variant's place in Rust's declaration and whose members give what a
-//! variant holds.
+//! The patterns of `path::Component`, `path::Prefix`, `env::VarError` and `fs::TryLockError`:
+//! the runtime's enums, whose `variant` is their variant's place in Rust's declaration and whose
+//! members give what a variant holds.
 
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::pattern::Pattern;
@@ -18,10 +18,12 @@ pub(super) const fn path_variant(variant: TaggedVariant) -> Option<u128> {
     Some(match variant {
         TaggedVariant::ComponentPrefix
         | TaggedVariant::PrefixVerbatim
-        | TaggedVariant::VarErrorNotPresent => 0,
+        | TaggedVariant::VarErrorNotPresent
+        | TaggedVariant::FsTryLockError => 0,
         TaggedVariant::ComponentRootDir
         | TaggedVariant::PrefixVerbatimUnc
-        | TaggedVariant::VarErrorNotUnicode => 1,
+        | TaggedVariant::VarErrorNotUnicode
+        | TaggedVariant::FsTryLockWouldBlock => 1,
         TaggedVariant::ComponentCurDir | TaggedVariant::PrefixVerbatimDisk => 2,
         TaggedVariant::ComponentParentDir | TaggedVariant::PrefixDeviceNs => 3,
         TaggedVariant::ComponentNormal | TaggedVariant::PrefixUnc => 4,
@@ -53,6 +55,8 @@ enum Held {
     Prefix,
     /// The `OsString` a `VarError` holds.
     Buffer,
+    /// The `io::Error` a `TryLockError` holds.
+    Error,
 }
 
 impl Held {
@@ -65,6 +69,7 @@ impl Held {
             Self::Disk => Type::Int(IntType::U8),
             Self::Prefix => Type::Std(StdType::Path(PathType::PrefixComponent), Vec::new()),
             Self::Buffer => Type::Std(StdType::Path(PathType::OsString), Vec::new()),
+            Self::Error => Type::Std(StdType::IoError, Vec::new()),
         }
     }
 }
@@ -80,10 +85,12 @@ const fn variant_fields(variant: TaggedVariant) -> &'static [(&'static str, Held
         }
         TaggedVariant::PrefixVerbatimDisk | TaggedVariant::PrefixDisk => &[("disk", Held::Disk)],
         TaggedVariant::VarErrorNotUnicode => &[("notUnicodeValue", Held::Buffer)],
+        TaggedVariant::FsTryLockError => &[("errorValue", Held::Error)],
         TaggedVariant::ComponentRootDir
         | TaggedVariant::ComponentCurDir
         | TaggedVariant::ComponentParentDir
         | TaggedVariant::VarErrorNotPresent
+        | TaggedVariant::FsTryLockWouldBlock
         | TaggedVariant::PollReady
         | TaggedVariant::PollPending
         | TaggedVariant::BoundIncluded
@@ -131,7 +138,13 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             };
-            self.pattern(pattern, place.clone().member(member), &held.ty(), span, matched)?;
+            self.pattern(
+                pattern,
+                place.clone().member(member),
+                &held.ty(),
+                span,
+                matched,
+            )?;
         }
         Some(())
     }

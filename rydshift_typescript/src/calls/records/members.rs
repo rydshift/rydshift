@@ -62,8 +62,9 @@ impl TsCodegen<'_, '_> {
             }
             // A compound assignment's object holds its record by the trait's name, apart from the
             // method the record spreads.
-            TraitId::Std(StdTrait::Assign(op)) => TraitRecordMember::of_binary(op)
-                .map(|member| format!("{}Assign", member.as_str())),
+            TraitId::Std(StdTrait::Assign(op)) => {
+                TraitRecordMember::of_binary(op).map(|member| format!("{}Assign", member.as_str()))
+            }
             TraitId::Std(
                 StdTrait::Clone
                 | StdTrait::Copy

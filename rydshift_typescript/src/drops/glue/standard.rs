@@ -195,11 +195,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     RuntimeValue::BufWriter
                 };
-                let flushed = js.expr_stmt(js.call(
-                    self.runtime_member(namespace, "flushOnDrop"),
-                    [read()],
-                ));
-                let writer = path.iter().fold(read(), |held, member| js.member(held, member));
+                let flushed =
+                    js.expr_stmt(js.call(self.runtime_member(namespace, "flushOnDrop"), [read()]));
+                let writer = path
+                    .iter()
+                    .fold(read(), |held, member| js.member(held, member));
                 std::iter::once(flushed)
                     .chain(first.and_then(|inner| self.drop_call(inner, writer)))
                     .collect()
@@ -263,6 +263,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                     .into_iter()
                     .collect()
+            }
+            // The runtime closes what the system holds for it.
+            StdDrop::Closes => {
+                vec![js.expr_stmt(
+                    js.call(self.runtime_member(RuntimeValue::Fs, "dropFile"), [read()]),
+                )]
             }
             StdDrop::VacantKey => first
                 .and_then(|key| {

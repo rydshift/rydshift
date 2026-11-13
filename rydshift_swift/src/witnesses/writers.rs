@@ -3,6 +3,7 @@
 //! `Box<W>`, `W`'s through what they hold.
 
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -56,6 +57,12 @@ impl SwiftCodegen<'_> {
             }
             Type::Std(StdType::Cursor, held) if let Some(written) = held.first() => {
                 self.cursor_write(written, span)
+            }
+            // A file, and a shared borrow of one, write by the runtime's witness of a file.
+            file if matches!(file.peel_references(), Type::Std(StdType::Fs(FsType::File), _))
+                && !matches!(file, Type::Reference { mutable: true, .. }) =>
+            {
+                Some(Runtime::FsFile.ty(Vec::new()).member("IoWrite", Vec::new()))
             }
             // A buffered writer reaches the writer it wraps by the witness it was made with.
             Type::Std(StdType::BufWriter, written) if let Some(inner) = written.first() => {
@@ -123,14 +130,20 @@ impl SwiftCodegen<'_> {
     /// mutable slice, an array or a boxed slice changed where its bytes are.
     fn cursor_write(&self, written: &Type, span: SpanId) -> Option<SwiftType> {
         let placed = |place: Reading| {
-            Some(Runtime::Reading(Reading::CursorPlaceWrite).ty(vec![Runtime::Reading(place).ty(Vec::new())]))
+            Some(
+                Runtime::Reading(Reading::CursorPlaceWrite)
+                    .ty(vec![Runtime::Reading(place).ty(Vec::new())]),
+            )
         };
         let bytes = |ty: &Type| *ty == Type::Int(IntType::U8);
         match written {
             Type::Std(StdType::Vec, elements) if elements.first().is_some_and(bytes) => {
                 Some(Runtime::Reading(Reading::CursorVecWrite).ty(Vec::new()))
             }
-            Type::Reference { mutable: true, pointee } => match &**pointee {
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => match &**pointee {
                 Type::Std(StdType::Vec, elements) if elements.first().is_some_and(bytes) => {
                     Some(Runtime::Reading(Reading::CursorVecWrite).ty(Vec::new()))
                 }
@@ -155,9 +168,7 @@ impl SwiftCodegen<'_> {
                 | Type::Projection { .. } => self.no_cursor_write(span),
             },
             Type::Array { element, .. } if bytes(element) => placed(Reading::ArrayPlace),
-            Type::Std(StdType::Box, held)
-                if matches!(held.first(), Some(Type::Slice(element)) if bytes(element)) =>
-            {
+            Type::Std(StdType::Box, held) if matches!(held.first(), Some(Type::Slice(element)) if bytes(element)) => {
                 placed(Reading::BoxSlicePlace)
             }
             Type::Reference { mutable: false, .. }

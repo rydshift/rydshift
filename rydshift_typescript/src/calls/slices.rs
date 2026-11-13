@@ -12,12 +12,12 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::vec::VecMethod;
-use super::super::types::boxed_mutable_reference;
-use super::records::slice_index::slice_index_proof;
-use rydshift_ir::std_item::slice::generic_index;
-use super::vec::element_of;
 use super::super::runtime::trait_records::TraitMethod;
+use super::super::runtime::vec::VecMethod;
+use super::super::types::boxed::boxed_mutable_reference;
+use super::records::slice_index::slice_index_proof;
+use super::vec::element_of;
+use rydshift_ir::std_item::slice::generic_index;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn slice_call(
@@ -32,7 +32,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut values: Vec<JsExpression<'a>> = values.collect();
         // An index of a type generic code is handed reaches what its `SliceIndex` does.
         if matches!(function, SliceFunction::Get | SliceFunction::GetMut)
-            && arguments.get(1).is_some_and(|index| generic_index(&index.ty))
+            && arguments
+                .get(1)
+                .is_some_and(|index| generic_index(&index.ty))
             && let Some(indexing) = slice_index_proof(impls)
         {
             let member = if function == SliceFunction::Get {

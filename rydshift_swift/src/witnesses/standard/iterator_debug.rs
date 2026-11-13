@@ -94,10 +94,13 @@ impl SwiftCodegen<'_> {
             }
             // A map's pairs, keys or values as a list; a slice's chunks and windows what is left
             // of it.
-            Type::Std(StdType::HashMapIter | StdType::HashMapIntoIter | StdType::BTreeMapRange, _) => {
-                self.entries_debug(proof, span)
+            Type::Std(
+                StdType::HashMapIter | StdType::HashMapIntoIter | StdType::BTreeMapRange,
+                _,
+            ) => self.entries_debug(proof, span),
+            Type::Std(StdType::MapKeys | StdType::MapValues, _) => {
+                self.listed_debug(ty, proof, span)
             }
-            Type::Std(StdType::MapKeys | StdType::MapValues, _) => self.listed_debug(ty, proof, span),
             Type::Std(StdType::MapIntoKeys | StdType::MapIntoValues, arguments) => {
                 self.half_debug(ty, arguments, proof, span)
             }
@@ -285,7 +288,9 @@ impl SwiftCodegen<'_> {
             | StdIterator::Successors
             | StdIterator::FlatMap
             | StdIterator::Flatten
-            | StdIterator::Owning(Owner::Result | Owner::VecDeque | Owner::BinaryHeap | Owner::LinkedList)
+            | StdIterator::Owning(
+                Owner::Result | Owner::VecDeque | Owner::BinaryHeap | Owner::LinkedList,
+            )
             | StdIterator::Borrowing(
                 Lender::Result
                 | Lender::VecDeque
@@ -328,6 +333,7 @@ impl SwiftCodegen<'_> {
             | StdIterator::Vars
             | StdIterator::VarsOs
             | StdIterator::SplitPaths
+            | StdIterator::ReadDir
             | StdIterator::HashDrain
             | StdIterator::BTreeSetRange
             | StdIterator::StrPieces
@@ -341,7 +347,9 @@ impl SwiftCodegen<'_> {
             | StdIterator::BTreeSetIntersection
             | StdIterator::BTreeSetUnion
             | StdIterator::BTreeSetSymmetricDifference
-            | StdIterator::StrEscapeDebug => self.stateful_debug(kind, arguments, &item, proof, span),
+            | StdIterator::StrEscapeDebug => {
+                self.stateful_debug(kind, arguments, &item, proof, span)
+            }
         }
     }
 

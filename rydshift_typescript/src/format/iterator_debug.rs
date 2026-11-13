@@ -4,8 +4,8 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, TraitId, TrustedCapability};
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_type::{Drainer, Lender, Owner, StdIterator};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -327,14 +327,16 @@ fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
             StdIterator::SlicePieces | StdIterator::SlicePiecesMut => {
                 (IterDebugRecord::SlicePieces, FIRST)
             }
-            StdIterator::Borrowing(Lender::ChunksExact | Lender::RChunks | Lender::RChunksExact) => {
-                (IterDebugRecord::SliceWindows, FIRST)
-            }
+            StdIterator::Borrowing(
+                Lender::ChunksExact | Lender::RChunks | Lender::RChunksExact,
+            ) => (IterDebugRecord::SliceWindows, FIRST),
             StdIterator::StrPieces => (IterDebugRecord::StrPieces, NONE),
             // The characters it has left and the escape part way through.
             StdIterator::StrEscapeDebug => (IterDebugRecord::StrEscapeDebug, NONE),
             // What its `Display` writes, quoted.
-            StdIterator::Borrowing(Lender::CharEscapeDebug) => (IterDebugRecord::CharEscapeDebug, NONE),
+            StdIterator::Borrowing(Lender::CharEscapeDebug) => {
+                (IterDebugRecord::CharEscapeDebug, NONE)
+            }
             StdIterator::CharEscapeDefault => (IterDebugRecord::CharEscapeDefault, NONE),
             StdIterator::CharEscapeUnicode => (IterDebugRecord::CharEscapeUnicode, NONE),
             StdIterator::StrEscapeDefault => (IterDebugRecord::StrEscapeDefault, NONE),
@@ -359,7 +361,8 @@ fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
             | StdIterator::ArgsOs
             | StdIterator::Vars
             | StdIterator::VarsOs
-            | StdIterator::SplitPaths => return None,
+            | StdIterator::SplitPaths
+            | StdIterator::ReadDir => return None,
         },
         Type::Unit
         | Type::Never
@@ -426,7 +429,9 @@ impl<'a> TsCodegen<'_, 'a> {
             Parts::Debugs => bound
                 .nested
                 .iter()
-                .filter(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)))
+                .filter(|proof| {
+                    proof.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug))
+                })
                 .collect(),
         };
         // A hash map's drain is handed the keys' and the values' records, a hash set's its items'.

@@ -3,6 +3,7 @@
 use oxc_ast::ast::TSType;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::env::EnvType;
+use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::types::{IntType, Type};
 
@@ -39,6 +40,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 PathType::StripPrefixError => self.runtime_type(RuntimeType::StripPrefixError),
                 PathType::NormalizeError => self.runtime_type(RuntimeType::NormalizeError),
             },
+            Type::Std(StdType::Fs(fs), _) => self.runtime_type(match fs {
+                FsType::File => RuntimeType::FsFile,
+                FsType::OpenOptions => RuntimeType::FsOpenOptions,
+                FsType::Metadata => RuntimeType::FsMetadata,
+                FsType::FileType => RuntimeType::FsFileType,
+                FsType::Permissions => RuntimeType::FsPermissions,
+                FsType::DirEntry => RuntimeType::FsDirEntry,
+                FsType::DirBuilder => RuntimeType::FsDirBuilder,
+                FsType::FileTimes => RuntimeType::FsFileTimes,
+                FsType::TryLockError => RuntimeType::FsTryLockError,
+            }),
             Type::Std(StdType::Env(env), _) => match env {
                 EnvType::VarError => self.runtime_type(RuntimeType::VarError),
                 EnvType::JoinPathsError => self.runtime_type(RuntimeType::JoinPathsError),
@@ -76,9 +88,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::TryReserveError, _) => {
                 self.runtime_type(RuntimeType::TryReserveError)
             }
-            Type::Std(StdType::AddrParseError, _) => {
-                self.runtime_type(RuntimeType::AddrParseError)
-            }
+            Type::Std(StdType::AddrParseError, _) => self.runtime_type(RuntimeType::AddrParseError),
             Type::Std(StdType::RangeView, arguments) => self.runtime_type_with_arguments(
                 RuntimeType::RangeBounds,
                 arguments
@@ -249,16 +259,21 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Std(StdType::WriterPanicked, _) => self.runtime_type(RuntimeType::WriterPanicked),
             // A buffer of vectored io is the slice of bytes it views.
-            Type::Std(standard @ (StdType::IoSlice | StdType::IoSliceMut), _) => self.compile_type(&Type::Reference {
-                mutable: *standard == StdType::IoSliceMut,
-                pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
-            }),
+            Type::Std(standard @ (StdType::IoSlice | StdType::IoSliceMut), _) => {
+                self.compile_type(&Type::Reference {
+                    mutable: *standard == StdType::IoSliceMut,
+                    pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
+                })
+            }
             Type::Std(StdType::IoTake, arguments) => {
                 self.wrapper_type(RuntimeType::IoTake, arguments)
             }
             Type::Std(StdType::IoChain, arguments) => self.runtime_type_with_arguments(
                 RuntimeType::IoChain,
-                arguments.iter().map(|part| self.compile_type(part)).collect(),
+                arguments
+                    .iter()
+                    .map(|part| self.compile_type(part))
+                    .collect(),
             ),
             // Its offsets as the program holds a `u64`.
             Type::Std(StdType::SeekFrom, _) => self.runtime_type_with_arguments(
@@ -314,7 +329,9 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::ParseBoolError, _) => self.runtime_type(RuntimeType::ParseBoolError),
             Type::Std(StdType::AccessError, _) => self.runtime_type(RuntimeType::AccessError),
             Type::Std(StdType::ParseCharError, _) => self.runtime_type(RuntimeType::ParseCharError),
-            Type::Std(StdType::DecodeUtf16Error, _) => self.runtime_type(RuntimeType::DecodeUtf16Error),
+            Type::Std(StdType::DecodeUtf16Error, _) => {
+                self.runtime_type(RuntimeType::DecodeUtf16Error)
+            }
             Type::Std(StdType::Utf8Chunk, _) => self.runtime_type(RuntimeType::Utf8Chunk),
             Type::Std(StdType::Ordering, _) => self.runtime_type(RuntimeType::Ordering),
             Type::Std(StdType::Alignment, _) => self.runtime_type(RuntimeType::Alignment),

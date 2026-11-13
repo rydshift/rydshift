@@ -15,7 +15,7 @@ use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::option_result::OptionResultMethod;
 use super::super::runtime::vec::VecMethod;
 use super::super::{TsCodegen, index_number};
-use crate::types::boxed_mutable_reference;
+use crate::types::boxed::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `value`, of `from`, as `to` where the conversion owns a clone of what `from` borrows, a

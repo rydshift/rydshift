@@ -11,15 +11,15 @@ use rydshift_ir::types::Type;
 mod compound_assign;
 
 use super::super::TsCodegen;
-use super::records::slice_index::slice_index_proof;
-use rydshift_ir::std_item::slice::generic_index;
-use super::text_patterns::pattern_form;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::javascript::ReferenceField;
-use super::super::runtime::trait_records::TraitMethod;
-use super::super::runtime::RuntimeValue;
 use super::super::runtime::methods::{FloatMethod, StrMethod};
+use super::super::runtime::trait_records::TraitMethod;
+use super::records::slice_index::slice_index_proof;
+use super::text_patterns::pattern_form;
 use crate::decisions::IntegerHolding;
+use rydshift_ir::std_item::slice::generic_index;
 
 /// How a string function reaches the runtime.
 enum StrCall {
@@ -125,7 +125,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         // Text indexed by a type generic code is handed reaches what its `SliceIndex` does.
         if matches!(function, StringFunction::Get | StringFunction::Index)
-            && arguments.get(1).is_some_and(|index| generic_index(&index.ty))
+            && arguments
+                .get(1)
+                .is_some_and(|index| generic_index(&index.ty))
             && let Some(indexing) = slice_index_proof(impls)
         {
             let mut operands: Vec<JsExpression<'a>> = values
@@ -245,8 +247,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 // A split by a pattern is handed which of Rust's patterns it is, which picks its
                 // searcher.
                 if method == StrMethod::Split {
-                    let Some(form) = arguments.last().and_then(|pattern| pattern_form(&pattern.ty)) else {
-                        return self.rejected(span, "rydshift: a search of text by a pattern of no `Pattern` impl");
+                    let Some(form) = arguments
+                        .last()
+                        .and_then(|pattern| pattern_form(&pattern.ty))
+                    else {
+                        return self.rejected(
+                            span,
+                            "rydshift: a search of text by a pattern of no `Pattern` impl",
+                        );
                     };
                     operands.push(js.string(form));
                 }
@@ -434,5 +442,4 @@ impl<'a> TsCodegen<'_, 'a> {
             | None => self.rejected(span, "rydshift: str::parse into a type with no FromStr"),
         }
     }
-
 }

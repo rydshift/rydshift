@@ -12,11 +12,11 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
-use super::super::runtime::javascript::{RcField, ReferenceField};
-use super::super::runtime::trait_records::TraitMethod;
-use super::super::runtime::records::RecordParameter;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::javascript::{RcField, ReferenceField};
 use super::super::runtime::methods::StrMethod;
+use super::super::runtime::records::RecordParameter;
+use super::super::runtime::trait_records::TraitMethod;
 use super::string_objects::STRING_TEXT;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -295,15 +295,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdType::Iterated(StdIterator::PathComponents | StdIterator::PathIter),
                 _,
             ) => Some(call(RuntimeValue::PathComponents, "asPath", value)),
-            Type::Std(StdType::Box, held)
-                if matches!(held.first(), Some(Type::Std(StdType::Path(path), _)) if path.is_text()) =>
-            {
+            Type::Std(StdType::Box, held) if matches!(held.first(), Some(Type::Std(StdType::Path(path), _)) if path.is_text()) => {
                 Some(value)
             }
             // Either variant of a `Cow` of text holds its bytes.
-            Type::Std(StdType::Cow, held)
-                if matches!(held.first(), Some(Type::Std(StdType::Path(path), _)) if path.is_text()) =>
-            {
+            Type::Std(StdType::Cow, held) if matches!(held.first(), Some(Type::Std(StdType::Path(path), _)) if path.is_text()) => {
                 Some(self.js.index(value, self.js.number(0.0)))
             }
             Type::Unit

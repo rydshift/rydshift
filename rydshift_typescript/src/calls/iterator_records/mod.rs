@@ -17,8 +17,8 @@ use super::super::runtime::dynamic::DynField;
 use super::super::runtime::iterator::{
     IterMethod, IteratorMethod, IteratorOverride, IteratorRecordMethod,
 };
-use super::super::runtime::trait_records::IteratorSupertrait;
 use super::super::runtime::records::RecordParameter;
+use super::super::runtime::trait_records::IteratorSupertrait;
 use super::instantiate::instantiate_type;
 use super::records::members::runtime_bound;
 
@@ -273,14 +273,19 @@ impl<'a> TsCodegen<'_, 'a> {
         // `&mut` of an iterator the iterator.
         let held = if let Type::Std(StdType::Box, held) = &bound.trait_ref.self_ty {
             held.first()
-        } else if let Type::Reference { mutable: true, pointee } = &bound.trait_ref.self_ty {
+        } else if let Type::Reference {
+            mutable: true,
+            pointee,
+        } = &bound.trait_ref.self_ty
+        {
             Some(&**pointee)
         } else {
             None
         };
         if let Some(held) = held
             && let Some(inner) = bound.nested.iter().find(|nested| {
-                nested.trait_ref.trait_id == bound.trait_ref.trait_id && nested.trait_ref.self_ty == *held
+                nested.trait_ref.trait_id == bound.trait_ref.trait_id
+                    && nested.trait_ref.self_ty == *held
             })
         {
             return self.trait_record(inner, span);

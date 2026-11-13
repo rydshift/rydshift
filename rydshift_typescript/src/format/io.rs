@@ -3,10 +3,10 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::Type;
 use rydshift_ir::std_item::io::{CopyReader, CopyWriter, IoFunction, IoStream};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::expressions::properties::is_inert;
@@ -23,7 +23,8 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let io = |member: &str, handed: Vec<JsExpression<'a>>| {
-            self.js.call(self.runtime_member(RuntimeValue::Io, member), handed)
+            self.js
+                .call(self.runtime_member(RuntimeValue::Io, member), handed)
         };
         let record_of = |trait_id: StdTrait| {
             impls
@@ -76,9 +77,9 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // `by_ref` is the `&mut` it is called on.
             IoFunction::ByRef => {
-                return values
-                    .next()
-                    .unwrap_or_else(|| self.rejected(span, "rydshift: `by_ref` without its receiver"));
+                return values.next().unwrap_or_else(|| {
+                    self.rejected(span, "rydshift: `by_ref` without its receiver")
+                });
             }
             IoFunction::CursorIntoInner => "cursorIntoInner",
             IoFunction::Empty => "empty",
@@ -88,17 +89,32 @@ impl<'a> TsCodegen<'_, 'a> {
                 let (Some(read), Some(write)) =
                     (record_of(StdTrait::IoRead), record_of(StdTrait::IoWrite))
                 else {
-                    return self.rejected(span, "rydshift: `io::copy` without its reader's and writer's impls");
+                    return self.rejected(
+                        span,
+                        "rydshift: `io::copy` without its reader's and writer's impls",
+                    );
                 };
                 let (Some(reader), Some(writer)) = (values.next(), values.next()) else {
-                    return self.rejected(span, "rydshift: `io::copy` without its reader and writer");
+                    return self
+                        .rejected(span, "rydshift: `io::copy` without its reader and writer");
                 };
                 let (
-                    Some(Type::Reference { pointee: read_type, .. }),
-                    Some(Type::Reference { pointee: write_type, .. }),
-                ) = (arguments.first().map(|reader| &reader.ty), arguments.get(1).map(|writer| &writer.ty))
+                    Some(Type::Reference {
+                        pointee: read_type, ..
+                    }),
+                    Some(Type::Reference {
+                        pointee: write_type,
+                        ..
+                    }),
+                ) = (
+                    arguments.first().map(|reader| &reader.ty),
+                    arguments.get(1).map(|writer| &writer.ty),
+                )
                 else {
-                    return self.rejected(span, "rydshift: `io::copy` of what is no `&mut` of a reader and a writer");
+                    return self.rejected(
+                        span,
+                        "rydshift: `io::copy` of what is no `&mut` of a reader and a writer",
+                    );
                 };
                 // A reader held in memory copies itself; a `BufReader` decides as it copies, by
                 // the writer's priority; any other reader is copied by the writer.
@@ -113,23 +129,40 @@ impl<'a> TsCodegen<'_, 'a> {
                         };
                         io(
                             "copyFromBufReader",
-                            vec![reader, read, writer, write, self.runtime_member(RuntimeValue::Io, spec)],
+                            vec![
+                                reader,
+                                read,
+                                writer,
+                                write,
+                                self.runtime_member(RuntimeValue::Io, spec),
+                            ],
                         )
                     }
-                    (CopyReader::Unbuffered, CopyWriter::Unbuffered) => io("copy", vec![reader, read, writer, write]),
-                    (CopyReader::Unbuffered, CopyWriter::Vec) => io("copyToVec", vec![reader, read, writer]),
-                    (CopyReader::Unbuffered, CopyWriter::Buffered) => io("copyToBufWriter", vec![reader, read, writer]),
+                    (CopyReader::Unbuffered, CopyWriter::Unbuffered) => {
+                        io("copy", vec![reader, read, writer, write])
+                    }
+                    (CopyReader::Unbuffered, CopyWriter::Vec) => {
+                        io("copyToVec", vec![reader, read, writer])
+                    }
+                    (CopyReader::Unbuffered, CopyWriter::Buffered) => {
+                        io("copyToBufWriter", vec![reader, read, writer])
+                    }
                 };
             }
             IoFunction::ReadToString => {
                 let Some(read) = record_of(StdTrait::IoRead) else {
-                    return self.rejected(span, "rydshift: `io::read_to_string` without its reader's impl");
+                    return self.rejected(
+                        span,
+                        "rydshift: `io::read_to_string` without its reader's impl",
+                    );
                 };
                 let Some(reader) = values.next() else {
-                    return self.rejected(span, "rydshift: `io::read_to_string` without its reader");
+                    return self
+                        .rejected(span, "rydshift: `io::read_to_string` without its reader");
                 };
                 let Some(held) = arguments.first() else {
-                    return self.rejected(span, "rydshift: `io::read_to_string` without its reader");
+                    return self
+                        .rejected(span, "rydshift: `io::read_to_string` without its reader");
                 };
                 return io(
                     "readToString",
@@ -150,7 +183,10 @@ impl<'a> TsCodegen<'_, 'a> {
             IoFunction::StdinReadLine => "stdinReadLine",
             // A line is a string, held as the program holds one.
             IoFunction::StdinLines => {
-                return io("stdinLines", values.chain(std::iter::once(self.text_holding())).collect());
+                return io(
+                    "stdinLines",
+                    values.chain(std::iter::once(self.text_holding())).collect(),
+                );
             }
             IoFunction::Lock(_) | IoFunction::StdinLock => {
                 return values.next().map_or_else(
@@ -173,7 +209,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 let member = TraitMethod::of_io_written(written).as_str();
                 return self.js.call(
-                    self.js.member(self.runtime_member(RuntimeValue::Io, record), member),
+                    self.js
+                        .member(self.runtime_member(RuntimeValue::Io, record), member),
                     values,
                 );
             }

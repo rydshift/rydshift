@@ -79,8 +79,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 self.collection_method_impls(call, generic_args, site, span)
             }
             StdItem::Duration(_) | StdItem::Net(_) => Vec::new(),
-            // A path or environment function's bound views what it is handed as text.
-            StdItem::Io(_) | StdItem::Path(_) | StdItem::Env(_) => {
+            // A path, environment or file system function's bound views what it is handed.
+            StdItem::Io(_) | StdItem::Path(_) | StdItem::Env(_) | StdItem::Fs(_) => {
                 self.call_proofs(def_id, generic_args, span)
             }
             StdItem::Cell(function) => self.cell_impls(function, generic_args, span),
@@ -387,7 +387,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .take(2)
                 .map(|self_ty| self.prove(StdTrait::Fmt(FmtTrait::Debug), self_ty, &[], span))
                 .collect(),
-            StdItem::Slice(function) => self.slice_impls(function, def_id, generic_args, site, span),
+            StdItem::Slice(function) => {
+                self.slice_impls(function, def_id, generic_args, site, span)
+            }
             StdItem::Thread(function) => self.thread_impls(function, generic_args, span),
             // Their bounds are markers, and the closures they take are called as they are.
             StdItem::Sync(_) | StdItem::Atomic(_) => Vec::new(),

@@ -59,6 +59,7 @@ fn discard(item: StdItem) -> Option<Discard> {
         | StdItem::Net(_)
         | StdItem::Path(_)
         | StdItem::Env(_)
+        | StdItem::Fs(_)
         | StdItem::Num(_)
         | StdItem::Ops(_)
         | StdItem::Panic(_)

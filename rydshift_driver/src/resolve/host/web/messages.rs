@@ -446,6 +446,7 @@ fn parts(standard: StdType) -> Parts {
         | StdType::LineWriter
         | StdType::IntoInnerError
         | StdType::WriterPanicked
+        | StdType::Fs(_)
         | StdType::Iterator => Parts::Unwritten,
     }
 }

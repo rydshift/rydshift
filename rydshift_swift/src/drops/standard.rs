@@ -2,6 +2,7 @@
 //! what it holds; a pointer's, a borrow's or a guard's gives back what it holds; an iterator's is
 //! what it still holds of what it owns, and a map's vacant entry's its key.
 
+use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -85,6 +86,8 @@ enum Held {
     Borrowed,
     /// An `io::Error` drops the custom error it owns, where it has one.
     IoError,
+    /// A file closes its descriptor, and a directory's entry lets go of the stream it holds.
+    Closes,
     /// The pattern a split searches by, a closure that may own values, which its searcher holds.
     Pattern,
     /// A cell written once: its value, where it holds one.
@@ -146,6 +149,8 @@ impl Held {
             | StdType::StderrLock
             | StdType::StdinLock => Held::Guard,
             StdType::PeekMut => Held::Sifting,
+            StdType::Fs(FsType::File | FsType::DirEntry) => Held::Closes,
+            StdType::Fs(FsType::TryLockError) => Held::IoError,
             StdType::Future => Held::Suspended,
             StdType::JoinHandle | StdType::ScopedJoinHandle => Held::Joined,
             StdType::Sender | StdType::SyncSender | StdType::Receiver => Held::Channel,
@@ -172,6 +177,14 @@ impl Held {
             | StdType::TryReserveError
             | StdType::Path(_)
             | StdType::Env(_)
+            | StdType::Fs(
+                FsType::OpenOptions
+                | FsType::Metadata
+                | FsType::FileType
+                | FsType::Permissions
+                | FsType::DirBuilder
+                | FsType::FileTimes,
+            )
             | StdType::WriterPanicked
             | StdType::IoSlice
             | StdType::IoSliceMut
@@ -303,7 +316,7 @@ impl SwiftCodegen<'_> {
                 Glue::Runs.and(self.parts_glue(arguments, visiting))
             }
             Held::Sifting => Glue::Runs,
-            Held::IoError | Held::Spliced => Glue::Runs,
+            Held::IoError | Held::Closes | Held::Spliced => Glue::Runs,
             Held::Pattern => self.parts_glue(arguments, visiting),
             Held::Suspended => self.parts_glue(arguments.get(1..).unwrap_or_default(), visiting),
             // Every runtime iterator has a `drop` operation. Adapter closures and iterators made
@@ -388,7 +401,9 @@ impl SwiftCodegen<'_> {
             }
             // What is buffered flushed through the writer, then the writer dropped.
             Held::Flushes(path) => {
-                let writer = path.iter().fold(value.clone(), |held, field| held.member(field));
+                let writer = path
+                    .iter()
+                    .fold(value.clone(), |held, field| held.member(field));
                 let mut drops = vec![Statement::Expression(
                     value.member("flushOnDrop").call(Vec::new()).tried(),
                 )];
@@ -489,7 +504,7 @@ impl SwiftCodegen<'_> {
             Held::Guard | Held::Joined => {
                 vec![Statement::Expression(value.member("drop").call(Vec::new()))]
             }
-            Held::Channel | Held::Sifting | Held::IoError => dropped(value),
+            Held::Channel | Held::Sifting | Held::IoError | Held::Closes => dropped(value),
             // A future suspended unwinds its body from where it stopped.
             Held::Suspended if runtime_future_output(ty).is_some() => dropped(value),
             Held::Iterated | Held::Made | Held::Spliced | Held::Pattern => dropped(value),

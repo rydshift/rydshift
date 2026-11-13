@@ -7,7 +7,9 @@ use crate::swift::Expression as SwiftExpression;
 
 /// The members of the runtime's enum of `variant`: whether a value is the variant, and what it
 /// holds where it holds a value.
-pub(super) fn tagged_members(variant: TaggedVariant) -> Option<(&'static str, Option<&'static str>)> {
+pub(super) fn tagged_members(
+    variant: TaggedVariant,
+) -> Option<(&'static str, Option<&'static str>)> {
     Some(match variant {
         TaggedVariant::PollReady => ("isReady", Some("readyValue")),
         TaggedVariant::PollPending => ("isPending", None),
@@ -36,7 +38,9 @@ pub(super) fn tagged_members(variant: TaggedVariant) -> Option<(&'static str, Op
         | TaggedVariant::PrefixUnc
         | TaggedVariant::PrefixDisk
         | TaggedVariant::VarErrorNotPresent
-        | TaggedVariant::VarErrorNotUnicode => return None,
+        | TaggedVariant::VarErrorNotUnicode
+        | TaggedVariant::FsTryLockError
+        | TaggedVariant::FsTryLockWouldBlock => return None,
     })
 }
 

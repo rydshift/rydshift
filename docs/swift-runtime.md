@@ -98,12 +98,9 @@ holds is handed the `EntryDrops` of its keys and values, and its drain is a `Tab
 drop drops what it still holds until one panics, leaving the table no buckets, as hashbrown's
 `RawDrain` does; a `VecDeque` is a ring and orders its elements lexicographically from front to
 back; a `LinkedList` is nodes linked both ways, which drops front to back and clones into the
-nodes it has (`collections/linked-list/`). `OsStr`, `OsString`, `Path` and `PathBuf` are the
-runtime's `Vec<UInt8>` of their bytes, a box of one a `Box` of it, and a path's `Components` a
-port of Rust's state machine, as the TypeScript runtime's is (`path/`). `std::env` reads the
-process through libc as Rust's Unix library does: `environ` in its order, `getenv`, `setenv` and
-`unsetenv`, `getcwd`, `chdir`, `_NSGetExecutablePath` and `confstr` (`env/`). Its `make_contiguous` rewrites the ring front to back and lends that storage as a
-`MutSlice`, so writes through the result remain writes to the deque; its
+nodes it has (`collections/linked-list/`). A deque's `make_contiguous` rewrites the ring front
+to back and lends that storage as a `MutSlice`, so writes through the result remain writes to
+the deque; its
 sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
 and slice binary search and partition point preserve Rust's probe sequence; slice `fill`
 preserves `clone_from` overrides, its final move and replacement cleanup; mutable slice range
@@ -187,6 +184,21 @@ callable's arguments and result, so no typed-throwing function type is a generic
 back end reads a non-owning callable through `Owning.function` and lends it through a proxy that
 replaces the enclosing `Owning` when written. `Owning.function` is mutable because a write
 through a box of a function pointer replaces that function without replacing its allocation.
+`OsStr`, `OsString`, `Path` and `PathBuf` are the runtime's `Vec<UInt8>` of their bytes, a box of
+one a `Box` of it, and a path's `Components` a port of Rust's state machine, as the TypeScript
+runtime's is (`path/`). `std::env` reads the process through libc as Rust's Unix library does:
+`environ` in its order, `getenv`, `setenv` and `unsetenv`, `getcwd`, `chdir`,
+`_NSGetExecutablePath` and `confstr` (`env/`). `std::fs` makes the calls Rust's Unix library
+makes, in its order (`fs/`): a `File` is its descriptor, opened with the flags `OpenOptions`
+builds and refuses as Rust's do, read, written and sought by `read`, `write` and `lseek`, locked
+by `flock`, cloned by `F_DUPFD_CLOEXEC` and closed as it drops; `stat` is `stat` on Darwin and
+`statx` on Linux, its birth time given where the system keeps one; a `ReadDir` is `readdir`
+over a stream its entries hold open, as Rust's `Arc` does, each entry's metadata `fstatat` of
+its name; `remove_dir_all` walks a tree by descriptor (`openat`, `unlinkat`), following no link;
+`copy` clones then copies with `fcopyfile` on Darwin; `rename_noreplace` is `renamex_np` or
+`renameat2`, and a hard link then an unlink where the system has neither. A `&mut` of
+`OpenOptions`, `Permissions` or `DirBuilder` is a `MutRef` of the value, and `TryLockError`'s
+`Error` witness is `ErrorImpl`, apart from its variant `Error`.
 
 ## `mirror/swift-aborting/`
 

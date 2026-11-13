@@ -14,10 +14,10 @@ use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::cells::{CellMember, GuardMember, PeekMutMember};
 use super::super::runtime::javascript::RcField;
-use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::records::RecordParameter;
-use super::string_objects::STRING_TEXT;
+use super::super::runtime::trait_records::TraitMethod;
 use super::once::once_namespace;
+use super::string_objects::STRING_TEXT;
 use crate::index_number;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -149,7 +149,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     "forceMut"
                 };
-                self.js.call(self.runtime_member(namespace, member), [value])
+                self.js
+                    .call(self.runtime_member(namespace, member), [value])
             }
         };
         let method = if mutable {
@@ -224,7 +225,9 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Held::Reference if !self.reference_is_boxed(&target) => value,
             Held::Reference => self.js.call(self.runtime(RuntimeValue::Deref), [value]),
-            Held::Forced(namespace) => self.js.call(self.runtime_member(namespace, "force"), [value]),
+            Held::Forced(namespace) => self
+                .js
+                .call(self.runtime_member(namespace, "force"), [value]),
         })
     }
 }

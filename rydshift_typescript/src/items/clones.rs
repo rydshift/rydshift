@@ -9,10 +9,10 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::js::Param as JsParam;
-use super::super::runtime::javascript::ArrayMember;
-use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::javascript::ArrayMember;
 use super::super::runtime::methods::StrMethod;
+use super::super::runtime::trait_records::TraitMethod;
 use super::super::{TsCodegen, index_number};
 
 impl<'a> TsCodegen<'_, 'a> {

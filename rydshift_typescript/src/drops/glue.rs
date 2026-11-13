@@ -113,7 +113,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::Poisoned
                 | StdDrop::TryLocked
                 | StdDrop::Ends
-                | StdDrop::VacantKey => {}
+                | StdDrop::VacantKey
+                | StdDrop::Closes => {}
             }
         }
         if let Type::TraitObject(_) = ty {

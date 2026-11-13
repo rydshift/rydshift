@@ -109,6 +109,7 @@ impl SwiftCodegen<'_> {
             StdIterator::Vars => Some(Runtime::EnvVars.ty(Vec::new())),
             StdIterator::VarsOs => Some(Runtime::EnvVarsOs.ty(Vec::new())),
             StdIterator::SplitPaths => Some(Runtime::SplitPaths.ty(Vec::new())),
+            StdIterator::ReadDir => Some(Runtime::FsReadDir.ty(Vec::new())),
             StdIterator::Copied => one(Runtime::CopiedIter),
             // Generic at the reader it holds.
             StdIterator::IoBytes => Some(Runtime::Reading(Reading::IoBytes).ty(vec![source()?])),

@@ -5,8 +5,8 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::std_item::io::{BufReadMethod, IoReadMethod};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
@@ -30,7 +30,8 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.rejected(span, "rydshift: a read without its reader");
         };
         let io = |member: &str, handed: Vec<JsExpression<'a>>| {
-            self.js.call(self.runtime_member(RuntimeValue::Io, member), handed)
+            self.js
+                .call(self.runtime_member(RuntimeValue::Io, member), handed)
         };
         match method {
             IoReadMethod::Bytes => {
@@ -84,7 +85,8 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.rejected(span, "rydshift: a read without its reader");
         };
         let io = |member: &str, handed: Vec<JsExpression<'a>>| {
-            self.js.call(self.runtime_member(RuntimeValue::Io, member), handed)
+            self.js
+                .call(self.runtime_member(RuntimeValue::Io, member), handed)
         };
         match method {
             // A line is a string, held as the program holds one.
@@ -125,23 +127,34 @@ impl<'a> TsCodegen<'_, 'a> {
     fn reader_hint(&self, ty: &Type) -> Option<JsExpression<'a>> {
         let io = |member: &str| self.runtime_member(RuntimeValue::Io, member);
         match ty {
-            Type::Reference { mutable: false, pointee }
-                if matches!(&**pointee, Type::Slice(element) if **element == Type::Int(IntType::U8)) =>
-            {
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(&**pointee, Type::Slice(element) if **element == Type::Int(IntType::U8)) => {
                 Some(io("sliceHint"))
             }
             // A `&mut` held as a place reads what the place holds; one of an object is the object.
-            Type::Reference { mutable: true, pointee } if self.reference_is_boxed(pointee) => {
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if self.reference_is_boxed(pointee) => {
                 Some(self.js.call(io("placeHint"), [self.reader_hint(pointee)?]))
             }
-            Type::Reference { mutable: true, pointee } => self.reader_hint(pointee),
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => self.reader_hint(pointee),
             Type::Std(StdType::IoEmpty, _) => Some(io("emptyHint")),
             Type::Std(StdType::IoRepeat, _) => Some(io("repeatHint")),
             // Its limit bounds it, whatever it reads.
-            Type::Std(StdType::IoTake, arguments) => Some(self.js.call(
-                io("takeHint"),
-                [self.reader_hint(arguments.first()?).unwrap_or_else(|| self.no_hint())],
-            )),
+            Type::Std(StdType::IoTake, arguments) => Some(
+                self.js.call(
+                    io("takeHint"),
+                    [self
+                        .reader_hint(arguments.first()?)
+                        .unwrap_or_else(|| self.no_hint())],
+                ),
+            ),
             Type::Std(StdType::IoChain, arguments) => {
                 let (first, second) = (arguments.first()?, arguments.get(1)?);
                 if self.reader_hint(first).is_none() && self.reader_hint(second).is_none() {
@@ -156,10 +169,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 ))
             }
             // What is read ahead counts with what it reads, which hints whatever it is.
-            Type::Std(StdType::BufReader, arguments) => Some(self.js.call(
-                io("bufReaderHint"),
-                [self.reader_hint(arguments.first()?).unwrap_or_else(|| self.no_hint())],
-            )),
+            Type::Std(StdType::BufReader, arguments) => Some(
+                self.js.call(
+                    io("bufReaderHint"),
+                    [self
+                        .reader_hint(arguments.first()?)
+                        .unwrap_or_else(|| self.no_hint())],
+                ),
+            ),
             // A box is the value it holds.
             Type::Std(StdType::Box, arguments) => self.reader_hint(arguments.first()?),
             Type::Reference { .. }

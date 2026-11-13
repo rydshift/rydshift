@@ -10,8 +10,8 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use super::super::super::TsCodegen;
 use super::super::super::js::{Param as JsParam, TypeParam};
 use super::super::super::runtime::iterator::IteratorRecordMethod;
-use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::super::runtime::records::RecordParameter;
+use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::super::types::size_hint_type;
 use super::{MADE, TAKEN, TAKEN_RECORD};
 

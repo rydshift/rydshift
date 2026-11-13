@@ -11,8 +11,8 @@ use rydshift_ir::types::{StdAssociatedType, Type};
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
 use crate::runtime::RuntimeType;
-use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::records::RecordParameter;
+use crate::runtime::trait_records::TraitMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// A mutable borrow of `self_ty`, or what a method gives as one: a reference object for a

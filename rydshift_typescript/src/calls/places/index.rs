@@ -3,18 +3,18 @@
 use super::super::super::TsCodegen;
 use super::super::super::calls::collections::collection_namespace;
 use super::super::super::js::Param as JsParam;
-use super::super::super::runtime::collection::CollectionMethod;
-use super::super::super::runtime::trait_records::TraitMethod;
-use super::super::super::runtime::records::RecordParameter;
-use super::super::super::runtime::vec::VecMethod;
 use super::super::super::runtime::RuntimeValue;
+use super::super::super::runtime::collection::CollectionMethod;
 use super::super::super::runtime::methods::StrMethod;
-use super::super::super::types::boxed_mutable_reference;
+use super::super::super::runtime::records::RecordParameter;
+use super::super::super::runtime::trait_records::TraitMethod;
+use super::super::super::runtime::vec::VecMethod;
+use super::super::super::types::boxed::boxed_mutable_reference;
 use super::super::records::slice_index::slice_index_proof;
-use rydshift_ir::std_item::slice::generic_index;
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::slice::generic_index;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -404,13 +404,20 @@ impl<'a> TsCodegen<'_, 'a> {
             (TraitMethod::Index, self.generic_argument_type(self_ty))
         };
         let Some(indexing) = slice_index_proof(std::slice::from_ref(bound)) else {
-            self.error(span, "rydshift: an index generic code is handed, without its `SliceIndex`");
+            self.error(
+                span,
+                "rydshift: an index generic code is handed, without its `SliceIndex`",
+            );
             return None;
         };
         let reached = self.slice_index_call(
             method,
             indexing,
-            vec![container, self.js.ident(position), self.js.ident(&location.name)],
+            vec![
+                container,
+                self.js.ident(position),
+                self.js.ident(&location.name),
+            ],
             span,
         );
         Some(self.js.object([(

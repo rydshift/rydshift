@@ -3,34 +3,34 @@
 mod clones;
 mod conversions;
 mod defaults;
+pub(crate) mod env;
 pub(crate) mod fixed;
 pub(crate) mod held;
 mod implied;
 mod io_reads;
 mod io_writes;
-mod net;
 pub(crate) mod members;
+mod net;
 mod operators;
-pub(crate) mod env;
 pub(crate) mod paths;
 mod references;
 pub(crate) mod slice_index;
-mod termination;
 mod standard;
+mod termination;
 mod vtables;
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{EqCapability, Proof, ProofSource, TraitId};
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::generics::TraitRef;
 use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::{IterMethod, IteratorRecordMethod};
-use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::RefRecordMethod;
+use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use members::runtime_bound;
 
 impl<'a> TsCodegen<'_, 'a> {

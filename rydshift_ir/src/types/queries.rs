@@ -296,7 +296,8 @@ impl Type {
             | StdType::Stdin
             | StdType::StdinLock
             | StdType::Path(_)
-            | StdType::Env(_) => 0,
+            | StdType::Env(_)
+            | StdType::Fs(_) => 0,
         };
         arguments.get(named.saturating_add(1)..).unwrap_or_default()
     }

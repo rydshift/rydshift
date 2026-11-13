@@ -87,6 +87,9 @@ pub enum StdIterator {
     Vars,
     VarsOs,
     SplitPaths,
+    /// The entries of a directory, each an `io::Result<DirEntry>`, in the order the system
+    /// reads them.
+    ReadDir,
 }
 
 /// What a `drain` takes its elements out of.
@@ -251,7 +254,9 @@ impl StdIterator {
             "alloc::io::util::Split" => Self::IoSplit,
             "core::option::IterMut" => Self::Borrowing(Lender::OptionMut),
             "core::result::IterMut" => Self::Borrowing(Lender::ResultMut),
-            "alloc::collections::vec_deque::iter_mut::IterMut" => Self::Borrowing(Lender::VecDequeMut),
+            "alloc::collections::vec_deque::iter_mut::IterMut" => {
+                Self::Borrowing(Lender::VecDequeMut)
+            }
             "alloc::collections::linked_list::IterMut" => Self::Borrowing(Lender::LinkedListMut),
             "alloc::collections::btree::map::IterMut" | "std::collections::hash::map::IterMut" => {
                 Self::Borrowing(Lender::MapMut)
@@ -281,6 +286,7 @@ impl StdIterator {
             "std::env::Vars" => Self::Vars,
             "std::env::VarsOs" => Self::VarsOs,
             "std::env::SplitPaths" => Self::SplitPaths,
+            "std::fs::ReadDir" => Self::ReadDir,
             "core::slice::iter::ChunkBy" => Self::ChunkBy,
             "core::slice::iter::ChunkByMut" => Self::ChunkByMut,
             "core::iter::sources::once_with::OnceWith" => Self::OnceWith,
@@ -353,7 +359,8 @@ impl StdIterator {
             | Self::ArgsOs
             | Self::Vars
             | Self::VarsOs
-            | Self::SplitPaths => NamedTypes::Item,
+            | Self::SplitPaths
+            | Self::ReadDir => NamedTypes::Item,
             Self::IoBytes | Self::IoLines | Self::IoSplit => NamedTypes::Held,
         }
     }
@@ -378,9 +385,11 @@ impl StdIterator {
             | Self::StepBy
             | Self::Take => &[Iterator],
             Self::Successors => &[Value, Callable],
-            Self::FromFn | Self::SlicePieces | Self::ChunkBy | Self::OnceWith | Self::RepeatWith => {
-                &[Callable]
-            }
+            Self::FromFn
+            | Self::SlicePieces
+            | Self::ChunkBy
+            | Self::OnceWith
+            | Self::RepeatWith => &[Callable],
             Self::DecodeUtf16 => &[Iterator],
             Self::Once | Self::Repeat | Self::RepeatN | Self::Owning(_) => &[Value],
             Self::Empty
@@ -417,7 +426,8 @@ impl StdIterator {
             | Self::ArgsOs
             | Self::Vars
             | Self::VarsOs
-            | Self::SplitPaths => &[],
+            | Self::SplitPaths
+            | Self::ReadDir => &[],
         }
     }
 }

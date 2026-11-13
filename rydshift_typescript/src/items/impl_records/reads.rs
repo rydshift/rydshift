@@ -12,9 +12,9 @@ use crate::TsCodegen;
 use crate::calls::records::held::Counting;
 use crate::decisions::IntegerHolding;
 use crate::js::Param as JsParam;
-use crate::runtime::{RuntimeType, RuntimeValue};
 use crate::runtime::crossing::CrossingMethod;
 use crate::runtime::trait_records::TraitMethod;
+use crate::runtime::{RuntimeType, RuntimeValue};
 
 /// An operand of a default, by what Rust's signature takes.
 #[derive(Clone, Copy)]
@@ -55,7 +55,10 @@ impl Operand {
             Self::Text => borrowed(Type::Std(StdType::String, Vec::new())),
             Self::Byte => byte,
             Self::Offset => Type::Int(IntType::I64),
-            Self::Buffers => borrowed(Type::Slice(Box::new(Type::Std(StdType::IoSliceMut, Vec::new())))),
+            Self::Buffers => borrowed(Type::Slice(Box::new(Type::Std(
+                StdType::IoSliceMut,
+                Vec::new(),
+            )))),
         }
     }
 }
@@ -77,22 +80,67 @@ enum Given {
 type ReadDefault = (TraitMethod, &'static str, &'static [Operand], Given);
 
 const READ: [ReadDefault; 4] = [
-    (TraitMethod::ReadExact, "defaultReadExact", &[Operand::Bytes], Given::Nothing),
-    (TraitMethod::ReadVectored, "defaultReadVectored", &[Operand::Buffers], Given::Held),
-    (TraitMethod::ReadToEnd, "defaultReadToEnd", &[Operand::ByteVec], Given::Count),
-    (TraitMethod::ReadToString, "defaultReadToString", &[Operand::Text], Given::Count),
+    (
+        TraitMethod::ReadExact,
+        "defaultReadExact",
+        &[Operand::Bytes],
+        Given::Nothing,
+    ),
+    (
+        TraitMethod::ReadVectored,
+        "defaultReadVectored",
+        &[Operand::Buffers],
+        Given::Held,
+    ),
+    (
+        TraitMethod::ReadToEnd,
+        "defaultReadToEnd",
+        &[Operand::ByteVec],
+        Given::Count,
+    ),
+    (
+        TraitMethod::ReadToString,
+        "defaultReadToString",
+        &[Operand::Text],
+        Given::Count,
+    ),
 ];
 
 const BUF_READ: [ReadDefault; 3] = [
-    (TraitMethod::ReadUntil, "defaultReadUntil", &[Operand::Byte, Operand::ByteVec], Given::Count),
-    (TraitMethod::SkipUntil, "defaultSkipUntil", &[Operand::Byte], Given::Count),
-    (TraitMethod::ReadLine, "defaultReadLine", &[Operand::Text], Given::Count),
+    (
+        TraitMethod::ReadUntil,
+        "defaultReadUntil",
+        &[Operand::Byte, Operand::ByteVec],
+        Given::Count,
+    ),
+    (
+        TraitMethod::SkipUntil,
+        "defaultSkipUntil",
+        &[Operand::Byte],
+        Given::Count,
+    ),
+    (
+        TraitMethod::ReadLine,
+        "defaultReadLine",
+        &[Operand::Text],
+        Given::Count,
+    ),
 ];
 
 const SEEK: [ReadDefault; 3] = [
     (TraitMethod::Rewind, "defaultRewind", &[], Given::Nothing),
-    (TraitMethod::StreamPosition, "defaultStreamPosition", &[], Given::Position),
-    (TraitMethod::SeekRelative, "defaultSeekRelative", &[Operand::Offset], Given::Nothing),
+    (
+        TraitMethod::StreamPosition,
+        "defaultStreamPosition",
+        &[],
+        Given::Position,
+    ),
+    (
+        TraitMethod::SeekRelative,
+        "defaultSeekRelative",
+        &[Operand::Offset],
+        Given::Nothing,
+    ),
 ];
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -138,7 +186,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 let value = self.js.ident(operand.name());
                 match operand {
                     Operand::Offset if holding == IntegerHolding::Number => self.js.call(
-                        self.runtime_member(RuntimeValue::IntegerCrossing, CrossingMethod::BigI64.as_str()),
+                        self.runtime_member(
+                            RuntimeValue::IntegerCrossing,
+                            CrossingMethod::BigI64.as_str(),
+                        ),
                         [value],
                     ),
                     Operand::Offset
@@ -173,7 +224,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 ) => None,
             };
             let call = match held {
-                Some(held) => self.js.call(self.runtime_member(RuntimeValue::Io, held), [call]),
+                Some(held) => self
+                    .js
+                    .call(self.runtime_member(RuntimeValue::Io, held), [call]),
                 None => call,
             };
             properties.push((method.to_string(), self.js.arrow_expr(params, call)));
@@ -186,7 +239,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 ty: Some(self.compile_type(self_ty)),
                 optional: false,
             }];
-            properties.push((vectored.to_string(), self.js.arrow_expr(params, self.js.bool(false))));
+            properties.push((
+                vectored.to_string(),
+                self.js.arrow_expr(params, self.js.bool(false)),
+            ));
         }
     }
 
@@ -223,6 +279,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.ident(cursor),
             ],
         );
-        (TraitMethod::ReadBuf.as_str().to_string(), self.js.arrow_expr(params, call))
+        (
+            TraitMethod::ReadBuf.as_str().to_string(),
+            self.js.arrow_expr(params, call),
+        )
     }
 }

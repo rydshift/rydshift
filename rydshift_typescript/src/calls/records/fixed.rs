@@ -9,11 +9,11 @@ use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
-use super::super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
-use super::super::super::runtime::records::RecordParameter;
-use super::super::super::runtime::vec::VecMethod;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::methods::FutureMethod;
+use super::super::super::runtime::records::RecordParameter;
+use super::super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
+use super::super::super::runtime::vec::VecMethod;
 use crate::decisions::{StringHolding, TsProgram};
 
 impl<'a> TsCodegen<'_, 'a> {

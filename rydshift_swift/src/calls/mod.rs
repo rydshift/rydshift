@@ -11,8 +11,10 @@ mod deques;
 mod discarded;
 mod dropped;
 mod entries;
+mod env;
 mod extends;
 pub(crate) mod fmt;
+mod fs;
 mod functions;
 mod futures;
 mod growth;
@@ -37,9 +39,8 @@ mod ops;
 mod option_parts;
 mod options;
 mod panic;
-mod env;
-mod paths;
 pub(crate) mod passed;
+mod paths;
 mod ranges;
 mod reads;
 mod slices;
@@ -230,6 +231,9 @@ impl<'ir> Lowering<'ir, '_> {
             }
             StdItem::Env(function) => {
                 self.env_call(function, call, arguments, &expression.ty, span, out)
+            }
+            StdItem::Fs(function) => {
+                self.fs_call(function, call, arguments, &expression.ty, span, out)
             }
             StdItem::CollectionMethod(method) => {
                 self.collection_method(method, call, arguments, &expression.ty, span, out)

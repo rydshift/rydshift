@@ -3,6 +3,7 @@
 use super::format::Align;
 use super::std_item::collection::CollectionKind;
 use super::std_item::env::EnvType;
+use super::std_item::fs::FsType;
 use super::std_item::path::PathType;
 use super::std_item::{EntryVariant, StdType};
 
@@ -484,6 +485,13 @@ impl StdConstructor {
                 _ => None,
             };
         }
+        if ty == StdType::Fs(FsType::TryLockError) {
+            return match variant {
+                "Error" => Some(Self::Tagged(TaggedVariant::FsTryLockError)),
+                "WouldBlock" => Some(Self::Tagged(TaggedVariant::FsTryLockWouldBlock)),
+                _ => None,
+            };
+        }
         if ty == StdType::SeekFrom {
             return match variant {
                 "Start" => Some(Self::Tagged(TaggedVariant::SeekStart)),
@@ -532,6 +540,10 @@ pub enum TaggedVariant {
     /// A variant of `env::VarError`: no such variable, or the value that is not UTF-8.
     VarErrorNotPresent,
     VarErrorNotUnicode,
+    /// A variant of `fs::TryLockError`: the `io::Error` a lock failed with, or a lock another
+    /// holds.
+    FsTryLockError,
+    FsTryLockWouldBlock,
 }
 
 impl TaggedVariant {
@@ -567,6 +579,8 @@ impl TaggedVariant {
             Self::PrefixDisk => "Disk",
             Self::VarErrorNotPresent => "NotPresent",
             Self::VarErrorNotUnicode => "NotUnicode",
+            Self::FsTryLockError => "Error",
+            Self::FsTryLockWouldBlock => "WouldBlock",
         }
     }
 
@@ -597,7 +611,8 @@ impl TaggedVariant {
             | Self::PrefixVerbatimDisk
             | Self::PrefixDeviceNs
             | Self::PrefixDisk
-            | Self::VarErrorNotUnicode => 1,
+            | Self::VarErrorNotUnicode
+            | Self::FsTryLockError => 1,
             Self::PrefixVerbatimUnc | Self::PrefixUnc => 2,
             Self::PollPending
             | Self::BoundUnbounded
@@ -605,7 +620,8 @@ impl TaggedVariant {
             | Self::ComponentRootDir
             | Self::ComponentCurDir
             | Self::ComponentParentDir
-            | Self::VarErrorNotPresent => 0,
+            | Self::VarErrorNotPresent
+            | Self::FsTryLockWouldBlock => 0,
         }
     }
 
@@ -634,6 +650,7 @@ impl TaggedVariant {
 mod tests {
     use super::{MemoryOrdering, StdConstructor, TaggedVariant};
     use crate::std_item::StdType;
+    use crate::std_item::fs::FsType;
 
     #[test]
     fn an_atomic_ordering_is_known_by_its_variant() {
@@ -654,6 +671,14 @@ mod tests {
         assert_eq!(
             StdConstructor::parse(StdType::TryLockError, "WouldBlock"),
             Some(StdConstructor::Tagged(TaggedVariant::TryLockWouldBlock))
+        );
+        assert_eq!(
+            StdConstructor::parse(StdType::Fs(FsType::TryLockError), "WouldBlock"),
+            Some(StdConstructor::Tagged(TaggedVariant::FsTryLockWouldBlock))
+        );
+        assert_eq!(
+            StdConstructor::parse(StdType::Fs(FsType::TryLockError), "Poisoned"),
+            None
         );
     }
 }

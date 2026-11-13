@@ -13,10 +13,10 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
-use super::super::runtime::javascript::ReferenceField;
-use super::super::runtime::trait_records::TraitRecordMember;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::methods::StrMethod;
+use super::super::runtime::trait_records::TraitRecordMember;
 use crate::decisions::StringHolding;
 
 mod borrowed;
@@ -32,7 +32,11 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The runtime's mark of how the program holds the text a read makes.
     pub(crate) fn text_holding(&self) -> JsExpression<'a> {
-        let holding = if self.holds_string_objects() { "TEXT_OBJECTS" } else { "PLAIN_TEXT" };
+        let holding = if self.holds_string_objects() {
+            "TEXT_OBJECTS"
+        } else {
+            "PLAIN_TEXT"
+        };
         self.runtime_member(RuntimeValue::Io, holding)
     }
 

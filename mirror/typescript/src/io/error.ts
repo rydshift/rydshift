@@ -3,7 +3,7 @@ import { writeStrFormatter } from "../fmt/fmt.ts";
 import type { Dyn, ErrorVtable } from "../lang/index.ts";
 import type { Debug as DebugRecord, Display as DisplayRecord } from "../lang/traits.ts";
 import { some } from "../option/option.ts";
-import { DebugStr } from "../str/records.ts";
+import { DebugStr, DisplayStr } from "../str/records.ts";
 import type { Option } from "../option/index.ts";
 import { Debug as DebugI32 } from "../num/integer/namespaces/i32.ts";
 import { OS_ERRORS, type OsErrorTable } from "./os-errors.ts";
@@ -105,6 +105,20 @@ export function newError(kind: ErrorKind, error: Dyn<ErrorVtable>): IoError {
 	return new IoError({ tag: "Custom", kind, error });
 }
 export function other(error: Dyn<ErrorVtable>): IoError { return newError("Other", error); }
+
+/** The vtable of the `StringError` that `From<&str> for Box<dyn Error>` makes: the text written
+ * by its own `Debug` and `Display`, and no source. */
+const STRING_ERROR: ErrorVtable = {
+	source: () => null,
+	Error: { source: () => null },
+	Debug: { fmt: (value, formatter) => (typeof value === "string" ? DebugStr.fmt(value, formatter) : undefined) },
+	Display: { fmt: (value, formatter) => (typeof value === "string" ? DisplayStr.fmt(value, formatter) : undefined) },
+};
+
+/** `io::Error::new(kind, message)` of a message of the library's own, as text. */
+export function textError(kind: ErrorKind, message: string): IoError {
+	return newError(kind, { data: message, vtable: STRING_ERROR });
+}
 export function kind(error: IoError): ErrorKind {
 	return error.repr.tag === "Os" ? osError(error.repr.code)[0] : error.repr.kind;
 }

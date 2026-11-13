@@ -1,10 +1,12 @@
-//! What of the standard library TypeScript does not translate: threads, waits and panic hooks.
-//! The runtime has one thread, so some of it would be exact there, but only a thread's own
-//! statics are generated: each other call is rejected where it is, and each type where an item
-//! declares it.
+//! What of the standard library TypeScript does not translate: threads, waits and panic hooks,
+//! and the locks of a file. The runtime has one thread, so some of it would be exact there, but
+//! only a thread's own statics are generated: each other call is rejected where it is, and each
+//! type where an item declares it. A file's lock is `flock`, which Node and a browser name none
+//! of, so a lock another process holds would go unseen.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::item::{Code, Constant, Function, Item};
+use rydshift_ir::std_item::fs::FsFunction;
 use rydshift_ir::std_item::sync::SyncFunction;
 use rydshift_ir::std_item::thread::ThreadFunction;
 use rydshift_ir::std_item::{StdItem, StdType};
@@ -20,6 +22,7 @@ pub(crate) enum Untranslated {
     Condvars,
     Barriers,
     Channels,
+    FileLocks,
 }
 
 impl Untranslated {
@@ -29,6 +32,7 @@ impl Untranslated {
             Self::Condvars => "`Condvar`",
             Self::Barriers => "`Barrier`",
             Self::Channels => "the channels of `std::sync::mpsc`",
+            Self::FileLocks => "the locks of `File`",
         }
     }
 
@@ -106,11 +110,28 @@ impl Untranslated {
         }
     }
 
+    /// The family a function of `std::fs` is of, where TypeScript does not translate it.
+    const fn of_fs(function: FsFunction) -> Option<Self> {
+        if matches!(
+            function,
+            FsFunction::FileLock
+                | FsFunction::FileLockShared
+                | FsFunction::FileTryLock
+                | FsFunction::FileTryLockShared
+                | FsFunction::FileUnlock
+        ) {
+            Some(Self::FileLocks)
+        } else {
+            None
+        }
+    }
+
     /// The family a call of `item` is of, where TypeScript does not translate it.
     pub(crate) const fn of_item(item: StdItem) -> Option<Self> {
         match item {
             StdItem::Thread(function) => Self::of_thread(function),
             StdItem::Sync(function) => Some(Self::of_sync(function)),
+            StdItem::Fs(function) => Self::of_fs(function),
             StdItem::Atomic(_) => None,
             StdItem::Unwind(_)
             | StdItem::Any(_)
@@ -217,6 +238,7 @@ impl Untranslated {
             | StdType::Ipv6MulticastScope
             | StdType::Path(_)
             | StdType::Env(_)
+            | StdType::Fs(_)
             | StdType::SocketAddr
             | StdType::SocketAddrV4
             | StdType::SocketAddrV6

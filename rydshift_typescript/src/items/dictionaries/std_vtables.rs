@@ -146,7 +146,8 @@ impl<'a> TsCodegen<'_, 'a> {
             Erased::PartialEq => self.js.ty_intersection(vec![
                 self.erased_method(TraitMethod::Eq, Some(argument?), Given::Value(Type::Bool)),
                 self.js.ty_literal(vec![
-                    self.js.optional_property_signature("isEq", self.js.ty_boolean()),
+                    self.js
+                        .optional_property_signature("isEq", self.js.ty_boolean()),
                 ]),
             ]),
             Erased::PartialOrd => self.erased_method(
@@ -157,12 +158,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     vec![Type::Std(StdType::Ordering, Vec::new())],
                 )),
             ),
-            Erased::Deref => {
-                self.erased_method(TraitMethod::Deref, None, Given::Shared(bound(StdAssociatedType::Target)?))
-            }
-            Erased::DerefMut => {
-                self.erased_method(TraitMethod::DerefMut, None, Given::Lent(bound(StdAssociatedType::Target)?))
-            }
+            Erased::Deref => self.erased_method(
+                TraitMethod::Deref,
+                None,
+                Given::Shared(bound(StdAssociatedType::Target)?),
+            ),
+            Erased::DerefMut => self.erased_method(
+                TraitMethod::DerefMut,
+                None,
+                Given::Lent(bound(StdAssociatedType::Target)?),
+            ),
             Erased::Index => self.erased_method(
                 TraitMethod::Index,
                 Some(argument?),
@@ -188,13 +193,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 Given::Value(Type::Std(StdType::String, Vec::new())),
             ),
             // The place it changes, which a value-like type's is a reference object of.
-            Erased::Assign(op) => self.erased_method(TraitMethod::of_assign(op)?, Some(argument?), Given::Value(Type::Unit)),
+            Erased::Assign(op) => self.erased_method(
+                TraitMethod::of_assign(op)?,
+                Some(argument?),
+                Given::Value(Type::Unit),
+            ),
         })
     }
 
     /// `{ method(left: unknown, right?, at?): given }`: a method of a record over the value an
     /// object erases, which takes `right` and where it is called where it takes a right side.
-    fn erased_method(&self, method: TraitMethod, right: Option<&Type>, given: Given<'_>) -> TSType<'a> {
+    fn erased_method(
+        &self,
+        method: TraitMethod,
+        right: Option<&Type>,
+        given: Given<'_>,
+    ) -> TSType<'a> {
         let mut params = vec![JsParam {
             name: RecordParameter::Left.as_str().to_string(),
             ty: Some(self.js.ty_unknown()),
@@ -217,6 +231,11 @@ impl<'a> TsCodegen<'_, 'a> {
             Given::Value(ty) => self.compile_type(&ty),
         };
         // A method, so a record of the concrete type, whose methods take that type, fits it.
-        self.js.ty_literal(vec![self.js.method_signature(method.as_str(), Vec::new(), params, output)])
+        self.js.ty_literal(vec![self.js.method_signature(
+            method.as_str(),
+            Vec::new(),
+            params,
+            output,
+        )])
     }
 }

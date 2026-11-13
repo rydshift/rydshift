@@ -90,7 +90,8 @@ impl StdIterator {
             | Self::ArgsOs
             | Self::Vars
             | Self::VarsOs
-            | Self::SplitPaths => None,
+            | Self::SplitPaths
+            | Self::ReadDir => None,
         }
     }
 }

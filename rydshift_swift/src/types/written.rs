@@ -5,9 +5,10 @@ use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
-use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::env::EnvType;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::fs::FsType;
+use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -170,6 +171,17 @@ impl SwiftCodegen<'_> {
                 PathType::StripPrefixError => Runtime::StripPrefixError.ty(Vec::new()),
                 PathType::NormalizeError => Runtime::NormalizeError.ty(Vec::new()),
             },
+            Type::Std(StdType::Fs(fs), _) => match fs {
+                FsType::File => Runtime::FsFile.ty(Vec::new()),
+                FsType::OpenOptions => Runtime::FsOpenOptions.ty(Vec::new()),
+                FsType::Metadata => Runtime::FsMetadata.ty(Vec::new()),
+                FsType::FileType => Runtime::FsFileType.ty(Vec::new()),
+                FsType::Permissions => Runtime::FsPermissions.ty(Vec::new()),
+                FsType::DirEntry => Runtime::FsDirEntry.ty(Vec::new()),
+                FsType::DirBuilder => Runtime::FsDirBuilder.ty(Vec::new()),
+                FsType::FileTimes => Runtime::FsFileTimes.ty(Vec::new()),
+                FsType::TryLockError => Runtime::FsTryLockError.ty(Vec::new()),
+            },
             Type::Std(StdType::Env(env), _) => match env {
                 EnvType::VarError => Runtime::VarError.ty(Vec::new()),
                 EnvType::JoinPathsError => Runtime::JoinPathsError.ty(Vec::new()),
@@ -212,7 +224,9 @@ impl SwiftCodegen<'_> {
             Type::Std(std_type, arguments) if let Some((runtime, holds)) = plain(*std_type) => {
                 runtime.ty(match holds {
                     Holds::Arguments => self.swift_types(arguments, span)?,
-                    Holds::First => self.swift_types(arguments.get(..1).unwrap_or_default(), span)?,
+                    Holds::First => {
+                        self.swift_types(arguments.get(..1).unwrap_or_default(), span)?
+                    }
                     Holds::Nothing => Vec::new(),
                 })
             }
@@ -388,7 +402,9 @@ impl SwiftCodegen<'_> {
                 StdType::Iterated(StdIterator::StrEscapeDefault | StdIterator::StrEscapeUnicode),
                 _,
             ) => Runtime::StrEscape.ty(Vec::new()),
-            Type::Std(StdType::Iterated(StdIterator::EscapeAscii), _) => Runtime::EscapeAscii.ty(Vec::new()),
+            Type::Std(StdType::Iterated(StdIterator::EscapeAscii), _) => {
+                Runtime::EscapeAscii.ty(Vec::new())
+            }
             Type::Std(StdType::SliceIter | StdType::SliceIterMut | StdType::Bytes, _)
                 if let Some(item) = yielded(ty) =>
             {

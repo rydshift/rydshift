@@ -16,10 +16,10 @@ use super::super::calls::string_objects::{Specialization, specializes_to_string}
 use super::super::js::Param as JsParam;
 use super::super::runtime::dynamic::DynRecord;
 use super::super::runtime::fmt::{WriterMethod, fmt_record};
+use super::super::runtime::methods::StrMethod;
 use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::vec::SortLayoutField;
 use super::super::runtime::{RuntimeType, RuntimeValue};
-use super::super::runtime::methods::StrMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The function a formatting bound formats through: `$I32.Display.fmt`.

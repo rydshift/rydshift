@@ -8,13 +8,13 @@ use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::super::runtime::javascript::ReferenceField;
 use super::super::TsCodegen;
 use super::super::place::may_be_nullish;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::cells::{CellMember, GuardMember, PeekMutMember};
 use super::super::runtime::javascript::RcField;
-use super::super::types::boxed_mutable_reference;
+use super::super::runtime::javascript::ReferenceField;
+use super::super::types::boxed::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn cell_call(

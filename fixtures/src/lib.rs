@@ -1,4 +1,5 @@
 #![feature(
+    file_buffered,
     adt_const_params,
     min_adt_const_params,
     associated_type_defaults,
@@ -73,6 +74,7 @@ pub mod shadowing_test;
 pub mod ultra_complex;
 
 // Compiler completion fixtures
+pub mod buffered_io;
 pub mod cleanup_temporaries;
 pub mod collection_drops;
 pub mod collections;
@@ -80,6 +82,7 @@ pub mod control_flow;
 pub mod custom_try;
 pub mod default_iterators;
 pub mod drop_wrappers;
+pub mod file_system;
 pub mod format_failures;
 pub mod formatting;
 pub mod from_iterator_kinds;
@@ -91,10 +94,8 @@ pub mod ip_addr;
 pub mod iterator_steps;
 pub mod iterator_try_fold;
 pub mod iterators;
-pub mod net_addresses;
-pub mod try_reserve;
-pub mod buffered_io;
 pub mod layout_queries;
+pub mod net_addresses;
 pub mod never_patterns;
 pub mod numerics;
 pub mod option_result;
@@ -114,6 +115,7 @@ pub mod string_extend;
 pub mod strings;
 pub mod traits_generics;
 pub mod try_operator;
+pub mod try_reserve;
 pub mod value_semantics;
 pub mod zip_debug;
 

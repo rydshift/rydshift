@@ -9,16 +9,16 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::crossing::CrossingMethod;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::javascript::{
     AdtField, CastSource, JavaScriptGlobal, MathMethod, ReferenceField,
 };
+use super::super::runtime::methods::FloatMethod;
 use super::super::runtime::scalars::CharMethod;
 use super::super::runtime::vec::VecMethod;
-use super::super::runtime::RuntimeValue;
-use super::super::runtime::methods::FloatMethod;
 use super::super::types::{is_bigint, is_hybrid};
 use crate::calls::once::once_namespace;
 use crate::decisions::IntegerHolding;
@@ -85,12 +85,15 @@ impl<'a> TsCodegen<'_, 'a> {
             Err(value) => value,
         };
         // `TryFrom<&OsStr> for &str`: the text, or where its bytes stop being UTF-8.
-        if matches!(from.peel_references(), Type::Std(StdType::Path(PathType::OsStr), _))
-            && *to.peel_references() == Type::Str
+        if matches!(
+            from.peel_references(),
+            Type::Std(StdType::Path(PathType::OsStr), _)
+        ) && *to.peel_references() == Type::Str
         {
-            return self
-                .js
-                .call(self.runtime_member(RuntimeValue::OsStr, "tryIntoStr"), [value]);
+            return self.js.call(
+                self.runtime_member(RuntimeValue::OsStr, "tryIntoStr"),
+                [value],
+            );
         }
         let Some(source) = self.cast_source(from, span) else {
             return self.js.undefined();
@@ -241,7 +244,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 && let Some(namespace) = once_namespace(*std_type)
                 && matches!(std_type, StdType::OnceCell | StdType::OnceLock)
             {
-                return self.js.call(self.runtime_member(namespace, "from"), [value]);
+                return self
+                    .js
+                    .call(self.runtime_member(namespace, "from"), [value]);
             }
             if let Some(holder) = holder_of(*std_type).filter(|_| made_from_part) {
                 return self.js.call(

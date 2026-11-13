@@ -289,6 +289,10 @@ export {
 export {
 	Env, EnvArgs, EnvArgsOs, EnvVars, EnvVarsOs, JoinPathsError, SplitPaths, VarError,
 } from "./env/index.ts";
+export {
+	Fs, FsDirBuilder, FsDirEntry, FsFile, FsFileTimes, FsFileType, FsMetadata, FsOpenOptions, FsPermissions, FsReadDir,
+	FsTryLockError,
+} from "./fs/index.ts";
 export { Island } from "./island/index.ts";
 export type { Handle } from "./island/index.ts";
 export { Layouts, TryFromSliceError } from "./slice/index.ts";

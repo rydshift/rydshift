@@ -4,6 +4,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -48,6 +49,8 @@ enum RuntimeReader {
     /// A handle of standard input, or a shared one.
     Stdin,
     StdinLock,
+    /// A file, or a shared one.
+    File,
 }
 
 impl RuntimeReader {
@@ -67,10 +70,16 @@ impl RuntimeReader {
             Type::Std(StdType::IoEmpty, _) => Some(Self::Empty),
             Type::Std(StdType::IoRepeat, _) => Some(Self::Repeat),
             Type::Std(StdType::Stdin, _) => Some(Self::Stdin),
-            Type::Reference { mutable: false, pointee } if matches!(**pointee, Type::Std(StdType::Stdin, _)) => {
-                Some(Self::Stdin)
-            }
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(**pointee, Type::Std(StdType::Stdin, _)) => Some(Self::Stdin),
             Type::Std(StdType::StdinLock, _) => Some(Self::StdinLock),
+            Type::Std(StdType::Fs(FsType::File), _) => Some(Self::File),
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(**pointee, Type::Std(StdType::Fs(FsType::File), _)) => Some(Self::File),
             Type::Reference { .. }
             | Type::Std(..)
             | Type::Unit
@@ -92,6 +101,19 @@ impl RuntimeReader {
         }
     }
 
+    /// The namespace that holds this reader's records.
+    const fn namespace(self) -> RuntimeValue {
+        match self {
+            Self::File => RuntimeValue::FsFile,
+            Self::Slice
+            | Self::Deque
+            | Self::Empty
+            | Self::Repeat
+            | Self::Stdin
+            | Self::StdinLock => RuntimeValue::Io,
+        }
+    }
+
     /// The runtime's record of `reading` of this reader, where it has the impl.
     const fn record(self, reading: Reading) -> Option<&'static str> {
         match (self, reading) {
@@ -105,8 +127,13 @@ impl RuntimeReader {
             (Self::Repeat, Reading::Read) => Some("RepeatRead"),
             (Self::Stdin | Self::StdinLock, Reading::Read) => Some("StdinRead"),
             (Self::StdinLock, Reading::BufRead) => Some("StdinBufRead"),
-            (Self::Slice | Self::Deque | Self::Repeat | Self::Stdin | Self::StdinLock, Reading::Seek)
-            | (Self::Repeat | Self::Stdin, Reading::BufRead) => None,
+            (Self::File, Reading::Read) => Some("IoRead"),
+            (Self::File, Reading::Seek) => Some("Seek"),
+            (
+                Self::Slice | Self::Deque | Self::Repeat | Self::Stdin | Self::StdinLock,
+                Reading::Seek,
+            )
+            | (Self::Repeat | Self::Stdin | Self::File, Reading::BufRead) => None,
         }
     }
 }
@@ -116,7 +143,8 @@ impl<'a> TsCodegen<'_, 'a> {
     /// standard library's, selects, as the program calls it.
     pub(crate) fn io_read_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         // A box, and a `&mut`, read as what they reach.
-        if let Type::Std(StdType::Box, _) | Type::Reference { mutable: true, .. } = &bound.trait_ref.self_ty
+        if let Type::Std(StdType::Box, _) | Type::Reference { mutable: true, .. } =
+            &bound.trait_ref.self_ty
             && let Some(held) = bound
                 .nested
                 .iter()
@@ -131,7 +159,11 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The runtime's own record of `io::Read`, `io::BufRead` or `io::Seek` that `bound`, a proof
     /// of the standard library's, selects, the records it is made of as the runtime takes them.
-    pub(crate) fn runtime_io_read_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+    pub(crate) fn runtime_io_read_record(
+        &self,
+        bound: &Proof,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
         let Some(reading) = (match bound.trait_ref.trait_id {
             TraitId::Std(trait_id) => Reading::of(trait_id),
             TraitId::User(_) => None,
@@ -162,7 +194,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(viewing) = bound.nested.iter().find(|nested| {
                     nested.trait_ref.trait_id == TraitId::Std(StdTrait::View(ViewTrait::AsRef))
                 }) else {
-                    self.error(span, "rydshift: a cursor's impl of reading without its `AsRef<[u8]>`");
+                    self.error(
+                        span,
+                        "rydshift: a cursor's impl of reading without its `AsRef<[u8]>`",
+                    );
                     return None;
                 };
                 let made = match reading {
@@ -171,7 +206,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     Reading::Seek => "cursorSeek",
                 };
                 let view = self.trait_record(viewing, span)?;
-                Some(self.js.call(self.runtime_member(RuntimeValue::Io, made), [view]))
+                Some(
+                    self.js
+                        .call(self.runtime_member(RuntimeValue::Io, made), [view]),
+                )
             }
             // An adapter hands each record what it holds as that record reads it.
             Type::Std(StdType::IoTake, held) => {
@@ -189,7 +227,14 @@ impl<'a> TsCodegen<'_, 'a> {
             // buffered writer seeks by its writer's.
             Type::Std(standard @ (StdType::BufReader | StdType::BufWriter), held) => {
                 let (namespace, inner) = if *standard == StdType::BufReader {
-                    (RuntimeValue::BufReader, if reading == Reading::Seek { StdTrait::Seek } else { StdTrait::IoRead })
+                    (
+                        RuntimeValue::BufReader,
+                        if reading == Reading::Seek {
+                            StdTrait::Seek
+                        } else {
+                            StdTrait::IoRead
+                        },
+                    )
                 } else {
                     (RuntimeValue::BufWriter, StdTrait::Seek)
                 };
@@ -203,7 +248,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     .iter()
                     .find(|nested| nested.trait_ref.trait_id == TraitId::Std(inner))
                 else {
-                    self.error(span, "rydshift: a buffered reader's record without what it wraps");
+                    self.error(
+                        span,
+                        "rydshift: a buffered reader's record without what it wraps",
+                    );
                     return None;
                 };
                 Some(self.js.call(
@@ -212,22 +260,34 @@ impl<'a> TsCodegen<'_, 'a> {
                 ))
             }
             Type::Std(StdType::IoChain, held) if reading != Reading::Seek => {
-                let made = if reading == Reading::Read { "chainRead" } else { "chainBufRead" };
+                let made = if reading == Reading::Read {
+                    "chainRead"
+                } else {
+                    "chainBufRead"
+                };
                 Some(self.js.call(
                     self.runtime_member(RuntimeValue::Io, made),
-                    [nested(0)?, nested(1)?, self.reach(held.first()?), self.reach(held.get(1)?)],
+                    [
+                        nested(0)?,
+                        nested(1)?,
+                        self.reach(held.first()?),
+                        self.reach(held.get(1)?),
+                    ],
                 ))
             }
             self_ty => {
-                let Some(record) = RuntimeReader::of(self_ty).and_then(|reader| reader.record(reading))
-                else {
+                let Some(record) = RuntimeReader::of(self_ty).and_then(|reader| {
+                    reader
+                        .record(reading)
+                        .map(|member| self.runtime_member(reader.namespace(), member))
+                }) else {
                     self.error(
                         span,
                         "rydshift: a resolved standard impl of reading has no runtime record",
                     );
                     return None;
                 };
-                Some(self.runtime_member(RuntimeValue::Io, record))
+                Some(record)
             }
         }
     }
@@ -236,7 +296,11 @@ impl<'a> TsCodegen<'_, 'a> {
     /// value itself, where a `&mut` of it is the value, an object; the place of its field
     /// otherwise.
     pub(crate) fn reach(&self, ty: &Type) -> JsExpression<'a> {
-        let reach = if self.reference_is_boxed(ty) { "placedReach" } else { "heldReach" };
+        let reach = if self.reference_is_boxed(ty) {
+            "placedReach"
+        } else {
+            "heldReach"
+        };
         self.runtime_member(RuntimeValue::Io, reach)
     }
 
@@ -326,7 +390,10 @@ impl<'a> TsCodegen<'_, 'a> {
             ];
             properties.push((
                 TraitMethod::ReadBuf.as_str().to_string(),
-                js.arrow_expr(params, js.call(js.member(record, TraitMethod::ReadBuf.as_str()), values)),
+                js.arrow_expr(
+                    params,
+                    js.call(js.member(record, TraitMethod::ReadBuf.as_str()), values),
+                ),
             ));
         }
         Some(js.object(properties))

@@ -5,9 +5,9 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::io_buffered::BufferedFunction;
 use rydshift_ir::std_item::io_slices::IoSliceFunction;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -81,16 +81,22 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         match function {
             BufferedFunction::ReaderNew | BufferedFunction::ReaderWithCapacity => {
-                let member = if function == BufferedFunction::ReaderNew { "new" } else { "withCapacity" };
+                let member = if function == BufferedFunction::ReaderNew {
+                    "new"
+                } else {
+                    "withCapacity"
+                };
                 call(member, values.collect())
             }
-            BufferedFunction::ReaderGetRef | BufferedFunction::WriterGetRef | BufferedFunction::LineWriterGetRef => {
-                call("getRef", values.collect())
+            BufferedFunction::ReaderGetRef
+            | BufferedFunction::WriterGetRef
+            | BufferedFunction::LineWriterGetRef => call("getRef", values.collect()),
+            BufferedFunction::ReaderGetMut
+            | BufferedFunction::WriterGetMut
+            | BufferedFunction::LineWriterGetMut => mutable(values),
+            BufferedFunction::ReaderBuffer | BufferedFunction::WriterBuffer => {
+                call("buffer", values.collect())
             }
-            BufferedFunction::ReaderGetMut | BufferedFunction::WriterGetMut | BufferedFunction::LineWriterGetMut => {
-                mutable(values)
-            }
-            BufferedFunction::ReaderBuffer | BufferedFunction::WriterBuffer => call("buffer", values.collect()),
             BufferedFunction::ReaderCapacity | BufferedFunction::WriterCapacity => {
                 call("capacity", values.collect())
             }
@@ -103,7 +109,10 @@ impl<'a> TsCodegen<'_, 'a> {
             // seeking a reader of what it wraps.
             BufferedFunction::ReaderSeekRelative => {
                 let (Some(seek), Some(held)) = (record_of(StdTrait::Seek), wrapped()) else {
-                    return self.rejected(span, "rydshift: a reader's `seek_relative` without its reader's `Seek`");
+                    return self.rejected(
+                        span,
+                        "rydshift: a reader's `seek_relative` without its reader's `Seek`",
+                    );
                 };
                 let record = call("Seek", vec![seek, self.reach(&held)]);
                 call("seekRelative", values.chain([record]).collect())
@@ -112,7 +121,10 @@ impl<'a> TsCodegen<'_, 'a> {
             // what it wraps.
             BufferedFunction::ReaderPeek => {
                 let (Some(read), Some(held)) = (record_of(StdTrait::IoRead), wrapped()) else {
-                    return self.rejected(span, "rydshift: a reader's `peek` without its reader's `Read`");
+                    return self.rejected(
+                        span,
+                        "rydshift: a reader's `peek` without its reader's `Read`",
+                    );
                 };
                 call("peek", values.chain([read, self.reach(&held)]).collect())
             }
@@ -121,13 +133,19 @@ impl<'a> TsCodegen<'_, 'a> {
             | BufferedFunction::LineWriterNew
             | BufferedFunction::LineWriterWithCapacity => {
                 let Some(write) = record_of(StdTrait::IoWrite) else {
-                    return self.rejected(span, "rydshift: a buffered writer made without its writer's `Write`");
+                    return self.rejected(
+                        span,
+                        "rydshift: a buffered writer made without its writer's `Write`",
+                    );
                 };
                 // The writer it wraps is the last operand, after a capacity where it has one.
                 let Some(writer) = arguments.last().map(|inner| &inner.ty) else {
                     return self.rejected(span, "rydshift: a buffered writer of no writer");
                 };
-                let member = if matches!(function, BufferedFunction::WriterNew | BufferedFunction::LineWriterNew) {
+                let member = if matches!(
+                    function,
+                    BufferedFunction::WriterNew | BufferedFunction::LineWriterNew
+                ) {
                     "new"
                 } else {
                     "withCapacity"
@@ -161,15 +179,18 @@ impl<'a> TsCodegen<'_, 'a> {
             | IoSliceFunction::MutNew
             | IoSliceFunction::AsSlice
             | IoSliceFunction::MutIntoSlice => {
-                return values
-                    .next()
-                    .unwrap_or_else(|| self.rejected(span, "rydshift: a buffer of vectored io of no slice"));
+                return values.next().unwrap_or_else(|| {
+                    self.rejected(span, "rydshift: a buffer of vectored io of no slice")
+                });
             }
             IoSliceFunction::Advance => "ioSliceAdvance",
             IoSliceFunction::MutAdvance => "ioSliceMutAdvance",
             IoSliceFunction::AdvanceSlices => "ioSlicesAdvance",
             IoSliceFunction::MutAdvanceSlices => "ioSlicesMutAdvance",
         };
-        self.js.call(self.runtime_member(RuntimeValue::Io, member), values.collect::<Vec<_>>())
+        self.js.call(
+            self.runtime_member(RuntimeValue::Io, member),
+            values.collect::<Vec<_>>(),
+        )
     }
 }

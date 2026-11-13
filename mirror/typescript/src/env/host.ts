@@ -35,6 +35,11 @@ export function unsupported(): IoError {
 	return new IoError({ tag: "SimpleMessage", kind: "Unsupported", message: "operation not supported on this platform" });
 }
 
+/** `run_with_cstr`'s refusal of text that holds a NUL byte. */
+export function interiorNul(): IoError {
+	return new IoError({ tag: "SimpleMessage", kind: "InvalidInput", message: "file name contained an unexpected NUL byte" });
+}
+
 /** The `io::Error` of a failure the host reports by its error number, as Rust's
  * `last_os_error` reads `errno`. */
 export function hostError(error: unknown): IoError {

@@ -15,7 +15,7 @@ import { intoRustString, intoString, newOsString, type OsBytes, ofText, push, to
 import type { Result } from "../result/index.ts";
 import { err, ok } from "../result/result.ts";
 import { fromUtf8 } from "../str/utf8-error.ts";
-import { hosted, hostEnvironment, hostHome, hostProcess, hostProgram, unsupported } from "./host.ts";
+import { hosted, hostEnvironment, hostHome, hostProcess, hostProgram, interiorNul, unsupported } from "./host.ts";
 import { Args, ArgsOs, SEPARATOR, SplitPaths, type StringHolding, Vars, VarsOs } from "./iterators.ts";
 import type { RustString } from "../string/rust-string.ts";
 
@@ -50,11 +50,6 @@ function variables(): Map<string, [OsBytes, OsBytes]> {
 		}
 	}
 	return environment;
-}
-
-/** `run_with_cstr`'s refusal of a name or value that holds a NUL byte. */
-function interiorNul(): IoError {
-	return new IoError({ tag: "SimpleMessage", kind: "InvalidInput", message: "file name contained an unexpected NUL byte" });
 }
 
 /** What `setenv` and `unsetenv` refuse a name for: none, `=` in it, `EINVAL`. */

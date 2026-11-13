@@ -12,8 +12,8 @@ use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::javascript::ReferenceField;
-use super::super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::super::runtime::methods::StrMethod;
+use super::super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::records::fixed::fixed_namespace;
 use crate::expressions::construction::binary::OperatorDispatch;
 

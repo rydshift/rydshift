@@ -87,12 +87,12 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdIterator::Once
             | StdIterator::Owning(
                 Owner::Vec
-                    | Owner::Array
-                    | Owner::Option
-                    | Owner::Result
-                    | Owner::VecDeque
-                    | Owner::BinaryHeap
-                    | Owner::LinkedList,
+                | Owner::Array
+                | Owner::Option
+                | Owner::Result
+                | Owner::VecDeque
+                | Owner::BinaryHeap
+                | Owner::LinkedList,
             )
             | StdIterator::Borrowing(_) => (RuntimeType::ArrayIter, vec![item]),
             StdIterator::HashDrain => (RuntimeType::HashDrain, vec![item]),
@@ -121,6 +121,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::Vars => (RuntimeType::EnvVars, vec![pair(0)]),
             StdIterator::VarsOs => (RuntimeType::EnvVarsOs, Vec::new()),
             StdIterator::SplitPaths => (RuntimeType::SplitPaths, Vec::new()),
+            StdIterator::ReadDir => (RuntimeType::FsReadDir, Vec::new()),
             StdIterator::OnceWith => (RuntimeType::OnceWith, vec![item]),
             StdIterator::RepeatWith => (RuntimeType::RepeatWith, vec![item]),
             StdIterator::StrPieces

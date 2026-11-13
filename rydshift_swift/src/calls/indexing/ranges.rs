@@ -78,7 +78,9 @@ impl<'ir> End<'ir> {
                 | TaggedVariant::PrefixUnc
                 | TaggedVariant::PrefixDisk
                 | TaggedVariant::VarErrorNotPresent
-                | TaggedVariant::VarErrorNotUnicode,
+                | TaggedVariant::VarErrorNotUnicode
+                | TaggedVariant::FsTryLockError
+                | TaggedVariant::FsTryLockWouldBlock,
                 _,
             ) => None,
         }

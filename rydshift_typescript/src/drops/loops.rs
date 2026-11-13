@@ -16,7 +16,7 @@ use crate::runtime::collection_method::collection_member;
 use crate::runtime::iterator::IteratorMethod;
 use crate::runtime::javascript::{ArrayMember, JavaScriptGlobal};
 use crate::runtime::option_result::OptionResultMethod;
-use crate::types::boxed_mutable_reference;
+use crate::types::boxed::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn for_loop(

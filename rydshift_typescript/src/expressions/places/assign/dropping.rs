@@ -11,7 +11,7 @@ use crate::expressions::properties::is_total_statement;
 use crate::index::CrateIndex;
 use crate::runtime::RuntimeValue;
 use crate::runtime::methods::MemMethod;
-use crate::types::boxed_mutable_reference;
+use crate::types::boxed::boxed_mutable_reference;
 
 /// Where an assignment puts its value, computed before the old value there is dropped.
 enum Replaced<'a> {
