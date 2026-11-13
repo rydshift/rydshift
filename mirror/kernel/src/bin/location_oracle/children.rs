@@ -61,6 +61,8 @@ pub(crate) fn run(mode: &str) -> io::Result<()> {
         "dying-local" => access_dying_local(),
         "print-stdout" => broken_print(BrokenStream::Stdout),
         "print-stderr" => broken_print(BrokenStream::Stderr),
+        "env-args-next" => invalid_argument(ArgumentEnd::Front),
+        "env-args-next-back" => invalid_argument(ArgumentEnd::Back),
         other => return Err(io::Error::other(format!("unknown child mode `{other}`"))),
     }
     Ok(())
@@ -82,7 +84,41 @@ pub(crate) fn record() -> io::Result<()> {
         "printStderr",
         broken_print_location("print-stderr", BrokenStream::Stderr),
     )?;
+    super::record("envArgsNext", invalid_argument_location("env-args-next"))?;
+    super::record(
+        "envArgsNextBack",
+        invalid_argument_location("env-args-next-back"),
+    )?;
     Ok(())
+}
+
+/// Which end of the arguments `env::Args` is stepped from.
+enum ArgumentEnd {
+    Front,
+    Back,
+}
+
+/// The location `env::args` reports where the child's last argument is no UTF-8.
+fn invalid_argument_location(mode: &str) -> io::Result<String> {
+    use std::os::unix::ffi::OsStrExt;
+    let executable = std::env::current_exe()?;
+    let output = Command::new(executable)
+        .arg(mode)
+        .arg(std::ffi::OsStr::from_bytes(b"\xff"))
+        .output()?;
+    reported(&output.stderr, mode)
+}
+
+/// Steps the arguments to the last, which is no UTF-8, from the front or from the back.
+fn invalid_argument(end: ArgumentEnd) {
+    child_hook(BrokenStream::Stderr);
+    let mut arguments = std::env::args();
+    match end {
+        ArgumentEnd::Front => arguments.for_each(drop),
+        ArgumentEnd::Back => {
+            let _last = arguments.next_back();
+        }
+    }
 }
 
 #[derive(Clone, Copy)]

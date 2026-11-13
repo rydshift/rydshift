@@ -132,8 +132,9 @@ fn record_caught(name: &str, operation: impl FnOnce()) -> io::Result<()> {
 }
 
 fn main() -> io::Result<()> {
-    if let Some(mode) = std::env::args().nth(1) {
-        return children::run(&mode);
+    // A child's argument past its mode may be no UTF-8, which `args` would panic at.
+    if let Some(mode) = std::env::args_os().nth(1) {
+        return children::run(&mode.to_string_lossy());
     }
 
     integers::record_sites()?;

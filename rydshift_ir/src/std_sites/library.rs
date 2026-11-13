@@ -222,5 +222,14 @@ sites! {
         CursorCloneInner,
         CursorCloneFromInner,
         CursorEqInner,
+        /// `env::Args`' `next` and `next_back` of an argument, and `env::Vars`' `next` of a
+        /// variable's name and of its value, that is not UTF-8.
+        EnvArgsNext,
+        EnvArgsNextBack,
+        EnvVarsKey,
+        EnvVarsValue,
+        /// `env::set_var` and `env::remove_var` of a name or value the system refuses.
+        EnvSetVar,
+        EnvRemoveVar,
     }
 }

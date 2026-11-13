@@ -205,6 +205,12 @@ public struct LibraryLocations: Sendable {
     public let cursorCloneInner: Location
     public let cursorCloneFromInner: Location
     public let cursorEqInner: Location
+    public let envArgsNext: Location
+    public let envArgsNextBack: Location
+    public let envVarsKey: Location
+    public let envVarsValue: Location
+    public let envSetVar: Location
+    public let envRemoveVar: Location
 
     public init(
         integerPowI8Overflow: Location,
@@ -409,7 +415,13 @@ public struct LibraryLocations: Sendable {
         onceLockCloneValue: Location,
         cursorCloneInner: Location,
         cursorCloneFromInner: Location,
-        cursorEqInner: Location
+        cursorEqInner: Location,
+        envArgsNext: Location,
+        envArgsNextBack: Location,
+        envVarsKey: Location,
+        envVarsValue: Location,
+        envSetVar: Location,
+        envRemoveVar: Location
     ) {
         self.integerPowI8Overflow = integerPowI8Overflow
         self.integerPowI16Overflow = integerPowI16Overflow
@@ -614,5 +626,11 @@ public struct LibraryLocations: Sendable {
         self.cursorCloneInner = cursorCloneInner
         self.cursorCloneFromInner = cursorCloneFromInner
         self.cursorEqInner = cursorEqInner
+        self.envArgsNext = envArgsNext
+        self.envArgsNextBack = envArgsNextBack
+        self.envVarsKey = envVarsKey
+        self.envVarsValue = envVarsValue
+        self.envSetVar = envSetVar
+        self.envRemoveVar = envRemoveVar
     }
 }

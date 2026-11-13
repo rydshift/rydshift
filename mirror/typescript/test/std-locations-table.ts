@@ -421,5 +421,11 @@ export const TEST_STD_LOCATIONS: StdLocations = {
 		cursorCloneInner: TEST_LOCATION,
 		cursorCloneFromInner: TEST_LOCATION,
 		cursorEqInner: TEST_LOCATION,
+		envArgsNext: TEST_LOCATION,
+		envArgsNextBack: TEST_LOCATION,
+		envVarsKey: TEST_LOCATION,
+		envVarsValue: TEST_LOCATION,
+		envSetVar: TEST_LOCATION,
+		envRemoveVar: TEST_LOCATION,
 	},
 };

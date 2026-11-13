@@ -417,5 +417,11 @@ public func oracleStdLocationsTable() -> StdLocations {
             onceLockCloneValue: oraclePanicLocation,
             cursorCloneInner: oraclePanicLocation,
             cursorCloneFromInner: oraclePanicLocation,
-            cursorEqInner: oraclePanicLocation))
+            cursorEqInner: oraclePanicLocation,
+            envArgsNext: oraclePanicLocation,
+            envArgsNextBack: oraclePanicLocation,
+            envVarsKey: oraclePanicLocation,
+            envVarsValue: oraclePanicLocation,
+            envSetVar: oraclePanicLocation,
+            envRemoveVar: oraclePanicLocation))
 }

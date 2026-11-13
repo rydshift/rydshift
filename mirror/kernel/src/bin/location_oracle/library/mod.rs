@@ -1,5 +1,6 @@
 //! The sites of the rest of the library: comparisons and clones of wrappers, `Ord`'s defaults,
 //! `NonZero`, `Wrapping` and `Saturating`, clamps, radixes and the `Fn` traits.
+mod env;
 mod probes;
 mod wrappers;
 
@@ -15,6 +16,7 @@ use probes::{Converted, DefaultProbe, NonEqProbe, Probe, site, tracked_body, tra
 use super::record_caught;
 
 pub(super) fn record_sites() -> io::Result<()> {
+    env::record_sites()?;
     site("tupleCloneField", 1, 1, || {
         let _value = (Probe(0),).clone();
     })?;
@@ -248,7 +250,8 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "saturatingDiv", "saturatingRem", "onceCellReentrantInit", "lazyCellPoisoned",
         "lazyLockPoisoned", "onceCellCloneValue", "onceLockCloneValue", "cursorCloneInner",
         "cursorCloneFromInner",
-        "cursorEqInner",
+        "cursorEqInner", "envArgsNext", "envArgsNextBack", "envVarsKey", "envVarsValue", "envSetVar",
+        "envRemoveVar",
     )
 }
 

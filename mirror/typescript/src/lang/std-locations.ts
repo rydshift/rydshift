@@ -424,6 +424,12 @@ export interface LibraryLocations {
 	readonly cursorCloneInner: Location;
 	readonly cursorCloneFromInner: Location;
 	readonly cursorEqInner: Location;
+	readonly envArgsNext: Location;
+	readonly envArgsNextBack: Location;
+	readonly envVarsKey: Location;
+	readonly envVarsValue: Location;
+	readonly envSetVar: Location;
+	readonly envRemoveVar: Location;
 }
 
 /** Where the program's build placed the standard library's own panics. */

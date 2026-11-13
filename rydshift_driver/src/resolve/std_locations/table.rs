@@ -272,6 +272,20 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
             1162,
             9,
         ),
+        StdPanicSite::Library(LibrarySite::EnvArgsNext) => (
+            File::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/std/src/env.rs",
+            ),
+            935,
+            51,
+        ),
+        StdPanicSite::Library(LibrarySite::EnvArgsNextBack) => (
+            File::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/std/src/env.rs",
+            ),
+            971,
+            56,
+        ),
         StdPanicSite::Iterators(IteratorsSite::ExactSizeIteratorLen) => (
             File::Library("library/core/src/iter/traits/exact_size.rs"),
             122,
@@ -1033,6 +1047,26 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         ),
         StdPanicSite::Iterators(IteratorsSite::BoxLastSource) => {
             (File::Library("library/alloc/src/boxed/iter.rs"), 57, 17)
+        }
+        StdPanicSite::Library(LibrarySite::EnvVarsValue) => (
+            File::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/std/src/env.rs",
+            ),
+            168,
+            83,
+        ),
+        StdPanicSite::Library(LibrarySite::EnvVarsKey) => (
+            File::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/std/src/env.rs",
+            ),
+            168,
+            57,
+        ),
+        StdPanicSite::Library(LibrarySite::EnvSetVar) => {
+            (File::Library("library/std/src/env.rs"), 362, 9)
+        }
+        StdPanicSite::Library(LibrarySite::EnvRemoveVar) => {
+            (File::Library("library/std/src/env.rs"), 433, 29)
         }
         StdPanicSite::Library(LibrarySite::TupleCloneField) => {
             (File::Library("library/core/src/clone.rs"), 236, 5)
