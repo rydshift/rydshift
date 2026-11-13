@@ -6,10 +6,10 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::{ProjectionEquality, TraitRef};
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::traits::ViewTrait;
-use rydshift_ir::std_item::traits::place_projection;
+use rydshift_ir::std_item::traits::{place_projection, supertrait_projection};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, StdAssociatedType, Type};
 
 use super::conversions::Library;
 use super::runtime_type;
@@ -21,12 +21,18 @@ use crate::types::changed_in_place;
 /// The associated type of `DerefMutWitness` and `IndexMutWitness` that is what they lend.
 pub(super) const LENT: &str = "Lent";
 
-/// Whether `trait_id` lends a `&mut` its protocol names as `Lent`.
-fn lends(trait_id: TraitId) -> bool {
-    matches!(
-        trait_id,
-        TraitId::Std(StdTrait::DerefMut | StdTrait::IndexMut)
-    )
+/// What a bound whose protocol names a `&mut` it lends as `Lent` lends a `&mut` of: the place
+/// supertrait's associated type of `DerefMut` and `IndexMut`, and a `SliceIndex`'s own `Output`.
+fn lent_projection(bound: &TraitRef) -> Option<Type> {
+    match bound.trait_id {
+        TraitId::Std(StdTrait::DerefMut | StdTrait::IndexMut) => place_projection(bound),
+        TraitId::Std(StdTrait::SliceIndex) => Some(supertrait_projection(
+            bound,
+            StdTrait::SliceIndex,
+            StdAssociatedType::Output,
+        )),
+        TraitId::Std(_) | TraitId::User(_) => None,
+    }
 }
 
 /// What a `&mut` of `place` is.
@@ -57,10 +63,7 @@ impl SwiftCodegen<'_> {
         projections: &[ProjectionEquality],
         _span: SpanId,
     ) -> Option<Option<Type>> {
-        if !lends(bound.trait_id) {
-            return Some(None);
-        }
-        let fixed = place_projection(bound).and_then(|projection| {
+        let fixed = lent_projection(bound).and_then(|projection| {
             projections
                 .iter()
                 .find(|equality| equality.projection == projection)

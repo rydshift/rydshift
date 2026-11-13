@@ -193,6 +193,7 @@ impl Runtime {
             Runtime::ExactSizeIteratorWitness => "ExactSizeIteratorWitness",
             Runtime::DerefMutWitness => "DerefMutWitness",
             Runtime::IndexMutWitness => "IndexMutWitness",
+            Runtime::SliceIndexWitness => "SliceIndexWitness",
             Runtime::IndexWitness => "IndexWitness",
             Runtime::ToOwnedWitness => "ToOwnedWitness",
             Runtime::Displayed => "Displayed",

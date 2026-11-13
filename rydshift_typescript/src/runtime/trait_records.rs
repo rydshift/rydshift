@@ -61,6 +61,7 @@ pub enum TraitRecordMember {
     BorrowMut,
     ToString,
     Termination,
+    SliceIndex,
 }
 
 impl TraitRecordMember {
@@ -117,6 +118,7 @@ impl TraitRecordMember {
             Self::BorrowMut => "BorrowMut",
             Self::ToString => "ToString",
             Self::Termination => "Termination",
+            Self::SliceIndex => "SliceIndex",
         }
     }
 }
@@ -184,6 +186,9 @@ pub enum TraitMethod {
     Hash,
     Index,
     IndexMut,
+    /// `SliceIndex::get` and `get_mut`: what an index reaches of a slice or text, if anything.
+    SliceIndexGet,
+    SliceIndexGetMut,
     Into,
     IntoIter,
     Mul,
@@ -269,6 +274,8 @@ impl TraitMethod {
             Self::Hash => "hash",
             Self::Index => "index",
             Self::IndexMut => "indexMut",
+            Self::SliceIndexGet => "get",
+            Self::SliceIndexGetMut => "getMut",
             Self::Into => "into",
             Self::IntoIter => "intoIter",
             Self::Mul => "mul",

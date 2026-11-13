@@ -10,6 +10,8 @@ use super::super::super::runtime::vec::VecMethod;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::methods::StrMethod;
 use super::super::super::types::boxed_mutable_reference;
+use super::super::records::slice_index::slice_index_proof;
+use rydshift_ir::std_item::slice::generic_index;
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::collection::CollectionKind;
@@ -31,6 +33,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let index = bound.trait_ref.arguments.first();
         if !mutable && matches!(self_ty, Type::Std(StdType::HashMap | StdType::BTreeMap, _)) {
             return self.map_index_record(bound, index?, span);
+        }
+        if let Some(index) = index.filter(|index| generic_index(index)) {
+            return self.generic_index_record(bound, index, mutable, span);
         }
         // An element by a position, or a range of them as a slice.
         let output = index.and_then(|index| match self_ty {
@@ -371,5 +376,61 @@ fn indexed_element(ty: &Type) -> Option<Type> {
         | Type::Std(_, _)
         | Type::Parameter(_)
         | Type::Projection { .. } => None,
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The record of `Index` or `IndexMut` of a slice, a vector or text by `index`, a type
+    /// generic code is handed: what the `SliceIndex` its impl is bound by reaches.
+    fn generic_index_record(
+        &self,
+        bound: &Proof,
+        index: &Type,
+        mutable: bool,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let self_ty = &bound.trait_ref.self_ty;
+        let target = RecordParameter::Left.as_str();
+        let position = RecordParameter::Right.as_str();
+        let location = self.location_param();
+        let container = self.slice_index_container(self.js.ident(target), self_ty, mutable);
+        let (method, indexed) = if mutable {
+            let indexed = Type::Reference {
+                mutable: true,
+                pointee: Box::new(self_ty.clone()),
+            };
+            (TraitMethod::IndexMut, self.compile_type(&indexed))
+        } else {
+            (TraitMethod::Index, self.generic_argument_type(self_ty))
+        };
+        let Some(indexing) = slice_index_proof(std::slice::from_ref(bound)) else {
+            self.error(span, "rydshift: an index generic code is handed, without its `SliceIndex`");
+            return None;
+        };
+        let reached = self.slice_index_call(
+            method,
+            indexing,
+            vec![container, self.js.ident(position), self.js.ident(&location.name)],
+            span,
+        );
+        Some(self.js.object([(
+            method.as_str().to_string(),
+            self.js.arrow_expr(
+                vec![
+                    JsParam {
+                        name: target.to_string(),
+                        ty: Some(indexed),
+                        optional: false,
+                    },
+                    JsParam {
+                        name: position.to_string(),
+                        ty: Some(self.compile_type(index)),
+                        optional: false,
+                    },
+                    location,
+                ],
+                reached,
+            ),
+        )]))
     }
 }

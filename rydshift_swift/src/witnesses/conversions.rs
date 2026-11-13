@@ -44,6 +44,7 @@ pub(super) enum Library {
     Product,
     Extend,
     RangeBounds,
+    SliceIndex,
     Error,
     Any,
 }
@@ -76,6 +77,7 @@ impl Library {
             (StdTrait::Product, Library::Product),
             (StdTrait::Extend, Library::Extend),
             (StdTrait::RangeBounds, Library::RangeBounds),
+            (StdTrait::SliceIndex, Library::SliceIndex),
             (StdTrait::Error, Library::Error),
             (StdTrait::Any, Library::Any),
         ]
@@ -104,6 +106,7 @@ impl Library {
                 Some(("A", Lending::Value))
             }
             Library::RangeBounds => Some(("Bounded", Lending::Value)),
+            Library::SliceIndex => Some(("Container", Lending::Value)),
             Library::FromStr
             | Library::ToString
             | Library::ToOwned
@@ -161,7 +164,13 @@ impl SwiftCodegen<'_> {
             Library::View(view) => self.view_witness(view, proof, span),
             Library::Deref => self.deref_witness(held, &proof.nested, span),
             Library::DerefMut => self.deref_mut_witness(held, span),
-            Library::Index | Library::IndexMut => self.witness_index(library, proof, span),
+            Library::Index | Library::IndexMut => {
+                match self.generic_index_witness(proof, library == Library::IndexMut, span) {
+                    Some(witness) => witness,
+                    None => self.witness_index(library, proof, span),
+                }
+            }
+            Library::SliceIndex => self.slice_index_witness(proof, span),
             Library::IntoIterator => self.witness_into_iterator(proof, span),
             Library::FromIterator => self.witness_from_iterator(proof, span),
             Library::DoubleEndedIterator => self.double_ended_witness(proof, span),

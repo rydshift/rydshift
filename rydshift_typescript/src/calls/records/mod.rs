@@ -13,6 +13,7 @@ pub(crate) mod members;
 mod operators;
 pub(crate) mod paths;
 mod references;
+pub(crate) mod slice_index;
 mod termination;
 mod standard;
 mod vtables;
@@ -323,6 +324,7 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(trait_id @ (StdTrait::Deref | StdTrait::DerefMut)) => {
                 return self.deref_record(bound, trait_id, span);
             }
+            TraitId::Std(StdTrait::SliceIndex) => return self.slice_index_record(bound, span),
             TraitId::Std(StdTrait::IndexMut) => return self.index_record(bound, true, span),
             TraitId::Std(StdTrait::Index) => return self.index_record(bound, false, span),
             TraitId::Std(StdTrait::ToString) => return self.text_record(bound, span),

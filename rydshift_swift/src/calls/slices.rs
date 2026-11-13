@@ -2,7 +2,7 @@
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::slice::SliceFunction;
+use rydshift_ir::std_item::slice::{SliceFunction, generic_index};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -62,6 +62,20 @@ impl<'ir> Lowering<'ir, '_> {
                 )
             }
             SliceFunction::Last => Some(self.one(arguments, span, out)?.member("last")),
+            // An index of a type generic code is handed reaches what its `SliceIndex` does.
+            SliceFunction::Get | SliceFunction::GetMut
+                if let [slice, index] = arguments
+                    && generic_index(&index.ty) =>
+            {
+                self.generic_got(
+                    &call.proofs,
+                    slice,
+                    index,
+                    function == SliceFunction::GetMut,
+                    span,
+                    out,
+                )
+            }
             SliceFunction::Get
                 if arguments
                     .get(1)

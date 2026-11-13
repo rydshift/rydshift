@@ -1,5 +1,6 @@
 //! Trait implementations selected by slice calls.
 
+use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, Ty};
 use rustc_span::Span;
 use rydshift_ir::call::Proof;
@@ -15,6 +16,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     pub(super) fn slice_impls(
         &mut self,
         function: SliceFunction,
+        def_id: DefId,
         generic_args: GenericArgsRef<'tcx>,
         site: &CallSite<'tcx>,
         span: Span,
@@ -57,9 +59,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | SliceFunction::FirstMut
             | SliceFunction::LastMut
             | SliceFunction::SplitFirstMut
-            | SliceFunction::SplitLastMut
-            | SliceFunction::Get
-            | SliceFunction::GetMut => None,
+            | SliceFunction::SplitLastMut => None,
+            // A position or a range of them is any `SliceIndex`, whose impl generic code is handed.
+            SliceFunction::Get | SliceFunction::GetMut => {
+                return self.call_proofs(def_id, generic_args, span);
+            }
             SliceFunction::Fill | SliceFunction::Repeat | SliceFunction::CloneFromSlice => {
                 element.map(|element| (StdTrait::Clone, element))
             }

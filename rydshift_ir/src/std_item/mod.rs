@@ -456,6 +456,9 @@ pub enum StdTrait {
     AtomicPrimitive,
     /// `process::Termination`: the status a value ends the process with, as `main` returns it.
     Termination,
+    /// `slice::SliceIndex<T>`: what indexes a slice or text, a position or a range of them,
+    /// whose `Output` is what it reaches. Generic code hands it to `get` and to `Index`.
+    SliceIndex,
 }
 
 /// A function, method or constructor of the standard library.

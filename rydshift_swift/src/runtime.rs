@@ -373,6 +373,7 @@ pub(crate) enum Runtime {
     ToOwnedWitness,
     IndexWitness,
     IndexMutWitness,
+    SliceIndexWitness,
     DerefMutWitness,
     ExactSizeIteratorWitness,
     ExactIteratingAs,

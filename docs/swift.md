@@ -371,6 +371,13 @@ the pointer they pin; cell and lock guards lend the place they guard. A `DerefMu
 bound whose associated target remains generic carries its mutable-borrow representation as the
 witness's unconstrained `Lent` associated type (`witnesses/places.rs`,
 `witnesses/associated.rs`).
+A `SliceIndex` witness (`slice/SliceIndex.swift`) has a `get`, `getMut`, `index` and `indexMut`
+for each index of a slice or of text. A position is lent through `MutRef`, or as the object
+itself when the element is a runtime object. A range is lent as a `MutSlice` or a `MutRef<Str>`,
+and a pair of `Bound`s the same way. Its `Lent` is pinned where a bound fixes its `Output`.
+Generic code indexes a slice, a vector or text by a type parameter through the witness
+(`calls/indexing/generic.rs`). The `Index` and `IndexMut` it hands on are the runtime's `IndexBy`
+and `IndexMutBy` over the witness (`witnesses/slice_index.rs`).
 A `ToString` witness is the standard blanket impl at the `Display` proof trait
 selection necessarily nests. Repeated bounds naming the same supertrait use the first witness
 slot, since Rust coherence makes every route select the same impl. A `BuildHasher` witness calls its associated hasher `Hashing`, so

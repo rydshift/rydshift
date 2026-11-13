@@ -38,6 +38,11 @@ UTF-8 text, including writes through a generic `&mut str` range and in-place ASC
 conversion. A `String` held as an object lends that range through a text reference which
 replaces the object's fields in place. Map records carry the selected
 borrowed-key hashing, equality, and ordering records.
+A `SliceIndex` record, built where the index's type is known, has `get`, `getMut`, `index` and
+`indexMut` members, each of which makes the call that index would make if written out. Generic
+code indexes a slice, a vector or text by a type parameter through that record: `get` and
+`get_mut`, `Index` and `IndexMut`, and the `Index` records it hands on
+(`calls/records/slice_index.rs`).
 When string capacities are observable, a tree range borrowed as `str` converts both bounds to
 the stored `RustString` form and compares them with the stored key's records.
 Generated drop glue for an ADT reads stored generic layouts and bound records through distinct

@@ -200,7 +200,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StringFunction::Insert
                 | StringFunction::CharIndices
                 | StringFunction::Bytes
-                | StringFunction::Get
                 | StringFunction::Find
                 | StringFunction::Rfind
                 | StringFunction::Split
@@ -221,7 +220,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StringFunction::MakeAsciiUppercase
                 | StringFunction::MakeAsciiLowercase
                 | StringFunction::EqIgnoreAsciiCase
-                | StringFunction::Index
                 | StringFunction::Truncate
                 | StringFunction::Clear
                 | StringFunction::InsertStr
@@ -233,6 +231,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StringFunction::TrimStartMatches
                 | StringFunction::TrimEndMatches,
             ) => Vec::new(),
+            // Text is indexed by any `SliceIndex<str>`, whose impl generic code is handed.
+            StdItem::String(StringFunction::Get | StringFunction::Index) => {
+                self.call_proofs(def_id, generic_args, span)
+            }
             StdItem::String(StringFunction::Parse) => generic_args
                 .types()
                 .next()
@@ -383,7 +385,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .take(2)
                 .map(|self_ty| self.prove(StdTrait::Fmt(FmtTrait::Debug), self_ty, &[], span))
                 .collect(),
-            StdItem::Slice(function) => self.slice_impls(function, generic_args, site, span),
+            StdItem::Slice(function) => self.slice_impls(function, def_id, generic_args, site, span),
             StdItem::Thread(function) => self.thread_impls(function, generic_args, span),
             // Their bounds are markers, and the closures they take are called as they are.
             StdItem::Sync(_) | StdItem::Atomic(_) => Vec::new(),

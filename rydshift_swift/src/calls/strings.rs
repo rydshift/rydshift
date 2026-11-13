@@ -5,6 +5,7 @@ pub(super) mod searched;
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::slice::generic_index;
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -31,6 +32,10 @@ impl<'ir> Lowering<'ir, '_> {
         if function == StringFunction::Get
             && let [text, range] = arguments
         {
+            // An index of a type generic code is handed reaches what its `SliceIndex` does.
+            if generic_index(&range.ty) {
+                return self.generic_got(&call.proofs, text, range, false, span, out);
+            }
             return self.text_sliced(text, range, TextSlice::Get, None, span, out);
         }
         let mut values = self.operands(arguments.iter(), out)?;

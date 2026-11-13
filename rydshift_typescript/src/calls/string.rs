@@ -11,6 +11,8 @@ use rydshift_ir::types::Type;
 mod compound_assign;
 
 use super::super::TsCodegen;
+use super::records::slice_index::slice_index_proof;
+use rydshift_ir::std_item::slice::generic_index;
 use super::text_patterns::pattern_form;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::javascript::ReferenceField;
@@ -121,6 +123,30 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         let StringCall { impls, caller } = call;
         let js = &self.js;
+        // Text indexed by a type generic code is handed reaches what its `SliceIndex` does.
+        if matches!(function, StringFunction::Get | StringFunction::Index)
+            && arguments.get(1).is_some_and(|index| generic_index(&index.ty))
+            && let Some(indexing) = slice_index_proof(impls)
+        {
+            let mut operands: Vec<JsExpression<'a>> = values
+                .zip(arguments)
+                .enumerate()
+                .map(|(position, (value, argument))| {
+                    if position == 0 {
+                        self.slice_index_container(value, argument.ty.peel_references(), false)
+                    } else {
+                        value
+                    }
+                })
+                .collect();
+            let member = if function == StringFunction::Get {
+                TraitMethod::SliceIndexGet
+            } else {
+                operands.extend(self.handed_caller(caller, span));
+                TraitMethod::Index
+            };
+            return self.slice_index_call(member, indexing, operands, span);
+        }
         let call = match (str_call(function), self.program.integers) {
             (StrCall::Value(StrMethod::CharIndices), IntegerHolding::Bigint) => {
                 StrCall::Value(StrMethod::CharIndicesWide)

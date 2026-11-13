@@ -176,6 +176,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdTrait::Product
                     | StdTrait::Extend
                     | StdTrait::RangeBounds
+                    | StdTrait::SliceIndex
                     | StdTrait::Termination,
                 )
                 | TraitId::User(_) => self.trait_record(proof, span),

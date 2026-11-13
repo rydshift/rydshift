@@ -85,6 +85,7 @@ impl StdTrait {
             | Self::Product
             | Self::Extend
             | Self::RangeBounds
+            | Self::SliceIndex
             | Self::Termination => false,
         }
     }
@@ -184,6 +185,7 @@ impl StdTrait {
             "core::ops::range::RangeBounds" => Self::RangeBounds,
             "core::sync::atomic::AtomicPrimitive" => Self::AtomicPrimitive,
             "std::process::Termination" => Self::Termination,
+            "core::slice::index::SliceIndex" => Self::SliceIndex,
             _ => return ViewTrait::parse(path).map(Self::View),
         })
     }
@@ -247,6 +249,7 @@ impl StdTrait {
             Self::BufRead => "alloc::io::buf_read::BufRead",
             Self::Seek => "core::io::seek::Seek",
             Self::RangeBounds => "core::ops::range::RangeBounds",
+            Self::SliceIndex => "core::slice::index::SliceIndex",
             Self::AtomicPrimitive => "core::sync::atomic::AtomicPrimitive",
             Self::Try => "core::ops::try_trait::Try",
             Self::FromResidual => "core::ops::try_trait::FromResidual",

@@ -76,9 +76,13 @@ internal: rydshift: `deref` of a `Cow` without the `ToOwned` it borrows by
 internal: rydshift: a `#[track_caller]` function as a value without its caller location
 internal: rydshift: a `NonZero` operator the standard library does not have
 internal: rydshift: a `NonZero` without the integer it holds
+internal: rydshift: a `SliceIndex` of what is no slice or text
+internal: rydshift: a `SliceIndex` of what is no slice or text, or by no index of one
+internal: rydshift: a `SliceIndex` without what it indexes
 internal: rydshift: a `Zip` iterator's `Debug` without its pair of item types
 internal: rydshift: a `Zip` iterator's `Debug` without both item types
 internal: rydshift: a method of `Cow` called on no `Cow`
+internal: rydshift: a slice's `SliceIndex` of no element
 internal: rydshift: a value with a kept destructor has no captured values
 internal: rydshift: a `Sum` or `Product` of a type the standard library has none for
 internal: rydshift: a resolved standard-library pattern has no constructor
@@ -102,6 +106,10 @@ internal: rydshift: a resolved `MaybeUninit` has no value type
 internal: rydshift: a splice of other than a vector
 internal: rydshift: a standard type resolved without the type arguments it is written of
 internal: rydshift: a vector made without the layout it grows by
+internal: rydshift: an index generic code is handed, of what is no slice or text
+internal: rydshift: an index generic code is handed, of what is no slice, vector or text
+internal: rydshift: an index generic code is handed, without its `SliceIndex`
+internal: rydshift: an index of a type generic code is handed, without its `SliceIndex` record
 internal: rydshift: offset_of without a field
 internal: rydshift: offset_of without a variant
 internal: rydshift: a wrapper of an integer without the integer it holds

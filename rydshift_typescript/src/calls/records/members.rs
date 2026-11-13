@@ -109,7 +109,8 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Sum
                 | StdTrait::Product
                 | StdTrait::Extend
-                | StdTrait::RangeBounds,
+                | StdTrait::RangeBounds
+                | StdTrait::SliceIndex,
             ) => {
                 self.error(span, "rydshift: a standard trait cannot be a vtable member");
                 None
@@ -148,6 +149,7 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::Future) => TraitRecordMember::Future.as_str(),
             TraitId::Std(StdTrait::Any) => TraitRecordMember::Any.as_str(),
             TraitId::Std(StdTrait::Termination) => TraitRecordMember::Termination.as_str(),
+            TraitId::Std(StdTrait::SliceIndex) => TraitRecordMember::SliceIndex.as_str(),
             TraitId::Std(StdTrait::Iterator) => IteratorSupertrait::Iterator.as_str(),
             TraitId::Std(StdTrait::DoubleEndedIterator) => IteratorSupertrait::DoubleEnded.as_str(),
             TraitId::Std(StdTrait::ExactSizeIterator) => IteratorSupertrait::ExactSize.as_str(),
@@ -229,6 +231,7 @@ pub(crate) fn runtime_bound(trait_id: TraitId) -> bool {
                     | StdTrait::Assign(_)
                     | StdTrait::Unary(_)
                     | StdTrait::Index
+                    | StdTrait::SliceIndex
                     | StdTrait::From
                     | StdTrait::Into
                     | StdTrait::FromStr
@@ -295,6 +298,7 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::Product
             | StdTrait::Extend
             | StdTrait::RangeBounds
+            | StdTrait::SliceIndex
             | StdTrait::Termination
             | StdTrait::Deref
             | StdTrait::DerefMut

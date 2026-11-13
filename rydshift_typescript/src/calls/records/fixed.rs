@@ -169,6 +169,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::Future
             | TraitRecordMember::Index
             | TraitRecordMember::IndexMut
+            | TraitRecordMember::SliceIndex
             | TraitRecordMember::Mul
             | TraitRecordMember::Neg
             | TraitRecordMember::Octal

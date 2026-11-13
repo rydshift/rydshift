@@ -255,6 +255,7 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
         | StdTrait::FmtWrite
         | StdTrait::IoWrite
         | StdTrait::RangeBounds
+        | StdTrait::SliceIndex
         | StdTrait::AtomicPrimitive => core_trait(tcx, trait_id),
         StdTrait::ToOwned => tcx.get_diagnostic_item(Symbol::intern("ToOwned")),
         StdTrait::IoRead => tcx.get_diagnostic_item(Symbol::intern("IoRead")),

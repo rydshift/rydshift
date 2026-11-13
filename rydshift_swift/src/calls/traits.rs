@@ -73,7 +73,7 @@ impl<'ir> Lowering<'ir, '_> {
                     {
                         return self.object_index_mut(base, index, handed_location(call), proof, span, out);
                     }
-                    return self.index_mut(base, index, handed_location(call), span, out);
+                    return self.index_mut(base, index, handed_location(call), call.proofs.first(), span, out);
                 }
                 self.indexed(
                     base,
@@ -496,5 +496,4 @@ impl<'ir> Lowering<'ir, '_> {
             }
         }
     }
-
 }

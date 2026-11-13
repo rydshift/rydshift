@@ -239,6 +239,7 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::ToOwned) => Runtime::ToOwnedWitness,
             TraitId::Std(StdTrait::Index) => Runtime::IndexWitness,
             TraitId::Std(StdTrait::IndexMut) => Runtime::IndexMutWitness,
+            TraitId::Std(StdTrait::SliceIndex) => Runtime::SliceIndexWitness,
             TraitId::Std(StdTrait::DerefMut) => Runtime::DerefMutWitness,
             TraitId::Std(StdTrait::ExactSizeIterator) => Runtime::ExactSizeIteratorWitness,
             TraitId::Std(StdTrait::Extend) => Runtime::ExtendWitness,

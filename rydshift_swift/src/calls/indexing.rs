@@ -3,17 +3,20 @@
 //! deque's position or of a map's key.
 
 mod collections;
+mod generic;
 mod objects;
 mod ranges;
 
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::slice::generic_index;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::translation::Bounds;
 use rydshift_ir::types::Type;
 
+use self::generic::GenericAccess;
 use self::ranges::{Lent, Range};
 use crate::body::Lowering;
 use crate::body::references::mut_ref;
@@ -133,6 +136,13 @@ impl<'ir> Lowering<'ir, '_> {
             && matches!(proof.source, ProofSource::Vtable { .. })
         {
             return self.object_indexed(base, index, access, caller, proof, span, out);
+        }
+        if generic_index(&index.ty) {
+            let access = match access {
+                Access::Read => GenericAccess::Read,
+                Access::Write => GenericAccess::Write,
+            };
+            return self.generic_indexed(base, index, access, caller, proof, span, out);
         }
         let location = match caller {
             Some(caller) => Some(self.caller_location(caller, span)?),
@@ -341,9 +351,21 @@ impl<'ir> Lowering<'ir, '_> {
         base: &'ir Expression,
         index: &'ir Expression,
         caller: Option<CallerLocation>,
+        proof: Option<&'ir Proof>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        if generic_index(&index.ty) {
+            return self.generic_indexed(
+                base,
+                index,
+                GenericAccess::Lent,
+                caller,
+                proof,
+                span,
+                out,
+            );
+        }
         let location = match caller {
             Some(caller) => Some(self.caller_location(caller, span)?),
             None => None,

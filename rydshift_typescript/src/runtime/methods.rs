@@ -144,6 +144,7 @@ impl StrMethod {
             Self::CharIndicesWide => "charIndicesWide",
             Self::Bytes => "bytes",
             Self::GetRange => "getRange",
+            Self::GetRangeMut => "getRangeMut",
             Self::Find => "find",
             Self::Rfind => "rfind",
             Self::Split => "split",
@@ -300,6 +301,8 @@ pub enum StrMethod {
     CharIndicesWide,
     Bytes,
     GetRange,
+    /// `get_mut` of a range, a borrow of the text that writes through it.
+    GetRangeMut,
     Find,
     Rfind,
     Split,

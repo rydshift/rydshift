@@ -14,6 +14,8 @@ use super::super::runtime::vec::VecMethod;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::methods::StrMethod;
 use super::StdCall;
+use crate::calls::records::slice_index::slice_index_proof;
+use rydshift_ir::std_item::slice::generic_index;
 use crate::expressions::construction::binary::OperatorDispatch;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -35,6 +37,28 @@ impl<'a> TsCodegen<'_, 'a> {
         } = call;
         let js = &self.js;
         match function {
+            // An index of a type generic code is handed reaches what its `SliceIndex` does.
+            OpsFunction::Index | OpsFunction::IndexMut
+                if arguments.get(1).is_some_and(|index| generic_index(&index.ty))
+                    && let Some(indexing) = slice_index_proof(impls) =>
+            {
+                let mutable = function == OpsFunction::IndexMut;
+                let mut operands: Vec<JsExpression<'a>> = values
+                    .into_iter()
+                    .zip(arguments)
+                    .enumerate()
+                    .map(|(position, (value, argument))| {
+                        if position == 0 {
+                            self.slice_index_container(value, argument.ty.peel_references(), mutable)
+                        } else {
+                            value
+                        }
+                    })
+                    .collect();
+                operands.extend(self.handed_caller(caller.or(site), span));
+                let member = if mutable { TraitMethod::IndexMut } else { TraitMethod::Index };
+                self.slice_index_call(member, indexing, operands, span)
+            }
             OpsFunction::Index => {
                 let method = match arguments.get(1).map(|index| index.ty.peel_references()) {
                     // An unchecked index panics nowhere, and takes no location.

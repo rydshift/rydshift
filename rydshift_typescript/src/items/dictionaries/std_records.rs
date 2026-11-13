@@ -228,6 +228,27 @@ impl<'a> TsCodegen<'_, 'a> {
                 ],
                 self.js.ty_undefined(),
             )]),
+            // What an index reaches of the slice or text it indexes, borrowed and lent.
+            TraitId::Std(StdTrait::SliceIndex) => {
+                let container = bound.arguments.first().unwrap_or(self_ty);
+                let output = self.projection_output(bound);
+                let borrowed = |mutable: bool, ty: &Type| {
+                    self.compile_type(&Type::Reference {
+                        mutable,
+                        pointee: Box::new(ty.clone()),
+                    })
+                };
+                self.runtime_type_with_arguments(
+                    RuntimeType::SliceIndexRecord,
+                    vec![
+                        borrowed(false, container),
+                        borrowed(true, container),
+                        self.compile_type(self_ty),
+                        borrowed(false, &output),
+                        borrowed(true, &output),
+                    ],
+                )
+            }
             // The ends of the range.
             TraitId::Std(StdTrait::RangeBounds) => self.runtime_type_with_arguments(
                 RuntimeType::RangeBoundsRecord,

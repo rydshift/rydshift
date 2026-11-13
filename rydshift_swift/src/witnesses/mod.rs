@@ -27,6 +27,7 @@ mod ranges;
 mod readers;
 mod requirements;
 mod shared;
+mod slice_index;
 mod standard;
 mod termination;
 mod values;

@@ -69,6 +69,7 @@ pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
         ))
         | TraitId::Std(StdTrait::Unary(UnaryOp::Neg))
         | TraitId::Std(StdTrait::Index | StdTrait::IndexMut) => true,
+        TraitId::Std(StdTrait::SliceIndex) => matches!(method, "index" | "index_mut"),
         TraitId::Std(
             StdTrait::Fmt(_)
             | StdTrait::Copy

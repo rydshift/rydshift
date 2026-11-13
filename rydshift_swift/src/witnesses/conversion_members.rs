@@ -180,7 +180,8 @@ impl SwiftCodegen<'_> {
                 }));
                 made
             }
-            Library::RangeBounds => Vec::new(),
+            // An impl of the crate's of a sealed trait, which none is.
+            Library::RangeBounds | Library::SliceIndex => Vec::new(),
             Library::IntoIterator => {
                 let made = associated(StdAssociatedType::IntoIter)?;
                 let Some(stepped) = made.proofs.first() else {

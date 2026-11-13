@@ -351,6 +351,7 @@ runtime_names! {
         AtomicOrdering => "AtomicOrderingType",
         RangeBounds => "RangeBounds",
         RangeBoundsRecord => "RangeBoundsRecord",
+        SliceIndexRecord => "SliceIndexRecord",
         Handle => "Handle",
         Host => "Host",
         HostFunction => "HostFunction",

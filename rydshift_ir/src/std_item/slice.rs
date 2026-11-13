@@ -1,5 +1,7 @@
 //! Slice operations.
 
+use crate::types::Type;
+
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
 pub enum SliceFunction {
@@ -107,4 +109,13 @@ mod tests {
         );
         assert_eq!(SliceFunction::parse("core::slice::slice::unknown"), None);
     }
+}
+
+/// Whether `index`, what a slice or text is indexed by, is a type generic code is handed, which
+/// reaches what it does through the `SliceIndex` it is bound by.
+pub fn generic_index(index: &Type) -> bool {
+    matches!(
+        index.peel_references(),
+        Type::Parameter(_) | Type::Projection { .. }
+    )
 }

@@ -230,6 +230,7 @@ pub fn bound_hands_location(trait_id: StdTrait) -> bool {
         | StdTrait::DerefMut
         | StdTrait::Index
         | StdTrait::IndexMut
+        | StdTrait::SliceIndex
         | StdTrait::FromStr
         | StdTrait::IntoIterator
         | StdTrait::FromIterator

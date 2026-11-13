@@ -78,6 +78,11 @@ impl<'ir> SwiftCodegen<'ir> {
             (TraitId::Std(StdTrait::Index), AssociatedTypeId::Std(StdAssociatedType::Output)) => {
                 StdTrait::IndexMut
             }
+            // What an index reaches lent is the same impl's.
+            (
+                TraitId::Std(StdTrait::SliceIndex),
+                AssociatedTypeId::Std(StdAssociatedType::Output),
+            ) => StdTrait::SliceIndex,
             _ => return None,
         };
         let index = self.bounds.borrow().iter().find_map(|(index, bound)| {

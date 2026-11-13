@@ -42,6 +42,7 @@ pub(crate) fn carries_associated_glue(trait_id: TraitId) -> bool {
             | StdTrait::Binary(_)
             | StdTrait::Unary(_)
             | StdTrait::Index
+            | StdTrait::SliceIndex
             | StdTrait::FromStr
             | StdTrait::ToOwned
             | StdTrait::BuildHasher
