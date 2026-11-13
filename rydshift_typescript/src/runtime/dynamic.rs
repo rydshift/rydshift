@@ -148,3 +148,18 @@ impl LockErrorMethod {
         }
     }
 }
+
+/// What the runtime's `Dyn` makes of a value.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum DynMade {
+    /// `Box<dyn Error>` of text, whose copy a worker's message carries as its text.
+    TextError,
+}
+
+impl DynMade {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::TextError => "textError",
+        }
+    }
+}

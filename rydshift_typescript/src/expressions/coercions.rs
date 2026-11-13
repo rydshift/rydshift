@@ -11,12 +11,9 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::host::worker::spawned;
-use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::dynamic::{DynDrop, DynField};
+use super::super::runtime::dynamic::{DynDrop, DynField, DynMade};
 use super::super::runtime::iterator::IteratorMethod;
-use super::super::runtime::records::RecordParameter;
-use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::vec::VecMethod;
 
 mod copies;
@@ -258,41 +255,12 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// `Box<dyn Error>` made from text. The standard library wraps it in a private error whose
-    /// `Display` and `Debug` are the text's and which has no source.
+    /// `Box<dyn Error>` made from text, as the runtime makes it.
     pub(crate) fn text_error(&self, text: JsExpression<'a>) -> JsExpression<'a> {
-        let js = &self.js;
-        let record = |member: TraitRecordMember| {
-            (
-                member.as_str().to_string(),
-                self.runtime_member(RuntimeValue::Str, member.as_str()),
-            )
-        };
-        // An error made of text has no source.
-        let sourceless = || {
-            js.arrow_expr(
-                vec![JsParam {
-                    name: RecordParameter::Value.as_str().to_string(),
-                    ty: Some(js.ty_string()),
-                    optional: false,
-                }],
-                js.null(),
-            )
-        };
-        let vtable = js.object([
-            (TraitMethod::Source.as_str().to_string(), sourceless()),
-            (
-                TraitRecordMember::Error.as_str().to_string(),
-                js.object([(TraitMethod::Source.as_str().to_string(), sourceless())]),
-            ),
-            record(TraitRecordMember::Debug),
-            record(TraitRecordMember::Display),
-        ]);
-        js.object([
-            (DynField::Data.as_str().to_string(), text),
-            (DynField::Layout.as_str().to_string(), self.js.undefined()),
-            (DynField::Vtable.as_str().to_string(), vtable),
-        ])
+        self.js.call(
+            self.runtime_member(RuntimeValue::Dyn, DynMade::TextError.as_str()),
+            [text],
+        )
     }
 
     pub(super) fn trait_object_upcast(

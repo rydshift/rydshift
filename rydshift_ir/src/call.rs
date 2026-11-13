@@ -158,6 +158,9 @@ pub struct Proof {
     pub eq: EqCapability,
     /// Whether this `Debug` type is an iterator Rust may read by position without changing it.
     pub trusted: TrustedCapability,
+    /// Where the impl is the standard library's `From` of a value for a box of an object that may
+    /// be sent to another thread: what a worker's message copies the object it makes by.
+    pub object_copy: Option<Box<super::coercion::ObjectCopy>>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
@@ -189,6 +192,7 @@ impl Proof {
             layouts: None,
             eq: EqCapability::No,
             trusted: TrustedCapability::No,
+            object_copy: None,
         }
     }
 

@@ -289,6 +289,7 @@ impl SwiftCodegen<'_> {
             layouts: proof.layouts,
             eq: proof.eq,
             trusted: proof.trusted,
+            object_copy: None,
         };
         self.witness_type(&gathered, span)
     }

@@ -28,3 +28,4 @@ export {
   objectPartialEq,
   objectPartialOrd,
 } from "../dyn-records.ts";
+export { textError } from "../text-error.ts";

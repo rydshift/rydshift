@@ -262,6 +262,10 @@ pub fn describe_through(scope: &Global) -> Result<Worker<std::io::Error, String>
     let failure: Box<dyn std::error::Error + Send + Sync> = Box::new(Failure { code: 7 });
     worker.post(&std::io::Error::other(failure));
     worker.post(&std::io::Error::from(std::io::ErrorKind::NotFound));
+    // An object the standard library's `From` makes, of an error of the crate's and of text.
+    let converted: Box<dyn std::error::Error + Send + Sync> = Failure { code: 8 }.into();
+    worker.post(&std::io::Error::other(converted));
+    worker.post(&std::io::Error::other("out of room"));
     Ok(worker)
 }
 

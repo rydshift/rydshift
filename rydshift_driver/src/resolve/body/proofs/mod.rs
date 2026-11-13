@@ -2,6 +2,7 @@
 
 pub(in crate::resolve) mod bounds;
 mod collections;
+mod copies;
 mod copy_parts;
 mod entry;
 mod specialized;
@@ -233,6 +234,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             );
         }
         let eq = self.eq_capability(selected, trait_ref.trait_id);
+        let object_copy = self.object_copy(selected, span);
         Proof {
             trait_ref,
             declared_trait_ref: None,
@@ -245,6 +247,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             layouts,
             eq,
             trusted,
+            object_copy,
         }
     }
 
@@ -430,6 +433,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 layouts: None,
                 eq: EqCapability::No,
                 trusted: TrustedCapability::No,
+                object_copy: None,
             };
         };
         self.selected_proof(
