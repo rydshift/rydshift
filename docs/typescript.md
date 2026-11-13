@@ -381,13 +381,17 @@ is still evaluated. Every `io::Write` method on them, and `print!`, is their rec
 output's is a `LineWriter` of a kibibyte over the raw stream, made at its first write, so a write
 counts and holds back what Rust's does and an abort loses what it buffers; standard error's is
 the raw stream; `write_fmt` writes each piece by `write_all`, failing where the standard
-library's own instance does (`io/streams.ts`, the raw streams in `io/io.ts`). Any other writer goes through an `IoWriteRecord`: a crate's impl, whose record
+library's own instance does (`io/streams.ts`, the raw streams in `io/io.ts`). The runtime
+counts the bytes a reader or a writer gives exactly (`io/count.ts`): a number while safe, and a
+bigint past 2^53, which only a crate's impl can give. An adapter hands such a count back as it
+was given, adds counts wrapping as the standard library does, and prints a count past its buffer
+exactly in its panic. Any other writer goes through an `IoWriteRecord`: a crate's impl, whose record
 fills in Rust's `write_all` (by `write`, `WriteZero` where a write takes nothing) and
 `write_fmt` (each piece by `write_all`, a panic where a formatter fails while the writer did
 not); the runtime's for a `Vec<u8>`, a `VecDeque<u8>`, a `&mut [u8]` (which each write leaves to what it did not fill)
-and the streams, handed to generic code with their counts made bigints by `wideWrites`
-where a program holds `usize` so, and called directly with the count converted where the call
-crosses; a box's and a `&mut`'s, those of what they hold; and a
+and the streams, handed to generic code with their counts made bigints by `wideWrites` or
+numbers by `numberWrites` where a program holds `usize` so, and called directly with the count
+converted where the call crosses; a box's and a `&mut`'s, those of what they hold; and a
 `dyn Write`'s, through its vtable (`io/write.ts`). A `BufReader` keeps one buffer for its
 life and whether a read has initialized it, and reads through the records of what it wraps, as
 `Take` does; every reader's `readBuf` is told whether the buffer it reads into is initialized

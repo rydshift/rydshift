@@ -1,6 +1,7 @@
 // `io::LineWriter<W>`: a `BufWriter` written through `LineWriterShim`'s rules, so whole lines go
 // to the writer it wraps at once and a partial line waits in the buffer, as Rust's writes them.
 
+import { type ByteCount, withinLength } from "../count.ts";
 import { defaultWriteAllVectored } from "../vectored.ts";
 import { writeVectoredLineWriter } from "./vectored.ts";
 import { debugStruct, fieldDebugStruct, finishNonExhaustiveDebugStruct } from "../../fmt/builders.ts";
@@ -71,7 +72,7 @@ export function flushIfCompletedLine<W>(buffer: BufWriter<W>): Result<undefined,
 	return buffer.buf.at(-1) === NEWLINE ? flushBuf(buffer) : OK;
 }
 
-function write<W>(writer: LineWriter<W>, bytes: Slice<number>): Result<number, IoError> {
+function write<W>(writer: LineWriter<W>, bytes: Slice<number>): Result<ByteCount, IoError> {
 	const buffer = writer.inner;
 	const all = arrayOf(bytes);
 	const newline = lastNewline(all);
@@ -87,26 +88,30 @@ function write<W>(writer: LineWriter<W>, bytes: Slice<number>): Result<number, I
 	const flushed = written.value;
 	if (flushed === 0) return ok(0);
 	let tail: number[];
+	let start: number;
 	const room = capacity(buffer.buf);
-	if (flushed >= newlineEnd) {
-		if (flushed > all.length) {
+	// A count at or past the newline slices what was handed from it, which fails past its end.
+	if (typeof flushed === "bigint" || flushed >= newlineEnd) {
+		start = withinLength(flushed, all.length, (count) =>
 			panic(
-				`range start index ${flushed} out of range for slice of length ${all.length}`,
+				`range start index ${count} out of range for slice of length ${all.length}`,
 				FORMATTED,
 				"report",
 				stdLocations().text.lineWriterShimTail,
-			);
-		}
-		tail = all.slice(flushed);
-		if (tail.length >= room) return ok(flushed);
+			),
+		);
+		tail = all.slice(start);
+		if (tail.length >= room) return ok(start);
 	} else if (newlineEnd - flushed <= room) {
+		start = flushed;
 		tail = all.slice(flushed, newlineEnd);
 	} else {
+		start = flushed;
 		const scanned = all.slice(flushed).slice(0, room);
 		const inScan = lastNewline(scanned);
 		tail = inScan < 0 ? scanned : scanned.slice(0, inScan + 1);
 	}
-	return ok(flushed + writeToBuf(buffer, tail));
+	return ok(start + writeToBuf(buffer, tail));
 }
 
 function writeAll<W>(writer: LineWriter<W>, bytes: Slice<number>): Result<undefined, IoError> {

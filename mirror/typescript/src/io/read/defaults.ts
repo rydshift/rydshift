@@ -11,6 +11,7 @@ import { arrayOf, length, type MutSlice, set, type Slice, sliceMut } from "../..
 import { reserve } from "../../vec/room.ts";
 import { FORMATTED, LITERAL, panic } from "../../lang/panic.ts";
 import { stdLocations } from "../../lang/std-locations.ts";
+import type { ByteCount } from "../count.ts";
 import { IoError, kind } from "../error.ts";
 import { defaultReadVectored } from "../vectored.ts";
 
@@ -46,7 +47,7 @@ export const TEXT_OBJECTS: TextHolding<RustString> = {
 
 /** The record of an impl of `io::Read`, each method taking the reader as its `&mut self` is held,
  * and counting as `Count`: the runtime's in numbers, the program's as it holds a `usize`. */
-export interface IoReadRecord<R, Count = number> {
+export interface IoReadRecord<R, Count = ByteCount> {
 	read(reader: R, buf: MutSlice<number>): Result<Count, IoError>;
 	/** `read_buf`, into `buf`, which `cursor` says is initialized or not, as Rust's cursor says
 	 * of the buffer it lends; it leaves `cursor` as the read leaves the buffer. */
@@ -85,7 +86,7 @@ export function defaultReadBuf<R, Count extends number | bigint>(
 }
 
 /** The record of an impl of `io::BufRead`, counting as `Count`. */
-export interface BufReadRecord<R, Count = number> {
+export interface BufReadRecord<R, Count = ByteCount> {
 	fillBuf(reader: R): Result<Slice<number>, IoError>;
 	consume(reader: R, amount: Count): undefined;
 	readUntil(reader: R, byte: number, buf: number[]): Result<Count, IoError>;
@@ -136,7 +137,7 @@ export function utf8(bytes: readonly number[]): string | undefined {
  * an `INVALID_UTF8` error otherwise, as `append_to_string` does: the error `fill` gives first,
  * and the capacity the bytes grew the string's buffer to either way.
  */
-export function appendToString(buf: TextBuffer, fill: (bytes: number[]) => Result<number, IoError>): Result<number, IoError> {
+export function appendToString<Count>(buf: TextBuffer, fill: (bytes: number[]) => Result<Count, IoError>): Result<Count, IoError> {
 	const held = buf.v;
 	const old = held instanceof RustString ? held : new RustString(held, 0, 0);
 	const bytes = held instanceof RustString ? intoBytes(held) : made<number, typeof BYTE_LAYOUT>([], BYTE_LAYOUT, 0);
@@ -196,7 +197,7 @@ export function defaultSkipUntil<R>(record: BufReadRecord<R>, reader: R, byte: n
 }
 
 /** `BufRead`'s default `read_line`: `read_until` a newline, appended where it is UTF-8. */
-export function defaultReadLine<R>(record: BufReadRecord<R>, reader: R, buf: TextBuffer): Result<number, IoError> {
+export function defaultReadLine<R>(record: BufReadRecord<R>, reader: R, buf: TextBuffer): Result<ByteCount, IoError> {
 	return appendToString(buf, (bytes) => record.readUntil(reader, 0x0a, bytes));
 }
 

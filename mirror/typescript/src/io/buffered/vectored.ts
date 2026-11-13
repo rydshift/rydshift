@@ -3,6 +3,7 @@
 // inner writer's vectored write where it has one, and a `LineWriter` writes every buffer up to the
 // last that ends a line straight and buffers what follows, as `LineWriterShim` does.
 
+import { type ByteCount, wrappingAdd } from "../count.ts";
 import type { Result } from "../../result/index.ts";
 import { ok } from "../../result/result.ts";
 import { capacity } from "../../vec/capacity.ts";
@@ -19,7 +20,7 @@ function pushed<W>(writer: BufWriter<W>, bytes: Slice<number>): undefined {
 }
 
 /** `BufWriter::write_vectored`. */
-export function writeVectoredBufWriter<W>(writer: BufWriter<W>, buffers: Slice<Slice<number>>): Result<number, IoError> {
+export function writeVectoredBufWriter<W>(writer: BufWriter<W>, buffers: Slice<Slice<number>>): Result<ByteCount, IoError> {
 	const list = arrayOf(buffers);
 	if (writer.target.isWriteVectored()) {
 		let total = 0;
@@ -63,7 +64,7 @@ export function writeVectoredBufWriter<W>(writer: BufWriter<W>, buffers: Slice<S
 }
 
 /** `LineWriterShim::write_vectored`. */
-export function writeVectoredLineWriter<W>(writer: LineWriter<W>, buffers: Slice<Slice<number>>): Result<number, IoError> {
+export function writeVectoredLineWriter<W>(writer: LineWriter<W>, buffers: Slice<Slice<number>>): Result<ByteCount, IoError> {
 	const buffer = writer.inner;
 	const list = arrayOf(buffers);
 	if (!buffer.target.isWriteVectored()) {
@@ -102,5 +103,5 @@ export function writeVectoredLineWriter<W>(writer: LineWriter<W>, buffers: Slice
 		if (taken === 0) break;
 		buffered += taken;
 	}
-	return ok(flushed + buffered);
+	return ok(wrappingAdd(flushed, buffered));
 }

@@ -163,8 +163,9 @@ impl<'a> TsCodegen<'_, 'a> {
             );
             let held = match (given, holding) {
                 (Given::Count, IntegerHolding::Bigint) => Some("wideCount"),
+                (Given::Count, IntegerHolding::Number) => Some("numberCount"),
                 (Given::Position, IntegerHolding::Number) => Some("heldPosition"),
-                (Given::Count, IntegerHolding::Exact | IntegerHolding::Number)
+                (Given::Count, IntegerHolding::Exact)
                 | (Given::Position, IntegerHolding::Exact | IntegerHolding::Bigint)
                 | (
                     Given::Nothing | Given::Held,

@@ -3,6 +3,7 @@
 // the writer's otherwise. A byte slice and a deque are held in memory and always copy themselves;
 // a `BufReader` decides as it copies, by its capacity against the writer's priority.
 
+import { madeCount } from "../count.ts";
 import { clear as clearDeque } from "../../collections/vec-deque/moves.ts";
 import { asSlices, type VecDeque } from "../../collections/vec-deque/vec-deque.ts";
 import type { Ref } from "../../lang/ref.ts";
@@ -30,9 +31,10 @@ export function copy<R, W>(reader: R, read: IoReadRecord<R>, writer: W, write: I
 			if (kind(taken.error) === "Interrupted") continue;
 			return taken;
 		}
-		if (taken.value === 0) return ok(copied);
-		copied += BigInt(taken.value);
-		const written = write.writeAll(writer, chunk.slice(0, taken.value));
+		const count = madeCount(taken.value);
+		if (count === 0) return ok(copied);
+		copied += BigInt(count);
+		const written = write.writeAll(writer, chunk.slice(0, count));
 		if (!written.ok) return written;
 	}
 }

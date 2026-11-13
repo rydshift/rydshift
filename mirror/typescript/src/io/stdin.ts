@@ -9,6 +9,7 @@ import { length, type MutSlice, set } from "../vec/indexing.ts";
 import { debugStruct, finishNonExhaustiveDebugStruct } from "../fmt/builders.ts";
 import type { Debug } from "../lang/traits.ts";
 import { type BufReader, bufReaderBufRead, bufReaderRead, DEFAULT_BUF_SIZE, withCapacityBufReader } from "./buffered/reader.ts";
+import { madeCount } from "./count.ts";
 import { fromKind, type IoError } from "./error.ts";
 import { heldReach, lines as linesOf, type Lines } from "./read/adapters.ts";
 import { type BufReadRecord, type IoReadRecord, readDefaults, type TextBuffer, type TextHolding } from "./read/defaults.ts";
@@ -77,7 +78,8 @@ export const StdinBufRead: BufReadRecord<unknown> = {
 
 /** `Stdin::read_line`: its lock's. */
 export function stdinReadLine(_handle: unknown, buf: TextBuffer): Result<number, IoError> {
-	return StdinBufRead.readLine(undefined, buf);
+	const read = StdinBufRead.readLine(undefined, buf);
+	return read.ok ? ok(madeCount(read.value)) : read;
 }
 
 /** `Stdin::lines`: the lines of its lock. */

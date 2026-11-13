@@ -9,6 +9,7 @@ import { STREAM_DID_NOT } from "../fmt/text.ts";
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
+import type { ByteCount } from "./count.ts";
 import type { Result } from "../result/index.ts";
 import { err, ok } from "../result/result.ts";
 import { extendFromSlice } from "../vec/basics.ts";
@@ -25,7 +26,7 @@ import { defaultWriteAllVectored, eachWrittenWhole, totalLength } from "./vector
  * The record of an impl of `io::Write`, each method taking the writer as its `&mut self` is
  * held. `Count` is how the program holds a `usize`: the runtime's records count in numbers.
  */
-export interface IoWriteRecord<W, Count = number> {
+export interface IoWriteRecord<W, Count = ByteCount> {
 	write(writer: W, bytes: Slice<number>): Result<Count, IoError>;
 	/** `write_vectored`, of the buffers each an `IoSlice` views. */
 	writeVectored(writer: W, buffers: Slice<Slice<number>>): Result<Count, IoError>;

@@ -10,6 +10,7 @@ import type { Result } from "../../result/index.ts";
 import { err, ok } from "../../result/result.ts";
 import { RustString } from "../../string/rust-string.ts";
 import { length, set, type Slice, sliceMut, arrayOf } from "../../vec/indexing.ts";
+import { type ByteCount, wrappingAdd } from "../count.ts";
 import { IoError, kind } from "../error.ts";
 import {
 	type BufReadRecord, defaultReadExact, defaultReadLine, defaultReadToEnd, defaultReadToString, defaultReadUntil,
@@ -233,16 +234,16 @@ export function chainBufRead<T, U, R, S>(
 		consume: (chain, amount) =>
 			chain.doneFirst ? second.consume(heldSecond(chain), amount) : first.consume(held(chain), amount),
 		readUntil(chain, byte, buf) {
-			let read = 0;
+			let read: ByteCount = 0;
 			if (!chain.doneFirst) {
 				const firstRead = first.readUntil(held(chain), byte, buf);
 				if (!firstRead.ok) return firstRead;
-				read += firstRead.value;
+				read = wrappingAdd(read, firstRead.value);
 				if (buf[buf.length - 1] === byte && firstRead.value !== 0) return ok(read);
 				chain.doneFirst = true;
 			}
 			const secondRead = second.readUntil(heldSecond(chain), byte, buf);
-			return secondRead.ok ? ok(read + secondRead.value) : secondRead;
+			return secondRead.ok ? ok(wrappingAdd(read, secondRead.value)) : secondRead;
 		},
 		skipUntil: (chain, byte) => defaultSkipUntil(record, chain, byte),
 		readLine: (chain, buf) => defaultReadLine(record, chain, buf),
@@ -303,15 +304,15 @@ export function chainRead<T, U, R, S>(
 		isReadVectored: (chain) => first.isReadVectored(held(chain)) || second.isReadVectored(heldSecond(chain)),
 		readExact: (chain, buf) => defaultReadExact(record, chain, buf),
 		readToEnd(chain, buf) {
-			let read = 0;
+			let read: ByteCount = 0;
 			if (!chain.doneFirst) {
 				const firstRead = first.readToEnd(held(chain), buf);
 				if (!firstRead.ok) return firstRead;
-				read += firstRead.value;
+				read = wrappingAdd(read, firstRead.value);
 				chain.doneFirst = true;
 			}
 			const secondRead = second.readToEnd(heldSecond(chain), buf);
-			return secondRead.ok ? ok(read + secondRead.value) : secondRead;
+			return secondRead.ok ? ok(wrappingAdd(read, secondRead.value)) : secondRead;
 		},
 		readToString: (chain, buf) => defaultReadToString(record, chain, buf),
 	};

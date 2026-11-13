@@ -2,6 +2,7 @@
 // one array the reader keeps for its life, and whether it is initialized is kept as Rust keeps it,
 // so a reader of the program's sees zeros or what an earlier fill left in it, as it does in Rust.
 
+import { type ByteCount, madeCount, wrappingAdd } from "../count.ts";
 import { totalLength } from "../vectored.ts";
 import { writeStrFormatter } from "../../fmt/fmt.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
@@ -70,8 +71,10 @@ export function discardBuffer<R>(reader: BufReader<R>): undefined {
 	reader.filled = 0;
 }
 
-function consumed<R>(reader: BufReader<R>, amount: number): undefined {
-	reader.pos = Math.min(reader.pos + amount, reader.filled);
+/** `Buffer::consume`: `min(pos + amount, filled)`, the sum wrapping as the standard library's. */
+function consumed<R>(reader: BufReader<R>, amount: ByteCount): undefined {
+	const moved = wrappingAdd(reader.pos, amount);
+	reader.pos = moved < reader.filled ? madeCount(moved) : reader.filled;
 }
 
 /** `Buffer::fill_buf`: where every byte read ahead is consumed, the buffer read into again. */
@@ -80,7 +83,7 @@ function fill<R, H>(reader: BufReader<R>, inner: IoReadRecord<H>, held: H): Resu
 		const cursor: ReadCursor = { init: reader.initialized };
 		const read = inner.readBuf(held, sliceMut(reader.buf, 0, reader.buf.length), cursor);
 		reader.pos = 0;
-		reader.filled = read.ok ? read.value : 0;
+		reader.filled = read.ok ? madeCount(read.value) : 0;
 		reader.initialized = cursor.init;
 		if (!read.ok) return read;
 	}
@@ -109,7 +112,7 @@ export function peekBufReader<R, H>(reader: BufReader<R>, n: number, inner: IoRe
 			cursor,
 		);
 		if (!read.ok) return read;
-		reader.filled += read.value;
+		reader.filled += madeCount(read.value);
 		reader.initialized = cursor.init;
 		if (read.value === 0) return ok(bufferBufReader(reader));
 	}
@@ -124,12 +127,12 @@ export function bufReaderRead<R, H>(inner: IoReadRecord<H>, reach: Reach<R, H>):
 	const held = (reader: BufReader<R>) => reach(() => reader.inner, (value) => {
 		reader.inner = value;
 	});
-	const readToEnd = (reader: BufReader<R>, buf: number[]): Result<number, IoError> => {
+	const readToEnd = (reader: BufReader<R>, buf: number[]): Result<ByteCount, IoError> => {
 		const ahead = bufferBufReader(reader);
 		extendFromSlice(buf, ahead);
 		discardBuffer(reader);
 		const rest = inner.readToEnd(held(reader), buf);
-		return rest.ok ? ok(ahead.length + rest.value) : rest;
+		return rest.ok ? ok(wrappingAdd(ahead.length, rest.value)) : rest;
 	};
 	const record: IoReadRecord<BufReader<R>> = {
 		// Past the capacity while nothing is read ahead, the inner reader's straight; otherwise

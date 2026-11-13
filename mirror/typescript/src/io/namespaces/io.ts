@@ -8,7 +8,8 @@ export {
 	CursorSliceWrite, CursorVecWrite, defaultWriteAll, defaultWriteFmt, SinkWrite, SliceWrite, VecDequeWrite, VecWrite,
 } from "../write.ts";
 export {
-	exactBufReads, exactReads, exactSeeks, exactWrites, heldBufReads, heldPosition, heldSeeks, wideCount, wideReads, wideWrites,
+	exactBufReads, exactReads, exactSeeks, exactWrites, heldPosition, heldSeeks, numberBufReads, numberCount, numberReads,
+	numberWrites, wideBufReads, wideCount, wideReads, wideWrites,
 } from "../held.ts";
 export {
 	defaultReadBuf, defaultReadExact, defaultReadLine, defaultReadToEnd, defaultReadToString, defaultReadUntil,

@@ -2,6 +2,7 @@
 // writer it wraps reached by the record it was made with, so its drop flushes what it buffered
 // through it unless that writer panicked; and the errors a writer given back reports.
 
+import { type ByteCount, withinLength, wrappingAdd } from "../count.ts";
 import { defaultWriteAllVectored } from "../vectored.ts";
 import { writeVectoredBufWriter } from "./vectored.ts";
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple } from "../../fmt/builders.ts";
@@ -24,8 +25,8 @@ import { DEFAULT_BUF_SIZE } from "./reader.ts";
 
 /** The writer a `BufWriter` wraps, reached by its record. */
 export interface InnerWriter {
-	write(bytes: Slice<number>): Result<number, IoError>;
-	writeVectored(buffers: Slice<Slice<number>>): Result<number, IoError>;
+	write(bytes: Slice<number>): Result<ByteCount, IoError>;
+	writeVectored(buffers: Slice<Slice<number>>): Result<ByteCount, IoError>;
 	isWriteVectored(): boolean;
 	writeAll(bytes: Slice<number>): Result<undefined, IoError>;
 	flush(): Result<undefined, IoError>;
@@ -62,11 +63,13 @@ export function newBufWriter<W, H>(inner: W, record: IoWriteRecord<H>, reach: Re
 	return withCapacityBufWriter(DEFAULT_BUF_SIZE, inner, record, reach);
 }
 
-/** `flush_buf`: every buffered byte written, those written taken off the front however it ends. */
+/** `flush_buf`: every buffered byte written, those written taken off the front however it ends.
+ * The count written adds up as the standard library adds it, wrapping, and a count past the
+ * buffer ends the loop as it does. */
 export function flushBuf<W>(writer: BufWriter<W>): Result<undefined, IoError> {
-	let written = 0;
+	let written: ByteCount = 0;
 	try {
-		while (written < writer.buf.length) {
+		while (typeof written === "number" && written < writer.buf.length) {
 			writer.panicked = true;
 			const result = writer.target.write(writer.buf.slice(written));
 			writer.panicked = false;
@@ -78,21 +81,21 @@ export function flushBuf<W>(writer: BufWriter<W>): Result<undefined, IoError> {
 			if (count === 0) {
 				return err(new IoError({ tag: "SimpleMessage", kind: "WriteZero", message: "failed to write the buffered data" }));
 			}
-			written += count;
+			written = wrappingAdd(written, count);
 		}
 		return OK;
 	} finally {
 		// What was written is taken off the front, which fails where a write said it wrote more
 		// than was buffered, the buffer kept whole.
-		if (written > writer.buf.length) {
+		const taken = withinLength(written, writer.buf.length, (count) =>
 			panic(
-				`range start index ${written} out of range for slice of length ${writer.buf.length}`,
+				`range start index ${count} out of range for slice of length ${writer.buf.length}`,
 				FORMATTED,
 				"report",
 				stdLocations().text.bufWriterFlushConsumed,
-			);
-		}
-		if (written > 0) writer.buf.splice(0, written);
+			),
+		);
+		if (taken > 0) writer.buf.splice(0, taken);
 	}
 }
 
@@ -127,12 +130,12 @@ function straight<W, T>(writer: BufWriter<W>, bytes: Slice<number>, written: () 
 	return ok(held);
 }
 
-export function writeBufWriter<W>(writer: BufWriter<W>, bytes: Slice<number>): Result<number, IoError> {
+export function writeBufWriter<W>(writer: BufWriter<W>, bytes: Slice<number>): Result<ByteCount, IoError> {
 	if (length(bytes) < spare(writer)) {
 		buffered(writer, bytes);
 		return ok(length(bytes));
 	}
-	return straight<W, number>(writer, bytes, () => writer.target.write(bytes), length(bytes));
+	return straight<W, ByteCount>(writer, bytes, () => writer.target.write(bytes), length(bytes));
 }
 
 export function writeAllBufWriter<W>(writer: BufWriter<W>, bytes: Slice<number>): Result<undefined, IoError> {

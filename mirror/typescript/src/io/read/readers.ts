@@ -1,5 +1,6 @@
 // The standard library's readers the runtime holds: a slice of bytes, a cursor, `io::empty` and
 // `io::repeat`, with their records of `io::Read`, `io::BufRead` and `io::Seek`.
+import { type ByteCount, withinLength } from "../count.ts";
 import { defaultReadVectored } from "../vectored.ts";
 import { FORMATTED, LITERAL, panic } from "../../lang/panic.ts";
 import { asSlices, slot, type VecDeque } from "../../collections/vec-deque/vec-deque.ts";
@@ -28,7 +29,7 @@ function sliceRead(reader: Ref<Slice<number>>, buf: MutSlice<number>): Result<nu
 	return ok(amount);
 }
 
-export const SliceRead: IoReadRecord<Ref<Slice<number>>> = {
+export const SliceRead: IoReadRecord<Ref<Slice<number>>, number> = {
 	read: sliceRead,
 	// Each buffer read into in turn until the slice is read out.
 	readVectored(reader, buffers) {
@@ -73,15 +74,15 @@ export const SliceBufRead: BufReadRecord<Ref<Slice<number>>> = {
 	fillBuf: (reader) => ok(reader.v),
 	consume(reader, amount) {
 		const held = reader.v;
-		if (amount > length(held)) {
+		const start = withinLength(amount, length(held), (count) =>
 			panic(
-				`range start index ${amount} out of range for slice of length ${length(held)}`,
+				`range start index ${count} out of range for slice of length ${length(held)}`,
 				LITERAL,
 				"report",
 				stdLocations().text.sliceBufReadConsume,
-			);
-		}
-		reader.v = sliceMut(held, amount, length(held));
+			),
+		);
+		reader.v = sliceMut(held, start, length(held));
 		return undefined;
 	},
 	readUntil: (reader, byte, buf) => defaultReadUntil(SliceBufRead, reader, byte, buf),
@@ -139,7 +140,7 @@ function remaining<T>(cursor: Cursor<T>, view: CursorView<T>): Slice<number> {
 }
 
 /** The cursor's place moved by `amount`, wrapping as the standard library is built. */
-function advance<T>(cursor: Cursor<T>, amount: number): undefined {
+function advance<T>(cursor: Cursor<T>, amount: ByteCount): undefined {
 	cursor.pos = BigInt.asUintN(64, cursor.pos + BigInt(amount));
 	return undefined;
 }
@@ -147,7 +148,7 @@ function advance<T>(cursor: Cursor<T>, amount: number): undefined {
 /** `impl<T: AsRef<[u8]>> Read for Cursor<T>`: what is left, by one call of what it holds' `as_ref`
  * an operation, read as a slice reads it. */
 export function cursorRead<T>(view: CursorView<T>): IoReadRecord<Cursor<T>> {
-	const record: IoReadRecord<Cursor<T>> = {
+	const record: IoReadRecord<Cursor<T>, number> = {
 		read(cursor, buf) {
 			const place: Ref<Slice<number>> = { v: remaining(cursor, view) };
 			const read = sliceRead(place, buf);
@@ -328,7 +329,7 @@ function drainedFront(deque: VecDeque<number>, amount: number): undefined {
 
 /** `impl Read for VecDeque<u8>`: what is read is the front slice of the ring, which `drain(..n)`
  * then removes, as Rust's does, so a read empties the deque back to the start of its buffer. */
-export const DequeRead: IoReadRecord<VecDeque<number>> = {
+export const DequeRead: IoReadRecord<VecDeque<number>, number> = {
 	readBuf: (deque, buf) => DequeRead.read(deque, buf),
 	read(deque, buf) {
 		const [front] = asSlices(deque);
@@ -369,15 +370,15 @@ export const DequeRead: IoReadRecord<VecDeque<number>> = {
 export const DequeBufRead: BufReadRecord<VecDeque<number>> = {
 	fillBuf: (deque) => ok(asSlices(deque)[0]),
 	consume(deque, amount) {
-		if (amount > deque.len) {
+		const end = withinLength(amount, deque.len, (count) =>
 			panic(
-				`range end index ${amount} out of range for slice of length ${deque.len}`,
+				`range end index ${count} out of range for slice of length ${deque.len}`,
 				FORMATTED,
 				"report",
 				stdLocations().collections.vecDequeDrainRange,
-			);
-		}
-		return drainedFront(deque, amount);
+			),
+		);
+		return drainedFront(deque, end);
 	},
 	readUntil: (deque, byte, buf) => defaultReadUntil(DequeBufRead, deque, byte, buf),
 	skipUntil: (deque, byte) => defaultSkipUntil(DequeBufRead, deque, byte),
