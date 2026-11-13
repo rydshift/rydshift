@@ -1,5 +1,6 @@
-// The standard library's `TryFrom` impls that make an array, a borrow of one or a boxed one of a
-// slice, a vector or a boxed slice: each holds exactly `Length` elements, the array's length.
+// The standard library's `TryFrom` impls that make an array, a borrow of one, a boxed one or an
+// `Rc` of one of a slice, a vector, a boxed slice or an `Rc` of a slice: each holds exactly
+// `Length` elements, the array's length.
 
 /// `TryFrom<&[T]>` and `TryFrom<&mut [T]>` of `[T; N]`, whose elements are `Copy`, and
 /// `TryFrom<&[T]>` of `&[T; N]`, which Swift holds as the array: the elements, where there are
@@ -85,4 +86,23 @@ where Length.Value == Swift.UInt, Glue.Value == Box<ArraySlice<Element>> {
     }
 
     public static func _dropError(_ error: Box<ArraySlice<Element>>) throws(Panic) { try Glue.drop(error) }
+}
+
+/// `TryFrom<Rc<[T]>>` of `Rc<[T; N]>`, and of `Arc`: the allocation as an array, whose counts it
+/// shares with every pointer to the slice, where it holds `N` elements, and the pointer as it was
+/// where it does not. Whichever pointer is dropped last drops the elements, once.
+public enum RcArrayOfRcSlice<Element, Length: ConstValue, Glue: DropGlue>: TryFromWitness
+where Length.Value == Swift.UInt, Glue.Value == Rc<ArraySlice<Element>> {
+    public typealias Value = Rc<[Element]>
+    public typealias Source = Rc<ArraySlice<Element>>
+    public typealias Error = Rc<ArraySlice<Element>>
+
+    public static func tryFrom(
+        _ value: Rc<ArraySlice<Element>>
+    ) throws(Panic) -> RustResult<Rc<[Element]>, Rc<ArraySlice<Element>>> {
+        guard Swift.UInt(value.value.count) == Length.value() else { return .err(value) }
+        return .ok(Rc(allocation: RcAllocation(Swift.Array(value.value), counts: value.allocation.counts)))
+    }
+
+    public static func _dropError(_ error: Rc<ArraySlice<Element>>) throws(Panic) { try Glue.drop(error) }
 }
