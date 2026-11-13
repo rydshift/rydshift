@@ -7,6 +7,9 @@ import { openPage } from "./hooks.ts";
 
 test.describe("Threads", () => {
 	test("a worker sums with threads that share the island's memory", async ({ page }) => {
+		// The first sum's assertion waits up to 30 seconds, beside opening the page: the test as a
+		// whole is given room for both.
+		test.setTimeout(60_000);
 		await openPage(page);
 		await expect.poll(() => page.evaluate(() => self.crossOriginIsolated)).toBe(true);
 		await page.locator("#threads-count").fill("100");
