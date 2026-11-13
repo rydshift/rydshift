@@ -69,9 +69,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 expression.span,
             );
         }
-        if let CoercionKind::IntoIterator { proof } = kind {
+        if let CoercionKind::IntoIterator { proof, extensions } = kind {
             return self
-                .iterated_value(value, proof, expression.span)
+                .iterated_value(value, proof, extensions, expression.span)
                 .unwrap_or_else(|| self.js.undefined());
         }
         if let CoercionKind::RangeBounds { proof } = kind {
@@ -157,6 +157,15 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let Some(record) = self.trait_record(proof, span) else {
             return self.js.undefined();
+        };
+        // Each method of `fmt::Write` takes its writer by `&mut`: an object that owns a value
+        // whose `&mut` is a holder of it holds the value in one.
+        let data = if trait_id == TraitId::Std(StdTrait::FmtWrite)
+            && owned.is_some_and(|owned| self.reference_is_boxed(owned))
+        {
+            self.js.call(self.runtime(RuntimeValue::CellRef), [data])
+        } else {
+            data
         };
         let record = self.borrowed_iterator_record(record, trait_id, borrowed_iterator);
         let record_name = self.temp("vt");

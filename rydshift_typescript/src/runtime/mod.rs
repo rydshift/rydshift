@@ -109,6 +109,7 @@ runtime_names! {
         Range => "Range",
         RangeFrom => "RangeFrom",
         Ref => "ref",
+        CellRef => "cell",
         FieldRef => "fieldRef",
         RefRecord => "RefRecord",
         Deref => "deref",

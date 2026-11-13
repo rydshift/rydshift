@@ -340,6 +340,14 @@ impl<'a> TsCodegen<'_, 'a> {
             members.push((name, js.typed_arrow_expr(&[], params, Some(output), call)));
         }
         for supertrait in &declaration.supertraits {
+            // A formatting supertrait's record forwards to the one the vtable holds by name.
+            if let TraitId::Std(StdTrait::Fmt(_)) = supertrait.trait_id {
+                members.push((
+                    self.trait_record_member(supertrait.trait_id, span)?,
+                    self.forwarding_fmt(supertrait.trait_id, &trait_ref.self_ty, span)?,
+                ));
+                continue;
+            }
             if !matches!(supertrait.trait_id, TraitId::User(_)) {
                 continue;
             }
@@ -352,5 +360,45 @@ impl<'a> TsCodegen<'_, 'a> {
             ));
         }
         Some(js.object(members))
+    }
+
+    /// `{ fmt }` of a formatting trait `trait_id` of a trait object of type `object`: the
+    /// object's own, through the record its vtable holds by name, handed the object's data.
+    fn forwarding_fmt(
+        &self,
+        trait_id: TraitId,
+        object: &Type,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let js = &self.js;
+        let value = RecordParameter::Value.as_str();
+        let formatter = "formatter";
+        let holder = js.member(
+            js.member(js.ident(value), DynField::Vtable.as_str()),
+            &self.vtable_member(trait_id, span)?,
+        );
+        let call = js.call(
+            js.member(holder, TraitMethod::Fmt.as_str()),
+            [
+                js.member(js.ident(value), DynField::Data.as_str()),
+                js.ident(formatter),
+            ],
+        );
+        let params = vec![
+            JsParam {
+                name: value.to_string(),
+                ty: Some(self.compile_type(object)),
+                optional: false,
+            },
+            JsParam {
+                name: formatter.to_string(),
+                ty: Some(self.runtime_type(RuntimeType::Formatter)),
+                optional: false,
+            },
+        ];
+        Some(js.object([(
+            TraitMethod::Fmt.as_str().to_string(),
+            js.arrow_expr(params, call),
+        )]))
     }
 }
