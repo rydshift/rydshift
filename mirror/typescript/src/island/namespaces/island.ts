@@ -66,6 +66,7 @@ export {
 } from "../values.ts";
 export { normalizeError, osBuffer, osBytes, pathComponent, pathPrefix, prefixComponent, stripPrefixError } from "../paths.ts";
 export { joinPathsError, varError } from "../env.ts";
+export { dirBuilder, dirEntry, fileTimes, fileType, metadata, openOptions, permissions } from "../fs.ts";
 export {
   bool,
   char,

@@ -8,6 +8,7 @@ use rustc_middle::ty::{self, Ty, TyKind, TypingEnv, Unnormalized};
 use rustc_span::Span;
 use rydshift_ir::call::Proof;
 use rydshift_ir::need::Need;
+use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
@@ -270,6 +271,17 @@ fn parts(standard: StdType) -> Parts {
         // error of the environment: what is not UTF-8 of a variable, or nothing.
         | StdType::Path(_)
         | StdType::Env(_)
+        // What of the file system holds values alone, beside a descriptor and a stream of this
+        // side's, and an error that holds an `io::Error`.
+        | StdType::Fs(
+            FsType::OpenOptions
+            | FsType::Metadata
+            | FsType::FileType
+            | FsType::Permissions
+            | FsType::DirEntry
+            | FsType::DirBuilder
+            | FsType::FileTimes,
+        )
         | StdType::FmtError
         | StdType::Duration
         | StdType::Ordering
@@ -446,7 +458,7 @@ fn parts(standard: StdType) -> Parts {
         | StdType::LineWriter
         | StdType::IntoInnerError
         | StdType::WriterPanicked
-        | StdType::Fs(_)
+        | StdType::Fs(FsType::File | FsType::TryLockError)
         | StdType::Iterator => Parts::Unwritten,
     }
 }

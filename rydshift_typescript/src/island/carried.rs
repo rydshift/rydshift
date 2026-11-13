@@ -3,6 +3,7 @@
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::env::EnvType;
+use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::path::PathType;
 
 /// How a standard type crosses: as the values it holds, by a codec of the runtime's that is the
@@ -94,6 +95,15 @@ pub(super) enum Value {
     StripPrefixError,
     VarError,
     JoinPathsError,
+    /// What of `std::fs` holds values alone: what `stat` gave, a file's type and permissions,
+    /// the options of a file and a directory, the times to set, and a directory's entry.
+    FsOpenOptions,
+    FsMetadata,
+    FsFileType,
+    FsPermissions,
+    FsDirEntry,
+    FsDirBuilder,
+    FsFileTimes,
     NormalizeError,
     Utf8Error,
     FromUtf8Error,
@@ -210,6 +220,13 @@ pub(super) fn carried(standard: StdType) -> Carried {
             PathType::StripPrefixError => Value::StripPrefixError,
             PathType::NormalizeError => Value::NormalizeError,
         }),
+        StdType::Fs(FsType::OpenOptions) => Carried::Value(Value::FsOpenOptions),
+        StdType::Fs(FsType::Metadata) => Carried::Value(Value::FsMetadata),
+        StdType::Fs(FsType::FileType) => Carried::Value(Value::FsFileType),
+        StdType::Fs(FsType::Permissions) => Carried::Value(Value::FsPermissions),
+        StdType::Fs(FsType::DirEntry) => Carried::Value(Value::FsDirEntry),
+        StdType::Fs(FsType::DirBuilder) => Carried::Value(Value::FsDirBuilder),
+        StdType::Fs(FsType::FileTimes) => Carried::Value(Value::FsFileTimes),
         StdType::Env(env) => Carried::Value(match env {
             EnvType::VarError => Value::VarError,
             EnvType::JoinPathsError => Value::JoinPathsError,
@@ -307,7 +324,8 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::TryRecvError
         | StdType::RecvTimeoutError
         | StdType::IoError
-        | StdType::Fs(_)
+        // A file is a descriptor of this side's, and its lock's error holds an `io::Error`.
+        | StdType::Fs(FsType::File | FsType::TryLockError)
         | StdType::BufReader
         | StdType::BufWriter
         | StdType::LineWriter
