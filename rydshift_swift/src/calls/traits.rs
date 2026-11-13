@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 mod conversions;
 mod parsed;
 
-use super::indexing::Access;
+use super::indexing::{Access, IndexSite};
 use crate::body::Lowering;
 use crate::items::names::method_name;
 use crate::runtime::Runtime;
@@ -76,10 +76,12 @@ impl<'ir> Lowering<'ir, '_> {
                     return self.index_mut(base, index, handed_location(call), call.proofs.first(), span, out);
                 }
                 self.indexed(
-                    base,
-                    index,
+                    IndexSite {
+                        base,
+                        index,
+                        caller: handed_location(call),
+                    },
                     Access::Read,
-                    handed_location(call),
                     call.proofs.first(),
                     span,
                     out,

@@ -5,7 +5,7 @@ use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 
-use super::Access;
+use super::{Access, IndexSite};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
@@ -15,14 +15,17 @@ impl<'ir> Lowering<'ir, '_> {
     /// read, or the place written, which the object lends through a `MutRef` of it.
     pub(crate) fn object_indexed(
         &mut self,
-        base: &'ir Expression,
-        index: &'ir Expression,
+        site: IndexSite<'ir>,
         access: Access,
-        caller: Option<CallerLocation>,
         proof: &'ir Proof,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let IndexSite {
+            base,
+            index,
+            caller,
+        } = site;
         let (witness, object, position, at) =
             self.object_index_parts(base, index, caller, proof, span, out)?;
         Some(match access {

@@ -4,9 +4,10 @@
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::{CallerLocation, SpanId};
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::IndexSite;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
@@ -64,14 +65,17 @@ impl<'ir> Lowering<'ir, '_> {
     /// What `base` reaches at `index` by the `SliceIndex` the impl `proof` selects is bound by.
     pub(crate) fn generic_indexed(
         &mut self,
-        base: &'ir Expression,
-        index: &'ir Expression,
+        site: IndexSite<'ir>,
         access: GenericAccess,
-        caller: Option<CallerLocation>,
         proof: Option<&'ir Proof>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let IndexSite {
+            base,
+            index,
+            caller,
+        } = site;
         let Some(indexing) = proof.and_then(|proof| slice_index_of(&proof.nested)) else {
             self.module.error(
                 span,

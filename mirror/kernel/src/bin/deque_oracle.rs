@@ -357,8 +357,8 @@ fn random_step(random: &mut Random, length: usize) -> Step {
     let count = |random: &mut Random| random.below(12);
     let long = length > 150;
     match random.below(29) {
-        0 | 1 | 2 if !long => Step::PushBack,
-        3 | 4 | 5 if !long => Step::PushFront,
+        0..=2 if !long => Step::PushBack,
+        3..=5 if !long => Step::PushFront,
         6 => Step::PopBack,
         7 => Step::PopFront,
         8 if !long => Step::Insert(index(random)),

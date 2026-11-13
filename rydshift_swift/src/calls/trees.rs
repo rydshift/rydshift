@@ -7,6 +7,8 @@ mod functions;
 mod ordered;
 mod range;
 
+use range::RangeCall;
+
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
@@ -125,12 +127,32 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let objects = ordered == Ordered::Map && parts.get(1).is_some_and(changed_in_place);
         if operation == CollectionOperation::Range && ordered != Ordered::Heap {
-            return self.tree_range("range", values, call, arguments, output, span, out);
+            return self.tree_range(
+                "range",
+                values,
+                RangeCall {
+                    call,
+                    arguments,
+                    output,
+                },
+                span,
+                out,
+            );
         }
         // A `&mut` of a value that is an object is the object.
         if operation == CollectionOperation::RangeMut && ordered == Ordered::Map {
             let method = if objects { "range" } else { "rangeMut" };
-            return self.tree_range(method, values, call, arguments, output, span, out);
+            return self.tree_range(
+                method,
+                values,
+                RangeCall {
+                    call,
+                    arguments,
+                    output,
+                },
+                span,
+                out,
+            );
         }
         let mut values = values.into_iter();
         let Some(receiver) = values.next() else {

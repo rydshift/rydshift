@@ -97,6 +97,15 @@ impl SliceFunction {
     }
 }
 
+/// Whether `index`, what a slice or text is indexed by, is a type generic code is handed, which
+/// reaches what it does through the `SliceIndex` it is bound by.
+pub fn generic_index(index: &Type) -> bool {
+    matches!(
+        index.peel_references(),
+        Type::Parameter(_) | Type::Projection { .. }
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::SliceFunction;
@@ -109,13 +118,4 @@ mod tests {
         );
         assert_eq!(SliceFunction::parse("core::slice::slice::unknown"), None);
     }
-}
-
-/// Whether `index`, what a slice or text is indexed by, is a type generic code is handed, which
-/// reaches what it does through the `SliceIndex` it is bound by.
-pub fn generic_index(index: &Type) -> bool {
-    matches!(
-        index.peel_references(),
-        Type::Parameter(_) | Type::Projection { .. }
-    )
 }

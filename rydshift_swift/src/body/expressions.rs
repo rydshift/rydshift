@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 use super::adts::VariantOf;
 use super::operators::BinaryOperation;
 use super::{Dest, Lowering};
-use crate::calls::indexing::Access;
+use crate::calls::indexing::{Access, IndexSite};
 use crate::generics::values::TraitFunctionValue;
 use crate::items::inout::passed_directly;
 use crate::runtime::{Runtime, panics};
@@ -277,7 +277,17 @@ impl<'ir> Lowering<'ir, '_> {
                 caller,
                 proof,
                 ..
-            } => self.indexed(base, index, Access::Read, *caller, Some(proof), span, out),
+            } => self.indexed(
+                IndexSite {
+                    base,
+                    index,
+                    caller: *caller,
+                },
+                Access::Read,
+                Some(proof),
+                span,
+                out,
+            ),
             // A range of integers or `char`s is the runtime's iterator, and of anything else a
             // value; each is made of its ends.
             ExpressionKind::Range { start, end } => {

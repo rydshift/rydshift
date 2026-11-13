@@ -96,6 +96,14 @@ fn got(member: &str) -> String {
     name
 }
 
+/// Where an indexing reads: what it indexes, by what, and the location it hands what may panic.
+#[derive(Clone, Copy)]
+pub(crate) struct IndexSite<'ir> {
+    pub(crate) base: &'ir Expression,
+    pub(crate) index: &'ir Expression,
+    pub(crate) caller: Option<CallerLocation>,
+}
+
 impl<'ir> Lowering<'ir, '_> {
     /// `get` of a slice by a range: the slice at it, or none where indexing by it panics.
     pub(crate) fn slice_got(
@@ -122,27 +130,30 @@ impl<'ir> Lowering<'ir, '_> {
     /// The element of `base` at `index`, or the slice of it at `index`, a range.
     pub(crate) fn indexed(
         &mut self,
-        base: &'ir Expression,
-        index: &'ir Expression,
+        site: IndexSite<'ir>,
         access: Access,
-        caller: Option<CallerLocation>,
         proof: Option<&'ir Proof>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let IndexSite {
+            base,
+            index,
+            caller,
+        } = site;
         // A trait object of `Index` indexes itself, by the impl its vtable holds.
         if access == Access::Read
             && let Some(proof) = proof
             && matches!(proof.source, ProofSource::Vtable { .. })
         {
-            return self.object_indexed(base, index, access, caller, proof, span, out);
+            return self.object_indexed(site, access, proof, span, out);
         }
         if generic_index(&index.ty) {
             let access = match access {
                 Access::Read => GenericAccess::Read,
                 Access::Write => GenericAccess::Write,
             };
-            return self.generic_indexed(base, index, access, caller, proof, span, out);
+            return self.generic_indexed(site, access, proof, span, out);
         }
         let location = match caller {
             Some(caller) => Some(self.caller_location(caller, span)?),
@@ -152,7 +163,7 @@ impl<'ir> Lowering<'ir, '_> {
             return self.text_sliced(base, index, TextSlice::Index, location, span, out);
         }
         if let Some(kind) = CollectionKind::of(&base.ty) {
-            return self.collection_index(kind, base, index, location, proof, span, out);
+            return self.collection_index(kind, site, location, proof, span, out);
         }
         if !matches!(index.ty.peel_references(), Type::Int(_)) {
             return self.sliced(base, index, Lent::Shared, location, span, out);
@@ -357,10 +368,12 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         if generic_index(&index.ty) {
             return self.generic_indexed(
-                base,
-                index,
+                IndexSite {
+                    base,
+                    index,
+                    caller,
+                },
                 GenericAccess::Lent,
-                caller,
                 proof,
                 span,
                 out,

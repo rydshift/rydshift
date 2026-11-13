@@ -20,6 +20,13 @@ pub(in crate::calls) enum Stops {
     AtErr,
 }
 
+/// What a collection is built with: the impls its build is handed, and the layout at its site.
+#[derive(Clone, Copy)]
+pub(in crate::calls) struct BuiltWith<'p> {
+    pub(in crate::calls) proofs: &'p [Proof],
+    pub(in crate::calls) layouts: Option<LayoutSite>,
+}
+
 impl Stops {
     /// What `output` is gathered as, and where it gathers into an `Option` or a `Result`, what
     /// it holds.
@@ -99,8 +106,10 @@ impl<'ir> Lowering<'ir, '_> {
                 stops,
                 collection,
                 gathered_item,
-                &proof.nested,
-                call.layouts,
+                BuiltWith {
+                    proofs: &proof.nested,
+                    layouts: call.layouts,
+                },
                 span,
             );
         }
@@ -191,19 +200,19 @@ impl Lowering<'_, '_> {
         )
     }
 
-    /// `collect` of `iterator` into `collection`, a collection of `std::collections`, built with
-    /// `proofs` and the layout at `layouts`, or into an option or a result of one, where an item
-    /// that is a `None` or an `Err` stops it, each other's payload, `payload`, gathered.
+    /// `collect` of `iterator` into `collection`, a collection of `std::collections`, built as
+    /// `made` says, or into an option or a result of one, where an item that is a `None` or an
+    /// `Err` stops it, each other's payload, `payload`, gathered.
     pub(in crate::calls) fn gathered_into(
         &self,
         iterator: SwiftExpression,
         stops: Stops,
         collection: &Type,
         payload: Option<&Type>,
-        proofs: &[Proof],
-        layouts: Option<LayoutSite>,
+        made: BuiltWith<'_>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        let BuiltWith { proofs, layouts } = made;
         let method = match stops {
             Stops::Never => {
                 return self.gathered_collection(iterator, collection, proofs, layouts, span);

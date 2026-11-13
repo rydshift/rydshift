@@ -124,6 +124,10 @@ struct Failing {
 }
 
 impl Write for Failing {
+    #[expect(
+        clippy::io_other_error,
+        reason = "the fixture makes its error by `io::Error::new`"
+    )]
     fn write(&mut self, buffer: &[u8]) -> io::Result<usize> {
         if self.accepted == 0 {
             return Err(io::Error::new(io::ErrorKind::Other, "full"));

@@ -310,7 +310,7 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Hash) => TraitRecordMember::Hash,
             TraitId::Std(StdTrait::BuildHasher) => TraitRecordMember::BuildHasher,
             TraitId::Std(StdTrait::Default) => TraitRecordMember::Default,
-            TraitId::Std(StdTrait::From) => return self.from_record(bound, span),
+            TraitId::Std(StdTrait::From) => return self.record_of_from(bound, span),
             TraitId::Std(StdTrait::Into) => return self.conversion_record(bound, span),
             TraitId::Std(StdTrait::TryFrom) => return self.try_from_record(bound, span),
             TraitId::Std(StdTrait::TryInto) => return self.try_into_record(bound, span),

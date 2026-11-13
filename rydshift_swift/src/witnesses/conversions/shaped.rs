@@ -37,9 +37,7 @@ impl SwiftCodegen<'_> {
         let pointer = matches!(std_type, StdType::Box | StdType::Rc)
             && matches!(source, Type::Function { .. });
         if held == source && !pointer {
-            let Some((_, family)) = HOLDERS.iter().find(|(holder, _)| holder == std_type) else {
-                return None;
-            };
+            let (_, family) = HOLDERS.iter().find(|(holder, _)| holder == std_type)?;
             let family = *family;
             return Some(Some(runtime_type(
                 Runtime::Conversion(family),

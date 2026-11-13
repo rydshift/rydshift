@@ -9,7 +9,7 @@ use rydshift_ir::types::Type;
 
 use super::expressions::{holds_value, single, tuple_field};
 use super::{Dest, Lowering, Target};
-use crate::calls::indexing::Access;
+use crate::calls::indexing::{Access, IndexSite};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -345,10 +345,12 @@ impl<'ir> Lowering<'ir, '_> {
                     && matches!(mutable.source, ProofSource::Vtable { .. })
                 {
                     return self.object_indexed(
-                        base,
-                        index,
+                        IndexSite {
+                            base,
+                            index,
+                            caller: *caller,
+                        },
                         Access::Write,
-                        *caller,
                         mutable,
                         span,
                         out,
@@ -360,7 +362,17 @@ impl<'ir> Lowering<'ir, '_> {
                     } else {
                         (None, None)
                     };
-                self.indexed(base, index, Access::Write, caller, proof, span, out)
+                self.indexed(
+                    IndexSite {
+                        base,
+                        index,
+                        caller,
+                    },
+                    Access::Write,
+                    proof,
+                    span,
+                    out,
+                )
             }
             Some(PlaceStep::Deref(inner)) => self.dereferenced_place(inner, span, out),
             Some(PlaceStep::Copy(operand)) => self.place(operand, out),

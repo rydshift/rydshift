@@ -18,7 +18,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The record of a standard impl of `From`: a box of a trait object made of the value, a
     /// collection built of an array or a vector as a call of `from` builds it, a `Cow` of what it
     /// borrows or owns, or the conversion between standard types a call of it makes.
-    pub(super) fn from_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+    pub(super) fn record_of_from(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         let parameter = RecordParameter::Value.as_str();
         let Some(source) = bound.trait_ref.arguments.first() else {
             self.error(

@@ -46,7 +46,6 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 let mutable = function == OpsFunction::IndexMut;
                 let mut operands: Vec<JsExpression<'a>> = values
-                    .into_iter()
                     .zip(arguments)
                     .enumerate()
                     .map(|(position, (value, argument))| {

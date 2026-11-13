@@ -1,9 +1,9 @@
 //! An index of a collection: a map's by its key, borrowed or owned, a deque's by its position.
 
+use super::IndexSite;
 use crate::body::Lowering;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use rydshift_ir::call::Proof;
-use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -15,13 +15,13 @@ impl<'ir> Lowering<'ir, '_> {
     pub(super) fn collection_index(
         &mut self,
         kind: CollectionKind,
-        base: &'ir Expression,
-        index: &'ir Expression,
+        site: IndexSite<'ir>,
         location: Option<SwiftExpression>,
         proof: Option<&'ir Proof>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let IndexSite { base, index, .. } = site;
         match kind {
             CollectionKind::VecDeque | CollectionKind::HashMap | CollectionKind::BTreeMap => {}
             // A set, a heap and a list have no `Index`.

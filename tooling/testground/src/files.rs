@@ -73,6 +73,11 @@ fn files(base: &Path) {
     println!("{:?}", first.stream_position());
 }
 
+#[expect(
+    clippy::suspicious_open_options,
+    clippy::nonsensical_open_options,
+    reason = "the fixture holds the options Rust refuses: creation without write access, and append with truncate"
+)]
 fn refusals(base: &Path) {
     let missing = base.join("missing");
     println!("{:?}", File::open(&missing).unwrap_err());

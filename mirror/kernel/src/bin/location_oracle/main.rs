@@ -337,12 +337,14 @@ fn main() -> io::Result<()> {
         });
     })?;
     record_caught("lazyCellPoisoned", || {
-        let lazy: LazyCell<u8> = LazyCell::new(|| panic!("location oracle probe"));
+        let lazy: LazyCell<u8> =
+            LazyCell::new(|| std::panic::resume_unwind(Box::new("location oracle probe")));
         let _first = std::panic::catch_unwind(AssertUnwindSafe(|| *lazy));
         let _value = *lazy;
     })?;
     record_caught("lazyLockPoisoned", || {
-        let lazy: LazyLock<u8> = LazyLock::new(|| panic!("location oracle probe"));
+        let lazy: LazyLock<u8> =
+            LazyLock::new(|| std::panic::resume_unwind(Box::new("location oracle probe")));
         let _first = std::panic::catch_unwind(AssertUnwindSafe(|| *lazy));
         let _value = *lazy;
     })?;

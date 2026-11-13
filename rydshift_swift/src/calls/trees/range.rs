@@ -13,6 +13,14 @@ use crate::body::Lowering;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
+/// A call of `range` or `range_mut`: the call, what it is handed, and what it gives.
+#[derive(Clone, Copy)]
+pub(super) struct RangeCall<'c> {
+    pub(super) call: &'c Call,
+    pub(super) arguments: &'c [Expression],
+    pub(super) output: &'c Type,
+}
+
 impl Lowering<'_, '_> {
     /// `range` of a tree by a range of its keys, `values` the two evaluated: the ends compared by
     /// the `PartialOrd` and `PartialEq` the call is handed. The range is the call's, so it is
@@ -21,12 +29,15 @@ impl Lowering<'_, '_> {
         &mut self,
         method: &str,
         values: Vec<SwiftExpression>,
-        call: &Call,
-        arguments: &[Expression],
-        output: &Type,
+        range: RangeCall<'_>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let RangeCall {
+            call,
+            arguments,
+            output,
+        } = range;
         let key = if let Some(Type::Std(_, parts)) =
             arguments.first().map(|tree| tree.ty.peel_references())
         {

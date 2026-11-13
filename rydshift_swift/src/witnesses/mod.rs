@@ -294,7 +294,7 @@ impl SwiftCodegen<'_> {
                 self.io_write_witness(proof, span)
             }
             ProofSource::Standard
-                if let Some(reading) = readers::Read::of(proof.trait_ref.trait_id) =>
+                if let Some(reading) = readers::ReadTrait::of(proof.trait_ref.trait_id) =>
             {
                 self.reading_witness(reading, proof, span)
             }

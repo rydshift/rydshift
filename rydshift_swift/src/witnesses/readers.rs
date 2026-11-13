@@ -17,13 +17,13 @@ use crate::types::mutable_reference_is_object;
 
 /// A trait of reading.
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum Read {
+pub(super) enum ReadTrait {
     Read,
     BufRead,
     Seek,
 }
 
-impl Read {
+impl ReadTrait {
     pub(super) fn of(trait_id: TraitId) -> Option<Self> {
         if trait_id == TraitId::Std(StdTrait::IoRead) {
             Some(Self::Read)
@@ -55,7 +55,7 @@ impl SwiftCodegen<'_> {
     /// The witness of the standard library's impl of `reading` that `proof` selects.
     pub(super) fn reading_witness(
         &self,
-        reading: Read,
+        reading: ReadTrait,
         proof: &Proof,
         span: SpanId,
     ) -> Option<SwiftType> {
@@ -93,7 +93,7 @@ impl SwiftCodegen<'_> {
                     mutable: false,
                     pointee,
                 },
-                Read::Read | Read::BufRead,
+                ReadTrait::Read | ReadTrait::BufRead,
             ) if matches!(&**pointee, Type::Slice(element) if byte(element)) => {
                 runtime(Reading::SliceRead, Vec::new())
             }
@@ -110,7 +110,7 @@ impl SwiftCodegen<'_> {
                 };
                 runtime(Reading::CursorRead, vec![self.witness_type(viewing, span)?])
             }
-            (Type::Std(StdType::VecDeque, elements), Read::Read | Read::BufRead)
+            (Type::Std(StdType::VecDeque, elements), ReadTrait::Read | ReadTrait::BufRead)
                 if elements.first().is_some_and(byte) =>
             {
                 runtime(Reading::DequeRead, Vec::new())
@@ -118,13 +118,13 @@ impl SwiftCodegen<'_> {
             (Type::Std(StdType::IoEmpty, _), _) => runtime(Reading::EmptyRead, Vec::new()),
             // A file, and a shared borrow of one, read and seek by the runtime's witnesses of a
             // file.
-            (file, Read::Read | Read::Seek)
+            (file, ReadTrait::Read | ReadTrait::Seek)
                 if matches!(
                     file.peel_references(),
                     Type::Std(StdType::Fs(FsType::File), _)
                 ) =>
             {
-                let member = if reading == Read::Read {
+                let member = if reading == ReadTrait::Read {
                     "IoRead"
                 } else {
                     "Seek"
@@ -132,39 +132,41 @@ impl SwiftCodegen<'_> {
                 Some(Runtime::FsFile.ty(Vec::new()).member(member, Vec::new()))
             }
             // Standard input reads the one buffer the process keeps of it.
-            (Type::Std(StdType::Stdin, _), Read::Read) => runtime(Reading::StdinRead, Vec::new()),
+            (Type::Std(StdType::Stdin, _), ReadTrait::Read) => {
+                runtime(Reading::StdinRead, Vec::new())
+            }
             (
                 Type::Reference {
                     mutable: false,
                     pointee,
                 },
-                Read::Read,
+                ReadTrait::Read,
             ) if matches!(**pointee, Type::Std(StdType::Stdin, _)) => {
                 runtime(Reading::StdinRead, Vec::new())
             }
-            (Type::Std(StdType::StdinLock, _), Read::Read) => {
+            (Type::Std(StdType::StdinLock, _), ReadTrait::Read) => {
                 runtime(Reading::StdinLockRead, Vec::new())
             }
-            (Type::Std(StdType::StdinLock, _), Read::BufRead) => {
+            (Type::Std(StdType::StdinLock, _), ReadTrait::BufRead) => {
                 runtime(Reading::StdinLockBufRead, Vec::new())
             }
-            (Type::Std(StdType::IoRepeat, _), Read::Read) => {
+            (Type::Std(StdType::IoRepeat, _), ReadTrait::Read) => {
                 runtime(Reading::RepeatRead, Vec::new())
             }
-            (Type::Std(StdType::IoTake, _), Read::Read) => {
+            (Type::Std(StdType::IoTake, _), ReadTrait::Read) => {
                 runtime(Reading::TakeRead, vec![nested(0)?])
             }
-            (Type::Std(StdType::IoTake, _), Read::BufRead) => {
+            (Type::Std(StdType::IoTake, _), ReadTrait::BufRead) => {
                 runtime(Reading::TakeBufRead, vec![nested(0)?])
             }
-            (Type::Std(StdType::IoTake, _), Read::Seek) => {
+            (Type::Std(StdType::IoTake, _), ReadTrait::Seek) => {
                 runtime(Reading::TakeSeek, vec![nested(0)?])
             }
-            (Type::Std(StdType::BufReader, _), Read::Read) => {
+            (Type::Std(StdType::BufReader, _), ReadTrait::Read) => {
                 runtime(Reading::BufReaderRead, vec![nested(0)?])
             }
             // A `BufReader` reads ahead from any reader, bound by what it reads by `Read`.
-            (Type::Std(StdType::BufReader, _), Read::BufRead) => {
+            (Type::Std(StdType::BufReader, _), ReadTrait::BufRead) => {
                 let Some(read) = proof
                     .nested
                     .iter()
@@ -181,16 +183,16 @@ impl SwiftCodegen<'_> {
                     vec![self.witness_type(read, span)?],
                 )
             }
-            (Type::Std(StdType::BufReader, _), Read::Seek) => {
+            (Type::Std(StdType::BufReader, _), ReadTrait::Seek) => {
                 runtime(Reading::BufReaderSeek, vec![nested(0)?])
             }
-            (Type::Std(StdType::BufWriter, _), Read::Seek) => {
+            (Type::Std(StdType::BufWriter, _), ReadTrait::Seek) => {
                 runtime(Reading::BufWriterSeek, vec![nested(0)?])
             }
-            (Type::Std(StdType::IoChain, _), Read::Read) => {
+            (Type::Std(StdType::IoChain, _), ReadTrait::Read) => {
                 runtime(Reading::ChainRead, vec![nested(0)?, nested(1)?])
             }
-            (Type::Std(StdType::IoChain, _), Read::BufRead) => {
+            (Type::Std(StdType::IoChain, _), ReadTrait::BufRead) => {
                 runtime(Reading::ChainBufRead, vec![nested(0)?, nested(1)?])
             }
             (

@@ -11,6 +11,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::hash_maps::Hashed;
+use super::iterators::collect::BuiltWith;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, owning_of, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
@@ -123,8 +124,10 @@ impl<'ir> Lowering<'ir, '_> {
                 stops,
                 collection,
                 payload.as_ref(),
-                &call.proofs,
-                call.layouts,
+                BuiltWith {
+                    proofs: &call.proofs,
+                    layouts: call.layouts,
+                },
                 span,
             );
         }
