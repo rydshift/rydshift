@@ -68,6 +68,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if !self.resolver.is_user(*def_id)
             && SpecialCall::parse(&std_key(self.resolver.tcx, *def_id))
                 == Some(SpecialCall::ClosureCall)
+            && !self.calls_program_impl(*def_id, generic_args)
         {
             let receiver = if self.resolver.tcx.lang_items().fn_once_trait()
                 == self.resolver.tcx.trait_of_assoc(*def_id)
@@ -374,6 +375,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// Resolves static dispatch through a trait to the selected local impl method.
+    /// Whether a call of a method of the function traits, `def_id` at `generic_args`, runs an impl
+    /// of the program's: a type of its own that implements the trait, whose method is called as
+    /// any other is, handed the value and the tuple of what it takes.
+    fn calls_program_impl(&self, def_id: DefId, generic_args: GenericArgsRef<'tcx>) -> bool {
+        self.resolved_trait_method(def_id, generic_args)
+            .is_some_and(|(_, target, _)| {
+                self.resolver.is_user(target) && self.resolver.tcx.impl_of_assoc(target).is_some()
+            })
+    }
+
     fn resolved_trait_method(
         &self,
         def_id: DefId,
