@@ -126,6 +126,23 @@ const ERASED_UNBOUND: &str =
 /// hold differently, in a shape no conversion of it is made for.
 pub(super) const CROSSING: &str = "a value of a type that holds a closure, handed to or given back by generic code that takes the closure as a function, where Swift writes the closure in a trait object, a projection or a standard type no conversion is written of, as an iterator that yields closures";
 
+/// Whether `ty` is a cell or a lock, which crosses as a view that reads and writes the original's
+/// value through its place.
+pub(super) fn is_placed_object(ty: &Type) -> bool {
+    matches!(
+        ty,
+        Type::Std(
+            StdType::Cell
+                | StdType::RefCell
+                | StdType::Mutex
+                | StdType::RwLock
+                | StdType::OnceCell
+                | StdType::OnceLock,
+            _
+        )
+    )
+}
+
 /// `call`, a call handed `crossing`, a crossing closure, tried where that closure can throw.
 pub(super) fn tried_where(crossing: &SwiftExpression, call: SwiftExpression) -> SwiftExpression {
     match crossing {
@@ -315,6 +332,14 @@ impl<'ir> Lowering<'ir, '_> {
                     })
                     .call(vec![mapped]),
                 )
+            }
+            // A `&mut` of a cell or a lock is the object, whose view replaces what it holds
+            // through the original's place.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if is_placed_object(pointee) => {
+                self.crossed(value, pointee, instantiation, toward, span, out)
             }
             // A mutable slice is a view of the caller's, each element crossed as it is read and
             // crossed back as it is written.
