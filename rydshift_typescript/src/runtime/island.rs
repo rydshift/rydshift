@@ -104,6 +104,8 @@ pub enum IslandMember {
     WriterPanicked,
     /// The codec of a file's lock's error in a message.
     FsTryLockError,
+    /// The codec of an iterator that gives up a collection's elements, in a message.
+    ArrayIter,
     Mutex,
     RwLock,
     PoisonError,
@@ -236,6 +238,7 @@ impl IslandMember {
             Self::IntoInnerError => "intoInnerError",
             Self::WriterPanicked => "writerPanicked",
             Self::FsTryLockError => "fsTryLockError",
+            Self::ArrayIter => "arrayIter",
             Self::Mutex => "mutex",
             Self::RwLock => "rwLock",
             Self::PoisonError => "poisonError",

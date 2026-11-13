@@ -113,13 +113,13 @@ pub fn run_pointing(scope: WorkerScope<Pointing, u8>) {
     let _ = scope;
 }
 
-// A vector's iterator holds what it has left, which no codec is written of yet.
+// A hash map's iterator holds what it has left, which no codec is written of yet.
 pub fn iterating(scope: &Global) {
     let _ = Worker::spawn(scope, run_iterating);
-    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `std::vec::IntoIter<u8>` yet
+    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `std::collections::hash_map::IntoIter<u8, u8>` yet
 }
 
-pub fn run_iterating(scope: WorkerScope<std::vec::IntoIter<u8>, u8>) {
+pub fn run_iterating(scope: WorkerScope<std::collections::hash_map::IntoIter<u8, u8>, u8>) {
     let _ = scope;
 }
 

@@ -321,3 +321,20 @@ pub fn send_through(scope: &Global) -> Result<Worker<String, u8>, Error> {
     worker.post(&"hello".to_string());
     Ok(worker)
 }
+
+/// Runs in the worker: answers each iterator it is sent with the sum of what it has left.
+fn sum_left(scope: WorkerScope<std::vec::IntoIter<u32>, u32>) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |left| replying.post(&left.fold(0_u32, u32::saturating_add)))
+        .forget();
+}
+
+/// Sends a worker a vector's iterator that has given up its first element.
+pub fn sum_through(scope: &Global) -> Result<Worker<std::vec::IntoIter<u32>, u32>, Error> {
+    let worker = Worker::spawn(scope, sum_left)?;
+    let mut left = vec![1_u32, 2, 3].into_iter();
+    let _ = left.next();
+    worker.post(&left);
+    Ok(worker)
+}

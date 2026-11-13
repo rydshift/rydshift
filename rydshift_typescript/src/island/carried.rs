@@ -4,6 +4,7 @@
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::fs::FsType;
+use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::std_item::path::PathType;
 
 /// How a standard type crosses: as the values it holds, by a codec of the runtime's that is the
@@ -69,6 +70,8 @@ pub(super) enum Message {
     WriterPanicked,
     /// A file's lock's error, as the error of io it holds.
     FsTryLockError,
+    /// What gives up a collection's elements, the runtime's iterator of them: those it has left.
+    OwningIter,
 }
 
 /// A value of the standard library only a worker's message carries, beside its collections.
@@ -209,6 +212,15 @@ pub(super) fn carried(standard: StdType) -> Carried {
         StdType::IntoInnerError => Carried::Message(Message::IntoInnerError),
         StdType::WriterPanicked => Carried::Message(Message::WriterPanicked),
         StdType::Fs(FsType::TryLockError) => Carried::Message(Message::FsTryLockError),
+        StdType::Iterated(StdIterator::Owning(
+            Owner::Vec
+            | Owner::Array
+            | Owner::Option
+            | Owner::Result
+            | Owner::VecDeque
+            | Owner::BinaryHeap
+            | Owner::HashSet,
+        )) => Carried::Message(Message::OwningIter),
         StdType::Mutex => Carried::Value(Value::Mutex),
         StdType::RwLock => Carried::Value(Value::RwLock),
         StdType::PoisonError => Carried::Value(Value::PoisonError),

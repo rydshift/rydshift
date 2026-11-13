@@ -9,6 +9,7 @@ use rustc_span::{Span, sym};
 use rydshift_ir::call::Proof;
 use rydshift_ir::need::Need;
 use rydshift_ir::std_item::fs::FsType;
+use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
@@ -368,6 +369,16 @@ fn parts(standard: StdType) -> Parts {
         | StdType::IoError
         | StdType::WriterPanicked
         | StdType::Fs(FsType::TryLockError) => Parts::Own,
+        // What gives up a collection's elements holds those it has left.
+        StdType::Iterated(StdIterator::Owning(
+            Owner::Vec
+            | Owner::Array
+            | Owner::Option
+            | Owner::Result
+            | Owner::VecDeque
+            | Owner::BinaryHeap
+            | Owner::HashSet,
+        )) => Parts::Held(Held::First(1)),
         StdType::Vec
         | StdType::Box
         | StdType::VecDeque

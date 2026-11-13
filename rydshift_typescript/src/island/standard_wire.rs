@@ -229,6 +229,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 ],
             ),
             Message::WriterPanicked => self.island_member(IslandMember::WriterPanicked),
+            Message::OwningIter => {
+                let glue = element
+                    .and_then(|held| self.drop_function(held))
+                    .unwrap_or_else(|| self.js.undefined());
+                member(IslandMember::ArrayIter, vec![part(0), glue])
+            }
             Message::FsTryLockError => member(
                 IslandMember::FsTryLockError,
                 vec![self.crossing_wire(&Type::Std(StdType::IoError, Vec::new()), crossing, span)],
