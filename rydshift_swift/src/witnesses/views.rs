@@ -9,6 +9,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
+use super::owning_boxes::Reach;
 use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -123,6 +124,18 @@ impl SwiftCodegen<'_> {
                     runtime_type(Runtime::LentPlace, vec![swift(held)?])
                 }
             });
+        }
+        // A box of a callable views what it holds through the `Owning` Swift holds it as.
+        if let Type::Std(StdType::Box, arguments) = held
+            && arguments.first() == Some(target)
+        {
+            let reach = match view {
+                ViewTrait::AsRef | ViewTrait::Borrow => Reach::Shared,
+                ViewTrait::AsMut | ViewTrait::BorrowMut => Reach::Lent,
+            };
+            if let Some(witness) = self.owning_box_view(held, reach, span) {
+                return witness;
+            }
         }
         // A mutable slice is the window it is: read as its elements, and lent again as itself.
         if let Type::Reference {
@@ -373,6 +386,9 @@ impl SwiftCodegen<'_> {
                 self.swift_type(held, Some(span))?
                     .member("Deref", Vec::new()),
             );
+        }
+        if let Some(witness) = self.owning_box_view(held, Reach::Shared, span) {
+            return witness;
         }
         // Swift erases `Pin<P>` to `P`, so its shared dereference uses `P`'s witness.
         if let Type::Std(StdType::Pin, arguments) = held

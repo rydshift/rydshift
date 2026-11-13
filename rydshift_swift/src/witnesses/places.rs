@@ -12,6 +12,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, StdAssociatedType, Type};
 
 use super::conversions::Library;
+use super::owning_boxes::Reach;
 use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -311,6 +312,9 @@ impl SwiftCodegen<'_> {
     /// The witness of the standard library's `DerefMut` of `held`: a vector's elements as a
     /// window of them, and a string's text.
     pub(super) fn deref_mut_witness(&self, held: &Type, span: SpanId) -> Option<SwiftType> {
+        if let Some(witness) = self.owning_box_view(held, Reach::Lent, span) {
+            return witness;
+        }
         match held {
             // A buffer of vectored io lends the bytes it views, which change where they are.
             Type::Std(StdType::IoSliceMut, _) => Some(runtime_type(

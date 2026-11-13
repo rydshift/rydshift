@@ -21,6 +21,7 @@ mod iterators;
 pub(crate) mod names;
 pub(crate) mod operators;
 mod owning;
+mod owning_boxes;
 mod paths;
 mod places;
 mod primitives;

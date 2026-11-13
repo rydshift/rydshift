@@ -219,6 +219,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The modules the file names beside the runtime: frameworks, and what stands between
     /// them and the runtime.
     pub(crate) imports: RefCell<BTreeSet<String>>,
+    /// The witnesses that view the function each `Owning` a box of a callable is held as calls,
+    /// which the module declares (`witnesses/owning_boxes.rs`).
+    pub(crate) called_views: RefCell<Vec<(swift::Type, Vec<Declaration>)>>,
     /// Async state-machine declarations made while lowering functions of this module.
     pub(crate) machines: RefCell<Vec<Declaration>>,
     /// How many state machines the module has named, each numbered in the module's order.
@@ -254,6 +257,7 @@ impl<'ir> SwiftCodegen<'ir> {
             composed_layouts: RefCell::new(Vec::new()),
             tabled_layouts: RefCell::new(Vec::new()),
             imports: RefCell::new(BTreeSet::new()),
+            called_views: RefCell::new(Vec::new()),
             machines: RefCell::new(Vec::new()),
             machines_named: Cell::new(0),
         }
@@ -280,6 +284,7 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         members.extend(self.isolated_glues());
         members.extend(self.const_value_declarations());
+        members.extend(self.called_view_declarations());
         members.extend(self.type_name_declarations());
         members.extend(self.type_identity_declarations());
         let namespace = paths::namespace(self.module);
