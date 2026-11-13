@@ -12,64 +12,64 @@ private final class EntryLog {
 
     var entries: EntryDrops<UInt32, Int32> {
         EntryDrops(
-            key: { (key: UInt32) in self.dropKey(key) },
-            value: { (value: Int32) in self.dropValue(value) })
+            key: { (key: UInt32) in try self.dropKey(key) },
+            value: { (value: Int32) in try self.dropValue(value) })
     }
 }
 
 @Test(.stdLocations) func anOccupiedHashEntryReadsReplacesAndRemovesItsPair() throws {
     let log = EntryLog()
-    let map: HashMap<UInt32, Int32, RandomState> = .new(Integer<UInt32>.Hash.self, Primitive<UInt32>.self, 8, .wide)
-    _ = map.insert(1, 10, log.entries)
-    let occupied = map.entry(1, log.entries)
+    let map: HashMap<UInt32, Int32, RandomState> = try .new(Integer<UInt32>.Hash.self, Primitive<UInt32>.self, 8, .wide)
+    _ = try map.insert(1, 10, log.entries)
+    let occupied = try map.entry(1, log.entries)
     #expect(occupied.isOccupied)
     #expect(log.dropped == ["key 1"])
     #expect(occupied.get() == 10)
     let place = occupied.getMut()
     place.value += 1
     #expect(occupied.insert(20) == 11)
-    #expect(map.get(1) == 20)
-    #expect(occupied.remove(log.dropKey) == 20)
+    #expect(try map.get(1) == 20)
+    #expect(try occupied.remove(log.dropKey) == 20)
     #expect(log.dropped == ["key 1", "key 1"])
     #expect(map.isEmpty)
-    occupied.drop(log.dropKey)
+    try occupied.drop(log.dropKey)
     #expect(log.dropped.count == 2)
 }
 
 @Test(.stdLocations) func aVacantHashEntryInsertsAnEntryItThenHolds() throws {
     let log = EntryLog()
-    let map: HashMap<UInt32, Int32, RandomState> = .new(Integer<UInt32>.Hash.self, Primitive<UInt32>.self, 8, .wide)
-    let vacant = map.entry(2, log.entries)
+    let map: HashMap<UInt32, Int32, RandomState> = try .new(Integer<UInt32>.Hash.self, Primitive<UInt32>.self, 8, .wide)
+    let vacant = try map.entry(2, log.entries)
     #expect(!vacant.isOccupied)
     #expect(vacant.key == 2)
-    let occupied = vacant.insertEntry(30, log.dropValue)
+    let occupied = try vacant.insertEntry(30, log.dropValue)
     #expect(occupied.isOccupied)
     #expect(occupied.get() == 30)
-    _ = occupied.insertEntry(31, log.dropValue)
+    _ = try occupied.insertEntry(31, log.dropValue)
     #expect(log.dropped == ["value 30"])
     let (key, value) = occupied.removeEntry()
     #expect(key == 2 && value == 31)
-    occupied.drop(log.dropKey)
+    try occupied.drop(log.dropKey)
     #expect(log.dropped == ["value 30"])
 }
 
 @Test(.stdLocations) func aTreeEntryOfEitherVariantIsTheEntryItself() throws {
     let log = EntryLog()
     let map = BTreeMap<UInt32, Int32>.new(Ordered<UInt32>.self, log.entries)
-    _ = map.insert(1, 10)
-    let occupied = map.entry(1)
+    _ = try map.insert(1, 10)
+    let occupied = try map.entry(1)
     #expect(occupied.isOccupied)
     let place = occupied.getMut()
     place.value += 5
     #expect(occupied.get() == 15)
     #expect(occupied.insert(16) == 15)
-    #expect(occupied.remove() == 16)
+    #expect(try occupied.remove() == 16)
     #expect(log.dropped == ["key 1", "key 1"])
-    let vacant = map.entry(2)
+    let vacant = try map.entry(2)
     #expect(!vacant.isOccupied)
-    let inserted = vacant.insertEntry(20)
+    let inserted = try vacant.insertEntry(20)
     #expect(inserted.isOccupied && inserted.get() == 20)
-    inserted.drop()
+    try inserted.drop()
     #expect(log.dropped.count == 2)
     let (key, value) = inserted.removeEntry()
     #expect(key == 2 && value == 20)

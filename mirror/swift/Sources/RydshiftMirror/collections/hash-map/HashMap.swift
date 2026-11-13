@@ -493,36 +493,3 @@ public final class HashMap<K, V, S> {
         try items.drop()
     }
 }
-
-extension HashMap where S == RandomState {
-    /// `HashMap::new`.
-    public static func new<Hashing: HashWitness, Comparing: PartialEqWitness>(
-        _ hashing: Hashing.Type, _ comparing: Comparing.Type, _ size: Swift.Int?, _ group: TableGroup
-    ) throws(Panic) -> HashMap<K, V, RandomState>
-    where Hashing.Value == K, Comparing.Value == K, Comparing.Other == K {
-        try with(state: RandomState(), capacity: 0, hashing, comparing, RandomState.BuildHasher.self, size, group)
-    }
-
-    /// `HashMap::with_capacity`.
-    public static func withCapacity<Hashing: HashWitness, Comparing: PartialEqWitness>(
-        _ capacity: Swift.UInt, _ hashing: Hashing.Type, _ comparing: Comparing.Type, _ size: Swift.Int?,
-        _ group: TableGroup
-    ) throws(Panic) -> HashMap<K, V, RandomState>
-    where Hashing.Value == K, Comparing.Value == K, Comparing.Other == K {
-        try with(
-            state: RandomState(), capacity: capacity, hashing, comparing, RandomState.BuildHasher.self, size, group)
-    }
-}
-
-/// The place of the value in bucket `index` of `table`.
-func valuePlace<K, V>(_ table: RawTable<(key: K, value: V)>, _ index: Swift.Int) -> MutRef<V> {
-    MutRef(
-        get: { table.item(index).value },
-        set: { (written: V) in table.slots[index] = (table.item(index).key, written) })
-}
-
-/// A count of entries, which a table cannot hold more of than an `isize` counts.
-func counted(_ count: Swift.UInt) throws(Panic) -> Swift.Int {
-    guard let held = Swift.Int(exactly: count) else { try capacityOverflow() }
-    return held
-}

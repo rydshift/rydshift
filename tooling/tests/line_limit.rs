@@ -5,7 +5,7 @@ use std::path::Path;
 use std::process::Command;
 
 const LIMIT: usize = 500;
-const SOURCES: [&str; 5] = ["rs", "ts", "js", "mjs", "svelte"];
+const SOURCES: [&str; 6] = ["rs", "ts", "js", "mjs", "svelte", "swift"];
 /// A fixture is one program and stays one file.
 const FIXTURES: &str = "fixtures/";
 /// A class is not split: the iterator and the adapters that extend it.

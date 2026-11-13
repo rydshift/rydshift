@@ -33,36 +33,36 @@ private final class CycleDrops {
 }
 
 @Test(.stdLocations) func aCycleRunsTheIteratorThenAClone() throws {
-    let cycled = Elements<Int32>([1, 2, 3], .coercible).cycle(Lent.self)
+    let cycled = try Elements<Int32>([1, 2, 3], .coercible).cycle(Lent.self)
     #expect(try taken(cycled.take(7)) == [1, 2, 3, 1, 2, 3, 1])
     // A cycle of what has given some of its items repeats what it had left.
     let started = Elements<Int32>([1, 2, 3], .coercible)
-    #expect(started.next() == 1)
-    #expect(try taken(started.cycle(Lent.self).take(5)) == [2, 3, 2, 3, 2])
+    #expect(try started.next() == 1)
+    #expect(try taken(try started.cycle(Lent.self).take(5)) == [2, 3, 2, 3, 2])
 }
 
 @Test(.stdLocations) func anEmptyCycleEndsAndAnyOtherNever() throws {
-    let empty = Elements<Int32>([], .coercible).cycle(Lent.self)
-    #expect(empty.next() == nil)
+    let empty = try Elements<Int32>([], .coercible).cycle(Lent.self)
+    #expect(try empty.next() == nil)
     #expect(try hinted(empty) == [0, 0])
-    #expect(try hinted(RustRange<Int32>(0, 3).cycle(Ranged.self)) == [Swift.UInt.max, nil])
+    #expect(try hinted(try RustRange<Int32>(0, 3).cycle(Ranged.self)) == [Swift.UInt.max, nil])
     // What may hold nothing may be either.
     let filtered = Elements<Int32>([1, 2], .coercible).filter { (_: Int32) in true }
-    let cycledFilter = filtered.cycle(IterClone<Int32, FilterIter<Int32>.Clone<Lent>>.self)
+    let cycledFilter = try filtered.cycle(IterClone<Int32, FilterIter<Int32>.Clone<Lent>>.self)
     #expect(try hinted(cycledFilter) == [0, nil])
 }
 
 @Test(.stdLocations) func theOriginalIsTheCloneAndEachRoundAClone() throws {
     cycleClones = []
     let owned = Elements<Int32>([1, 2], .sequential)
-    let cycled = owned.cycle(IterClone<Int32, Elements<Int32>.VecCloneEach<Negating>>.self)
+    let cycled = try owned.cycle(IterClone<Int32, Elements<Int32>.VecCloneEach<Negating>>.self)
     #expect(try taken(cycled.take(5)) == [1, 2, 1, 2, 1])
     #expect(cycleClones == [1, 2, -1, -2, -1, -2])
 }
 
 @Test(.stdLocations) func aCycleFoldsRoundAfterRoundAndStopsOnAnEmptyOne() throws {
-    let cycled = Elements<Int32>([1, 2, 3], .coercible).cycle(Lent.self)
-    let summed = cycled.tryFold(Int32(0)) { (sum: Int32, item: Int32) -> Flow<Int32, Int32> in
+    let cycled = try Elements<Int32>([1, 2, 3], .coercible).cycle(Lent.self)
+    let summed = try cycled.tryFold(Int32(0)) { (sum: Int32, item: Int32) -> Flow<Int32, Int32> in
         sum + item > 10 ? .stop(sum + item) : .proceed(sum + item)
     }
     guard case .stop(let stopped) = summed else {
@@ -70,29 +70,29 @@ private final class CycleDrops {
         return
     }
     #expect(stopped == 12)
-    #expect(cycled.next() == 1)
-    let empty = Elements<Int32>([], .coercible).cycle(Lent.self)
-    let none = empty.tryFold(Int32(0)) { (sum: Int32, item: Int32) -> Flow<Int32, Never> in
+    #expect(try cycled.next() == 1)
+    let empty = try Elements<Int32>([], .coercible).cycle(Lent.self)
+    let none = try empty.tryFold(Int32(0)) { (sum: Int32, item: Int32) -> Flow<Int32, Never> in
         .proceed(sum + item)
     }
     #expect(folded(none) == 0)
 }
 
 @Test(.stdLocations) func aCycleAdvancesRoundAfterRound() throws {
-    let cycled = Elements<Int32>([1, 2, 3], .coercible).cycle(Lent.self)
-    #expect(cycled.advanceBy(7) == 0)
-    #expect(cycled.next() == 2)
-    #expect(cycled.nth(4) == 1)
-    #expect(Elements<Int32>([], .coercible).cycle(Lent.self).advanceBy(3) == 3)
+    let cycled = try Elements<Int32>([1, 2, 3], .coercible).cycle(Lent.self)
+    #expect(try cycled.advanceBy(7) == 0)
+    #expect(try cycled.next() == 2)
+    #expect(try cycled.nth(4) == 1)
+    #expect(try Elements<Int32>([], .coercible).cycle(Lent.self).advanceBy(3) == 3)
 }
 
 @Test(.stdLocations) func aCycleDropsTheRoundItEndsAndBothItHolds() throws {
     let drops = CycleDrops()
     let owned = Elements<Int32>([1, 2], .sequential).dropping(drops.glue)
-    let cycled = owned.cycle(IterClone<Int32, Elements<Int32>.VecCloneEach<Copied<Int32>>>.self)
+    let cycled = try owned.cycle(IterClone<Int32, Elements<Int32>.VecCloneEach<Copied<Int32>>>.self)
     #expect(try taken(cycled.take(3)) == [1, 2, 1])
     #expect(drops.items.isEmpty)
-    cycled.drop()
+    try cycled.drop()
     #expect(drops.items == [1, 2, 2])
 }
 
@@ -108,8 +108,8 @@ private final class CycleDrops {
 
 @Test(.stdLocations) func aCloneOfAPeekableHoldsWhatItPeekedAt() throws {
     let peekable = Elements<Int32>([1, 2, 3], .coercible).peekable()
-    #expect(peekable.peek() == 1)
-    let cloned = Peekable<Int32>.Clone<Lent, Copied<Int32>>.clone(peekable, at: testPanicLocation)
+    #expect(try peekable.peek() == 1)
+    let cloned = try Peekable<Int32>.Clone<Lent, Copied<Int32>>.clone(peekable, at: testPanicLocation)
     #expect(try taken(cloned) == [1, 2, 3])
     #expect(try taken(peekable) == [1, 2, 3])
 }
