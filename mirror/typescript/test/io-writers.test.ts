@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Formatter, toString } from "../src/fmt/fmt.ts";
 import { Display, fromKind } from "../src/io/error.ts";
 import { defaultWriteAll, type IoWriteRecord, SliceWrite, VecWrite } from "../src/io/write.ts";
+import { defaultWriteAllVectored, defaultWriteVectored } from "../src/io/vectored.ts";
 import { wideWrites } from "../src/io/held.ts";
 import { ref } from "../src/lang/ref.ts";
 import type { MutSlice } from "../src/vec/indexing.ts";
@@ -24,6 +25,9 @@ function partial(limit: number): { record: IoWriteRecord<number[]>; calls: () =>
 		},
 		flush: () => ok(undefined),
 		writeAll: (writer, bytes) => defaultWriteAll(record, writer, bytes),
+		writeVectored: (writer, buffers) => defaultWriteVectored(record, writer, buffers),
+		isWriteVectored: () => false,
+		writeAllVectored: (writer, buffers) => defaultWriteAllVectored(record, writer, buffers),
 		writeFmt: () => ok(undefined),
 	};
 	return { record, calls: () => calls };

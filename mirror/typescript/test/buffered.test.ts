@@ -8,6 +8,7 @@ import {
 } from "../src/io/buffered/writer.ts";
 import { LineWriterWrite, withCapacityLineWriter } from "../src/io/buffered/line-writer.ts";
 import { defaultWriteAll, type IoWriteRecord } from "../src/io/write.ts";
+import { defaultWriteAllVectored, defaultWriteVectored } from "../src/io/vectored.ts";
 import { capacity } from "../src/vec/capacity.ts";
 import { err, ok } from "../src/result/result.ts";
 
@@ -26,6 +27,9 @@ function recording(accepted: number, panics = false): IoWriteRecord<string[]> {
 		},
 		flush: () => ok(undefined),
 		writeAll: (writer, bytes) => defaultWriteAll(record, writer, bytes),
+		writeVectored: (writer, buffers) => defaultWriteVectored(record, writer, buffers),
+		isWriteVectored: () => false,
+		writeAllVectored: (writer, buffers) => defaultWriteAllVectored(record, writer, buffers),
 		writeFmt: () => ok(undefined),
 	};
 	return record;
