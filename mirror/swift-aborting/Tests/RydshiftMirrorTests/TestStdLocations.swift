@@ -415,5 +415,11 @@ func testStdLocationsTable() -> StdLocations {
             onceLockCloneValue: testPanicLocation,
             cursorCloneInner: testPanicLocation,
             cursorCloneFromInner: testPanicLocation,
-            cursorEqInner: testPanicLocation))
+            cursorEqInner: testPanicLocation,
+            envArgsNext: testPanicLocation,
+            envArgsNextBack: testPanicLocation,
+            envVarsKey: testPanicLocation,
+            envVarsValue: testPanicLocation,
+            envSetVar: testPanicLocation,
+            envRemoveVar: testPanicLocation))
 }
