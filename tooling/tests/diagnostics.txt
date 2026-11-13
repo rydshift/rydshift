@@ -780,6 +780,7 @@ internal: rydshift: a binding by mutable reference was not lowered as a pattern
 internal: rydshift: a droppable callable parameter was not classified as owning
 internal: rydshift: a type declares a destructor that is in no impl of the crate's
 internal: rydshift: a generic type's concrete glue runs when its declared glue does not
+internal: rydshift: a pattern of a variant of no runtime enum
 internal: rydshift: drop analysis reached an ADT absent from the crate index
 internal: rydshift: a trait default drops a parameter its protocol does not hand glue for
 internal: rydshift: an enclosing bound's projection has neither declared nor known drop glue
@@ -820,7 +821,6 @@ internal: rydshift: a layout a call of a trait's method hands, read where nothin
 internal: rydshift: what this calls is handed whole the layout of a type with `{written}` in it, which a crate that calls it cannot rebuild to hand on
 internal: rydshift: what this calls is handed the codec of a type with `{written}` in it, which a crate that calls it cannot rebuild to hand on
 internal: rydshift: `mem::discriminant` without its type layout
-internal: rydshift: the TypeScript back end does not translate {}
 internal: rydshift: io::Error constructor without its error
 internal: rydshift: io::Error constructor without its Into proof
 internal: rydshift: a call of `std::panic` without its argument
@@ -866,6 +866,7 @@ internal: rydshift: a pointer `Error` witness is not for a standard pointer type
 internal: rydshift: a `#[track_caller]` call whose TypeScript lowering does not hand on its caller location
 internal: rydshift: a string's capacity read in a program that holds strings as text
 internal: rydshift: a `String` collected from items that are not text
+internal: rydshift: a view of text of a type that holds none
 internal: rydshift: an extension of a string without its operands
 internal: rydshift: a `String` extended with items that are not text
 internal: rydshift: a standard `ToString` call has no nested `Display` proof
@@ -1146,3 +1147,4 @@ internal: rydshift: a unit extension without its operands
 internal: rydshift: an asserted callable without a callable signature
 internal: rydshift: a buffer of vectored io of no slice
 internal: rydshift: `io::copy` from a `BufReader` without its reader's `Read`
+internal: rydshift: the Swift back end does not translate {what}

@@ -112,3 +112,26 @@ pub struct Pointing {
 pub fn run_pointing(scope: WorkerScope<Pointing, u8>) {
     let _ = scope;
 }
+
+// A function pointer names code each side has its own copy of, which no codec writes yet.
+pub fn calling(scope: &Global) {
+    let _ = Worker::spawn(scope, run_calling);
+    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `fn(u8) -> u8` yet
+}
+
+pub fn run_calling(scope: WorkerScope<fn(u8) -> u8, u8>) {
+    let _ = scope;
+}
+
+// A trait's default method is reached through the trait's record, which hands it no codec of the
+// trait's own parameters.
+pub trait Sending<Message> {
+    fn sent(&self, scope: &Global) {
+        //~^ ERROR rydshift: a trait's method spawns a worker, or calls what does, whose messages its type parameters choose, and a trait's record hands its methods no codec of them
+        let _ = Worker::spawn(scope, run_generic::<Message>);
+    }
+}
+
+pub fn run_generic<Message>(scope: WorkerScope<Message, u8>) {
+    let _ = scope;
+}
