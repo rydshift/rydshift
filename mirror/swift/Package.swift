@@ -34,6 +34,9 @@ let package = Package(
         // Rust's vector capacities, piped from `vec_oracle`: each case replayed on the runtime's.
         .executableTarget(
             name: "Vectors", dependencies: ["RydshiftMirror", "OracleSupport"], path: "Oracles/Vectors"),
+        // Rust's deque layouts, piped from `deque_oracle`: each case replayed on the runtime's.
+        .executableTarget(
+            name: "Deques", dependencies: ["RydshiftMirror", "OracleSupport"], path: "Oracles/Deques"),
         .testTarget(
             name: "RydshiftMirrorTests",
             dependencies: ["RydshiftMirror"],

@@ -88,6 +88,8 @@ pixi run test:btrees-swift # the Swift runtime's B-tree, against Rust's
 pixi run test:layouts  # the TypeScript runtime's composed layouts, against rustc's
 pixi run test:layouts-swift # the Swift runtime's composed layouts, against rustc's
 pixi run test:vectors-swift # the Swift runtime's vector capacities, against Rust's
+pixi run test:deques    # the TypeScript runtime's deque layouts, against Rust's
+pixi run test:deques-swift # the Swift runtime's deque layouts, against Rust's
 pixi run test:unit     # Rust unit tests, and the gates on the tree (500 lines, diagnostics, unwinding)
 pixi run test:snapshots # the generated code of each module that passed parity, against its snapshot
 pixi run test:generator # the bindings generators' rules

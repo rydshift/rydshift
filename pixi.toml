@@ -75,8 +75,11 @@ verify = "cargo run --quiet -p tooling --bin verify --"
 "test:layouts-swift" = { cmd = "target/release/layout_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release Layouts", depends-on = ["build:layout-oracle"] }
 # Rust's vector capacities, run natively, against the Swift runtime's, operation by operation.
 "build:vec-oracle" = "cargo build -p mirror_kernel --release --bin vec_oracle"
+"build:deque-oracle" = "cargo build -p mirror_kernel --release --bin deque_oracle"
 "test:vectors-swift" = { cmd = "target/release/vec_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release Vectors", depends-on = ["build:vec-oracle"] }
 "test:btrees" = { cmd = "deno run -A mirror/kernel/btrees.ts", depends-on = ["build:btree-oracle"] }
+"test:deques" = { cmd = "deno run -A mirror/kernel/deques.ts", depends-on = ["build:deque-oracle"] }
+"test:deques-swift" = { cmd = "target/release/deque_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release Deques", depends-on = ["build:deque-oracle"] }
 "generate:unicode" = { cmd = "deno run -A mirror/kernel/generate-unicode.ts", depends-on = ["build:kernel"] }
 "generate:locations" = { cmd = "deno run -A mirror/kernel/generate-locations.ts", depends-on = ["build:location-oracle"] }
 "test:locations" = { cmd = "deno run -A mirror/kernel/check-locations.ts", depends-on = ["build:compiler", "build:location-oracle"] }
