@@ -22,7 +22,7 @@ use crate::runtime::{RuntimeType, RuntimeValue};
 use crate::types::{boxed_mutable_reference, held_as_runtime_hasher};
 
 use super::member_bounds::std_member_contract;
-use crate::items::substitutions::substitute_trait_ref;
+use crate::items::substitutions::{substitute_self, substitute_trait_ref, substitute_trait_type};
 
 /// Whether `concrete`, a parameter of an impl's function, is a mutable reference that the impl
 /// keeps as the object itself, where the trait declares `declared`, a mutable reference to a
@@ -134,8 +134,15 @@ impl<'a> TsCodegen<'_, 'a> {
                         |method| method.caller,
                     ),
                 )
-                .forwarding();
+                .forwarding()
+                .with_codecs(declared.map_or_else(Vec::new, |method| {
+                    self.required_codecs(method.symbol, &|ty| match trait_item {
+                        Some(declaration) => substitute_trait_type(ty, declaration, trait_ref),
+                        None => substitute_self(ty, &trait_ref.self_ty),
+                    })
+                }));
             let own_caller = own.caller.is_some();
+            let own_codecs = own.codec_names();
             let own_consts = own.const_names();
             let own_glue = own.glue_names();
             let mut own_type_params = own.type_params.clone();
@@ -281,6 +288,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             arguments.extend(self.member_layouts(implementation.symbol, function.symbol, span));
             arguments.extend(self.forwarded_caller(function, own_caller, span));
+            arguments.extend(own_codecs.iter().map(|name| self.js.ident(name)));
             arguments.extend(self.forwarded_glue(
                 &implementation.generics,
                 &function.generics,

@@ -24,12 +24,25 @@ pub(super) struct MemberGenerics<'a> {
     /// The caller's location each call through the trait hands, where it hands one: a call
     /// through a trait object hands none of a method only an impl tracks.
     pub caller: Option<JsParam<'a>>,
+    /// The codecs each call of the method hands what meets it (`Layouts::codecs` of the
+    /// method), after the caller's location.
+    pub codecs: Vec<JsParam<'a>>,
     pub glue: Vec<(GenericParamId, JsParam<'a>)>,
 }
 
 impl<'a> MemberGenerics<'a> {
     pub fn const_names(&self) -> Vec<String> {
         self.consts.iter().map(|param| param.name.clone()).collect()
+    }
+
+    /// The member as it also takes `codecs`, the codecs each call of the method hands.
+    pub fn with_codecs(mut self, codecs: Vec<JsParam<'a>>) -> Self {
+        self.codecs = codecs;
+        self
+    }
+
+    pub fn codec_names(&self) -> Vec<String> {
+        self.codecs.iter().map(|param| param.name.clone()).collect()
     }
 
     pub fn dictionary_names(&self) -> Vec<String> {
@@ -64,6 +77,7 @@ impl<'a> MemberGenerics<'a> {
             .chain(self.dictionaries)
             .chain(self.required)
             .chain(self.caller)
+            .chain(self.codecs)
             .chain(self.glue.into_iter().map(|(_, param)| param))
             .collect()
     }
@@ -117,6 +131,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .collect(),
             required: self.bind_required(required),
+            codecs: Vec::new(),
             caller: match caller {
                 RequirementCaller::Own => None,
                 RequirementCaller::Tracked => Some(self.caller_param()),

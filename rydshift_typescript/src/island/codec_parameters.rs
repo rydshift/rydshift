@@ -4,6 +4,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Call;
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -64,10 +65,38 @@ impl<'a> TsCodegen<'_, 'a> {
         Some(self.js.member(self.js.ident(&codec), member))
     }
 
-    /// What `call` hands its callee for the codecs it is handed: `Island.codecOf(wire, hash, eq,
-    /// ord, partialOrd, build)` of each type the call puts where the callee names one.
+    /// The codec parameters a member of a record takes for the codecs each call of the trait's
+    /// method `method` hands what meets it, each of its type as `written` puts it where the member
+    /// is written.
+    pub(crate) fn required_codecs(&self, method: SymbolId, written: &dyn Fn(&Type) -> Type) -> Vec<JsParam<'a>> {
+        let required = self
+            .krate
+            .layouts_of(method.krate)
+            .map(|layouts| layouts.codecs(method).to_vec())
+            .unwrap_or_default();
+        required
+            .iter()
+            .enumerate()
+            .map(|(index, ty)| JsParam {
+                name: Positional::Codec.name(index),
+                ty: Some(self.runtime_type_with_arguments(
+                    RuntimeType::MessageCodec,
+                    vec![self.compile_type(&written(ty))],
+                )),
+                optional: false,
+            })
+            .collect()
+    }
+
+    /// What `call` hands its callee for the codecs it is handed.
     pub(crate) fn handed_codecs(&self, call: &Call, span: SpanId) -> Vec<JsExpression<'a>> {
-        let Some(site) = call.layouts else {
+        self.site_codecs(call.layouts, span)
+    }
+
+    /// What the call of `site` hands its callee for the codecs it is handed: `Island.codecOf(wire,
+    /// hash, eq, ord, partialOrd, build)` of each type the call puts where the callee names one.
+    pub(crate) fn site_codecs(&self, site: Option<LayoutSite>, span: SpanId) -> Vec<JsExpression<'a>> {
+        let Some(site) = site else {
             return Vec::new();
         };
         let Some(layouts) = self.krate.layouts_of(site.krate) else {

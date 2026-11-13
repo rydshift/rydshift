@@ -66,6 +66,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     .unwrap_or_else(|| self.js.undefined()),
             );
         }
+        // The codecs the method's own type parameters choose, which what meets it is handed.
+        values.extend(self.site_codecs(own.layouts, span));
         if let Some((declaration, declared)) = declared {
             values.extend(self.own_glue_arguments(
                 &declaration.generics,

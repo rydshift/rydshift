@@ -70,9 +70,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     &self.required_layouts(method.symbol),
                     method.caller,
                 )
-                .forwarding();
+                .forwarding()
+                .with_codecs(self.required_codecs(method.symbol, &|ty| {
+                    substitute_trait_type(ty, declaration, trait_ref)
+                }));
             let own_caller = own.caller.is_some();
             let own_dictionaries = own.dictionary_names();
+            let own_codecs = own.codec_names();
             let own_glue = own.glue_names();
             let own_type_params = own.type_params.clone();
             arguments.extend(
@@ -109,6 +113,7 @@ impl<'a> TsCodegen<'_, 'a> {
             arguments.extend(own_dictionaries.iter().map(|name| self.js.ident(name)));
             arguments.extend(self.member_layouts(implementation.symbol, default.symbol, span));
             arguments.extend(self.forwarded_caller(default, own_caller, span));
+            arguments.extend(own_codecs.iter().map(|name| self.js.ident(name)));
             // The glue of `Self` and of the trait's other parameters is that of the types this
             // impl gives them.
             arguments.extend(self.forwarded_glue(
