@@ -4,7 +4,9 @@
 //! what it puts there, which a generic caller is handed in turn. A codec carries the records a
 //! collection keyed by its type keeps, so a decoded collection goes on as the sent one did. A
 //! trait's method is handed, by each call of it, the codecs its default and each impl's method
-//! need of what its own type parameters build, as it is handed the layouts they need.
+//! need of what its own type parameters build, as it is handed the layouts they need; an impl's
+//! record is built with those its methods need of what the impl's type parameters build, and
+//! hands them on to each method.
 
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
@@ -17,7 +19,7 @@ use rydshift_ir::link::{NeedKind, PortableType};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
 
-use super::{Demand, DemandKind, LayoutNeed};
+use super::{Demand, DemandKind, LayoutNeed, below};
 use crate::resolve::Resolver;
 use crate::resolve::host::web::messages::{Handed, MessageCx, Messages, uncopied_message};
 
@@ -58,11 +60,16 @@ fn codec_atoms(ty: Ty<'_>) -> Vec<Ty<'_>> {
 /// method a call through its trait reaches.
 fn codec_callee<'tcx>(kind: &DemandKind<'tcx>) -> Option<(DefId, GenericArgsRef<'tcx>)> {
     match kind {
-        DemandKind::Function { callee, arguments } | DemandKind::Member { callee, arguments, .. } => {
-            Some((*callee, arguments))
-        }
+        DemandKind::Function { callee, arguments }
+        | DemandKind::Member {
+            callee, arguments, ..
+        } => Some((*callee, arguments)),
         DemandKind::Requirement { method, arguments } => Some((*method, arguments)),
-        DemandKind::Standard(_) | DemandKind::Impl { .. } => None,
+        DemandKind::Impl {
+            implementation,
+            arguments,
+        } => Some((*implementation, arguments)),
+        DemandKind::Standard(_) => None,
     }
 }
 
@@ -109,6 +116,7 @@ impl<'tcx> Resolver<'tcx> {
                 }
             }
         }
+        let tcx = self.tcx;
         let meets = self.local_meets();
         loop {
             let mut changed = self.required_codecs(&mut needs, &meets);
@@ -131,19 +139,27 @@ impl<'tcx> Resolver<'tcx> {
                 break;
             }
         }
-        // Each impl's method that meets a trait's method is handed what any call of the method
-        // hands, in the method's order, which the record's member forwards as it is handed it.
+        // Each impl's method is handed what any call of the trait's method hands, in the method's
+        // order, then what its impl's record is built with, which the record's member forwards
+        // as it is handed them.
         for (function, method) in &meets {
-            let Some(required) = needs.get(method).cloned() else {
+            let required = method
+                .and_then(|method| needs.get(&method).cloned())
+                .unwrap_or_default();
+            let built = tcx
+                .impl_of_assoc(*function)
+                .and_then(|implementation| needs.get(&implementation).cloned())
+                .unwrap_or_default();
+            if required.is_empty() && built.is_empty() {
                 continue;
-            };
+            }
             let met = required
                 .iter()
                 .map(|need| self.met_codec(*function, *need))
+                .chain(built)
                 .collect();
             needs.insert(*function, met);
         }
-        let tcx = self.tcx;
         let mut portable = Vec::new();
         for (owner, types) in &needs {
             let span = tcx.def_span(*owner);
@@ -221,30 +237,47 @@ impl<'tcx> Resolver<'tcx> {
         portable
     }
 
-    /// Each method of an impl of a trait of a crate this crate defines, with the trait's method
-    /// it meets.
-    fn local_meets(&self) -> Vec<(DefId, DefId)> {
+    /// Each method of this crate's impls of traits, with the method of a crate's trait it meets,
+    /// where it meets one: a standard trait's method is called by the runtime, which hands none.
+    fn local_meets(&self) -> Vec<(DefId, Option<DefId>)> {
         let tcx = self.tcx;
         tcx.hir_crate_items(())
             .definitions()
             .filter(|local| tcx.def_kind(*local) == DefKind::AssocFn)
             .filter_map(|local| {
                 let function = local.to_def_id();
-                tcx.impl_of_assoc(function)?;
-                let method = tcx.associated_item(function).trait_item_def_id()?;
-                self.is_user(method).then_some((function, method))
+                let implementation = tcx.impl_of_assoc(function)?;
+                matches!(
+                    tcx.def_kind(implementation),
+                    DefKind::Impl { of_trait: true }
+                )
+                .then(|| (function, self.met_method(function)))
             })
             .collect()
     }
 
     /// Adds to what each call of a trait's method hands it the codecs its default and the impls'
-    /// methods need of what its own type parameters build, and to what each impl's method is
-    /// handed what any call hands: whether anything was added.
-    fn required_codecs(&self, needs: &mut CodecNeeds<'tcx>, meets: &[(DefId, DefId)]) -> bool {
+    /// methods need of what its own type parameters build, to what an impl's record is built with
+    /// those its methods need of what the impl's type parameters build, and to what each impl's
+    /// method is handed what any call hands: whether anything was added.
+    fn required_codecs(
+        &self,
+        needs: &mut CodecNeeds<'tcx>,
+        meets: &[(DefId, Option<DefId>)],
+    ) -> bool {
+        let tcx = self.tcx;
         let mut changed = false;
-        let known: Vec<(DefId, Vec<Ty<'tcx>>)> =
-            needs.iter().map(|(owner, owned)| (*owner, owned.clone())).collect();
+        let known: Vec<(DefId, Vec<Ty<'tcx>>)> = needs
+            .iter()
+            .map(|(owner, owned)| (*owner, owned.clone()))
+            .collect();
         for (owner, owned) in known {
+            if let Some(implementation) = self.trait_impl_of(owner) {
+                let parent = tcx.generics_of(owner).parent_count;
+                for need in owned.iter().filter(|need| below(**need, parent)) {
+                    changed |= add_need(needs, implementation, *need);
+                }
+            }
             let Some(method) = self.met_method(owner) else {
                 continue;
             };
@@ -264,12 +297,25 @@ impl<'tcx> Resolver<'tcx> {
             }
         }
         for (function, method) in meets {
-            let required = needs.get(method).cloned().unwrap_or_default();
+            let required = method
+                .and_then(|method| needs.get(&method).cloned())
+                .unwrap_or_default();
             for need in required {
                 changed |= add_need(needs, *function, self.met_codec(*function, need));
             }
         }
         changed
+    }
+
+    /// The impl of a trait `function` is a method of, where it is one.
+    fn trait_impl_of(&self, function: DefId) -> Option<DefId> {
+        let tcx = self.tcx;
+        let implementation = tcx.impl_of_assoc(function)?;
+        matches!(
+            tcx.def_kind(implementation),
+            DefKind::Impl { of_trait: true }
+        )
+        .then_some(implementation)
     }
 
     /// The method of a trait of a crate that `function` meets: itself where it is a trait's
@@ -302,30 +348,34 @@ impl<'tcx> Resolver<'tcx> {
                 .skip_normalization()
                 .args
                 .iter()
-                .chain(GenericArgs::identity_for_item(tcx, function).iter().skip(parent)),
+                .chain(
+                    GenericArgs::identity_for_item(tcx, function)
+                        .iter()
+                        .skip(parent),
+                ),
         );
         self.codec_at(need, arguments, function)
     }
 
-    /// Whether `owner`, a method of a trait or of an impl of one, needs a codec no call of the
-    /// trait's method can hand it: a standard trait's, whose record is the runtime's, or one of
-    /// what an impl's own type parameters build, which its record would have to be built with.
+    /// Whether `owner`, a method of a trait or of an impl of one, needs a codec nothing can hand
+    /// it: one of what its own type parameters build where a standard trait's method is called
+    /// by the runtime, or one a default needs of the trait's parameters, which no record of an
+    /// impl builds it with, or one built of the parameters of both its impl and its own.
     fn unhanded_codecs(&self, owner: DefId, types: &[Ty<'tcx>]) -> bool {
         let tcx = self.tcx;
-        let through_trait = tcx.trait_of_assoc(owner).is_some()
-            || tcx.impl_of_assoc(owner).is_some_and(|implementation| {
-                matches!(
-                    tcx.def_kind(implementation),
-                    DefKind::Impl { of_trait: true }
-                )
-            });
-        if !through_trait {
+        let implementation = self.trait_impl_of(owner);
+        if tcx.trait_of_assoc(owner).is_none() && implementation.is_none() {
             return false;
         }
-        let Some(method) = self.met_method(owner) else {
-            return true;
-        };
+        let parent = tcx.generics_of(owner).parent_count;
+        let method = self.met_method(owner);
         types.iter().any(|need| {
+            if implementation.is_some() && below(*need, parent) {
+                return false;
+            }
+            let Some(method) = method else {
+                return true;
+            };
             self.requirement_of(
                 owner,
                 LayoutNeed {

@@ -289,6 +289,11 @@ impl<'a> TsCodegen<'_, 'a> {
             arguments.extend(self.member_layouts(implementation.symbol, function.symbol, span));
             arguments.extend(self.forwarded_caller(function, own_caller, span));
             arguments.extend(own_codecs.iter().map(|name| self.js.ident(name)));
+            arguments.extend(
+                self.built_codecs(implementation.symbol)
+                    .iter()
+                    .map(|name| self.js.ident(name)),
+            );
             arguments.extend(self.forwarded_glue(
                 &implementation.generics,
                 &function.generics,

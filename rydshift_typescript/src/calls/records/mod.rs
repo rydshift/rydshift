@@ -162,6 +162,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                 }
                 arguments.extend(self.site_layouts(bound.layouts, span));
+                arguments.extend(self.site_codecs(bound.layouts, span));
                 if let Some(implementation) = self.index.implementation_of(symbol) {
                     arguments.extend(self.glue_arguments(
                         None,

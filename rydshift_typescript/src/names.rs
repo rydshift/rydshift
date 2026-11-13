@@ -115,6 +115,9 @@ pub enum Positional {
     /// A layout each call of a trait's method hands what meets it, by its position among what
     /// the method requires.
     Required,
+    /// A codec each call of a trait's method hands what meets it, which a record's member takes
+    /// beside the codecs its record is built with.
+    RequiredCodec,
     /// The location a `#[track_caller]` function or closure is handed for its caller.
     Caller,
     /// A module's constant of a panic location it hands.
@@ -126,7 +129,7 @@ pub enum Positional {
 }
 
 impl Positional {
-    const ALL: [Self; 12] = [
+    const ALL: [Self; 13] = [
         Self::Dictionary,
         Self::Supertrait,
         Self::Argument,
@@ -135,6 +138,7 @@ impl Positional {
         Self::Layout,
         Self::Codec,
         Self::Required,
+        Self::RequiredCodec,
         Self::Caller,
         Self::PanicSite,
         Self::Associated,
@@ -151,6 +155,7 @@ impl Positional {
             Self::Layout => "layout",
             Self::Codec => "codec",
             Self::Required => "required",
+            Self::RequiredCodec => "requiredCodec",
             Self::Caller => "caller",
             Self::PanicSite => "panicSite",
             Self::Associated => "Associated",

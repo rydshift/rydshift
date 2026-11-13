@@ -210,6 +210,8 @@ impl<'a> TsCodegen<'_, 'a> {
             .collect();
         params.extend(supertrait_params?);
         params.extend(self.bind_layouts(implementation.symbol));
+        // The codecs its methods need of what the impl's type parameters build.
+        params.extend(self.bind_codecs(implementation.symbol));
         params.extend(glue_params);
         let body = vec![
             self.js.let_decl(&record_name, None, Some(value), true),

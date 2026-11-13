@@ -68,7 +68,11 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The codec parameters a member of a record takes for the codecs each call of the trait's
     /// method `method` hands what meets it, each of its type as `written` puts it where the member
     /// is written.
-    pub(crate) fn required_codecs(&self, method: SymbolId, written: &dyn Fn(&Type) -> Type) -> Vec<JsParam<'a>> {
+    pub(crate) fn required_codecs(
+        &self,
+        method: SymbolId,
+        written: &dyn Fn(&Type) -> Type,
+    ) -> Vec<JsParam<'a>> {
         let required = self
             .krate
             .layouts_of(method.krate)
@@ -78,13 +82,24 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .enumerate()
             .map(|(index, ty)| JsParam {
-                name: Positional::Codec.name(index),
+                name: Positional::RequiredCodec.name(index),
                 ty: Some(self.runtime_type_with_arguments(
                     RuntimeType::MessageCodec,
                     vec![self.compile_type(&written(ty))],
                 )),
                 optional: false,
             })
+            .collect()
+    }
+
+    /// The codec parameters a record's factory binds, which its members hand on, by name.
+    pub(crate) fn built_codecs(&self, implementation: SymbolId) -> Vec<String> {
+        let count = self
+            .krate
+            .layouts_of(implementation.krate)
+            .map_or(0, |layouts| layouts.codecs(implementation).len());
+        (0..count)
+            .map(|index| Positional::Codec.name(index))
             .collect()
     }
 
@@ -95,7 +110,11 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// What the call of `site` hands its callee for the codecs it is handed: `Island.codecOf(wire,
     /// hash, eq, ord, partialOrd, build)` of each type the call puts where the callee names one.
-    pub(crate) fn site_codecs(&self, site: Option<LayoutSite>, span: SpanId) -> Vec<JsExpression<'a>> {
+    pub(crate) fn site_codecs(
+        &self,
+        site: Option<LayoutSite>,
+        span: SpanId,
+    ) -> Vec<JsExpression<'a>> {
         let Some(site) = site else {
             return Vec::new();
         };
