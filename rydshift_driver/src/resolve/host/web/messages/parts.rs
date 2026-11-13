@@ -244,11 +244,13 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::SliceIterMut
         | StdType::PanicHookInfo
         // A file is a descriptor in this side's own table of them.
-        | StdType::Fs(FsType::File) => Parts::Place,
+        | StdType::Fs(FsType::File)
+        // A future that has run is the suspended frame of its body, which a generator of this
+        // side's holds and no copy can be made of.
+        | StdType::Future => Parts::Place,
         StdType::SliceIter
         | StdType::OptionIter
         | StdType::Chars
-        | StdType::Future
         | StdType::RangeView
         | StdType::Windows
         | StdType::Chunks
