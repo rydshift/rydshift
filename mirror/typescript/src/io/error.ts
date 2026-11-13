@@ -58,7 +58,7 @@ declare const Deno: { build: { os: string } } | undefined;
 declare const process: { platform: string } | undefined;
 
 /** The table of the platform the program runs on; without one, a browser's, the table of the
- * first platform written, as a code there comes only from \`from_raw_os_error\`. */
+ * first platform written, as a code there comes only from `from_raw_os_error`. */
 function osTable(): OsErrorTable {
 	const platform = typeof Deno !== "undefined" ? Deno.build.os : typeof process !== "undefined" ? process.platform : undefined;
 	const table = (platform === undefined ? undefined : OS_ERRORS[platform]) ?? Object.values(OS_ERRORS)[0];
@@ -66,7 +66,7 @@ function osTable(): OsErrorTable {
 	return table;
 }
 
-/** \`decode_error_kind\` of \`code\` and the text \`strerror_r\` gives it, by the platform's table. */
+/** `decode_error_kind` of `code` and the text `strerror_r` gives it, by the platform's table. */
 function osError(code: number): readonly [ErrorKind, string] {
 	const table = osTable();
 	const entry = table.codes[String(code)];
@@ -76,9 +76,22 @@ function osError(code: number): readonly [ErrorKind, string] {
 	return [kindName, message];
 }
 
-/** \`Error::from_raw_os_error\`. */
+/** `Error::from_raw_os_error`. */
 export function fromRawOsError(code: number): IoError { return new IoError({ tag: "Os", code }); }
-/** \`raw_os_error\`. */
+
+/** The code the host's last failing call gave, which `errno` holds in Rust's process: none, 0,
+ * until one fails. */
+let lastCode = 0;
+
+/** Records `code`, which a call to the host failed with, as `errno` would hold it. */
+export function recordOsError(code: number): undefined {
+	lastCode = code;
+	return undefined;
+}
+
+/** `Error::last_os_error`. */
+export function lastOsError(): IoError { return fromRawOsError(lastCode); }
+/** `raw_os_error`. */
 export function rawOsError(error: IoError): Option<number> {
 	return error.repr.tag === "Os" ? some(error.repr.code) : null;
 }

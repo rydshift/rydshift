@@ -13,6 +13,10 @@ pub enum IoFunction {
     Kind,
     GetRef,
     IntoInner,
+    /// `Error::raw_os_error`, `from_raw_os_error` and `last_os_error`: an operating system's code.
+    RawOsError,
+    FromRawOsError,
+    LastOsError,
     /// `io::stdout` or `io::stderr`: a handle of the stream.
     Stream(IoStream),
     /// `Stdout::lock` or `Stderr::lock`: the stream's reentrant lock, held until it is dropped.
@@ -136,6 +140,9 @@ impl IoFunction {
             | "core::io::error::Error::other"
             | "alloc::io::error::<impl std::io::Error>::other" => Self::Other,
             "core::io::error::Error::kind" => Self::Kind,
+            "core::io::error::Error::raw_os_error" => Self::RawOsError,
+            "core::io::error::Error::from_raw_os_error" => Self::FromRawOsError,
+            "core::io::error::Error::last_os_error" => Self::LastOsError,
             "core::io::error::Error::get_ref" => Self::GetRef,
             "alloc::io::error::into_inner"
             | "alloc::io::error::Error::into_inner"
@@ -314,10 +321,13 @@ impl CopyReader {
     /// How `io::copy::<R, W>` reads, of `reader`, `R`.
     pub fn of(reader: &Type) -> Self {
         match reader {
-            Type::Reference { mutable: false, pointee } if matches!(&**pointee, Type::Slice(element) if byte(element)) => {
-                Self::Slice
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(&**pointee, Type::Slice(element) if byte(element)) => Self::Slice,
+            Type::Std(StdType::VecDeque, elements) if elements.first().is_some_and(byte) => {
+                Self::Deque
             }
-            Type::Std(StdType::VecDeque, elements) if elements.first().is_some_and(byte) => Self::Deque,
             Type::Std(StdType::BufReader, _) => Self::Buffered,
             Type::Unit
             | Type::Never

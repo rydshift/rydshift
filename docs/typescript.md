@@ -312,6 +312,8 @@ environment and no filesystem. `current_dir`, `set_current_dir` and `current_exe
 Rust's `Unsupported` error. An `io::Error` of an operating system's code (`Os`) takes its kind
 and text from a table of the platform's codes, written by `pixi run generate:errors` from
 Rust's own `decode_error_kind` and `strerror_r` on that platform (`io/os-errors.ts`).
+`last_os_error` gives the code the host's last failing call gave, as `errno` holds it: 0 until one
+fails.
 A vector, a deque and a heap keep `RawVec`'s cap beside the array that holds their elements,
 grown as Rust's grows it by the layout of the elements, which the call that makes one hands
 (`vec/capacity.ts`): a push that fills it doubles it, `reserve`, `extend` and `collect` reserve

@@ -139,6 +139,9 @@ impl<'a> TsCodegen<'_, 'a> {
             IoFunction::New => "newError",
             IoFunction::Other => "other",
             IoFunction::Kind => "kind",
+            IoFunction::RawOsError => "rawOsError",
+            IoFunction::FromRawOsError => "fromRawOsError",
+            IoFunction::LastOsError => "lastOsError",
             IoFunction::GetRef => "getRef",
             IoFunction::IntoInner => "intoInner",
             // A handle of a stream, and its lock, are nothing of their own: what makes one is

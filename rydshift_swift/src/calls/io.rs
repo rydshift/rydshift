@@ -18,7 +18,8 @@ use crate::types::{changed_in_place, mutable_reference_is_object};
 
 mod buffered;
 
-const COPY_IMPL: &str = "rydshift: `io::copy` or `io::read_to_string` without its reader's or writer's impl";
+const COPY_IMPL: &str =
+    "rydshift: `io::copy` or `io::read_to_string` without its reader's or writer's impl";
 
 /// What a `&mut` of what a cursor or an adapter holds is: the object itself, or its place.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -40,36 +41,102 @@ impl<'ir> Lowering<'ir, '_> {
         match function {
             IoFunction::New => self.io_error_made("new", true, call, arguments, span, out),
             IoFunction::Other => self.io_error_made("other", false, call, arguments, span, out),
-            IoFunction::Kind => self.runtime_call(Called::Made(Runtime::IoError, "kind"), Panics::Never, arguments, span, out),
-            IoFunction::GetRef => {
-                self.runtime_call(Called::Made(Runtime::IoError, "getRef"), Panics::Never, arguments, span, out)
+            IoFunction::Kind => self.runtime_call(
+                Called::Made(Runtime::IoError, "kind"),
+                Panics::Never,
+                arguments,
+                span,
+                out,
+            ),
+            IoFunction::RawOsError => self.runtime_call(
+                Called::Made(Runtime::IoError, "rawOsError"),
+                Panics::Never,
+                arguments,
+                span,
+                out,
+            ),
+            IoFunction::FromRawOsError => self.runtime_call(
+                Called::Made(Runtime::IoError, "fromRawOsError"),
+                Panics::Never,
+                arguments,
+                span,
+                out,
+            ),
+            IoFunction::LastOsError => self.runtime_call(
+                Called::Made(Runtime::IoError, "lastOsError"),
+                Panics::Never,
+                arguments,
+                span,
+                out,
+            ),
+            IoFunction::GetRef => self.runtime_call(
+                Called::Made(Runtime::IoError, "getRef"),
+                Panics::Never,
+                arguments,
+                span,
+                out,
+            ),
+            IoFunction::IntoInner => self.runtime_call(
+                Called::Made(Runtime::IoError, "intoInner"),
+                Panics::Never,
+                arguments,
+                span,
+                out,
+            ),
+            IoFunction::Stream(IoStream::Out) => {
+                self.stream_call("stdout", Panics::Never, arguments, out)
             }
-            IoFunction::IntoInner => {
-                self.runtime_call(Called::Made(Runtime::IoError, "intoInner"), Panics::Never, arguments, span, out)
-            }
-            IoFunction::Stream(IoStream::Out) => self.stream_call("stdout", Panics::Never, arguments, out),
             IoFunction::Stdin => self.stream_call("stdin", Panics::Never, arguments, out),
             IoFunction::StdinLock => self.stream_call("lockStdin", Panics::Never, arguments, out),
-            IoFunction::StdinReadLine => self.stream_call("stdinReadLine", Panics::May, arguments, out),
+            IoFunction::StdinReadLine => {
+                self.stream_call("stdinReadLine", Panics::May, arguments, out)
+            }
             IoFunction::StdinLines => self.stream_call("stdinLines", Panics::Never, arguments, out),
-            IoFunction::Stream(IoStream::Err) => self.stream_call("stderr", Panics::Never, arguments, out),
-            IoFunction::Lock(IoStream::Out) => self.stream_call("lockStdout", Panics::Never, arguments, out),
-            IoFunction::Lock(IoStream::Err) => self.stream_call("lockStderr", Panics::Never, arguments, out),
+            IoFunction::Stream(IoStream::Err) => {
+                self.stream_call("stderr", Panics::Never, arguments, out)
+            }
+            IoFunction::Lock(IoStream::Out) => {
+                self.stream_call("lockStdout", Panics::Never, arguments, out)
+            }
+            IoFunction::Lock(IoStream::Err) => {
+                self.stream_call("lockStderr", Panics::Never, arguments, out)
+            }
             IoFunction::Write(stream, method) => {
                 let (member, panics) = stream_write(stream, method);
                 self.stream_call(member, panics, arguments, out)
             }
             IoFunction::CursorNew => self.constructed(reading(Reading::Cursor), arguments, out),
-            IoFunction::CursorPosition | IoFunction::TakePosition => {
-                self.runtime_call(Called::Method("position"), Panics::Never, arguments, span, out)
-            }
-            IoFunction::CursorSetPosition => self.runtime_call(Called::Method("setPosition"), Panics::Never, arguments, span, out),
-            IoFunction::CursorGetRef | IoFunction::TakeGetRef | IoFunction::ChainGetRef => {
-                self.runtime_call(Called::Method("getRef"), Panics::Never, arguments, span, out)
-            }
-            IoFunction::CursorIntoInner | IoFunction::TakeIntoInner | IoFunction::ChainIntoInner => {
-                self.runtime_call(Called::Method("intoInner"), Panics::Never, arguments, span, out)
-            }
+            IoFunction::CursorPosition | IoFunction::TakePosition => self.runtime_call(
+                Called::Method("position"),
+                Panics::Never,
+                arguments,
+                span,
+                out,
+            ),
+            IoFunction::CursorSetPosition => self.runtime_call(
+                Called::Method("setPosition"),
+                Panics::Never,
+                arguments,
+                span,
+                out,
+            ),
+            IoFunction::CursorGetRef | IoFunction::TakeGetRef | IoFunction::ChainGetRef => self
+                .runtime_call(
+                    Called::Method("getRef"),
+                    Panics::Never,
+                    arguments,
+                    span,
+                    out,
+                ),
+            IoFunction::CursorIntoInner
+            | IoFunction::TakeIntoInner
+            | IoFunction::ChainIntoInner => self.runtime_call(
+                Called::Method("intoInner"),
+                Panics::Never,
+                arguments,
+                span,
+                out,
+            ),
             IoFunction::CursorGetMut => {
                 let member = match lent_held(arguments, StdType::Cursor, 0) {
                     Lent::Object => "getRef",
@@ -98,7 +165,13 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // A `Take`'s limit is the field it keeps.
             IoFunction::TakeLimit => Some(self.one(arguments, span, out)?.member("limit")),
-            IoFunction::TakeSetLimit => self.runtime_call(Called::Method("setLimit"), Panics::Never, arguments, span, out),
+            IoFunction::TakeSetLimit => self.runtime_call(
+                Called::Method("setLimit"),
+                Panics::Never,
+                arguments,
+                span,
+                out,
+            ),
             IoFunction::Empty => Some(reading(Reading::IoEmpty).call(Vec::new())),
             IoFunction::Sink => Some(reading(Reading::IoSink).call(Vec::new())),
             IoFunction::Repeat => self.constructed(reading(Reading::IoRepeat), arguments, out),
@@ -110,11 +183,16 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(
                     reading(Reading::IoReads)
                         .member("readToString")
-                        .call(vec![reader, self.io_witness(call, StdTrait::IoRead, COPY_IMPL, span)?])
+                        .call(vec![
+                            reader,
+                            self.io_witness(call, StdTrait::IoRead, COPY_IMPL, span)?,
+                        ])
                         .tried(),
                 )
             }
-            IoFunction::Buffered(buffered) => self.buffered_call(buffered, call, arguments, span, out),
+            IoFunction::Buffered(buffered) => {
+                self.buffered_call(buffered, call, arguments, span, out)
+            }
             // A buffer of vectored io is the slice of bytes it views, moved through its place.
             IoFunction::Slices(slices) => {
                 let member = match slices {
@@ -127,7 +205,13 @@ impl<'ir> Lowering<'ir, '_> {
                     IoSliceFunction::AdvanceSlices => "advanceSlices",
                     IoSliceFunction::MutAdvanceSlices => "advanceSlicesMut",
                 };
-                self.runtime_call(Called::Made(Runtime::Reading(Reading::IoSlices), member), Panics::May, arguments, span, out)
+                self.runtime_call(
+                    Called::Made(Runtime::Reading(Reading::IoSlices), member),
+                    Panics::May,
+                    arguments,
+                    span,
+                    out,
+                )
             }
         }
     }
@@ -188,7 +272,13 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// The witness of the impl of `trait_id` among what `call` is handed, as a value, or the error
     /// `missing`.
-    fn io_witness(&self, call: &Call, trait_id: StdTrait, missing: &str, span: SpanId) -> Option<SwiftExpression> {
+    fn io_witness(
+        &self,
+        call: &Call,
+        trait_id: StdTrait,
+        missing: &str,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
         let Some(proof) = call
             .proofs
             .iter()
@@ -221,13 +311,23 @@ impl<'ir> Lowering<'ir, '_> {
             if let Type::Reference { pointee, .. } = &operand.ty
                 && changed_in_place(pointee)
             {
-                Runtime::MutRef.value().member("of").call(vec![value.clone()])
+                Runtime::MutRef
+                    .value()
+                    .member("of")
+                    .call(vec![value.clone()])
             } else {
                 value.clone()
             }
         };
-        let (Type::Reference { pointee: read_type, .. }, Type::Reference { pointee: write_type, .. }) =
-            (&reader_operand.ty, &writer_operand.ty)
+        let (
+            Type::Reference {
+                pointee: read_type, ..
+            },
+            Type::Reference {
+                pointee: write_type,
+                ..
+            },
+        ) = (&reader_operand.ty, &writer_operand.ty)
         else {
             self.module.error(
                 span,
@@ -236,8 +336,10 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let reads = Runtime::Reading(Reading::IoReads).value();
-        let read_witness = |lowering: &Self| lowering.io_witness(call, StdTrait::IoRead, COPY_IMPL, span);
-        let write_witness = |lowering: &Self| lowering.io_witness(call, StdTrait::IoWrite, COPY_IMPL, span);
+        let read_witness =
+            |lowering: &Self| lowering.io_witness(call, StdTrait::IoRead, COPY_IMPL, span);
+        let write_witness =
+            |lowering: &Self| lowering.io_witness(call, StdTrait::IoWrite, COPY_IMPL, span);
         // A reader held in memory copies itself; a `BufReader` decides as it copies, by the
         // writer's priority; any other reader is copied by the writer.
         let copied = match (CopyReader::of(read_type), CopyWriter::of(write_type)) {
@@ -257,13 +359,15 @@ impl<'ir> Lowering<'ir, '_> {
                     .iter()
                     .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::IoRead))
                     .and_then(|proof| {
-                        proof
-                            .nested
-                            .iter()
-                            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::IoRead))
+                        proof.nested.iter().find(|nested| {
+                            nested.trait_ref.trait_id == TraitId::Std(StdTrait::IoRead)
+                        })
                     })
                 else {
-                    self.module.error(span, "rydshift: `io::copy` from a `BufReader` without its reader's `Read`");
+                    self.module.error(
+                        span,
+                        "rydshift: `io::copy` from a `BufReader` without its reader's `Read`",
+                    );
                     return None;
                 };
                 let inner = SwiftExpression::Metatype(self.module.witness_type(inner, span)?);
@@ -304,11 +408,13 @@ impl<'ir> Lowering<'ir, '_> {
                 read_witness(self)?,
                 writer.clone(),
             ]),
-            (CopyReader::Unbuffered, CopyWriter::Buffered) => reads.member("copyToBufWriter").call(vec![
-                place(reader, reader_operand),
-                read_witness(self)?,
-                writer.clone(),
-            ]),
+            (CopyReader::Unbuffered, CopyWriter::Buffered) => {
+                reads.member("copyToBufWriter").call(vec![
+                    place(reader, reader_operand),
+                    read_witness(self)?,
+                    writer.clone(),
+                ])
+            }
         };
         Some(copied.tried())
     }
@@ -328,7 +434,9 @@ const fn stream_write(stream: IoStream, method: IoWriteMethod) -> (&'static str,
         (IoStream::Err, IoWriteMethod::Flush) => ("stderrFlush", Panics::Never),
         (IoStream::Out, IoWriteMethod::WriteVectored) => ("stdoutWriteVectored", Panics::May),
         (IoStream::Err, IoWriteMethod::WriteVectored) => ("stderrWriteVectored", Panics::Never),
-        (IoStream::Out | IoStream::Err, IoWriteMethod::IsWriteVectored) => ("streamIsWriteVectored", Panics::Never),
+        (IoStream::Out | IoStream::Err, IoWriteMethod::IsWriteVectored) => {
+            ("streamIsWriteVectored", Panics::Never)
+        }
         (IoStream::Out, IoWriteMethod::WriteAllVectored) => ("stdoutWriteAllVectored", Panics::May),
         (IoStream::Err, IoWriteMethod::WriteAllVectored) => ("stderrWriteAllVectored", Panics::May),
     }

@@ -37,6 +37,22 @@ public struct IoError: @unchecked Sendable {
         IoError(repr: .kind(kind))
     }
 
+    /// `Error::from_raw_os_error`.
+    public static func fromRawOsError(_ code: Int32) -> IoError {
+        IoError(code: code)
+    }
+
+    /// `Error::last_os_error`: the code `errno` holds.
+    public static func lastOsError() -> IoError {
+        IoError(code: errno)
+    }
+
+    /// `raw_os_error`.
+    public static func rawOsError(_ error: IoError) -> Int32? {
+        if case .os(let code) = error.repr { return code }
+        return nil
+    }
+
     public static func new(_ kind: Swift.String, _ error: Box<DynError>) -> IoError {
         IoError(repr: .custom(kind: kind, error: error))
     }

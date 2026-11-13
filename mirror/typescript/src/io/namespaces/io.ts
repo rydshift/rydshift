@@ -2,7 +2,8 @@
 export { abort, exit } from "../io.ts";
 export { eprint, print, StderrWrite, StdoutWrite } from "../streams.ts";
 export {
-	Debug, Display, Error, ErrorKindDebug, ErrorKindDisplay, fromKind, getRef, intoInner, kind, newError, other, source,
+	Debug, Display, Error, ErrorKindDebug, ErrorKindDisplay, fromKind, fromRawOsError, getRef, intoInner, kind, lastOsError,
+	newError, other, rawOsError, source,
 } from "../error.ts";
 export {
 	CursorSliceWrite, CursorVecWrite, defaultWriteAll, defaultWriteFmt, SinkWrite, SliceWrite, VecDequeWrite, VecWrite,

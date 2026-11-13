@@ -2,7 +2,7 @@
 // arguments, environment and working directory; in a browser, which runs no process, those of a
 // Unix process started with no arguments, an empty environment and no filesystem.
 
-import { fromRawOsError, IoError } from "../io/error.ts";
+import { fromRawOsError, IoError, recordOsError } from "../io/error.ts";
 import { ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";
 
@@ -40,7 +40,9 @@ export function unsupported(): IoError {
 export function hostError(error: unknown): IoError {
 	const number = typeof error === "object" && error !== null && "errno" in error ? error.errno : undefined;
 	if (typeof number !== "number") throw error;
-	return fromRawOsError(Math.abs(number));
+	const code = Math.abs(number);
+	recordOsError(code);
+	return fromRawOsError(code);
 }
 
 /** `call`, which reaches the host, as an `io::Result`. */
