@@ -1,6 +1,7 @@
-//! A trait object a worker's message can hold: its place registers, under a key its vtables
-//! carry, the codec of the value it is made of and what makes its vtable, which the module runs
-//! before anything of it does.
+//! What a worker's message can hold that is made at a place: a trait object, whose place
+//! registers, under a key its vtables carry, the codec of the value it is made of and what makes
+//! its vtable; and a closure made a function pointer, which the module hoists and registers. The
+//! module runs each registration before anything of it does.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::coercion::ObjectCopy;
@@ -10,7 +11,40 @@ use super::super::super::TsCodegen;
 use super::super::super::runtime::island::IslandMember;
 use super::MadeObject;
 
+/// The key of what is made at `span`, the same on every side.
+fn place_key(span: SpanId) -> String {
+    format!("{}:{}", span.krate.0, span.index)
+}
+
 impl<'a> TsCodegen<'_, 'a> {
+    /// `closure`, made a function pointer at `span` in code of no type parameters, as the
+    /// module's constant, registered under its place's key the first time.
+    pub(super) fn hoisted_pointer(
+        &self,
+        closure: JsExpression<'a>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let key = place_key(span);
+        let known = self
+            .hoisted_pointers
+            .borrow()
+            .iter()
+            .find(|(hoisted, _)| *hoisted == key)
+            .map(|(_, name)| name.clone());
+        if let Some(name) = known {
+            return self.js.ident(&name);
+        }
+        let name = self.names.borrow_mut().fresh("pointed");
+        let mut registrations = self.object_registrations.borrow_mut();
+        registrations.push(self.js.let_decl(&name, None, Some(closure), true));
+        registrations.push(self.js.expr_stmt(self.js.call(
+            self.island_member(IslandMember::RegisterValue),
+            [self.js.string(&key), self.js.ident(&name)],
+        )));
+        self.hoisted_pointers.borrow_mut().push((key, name.clone()));
+        self.js.ident(&name)
+    }
+
     /// The key `made`, an object made at `span`, is copied by, registered the first time.
     pub(super) fn object_copy_key(
         &self,
@@ -18,7 +52,7 @@ impl<'a> TsCodegen<'_, 'a> {
         copy: &ObjectCopy,
         span: SpanId,
     ) -> String {
-        let key = format!("{}:{}", span.krate.0, span.index);
+        let key = place_key(span);
         if self.registered_objects.borrow().contains(&key) {
             return key;
         }

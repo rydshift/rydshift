@@ -10,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::host::functions::plain_function;
 use super::super::host::worker::spawned;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{DynDrop, DynField, DynMade};
@@ -109,6 +110,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     "rydshift: a worker's module is written of the function it runs where it becomes a function value, and this is an instance the type parameters around it choose",
                 ),
             };
+        }
+        // A closure made a function pointer in code of no type parameters is the module's
+        // constant, which it registers, so that a worker's message can name it.
+        if let CoercionKind::ClosureFunctionPointer { .. } = kind
+            && self
+                .item
+                .get()
+                .is_some_and(|item| plain_function(self.index, item))
+        {
+            return self.hoisted_pointer(value, expression.span);
         }
         if matches!(
             (&operand.ty, &expression.ty),

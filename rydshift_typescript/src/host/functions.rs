@@ -11,9 +11,12 @@ use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::Module;
 use rydshift_ir::backend::Items;
 use rydshift_ir::call::{Call, CallItem};
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::host::web::workers::WorkerFunction;
 use rydshift_ir::item::{ConstantKind, Item};
 use rydshift_ir::references::{References, item_symbols};
 use rydshift_ir::symbol::{CallerLocation, SymbolId};
+use rydshift_ir::types::Type;
 
 use super::super::index::CrateIndex;
 use super::super::paths::module_file;
@@ -25,36 +28,57 @@ use super::super::{CrateContext, TsCodegen};
 struct FunctionValues<'index, 'ir> {
     index: &'index CrateIndex<'ir>,
     found: Vec<SymbolId>,
-    /// Whether a value is made a trait object a worker's message can copy.
-    objects: bool,
+    /// Whether a value is made a trait object a worker's message can copy, or a closure a
+    /// function pointer the module hoists and registers.
+    registers: bool,
+    /// Whether the function the walk is in has no type parameters, its own or its impl's.
+    plain_function: bool,
 }
 
 impl References for FunctionValues<'_, '_> {
     fn symbol(&mut self, _symbol: SymbolId) {}
 
     fn object_copied(&mut self) {
-        self.objects = true;
+        self.registers = true;
+    }
+
+    fn function(&mut self, symbol: SymbolId) {
+        self.plain_function = plain_function(self.index, symbol);
+    }
+
+    fn reified(&mut self, operand: &Expression, _pointer: &Type, _worker: Option<&WorkerFunction>) {
+        if matches!(operand.kind, ExpressionKind::Closure { .. }) && self.plain_function {
+            self.registers = true;
+        }
     }
 
     fn function_value(&mut self, call: &Call) {
         let CallItem::Function(symbol) = call.item else {
             return;
         };
-        let generic = self.index.function(symbol).is_none_or(|declaration| {
-            !declaration.function.generics.params.is_empty()
-                || declaration
-                    .parent_generics
-                    .is_some_and(|generics| !generics.params.is_empty())
-        });
-        if generic || call.caller == Some(CallerLocation::Handed) || self.found.contains(&symbol) {
+        if !plain_function(self.index, symbol)
+            || call.caller == Some(CallerLocation::Handed)
+            || self.found.contains(&symbol)
+        {
             return;
         }
         self.found.push(symbol);
     }
 }
 
+/// Whether `symbol` is a function of no type parameters, its own or its impl's or trait's.
+pub(crate) fn plain_function(index: &CrateIndex<'_>, symbol: SymbolId) -> bool {
+    index.function(symbol).is_some_and(|declaration| {
+        declaration.function.generics.params.is_empty()
+            && declaration
+                .parent_generics
+                .is_none_or(|generics| generics.params.is_empty())
+    })
+}
+
 /// The functions `module` makes values of, of the items `items` generates, which it registers,
-/// and whether it makes a trait object a worker's message can copy, which it registers too.
+/// and whether it makes a trait object a worker's message can copy, or hoists a closure made a
+/// function pointer, which it registers too.
 fn function_values(
     index: &CrateIndex<'_>,
     items: &Items,
@@ -63,15 +87,18 @@ fn function_values(
     let mut values = FunctionValues {
         index,
         found: Vec::new(),
-        objects: false,
+        registers: false,
+        plain_function: false,
     };
     for item in &module.items {
         if items.includes(item.symbol()) {
+            // What is walked outside a function is never hoisted.
+            values.plain_function = false;
             item_symbols(item, &mut values);
         }
     }
     values.found.sort();
-    (values.found, values.objects)
+    (values.found, values.registers)
 }
 
 /// The thread-locals `module` declares, of the items `items` generates, which it registers.

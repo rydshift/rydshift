@@ -87,6 +87,7 @@ pub fn ask(
     ])));
     worker.post(&Job::Echo("hello".to_string()));
     worker.post(&Job::Apply(doubled, 21));
+    worker.post(&Job::Apply(|value| value.saturating_add(1), 41));
     Ok((worker, listener))
 }
 
