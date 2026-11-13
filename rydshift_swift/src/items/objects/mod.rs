@@ -38,6 +38,12 @@ use crate::swift::Type as SwiftType;
 /// The impl of a trait for a trait object of it, declared in the object's struct.
 const WITNESS: &str = "Witness";
 
+/// The name of the witness of the supertrait whose path is `path`, for the object of a trait it
+/// is a supertrait of, in that object's namespace.
+fn supertrait_witness_name(path: &[String]) -> String {
+    format!("{WITNESS}_{}", path.join("_"))
+}
+
 impl<'ir> SwiftCodegen<'ir> {
     /// The namespace of the conformers of a trait object of `symbol`, and its name.
     fn object_name(&self, symbol: SymbolId, span: Option<SpanId>) -> Option<(Vec<String>, String)> {
@@ -168,6 +174,27 @@ impl<'ir> SwiftCodegen<'ir> {
             return None;
         };
         match (proof.trait_ref.trait_id, object.trait_id) {
+            // A supertrait's is the witness of it the object's namespace declares.
+            (TraitId::User(symbol), TraitId::User(owner)) if !supertraits.is_empty() => {
+                let shape = self.object_shape_at(owner, Some(span))?;
+                if !shape.complete {
+                    return self.unsupported(
+                        Some(span),
+                        "the impl of a supertrait for a trait object whose vtable does not hold all of it",
+                    );
+                }
+                let Some(path) = self.context.index.path(self.context.krate, symbol) else {
+                    self.error(
+                        span,
+                        "rydshift: a supertrait the Swift back end cannot name",
+                    );
+                    return None;
+                };
+                Some(self.object_namespace_type(owner, Some(span))?.member(
+                    &supertrait_witness_name(&path),
+                    self.object_witness_arguments(&shape, object, span)?,
+                ))
+            }
             (TraitId::User(symbol), TraitId::User(_) | TraitId::Std(_)) => {
                 let shape = self.object_shape_at(symbol, Some(span))?;
                 if !supertraits.is_empty() || !shape.complete {
@@ -203,18 +230,35 @@ impl<'ir> SwiftCodegen<'ir> {
             (TraitId::Std(StdTrait::IoRead), TraitId::Std(StdTrait::IoRead))
                 if supertraits.is_empty() =>
             {
-                Some(Runtime::Reading(Reading::DynIoRead).ty(Vec::new()).member("Read", Vec::new()))
+                Some(
+                    Runtime::Reading(Reading::DynIoRead)
+                        .ty(Vec::new())
+                        .member("Read", Vec::new()),
+                )
             }
-            (TraitId::Std(StdTrait::IoRead | StdTrait::BufRead), TraitId::Std(StdTrait::BufRead)) => {
+            (
+                TraitId::Std(StdTrait::IoRead | StdTrait::BufRead),
+                TraitId::Std(StdTrait::BufRead),
+            ) => {
                 let member = if proof.trait_ref.trait_id == TraitId::Std(StdTrait::IoRead) {
                     "Read"
                 } else {
                     "BufRead"
                 };
-                Some(Runtime::Reading(Reading::DynBufRead).ty(Vec::new()).member(member, Vec::new()))
+                Some(
+                    Runtime::Reading(Reading::DynBufRead)
+                        .ty(Vec::new())
+                        .member(member, Vec::new()),
+                )
             }
-            (TraitId::Std(StdTrait::Seek), TraitId::Std(StdTrait::Seek)) if supertraits.is_empty() => {
-                Some(Runtime::Reading(Reading::DynSeek).ty(Vec::new()).member("Seek", Vec::new()))
+            (TraitId::Std(StdTrait::Seek), TraitId::Std(StdTrait::Seek))
+                if supertraits.is_empty() =>
+            {
+                Some(
+                    Runtime::Reading(Reading::DynSeek)
+                        .ty(Vec::new())
+                        .member("Seek", Vec::new()),
+                )
             }
             // A view's object views through the concrete type's witness, and a `dyn BorrowMut`
             // borrows as its `Borrow` supertrait too; a `dyn ToString` writes through its own.
@@ -231,16 +275,26 @@ impl<'ir> SwiftCodegen<'ir> {
                 TraitId::Std(StdTrait::View(ViewTrait::Borrow)),
                 TraitId::Std(StdTrait::View(ViewTrait::BorrowMut)),
             ) => Some(
-                self.standard_object_type(Standard::View(ViewTrait::BorrowMut), object, Some(span))?
-                    .member(view_witness(ViewTrait::Borrow), Vec::new()),
+                self.standard_object_type(
+                    Standard::View(ViewTrait::BorrowMut),
+                    object,
+                    Some(span),
+                )?
+                .member(view_witness(ViewTrait::Borrow), Vec::new()),
             ),
             (TraitId::Std(StdTrait::ToString), TraitId::Std(StdTrait::ToString))
                 if supertraits.is_empty() =>
             {
-                Some(Runtime::DynToString.ty(Vec::new()).member("ToString", Vec::new()))
+                Some(
+                    Runtime::DynToString
+                        .ty(Vec::new())
+                        .member("ToString", Vec::new()),
+                )
             }
             // A compound assignment's object assigns through its own witness of its operator.
-            (TraitId::Std(StdTrait::Assign(op)), TraitId::Std(StdTrait::Assign(owner))) if op == owner => {
+            (TraitId::Std(StdTrait::Assign(op)), TraitId::Std(StdTrait::Assign(owner)))
+                if op == owner =>
+            {
                 let Some(name) = crate::witnesses::operators::assign_name(op) else {
                     self.error(span, "rydshift: a compound assignment's object of an operator that assigns nothing");
                     return None;

@@ -222,7 +222,11 @@ an existential of the `Object_<Trait>` protocol beside its witness protocol
 conformers, which hold the value and its drop glue and call the impl witness directly, without
 a closure per method; a boxed function pointer uses the same conformer. The object protocol refines each crate supertrait's object protocol, so
 Swift performs an upcast itself; its requirements include formatting and `Any` where those are
-direct or transitive supertraits. An object of one of the standard library's traits is the runtime's (`DynDebug`, `DynDisplay`, the other six formatting objects, `DynError`, `DynHasher`, `DynAuto`,
+direct or transitive supertraits. `Dyn_<Trait>` also declares a `Witness_<path>` of each crate
+supertrait, direct or transitive. Each conforms to the supertrait's protocol with the object as
+its `Value`, and calls the supertrait's methods on the object as the object protocol inherits
+them. Generic code bound by a supertrait is handed that witness
+(`items/objects/declaration/supertraits.rs`). An object of one of the standard library's traits is the runtime's (`DynDebug`, `DynDisplay`, the other six formatting objects, `DynError`, `DynHasher`, `DynAuto`,
 `items/objects/standard.rs`, a `dyn Any` the runtime's `DynAny`, which an `Any` supertrait is
 held as and downcasts by the identity of its type (rustc's `TypeId` hash, a caseless enum of the
 module per type, `witnesses/names.rs`; `&'static str`'s and `String`'s, the payloads the runtime

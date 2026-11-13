@@ -330,6 +330,7 @@ impl<'ir> SwiftCodegen<'ir> {
         // What a method names of the associated types is the object's: no `Self` is left in it.
         let opened = opened_object(symbol, &associated, |_, _| Type::Unit);
         let mut supertraits = Vec::new();
+        let mut witnessed_supertraits = Vec::new();
         let mut formats = Vec::new();
         for supertrait in &trait_item.supertraits {
             if !self.witnessed(supertrait) {
@@ -415,6 +416,9 @@ impl<'ir> SwiftCodegen<'ir> {
                     "rydshift: a supertrait of a trait object's trait that is not one of its bounds",
                 ));
             };
+            if inherited_shape.complete {
+                witnessed_supertraits.push(supertrait.clone());
+            }
             supertraits.push(ObjectSupertrait {
                 inherited: Inherited::User(inherited),
                 witness: crate::witnesses::associated::bound_member(index),
@@ -433,8 +437,9 @@ impl<'ir> SwiftCodegen<'ir> {
                     !self.witnessed(bound) && self.direct_protocol(bound.trait_id).is_none()
                 })
             });
-        // A formatting supertrait the vtable holds is the object's own witness of it, which the
-        // object's witness names as its bound.
+        // A formatting supertrait the vtable holds is the object's own witness of it, and a
+        // complete supertrait of the crate's the object's witness of that, which the object's
+        // witness names as its bound.
         let complete = associated_complete
             && trait_item
                 .generics
@@ -444,6 +449,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 .all(|(position, bound)| {
                     Some(position) == own
                         || formatted_bound(bound, &formats).is_some()
+                        || witnessed_supertraits.contains(bound)
                         || (!self.witnessed(bound)
                             && self.direct_protocol(bound.trait_id).is_none())
                 });
@@ -475,5 +481,4 @@ impl<'ir> SwiftCodegen<'ir> {
             complete,
         })
     }
-
 }

@@ -3,6 +3,7 @@
 mod formatting;
 mod iterator;
 mod members;
+mod supertraits;
 mod support;
 mod witness;
 
@@ -150,6 +151,7 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         if shape.complete {
             namespace_members.push(self.object_witness_declaration(shape, span)?);
+            namespace_members.extend(self.supertrait_witnesses(shape, place)?);
         }
         for formatted in &shape.formats {
             namespace_members.push(format_witness(*formatted, &object, shape));

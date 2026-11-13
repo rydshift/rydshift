@@ -5,7 +5,7 @@ use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::item::{CallerKind, RequirementCaller};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{TraitObject, Type};
 
 use super::{object_method_name, param};
 use crate::SwiftCodegen;
@@ -14,7 +14,10 @@ use crate::drops::glues::{VALUE, drops_self};
 use crate::generics::own_bound;
 use crate::items::inout::requirement_place;
 use crate::items::objects::WITNESS;
-use crate::items::objects::shape::{ObjectShape, Receiver, fixing, formatted_bound, opened_object};
+use crate::items::objects::shape::{
+    Inherited, ObjectShape, Receiver, fixing, formatted_bound, opened_object,
+};
+use crate::items::objects::supertrait_witness_name;
 use crate::items::shims::requirement_shim;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
@@ -23,53 +26,125 @@ use crate::swift::{
 };
 use crate::witnesses::associated::bound_member;
 
+/// A trait the witness conforms to for an object, and that trait's object at the types the
+/// object fixes: the object's own trait, or one of its supertraits.
+pub(super) struct Conformed<'shape, 'ir> {
+    pub(super) shape: &'shape ObjectShape<'ir>,
+    pub(super) object: TraitObject,
+    pub(super) name: String,
+}
+
 impl<'ir> SwiftCodegen<'ir> {
+    /// The object's witness of its own trait, generic over the types its vtable leaves open.
     pub(super) fn object_witness_declaration(
         &self,
         shape: &ObjectShape<'ir>,
+        span: Option<SpanId>,
+    ) -> Option<Declaration> {
+        let conformed = Conformed {
+            shape,
+            object: owner_opened(shape),
+            name: WITNESS.to_owned(),
+        };
+        self.conformed_witness(shape, &conformed, span)
+    }
+
+    /// The witness of `conformed`'s trait for the object of `owner`'s trait: `Value` is the
+    /// object, which a supertrait's methods are called on as they are on its own, and the
+    /// witness takes the generics of the object's own witness.
+    pub(super) fn conformed_witness(
+        &self,
+        owner: &ObjectShape<'ir>,
+        conformed: &Conformed<'_, 'ir>,
         span: Option<SpanId>,
     ) -> Option<Declaration> {
         let Some(place) = span else {
             self.error_unplaced("rydshift: a trait with no place in the source");
             return None;
         };
+        let shape = conformed.shape;
         let protocol = self.witness_protocol(TraitId::User(shape.symbol), place)?;
-        let opened = opened_object(shape.symbol, &shape.associated, |index, _| {
-            Type::Parameter(GenericParamId {
-                index: 0,
-                name: associated_generic_usize(index),
-                is_self: false,
-            })
-        });
+        let opened = owner_opened(owner);
         let object = self.object_type_of(&opened, span)?;
         let dynamic = Type::TraitObject(Box::new(opened.clone()));
         let trait_name = self.symbol_name(shape.symbol)?;
+        let own = shape.symbol == owner.symbol;
         let mut members = vec![Declaration::TypeAlias {
             name: VALUE.to_owned(),
             ty: object,
         }];
         for (index, associated) in shape.associated.iter().enumerate() {
+            if own {
+                members.push(Declaration::TypeAlias {
+                    name: associated.name.clone(),
+                    ty: SwiftType::named(&associated_generic_usize(index), &[]),
+                });
+                if associated.needs_drop {
+                    members.push(associated_drop_implementation(
+                        &associated.name,
+                        SwiftType::named(&associated_drop_generic(index), &[]),
+                    ));
+                }
+                continue;
+            }
+            // A supertrait's type is what the object fixes it at, dropped by the glue of that.
+            let Some(fixed) = associated.fixed(&conformed.object) else {
+                self.error(
+                    place,
+                    "rydshift: a supertrait of a trait object leaves a type open",
+                );
+                return None;
+            };
             members.push(Declaration::TypeAlias {
                 name: associated.name.clone(),
-                ty: SwiftType::named(&associated_generic_usize(index), &[]),
+                ty: self.swift_type(fixed, span)?,
             });
             if associated.needs_drop {
-                members.push(associated_drop_implementation(
-                    &associated.name,
-                    &associated_drop_generic(index),
-                ));
+                let glue = match owner_associated(owner, fixed) {
+                    Some(index) => SwiftType::named(&associated_drop_generic(index), &[]),
+                    None => self.drop_glue_type(fixed, place)?,
+                };
+                members.push(associated_drop_implementation(&associated.name, glue));
             }
         }
-        // Each formatting supertrait is the object's own witness of it.
+        // Each formatting supertrait is the object's own witness of it, and each supertrait of
+        // the crate's the object's witness of that.
         let trait_item = self.context.index.trait_item(shape.symbol)?;
+        let associated_arguments = || {
+            (0..owner.associated.len())
+                .map(|index| SwiftType::named(&associated_generic_usize(index), &[]))
+                .collect::<Vec<_>>()
+        };
         for (position, bound) in trait_item.generics.bounds.iter().enumerate() {
             if let Some(formatted) = formatted_bound(bound, &shape.formats) {
                 members.push(Declaration::TypeAlias {
                     name: bound_member(position),
                     ty: SwiftType::Named {
                         path: vec![formatted.witness().to_owned()],
-                        arguments: (0..shape.associated.len())
-                            .map(|index| SwiftType::named(&associated_generic_usize(index), &[]))
+                        arguments: associated_arguments(),
+                    },
+                });
+            } else if let Some(supertrait) = shape
+                .supertraits
+                .iter()
+                .find(|supertrait| supertrait.trait_ref == *bound)
+                && let Inherited::User(symbol) = supertrait.inherited
+            {
+                let Some(path) = self.context.index.path(self.context.krate, symbol) else {
+                    self.error(
+                        place,
+                        "rydshift: a supertrait the Swift back end cannot name",
+                    );
+                    return None;
+                };
+                let (generics, _) = witness_generics(owner);
+                members.push(Declaration::TypeAlias {
+                    name: bound_member(position),
+                    ty: SwiftType::Named {
+                        path: vec![supertrait_witness_name(&path)],
+                        arguments: generics
+                            .iter()
+                            .map(|generic| SwiftType::named(&generic.name, &[]))
                             .collect(),
                     },
                 });
@@ -117,7 +192,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     passed.unwrap_or(ty),
                     shape.symbol,
                     &shape.associated,
-                    &opened,
+                    &conformed.object,
                 );
                 let mut parameter = param(
                     &name,
@@ -151,7 +226,7 @@ impl<'ir> SwiftCodegen<'ir> {
                         &method.method.output,
                         shape.symbol,
                         &shape.associated,
-                        &opened,
+                        &conformed.object,
                     ),
                     span,
                 )?,
@@ -169,9 +244,8 @@ impl<'ir> SwiftCodegen<'ir> {
             )?);
             members.push(declared);
         }
-        let trait_item = self.context.index.trait_item(shape.symbol)?;
-        let own = own_bound(trait_item)?;
-        let omitted = self.trait_scoped(trait_item, own, || {
+        let own_bound = own_bound(trait_item)?;
+        let omitted = self.trait_scoped(trait_item, own_bound, || {
             shape
                 .omitted_methods
                 .iter()
@@ -179,17 +253,12 @@ impl<'ir> SwiftCodegen<'ir> {
                 .collect::<Option<Vec<_>>>()
         })?;
         members.extend(omitted.into_iter().flatten());
-        if self
-            .context
-            .index
-            .trait_item(shape.symbol)
-            .is_some_and(drops_self)
-        {
+        if drops_self(trait_item) {
             members.push(self.associated_drop_function(VALUE, &dynamic, place)?);
         }
-        let (generics, requirements) = witness_generics(shape);
+        let (generics, requirements) = witness_generics(owner);
         Some(Declaration::Witness {
-            name: WITNESS.to_owned(),
+            name: conformed.name.clone(),
             generics,
             conforms: vec![protocol],
             requirements,
@@ -267,7 +336,7 @@ fn associated_drop_generic(index: usize) -> String {
     format!("ObjectAssociatedDrop{index}")
 }
 
-fn associated_drop_implementation(name: &str, glue: &str) -> Declaration {
+fn associated_drop_implementation(name: &str, glue: SwiftType) -> Declaration {
     Declaration::Function(SwiftFunction {
         name: crate::witnesses::associated::associated_drop(name),
         is_static: true,
@@ -277,10 +346,35 @@ fn associated_drop_implementation(name: &str, glue: &str) -> Declaration {
         output: SwiftType::unit(),
         requirements: Vec::new(),
         body: Some(vec![Statement::Expression(
-            Expression::TypeName(SwiftType::named(glue, &[]))
+            Expression::TypeName(glue)
                 .member("drop")
                 .call(vec![Expression::name("param0")])
                 .tried(),
         )]),
+    })
+}
+
+/// The object of `owner`'s trait, its open types the generics of its witness.
+pub(super) fn owner_opened(owner: &ObjectShape<'_>) -> TraitObject {
+    opened_object(owner.symbol, &owner.associated, |index, _| {
+        Type::Parameter(GenericParamId {
+            index: 0,
+            name: associated_generic_usize(index),
+            is_self: false,
+        })
+    })
+}
+
+/// The position among `owner`'s open types of `ty`, where it is one of the generics of its witness.
+fn owner_associated(owner: &ObjectShape<'_>, ty: &Type) -> Option<usize> {
+    let Type::Parameter(parameter) = ty else {
+        return None;
+    };
+    (0..owner.associated.len()).find(|index| {
+        parameter.name == associated_generic_usize(*index)
+            && owner
+                .associated
+                .get(*index)
+                .is_some_and(|associated| associated.needs_drop)
     })
 }
