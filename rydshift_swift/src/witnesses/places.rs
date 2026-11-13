@@ -313,9 +313,10 @@ impl SwiftCodegen<'_> {
     pub(super) fn deref_mut_witness(&self, held: &Type, span: SpanId) -> Option<SwiftType> {
         match held {
             // A buffer of vectored io lends the bytes it views, which change where they are.
-            Type::Std(StdType::IoSliceMut, _) => {
-                Some(runtime_type(Runtime::LentHeld, vec![self.swift_type(held, Some(span))?]))
-            }
+            Type::Std(StdType::IoSliceMut, _) => Some(runtime_type(
+                Runtime::LentHeld,
+                vec![self.swift_type(held, Some(span))?],
+            )),
             Type::Std(StdType::Pin, arguments) if let Some(pinned) = arguments.first() => {
                 self.deref_mut_witness(pinned, span)
             }
@@ -323,7 +324,9 @@ impl SwiftCodegen<'_> {
                 StdType::RefMut
                 | StdType::MutexGuard
                 | StdType::RwLockWriteGuard
-                | StdType::PeekMut,
+                | StdType::PeekMut
+                | StdType::LazyCell
+                | StdType::LazyLock,
                 arguments,
             ) if let Some(inner) = arguments.first() => {
                 let witness = if changed_in_place(inner) {

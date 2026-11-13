@@ -17,6 +17,7 @@ use super::super::runtime::javascript::RcField;
 use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::records::RecordParameter;
 use super::string_objects::STRING_TEXT;
+use super::once::once_namespace;
 use crate::index_number;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -139,6 +140,17 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Held::Reference if mutable || !self.reference_is_boxed(&target) => value,
             Held::Reference => self.js.call(self.runtime(RuntimeValue::Deref), [value]),
+            // A lazy cell lends what it makes: the place of a value-like one, an object itself.
+            Held::Forced(namespace) => {
+                let member = if !mutable {
+                    "force"
+                } else if self.reference_is_boxed(&target) {
+                    "forceMutRef"
+                } else {
+                    "forceMut"
+                };
+                self.js.call(self.runtime_member(namespace, member), [value])
+            }
         };
         let method = if mutable {
             TraitMethod::DerefMut
@@ -212,6 +224,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Held::Reference if !self.reference_is_boxed(&target) => value,
             Held::Reference => self.js.call(self.runtime(RuntimeValue::Deref), [value]),
+            Held::Forced(namespace) => self.js.call(self.runtime_member(namespace, "force"), [value]),
         })
     }
 }
@@ -226,6 +239,8 @@ enum Held {
     Position(usize),
     /// In the reference object that represents a mutable borrow of a value-like target.
     Reference,
+    /// Made by the closure of a lazy cell, whose runtime namespace forces it.
+    Forced(RuntimeValue),
 }
 
 /// What a standard type that implements `Deref` dereferences to, and how it holds it.
@@ -277,6 +292,9 @@ fn standard_target(ty: &Type, objects: bool) -> Option<(Held, Type)> {
             | StdType::PeekMut
     ) {
         return Some((Held::Field(GuardMember::Value.as_str()), first()?));
+    }
+    if matches!(std_type, StdType::LazyCell | StdType::LazyLock) {
+        return Some((Held::Forced(once_namespace(*std_type)?), first()?));
     }
     None
 }

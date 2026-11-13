@@ -300,15 +300,22 @@ impl SwiftCodegen<'_> {
         }
         // A buffer of vectored io is the slice of bytes it views.
         if let Type::Std(StdType::IoSlice, _) = held {
-            return Some(runtime_type(Runtime::Itself, vec![self.swift_type(held, Some(span))?]));
+            return Some(runtime_type(
+                Runtime::Itself,
+                vec![self.swift_type(held, Some(span))?],
+            ));
         }
         if let Type::Std(StdType::IoSliceMut, _) = held {
             return Some(
-                runtime_type(Runtime::MutSlice, vec![self.swift_type(&Type::Int(IntType::U8), Some(span))?])
-                    .member("Shared", Vec::new()),
+                runtime_type(
+                    Runtime::MutSlice,
+                    vec![self.swift_type(&Type::Int(IntType::U8), Some(span))?],
+                )
+                .member("Shared", Vec::new()),
             );
         }
-        // A guard reads what it lends; Swift holds a `ManuallyDrop` as the value it holds.
+        // A guard reads what it lends, and a lazy cell what it makes; Swift holds a `ManuallyDrop`
+        // as the value it holds.
         match held {
             Type::Std(
                 StdType::Ref
@@ -316,7 +323,9 @@ impl SwiftCodegen<'_> {
                 | StdType::MutexGuard
                 | StdType::RwLockReadGuard
                 | StdType::RwLockWriteGuard
-                | StdType::PeekMut,
+                | StdType::PeekMut
+                | StdType::LazyCell
+                | StdType::LazyLock,
                 _,
             ) => {
                 return Some(
