@@ -100,6 +100,12 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Vec, parts) => Some(Runtime::Vec.ty(each(parts)?)),
             Type::Std(StdType::VecDeque, parts) => Some(Runtime::VecDeque.ty(each(parts)?)),
             Type::Std(StdType::HashMap, parts) => Some(Runtime::HashMap.ty(each(parts)?)),
+            Type::Std(StdType::Rc, parts) => Some(Runtime::Rc.ty(each(parts)?)),
+            Type::Std(StdType::Weak, parts) => Some(Runtime::Weak.ty(each(parts)?)),
+            Type::Std(StdType::Cell, parts) => Some(Runtime::Cell.ty(each(parts)?)),
+            Type::Std(StdType::RefCell, parts) => Some(Runtime::RefCell.ty(each(parts)?)),
+            Type::Std(StdType::Mutex, parts) => Some(Runtime::Mutex.ty(each(parts)?)),
+            Type::Std(StdType::RwLock, parts) => Some(Runtime::RwLock.ty(each(parts)?)),
             Type::Array { element, .. } => Some(SwiftType::Named {
                 path: vec!["Swift".to_owned(), "Array".to_owned()],
                 arguments: vec![self.callee_type(element, instantiation, span)?],

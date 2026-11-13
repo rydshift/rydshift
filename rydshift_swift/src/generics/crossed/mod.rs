@@ -2,11 +2,12 @@
 //! holds what the call instantiates it at otherwise. It crosses the call as the side it reaches
 //! holds it: an argument is made the callee's and what the call gives the caller's, part by part.
 //! What the callee holds a type as is `types.rs`, how a function value crosses `functions.rs`, a
-//! struct `adts.rs`, and a place handed `inout` `inout.rs`.
+//! struct `adts.rs`, a pointer, cell or lock `shared.rs`, and a place handed `inout` `inout.rs`.
 
 mod adts;
 mod functions;
 mod inout;
+mod shared;
 mod types;
 
 use rydshift_ir::generics::{GenericParam, GenericParamId};
@@ -70,7 +71,7 @@ pub(super) enum Toward {
 
 impl Toward {
     /// The side a function's argument crosses to where the function crosses to this one.
-    fn back(self) -> Self {
+    pub(super) fn back(self) -> Self {
         match self {
             Self::Callee => Self::Caller,
             Self::Caller => Self::Callee,
@@ -120,7 +121,7 @@ const ERASED_UNBOUND: &str =
 
 /// What crossing a call refuses: a value its two sides hold in places of their own that a copy
 /// of it would not share.
-const CROSSING: &str = "a value of a type that holds a closure, handed to or given back by generic code that takes the closure as a function, other than in a tuple, an array, an option, a result, a reference or a struct of the crate's without a destructor its type keeps";
+pub(super) const CROSSING: &str = "a value of a type that holds a closure, handed to or given back by generic code that takes the closure as a function, other than in a tuple, an array, an option, a result, a reference, a vector, a deque, a hash map, an `Rc`, a `Weak`, a struct of the crate's without a destructor its type keeps, or a cell or a lock of a closure itself";
 
 impl<'ir> Lowering<'ir, '_> {
     /// `value`, of `declared`, a type of the callee's, as the side `toward` holds it.
@@ -223,6 +224,15 @@ impl<'ir> Lowering<'ir, '_> {
                 let each = self.crossing(element, instantiation, toward, span)?;
                 Some(value.member("map").call(vec![each]).tried())
             }
+            Type::Std(StdType::Rc | StdType::Weak, parts) if let Some(element) = parts.first() => {
+                self.crossed_counted(value, element, instantiation, toward, span)
+            }
+            Type::Std(
+                StdType::Cell | StdType::RefCell | StdType::Mutex | StdType::RwLock,
+                parts,
+            ) if let Some(element) = parts.first() => {
+                self.crossed_placed(value, element, instantiation, toward, span)
+            }
             Type::Std(StdType::Result, parts) if let [ok, err] = parts.as_slice() => {
                 let oks = self.crossing(ok, instantiation, toward, span)?;
                 let errs = self.crossing(err, instantiation, toward, span)?;
@@ -285,7 +295,7 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The closure that crosses a value of `declared` toward `toward`, which a map hands each.
-    fn crossing(
+    pub(super) fn crossing(
         &mut self,
         declared: &Type,
         instantiation: &Instantiation,
@@ -321,7 +331,7 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The Swift types a value of `declared` crosses from and to, toward `toward`.
-    fn sides(
+    pub(super) fn sides(
         &self,
         declared: &Type,
         instantiation: &Instantiation,
