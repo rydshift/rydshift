@@ -146,10 +146,18 @@ impl SwiftCodegen<'_> {
                     return absent();
                 }
             },
-            Type::Std(StdType::VecDeque, _) => match witnessed {
+            // A deque's clone drops the elements it cloned where a later clone panics.
+            Type::Std(StdType::VecDeque, arguments) => match witnessed {
+                Witnessed::Clone => {
+                    let Some(element) = arguments.first() else {
+                        self.error(span, "rydshift: a collection without its parameters");
+                        return None;
+                    };
+                    self.swift_type(ty, Some(span))?
+                        .member(name, vec![nested(0)?, self.drop_glue_type(element, span)?])
+                }
                 Witnessed::Format(FmtTrait::Debug)
                 | Witnessed::PartialEq
-                | Witnessed::Clone
                 | Witnessed::Hash
                 | Witnessed::PartialOrd
                 | Witnessed::Ord => self

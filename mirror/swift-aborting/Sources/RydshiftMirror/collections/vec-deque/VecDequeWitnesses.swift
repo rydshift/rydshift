@@ -43,25 +43,26 @@ extension VecDeque {
     }
 
     /// Each element cloned, front to back, into a deque made with room for them alone.
-    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
+    /// Each element cloned into a deque of the source's length, as `extend` of its cloned
+    /// iterator: a clone that panics drops those made before it, in order, as the new deque's
+    /// drop does.
+    public enum Clone<Element: CloneWitness, Glue: DropGlue>: CloneWitness
+    where Element.Value == T, Glue.Value == T {
         public typealias Value = VecDeque<T>
 
         public static func clone(_ value: VecDeque<T>, at location: Location) -> VecDeque<T> {
-            var elements: [T] = []
-            elements.reserveCapacity(value.count)
-            for element in value.elements {
-                elements.append(Element.clone(
-                    element, at: StdLocations.current.collections.clonedIteratorElement))
-            }
+            let elements = Vec.clonedElements(
+                value.elements, Element.self, at: StdLocations.current.collections.clonedIteratorElement, Glue.drop)
             return VecDeque(
                 elements: elements, head: 0, growth: value.growth, cap: value.growth.checked(value.len))
         }
 
-        /// The deque cleared, room reserved for the source's elements at once, then each cloned.
+        /// The deque cleared, its elements dropped, room reserved for the source's elements at
+        /// once, then each cloned.
         public static func cloneFrom(
             _ value: inout VecDeque<T>, _ source: VecDeque<T>, at location: Location
         ) {
-            value.clear()
+            value.clear(Glue.drop)
             value.reserve(source.len)
             for element in source.elements {
                 value.pushBack(Element.clone(
