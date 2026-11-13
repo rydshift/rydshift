@@ -90,6 +90,12 @@ pub enum IslandMember {
     RegisterValue,
     /// The codec of a thread-local's key in a message, which crosses as its key.
     LocalKey,
+    /// What registers how a trait object made at one place crosses a message.
+    RegisterObject,
+    /// The codec of a trait object in a message: its place's key, then its value.
+    DynObject,
+    /// The codec of an `io::Error` in a message.
+    IoError,
     Mutex,
     RwLock,
     PoisonError,
@@ -213,6 +219,9 @@ impl IslandMember {
             Self::FunctionValue => "functionValue",
             Self::RegisterValue => "registerValue",
             Self::LocalKey => "localKey",
+            Self::RegisterObject => "registerObject",
+            Self::DynObject => "dynObject",
+            Self::IoError => "ioError",
             Self::Mutex => "mutex",
             Self::RwLock => "rwLock",
             Self::PoisonError => "poisonError",

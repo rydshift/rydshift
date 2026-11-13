@@ -1,10 +1,14 @@
 // The codecs of the library's readers and writers a worker's message carries: a cursor, as what
-// it holds and its place; a `SeekFrom`; `io::empty`, `io::repeat` and `io::sink`; and `Take` and
-// `Chain`, as what they read and where they are in it.
+// it holds and its place; a `SeekFrom`; `io::empty`, `io::repeat` and `io::sink`; `Take` and
+// `Chain`, as what they read and where they are in it; and an `io::Error`, as what it holds.
 import { Chain, Take } from "../io/read/adapters.ts";
 import type { SeekFrom } from "../io/read/defaults.ts";
 import { Cursor, Empty, Repeat, Sink } from "../io/read/readers.ts";
-import { readU64, readU8, readVariant, type Wire, writeU64, writeU8, writeVariant } from "./wire.ts";
+import { type ErrorKind, IoError } from "../io/error.ts";
+import type { Dyn, ErrorVtable } from "../lang/index.ts";
+import { panic } from "../lang/panic.ts";
+import { dynObject } from "./registered.ts";
+import { of, readI32, readU64, readU8, readVariant, text, type Wire, writeI32, writeU64, writeU8, writeVariant } from "./wire.ts";
 
 export function cursor<T>(held: Wire<T>): Wire<Cursor<T>> {
 	return {
@@ -82,4 +86,46 @@ export function ioChain<T, U>(first: Wire<T>, second: Wire<U>): Wire<Chain<T, U>
 			return new Chain(head, tail, readU8(reader) === 1);
 		},
 	};
+}
+
+/**
+ * An `io::Error`: which it is, then what it holds: the operating system's code, its kind, its kind
+ * and message, or its kind and the error it was made of, which crosses as a trait object does.
+ * `kinds` is the codec of its kind.
+ */
+export function ioError(kinds: Wire<ErrorKind>): Wire<IoError> {
+	const custom = dynObject<Dyn<ErrorVtable>>();
+	return of<IoError>({
+		encode(writer, value) {
+			const repr = value.repr;
+			switch (repr.tag) {
+				case "Os":
+					writeU8(writer, 0);
+					writeI32(writer, repr.code);
+					return;
+				case "Kind":
+					writeU8(writer, 1);
+					kinds.encode(writer, repr.kind);
+					return;
+				case "SimpleMessage":
+					writeU8(writer, 2);
+					kinds.encode(writer, repr.kind);
+					text.encode(writer, repr.message);
+					return;
+				case "Custom":
+					writeU8(writer, 3);
+					kinds.encode(writer, repr.kind);
+					custom.encode(writer, repr.error);
+					return;
+			}
+		},
+		decode(reader) {
+			const tag = readU8(reader);
+			if (tag === 0) return new IoError({ tag: "Os", code: readI32(reader) });
+			if (tag === 1) return new IoError({ tag: "Kind", kind: kinds.decode(reader) });
+			if (tag === 2) return new IoError({ tag: "SimpleMessage", kind: kinds.decode(reader), message: text.decode(reader) });
+			if (tag === 3) return new IoError({ tag: "Custom", kind: kinds.decode(reader), error: custom.decode(reader) });
+			return panic(`rydshift: a worker's message holds an \`io::Error\` of no form it has (${tag})`);
+		},
+	});
 }

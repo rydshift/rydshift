@@ -2,7 +2,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::coercion::CoercionKind;
+use rydshift_ir::coercion::{CoercionKind, ObjectCopy};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -18,6 +18,19 @@ use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::runtime::vec::VecMethod;
+
+mod copies;
+
+/// What a value is made a trait object of: the trait, the impl's proof, the value's layout, the
+/// value where the object owns it, and what a worker's message copies it by, where it can.
+#[derive(Clone, Copy)]
+pub(crate) struct MadeObject<'p> {
+    pub(crate) trait_id: TraitId,
+    pub(crate) proof: &'p Proof,
+    pub(crate) layout: Option<LayoutSite>,
+    pub(crate) owned: Option<&'p Type>,
+    pub(crate) copy: Option<&'p ObjectCopy>,
+}
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Adds every runtime supertrait record of `proof`, including inherited ones, once.
@@ -58,14 +71,18 @@ impl<'a> TsCodegen<'_, 'a> {
             proof,
             layout,
             owned,
+            copy,
         } = kind
         {
             return self.trait_object(
                 value,
-                *trait_id,
-                proof,
-                Some(*layout),
-                owned.as_ref(),
+                MadeObject {
+                    trait_id: *trait_id,
+                    proof,
+                    layout: Some(*layout),
+                    owned: owned.as_ref(),
+                    copy: copy.as_deref(),
+                },
                 expression.span,
             );
         }
@@ -119,45 +136,26 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// `data` made the trait object `made` says.
     pub(crate) fn trait_object(
         &self,
         data: JsExpression<'a>,
-        trait_id: TraitId,
-        proof: &Proof,
-        layout: Option<LayoutSite>,
-        owned: Option<&Type>,
+        made: MadeObject<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let borrowed_iterator = iterator_behind_cell(&proof.trait_ref.self_ty);
+        let MadeObject {
+            trait_id,
+            proof,
+            layout,
+            owned,
+            copy,
+        } = made;
+        let key = copy.map(|copy| self.object_copy_key(&made, copy, span));
         let layout = self
             .site_layouts(layout, span)
             .into_iter()
             .next()
             .unwrap_or_else(|| self.js.undefined());
-        // An object no call reaches into has no record: its vtable holds the drop glue.
-        if let TraitId::Std(held) = trait_id
-            && held.object_only_holds()
-        {
-            let glue = owned
-                .and_then(|owned| self.drop_function(owned))
-                .map(|glue| {
-                    (
-                        self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
-                        glue,
-                    )
-                });
-            return self.js.object([
-                (DynField::Data.as_str().to_string(), data),
-                (DynField::Layout.as_str().to_string(), layout),
-                (
-                    DynField::Vtable.as_str().to_string(),
-                    self.js.object_with_computed(None, Vec::new(), glue),
-                ),
-            ]);
-        }
-        let Some(record) = self.trait_record(proof, span) else {
-            return self.js.undefined();
-        };
         // Each method of `fmt::Write` takes its writer by `&mut`: an object that owns a value
         // whose `&mut` is a holder of it holds the value in one.
         let data = if trait_id == TraitId::Std(StdTrait::FmtWrite)
@@ -167,21 +165,28 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             data
         };
-        let record = self.borrowed_iterator_record(record, trait_id, borrowed_iterator);
-        let record_name = self.temp("vt");
-        self.push(self.js.let_decl(&record_name, None, Some(record), true));
-        let mut keyed = Vec::new();
-        let Some(principal) = self.vtable_member(trait_id, span) else {
+        let Some(vtable) = self.object_vtable(trait_id, proof, owned, key.as_deref(), span) else {
             return self.js.undefined();
         };
-        keyed.push((principal, self.js.ident(&record_name)));
-        let mut seen = vec![trait_id];
-        if self
-            .object_supertrait_records(proof, span, borrowed_iterator, &mut seen, &mut keyed)
-            .is_none()
-        {
-            return self.js.undefined();
-        }
+        self.js.object([
+            (DynField::Data.as_str().to_string(), data),
+            (DynField::Layout.as_str().to_string(), layout),
+            (DynField::Vtable.as_str().to_string(), vtable),
+        ])
+    }
+
+    /// The vtable of an object of `trait_id` of a value `proof` proves implements it: the
+    /// trait's record and its supertraits', the glue of the value it owns, where it owns one,
+    /// and `key`, where a worker's message can copy it.
+    pub(super) fn object_vtable(
+        &self,
+        trait_id: TraitId,
+        proof: &Proof,
+        owned: Option<&Type>,
+        key: Option<&str>,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let borrowed_iterator = iterator_behind_cell(&proof.trait_ref.self_ty);
         // A trait object that owns its value carries the glue that drops it.
         let glue = owned
             .and_then(|owned| self.drop_function(owned))
@@ -191,14 +196,37 @@ impl<'a> TsCodegen<'_, 'a> {
                     glue,
                 )
             });
-        let vtable = self
-            .js
-            .object_with_computed(Some(self.js.ident(&record_name)), keyed, glue);
-        self.js.object([
-            (DynField::Data.as_str().to_string(), data),
-            (DynField::Layout.as_str().to_string(), layout),
-            (DynField::Vtable.as_str().to_string(), vtable),
-        ])
+        let copied = key.map(|key| {
+            (
+                self.runtime_member(RuntimeValue::Dyn, DynDrop::CopyKey.as_str()),
+                self.js.string(key),
+            )
+        });
+        // An object no call reaches into has no record: its vtable holds the drop glue.
+        if let TraitId::Std(held) = trait_id
+            && held.object_only_holds()
+        {
+            return Some(self.js.object_with_computed(
+                None,
+                Vec::new(),
+                glue.into_iter().chain(copied),
+            ));
+        }
+        let record = self.trait_record(proof, span)?;
+        let record = self.borrowed_iterator_record(record, trait_id, borrowed_iterator);
+        let record_name = self.temp("vt");
+        self.push(self.js.let_decl(&record_name, None, Some(record), true));
+        let mut keyed = vec![(
+            self.vtable_member(trait_id, span)?,
+            self.js.ident(&record_name),
+        )];
+        let mut seen = vec![trait_id];
+        self.object_supertrait_records(proof, span, borrowed_iterator, &mut seen, &mut keyed)?;
+        Some(self.js.object_with_computed(
+            Some(self.js.ident(&record_name)),
+            keyed,
+            glue.into_iter().chain(copied),
+        ))
     }
 
     /// An iterator record whose receiver is the `RefMut` that guards its concrete iterator.

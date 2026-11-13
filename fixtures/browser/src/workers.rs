@@ -202,3 +202,65 @@ pub fn count_through(
     worker.post(&&COUNTED);
     Ok(worker)
 }
+
+/// What a worker is sent to measure, of whichever shape.
+pub trait Shape {
+    fn area(&self) -> u32;
+}
+
+pub struct Square {
+    pub side: u32,
+}
+
+impl Shape for Square {
+    fn area(&self) -> u32 {
+        self.side.saturating_mul(self.side)
+    }
+}
+
+/// Runs in the worker: answers each shape it is sent with its area.
+fn measure(scope: WorkerScope<Box<dyn Shape + Send>, u32>) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |shape| replying.post(&shape.area()))
+        .forget();
+}
+
+/// Sends a worker a trait object, which crosses as the value it was made of.
+pub fn measure_through(scope: &Global) -> Result<Worker<Box<dyn Shape + Send>, u32>, Error> {
+    let worker = Worker::spawn(scope, measure)?;
+    let shape: Box<dyn Shape + Send> = Box::new(Square { side: 4 });
+    worker.post(&shape);
+    Ok(worker)
+}
+
+/// An error of the crate's, which an `io::Error` holds.
+#[derive(Debug)]
+pub struct Failure {
+    pub code: u32,
+}
+
+impl std::fmt::Display for Failure {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(formatter, "failed with {}", self.code)
+    }
+}
+
+impl std::error::Error for Failure {}
+
+/// Runs in the worker: answers each error it is sent with what it writes.
+fn describe(scope: WorkerScope<std::io::Error, String>) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |error| replying.post(&error.to_string()))
+        .forget();
+}
+
+/// Sends a worker errors of io, one of them holding an error of the crate's.
+pub fn describe_through(scope: &Global) -> Result<Worker<std::io::Error, String>, Error> {
+    let worker = Worker::spawn(scope, describe)?;
+    let failure: Box<dyn std::error::Error + Send + Sync> = Box::new(Failure { code: 7 });
+    worker.post(&std::io::Error::other(failure));
+    worker.post(&std::io::Error::from(std::io::ErrorKind::NotFound));
+    Ok(worker)
+}

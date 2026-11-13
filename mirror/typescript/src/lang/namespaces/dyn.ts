@@ -2,6 +2,7 @@
 export {
   Binary,
   ClonePair,
+  COPY_KEY,
   Debug,
   Display,
   downcastMut,

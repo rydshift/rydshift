@@ -1,7 +1,7 @@
 // The `Island` namespace: exactly the functions generated code reaches through it.
 export { begin, call, claim, load, send, sendChanging } from "../island.ts";
 export { handle, release } from "../handle.ts";
-export { functionValue, localKey, registerValue } from "../registered.ts";
+export { dynObject, functionValue, localKey, registerObject, registerValue } from "../registered.ts";
 export { fmtError, formatted, formatter } from "../format.ts";
 export {
   binaryHeap,
@@ -108,5 +108,5 @@ export {
   vec,
   writeVariant,
 } from "../wire.ts";
-export { cursor, ioChain, ioEmpty, ioRepeat, ioSink, ioTake, seekFrom } from "../io-messages.ts";
+export { cursor, ioChain, ioEmpty, ioError, ioRepeat, ioSink, ioTake, seekFrom } from "../io-messages.ts";
 export { addrParseError, ipAddr, ipv4Addr, ipv6Addr, socketAddr, socketAddrV4, socketAddrV6 } from "../net-messages.ts";

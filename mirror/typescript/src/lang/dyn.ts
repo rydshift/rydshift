@@ -80,6 +80,12 @@ export function wrapped<Trait extends FormatTrait, Data>(
 /** The key a vtable holds its value's drop glue under: a symbol, which no member named by a trait can be. */
 export const DROP_GLUE: unique symbol = Symbol("rydshift.dropGlue");
 
+/**
+ * The key a vtable holds, under a symbol of its own, where its object may cross a worker's
+ * message: the key the program registered the value's codec and the vtable under.
+ */
+export const COPY_KEY: unique symbol = Symbol("rydshift.copyKey");
+
 /** The record of `Error`: the error that caused a value's, where there is one. */
 interface ErrorRecord {
   source(value: unknown): Option<Dyn<ErrorVtable>>;
@@ -93,6 +99,7 @@ export interface ErrorVtable
   extends ErrorRecord, DynVtable<"Debug" | "Display"> {
   readonly Error: ErrorRecord;
   readonly [DROP_GLUE]?: (data: never) => unknown;
+  readonly [COPY_KEY]?: string;
 }
 
 interface Owning {

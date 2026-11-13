@@ -2,12 +2,14 @@
 
 use crate::resolve::layouts::DemandKind;
 use rustc_middle::thir::{ExprId, ExprKind};
-use rustc_middle::ty::{TraitRef as RustTraitRef, Ty, TyKind};
+use rustc_middle::ty::{self, TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::Span;
-use rydshift_ir::coercion::CoercionKind;
+use rustc_span::sym;
+use rydshift_ir::coercion::{CoercionKind, ObjectCopy};
 use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::super::body::BodyResolver;
+use super::super::host::web::messages::{Handed, Messages};
 use super::super::paths::std_path;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -177,6 +179,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 proof: Box::new(proof),
                 layout,
                 owned: boxed.then(|| self.ty(concrete, span)),
+                copy: self.object_copy(predicates, concrete, span),
             };
         };
         let principal = self
@@ -248,6 +251,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     proof: Box::new(proof),
                     layout,
                     owned: boxed.then(|| self.ty(concrete, span)),
+                    copy: self.object_copy(predicates, concrete, span),
                 };
             }
             self.resolver.error(
@@ -266,7 +270,34 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             proof: Box::new(proof),
             layout,
             owned: boxed.then(|| self.ty(concrete, span)),
+            copy: self.object_copy(predicates, concrete, span),
         }
+    }
+
+    /// What a worker's message keeps to copy `concrete` made an object of the auto traits
+    /// `predicates` name: an object that may be sent to another thread is copied as the value
+    /// it was made of, where every part of that crosses.
+    fn object_copy(
+        &self,
+        predicates: &'tcx ty::List<ty::PolyExistentialPredicate<'tcx>>,
+        concrete: Ty<'tcx>,
+        span: Span,
+    ) -> Option<Box<ObjectCopy>> {
+        let send = self.resolver.tcx.get_diagnostic_item(sym::Send)?;
+        if !predicates.auto_traits().any(|auto| auto == send) {
+            return None;
+        }
+        let mut walk = Messages::new();
+        if self
+            .message_cx(Handed::No)
+            .uncopied(concrete, &mut walk, span)
+            .is_some()
+        {
+            return None;
+        }
+        Some(Box::new(ObjectCopy {
+            proofs: walk.proofs,
+        }))
     }
 }
 

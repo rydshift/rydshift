@@ -3,6 +3,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Proof;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::atomic::AtomicMethod;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -151,6 +152,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.named_wire(ty, &["Relaxed", "Release", "Acquire", "AcqRel", "SeqCst"])
             }
             Value::IoErrorKind => self.named_wire(ty, &ERROR_KINDS),
+            Value::IoError => self.js.call(
+                self.island_member(IslandMember::IoError),
+                [self.named_wire(&Type::Std(StdType::IoErrorKind, Vec::new()), &ERROR_KINDS)],
+            ),
         }
     }
 

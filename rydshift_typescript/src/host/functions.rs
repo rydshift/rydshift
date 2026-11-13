@@ -1,5 +1,5 @@
-//! What a worker's message can hold that names something of the program's: a function, and a
-//! thread-local's key. Each module registers every function of the program it makes a value of,
+//! What a worker's message can hold that names something of the program's: a function, a
+//! thread-local's key, and the place a trait object was made at. Each module registers every function of the program it makes a value of,
 //! and each thread-local it declares, under the key both sides of a worker know it by, before
 //! anything of the module runs; a message carries that key. A worker loads every module of the crate that
 //! registers one, as a function a message holds may sit in any struct it names, so the function
@@ -25,10 +25,16 @@ use super::super::{CrateContext, TsCodegen};
 struct FunctionValues<'index, 'ir> {
     index: &'index CrateIndex<'ir>,
     found: Vec<SymbolId>,
+    /// Whether a value is made a trait object a worker's message can copy.
+    objects: bool,
 }
 
 impl References for FunctionValues<'_, '_> {
     fn symbol(&mut self, _symbol: SymbolId) {}
+
+    fn object_copied(&mut self) {
+        self.objects = true;
+    }
 
     fn function_value(&mut self, call: &Call) {
         let CallItem::Function(symbol) = call.item else {
@@ -47,11 +53,17 @@ impl References for FunctionValues<'_, '_> {
     }
 }
 
-/// The functions `module` makes values of, of the items `items` generates, which it registers.
-fn function_values(index: &CrateIndex<'_>, items: &Items, module: &Module) -> Vec<SymbolId> {
+/// The functions `module` makes values of, of the items `items` generates, which it registers,
+/// and whether it makes a trait object a worker's message can copy, which it registers too.
+fn function_values(
+    index: &CrateIndex<'_>,
+    items: &Items,
+    module: &Module,
+) -> (Vec<SymbolId>, bool) {
     let mut values = FunctionValues {
         index,
         found: Vec::new(),
+        objects: false,
     };
     for item in &module.items {
         if items.includes(item.symbol()) {
@@ -59,7 +71,7 @@ fn function_values(index: &CrateIndex<'_>, items: &Items, module: &Module) -> Ve
         }
     }
     values.found.sort();
-    values.found
+    (values.found, values.objects)
 }
 
 /// The thread-locals `module` declares, of the items `items` generates, which it registers.
@@ -97,8 +109,8 @@ pub(crate) fn registering_files(context: &CrateContext<'_>) -> Vec<PathBuf> {
         .modules
         .iter()
         .filter(|module| {
-            !function_values(context.index, context.items, module).is_empty()
-                || !thread_locals(context.items, module).is_empty()
+            let (functions, objects) = function_values(context.index, context.items, module);
+            objects || !functions.is_empty() || !thread_locals(context.items, module).is_empty()
         })
         .map(|module| module_file(context.krate, module))
         .collect()
@@ -114,12 +126,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 [self.js.string(&key(symbol)), value],
             ))
         };
-        let functions = function_values(self.index, self.items, self.module)
-            .into_iter()
-            .filter_map(|symbol| {
-                let span = self.krate.symbols.get(symbol)?.span;
-                Some(register(symbol, self.symbol(symbol, span)))
-            });
+        let (functions, _) = function_values(self.index, self.items, self.module);
+        let functions = functions.into_iter().filter_map(|symbol| {
+            let span = self.krate.symbols.get(symbol)?.span;
+            Some(register(symbol, self.symbol(symbol, span)))
+        });
         let locals = thread_locals(self.items, self.module)
             .into_iter()
             .filter_map(|symbol| {

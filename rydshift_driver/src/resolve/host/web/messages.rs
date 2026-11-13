@@ -5,7 +5,7 @@
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{self, Ty, TyKind, TypingEnv, Unnormalized};
-use rustc_span::Span;
+use rustc_span::{Span, sym};
 use rydshift_ir::call::Proof;
 use rydshift_ir::need::Need;
 use rydshift_ir::std_item::fs::FsType;
@@ -175,7 +175,17 @@ impl<'tcx> MessageCx<'_, 'tcx> {
             // A function crosses as the key its program registered it under, which names the same
             // code on the other side.
             TyKind::FnDef(..) | TyKind::FnPtr(..) => None,
-            TyKind::Pat(..) | TyKind::UnsafeBinder(_) | TyKind::Dynamic(..) | TyKind::Error(_) => {
+            // An object that may be sent to another thread crosses as the value it was made of,
+            // which the place it was made at registers the copy of; any other shares this side's.
+            TyKind::Dynamic(predicates, ..) => {
+                let send = tcx.get_diagnostic_item(sym::Send);
+                if predicates.auto_traits().any(|auto| Some(auto) == send) {
+                    None
+                } else {
+                    Some(Uncopied::Place(ty))
+                }
+            }
+            TyKind::Pat(..) | TyKind::UnsafeBinder(_) | TyKind::Error(_) => {
                 Some(Uncopied::Unwritten(ty))
             }
         }
@@ -348,8 +358,10 @@ fn parts(standard: StdType) -> Parts {
         | StdType::RecvError
         | StdType::TryRecvError
         | StdType::RecvTimeoutError
-        // A thread-local's key names the same static on the other side.
-        | StdType::LocalKey => Parts::Own,
+        // A thread-local's key names the same static on the other side, and an error of io's
+        // custom error is a trait object that may be sent to another thread.
+        | StdType::LocalKey
+        | StdType::IoError => Parts::Own,
         StdType::Vec
         | StdType::Box
         | StdType::VecDeque
@@ -453,7 +465,6 @@ fn parts(standard: StdType) -> Parts {
         | StdType::BTreeMapRange
         | StdType::Peekable
         | StdType::Iterated(_)
-        | StdType::IoError
         | StdType::BufReader
         | StdType::BufWriter
         | StdType::LineWriter

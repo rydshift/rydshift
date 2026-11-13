@@ -11,6 +11,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut body: Vec<Statement<'a>> = self.generate_items().into_iter().flatten().collect();
         // What a worker's message can name is registered before anything of the module runs.
         body.extend(self.value_registrations());
+        body.append(&mut self.object_registrations.take());
         if let CrateKind::Binary { entry: Some(entry) } = &self.krate.kind {
             body.extend(self.entry_statement(entry));
         }

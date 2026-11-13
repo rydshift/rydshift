@@ -113,13 +113,13 @@ pub fn run_pointing(scope: WorkerScope<Pointing, u8>) {
     let _ = scope;
 }
 
-// An error of io may hold a custom error, a trait object no codec is written of yet.
-pub fn failing(scope: &Global) {
-    let _ = Worker::spawn(scope, run_failing);
-    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `std::io::Error` yet
+// A buffered reader holds its buffer beside what it reads, which no codec is written of yet.
+pub fn reading(scope: &Global) {
+    let _ = Worker::spawn(scope, run_reading);
+    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `std::io::BufReader<std::io::Empty>` yet
 }
 
-pub fn run_failing(scope: WorkerScope<std::io::Error, u8>) {
+pub fn run_reading(scope: WorkerScope<std::io::BufReader<std::io::Empty>, u8>) {
     let _ = scope;
 }
 

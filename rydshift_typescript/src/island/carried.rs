@@ -132,6 +132,8 @@ pub(super) enum Value {
     AssertKind,
     Alignment,
     IoErrorKind,
+    /// An `io::Error`, as what it holds: a custom error crosses as a trait object.
+    IoError,
     AtomicOrdering,
     /// An `Ipv6MulticastScope`, the discriminant it is.
     MulticastScope,
@@ -258,6 +260,7 @@ pub(super) fn carried(standard: StdType) -> Carried {
         StdType::AssertKind => Carried::Value(Value::AssertKind),
         StdType::Alignment => Carried::Value(Value::Alignment),
         StdType::IoErrorKind => Carried::Value(Value::IoErrorKind),
+        StdType::IoError => Carried::Value(Value::IoError),
         StdType::AtomicOrdering => Carried::Value(Value::AtomicOrdering),
         StdType::Stdout => Carried::Value(Value::Stream),
         StdType::Stderr => Carried::Value(Value::Stream),
@@ -325,7 +328,6 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::RecvError
         | StdType::TryRecvError
         | StdType::RecvTimeoutError
-        | StdType::IoError
         // A file is a descriptor of this side's, and its lock's error holds an `io::Error`.
         | StdType::Fs(FsType::File | FsType::TryLockError)
         | StdType::BufReader

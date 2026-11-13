@@ -41,7 +41,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// Where this body reads a message's type.
-    fn message_cx(&self, handed: Handed) -> MessageCx<'_, 'tcx> {
+    pub(in crate::resolve) fn message_cx(&self, handed: Handed) -> MessageCx<'_, 'tcx> {
         MessageCx {
             resolver: self.resolver,
             typing_env: self.typing_env,

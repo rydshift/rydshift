@@ -242,6 +242,10 @@ pub struct TsCodegen<'ir, 'a> {
     drop_glue_statements: RefCell<Vec<Statement<'a>>>,
     /// Named types and conversion functions for recursive values crossing the web boundary.
     recursive_statements: RefCell<Vec<Statement<'a>>>,
+    /// What registers each trait object a worker's message can copy, by its place's key, and
+    /// the keys registered (`expressions/coercions/copies.rs`).
+    object_registrations: RefCell<Vec<Statement<'a>>>,
+    registered_objects: RefCell<Vec<String>>,
     recursive_types: RefCell<BTreeMap<SymbolId, String>>,
     recursive_to_platform: RefCell<BTreeMap<SymbolId, String>>,
     recursive_from_platform: RefCell<BTreeMap<SymbolId, String>>,
@@ -325,6 +329,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             drop_glue_names: RefCell::default(),
             drop_glue_statements: RefCell::default(),
             recursive_statements: RefCell::default(),
+            object_registrations: RefCell::default(),
+            registered_objects: RefCell::default(),
             recursive_types: RefCell::default(),
             recursive_to_platform: RefCell::default(),
             recursive_from_platform: RefCell::default(),

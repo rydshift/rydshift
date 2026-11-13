@@ -29,6 +29,9 @@ pub trait References {
     /// `call` names a function as a value, of what it is called at.
     fn function_value(&mut self, _call: &Call) {}
 
+    /// A value is made a trait object a worker's message can copy.
+    fn object_copied(&mut self) {}
+
     /// `operand`, a function or a closure, made the function pointer `pointer`, with the worker
     /// entry of a pointer a worker is spawned with.
     fn reified(

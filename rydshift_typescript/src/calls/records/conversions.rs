@@ -9,6 +9,7 @@ use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
+use super::super::super::expressions::coercions::MadeObject;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::records::RecordParameter;
@@ -74,10 +75,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     // The box owns the value it is made from.
                     self.trait_object(
                         value,
-                        object.trait_id,
-                        proof,
-                        bound.layouts,
-                        Some(source),
+                        MadeObject {
+                            trait_id: object.trait_id,
+                            proof,
+                            layout: bound.layouts,
+                            owned: Some(source),
+                            copy: None,
+                        },
                         span,
                     )
                 }

@@ -6,7 +6,7 @@ mod array_casts;
 mod calls;
 mod casts;
 mod closures;
-mod coercions;
+pub(crate) mod coercions;
 pub(crate) mod comparisons;
 pub(crate) mod construction;
 mod conversions;

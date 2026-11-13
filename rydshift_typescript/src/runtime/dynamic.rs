@@ -17,11 +17,13 @@ impl DynField {
     }
 }
 
-/// How the value a trait object owns is dropped.
+/// How the value a trait object owns is dropped, and how the object crosses a message.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum DynDrop {
     /// The runtime's symbol a vtable keys the owned value's drop glue by.
     Glue,
+    /// The runtime's symbol a vtable keys the key of its object's copy by.
+    CopyKey,
     /// The runtime function that runs that glue.
     Run,
 }
@@ -31,6 +33,7 @@ impl DynDrop {
         match self {
             // A symbol, so no member named by a trait can be it.
             Self::Glue => "DROP_GLUE",
+            Self::CopyKey => "COPY_KEY",
             Self::Run => "drop",
         }
     }

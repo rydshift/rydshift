@@ -4,7 +4,10 @@
 // carries that key. What the key names is the other side's copy of the same code or static, as
 // Rust's pointer names the same one in the one process.
 
+import { COPY_KEY } from "../lang/dyn.ts";
+import type { Dyn } from "../lang/index.ts";
 import { panic } from "../lang/panic.ts";
+import type { SortLayout } from "../slice/sort/layout.ts";
 import { LocalKey } from "../thread/local.ts";
 import { type Wire, of, text } from "./wire.ts";
 
@@ -59,4 +62,53 @@ export function functionValue<F>(): Wire<F> {
 /** The codec of a thread-local's key in a message, which names the same static on the other side. */
 export function localKey<T>(): Wire<LocalKey<T>> {
 	return registeredValue("a thread-local's key", isLocalKey<T>);
+}
+
+
+/** What a trait object of a message is copied by: its value's codec, its vtable and its layout. */
+interface ObjectCopy {
+	readonly wire: Wire<unknown>;
+	readonly vtable: () => object;
+	readonly layout: SortLayout | undefined;
+}
+
+/** Each object copy registered, by the key its vtables carry. */
+const objects = new Map<string, ObjectCopy>();
+
+/**
+ * Registers how a trait object made at one place is copied: `wire`, the codec of the value it is
+ * made of, `vtable`, what makes its vtable, and `layout`, its value's.
+ */
+export function registerObject(key: string, wire: Wire<unknown>, vtable: () => object, layout: SortLayout | undefined): undefined {
+	objects.set(key, { wire, vtable, layout });
+}
+
+/** Whether `value`, a trait object made of a registered copy, is an object of the trait `D` names. */
+function isObject<D>(value: unknown): value is D {
+	return typeof value === "object" && value !== null;
+}
+
+/** The codec of a trait object of a message: the key of its place, then the value it holds. */
+export function dynObject<D extends Dyn<unknown>>(): Wire<D> {
+	return of<D>({
+		encode(writer, value) {
+			const key: unknown = Reflect.get(Object(value.vtable), COPY_KEY);
+			const copy = typeof key === "string" ? objects.get(key) : undefined;
+			if (typeof key !== "string" || copy === undefined) {
+				return panic("rydshift: a worker's message holds a trait object made where nothing registered a copy of it");
+			}
+			text.encode(writer, key);
+			copy.wire.encode(writer, value.data);
+		},
+		decode(reader) {
+			const key = text.decode(reader);
+			const copy = objects.get(key);
+			if (copy === undefined) {
+				return panic(`rydshift: a worker's message holds a trait object made at \`${key}\`, which this side of it never loaded`);
+			}
+			const made = { data: copy.wire.decode(reader), layout: copy.layout, vtable: copy.vtable() };
+			if (!isObject<D>(made)) return panic("rydshift: a registered trait object is no object");
+			return made;
+		},
+	});
 }

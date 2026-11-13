@@ -15,10 +15,15 @@ pub(super) fn coercion_symbols(kind: &CoercionKind, symbols: &mut dyn References
             trait_id,
             proof,
             owned,
+            copy,
             ..
         } => {
             if let TraitId::User(symbol) = trait_id {
                 symbols.symbol(*symbol);
+            }
+            if let Some(copy) = copy {
+                proofs_symbols(&copy.proofs, symbols);
+                symbols.object_copied();
             }
             proof_symbols(proof, symbols);
             if let Some(owned) = owned {

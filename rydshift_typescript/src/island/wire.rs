@@ -147,6 +147,12 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Never if matches!(crossing, Crossing::Message(_)) => {
                 self.island_member(IslandMember::Never)
             }
+            // A trait object crosses as the key of the place it was made at, then its value.
+            Type::TraitObject(_) if matches!(crossing, Crossing::Message(_)) => self.js.call_typed(
+                self.island_member(IslandMember::DynObject),
+                vec![self.compile_type(ty)],
+                [],
+            ),
             // A function crosses as the key the program registered it under.
             Type::Function { .. } if matches!(crossing, Crossing::Message(_)) => {
                 self.js.call_typed(

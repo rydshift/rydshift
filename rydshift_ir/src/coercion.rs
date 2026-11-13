@@ -27,6 +27,9 @@ pub enum CoercionKind {
         layout: LayoutSite,
         /// The concrete type, when the trait object owns its value and so drops it.
         owned: Option<Type>,
+        /// What a worker's message keeps to copy the object, where it may be sent to another
+        /// thread and every part of its value crosses.
+        copy: Option<Box<ObjectCopy>>,
     },
     TraitObjectUpcast {
         proof: Box<Proof>,
@@ -44,4 +47,11 @@ pub enum CoercionKind {
     RangeBounds {
         proof: Box<Proof>,
     },
+}
+
+/// What a worker's message copies a trait object by: the value it was made of, which crosses as
+/// itself, with what a decoded collection of it keeps (`WorkerEntry::proofs`).
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct ObjectCopy {
+    pub proofs: Vec<Proof>,
 }
