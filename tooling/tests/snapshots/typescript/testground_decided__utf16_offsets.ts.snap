@@ -181,7 +181,7 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [[number | bigint, string][], [string, string], Option<[string, string]>] = [
-		Iter.collectVec(IntegerCrossing.iterator(Str.matchIndices(text, "o"), (crossed6) => {
+		Iter.collectVec(IntegerCrossing.iterator(Str.matchIndices(text, "o", "str"), (crossed6) => {
 			return IntegerCrossing.pair(crossed6, (crossed7) => {
 				return IntegerCrossing.wideHybrid(crossed7);
 			}, IntegerCrossing.same);

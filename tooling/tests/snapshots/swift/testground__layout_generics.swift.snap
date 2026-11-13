@@ -1310,23 +1310,23 @@ extension crate {
 
             associatedtype U
 
-            associatedtype _Associated2488_Out
+            associatedtype _Associated2537_Out
 
-            static func _drop_Associated2488_Out(_ param0: _Associated2488_Out) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated2537_Out(_ param0: _Associated2537_Out) throws(RydshiftMirror.Panic) -> ()
         }
 
-        public enum Pair__Associated2488_Out_Glue<Witness: Pair>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated2488_Out
+        public enum Pair__Associated2537_Out_Glue<Witness: Pair>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated2537_Out
 
-            public static func drop(_ value: Witness._Associated2488_Out) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated2488_Out(value)
+            public static func drop(_ value: Witness._Associated2537_Out) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated2537_Out(value)
             }
         }
 
-        public protocol Object_Pair<U, _Associated2488_Out> {
+        public protocol Object_Pair<U, _Associated2537_Out> {
             associatedtype U
 
-            associatedtype _Associated2488_Out
+            associatedtype _Associated2537_Out
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1349,7 +1349,7 @@ extension crate {
 
                 public typealias U = ObjectImplWitness.U
 
-                public typealias _Associated2488_Out = ObjectImplWitness._Associated2488_Out
+                public typealias _Associated2537_Out = ObjectImplWitness._Associated2537_Out
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -1375,7 +1375,7 @@ extension crate {
 
                 public typealias U = ObjectImplWitness.U
 
-                public typealias _Associated2488_Out = ObjectImplWitness._Associated2488_Out
+                public typealias _Associated2537_Out = ObjectImplWitness._Associated2537_Out
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -1401,7 +1401,7 @@ extension crate {
 
                 public typealias U = ObjectImplWitness.U
 
-                public typealias _Associated2488_Out = ObjectImplWitness._Associated2488_Out
+                public typealias _Associated2537_Out = ObjectImplWitness._Associated2537_Out
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -1417,9 +1417,9 @@ extension crate {
 
                 public typealias U = ObjectAssociated0
 
-                public typealias _Associated2488_Out = ObjectAssociated1
+                public typealias _Associated2537_Out = ObjectAssociated1
 
-                public static func _drop_Associated2488_Out(_ param0: _Associated2488_Out) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated2537_Out(_ param0: _Associated2537_Out) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop1.drop(param0)
                 }
             }
@@ -1428,9 +1428,9 @@ extension crate {
         public enum impl13<U, DropU: RydshiftMirror.DropGlue>: crate.layout_generics.Pair where DropU.Value == U {
             public typealias Value = Swift.UInt16
 
-            public typealias _Associated2488_Out = (Swift.UInt16, U, Swift.UInt64)
+            public typealias _Associated2537_Out = (Swift.UInt16, U, Swift.UInt64)
 
-            public static func _drop_Associated2488_Out(_ dropped: (Swift.UInt16, U, Swift.UInt64)) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated2537_Out(_ dropped: (Swift.UInt16, U, Swift.UInt64)) throws(RydshiftMirror.Panic) -> () {
                 try DropU.drop(dropped.1)
             }
         }
@@ -1438,9 +1438,9 @@ extension crate {
         public enum impl14<U, DropU: RydshiftMirror.DropGlue>: crate.layout_generics.Pair where DropU.Value == U {
             public typealias Value = Swift.UInt8
 
-            public typealias _Associated2488_Out = Swift.Optional<U>
+            public typealias _Associated2537_Out = Swift.Optional<U>
 
-            public static func _drop_Associated2488_Out(_ dropped: Swift.Optional<U>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated2537_Out(_ dropped: Swift.Optional<U>) throws(RydshiftMirror.Panic) -> () {
                 if case .`some`(let payload) = dropped {
                     try DropU.drop(payload)
                 }
@@ -1450,23 +1450,23 @@ extension crate {
         public protocol Gather {
             associatedtype Value
 
-            associatedtype _Associated2494_Inner
+            associatedtype _Associated2543_Inner
 
-            static func _drop_Associated2494_Inner(_ param0: _Associated2494_Inner) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated2543_Inner(_ param0: _Associated2543_Inner) throws(RydshiftMirror.Panic) -> ()
 
-            static func gather<U, Witness3: crate.layout_generics.Pair, DropU: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ witness3: Witness3.Type, _ required0: Required0.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == Self._Associated2494_Inner, Witness3.U == U, DropU.Value == U
+            static func gather<U, Witness3: crate.layout_generics.Pair, DropU: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ witness3: Witness3.Type, _ required0: Required0.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == Self._Associated2543_Inner, Witness3.U == U, DropU.Value == U
         }
 
-        public enum Gather__Associated2494_Inner_Glue<Witness: Gather>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated2494_Inner
+        public enum Gather__Associated2543_Inner_Glue<Witness: Gather>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated2543_Inner
 
-            public static func drop(_ value: Witness._Associated2494_Inner) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated2494_Inner(value)
+            public static func drop(_ value: Witness._Associated2543_Inner) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated2543_Inner(value)
             }
         }
 
-        public protocol Object_Gather<_Associated2494_Inner> {
-            associatedtype _Associated2494_Inner
+        public protocol Object_Gather<_Associated2543_Inner> {
+            associatedtype _Associated2543_Inner
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1487,7 +1487,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated2494_Inner = ObjectImplWitness._Associated2494_Inner
+                public typealias _Associated2543_Inner = ObjectImplWitness._Associated2543_Inner
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -1511,7 +1511,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated2494_Inner = ObjectImplWitness._Associated2494_Inner
+                public typealias _Associated2543_Inner = ObjectImplWitness._Associated2543_Inner
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -1535,7 +1535,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated2494_Inner = ObjectImplWitness._Associated2494_Inner
+                public typealias _Associated2543_Inner = ObjectImplWitness._Associated2543_Inner
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -1549,13 +1549,13 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.layout_generics.Gather where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.layout_generics.Object_Gather<ObjectAssociated0>
 
-                public typealias _Associated2494_Inner = ObjectAssociated0
+                public typealias _Associated2543_Inner = ObjectAssociated0
 
-                public static func _drop_Associated2494_Inner(_ param0: _Associated2494_Inner) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated2543_Inner(_ param0: _Associated2543_Inner) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public static func gather<U, Witness3: crate.layout_generics.Pair, DropU: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ witness3: Witness3.Type, _ required0: Required0.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == Self._Associated2494_Inner, Witness3.U == U, DropU.Value == U {
+                public static func gather<U, Witness3: crate.layout_generics.Pair, DropU: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ witness3: Witness3.Type, _ required0: Required0.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == Self._Associated2543_Inner, Witness3.U == U, DropU.Value == U {
                     Swift.fatalError("a Self: Sized method called through a trait object's witness")
                 }
             }
@@ -1576,20 +1576,20 @@ extension crate {
         public enum impl15<T, Layout0: RydshiftMirror.TypeLayoutKind, DropT: RydshiftMirror.DropGlue>: crate.layout_generics.Gather where DropT.Value == T {
             public typealias Value = crate.layout_generics.Holder<T>
 
-            public typealias _Associated2494_Inner = T
+            public typealias _Associated2543_Inner = T
 
-            public static func _drop_Associated2494_Inner(_ dropped: T) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated2543_Inner(_ dropped: T) throws(RydshiftMirror.Panic) -> () {
                 try DropT.drop(dropped)
             }
 
             public static func gather<U, Witness2: crate.layout_generics.Pair, DropU: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ this: crate.layout_generics.Holder<T>, _ witness2: Witness2.Type, _ required0: Required0.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness2.Value == T, Witness2.U == U, DropU.Value == U {
-                let grown: RydshiftMirror.Vec<Witness2._Associated2488_Out> = RydshiftMirror.Vec<Witness2._Associated2488_Out>(growth: RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.layout_generics._Tabled0<Layout0, Required0>>.self))
+                let grown: RydshiftMirror.Vec<Witness2._Associated2537_Out> = RydshiftMirror.Vec<Witness2._Associated2537_Out>(growth: RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.layout_generics._Tabled0<Layout0, Required0>>.self))
                 var live_grown: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     try grown.reserve((3 as Swift.UInt))
                     var value: RydshiftMirror.RustString
                     var value_1: RydshiftMirror.Arguments
-                    let args: (Swift.UInt, Swift.Bool, Swift.UInt) = (Swift.UInt(crate.layout_generics._Tabled0<Layout0, Required0>.rust.size), try RydshiftMirror.EqPartialEq<RydshiftMirror.TypeId.PartialEq>.eq(RydshiftMirror.Identified<Witness2._Associated2488_Out, crate.layout_generics._Tabled0<Layout0, Required0>>.typeId(), RydshiftMirror.Identified<Swift.Optional<Swift.UInt32>, crate.layout_generics.type_identity_16>.typeId(), at: RydshiftMirror.Location(file: "tooling/testground/src/layout_generics.rs", line: (384 as Swift.UInt32), column: (13 as Swift.UInt32))), grown.capacity)
+                    let args: (Swift.UInt, Swift.Bool, Swift.UInt) = (Swift.UInt(crate.layout_generics._Tabled0<Layout0, Required0>.rust.size), try RydshiftMirror.EqPartialEq<RydshiftMirror.TypeId.PartialEq>.eq(RydshiftMirror.Identified<Witness2._Associated2537_Out, crate.layout_generics._Tabled0<Layout0, Required0>>.typeId(), RydshiftMirror.Identified<Swift.Optional<Swift.UInt32>, crate.layout_generics.type_identity_16>.typeId(), at: RydshiftMirror.Location(file: "tooling/testground/src/layout_generics.rs", line: (384 as Swift.UInt32), column: (13 as Swift.UInt32))), grown.capacity)
                     let value_2: Swift.UInt = args.0
                     let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_2, formatter)
@@ -1607,16 +1607,16 @@ extension crate {
                     let result: RydshiftMirror.RustString = value
                     if RydshiftMirror.Live.holds(live_grown) {
                         live_grown = false
-                        try RydshiftMirror.Panics.dropAll(grown.elements, { (element: Witness2._Associated2488_Out) throws(RydshiftMirror.Panic) -> () in
-                            try Witness2._drop_Associated2488_Out(element)
+                        try RydshiftMirror.Panics.dropAll(grown.elements, { (element: Witness2._Associated2537_Out) throws(RydshiftMirror.Panic) -> () in
+                            try Witness2._drop_Associated2537_Out(element)
                         })
                     }
                     return result
                 } catch let panic {
                     RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_grown) {
-                            try RydshiftMirror.Panics.dropAll(grown.elements, { (element: Witness2._Associated2488_Out) throws(RydshiftMirror.Panic) -> () in
-                                try Witness2._drop_Associated2488_Out(element)
+                            try RydshiftMirror.Panics.dropAll(grown.elements, { (element: Witness2._Associated2537_Out) throws(RydshiftMirror.Panic) -> () in
+                                try Witness2._drop_Associated2537_Out(element)
                             })
                         }
                     })
@@ -1625,7 +1625,7 @@ extension crate {
             }
         }
 
-        public static func gathered_through<G, Witness1: crate.layout_generics.Gather, Witness2: crate.layout_generics.Pair, Witness3: crate.layout_generics.Pair, DropG: RydshiftMirror.DropGlue>(_ gathered: G, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropG: DropG.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == G, Witness2.Value == Witness1._Associated2494_Inner, Witness2.U == Swift.UInt32, Witness3.Value == Witness1._Associated2494_Inner, Witness3.U == Swift.UInt8, DropG.Value == G {
+        public static func gathered_through<G, Witness1: crate.layout_generics.Gather, Witness2: crate.layout_generics.Pair, Witness3: crate.layout_generics.Pair, DropG: RydshiftMirror.DropGlue>(_ gathered: G, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropG: DropG.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == G, Witness2.Value == Witness1._Associated2543_Inner, Witness2.U == Swift.UInt32, Witness3.Value == Witness1._Associated2543_Inner, Witness3.U == Swift.UInt8, DropG.Value == G {
             var value: RydshiftMirror.RustString
             var value_1: RydshiftMirror.Arguments
             let temporary: RydshiftMirror.RustString = try Witness1.gather(gathered, Witness2.self, crate.layout_generics._Layout8.self, RydshiftMirror.NoGlue<Swift.UInt32>.self)
@@ -1648,21 +1648,21 @@ extension crate {
         public protocol Lane {
             associatedtype Value
 
-            associatedtype _Associated2502_Out
+            associatedtype _Associated2551_Out
 
-            static func _drop_Associated2502_Out(_ param0: _Associated2502_Out) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated2551_Out(_ param0: _Associated2551_Out) throws(RydshiftMirror.Panic) -> ()
         }
 
-        public enum Lane__Associated2502_Out_Glue<Witness: Lane>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated2502_Out
+        public enum Lane__Associated2551_Out_Glue<Witness: Lane>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated2551_Out
 
-            public static func drop(_ value: Witness._Associated2502_Out) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated2502_Out(value)
+            public static func drop(_ value: Witness._Associated2551_Out) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated2551_Out(value)
             }
         }
 
-        public protocol Object_Lane<_Associated2502_Out> {
-            associatedtype _Associated2502_Out
+        public protocol Object_Lane<_Associated2551_Out> {
+            associatedtype _Associated2551_Out
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1683,7 +1683,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated2502_Out = ObjectImplWitness._Associated2502_Out
+                public typealias _Associated2551_Out = ObjectImplWitness._Associated2551_Out
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -1707,7 +1707,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated2502_Out = ObjectImplWitness._Associated2502_Out
+                public typealias _Associated2551_Out = ObjectImplWitness._Associated2551_Out
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -1731,7 +1731,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated2502_Out = ObjectImplWitness._Associated2502_Out
+                public typealias _Associated2551_Out = ObjectImplWitness._Associated2551_Out
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -1745,9 +1745,9 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.layout_generics.Lane where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.layout_generics.Object_Lane<ObjectAssociated0>
 
-                public typealias _Associated2502_Out = ObjectAssociated0
+                public typealias _Associated2551_Out = ObjectAssociated0
 
-                public static func _drop_Associated2502_Out(_ param0: _Associated2502_Out) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated2551_Out(_ param0: _Associated2551_Out) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
             }
@@ -1756,41 +1756,41 @@ extension crate {
         public enum impl16<ConstN: RydshiftMirror.ConstValue>: crate.layout_generics.Lane where ConstN.Value == Swift.UInt {
             public typealias Value = Swift.UInt16
 
-            public typealias _Associated2502_Out = Swift.Array<Swift.UInt16>
+            public typealias _Associated2551_Out = Swift.Array<Swift.UInt16>
 
-            public static func _drop_Associated2502_Out(_ dropped: Swift.Array<Swift.UInt16>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated2551_Out(_ dropped: Swift.Array<Swift.UInt16>) throws(RydshiftMirror.Panic) -> () {
             }
         }
 
         public enum impl17<ConstN: RydshiftMirror.ConstValue>: crate.layout_generics.Lane where ConstN.Value == Swift.UInt {
             public typealias Value = Swift.UInt8
 
-            public typealias _Associated2502_Out = (Swift.Array<Swift.UInt8>, Swift.UInt32)
+            public typealias _Associated2551_Out = (Swift.Array<Swift.UInt8>, Swift.UInt32)
 
-            public static func _drop_Associated2502_Out(_ dropped: (Swift.Array<Swift.UInt8>, Swift.UInt32)) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated2551_Out(_ dropped: (Swift.Array<Swift.UInt8>, Swift.UInt32)) throws(RydshiftMirror.Panic) -> () {
             }
         }
 
         public protocol Lanes {
             associatedtype Value
 
-            associatedtype _Associated2508_Inner
+            associatedtype _Associated2557_Inner
 
-            static func _drop_Associated2508_Inner(_ param0: _Associated2508_Inner) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated2557_Inner(_ param0: _Associated2557_Inner) throws(RydshiftMirror.Panic) -> ()
 
-            static func lanes<Witness2: crate.layout_generics.Lane, ConstN: RydshiftMirror.ConstValue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ witness2: Witness2.Type, _ required0: Required0.Type, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness2.Value == Self._Associated2508_Inner, ConstN.Value == Swift.UInt
+            static func lanes<Witness2: crate.layout_generics.Lane, ConstN: RydshiftMirror.ConstValue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ witness2: Witness2.Type, _ required0: Required0.Type, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness2.Value == Self._Associated2557_Inner, ConstN.Value == Swift.UInt
         }
 
-        public enum Lanes__Associated2508_Inner_Glue<Witness: Lanes>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated2508_Inner
+        public enum Lanes__Associated2557_Inner_Glue<Witness: Lanes>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated2557_Inner
 
-            public static func drop(_ value: Witness._Associated2508_Inner) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated2508_Inner(value)
+            public static func drop(_ value: Witness._Associated2557_Inner) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated2557_Inner(value)
             }
         }
 
-        public protocol Object_Lanes<_Associated2508_Inner> {
-            associatedtype _Associated2508_Inner
+        public protocol Object_Lanes<_Associated2557_Inner> {
+            associatedtype _Associated2557_Inner
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1811,7 +1811,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated2508_Inner = ObjectImplWitness._Associated2508_Inner
+                public typealias _Associated2557_Inner = ObjectImplWitness._Associated2557_Inner
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -1835,7 +1835,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated2508_Inner = ObjectImplWitness._Associated2508_Inner
+                public typealias _Associated2557_Inner = ObjectImplWitness._Associated2557_Inner
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -1859,7 +1859,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated2508_Inner = ObjectImplWitness._Associated2508_Inner
+                public typealias _Associated2557_Inner = ObjectImplWitness._Associated2557_Inner
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -1873,13 +1873,13 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.layout_generics.Lanes where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.layout_generics.Object_Lanes<ObjectAssociated0>
 
-                public typealias _Associated2508_Inner = ObjectAssociated0
+                public typealias _Associated2557_Inner = ObjectAssociated0
 
-                public static func _drop_Associated2508_Inner(_ param0: _Associated2508_Inner) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated2557_Inner(_ param0: _Associated2557_Inner) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public static func lanes<Witness2: crate.layout_generics.Lane, ConstN: RydshiftMirror.ConstValue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ witness2: Witness2.Type, _ required0: Required0.Type, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness2.Value == Self._Associated2508_Inner, ConstN.Value == Swift.UInt {
+                public static func lanes<Witness2: crate.layout_generics.Lane, ConstN: RydshiftMirror.ConstValue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ witness2: Witness2.Type, _ required0: Required0.Type, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness2.Value == Self._Associated2557_Inner, ConstN.Value == Swift.UInt {
                     Swift.fatalError("a Self: Sized method called through a trait object's witness")
                 }
             }
@@ -1888,9 +1888,9 @@ extension crate {
         public enum impl18<T, Layout0: RydshiftMirror.TypeLayoutKind, DropT: RydshiftMirror.DropGlue>: crate.layout_generics.Lanes where DropT.Value == T {
             public typealias Value = crate.layout_generics.Holder<T>
 
-            public typealias _Associated2508_Inner = T
+            public typealias _Associated2557_Inner = T
 
-            public static func _drop_Associated2508_Inner(_ dropped: T) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated2557_Inner(_ dropped: T) throws(RydshiftMirror.Panic) -> () {
                 try DropT.drop(dropped)
             }
 
@@ -1899,7 +1899,7 @@ extension crate {
             }
         }
 
-        public static func laned<L, Witness1: crate.layout_generics.Lanes, Witness2: crate.layout_generics.Lane, Witness3: crate.layout_generics.Lane, DropL: RydshiftMirror.DropGlue>(_ laned: L, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropL: DropL.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == L, Witness2.Value == Witness1._Associated2508_Inner, Witness3.Value == Witness1._Associated2508_Inner, DropL.Value == L {
+        public static func laned<L, Witness1: crate.layout_generics.Lanes, Witness2: crate.layout_generics.Lane, Witness3: crate.layout_generics.Lane, DropL: RydshiftMirror.DropGlue>(_ laned: L, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropL: DropL.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == L, Witness2.Value == Witness1._Associated2557_Inner, Witness3.Value == Witness1._Associated2557_Inner, DropL.Value == L {
             var value: RydshiftMirror.RustString
             var value_1: RydshiftMirror.Arguments
             let args: (Swift.UInt, Swift.UInt) = (try Witness1.lanes(laned, Witness2.self, crate.layout_generics._Layout13.self, crate.layout_generics.const_value_0.self), try Witness1.lanes(laned, Witness3.self, crate.layout_generics._Layout14.self, crate.layout_generics.const_value_1.self))

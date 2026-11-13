@@ -1,0 +1,362 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U64, Usize, IntegerCrossing, Bool, Str, Fmt, print, TryReserveError, Vec, Cmp, panicLiteral, Result, Unit, ref, Discriminant, HashMap, HashSet, VecDeque, BinaryHeap, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/try_reserve.rs", 20, 53);
+const panicSite1 = Location.at("fixtures/src/try_reserve.rs", 24, 56);
+const panicSite2 = Location.at("fixtures/src/try_reserve.rs", 39, 59);
+const panicSite3 = Location.at("fixtures/src/try_reserve.rs", 47, 17);
+const panicSite4 = Location.at("fixtures/src/try_reserve.rs", 53, 24);
+const panicSite5 = Location.at("fixtures/src/try_reserve.rs", 58, 57);
+function report(label: string, result: Result<undefined, TryReserveError>): undefined {
+	let matched: boolean = false;
+	if (!matched && true && result.ok) {
+		matched = true;
+		let v!: Arguments;
+		const args: [string] = [label] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["", ": ok\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	}
+	let error!: TryReserveError;
+	if (!matched && true && !result.ok && (error = result.error, true)) {
+		matched = true;
+		let v2!: Arguments;
+		const args3: [string, TryReserveError] = [label, error] satisfies [string, TryReserveError];
+		const args4: Argument[] = [
+			Fmt.arg(args3[0], Str.Display.fmt),
+			Fmt.arg(args3[1], TryReserveError.Display.fmt),
+			Fmt.arg(args3[1], TryReserveError.Debug.fmt)
+		] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			": ",
+			" / ",
+			"\n"
+		], args4, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v2);
+		return;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function main(): undefined {
+	let values: number[] = Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	report("vec small", Vec.tryReserve(values, 10, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let v!: Arguments;
+	const args: [boolean] = [Cmp.ge(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.capacity(values)), 13)] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	report("vec exact", Vec.tryReserveExact(values, 2, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	report("vec huge", Vec.tryReserve(values, 18446744073709551615n, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	report("vec overflow bytes", Vec.tryReserve(values, Usize.div(18446744073709551615n, 2, panicSite0), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let text: string = "ab";
+	report("string", Str.tryReserve(ref(() => {
+		return text;
+	}, (value: string) => {
+		text = value;
+	}).v, 5));
+	report("string huge", Str.tryReserve(ref(() => {
+		return text;
+	}, (value2: string) => {
+		text = value2;
+	}).v, 18446744073709551615n));
+	report("string exact huge", Str.tryReserve(ref(() => {
+		return text;
+	}, (value3: string) => {
+		text = value3;
+	}).v, Usize.sub(18446744073709551615n, 1, panicSite1)));
+	let deque: VecDeque<number> = VecDeque.new({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies VecDeque<number>;
+	report("deque", VecDeque.tryReserve(deque, 4, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	report("deque huge", VecDeque.tryReserve(deque, 18446744073709551615n, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let map: HashMap<number, number, RandomState> = HashMap.new(U8.Hash, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
+		size: 2,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "(u8, u8)",
+		identity: "7d311253455a5117c9570c9455e07dcc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<number, number, RandomState>;
+	report("map", HashMap.tryReserve(map, 4));
+	report("map huge", HashMap.tryReserve(map, 18446744073709551615n));
+	let set: HashSet<number, RandomState> = HashSet.new(U8.Hash, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashSet<number, RandomState>;
+	report("set huge", HashSet.tryReserve(set, 18446744073709551615n));
+	let heap: BinaryHeap<number> = BinaryHeap.new(U8.PartialOrd, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies BinaryHeap<number>;
+	report("heap", BinaryHeap.tryReserve(heap, 3, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	report("heap exact huge", BinaryHeap.tryReserveExact(heap, 18446744073709551615n, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	const zero: undefined[] = Vec.made(Vec.new(), {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "()",
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies undefined[];
+	let zero2: undefined[] = zero;
+	report("zst", Vec.tryReserve(zero2, 18446744073709551615n, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "()",
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	const error: TryReserveError = Result.unwrapErr(Vec.tryReserve(Vec.made(Vec.new(), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies bigint[], 18446744073709551615n, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Unit.Debug, panicSite2);
+	const cloned: TryReserveError = TryReserveError.Clone.clone(error);
+	let v2!: Arguments;
+	const args3: [boolean] = [{
+		...TryReserveError.PartialEq,
+		isEq: true
+	}.eq(error, cloned)] satisfies [boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function panicCaseMapReserveOverflow(): undefined {
+	let map: HashMap<bigint, bigint, RandomState> = HashMap.new(U64.Hash, {
+		...U64.PartialEq,
+		isEq: true
+	}, {
+		size: 16,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "(u64, u64)",
+		identity: "306d468460d1fadd7f686dc9df234713",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMap<bigint, bigint, RandomState>;
+	HashMap.reserve(map, Usize.div(18446744073709551615n, 4, panicSite3));
+	return;
+}
+export function panicCaseStringReserveOverflow(): undefined {
+	let text: string = "";
+	Str.reserve(ref(() => {
+		return text;
+	}, (value: string) => {
+		text = value;
+	}).v, Usize.sub(18446744073709551615n, 1, panicSite4));
+	return;
+}
+export function panicCaseMapWithCapacityOverflow(): undefined {
+	const map: HashMap<bigint, bigint, RandomState> = HashMap.withCapacity(Usize.div(18446744073709551615n, 9, panicSite5), U64.Hash, {
+		...U64.PartialEq,
+		isEq: true
+	}, {
+		size: 16,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "(u64, u64)",
+		identity: "306d468460d1fadd7f686dc9df234713",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v!: Arguments;
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(HashMap.capacity(map))] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

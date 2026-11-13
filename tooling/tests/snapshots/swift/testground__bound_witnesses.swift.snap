@@ -325,6 +325,28 @@ extension crate {
                     return self.layout
                 }
             }
+
+            public enum Witness: crate.bound_witnesses.Tagged {
+                public typealias Value = any crate.bound_witnesses.Object_Tagged
+
+                public typealias Bound1 = Witness_crate_bound_witnesses_Named
+
+                public static func tag(_ param0: any crate.bound_witnesses.Object_Tagged) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try param0.Tagged_tag()
+                }
+
+                public static func _dropValue(_ dropped: any crate.bound_witnesses.Object_Tagged) throws(RydshiftMirror.Panic) -> () {
+                    try dropped.drop()
+                }
+            }
+
+            public enum Witness_crate_bound_witnesses_Named: crate.bound_witnesses.Named {
+                public typealias Value = any crate.bound_witnesses.Object_Tagged
+
+                public static func name(_ param0: any crate.bound_witnesses.Object_Tagged) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try param0.Named_name()
+                }
+            }
         }
 
         public protocol Shape {

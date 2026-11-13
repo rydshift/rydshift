@@ -85,7 +85,7 @@ extension crate {
                     var temporary: Swift.Optional<RydshiftMirror.RustResult<(), RydshiftMirror.IoError>> = nil
                     do throws(RydshiftMirror.Panic) {
                         var value_3: RydshiftMirror.Arguments
-                        temporary = .`some`(RydshiftMirror.Io.stdoutFlush(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.StdoutLock in
+                        temporary = .`some`(try RydshiftMirror.Io.stdoutFlush(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.StdoutLock in
                             return out
                         }, set: { (written_3: RydshiftMirror.StdoutLock) -> () in
                             out = written_3
@@ -132,11 +132,11 @@ extension crate {
                 }
                 do {
                     var borrowed_1: RydshiftMirror.Stdout = RydshiftMirror.Io.stdout()
-                    try RydshiftMirror.Io.stdoutFlush(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Stdout in
+                    try (try RydshiftMirror.Io.stdoutFlush(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Stdout in
                         return borrowed_1
                     }, set: { (written_5: RydshiftMirror.Stdout) -> () in
                         borrowed_1 = written_5
-                    })).unwrap(RydshiftMirror.IoError.Debug.self, { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
+                    }))).unwrap(RydshiftMirror.IoError.Debug.self, { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }, at: RydshiftMirror.Location(file: "tooling/testground/src/io_time.rs", line: (33 as Swift.UInt32), column: (31 as Swift.UInt32)))
                 }

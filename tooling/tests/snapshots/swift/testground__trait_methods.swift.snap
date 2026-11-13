@@ -1127,6 +1127,22 @@ extension crate {
                     return self.layout
                 }
             }
+
+            public enum Witness: crate.trait_methods.Direct {
+                public typealias Value = any crate.trait_methods.Object_Direct
+
+                public typealias Bound1 = Witness_crate_trait_methods_Parent
+
+                public typealias Bound2 = Witness_crate_trait_methods_Parent
+            }
+
+            public enum Witness_crate_trait_methods_Parent: crate.trait_methods.Parent {
+                public typealias Value = any crate.trait_methods.Object_Direct
+
+                public static func value(_ param0: any crate.trait_methods.Object_Direct) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try param0.Parent_value()
+                }
+            }
         }
 
         public protocol Where {
@@ -1221,6 +1237,22 @@ extension crate {
                     return self.layout
                 }
             }
+
+            public enum Witness: crate.trait_methods.Where {
+                public typealias Value = any crate.trait_methods.Object_Where
+
+                public typealias Bound1 = Witness_crate_trait_methods_Parent
+
+                public typealias Bound2 = Witness_crate_trait_methods_Parent
+            }
+
+            public enum Witness_crate_trait_methods_Parent: crate.trait_methods.Parent {
+                public typealias Value = any crate.trait_methods.Object_Where
+
+                public static func value(_ param0: any crate.trait_methods.Object_Where) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try param0.Parent_value()
+                }
+            }
         }
 
         public protocol Split {
@@ -1313,6 +1345,22 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+            }
+
+            public enum Witness: crate.trait_methods.Split {
+                public typealias Value = any crate.trait_methods.Object_Split
+
+                public typealias Bound1 = Witness_crate_trait_methods_Parent
+
+                public typealias Bound2 = Witness_crate_trait_methods_Parent
+            }
+
+            public enum Witness_crate_trait_methods_Parent: crate.trait_methods.Parent {
+                public typealias Value = any crate.trait_methods.Object_Split
+
+                public static func value(_ param0: any crate.trait_methods.Object_Split) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try param0.Parent_value()
                 }
             }
         }

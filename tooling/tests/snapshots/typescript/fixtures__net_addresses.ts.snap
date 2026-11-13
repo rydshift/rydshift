@@ -1,0 +1,1972 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Isize, U8, U16, U32, U128, IntegerCrossing, Bool, Str, Fmt, print, IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, SocketAddrV4, SocketAddrV6, AddrParseError, Vec, Cmp, panicLiteral, Option, Result, ref, Discriminant, HashMap, HashSet, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/net_addresses.rs", 111, 20);
+const panicSite1 = Location.at("fixtures/src/net_addresses.rs", 112, 43);
+function v4(): undefined {
+	const home: Ipv4Addr = Ipv4Addr.new(127, 0, 0, 1);
+	let v!: Arguments;
+	const args: [Ipv4Addr, Ipv4Addr, Ipv4Addr, Ipv4Addr] = [
+		home,
+		home,
+		home,
+		home
+	] satisfies [Ipv4Addr, Ipv4Addr, Ipv4Addr, Ipv4Addr];
+	const args2: Argument[] = [
+		Fmt.arg(args[3], Ipv4Addr.Display.fmt),
+		Fmt.arg(args[3], Ipv4Addr.Debug.fmt),
+		Fmt.arg(args[0], Ipv4Addr.Display.fmt),
+		Fmt.arg(args[1], Ipv4Addr.Display.fmt),
+		Fmt.arg(args[2], Ipv4Addr.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"| ",
+		"| ",
+		"|\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 20,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: "left",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 18,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: "center",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 19,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[]] = [Ipv4Addr.octets(home)] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, boolean, boolean, boolean, boolean, boolean, boolean] = [
+		Ipv4Addr.isLoopback(home),
+		Ipv4Addr.isPrivate(home),
+		Ipv4Addr.isLinkLocal(home),
+		Ipv4Addr.isUnspecified(home),
+		Ipv4Addr.isBroadcast(home),
+		Ipv4Addr.isDocumentation(home),
+		Ipv4Addr.isMulticast(home)
+	] satisfies [boolean, boolean, boolean, boolean, boolean, boolean, boolean];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt),
+		Fmt.arg(args5[2], Bool.Display.fmt),
+		Fmt.arg(args5[3], Bool.Display.fmt),
+		Fmt.arg(args5[4], Bool.Display.fmt),
+		Fmt.arg(args5[5], Bool.Display.fmt),
+		Fmt.arg(args5[6], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	loop: for (const item of [
+		"10.1.2.3",
+		"172.16.0.1",
+		"192.168.1.1",
+		"169.254.0.5",
+		"0.0.0.0",
+		"255.255.255.255",
+		"224.0.0.1",
+		"203.0.113.7",
+		"1.2.3",
+		"1.2.3.4.5",
+		"01.2.3.4",
+		"256.1.1.1",
+		"",
+		"a.b.c.d"
+	] satisfies string[]) {
+		const text: string = item;
+		let patternValue: Result<Ipv4Addr, AddrParseError> = Ipv4Addr.FromStr.fromStr(text);
+		let matched: boolean = false;
+		let address!: Ipv4Addr;
+		if (!matched && true && patternValue.ok && (address = patternValue.value, true)) {
+			matched = true;
+			let v5!: Arguments;
+			const args7: [boolean, boolean, string, Ipv4Addr] = [
+				Ipv4Addr.isPrivate(address),
+				Ipv4Addr.isMulticast(address),
+				text,
+				address
+			] satisfies [boolean, boolean, string, Ipv4Addr];
+			const args8: Argument[] = [
+				Fmt.arg(args7[2], Str.Debug.fmt),
+				Fmt.arg(args7[3], Ipv4Addr.Display.fmt),
+				Fmt.arg(args7[0], Bool.Display.fmt),
+				Fmt.arg(args7[1], Bool.Display.fmt)
+			] satisfies Argument[];
+			v5 = Fmt.compose([
+				"",
+				" -> ",
+				" private ",
+				" multicast ",
+				"\n"
+			], args8, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v5);
+		}
+		let error!: AddrParseError;
+		if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+			matched = true;
+			let v7!: Arguments;
+			const args9: [string, AddrParseError] = [text, error] satisfies [string, AddrParseError];
+			const args10: Argument[] = [
+				Fmt.arg(args9[0], Str.Debug.fmt),
+				Fmt.arg(args9[1], AddrParseError.Display.fmt),
+				Fmt.arg(args9[1], AddrParseError.Debug.fmt)
+			] satisfies Argument[];
+			v7 = Fmt.compose([
+				"",
+				" -> ",
+				" / ",
+				"\n"
+			], args10, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v7);
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	const bits: number = Ipv4Addr.toBits(home);
+	let v8!: Arguments;
+	const args11: [Ipv4Addr, number, number] = [
+		Ipv4Addr.fromBits(bits),
+		Ipv4Addr.toBits(home),
+		bits
+	] satisfies [Ipv4Addr, number, number];
+	const args12: Argument[] = [
+		Fmt.arg(args11[2], U32.Display.fmt),
+		Fmt.arg(args11[0], Ipv4Addr.Display.fmt),
+		Fmt.arg(args11[1], U32.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let v9!: Arguments;
+	const args13: [Ipv4Addr, Ipv4Addr] = [Ipv4Addr.fromOctets([
+		10,
+		0,
+		0,
+		9
+	] satisfies number[]), Ipv4Addr.fromBits(167772161)] satisfies [Ipv4Addr, Ipv4Addr];
+	const args14: Argument[] = [Fmt.arg(args13[0], Ipv4Addr.Display.fmt), Fmt.arg(args13[1], Ipv4Addr.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args15: [Ipv4Addr, Ipv4Addr, Ipv4Addr] = [
+		Ipv4Addr.LOCALHOST,
+		Ipv4Addr.UNSPECIFIED,
+		Ipv4Addr.BROADCAST
+	] satisfies [Ipv4Addr, Ipv4Addr, Ipv4Addr];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Ipv4Addr.Display.fmt),
+		Fmt.arg(args15[1], Ipv4Addr.Display.fmt),
+		Fmt.arg(args15[2], Ipv4Addr.Display.fmt)
+	] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v10);
+	let v11!: Arguments;
+	const args17: [Ipv6Addr, Ipv6Addr] = [Ipv4Addr.toIpv6Compatible(home), Ipv4Addr.toIpv6Mapped(home)] satisfies [Ipv6Addr, Ipv6Addr];
+	const args18: Argument[] = [Fmt.arg(args17[0], Ipv6Addr.Display.fmt), Fmt.arg(args17[1], Ipv6Addr.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let sorted: Ipv4Addr[] = Vec.made([
+		Ipv4Addr.new(10, 0, 0, 2),
+		Ipv4Addr.new(9, 255, 0, 0),
+		home
+	] satisfies Ipv4Addr[], {
+		size: 4,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "core::net::ip_addr::Ipv4Addr",
+		identity: "5e566ac0f779f8a8b39ae2b6bfd04a71",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sort(sorted, Ipv4Addr.PartialOrd, {
+		size: 4,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "core::net::ip_addr::Ipv4Addr",
+		identity: "5e566ac0f779f8a8b39ae2b6bfd04a71",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v12!: Arguments;
+	const args19: [boolean, Ipv4Addr[]] = [Cmp.lt(Ipv4Addr.PartialOrd, home, Ipv4Addr.BROADCAST), sorted] satisfies [boolean, Ipv4Addr[]];
+	const args20: Argument[] = [Fmt.arg(args19[1], Vec.Debug(Ipv4Addr.Debug).fmt), Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	const set: HashSet<Ipv4Addr, RandomState> = Iter.collectHashSet(Iter.copied(Vec.iter(sorted)), Ipv4Addr.Hash, {
+		...Ipv4Addr.PartialEq,
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 4,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "core::net::ip_addr::Ipv4Addr",
+		identity: "5e566ac0f779f8a8b39ae2b6bfd04a71",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v13!: Arguments;
+	const args21: [boolean] = [HashSet.containsBorrowed(set, home, { borrow: (value: Ipv4Addr) => {
+		return value;
+	} }, Ipv4Addr.Hash, {
+		...Ipv4Addr.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher)] satisfies [boolean];
+	const args22: Argument[] = [Fmt.arg(args21[0], Bool.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	return;
+}
+function v6(): undefined {
+	const samples: Ipv6Addr[] = [
+		Ipv6Addr.new(0, 0, 0, 0, 0, 0, 0, 0),
+		Ipv6Addr.new(0, 0, 0, 0, 0, 0, 0, 1),
+		Ipv6Addr.new(8193, 3512, 0, 0, 0, 0, 0, 1),
+		Ipv6Addr.new(8193, 3512, 0, 1, 0, 0, 0, 1),
+		Ipv6Addr.new(8193, 3512, 1, 0, 0, 1, 0, 0),
+		Ipv6Addr.new(0, 0, 0, 0, 0, 65535, 49320, 257),
+		Ipv6Addr.new(0, 0, 0, 0, 0, 0, 49320, 257),
+		Ipv6Addr.new(65282, 0, 0, 0, 0, 0, 0, 1),
+		Ipv6Addr.new(1, 2, 3, 4, 5, 6, 7, 8),
+		Ipv6Addr.new(1, 0, 3, 4, 5, 6, 7, 8)
+	] satisfies Ipv6Addr[];
+	loop: for (const item of samples.slice()) {
+		const address: Ipv6Addr = item;
+		let v!: Arguments;
+		const args: [Ipv6Addr, number[], number[], boolean, boolean, boolean, Option<Ipv4Addr>, Option<Ipv4Addr>, IpAddr, Ipv6Addr] = [
+			address,
+			Ipv6Addr.segments(address),
+			Ipv6Addr.octets(address),
+			Ipv6Addr.isLoopback(address),
+			Ipv6Addr.isUnspecified(address),
+			Ipv6Addr.isMulticast(address),
+			Ipv6Addr.toIpv4(address),
+			Ipv6Addr.toIpv4Mapped(address),
+			Ipv6Addr.toCanonical(address),
+			address
+		] satisfies [Ipv6Addr, number[], number[], boolean, boolean, boolean, Option<Ipv4Addr>, Option<Ipv4Addr>, IpAddr, Ipv6Addr];
+		const args2: Argument[] = [
+			Fmt.arg(args[9], Ipv6Addr.Display.fmt),
+			Fmt.arg(args[9], Ipv6Addr.Debug.fmt),
+			Fmt.arg(args[0], Ipv6Addr.Display.fmt),
+			Fmt.arg(args[1], Vec.Debug(U16.Debug).fmt),
+			Fmt.arg(args[2], Vec.Debug(U8.Debug).fmt),
+			Fmt.arg(args[3], Bool.Display.fmt),
+			Fmt.arg(args[4], Bool.Display.fmt),
+			Fmt.arg(args[5], Bool.Display.fmt),
+			Fmt.arg(args[6], Option.Debug(Ipv4Addr.Debug).fmt),
+			Fmt.arg(args[7], Option.Debug(Ipv4Addr.Debug).fmt),
+			Fmt.arg(args[8], IpAddr.Display.fmt)
+		] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			" [",
+			"] ",
+			" ",
+			" ",
+			" ",
+			" ",
+			" ",
+			" ",
+			" ",
+			"\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: "right",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 45,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 4,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 5,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 6,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 7,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 8,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 9,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 10,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v);
+	}
+	loop2: for (const item2 of [
+		"::",
+		"::1",
+		"2001:db8::1",
+		"::ffff:192.168.1.1",
+		"1:2:3:4:5:6:7:8",
+		"1::2::3",
+		"12345::",
+		"::g",
+		"1:2:3:4:5:6:7:8:9",
+		"fe80::1%eth0",
+		"::1.2.3.4",
+		":::"
+	] satisfies string[]) {
+		const text: string = item2;
+		let patternValue: Result<Ipv6Addr, AddrParseError> = Ipv6Addr.FromStr.fromStr(text);
+		let matched: boolean = false;
+		let address2!: Ipv6Addr;
+		if (!matched && true && patternValue.ok && (address2 = patternValue.value, true)) {
+			matched = true;
+			let v2!: Arguments;
+			const args3: [string, Ipv6Addr] = [text, address2] satisfies [string, Ipv6Addr];
+			const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt), Fmt.arg(args3[1], Ipv6Addr.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" -> ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+		}
+		let error!: AddrParseError;
+		if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+			matched = true;
+			let v3!: Arguments;
+			const args5: [string, AddrParseError] = [text, error] satisfies [string, AddrParseError];
+			const args6: Argument[] = [
+				Fmt.arg(args5[0], Str.Debug.fmt),
+				Fmt.arg(args5[1], AddrParseError.Display.fmt),
+				Fmt.arg(args5[1], AddrParseError.Debug.fmt)
+			] satisfies Argument[];
+			v3 = Fmt.compose([
+				"",
+				" -> ",
+				" / ",
+				"\n"
+			], args6, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v3);
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	const bits: bigint = Ipv6Addr.toBits(Ipv6Addr.LOCALHOST);
+	let v5!: Arguments;
+	const args7: [Ipv6Addr, bigint, bigint] = [
+		Ipv6Addr.fromBits(bits),
+		Ipv6Addr.toBits(Ipv6Addr.UNSPECIFIED),
+		bits
+	] satisfies [Ipv6Addr, bigint, bigint];
+	const args8: Argument[] = [
+		Fmt.arg(args7[2], U128.Display.fmt),
+		Fmt.arg(args7[0], Ipv6Addr.Display.fmt),
+		Fmt.arg(args7[1], U128.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v7!: Arguments;
+	const args9: [Ipv6Addr] = [Ipv6Addr.fromSegments([
+		8193,
+		3512,
+		0,
+		0,
+		0,
+		0,
+		0,
+		2
+	] satisfies number[])] satisfies [Ipv6Addr];
+	const args10: Argument[] = [Fmt.arg(args9[0], Ipv6Addr.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args11: [Ipv6Addr] = [Ipv6Addr.fromOctets([
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		255,
+		255,
+		1,
+		2,
+		3,
+		4
+	] satisfies number[])] satisfies [Ipv6Addr];
+	const args12: Argument[] = [Fmt.arg(args11[0], Ipv6Addr.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const tree: BTreeSet<Ipv6Addr> = Iter.collectBTreeSet(Iter.copied(Vec.iter(samples)), Ipv6Addr.Ord, Ipv6Addr.PartialOrd, {
+		...Ipv6Addr.PartialEq,
+		isEq: true
+	}, {
+		size: 16,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "core::net::ip_addr::Ipv6Addr",
+		identity: "4a6573e5e7d86d38d0f3f7206576fbfd",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v9!: Arguments;
+	const args13: [BTreeSet<Ipv6Addr>] = [tree] satisfies [BTreeSet<Ipv6Addr>];
+	const args14: Argument[] = [Fmt.arg(args13[0], BTreeSet.Debug(Ipv6Addr.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}
+function either(): undefined {
+	const variant: IpAddr = {
+		tag: "V4",
+		0: Ipv4Addr.new(192, 168, 0, 1)
+	};
+	const s: IpAddr = variant;
+	const variant2: IpAddr = {
+		tag: "V6",
+		0: Ipv6Addr.LOCALHOST
+	};
+	const addresses: IpAddr[] = [
+		s,
+		variant2,
+		IpAddr.fromIpv4(Ipv4Addr.LOCALHOST),
+		IpAddr.fromOctets4([
+			1,
+			2,
+			3,
+			4
+		] satisfies number[]),
+		IpAddr.fromIpv6(Ipv6Addr.UNSPECIFIED)
+	] satisfies IpAddr[];
+	loop: for (const item of addresses.map((element: IpAddr): IpAddr => {
+		return { ...element };
+	})) {
+		const address: IpAddr = item;
+		let v!: Arguments;
+		const args: [IpAddr, boolean, boolean, boolean, boolean, boolean, IpAddr, IpAddr] = [
+			address,
+			IpAddr.isIpv4(address),
+			IpAddr.isIpv6(address),
+			IpAddr.isLoopback(address),
+			IpAddr.isUnspecified(address),
+			IpAddr.isMulticast(address),
+			IpAddr.toCanonical(address),
+			address
+		] satisfies [IpAddr, boolean, boolean, boolean, boolean, boolean, IpAddr, IpAddr];
+		const args2: Argument[] = [
+			Fmt.arg(args[7], IpAddr.Display.fmt),
+			Fmt.arg(args[7], IpAddr.Debug.fmt),
+			Fmt.arg(args[0], IpAddr.Display.fmt),
+			Fmt.arg(args[1], Bool.Display.fmt),
+			Fmt.arg(args[2], Bool.Display.fmt),
+			Fmt.arg(args[3], Bool.Display.fmt),
+			Fmt.arg(args[4], Bool.Display.fmt),
+			Fmt.arg(args[5], Bool.Display.fmt),
+			Fmt.arg(args[6], IpAddr.Display.fmt)
+		] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			" ",
+			"| ",
+			" ",
+			" ",
+			" ",
+			" ",
+			" ",
+			"\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: "right",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 12,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 4,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 5,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 6,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 7,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 8,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v);
+		let matched: boolean = false;
+		let inner!: Ipv4Addr;
+		if (!matched && true && address.tag === "V4" && (inner = address[0], true)) {
+			matched = true;
+			let v2!: Arguments;
+			const args3: [Ipv4Addr] = [inner] satisfies [Ipv4Addr];
+			const args4: Argument[] = [Fmt.arg(args3[0], Ipv4Addr.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["four ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+		}
+		let inner2!: Ipv6Addr;
+		if (!matched && true && address.tag === "V6" && (inner2 = address[0], true)) {
+			matched = true;
+			let v3!: Arguments;
+			const args5: [Ipv6Addr] = [inner2] satisfies [Ipv6Addr];
+			const args6: Argument[] = [Fmt.arg(args5[0], Ipv6Addr.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["six ", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	loop2: for (const item2 of [
+		"1.2.3.4",
+		"::1",
+		"nope"
+	] satisfies string[]) {
+		const text: string = item2;
+		const parsed: Result<IpAddr, AddrParseError> = IpAddr.FromStr.fromStr(text);
+		let v5!: Arguments;
+		const args7: [Result<IpAddr, AddrParseError>] = [parsed] satisfies [Result<IpAddr, AddrParseError>];
+		const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(IpAddr.Debug, AddrParseError.Debug).fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["", "\n"], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	let v7!: Arguments;
+	const args9: [boolean] = [{
+		...IpAddr.PartialEqIpv4,
+		isEq: true
+	}.eq(Vec.index(addresses, IntegerCrossing.narrowHybrid(0), panicSite0), Ipv4Addr.new(192, 168, 0, 1))] satisfies [boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args11: [boolean] = [{
+		...Ipv6Addr.PartialEqIp,
+		isEq: true
+	}.eq(Ipv6Addr.LOCALHOST, Vec.index(addresses, IntegerCrossing.narrowHybrid(1), panicSite1))] satisfies [boolean];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let sorted: IpAddr[] = Vec.made(Vec.toVec(addresses, IpAddr.Clone), {
+		size: 17,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::net::ip_addr::IpAddr",
+		identity: "96536a927825354df1d16880c43de353",
+		discriminant: Discriminant.reader([{
+			name: "V4",
+			value: 0
+		}, {
+			name: "V6",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	Vec.sort(sorted, IpAddr.PartialOrd, {
+		size: 17,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::net::ip_addr::IpAddr",
+		identity: "96536a927825354df1d16880c43de353",
+		discriminant: Discriminant.reader([{
+			name: "V4",
+			value: 0
+		}, {
+			name: "V6",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	let v9!: Arguments;
+	const args13: [IpAddr[]] = [sorted] satisfies [IpAddr[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(IpAddr.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}
+function sockets(): undefined {
+	let four: SocketAddrV4 = SocketAddrV4.new(Ipv4Addr.new(10, 0, 0, 1), 8080);
+	let v!: Arguments;
+	const args: [Ipv4Addr, number, SocketAddrV4, SocketAddrV4] = [
+		SocketAddrV4.ip(four),
+		SocketAddrV4.port(four),
+		four,
+		four
+	] satisfies [Ipv4Addr, number, SocketAddrV4, SocketAddrV4];
+	const args2: Argument[] = [
+		Fmt.arg(args[3], SocketAddrV4.Display.fmt),
+		Fmt.arg(args[3], SocketAddrV4.Debug.fmt),
+		Fmt.arg(args[0], Ipv4Addr.Display.fmt),
+		Fmt.arg(args[1], U16.Display.fmt),
+		Fmt.arg(args[2], SocketAddrV4.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" [",
+		"]\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 20,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	SocketAddrV4.setPort(ref(() => {
+		return four;
+	}, (value: SocketAddrV4) => {
+		four = value;
+	}), 443);
+	SocketAddrV4.setIp(ref(() => {
+		return four;
+	}, (value2: SocketAddrV4) => {
+		four = value2;
+	}), Ipv4Addr.LOCALHOST);
+	let v2!: Arguments;
+	const args3: [SocketAddrV4] = [four] satisfies [SocketAddrV4];
+	const args4: Argument[] = [Fmt.arg(args3[0], SocketAddrV4.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let six: SocketAddrV6 = SocketAddrV6.new(Ipv6Addr.LOCALHOST, 53, 7, 0);
+	let v3!: Arguments;
+	const args5: [Ipv6Addr, number, number, number, SocketAddrV6] = [
+		SocketAddrV6.ip(six),
+		SocketAddrV6.port(six),
+		SocketAddrV6.flowinfo(six),
+		SocketAddrV6.scopeId(six),
+		six
+	] satisfies [Ipv6Addr, number, number, number, SocketAddrV6];
+	const args6: Argument[] = [
+		Fmt.arg(args5[4], SocketAddrV6.Display.fmt),
+		Fmt.arg(args5[4], SocketAddrV6.Debug.fmt),
+		Fmt.arg(args5[0], Ipv6Addr.Display.fmt),
+		Fmt.arg(args5[1], U16.Display.fmt),
+		Fmt.arg(args5[2], U32.Display.fmt),
+		Fmt.arg(args5[3], U32.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	SocketAddrV6.setScopeId(ref(() => {
+		return six;
+	}, (value3: SocketAddrV6) => {
+		six = value3;
+	}), 4);
+	SocketAddrV6.setFlowinfo(ref(() => {
+		return six;
+	}, (value4: SocketAddrV6) => {
+		six = value4;
+	}), 9);
+	let v5!: Arguments;
+	const args7: [SocketAddrV6] = [six] satisfies [SocketAddrV6];
+	const args8: Argument[] = [Fmt.arg(args7[0], SocketAddrV6.Display.fmt), Fmt.arg(args7[0], SocketAddrV6.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let either2: SocketAddr = SocketAddr.fromPair([Ipv4Addr.new(1, 1, 1, 1), 53] satisfies [Ipv4Addr, number], IpAddr.fromIpv4);
+	let v7!: Arguments;
+	const args9: [IpAddr, number, boolean, boolean, SocketAddr] = [
+		SocketAddr.ip(either2),
+		SocketAddr.port(either2),
+		SocketAddr.isIpv4(either2),
+		SocketAddr.isIpv6(either2),
+		either2
+	] satisfies [IpAddr, number, boolean, boolean, SocketAddr];
+	const args10: Argument[] = [
+		Fmt.arg(args9[4], SocketAddr.Display.fmt),
+		Fmt.arg(args9[4], SocketAddr.Debug.fmt),
+		Fmt.arg(args9[0], IpAddr.Display.fmt),
+		Fmt.arg(args9[1], U16.Display.fmt),
+		Fmt.arg(args9[2], Bool.Display.fmt),
+		Fmt.arg(args9[3], Bool.Display.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	SocketAddr.setPort(ref(() => {
+		return either2;
+	}, (value5: SocketAddr) => {
+		either2 = value5;
+	}), 54);
+	const s: Ref<SocketAddr> = ref(() => {
+		return either2;
+	}, (value6: SocketAddr) => {
+		either2 = value6;
+	});
+	const variant: IpAddr = {
+		tag: "V6",
+		0: Ipv6Addr.LOCALHOST
+	};
+	SocketAddr.setIp(s, variant);
+	let v8!: Arguments;
+	const args11: [SocketAddr] = [either2] satisfies [SocketAddr];
+	const args12: Argument[] = [Fmt.arg(args11[0], SocketAddr.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const variant2: IpAddr = {
+		tag: "V4",
+		0: Ipv4Addr.LOCALHOST
+	};
+	const made: SocketAddr = SocketAddr.new(variant2, 1);
+	let v9!: Arguments;
+	const variant3: SocketAddr = {
+		tag: "V6",
+		0: six
+	};
+	const args13: [SocketAddr, SocketAddr] = [variant3, made] satisfies [SocketAddr, SocketAddr];
+	const args14: Argument[] = [Fmt.arg(args13[1], SocketAddr.Display.fmt), Fmt.arg(args13[0], SocketAddr.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	loop: for (const item of [
+		"127.0.0.1:80",
+		"[::1]:443",
+		"[::1%3]:443",
+		"1.2.3.4",
+		"[::1]",
+		"1.2.3.4:99999",
+		"[fe80::1]:0"
+	] satisfies string[]) {
+		const text: string = item;
+		let patternValue: Result<SocketAddr, AddrParseError> = SocketAddr.FromStr.fromStr(text);
+		let matched: boolean = false;
+		let address!: SocketAddr;
+		if (!matched && true && patternValue.ok && (address = { ...patternValue.value }, true)) {
+			matched = true;
+			let v10!: Arguments;
+			const args15: [string, SocketAddr] = [text, address] satisfies [string, SocketAddr];
+			const args16: Argument[] = [Fmt.arg(args15[0], Str.Debug.fmt), Fmt.arg(args15[1], SocketAddr.Display.fmt)] satisfies Argument[];
+			v10 = Fmt.compose([
+				"",
+				" -> ",
+				"\n"
+			], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v10);
+		}
+		let error!: AddrParseError;
+		if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+			matched = true;
+			let v11!: Arguments;
+			const args17: [string, AddrParseError] = [text, error] satisfies [string, AddrParseError];
+			const args18: Argument[] = [
+				Fmt.arg(args17[0], Str.Debug.fmt),
+				Fmt.arg(args17[1], AddrParseError.Display.fmt),
+				Fmt.arg(args17[1], AddrParseError.Debug.fmt)
+			] satisfies Argument[];
+			v11 = Fmt.compose([
+				"",
+				" -> ",
+				" / ",
+				"\n"
+			], args18, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v11);
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	let v12!: Arguments;
+	const args19: [Result<SocketAddrV4, AddrParseError>] = [SocketAddrV4.FromStr.fromStr("1.2.3.4:5")] satisfies [Result<SocketAddrV4, AddrParseError>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(SocketAddrV4.Debug, AddrParseError.Debug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args21: [Result<SocketAddrV6, AddrParseError>] = [SocketAddrV6.FromStr.fromStr("[::2]:5")] satisfies [Result<SocketAddrV6, AddrParseError>];
+	const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(SocketAddrV6.Debug, AddrParseError.Debug).fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args23: [Result<SocketAddrV6, AddrParseError>] = [SocketAddrV6.FromStr.fromStr("1.2.3.4:5")] satisfies [Result<SocketAddrV6, AddrParseError>];
+	const args24: Argument[] = [Fmt.arg(args23[0], Result.Debug(SocketAddrV6.Debug, AddrParseError.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let sorted: SocketAddr[] = Vec.made([
+		{ ...made },
+		{ ...either2 },
+		SocketAddr.fromV4(four)
+	] satisfies SocketAddr[], {
+		size: 32,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 2,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::net::socket_addr::SocketAddr",
+		identity: "9290a5f1377665d9e9d93384c98b9339",
+		discriminant: Discriminant.reader([{
+			name: "V4",
+			value: 0
+		}, {
+			name: "V6",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	Vec.sort(sorted, SocketAddr.PartialOrd, {
+		size: 32,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 2,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::net::socket_addr::SocketAddr",
+		identity: "9290a5f1377665d9e9d93384c98b9339",
+		discriminant: Discriminant.reader([{
+			name: "V4",
+			value: 0
+		}, {
+			name: "V6",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	let v15!: Arguments;
+	const args25: [SocketAddr[]] = [sorted] satisfies [SocketAddr[]];
+	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(SocketAddr.Debug).fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	return;
+}
+export function main(): undefined {
+	v4();
+	v6();
+	either();
+	sockets();
+	return;
+}

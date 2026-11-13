@@ -2,10 +2,10 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground_capacity_binary.std-locations.ts";
-import { IntegerCrossing, RustString, Fmt, print, Range, ref } from "@rydshift/mirror";
+import { RustString, Fmt, print, Range, ref } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 export function roomy(): RustString {
-	let text: RustString = RustString.withCapacity(IntegerCrossing.narrowHybrid(40));
+	let text: RustString = RustString.withCapacity(40);
 	const string_: Ref<RustString> = ref(() => {
 		return text;
 	}, (value: RustString) => {

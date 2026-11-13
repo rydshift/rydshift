@@ -202,7 +202,7 @@ extension crate {
         }
 
         public static func initials(_ name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-            let operand: Swift.Optional<RydshiftMirror.FilterIter<RydshiftMirror.Str>> = .`some`(name.split(.chars([("-" as Swift.Unicode.Scalar), (" " as Swift.Unicode.Scalar), ("\t" as Swift.Unicode.Scalar)][...])).filter({ (part: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Bool in
+            let operand: Swift.Optional<RydshiftMirror.FilterIter<RydshiftMirror.Str>> = .`some`(name.split(.chars([("-" as Swift.Unicode.Scalar), (" " as Swift.Unicode.Scalar), ("\t" as Swift.Unicode.Scalar)][...], .array)).filter({ (part: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return !part.isEmpty
             }))
             let operand_1: Swift.Optional<RydshiftMirror.FilterMapIter<RydshiftMirror.Str, Swift.Unicode.Scalar>> = .`some`(operand!.filterMap({ (part_1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Unicode.Scalar> in

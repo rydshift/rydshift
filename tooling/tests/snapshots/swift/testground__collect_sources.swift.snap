@@ -273,7 +273,7 @@ extension crate {
                 do {
                     let value_45: RydshiftMirror.VecDeque<Swift.Int32> = deque
                     let temporary_4: RydshiftMirror.VecDeque<Swift.Int32> = try RydshiftMirror.VecDeque<Swift.Int32>.gathered(RydshiftMirror.Elements([(7 as Swift.Int32), (8 as Swift.Int32)], .positional), RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
-                    try RydshiftMirror.VecDeque<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>.cloneFrom(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.VecDeque<Swift.Int32> in
+                    try RydshiftMirror.VecDeque<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.cloneFrom(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.VecDeque<Swift.Int32> in
                         return value_45
                     }, set: { (written_2: RydshiftMirror.VecDeque<Swift.Int32>) -> () in
                         _ = value_45.replace(with: written_2)

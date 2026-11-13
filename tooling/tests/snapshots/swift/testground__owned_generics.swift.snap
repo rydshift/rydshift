@@ -889,25 +889,25 @@ extension crate {
         public protocol Maker {
             associatedtype Value
 
-            associatedtype _Associated3212_Made
+            associatedtype _Associated3266_Made
 
-            static func _drop_Associated3212_Made(_ param0: _Associated3212_Made) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated3266_Made(_ param0: _Associated3266_Made) throws(RydshiftMirror.Panic) -> ()
 
-            static func make(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated3212_Made
+            static func make(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated3266_Made
         }
 
-        public enum Maker__Associated3212_Made_Glue<Witness: Maker>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated3212_Made
+        public enum Maker__Associated3266_Made_Glue<Witness: Maker>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated3266_Made
 
-            public static func drop(_ value: Witness._Associated3212_Made) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated3212_Made(value)
+            public static func drop(_ value: Witness._Associated3266_Made) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated3266_Made(value)
             }
         }
 
-        public protocol Object_Maker<_Associated3212_Made> {
-            associatedtype _Associated3212_Made
+        public protocol Object_Maker<_Associated3266_Made> {
+            associatedtype _Associated3266_Made
 
-            func Maker_make() throws(RydshiftMirror.Panic) -> _Associated3212_Made
+            func Maker_make() throws(RydshiftMirror.Panic) -> _Associated3266_Made
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -928,9 +928,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3212_Made = ObjectImplWitness._Associated3212_Made
+                public typealias _Associated3266_Made = ObjectImplWitness._Associated3266_Made
 
-                public func Maker_make() throws(RydshiftMirror.Panic) -> _Associated3212_Made {
+                public func Maker_make() throws(RydshiftMirror.Panic) -> _Associated3266_Made {
                     return try ObjectImplWitness.make(self.value.value)
                 }
 
@@ -956,9 +956,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3212_Made = ObjectImplWitness._Associated3212_Made
+                public typealias _Associated3266_Made = ObjectImplWitness._Associated3266_Made
 
-                public func Maker_make() throws(RydshiftMirror.Panic) -> _Associated3212_Made {
+                public func Maker_make() throws(RydshiftMirror.Panic) -> _Associated3266_Made {
                     return try ObjectImplWitness.make(self.value.value)
                 }
 
@@ -984,9 +984,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3212_Made = ObjectImplWitness._Associated3212_Made
+                public typealias _Associated3266_Made = ObjectImplWitness._Associated3266_Made
 
-                public func Maker_make() throws(RydshiftMirror.Panic) -> _Associated3212_Made {
+                public func Maker_make() throws(RydshiftMirror.Panic) -> _Associated3266_Made {
                     return try ObjectImplWitness.make(self.value)
                 }
 
@@ -1002,9 +1002,9 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.owned_generics.Maker where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.owned_generics.Object_Maker<ObjectAssociated0>
 
-                public typealias _Associated3212_Made = ObjectAssociated0
+                public typealias _Associated3266_Made = ObjectAssociated0
 
-                public static func _drop_Associated3212_Made(_ param0: _Associated3212_Made) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated3266_Made(_ param0: _Associated3266_Made) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
@@ -1025,9 +1025,9 @@ extension crate {
         public enum impl5: crate.owned_generics.Maker {
             public typealias Value = crate.owned_generics.LoudMaker
 
-            public typealias _Associated3212_Made = crate.kit.Loud
+            public typealias _Associated3266_Made = crate.kit.Loud
 
-            public static func _drop_Associated3212_Made(_ dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3266_Made(_ dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () {
                 try crate.kit.Loud._drop(dropped)
             }
 
@@ -1044,9 +1044,9 @@ extension crate {
         public enum impl6: crate.owned_generics.Maker {
             public typealias Value = crate.owned_generics.NumberMaker
 
-            public typealias _Associated3212_Made = Swift.Int32
+            public typealias _Associated3266_Made = Swift.Int32
 
-            public static func _drop_Associated3212_Made(_ dropped: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3266_Made(_ dropped: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func make(_ this: crate.owned_generics.NumberMaker) throws(RydshiftMirror.Panic) -> Swift.Int32 {
@@ -1054,30 +1054,30 @@ extension crate {
             }
         }
 
-        public static func make_pair<M, Witness1: crate.owned_generics.Maker, DropM: RydshiftMirror.DropGlue>(_ maker: M, _ witness1: Witness1.Type, _ dropM: DropM.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated3212_Made where Witness1.Value == M, DropM.Value == M {
-            let first: Witness1._Associated3212_Made = try Witness1.make(maker)
+        public static func make_pair<M, Witness1: crate.owned_generics.Maker, DropM: RydshiftMirror.DropGlue>(_ maker: M, _ witness1: Witness1.Type, _ dropM: DropM.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated3266_Made where Witness1.Value == M, DropM.Value == M {
+            let first: Witness1._Associated3266_Made = try Witness1.make(maker)
             var live_first: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let operand: Swift.Optional<Witness1._Associated3212_Made> = .`some`(try Witness1.make(maker))
-                let _second: (Witness1._Associated3212_Made, Swift.Int32) = (operand!, (1 as Swift.Int32))
+                let operand: Swift.Optional<Witness1._Associated3266_Made> = .`some`(try Witness1.make(maker))
+                let _second: (Witness1._Associated3266_Made, Swift.Int32) = (operand!, (1 as Swift.Int32))
                 var live__second: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("made a pair\n")))
                     live_first = false
-                    let result: Witness1._Associated3212_Made = first
+                    let result: Witness1._Associated3266_Made = first
                     if RydshiftMirror.Live.holds(live__second) {
                         live__second = false
-                        try Witness1._drop_Associated3212_Made(_second.0)
+                        try Witness1._drop_Associated3266_Made(_second.0)
                     }
                     if RydshiftMirror.Live.holds(live_first) {
                         live_first = false
-                        try Witness1._drop_Associated3212_Made(first)
+                        try Witness1._drop_Associated3266_Made(first)
                     }
                     return result
                 } catch let panic {
                     RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live__second) {
-                            try Witness1._drop_Associated3212_Made(_second.0)
+                            try Witness1._drop_Associated3266_Made(_second.0)
                         }
                     })
                     throw panic
@@ -1085,7 +1085,7 @@ extension crate {
             } catch let panic_1 {
                 RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_first) {
-                        try Witness1._drop_Associated3212_Made(first)
+                        try Witness1._drop_Associated3266_Made(first)
                     }
                 })
                 throw panic_1
@@ -1095,27 +1095,27 @@ extension crate {
         public protocol Factory {
             associatedtype Value
 
-            associatedtype _Associated3224_Line
+            associatedtype _Associated3278_Line
 
-            associatedtype _Associated3224_LineBound0: crate.owned_generics.Maker where _Associated3224_LineBound0.Value == Self._Associated3224_Line
+            associatedtype _Associated3278_LineBound0: crate.owned_generics.Maker where _Associated3278_LineBound0.Value == Self._Associated3278_Line
 
-            static func _drop_Associated3224_Line(_ param0: _Associated3224_Line) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated3278_Line(_ param0: _Associated3278_Line) throws(RydshiftMirror.Panic) -> ()
 
-            static func line(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated3224_Line
+            static func line(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated3278_Line
         }
 
-        public enum Factory__Associated3224_Line_Glue<Witness: Factory>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated3224_Line
+        public enum Factory__Associated3278_Line_Glue<Witness: Factory>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated3278_Line
 
-            public static func drop(_ value: Witness._Associated3224_Line) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated3224_Line(value)
+            public static func drop(_ value: Witness._Associated3278_Line) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated3278_Line(value)
             }
         }
 
-        public protocol Object_Factory<_Associated3224_Line> {
-            associatedtype _Associated3224_Line
+        public protocol Object_Factory<_Associated3278_Line> {
+            associatedtype _Associated3278_Line
 
-            func Factory_line() throws(RydshiftMirror.Panic) -> _Associated3224_Line
+            func Factory_line() throws(RydshiftMirror.Panic) -> _Associated3278_Line
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1136,9 +1136,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3224_Line = ObjectImplWitness._Associated3224_Line
+                public typealias _Associated3278_Line = ObjectImplWitness._Associated3278_Line
 
-                public func Factory_line() throws(RydshiftMirror.Panic) -> _Associated3224_Line {
+                public func Factory_line() throws(RydshiftMirror.Panic) -> _Associated3278_Line {
                     return try ObjectImplWitness.line(self.value.value)
                 }
 
@@ -1164,9 +1164,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3224_Line = ObjectImplWitness._Associated3224_Line
+                public typealias _Associated3278_Line = ObjectImplWitness._Associated3278_Line
 
-                public func Factory_line() throws(RydshiftMirror.Panic) -> _Associated3224_Line {
+                public func Factory_line() throws(RydshiftMirror.Panic) -> _Associated3278_Line {
                     return try ObjectImplWitness.line(self.value.value)
                 }
 
@@ -1192,9 +1192,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3224_Line = ObjectImplWitness._Associated3224_Line
+                public typealias _Associated3278_Line = ObjectImplWitness._Associated3278_Line
 
-                public func Factory_line() throws(RydshiftMirror.Panic) -> _Associated3224_Line {
+                public func Factory_line() throws(RydshiftMirror.Panic) -> _Associated3278_Line {
                     return try ObjectImplWitness.line(self.value)
                 }
 
@@ -1216,11 +1216,11 @@ extension crate {
         public enum impl7: crate.owned_generics.Factory {
             public typealias Value = crate.owned_generics.LoudFactory
 
-            public typealias _Associated3224_Line = crate.owned_generics.LoudMaker
+            public typealias _Associated3278_Line = crate.owned_generics.LoudMaker
 
-            public typealias _Associated3224_LineBound0 = crate.owned_generics.impl5
+            public typealias _Associated3278_LineBound0 = crate.owned_generics.impl5
 
-            public static func _drop_Associated3224_Line(_ dropped: crate.owned_generics.LoudMaker) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3278_Line(_ dropped: crate.owned_generics.LoudMaker) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func line(_ this: crate.owned_generics.LoudFactory) throws(RydshiftMirror.Panic) -> crate.owned_generics.LoudMaker {
@@ -1229,16 +1229,16 @@ extension crate {
         }
 
         public static func through_factory<F, Witness1: crate.owned_generics.Factory, DropF: RydshiftMirror.DropGlue>(_ factory: F, _ witness1: Witness1.Type, _ dropF: DropF.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == F, DropF.Value == F {
-            let _made: Witness1._Associated3224_LineBound0._Associated3212_Made
-            var temporary: Swift.Optional<Witness1._Associated3224_Line> = nil
+            let _made: Witness1._Associated3278_LineBound0._Associated3266_Made
+            var temporary: Swift.Optional<Witness1._Associated3278_Line> = nil
             do throws(RydshiftMirror.Panic) {
                 temporary = .`some`(try Witness1.line(factory))
-                _made = try Witness1._Associated3224_LineBound0.make(temporary!)
+                _made = try Witness1._Associated3278_LineBound0.make(temporary!)
             } catch let panic {
                 RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let dropped) = temporary {
                         temporary = nil
-                        try Witness1._drop_Associated3224_Line(dropped)
+                        try Witness1._drop_Associated3278_Line(dropped)
                     }
                 })
                 throw panic
@@ -1247,18 +1247,18 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 if case .`some`(let dropped) = temporary {
                     temporary = nil
-                    try Witness1._drop_Associated3224_Line(dropped)
+                    try Witness1._drop_Associated3278_Line(dropped)
                 }
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("through the factory\n")))
                 if RydshiftMirror.Live.holds(live__made) {
                     live__made = false
-                    try Witness1._Associated3224_LineBound0._drop_Associated3212_Made(_made)
+                    try Witness1._Associated3278_LineBound0._drop_Associated3266_Made(_made)
                 }
                 return
             } catch let panic_1 {
                 RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live__made) {
-                        try Witness1._Associated3224_LineBound0._drop_Associated3212_Made(_made)
+                        try Witness1._Associated3278_LineBound0._drop_Associated3266_Made(_made)
                     }
                 })
                 throw panic_1

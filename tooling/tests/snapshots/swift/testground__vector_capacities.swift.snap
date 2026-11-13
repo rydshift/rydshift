@@ -646,7 +646,7 @@ extension crate {
                 let value_2: Swift.UInt = other.capacity
                 let temporary: RydshiftMirror.VecDeque<Swift.UInt32> = try deque.splitOff((3 as Swift.UInt))
                 let value_3: Swift.UInt = temporary.capacity
-                let temporary_1: RydshiftMirror.VecDeque<Swift.UInt32> = try RydshiftMirror.VecDeque<Swift.UInt32>.Clone<RydshiftMirror.Integer<Swift.UInt32>.Clone>.clone(deque, at: RydshiftMirror.Location(file: "tooling/testground/src/vector_capacities.rs", line: (145 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                let temporary_1: RydshiftMirror.VecDeque<Swift.UInt32> = try RydshiftMirror.VecDeque<Swift.UInt32>.Clone<RydshiftMirror.Integer<Swift.UInt32>.Clone, RydshiftMirror.NoGlue<Swift.UInt32>>.clone(deque, at: RydshiftMirror.Location(file: "tooling/testground/src/vector_capacities.rs", line: (145 as Swift.UInt32), column: (15 as Swift.UInt32)))
                 try value_4.extend(RydshiftMirror.Elements([value_1, value_2, value_3, temporary_1.capacity], .positional))
             }
             try deque.truncate((1 as Swift.UInt))
@@ -699,7 +699,7 @@ extension crate {
                 _ = try advanced.next()
                 live_advanced = false
                 let collected_vector: RydshiftMirror.VecDeque<Swift.UInt16> = try RydshiftMirror.VecDeque<Swift.UInt16>.gathered(advanced, RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int)))
-                let collected_deque: RydshiftMirror.VecDeque<Swift.UInt16> = try RydshiftMirror.VecDeque<Swift.UInt16>.gathered((try RydshiftMirror.VecDeque<Swift.UInt16>.Clone<RydshiftMirror.Integer<Swift.UInt16>.Clone>.clone(from_vector, at: RydshiftMirror.Location(file: "tooling/testground/src/vector_capacities.rs", line: (187 as Swift.UInt32), column: (54 as Swift.UInt32)))).intoIter(), RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int)))
+                let collected_deque: RydshiftMirror.VecDeque<Swift.UInt16> = try RydshiftMirror.VecDeque<Swift.UInt16>.gathered((try RydshiftMirror.VecDeque<Swift.UInt16>.Clone<RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.NoGlue<Swift.UInt16>>.clone(from_vector, at: RydshiftMirror.Location(file: "tooling/testground/src/vector_capacities.rs", line: (187 as Swift.UInt32), column: (54 as Swift.UInt32)))).intoIter(), RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int)))
                 let collected_range: RydshiftMirror.VecDeque<Swift.UInt16> = try RydshiftMirror.VecDeque<Swift.UInt16>.gathered(RydshiftMirror.RustRange<Swift.UInt16>((0 as Swift.UInt16), (9 as Swift.UInt16)), RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int)))
                 let collected_filter: RydshiftMirror.VecDeque<Swift.UInt16> = try RydshiftMirror.VecDeque<Swift.UInt16>.gathered(RydshiftMirror.RustRange<Swift.UInt16>((0 as Swift.UInt16), (9 as Swift.UInt16)).filter({ (value: Swift.UInt16) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     return (try RydshiftMirror.Integer<Swift.UInt16>.rem(value, (3 as Swift.UInt16), at: RydshiftMirror.Location(file: "tooling/testground/src/vector_capacities.rs", line: (189 as Swift.UInt32), column: (65 as Swift.UInt32)))) == (0 as Swift.UInt16)
@@ -721,7 +721,7 @@ extension crate {
                 let value_7: Swift.UInt = temporary_1.capacity
                 let temporary_2: RydshiftMirror.VecDeque<()> = RydshiftMirror.VecDeque<()>(growth: RydshiftMirror.VecGrowth(size: (0 as Swift.Int), align: (1 as Swift.Int)))
                 let value_8: Swift.UInt = temporary_2.capacity
-                let temporary_3: RydshiftMirror.Vec<Swift.UInt16> = (try RydshiftMirror.VecDeque<Swift.UInt16>.Clone<RydshiftMirror.Integer<Swift.UInt16>.Clone>.clone(roomy, at: RydshiftMirror.Location(file: "tooling/testground/src/vector_capacities.rs", line: (204 as Swift.UInt32), column: (25 as Swift.UInt32)))).intoVec()
+                let temporary_3: RydshiftMirror.Vec<Swift.UInt16> = (try RydshiftMirror.VecDeque<Swift.UInt16>.Clone<RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.NoGlue<Swift.UInt16>>.clone(roomy, at: RydshiftMirror.Location(file: "tooling/testground/src/vector_capacities.rs", line: (204 as Swift.UInt32), column: (25 as Swift.UInt32)))).intoVec()
                 let value_9: Swift.UInt = temporary_3.capacity
                 let temporary_4: RydshiftMirror.Vec<Swift.UInt16> = try roomy.intoIter().collectVec(RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int)))
                 let value_10: Swift.UInt = temporary_4.capacity
