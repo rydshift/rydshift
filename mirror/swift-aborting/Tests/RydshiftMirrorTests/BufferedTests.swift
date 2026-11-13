@@ -25,7 +25,7 @@ enum Recording: IoWriteWitness {
 enum PanicsInWrite: IoWriteWitness {
     typealias Value = [Swift.String]
 
-    static func write(_ writer: MutRef<[Swift.String]>, _ bytes: ArraySlice<UInt8>) 
+    static func write(_ writer: MutRef<[Swift.String]>, _ bytes: ArraySlice<UInt8>)
         -> RustResult<Swift.UInt, IoError>
     {
         fatalError("rydshift: a panic that unwinds, in a program that aborts on one: \(Panic("the writer panicked", at: testPanicLocation))")

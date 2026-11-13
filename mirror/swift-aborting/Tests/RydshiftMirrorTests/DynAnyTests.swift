@@ -40,6 +40,6 @@ private var textIdentity: TypeId { TypeId(low: 0x5374_7269_6e67, high: 0x7374_64
     let taken = boxed.downcast(unsignedIdentity, UInt32.self)
     #expect(taken.okValue.value == 5)
     #expect(dropped.value.isEmpty)
-    try boxed.value.drop()
+    boxed.value.drop()
     #expect(dropped.value == ["five"])
 }
