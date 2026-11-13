@@ -26,6 +26,9 @@ pub trait References {
 
     fn call(&mut self, _call: &Call) {}
 
+    /// `call` names a function as a value, of what it is called at.
+    fn function_value(&mut self, _call: &Call) {}
+
     /// `operand`, a function or a closure, made the function pointer `pointer`, with the worker
     /// entry of a pointer a worker is spawned with.
     fn reified(
@@ -176,6 +179,7 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
         }
         ExpressionKind::Function(call) => {
             symbols.call(call);
+            symbols.function_value(call);
             call_item_symbols(&call.item, symbols);
             for proof in &call.proofs {
                 proof_symbols(proof, symbols);

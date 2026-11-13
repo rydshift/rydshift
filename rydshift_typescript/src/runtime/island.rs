@@ -83,6 +83,13 @@ pub enum IslandMember {
     Bound,
     Cow,
     Never,
+    /// The codec of a function value of a message, which crosses as its key.
+    FunctionValue,
+    /// What registers a function the module makes a value of, or a thread-local's key it
+    /// declares, under its key.
+    RegisterValue,
+    /// The codec of a thread-local's key in a message, which crosses as its key.
+    LocalKey,
     Mutex,
     RwLock,
     PoisonError,
@@ -203,6 +210,9 @@ impl IslandMember {
             Self::Bound => "bound",
             Self::Cow => "cow",
             Self::Never => "never",
+            Self::FunctionValue => "functionValue",
+            Self::RegisterValue => "registerValue",
+            Self::LocalKey => "localKey",
             Self::Mutex => "mutex",
             Self::RwLock => "rwLock",
             Self::PoisonError => "poisonError",

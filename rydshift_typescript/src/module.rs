@@ -9,6 +9,8 @@ use super::TsCodegen;
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn generate_module(&self) -> Program<'a> {
         let mut body: Vec<Statement<'a>> = self.generate_items().into_iter().flatten().collect();
+        // What a worker's message can name is registered before anything of the module runs.
+        body.extend(self.value_registrations());
         if let CrateKind::Binary { entry: Some(entry) } = &self.krate.kind {
             body.extend(self.entry_statement(entry));
         }

@@ -12,6 +12,8 @@ pub enum Job {
     Sum(Vec<u32>),
     SumMap(HashMap<String, u8>),
     Echo(String),
+    /// A function of the crate's, applied to the value in the worker.
+    Apply(fn(u32) -> u32, u32),
 }
 
 /// What the worker answers.
@@ -47,10 +49,16 @@ fn answer(scope: WorkerScope<Job, Answer>) {
                     .fold(0_u8, u8::saturating_add)
                     .to_string(),
                 Job::Echo(text) => text,
+                Job::Apply(function, value) => function(value).to_string(),
             };
             replying.post(&Answer { asked, text });
         })
         .forget();
+}
+
+/// What a job hands the worker to apply.
+fn doubled(value: u32) -> u32 {
+    value.saturating_mul(2)
 }
 
 fn answer_also(scope: WorkerScope<Job, Answer>) {
@@ -78,6 +86,7 @@ pub fn ask(
         ("right".to_string(), 5),
     ])));
     worker.post(&Job::Echo("hello".to_string()));
+    worker.post(&Job::Apply(doubled, 21));
     Ok((worker, listener))
 }
 
@@ -167,4 +176,29 @@ pub fn discard_array<const LENGTH: usize>(
 
 pub fn discard_pair(scope: &Global) -> Result<Worker<[u8; 2], [u8; 2]>, Error> {
     discard_array::<2>(scope)
+}
+
+thread_local! {
+    /// What each side of a worker counts of its own.
+    static COUNTED: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+}
+
+/// Runs in the worker: counts on its own copy of the thread-local each key it is sent names.
+fn count_with(scope: WorkerScope<&'static std::thread::LocalKey<std::cell::Cell<u32>>, u32>) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |key| {
+            key.with(|count| count.set(count.get().saturating_add(1)));
+            replying.post(&key.with(std::cell::Cell::get));
+        })
+        .forget();
+}
+
+/// Sends a worker the key of a thread-local, which names the worker's own copy of it.
+pub fn count_through(
+    scope: &Global,
+) -> Result<Worker<&'static std::thread::LocalKey<std::cell::Cell<u32>>, u32>, Error> {
+    let worker = Worker::spawn(scope, count_with)?;
+    worker.post(&&COUNTED);
+    Ok(worker)
 }

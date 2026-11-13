@@ -6,6 +6,7 @@ mod arguments;
 mod callback;
 mod conversions;
 mod detection;
+pub(crate) mod functions;
 mod output;
 mod recursive;
 mod structures;

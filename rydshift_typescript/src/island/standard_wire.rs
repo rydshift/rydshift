@@ -260,6 +260,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     [names],
                 )
             }
+            Message::LocalKey => self.js.call_typed(
+                self.island_member(IslandMember::LocalKey),
+                arguments
+                    .first()
+                    .map(|held| self.compile_type(held))
+                    .into_iter()
+                    .collect(),
+                [],
+            ),
         }
     }
 }

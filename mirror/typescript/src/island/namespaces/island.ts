@@ -1,6 +1,7 @@
 // The `Island` namespace: exactly the functions generated code reaches through it.
 export { begin, call, claim, load, send, sendChanging } from "../island.ts";
 export { handle, release } from "../handle.ts";
+export { functionValue, localKey, registerValue } from "../registered.ts";
 export { fmtError, formatted, formatter } from "../format.ts";
 export {
   binaryHeap,

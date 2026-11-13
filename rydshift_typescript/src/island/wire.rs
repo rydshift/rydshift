@@ -41,7 +41,7 @@ struct WireRecord<'ir> {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    pub(super) fn island_member(&self, member: IslandMember) -> JsExpression<'a> {
+    pub(crate) fn island_member(&self, member: IslandMember) -> JsExpression<'a> {
         self.runtime_member(RuntimeValue::Island, member.as_str())
     }
 
@@ -146,6 +146,14 @@ impl<'a> TsCodegen<'_, 'a> {
             // A value of no value, which no message holds.
             Type::Never if matches!(crossing, Crossing::Message(_)) => {
                 self.island_member(IslandMember::Never)
+            }
+            // A function crosses as the key the program registered it under.
+            Type::Function { .. } if matches!(crossing, Crossing::Message(_)) => {
+                self.js.call_typed(
+                    self.island_member(IslandMember::FunctionValue),
+                    vec![self.compile_type(ty)],
+                    [],
+                )
             }
             Type::Never
             | Type::Bool

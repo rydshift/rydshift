@@ -172,12 +172,12 @@ impl<'tcx> MessageCx<'_, 'tcx> {
             | TyKind::Bound(..)
             | TyKind::Placeholder(_)
             | TyKind::Infer(_) => Some(Uncopied::Chosen(ty)),
-            TyKind::Pat(..)
-            | TyKind::FnDef(..)
-            | TyKind::FnPtr(..)
-            | TyKind::UnsafeBinder(_)
-            | TyKind::Dynamic(..)
-            | TyKind::Error(_) => Some(Uncopied::Unwritten(ty)),
+            // A function crosses as the key its program registered it under, which names the same
+            // code on the other side.
+            TyKind::FnDef(..) | TyKind::FnPtr(..) => None,
+            TyKind::Pat(..) | TyKind::UnsafeBinder(_) | TyKind::Dynamic(..) | TyKind::Error(_) => {
+                Some(Uncopied::Unwritten(ty))
+            }
         }
     }
 
@@ -347,7 +347,9 @@ fn parts(standard: StdType) -> Parts {
         | StdType::BarrierWaitResult
         | StdType::RecvError
         | StdType::TryRecvError
-        | StdType::RecvTimeoutError => Parts::Own,
+        | StdType::RecvTimeoutError
+        // A thread-local's key names the same static on the other side.
+        | StdType::LocalKey => Parts::Own,
         StdType::Vec
         | StdType::Box
         | StdType::VecDeque
@@ -451,7 +453,6 @@ fn parts(standard: StdType) -> Parts {
         | StdType::BTreeMapRange
         | StdType::Peekable
         | StdType::Iterated(_)
-        | StdType::LocalKey
         | StdType::IoError
         | StdType::BufReader
         | StdType::BufWriter

@@ -113,13 +113,13 @@ pub fn run_pointing(scope: WorkerScope<Pointing, u8>) {
     let _ = scope;
 }
 
-// A function pointer names code each side has its own copy of, which no codec writes yet.
-pub fn calling(scope: &Global) {
-    let _ = Worker::spawn(scope, run_calling);
-    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `fn(u8) -> u8` yet
+// An error of io may hold a custom error, a trait object no codec is written of yet.
+pub fn failing(scope: &Global) {
+    let _ = Worker::spawn(scope, run_failing);
+    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `std::io::Error` yet
 }
 
-pub fn run_calling(scope: WorkerScope<fn(u8) -> u8, u8>) {
+pub fn run_failing(scope: WorkerScope<std::io::Error, u8>) {
     let _ = scope;
 }
 

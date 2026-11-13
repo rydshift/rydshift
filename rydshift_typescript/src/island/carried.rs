@@ -58,6 +58,8 @@ pub(super) enum Message {
     RangeTo,
     RangeToInclusive,
     Ordering,
+    /// A thread-local's key, which names the same static on the other side.
+    LocalKey,
 }
 
 /// A value of the standard library only a worker's message carries, beside its collections.
@@ -189,6 +191,7 @@ pub(super) fn carried(standard: StdType) -> Carried {
         StdType::RangeTo => Carried::Message(Message::RangeTo),
         StdType::RangeToInclusive => Carried::Message(Message::RangeToInclusive),
         StdType::Ordering => Carried::Message(Message::Ordering),
+        StdType::LocalKey => Carried::Message(Message::LocalKey),
         StdType::Mutex => Carried::Value(Value::Mutex),
         StdType::RwLock => Carried::Value(Value::RwLock),
         StdType::PoisonError => Carried::Value(Value::PoisonError),
@@ -310,7 +313,6 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::ThreadBuilder
         | StdType::Thread
         | StdType::ThreadId
-        | StdType::LocalKey
         | StdType::Condvar
         | StdType::WaitTimeoutResult
         | StdType::Barrier
