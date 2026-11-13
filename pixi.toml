@@ -85,6 +85,9 @@ verify = "cargo run --quiet -p tooling --bin verify --"
 "build:errno-oracle" = "cargo build -p mirror_kernel --release --bin errno_oracle"
 # The operating system's error codes as Rust reads them, for the TypeScript runtime, on this platform.
 "generate:errors" = { cmd = "deno run -A mirror/kernel/generate-errors.ts", depends-on = ["build:errno-oracle"] }
+# The same on Linux, as Rust's glibc target reads them: the oracle built with the pinned nightly
+# and run in a Debian container, its rows written into the table as Linux's.
+"generate:errors-linux" = { cmd = "docker run --rm -v \"$PWD/mirror/kernel/src/bin:/oracle:ro\" -w /tmp rust:1-slim-bookworm sh -c 'rustup toolchain install nightly-2026-10-23 --profile minimal >&2 && rustc +nightly-2026-10-23 --edition 2024 -O /oracle/errno_oracle.rs -o /tmp/errno_oracle && /tmp/errno_oracle' > target/errno-linux.tsv && ERRNO_ORACLE_ROWS=target/errno-linux.tsv ERRNO_PLATFORM=linux deno run -A mirror/kernel/generate-errors.ts" }
 "test:locations" = { cmd = "deno run -A mirror/kernel/check-locations.ts", depends-on = ["build:compiler", "build:location-oracle"] }
 "test:unit" = { cmd = "cargo test --workspace", depends-on = ["build:compiler"] }
 # The generated code of each fixture module the last run passed, against its insta snapshot.

@@ -1,9 +1,13 @@
-// Writes the TypeScript runtime's table of the operating system's error codes, for the platform
-// it runs on, from the errno oracle: the `ErrorKind` and the text Rust gives each code, and how
-// it writes a code the platform names no error for. The tables of other platforms are kept.
+// Writes the TypeScript runtime's table of the operating system's error codes from the errno
+// oracle: the `ErrorKind` and the text Rust gives each code, and how it writes a code the platform
+// names no error for. The oracle runs here, for this platform, unless `ERRNO_ORACLE_ROWS` names a
+// file of the rows it wrote on the platform `ERRNO_PLATFORM` names, as `generate:errors-linux`
+// has it write them in a Linux container. The tables of other platforms are kept.
 import { output, ROOT } from "./locations.ts";
 
 const ORACLE = new URL("target/release/errno_oracle", ROOT);
+const ROWS = Deno.env.get("ERRNO_ORACLE_ROWS");
+const PLATFORM = Deno.env.get("ERRNO_PLATFORM") ?? Deno.build.os;
 const TABLE = new URL("mirror/typescript/src/io/os-errors.ts", ROOT);
 // The code the oracle writes last, which no platform names an error for.
 const LAST = 255;
@@ -22,7 +26,8 @@ async function existing(): Promise<Record<string, Platform>> {
 	}
 }
 
-const rows = (await output(new Deno.Command(ORACLE, { stdout: "piped", stderr: "piped" }))).trimEnd().split("\n");
+const written = ROWS === undefined ? await output(new Deno.Command(ORACLE, { stdout: "piped", stderr: "piped" })) : await Deno.readTextFile(ROWS);
+const rows = written.trimEnd().split("\n");
 const read = rows.map((row) => {
 	const [code, kind, message] = row.split("\t");
 	if (code === undefined || kind === undefined || message === undefined) {
@@ -41,9 +46,9 @@ for (const row of read) {
 	codes[String(row.code)] = [row.kind, row.message];
 }
 const platforms = await existing();
-platforms[Deno.build.os] = { unknown, codes };
+platforms[PLATFORM] = { unknown, codes };
 const sorted = Object.entries(platforms).sort(([left], [right]) => left.localeCompare(right));
-const written = sorted.map(([name, platform]) => {
+const tables = sorted.map(([name, platform]) => {
 	const rows = Object.entries(platform.codes)
 		.sort(([left], [right]) => Number(left) - Number(right))
 		.map(([code, entry]) => `\t\t\t${JSON.stringify(code)}: ${JSON.stringify(entry)},`);
@@ -63,7 +68,7 @@ export interface OsErrorTable {
 }
 
 export const OS_ERRORS: Readonly<Record<string, OsErrorTable>> = {
-${written.join("\n")}
+${tables.join("\n")}
 };
 `,
 );
