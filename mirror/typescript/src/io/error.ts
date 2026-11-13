@@ -5,6 +5,8 @@ import type { Debug as DebugRecord, Display as DisplayRecord } from "../lang/tra
 import { some } from "../option/option.ts";
 import { DebugStr } from "../str/records.ts";
 import type { Option } from "../option/index.ts";
+import { Debug as DebugI32 } from "../num/integer/namespaces/i32.ts";
+import { OS_ERRORS, type OsErrorTable } from "./os-errors.ts";
 
 export type ErrorKind =
 	| "NotFound" | "PermissionDenied" | "ConnectionRefused" | "ConnectionReset"
@@ -15,9 +17,11 @@ export type ErrorKind =
 	| "TimedOut" | "WriteZero" | "StorageFull" | "NotSeekable" | "QuotaExceeded"
 	| "FileTooLarge" | "ResourceBusy" | "ExecutableFileBusy" | "Deadlock" | "CrossesDevices"
 	| "TooManyLinks" | "InvalidFilename" | "ArgumentListTooLong" | "Interrupted"
-	| "Unsupported" | "UnexpectedEof" | "OutOfMemory" | "Other";
+	| "Unsupported" | "UnexpectedEof" | "OutOfMemory" | "InProgress" | "FilesystemLoop"
+	| "TooManyOpenFiles" | "InputOutputError" | "Other" | "Uncategorized";
 
 type Repr =
+	| { readonly tag: "Os"; readonly code: number }
 	| { readonly tag: "Kind"; readonly kind: ErrorKind }
 	| { readonly tag: "SimpleMessage"; readonly kind: ErrorKind; readonly message: string }
 	| { readonly tag: "Custom"; readonly kind: ErrorKind; readonly error: Dyn<ErrorVtable> };
@@ -41,8 +45,43 @@ const descriptions: Readonly<Record<ErrorKind, string>> = {
 	ReadOnlyFilesystem: "read-only filesystem or storage medium", ResourceBusy: "resource busy",
 	StaleNetworkFileHandle: "stale network file handle", StorageFull: "no storage space", TimedOut: "timed out",
 	TooManyLinks: "too many links", UnexpectedEof: "unexpected end of file", Unsupported: "unsupported",
-	WouldBlock: "operation would block", WriteZero: "write zero",
+	WouldBlock: "operation would block", WriteZero: "write zero", InProgress: "in progress",
+	FilesystemLoop: "filesystem loop or indirection limit (e.g. symlink loop)", TooManyOpenFiles: "too many open files",
+	InputOutputError: "input/output error", Uncategorized: "uncategorized error",
 };
+
+function isErrorKind(name: string): name is ErrorKind {
+	return Object.hasOwn(descriptions, name);
+}
+
+declare const Deno: { build: { os: string } } | undefined;
+declare const process: { platform: string } | undefined;
+
+/** The table of the platform the program runs on; without one, a browser's, the table of the
+ * first platform written, as a code there comes only from \`from_raw_os_error\`. */
+function osTable(): OsErrorTable {
+	const platform = typeof Deno !== "undefined" ? Deno.build.os : typeof process !== "undefined" ? process.platform : undefined;
+	const table = (platform === undefined ? undefined : OS_ERRORS[platform]) ?? Object.values(OS_ERRORS)[0];
+	if (table === undefined) throw new globalThis.Error("rydshift: no table of the operating system's errors; run `pixi run generate:errors`");
+	return table;
+}
+
+/** \`decode_error_kind\` of \`code\` and the text \`strerror_r\` gives it, by the platform's table. */
+function osError(code: number): readonly [ErrorKind, string] {
+	const table = osTable();
+	const entry = table.codes[String(code)];
+	if (entry === undefined) return ["Uncategorized", table.unknown.replace("{code}", String(code))];
+	const [kindName, message] = entry;
+	if (!isErrorKind(kindName)) throw new globalThis.Error(`rydshift: the errors table names the kind ${kindName}, which the runtime has not`);
+	return [kindName, message];
+}
+
+/** \`Error::from_raw_os_error\`. */
+export function fromRawOsError(code: number): IoError { return new IoError({ tag: "Os", code }); }
+/** \`raw_os_error\`. */
+export function rawOsError(error: IoError): Option<number> {
+	return error.repr.tag === "Os" ? some(error.repr.code) : null;
+}
 
 export function fromKind(kind: ErrorKind): IoError { return new IoError({ tag: "Kind", kind }); }
 /** `Error::WRITE_ALL_EOF`, what `write_all` gives where a write takes nothing. */
@@ -53,7 +92,9 @@ export function newError(kind: ErrorKind, error: Dyn<ErrorVtable>): IoError {
 	return new IoError({ tag: "Custom", kind, error });
 }
 export function other(error: Dyn<ErrorVtable>): IoError { return newError("Other", error); }
-export function kind(error: IoError): ErrorKind { return error.repr.kind; }
+export function kind(error: IoError): ErrorKind {
+	return error.repr.tag === "Os" ? osError(error.repr.code)[0] : error.repr.kind;
+}
 export function getRef(error: IoError): Option<Dyn<ErrorVtable>> {
 	return error.repr.tag === "Custom" ? some(error.repr.error) : null;
 }
@@ -70,6 +111,18 @@ export const ErrorKindDisplay: DisplayRecord<ErrorKind> = {
 export const Debug: DebugRecord<IoError> = {
 	fmt: (value, formatter) => {
 		const repr = value.repr;
+		if (repr.tag === "Os") {
+			const [errorKind, message] = osError(repr.code);
+			return finishDebugStruct(
+				fieldDebugStruct(
+					fieldDebugStruct(
+						fieldDebugStruct(debugStruct(formatter, "Os"), "code", repr.code, DebugI32),
+						"kind", errorKind, ErrorKindDebug,
+					),
+					"message", message, DebugStr,
+				),
+			);
+		}
 		if (repr.tag === "Kind") {
 			return finishDebugTuple(fieldDebugTuple(debugTuple(formatter, "Kind"), repr.kind, ErrorKindDebug));
 		}
@@ -94,6 +147,7 @@ export const Display: DisplayRecord<IoError> = {
 		const repr = value.repr;
 		if (repr.tag === "Custom") return repr.error.vtable.Display.fmt(repr.error.data, formatter);
 		if (repr.tag === "SimpleMessage") return writeStrFormatter(formatter, repr.message);
+		if (repr.tag === "Os") return writeStrFormatter(formatter, `${osError(repr.code)[1]} (os error ${repr.code})`);
 		return ErrorKindDisplay.fmt(repr.kind, formatter);
 	},
 };

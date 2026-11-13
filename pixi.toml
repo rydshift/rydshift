@@ -82,6 +82,9 @@ verify = "cargo run --quiet -p tooling --bin verify --"
 "test:deques-swift" = { cmd = "target/release/deque_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release Deques", depends-on = ["build:deque-oracle"] }
 "generate:unicode" = { cmd = "deno run -A mirror/kernel/generate-unicode.ts", depends-on = ["build:kernel"] }
 "generate:locations" = { cmd = "deno run -A mirror/kernel/generate-locations.ts", depends-on = ["build:location-oracle"] }
+"build:errno-oracle" = "cargo build -p mirror_kernel --release --bin errno_oracle"
+# The operating system's error codes as Rust reads them, for the TypeScript runtime, on this platform.
+"generate:errors" = { cmd = "deno run -A mirror/kernel/generate-errors.ts", depends-on = ["build:errno-oracle"] }
 "test:locations" = { cmd = "deno run -A mirror/kernel/check-locations.ts", depends-on = ["build:compiler", "build:location-oracle"] }
 "test:unit" = { cmd = "cargo test --workspace", depends-on = ["build:compiler"] }
 # The generated code of each fixture module the last run passed, against its insta snapshot.
