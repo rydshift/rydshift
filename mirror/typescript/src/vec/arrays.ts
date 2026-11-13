@@ -1,7 +1,10 @@
-// The standard library's `TryFrom` impls that make an array of a slice, a vector or a boxed
-// slice: each holds exactly as many elements as the array's length.
+// The standard library's `TryFrom` impls that make an array, a borrow of one or an `Rc` of one of
+// a slice, a vector, a boxed slice or an `Rc` of a slice: each holds exactly as many elements as
+// the array's length.
+import type { Rc } from "../rc/rc.ts";
 import type { Result } from "../result/index.ts";
 import { TryFromSliceError } from "../slice/try-from-slice-error.ts";
+import { arrayMut } from "./array-chunks.ts";
 import { SliceMut } from "./slice-mut.ts";
 
 /** The elements `slice` views, as an array of its own. */
@@ -25,6 +28,23 @@ export function arrayOfSlice<T>(slice: readonly T[] | SliceMut<T>, length: numbe
 export function arrayRefOfSlice<T>(slice: T[] | SliceMut<T>, length: number): Result<T[], TryFromSliceError> {
   if (slice.length !== length) return { ok: false, error: new TryFromSliceError() };
   return { ok: true, value: slice instanceof SliceMut ? copied(slice) : slice };
+}
+
+/**
+ * `TryFrom<&mut [T]>` of `&mut [T; N]`: the elements the slice lends, as an array that reads and
+ * writes them where they are, where there are `length` of them.
+ */
+export function arrayMutOfSlice<T>(slice: T[] | SliceMut<T>, length: number): Result<T[], TryFromSliceError> {
+  if (slice.length !== length) return { ok: false, error: new TryFromSliceError() };
+  return { ok: true, value: arrayMut(slice, 0, length) };
+}
+
+/**
+ * `TryFrom<Rc<[T]>>` of `Rc<[T; N]>`, and of `Arc`: the same allocation, where it holds `length`
+ * elements, and the pointer as it was where it does not.
+ */
+export function rcArrayOfSlice<T>(rc: Rc<T[]>, length: number): Result<Rc<T[]>, Rc<T[]>> {
+  return rc.value.length === length ? { ok: true, value: rc } : { ok: false, error: rc };
 }
 
 /**

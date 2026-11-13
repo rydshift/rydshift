@@ -72,6 +72,19 @@ export {
 } from "../indexing.ts";
 export { arrayViewMut } from "../array-view.ts";
 export {
+	asChunks,
+	asChunksMut,
+	asFlattened,
+	asFlattenedMut,
+	asMutArray,
+	asRchunks,
+	asRchunksMut,
+	firstChunkMut,
+	lastChunkMut,
+	splitFirstChunkMut,
+	splitLastChunkMut,
+} from "../array-chunks.ts";
+export {
 	chunks,
 	chunksExact,
 	chunksExactMut,
@@ -134,7 +147,7 @@ export {
 export { dropEach } from "../element.ts";
 export { reserve, reserveExact, shrinkTo, shrinkToFit, tryReserve, tryReserveExact, withCapacity } from "../room.ts";
 export { adopt, capacity, made } from "../capacity.ts";
-export { arrayOfOwned, arrayOfSlice, arrayRefOfSlice } from "../arrays.ts";
+export { arrayMutOfSlice, arrayOfOwned, arrayOfSlice, arrayRefOfSlice, rcArrayOfSlice } from "../arrays.ts";
 export {
 	asArray,
 	cloneSlicePieces,
