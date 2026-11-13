@@ -140,7 +140,10 @@ impl<'ir> Lowering<'ir, '_> {
             &mut body,
         )?;
         values.extend(self.module.call_witnesses(bounds(), call, span)?);
-        values.extend(self.const_arguments(&call.const_arguments, span, &mut body)?);
+        values.extend(
+            self.module
+                .const_argument_values(&call.const_arguments, span)?,
+        );
         values.extend(self.module.handed_layouts(
             call.layouts,
             &self.module.needed_layouts(symbol),
@@ -335,7 +338,10 @@ impl<'ir> Lowering<'ir, '_> {
             &self.module.required_layouts(method),
             span,
         )?);
-        arguments.extend(self.const_arguments(&own.const_arguments, span, &mut body)?);
+        arguments.extend(
+            self.module
+                .const_argument_values(&own.const_arguments, span)?,
+        );
         // The trait's type arguments come first, then the method's own.
         let held = type_params(&trait_item.generics).count();
         arguments.extend(self.module.method_drop_glues(

@@ -280,7 +280,10 @@ impl<'ir> Lowering<'ir, '_> {
         // hands it, which the call's site hands after what the function needs.
         match owner {
             Owner::Module | Owner::Inherent(_) => {
-                values.extend(self.const_arguments(&call.const_arguments, span, out)?);
+                values.extend(
+                    self.module
+                        .const_argument_values(&call.const_arguments, span)?,
+                );
                 values.extend(self.module.handed_layouts(
                     call.layouts,
                     &self.module.needed_layouts(symbol),
@@ -303,11 +306,17 @@ impl<'ir> Lowering<'ir, '_> {
                         span,
                     )?);
                 }
-                values.extend(self.const_arguments(own_consts(function, call), span, out)?);
+                values.extend(
+                    self.module
+                        .const_argument_values(own_consts(function, call), span)?,
+                );
             }
             Owner::Trait(trait_item) => {
                 values.extend(self.member_required(None, trait_item.symbol, symbol, call, span)?);
-                values.extend(self.const_arguments(own_consts(function, call), span, out)?);
+                values.extend(
+                    self.module
+                        .const_argument_values(own_consts(function, call), span)?,
+                );
             }
         }
         values.extend(drops);

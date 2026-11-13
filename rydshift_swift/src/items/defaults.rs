@@ -10,7 +10,6 @@ use rydshift_ir::symbol::SpanId;
 
 use super::names::{laid_default, shim_name};
 use crate::SwiftCodegen;
-use crate::body::Lowering;
 use crate::generics::own_bound;
 use crate::swift::{Declaration, Expression, Statement, Type as SwiftType};
 
@@ -35,9 +34,9 @@ impl<'ir> SwiftCodegen<'ir> {
             let Some(default) = &method.default else {
                 continue;
             };
-            let Code::Body { body, .. } = &default.code else {
+            if !matches!(default.code, Code::Body { .. }) {
                 continue;
-            };
+            }
             let needs = self.needed_layouts(default.symbol);
             let Some(name) = self.symbol_name(method.symbol) else {
                 self.error(place, "rydshift: a method the symbol table does not name");
@@ -67,12 +66,7 @@ impl<'ir> SwiftCodegen<'ir> {
             let layouts = self.handed_from(handed, &needs, place);
             self.required.replace(outer_required);
             let layouts = layouts?;
-            let mut statements = Vec::new();
-            let consts = Lowering::new(self, body, default.symbol).const_arguments(
-                &implementation.trait_consts,
-                place,
-                &mut statements,
-            )?;
+            let consts = self.const_argument_values(&implementation.trait_consts, place)?;
             let Some(own) = own_bound(trait_item) else {
                 self.error(place, "rydshift: a trait without its bound of `Self`");
                 return None;
@@ -143,14 +137,12 @@ impl<'ir> SwiftCodegen<'ir> {
                 .chain(drops.iter().cloned())
                 .collect();
             let calling = |arguments: Vec<Expression>| {
-                let mut body = statements.clone();
-                body.push(Statement::Return(Some(
+                vec![Statement::Return(Some(
                     Expression::TypeName(SwiftType::Conforming)
                         .member(&laid_default(&name))
                         .call(arguments)
                         .tried(),
-                )));
-                body
+                ))]
             };
             // Where only some impl tracks the method, a trait object's entry calls the shim,
             // which hands the default no location; and a direct call of the default, which does

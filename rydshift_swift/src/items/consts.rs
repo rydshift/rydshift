@@ -21,11 +21,16 @@ use crate::swift::{
 };
 use crate::types::{integer, parameter};
 
+mod computed;
+
+use computed::{Scoped, structural};
+
 /// What gives the value of a const parameter the code being generated reads.
 #[derive(Clone, Debug)]
 pub(crate) enum HeldConst {
-    /// A type parameter of the witness, the runtime's `ConstValue` that gives it.
-    Kind(SwiftType),
+    /// A type parameter of the witness, the runtime's `ConstValue` that gives it, of the
+    /// constant's type.
+    Kind { kind: SwiftType, ty: Type },
 }
 
 /// The name of the type parameter of a witness that gives its const parameter `param`.
@@ -109,7 +114,7 @@ impl SwiftCodegen<'_> {
             .find(|(param, _)| param == id)
             .map(|(_, held)| held.clone());
         match handed {
-            Some(HeldConst::Kind(kind)) => Some(
+            Some(HeldConst::Kind { kind, .. }) => Some(
                 SwiftExpression::TypeName(kind)
                     .member("value")
                     .call(Vec::new()),
@@ -179,7 +184,16 @@ impl SwiftCodegen<'_> {
         params: impl Iterator<Item = &'held GenericParam>,
     ) -> Vec<(GenericParamId, HeldConst)> {
         params
-            .map(|param| (param.id.clone(), HeldConst::Kind(const_kind(&param.id))))
+            .filter_map(|param| match &param.kind {
+                GenericParamKind::Const(ty) => Some((
+                    param.id.clone(),
+                    HeldConst::Kind {
+                        kind: const_kind(&param.id),
+                        ty: ty.clone(),
+                    },
+                )),
+                GenericParamKind::Type => None,
+            })
             .collect()
     }
 
@@ -211,32 +225,57 @@ impl SwiftCodegen<'_> {
         arguments: &[ConstArgument],
         span: SpanId,
     ) -> Option<Vec<SwiftType>> {
-        let mut kinds = Vec::new();
-        for argument in arguments {
-            kinds.push(match argument {
-                ConstArgument::Parameter(id) => {
-                    let held = self
-                        .consts
-                        .borrow()
-                        .iter()
-                        .find(|(param, _)| param == id)
-                        .map(|(_, held)| held.clone());
-                    match held {
-                        Some(HeldConst::Kind(kind)) => kind,
-                        None => {
-                            self.error(span, "rydshift: const argument outside its generic scope");
-                            return None;
-                        }
+        arguments
+            .iter()
+            .map(|argument| self.const_argument_kind(argument, span))
+            .collect()
+    }
+
+    /// The `ConstValue` kind that gives `argument`: the caller's own, a scalar's, one built of
+    /// parts, or one computed of the const parameters in scope.
+    fn const_argument_kind(&self, argument: &ConstArgument, span: SpanId) -> Option<SwiftType> {
+        match argument {
+            ConstArgument::Parameter(id) => {
+                let held = self
+                    .consts
+                    .borrow()
+                    .iter()
+                    .find(|(param, _)| param == id)
+                    .map(|(_, held)| held.clone());
+                match held {
+                    Some(HeldConst::Kind { kind, .. }) => Some(kind),
+                    None => {
+                        self.error(span, "rydshift: const argument outside its generic scope");
+                        None
                     }
                 }
-                ConstArgument::Value { value, ty } => self.const_value_type(value, ty, span)?,
-                ConstArgument::Built { expression, key } => {
-                    let value = self.structural_const_expression(expression, span)?;
-                    self.const_expression_type(key, Vec::new(), value, &expression.ty, span)?
-                }
-            });
+            }
+            ConstArgument::Value { value, ty } => self.const_value_type(value, ty, span),
+            ConstArgument::Built { expression, key } if structural(expression) => {
+                let value = self.structural_const_expression(expression, span)?;
+                self.const_expression_type(key, Scoped::default(), value, &expression.ty, span)
+            }
+            ConstArgument::Built { expression, key } => {
+                self.computed_const_type(expression, key, span)
+            }
         }
-        Some(kinds)
+    }
+
+    /// The metatypes a call hands for its callee's const parameters, each the kind that gives
+    /// the constant.
+    pub(crate) fn const_argument_values(
+        &self,
+        arguments: &[ConstArgument],
+        span: SpanId,
+    ) -> Option<Vec<SwiftExpression>> {
+        arguments
+            .iter()
+            .map(|argument| {
+                Some(SwiftExpression::Metatype(
+                    self.const_argument_kind(argument, span)?,
+                ))
+            })
+            .collect()
     }
 
     /// The enum of the module that gives `value`, of `ty`, declared the first time it is named.
@@ -253,34 +292,42 @@ impl SwiftCodegen<'_> {
             );
             None
         })?;
-        self.const_expression_type(&format!("{value:?}"), Vec::new(), literal, ty, span)
+        self.const_expression_type(&format!("{value:?}"), Scoped::default(), literal, ty, span)
     }
 
     /// The enum that gives a scalar or structural const expression to generic Swift code.
-    pub(crate) fn const_expression_type(
+    fn const_expression_type(
         &self,
         key: &str,
-        mut body: Vec<Statement>,
+        scope: Scoped,
         value: SwiftExpression,
         ty: &Type,
         span: SpanId,
     ) -> Option<SwiftType> {
+        let Scoped {
+            generics,
+            requirements,
+            arguments,
+        } = scope;
+        // A constant computed of the parameters in scope is its own wherever those differ.
+        let key = arguments.iter().fold(key.to_owned(), |key, argument| {
+            format!("{key}|{argument:?}")
+        });
         let known = self
             .const_values
             .borrow()
             .iter()
-            .position(|(held, held_ty, _)| held == key && held_ty == ty);
+            .position(|(held, held_ty, _)| *held == key && held_ty == ty);
         let index = match known {
             Some(index) => index,
             None => {
                 let index = self.const_values.borrow().len();
                 let given = self.swift_type(ty, Some(span))?;
-                body.push(Statement::Return(Some(value)));
                 let declaration = Declaration::Witness {
                     name: const_value_enum(index),
-                    generics: Vec::new(),
+                    generics,
                     conforms: vec![Runtime::ConstValue.ty(Vec::new())],
-                    requirements: Vec::new(),
+                    requirements,
                     members: vec![
                         Declaration::TypeAlias {
                             name: "Value".to_owned(),
@@ -294,22 +341,19 @@ impl SwiftCodegen<'_> {
                             throws: None,
                             output: given,
                             requirements: Vec::new(),
-                            body: Some(body),
+                            body: Some(vec![Statement::Return(Some(value))]),
                         }),
                     ],
                 };
                 self.const_values
                     .borrow_mut()
-                    .push((key.to_owned(), ty.clone(), declaration));
+                    .push((key, ty.clone(), declaration));
                 index
             }
         };
         let mut path = paths::namespace(self.module);
         path.push(const_value_enum(index));
-        Some(SwiftType::Named {
-            path,
-            arguments: Vec::new(),
-        })
+        Some(SwiftType::Named { path, arguments })
     }
 
     /// A structural const expression, which rustc restricts to literals and products of them.
@@ -424,10 +468,13 @@ impl<'ir> Lowering<'ir, '_> {
             };
             let name = self.fresh(&parameter(&param.id));
             let kind = const_kind(&param.id);
-            self.module
-                .consts
-                .borrow_mut()
-                .push((param.id.clone(), HeldConst::Kind(kind.clone())));
+            self.module.consts.borrow_mut().push((
+                param.id.clone(),
+                HeldConst::Kind {
+                    kind: kind.clone(),
+                    ty: ty.clone(),
+                },
+            ));
             generics.push(Generic {
                 name: const_kind_name(&param.id),
                 conforms: Some(Runtime::ConstValue.ty(Vec::new())),
@@ -446,51 +493,5 @@ impl<'ir> Lowering<'ir, '_> {
             });
         }
         Some((generics, requirements, declared))
-    }
-
-    /// The values a call passes for its callee's const parameters: the caller's own, a scalar,
-    /// or a value built of parts.
-    pub(crate) fn const_arguments(
-        &mut self,
-        arguments: &'ir [ConstArgument],
-        span: SpanId,
-        _out: &mut Vec<Statement>,
-    ) -> Option<Vec<SwiftExpression>> {
-        let mut values = Vec::new();
-        for argument in arguments {
-            values.push(match argument {
-                ConstArgument::Parameter(id) => {
-                    let held = self
-                        .module
-                        .consts
-                        .borrow()
-                        .iter()
-                        .find(|(param, _)| param == id)
-                        .map(|(_, held)| held.clone());
-                    match held {
-                        Some(HeldConst::Kind(kind)) => SwiftExpression::Metatype(kind),
-                        None => {
-                            self.module
-                                .error(span, "rydshift: const argument outside its generic scope");
-                            return None;
-                        }
-                    }
-                }
-                ConstArgument::Value { value, ty } => {
-                    SwiftExpression::Metatype(self.module.const_value_type(value, ty, span)?)
-                }
-                ConstArgument::Built { expression, key } => {
-                    let value = self.module.structural_const_expression(expression, span)?;
-                    SwiftExpression::Metatype(self.module.const_expression_type(
-                        key,
-                        Vec::new(),
-                        value,
-                        &expression.ty,
-                        span,
-                    )?)
-                }
-            });
-        }
-        Some(values)
     }
 }

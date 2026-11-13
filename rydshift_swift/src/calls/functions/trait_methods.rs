@@ -149,7 +149,10 @@ impl<'ir> Lowering<'ir, '_> {
             &self.module.required_layouts(method),
             span,
         )?);
-        values.extend(self.const_arguments(&call.const_arguments, span, out)?);
+        values.extend(
+            self.module
+                .const_argument_values(&call.const_arguments, span)?,
+        );
         // The trait's type arguments come first, then the method's own, whose drops it is handed.
         if let Some(trait_item) = trait_item {
             let held = type_params(&trait_item.generics).count();

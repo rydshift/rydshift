@@ -7,6 +7,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use super::Lowering;
+use crate::SwiftCodegen;
 use crate::items::adts::DISCRIMINANT;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
@@ -29,14 +30,27 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let value = self.value(operand, out)?;
-        if operand.ty == *target {
+        self.module.cast_value(value, &operand.ty, target, span)
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// `value`, of `from`, cast `as target`.
+    pub(crate) fn cast_value(
+        &self,
+        value: SwiftExpression,
+        from: &Type,
+        target: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        if from == target {
             return Some(value);
         }
         let truncated = |to: IntType, value: SwiftExpression| {
             SwiftExpression::TypeName(integer(to)).call_labelled("truncatingIfNeeded", value)
         };
         let scalar = SwiftType::named("Swift", &["Unicode", "Scalar"]);
-        let cast = (&operand.ty, target);
+        let cast = (from, target);
         if let (Type::Int(_) | Type::Float(_), Type::Float(to)) = cast {
             return Some(SwiftExpression::TypeName(float(*to)).call(vec![value]));
         }
@@ -45,13 +59,13 @@ impl<'ir> Lowering<'ir, '_> {
                 return Some(SwiftExpression::TypeName(scalar).call(vec![value]));
             }
             // What else `as` makes is a pointer, whose cast the driver sets aside in an island.
-            self.module.error(
+            self.error(
                 span,
                 "rydshift: a cast to a type `as` makes only of pointers",
             );
             return None;
         };
-        Some(match &operand.ty {
+        Some(match from {
             Type::Int(_) => truncated(*to, value),
             Type::Function { .. } => {
                 let address = function_address(value);
@@ -80,7 +94,7 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Host(_) => {
-                self.module.error(
+                self.error(
                     span,
                     "rydshift: a cast of a type `as` casts only through pointers",
                 );
