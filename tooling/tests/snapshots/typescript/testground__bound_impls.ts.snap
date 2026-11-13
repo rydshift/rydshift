@@ -1,0 +1,2590 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Result, Tuple, Unit, Range, ref, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, PoisonError, TryFromSliceError, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Cow } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, RandomState, SortLayout, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/bound_impls.rs", 14, 5);
+const panicSite1 = Location.at("tooling/testground/src/bound_impls.rs", 18, 12);
+const panicSite2 = Location.at("tooling/testground/src/bound_impls.rs", 22, 5);
+const panicSite3 = Location.at("tooling/testground/src/bound_impls.rs", 60, 56);
+const panicSite4 = Location.at("tooling/testground/src/bound_impls.rs", 62, 48);
+const panicSite5 = Location.at("tooling/testground/src/bound_impls.rs", 64, 42);
+const panicSite6 = Location.at("tooling/testground/src/bound_impls.rs", 83, 9);
+const panicSite7 = Location.at("tooling/testground/src/bound_impls.rs", 88, 17);
+const panicSite8 = Location.at("tooling/testground/src/bound_impls.rs", 94, 53);
+const panicSite9 = Location.at("tooling/testground/src/bound_impls.rs", 95, 63);
+const panicSite10 = Location.at("tooling/testground/src/bound_impls.rs", 96, 54);
+const panicSite11 = Location.at("tooling/testground/src/bound_impls.rs", 118, 56);
+const panicSite12 = Location.at("tooling/testground/src/bound_impls.rs", 166, 20);
+const panicSite13 = Location.at("tooling/testground/src/bound_impls.rs", 174, 46);
+function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1(value: Rc<string>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: Rc<number[]>): void {
+	Rc.drop(value);
+}
+function dropGlue3(value: Rc<number>): void {
+	Rc.drop(value);
+}
+function dropGlue5(value: PoisonError<MutexGuard<number>>): void {
+	MutexGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue4(value: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>>): void {
+	if (value.ok) {
+		MutexGuard.drop(value.value);
+	} else {
+		dropGlue5(value.error);
+	}
+}
+function dropGlue6<A>(value: A[], drop0?: (value: A) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue7(value: Rc<string[]>): void {
+	Rc.drop(value);
+}
+function dropGlue8(value: Rc<string>): void {
+	Rc.drop(value);
+}
+function made<
+	S,
+	T
+>(source: S, dictionary2: {
+	readonly from: (value: S, at?: Location) => T;
+}, drop0?: (value: S) => void, drop1?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary2.from(source, panicSite0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(source);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(source);
+					}
+				}
+			}
+		}
+	}
+}
+function converted<
+	S,
+	T
+>(source: S, dictionary2: {
+	readonly into: (value: S, at?: Location) => T;
+}, drop0?: (value: S) => void, drop1?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary2.into(source, panicSite1);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(source);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(source);
+					}
+				}
+			}
+		}
+	}
+}
+function tried<
+	S,
+	T,
+	Associated0
+>(source: S, dictionary2: {
+	readonly tryFrom: (value: S, at?: Location) => Result<T, Associated0>;
+}, drop0?: (value: S) => void, drop1?: (value: T) => void): Result<T, Associated0> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary2.tryFrom(source, panicSite2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(source);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(source);
+					}
+				}
+			}
+		}
+	}
+}
+function sorted<
+	T,
+	Parameter1,
+	Associated0
+>(values: Parameter1, dictionary2: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary3: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary4: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, dictionary5: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary6: {
+	readonly intoIter: (value: Parameter1) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<T>;
+		readonly sizeHint?: ((iterator: Associated0) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<T>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint) => Option<T>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
+		readonly Item_drop?: ((value: T) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: T) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: T) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): T[] {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			let held: T[] = Iter.collectVec(Iter.fromRecordHybrid(dictionary6.intoIter(values), dictionary6.intoIter_0, dictionary6.IntoIter_drop), dictionary6.intoIter_0.Item_drop, layout0);
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					Vec.sort(held, dictionary3, layout0);
+					live2 = false;
+					return held;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							dropGlue0(held, drop0);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							dropGlue0(held, drop0);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(values);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(values);
+					}
+				}
+			}
+		}
+	}
+}
+function boundConversions(): undefined {
+	const map: HashMap<number, string, RandomState> = made<[number, string][], HashMap<number, string, RandomState>>([[2, "b"] satisfies [number, string], [1, "a"] satisfies [number, string]] satisfies [number, string][], { from: (value: [number, string][]) => {
+		return HashMap.from(value, U8.Hash, {
+			...U8.PartialEq,
+			isEq: true
+		}, {
+			size: 8,
+			align: 4,
+			niche: {
+				offset: 4,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
+			copy: true,
+			freeze: true,
+			name: "(u8, char)",
+			identity: "0e8103475a21d0a976e6b4c677a259f8",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, HashMap.WIDE);
+	} });
+	const tree: BTreeMap<number, string> = made<[number, string][], BTreeMap<number, string>>([[2, "b"] satisfies [number, string], [1, "a"] satisfies [number, string]] satisfies [number, string][], { from: (value: [number, string][]) => {
+		return BTreeMap.from(value, U8.Ord, {
+			...U8.PartialEq,
+			isEq: true
+		}, {
+			size: 8,
+			align: 4,
+			niche: {
+				offset: 4,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
+			copy: true,
+			freeze: true,
+			name: "(u8, char)",
+			identity: "0e8103475a21d0a976e6b4c677a259f8",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	} });
+	const set: HashSet<number, RandomState> = made<number[], HashSet<number, RandomState>>([
+		3,
+		1,
+		2
+	] satisfies number[], { from: (value: number[]) => {
+		return HashSet.from(value, U8.Hash, {
+			...U8.PartialEq,
+			isEq: true
+		}, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, HashMap.WIDE);
+	} });
+	const ordered: BTreeSet<number> = converted<number[], BTreeSet<number>>([3, 1] satisfies number[], { into: (value: number[], at?: Location) => {
+		return BTreeSet.from(value, U8.Ord, U8.PartialOrd, {
+			...U8.PartialEq,
+			isEq: true
+		}, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	} });
+	const deque: VecDeque<number> = made<number[], VecDeque<number>>(Vec.made([1, 2] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), { from: (value: number[]) => {
+		return VecDeque.from(value, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	} });
+	const heap: BinaryHeap<number> = made<number[], BinaryHeap<number>>(Vec.made([
+		3,
+		9,
+		1
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), { from: (value: number[]) => {
+		return BinaryHeap.from(value, U8.PartialOrd, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	} });
+	let v!: Arguments;
+	const args: [[number, string][], number[], number | bigint, number[], BTreeMap<number, string>, BTreeSet<number>, VecDeque<number>] = [
+		sorted(map, Tuple.Ord<[number, string]>([U8.Ord, Char.Ord]), Tuple.PartialOrd<[number, string]>([U8.PartialOrd, Char.PartialOrd]), {
+			...Tuple.PartialEq<[number, string]>([{
+				...U8.PartialEq,
+				isEq: true
+			}, {
+				...Char.PartialEq,
+				isEq: true
+			}]),
+			isEq: true
+		}, Tuple.Clone<[number, string]>([U8.Clone, Char.Clone]), {
+			intoIter: (value: HashMap<number, string, RandomState>) => {
+				return HashMap.intoIter(value);
+			},
+			intoIter_0: {
+				next: (iterator: ArrayIter<[number, string]>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<[number, string]>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					});
+				}
+			}
+		}, {
+			size: 8,
+			align: 4,
+			niche: {
+				offset: 4,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
+			copy: true,
+			freeze: true,
+			name: "(u8, char)",
+			identity: "0e8103475a21d0a976e6b4c677a259f8",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		sorted(set, U8.Ord, U8.PartialOrd, {
+			...U8.PartialEq,
+			isEq: true
+		}, U8.Clone, {
+			intoIter: (value: HashSet<number, RandomState>) => {
+				return HashSet.iter(value);
+			},
+			intoIter_0: {
+				next: (iterator: Iter<number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: Iter<number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+						return IntegerCrossing.wideHybrid(crossed4);
+					}, (crossed5) => {
+						return Option.map(crossed5, (crossed6) => {
+							return IntegerCrossing.wideHybrid(crossed6);
+						});
+					});
+				}
+			}
+		}, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		IntegerCrossing.wideHybrid(VecDeque.capacity(deque)),
+		BinaryHeap.intoSortedVec(heap),
+		tree,
+		ordered,
+		deque
+	] satisfies [[number, string][], number[], number | bigint, number[], BTreeMap<number, string>, BTreeSet<number>, VecDeque<number>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[number, string]>([U8.Debug, Char.Debug])).fmt),
+		Fmt.arg(args[4], BTreeMap.Debug(U8.Debug, Char.Debug).fmt),
+		Fmt.arg(args[1], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args[5], BTreeSet.Debug(U8.Debug).fmt),
+		Fmt.arg(args[6], VecDeque.Debug(U8.Debug).fmt),
+		Fmt.arg(args[2], Usize.Display.fmt),
+		Fmt.arg(args[3], Vec.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const text: RustString = made<string, RustString>("text", { from: (value: string) => {
+		return RustString.from(value);
+	} });
+	const boxed: string = made<RustString, string>(RustString.from("boxed"), { from: (value: RustString) => {
+		return value.text;
+	} });
+	const shared: Rc<string> = made<string, Rc<string>>("shared", { from: (value: string) => {
+		return Rc.new(value);
+	} }, void 0, dropGlue1);
+	{
+		let unwound9 = false;
+		try {
+			const atomic: Rc<string> = converted<string, Rc<string>>("atomic", { into: (value: string, at?: Location) => {
+				return Rc.new(value);
+			} }, void 0, dropGlue1);
+			{
+				let unwound8 = false;
+				try {
+					const bytes: number[] = made<string, number[]>("ab", { from: (value: string) => {
+						return Vec.made(Vec.fromStringBytes(value), {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "cfb1622e7734f8af272d8d182905dc25",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						});
+					} });
+					const ownedBytes: number[] = made<RustString, number[]>(RustString.withCapacity(8), { from: (value: RustString) => {
+						return RustString.intoBytes(value);
+					} });
+					const variant: Cow<string, RustString> = {
+						tag: "Borrowed",
+						0: "cow"
+					};
+					const fromCow: RustString = made<Cow<string, RustString>, RustString>(variant, { from: (value: Cow<string, RustString>) => {
+						return RustString.from(Cow.intoText(value));
+					} });
+					const variant2: Cow<string, RustString> = {
+						tag: "Owned",
+						0: RustString.from("owned")
+					};
+					const rcOfCow: Rc<string> = made<Cow<string, RustString>, Rc<string>>(variant2, { from: (value: Cow<string, RustString>) => {
+						return Rc.new(Cow.intoText(value));
+					} }, void 0, dropGlue1);
+					{
+						let unwound7 = false;
+						try {
+							let v2!: Arguments;
+							const args3: [number | bigint, RustString, string, Rc<string>, Rc<string>, number[], RustString, Rc<string>] = [
+								IntegerCrossing.wideHybrid(Vec.capacity(ownedBytes)),
+								text,
+								boxed,
+								shared,
+								atomic,
+								bytes,
+								fromCow,
+								rcOfCow
+							] satisfies [number | bigint, RustString, string, Rc<string>, Rc<string>, number[], RustString, Rc<string>];
+							const args4: Argument[] = [
+								Fmt.arg(args3[1], RustString.Display.fmt),
+								Fmt.arg(args3[2], Str.Display.fmt),
+								Fmt.arg(args3[3], Rc.Display(Str.Display).fmt),
+								Fmt.arg(args3[4], Rc.Display(Str.Display).fmt),
+								Fmt.arg(args3[5], Vec.Debug(U8.Debug).fmt),
+								Fmt.arg(args3[0], Usize.Display.fmt),
+								Fmt.arg(args3[6], RustString.Display.fmt),
+								Fmt.arg(args3[7], Rc.Display(Str.Display).fmt)
+							] satisfies Argument[];
+							v2 = Fmt.compose([
+								"",
+								" ",
+								" ",
+								" ",
+								" ",
+								" ",
+								" ",
+								" ",
+								"\n"
+							], args4, [
+								{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 2,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 3,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 4,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 5,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 6,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 7,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}
+							]);
+							print(v2);
+							const vector: number[] = made<number[], number[]>([
+								1,
+								2,
+								3
+							] satisfies number[], { from: (value: number[]) => {
+								return Vec.made(Vec.from(value), {
+									size: 1,
+									align: 1,
+									copy: true,
+									freeze: true,
+									name: "u8",
+									identity: "cfb1622e7734f8af272d8d182905dc25",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								});
+							} });
+							const cloned: RustString[] = made<RustString[] | SliceMut<RustString>, RustString[]>(Vec.indexRange([RustString.from("x")] satisfies RustString[], RangeFull.new(), panicSite3), { from: (value: RustString[] | SliceMut<RustString>) => {
+								return Vec.made(Vec.toVec(value, RustString.Clone, void 0, Location.std().collections.vecCloneElement), {
+									size: 24,
+									align: 8,
+									niche: {
+										offset: 0,
+										bytes: 8,
+										start: 0n,
+										end: 9223372036854775807n
+									},
+									copy: false,
+									freeze: true,
+									name: "alloc::string::String",
+									identity: "90c70f3e06d18d6052b04a255d7175ff",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								});
+							} });
+							const boxedSlice: number[] = made<number[], number[]>(Vec.made([4, 5] satisfies number[], {
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "u8",
+								identity: "cfb1622e7734f8af272d8d182905dc25",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}), { from: (value: number[]) => {
+								return value;
+							} });
+							const sharedSlice: Rc<number[]> = made<number[] | SliceMut<number>, Rc<number[]>>(Vec.indexRange([6, 7] satisfies number[], RangeFull.new(), panicSite4), { from: (value: number[] | SliceMut<number>) => {
+								return Rc.new(Vec.toVec(value, U8.Clone, void 0, Location.std().collections.clonedIteratorElement));
+							} }, void 0, dropGlue2);
+							{
+								let unwound6 = false;
+								try {
+									const fromBoxed: number[] = made<number[], number[]>([8] satisfies number[], { from: (value: number[]) => {
+										return Vec.made(Vec.from(value), {
+											size: 1,
+											align: 1,
+											copy: true,
+											freeze: true,
+											name: "u8",
+											identity: "cfb1622e7734f8af272d8d182905dc25",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										});
+									} });
+									const borrowed: Cow<number[] | SliceMut<number>, number[]> = made<number[] | SliceMut<number>, Cow<number[] | SliceMut<number>, number[]>>(Vec.indexRange([9] satisfies number[], RangeFull.new(), panicSite5), { from: (value: number[] | SliceMut<number>) => {
+										return {
+											tag: "Borrowed",
+											0: value
+										};
+									} });
+									const owned: Cow<number[] | SliceMut<number>, number[]> = made<number[], Cow<number[] | SliceMut<number>, number[]>>(Vec.made([10] satisfies number[], {
+										size: 1,
+										align: 1,
+										copy: true,
+										freeze: true,
+										name: "u8",
+										identity: "cfb1622e7734f8af272d8d182905dc25",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}), { from: (value: number[]) => {
+										return {
+											tag: "Owned",
+											0: value
+										};
+									} });
+									const variant3: Cow<number[] | SliceMut<number>, number[]> = {
+										tag: "Borrowed",
+										0: [11, 12] satisfies number[]
+									};
+									const back: number[] = made<Cow<number[] | SliceMut<number>, number[]>, number[]>(variant3, { from: (value: Cow<number[] | SliceMut<number>, number[]>) => {
+										return Cow.intoVec(value, U8.Clone, void 0, {
+											size: 1,
+											align: 1,
+											copy: true,
+											freeze: true,
+											name: "u8",
+											identity: "cfb1622e7734f8af272d8d182905dc25",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										});
+									} });
+									let v3!: Arguments;
+									const s: number | bigint = IntegerCrossing.wideHybrid(Vec.capacity(vector));
+									let v4!: boolean;
+									let matched: boolean = false;
+									if (!matched && true && borrowed.tag === "Borrowed" && true) {
+										matched = true;
+										v4 = true;
+									}
+									if (!matched && true) {
+										matched = true;
+										v4 = false;
+									}
+									if (!matched) {
+										v4 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+									}
+									const s2: number | bigint = s;
+									const s3: boolean = v4;
+									let v5!: boolean;
+									let matched2: boolean = false;
+									if (!matched2 && true && owned.tag === "Owned" && true) {
+										matched2 = true;
+										v5 = true;
+									}
+									if (!matched2 && true) {
+										matched2 = true;
+										v5 = false;
+									}
+									if (!matched2) {
+										v5 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+									}
+									const args5: [number | bigint, boolean, boolean, number[], RustString[], number[], Rc<number[]>, number[], number[]] = [
+										s2,
+										s3,
+										v5,
+										vector,
+										cloned,
+										boxedSlice,
+										sharedSlice,
+										fromBoxed,
+										back
+									] satisfies [number | bigint, boolean, boolean, number[], RustString[], number[], Rc<number[]>, number[], number[]];
+									const args6: Argument[] = [
+										Fmt.arg(args5[3], Vec.Debug(U8.Debug).fmt),
+										Fmt.arg(args5[0], Usize.Display.fmt),
+										Fmt.arg(args5[4], Vec.Debug(RustString.Debug).fmt),
+										Fmt.arg(args5[5], Vec.Debug(U8.Debug).fmt),
+										Fmt.arg(args5[6], Rc.Debug(Vec.Debug(U8.Debug)).fmt),
+										Fmt.arg(args5[7], Vec.Debug(U8.Debug).fmt),
+										Fmt.arg(args5[1], Bool.Display.fmt),
+										Fmt.arg(args5[2], Bool.Display.fmt),
+										Fmt.arg(args5[8], Vec.Debug(U8.Debug).fmt)
+									] satisfies Argument[];
+									v3 = Fmt.compose([
+										"",
+										" ",
+										" ",
+										" ",
+										" ",
+										" ",
+										" ",
+										" ",
+										" ",
+										"\n"
+									], args6, [
+										{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 2,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 3,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 4,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 5,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 6,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 7,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 8,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}
+									]);
+									print(v3);
+									const cell2: Cell<number> = made<number, Cell<number>>(1, { from: (value: number) => {
+										return Cell.new(value);
+									} });
+									const refcell: RefCell<number> = made<number, RefCell<number>>(2, { from: (value: number) => {
+										return RefCell.new(value);
+									} });
+									const mutex: Mutex<number> = made<number, Mutex<number>>(3, { from: (value: number) => {
+										return Mutex.new(value);
+									} });
+									const option: Option<number> = made<number, Option<number>>(4, { from: (value: number) => {
+										return some(value);
+									} });
+									const counted: Rc<number> = made<number, Rc<number>>(5, { from: (value: number) => {
+										return Rc.new(value);
+									} }, void 0, dropGlue3);
+									{
+										let unwound5 = false;
+										try {
+											const lent: Option<number> = made<Option<number>, Option<number>>(some(6), { from: (value: Option<number>) => {
+												return Option.asRef(value);
+											} });
+											let held: Option<number> = some(7);
+											const lentMutably: Option<Ref<number>> = made<Ref<Option<number>>, Option<Ref<number>>>(ref(() => {
+												return held;
+											}, (value: Option<number>) => {
+												held = value;
+											}), { from: (value: Ref<Option<number>>) => {
+												return Option.asMut(value, true);
+											} });
+											let value2!: Ref<number>;
+											if (true && lentMutably !== null && (value2 = lentMutably, true)) {
+												value2.v = U8.add(value2.v, 1, panicSite6);
+											}
+											let tmp!: BorrowRef<number> | undefined;
+											{
+												let unwound4 = false;
+												try {
+													let v6!: Arguments;
+													const s4: number = Cell.get(cell2);
+													const t: BorrowRef<number> = RefCell.borrow(refcell, panicSite7);
+													tmp = t;
+													const s6: number = s4;
+													const s7: BorrowRef<number> = t;
+													const held2: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(mutex);
+													let s5!: {
+														"call"(arg0: MutexGuard<number>, caller0?: Location, traitCaller?: Location): number;
+													}["call"];
+													let live = true;
+													{
+														let unwound2 = false;
+														try {
+															s5 = (value3: MutexGuard<number>): number => {
+																{
+																	let unwound = false;
+																	try {
+																		return value3.v;
+																	} catch (thrown) {
+																		unwound = true;
+																		unwinding(thrown, () => {
+																			MutexGuard.drop(value3);
+																		});
+																		throw thrown;
+																	} finally {
+																		if (!unwound) {
+																			MutexGuard.drop(value3);
+																		}
+																	}
+																}
+															};
+															live = false;
+														} catch (thrown2) {
+															unwound2 = true;
+															unwinding(thrown2, () => {
+																if (live) {
+																	dropGlue4(held2);
+																}
+															});
+															throw thrown2;
+														} finally {
+															if (!unwound2) {
+																if (live) {
+																	dropGlue4(held2);
+																}
+															}
+														}
+													}
+													const operand: Result<number, PoisonError<MutexGuard<number>>> = Result.map(held2, s5);
+													let v7!: number;
+													{
+														let unwound3 = false;
+														try {
+															v7 = Result.unwrapOr(operand, 0);
+														} catch (thrown3) {
+															unwound3 = true;
+															unwinding(thrown3, () => {
+																if (!operand.ok) {
+																	dropGlue5(operand.error);
+																}
+															});
+															throw thrown3;
+														} finally {
+															if (!unwound3) {
+																if (!operand.ok) {
+																	dropGlue5(operand.error);
+																}
+															}
+														}
+													}
+													const args7: [number, BorrowRef<number>, number, Option<number>, Rc<number>, Option<number>, Option<number>] = [
+														s6,
+														s7,
+														v7,
+														option,
+														counted,
+														lent,
+														held
+													] satisfies [number, BorrowRef<number>, number, Option<number>, Rc<number>, Option<number>, Option<number>];
+													const args8: Argument[] = [
+														Fmt.arg(args7[0], U8.Display.fmt),
+														Fmt.arg(args7[1], BorrowRef.Display(U8.Display).fmt),
+														Fmt.arg(args7[2], U8.Debug.fmt),
+														Fmt.arg(args7[3], Option.Debug(U8.Debug).fmt),
+														Fmt.arg(args7[4], Rc.Display(U8.Display).fmt),
+														Fmt.arg(args7[5], Option.Debug(U8.Debug).fmt),
+														Fmt.arg(args7[6], Option.Debug(U8.Debug).fmt)
+													] satisfies Argument[];
+													v6 = Fmt.compose([
+														"",
+														" ",
+														" ",
+														" ",
+														" ",
+														" ",
+														" ",
+														"\n"
+													], args8, [
+														{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 1,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 2,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 3,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 4,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 5,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 6,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}
+													]);
+													print(v6);
+												} catch (thrown4) {
+													unwound4 = true;
+													unwinding(thrown4, () => {
+														if (tmp !== void 0) {
+															BorrowRef.drop(tmp);
+														}
+													});
+													throw thrown4;
+												} finally {
+													if (!unwound4) {
+														if (tmp !== void 0) {
+															BorrowRef.drop(tmp);
+														}
+													}
+												}
+											}
+											const array: Result<number[], number[]> = tried<number[], number[], number[]>(Vec.made([1, 2] satisfies number[], {
+												size: 1,
+												align: 1,
+												copy: true,
+												freeze: true,
+												name: "u8",
+												identity: "cfb1622e7734f8af272d8d182905dc25",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}), { tryFrom: (value: number[]) => {
+												return Vec.arrayOfOwned(value, 2);
+											} });
+											const wrong: Result<number[], number[]> = tried<number[], number[], number[]>(Vec.made([1, 2] satisfies number[], {
+												size: 1,
+												align: 1,
+												copy: true,
+												freeze: true,
+												name: "u8",
+												identity: "cfb1622e7734f8af272d8d182905dc25",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}), { tryFrom: (value: number[]) => {
+												return Vec.arrayOfOwned(value, 3);
+											} });
+											const copied: Result<number[], TryFromSliceError> = tried<number[] | SliceMut<number>, number[], TryFromSliceError>(Vec.indexRange([3, 4] satisfies number[], RangeFull.new(), panicSite8), { tryFrom: (value: number[] | SliceMut<number>) => {
+												return Vec.arrayOfSlice(value, 2);
+											} });
+											const short: Result<number[], TryFromSliceError> = Vec.arrayOfSlice(Vec.indexRange([5] satisfies number[], RangeFull.new(), panicSite9), 2);
+											const reference: Result<number[], TryFromSliceError> = tried<number[] | SliceMut<number>, number[], TryFromSliceError>(Vec.indexRange([6] satisfies number[], RangeFull.new(), panicSite10), { tryFrom: (value: number[] | SliceMut<number>) => {
+												return Vec.arrayRefOfSlice(value, 1);
+											} });
+											const boxedArray: Result<number[], number[]> = tried<number[], number[], number[]>(Vec.made([7, 8] satisfies number[], {
+												size: 1,
+												align: 1,
+												copy: true,
+												freeze: true,
+												name: "u8",
+												identity: "cfb1622e7734f8af272d8d182905dc25",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}), { tryFrom: (value: number[]) => {
+												return Vec.arrayOfOwned(value, 2);
+											} });
+											const boxedOfVec: Result<number[], number[]> = Vec.arrayOfOwned(Vec.made([9, 10] satisfies number[], {
+												size: 1,
+												align: 1,
+												copy: true,
+												freeze: true,
+												name: "u8",
+												identity: "cfb1622e7734f8af272d8d182905dc25",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}), 1);
+											let v8!: Arguments;
+											const args9: [Result<number[], number[]>, Result<number[], number[]>, Result<number[], TryFromSliceError>, Result<number[], TryFromSliceError>, Result<number[], number[]>, Result<number[], number[]>] = [
+												array,
+												wrong,
+												copied,
+												reference,
+												boxedArray,
+												boxedOfVec
+											] satisfies [Result<number[], number[]>, Result<number[], number[]>, Result<number[], TryFromSliceError>, Result<number[], TryFromSliceError>, Result<number[], number[]>, Result<number[], number[]>];
+											const args10: Argument[] = [
+												Fmt.arg(args9[0], Result.Debug(Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)).fmt),
+												Fmt.arg(args9[1], Result.Debug(Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)).fmt),
+												Fmt.arg(args9[2], Result.Debug(Vec.Debug(U8.Debug), TryFromSliceError.Debug).fmt),
+												Fmt.arg(args9[3], Result.Debug(Vec.Debug(U8.Debug), TryFromSliceError.Debug).fmt),
+												Fmt.arg(args9[4], Result.Debug(Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)).fmt),
+												Fmt.arg(args9[5], Result.Debug(Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)).fmt)
+											] satisfies Argument[];
+											v8 = Fmt.compose([
+												"",
+												" ",
+												" ",
+												" ",
+												" ",
+												" ",
+												"\n"
+											], args10, [
+												{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 1,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 2,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 3,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 4,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 5,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}
+											]);
+											print(v8);
+											let matched3: boolean = false;
+											let array2!: number[];
+											if (!matched3 && true && short.ok && (array2 = short.value.slice(), true)) {
+												matched3 = true;
+												let v9!: Arguments;
+												const args11: [number[]] = [array2] satisfies [number[]];
+												const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+												v9 = Fmt.compose(["", "\n"], args12, [{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}]);
+												print(v9);
+												return;
+											}
+											let error!: TryFromSliceError;
+											if (!matched3 && true && !short.ok && (error = short.error, true)) {
+												matched3 = true;
+												let v10!: Arguments;
+												const args13: [TryFromSliceError] = [error] satisfies [TryFromSliceError];
+												const args14: Argument[] = [Fmt.arg(args13[0], TryFromSliceError.Display.fmt), Fmt.arg(args13[0], TryFromSliceError.Debug.fmt)] satisfies Argument[];
+												v10 = Fmt.compose([
+													"",
+													" / ",
+													"\n"
+												], args14, [{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}, {
+													arg: 1,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}]);
+												print(v10);
+												return;
+											}
+											return panicLiteral("internal error: entered unreachable code: no match arm matched");
+										} catch (thrown5) {
+											unwound5 = true;
+											unwinding(thrown5, () => {
+												dropGlue3(counted);
+											});
+											throw thrown5;
+										} finally {
+											if (!unwound5) {
+												dropGlue3(counted);
+											}
+										}
+									}
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
+										dropGlue2(sharedSlice);
+									});
+									throw thrown6;
+								} finally {
+									if (!unwound6) {
+										dropGlue2(sharedSlice);
+									}
+								}
+							}
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
+								dropGlue1(rcOfCow);
+							});
+							throw thrown7;
+						} finally {
+							if (!unwound7) {
+								dropGlue1(rcOfCow);
+							}
+						}
+					}
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
+						dropGlue1(atomic);
+					});
+					throw thrown8;
+				} finally {
+					if (!unwound8) {
+						dropGlue1(atomic);
+					}
+				}
+			}
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
+				dropGlue1(shared);
+			});
+			throw thrown9;
+		} finally {
+			if (!unwound9) {
+				dropGlue1(shared);
+			}
+		}
+	}
+}
+function gathered<
+	C,
+	A
+>(items: A[], dictionary2: {
+	"fromIter"<
+		Taken,
+		Made
+	>(iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<A>;
+			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly Item_drop?: ((value: A) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: A) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): C;
+}, drop0?: (value: C) => void, drop1?: (value: A) => void): C {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary2.fromIter(Vec.intoIter<A>(items, drop1), {
+				intoIter: (value: ArrayIter<A>) => {
+					return value;
+				},
+				intoIter_0: {
+					next: (iterator: ArrayIter<A>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: ArrayIter<A>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+							return IntegerCrossing.wideHybrid(crossed);
+						}, (crossed2) => {
+							return Option.map(crossed2, (crossed3) => {
+								return IntegerCrossing.wideHybrid(crossed3);
+							});
+						});
+					},
+					Item_drop: drop1
+				},
+				IntoIter_drop: (value: ArrayIter<A>): void => {
+					Iter.drop(value);
+				},
+				Item_drop: drop1
+			}, (value: ArrayIter<A>): void => {
+				Iter.drop(value);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue6(items, drop1);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue6(items, drop1);
+				}
+			}
+		}
+	}
+}
+function gatheredWrappers(): undefined {
+	const shared: Rc<number[]> = Rc.new(Iter.collectVec(Range.new<number>(1, 4)));
+	{
+		let unwound3 = false;
+		try {
+			const atomic: Rc<string[]> = Rc.new(Iter.collectVec(Str.chars("ab")));
+			{
+				let unwound2 = false;
+				try {
+					const boxed: number[] = Iter.collectVec(Range.new<number>(0, 2));
+					const text: string = RustString.collectChars(Str.chars("xy")).text;
+					const strs: string = RustString.collectStrs(Vec.intoIter<string>(["p", "q"] satisfies string[], void 0, "positional")).text;
+					const cow: Cow<string, RustString> = {
+						tag: "Owned",
+						0: RustString.collectChars(Vec.intoIter<string>(["c", "d"] satisfies string[], void 0, "positional"))
+					};
+					const cowStrs: Cow<string, RustString> = {
+						tag: "Owned",
+						0: RustString.collectStrs(Vec.intoIter<string>(["e", "f"] satisfies string[], void 0, "positional"))
+					};
+					const cowSlice: Cow<number[] | SliceMut<number>, number[]> = {
+						tag: "Owned",
+						0: Iter.collectVec(Iter.filter(Range.new<number>(5, 9), (value: number): boolean => {
+							return {
+								...U8.PartialEq,
+								isEq: true
+							}.eq(U8.rem(value, 2, panicSite11), 1);
+						}), void 0, {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "cfb1622e7734f8af272d8d182905dc25",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						})
+					};
+					let v!: Arguments;
+					const args: [Rc<number[]>, Rc<string[]>, number[], string, string, Cow<string, RustString>, Cow<string, RustString>, Cow<number[] | SliceMut<number>, number[]>] = [
+						shared,
+						atomic,
+						boxed,
+						text,
+						strs,
+						cow,
+						cowStrs,
+						cowSlice
+					] satisfies [Rc<number[]>, Rc<string[]>, number[], string, string, Cow<string, RustString>, Cow<string, RustString>, Cow<number[] | SliceMut<number>, number[]>];
+					const args2: Argument[] = [
+						Fmt.arg(args[0], Rc.Debug(Vec.Debug(U8.Debug)).fmt),
+						Fmt.arg(args[1], Rc.Debug(Vec.Debug(Char.Debug)).fmt),
+						Fmt.arg(args[2], Vec.Debug(U8.Debug).fmt),
+						Fmt.arg(args[3], Str.Display.fmt),
+						Fmt.arg(args[4], Str.Display.fmt),
+						Fmt.arg(args[5], Cow.DisplayText(Str.Display, {
+							toOwned: (value: string) => {
+								return RustString.from(value);
+							},
+							owned_0: { borrow: (value: RustString) => {
+								return value.text;
+							} }
+						}, RustString.Display).fmt),
+						Fmt.arg(args[6], Cow.DisplayText(Str.Display, {
+							toOwned: (value: string) => {
+								return RustString.from(value);
+							},
+							owned_0: { borrow: (value: RustString) => {
+								return value.text;
+							} }
+						}, RustString.Display).fmt),
+						Fmt.arg(args[7], Cow.Debug(Vec.Debug(U8.Debug), {
+							toOwned: (value: number[] | SliceMut<number>) => {
+								return Vec.toVec(value, U8.Clone);
+							},
+							owned_0: { borrow: (value: number[]) => {
+								return value;
+							} }
+						}, Vec.Debug(U8.Debug)).fmt)
+					] satisfies Argument[];
+					v = Fmt.compose([
+						"",
+						" ",
+						" ",
+						" ",
+						" ",
+						" ",
+						" ",
+						" ",
+						"\n"
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 4,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 5,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 6,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 7,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v);
+					let v2!: Arguments;
+					let v3!: boolean;
+					let matched: boolean = false;
+					if (!matched && true && cow.tag === "Owned" && true) {
+						matched = true;
+						v3 = true;
+					}
+					if (!matched && true) {
+						matched = true;
+						v3 = false;
+					}
+					if (!matched) {
+						v3 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+					}
+					const s: boolean = v3;
+					let v4!: boolean;
+					let matched2: boolean = false;
+					if (!matched2 && true && cowSlice.tag === "Owned" && true) {
+						matched2 = true;
+						v4 = true;
+					}
+					if (!matched2 && true) {
+						matched2 = true;
+						v4 = false;
+					}
+					if (!matched2) {
+						v4 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+					}
+					const args3: [boolean, boolean, number | bigint] = [
+						s,
+						v4,
+						IntegerCrossing.wideHybrid(Vec.capacity(Cow.intoOwned(cowSlice, {
+							toOwned: (value: number[] | SliceMut<number>) => {
+								return Vec.toVec(value, U8.Clone);
+							},
+							owned_0: { borrow: (value: number[]) => {
+								return value;
+							} }
+						})))
+					] satisfies [boolean, boolean, number | bigint];
+					const args4: Argument[] = [
+						Fmt.arg(args3[0], Bool.Display.fmt),
+						Fmt.arg(args3[1], Bool.Display.fmt),
+						Fmt.arg(args3[2], Usize.Display.fmt)
+					] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args4, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v2);
+					const genericShared: Rc<number[]> = gathered<Rc<number[]>, number>(Vec.made([6] satisfies number[], {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "u8",
+						identity: "cfb1622e7734f8af272d8d182905dc25",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), { fromIter: <
+						Taken,
+						Made
+					>(iterator: Taken, takenRecord: {
+						readonly intoIter: (value: Taken) => Made;
+						readonly intoIter_0: {
+							readonly next: (iterator: Made) => Option<number>;
+							readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+							readonly Item_drop?: ((value: number) => void) | undefined;
+						};
+						readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+						readonly Item_drop?: ((value: number) => void) | undefined;
+					}, dropTaken?: (value: Taken) => void): Rc<number[]> => {
+						return Rc.new(Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "cfb1622e7734f8af272d8d182905dc25",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}));
+					} }, dropGlue2);
+					{
+						let unwound = false;
+						try {
+							const genericBoxed: number[] = gathered<number[], number>(Vec.made([7] satisfies number[], {
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "u8",
+								identity: "cfb1622e7734f8af272d8d182905dc25",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made) => Option<number>;
+									readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+									readonly Item_drop?: ((value: number) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: number) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): number[] => {
+								return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
+									size: 1,
+									align: 1,
+									copy: true,
+									freeze: true,
+									name: "u8",
+									identity: "cfb1622e7734f8af272d8d182905dc25",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								});
+							} });
+							const genericText: string = gathered<string, string>(Vec.made(["g"] satisfies string[], {
+								size: 4,
+								align: 4,
+								niche: {
+									offset: 0,
+									bytes: 4,
+									start: 0n,
+									end: 1114111n
+								},
+								copy: true,
+								freeze: true,
+								name: "char",
+								identity: "e866b71937db8ff78d5e938f3bd33ce0",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made) => Option<string>;
+									readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+									readonly Item_drop?: ((value: string) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: string) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): string => {
+								return RustString.collectChars(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop)).text;
+							} });
+							const genericCow: Cow<string, RustString> = gathered<Cow<string, RustString>, RustString>(Vec.made([RustString.from("h")] satisfies RustString[], {
+								size: 24,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								name: "alloc::string::String",
+								identity: "90c70f3e06d18d6052b04a255d7175ff",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made) => Option<RustString>;
+									readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+									readonly Item_drop?: ((value: RustString) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: RustString) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): Cow<string, RustString> => {
+								return {
+									tag: "Owned",
+									0: RustString.collectStrings(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop))
+								};
+							} });
+							const genericSlice: Cow<number[] | SliceMut<number>, number[]> = gathered<Cow<number[] | SliceMut<number>, number[]>, number>(Vec.made([8] satisfies number[], {
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "u8",
+								identity: "cfb1622e7734f8af272d8d182905dc25",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made) => Option<number>;
+									readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+									readonly Item_drop?: ((value: number) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: number) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): Cow<number[] | SliceMut<number>, number[]> => {
+								return {
+									tag: "Owned",
+									0: Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
+										size: 1,
+										align: 1,
+										copy: true,
+										freeze: true,
+										name: "u8",
+										identity: "cfb1622e7734f8af272d8d182905dc25",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									})
+								};
+							} });
+							const unit: undefined = gathered<undefined, undefined>(Vec.made([void 0, void 0] satisfies undefined[], {
+								size: 0,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "()",
+								identity: "05fc01408e45e7cddf9e041e3391eafc",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made) => Option<undefined>;
+									readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+									readonly Item_drop?: ((value: undefined) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: undefined) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): undefined => {
+								return Iter.collectUnit(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+							} });
+							const s3: unknown = Vec.new() satisfies unknown;
+							const variant: Cow<string, RustString> = {
+								tag: "Borrowed",
+								0: "j"
+							};
+							const s2: Cow<string, RustString> = variant;
+							const variant2: Cow<string, RustString> = {
+								tag: "Owned",
+								0: RustString.from("k")
+							};
+							const joined: RustString = gathered<RustString, Cow<string, RustString>>(Vec.made([s2, variant2] satisfies Cow<string, RustString>[], {
+								size: 24,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 18446744073709551615n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								name: "alloc::borrow::Cow<'_, str>",
+								identity: "33c00501c7dfc3daae93a624c76caa8f",
+								discriminant: Discriminant.reader([{
+									name: "Borrowed",
+									value: 0
+								}, {
+									name: "Owned",
+									value: 1
+								}], Isize.Debug, Isize.Hash)
+							}), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made) => Option<Cow<string, RustString>>;
+									readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+									readonly Item_drop?: ((value: Cow<string, RustString>) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: Cow<string, RustString>) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): RustString => {
+								return RustString.collectStrs(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+							} });
+							const direct: RustString = RustString.collectStrs(Vec.intoIter<string>(Vec.made(["l", "m"] satisfies string[], {
+								size: 16,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 1n,
+									end: 18446744073709551615n
+								},
+								copy: false,
+								freeze: true,
+								name: "alloc::boxed::Box<str>",
+								identity: "e5327a131bc66b63e76199db5cb94601",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							})));
+							let v5!: Arguments;
+							const args5: [RustString, RustString] = [joined, direct] satisfies [RustString, RustString];
+							const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
+							v5 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v5);
+							let v6!: Arguments;
+							const args7: [Rc<number[]>, number[], string, Cow<string, RustString>, Cow<number[] | SliceMut<number>, number[]>, undefined] = [
+								genericShared,
+								genericBoxed,
+								genericText,
+								genericCow,
+								genericSlice,
+								unit
+							] satisfies [Rc<number[]>, number[], string, Cow<string, RustString>, Cow<number[] | SliceMut<number>, number[]>, undefined];
+							const args8: Argument[] = [
+								Fmt.arg(args7[0], Rc.Debug(Vec.Debug(U8.Debug)).fmt),
+								Fmt.arg(args7[1], Vec.Debug(U8.Debug).fmt),
+								Fmt.arg(args7[2], Str.Display.fmt),
+								Fmt.arg(args7[3], Cow.DisplayText(Str.Display, {
+									toOwned: (value: string) => {
+										return RustString.from(value);
+									},
+									owned_0: { borrow: (value: RustString) => {
+										return value.text;
+									} }
+								}, RustString.Display).fmt),
+								Fmt.arg(args7[4], Cow.Debug(Vec.Debug(U8.Debug), {
+									toOwned: (value: number[] | SliceMut<number>) => {
+										return Vec.toVec(value, U8.Clone);
+									},
+									owned_0: { borrow: (value: number[]) => {
+										return value;
+									} }
+								}, Vec.Debug(U8.Debug)).fmt),
+								Fmt.arg(args7[5], Unit.Debug.fmt)
+							] satisfies Argument[];
+							v6 = Fmt.compose([
+								"",
+								" ",
+								" ",
+								" ",
+								" ",
+								" ",
+								"\n"
+							], args8, [
+								{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 2,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 3,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 4,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 5,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}
+							]);
+							print(v6);
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue2(genericShared);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue2(genericShared);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue7(atomic);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue7(atomic);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue2(shared);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue2(shared);
+			}
+		}
+	}
+}
+function shown<
+	D,
+	Associated0
+>(value: D, dictionary1: {
+	"deref"(value: D): Associated0;
+} & {
+	readonly Target_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	"fmt"(value: Associated0, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: D) => void): RustString {
+	{
+		let unwound = false;
+		try {
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [Associated0] = [dictionary1.deref(value)] satisfies [Associated0];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function asBytesLen<T>(value: T, dictionary1: {
+	"asRef"(value: T): number[] | SliceMut<number>;
+}, drop0?: (value: T) => void): number | bigint {
+	return IntegerCrossing.wideHybrid(Vec.len(dictionary1.asRef(value)));
+}
+function asStrLen<T>(value: T, dictionary1: {
+	"asRef"(value: T): string;
+}, drop0?: (value: T) => void): number | bigint {
+	return IntegerCrossing.wideHybrid(Str.len(dictionary1.asRef(value)));
+}
+function upper<T>(value: T, dictionary1: {
+	"borrow"(value: T): string;
+}, drop0?: (value: T) => void): RustString {
+	{
+		let unwound = false;
+		try {
+			return RustString.toUppercase(dictionary1.borrow(value));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function boundViews(): undefined {
+	const cell2: RefCell<number> = RefCell.new(5);
+	let v!: Arguments;
+	const s: RustString = shown(RefCell.borrow(cell2, panicSite12), { deref: (value: BorrowRef<number>) => {
+		return value.v;
+	} }, U8.Debug, (value: BorrowRef<number>): void => {
+		BorrowRef.drop(value);
+	});
+	const s2: RustString = shown(7, { deref: (value: number) => {
+		return value;
+	} }, U8.Debug);
+	const s3: RustString = shown(8, { deref: (value: number) => {
+		return value;
+	} }, U8.Debug);
+	const variant: Cow<string, RustString> = {
+		tag: "Borrowed",
+		0: "cow"
+	};
+	const args: [RustString, RustString, RustString, RustString, RustString] = [
+		s,
+		s2,
+		s3,
+		shown(variant, { deref: (value: Cow<string, RustString>) => {
+			return value[0];
+		} }, Str.Debug),
+		shown(Rc.new("r"), { deref: (value: Rc<string>) => {
+			return value.value;
+		} }, Char.Debug, dropGlue8)
+	] satisfies [RustString, RustString, RustString, RustString, RustString];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], RustString.Display.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], RustString.Display.fmt),
+		Fmt.arg(args[3], RustString.Display.fmt),
+		Fmt.arg(args[4], RustString.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let tmp!: Rc<string> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const variant2: Cow<number[] | SliceMut<number>, number[]> = {
+				tag: "Borrowed",
+				0: Vec.indexRange([1, 2] satisfies number[], RangeFull.new(), panicSite13)
+			};
+			const s4: number | bigint = asBytesLen<Cow<number[] | SliceMut<number>, number[]>>(variant2, { asRef: (value: Cow<number[] | SliceMut<number>, number[]>) => {
+				return Cow.deref(value, {
+					toOwned: (value: number[] | SliceMut<number>) => {
+						return Vec.toVec(value, U8.Clone);
+					},
+					owned_0: { borrow: (value: number[]) => {
+						return value;
+					} }
+				});
+			} });
+			const s5: number | bigint = asBytesLen<number[]>([1] satisfies number[], { asRef: (value: number[]) => {
+				return value;
+			} });
+			const t: Rc<string> = Rc.new("rc");
+			tmp = t;
+			const s6: number | bigint = s4;
+			const s7: number | bigint = s5;
+			const s8: number | bigint = asStrLen<Rc<string>>(t, { asRef: (value: Rc<string>) => {
+				return value.value;
+			} }, dropGlue1);
+			const variant3: Cow<string, RustString> = {
+				tag: "Owned",
+				0: RustString.from("owned")
+			};
+			const args3: [number | bigint, number | bigint, number | bigint, number | bigint] = [
+				s6,
+				s7,
+				s8,
+				asStrLen<Cow<string, RustString>>(variant3, { asRef: (value: Cow<string, RustString>) => {
+					return Cow.deref(value, {
+						toOwned: (value: string) => {
+							return RustString.from(value);
+						},
+						owned_0: { borrow: (value: RustString) => {
+							return value.text;
+						} }
+					});
+				} })
+			] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
+			const args4: Argument[] = [
+				Fmt.arg(args3[0], Usize.Display.fmt),
+				Fmt.arg(args3[1], Usize.Display.fmt),
+				Fmt.arg(args3[2], Usize.Display.fmt),
+				Fmt.arg(args3[3], Usize.Display.fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				" ",
+				"\n"
+			], args4, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			}
+		}
+	}
+	let v3!: Arguments;
+	const variant4: Cow<string, RustString> = {
+		tag: "Borrowed",
+		0: "c"
+	};
+	const args5: [RustString, RustString, RustString] = [
+		upper<Cow<string, RustString>>(variant4, { borrow: (value: Cow<string, RustString>) => {
+			return Cow.deref(value, {
+				toOwned: (value: string) => {
+					return RustString.from(value);
+				},
+				owned_0: { borrow: (value: RustString) => {
+					return value.text;
+				} }
+			});
+		} }),
+		upper<string>("b", { borrow: (value: string) => {
+			return value;
+		} }),
+		upper<Rc<string>>(Rc.new("r"), { borrow: (value: Rc<string>) => {
+			return value.value;
+		} }, dropGlue1)
+	] satisfies [RustString, RustString, RustString];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], RustString.Display.fmt),
+		Fmt.arg(args5[1], RustString.Display.fmt),
+		Fmt.arg(args5[2], RustString.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	return;
+}
+export function main(): undefined {
+	boundConversions();
+	gatheredWrappers();
+	boundViews();
+	return;
+}

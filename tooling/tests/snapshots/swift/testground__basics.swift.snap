@@ -411,7 +411,10 @@ extension crate {
                 RydshiftMirror.Panics.unmatched()
             }
             let matched: Swift.Int32 = value_3
-            return (parameter_1, text_1, try RydshiftMirror.Integer<Swift.Int32>.add(try read(), captured_1, at: RydshiftMirror.Location(file: "tooling/testground/src/basics.rs", line: (287 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(sum, first_2, at: RydshiftMirror.Location(file: "tooling/testground/src/basics.rs", line: (288 as Swift.UInt32), column: (9 as Swift.UInt32))), second_1, at: RydshiftMirror.Location(file: "tooling/testground/src/basics.rs", line: (288 as Swift.UInt32), column: (9 as Swift.UInt32))), matched)
+            let value_6: Swift.Int32 = parameter_1
+            let value_7: Swift.Int32 = text_1
+            let value_5 = read
+            return (value_6, value_7, try RydshiftMirror.Integer<Swift.Int32>.add(try value_5(), captured_1, at: RydshiftMirror.Location(file: "tooling/testground/src/basics.rs", line: (287 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(sum, first_2, at: RydshiftMirror.Location(file: "tooling/testground/src/basics.rs", line: (288 as Swift.UInt32), column: (9 as Swift.UInt32))), second_1, at: RydshiftMirror.Location(file: "tooling/testground/src/basics.rs", line: (288 as Swift.UInt32), column: (9 as Swift.UInt32))), matched)
         }
 
         public struct Point {

@@ -226,7 +226,7 @@ function grown<
 			{
 				let unwound7 = false;
 				try {
-					let set: HashSet<K, RandomState> = HashSet.withCapacity(IntegerCrossing.narrowHybrid(1), dictionary2, {
+					let set: HashSet<K, RandomState> = HashSet.withCapacity(1, dictionary2, {
 						...dictionary4,
 						isEq: true
 					}, layout0, HashMap.WIDE);

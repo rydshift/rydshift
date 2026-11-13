@@ -381,7 +381,7 @@ function writers(): undefined {
 	const s3: Pieces = sink;
 	let v7!: Arguments;
 	const args11: [FlatMapIter<string, Iterable<string>, string>] = [Str.escapeDebug("q\n")] satisfies [FlatMapIter<string, Iterable<string>, string>];
-	const args12: Argument[] = [Fmt.arg(args11[0], Str.DisplayEscapeDebug.fmt)] satisfies Argument[];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.DisplayTextEscape.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", ""], args12, [{
 		arg: 0,
 		fill: " ",

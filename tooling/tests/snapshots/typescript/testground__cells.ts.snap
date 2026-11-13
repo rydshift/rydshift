@@ -80,7 +80,7 @@ const panicSite69 = Location.at("tooling/testground/src/cells.rs", 294, 13);
 const panicSite70 = Location.at("tooling/testground/src/cells.rs", 302, 34);
 const panicSite71 = Location.at("tooling/testground/src/cells.rs", 308, 35);
 const panicSite72 = Location.at("tooling/testground/src/cells.rs", 331, 5);
-const panicSite73 = Location.at("tooling/testground/src/cells.rs", 335, 5);
+const panicSite73 = Location.at("tooling/testground/src/cells.rs", 340, 5);
 function dropGlue0(value: Rc<number>): void {
 	Rc.drop(value);
 }
@@ -1201,12 +1201,12 @@ function guards(): undefined {
 			}
 		}
 	}
-	const cell: Cell<number> = Cell.new(7);
+	const cell2: Cell<number> = Cell.new(7);
 	const text: Cell<RustString> = Cell.new(RustString.from("taken"));
 	let v10!: Arguments;
 	const args19: [number, number, RustString, RustString, Option<OrderingType>, OrderingType] = [
-		Cell.take(cell, I32.Default),
-		Cell.get(cell),
+		Cell.take(cell2, I32.Default),
+		Cell.get(cell2),
 		Cell.take(text, RustString.Default),
 		Cell.take(text, RustString.Default),
 		Cell.PartialOrd(I32.PartialOrd).partialCmp(Cell.new(2), Cell.new(5)),
@@ -3016,16 +3016,16 @@ export function name(self: Loud): RustString {
 	return RustString.toUppercase(self[0]);
 }
 function unsafeCells(): undefined {
-	let cell: number = 41;
+	let cell2: number = 41;
 	const place: Ref<number> = ref(() => {
-		return cell;
+		return cell2;
 	}, (value: number) => {
-		cell = value;
+		cell2 = value;
 	});
 	place.v = U8.add(place.v, 1, panicSite72);
 	let v!: Arguments;
 	const args: [number, number, string] = [
-		cell,
+		cell2,
 		3,
 		"x"
 	] satisfies [number, number, string];

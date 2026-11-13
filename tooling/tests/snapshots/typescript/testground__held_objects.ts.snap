@@ -8061,7 +8061,7 @@ function undropped(): undefined {
 	}
 }
 function borrowed(): undefined {
-	const cell: RefCell<Dog> = RefCell.new({
+	const cell2: RefCell<Dog> = RefCell.new({
 		name: "toby",
 		barks: 7
 	} satisfies Dog);
@@ -8080,7 +8080,7 @@ function borrowed(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 			}, BorrowRef<unknown>> = {
-				data: RefCell.borrow(cell, panicSite30),
+				data: RefCell.borrow(cell2, panicSite30),
 				layout: {
 					size: 24,
 					align: 8,
@@ -8220,7 +8220,7 @@ function borrowed(): undefined {
 								let unwound = false;
 								try {
 									let v2!: Arguments;
-									const t: Result<BorrowRefMut<Dog>, BorrowMutError> = RefCell.tryBorrowMut(cell);
+									const t: Result<BorrowRefMut<Dog>, BorrowMutError> = RefCell.tryBorrowMut(cell2);
 									tmp = t;
 									const args3: [boolean] = [Result.isErr(t)] satisfies [boolean];
 									const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
@@ -8288,7 +8288,7 @@ function borrowed(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 			}, BorrowRefMut<unknown>> = {
-				data: RefCell.borrowMut(cell, panicSite31),
+				data: RefCell.borrowMut(cell2, panicSite31),
 				layout: {
 					size: 24,
 					align: 8,
@@ -8371,7 +8371,7 @@ function borrowed(): undefined {
 								vtable: fat5.vtable
 							});
 							const s2: RustString = dyn4.vtable.speak(dyn4.data);
-							const t2: Result<BorrowRef<Dog>, BorrowError> = RefCell.tryBorrow(cell);
+							const t2: Result<BorrowRef<Dog>, BorrowError> = RefCell.tryBorrow(cell2);
 							tmp2 = t2;
 							const args5: [RustString, boolean] = [s2, Result.isErr(t2)] satisfies [RustString, boolean];
 							const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
@@ -8434,7 +8434,7 @@ function borrowed(): undefined {
 				let unwound6 = false;
 				try {
 					let v4!: Arguments;
-					const t3: BorrowRef<Dog> = RefCell.borrow(cell, panicSite32);
+					const t3: BorrowRef<Dog> = RefCell.borrow(cell2, panicSite32);
 					tmp3 = t3;
 					const args7: [RustString] = [speak(t3.v)] satisfies [RustString];
 					const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
@@ -9094,12 +9094,12 @@ function borrowed(): undefined {
 		} catch (thrown16) {
 			unwound16 = true;
 			unwinding(thrown16, () => {
-				dropGlue33(cell);
+				dropGlue33(cell2);
 			});
 			throw thrown16;
 		} finally {
 			if (!unwound16) {
-				dropGlue33(cell);
+				dropGlue33(cell2);
 			}
 		}
 	}

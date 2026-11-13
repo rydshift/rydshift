@@ -137,7 +137,8 @@ extension crate {
             let measure: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 return Swift.UInt32(truncatingIfNeeded: Swift.UInt(crate.island_reach._Layout2.rust.align))
             }
-            return try RydshiftMirror.Integer<Swift.UInt32>.mul(try measure(), scale, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reach.rs", line: (147 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            let value = measure
+            return try RydshiftMirror.Integer<Swift.UInt32>.mul(try value(), scale, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/island_reach.rs", line: (147 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func unchecked(_ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {

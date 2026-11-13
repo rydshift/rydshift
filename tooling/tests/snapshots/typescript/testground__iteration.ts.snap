@@ -1126,7 +1126,7 @@ function collected(): undefined {
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): string => {
-		return Iter.collectString(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+		return RustString.collectStrs(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop)).text;
 	} });
 	const heap: BinaryHeap<number> = gathered<number, BinaryHeap<number>>(Vec.made([
 		3,
@@ -1699,7 +1699,7 @@ function objects(): undefined {
 								let unwound9 = false;
 								try {
 									const vt3 = impl1;
-									const cell: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+									const cell2: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 										readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1736,13 +1736,13 @@ function objects(): undefined {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
-													}, Rc<RefCell<unknown>>> = cell;
+													}, Rc<RefCell<unknown>>> = cell2;
 													const s3: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(fat6.data));
 													const fat7: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
-													}, Rc<RefCell<unknown>>> = cell;
+													}, Rc<RefCell<unknown>>> = cell2;
 													const fat8: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
@@ -2477,12 +2477,12 @@ function objects(): undefined {
 										} catch (thrown8) {
 											unwound8 = true;
 											unwinding(thrown8, () => {
-												dropGlue5(cell);
+												dropGlue5(cell2);
 											});
 											throw thrown8;
 										} finally {
 											if (!unwound8) {
-												dropGlue5(cell);
+												dropGlue5(cell2);
 											}
 										}
 									}

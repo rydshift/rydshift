@@ -509,7 +509,7 @@ function derived(): undefined {
 		identity: "8520165dd78b244a1e6e808a89c5b167",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<RustString, number | bigint, RandomState>;
-	loop2: for (const item2 of Str.split("a b a c b a", " ")) {
+	loop2: for (const item2 of Str.split("a b a c b a", " ", "char")) {
 		const word: string = item2;
 		const place: Ref<number | bigint> = HashMap.orInsert(HashMap.entry(words, RustString.from(word)), 0);
 		place.v = Usize.add(place.v, 1, panicSite0);

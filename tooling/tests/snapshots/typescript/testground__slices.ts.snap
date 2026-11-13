@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, Option, Result, RangeInclusive, Range, RangeFrom, ref, RangeFull, Discriminant, VecDeque, RangeTo, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, SpliceIter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, ArrayIter, SpliceIter } from "@rydshift/mirror";
 import { drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/slices.rs", 40, 33);
@@ -382,7 +382,7 @@ function arrays(): undefined {
 		8
 	] satisfies number[];
 	const slice: number[] = bytes;
-	const chunks: Iter<number[] | SliceMut<number>> = Vec.chunksExactMut(Vec.sliceMut(slice, 0, Vec.len(slice)), IntegerCrossing.narrowHybrid(3), panicSite2);
+	const chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExactMut(Vec.sliceMut(slice, 0, Vec.len(slice)), IntegerCrossing.narrowHybrid(3), panicSite2);
 	let v3!: Arguments;
 	const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.len(chunks))] satisfies [number | bigint];
 	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];

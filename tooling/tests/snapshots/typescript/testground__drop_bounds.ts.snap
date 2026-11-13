@@ -733,11 +733,11 @@ export function child(self: Loud): string {
 	return self[0];
 }
 function stores(): undefined {
-	const cell: Cell<Loud> = Cell.new(made("cell old"));
+	const cell2: Cell<Loud> = Cell.new(made("cell old"));
 	{
 		let unwound12 = false;
 		try {
-			Cell.set(cell, made("cell new"), dropGlue2);
+			Cell.set(cell2, made("cell new"), dropGlue2);
 			let target: Loud = made("clone target");
 			{
 				let unwound11 = false;
@@ -1071,12 +1071,12 @@ function stores(): undefined {
 		} catch (thrown12) {
 			unwound12 = true;
 			unwinding(thrown12, () => {
-				dropGlue7(cell);
+				dropGlue7(cell2);
 			});
 			throw thrown12;
 		} finally {
 			if (!unwound12) {
-				dropGlue7(cell);
+				dropGlue7(cell2);
 			}
 		}
 	}
@@ -2076,21 +2076,21 @@ export function panicCaseScopeEnd(): undefined {
 	}
 }
 export function panicCaseStandardStore(): undefined {
-	const cell: Cell<Loud> = Cell.new(made("standard old"));
+	const cell2: Cell<Loud> = Cell.new(made("standard old"));
 	{
 		let unwound = false;
 		try {
-			Cell.set(cell, made("standard new"), dropGlue2);
+			Cell.set(cell2, made("standard new"), dropGlue2);
 			panicArguments(Fmt.compose(["after standard drop"], [], []), panicSite5);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue7(cell);
+				dropGlue7(cell2);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue7(cell);
+				dropGlue7(cell2);
 			}
 		}
 	}

@@ -1161,11 +1161,11 @@ function hints(): undefined {
 			});
 		}
 	});
-	show("split", Str.split("a,b,c", ","), {
-		next: (iterator: UncountedIter<string>) => {
+	show("split", Str.split("a,b,c", ",", "char"), {
+		next: (iterator: Iter<string>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: UncountedIter<string>) => {
+		sizeHint: (iterator: Iter<string>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed63) => {
 				return IntegerCrossing.wideHybrid(crossed63);
 			}, (crossed64) => {
@@ -1176,10 +1176,10 @@ function hints(): undefined {
 		}
 	});
 	show("split whitespace", Str.splitWhitespace("a b"), {
-		next: (iterator: UncountedIter<string>) => {
+		next: (iterator: Iter<string>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: UncountedIter<string>) => {
+		sizeHint: (iterator: Iter<string>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed66) => {
 				return IntegerCrossing.wideHybrid(crossed66);
 			}, (crossed67) => {
@@ -1190,10 +1190,10 @@ function hints(): undefined {
 		}
 	});
 	show("lines", Str.lines("a\nb"), {
-		next: (iterator: UncountedIter<string>) => {
+		next: (iterator: Iter<string>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: UncountedIter<string>) => {
+		sizeHint: (iterator: Iter<string>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed69) => {
 				return IntegerCrossing.wideHybrid(crossed69);
 			}, (crossed70) => {
@@ -1203,11 +1203,11 @@ function hints(): undefined {
 			});
 		}
 	});
-	show("matches", Str.matches("abab", "ab"), {
-		next: (iterator: UncountedIter<string>) => {
+	show("matches", Str.matches("abab", "ab", "str"), {
+		next: (iterator: Iter<string>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: UncountedIter<string>) => {
+		sizeHint: (iterator: Iter<string>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed72) => {
 				return IntegerCrossing.wideHybrid(crossed72);
 			}, (crossed73) => {

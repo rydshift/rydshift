@@ -1923,7 +1923,7 @@ function cells(): undefined {
 															{
 																let unwound5 = false;
 																try {
-																	s6 = (cell: Rc<RefCell<number[]>>): number => {
+																	s6 = (cell2: Rc<RefCell<number[]>>): number => {
 																		{
 																			let unwound4 = false;
 																			try {
@@ -1931,7 +1931,7 @@ function cells(): undefined {
 																				{
 																					let unwound3 = false;
 																					try {
-																						const t5: BorrowRef<number[]> = RefCell.borrow(cell.value, panicSite32);
+																						const t5: BorrowRef<number[]> = RefCell.borrow(cell2.value, panicSite32);
 																						tmp5 = t5;
 																						return Vec.index(t5.v, IntegerCrossing.narrowHybrid(1), panicSite33);
 																					} catch (thrown3) {
@@ -1953,12 +1953,12 @@ function cells(): undefined {
 																			} catch (thrown4) {
 																				unwound4 = true;
 																				unwinding(thrown4, () => {
-																					dropGlue2(cell);
+																					dropGlue2(cell2);
 																				});
 																				throw thrown4;
 																			} finally {
 																				if (!unwound4) {
-																					dropGlue2(cell);
+																					dropGlue2(cell2);
 																				}
 																			}
 																		}

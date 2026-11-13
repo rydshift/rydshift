@@ -1736,10 +1736,10 @@ function kinds(): undefined {
 			return VecDeque.iterMut(value);
 		},
 		intoIter_0: {
-			next: (iterator: Iter<Ref<number>>) => {
+			next: (iterator: ArrayIter<Ref<number>>) => {
 				return Iter.next(iterator);
 			},
-			sizeHint: (iterator: Iter<Ref<number>>) => {
+			sizeHint: (iterator: ArrayIter<Ref<number>>) => {
 				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
 					return IntegerCrossing.wideHybrid(crossed4);
 				}, (crossed5) => {
@@ -1998,10 +1998,10 @@ function kinds(): undefined {
 			return Result.iterMut(value, true);
 		},
 		intoIter_0: {
-			next: (iterator: Iter<Ref<number>>) => {
+			next: (iterator: ArrayIter<Ref<number>>) => {
 				return Iter.next(iterator);
 			},
-			sizeHint: (iterator: Iter<Ref<number>>) => {
+			sizeHint: (iterator: ArrayIter<Ref<number>>) => {
 				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
 					return IntegerCrossing.wideHybrid(crossed19);
 				}, (crossed20) => {

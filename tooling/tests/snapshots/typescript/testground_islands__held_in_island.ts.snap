@@ -244,8 +244,8 @@ export function holding(label: string, value: bigint): Option<Cell> {
 	});
 }
 export function total(cells: Cell[] | SliceMut<Cell>): bigint {
-	return Iter.sum(Iter.map(Vec.iter(cells), (cell: Cell): bigint => {
-		return Cell.get(cell);
+	return Iter.sum(Iter.map(Vec.iter(cells), (cell2: Cell): bigint => {
+		return Cell.get(cell2);
 	}), I64);
 }
 export function replace(slot: Cell, with_: Cell): undefined {
@@ -289,8 +289,8 @@ export function replace(slot: Cell, with_: Cell): undefined {
 	}
 }
 export function largest(cells: Cell[] | SliceMut<Cell>): Option<Cell> {
-	return Iter.maxByKey(Vec.iter(cells), (cell: Cell): bigint => {
-		return Cell.get(cell);
+	return Iter.maxByKey(Vec.iter(cells), (cell2: Cell): bigint => {
+		return Cell.get(cell2);
 	}, I64.Ord, I64.PartialOrd);
 }
 type Pair = {
@@ -471,8 +471,8 @@ function handles(): undefined {
 						debugHex: null
 					}]);
 					print(v4);
-					Vec.sortByKey(cells, (cell: Cell): bigint => {
-						return Cell.get(cell);
+					Vec.sortByKey(cells, (cell2: Cell): bigint => {
+						return Cell.get(cell2);
 					}, I64.PartialOrd, {
 						size: 32,
 						align: 8,
@@ -576,14 +576,14 @@ function handles(): undefined {
 										true && (label = patternValue[0], true) && (text = patternValue[1], true);
 										let patternValue2: Result<Cell, string> = parse(label, text);
 										let matched: boolean = false;
-										let cell2!: Cell;
-										if (!matched && true && patternValue2.ok && (cell2 = patternValue2.value, true)) {
+										let cell3!: Cell;
+										if (!matched && true && patternValue2.ok && (cell3 = patternValue2.value, true)) {
 											{
 												let unwound3 = false;
 												try {
 													matched = true;
 													let v7!: Arguments;
-													const args11: [Cell] = [cell2] satisfies [Cell];
+													const args11: [Cell] = [cell3] satisfies [Cell];
 													const args12: Argument[] = [Fmt.arg(args11[0], impl6.fmt)] satisfies Argument[];
 													v7 = Fmt.compose(["", "\n"], args12, [{
 														arg: 0,
@@ -600,12 +600,12 @@ function handles(): undefined {
 												} catch (thrown3) {
 													unwound3 = true;
 													unwinding(thrown3, () => {
-														dropGlue0(cell2);
+														dropGlue0(cell3);
 													});
 													throw thrown3;
 												} finally {
 													if (!unwound3) {
-														dropGlue0(cell2);
+														dropGlue0(cell3);
 													}
 												}
 											}

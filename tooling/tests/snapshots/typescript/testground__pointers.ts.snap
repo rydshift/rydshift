@@ -1115,8 +1115,8 @@ function counted(): undefined {
 						debugHex: null
 					}]);
 					print(v3);
-					const cell: Cell<number> = Cell.new(3);
-					Cell.set(cell, 8);
+					const cell2: Cell<number> = Cell.new(3);
+					Cell.set(cell2, 8);
 					const borrowed: RefCell<number[]> = RefCell.new(Vec.made([1, 2] satisfies number[], {
 						size: 4,
 						align: 4,
@@ -1171,7 +1171,7 @@ function counted(): undefined {
 								let unwound2 = false;
 								try {
 									let v4!: Arguments;
-									const s: number = Cell.get(cell);
+									const s: number = Cell.get(cell2);
 									const t2: BorrowRef<number[]> = RefCell.borrow(borrowed, panicSite10);
 									tmp2 = t2;
 									const args7: [number, BorrowRef<number[]>, number | bigint, boolean, number | bigint, RustString] = [
@@ -2891,7 +2891,7 @@ function cowText(): undefined {
 	let v4!: Arguments;
 	const variant2: Cow<string, RustString> = {
 		tag: "Owned",
-		0: RustString.withCapacity(IntegerCrossing.narrowHybrid(10))
+		0: RustString.withCapacity(10)
 	};
 	const s: number | bigint = room(variant2);
 	const variant3: Cow<string, RustString> = {

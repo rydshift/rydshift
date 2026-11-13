@@ -1071,7 +1071,7 @@ export function main(): undefined {
 															dropGlue0(old6);
 															live18 = false;
 															dropGlue0(boxed);
-															const cell: RefCell<Tick> = RefCell.new({ 0: 140 } satisfies Tick);
+															const cell2: RefCell<Tick> = RefCell.new({ 0: 140 } satisfies Tick);
 															let live19 = true;
 															{
 																let unwound33 = false;
@@ -1085,7 +1085,7 @@ export function main(): undefined {
 																			{
 																				let unwound16 = false;
 																				try {
-																					const t: BorrowRefMut<Tick> = RefCell.borrowMut(cell, panicSite16);
+																					const t: BorrowRefMut<Tick> = RefCell.borrowMut(cell2, panicSite16);
 																					tmp = t;
 																					const place5: Tick = t.v;
 																					live20 = false;
@@ -1138,7 +1138,7 @@ export function main(): undefined {
 																		}
 																	}
 																	live19 = false;
-																	dropGlue9(cell);
+																	dropGlue9(cell2);
 																	const s14: unknown = Vec.new() satisfies unknown;
 																	const held8: Tick = { 0: 150 } satisfies Tick;
 																	let s13!: Tick;
@@ -1617,14 +1617,14 @@ export function main(): undefined {
 																	unwound33 = true;
 																	unwinding(thrown33, () => {
 																		if (live19) {
-																			dropGlue9(cell);
+																			dropGlue9(cell2);
 																		}
 																	});
 																	throw thrown33;
 																} finally {
 																	if (!unwound33) {
 																		if (live19) {
-																			dropGlue9(cell);
+																			dropGlue9(cell2);
 																		}
 																	}
 																}

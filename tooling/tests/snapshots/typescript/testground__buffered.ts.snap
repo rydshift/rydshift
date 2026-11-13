@@ -1,0 +1,2012 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, U64, Usize, IntegerCrossing, Str, RustString, Fmt, print, Io, BufReader, BufWriter, LineWriter, IntoInnerError, WriterPanicked, Vec, ok, err, panicArguments, unwinding, Result, Unit, Range, ref, deref, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
+import type { ErrorKind, IoError, ReadCursor, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Cursor, SeekFrom } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/buffered.rs", 18, 9);
+const panicSite1 = Location.at("tooling/testground/src/buffered.rs", 19, 45);
+const panicSite2 = Location.at("tooling/testground/src/buffered.rs", 20, 15);
+const panicSite3 = Location.at("tooling/testground/src/buffered.rs", 20, 67);
+const panicSite4 = Location.at("tooling/testground/src/buffered.rs", 20, 51);
+const panicSite5 = Location.at("tooling/testground/src/buffered.rs", 20, 25);
+const panicSite6 = Location.at("tooling/testground/src/buffered.rs", 21, 9);
+const panicSite7 = Location.at("tooling/testground/src/buffered.rs", 136, 9);
+const panicSite8 = Location.at("tooling/testground/src/buffered.rs", 180, 50);
+const panicSite9 = Location.at("tooling/testground/src/buffered.rs", 188, 37);
+const panicSite10 = Location.at("tooling/testground/src/buffered.rs", 192, 33);
+const panicSite11 = Location.at("tooling/testground/src/buffered.rs", 193, 37);
+const panicSite12 = Location.at("tooling/testground/src/buffered.rs", 197, 30);
+const panicSite13 = Location.at("tooling/testground/src/buffered.rs", 198, 48);
+const panicSite14 = Location.at("tooling/testground/src/buffered.rs", 201, 30);
+const panicSite15 = Location.at("tooling/testground/src/buffered.rs", 204, 42);
+const panicSite16 = Location.at("tooling/testground/src/buffered.rs", 205, 62);
+const panicSite17 = Location.at("tooling/testground/src/buffered.rs", 207, 33);
+const panicSite18 = Location.at("tooling/testground/src/buffered.rs", 210, 52);
+const panicSite19 = Location.at("tooling/testground/src/buffered.rs", 212, 64);
+const panicSite20 = Location.at("tooling/testground/src/buffered.rs", 213, 33);
+const panicSite21 = Location.at("tooling/testground/src/buffered.rs", 215, 44);
+const panicSite22 = Location.at("tooling/testground/src/buffered.rs", 220, 15);
+const panicSite23 = Location.at("tooling/testground/src/buffered.rs", 221, 15);
+const panicSite24 = Location.at("tooling/testground/src/buffered.rs", 232, 9);
+const panicSite25 = Location.at("tooling/testground/src/buffered.rs", 247, 33);
+const panicSite26 = Location.at("tooling/testground/src/buffered.rs", 258, 9);
+const panicSite27 = Location.at("tooling/testground/src/buffered.rs", 267, 31);
+const panicSite28 = Location.at("tooling/testground/src/buffered.rs", 269, 20);
+function dropGlue0(value: BufWriter<Recorder>): void {
+	BufWriter.flushOnDrop(value);
+}
+function dropGlue1(value: IntoInnerError<BufWriter<Recorder>>): void {
+	dropGlue0(value.writer);
+}
+function dropGlue2(value: Result<Recorder, IntoInnerError<BufWriter<Recorder>>>): void {
+	if (value.ok) {} else {
+		dropGlue1(value.error);
+	}
+}
+function dropGlue3(value: BufWriter<Cursor<number[]>>): void {
+	BufWriter.flushOnDrop(value);
+}
+function dropGlue4(value: IntoInnerError<BufWriter<Cursor<number[]>>>): void {
+	dropGlue3(value.writer);
+}
+function dropGlue5(value: Result<Cursor<number[]>, IntoInnerError<BufWriter<Cursor<number[]>>>>): void {
+	if (value.ok) {} else {
+		dropGlue4(value.error);
+	}
+}
+function dropGlue6(value: BufWriter<number[]>): void {
+	BufWriter.flushOnDrop(value);
+}
+function dropGlue7(value: LineWriter<Recorder>): void {
+	LineWriter.flushOnDrop(value);
+}
+function dropGlue8(value: BufWriter<Failing>): void {
+	BufWriter.flushOnDrop(value);
+}
+function dropGlue11(value: Loud): void {
+	drop(value);
+}
+function dropGlue10(value: Noted): void {
+	dropGlue11(value._loud);
+}
+function dropGlue9(value: BufWriter<Noted>): void {
+	BufWriter.flushOnDrop(value);
+	dropGlue10(value.inner);
+}
+function dropGlue12(value: LineWriter<Noted>): void {
+	LineWriter.flushOnDrop(value);
+	dropGlue10(value.inner.inner);
+}
+function dropGlue13(value: IntoInnerError<BufWriter<number[]>>): void {
+	dropGlue6(value.writer);
+}
+function dropGlue14(value: IntoInnerError<BufWriter<Failing>>): void {
+	dropGlue8(value.writer);
+}
+function dropGlue15(value: BufWriter<Panicking>): void {
+	BufWriter.flushOnDrop(value);
+}
+type Chunked = {
+	data: number[];
+	position: number | bigint;
+	reads: number | bigint;
+};
+export function read(self: Chunked, buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	self.reads = Usize.add(self.reads, 1, panicSite0);
+	const count: number | bigint = Usize.min(Usize.min(IntegerCrossing.wideHybrid(Vec.len(buffer)), 3), Usize.sub(IntegerCrossing.wideHybrid(Vec.len(self.data)), self.position, panicSite1));
+	Vec.copyFromSlice(Vec.indexMutRange(buffer, IntegerCrossing.narrowRangeHybrid(RangeTo.new(count)), panicSite2), Vec.indexRange(self.data, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(self.position, Usize.Add.add(self.position, count, panicSite3))), panicSite4), panicSite5);
+	self.position = Usize.add(self.position, count, panicSite6);
+	return ok(count);
+}
+type Recorder = {
+	writes: RustString[];
+};
+export function write(self: Recorder, buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	Vec.push(self.writes, Cow.intoOwned(RustString.fromUtf8Lossy(buffer), {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	}));
+	return ok(IntegerCrossing.wideHybrid(Vec.len(buffer)));
+}
+export function flush(self: Recorder): Result<undefined, IoError> {
+	Vec.push(self.writes, RustString.from("<flush>"));
+	return ok(void 0);
+}
+function readers(): Result<undefined, IoError> {
+	let reader: BufReader<Chunked> = BufReader.withCapacity(IntegerCrossing.narrowHybrid(4), {
+		data: Vec.made(Vec.toVec([
+			97,
+			108,
+			112,
+			104,
+			97,
+			10,
+			98,
+			101,
+			116,
+			97,
+			10,
+			103,
+			97,
+			109,
+			109,
+			97
+		], U8.Clone), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		position: 0,
+		reads: 0
+	} satisfies Chunked);
+	let line: RustString = RustString.new();
+	const try_: Result<number | bigint, IoError> = Result.map(BufReader.BufRead(impl0, Io.heldReach).readLine(reader, ref(() => {
+		return line;
+	}, (value: RustString) => {
+		line = value;
+	})), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	});
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	let v!: Arguments;
+	const args: [number | bigint, number[] | SliceMut<number>, RustString] = [
+		IntegerCrossing.wideHybrid(BufReader.capacity(reader)),
+		BufReader.buffer(reader),
+		line
+	] satisfies [number | bigint, number[] | SliceMut<number>, RustString];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], RustString.Debug.fmt),
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Vec.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let rest: number[] = Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	const try_2: Result<number | bigint, IoError> = Result.map(BufReader.Read(impl0, Io.heldReach).readToEnd(reader, rest), (crossed2) => {
+		return IntegerCrossing.wideHybrid(crossed2);
+	});
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	try_2.value;
+	let v2!: Arguments;
+	const args3: [Cow<string, RustString>, number | bigint] = [RustString.fromUtf8Lossy(rest), BufReader.getRef(reader).reads] satisfies [Cow<string, RustString>, number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Cow.Debug(Str.Debug, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	}, RustString.Debug).fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" reads ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const reader2: BufReader<Cursor<number[]>> = BufReader.new(Io.cursorNew(Vec.made(Vec.toVec([
+		111,
+		110,
+		101,
+		10,
+		116,
+		119,
+		111,
+		10,
+		116,
+		104,
+		114,
+		101,
+		101
+	], U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})));
+	const try_3: Result<RustString[], IoError> = Iter.collectResultVec(Io.lines(reader2, BufReader.BufRead(Io.cursorRead({ asRef: (value: number[]) => {
+		return value;
+	} }), Io.heldReach), Io.heldReach, Io.TEXT_OBJECTS), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	if (!try_3.ok) {
+		return err(try_3.error);
+	}
+	const lines: RustString[] = try_3.value;
+	let v3!: Arguments;
+	const args5: [RustString[]] = [lines] satisfies [RustString[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let reader3: BufReader<Cursor<number[]>> = BufReader.new(Io.cursorNew(Vec.made(Vec.toVec([
+		48,
+		49,
+		50,
+		51,
+		52,
+		53,
+		54,
+		55,
+		56,
+		57
+	], U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})));
+	const repeat: number = 0;
+	let two: number[] = Array.from({ length: 2 }, () => {
+		return repeat;
+	});
+	const s: BufReader<Cursor<number[]>> = reader3;
+	const slice: number[] = two;
+	const try_4: Result<undefined, IoError> = BufReader.Read(Io.cursorRead({ asRef: (value: number[]) => {
+		return value;
+	} }), Io.heldReach).readExact(s, Vec.sliceMut(slice, 0, Vec.len(slice)));
+	if (!try_4.ok) {
+		return err(try_4.error);
+	}
+	try_4.value;
+	let v4!: Arguments;
+	const try_5: Result<number[] | SliceMut<number>, IoError> = BufReader.BufRead(Io.cursorRead({ asRef: (value: number[]) => {
+		return value;
+	} }), Io.heldReach).fillBuf(reader3);
+	if (!try_5.ok) {
+		return err(try_5.error);
+	}
+	const args7: [number[] | SliceMut<number>, number[]] = [try_5.value, two] satisfies [number[] | SliceMut<number>, number[]];
+	const args8: Argument[] = [Fmt.arg(args7[1], Vec.Debug(U8.Debug).fmt), Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	BufReader.BufRead(Io.cursorRead({ asRef: (value: number[]) => {
+		return value;
+	} }), Io.heldReach).consume(reader3, IntegerCrossing.narrowHybrid(3));
+	let v5!: Arguments;
+	const args9: [number[] | SliceMut<number>] = [BufReader.buffer(reader3)] satisfies [number[] | SliceMut<number>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const try_6: Result<bigint, IoError> = BufReader.Seek(Io.cursorSeek({ asRef: (value: number[]) => {
+		return value;
+	} }), Io.heldReach).streamPosition(reader3);
+	if (!try_6.ok) {
+		return err(try_6.error);
+	}
+	const args11: [bigint] = [try_6.value] satisfies [bigint];
+	const args12: Argument[] = [Fmt.arg(args11[0], U64.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const s2: BufReader<Cursor<number[]>> = reader3;
+	const variant: SeekFrom<bigint> = {
+		tag: "Start",
+		0: 1n
+	};
+	const try_7: Result<bigint, IoError> = BufReader.Seek(Io.cursorSeek({ asRef: (value: number[]) => {
+		return value;
+	} }), Io.heldReach).seek(s2, variant);
+	if (!try_7.ok) {
+		return err(try_7.error);
+	}
+	try_7.value;
+	const s3: BufReader<Cursor<number[]>> = reader3;
+	const slice2: number[] = two;
+	const try_8: Result<undefined, IoError> = BufReader.Read(Io.cursorRead({ asRef: (value: number[]) => {
+		return value;
+	} }), Io.heldReach).readExact(s3, Vec.sliceMut(slice2, 0, Vec.len(slice2)));
+	if (!try_8.ok) {
+		return err(try_8.error);
+	}
+	try_8.value;
+	let v7!: Arguments;
+	const args13: [number[]] = [two] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const try_9: Result<undefined, IoError> = BufReader.seekRelative(reader3, 2n, BufReader.Seek(Io.cursorSeek({ asRef: (value: number[]) => {
+		return value;
+	} }), Io.heldReach));
+	if (!try_9.ok) {
+		return err(try_9.error);
+	}
+	try_9.value;
+	const s4: BufReader<Cursor<number[]>> = reader3;
+	const slice3: number[] = two;
+	const try_10: Result<undefined, IoError> = BufReader.Read(Io.cursorRead({ asRef: (value: number[]) => {
+		return value;
+	} }), Io.heldReach).readExact(s4, Vec.sliceMut(slice3, 0, Vec.len(slice3)));
+	if (!try_10.ok) {
+		return err(try_10.error);
+	}
+	try_10.value;
+	let v8!: Arguments;
+	const args15: [number[]] = [two] satisfies [number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const inner: Cursor<number[]> = BufReader.intoInner(reader3);
+	let v9!: Arguments;
+	const args17: [bigint] = [Io.cursorPosition(inner)] satisfies [bigint];
+	const args18: Argument[] = [Fmt.arg(args17[0], U64.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return ok(void 0);
+}
+function writers(): Result<undefined, IoError> {
+	let writer: BufWriter<Recorder> = BufWriter.withCapacity(IntegerCrossing.narrowHybrid(5), { writes: Vec.made(Vec.new(), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies RustString[] } satisfies Recorder, impl1, Io.heldReach);
+	let live = true;
+	{
+		let unwound9 = false;
+		try {
+			const try_: Result<undefined, IoError> = BufWriter.Write.writeAll(writer, [97, 98]);
+			if (!try_.ok) {
+				return err(try_.error);
+			}
+			try_.value;
+			const try_2: Result<undefined, IoError> = BufWriter.Write.writeAll(writer, [99, 100]);
+			if (!try_2.ok) {
+				return err(try_2.error);
+			}
+			try_2.value;
+			let v!: Arguments;
+			const args: [number[] | SliceMut<number>, RustString[]] = [BufWriter.buffer(writer), BufWriter.getRef(writer).writes] satisfies [number[] | SliceMut<number>, RustString[]];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const try_3: Result<undefined, IoError> = BufWriter.Write.writeAll(writer, [
+				101,
+				102,
+				103,
+				104,
+				105,
+				106
+			]);
+			if (!try_3.ok) {
+				return err(try_3.error);
+			}
+			try_3.value;
+			let v2!: Arguments;
+			const args3: [number[] | SliceMut<number>, RustString[]] = [BufWriter.buffer(writer), BufWriter.getRef(writer).writes] satisfies [number[] | SliceMut<number>, RustString[]];
+			const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args3[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			const try_4: Result<undefined, IoError> = BufWriter.Write.flush(writer);
+			if (!try_4.ok) {
+				return err(try_4.error);
+			}
+			try_4.value;
+			let v3!: Arguments;
+			const args5: [RustString[], number | bigint] = [BufWriter.getRef(writer).writes, IntegerCrossing.wideHybrid(BufWriter.capacity(writer))] satisfies [RustString[], number | bigint];
+			const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			const try_5: Result<undefined, IoError> = BufWriter.Write.writeAll(writer, [120, 121]);
+			if (!try_5.ok) {
+				return err(try_5.error);
+			}
+			try_5.value;
+			live = false;
+			const held: Result<Recorder, IntoInnerError<BufWriter<Recorder>>> = BufWriter.intoInner(writer);
+			let s!: {
+				"call"(arg0: IntoInnerError<BufWriter<Recorder>>, caller0?: Location, traitCaller?: Location): IoError;
+			}["call"];
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = (error: IntoInnerError<BufWriter<Recorder>>): IoError => {
+						let live2 = true;
+						{
+							let unwound = false;
+							try {
+								live2 = false;
+								return IntoInnerError.intoError(error, dropGlue0);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (live2) {
+										dropGlue1(error);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (live2) {
+										dropGlue1(error);
+									}
+								}
+							}
+						}
+					};
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							dropGlue2(held);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							dropGlue2(held);
+						}
+					}
+				}
+			}
+			const try_6: Result<Recorder, IoError> = Result.mapErr(held, s);
+			if (!try_6.ok) {
+				return err(try_6.error);
+			}
+			const recorder: Recorder = try_6.value;
+			let v4!: Arguments;
+			const args7: [RustString[]] = [recorder.writes] satisfies [RustString[]];
+			const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			let lines: LineWriter<Recorder> = LineWriter.new({ writes: Vec.made(Vec.new(), {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) satisfies RustString[] } satisfies Recorder, impl1, Io.heldReach);
+			{
+				let unwound8 = false;
+				try {
+					const try_7: Result<undefined, IoError> = LineWriter.Write.writeAll(lines, [
+						112,
+						97,
+						114,
+						116,
+						105,
+						97,
+						108
+					]);
+					if (!try_7.ok) {
+						return err(try_7.error);
+					}
+					try_7.value;
+					const try_8: Result<undefined, IoError> = LineWriter.Write.writeAll(lines, [
+						32,
+						108,
+						105,
+						110,
+						101,
+						10,
+						110,
+						101,
+						120,
+						116
+					]);
+					if (!try_8.ok) {
+						return err(try_8.error);
+					}
+					try_8.value;
+					let v5!: Arguments;
+					const args9: [RustString[]] = [LineWriter.getRef(lines).writes] satisfies [RustString[]];
+					const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					const try_9: Result<undefined, IoError> = LineWriter.Write.writeFmt(lines, Fmt.compose([" 5\nmore\nend"], [], []));
+					if (!try_9.ok) {
+						return err(try_9.error);
+					}
+					try_9.value;
+					let v6!: Arguments;
+					const args11: [RustString[]] = [LineWriter.getRef(lines).writes] satisfies [RustString[]];
+					const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+					v6 = Fmt.compose(["", "\n"], args12, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+					const try_10: Result<undefined, IoError> = LineWriter.Write.flush(lines);
+					if (!try_10.ok) {
+						return err(try_10.error);
+					}
+					try_10.value;
+					let v7!: Arguments;
+					const args13: [RustString[]] = [LineWriter.getRef(lines).writes] satisfies [RustString[]];
+					const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+					v7 = Fmt.compose(["", "\n"], args14, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					let dropped: BufWriter<number[]> = BufWriter.new(Vec.made(Vec.new(), {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "u8",
+						identity: "cfb1622e7734f8af272d8d182905dc25",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}) satisfies number[], Io.VecWrite, Io.heldReach);
+					let live4 = true;
+					{
+						let unwound7 = false;
+						try {
+							const try_11: Result<undefined, IoError> = BufWriter.Write.writeAll(dropped, [
+								104,
+								101,
+								108,
+								100
+							]);
+							if (!try_11.ok) {
+								return err(try_11.error);
+							}
+							try_11.value;
+							live4 = false;
+							let inner!: number[];
+							let buffered!: Result<number[], WriterPanicked>;
+							const patternValue = BufWriter.intoParts(dropped);
+							true && (inner = patternValue[0], true) && (buffered = patternValue[1], true);
+							let v8!: Arguments;
+							const args15: [number[], Result<number[], WriterPanicked>] = [inner, buffered] satisfies [number[], Result<number[], WriterPanicked>];
+							const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args15[1], Result.Debug(Vec.Debug(U8.Debug), WriterPanicked.Debug).fmt)] satisfies Argument[];
+							v8 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args16, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+							let buffered2: BufWriter<Cursor<number[]>> = BufWriter.new(Io.cursorNew(Vec.made(Vec.new(), {
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "u8",
+								identity: "cfb1622e7734f8af272d8d182905dc25",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) satisfies number[]), Io.CursorVecWrite, Io.heldReach);
+							let live5 = true;
+							{
+								let unwound6 = false;
+								try {
+									const try_12: Result<undefined, IoError> = BufWriter.Write.writeAll(buffered2, [
+										104,
+										101,
+										108,
+										108,
+										111
+									]);
+									if (!try_12.ok) {
+										return err(try_12.error);
+									}
+									try_12.value;
+									const s2: BufWriter<Cursor<number[]>> = buffered2;
+									const variant: SeekFrom<bigint> = {
+										tag: "Start",
+										0: 1n
+									};
+									const try_13: Result<bigint, IoError> = BufWriter.Seek(Io.cursorSeek({ asRef: (value: number[]) => {
+										return value;
+									} }), Io.heldReach).seek(s2, variant);
+									if (!try_13.ok) {
+										return err(try_13.error);
+									}
+									try_13.value;
+									const try_14: Result<undefined, IoError> = BufWriter.Write.writeAll(buffered2, [69]);
+									if (!try_14.ok) {
+										return err(try_14.error);
+									}
+									try_14.value;
+									let v9!: Arguments;
+									live5 = false;
+									const held2: Result<Cursor<number[]>, IntoInnerError<BufWriter<Cursor<number[]>>>> = BufWriter.intoInner(buffered2);
+									let s3!: {
+										"call"(arg0: IntoInnerError<BufWriter<Cursor<number[]>>>, caller0?: Location, traitCaller?: Location): IoError;
+									}["call"];
+									let live7 = true;
+									{
+										let unwound4 = false;
+										try {
+											s3 = (error2: IntoInnerError<BufWriter<Cursor<number[]>>>): IoError => {
+												let live6 = true;
+												{
+													let unwound3 = false;
+													try {
+														live6 = false;
+														return IntoInnerError.intoError(error2, dropGlue3);
+													} catch (thrown3) {
+														unwound3 = true;
+														unwinding(thrown3, () => {
+															if (live6) {
+																dropGlue4(error2);
+															}
+														});
+														throw thrown3;
+													} finally {
+														if (!unwound3) {
+															if (live6) {
+																dropGlue4(error2);
+															}
+														}
+													}
+												}
+											};
+											live7 = false;
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												if (live7) {
+													dropGlue5(held2);
+												}
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												if (live7) {
+													dropGlue5(held2);
+												}
+											}
+										}
+									}
+									const try_15: Result<Cursor<number[]>, IoError> = Result.mapErr(held2, s3);
+									if (!try_15.ok) {
+										return err(try_15.error);
+									}
+									const args17: [number[]] = [Io.cursorIntoInner(try_15.value)] satisfies [number[]];
+									const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+									v9 = Fmt.compose(["", "\n"], args18, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v9);
+									let tmp!: BufWriter<number[]> | undefined;
+									{
+										let unwound5 = false;
+										try {
+											let v10!: Arguments;
+											const t: BufWriter<number[]> = BufWriter.new(Vec.made(Vec.new(), {
+												size: 1,
+												align: 1,
+												copy: true,
+												freeze: true,
+												name: "u8",
+												identity: "cfb1622e7734f8af272d8d182905dc25",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}) satisfies number[], Io.VecWrite, Io.heldReach);
+											tmp = t;
+											const args19: [BufWriter<number[]>] = [t] satisfies [BufWriter<number[]>];
+											const args20: Argument[] = [Fmt.arg(args19[0], BufWriter.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+											v10 = Fmt.compose(["", "\n"], args20, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v10);
+										} catch (thrown5) {
+											unwound5 = true;
+											unwinding(thrown5, () => {
+												if (tmp !== void 0) {
+													dropGlue6(tmp);
+												}
+											});
+											throw thrown5;
+										} finally {
+											if (!unwound5) {
+												if (tmp !== void 0) {
+													dropGlue6(tmp);
+												}
+											}
+										}
+									}
+									return ok(void 0);
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
+										if (live5) {
+											dropGlue3(buffered2);
+										}
+									});
+									throw thrown6;
+								} finally {
+									if (!unwound6) {
+										if (live5) {
+											dropGlue3(buffered2);
+										}
+									}
+								}
+							}
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
+								if (live4) {
+									dropGlue6(dropped);
+								}
+							});
+							throw thrown7;
+						} finally {
+							if (!unwound7) {
+								if (live4) {
+									dropGlue6(dropped);
+								}
+							}
+						}
+					}
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
+						dropGlue7(lines);
+					});
+					throw thrown8;
+				} finally {
+					if (!unwound8) {
+						dropGlue7(lines);
+					}
+				}
+			}
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
+				if (live) {
+					dropGlue0(writer);
+				}
+			});
+			throw thrown9;
+		} finally {
+			if (!unwound9) {
+				if (live) {
+					dropGlue0(writer);
+				}
+			}
+		}
+	}
+}
+type Failing = {
+	accepted: number | bigint;
+};
+export function fmt(self: Failing, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Failing", ["accepted"], [self.accepted], [Usize.Debug]);
+}
+export function write2(self: Failing, buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	if ({
+		...Usize.PartialEq,
+		isEq: true
+	}.eq(self.accepted, 0)) {
+		return err(Io.newError("Other", { from: (value: string) => {
+			return {
+				data: value,
+				layout: void 0,
+				vtable: {
+					source: (value: string) => {
+						return null;
+					},
+					Error: { source: (value: string) => {
+						return null;
+					} },
+					Debug: Str.Debug,
+					Display: Str.Display
+				}
+			};
+		} }.from("full")));
+	}
+	const count: number | bigint = Usize.min(IntegerCrossing.wideHybrid(Vec.len(buffer)), self.accepted);
+	self.accepted = Usize.sub(self.accepted, count, panicSite7);
+	return ok(count);
+}
+export function flush2(self: Failing): Result<undefined, IoError> {
+	return ok(void 0);
+}
+type Loud = {
+	0: string;
+};
+export function fmt2(self: Loud, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [Str.Debug]);
+}
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Noted = {
+	bytes: number[];
+	_loud: Loud;
+};
+export function fmt3(self: Noted, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Noted", ["bytes", "_loud"], [self.bytes, self._loud], [Vec.Debug(U8.Debug), impl4]);
+}
+export function write3(self: Noted, buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	let v!: Arguments;
+	const args: [Cow<string, RustString>] = [RustString.fromUtf8Lossy(buffer)] satisfies [Cow<string, RustString>];
+	const args2: Argument[] = [Fmt.arg(args[0], Cow.Debug(Str.Debug, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	}, RustString.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["noted ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	Vec.extendFromSlice(self.bytes, buffer, U8.Clone);
+	return ok(IntegerCrossing.wideHybrid(Vec.len(buffer)));
+}
+export function flush3(self: Noted): Result<undefined, IoError> {
+	return ok(void 0);
+}
+function converted(writer: BufWriter<Failing>): Result<Failing, IoError> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const try_: Result<Failing, IntoInnerError<BufWriter<Failing>>> = BufWriter.intoInner(writer);
+			if (!try_.ok) {
+				return err({ from: (value: IntoInnerError<BufWriter<Failing>>) => {
+					return IntoInnerError.intoError(value, dropGlue8);
+				} }.from(try_.error));
+			}
+			return ok(try_.value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue8(writer);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue8(writer);
+				}
+			}
+		}
+	}
+}
+function dropping(): undefined {
+	let writer: BufWriter<Noted> = BufWriter.new({
+		bytes: Vec.made(Vec.new(), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[],
+		_loud: { 0: "noted" } satisfies Loud
+	} satisfies Noted, impl7, Io.heldReach);
+	{
+		let unwound = false;
+		try {
+			Result.unwrap(BufWriter.Write.writeAll(writer, [
+				102,
+				108,
+				117,
+				115,
+				104,
+				101,
+				100,
+				32,
+				97,
+				115,
+				32,
+				105,
+				116,
+				32,
+				100,
+				114,
+				111,
+				112,
+				115
+			]), Io.Debug, panicSite8);
+			print(Fmt.compose(["before the drop\n"], [], []));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue9(writer);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue9(writer);
+			}
+		}
+	}
+	let lines: LineWriter<Noted> = LineWriter.new({
+		bytes: Vec.made(Vec.new(), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[],
+		_loud: { 0: "lines" } satisfies Loud
+	} satisfies Noted, impl7, Io.heldReach);
+	{
+		let unwound2 = false;
+		try {
+			Result.unwrap(LineWriter.Write.writeAll(lines, [
+				111,
+				110,
+				101,
+				10,
+				116,
+				119
+			]), Io.Debug, panicSite9);
+			let v!: Arguments;
+			const args: [LineWriter<Noted>] = [lines] satisfies [LineWriter<Noted>];
+			const args2: Argument[] = [Fmt.arg(args[0], LineWriter.Debug(impl6).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue12(lines);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue12(lines);
+			}
+		}
+	}
+	let writer2: BufWriter<Failing> = BufWriter.withCapacity(IntegerCrossing.narrowHybrid(8), { accepted: 3 } satisfies Failing, impl3, Io.heldReach);
+	let live = true;
+	{
+		let unwound8 = false;
+		try {
+			Result.unwrap(BufWriter.Write.writeAll(writer2, [
+				97,
+				98,
+				99,
+				100,
+				101,
+				102
+			]), Io.Debug, panicSite10);
+			live = false;
+			const error: IntoInnerError<BufWriter<Failing>> = Result.unwrapErr(BufWriter.intoInner(writer2), impl2, panicSite11);
+			let live2 = true;
+			{
+				let unwound7 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [ErrorKind, IntoInnerError<BufWriter<Failing>>] = [Io.kind(IntoInnerError.error(error)), error] satisfies [ErrorKind, IntoInnerError<BufWriter<Failing>>];
+					const args4: Argument[] = [Fmt.arg(args3[1], IntoInnerError.Display.fmt), Fmt.arg(args3[0], Io.ErrorKindDebug.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" | ",
+						"\n"
+					], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					let tmp!: BufWriter<Failing> | undefined;
+					{
+						let unwound3 = false;
+						try {
+							let v3!: Arguments;
+							live2 = false;
+							const t: BufWriter<Failing> = IntoInnerError.intoInner(error);
+							tmp = t;
+							const args5: [number[] | SliceMut<number>] = [BufWriter.buffer(t)] satisfies [number[] | SliceMut<number>];
+							const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (tmp !== void 0) {
+									dropGlue8(tmp);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (tmp !== void 0) {
+									dropGlue8(tmp);
+								}
+							}
+						}
+					}
+					let writer3: BufWriter<Failing> = BufWriter.withCapacity(IntegerCrossing.narrowHybrid(8), { accepted: 0 } satisfies Failing, impl3, Io.heldReach);
+					let live3 = true;
+					{
+						let unwound6 = false;
+						try {
+							Result.unwrap(BufWriter.Write.writeAll(writer3, [
+								97,
+								98,
+								99
+							]), Io.Debug, panicSite12);
+							live3 = false;
+							const failed: IoError = Result.unwrapErr(Result.map(converted(writer3), (_: Failing): undefined => {
+								return;
+							}), Unit.Debug, panicSite13);
+							let v4!: Arguments;
+							const args7: [ErrorKind, IoError] = [Io.kind(failed), failed] satisfies [ErrorKind, IoError];
+							const args8: Argument[] = [Fmt.arg(args7[1], Io.Display.fmt), Fmt.arg(args7[0], Io.ErrorKindDebug.fmt)] satisfies Argument[];
+							v4 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+							let writer4: BufWriter<number[]> = BufWriter.new(Vec.made(Vec.new(), {
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "u8",
+								identity: "cfb1622e7734f8af272d8d182905dc25",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) satisfies number[], Io.VecWrite, Io.heldReach);
+							let live4 = true;
+							{
+								let unwound5 = false;
+								try {
+									Result.unwrap(BufWriter.Write.writeAll(writer4, [
+										120,
+										121,
+										122
+									]), Io.Debug, panicSite14);
+									Vec.push(BufWriter.getRef(writer4), 33);
+									let v5!: Arguments;
+									const args9: [BufWriter<number[]>] = [writer4] satisfies [BufWriter<number[]>];
+									const args10: Argument[] = [Fmt.arg(args9[0], BufWriter.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+									v5 = Fmt.compose(["", "\n"], args10, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v5);
+									let v6!: Arguments;
+									live4 = false;
+									const operand: Result<number[], IntoInnerError<BufWriter<number[]>>> = BufWriter.intoInner(writer4);
+									let v7!: number[];
+									{
+										let unwound4 = false;
+										try {
+											v7 = Result.unwrap(operand, IntoInnerError.Debug(BufWriter.Debug(Vec.Debug(U8.Debug))), panicSite15);
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												if (!operand.ok) {
+													dropGlue13(operand.error);
+												}
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												if (!operand.ok) {
+													dropGlue13(operand.error);
+												}
+											}
+										}
+									}
+									const args11: [number[]] = [v7] satisfies [number[]];
+									const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+									v6 = Fmt.compose(["", "\n"], args12, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v6);
+									let reader: BufReader<number[] | SliceMut<number>> = BufReader.withCapacity(IntegerCrossing.narrowHybrid(3), Vec.indexRange([
+										97,
+										98,
+										99,
+										100,
+										101,
+										102,
+										103,
+										104
+									], RangeFull.new(), panicSite16));
+									const repeat: number = 0;
+									let one: number[] = Array.from({ length: 1 }, () => {
+										return repeat;
+									});
+									const s: BufReader<number[] | SliceMut<number>> = reader;
+									const slice: number[] = one;
+									Result.unwrap(BufReader.Read(Io.SliceRead, Io.placedReach).readExact(s, Vec.sliceMut(slice, 0, Vec.len(slice))), Io.Debug, panicSite17);
+									let v8!: Arguments;
+									const args13: [BufReader<number[] | SliceMut<number>>, number[] | SliceMut<number>] = [reader, BufReader.buffer(reader)] satisfies [BufReader<number[] | SliceMut<number>>, number[] | SliceMut<number>];
+									const args14: Argument[] = [Fmt.arg(args13[0], BufReader.Debug(Vec.Debug(U8.Debug)).fmt), Fmt.arg(args13[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+									v8 = Fmt.compose([
+										"",
+										" ",
+										"\n"
+									], args14, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v8);
+									let rest: number[] = Vec.made(Vec.new(), {
+										size: 1,
+										align: 1,
+										copy: true,
+										freeze: true,
+										name: "u8",
+										identity: "cfb1622e7734f8af272d8d182905dc25",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}) satisfies number[];
+									Result.unwrap(Result.map(Io.takeRead(BufReader.Read(Io.SliceRead, Io.placedReach), Io.heldReach).readToEnd(Io.take(reader, 100n), rest), (crossed) => {
+										return IntegerCrossing.wideHybrid(crossed);
+									}), Io.Debug, panicSite18);
+									let v9!: Arguments;
+									const args15: [Cow<string, RustString>, number | bigint] = [RustString.fromUtf8Lossy(rest), IntegerCrossing.wideHybrid(Vec.capacity(rest))] satisfies [Cow<string, RustString>, number | bigint];
+									const args16: Argument[] = [Fmt.arg(args15[0], Cow.Debug(Str.Debug, {
+										toOwned: (value: string) => {
+											return RustString.from(value);
+										},
+										owned_0: { borrow: (value: RustString) => {
+											return value.text;
+										} }
+									}, RustString.Debug).fmt), Fmt.arg(args15[1], Usize.Display.fmt)] satisfies Argument[];
+									v9 = Fmt.compose([
+										"",
+										" ",
+										"\n"
+									], args16, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v9);
+									let reader2: BufReader<number[] | SliceMut<number>> = BufReader.withCapacity(IntegerCrossing.narrowHybrid(4), Vec.indexRange([
+										48,
+										49,
+										50,
+										51,
+										52,
+										53,
+										54,
+										55,
+										56,
+										57
+									], RangeFull.new(), panicSite19));
+									const s2: BufReader<number[] | SliceMut<number>> = reader2;
+									const slice2: number[] = one;
+									Result.unwrap(BufReader.Read(Io.SliceRead, Io.placedReach).readExact(s2, Vec.sliceMut(slice2, 0, Vec.len(slice2))), Io.Debug, panicSite20);
+									let taken: number[] = Vec.made(Vec.new(), {
+										size: 1,
+										align: 1,
+										copy: true,
+										freeze: true,
+										name: "u8",
+										identity: "cfb1622e7734f8af272d8d182905dc25",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}) satisfies number[];
+									Result.unwrap(Result.map(Io.takeRead(BufReader.Read(Io.SliceRead, Io.placedReach), Io.heldReach).readToEnd(Io.take(reader2, 5n), taken), (crossed2) => {
+										return IntegerCrossing.wideHybrid(crossed2);
+									}), Io.Debug, panicSite21);
+									let v10!: Arguments;
+									const args17: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.capacity(taken)), taken] satisfies [number | bigint, number[]];
+									const args18: Argument[] = [Fmt.arg(args17[1], Vec.Debug(U8.Debug).fmt), Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
+									v10 = Fmt.compose([
+										"",
+										" ",
+										"\n"
+									], args18, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v10);
+									return;
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live4) {
+											dropGlue6(writer4);
+										}
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										if (live4) {
+											dropGlue6(writer4);
+										}
+									}
+								}
+							}
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (live3) {
+									dropGlue8(writer3);
+								}
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								if (live3) {
+									dropGlue8(writer3);
+								}
+							}
+						}
+					}
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live2) {
+							dropGlue14(error);
+						}
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						if (live2) {
+							dropGlue14(error);
+						}
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (live) {
+					dropGlue8(writer2);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (live) {
+					dropGlue8(writer2);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	Result.unwrap(readers(), Io.Debug, panicSite22);
+	Result.unwrap(writers(), Io.Debug, panicSite23);
+	dropping();
+	return;
+}
+type Lying = {
+	reads: number | bigint;
+};
+export function read2(self: Lying, buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	self.reads = Usize.add(self.reads, 1, panicSite24);
+	Vec.fill(buffer, 120, U8.Clone);
+	return ok(IntegerCrossing.wideHybrid(Vec.len(buffer)));
+}
+export function seek(self: Lying, _: SeekFrom<bigint>): Result<bigint, IoError> {
+	return ok(0n);
+}
+export function panicCaseStreamPositionBeforeBuffer(): undefined {
+	let reader: BufReader<Lying> = BufReader.withCapacity(IntegerCrossing.narrowHybrid(4), { reads: 0 } satisfies Lying);
+	const repeat: number = 0;
+	let one: number[] = Array.from({ length: 1 }, () => {
+		return repeat;
+	});
+	const s: BufReader<Lying> = reader;
+	const slice: number[] = one;
+	Result.unwrap(BufReader.Read(impl8, Io.heldReach).readExact(s, Vec.sliceMut(slice, 0, Vec.len(slice))), Io.Debug, panicSite25);
+	let v!: Arguments;
+	const args: [number | bigint] = [BufReader.getRef(reader).reads] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const position: Result<bigint, IoError> = BufReader.Seek(impl9, Io.heldReach).streamPosition(reader);
+	let v2!: Arguments;
+	const args3: [Result<bigint, IoError>] = [position] satisfies [Result<bigint, IoError>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U64.Debug, Io.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+type Panicking = {};
+export function write4(self: Panicking, _: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+	panicArguments(Fmt.compose(["the writer panicked"], [], []), panicSite26);
+}
+export function flush4(self: Panicking): Result<undefined, IoError> {
+	return ok(void 0);
+}
+export function panicCaseWriterPanicsInFlush(): undefined {
+	let writer: BufWriter<Panicking> = BufWriter.new({} satisfies Panicking, impl10, Io.heldReach);
+	{
+		let unwound = false;
+		try {
+			Result.unwrap(BufWriter.Write.writeAll(writer, [
+				104,
+				101,
+				108,
+				100
+			]), Io.Debug, panicSite27);
+			let v!: Arguments;
+			const args: [number[] | SliceMut<number>] = [BufWriter.buffer(writer)] satisfies [number[] | SliceMut<number>];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			Result.unwrap(BufWriter.Write.flush(writer), Io.Debug, panicSite28);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue15(writer);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue15(writer);
+			}
+		}
+	}
+}
+export const impl0 = {
+	read: (arg0: Chunked | Ref<Chunked>, arg1: number[] | SliceMut<number>) => {
+		return read(deref(arg0), arg1);
+	},
+	readBuf: (reader: Chunked, buf: number[] | SliceMut<number>, cursor: ReadCursor) => {
+		return Io.defaultReadBuf(impl0, reader, buf, cursor);
+	},
+	readExact: (reader: Chunked, buf: number[] | SliceMut<number>) => {
+		return Io.defaultReadExact(impl0, reader, buf);
+	},
+	readVectored: (reader: Chunked, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultReadVectored(impl0, reader, buffers);
+	},
+	readToEnd: (reader: Chunked, buf: number[]) => {
+		return Io.defaultReadToEnd(impl0, reader, buf);
+	},
+	readToString: (reader: Chunked, buf: Ref<RustString>) => {
+		return Io.defaultReadToString(impl0, reader, buf);
+	},
+	isReadVectored: (reader: Chunked) => {
+		return false;
+	}
+};
+export const impl1 = {
+	write: (arg0: Recorder | Ref<Recorder>, arg1: number[] | SliceMut<number>) => {
+		return write(deref(arg0), arg1);
+	},
+	flush: (arg0: Recorder | Ref<Recorder>) => {
+		return flush(deref(arg0));
+	},
+	writeAll: (writer: Recorder, bytes: number[] | SliceMut<number>) => {
+		return Io.defaultWriteAll(impl1, writer, bytes);
+	},
+	writeFmt: (writer: Recorder, argumentsValue: Arguments) => {
+		return Io.defaultWriteFmt(impl1, writer, argumentsValue);
+	},
+	writeVectored: (writer: Recorder, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteVectored(impl1, writer, buffers);
+	},
+	writeAllVectored: (writer: Recorder, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteAllVectored(impl1, writer, buffers);
+	},
+	isWriteVectored: (writer: Recorder) => {
+		return false;
+	}
+};
+export const impl2 = { fmt: (arg0: Failing, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export const impl3 = {
+	write: (arg0: Failing | Ref<Failing>, arg1: number[] | SliceMut<number>) => {
+		return write2(deref(arg0), arg1);
+	},
+	flush: (arg0: Failing | Ref<Failing>) => {
+		return flush2(deref(arg0));
+	},
+	writeAll: (writer: Failing, bytes: number[] | SliceMut<number>) => {
+		return Io.defaultWriteAll(impl3, writer, bytes);
+	},
+	writeFmt: (writer: Failing, argumentsValue: Arguments) => {
+		return Io.defaultWriteFmt(impl3, writer, argumentsValue);
+	},
+	writeVectored: (writer: Failing, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteVectored(impl3, writer, buffers);
+	},
+	writeAllVectored: (writer: Failing, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteAllVectored(impl3, writer, buffers);
+	},
+	isWriteVectored: (writer: Failing) => {
+		return false;
+	}
+};
+export const impl4 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl6 = { fmt: (arg0: Noted, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl7 = {
+	write: (arg0: Noted | Ref<Noted>, arg1: number[] | SliceMut<number>) => {
+		return write3(deref(arg0), arg1);
+	},
+	flush: (arg0: Noted | Ref<Noted>) => {
+		return flush3(deref(arg0));
+	},
+	writeAll: (writer: Noted, bytes: number[] | SliceMut<number>) => {
+		return Io.defaultWriteAll(impl7, writer, bytes);
+	},
+	writeFmt: (writer: Noted, argumentsValue: Arguments) => {
+		return Io.defaultWriteFmt(impl7, writer, argumentsValue);
+	},
+	writeVectored: (writer: Noted, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteVectored(impl7, writer, buffers);
+	},
+	writeAllVectored: (writer: Noted, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteAllVectored(impl7, writer, buffers);
+	},
+	isWriteVectored: (writer: Noted) => {
+		return false;
+	}
+};
+export const impl8 = {
+	read: (arg0: Lying | Ref<Lying>, arg1: number[] | SliceMut<number>) => {
+		return read2(deref(arg0), arg1);
+	},
+	readBuf: (reader: Lying, buf: number[] | SliceMut<number>, cursor: ReadCursor) => {
+		return Io.defaultReadBuf(impl8, reader, buf, cursor);
+	},
+	readExact: (reader: Lying, buf: number[] | SliceMut<number>) => {
+		return Io.defaultReadExact(impl8, reader, buf);
+	},
+	readVectored: (reader: Lying, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultReadVectored(impl8, reader, buffers);
+	},
+	readToEnd: (reader: Lying, buf: number[]) => {
+		return Io.defaultReadToEnd(impl8, reader, buf);
+	},
+	readToString: (reader: Lying, buf: Ref<RustString>) => {
+		return Io.defaultReadToString(impl8, reader, buf);
+	},
+	isReadVectored: (reader: Lying) => {
+		return false;
+	}
+};
+export const impl9 = {
+	seek: (arg0: Lying | Ref<Lying>, arg1: SeekFrom<bigint>) => {
+		return seek(deref(arg0), arg1);
+	},
+	rewind: (reader: Lying) => {
+		return Io.defaultRewind(impl9, reader);
+	},
+	streamPosition: (reader: Lying) => {
+		return Io.defaultStreamPosition(impl9, reader);
+	},
+	seekRelative: (reader: Lying, offset: bigint) => {
+		return Io.defaultSeekRelative(impl9, reader, offset);
+	}
+};
+export const impl10 = {
+	write: (arg0: Panicking | Ref<Panicking>, arg1: number[] | SliceMut<number>) => {
+		return write4(deref(arg0), arg1);
+	},
+	flush: (arg0: Panicking | Ref<Panicking>) => {
+		return flush4(deref(arg0));
+	},
+	writeAll: (writer: Panicking, bytes: number[] | SliceMut<number>) => {
+		return Io.defaultWriteAll(impl10, writer, bytes);
+	},
+	writeFmt: (writer: Panicking, argumentsValue: Arguments) => {
+		return Io.defaultWriteFmt(impl10, writer, argumentsValue);
+	},
+	writeVectored: (writer: Panicking, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteVectored(impl10, writer, buffers);
+	},
+	writeAllVectored: (writer: Panicking, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+		return Io.defaultWriteAllVectored(impl10, writer, buffers);
+	},
+	isWriteVectored: (writer: Panicking) => {
+		return false;
+	}
+};

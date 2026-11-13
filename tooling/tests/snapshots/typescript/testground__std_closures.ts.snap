@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, Fmt, Closure, print, LocalKey, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, Cell, RefCell, BorrowRef, BorrowRefMut, AccessError, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Unwind, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, SliceMut, Entry, BTreeEntry, RandomState, UncountedIter, Remade, PanicHookInfo } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, SliceMut, Entry, BTreeEntry, RandomState, Remade, PanicHookInfo } from "@rydshift/mirror";
 import { impl0, impl3, impl4, impl6, impl7, drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/std_closures.rs", 26, 70);
@@ -1284,8 +1284,8 @@ function entries(): undefined {
 	return;
 }
 function cellsSlicesText(): undefined {
-	const cell: RefCell<number> = RefCell.new(1);
-	const s: RefCell<number> = cell;
+	const cell2: RefCell<number> = RefCell.new(1);
+	const s: RefCell<number> = cell2;
 	let v!: Remade<{
 		"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
 	}["call"]>;
@@ -1355,7 +1355,7 @@ function cellsSlicesText(): undefined {
 		let unwound3 = false;
 		try {
 			let v3!: Arguments;
-			const t: BorrowRef<number> = RefCell.borrow(cell, panicSite13);
+			const t: BorrowRef<number> = RefCell.borrow(cell2, panicSite13);
 			tmp = t;
 			const args: [BorrowRef<number>, number] = [t, old] satisfies [BorrowRef<number>, number];
 			const args2: Argument[] = [Fmt.arg(args[1], I32.Display.fmt), Fmt.arg(args[0], BorrowRef.Display(I32.Display).fmt)] satisfies Argument[];
@@ -2206,7 +2206,7 @@ function cellsSlicesText(): undefined {
 							}
 						}
 					}
-					const parts: string[] = Iter.collectVec(Str.split("a1b2c", v25), void 0, {
+					const parts: string[] = Iter.collectVec(Str.split("a1b2c", v25, "predicate"), void 0, {
 						size: 16,
 						align: 8,
 						niche: {
@@ -2383,13 +2383,13 @@ function cellsSlicesText(): undefined {
 							}
 						}
 					}
-					let split: UncountedIter<string> = Str.split("a1b2c", v29);
+					let split: Iter<string> = Str.split("a1b2c", v29, "predicate");
 					let live17 = true;
 					{
 						let unwound28 = false;
 						try {
 							Iter.next(split);
-							const copy: UncountedIter<string> = Iter.cloneUncounted<string>().clone(split);
+							const copy: Iter<string> = Str.cloneStrPieces().clone(split);
 							let live18 = true;
 							{
 								let unwound27 = false;
@@ -2844,7 +2844,7 @@ function room(): undefined {
 	{
 		let unwound16 = false;
 		try {
-			HashMap.reserve(map, IntegerCrossing.narrowHybrid(64), { value: dropGlue1 });
+			HashMap.reserve(map, 64, { value: dropGlue1 });
 			let set: HashSet<Loud, RandomState> = HashSet.from([{ 0: "set element" } satisfies Loud] satisfies Loud[], impl3, {
 				...impl6,
 				isEq: true
@@ -2867,7 +2867,7 @@ function room(): undefined {
 			{
 				let unwound15 = false;
 				try {
-					HashSet.reserve(set, IntegerCrossing.narrowHybrid(64), dropGlue1);
+					HashSet.reserve(set, 64, dropGlue1);
 					const held: Loud = { 0: "deque front" } satisfies Loud;
 					let s!: Loud;
 					let live3 = true;
@@ -3681,8 +3681,8 @@ export function panicCaseAndModify(): undefined {
 	return;
 }
 export function panicCaseReplaceWith(): undefined {
-	const cell: RefCell<number> = RefCell.new(1);
-	const s: RefCell<number> = cell;
+	const cell2: RefCell<number> = RefCell.new(1);
+	const s: RefCell<number> = cell2;
 	let v!: Remade<{
 		"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
 	}["call"]>;
@@ -3945,7 +3945,7 @@ export function panicCaseStrSplit(): undefined {
 			}
 		}
 	}
-	const _parts: string[] = Iter.collectVec(Str.split("ab", v), void 0, {
+	const _parts: string[] = Iter.collectVec(Str.split("ab", v, "predicate"), void 0, {
 		size: 16,
 		align: 8,
 		niche: {

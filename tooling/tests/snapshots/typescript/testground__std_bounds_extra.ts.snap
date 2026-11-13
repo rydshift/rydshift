@@ -1657,7 +1657,7 @@ function conversions(): undefined {
 	const text: RustString = converted<string, RustString>("é", { from: (value: string) => {
 		return RustString.fromChar(value);
 	} });
-	let allocated: RustString = RustString.withCapacity(IntegerCrossing.narrowHybrid(20));
+	let allocated: RustString = RustString.withCapacity(20);
 	const string_: Ref<RustString> = ref(() => {
 		return allocated;
 	}, (value: RustString) => {

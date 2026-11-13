@@ -2734,30 +2734,32 @@ extension crate.programs_structures.Parser {
         }, set: { (written: crate.programs_structures.Parser) -> () in
             this_held = written
         })
-        let value: RydshiftMirror.RustResult<crate.programs_structures.Expr, crate.programs_structures.ParseError> = try next(this)
-        if !value.isOk {
-            return .err(value.errValue)
+        let value = next
+        let value_1: RydshiftMirror.RustResult<crate.programs_structures.Expr, crate.programs_structures.ParseError> = try value(this)
+        if !value_1.isOk {
+            return .err(value_1.errValue)
         }
-        var left: crate.programs_structures.Expr = value.okValue
+        var left: crate.programs_structures.Expr = value_1.okValue
         block: while true {
             block_1: do {
                 block_2: do {
-                    let value_1: Swift.Optional<crate.programs_structures.Token> = try this.value.tokens.nextIf({ (token: crate.programs_structures.Token) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                    let value_2: Swift.Optional<crate.programs_structures.Token> = try this.value.tokens.nextIf({ (token: crate.programs_structures.Token) throws(RydshiftMirror.Panic) -> Swift.Bool in
                         return try RydshiftMirror.Slices<crate.programs_structures.Token>.contains(operators[...], token, crate.programs_structures.impl11.self)
                     })
-                    if !(value_1 != nil) {
+                    if !(value_2 != nil) {
                         break block_2
                     }
-                    let `operator`: crate.programs_structures.Token = value_1!
+                    let `operator`: crate.programs_structures.Token = value_2!
                     do {
-                        let value_3: RydshiftMirror.Box<crate.programs_structures.Expr> = RydshiftMirror.Box<crate.programs_structures.Expr>(left)
-                        let value_4: crate.programs_structures.Token = `operator`
-                        let value_2: RydshiftMirror.RustResult<crate.programs_structures.Expr, crate.programs_structures.ParseError> = try next(this)
-                        if !value_2.isOk {
-                            return .err(value_2.errValue)
+                        let value_5: RydshiftMirror.Box<crate.programs_structures.Expr> = RydshiftMirror.Box<crate.programs_structures.Expr>(left)
+                        let value_6: crate.programs_structures.Token = `operator`
+                        let value_3 = next
+                        let value_4: RydshiftMirror.RustResult<crate.programs_structures.Expr, crate.programs_structures.ParseError> = try value_3(this)
+                        if !value_4.isOk {
+                            return .err(value_4.errValue)
                         }
-                        let value_5: crate.programs_structures.Expr = crate.programs_structures.Expr.Binary(left: value_3, operator: value_4, right: RydshiftMirror.Box<crate.programs_structures.Expr>(value_2.okValue))
-                        left = value_5
+                        let value_7: crate.programs_structures.Expr = crate.programs_structures.Expr.Binary(left: value_5, operator: value_6, right: RydshiftMirror.Box<crate.programs_structures.Expr>(value_4.okValue))
+                        left = value_7
                     }
                     break block_1
                 }

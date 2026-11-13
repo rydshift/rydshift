@@ -33,16 +33,16 @@ function report(out: Ref<undefined>, value: number): boolean {
 		precision: null,
 		debugHex: null
 	}]);
-	return Result.isOk(Io.writeFmt(s, v, false));
+	return Result.isOk(Io.StdoutWrite.writeFmt(s, v));
 }
 function streams(): undefined {
 	const stdout: undefined = void 0;
 	let out: undefined = void 0;
-	Result.unwrap(Io.writeFmt(ref(() => {
+	Result.unwrap(Io.StdoutWrite.writeFmt(ref(() => {
 		return out;
 	}, (value: undefined) => {
 		out = value;
-	}), Fmt.compose(["hello 1\n"], [], []), false), Io.Debug, panicSite0);
+	}), Fmt.compose(["hello 1\n"], [], [])), Io.Debug, panicSite0);
 	let v!: Arguments;
 	const args: [boolean] = [report(ref(() => {
 		return out;
@@ -62,7 +62,7 @@ function streams(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	Result.unwrap(Io.writeBytes(ref(() => {
+	Result.unwrap(Io.StdoutWrite.writeAll(ref(() => {
 		return out;
 	}, (value3: undefined) => {
 		out = value3;
@@ -73,13 +73,13 @@ function streams(): undefined {
 		101,
 		115,
 		10
-	], false), Io.Debug, panicSite1);
+	]), Io.Debug, panicSite1);
 	let v2!: Arguments;
-	const args3: [boolean] = [Result.isOk(Io.flush(ref(() => {
+	const args3: [boolean] = [Result.isOk(Io.StdoutWrite.flush(ref(() => {
 		return out;
 	}, (value4: undefined) => {
 		out = value4;
-	}), false))] satisfies [boolean];
+	})))] satisfies [boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -94,27 +94,27 @@ function streams(): undefined {
 	}]);
 	print(v2);
 	let borrow: undefined = void 0;
-	Result.unwrap(Io.writeFmt(ref(() => {
+	Result.unwrap(Io.StdoutWrite.writeFmt(ref(() => {
 		return borrow;
 	}, (value5: undefined) => {
 		borrow = value5;
-	}), Fmt.compose(["partial "], [], []), false), Io.Debug, panicSite2);
+	}), Fmt.compose(["partial "], [], [])), Io.Debug, panicSite2);
 	let borrow2: undefined = void 0;
-	Result.unwrap(Io.flush(ref(() => {
+	Result.unwrap(Io.StdoutWrite.flush(ref(() => {
 		return borrow2;
 	}, (value6: undefined) => {
 		borrow2 = value6;
-	}), false), Io.Debug, panicSite3);
+	})), Io.Debug, panicSite3);
 	print(Fmt.compose(["line\n"], [], []));
 	const stderr: undefined = void 0;
 	let borrow3: undefined = void 0;
-	Result.unwrap(Io.writeFmt(ref(() => {
+	Result.unwrap(Io.StderrWrite.writeFmt(ref(() => {
 		return borrow3;
 	}, (value7: undefined) => {
 		borrow3 = value7;
-	}), Fmt.compose(["to stderr\n"], [], []), true), Io.Debug, panicSite4);
+	}), Fmt.compose(["to stderr\n"], [], [])), Io.Debug, panicSite4);
 	let borrow4: undefined = void 0;
-	Result.unwrap(Io.writeBytes(ref(() => {
+	Result.unwrap(Io.StderrWrite.writeAll(ref(() => {
 		return borrow4;
 	}, (value8: undefined) => {
 		borrow4 = value8;
@@ -130,14 +130,14 @@ function streams(): undefined {
 		114,
 		114,
 		10
-	], true), Io.Debug, panicSite5);
+	]), Io.Debug, panicSite5);
 	let v3!: Arguments;
 	let borrow5: undefined = void 0;
-	const args5: [boolean] = [Result.isOk(Io.flush(ref(() => {
+	const args5: [boolean] = [Result.isOk(Io.StderrWrite.flush(ref(() => {
 		return borrow5;
 	}, (value9: undefined) => {
 		borrow5 = value9;
-	}), true))] satisfies [boolean];
+	})))] satisfies [boolean];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,

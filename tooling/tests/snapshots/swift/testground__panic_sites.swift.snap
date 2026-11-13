@@ -137,7 +137,10 @@ extension crate {
             let called: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                 return try crate.panic_sites.tracked_leaf(RydshiftMirror.Location(file: "tooling/testground/src/panic_sites.rs", line: (19 as Swift.UInt32), column: (1 as Swift.UInt32)))
             }
-            try called()
+            do {
+                let value = called
+                try value()
+            }
             return
         }
 
@@ -274,7 +277,10 @@ extension crate {
             let closure: () throws(RydshiftMirror.Panic) -> Swift.Never = { () throws(RydshiftMirror.Panic) -> Swift.Never in
                 try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("closure in tracked function")), at: RydshiftMirror.Location(file: "tooling/testground/src/panic_sites.rs", line: (123 as Swift.UInt32), column: (22 as Swift.UInt32)))
             }
-            try closure()
+            do {
+                let value = closure
+                try value()
+            }
         }
 
         public static func panic_case_closure_inside_track_caller() throws(RydshiftMirror.Panic) -> () {
@@ -286,7 +292,10 @@ extension crate {
             let tracked: (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Never = { (caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Never in
                 try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("tracked closure")), at: caller)
             }
-            try tracked(RydshiftMirror.Location(file: "tooling/testground/src/panic_sites.rs", line: (134 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+            do {
+                let value = tracked
+                try value(RydshiftMirror.Location(file: "tooling/testground/src/panic_sites.rs", line: (134 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+            }
         }
 
         public static func tracked_async(_ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.Future<()> {

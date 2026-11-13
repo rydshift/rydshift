@@ -2584,7 +2584,7 @@ function conversions(): undefined {
 						}
 					]);
 					print(v);
-					const cell: Cell<number> = Cell.new(3);
+					const cell2: Cell<number> = Cell.new(3);
 					const refcell: RefCell<number[]> = RefCell.new(Vec.made([4] satisfies number[], {
 						size: 4,
 						align: 4,
@@ -2604,7 +2604,7 @@ function conversions(): undefined {
 						let unwound5 = false;
 						try {
 							let v2!: Arguments;
-							const s: number = Cell.get(cell);
+							const s: number = Cell.get(cell2);
 							const t: BorrowRef<number[]> = RefCell.borrow(refcell, panicSite5);
 							tmp = t;
 							const s3: number = s;

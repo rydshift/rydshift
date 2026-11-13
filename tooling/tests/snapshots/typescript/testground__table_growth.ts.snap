@@ -586,7 +586,7 @@ function growth(): undefined {
 			measured<{
 				"call"(caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]>("with capacity", (): undefined => {
-				let sized: HashMap<Counted, Value, RandomState> = HashMap.withCapacity(IntegerCrossing.narrowHybrid(50), impl19, {
+				let sized: HashMap<Counted, Value, RandomState> = HashMap.withCapacity(50, impl19, {
 					...impl17,
 					isEq: true
 				}, {

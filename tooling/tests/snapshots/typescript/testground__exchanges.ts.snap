@@ -390,17 +390,17 @@ function shared(): undefined {
 										debugHex: null
 									}]);
 									print(v3);
-									let cell: Cell<number> = Cell.new(1);
+									let cell2: Cell<number> = Cell.new(1);
 									const previous: Cell<number> = Mem.replace(ref(() => {
-										return cell;
+										return cell2;
 									}, (value: Cell<number>) => {
-										cell = value;
+										cell2 = value;
 									}), Cell.new(5));
 									let other: Cell<number> = Cell.new(9);
 									Mem.swap(ref(() => {
-										return cell;
+										return cell2;
 									}, (value2: Cell<number>) => {
-										cell = value2;
+										cell2 = value2;
 									}), ref(() => {
 										return other;
 									}, (value3: Cell<number>) => {
@@ -409,7 +409,7 @@ function shared(): undefined {
 									let v4!: Arguments;
 									const args7: [number, number, number] = [
 										Cell.get(previous),
-										Cell.get(cell),
+										Cell.get(cell2),
 										Cell.get(other)
 									] satisfies [number, number, number];
 									const args8: Argument[] = [

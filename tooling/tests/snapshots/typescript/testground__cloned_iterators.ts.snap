@@ -1434,14 +1434,14 @@ function sources(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let words: UncountedIter<string> = Str.split(text, " ");
+	let words: Iter<string> = Str.split(text, " ", "char");
 	Iter.next(words);
 	let v3!: Arguments;
-	const args5: [[string[], string[]], [string[], string[]]] = [halves<UncountedIter<string>, string>(words, {
-		next: (iterator: UncountedIter<string>) => {
+	const args5: [[string[], string[]], [string[], string[]]] = [halves<Iter<string>, string>(words, {
+		next: (iterator: Iter<string>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: UncountedIter<string>) => {
+		sizeHint: (iterator: Iter<string>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed6) => {
 				return IntegerCrossing.wideHybrid(crossed6);
 			}, (crossed7) => {
@@ -1450,7 +1450,7 @@ function sources(): undefined {
 				});
 			});
 		}
-	}, Iter.cloneUncounted<string>(), {
+	}, Str.cloneStrPieces(), {
 		size: 16,
 		align: 8,
 		niche: {
@@ -1760,7 +1760,7 @@ function sources(): undefined {
 					Iter.next(chunks);
 					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", (argument0_: string): boolean => {
 						return Char.isNumeric(argument0_);
-					}), (crossed18) => {
+					}, "predicate"), (crossed18) => {
 						return IntegerCrossing.pair(crossed18, (crossed19) => {
 							return IntegerCrossing.wideHybrid(crossed19);
 						}, IntegerCrossing.same);
@@ -1781,7 +1781,7 @@ function sources(): undefined {
 						name: "&[i32]",
 						identity: "a9b565aeb8b50632686f6efad1f46042",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}), Iter.collectVec(Iter.cloneCrossedUncounted<[number, string], [number | bigint, string]>().clone(pieces), void 0, {
+					}), Iter.collectVec(Str.cloneCrossedMatchIndices<[number | bigint, string]>().clone(pieces), void 0, {
 						size: 24,
 						align: 8,
 						niche: {

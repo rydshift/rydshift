@@ -920,32 +920,33 @@ extension crate {
             }
             do {
                 var value_17: RydshiftMirror.Arguments
-                let temporary_5: RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)> = try taken(plain, crate.layout_generics.by_six)
+                let value_18 = taken
+                let temporary_5: RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)> = try value_18(plain, crate.layout_generics.by_six)
                 let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)>> = RydshiftMirror.Tuple1(temporary_5)
-                let value_18: RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)> = args_10._0
+                let value_19: RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)> = args_10._0
                 let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)>.Debug<RydshiftMirror.TupleDebug<crate.layout_generics.impl5, RydshiftMirror.Integer<Swift.UInt32>.Debug>>.fmt(value_18, formatter_5)
+                    return try RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)>.Debug<RydshiftMirror.TupleDebug<crate.layout_generics.impl5, RydshiftMirror.Integer<Swift.UInt32>.Debug>>.fmt(value_19, formatter_5)
                 })]
                 value_17 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("taken "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
                 try RydshiftMirror.Io.print(value_17)
             }
             do {
-                var value_19: RydshiftMirror.Arguments
-                let value_21 = RydshiftMirror.Owning({ (value_20: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.layout_generics.Logged in
-                    return crate.layout_generics.Logged(try RydshiftMirror.Integer<Swift.UInt32>.div(value_20, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/layout_generics.rs", line: (233 as Swift.UInt32), column: (47 as Swift.UInt32))))
+                var value_20: RydshiftMirror.Arguments
+                let value_22 = RydshiftMirror.Owning({ (value_21: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.layout_generics.Logged in
+                    return crate.layout_generics.Logged(try RydshiftMirror.Integer<Swift.UInt32>.div(value_21, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/layout_generics.rs", line: (233 as Swift.UInt32), column: (47 as Swift.UInt32))))
                 }, drop: nil)
-                let temporary_6: RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)> = try crate.layout_generics.handed_on(overriding, value_21.adapted({ (adapted_4: RydshiftMirror.Owning<Swift.UInt32, crate.layout_generics.Logged>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.layout_generics.Logged in
+                let temporary_6: RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)> = try crate.layout_generics.handed_on(overriding, value_22.adapted({ (adapted_4: RydshiftMirror.Owning<Swift.UInt32, crate.layout_generics.Logged>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.layout_generics.Logged in
                     return { (argument_6: Swift.UInt32, caller_4: RydshiftMirror.Location, trait_caller_4: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.layout_generics.Logged in
                         return try adapted_4.call(argument_6)
                     }
                 }), crate.layout_generics.impl12.self, crate.layout_generics.impl10.self, crate.layout_generics.impl9.self, RydshiftMirror.EqPartialEq<crate.layout_generics.impl8>.self, crate.layout_generics.impl4.self, crate.layout_generics.impl3.self, crate.layout_generics.impl5.self, crate.layout_generics._Layout9.self, RydshiftMirror.NoGlue<crate.layout_generics.Overriding>.self)
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)>> = RydshiftMirror.Tuple1(temporary_6)
-                let value_22: RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)> = args_12._0
+                let value_23: RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)> = args_12._0
                 let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)>.Debug<RydshiftMirror.TupleDebug<crate.layout_generics.impl5, RydshiftMirror.Integer<Swift.UInt32>.Debug>>.fmt(value_22, formatter_6)
+                    return try RydshiftMirror.Vec<(crate.layout_generics.Logged, Swift.UInt32)>.Debug<RydshiftMirror.TupleDebug<crate.layout_generics.impl5, RydshiftMirror.Integer<Swift.UInt32>.Debug>>.fmt(value_23, formatter_6)
                 })]
-                value_19 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("overriding handed "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
-                try RydshiftMirror.Io.print(value_19)
+                value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("overriding handed "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                try RydshiftMirror.Io.print(value_20)
             }
             return
         }

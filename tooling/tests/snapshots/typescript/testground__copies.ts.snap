@@ -488,14 +488,14 @@ function maybeTwice<T>(held: Option<[T, number]>, dictionary1: {
 		const copy2: [T, number] = unwrapSome(copy) as [T, number];
 		return some([dictionary1.Copy.clone(copy2[0]), copy2[1]] as [T, number]);
 	}();
-	let cell!: T | Ref<T>;
+	let cell2!: T | Ref<T>;
 	let count!: Ref<number>;
 	let patternValue: Ref<Option<[T, number]>> = ref(() => {
 		return changed;
 	}, (value: Option<[T, number]>) => {
 		changed = value;
 	});
-	if (true && patternValue.v !== null && true && (cell = ref(() => {
+	if (true && patternValue.v !== null && true && (cell2 = ref(() => {
 		return unwrapSome<[T, number]>(patternValue.v)[0];
 	}, (value2: T) => {
 		return unwrapSome<[T, number]>(patternValue.v)[0] = value2;
@@ -504,8 +504,8 @@ function maybeTwice<T>(held: Option<[T, number]>, dictionary1: {
 	}, (value3: number) => {
 		return unwrapSome<[T, number]>(patternValue.v)[1] = value3;
 	}), true)) {
-		const value4: T = dictionary1.bump(dictionary1.Copy.clone(deref(cell)));
-		assignThrough(cell, value4);
+		const value4: T = dictionary1.bump(dictionary1.Copy.clone(deref(cell2)));
+		assignThrough(cell2, value4);
 		count.v = I32.add(count.v, 1, panicSite12);
 	}
 	const copy3: Option<[T, number]> = held;

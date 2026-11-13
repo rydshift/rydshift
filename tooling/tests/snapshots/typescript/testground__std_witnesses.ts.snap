@@ -1833,15 +1833,15 @@ function witnesses(): undefined {
 												}
 											]);
 											print(v12);
-											const cell: RefCell<number> = RefCell.new(4);
+											const cell2: RefCell<number> = RefCell.new(4);
 											let v13!: Arguments;
 											const args25: [number, number, number] = [
-												read<BorrowRef<number>>(RefCell.borrow(cell, panicSite4), { deref: (value: BorrowRef<number>) => {
+												read<BorrowRef<number>>(RefCell.borrow(cell2, panicSite4), { deref: (value: BorrowRef<number>) => {
 													return value.v;
 												} }, (value: BorrowRef<number>): void => {
 													BorrowRef.drop(value);
 												}),
-												read<BorrowRefMut<number>>(RefCell.borrowMut(cell, panicSite5), { deref: (value: BorrowRefMut<number>) => {
+												read<BorrowRefMut<number>>(RefCell.borrowMut(cell2, panicSite5), { deref: (value: BorrowRefMut<number>) => {
 													return value.v;
 												} }, (value: BorrowRefMut<number>): void => {
 													BorrowRefMut.drop(value);

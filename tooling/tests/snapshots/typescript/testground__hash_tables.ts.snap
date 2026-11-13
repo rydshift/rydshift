@@ -613,7 +613,7 @@ function states(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let sized: HashMap<number, undefined, Seeded> = HashMap.withCapacityAndHasher(IntegerCrossing.narrowHybrid(40), { seed: 99n } satisfies Seeded, U16.Hash, {
+	let sized: HashMap<number, undefined, Seeded> = HashMap.withCapacityAndHasher(40, { seed: 99n } satisfies Seeded, U16.Hash, {
 		...U16.PartialEq,
 		isEq: true
 	}, impl7, {
@@ -2626,7 +2626,7 @@ export function panicCaseResize(): undefined {
 				HashMap.insert(map, tagged(at, U32.Add.add(1e3, U32.cast(at, "u64"), panicSite22)), 0, { key: dropGlue0 });
 			}
 			panicAfter(2);
-			HashMap.reserve(map, IntegerCrossing.narrowHybrid(10), { key: dropGlue0 });
+			HashMap.reserve(map, 10, { key: dropGlue0 });
 			return;
 		} catch (thrown) {
 			unwound = true;

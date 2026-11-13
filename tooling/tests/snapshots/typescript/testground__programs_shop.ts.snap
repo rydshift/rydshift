@@ -1842,7 +1842,7 @@ function parseOrder(source2: string): Result<[RustString, number][], Dyn<ErrorVt
 		identity: "3540f2fae29374885fd882e7c25a0d8f",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [RustString, number][];
-	loop: for (const item of Str.split(source2, ",")) {
+	loop: for (const item of Str.split(source2, ",", "char")) {
 		const field: string = item;
 		let sku!: string;
 		let quantity!: string;

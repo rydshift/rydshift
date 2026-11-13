@@ -798,8 +798,8 @@ function sharedAndCells(): undefined {
 														debugHex: null
 													}]);
 													print(v3);
-													const cell: RefCell<number> = RefCell.new(1);
-													const _held: BorrowRefMut<number> = RefCell.borrowMut(cell, panicSite9);
+													const cell2: RefCell<number> = RefCell.new(1);
+													const _held: BorrowRefMut<number> = RefCell.borrowMut(cell2, panicSite9);
 													{
 														let unwound6 = false;
 														try {
@@ -809,10 +809,10 @@ function sharedAndCells(): undefined {
 																let unwound5 = false;
 																try {
 																	let v4!: Arguments;
-																	const t4: Result<BorrowRef<number>, BorrowError> = RefCell.tryBorrow(cell);
+																	const t4: Result<BorrowRef<number>, BorrowError> = RefCell.tryBorrow(cell2);
 																	tmp4 = t4;
 																	const s5: boolean = Result.isErr(t4);
-																	const t5: Result<BorrowRefMut<number>, BorrowMutError> = RefCell.tryBorrowMut(cell);
+																	const t5: Result<BorrowRefMut<number>, BorrowMutError> = RefCell.tryBorrowMut(cell2);
 																	tmp5 = t5;
 																	const args7: [boolean, boolean] = [s5, Result.isErr(t5)] satisfies [boolean, boolean];
 																	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
@@ -900,7 +900,7 @@ function sharedAndCells(): undefined {
 															}
 														}
 													}
-													const held4: Result<BorrowRefMut<number>, BorrowMutError> = RefCell.tryBorrowMut(cell);
+													const held4: Result<BorrowRefMut<number>, BorrowMutError> = RefCell.tryBorrowMut(cell2);
 													let s6!: {
 														"call"(arg0: BorrowRefMut<number>, caller0?: Location, traitCaller?: Location): number;
 													}["call"];
@@ -946,14 +946,14 @@ function sharedAndCells(): undefined {
 													}
 													const mapped: Result<number, BorrowMutError> = Result.map(held4, s6);
 													const other: RefCell<number> = RefCell.new(9);
-													RefCell.swap(cell, other);
+													RefCell.swap(cell2, other);
 													let tmp6!: BorrowRef<number> | undefined;
 													let tmp7!: BorrowRef<number> | undefined;
 													{
 														let unwound11 = false;
 														try {
 															let v5!: Arguments;
-															const held5: Result<BorrowRef<number>, BorrowError> = RefCell.tryBorrow(cell);
+															const held5: Result<BorrowRef<number>, BorrowError> = RefCell.tryBorrow(cell2);
 															let s7!: {
 																"call"(arg0: BorrowRef<number>, caller0?: Location, traitCaller?: Location): number;
 															}["call"];
@@ -998,7 +998,7 @@ function sharedAndCells(): undefined {
 															}
 															const s8: Result<number, BorrowError> = Result.map(held5, s7);
 															const s9: Result<number, BorrowMutError> = mapped;
-															const t6: BorrowRef<number> = RefCell.borrow(cell, panicSite11);
+															const t6: BorrowRef<number> = RefCell.borrow(cell2, panicSite11);
 															tmp6 = t6;
 															const s10: Result<number, BorrowError> = s8;
 															const s11: Result<number, BorrowMutError> = s9;

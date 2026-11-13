@@ -1440,7 +1440,7 @@ function escapes(): undefined {
 			return IntegerCrossing.wideHybrid(crossed9);
 		});
 	}), text] satisfies [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
-	const args14: Argument[] = [Fmt.arg(args13[1], Str.DisplayEscapeDebug.fmt), Fmt.arg(args13[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	const args14: Argument[] = [Fmt.arg(args13[1], Str.DisplayTextEscape.fmt), Fmt.arg(args13[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
 		" ",
@@ -1477,7 +1477,7 @@ function escapes(): undefined {
 			return IntegerCrossing.wideHybrid(crossed12);
 		});
 	}), text] satisfies [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
-	const args16: Argument[] = [Fmt.arg(args15[1], Str.DisplayEscapeDebug.fmt), Fmt.arg(args15[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	const args16: Argument[] = [Fmt.arg(args15[1], Str.DisplayTextEscape.fmt), Fmt.arg(args15[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"[",
 		"] ",
@@ -1504,7 +1504,7 @@ function escapes(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const rest: FlatMapIter<string, Iterable<string>, string> = Str.cloneEscapeDebug().clone(text);
+	const rest: FlatMapIter<string, Iterable<string>, string> = Str.cloneTextEscape().clone(text);
 	let v9!: Arguments;
 	const args17: [RustString, [number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>, FlatMapIter<string, Iterable<string>, string>] = [
 		RustString.collectChars(text),
@@ -1520,9 +1520,9 @@ function escapes(): undefined {
 	] satisfies [RustString, [number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>, FlatMapIter<string, Iterable<string>, string>];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], RustString.Debug.fmt),
-		Fmt.arg(args17[3], Str.DisplayEscapeDebug.fmt),
+		Fmt.arg(args17[3], Str.DisplayTextEscape.fmt),
 		Fmt.arg(args17[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt),
-		Fmt.arg(args17[2], Str.DisplayEscapeDebug.fmt)
+		Fmt.arg(args17[2], Str.DisplayTextEscape.fmt)
 	] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",

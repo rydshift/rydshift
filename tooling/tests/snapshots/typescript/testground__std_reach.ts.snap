@@ -843,7 +843,7 @@ function dereferenced(): undefined {
 	{
 		let unwound11 = false;
 		try {
-			const cell: RefCell<RustString> = RefCell.new(RustString.from("cell"));
+			const cell2: RefCell<RustString> = RefCell.new(RustString.from("cell"));
 			let tmp!: Option<BorrowRef<RustString>> | undefined;
 			{
 				let unwound = false;
@@ -854,7 +854,7 @@ function dereferenced(): undefined {
 					}), (argument0_3: RustString): string => {
 						return argument0_3.text;
 					});
-					const t: Option<BorrowRef<RustString>> = some(RefCell.borrow(cell, panicSite4));
+					const t: Option<BorrowRef<RustString>> = some(RefCell.borrow(cell2, panicSite4));
 					tmp = t;
 					const args7: [Option<string>, Option<string>] = [s2, Option.map(Option.map(t, (guard: BorrowRef<RustString>) => {
 						return guard.v;
@@ -909,7 +909,7 @@ function dereferenced(): undefined {
 				let unwound2 = false;
 				try {
 					let v5!: Arguments;
-					const t2: Option<BorrowRefMut<RustString>> = some(RefCell.borrowMut(cell, panicSite5));
+					const t2: Option<BorrowRefMut<RustString>> = some(RefCell.borrowMut(cell2, panicSite5));
 					tmp2 = t2;
 					const args9: [Option<string>] = [Option.map(Option.map(t2, (guard2: BorrowRefMut<RustString>) => {
 						return guard2.v;
@@ -949,7 +949,7 @@ function dereferenced(): undefined {
 			{
 				let unwound10 = false;
 				try {
-					const guard3: BorrowRef<RustString> = RefCell.borrow(cell, panicSite6);
+					const guard3: BorrowRef<RustString> = RefCell.borrow(cell2, panicSite6);
 					let live = true;
 					{
 						let unwound9 = false;

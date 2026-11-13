@@ -713,11 +713,11 @@ function throughReferences(): undefined {
 		}]);
 		print(v2);
 	}
-	let cell: Cell<RustString> = Cell.new(RustString.from("old cell"));
+	let cell2: Cell<RustString> = Cell.new(RustString.from("old cell"));
 	const cellRef: Ref<Cell<RustString>> = ref(() => {
-		return cell;
+		return cell2;
 	}, (value4: Cell<RustString>) => {
-		cell = value4;
+		cell2 = value4;
 	});
 	const value5: Cell<RustString> = Cell.new(RustString.from("new cell"));
 	cellRef.v = value5;
@@ -726,7 +726,7 @@ function throughReferences(): undefined {
 	const value6: RefCell<RustString> = RefCell.new(RustString.from("new ref cell"));
 	Mem.replaceObject(refCellRef, value6);
 	let v3!: Arguments;
-	const args5: [RustString, RustString] = [Cell.intoInner(cell), RefCell.intoInner(refCell)] satisfies [RustString, RustString];
+	const args5: [RustString, RustString] = [Cell.intoInner(cell2), RefCell.intoInner(refCell)] satisfies [RustString, RustString];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",

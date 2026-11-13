@@ -656,7 +656,7 @@ function shapes(): undefined {
 													{
 														let unwound5 = false;
 														try {
-															const cell: RefCell<Loud> = RefCell.new(made("in cell"));
+															const cell2: RefCell<Loud> = RefCell.new(made("in cell"));
 															{
 																let unwound4 = false;
 																try {
@@ -672,7 +672,7 @@ function shapes(): undefined {
 																			const s7: string = boxedValue[0];
 																			const s8: number | bigint = IntegerCrossing.wideHybrid(Vec.len(items));
 																			const s9: number | bigint = IntegerCrossing.wideHybrid(Vec.len(array));
-																			const t: BorrowRef<Loud> = RefCell.borrow(cell, panicSite4);
+																			const t: BorrowRef<Loud> = RefCell.borrow(cell2, panicSite4);
 																			tmp = t;
 																			const args: [number, boolean, boolean, boolean, string, number | bigint, number | bigint, string] = [
 																				s3,
@@ -815,12 +815,12 @@ function shapes(): undefined {
 																} catch (thrown4) {
 																	unwound4 = true;
 																	unwinding(thrown4, () => {
-																		dropGlue2(cell);
+																		dropGlue2(cell2);
 																	});
 																	throw thrown4;
 																} finally {
 																	if (!unwound4) {
-																		dropGlue2(cell);
+																		dropGlue2(cell2);
 																	}
 																}
 															}

@@ -2780,7 +2780,7 @@ function sharedFutures(): undefined {
 												}
 											}
 											const vt3 = impl0;
-											const cell: Dyn<{
+											const cell2: Dyn<{
 												"poll"(value: unknown, right: Context): Poll<number>;
 											} & {
 												readonly Future: {
@@ -2829,7 +2829,7 @@ function sharedFutures(): undefined {
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
-															}, Rc<RefCell<unknown>>> = cell;
+															}, Rc<RefCell<unknown>>> = cell2;
 															const fat5: Dyn<{
 																"poll"(value: unknown, right: Context): Poll<number>;
 															} & {
@@ -3146,12 +3146,12 @@ function sharedFutures(): undefined {
 												} catch (thrown9) {
 													unwound9 = true;
 													unwinding(thrown9, () => {
-														dropGlue8(cell);
+														dropGlue8(cell2);
 													});
 													throw thrown9;
 												} finally {
 													if (!unwound9) {
-														dropGlue8(cell);
+														dropGlue8(cell2);
 													}
 												}
 											}

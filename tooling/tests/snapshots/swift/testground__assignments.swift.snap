@@ -941,22 +941,28 @@ extension crate {
                                                                     throw panic_21
                                                                 }
                                                             }
-                                                            try set(try crate.assignments.make((171 as Swift.UInt8)))
-                                                            try set(try crate.assignments.make((172 as Swift.UInt8)))
                                                             do {
-                                                                var value_72: RydshiftMirror.Arguments
+                                                                let value_72 = set
+                                                                try value_72(try crate.assignments.make((171 as Swift.UInt8)))
+                                                            }
+                                                            do {
+                                                                let value_73 = set
+                                                                try value_73(try crate.assignments.make((172 as Swift.UInt8)))
+                                                            }
+                                                            do {
+                                                                var value_74: RydshiftMirror.Arguments
                                                                 let args_6: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(held_5._0)
-                                                                let value_73: Swift.UInt8 = args_6._0
+                                                                let value_75: Swift.UInt8 = args_6._0
                                                                 let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_73, formatter_5)
+                                                                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_75, formatter_5)
                                                                 })]
-                                                                value_72 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("held "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
-                                                                try RydshiftMirror.Io.print(value_72)
+                                                                value_74 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("held "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                                                                try RydshiftMirror.Io.print(value_74)
                                                             }
                                                             do {
                                                                 live_held_5 = false
-                                                                let value_74: crate.kit.Tick = held_5
-                                                                try crate.kit.Tick._drop(value_74)
+                                                                let value_76: crate.kit.Tick = held_5
+                                                                try crate.kit.Tick._drop(value_76)
                                                             }
                                                             var holder: crate.assignments.Holder = crate.assignments.Holder(inner: crate.kit.Tick((175 as Swift.UInt8)))
                                                             var live_holder: Swift.Bool = true
@@ -964,8 +970,8 @@ extension crate {
                                                                 try crate.assignments.Holder.set(&holder, try crate.assignments.make((176 as Swift.UInt8)))
                                                                 do {
                                                                     live_holder = false
-                                                                    let value_75: crate.assignments.Holder = holder
-                                                                    try crate.assignments.Holder._drop(value_75)
+                                                                    let value_77: crate.assignments.Holder = holder
+                                                                    try crate.assignments.Holder._drop(value_77)
                                                                 }
                                                                 let operand_41: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((180 as Swift.UInt8)))
                                                                 var tuple: (crate.kit.Tick, crate.kit.Tick) = (operand_41!, crate.kit.Tick((181 as Swift.UInt8)))
@@ -977,64 +983,64 @@ extension crate {
                                                                     var live_taken: Swift.Bool = true
                                                                     do throws(RydshiftMirror.Panic) {
                                                                         do {
-                                                                            let value_76: crate.kit.Tick = try crate.assignments.make((182 as Swift.UInt8))
+                                                                            let value_78: crate.kit.Tick = try crate.assignments.make((182 as Swift.UInt8))
                                                                             do throws(RydshiftMirror.Panic) {
                                                                                 if RydshiftMirror.Live.holds(holds_part) {
                                                                                     try crate.kit.Tick._drop(tuple.0)
                                                                                 }
                                                                             } catch let panic_22 {
-                                                                                tuple.0 = value_76
+                                                                                tuple.0 = value_78
                                                                                 holds_part = true
                                                                                 throw panic_22
                                                                             }
-                                                                            tuple.0 = value_76
+                                                                            tuple.0 = value_78
                                                                             holds_part = true
                                                                         }
                                                                         do {
-                                                                            let value_77: crate.kit.Tick = try crate.assignments.make((183 as Swift.UInt8))
+                                                                            let value_79: crate.kit.Tick = try crate.assignments.make((183 as Swift.UInt8))
                                                                             do throws(RydshiftMirror.Panic) {
                                                                                 try crate.kit.Tick._drop(tuple.1)
                                                                             } catch let panic_23 {
-                                                                                tuple.1 = value_77
+                                                                                tuple.1 = value_79
                                                                                 throw panic_23
                                                                             }
-                                                                            tuple.1 = value_77
+                                                                            tuple.1 = value_79
                                                                         }
                                                                         do {
-                                                                            var value_78: RydshiftMirror.Arguments
+                                                                            var value_80: RydshiftMirror.Arguments
                                                                             let args_8: (Swift.UInt8, Swift.UInt8, Swift.UInt8) = (taken._0, tuple.0._0, tuple.1._0)
-                                                                            let value_79: Swift.UInt8 = args_8.0
-                                                                            let value_81: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_79, formatter_6)
+                                                                            let value_81: Swift.UInt8 = args_8.0
+                                                                            let value_83: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_81, formatter_6)
                                                                             })
-                                                                            let value_80: Swift.UInt8 = args_8.1
-                                                                            let value_83: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_80, formatter_7)
+                                                                            let value_82: Swift.UInt8 = args_8.1
+                                                                            let value_85: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_82, formatter_7)
                                                                             })
-                                                                            let value_82: Swift.UInt8 = args_8.2
-                                                                            let args_9: Swift.Array<RydshiftMirror.Argument> = [value_81, value_83, RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_82, formatter_8)
+                                                                            let value_84: Swift.UInt8 = args_8.2
+                                                                            let args_9: Swift.Array<RydshiftMirror.Argument> = [value_83, value_85, RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_84, formatter_8)
                                                                             })]
-                                                                            value_78 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("taken "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" tuple "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
-                                                                            try RydshiftMirror.Io.print(value_78)
+                                                                            value_80 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("taken "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" tuple "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                                                                            try RydshiftMirror.Io.print(value_80)
                                                                         }
                                                                         do {
                                                                             live_taken = false
-                                                                            let value_84: crate.kit.Tick = taken
-                                                                            try crate.kit.Tick._drop(value_84)
+                                                                            let value_86: crate.kit.Tick = taken
+                                                                            try crate.kit.Tick._drop(value_86)
                                                                         }
                                                                         do {
                                                                             live_tuple = false
-                                                                            let value_85: (crate.kit.Tick, crate.kit.Tick) = tuple
+                                                                            let value_87: (crate.kit.Tick, crate.kit.Tick) = tuple
                                                                             do throws(RydshiftMirror.Panic) {
-                                                                                try crate.kit.Tick._drop(value_85.0)
+                                                                                try crate.kit.Tick._drop(value_87.0)
                                                                             } catch let dropping {
                                                                                 RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
-                                                                                    try crate.kit.Tick._drop(value_85.1)
+                                                                                    try crate.kit.Tick._drop(value_87.1)
                                                                                 })
                                                                                 throw dropping
                                                                             }
-                                                                            try crate.kit.Tick._drop(value_85.1)
+                                                                            try crate.kit.Tick._drop(value_87.1)
                                                                         }
                                                                         try crate.assignments.late(true)
                                                                         try crate.assignments.late(false)

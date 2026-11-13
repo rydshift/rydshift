@@ -592,7 +592,7 @@ function initials(name: string): RustString {
 		"-",
 		" ",
 		"	"
-	] satisfies string[]), (part: string): boolean => {
+	] satisfies string[], "array"), (part: string): boolean => {
 		return !Str.isEmpty(part);
 	}), (part2: string): Option<string> => {
 		return Iter.next(Str.chars(part2));
@@ -1088,7 +1088,7 @@ function statistics(): undefined {
 	]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ","), (argument0_: string): string => {
+	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ",", "char"), (argument0_: string): string => {
 		return Str.trim(argument0_);
 	}), (part: string): boolean => {
 		return !Str.isEmpty(part);

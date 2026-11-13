@@ -665,10 +665,10 @@ function collections(): undefined {
 														}
 													]);
 													print(v4);
-													const cell: Cell<number> = Cell.new(1);
-													Cell.set(duplicate<Cell<number>>(cell, RefRecord.cloneShared<Cell<number>>()), 7);
+													const cell2: Cell<number> = Cell.new(1);
+													Cell.set(duplicate<Cell<number>>(cell2, RefRecord.cloneShared<Cell<number>>()), 7);
 													let v5!: Arguments;
-													const args7: [number] = [Cell.get(cell)] satisfies [number];
+													const args7: [number] = [Cell.get(cell2)] satisfies [number];
 													const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
 													v5 = Fmt.compose(["cell ", "\n"], args8, [{
 														arg: 0,

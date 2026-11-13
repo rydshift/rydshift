@@ -653,8 +653,8 @@ function sources(): undefined {
 	} else {
 		Mem.replaceObject(cloneTarget4, cloneRecord4.clone(cloneSource4));
 	}
-	let cell: RefCell<CloneCounter> = RefCell.new({ 0: 1 } satisfies CloneCounter);
-	const cloneTarget5 = cell;
+	let cell2: RefCell<CloneCounter> = RefCell.new({ 0: 1 } satisfies CloneCounter);
+	const cloneTarget5 = cell2;
 	const cloneSource5 = RefCell.new({ 0: 4 } satisfies CloneCounter);
 	const cloneRecord5: {
 		readonly clone: (value: RefCell<CloneCounter>, at?: Location) => RefCell<CloneCounter>;
@@ -672,7 +672,7 @@ function sources(): undefined {
 		IntegerCrossing.wideHybrid(VecDeque.capacity(deque)),
 		IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)),
 		BinaryHeap.intoSortedVec(heap),
-		RefCell.intoInner(cell),
+		RefCell.intoInner(cell2),
 		deque
 	] satisfies [number | bigint, number | bigint, number[], CloneCounter, VecDeque<number>];
 	const args12: Argument[] = [

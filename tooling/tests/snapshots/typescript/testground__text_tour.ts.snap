@@ -466,45 +466,77 @@ function extend(): undefined {
 		identity: "a77070c6165673104bf2e9da707ee6e0",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[], RustString.new()] satisfies [number[], RustString];
-	Iter.extendTuple(Iter.from([
-		[1, "a"] satisfies [number, string],
-		[2, "b"] satisfies [number, string],
-		[3, "c"] satisfies [number, string]
-	] satisfies [number, string][]), deref(ref(() => {
+	({ extend: <
+		Taken,
+		Made
+	>(value: Ref<[number[], RustString]>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<[number, string]>;
+			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): undefined => {
+		Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [{ extend: <
+			Taken,
+			Made
+		>(value: number[], iterator: Taken, takenRecord: {
+			readonly intoIter: (value: Taken) => Made;
+			readonly intoIter_0: {
+				readonly next: (iterator: Made) => Option<number>;
+				readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+				readonly Item_drop?: ((value: number) => void) | undefined;
+			};
+			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		}, dropTaken?: (value: Taken) => void): undefined => {
+			Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+		} }, { extend: <
+			Taken,
+			Made
+		>(value: Ref<RustString>, iterator: Taken, takenRecord: {
+			readonly intoIter: (value: Taken) => Made;
+			readonly intoIter_0: {
+				readonly next: (iterator: Made) => Option<string>;
+				readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+				readonly Item_drop?: ((value: string) => void) | undefined;
+			};
+			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+			readonly Item_drop?: ((value: string) => void) | undefined;
+		}, dropTaken?: (value: Taken) => void): undefined => {
+			const extended11: Ref<RustString> = value;
+			extended11.v = RustString.extendChars(extended11.v, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+			void 0;
+		} }]);
+	} }).extend(ref(() => {
 		return pair;
 	}, (value8: [number[], RustString]) => {
 		pair = value8;
-	})), [{ extend: <
-		Taken,
-		Made
-	>(value: number[], iterator: Taken, takenRecord: {
-		readonly intoIter: (value: Taken) => Made;
-		readonly intoIter_0: {
-			readonly next: (iterator: Made) => Option<number>;
-			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
-			readonly Item_drop?: ((value: number) => void) | undefined;
-		};
-		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
-		Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
-	} }, { extend: <
-		Taken,
-		Made
-	>(value: Ref<RustString>, iterator: Taken, takenRecord: {
-		readonly intoIter: (value: Taken) => Made;
-		readonly intoIter_0: {
-			readonly next: (iterator: Made) => Option<string>;
-			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
-			readonly Item_drop?: ((value: string) => void) | undefined;
-		};
-		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
-		const extended11: Ref<RustString> = value;
-		extended11.v = RustString.extendChars(extended11.v, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
-		void 0;
-	} }]);
+	}), [
+		[1, "a"] satisfies [number, string],
+		[2, "b"] satisfies [number, string],
+		[3, "c"] satisfies [number, string]
+	] satisfies [number, string][], {
+		intoIter: (value: [number, string][]) => {
+			return Vec.intoIter<[number, string]>(value, void 0, "positional");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<[number, string]>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<[number, string]>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+					return IntegerCrossing.wideHybrid(crossed10);
+				}, (crossed11) => {
+					return Option.map(crossed11, (crossed12) => {
+						return IntegerCrossing.wideHybrid(crossed12);
+					});
+				});
+			}
+		}
+	});
 	let v6!: Arguments;
 	const args11: [number[], RustString] = [pair[0], pair[1]] satisfies [number[], RustString];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
@@ -595,11 +627,11 @@ function extend(): undefined {
 				return Iter.next(iterator);
 			},
 			sizeHint: (iterator: ArrayIter<[number, string]>) => {
-				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
-					return IntegerCrossing.wideHybrid(crossed10);
-				}, (crossed11) => {
-					return Option.map(crossed11, (crossed12) => {
-						return IntegerCrossing.wideHybrid(crossed12);
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+					return IntegerCrossing.wideHybrid(crossed13);
+				}, (crossed14) => {
+					return Option.map(crossed14, (crossed15) => {
+						return IntegerCrossing.wideHybrid(crossed15);
 					});
 				});
 			}
@@ -862,7 +894,7 @@ function searches(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [string[]] = [Iter.collectVec(Str.split("a,b,,c", ","), void 0, {
+	const args23: [string[]] = [Iter.collectVec(Str.split("a,b,,c", ",", "char"), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -893,7 +925,7 @@ function searches(): undefined {
 	let v13!: Arguments;
 	const args25: [string[]] = [Iter.collectVec(Str.split("a1b2c", (character: string): boolean => {
 		return Char.isAsciiDigit(character);
-	}), void 0, {
+	}, "predicate"), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -1265,7 +1297,7 @@ function searches(): undefined {
 		"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 	}["call"]) => {
 		splitsDigit = value2;
-	}).v), void 0, {
+	}).v, "predicate"), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -2615,7 +2647,7 @@ function boundaries(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
-	let owned: RustString = RustString.withCapacity(IntegerCrossing.narrowHybrid(1));
+	let owned: RustString = RustString.withCapacity(1);
 	const string_: Ref<RustString> = ref(() => {
 		return owned;
 	}, (value: RustString) => {
@@ -2738,7 +2770,7 @@ function boundaries(): undefined {
 	print(v17);
 	const words: string = "🦀a🦀b🦀";
 	let v18!: Arguments;
-	const args33: [string[]] = [Iter.collectVec(Str.split(words, "🦀"), void 0, {
+	const args33: [string[]] = [Iter.collectVec(Str.split(words, "🦀", "char"), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -2767,7 +2799,7 @@ function boundaries(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args35: [string[]] = [Iter.collectVec(Str.splitTerminator(words, "🦀"), void 0, {
+	const args35: [string[]] = [Iter.collectVec(Str.splitTerminator(words, "🦀", "char"), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
