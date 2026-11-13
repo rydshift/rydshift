@@ -35,5 +35,14 @@ sites! {
         LineWriterShimTail,
         /// `BufReader::peek` of more bytes than its buffer holds.
         BufReaderPeekCapacity,
+        /// `PathBuf::set_extension` and `add_extension` of an extension with a separator.
+        PathValidateExtension,
+        /// An `OsStr` cut where it is no boundary: `OsString::truncate`, `OsStr::split_at`, and
+        /// `OsStr::slice_encoded_bytes` at either end, whose range is checked first.
+        OsStringTruncateBoundary,
+        OsStrSplitAtBoundary,
+        OsStrSliceRange,
+        OsStrSliceStart,
+        OsStrSliceEnd,
     }
 }

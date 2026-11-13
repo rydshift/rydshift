@@ -210,6 +210,12 @@ export const TEST_STD_LOCATIONS: StdLocations = {
 		bufWriterFlushConsumed: TEST_LOCATION,
 		lineWriterShimTail: TEST_LOCATION,
 		bufReaderPeekCapacity: TEST_LOCATION,
+		pathValidateExtension: TEST_LOCATION,
+		osStringTruncateBoundary: TEST_LOCATION,
+		osStrSplitAtBoundary: TEST_LOCATION,
+		osStrSliceRange: TEST_LOCATION,
+		osStrSliceStart: TEST_LOCATION,
+		osStrSliceEnd: TEST_LOCATION,
 	},
 	library: {
 		integerPowI8Overflow: TEST_LOCATION,

@@ -282,6 +282,9 @@ export { ExitCode, Process } from "./process/index.ts";
 export {
 	AddrParseError, IpAddr, Ipv4Addr, Ipv6Addr, Ipv6MulticastScope, SocketAddr, SocketAddrV4, SocketAddrV6,
 } from "./net/index.ts";
+export {
+	NormalizeError, OsStr, Path, PathAncestors, PathComponent, PathComponents, PathIter, StripPrefixError,
+} from "./path/index.ts";
 export { Island } from "./island/index.ts";
 export type { Handle } from "./island/index.ts";
 export { Layouts, TryFromSliceError } from "./slice/index.ts";

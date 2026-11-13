@@ -211,6 +211,12 @@ export interface TextLocations {
 	readonly bufWriterFlushConsumed: Location;
 	readonly lineWriterShimTail: Location;
 	readonly bufReaderPeekCapacity: Location;
+	readonly pathValidateExtension: Location;
+	readonly osStringTruncateBoundary: Location;
+	readonly osStrSplitAtBoundary: Location;
+	readonly osStrSliceRange: Location;
+	readonly osStrSliceStart: Location;
+	readonly osStrSliceEnd: Location;
 }
 
 /** The standard-library locations the library runtime family reads. */

@@ -114,7 +114,7 @@ function padding(self: Formatter, missing: number, fallback: "left" | "right", f
 }
 
 /** The value written between the fills `padding` asks for, the fills after it by `fill`. */
-function padded(self: Formatter, missing: number, fallback: "left" | "right", body: () => FmtResult, fill: string = self.spec.fill, align: FormatSpec["align"] = self.spec.align): FmtResult {
+export function padded(self: Formatter, missing: number, fallback: "left" | "right", body: () => FmtResult, fill: string = self.spec.fill, align: FormatSpec["align"] = self.spec.align): FmtResult {
 	const after = padding(self, missing, fallback, fill, align);
 	if (typeof after !== "number") return after;
 	const result = body();

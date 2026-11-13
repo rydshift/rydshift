@@ -1,5 +1,10 @@
-use std::io::{self, BufRead, BufReader, BufWriter, IoSlice, IoSliceMut, LineWriter, Read, Seek, SeekFrom, Write};
+use std::ffi::{OsStr, OsString};
+use std::io::{
+    self, BufRead, BufReader, BufWriter, IoSlice, IoSliceMut, LineWriter, Read, Seek, SeekFrom,
+    Write,
+};
 use std::mem::ManuallyDrop;
+use std::path::PathBuf;
 
 use super::record_caught;
 
@@ -31,6 +36,12 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "bufWriterFlushConsumed" => Some("text.bufWriterFlushConsumed"),
         "lineWriterShimTail" => Some("text.lineWriterShimTail"),
         "bufReaderPeekCapacity" => Some("text.bufReaderPeekCapacity"),
+        "pathValidateExtension" => Some("text.pathValidateExtension"),
+        "osStringTruncateBoundary" => Some("text.osStringTruncateBoundary"),
+        "osStrSplitAtBoundary" => Some("text.osStrSplitAtBoundary"),
+        "osStrSliceRange" => Some("text.osStrSliceRange"),
+        "osStrSliceStart" => Some("text.osStrSliceStart"),
+        "osStrSliceEnd" => Some("text.osStrSliceEnd"),
         _ => None,
     }
 }
@@ -133,6 +144,27 @@ pub(super) fn record_io_sites() -> io::Result<()> {
     record_caught("bufReaderPeekCapacity", || {
         let mut reader = BufReader::with_capacity(2, Unplaced);
         let _peeked = reader.peek(std::hint::black_box(3));
+    })?;
+    record_caught("pathValidateExtension", || {
+        let mut path = PathBuf::from("a");
+        let _set = path.set_extension(std::hint::black_box("b/c"));
+    })?;
+    // "é" is two bytes, and the byte between them is no boundary.
+    record_caught("osStringTruncateBoundary", || {
+        let mut text = OsString::from("é");
+        text.truncate(std::hint::black_box(1));
+    })?;
+    record_caught("osStrSplitAtBoundary", || {
+        let _halves = OsStr::new("é").split_at(std::hint::black_box(1));
+    })?;
+    record_caught("osStrSliceRange", || {
+        let _part = OsStr::new("ab").slice_encoded_bytes(std::hint::black_box(3)..);
+    })?;
+    record_caught("osStrSliceStart", || {
+        let _part = OsStr::new("é").slice_encoded_bytes(std::hint::black_box(1)..);
+    })?;
+    record_caught("osStrSliceEnd", || {
+        let _part = OsStr::new("é").slice_encoded_bytes(..std::hint::black_box(1));
     })?;
     Ok(())
 }

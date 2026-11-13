@@ -381,6 +381,32 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
             148,
             9,
         ),
+        StdPanicSite::Text(TextSite::PathValidateExtension) => (
+            File::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/std/src/path.rs",
+            ),
+            386,
+            13,
+        ),
+        StdPanicSite::Text(TextSite::OsStringTruncateBoundary) => {
+            (File::Library("library/std/src/ffi/os_str.rs"), 583, 36)
+        }
+        StdPanicSite::Text(TextSite::OsStrSplitAtBoundary) => (
+            File::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/std/src/ffi/os_str.rs",
+            ),
+            1065,
+            20,
+        ),
+        StdPanicSite::Text(TextSite::OsStrSliceRange) => {
+            (File::Library("library/std/src/ffi/os_str.rs"), 1160, 36)
+        }
+        StdPanicSite::Text(TextSite::OsStrSliceStart) => {
+            (File::Library("library/std/src/ffi/os_str.rs"), 1166, 20)
+        }
+        StdPanicSite::Text(TextSite::OsStrSliceEnd) => {
+            (File::Library("library/std/src/ffi/os_str.rs"), 1167, 20)
+        }
         StdPanicSite::Text(TextSite::IoWriteFmtFormatterError) => {
             (File::Library("library/core/src/io/write.rs"), 411, 17)
         }

@@ -8,6 +8,9 @@
     fn_traits,
     iter_advance_by,
     linked_list_remove,
+    os_str_slice,
+    os_str_split_at,
+    os_string_truncate,
     stmt_expr_attributes,
     unboxed_closures
 )]
