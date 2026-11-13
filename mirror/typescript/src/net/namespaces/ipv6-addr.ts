@@ -11,6 +11,7 @@ export {
 	isIpv4MappedV6 as isIpv4Mapped,
 	isLoopbackV6 as isLoopback,
 	isMulticastV6 as isMulticast,
+	multicastScopeV6 as multicastScope,
 	isUnicastGlobalV6 as isUnicastGlobal,
 	isUnicastLinkLocalV6 as isUnicastLinkLocal,
 	isUnicastV6 as isUnicast,

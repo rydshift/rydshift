@@ -117,6 +117,7 @@ impl Runtime {
             Runtime::IpAddr => "IpAddr",
             Runtime::Ipv4Addr => "Ipv4Addr",
             Runtime::Ipv6Addr => "Ipv6Addr",
+            Runtime::Ipv6MulticastScope => "Ipv6MulticastScope",
             Runtime::SocketAddr => "SocketAddr",
             Runtime::SocketAddrV4 => "SocketAddrV4",
             Runtime::SocketAddrV6 => "SocketAddrV6",

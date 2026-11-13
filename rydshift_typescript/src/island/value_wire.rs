@@ -128,6 +128,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Value::IoSink => constant(IslandMember::IoSink),
             Value::Text => constant(IslandMember::Text),
             Value::ExitCode => integer(IntType::I32),
+            Value::MulticastScope => integer(IntType::U8),
             Value::AssertKind => self.named_wire(ty, &["Eq", "Ne", "Match"]),
             Value::Alignment => self.named_wire(ty, &["Left", "Right", "Center"]),
             Value::AtomicOrdering => {

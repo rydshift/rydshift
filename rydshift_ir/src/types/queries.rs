@@ -260,6 +260,7 @@ impl Type {
             | StdType::BorrowMutError
             | StdType::Atomic
             | StdType::AtomicOrdering
+            | StdType::Ipv6MulticastScope
             | StdType::IoError
             | StdType::IoErrorKind
             | StdType::Cursor

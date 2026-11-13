@@ -40,6 +40,98 @@ pub enum StdConstructor {
     IoErrorKind(IoErrorKind),
     /// A variant of `num::FpCategory`, held by its name.
     FpCategory(FpCategory),
+    /// A variant of `net::Ipv6MulticastScope`, held by its discriminant.
+    MulticastScope(MulticastScope),
+}
+
+/// The scope of a multicast address: a variant of `net::Ipv6MulticastScope`, each its scope's
+/// four bits.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum MulticastScope {
+    Reserved0,
+    InterfaceLocal,
+    LinkLocal,
+    RealmLocal,
+    AdminLocal,
+    SiteLocal,
+    Unassigned6,
+    Unassigned7,
+    OrganizationLocal,
+    Unassigned9,
+    UnassignedA,
+    UnassignedB,
+    UnassignedC,
+    UnassignedD,
+    Global,
+    ReservedF,
+}
+
+impl MulticastScope {
+    const ALL: [Self; 16] = [
+        Self::Reserved0,
+        Self::InterfaceLocal,
+        Self::LinkLocal,
+        Self::RealmLocal,
+        Self::AdminLocal,
+        Self::SiteLocal,
+        Self::Unassigned6,
+        Self::Unassigned7,
+        Self::OrganizationLocal,
+        Self::Unassigned9,
+        Self::UnassignedA,
+        Self::UnassignedB,
+        Self::UnassignedC,
+        Self::UnassignedD,
+        Self::Global,
+        Self::ReservedF,
+    ];
+
+    pub fn parse(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|scope| scope.name() == name)
+    }
+
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::Reserved0 => "Reserved0",
+            Self::InterfaceLocal => "InterfaceLocal",
+            Self::LinkLocal => "LinkLocal",
+            Self::RealmLocal => "RealmLocal",
+            Self::AdminLocal => "AdminLocal",
+            Self::SiteLocal => "SiteLocal",
+            Self::Unassigned6 => "Unassigned6",
+            Self::Unassigned7 => "Unassigned7",
+            Self::OrganizationLocal => "OrganizationLocal",
+            Self::Unassigned9 => "Unassigned9",
+            Self::UnassignedA => "UnassignedA",
+            Self::UnassignedB => "UnassignedB",
+            Self::UnassignedC => "UnassignedC",
+            Self::UnassignedD => "UnassignedD",
+            Self::Global => "Global",
+            Self::ReservedF => "ReservedF",
+        }
+    }
+
+    /// Its discriminant, the scope's four bits.
+    pub const fn discriminant(self) -> u8 {
+        match self {
+            Self::Reserved0 => 0x0,
+            Self::InterfaceLocal => 0x1,
+            Self::LinkLocal => 0x2,
+            Self::RealmLocal => 0x3,
+            Self::AdminLocal => 0x4,
+            Self::SiteLocal => 0x5,
+            Self::Unassigned6 => 0x6,
+            Self::Unassigned7 => 0x7,
+            Self::OrganizationLocal => 0x8,
+            Self::Unassigned9 => 0x9,
+            Self::UnassignedA => 0xA,
+            Self::UnassignedB => 0xB,
+            Self::UnassignedC => 0xC,
+            Self::UnassignedD => 0xD,
+            Self::Global => 0xE,
+            Self::ReservedF => 0xF,
+        }
+    }
 }
 
 /// How a floating-point value is classified.
@@ -259,6 +351,9 @@ impl StdConstructor {
         }
         if ty == StdType::FpCategory {
             return FpCategory::parse(variant).map(Self::FpCategory);
+        }
+        if ty == StdType::Ipv6MulticastScope {
+            return MulticastScope::parse(variant).map(Self::MulticastScope);
         }
         if ty == StdType::Alignment {
             return match variant {

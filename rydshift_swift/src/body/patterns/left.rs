@@ -110,6 +110,7 @@ impl Lowering<'_, '_> {
                     | StdConstructor::OrderingGreater
                     | StdConstructor::PhantomData
                     | StdConstructor::AtomicOrdering(_)
+                    | StdConstructor::MulticastScope(_)
                     | StdConstructor::IoErrorKind(_)
                     | StdConstructor::FpCategory(_) => None,
                     StdConstructor::Alignment(_)

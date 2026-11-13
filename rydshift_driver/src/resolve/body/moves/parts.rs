@@ -111,6 +111,7 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
                 | StdConstructor::PhantomData
                 | StdConstructor::FmtError
                 | StdConstructor::AtomicOrdering(_)
+                | StdConstructor::MulticastScope(_)
                 | StdConstructor::IoErrorKind(_)
                 | StdConstructor::FpCategory(_) => None,
             };

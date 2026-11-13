@@ -23,6 +23,7 @@ pub(super) fn plain(std_type: StdType) -> Option<(Runtime, Holds)> {
         (StdType::IpAddr, Runtime::IpAddr, Holds::Nothing),
         (StdType::Ipv4Addr, Runtime::Ipv4Addr, Holds::Nothing),
         (StdType::Ipv6Addr, Runtime::Ipv6Addr, Holds::Nothing),
+        (StdType::Ipv6MulticastScope, Runtime::Ipv6MulticastScope, Holds::Nothing),
         (StdType::SocketAddr, Runtime::SocketAddr, Holds::Nothing),
         (StdType::SocketAddrV4, Runtime::SocketAddrV4, Holds::Nothing),
         (StdType::SocketAddrV6, Runtime::SocketAddrV6, Holds::Nothing),

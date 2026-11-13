@@ -20,7 +20,7 @@ import {
 } from "./parse.ts";
 import { type SocketAddr, type SocketAddrV4, type SocketAddrV6, textSocket, textSocketV4, textSocketV6 } from "./socket.ts";
 import { type Ipv4Addr, textV4 } from "./v4.ts";
-import { type Ipv6Addr, textV6 } from "./v6.ts";
+import { type Ipv6Addr, type Ipv6MulticastScope, textV6 } from "./v6.ts";
 
 function order(left: number | bigint, right: number | bigint): Ordering {
 	return left < right ? "Less" : left > right ? "Greater" : "Equal";
@@ -191,3 +191,43 @@ export const DebugAddrParseError: Debug<AddrParseError> = {
 export const EqAddrParseError: PartialEq<AddrParseError> = { isEq: true, eq: (left, right) => left.kind === right.kind };
 export const CloneAddrParseError: Clone<AddrParseError> = { clone: (value) => new AddrParseError(value.kind) };
 export const ErrorAddrParseError = { source: (_value: AddrParseError): null => null };
+
+/** The variants of `Ipv6MulticastScope`, each at its discriminant. */
+const SCOPES = [
+	"Reserved0",
+	"InterfaceLocal",
+	"LinkLocal",
+	"RealmLocal",
+	"AdminLocal",
+	"SiteLocal",
+	"Unassigned6",
+	"Unassigned7",
+	"OrganizationLocal",
+	"Unassigned9",
+	"UnassignedA",
+	"UnassignedB",
+	"UnassignedC",
+	"UnassignedD",
+	"Global",
+	"ReservedF",
+];
+
+function scopeName(scope: Ipv6MulticastScope): string {
+	const name = SCOPES[scope];
+	if (name === undefined) throw new RangeError(`no multicast scope has the discriminant ${scope}`);
+	return name;
+}
+
+/** A multicast scope: written by its variant's name, and equal, ordered and hashed by its
+ * discriminant, as its derived traits are. */
+export const DebugScope: Debug<Ipv6MulticastScope> = {
+	fmt: (scope, formatter) => writeStrFormatter(formatter, scopeName(scope)),
+};
+export const EqScope: PartialEq<Ipv6MulticastScope> = { isEq: true, eq: (left, right) => left === right };
+export const OrdScope: Ord<Ipv6MulticastScope> & PartialOrd<Ipv6MulticastScope> = {
+	cmp: order,
+	partialCmp: order,
+};
+export const HashScope: Hash<Ipv6MulticastScope> = {
+	hash: (scope, state) => writeIsize(state, scope),
+};

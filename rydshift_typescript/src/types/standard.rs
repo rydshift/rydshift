@@ -23,6 +23,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_type(RuntimeType::RustString)
             }
             Type::Std(StdType::String | StdType::TypeId | StdType::FpCategory, _) => js.ty_string(),
+            // An `Ipv6MulticastScope` is its discriminant.
+            Type::Std(StdType::Ipv6MulticastScope, _) => js.ty_number(),
             Type::Std(StdType::Assume, _) => js.ty_tuple(vec![
                 js.ty_boolean(),
                 js.ty_boolean(),

@@ -257,6 +257,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::EntryOccupied(_)
                     | StdConstructor::EntryVacant(_)
                     | StdConstructor::AtomicOrdering(_)
+                    | StdConstructor::MulticastScope(_)
                     | StdConstructor::IoErrorKind(_)
                     | StdConstructor::FpCategory(_) => {
                         return self
@@ -271,6 +272,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             StdConstructor::IoErrorKind(kind) => js.string(kind.name()),
             StdConstructor::FpCategory(category) => js.string(category.name()),
+            StdConstructor::MulticastScope(scope) => js.number(f64::from(scope.discriminant())),
             StdConstructor::Alignment(align) => js.string(AlignmentName::of(*align).as_str()),
             StdConstructor::AssertEq => js.string(AssertKind::Eq.as_str()),
             StdConstructor::AssertNe => js.string(AssertKind::Ne.as_str()),

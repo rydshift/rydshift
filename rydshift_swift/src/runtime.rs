@@ -118,6 +118,7 @@ pub(crate) enum Runtime {
     IpAddr,
     Ipv4Addr,
     Ipv6Addr,
+    Ipv6MulticastScope,
     SocketAddr,
     SocketAddrV4,
     SocketAddrV6,

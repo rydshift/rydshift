@@ -308,6 +308,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::RecvTimeoutError
                 | StdType::Atomic
                 | StdType::AtomicOrdering
+                | StdType::Ipv6MulticastScope
                 | StdType::IoError
                 | StdType::IoErrorKind
                 | StdType::Cursor

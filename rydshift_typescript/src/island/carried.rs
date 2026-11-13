@@ -107,6 +107,8 @@ pub(super) enum Value {
     Alignment,
     IoErrorKind,
     AtomicOrdering,
+    /// An `Ipv6MulticastScope`, the discriminant it is.
+    MulticastScope,
     /// A handle of a standard stream, which holds nothing.
     Stream,
     SeekFrom,
@@ -193,6 +195,7 @@ pub(super) fn carried(standard: StdType) -> Carried {
         StdType::SocketAddrV4 => Carried::Value(Value::SocketAddrV4),
         StdType::SocketAddrV6 => Carried::Value(Value::SocketAddrV6),
         StdType::AddrParseError => Carried::Value(Value::AddrParseError),
+        StdType::Ipv6MulticastScope => Carried::Value(Value::MulticastScope),
         StdType::TryReserveError => Carried::Value(Value::TryReserveError),
         StdType::Poll => Carried::Value(Value::Poll),
         StdType::Atomic => Carried::Value(Value::Atomic),

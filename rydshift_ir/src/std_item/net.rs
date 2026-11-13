@@ -52,6 +52,7 @@ parsed_items! {
         V6IsBenchmarking = "core::net::ip_addr::Ipv6Addr::is_benchmarking",
         V6IsUnicastGlobal = "core::net::ip_addr::Ipv6Addr::is_unicast_global",
         V6IsMulticast = "core::net::ip_addr::Ipv6Addr::is_multicast",
+        V6MulticastScope = "core::net::ip_addr::Ipv6Addr::multicast_scope",
         V6IsIpv4Mapped = "core::net::ip_addr::Ipv6Addr::is_ipv4_mapped",
         V6ToIpv4Mapped = "core::net::ip_addr::Ipv6Addr::to_ipv4_mapped",
         V6ToIpv4 = "core::net::ip_addr::Ipv6Addr::to_ipv4",
@@ -92,7 +93,9 @@ impl NetFunction {
     /// The name of the runtime's function: Rust's, in camel case, after the type it is of.
     pub const fn runtime_name(self) -> &'static str {
         match self {
-            Self::IpIsUnspecified | Self::V4IsUnspecified | Self::V6IsUnspecified => "isUnspecified",
+            Self::IpIsUnspecified | Self::V4IsUnspecified | Self::V6IsUnspecified => {
+                "isUnspecified"
+            }
             Self::IpIsLoopback | Self::V4IsLoopback | Self::V6IsLoopback => "isLoopback",
             Self::IpIsGlobal | Self::V4IsGlobal | Self::V6IsGlobal => "isGlobal",
             Self::IpIsMulticast | Self::V4IsMulticast | Self::V6IsMulticast => "isMulticast",
@@ -133,6 +136,7 @@ impl NetFunction {
             Self::V6IsUnicast => "isUnicast",
             Self::V6IsUnicastLinkLocal => "isUnicastLinkLocal",
             Self::V6IsUnicastGlobal => "isUnicastGlobal",
+            Self::V6MulticastScope => "multicastScope",
             Self::V6IsIpv4Mapped => "isIpv4Mapped",
             Self::V6ToIpv4Mapped => "toIpv4Mapped",
             Self::V6ToIpv4 => "toIpv4",
@@ -197,6 +201,7 @@ impl NetFunction {
             | Self::V6IsBenchmarking
             | Self::V6IsUnicastGlobal
             | Self::V6IsMulticast
+            | Self::V6MulticastScope
             | Self::V6IsIpv4Mapped
             | Self::V6ToIpv4Mapped
             | Self::V6ToIpv4

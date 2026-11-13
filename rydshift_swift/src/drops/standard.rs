@@ -250,6 +250,7 @@ impl Held {
             | StdType::RecvTimeoutError
             | StdType::Atomic
             | StdType::AtomicOrdering
+            | StdType::Ipv6MulticastScope
             | StdType::IoErrorKind
             | StdType::AccessError
             | StdType::PanicHookInfo

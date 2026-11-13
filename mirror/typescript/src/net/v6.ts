@@ -9,6 +9,9 @@ import type { IpAddr } from "./ip.ts";
 /** A version-six address as its network-order bits. */
 export type Ipv6Addr = bigint;
 
+/** `net::Ipv6MulticastScope` (unstable `ip`), held as its discriminant: the four bits it names. */
+export type Ipv6MulticastScope = number;
+
 const ALL_V6 = (1n << 128n) - 1n;
 
 export const LOCALHOST_V6: Ipv6Addr = 1n;
@@ -140,6 +143,12 @@ export function isGlobalV6(address: Ipv6Addr): boolean {
 		head === 0x5f00 ||
 		isUniqueLocalV6(address) ||
 		isUnicastLinkLocalV6(address));
+}
+
+/** `Ipv6Addr::multicast_scope`: of a multicast address, the scope its first segment's low four
+ * bits name, every one of which is a variant. */
+export function multicastScopeV6(address: Ipv6Addr): Option<Ipv6MulticastScope> {
+	return isMulticastV6(address) ? segment(address, 0) & 0xf : null;
 }
 
 /** `Ipv6Addr::to_ipv4_mapped`. */

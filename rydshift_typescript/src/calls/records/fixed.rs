@@ -309,6 +309,7 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::IpAddr, _) => RuntimeValue::IpAddr,
         Type::Std(StdType::Ipv4Addr, _) => RuntimeValue::Ipv4Addr,
         Type::Std(StdType::Ipv6Addr, _) => RuntimeValue::Ipv6Addr,
+        Type::Std(StdType::Ipv6MulticastScope, _) => RuntimeValue::Ipv6MulticastScope,
         Type::Std(StdType::SocketAddr, _) => RuntimeValue::SocketAddr,
         Type::Std(StdType::SocketAddrV4, _) => RuntimeValue::SocketAddrV4,
         Type::Std(StdType::SocketAddrV6, _) => RuntimeValue::SocketAddrV6,

@@ -221,6 +221,7 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::TryRecvError
                     | StdType::RecvTimeoutError
                     | StdType::AtomicOrdering
+                    | StdType::Ipv6MulticastScope
                     | StdType::IoError
                     | StdType::IoErrorKind
                     | StdType::IpAddr

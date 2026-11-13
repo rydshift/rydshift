@@ -3,7 +3,7 @@
 
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::constructor::{
-    FpCategory, IoErrorKind, MemoryOrdering, StdConstructor, TaggedVariant,
+    FpCategory, IoErrorKind, MemoryOrdering, MulticastScope, StdConstructor, TaggedVariant,
 };
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::pattern::Pattern;
@@ -142,6 +142,7 @@ impl<'ir> Lowering<'ir, '_> {
             ),
             StdConstructor::IoErrorKind(kind) => Some(error_kind(*kind)),
             StdConstructor::FpCategory(category) => Some(fp_category(*category)),
+            StdConstructor::MulticastScope(scope) => Some(multicast_scope(*scope)),
         }
     }
 
@@ -304,6 +305,15 @@ impl<'ir> Lowering<'ir, '_> {
                 None,
                 None,
             ),
+            StdConstructor::MulticastScope(scope) => (
+                Some(SwiftExpression::Binary {
+                    operator: "==",
+                    lhs: Box::new(place),
+                    rhs: Box::new(multicast_scope(*scope)),
+                }),
+                None,
+                None,
+            ),
             StdConstructor::FpCategory(category) => (
                 Some(SwiftExpression::Binary {
                     operator: "==",
@@ -451,6 +461,7 @@ fn ordering_case(constructor: &StdConstructor) -> Option<&'static str> {
         | StdConstructor::EntryOccupied(_)
         | StdConstructor::EntryVacant(_)
         | StdConstructor::AtomicOrdering(_)
+        | StdConstructor::MulticastScope(_)
         | StdConstructor::IoErrorKind(_)
         | StdConstructor::FpCategory(_) => None,
     }
@@ -462,6 +473,11 @@ fn error_kind(kind: IoErrorKind) -> SwiftExpression {
         literal: crate::swift::Literal::String(kind.name().to_owned()),
         ty: crate::swift::Type::named("Swift", &["String"]),
     }
+}
+
+/// The case of the runtime's `Ipv6MulticastScope` that `scope` is, named as Rust's variant.
+fn multicast_scope(scope: MulticastScope) -> SwiftExpression {
+    Runtime::Ipv6MulticastScope.value().member(scope.name())
 }
 
 /// An `FpCategory`, held by the name Rust writes for it.

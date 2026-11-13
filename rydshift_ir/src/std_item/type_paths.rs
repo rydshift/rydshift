@@ -72,6 +72,7 @@ impl StdType {
             "core::net::socket_addr::SocketAddrV4" => Self::SocketAddrV4,
             "core::net::socket_addr::SocketAddrV6" => Self::SocketAddrV6,
             "core::net::parser::AddrParseError" => Self::AddrParseError,
+            "core::net::ip_addr::Ipv6MulticastScope" => Self::Ipv6MulticastScope,
             "alloc::collections::TryReserveError" => Self::TryReserveError,
             "alloc::io::buffered::bufreader::BufReader" => Self::BufReader,
             "alloc::io::buffered::bufwriter::BufWriter" => Self::BufWriter,

@@ -335,6 +335,8 @@ pub enum StdType {
     SocketAddrV6,
     /// `net::AddrParseError`, which kind of address text failed to parse as.
     AddrParseError,
+    /// `net::Ipv6MulticastScope` (unstable `ip`), held as its discriminant.
+    Ipv6MulticastScope,
     /// `collections::TryReserveError`, what a `try_reserve` reports where the room it asks for
     /// cannot be laid out.
     TryReserveError,

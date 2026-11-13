@@ -63,6 +63,7 @@ runtime_names! {
         IpAddr => "IpAddr",
         Ipv4Addr => "Ipv4Addr",
         Ipv6Addr => "Ipv6Addr",
+        Ipv6MulticastScope => "Ipv6MulticastScope",
         SocketAddr => "SocketAddr",
         SocketAddrV4 => "SocketAddrV4",
         SocketAddrV6 => "SocketAddrV6",

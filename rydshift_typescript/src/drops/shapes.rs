@@ -182,6 +182,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::RecvTimeoutError
         | StdType::Atomic
         | StdType::AtomicOrdering
+        | StdType::Ipv6MulticastScope
         | StdType::IoError
         | StdType::WriterPanicked
         | StdType::IoSlice

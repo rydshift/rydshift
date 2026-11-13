@@ -62,6 +62,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdConstructor::PhantomData
                 | StdConstructor::FmtError
                 | StdConstructor::AtomicOrdering(_)
+                | StdConstructor::MulticastScope(_)
                 | StdConstructor::IoErrorKind(_)
                 | StdConstructor::FpCategory(_) => continue,
             };
@@ -115,6 +116,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::EntryOccupied(_)
                     | StdConstructor::EntryVacant(_)
                     | StdConstructor::AtomicOrdering(_)
+                    | StdConstructor::MulticastScope(_)
                     | StdConstructor::IoErrorKind(_)
                     | StdConstructor::FpCategory(_) => return js.bool(false),
                 };
@@ -175,6 +177,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 place.read(self),
                 BinaryOperator::StrictEquality,
                 js.string(category.name()),
+            ),
+            StdConstructor::MulticastScope(scope) => js.binary(
+                place.read(self),
+                BinaryOperator::StrictEquality,
+                js.number(f64::from(scope.discriminant())),
             ),
         }
     }

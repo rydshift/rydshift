@@ -88,6 +88,7 @@ const fn made(function: NetFunction) -> bool {
         | NetFunction::V6IsBenchmarking
         | NetFunction::V6IsUnicastGlobal
         | NetFunction::V6IsMulticast
+        | NetFunction::V6MulticastScope
         | NetFunction::V6IsIpv4Mapped
         | NetFunction::V6ToIpv4Mapped
         | NetFunction::V6ToIpv4

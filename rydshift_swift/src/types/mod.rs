@@ -361,6 +361,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::RecvTimeoutError
         | StdType::Atomic
         | StdType::AtomicOrdering
+        | StdType::Ipv6MulticastScope
         | StdType::IoErrorKind
         | StdType::IoError
         | StdType::AccessError

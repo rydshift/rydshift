@@ -377,7 +377,9 @@ reach it by, so the drop flushes through it unless that writer panicked (`io/buf
 version-four one the number of its bits, a version-six one a bigint, an `IpAddr` and a
 `SocketAddr` tagged with their variant, and a socket address an object its setters replace whole
 through the `Ref` that borrows it, so a copy of one is itself; each parses as `core::net`'s parser
-reads and hashes the bytes Rust's `Hash` writes on a little-endian target (`net/`).
+reads and hashes the bytes Rust's `Hash` writes on a little-endian target, and an
+`Ipv6MulticastScope` is its discriminant, compared and hashed by it as its derived traits are
+(`net/`).
 Generic code is handed the layouts it sorts or grows by as `SortLayout` parameters after its
 bounds' records (`layouts/`), and a function that meets a trait's method also those each call
 of the method hands (`layouts/required.rs`). A direct call carries its impl record's layouts

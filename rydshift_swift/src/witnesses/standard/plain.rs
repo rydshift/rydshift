@@ -242,9 +242,30 @@ impl Plain {
             (StdType::IpAddr, library(Runtime::IpAddr, ADDRESS)),
             (StdType::Ipv4Addr, library(Runtime::Ipv4Addr, ADDRESS)),
             (StdType::Ipv6Addr, library(Runtime::Ipv6Addr, ADDRESS)),
+            (
+                StdType::Ipv6MulticastScope,
+                library(
+                    Runtime::Ipv6MulticastScope,
+                    &[
+                        DEBUG,
+                        Witnessed::Clone,
+                        Witnessed::Copy,
+                        Witnessed::PartialEq,
+                        Witnessed::PartialOrd,
+                        Witnessed::Ord,
+                        Witnessed::Hash,
+                    ],
+                ),
+            ),
             (StdType::SocketAddr, library(Runtime::SocketAddr, ADDRESS)),
-            (StdType::SocketAddrV4, library(Runtime::SocketAddrV4, ADDRESS)),
-            (StdType::SocketAddrV6, library(Runtime::SocketAddrV6, ADDRESS)),
+            (
+                StdType::SocketAddrV4,
+                library(Runtime::SocketAddrV4, ADDRESS),
+            ),
+            (
+                StdType::SocketAddrV6,
+                library(Runtime::SocketAddrV6, ADDRESS),
+            ),
             (
                 StdType::AddrParseError,
                 library(
@@ -252,8 +273,14 @@ impl Plain {
                     &[DEBUG, DISPLAY, Witnessed::Clone, Witnessed::PartialEq],
                 ),
             ),
-            (StdType::Stdin, library(Runtime::Reading(Reading::Stdin), &[DEBUG])),
-            (StdType::StdinLock, library(Runtime::Reading(Reading::StdinLock), &[DEBUG])),
+            (
+                StdType::Stdin,
+                library(Runtime::Reading(Reading::Stdin), &[DEBUG]),
+            ),
+            (
+                StdType::StdinLock,
+                library(Runtime::Reading(Reading::StdinLock), &[DEBUG]),
+            ),
             (
                 StdType::WriterPanicked,
                 library(Runtime::Reading(Reading::WriterPanicked), &[DEBUG, DISPLAY]),

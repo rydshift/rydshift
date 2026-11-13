@@ -299,6 +299,7 @@ fn parts(standard: StdType) -> Parts {
         | StdType::Alignment
         | StdType::IoErrorKind
         | StdType::AtomicOrdering
+        | StdType::Ipv6MulticastScope
         | StdType::IpAddr
         | StdType::Ipv4Addr
         | StdType::Ipv6Addr

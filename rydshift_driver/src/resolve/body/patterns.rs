@@ -120,6 +120,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::EntryOccupied(_)
                             | StdConstructor::EntryVacant(_)
                             | StdConstructor::AtomicOrdering(_)
+                            | StdConstructor::MulticastScope(_)
                             | StdConstructor::IoErrorKind(_)
                             | StdConstructor::AssertEq
                             | StdConstructor::AssertNe
@@ -200,6 +201,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::EntryOccupied(_)
                             | StdConstructor::EntryVacant(_)
                             | StdConstructor::AtomicOrdering(_)
+                            | StdConstructor::MulticastScope(_)
                             | StdConstructor::IoErrorKind(_)
                             | StdConstructor::FpCategory(_),
                         )

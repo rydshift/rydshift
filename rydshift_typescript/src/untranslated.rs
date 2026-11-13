@@ -212,6 +212,7 @@ impl Untranslated {
             | StdType::IpAddr
             | StdType::Ipv4Addr
             | StdType::Ipv6Addr
+            | StdType::Ipv6MulticastScope
             | StdType::SocketAddr
             | StdType::SocketAddrV4
             | StdType::SocketAddrV6
