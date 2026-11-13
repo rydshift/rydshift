@@ -6,10 +6,12 @@
 //! calls the impl's. The value is dropped when the platform and Rust let go of the adapter, on the
 //! main thread.
 
+use rydshift_ir::body::Body;
 use rydshift_ir::host::swift::SwiftPath;
 use rydshift_ir::host::swift::conformance::SwiftConformance;
 use rydshift_ir::item::{Code, Impl};
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::requirement::{Conformer, apple};
 use crate::SwiftCodegen;
@@ -144,13 +146,24 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            let Code::Body { params, body } = &function.code else {
-                return self.unsupported(Some(place), "an island function");
+            // An island's method has no body here: its member calls the witness's binding.
+            let empty;
+            let (body, param_types): (&Body, Vec<&Type>) = match &function.code {
+                Code::Body { params, body } => {
+                    (body, params.iter().map(|param| &param.ty).collect())
+                }
+                Code::Island(island) => {
+                    empty = Body::empty(place);
+                    (
+                        &empty,
+                        island.params.iter().map(|param| &param.ty).collect(),
+                    )
+                }
             };
             let mut lowering = Lowering::new(self, body, function.symbol);
             members.push(lowering.requirement_member(
                 function,
-                params,
+                &param_types,
                 requirement,
                 &conformer,
                 place,

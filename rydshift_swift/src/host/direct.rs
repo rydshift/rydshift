@@ -4,6 +4,7 @@
 //! method for every requirement. Generic code is bounded by the Swift protocol, so the trait has
 //! no protocol of its own.
 
+use rydshift_ir::body::Body;
 use rydshift_ir::call::{ConstArgument, TraitId};
 use rydshift_ir::host::swift::conformance::SwiftConformance;
 use rydshift_ir::item::{Code, Impl};
@@ -100,13 +101,24 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            let Code::Body { params, body } = &function.code else {
-                return self.unsupported(Some(place), "an island function");
+            // An island's method has no body here: its member calls the witness's binding.
+            let empty;
+            let (body, param_types): (&Body, Vec<&Type>) = match &function.code {
+                Code::Body { params, body } => {
+                    (body, params.iter().map(|param| &param.ty).collect())
+                }
+                Code::Island(island) => {
+                    empty = Body::empty(place);
+                    (
+                        &empty,
+                        island.params.iter().map(|param| &param.ty).collect(),
+                    )
+                }
             };
             let mut lowering = Lowering::new(self, body, function.symbol);
             members.push(lowering.requirement_member(
                 function,
-                params,
+                &param_types,
                 requirement,
                 &conformer,
                 place,

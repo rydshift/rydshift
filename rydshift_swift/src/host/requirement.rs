@@ -7,7 +7,7 @@ use rydshift_ir::host::swift::conformance::{
     BuilderTypes, RequirementAccess, SwiftConformance, SwiftRequirement,
 };
 use rydshift_ir::host::swift::{Operand, SwiftHostType};
-use rydshift_ir::item::{Function, Param as IrParam};
+use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -57,7 +57,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(super) fn requirement_member(
         &mut self,
         function: &'ir Function,
-        params: &'ir [IrParam],
+        param_types: &[&'ir Type],
         requirement: &'ir SwiftRequirement,
         conformer: &Conformer<'_>,
         span: SpanId,
@@ -74,7 +74,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a function the symbol table does not name");
             return None;
         };
-        if params.len() != requirement.operands.len() {
+        if param_types.len() != requirement.operands.len() {
             self.module.error(
                 span,
                 "rydshift: an impl's method does not take the parameters its requirement does",
@@ -83,20 +83,20 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let mut platform_params = Vec::new();
         let mut handed = Vec::new();
-        for (operand, param) in requirement.operands.iter().zip(params) {
+        for (operand, param_type) in requirement.operands.iter().zip(param_types) {
             handed.push(match operand {
                 Operand::Conformer => conformer.value.clone(),
-                Operand::Token => self.token(&param.ty, span)?,
+                Operand::Token => self.token(param_type, span)?,
                 Operand::Argument { label, conversion } => {
                     let name = self.fresh("handed");
                     platform_params.push(Param {
                         escaping: true,
                         label: label.clone(),
                         name: name.clone(),
-                        ty: self.platform_type(conversion, &param.ty, span)?,
+                        ty: self.platform_type(conversion, param_type, span)?,
                         inout: false,
                     });
-                    self.rust_value(conversion, Expression::Name(name), &param.ty, span)?
+                    self.rust_value(conversion, Expression::Name(name), param_type, span)?
                 }
                 Operand::Receiver(_) => {
                     self.module

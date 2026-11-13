@@ -1,6 +1,6 @@
 //! Function bodies: locals, blocks and statements.
 
-use super::expression::{Expression, TemporaryScope};
+use super::expression::{Expression, ExpressionKind, Literal, TemporaryScope};
 use super::pattern::{AlternativesId, Pattern};
 use super::symbol::{LocalId, SpanId};
 use super::types::Type;
@@ -111,6 +111,21 @@ pub struct Body {
 }
 
 impl Body {
+    /// A body of no locals that evaluates to `()`: what code a back end generates around a
+    /// function with no body of its own, an island's, is lowered in.
+    pub fn empty(span: SpanId) -> Body {
+        Body {
+            locals: Vec::new(),
+            unsupported_moves: Vec::new(),
+            partial_moves: Vec::new(),
+            value: Expression {
+                kind: ExpressionKind::Literal(Literal::Unit),
+                ty: Type::Unit,
+                span,
+            },
+        }
+    }
+
     pub fn local(&self, id: LocalId) -> Option<&Local> {
         self.locals.get(id.0)
     }
