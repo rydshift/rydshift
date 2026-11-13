@@ -97,12 +97,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 |(index, (value, ty))| match taken.get(index).copied().flatten() {
                     Some(Taken::Iterable) if self.program_iterable(ty.peel_refs()) => {
                         let proof = self.prove(StdTrait::IntoIterator, ty, &[], span);
+                        let extensions = self
+                            .into_iter_type(ty)
+                            .map(|made| self.iterator_extensions(made, span))
+                            .unwrap_or_default();
                         Expression {
                             ty: self.made_iterator_type(ty, &value.ty, span),
                             span: value.span,
                             kind: ExpressionKind::Coerce {
                                 kind: CoercionKind::IntoIterator {
                                     proof: Box::new(proof),
+                                    extensions,
                                 },
                                 operand: Box::new(value),
                             },

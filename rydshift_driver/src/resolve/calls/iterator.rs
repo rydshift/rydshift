@@ -358,12 +358,28 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     /// generic code names.
     /// The proofs of what wraps `iterator` steps it from the back and asks its length through,
     /// where it has them.
-    fn iterator_extensions(&self, iterator: Ty<'tcx>, span: Span) -> Vec<Proof> {
+    pub(super) fn iterator_extensions(&self, iterator: Ty<'tcx>, span: Span) -> Vec<Proof> {
         [StdTrait::DoubleEndedIterator, StdTrait::ExactSizeIterator]
             .into_iter()
             .filter(|extension| self.implements(*extension, iterator))
             .map(|extension| self.prove(extension, iterator, &[], span))
             .collect()
+    }
+
+    /// What `ty`'s `into_iter` makes, `<ty as IntoIterator>::IntoIter`, where it names one.
+    pub(super) fn into_iter_type(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
+        let tcx = self.resolver.tcx;
+        let trait_id = tcx.get_diagnostic_item(sym::IntoIterator)?;
+        let made = tcx
+            .associated_items(trait_id)
+            .filter_by_name_unhygienic(rustc_span::Symbol::intern("IntoIter"))
+            .next()?
+            .def_id;
+        let projection = Ty::new_projection(tcx, IsRigid::No, made, [ty]);
+        Some(
+            tcx.try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(projection))
+                .unwrap_or(projection),
+        )
     }
 
     pub(super) fn program_iterable(&self, ty: Ty<'tcx>) -> bool {

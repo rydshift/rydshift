@@ -120,6 +120,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         value: JsExpression<'a>,
         bound: &Proof,
+        extensions: &[Proof],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let js = &self.js;
@@ -148,6 +149,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(member(self.associated_drop_member_name(&made)?))
             }
         };
+        // What it makes steps from the back and says its length by the records of what it is
+        // beside an iterator.
+        let iterating = member(self.associated_bound_member_name(&made, 0)?);
+        let joined: Vec<_> = extensions
+            .iter()
+            .filter_map(|extension| self.trait_record(extension, span))
+            .collect();
+        let stepping = if joined.is_empty() {
+            iterating
+        } else {
+            js.spread(std::iter::once(iterating).chain(joined))
+        };
         Some(
             js.call(
                 self.runtime_member(
@@ -156,7 +169,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
                 [
                     js.call(member(TraitMethod::IntoIter.as_str().to_string()), [value]),
-                    member(self.associated_bound_member_name(&made, 0)?),
+                    stepping,
                 ]
                 .into_iter()
                 .chain(glue),

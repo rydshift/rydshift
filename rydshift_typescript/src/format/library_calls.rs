@@ -63,7 +63,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 js.call(js.member(record, TraitMethod::IntoIter.as_str()), [units])
             } else {
-                let Some(iterator) = self.iterated_value(units, proof, span) else {
+                let Some(iterator) = self.iterated_value(units, proof, &[], span) else {
                     return js.undefined();
                 };
                 iterator

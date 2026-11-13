@@ -32,9 +32,12 @@ pub enum CoercionKind {
         proof: Box<Proof>,
     },
     /// A value the standard library takes as `impl IntoIterator` that is not its own: made an
-    /// iterator by the `into_iter` of the impl `proof` selects.
+    /// iterator by the `into_iter` of the impl `proof` selects, with `extensions`, the proofs
+    /// that what it makes is double-ended or exact-sized, which what wraps it steps it from the
+    /// back and asks its length through.
     IntoIterator {
         proof: Box<Proof>,
+        extensions: Vec<Proof>,
     },
     /// A value the standard library takes as `impl RangeBounds` that is no range of the
     /// runtime's, such as a pair of bounds: made one by the ends the impl `proof` selects gives.

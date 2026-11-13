@@ -102,7 +102,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: `join_paths` without the iterator or the view of its items",
             );
         };
-        let Some(paths) = self.iterated_value(paths, iterated, span) else {
+        let Some(paths) = self.iterated_value(paths, iterated, &[], span) else {
             return js.undefined();
         };
         let item_type = &view.trait_ref.self_ty;

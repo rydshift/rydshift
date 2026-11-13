@@ -25,10 +25,14 @@ pub(super) fn coercion_symbols(kind: &CoercionKind, symbols: &mut dyn References
                 type_symbols(owned, symbols);
             }
         }
-        CoercionKind::TraitObjectUpcast { proof }
-        | CoercionKind::IntoIterator { proof }
-        | CoercionKind::RangeBounds { proof } => {
+        CoercionKind::TraitObjectUpcast { proof } | CoercionKind::RangeBounds { proof } => {
             proof_symbols(proof, symbols);
+        }
+        CoercionKind::IntoIterator { proof, extensions } => {
+            proof_symbols(proof, symbols);
+            for extension in extensions {
+                proof_symbols(extension, symbols);
+            }
         }
         CoercionKind::ReifyFunctionPointer { worker }
         | CoercionKind::ClosureFunctionPointer { worker } => {

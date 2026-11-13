@@ -34,7 +34,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Adt(..) | Type::Parameter(_) | Type::Projection { .. }
         ) {
             let value = RecordParameter::Value.as_str();
-            let made = self.iterated_value(self.js.ident(value), flattened, span)?;
+            let made = self.iterated_value(self.js.ident(value), flattened, &[], span)?;
             return Some(self.js.arrow_expr(
                 vec![JsParam {
                     name: value.to_string(),

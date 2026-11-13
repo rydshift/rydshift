@@ -210,7 +210,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.function_object(operand, *trait_id, ty, span, out)
             }
             CoercionKind::RangeBounds { proof } => self.range_view(operand, proof, ty, span, out),
-            CoercionKind::IntoIterator { proof } => {
+            CoercionKind::IntoIterator { proof, .. } => {
                 let value = self.value(operand, out)?;
                 self.coerced_iterable(value, &operand.ty, ty, proof, span)
             }
