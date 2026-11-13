@@ -74,16 +74,18 @@ impl Lowering<'_, '_> {
             Toward::Callee => self.module.callee_owning(declared, instantiation),
             Toward::Caller => self.module.is_owning(instantiated),
         };
-        // An impl holds a function its parameter is as one with nothing to drop.
+        // Generic code takes a parameter as a plain function only where rustc proves it has no
+        // glue, which it is `Copy` for, and a closure with glue is never `Copy`.
         if toward == Toward::Callee
             && source_owning
             && !target_owning
             && self.module.has_glue(instantiated, span)?
         {
-            return self.module.unsupported(
-                Some(span),
-                "a closure that owns a value with a destructor, handed to an impl or a trait whose parameter it is",
+            self.module.error(
+                span,
+                "rydshift: a closure with glue handed where generic code takes a function with none",
             );
+            return None;
         }
         // The caller's side of an erased parameter takes the locations only where it tracks.
         let instantiated_located = self.module.takes_locations(instantiated);
