@@ -1,6 +1,6 @@
 import { pathToFileURL } from "node:url";
 import { describe, expect, it, vi } from "vitest";
-import { writeStdout } from "../src/io/io.ts";
+import { writeStdout } from "../src/io/streams.ts";
 import { bool, f32, f64, u16, u32, u8 } from "../src/island/codec.ts";
 import { begin, call, type Island, load, send, sendChanging } from "../src/island/island.ts";
 import { finish, of, option, ownedVec, readVariant, string, text, vec, type Wire, writeVariant } from "../src/island/wire.ts";

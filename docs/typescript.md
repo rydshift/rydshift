@@ -356,17 +356,22 @@ a shared slice of each element's clone by the `Clone` record its impl's proof ne
 text or elements takes what owns them, a tuple and an array of its parts are one array, and a
 borrow of an option is its `as_ref` or `as_mut` (`expressions/conversions.rs`).
 A handle of standard output or standard error, and its lock, are `undefined`: what makes one
-is still evaluated. `io::Write`'s `write`, `write_fmt`, `write_all` and `flush` on them write what
-`print!` would, bytes as they are, through the one line buffer standard output keeps as bytes
-(`io/io.ts`). Any other writer goes through an `IoWriteRecord`: a crate's impl, whose record
+is still evaluated. Every `io::Write` method on them, and `print!`, is their record's: standard
+output's is a `LineWriter` of a kibibyte over the raw stream, made at its first write, so a write
+counts and holds back what Rust's does and an abort loses what it buffers; standard error's is
+the raw stream; `write_fmt` writes each piece by `write_all`, failing where the standard
+library's own instance does (`io/streams.ts`, the raw streams in `io/io.ts`). Any other writer goes through an `IoWriteRecord`: a crate's impl, whose record
 fills in Rust's `write_all` (by `write`, `WriteZero` where a write takes nothing) and
 `write_fmt` (each piece by `write_all`, a panic where a formatter fails while the writer did
 not); the runtime's for a `Vec<u8>`, a `VecDeque<u8>`, a `&mut [u8]` (which each write leaves to what it did not fill)
 and the streams, handed to generic code with their counts made bigints by `wideWrites`
 where a program holds `usize` so, and called directly with the count converted where the call
 crosses; a box's and a `&mut`'s, those of what they hold; and a
-`dyn Write`'s, through its vtable (`io/write.ts`). A `BufReader` keeps one zeroed buffer for its
-life and reads through the records of what it wraps, as `Take` does; a `BufWriter` and a
+`dyn Write`'s, through its vtable (`io/write.ts`). A `BufReader` keeps one buffer for its
+life and whether a read has initialized it, and reads through the records of what it wraps, as
+`Take` does; every reader's `readBuf` is told whether the buffer it reads into is initialized
+and leaves that as Rust's `read_buf` leaves its cursor, which `read_to_end`, a `BufReader`'s fill
+and `io::copy` read by; a `BufWriter` and a
 `LineWriter` are made with the record of the writer they wrap, which their writes and their drop
 reach it by, so the drop flushes through it unless that writer panicked (`io/buffered/`). An address is the runtime's: a
 version-four one the number of its bits, a version-six one a bigint, an `IpAddr` and a

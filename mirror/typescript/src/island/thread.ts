@@ -1,7 +1,8 @@
 // The worker of one thread of an island: an instance of the island over the memory every
 // thread shares, which runs the thread and ends with it.
 
-import { flushStdout, writeStderr } from "../io/io.ts";
+import { writeStderr } from "../io/io.ts";
+import { flushStdout } from "../io/streams.ts";
 import { workerScope } from "./scope.ts";
 import { type Request, aborted, spawnFromThread, start } from "./threads.ts";
 import { wasiHost } from "./wasi.ts";

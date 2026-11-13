@@ -1,20 +1,11 @@
 // The `Io` namespace: exactly the functions and records generated code reaches through it.
-export {
-	print,
-	eprint,
-	writeFmt,
-	writeBytes,
-	writeCount,
-	flush,
-	exit,
-	abort,
-} from "../io.ts";
+export { abort, exit } from "../io.ts";
+export { eprint, print, StderrWrite, StdoutWrite } from "../streams.ts";
 export {
 	Debug, Display, Error, ErrorKindDebug, ErrorKindDisplay, fromKind, getRef, intoInner, kind, newError, other, source,
 } from "../error.ts";
 export {
-	CursorSliceWrite, CursorVecWrite, defaultWriteAll, defaultWriteFmt, SinkWrite, SliceWrite, StderrWrite, StdoutWrite,
-	VecDequeWrite, VecWrite,
+	CursorSliceWrite, CursorVecWrite, defaultWriteAll, defaultWriteFmt, SinkWrite, SliceWrite, VecDequeWrite, VecWrite,
 } from "../write.ts";
 export {
 	exactBufReads, exactReads, exactSeeks, exactWrites, heldBufReads, heldPosition, heldSeeks, wideCount, wideReads, wideWrites,

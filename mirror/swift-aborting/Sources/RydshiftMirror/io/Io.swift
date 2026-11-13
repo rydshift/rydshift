@@ -13,10 +13,10 @@ public enum Io {
     static let stdoutLock = Monitor(.reentrant)
     /// Rust's `Stderr`: a reentrant lock around the stream.
     static let stderrLock = Monitor(.reentrant)
-    /// What of a line waits on standard output, as Rust's `LineWriter` holds it. Read and written
-    /// only under `stdoutLock`.
-    nonisolated(unsafe) static var waiting: [UInt8] = []
-    /// How much Rust's line writer holds before it writes what it holds.
+    /// Standard output's `LineWriter` over the raw stream, as Rust's holds what of a line waits,
+    /// made at its first write. Read and written only under `stdoutLock`.
+    nonisolated(unsafe) static var line: LineWriter<StdoutRaw>?
+    /// How much Rust's standard output buffers.
     static let capacity = 1024
     /// The island the program writes its standard output through once it calls into one: the
     /// two are one Rust program, with one line buffer, the island's. Read and written only under
@@ -29,9 +29,10 @@ public enum Io {
         stdoutLock.locked { () in
             if island != nil { return }
             island = entries
-            let rest = waiting
-            waiting = []
-            if !rest.isEmpty { written(rest, through: entries) }
+            guard let line, !line.inner.buf.elements.isEmpty else { return }
+            let rest = line.inner.buf.elements
+            line.inner.buf.elements = []
+            written(rest, through: entries)
         }
     }
 
@@ -58,29 +59,15 @@ public enum Io {
         return true
     }
 
-    /// Writes `bytes` to standard output, behind whatever of a line already waits there.
-    static func writeStdout(_ bytes: [UInt8]) -> Bool {
-        guard let newline = bytes.lastIndex(of: 0x0A) else {
-            waiting.append(contentsOf: bytes)
-            if waiting.count < capacity { return true }
-            let full = waiting
-            waiting = []
-            return writeAll(1, full)
-        }
-        let lines = waiting + bytes[...newline]
-        waiting = Array(bytes[(newline + 1)...])
-        return writeAll(1, lines)
-    }
-
     /// Writes `bytes` to standard error, unbuffered like Rust's, for a report the program cannot
     /// act on failing: Rust's panic hook ignores a stream that refuses its report.
     public static func writeStderr(_ bytes: [UInt8]) {
         _ = writeAll(2, bytes)
     }
 
-    /// Writes whatever of a line waits on standard output, as the process ends: Rust's cleanup
-    /// ignores a stream that refuses it then, and leaves the line where another thread holds the
-    /// lock, as it takes it only where it is free.
+    /// Writes what standard output's line writer buffers, as the process ends: Rust's cleanup
+    /// ignores a stream that refuses it then, writes nothing where a write of it panicked, and
+    /// leaves the line where another thread holds the lock, as it takes it only where it is free.
     public static func flushStdout() {
         guard stdoutLock.tryLock() else { return }
         defer { stdoutLock.unlock() }
@@ -88,39 +75,30 @@ public enum Io {
             island.flushOut()
             return
         }
-        let rest = waiting
-        waiting = []
+        guard let line, !line.inner.panicked else { return }
+        let rest = line.inner.buf.elements
+        line.inner.buf.elements = []
         _ = writeAll(1, rest)
     }
 
-    /// `print!`: the text `arguments` write, on standard output.
+    /// `print!`: `write_fmt` to standard output, a failure of the stream raised.
     public static func print(_ arguments: Arguments) {
-        stdoutLock.locked { () in
-            let (bytes, failed) = arguments.written()
-            if let island {
-                written(bytes, through: island)
-            } else if !writeStdout(bytes) {
-                Panics.raise(
-                    "failed printing to stdout: \(Errno.description(errno))", at: StdLocations.current.text.printStdout)
-            }
-            if failed {
-                Panics.raise(bytes: Array(streamDidNot.utf8), .literal, at: StdLocations.current.text.printFormatterError)
-            }
+        if case .err(let error) = stdoutWriteFmt(Stdout(), arguments) {
+            failedPrinting("stdout", error, at: StdLocations.current.text.printStdout)
         }
     }
 
-    /// `eprint!`: the text `arguments` write, on standard error.
+    /// `eprint!`: `write_fmt` to standard error, a failure of the stream raised.
     public static func eprint(_ arguments: Arguments) {
-        stderrLock.locked { () in
-            let (bytes, failed) = arguments.written()
-            if !writeAll(2, bytes) {
-                Panics.raise(
-                    "failed printing to stderr: \(Errno.description(errno))", at: StdLocations.current.text.printStderr)
-            }
-            if failed {
-                Panics.raise(bytes: Array(streamDidNot.utf8), .literal, at: StdLocations.current.text.printFormatterError)
-            }
+        if case .err(let error) = stderrWriteFmt(Stderr(), arguments) {
+            failedPrinting("stderr", error, at: StdLocations.current.text.printStderr)
         }
+    }
+
+    /// `print_to`'s panic: `failed printing to {label}: {error}`.
+    static func failedPrinting(_ label: Swift.String, _ error: IoError, at location: Location) -> Never {
+        let shown = RustString.displayed(error, IoError.Display.self)
+        Panics.raise(bytes: Array("failed printing to \(label): ".utf8) + Array(shown.bytes), .formatted, at: location)
     }
 
     /// `std::process::exit`: writes what waits on standard output and ends the process.
@@ -141,13 +119,5 @@ public enum Io {
         #else
             Glibc.abort()
         #endif
-    }
-}
-
-/// How Rust's `io::Error` writes an operating system's error.
-enum Errno {
-    static func description(_ code: Int32) -> Swift.String {
-        guard let text = strerror(code) else { return "os error \(code)" }
-        return "\(Swift.String(cString: text)) (os error \(code))"
     }
 }

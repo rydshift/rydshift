@@ -1,4 +1,5 @@
-import { abort, exit, flushStdout, ProcessAbort, writeStderr, writeStdout } from "../io/io.ts";
+import { abort, exit, ProcessAbort, writeStderr } from "../io/io.ts";
+import { flushStdout, writeStdout } from "../io/streams.ts";
 import { CANNOT_BLOCK, block, canBlock } from "./blocking.ts";
 import { buffer, bytes, place } from "./memory.ts";
 
@@ -116,7 +117,16 @@ function now(clock: number): bigint | undefined {
  */
 export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded): Host {
 	const streams = new Map<number, Stream>([
-		[STDOUT, { decoder: strictDecoder(), write: writeStdout }],
+		// What the island writes to standard output is the program's, behind what its line
+		// writer holds; a failure of it is the stream's.
+		[STDOUT, {
+			decoder: strictDecoder(),
+			write: (text: string) => {
+				const written = writeStdout(text);
+				if (!written.ok) throw written.error;
+				return undefined;
+			},
+		}],
 		[STDERR, { decoder: strictDecoder(), write: writeStderr }],
 	]);
 	const open = new Set([STDIN, STDOUT, STDERR]);

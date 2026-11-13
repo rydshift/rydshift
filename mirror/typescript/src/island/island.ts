@@ -1,4 +1,5 @@
-import { abort, flushStdout, inProcess, writeStderr } from "../io/io.ts";
+import { abort, inProcess, writeStderr } from "../io/io.ts";
+import { flushStdout } from "../io/streams.ts";
 import { atMainThreadEnd } from "../process/main-thread-end.ts";
 import { FORMATTED, panic, panicReport, RustPanic } from "../lang/panic.ts";
 import { at, type Location } from "../lang/location.ts";

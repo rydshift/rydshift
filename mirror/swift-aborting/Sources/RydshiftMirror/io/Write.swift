@@ -49,13 +49,19 @@ extension IoWriteWitness {
     public static func writeFmt(_ writer: MutRef<Value>, _ arguments: Arguments)
         -> RustResult<(), IoError>
     {
+        writeFmt(writer, arguments, failingAt: StdLocations.current.text.ioWriteFmtFormatterError)
+    }
+
+    /// `write_fmt`'s default, its panic at `location`: the program's instance of it, or the
+    /// standard library's own, which a standard stream's is.
+    static func writeFmt(_ writer: MutRef<Value>, _ arguments: Arguments, failingAt location: Location)
+        -> RustResult<(), IoError>
+    {
         if let text = arguments.asStr() { return writeAll(writer, text.bytes) }
         let sink = IoWriteSink(writer, Self.self)
         if case .ok = arguments.write(to: sink) { return .ok(()) }
         if let failure = sink.failure { return .err(failure) }
-        Panics.raise(
-            bytes: Array(streamDidNot.utf8), .literal,
-            at: StdLocations.current.text.ioWriteFmtFormatterError)
+        Panics.raise(bytes: Array(streamDidNot.utf8), .literal, at: location)
     }
 }
 
@@ -226,7 +232,7 @@ public enum SliceWrite: IoWriteWitness {
     }
 }
 
-/// `io::Write` of standard output's handle or its lock, `Writer`.
+/// `io::Write` of standard output's handle or its lock, `Writer`: its line writer's, under its lock.
 public enum StdoutWrite<Writer>: IoWriteWitness {
     public typealias Value = Writer
 
@@ -252,17 +258,16 @@ public enum StdoutWrite<Writer>: IoWriteWitness {
         Io.stdoutWriteFmt(writer.value, arguments)
     }
 
-    /// Every buffer at once, which the stream's raw handle takes whole.
     public static func writeVectored(_ writer: MutRef<Writer>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
         -> RustResult<Swift.UInt, IoError>
     {
-        Io.stdoutWrite(writer.value, ArraySlice(buffers.joined()))
+        Io.stdoutWriteVectored(writer.value, buffers)
     }
 
     public static func isWriteVectored(_ writer: Writer) -> Swift.Bool { true }
 }
 
-/// `io::Write` of standard error's handle or its lock, `Writer`.
+/// `io::Write` of standard error's handle or its lock, `Writer`: the raw stream's, under its lock.
 public enum StderrWrite<Writer>: IoWriteWitness {
     public typealias Value = Writer
 
@@ -288,11 +293,10 @@ public enum StderrWrite<Writer>: IoWriteWitness {
         Io.stderrWriteFmt(writer.value, arguments)
     }
 
-    /// Every buffer at once, which the stream's raw handle takes whole.
     public static func writeVectored(_ writer: MutRef<Writer>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
         -> RustResult<Swift.UInt, IoError>
     {
-        Io.stderrWrite(writer.value, ArraySlice(buffers.joined()))
+        Io.stderrWriteVectored(writer.value, buffers)
     }
 
     public static func isWriteVectored(_ writer: Writer) -> Swift.Bool { true }

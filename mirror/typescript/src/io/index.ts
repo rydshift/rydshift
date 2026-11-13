@@ -1,6 +1,7 @@
 export * as Io from "./namespaces/io.ts";
 
-export { eprint, print, ProcessExit } from "./io.ts";
+export { ProcessExit } from "./io.ts";
+export { eprint, print } from "./streams.ts";
 export { IoError } from "./error.ts";
 export type { ErrorKind } from "./error.ts";
 export type { IoWriteRecord } from "./write.ts";

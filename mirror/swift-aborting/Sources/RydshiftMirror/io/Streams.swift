@@ -38,8 +38,97 @@ public final class StderrLock {
     }
 }
 
+/// One write of `buffer` to `descriptor`, as libc writes it.
+private func writeStream(_ descriptor: Int32, _ buffer: UnsafeRawBufferPointer) -> Swift.Int {
+    write(descriptor, buffer.baseAddress, buffer.count)
+}
+
+/// Rust's `StdoutRaw` and `StderrRaw`: the streams themselves. Each write is one write of the
+/// descriptor, which may take fewer bytes than it is handed; a closed descriptor takes every byte,
+/// as Rust's `handle_ebadf` has it.
+public struct StdoutRaw {}
+public struct StderrRaw {}
+
+enum RawStream {
+    /// How many buffers one `writev` takes, as Rust's `max_iov` has it.
+    static let maxIov = 1024
+
+    static func write(_ descriptor: Int32, _ bytes: ArraySlice<UInt8>) -> RustResult<Swift.UInt, IoError> {
+        let written = bytes.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) in writeStream(descriptor, buffer) }
+        if written < 0 { return errno == EBADF ? .ok(Swift.UInt(bytes.count)) : .err(IoError(code: errno)) }
+        return .ok(Swift.UInt(written))
+    }
+
+    /// `writev` of the first `maxIov` buffers.
+    static func writeVectored(_ descriptor: Int32, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        write(descriptor, ArraySlice(buffers.prefix(maxIov).joined()))
+    }
+
+    /// `write_all`'s default over `write`: an `Interrupted` error tried again, and a write that
+    /// takes nothing failing with `WriteZero`.
+    static func writeAll(_ descriptor: Int32, _ bytes: ArraySlice<UInt8>) -> RustResult<(), IoError> {
+        var rest = bytes
+        while !rest.isEmpty {
+            switch write(descriptor, rest) {
+            case .ok(0): return .err(IoError.writeAllEof)
+            case .ok(let count): rest = rest.dropFirst(Swift.Int(count))
+            case .err(let error) where IoError.kind(error) == "Interrupted": continue
+            case .err(let error): return .err(error)
+            }
+        }
+        return .ok(())
+    }
+}
+
+public enum StdoutRawWrite: IoWriteWitness {
+    public typealias Value = StdoutRaw
+
+    public static func write(_ writer: MutRef<StdoutRaw>, _ bytes: ArraySlice<UInt8>) -> RustResult<Swift.UInt, IoError> {
+        RawStream.write(1, bytes)
+    }
+
+    public static func writeVectored(_ writer: MutRef<StdoutRaw>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        RawStream.writeVectored(1, buffers)
+    }
+
+    public static func isWriteVectored(_ writer: StdoutRaw) -> Swift.Bool { true }
+
+    public static func flush(_ writer: MutRef<StdoutRaw>) -> RustResult<(), IoError> { .ok(()) }
+
+    public static func writeAll(_ writer: MutRef<StdoutRaw>, _ bytes: ArraySlice<UInt8>) -> RustResult<(), IoError> {
+        RawStream.writeAll(1, bytes)
+    }
+}
+
+public enum StderrRawWrite: IoWriteWitness {
+    public typealias Value = StderrRaw
+
+    public static func write(_ writer: MutRef<StderrRaw>, _ bytes: ArraySlice<UInt8>) -> RustResult<Swift.UInt, IoError> {
+        RawStream.write(2, bytes)
+    }
+
+    public static func writeVectored(_ writer: MutRef<StderrRaw>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        RawStream.writeVectored(2, buffers)
+    }
+
+    public static func isWriteVectored(_ writer: StderrRaw) -> Swift.Bool { true }
+
+    public static func flush(_ writer: MutRef<StderrRaw>) -> RustResult<(), IoError> { .ok(()) }
+
+    public static func writeAll(_ writer: MutRef<StderrRaw>, _ bytes: ArraySlice<UInt8>) -> RustResult<(), IoError> {
+        RawStream.writeAll(2, bytes)
+    }
+}
+
 /// `io::Write` on a handle of a standard stream or its lock. What stands for the writer is
-/// evaluated by the caller and names the stream alone.
+/// evaluated by the caller and names the stream alone. Standard output writes through its line
+/// writer, or the island once the program writes there; standard error writes the raw stream.
 extension Io {
     /// `io::stdout`.
     public static func stdout() -> Stdout {
@@ -61,18 +150,22 @@ extension Io {
         StderrLock()
     }
 
-    /// `write_fmt` to standard output: what `print!` writes, and the stream's refusal given back
-    /// rather than raised.
+    /// Standard output's line writer, made at its first write. Only under `stdoutLock`.
+    static func stdoutLine() -> LineWriter<StdoutRaw> {
+        if let line { return line }
+        let made = LineWriter.withCapacity(Swift.UInt(capacity), StdoutRaw(), StdoutRawWrite.self)
+        line = made
+        return made
+    }
+
+    /// `write_fmt` to standard output: each piece by `write_all` under its lock, held throughout,
+    /// failing where the standard library's own instance does.
     public static func stdoutWriteFmt<Writer>(_ writer: Writer, _ arguments: Arguments)
         -> RustResult<(), IoError>
     {
         stdoutLock.locked { () -> RustResult<(), IoError> in
-            let (bytes, failed) = arguments.written()
-            if let refused = stdoutWritten(bytes) { return .err(refused) }
-            if failed {
-                Panics.raise(bytes: Array(streamDidNot.utf8), .literal, at: StdLocations.current.text.printFormatterError)
-            }
-            return .ok(())
+            StdoutWrite<Writer>.writeFmt(
+                MutRef.of(writer), arguments, failingAt: StdLocations.current.text.printFormatterError)
         }
     }
 
@@ -81,63 +174,68 @@ extension Io {
         -> RustResult<(), IoError>
     {
         stderrLock.locked { () -> RustResult<(), IoError> in
-            let (bytes, failed) = arguments.written()
-            if !writeAll(2, bytes) { return .err(IoError(code: errno)) }
-            if failed {
-                Panics.raise(bytes: Array(streamDidNot.utf8), .literal, at: StdLocations.current.text.printFormatterError)
-            }
-            return .ok(())
+            StderrWrite<Writer>.writeFmt(
+                MutRef.of(writer), arguments, failingAt: StdLocations.current.text.printFormatterError)
         }
     }
 
-    /// `write` to standard output: every byte taken, and their count.
+    /// `write` to standard output: `LineWriterShim`'s, which counts fewer bytes than it is handed
+    /// where what follows the last newline does not fit its buffer.
     public static func stdoutWrite<Writer>(_ writer: Writer, _ bytes: ArraySlice<UInt8>)
         -> RustResult<Swift.UInt, IoError>
     {
-        switch stdoutWriteAll(writer, bytes) {
-        case .ok: return .ok(Swift.UInt(bytes.count))
-        case .err(let error): return .err(error)
+        stdoutLock.locked { () -> RustResult<Swift.UInt, IoError> in
+            if let island {
+                written(Array(bytes), through: island)
+                return .ok(Swift.UInt(bytes.count))
+            }
+            return LineWriterWrite<StdoutRaw>.write(MutRef.of(stdoutLine()), bytes)
         }
     }
 
-    /// `write` to standard error: every byte taken, and their count.
+    /// `write` to standard error: one write of the raw stream.
     public static func stderrWrite<Writer>(_ writer: Writer, _ bytes: ArraySlice<UInt8>)
         -> RustResult<Swift.UInt, IoError>
     {
-        switch stderrWriteAll(writer, bytes) {
-        case .ok: return .ok(Swift.UInt(bytes.count))
-        case .err(let error): return .err(error)
-        }
+        stderrLock.locked { () -> RustResult<Swift.UInt, IoError> in RawStream.write(2, bytes) }
     }
 
-    /// `write_all` to standard output: every byte, behind what of a line waits.
+    /// `write_all` to standard output.
     public static func stdoutWriteAll<Writer>(_ writer: Writer, _ bytes: ArraySlice<UInt8>)
         -> RustResult<(), IoError>
     {
         stdoutLock.locked { () -> RustResult<(), IoError> in
-            if let refused = stdoutWritten(Array(bytes)) { return .err(refused) }
-            return .ok(())
+            if let island {
+                written(Array(bytes), through: island)
+                return .ok(())
+            }
+            return LineWriterWrite<StdoutRaw>.writeAll(MutRef.of(stdoutLine()), bytes)
         }
     }
 
     /// `write_all` to standard error.
     public static func stderrWriteAll<Writer>(_ writer: Writer, _ bytes: ArraySlice<UInt8>) -> RustResult<(), IoError> {
-        stderrLock.locked { () -> RustResult<(), IoError> in
-            writeAll(2, Array(bytes)) ? .ok(()) : .err(IoError(code: errno))
+        stderrLock.locked { () -> RustResult<(), IoError> in RawStream.writeAll(2, bytes) }
+    }
+
+    /// `write_vectored` to standard output: `LineWriterShim`'s.
+    public static func stdoutWriteVectored<Writer>(_ writer: Writer, _ buffers: ArraySlice<ArraySlice<UInt8>>)-> RustResult<Swift.UInt, IoError>
+    {
+        stdoutLock.locked { () -> RustResult<Swift.UInt, IoError> in
+            if let island {
+                let bytes = Array(buffers.joined())
+                written(bytes, through: island)
+                return .ok(Swift.UInt(bytes.count))
+            }
+            return LineWriterWrite<StdoutRaw>.writeVectored(MutRef.of(stdoutLine()), buffers)
         }
     }
 
-    /// `io::Write`'s vectored writes on standard output or standard error, whose raw handle takes
-    /// every buffer at once.
-    public static func stdoutWriteVectored<Writer>(_ writer: Writer, _ buffers: ArraySlice<ArraySlice<UInt8>>)-> RustResult<Swift.UInt, IoError>
-    {
-        StdoutWrite<Writer>.writeVectored(MutRef.of(writer), buffers)
-    }
-
+    /// `write_vectored` to standard error: one `writev` of the raw stream.
     public static func stderrWriteVectored<Writer>(_ writer: Writer, _ buffers: ArraySlice<ArraySlice<UInt8>>)
         -> RustResult<Swift.UInt, IoError>
     {
-        StderrWrite<Writer>.writeVectored(MutRef.of(writer), buffers)
+        stderrLock.locked { () -> RustResult<Swift.UInt, IoError> in RawStream.writeVectored(2, buffers) }
     }
 
     public static func streamIsWriteVectored<Writer>(_ writer: Writer) -> Swift.Bool { true }
@@ -152,31 +250,19 @@ extension Io {
         StderrWrite<Writer>.writeAllVectored(MutRef.of(writer), buffers)
     }
 
-    /// `flush` of standard output: what of a line waits is written.
+    /// `flush` of standard output: its line writer's, what it buffers written.
     public static func stdoutFlush<Writer>(_ writer: Writer) -> RustResult<(), IoError> {
         stdoutLock.locked { () -> RustResult<(), IoError> in
             if let island {
                 island.flushOut()
                 return .ok(())
             }
-            let rest = waiting
-            waiting = []
-            return writeAll(1, rest) ? .ok(()) : .err(IoError(code: errno))
+            return LineWriterWrite<StdoutRaw>.flush(MutRef.of(stdoutLine()))
         }
     }
 
     /// `flush` of standard error, which holds nothing back.
     public static func stderrFlush<Writer>(_ writer: Writer) -> RustResult<(), IoError> {
         .ok(())
-    }
-
-    /// Writes `bytes` to standard output under its lock, through the island once the program
-    /// writes there: the stream's refusal, if it refused them.
-    static func stdoutWritten(_ bytes: [UInt8]) -> IoError? {
-        if let island {
-            written(bytes, through: island)
-            return nil
-        }
-        return writeStdout(bytes) ? nil : IoError(code: errno)
     }
 }

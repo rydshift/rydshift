@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { ProcessAbort, ProcessExit, writeStdout } from "../src/io/io.ts";
+import { ProcessAbort, ProcessExit } from "../src/io/io.ts";
+import { writeStdout } from "../src/io/streams.ts";
 import { abortImmediatelyOnPanic, abortOnPanic, panic, RustPanic, unwinding } from "../src/lang/panic.ts";
 import { written } from "./island-probe.ts";
 

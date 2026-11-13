@@ -1,6 +1,6 @@
 // `io::Write`: the record of an impl, Rust's defaults of the methods an impl leaves out, and the
-// records of the standard library's writers the runtime holds: a vector of bytes, a mutable
-// slice of them and the standard streams.
+// records of the standard library's writers the runtime holds: a vector of bytes, a mutable slice
+// of them, a cursor, a deque and the sink.
 import { type Arguments, asStr } from "../fmt/arguments.ts";
 import type { VecDeque } from "../collections/vec-deque/vec-deque.ts";
 import { pushBack, reserve as reserveDeque } from "../collections/vec-deque/vec-deque.ts";
@@ -8,6 +8,7 @@ import { DEFAULT_SPEC, FmtError, type FmtResult, Formatter, OK_UNIT, writeFmt as
 import { STREAM_DID_NOT } from "../fmt/text.ts";
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
 import { stdLocations } from "../lang/std-locations.ts";
+import type { Location } from "../lang/location.ts";
 import type { Result } from "../result/index.ts";
 import { err, ok } from "../result/result.ts";
 import { extendFromSlice } from "../vec/basics.ts";
@@ -18,7 +19,6 @@ import { IoError, kind, writeAllEof } from "./error.ts";
 import type { Cursor, Sink } from "./read/readers.ts";
 import { capacity } from "../vec/capacity.ts";
 import { reserve } from "../vec/room.ts";
-import { flushStdout, writeBytes, writeCount, writeFmt as streamWriteFmt } from "./io.ts";
 import { defaultWriteAllVectored, eachWrittenWhole, totalLength } from "./vectored.ts";
 
 /**
@@ -73,6 +73,17 @@ export function defaultWriteAll<W>(record: IoWriteRecord<W, number | bigint>, wr
  * not, as Rust's adapter does.
  */
 export function defaultWriteFmt<W>(record: IoWriteRecord<W, number | bigint>, writer: W, argumentsValue: Arguments): Result<undefined, IoError> {
+	return writeFmtPieces(record, writer, argumentsValue, stdLocations().text.ioWriteFmtFormatterError);
+}
+
+/** `write_fmt`'s default, its panic at `location`: the program's instance of it, or the standard
+ * library's own, which a standard stream's is. */
+export function writeFmtPieces<W>(
+	record: IoWriteRecord<W, number | bigint>,
+	writer: W,
+	argumentsValue: Arguments,
+	location: Location,
+): Result<undefined, IoError> {
 	const text = asStr(argumentsValue);
 	if (text !== null) return record.writeAll(writer, Array.from(encoder.encode(text)));
 	let failure: IoError | undefined;
@@ -85,7 +96,7 @@ export function defaultWriteFmt<W>(record: IoWriteRecord<W, number | bigint>, wr
 	const result = formatInto(new Formatter(DEFAULT_SPEC, { writeStr: piece, writeChar: piece }), argumentsValue);
 	if (result.ok) return OK;
 	if (failure !== undefined) return err(failure);
-	return panic(STREAM_DID_NOT, LITERAL, "report", stdLocations().text.ioWriteFmtFormatterError);
+	return panic(STREAM_DID_NOT, LITERAL, "report", location);
 }
 
 /** `impl io::Write for Vec<u8>`: every byte pushed, which never fails; a run of buffers pushed
@@ -180,33 +191,6 @@ export const SliceWrite: IoWriteRecord<Ref<MutSlice<number>>> = {
 	writeAllVectored: (writer, buffers) => eachWrittenWhole((held, bytes) => ok(fillSlice(held, bytes)), writer, buffers),
 	writeFmt: (writer, argumentsValue) => defaultWriteFmt(SliceWrite, writer, argumentsValue),
 };
-
-function streamRecord(error: boolean): IoWriteRecord<unknown> {
-	return {
-		write: (writer, bytes) => {
-			return writeCount(writer, bytes, error);
-		},
-		// A stream writes every buffer at once, which its raw handle takes whole.
-		writeVectored: (writer, buffers) => writeCount(writer, arrayOf(buffers).flatMap((buffer) => arrayOf(buffer)), error),
-		isWriteVectored: () => true,
-		writeAllVectored: (writer, buffers) => defaultWriteAllVectored(
-			{ writeVectored: (held: unknown, run: Slice<Slice<number>>) => writeCount(held, arrayOf(run).flatMap((buffer) => arrayOf(buffer)), error) },
-			writer,
-			buffers,
-		),
-		flush: () => {
-			if (!error) flushStdout();
-			return OK;
-		},
-		writeAll: (writer, bytes) => writeBytes(writer, bytes, error),
-		writeFmt: (writer, argumentsValue) => streamWriteFmt(writer, argumentsValue, error),
-	};
-}
-
-/** `io::Write` of standard output's handle and its lock. */
-export const StdoutWrite: IoWriteRecord<unknown> = streamRecord(false);
-/** `io::Write` of standard error's handle and its lock. */
-export const StderrWrite: IoWriteRecord<unknown> = streamRecord(true);
 
 /** `Write` of a cursor of a vector, or of a `&mut` of one: the bytes written at its place, the
  * vector grown and padded with zeros up to the place first, as `vec_write_all` does. */

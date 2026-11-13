@@ -5,7 +5,7 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
-use rydshift_ir::std_item::io::{CopyReader, CopyWriter, IoFunction, IoStream, IoWriteMethod};
+use rydshift_ir::std_item::io::{CopyReader, CopyWriter, IoFunction, IoStream};
 use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;
@@ -161,28 +161,17 @@ impl<'a> TsCodegen<'_, 'a> {
                     },
                 );
             }
+            // Every write to a stream is its record's: standard output's line writer, standard
+            // error's raw stream.
             IoFunction::Write(stream, written) => {
-                let method = match written {
-                    IoWriteMethod::Write => "writeCount",
-                    IoWriteMethod::WriteFmt => "writeFmt",
-                    IoWriteMethod::WriteAll => "writeBytes",
-                    IoWriteMethod::Flush => "flush",
-                    // The vectored writes are the stream's record's.
-                    IoWriteMethod::WriteVectored
-                    | IoWriteMethod::IsWriteVectored
-                    | IoWriteMethod::WriteAllVectored => {
-                        let record = if stream == IoStream::Err { "StderrWrite" } else { "StdoutWrite" };
-                        let member = TraitMethod::of_io_written(written).as_str();
-                        return self.js.call(
-                            self.js.member(self.runtime_member(RuntimeValue::Io, record), member),
-                            values,
-                        );
-                    }
+                let record = match stream {
+                    IoStream::Out => "StdoutWrite",
+                    IoStream::Err => "StderrWrite",
                 };
-                let error = self.js.bool(stream == IoStream::Err);
+                let member = TraitMethod::of_io_written(written).as_str();
                 return self.js.call(
-                    self.runtime_member(RuntimeValue::Io, method),
-                    values.chain(std::iter::once(error)),
+                    self.js.member(self.runtime_member(RuntimeValue::Io, record), member),
+                    values,
                 );
             }
         };

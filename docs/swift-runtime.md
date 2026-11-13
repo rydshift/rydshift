@@ -136,8 +136,11 @@ literal message, which `PanicMessage` tells from one that interpolates, the `Str
 formatted one, or a value), and runs the hook on its thread as it begins
 (`thread/PanicHook.swift`: Rust's default writes the report naming the thread in a binary, and
 the note on backtraces after the first panic), which a binary's `main` does not report again;
-standard output is a reentrant lock around its line buffer, and standard error one around the
-stream, as Rust's `Stdout` and `Stderr` are (`io/Io.swift`); its `Duration` (`time/`) is
+standard output is a reentrant lock around a `LineWriter` of a kibibyte over the raw stream,
+made at its first write, and standard error one around the raw stream, each raw write one write
+of the descriptor, as Rust's `Stdout` and `Stderr` are; their `write_fmt` writes each piece by
+`write_all` and fails where the standard library's own instance does (`io/Io.swift`,
+`io/Streams.swift`); its `Duration` (`time/`) is
 Rust's, its float seconds rounded on the float's bits and its `Debug` Rust's `fmt_decimal`, and
 its `Instant` and `SystemTime` read the clocks Rust's do, as Rust's Unix `Timespec`; its
 `DynDebug` keeps both the formatting closure and the drop glue of an erased value it owns, as

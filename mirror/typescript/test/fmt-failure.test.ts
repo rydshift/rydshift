@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { error, type FmtResult, Formatter, writeStr } from "../src/fmt/fmt.ts";
 import { arg, compose, type PlaceholderSpec } from "../src/fmt/arguments.ts";
 import { display, format, render, shown, text, writeString } from "../src/fmt/text.ts";
-import { print } from "../src/io/io.ts";
+import { print } from "../src/io/streams.ts";
 import { cell } from "../src/lang/ref.ts";
 import { written } from "./island-probe.ts";
 
