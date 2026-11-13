@@ -364,3 +364,35 @@ extension LazyCell {
         Swift.swap(&state, &other.state)
     }
 }
+
+extension LazyCell {
+    /// `Deref` of a lazy cell or lock: its value, made where it was not.
+    public enum Deref: DerefWitness {
+        public typealias Value = LazyCell<T>
+        public typealias Target = T
+
+        public static func deref(_ value: LazyCell<T>) throws(Panic) -> T { try value.force() }
+    }
+
+    /// `DerefMut` of a lazy cell or lock whose value Swift holds in a place: the place of it.
+    public enum DerefMut: DerefMutWitness {
+        public typealias Value = LazyCell<T>
+        public typealias Lent = MutRef<T>
+        public typealias Bound0 = Deref
+
+        public static func derefMut(_ value: MutRef<LazyCell<T>>) throws(Panic) -> MutRef<T> {
+            try value.value.forceMut()
+        }
+    }
+
+    /// `DerefMut` of a lazy cell or lock whose value is an object: the object.
+    public enum DerefMutHeld: DerefMutWitness {
+        public typealias Value = LazyCell<T>
+        public typealias Lent = T
+        public typealias Bound0 = Deref
+
+        public static func derefMut(_ value: MutRef<LazyCell<T>>) throws(Panic) -> T {
+            try value.value.forceMutObject()
+        }
+    }
+}
