@@ -133,12 +133,26 @@ pub fn run_reading(scope: WorkerScope<std::fs::File, u8>) {
     let _ = scope;
 }
 
-// A trait's default method is reached through the trait's record, which hands it no codec of the
-// trait's own parameters.
-pub trait Sending<Message> {
-    fn sent(&self, scope: &Global) {
-        //~^ ERROR rydshift: a trait's method spawns a worker, or calls what does, whose messages its type parameters choose, and a trait's record hands its methods no codec of them
-        let _ = Worker::spawn(scope, run_generic::<Message>);
+// A standard trait's method of its own type parameters is called by the runtime, which hands it
+// no codec of them.
+pub struct Counted {
+    pub scope: Global,
+}
+
+impl Iterator for Counted {
+    type Item = u8;
+
+    fn next(&mut self) -> Option<u8> {
+        None
+    }
+
+    fn fold<Folded, Step>(self, init: Folded, _step: Step) -> Folded
+    //~^ ERROR rydshift: a trait's method spawns a worker, or calls what does, whose messages its type parameters choose, and a trait's record hands its methods no codec of them
+    where
+        Step: FnMut(Folded, u8) -> Folded,
+    {
+        let _ = Worker::spawn(&self.scope, run_generic::<Folded>);
+        init
     }
 }
 

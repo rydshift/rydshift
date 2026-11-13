@@ -297,3 +297,27 @@ pub fn read_through(
     worker.post(&reader);
     Ok(worker)
 }
+
+/// What spawns a worker of its own kind of message, from a default every impl shares: each call
+/// hands the codec of the message the impl's trait argument names.
+pub trait Sending<Message: 'static> {
+    fn sent(&self, scope: &Global) -> Result<Worker<Message, u8>, Error> {
+        Ok(Worker::spawn(scope, run_sending::<Message>)?)
+    }
+}
+
+fn run_sending<Message>(scope: WorkerScope<Message, u8>) {
+    let replying = scope.clone();
+    scope.on_message(move |_| replying.post(&1)).forget();
+}
+
+pub struct TextSender;
+
+impl Sending<String> for TextSender {}
+
+/// Spawns a worker through a trait's default, whose message the impl chooses.
+pub fn send_through(scope: &Global) -> Result<Worker<String, u8>, Error> {
+    let worker = TextSender.sent(scope)?;
+    worker.post(&"hello".to_string());
+    Ok(worker)
+}

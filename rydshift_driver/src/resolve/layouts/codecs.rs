@@ -359,12 +359,16 @@ impl<'tcx> Resolver<'tcx> {
 
     /// Whether `owner`, a method of a trait or of an impl of one, needs a codec nothing can hand
     /// it: one of what its own type parameters build where a standard trait's method is called
-    /// by the runtime, or one a default needs of the trait's parameters, which no record of an
-    /// impl builds it with, or one built of the parameters of both its impl and its own.
+    /// by the runtime, or one built of the parameters of both its impl and its own.
     fn unhanded_codecs(&self, owner: DefId, types: &[Ty<'tcx>]) -> bool {
         let tcx = self.tcx;
         let implementation = self.trait_impl_of(owner);
         if tcx.trait_of_assoc(owner).is_none() && implementation.is_none() {
+            return false;
+        }
+        // A default of a trait of a crate is the method itself: each call of it hands the codecs
+        // of what the trait's arguments build, as of what its own type parameters build.
+        if self.met_method(owner) == Some(owner) {
             return false;
         }
         let parent = tcx.generics_of(owner).parent_count;
