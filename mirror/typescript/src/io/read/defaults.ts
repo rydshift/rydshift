@@ -67,9 +67,10 @@ export interface ReadCursor {
 }
 
 /** `default_read_buf`: the buffer zeroed where it is not initialized, then read into; a count
- * past it fails the cursor's `advance_checked`. */
+ * past it fails the cursor's `advance_checked`. It takes only the `read` it calls, so a record
+ * whose `readBuf` hands itself here is typed by its `read`. */
 export function defaultReadBuf<R, Count extends number | bigint>(
-	record: IoReadRecord<R, Count>,
+	record: { read(reader: R, buf: MutSlice<number>): Result<Count, IoError> },
 	reader: R,
 	buf: MutSlice<number>,
 	cursor: ReadCursor,

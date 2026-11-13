@@ -11,13 +11,16 @@ const USIZE_MAX = (1n << 64n) - 1n;
 const ISIZE_MAX = (1n << 63n) - 1n;
 const ISIZE_MIN = -(1n << 63n);
 
-/** A `usize` the runtime gave, as the crate holds it. */
-export function wide(value: number): bigint {
+/** A `usize` the runtime gave, as the crate holds it; a count of io it holds exactly past 2^53 as
+ * it is. */
+export function wide(value: number | bigint): bigint {
+	if (typeof value === "bigint") return value;
 	return value === 2 ** 64 ? USIZE_MAX : BigInt(value);
 }
 
 /** A `usize` the runtime gave, as the exact program holds it: a number while safe. */
-export function wideHybrid(value: number): number | bigint {
+export function wideHybrid(value: number | bigint): number | bigint {
+	if (typeof value === "bigint") return value;
 	return Number.isSafeInteger(value) ? value : wide(value);
 }
 
