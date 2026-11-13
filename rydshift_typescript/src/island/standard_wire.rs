@@ -9,6 +9,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::decisions::IntegerHolding;
 use super::super::runtime::island::IslandMember;
 use super::super::runtime::trait_records::TraitRecordMember;
 use super::carried::{Carried, Message, Shared, carried};
@@ -229,6 +230,38 @@ impl<'a> TsCodegen<'_, 'a> {
                 ],
             ),
             Message::WriterPanicked => self.island_member(IslandMember::WriterPanicked),
+            // An adapter's sources are known as the program runs: the runtime writes each by its
+            // kind, of the items they all yield.
+            Message::SteppedIter => {
+                let item = ty.iterator_item();
+                let wire = item.map_or_else(
+                    || self.uncrossed(span, crossing, "an iterator without its item"),
+                    |item| self.crossing_wire(item, crossing, span),
+                );
+                let glue = item
+                    .and_then(|held| self.drop_function(held))
+                    .unwrap_or_else(|| self.js.undefined());
+                member(IslandMember::SteppedIter, vec![wire, glue])
+            }
+            // What `Enumerate` yields is the count beside its source's item.
+            Message::EnumerateIter => {
+                let item = match ty.iterator_item() {
+                    Some(Type::Tuple(pair)) => pair.get(1),
+                    Some(_) | None => None,
+                };
+                let wire = item.map_or_else(
+                    || self.uncrossed(span, crossing, "an enumeration without its item"),
+                    |item| self.crossing_wire(item, crossing, span),
+                );
+                let glue = item
+                    .and_then(|held| self.drop_function(held))
+                    .unwrap_or_else(|| self.js.undefined());
+                let made = match self.program.integers {
+                    IntegerHolding::Bigint => IslandMember::EnumerateWideIter,
+                    IntegerHolding::Exact | IntegerHolding::Number => IslandMember::EnumerateIter,
+                };
+                member(made, vec![wire, glue])
+            }
             Message::OwningIter => {
                 let glue = element
                     .and_then(|held| self.drop_function(held))

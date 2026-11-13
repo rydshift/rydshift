@@ -338,3 +338,30 @@ pub fn sum_through(scope: &Global) -> Result<Worker<std::vec::IntoIter<u32>, u32
     worker.post(&left);
     Ok(worker)
 }
+
+/// Runs in the worker: answers each counted iterator with the sum of each count and item.
+fn sum_counted(
+    scope: WorkerScope<std::iter::Enumerate<std::iter::Skip<std::vec::IntoIter<u32>>>, u32>,
+) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |counted| {
+            let sum = counted.fold(0_u32, |sum, (count, item)| {
+                sum.saturating_add(u32::try_from(count).unwrap_or(u32::MAX))
+                    .saturating_add(item)
+            });
+            replying.post(&sum);
+        })
+        .forget();
+}
+
+/// Sends a worker an adapter of an adapter, whose state crosses with its source's.
+pub fn count_left_through(
+    scope: &Global,
+) -> Result<Worker<std::iter::Enumerate<std::iter::Skip<std::vec::IntoIter<u32>>>, u32>, Error> {
+    let worker = Worker::spawn(scope, sum_counted)?;
+    let mut counted = vec![10_u32, 20, 30, 40].into_iter().skip(1).enumerate();
+    let _ = counted.next();
+    worker.post(&counted);
+    Ok(worker)
+}

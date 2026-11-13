@@ -72,6 +72,10 @@ pub(super) enum Message {
     FsTryLockError,
     /// What gives up a collection's elements, the runtime's iterator of them: those it has left.
     OwningIter,
+    /// An adapter that yields what its sources do, as its own state and theirs.
+    SteppedIter,
+    /// `Enumerate`, as the count of its next item and its source.
+    EnumerateIter,
 }
 
 /// A value of the standard library only a worker's message carries, beside its collections.
@@ -221,6 +225,15 @@ pub(super) fn carried(standard: StdType) -> Carried {
             | Owner::BinaryHeap
             | Owner::HashSet,
         )) => Carried::Message(Message::OwningIter),
+        StdType::Iterated(
+            StdIterator::Take
+            | StdIterator::Skip
+            | StdIterator::StepBy
+            | StdIterator::Rev
+            | StdIterator::Chain,
+        )
+        | StdType::Peekable => Carried::Message(Message::SteppedIter),
+        StdType::Iterated(StdIterator::Enumerate) => Carried::Message(Message::EnumerateIter),
         StdType::Mutex => Carried::Value(Value::Mutex),
         StdType::RwLock => Carried::Value(Value::RwLock),
         StdType::PoisonError => Carried::Value(Value::PoisonError),
@@ -335,7 +348,6 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::BTreeMapRange
         | StdType::HashEntry(_)
         | StdType::BTreeEntry(_)
-        | StdType::Peekable
         | StdType::Iterated(_)
         | StdType::JoinHandle
         | StdType::ScopedJoinHandle

@@ -8,13 +8,14 @@ use rustc_middle::ty::{self, Ty, TyKind, TypingEnv, Unnormalized};
 use rustc_span::{Span, sym};
 use rydshift_ir::call::Proof;
 use rydshift_ir::need::Need;
-use rydshift_ir::std_item::fs::FsType;
-use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
+mod parts;
+
 use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;
+use parts::{Held, Parts, is_adapter, is_owning, parts};
 
 /// Where a message's type is read: by the item `owner`, in its typing environment. Its type
 /// parameters cross by the codecs it is handed of them where `handed` says so.
@@ -86,22 +87,6 @@ pub(in crate::resolve) fn uncopied_message<'tcx>(
             "rydshift: a worker's messages cross as copies, and the runtime writes no copy of `{part}` yet{whole}"
         ),
     }
-}
-
-/// What of a standard type a message is made of: nothing beyond its own bytes, the values of
-/// its type arguments, or what does not cross.
-enum Parts {
-    Own,
-    Held(Held),
-    Place,
-    Unwritten,
-}
-
-/// Which type arguments of a standard type are values it holds.
-enum Held {
-    All,
-    /// The first ones: what a collection allocates with is no part of a copy.
-    First(usize),
 }
 
 impl<'tcx> MessageCx<'_, 'tcx> {
@@ -233,6 +218,11 @@ impl<'tcx> MessageCx<'_, 'tcx> {
         span: Span,
     ) -> Option<Uncopied<'tcx>> {
         let types: Vec<Ty<'tcx>> = args.types().collect();
+        // An adapter crosses as its own state and its sources', each of which must be one of the
+        // runtime's iterators a copy is written of.
+        if is_adapter(standard) && !types.iter().all(|source| self.stepped_source(*source)) {
+            return Some(Uncopied::Unwritten(ty));
+        }
         let held = match parts(standard) {
             Parts::Own => return None,
             Parts::Place => return Some(Uncopied::Place(ty)),
@@ -262,6 +252,21 @@ impl<'tcx> MessageCx<'_, 'tcx> {
             .find_map(|part| self.uncopied(*part, messages, span))
     }
 
+    /// Whether `ty` is an iterator the runtime copies stepped: one that gives up a collection's
+    /// elements, or an adapter of those.
+    fn stepped_source(&self, ty: Ty<'tcx>) -> bool {
+        let TyKind::Adt(adt, args) = ty.kind() else {
+            return false;
+        };
+        match StdType::parse(&std_path(self.resolver.tcx, adt.did())) {
+            Some(standard) if is_owning(standard) => true,
+            Some(standard) if is_adapter(standard) => {
+                args.types().all(|source| self.stepped_source(source))
+            }
+            Some(_) | None => false,
+        }
+    }
+
     /// Keeps the proof that `ty` implements `trait_id`, once. A collection whose keys have no
     /// such impl was never given one, so it holds none and its record is never asked for.
     fn keep(&self, trait_id: StdTrait, ty: Ty<'tcx>, messages: &mut Messages<'tcx>, span: Span) {
@@ -274,221 +279,5 @@ impl<'tcx> MessageCx<'_, 'tcx> {
         }
         messages.proved.push((trait_id, ty));
         messages.proofs.extend(self.try_prove(trait_id, ty, span));
-    }
-}
-
-/// What a value of the standard type `standard` is made of, as a message.
-fn parts(standard: StdType) -> Parts {
-    match standard {
-        // A `PhantomData` holds nothing, whatever it names, and the others their own bytes.
-        StdType::String
-        // The bytes of operating-system text and of a path, and what a path is made of, and an
-        // error of the environment: what is not UTF-8 of a variable, or nothing.
-        | StdType::Path(_)
-        | StdType::Env(_)
-        // What of the file system holds values alone, beside a descriptor and a stream of this
-        // side's, and an error that holds an `io::Error`.
-        | StdType::Fs(
-            FsType::OpenOptions
-            | FsType::Metadata
-            | FsType::FileType
-            | FsType::Permissions
-            | FsType::DirEntry
-            | FsType::DirBuilder
-            | FsType::FileTimes,
-        )
-        | StdType::FmtError
-        | StdType::Duration
-        | StdType::Ordering
-        | StdType::RangeFull
-        | StdType::RandomState
-        | StdType::BuildHasherDefault
-        | StdType::PhantomData
-        | StdType::Instant
-        | StdType::SystemTime
-        | StdType::SystemTimeError
-        | StdType::DefaultHasher
-        | StdType::BorrowError
-        | StdType::BorrowMutError
-        | StdType::AccessError
-        | StdType::TryFromCharError
-        | StdType::CharTryFromError
-        | StdType::TryFromSliceError
-        | StdType::ParseBoolError
-        | StdType::ParseIntError
-        | StdType::TryFromIntError
-        | StdType::ParseFloatError
-        | StdType::ParseCharError
-        | StdType::DecodeUtf16Error
-        | StdType::Utf8Chunk
-        | StdType::Utf8Error
-        | StdType::FromUtf8Error
-        | StdType::ExitCode
-        | StdType::FpCategory
-        | StdType::TypeId
-        | StdType::AssertKind
-        | StdType::Alignment
-        | StdType::IoErrorKind
-        | StdType::AtomicOrdering
-        | StdType::Ipv6MulticastScope
-        | StdType::IpAddr
-        | StdType::Ipv4Addr
-        | StdType::Ipv6Addr
-        | StdType::SocketAddr
-        | StdType::SocketAddrV4
-        | StdType::SocketAddrV6
-        | StdType::AddrParseError
-        | StdType::TryReserveError
-        | StdType::CharToLowercase
-        | StdType::CharToUppercase
-        | StdType::Assume
-        | StdType::Stdout
-        | StdType::Stderr
-        | StdType::Stdin
-        | StdType::PanicLocation
-        | StdType::Layout
-        | StdType::Discriminant
-        | StdType::SeekFrom
-        | StdType::IoEmpty
-        | StdType::IoRepeat
-        | StdType::IoSink
-        // Moved, a lock of threads has no thread waiting on it, and an error of a channel holds
-        // no channel.
-        | StdType::ThreadBuilder
-        | StdType::ThreadId
-        | StdType::Condvar
-        | StdType::WaitTimeoutResult
-        | StdType::Barrier
-        | StdType::BarrierWaitResult
-        | StdType::RecvError
-        | StdType::TryRecvError
-        | StdType::RecvTimeoutError
-        // A thread-local's key names the same static on the other side, and an error of io's
-        // custom error is a trait object that may be sent to another thread.
-        | StdType::LocalKey
-        | StdType::IoError
-        | StdType::WriterPanicked
-        | StdType::Fs(FsType::TryLockError) => Parts::Own,
-        // What gives up a collection's elements holds those it has left.
-        StdType::Iterated(StdIterator::Owning(
-            Owner::Vec
-            | Owner::Array
-            | Owner::Option
-            | Owner::Result
-            | Owner::VecDeque
-            | Owner::BinaryHeap
-            | Owner::HashSet,
-        )) => Parts::Held(Held::First(1)),
-        StdType::Vec
-        | StdType::Box
-        | StdType::VecDeque
-        | StdType::LinkedList
-        | StdType::BinaryHeap
-        | StdType::BTreeSet => Parts::Held(Held::First(1)),
-        StdType::BTreeMap | StdType::HashSet => Parts::Held(Held::First(2)),
-        StdType::HashMap => Parts::Held(Held::First(3)),
-        StdType::Option
-        | StdType::Result
-        | StdType::ControlFlow
-        | StdType::Pin
-        | StdType::Cell
-        | StdType::RefCell
-        | StdType::UnsafeCell
-        | StdType::ManuallyDrop
-        | StdType::NonZero
-        | StdType::Wrapping
-        | StdType::Saturating
-        | StdType::Reverse
-        | StdType::Range
-        | StdType::RangeInclusive
-        | StdType::RangeFrom
-        | StdType::RangeTo
-        | StdType::RangeToInclusive
-        | StdType::Bound
-        | StdType::Cow
-        | StdType::Mutex
-        | StdType::RwLock
-        | StdType::PoisonError
-        | StdType::TryLockError
-        | StdType::Poll
-        | StdType::Atomic
-        | StdType::AssertUnwindSafe
-        | StdType::MaybeUninit
-        | StdType::SendError
-        | StdType::TrySendError
-        | StdType::OnceCell
-        | StdType::OnceLock
-        | StdType::LazyCell
-        | StdType::LazyLock
-        | StdType::Cursor
-        | StdType::IoTake
-        | StdType::IoChain
-        // A buffered reader or writer holds what it wraps beside its buffer.
-        | StdType::BufReader
-        | StdType::BufWriter
-        | StdType::LineWriter
-        | StdType::IntoInnerError => Parts::Held(Held::All),
-        // A shared pointer, a borrow of a lock, a cell or a collection, a buffer of vectored io, a
-        // thread, a channel's end, what wakes a task, and what holds a formatter or a panic's
-        // payload are the place they point at, or share one.
-        StdType::Rc
-        | StdType::IoSlice
-        | StdType::IoSliceMut
-        | StdType::Weak
-        | StdType::MutexGuard
-        | StdType::RwLockReadGuard
-        | StdType::RwLockWriteGuard
-        | StdType::Ref
-        | StdType::RefMut
-        | StdType::PeekMut
-        | StdType::StdoutLock
-        | StdType::StderrLock
-        | StdType::StdinLock
-        | StdType::JoinHandle
-        | StdType::ScopedJoinHandle
-        | StdType::ThreadScope
-        | StdType::Thread
-        | StdType::Sender
-        | StdType::SyncSender
-        | StdType::Receiver
-        | StdType::Context
-        | StdType::Waker
-        | StdType::FmtArguments
-        | StdType::FmtArgument
-        | StdType::Formatter
-        | StdType::DebugStruct
-        | StdType::DebugTuple
-        | StdType::DebugList
-        | StdType::DebugSet
-        | StdType::DebugMap
-        | StdType::HashEntry(_)
-        | StdType::BTreeEntry(_)
-        | StdType::VecSplice
-        | StdType::SliceIterMut
-        | StdType::PanicHookInfo
-        // A file is a descriptor in this side's own table of them.
-        | StdType::Fs(FsType::File) => Parts::Place,
-        StdType::SliceIter
-        | StdType::OptionIter
-        | StdType::Chars
-        | StdType::Future
-        | StdType::RangeView
-        | StdType::Windows
-        | StdType::Chunks
-        | StdType::CharIndices
-        | StdType::Bytes
-        | StdType::StrSplit
-        | StdType::SplitWhitespace
-        | StdType::Lines
-        | StdType::HashMapIntoIter
-        | StdType::HashMapIter
-        | StdType::MapValues
-        | StdType::MapKeys
-        | StdType::MapIntoValues
-        | StdType::MapIntoKeys
-        | StdType::BTreeMapRange
-        | StdType::Peekable
-        | StdType::Iterated(_)
-        | StdType::Iterator => Parts::Unwritten,
     }
 }
