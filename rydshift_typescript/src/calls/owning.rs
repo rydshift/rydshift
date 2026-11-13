@@ -5,6 +5,7 @@ use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -195,6 +196,13 @@ impl<'a> TsCodegen<'_, 'a> {
         if *self_ty == Type::Str {
             return Some(value);
         }
+        // Operating-system text and a path own a copy of their bytes.
+        if matches!(self_ty, Type::Std(StdType::Path(path), _) if path.is_text()) {
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::OsStr, "toOsString"),
+                [value],
+            ));
+        }
         let Some(clone) = proof
             .nested
             .iter()
@@ -226,6 +234,12 @@ fn owned_type(self_ty: &Type) -> Type {
     match self_ty {
         Type::Str => Type::Std(StdType::String, Vec::new()),
         Type::Slice(element) => Type::Std(StdType::Vec, vec![element.as_ref().clone()]),
+        Type::Std(StdType::Path(PathType::OsStr), _) => {
+            Type::Std(StdType::Path(PathType::OsString), Vec::new())
+        }
+        Type::Std(StdType::Path(PathType::Path), _) => {
+            Type::Std(StdType::Path(PathType::PathBuf), Vec::new())
+        }
         Type::Unit
         | Type::Never
         | Type::Bool

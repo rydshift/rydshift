@@ -151,6 +151,8 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
             _
         )
     ) || yielded(ty).is_some()
+        // Operating-system text and a path are the runtime's vector of their bytes.
+        || matches!(ty, Type::Std(StdType::Path(path), _) if path.is_text())
         // A pin is what it pins, which an object of the runtime's is in place.
         || matches!(ty, Type::Std(StdType::Pin, pinned) if pinned.first().is_some_and(changed_in_place))
         // What Swift awaits and a `dyn Future` are the runtime's future.
@@ -245,6 +247,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::SocketAddrV6
         | StdType::AddrParseError
         | StdType::TryReserveError
+        | StdType::Path(_)
         | StdType::IntoInnerError
         | StdType::WriterPanicked
         | StdType::IoSlice
@@ -464,6 +467,7 @@ pub(crate) fn replaceable(ty: &Type) -> bool {
             _
         )
     ) || yielded(ty).is_some()
+        || matches!(ty, Type::Std(StdType::Path(path), _) if path.is_text())
         || runtime_future_output(ty).is_some()
 }
 

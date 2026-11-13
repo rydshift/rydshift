@@ -2,6 +2,7 @@
 //! and a worker's message share, or by one only a message has.
 
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::path::PathType;
 
 /// How a standard type crosses: as the values it holds, by a codec of the runtime's that is the
 /// same both ways, or by one only a worker's message has.
@@ -82,6 +83,15 @@ pub(super) enum Value {
     ParseCharError,
     DecodeUtf16Error,
     Utf8Chunk,
+    /// Operating-system text or a path, as its bytes; a buffer of either, with its room; and
+    /// what a path is made of.
+    PathBytes,
+    PathBuffer,
+    PathComponent,
+    PathPrefix,
+    PrefixComponent,
+    StripPrefixError,
+    NormalizeError,
     Utf8Error,
     FromUtf8Error,
     IpAddr,
@@ -188,6 +198,15 @@ pub(super) fn carried(standard: StdType) -> Carried {
         StdType::ParseCharError => Carried::Value(Value::ParseCharError),
         StdType::DecodeUtf16Error => Carried::Value(Value::DecodeUtf16Error),
         StdType::Utf8Chunk => Carried::Value(Value::Utf8Chunk),
+        StdType::Path(path) => Carried::Value(match path {
+            PathType::OsStr | PathType::Path | PathType::Display => Value::PathBytes,
+            PathType::OsString | PathType::PathBuf => Value::PathBuffer,
+            PathType::Component => Value::PathComponent,
+            PathType::Prefix => Value::PathPrefix,
+            PathType::PrefixComponent => Value::PrefixComponent,
+            PathType::StripPrefixError => Value::StripPrefixError,
+            PathType::NormalizeError => Value::NormalizeError,
+        }),
         StdType::Utf8Error => Carried::Value(Value::Utf8Error),
         StdType::FromUtf8Error => Carried::Value(Value::FromUtf8Error),
         StdType::IpAddr => Carried::Value(Value::IpAddr),

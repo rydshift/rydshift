@@ -18,6 +18,7 @@ import type { RustString } from "../string/rust-string.ts";
 import { fromUtf8 as textFromUtf8, fromUtf8Lossy as textLossy, fromUtf8Str } from "../str/utf8-error.ts";
 import { utf8Bytes } from "../str/utf8.ts";
 import { type Count, capacity as bufferCapacity, made, reserved, reservedExactly } from "../vec/capacity.ts";
+import { arrayOf, type Slice } from "../vec/indexing.ts";
 import {
 	reserve as roomReserve,
 	reserveExact as roomReserveExact,
@@ -38,6 +39,11 @@ export const OS_BYTES: SortLayout = { size: 1, align: 1, copy: true, freeze: tru
 /** `OsStr::new` of text, and `AsRef<OsStr>` of a `str`: its UTF-8 bytes. */
 export function ofText(text: string): OsBytes {
 	return Array.from(utf8Bytes(text));
+}
+
+/** `OsStr::from_bytes` and `from_encoded_bytes_unchecked`: the bytes a slice views. */
+export function fromBytes(bytes: Slice<number>): OsBytes {
+	return arrayOf(bytes);
 }
 
 /** `OsString::new`. */
@@ -137,6 +143,16 @@ export function intoBoxed(bytes: OsBytes): OsBytes {
 /** `Box::from` of a borrow: a copy, of exactly its room. */
 export function boxed(bytes: readonly number[]): OsBytes {
 	return toOsString(bytes);
+}
+
+/** `From<Cow<OsStr>>` and `into_owned`: the buffer it owns, or a copy of what it borrows. */
+export function fromCow(cow: Cow<readonly number[], OsBytes>): OsBytes {
+	return cow.tag === "Owned" ? cow[0] : toOsString(cow[0]);
+}
+
+/** `From<Cow<OsStr>> for Box<OsStr>`: a copy of what it borrows, or what it owns, shrunk. */
+export function boxedCow(cow: Cow<readonly number[], OsBytes>): OsBytes {
+	return cow.tag === "Owned" ? intoBoxed(cow[0]) : boxed(cow[0]);
 }
 
 /** `into_os_string` of a box, and `From<Box<OsStr>>`: the vector of the box's room. */

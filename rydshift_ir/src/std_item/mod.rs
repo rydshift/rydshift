@@ -35,6 +35,7 @@ pub mod ops;
 pub mod option_result;
 pub mod ownership;
 pub mod panic;
+pub mod path;
 pub mod range;
 mod saturating;
 pub mod once;
@@ -72,6 +73,7 @@ use num::NumFunction;
 use ops::OpsFunction;
 use option_result::OptionResultFunction;
 use panic::PanicFunction;
+use path::{PathFunction, PathType};
 use range::RangeFunction;
 use once::OnceFunction;
 use slice::SliceFunction;
@@ -357,6 +359,8 @@ pub enum StdType {
     PanicHookInfo,
     /// `panic::Location`, where in the source a panic is.
     PanicLocation,
+    /// A type of `std::path`, or of `std::ffi`'s operating-system text, other than an iterator.
+    Path(PathType),
     /// Any other iterator of the standard library, which cannot be cloned: a draining or a
     /// mutably borrowing one. Its first argument is the type of its items; the rest are the
     /// types of the values it owns.
@@ -477,6 +481,7 @@ pub enum StdItem {
     OptionResult(OptionResultFunction),
     Ops(OpsFunction),
     Panic(PanicFunction),
+    Path(PathFunction),
     Range(RangeFunction),
     Once(OnceFunction),
     Slice(SliceFunction),

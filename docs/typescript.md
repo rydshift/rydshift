@@ -293,6 +293,12 @@ A `LinkedList` is nodes linked both ways, so its ends and `append` take no walk 
 walks from the nearer end; its iterators snapshot what they lend, it compares, hashes and clones
 as Rust's does element by element front to back, and it drops front to back, going on where an
 element's drop panics (`collections/linked-list/`).
+`OsStr`, `OsString`, `Path` and `PathBuf` are the array of their bytes, as a `Vec<u8>` is, so a
+buffer grows by `RawVec`'s cap, `into_vec` keeps it, and a `&mut` of one is the array; text is
+viewed as one by its UTF-8 (`path/`). A path is read by a port of Rust's `Components`, the
+two-ended state machine of a Unix path, so its comparisons, its hash, `parent`, `file_name` and the
+rest are Rust's; its `Debug` and `display` write as `Utf8Chunks::debug` and `ByteStr` do, call by
+call. `Component` and `Prefix` are tagged objects, `Prefix`'s server variants holding two values.
 A vector, a deque and a heap keep `RawVec`'s cap beside the array that holds their elements,
 grown as Rust's grows it by the layout of the elements, which the call that makes one hands
 (`vec/capacity.ts`): a push that fills it doubles it, `reserve`, `extend` and `collect` reserve

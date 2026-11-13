@@ -1,18 +1,21 @@
-// Standard-library items no runtime models yet: a path of the operating system, and an
-// allocator.
+// Standard-library items no runtime models yet: the file system, and an allocator.
 
-use std::path::PathBuf;
+use std::fs::File;
+use std::path::Path;
 
-fn named(path: PathBuf) -> usize {
-    //~^ ERROR rydshift: the type `std::path::PathBuf` is not supported
-    path.as_os_str().len()
-    //~^ ERROR rydshift: `std::ffi::OsStr::len` is not supported
+fn kept(file: File) -> File {
+    //~^ ERROR rydshift: the type `std::fs::File` is not supported
+    file
 }
 
-pub fn called() -> usize {
-    named(PathBuf::from("a/b"))
-    //~^ ERROR rydshift: the type `std::path::PathBuf` is not supported
-    //~^^ ERROR rydshift: the type `std::ffi::OsStr` is not supported
+pub fn found() -> bool {
+    Path::new("a/b").exists()
+    //~^ ERROR rydshift: `std::path::Path::exists` is not supported
+}
+
+pub fn held(file: File) -> File {
+    //~^ ERROR rydshift: the type `std::fs::File` is not supported
+    kept(file)
 }
 
 // An allocator hands out raw memory, which neither output language lets a program address.

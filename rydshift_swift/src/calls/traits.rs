@@ -169,6 +169,12 @@ impl<'ir> Lowering<'ir, '_> {
                     },
                 )
             }
+            // A buffer of text or of a path is the vector of the bytes it dereferences to.
+            StdTraitMethodName::Deref | StdTraitMethodName::DerefMut
+                if matches!(self_type, Some(Type::Std(StdType::Path(path), _)) if path.is_text()) =>
+            {
+                self.one(arguments, span, out)
+            }
             // A `ManuallyDrop` is the value it holds.
             StdTraitMethodName::Deref
                 if matches!(self_type, Some(Type::Std(StdType::ManuallyDrop, _))) =>

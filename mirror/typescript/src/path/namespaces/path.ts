@@ -5,12 +5,10 @@ export {
 	ancestors,
 	components,
 	endsWith,
-	extendPaths,
 	extension,
 	fileName,
 	filePrefix,
 	fileStem,
-	fromPaths,
 	hasRoot,
 	hasTrailingSep,
 	isAbsolute,
@@ -37,6 +35,7 @@ export {
 	withFileName,
 	withTrailingSep,
 } from "../path.ts";
+export { collectPaths, extendPathsViewed } from "../accumulate.ts";
 export {
 	CloneBytes as Clone,
 	DebugBytes as Debug,

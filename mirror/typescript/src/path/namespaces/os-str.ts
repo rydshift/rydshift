@@ -2,10 +2,13 @@
 // reaches through it.
 export {
 	boxed,
+	boxedCow,
 	capacity,
 	clear,
 	eqIgnoreAsciiCase,
 	fromBoxed,
+	fromBytes,
+	fromCow,
 	fromRustString,
 	fromText,
 	intoBoxed,
@@ -39,6 +42,7 @@ export {
 	tryReserveExact,
 	withCapacity,
 } from "../os-str.ts";
+export { collectCows, collectOwned, collectViewed, extendViewed } from "../accumulate.ts";
 export {
 	CloneBytes as Clone,
 	DebugBytes as Debug,
@@ -49,6 +53,8 @@ export {
 	EqTextOsStr as TextPartialEq,
 	FromStrBytes as FromStr,
 	HashOsStr as Hash,
+	IndexMutOsString as IndexMut,
+	IndexOsString as Index,
 	OrdOsStr as Ord,
 	OrdOsStr as PartialOrd,
 	OrdOsStrText as PartialOrdText,

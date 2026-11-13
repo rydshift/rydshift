@@ -55,6 +55,8 @@ impl StdItem {
             // The receiver a channel is made with drops the messages it still holds as it goes.
             Self::Sync(SyncFunction::Channel | SyncFunction::SyncChannel) => Drops::Anything,
             Self::Unwind(function) => Drops::unless(function.keeps_values()),
+            // A function handed a value it views as text by `AsRef` owns it, and drops it.
+            Self::Path(function) => Drops::unless(!function.takes_viewed_value()),
             // The target drops what it held.
             Self::Clone(CloneFunction::CloneFrom) => Drops::Anything,
             // These work on references, on values without drop glue, or move what they take.

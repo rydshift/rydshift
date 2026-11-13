@@ -2,6 +2,7 @@
 
 use oxc_ast::ast::TSType;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::runtime::records::AssertKind;
@@ -23,6 +24,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_type(RuntimeType::RustString)
             }
             Type::Std(StdType::String | StdType::TypeId | StdType::FpCategory, _) => js.ty_string(),
+            // Operating-system text and a path are their bytes, and what owns them the vector of
+            // them.
+            Type::Std(StdType::Path(path), _) => match path {
+                PathType::OsStr
+                | PathType::OsString
+                | PathType::Path
+                | PathType::PathBuf
+                | PathType::Display => js.ty_array(js.ty_number()),
+                PathType::Component => self.runtime_type(RuntimeType::PathComponent),
+                PathType::Prefix => self.runtime_type(RuntimeType::PathPrefix),
+                PathType::PrefixComponent => self.runtime_type(RuntimeType::PathPrefixComponent),
+                PathType::StripPrefixError => self.runtime_type(RuntimeType::StripPrefixError),
+                PathType::NormalizeError => self.runtime_type(RuntimeType::NormalizeError),
+            },
             // An `Ipv6MulticastScope` is its discriminant.
             Type::Std(StdType::Ipv6MulticastScope, _) => js.ty_number(),
             Type::Std(StdType::Assume, _) => js.ty_tuple(vec![

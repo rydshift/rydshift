@@ -89,7 +89,9 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `Cow::from` of `value`, of `source`: owned where it is a `String` or a vector, and
     /// borrowed where it is what a `Cow` borrows.
     pub(crate) fn cow_made(&self, source: &Type, value: JsExpression<'a>) -> JsExpression<'a> {
-        let (variant, value) = if matches!(source, Type::Std(StdType::Vec | StdType::String, _)) {
+        let owned = matches!(source, Type::Std(StdType::Vec | StdType::String, _))
+            || matches!(source, Type::Std(StdType::Path(path), _) if path.owns());
+        let (variant, value) = if owned {
             (TaggedVariant::CowOwned, value)
         } else {
             (TaggedVariant::CowBorrowed, self.text_of(value, source))

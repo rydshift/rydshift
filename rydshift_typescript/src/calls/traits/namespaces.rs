@@ -174,6 +174,7 @@ pub(super) fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::RecvTimeoutError
         | StdType::AtomicOrdering
         | StdType::Ipv6MulticastScope
+        | StdType::Path(_)
         | StdType::IoError
         | StdType::IoErrorKind
         | StdType::AccessError

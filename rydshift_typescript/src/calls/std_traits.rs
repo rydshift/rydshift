@@ -4,6 +4,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::once::OnceFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
@@ -130,9 +131,14 @@ impl<'a> TsCodegen<'_, 'a> {
             // A collection whose impl a bound hands in or the crate writes is made by that impl,
             // handed the iterable's record.
             // A tuple's is each field's default extended, which its record spells out.
+            // A buffer of text or of a path pushes each item its record views.
             StdTraitMethodName::FromIterator
                 if !matches!(proof.source, ProofSource::Standard | ProofSource::Builtin)
-                    || matches!(proof.trait_ref.self_ty, Type::Tuple(_)) =>
+                    || matches!(proof.trait_ref.self_ty, Type::Tuple(_))
+                    || matches!(
+                        proof.trait_ref.self_ty,
+                        Type::Std(StdType::Path(PathType::OsString | PathType::PathBuf), _)
+                    ) =>
             {
                 return self.accumulation_call(method, proofs, arguments, span);
             }

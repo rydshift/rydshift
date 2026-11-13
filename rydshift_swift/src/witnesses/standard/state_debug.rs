@@ -281,6 +281,10 @@ impl SwiftCodegen<'_> {
             ),
             StdIterator::OnceWith => erased(runtime_named("OnceWith", vec![item.clone()]).member("Debug", Vec::new())),
             StdIterator::RepeatWith => erased(runtime_named("RepeatWith", vec![item.clone()]).member("Debug", Vec::new())),
+            // A path's iterators are classes of their own, which write what is left of the path.
+            StdIterator::PathComponents => Some(runtime_type(Runtime::PathComponents, Vec::new()).member("Debug", Vec::new())),
+            StdIterator::PathIter => Some(runtime_type(Runtime::PathIter, Vec::new()).member("Debug", Vec::new())),
+            StdIterator::PathAncestors => Some(runtime_type(Runtime::PathAncestors, Vec::new()).member("Debug", Vec::new())),
             // What lends mutably writes what each place it lends holds.
             StdIterator::Borrowing(Lender::OptionMut) => lent_elements("OptionIterMutDebug"),
             StdIterator::Borrowing(Lender::ResultMut) => lent_elements("ResultIterMutDebug"),

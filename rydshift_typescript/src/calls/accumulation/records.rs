@@ -86,6 +86,9 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The record of a standard impl of `Extend`: the iterable made an iterator through its
     /// record, and handed to the collection's `extend` as a call of it would be.
     pub(crate) fn extension_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+        if let Some(record) = self.path_extension_record(bound, span) {
+            return record;
+        }
         let extended = &bound.trait_ref.self_ty;
         let element = bound.trait_ref.arguments.first()?;
         let target = RecordParameter::Value.as_str();
@@ -192,6 +195,9 @@ impl<'a> TsCodegen<'_, 'a> {
         bound: &Proof,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        if let Some(record) = self.path_collection_record(bound, span) {
+            return record;
+        }
         let collected = &bound.trait_ref.self_ty;
         let element = bound.trait_ref.arguments.first()?;
         if let Type::Tuple(fields) = collected {
@@ -385,7 +391,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The iterable a record's method takes, made an iterator through the record it is handed
     /// with it, which steps it as a runtime iterator.
-    fn stepped_iterable(&self) -> Option<JsExpression<'a>> {
+    pub(super) fn stepped_iterable(&self) -> Option<JsExpression<'a>> {
         let made = AssociatedTypeId::Std(StdAssociatedType::IntoIter);
         let taken_record = || self.js.ident(TAKEN_RECORD);
         Some(

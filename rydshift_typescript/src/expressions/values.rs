@@ -312,12 +312,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 if !variant.holds() {
                     return js.object([tag]);
                 }
-                let Some(value) = values.into_iter().next() else {
-                    return self.rejected(span, "rydshift: a tagged variant without its value");
-                };
+                if values.len() != variant.fields() {
+                    return self.rejected(span, "rydshift: a tagged variant without its values");
+                }
                 // A variant holds one of its type's parameters: the value is held as all of its
                 // type, so a generic function it is handed infers the rest.
-                let made = js.object([tag, ("0".to_string(), value)]);
+                let made = js.object(
+                    std::iter::once(tag).chain(
+                        values
+                            .into_iter()
+                            .enumerate()
+                            .map(|(index, value)| (index.to_string(), value)),
+                    ),
+                );
                 js.ident(&self.spill("variant", made, ty))
             }
             // An entry's variant holds the entry, which is the value of both.

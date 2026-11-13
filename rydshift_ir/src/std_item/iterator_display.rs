@@ -82,7 +82,10 @@ impl StdIterator {
             | Self::ChunkBy
             | Self::ChunkByMut
             | Self::OnceWith
-            | Self::RepeatWith => None,
+            | Self::RepeatWith
+            | Self::PathComponents
+            | Self::PathIter
+            | Self::PathAncestors => None,
         }
     }
 }

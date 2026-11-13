@@ -2,6 +2,7 @@
 
 use super::super::types::boxed_mutable_reference;
 use crate::index::CrateIndex;
+use rydshift_ir::std_item::path::{PathFunction, PathType};
 use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::iter::IterFunction;
@@ -56,6 +57,10 @@ pub(super) fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
         )
         | Type::Str
         | Type::Slice(_) => StdItem::String(StringFunction::Deref),
+        // A buffer of operating-system text or of a path is the bytes it dereferences to.
+        Type::Std(StdType::Path(path), _) if path.is_text() => {
+            StdItem::String(StringFunction::Deref)
+        }
         // Nothing else has a standard impl: a type parameter's is the record its bound hands.
         Type::Unit
         | Type::Never
@@ -102,6 +107,10 @@ pub(super) fn into_iterator_item(ty: &Type) -> Option<StdItem> {
         | Type::Parameter(_)
         | Type::Projection { .. } => (false, false, ty),
     };
+    // A borrowed path is iterated as `iter` steps it.
+    if borrowed && matches!(held, Type::Std(StdType::Path(PathType::Path | PathType::PathBuf), _)) {
+        return Some(StdItem::Path(PathFunction::PathIter));
+    }
     let is_option = matches!(held, Type::Std(StdType::Option, _));
     let is_result = matches!(held, Type::Std(StdType::Result, _));
     let option_result = match (is_option, is_result, borrowed, mutable) {
@@ -237,6 +246,10 @@ pub(super) fn fallible_collect_item(option: bool, gathered: &Type) -> Option<Std
 pub(super) fn index_item(ty: &Type) -> Option<StdItem> {
     if let Some(kind) = CollectionKind::of(ty) {
         return Some(StdItem::Collection(CollectionFunction::Index(kind)));
+    }
+    // `OsString`'s only index is `..`, the text it owns.
+    if matches!(ty.peel_references(), Type::Std(StdType::Path(PathType::OsString), _)) {
+        return Some(StdItem::String(StringFunction::Deref));
     }
     if matches!(
         ty.peel_references(),

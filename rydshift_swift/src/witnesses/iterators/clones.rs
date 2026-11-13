@@ -383,6 +383,9 @@ impl SwiftCodegen<'_> {
                 callable(0)?;
                 class(Runtime::RepeatWith, vec![item], Vec::new())
             }
+            StdIterator::PathComponents => class(Runtime::PathComponents, Vec::new(), Vec::new()),
+            StdIterator::PathIter => class(Runtime::PathIter, Vec::new(), Vec::new()),
+            StdIterator::PathAncestors => class(Runtime::PathAncestors, Vec::new(), Vec::new()),
         }
     }
 }

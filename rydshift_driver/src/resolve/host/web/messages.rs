@@ -266,6 +266,8 @@ fn parts(standard: StdType) -> Parts {
     match standard {
         // A `PhantomData` holds nothing, whatever it names, and the others their own bytes.
         StdType::String
+        // The bytes of operating-system text and of a path, and what a path is made of.
+        | StdType::Path(_)
         | StdType::FmtError
         | StdType::Duration
         | StdType::Ordering

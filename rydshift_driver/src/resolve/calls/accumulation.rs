@@ -8,10 +8,12 @@ use rydshift_ir::call::{
     Call, CallItem, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId, TraitMethodId,
 };
 use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdItem, StdTrait};
 
 use super::super::body::BodyResolver;
+use super::super::paths::std_path;
 use super::super::selection::std_trait_def;
 use super::site::CallSite;
 
@@ -135,9 +137,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let definition = std_trait_def(tcx, method.trait_id)?;
         let proof = self.selected_proof(TraitRef::new(tcx, definition, [self_ty, argument]), span);
         // A tuple's standard impl is each field's `Default` and `Extend`, which its record steps
-        // through as any other's.
+        // through as any other's, and a buffer of text or of a path views each item it takes.
+        let path_buffer = matches!(self_ty.kind(), TyKind::Adt(adt, _)
+        if matches!(
+            PathType::parse(&std_path(tcx, adt.did())),
+            Some(PathType::OsString | PathType::PathBuf)
+        ));
         if matches!(proof.source, ProofSource::Standard | ProofSource::Builtin)
             && !matches!(self_ty.kind(), TyKind::Tuple(fields) if !fields.is_empty())
+            && !path_buffer
         {
             return None;
         }

@@ -92,6 +92,11 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
     {
         return true;
     }
+    // Operating-system text and a path are the array of their bytes, changed where it is; what
+    // a path is made of is a value.
+    if let Type::Std(StdType::Path(path), _) = pointee.peel_references() {
+        return !path.is_text();
+    }
     !matches!(
         pointee.peel_references(),
         Type::Adt(..)

@@ -27,7 +27,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         let variant = self.std_variant_condition(constructor, place);
         let mut conditions = vec![variant];
-        for (_, pattern) in fields {
+        for (index, pattern) in fields {
             if matches!(pattern, Pattern::Tuple(fields) if fields.is_empty()) {
                 continue;
             }
@@ -47,7 +47,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdConstructor::AssertUnwindSafe => place.clone().index(PatternIndex::Number(0)),
                 // Each is the integer it holds.
                 StdConstructor::Wrapping | StdConstructor::Saturating => place.clone(),
-                StdConstructor::Tagged(_) => place.clone().index(PatternIndex::Number(0)),
+                // A tagged variant holds what it holds at `0` and on.
+                StdConstructor::Tagged(_) => place.clone().index(PatternIndex::Number(*index)),
                 // The entry a variant holds is the entry itself.
                 StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => place.clone(),
                 StdConstructor::OptionNone

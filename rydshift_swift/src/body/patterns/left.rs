@@ -103,7 +103,18 @@ impl Lowering<'_, '_> {
                         TaggedVariant::PollPending
                         | TaggedVariant::BoundUnbounded
                         | TaggedVariant::CowBorrowed
-                        | TaggedVariant::TryLockWouldBlock,
+                        | TaggedVariant::TryLockWouldBlock
+                        | TaggedVariant::ComponentPrefix
+                        | TaggedVariant::ComponentRootDir
+                        | TaggedVariant::ComponentCurDir
+                        | TaggedVariant::ComponentParentDir
+                        | TaggedVariant::ComponentNormal
+                        | TaggedVariant::PrefixVerbatim
+                        | TaggedVariant::PrefixVerbatimUnc
+                        | TaggedVariant::PrefixVerbatimDisk
+                        | TaggedVariant::PrefixDeviceNs
+                        | TaggedVariant::PrefixUnc
+                        | TaggedVariant::PrefixDisk,
                     )
                     | StdConstructor::OrderingLess
                     | StdConstructor::OrderingEqual

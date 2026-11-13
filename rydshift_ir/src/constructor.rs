@@ -2,6 +2,7 @@
 
 use super::format::Align;
 use super::std_item::collection::CollectionKind;
+use super::std_item::path::PathType;
 use super::std_item::{EntryVariant, StdType};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
@@ -454,6 +455,27 @@ impl StdConstructor {
                 _ => None,
             };
         }
+        if ty == StdType::Path(PathType::Component) {
+            return match variant {
+                "Prefix" => Some(Self::Tagged(TaggedVariant::ComponentPrefix)),
+                "RootDir" => Some(Self::Tagged(TaggedVariant::ComponentRootDir)),
+                "CurDir" => Some(Self::Tagged(TaggedVariant::ComponentCurDir)),
+                "ParentDir" => Some(Self::Tagged(TaggedVariant::ComponentParentDir)),
+                "Normal" => Some(Self::Tagged(TaggedVariant::ComponentNormal)),
+                _ => None,
+            };
+        }
+        if ty == StdType::Path(PathType::Prefix) {
+            return match variant {
+                "Verbatim" => Some(Self::Tagged(TaggedVariant::PrefixVerbatim)),
+                "VerbatimUNC" => Some(Self::Tagged(TaggedVariant::PrefixVerbatimUnc)),
+                "VerbatimDisk" => Some(Self::Tagged(TaggedVariant::PrefixVerbatimDisk)),
+                "DeviceNS" => Some(Self::Tagged(TaggedVariant::PrefixDeviceNs)),
+                "UNC" => Some(Self::Tagged(TaggedVariant::PrefixUnc)),
+                "Disk" => Some(Self::Tagged(TaggedVariant::PrefixDisk)),
+                _ => None,
+            };
+        }
         if ty == StdType::SeekFrom {
             return match variant {
                 "Start" => Some(Self::Tagged(TaggedVariant::SeekStart)),
@@ -486,6 +508,19 @@ pub enum TaggedVariant {
     SeekStart,
     SeekEnd,
     SeekCurrent,
+    /// A variant of `path::Component`, and of `path::Prefix`, whose `UNC` and `VerbatimUNC`
+    /// hold two values, at `0` and `1`.
+    ComponentPrefix,
+    ComponentRootDir,
+    ComponentCurDir,
+    ComponentParentDir,
+    ComponentNormal,
+    PrefixVerbatim,
+    PrefixVerbatimUnc,
+    PrefixVerbatimDisk,
+    PrefixDeviceNs,
+    PrefixUnc,
+    PrefixDisk,
 }
 
 impl TaggedVariant {
@@ -508,11 +543,27 @@ impl TaggedVariant {
             Self::SeekStart => "Start",
             Self::SeekEnd => "End",
             Self::SeekCurrent => "Current",
+            Self::ComponentPrefix => "Prefix",
+            Self::ComponentRootDir => "RootDir",
+            Self::ComponentCurDir => "CurDir",
+            Self::ComponentParentDir => "ParentDir",
+            Self::ComponentNormal => "Normal",
+            Self::PrefixVerbatim => "Verbatim",
+            Self::PrefixVerbatimUnc => "VerbatimUNC",
+            Self::PrefixVerbatimDisk => "VerbatimDisk",
+            Self::PrefixDeviceNs => "DeviceNS",
+            Self::PrefixUnc => "UNC",
+            Self::PrefixDisk => "Disk",
         }
     }
 
     /// Whether the variant holds a value.
     pub const fn holds(self) -> bool {
+        self.fields() > 0
+    }
+
+    /// How many values the variant holds, at `0` and on.
+    pub const fn fields(self) -> usize {
         match self {
             Self::IpV4
             | Self::IpV6
@@ -526,8 +577,20 @@ impl TaggedVariant {
             | Self::TryLockPoisoned
             | Self::SeekStart
             | Self::SeekEnd
-            | Self::SeekCurrent => true,
-            Self::PollPending | Self::BoundUnbounded | Self::TryLockWouldBlock => false,
+            | Self::SeekCurrent
+            | Self::ComponentPrefix
+            | Self::ComponentNormal
+            | Self::PrefixVerbatim
+            | Self::PrefixVerbatimDisk
+            | Self::PrefixDeviceNs
+            | Self::PrefixDisk => 1,
+            Self::PrefixVerbatimUnc | Self::PrefixUnc => 2,
+            Self::PollPending
+            | Self::BoundUnbounded
+            | Self::TryLockWouldBlock
+            | Self::ComponentRootDir
+            | Self::ComponentCurDir
+            | Self::ComponentParentDir => 0,
         }
     }
 

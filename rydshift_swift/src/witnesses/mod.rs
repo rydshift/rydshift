@@ -10,6 +10,7 @@ mod collections;
 mod conversion_members;
 mod conversions;
 mod defaults;
+mod fmt_writes;
 mod forwarded;
 mod identity;
 mod impls;
@@ -18,6 +19,7 @@ mod iterators;
 pub(crate) mod names;
 pub(crate) mod operators;
 mod owning;
+mod paths;
 mod places;
 mod primitives;
 mod projection_drops;
@@ -130,7 +132,16 @@ impl SwiftCodegen<'_> {
         {
             return self.witness_type(&viewed_bytes(proof.trait_ref.trait_id), span);
         }
-        let mut witness = self.unmarked_witness_type(proof, span)?;
+        // Text and paths are the runtime's vector of their bytes, whose witnesses are its own.
+        let path_witness = if matches!(proof.source, ProofSource::Standard) {
+            self.path_witness(proof, span)
+        } else {
+            None
+        };
+        let mut witness = match path_witness {
+            Some(witness) => witness?,
+            None => self.unmarked_witness_type(proof, span)?,
+        };
         if proof.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq)
             && proof.eq == EqCapability::Yes
         {
@@ -282,51 +293,7 @@ impl SwiftCodegen<'_> {
             ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::FmtWrite) =>
             {
-                let written = &proof.trait_ref.self_ty;
-                match written {
-                    Type::Std(StdType::String | StdType::Formatter, _) => Some(
-                        self.swift_type(written, Some(span))?
-                            .member("FmtWrite", Vec::new()),
-                    ),
-                    Type::Reference {
-                        mutable: true,
-                        pointee,
-                    } => {
-                        let Some(inner) = proof.nested.first() else {
-                            self.error(
-                                span,
-                                "rydshift: a mutable writer's impl lacks its writer's impl",
-                            );
-                            return None;
-                        };
-                        Some(
-                            Runtime::MutRef
-                                .ty(vec![self.swift_type(pointee, Some(span))?])
-                                .member("FmtWrite", vec![self.witness_type(inner, span)?]),
-                        )
-                    }
-                    Type::Bool
-                    | Type::Char
-                    | Type::Int(_)
-                    | Type::Float(_)
-                    | Type::Str
-                    | Type::Never
-                    | Type::Unit
-                    | Type::Reference { mutable: false, .. }
-                    | Type::Tuple(_)
-                    | Type::Array { .. }
-                    | Type::Slice(_)
-                    | Type::Function { .. }
-                    | Type::Adt(..)
-                    | Type::Std(..)
-                    | Type::Parameter(_)
-                    | Type::Projection { .. }
-                    | Type::TraitObject(_)
-                    | Type::Host(_) => {
-                        self.error(span, "rydshift: an unknown standard fmt::Write impl");
-                        None
-                    }
-                }
+                self.fmt_write_witness(proof, span)
             }
             ProofSource::Standard => {
                 let Some(witnessed) = Witnessed::of(proof.trait_ref.trait_id) else {

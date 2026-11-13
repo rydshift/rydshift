@@ -111,6 +111,10 @@ impl SwiftCodegen<'_> {
         if proof.trait_ref.self_ty == Type::Str {
             return Some(Runtime::Str.ty(Vec::new()).member("ToOwned", Vec::new()));
         }
+        // Operating-system text and a path own a copy of their bytes.
+        if matches!(&proof.trait_ref.self_ty, Type::Std(StdType::Path(path), _) if path.is_text()) {
+            return Some(Runtime::OsStrs.ty(Vec::new()).member("ToOwned", Vec::new()));
+        }
         let Some(clone) = proof
             .nested
             .iter()

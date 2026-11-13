@@ -3,6 +3,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::constructor::TaggedVariant;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{FloatType, IntType, Type};
@@ -83,6 +84,14 @@ impl<'a> TsCodegen<'_, 'a> {
             Ok(made) => return made,
             Err(value) => value,
         };
+        // `TryFrom<&OsStr> for &str`: the text, or where its bytes stop being UTF-8.
+        if matches!(from.peel_references(), Type::Std(StdType::Path(PathType::OsStr), _))
+            && *to.peel_references() == Type::Str
+        {
+            return self
+                .js
+                .call(self.runtime_member(RuntimeValue::OsStr, "tryIntoStr"), [value]);
+        }
         let Some(source) = self.cast_source(from, span) else {
             return self.js.undefined();
         };
@@ -142,6 +151,10 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let value = match self.non_zero_converted(value, from, to, span) {
+            Ok(converted) => return converted,
+            Err(value) => value,
+        };
+        let value = match self.path_converted(value, from, to, impls, span) {
             Ok(converted) => return converted,
             Err(value) => value,
         };

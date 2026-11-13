@@ -12,6 +12,8 @@ use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
+use super::path_patterns::path_variant;
+use super::standard_names::{assert_kind_condition, comparison, ordering_case, tagged_members};
 use crate::body::Lowering;
 use crate::body::patterns::Matched;
 use crate::calls::fmt::alignment_case;
@@ -94,8 +96,8 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::Tagged(TaggedVariant::IpV6 | TaggedVariant::SocketV6) => {
                 case("v6", values, self)
             }
-            // A bound, a `Cow` and a `SeekFrom` are the runtime's enums, whose cases are Rust's
-            // variants.
+            // A bound, a `Cow`, a `SeekFrom`, a path's component and its prefix are the runtime's
+            // enums, whose cases are Rust's variants.
             StdConstructor::Tagged(
                 variant @ (TaggedVariant::BoundIncluded
                 | TaggedVariant::BoundExcluded
@@ -104,7 +106,18 @@ impl<'ir> Lowering<'ir, '_> {
                 | TaggedVariant::CowOwned
                 | TaggedVariant::SeekStart
                 | TaggedVariant::SeekEnd
-                | TaggedVariant::SeekCurrent),
+                | TaggedVariant::SeekCurrent
+                | TaggedVariant::ComponentPrefix
+                | TaggedVariant::ComponentRootDir
+                | TaggedVariant::ComponentCurDir
+                | TaggedVariant::ComponentParentDir
+                | TaggedVariant::ComponentNormal
+                | TaggedVariant::PrefixVerbatim
+                | TaggedVariant::PrefixVerbatimUnc
+                | TaggedVariant::PrefixVerbatimDisk
+                | TaggedVariant::PrefixDeviceNs
+                | TaggedVariant::PrefixUnc
+                | TaggedVariant::PrefixDisk),
             ) => case(variant.tag(), values, self),
             StdConstructor::PhantomData => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(Vec::new()))
@@ -161,6 +174,11 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             Vec::new()
         };
+        if let StdConstructor::Tagged(variant) = constructor
+            && let Some(index) = path_variant(*variant)
+        {
+            return self.path_pattern(*variant, index, fields, place, span, matched);
+        }
         let nil = || SwiftExpression::Literal(crate::swift::Literal::Nil);
         let (condition, payload, payload_type) = match constructor {
             StdConstructor::OptionSome => (
@@ -197,7 +215,10 @@ impl<'ir> Lowering<'ir, '_> {
             // A poll, a bound and a `Cow` are the runtime's enums, which say what case each is
             // and give what it holds; a borrowed `Cow` holds a borrow.
             StdConstructor::Tagged(variant) => {
-                let (case, held) = tagged_members(*variant);
+                let Some((case, held)) = tagged_members(*variant) else {
+                    self.module.error(span, "rydshift: a pattern of a variant of no runtime enum");
+                    return None;
+                };
                 let held_type = match variant {
                     TaggedVariant::CowBorrowed => {
                         arguments.first().map(|borrowed| Type::Reference {
@@ -221,6 +242,18 @@ impl<'ir> Lowering<'ir, '_> {
                     TaggedVariant::SeekEnd | TaggedVariant::SeekCurrent => {
                         Some(Type::Int(IntType::I64))
                     }
+                    // Taken apart by their own patterns, before.
+                    TaggedVariant::ComponentPrefix
+                    | TaggedVariant::ComponentRootDir
+                    | TaggedVariant::ComponentCurDir
+                    | TaggedVariant::ComponentParentDir
+                    | TaggedVariant::ComponentNormal
+                    | TaggedVariant::PrefixVerbatim
+                    | TaggedVariant::PrefixVerbatimUnc
+                    | TaggedVariant::PrefixVerbatimDisk
+                    | TaggedVariant::PrefixDeviceNs
+                    | TaggedVariant::PrefixUnc
+                    | TaggedVariant::PrefixDisk => None,
                 };
                 (
                     Some(place.clone().member(case)),
@@ -394,77 +427,6 @@ pub(in crate::body) fn std_field_member(field: StdField) -> Option<&'static str>
         StdField::RangeEnd => Some("end"),
         StdField::ReverseValue | StdField::AssertUnwindSafeValue => Some("_0"),
         StdField::WrappingValue | StdField::SaturatingValue => None,
-    }
-}
-
-/// The members of the runtime's enum of `variant`: whether a value is the variant, and what it
-/// holds where it holds a value.
-fn tagged_members(variant: TaggedVariant) -> (&'static str, Option<&'static str>) {
-    match variant {
-        TaggedVariant::PollReady => ("isReady", Some("readyValue")),
-        TaggedVariant::PollPending => ("isPending", None),
-        TaggedVariant::BoundIncluded => ("isIncluded", Some("includedValue")),
-        TaggedVariant::BoundExcluded => ("isExcluded", Some("excludedValue")),
-        TaggedVariant::BoundUnbounded => ("isUnbounded", None),
-        TaggedVariant::CowBorrowed => ("isBorrowed", Some("borrowedValue")),
-        TaggedVariant::CowOwned => ("isOwned", Some("ownedValue")),
-        TaggedVariant::TryLockPoisoned => ("isPoisoned", Some("poisonedValue")),
-        TaggedVariant::TryLockWouldBlock => ("isWouldBlock", None),
-        TaggedVariant::IpV4 | TaggedVariant::SocketV4 => ("isV4", Some("v4Value")),
-        TaggedVariant::IpV6 | TaggedVariant::SocketV6 => ("isV6", Some("v6Value")),
-        TaggedVariant::SeekStart => ("isStart", Some("startValue")),
-        TaggedVariant::SeekEnd => ("isEnd", Some("endValue")),
-        TaggedVariant::SeekCurrent => ("isCurrent", Some("currentValue")),
-    }
-}
-
-/// `text`, the comparison of a failed `assert_eq!`, `assert_ne!` or `assert_matches!`.
-fn comparison(text: &str) -> SwiftExpression {
-    SwiftExpression::Typed {
-        literal: crate::swift::Literal::String(text.to_owned()),
-        ty: crate::swift::Type::named("Swift", &["StaticString"]),
-    }
-}
-
-/// Whether `value`, a failed comparison's kind, names `text`.
-fn assert_kind_condition(value: SwiftExpression, text: &str) -> SwiftExpression {
-    SwiftExpression::Binary {
-        operator: "==",
-        lhs: Box::new(value.member("description")),
-        rhs: Box::new(SwiftExpression::Literal(crate::swift::Literal::String(
-            text.to_owned(),
-        ))),
-    }
-}
-
-/// The case of the runtime's `Ordering` that `constructor`, one of `Ordering`'s, is.
-fn ordering_case(constructor: &StdConstructor) -> Option<&'static str> {
-    match constructor {
-        StdConstructor::OrderingLess => Some("Less"),
-        StdConstructor::OrderingEqual => Some("Equal"),
-        StdConstructor::OrderingGreater => Some("Greater"),
-        StdConstructor::OptionSome
-        | StdConstructor::OptionNone
-        | StdConstructor::ResultOk
-        | StdConstructor::ResultErr
-        | StdConstructor::Alignment(_)
-        | StdConstructor::AssertEq
-        | StdConstructor::AssertNe
-        | StdConstructor::AssertMatch
-        | StdConstructor::Reverse
-        | StdConstructor::Wrapping
-        | StdConstructor::Saturating
-        | StdConstructor::AssertUnwindSafe
-        | StdConstructor::RangeFull
-        | StdConstructor::PhantomData
-        | StdConstructor::FmtError
-        | StdConstructor::Tagged(_)
-        | StdConstructor::EntryOccupied(_)
-        | StdConstructor::EntryVacant(_)
-        | StdConstructor::AtomicOrdering(_)
-        | StdConstructor::MulticastScope(_)
-        | StdConstructor::IoErrorKind(_)
-        | StdConstructor::FpCategory(_) => None,
     }
 }
 

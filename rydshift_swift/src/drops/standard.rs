@@ -170,6 +170,7 @@ impl Held {
             | StdType::SocketAddrV6
             | StdType::AddrParseError
             | StdType::TryReserveError
+            | StdType::Path(_)
             | StdType::WriterPanicked
             | StdType::IoSlice
             | StdType::IoSliceMut

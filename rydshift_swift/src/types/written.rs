@@ -7,6 +7,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -154,6 +155,20 @@ impl SwiftCodegen<'_> {
             },
             Type::Std(StdType::Formatter, _) => Runtime::Formatter.ty(Vec::new()),
             Type::Std(StdType::String, _) => Runtime::RustString.ty(Vec::new()),
+            // Operating-system text and a path are the runtime's vector of their bytes, and what a
+            // path is made of the runtime's enums and struct.
+            Type::Std(StdType::Path(path), _) => match path {
+                PathType::OsStr
+                | PathType::OsString
+                | PathType::Path
+                | PathType::PathBuf
+                | PathType::Display => Runtime::Vec.ty(vec![integer(IntType::U8)]),
+                PathType::Component => Runtime::PathComponent.ty(Vec::new()),
+                PathType::Prefix => Runtime::PathPrefix.ty(Vec::new()),
+                PathType::PrefixComponent => Runtime::PrefixComponent.ty(Vec::new()),
+                PathType::StripPrefixError => Runtime::StripPrefixError.ty(Vec::new()),
+                PathType::NormalizeError => Runtime::NormalizeError.ty(Vec::new()),
+            },
             // A buffer of vectored io is the slice of bytes it views.
             Type::Std(standard @ (StdType::IoSlice | StdType::IoSliceMut), _) => self.swift_type(
                 &Type::Reference {

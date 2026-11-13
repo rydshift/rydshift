@@ -3,8 +3,8 @@
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::std_item::non_zero::{held_integer, integer_of};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
@@ -44,6 +44,19 @@ impl Lowering<'_, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let pair = (source.peel_references(), target.peel_references());
+        // Text and paths, and what holds them, convert by the runtime's witness of the impl.
+        if makes_path_text(pair.1)
+            && let Some(from) = proofs
+                .iter()
+                .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::From))
+        {
+            return Some(
+                SwiftExpression::TypeName(self.module.witness_type(from, span)?)
+                    .member("from")
+                    .call(vec![value])
+                    .tried(),
+            );
+        }
         // A `NonZero` is the integer it holds, and each `From` of or to one the integers'.
         if held_integer(pair.0).is_some() || held_integer(pair.1).is_some() {
             return self.converted(
@@ -111,7 +124,8 @@ impl Lowering<'_, '_> {
         // The error of a writer given back, the writer dropped.
         if let (Type::Std(StdType::IntoInnerError, held), Type::Std(StdType::IoError, _)) = pair {
             let Some(writer) = held.first() else {
-                self.module.error(span, "rydshift: `IntoInnerError::into_error` of no writer");
+                self.module
+                    .error(span, "rydshift: `IntoInnerError::into_error` of no writer");
                 return None;
             };
             let glue = SwiftExpression::Metatype(self.module.drop_glue_type(writer, span)?);
@@ -258,4 +272,13 @@ fn cow_of(source: &Type, value: SwiftExpression) -> Option<(&'static str, SwiftE
         | Type::Projection { .. }
         | Type::Host(_) => None,
     }
+}
+
+/// Whether `target` is operating-system text or a path, or a box, a shared pointer or a `Cow` of
+/// one, which a `From` of the runtime's makes.
+fn makes_path_text(target: &Type) -> bool {
+    let text = |ty: &Type| matches!(ty, Type::Std(StdType::Path(path), _) if path.is_text());
+    text(target)
+        || matches!(target, Type::Std(StdType::Box | StdType::Rc | StdType::Cow, held)
+            if held.first().is_some_and(text))
 }

@@ -350,6 +350,10 @@ fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
             StdIterator::RepeatWith => (IterDebugRecord::RepeatWith, NONE),
             // The driver refuses its `Debug`, which writes the slice's address.
             StdIterator::Borrowing(Lender::ChunksMut) => return None,
+            // A path's iterators write what is left of the path: their namespace's own records.
+            StdIterator::PathComponents | StdIterator::PathIter | StdIterator::PathAncestors => {
+                return None;
+            }
         },
         Type::Unit
         | Type::Never

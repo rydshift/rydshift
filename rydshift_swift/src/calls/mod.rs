@@ -37,6 +37,7 @@ mod ops;
 mod option_parts;
 mod options;
 mod panic;
+mod paths;
 pub(crate) mod passed;
 mod ranges;
 mod reads;
@@ -223,6 +224,9 @@ impl<'ir> Lowering<'ir, '_> {
             }
             StdItem::Duration(function) => self.duration_call(function, arguments, span, out),
             StdItem::Net(function) => self.net_call(function, arguments, span, out),
+            StdItem::Path(function) => {
+                self.path_call(function, call, arguments, &expression.ty, span, out)
+            }
             StdItem::CollectionMethod(method) => {
                 self.collection_method(method, call, arguments, &expression.ty, span, out)
             }

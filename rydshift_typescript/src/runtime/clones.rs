@@ -65,6 +65,10 @@ pub enum CloneFunction {
     RepeatWith,
     Lowercase,
     Uppercase,
+    /// A path's components, its `Iter` and its `Ancestors`, each a record of its namespace.
+    PathComponents,
+    PathIter,
+    PathAncestors,
     /// A closure that holds values a clone copies.
     Remade,
     /// What holds nothing a clone copies.
@@ -92,6 +96,9 @@ impl CloneFunction {
             }
             Self::DecodeUtf16 => RuntimeValue::Char,
             Self::Lowercase => RuntimeValue::ToLowercase,
+            Self::PathComponents => RuntimeValue::PathComponents,
+            Self::PathIter => RuntimeValue::PathIter,
+            Self::PathAncestors => RuntimeValue::PathAncestors,
             Self::Uppercase => RuntimeValue::ToUppercase,
             Self::Remade | Self::Shared => RuntimeValue::Closure,
             Self::Array
@@ -136,7 +143,14 @@ impl CloneFunction {
 
     /// Whether the record is made by calling the function; a case mapping's is the value.
     pub const fn is_made(self) -> bool {
-        !matches!(self, Self::Lowercase | Self::Uppercase)
+        !matches!(
+            self,
+            Self::Lowercase
+                | Self::Uppercase
+                | Self::PathComponents
+                | Self::PathIter
+                | Self::PathAncestors
+        )
     }
 
     pub const fn as_str(self) -> &'static str {
@@ -195,7 +209,11 @@ impl CloneFunction {
             Self::ChunkBy => "cloneChunkBy",
             Self::OnceWith => "cloneOnceWith",
             Self::RepeatWith => "cloneRepeatWith",
-            Self::Lowercase | Self::Uppercase => "Clone",
+            Self::Lowercase
+            | Self::Uppercase
+            | Self::PathComponents
+            | Self::PathIter
+            | Self::PathAncestors => "Clone",
             Self::Remade => "cloneRemade",
             Self::Shared => "cloneShared",
         }

@@ -14,6 +14,7 @@ mod crossings;
 mod literals;
 pub(super) mod numeric;
 mod operands;
+mod path_conversions;
 mod places;
 pub(crate) mod properties;
 mod ranges;

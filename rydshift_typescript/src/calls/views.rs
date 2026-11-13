@@ -4,6 +4,8 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::iterator_type::StdIterator;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -36,7 +38,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `value`, a borrow of `proof`'s `Self`, viewed by the impl `proof` selects: one of the
     /// standard library's written out, the referent's impl through a reference that forwards to
     /// it, and any other through its record.
-    fn view_of(
+    pub(crate) fn view_of(
         &self,
         value: JsExpression<'a>,
         view: ViewTrait,
@@ -227,6 +229,10 @@ impl<'a> TsCodegen<'_, 'a> {
             (Type::Std(StdType::Cow, held), _) if !mutable && held.first() == Some(to) => {
                 return Some(self.cow_deref(bound, value, span));
             }
+            // Operating-system text and paths share their bytes; text is viewed as its UTF-8.
+            (_, Type::Std(StdType::Path(PathType::OsStr | PathType::Path), _)) if !mutable => {
+                return self.path_text_of(value, from);
+            }
             (Type::Std(StdType::String, _) | Type::Str, Type::Slice(element))
                 if !mutable && element.as_ref() == &Type::Int(IntType::U8) =>
             {
@@ -257,4 +263,66 @@ fn standard_view(proof: &Proof) -> bool {
                 .nested
                 .iter()
                 .any(|nested| nested.trait_ref.trait_id == proof.trait_ref.trait_id))
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// `value`, of `from`, viewed as an `OsStr` or a `Path`: text as its UTF-8 bytes, other text
+    /// and paths as the bytes they are, a path's iterator as what it has left, a component as
+    /// its text, and a `Cow` as what it dereferences to.
+    pub(crate) fn path_text_of(
+        &self,
+        value: JsExpression<'a>,
+        from: &Type,
+    ) -> Option<JsExpression<'a>> {
+        let call = |namespace: RuntimeValue, name: &str, value: JsExpression<'a>| {
+            self.js.call(self.runtime_member(namespace, name), [value])
+        };
+        match from {
+            Type::Str => Some(call(RuntimeValue::OsStr, "ofText", value)),
+            Type::Std(StdType::String, _) => {
+                let text = if self.holds_string_objects() {
+                    self.js.member(value, STRING_TEXT)
+                } else {
+                    value
+                };
+                Some(call(RuntimeValue::OsStr, "ofText", text))
+            }
+            Type::Std(StdType::Path(path), _) if path.is_text() => Some(value),
+            Type::Std(StdType::Path(PathType::Component), _) => {
+                Some(call(RuntimeValue::PathComponent, "asOsStr", value))
+            }
+            Type::Std(
+                StdType::Iterated(StdIterator::PathComponents | StdIterator::PathIter),
+                _,
+            ) => Some(call(RuntimeValue::PathComponents, "asPath", value)),
+            Type::Std(StdType::Box, held)
+                if matches!(held.first(), Some(Type::Std(StdType::Path(path), _)) if path.is_text()) =>
+            {
+                Some(value)
+            }
+            // Either variant of a `Cow` of text holds its bytes.
+            Type::Std(StdType::Cow, held)
+                if matches!(held.first(), Some(Type::Std(StdType::Path(path), _)) if path.is_text()) =>
+            {
+                Some(self.js.index(value, self.js.number(0.0)))
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(_, _)
+            | Type::Host(_) => None,
+        }
+    }
 }

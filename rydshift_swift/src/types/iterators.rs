@@ -99,6 +99,10 @@ impl SwiftCodegen<'_> {
                 | Type::Host(_) => None,
             },
             StdIterator::Cloned => one(Runtime::ClonedIter),
+            // A path's iterators are the runtime's classes, which say what is left of the path.
+            StdIterator::PathComponents => Some(Runtime::PathComponents.ty(Vec::new())),
+            StdIterator::PathIter => Some(Runtime::PathIter.ty(Vec::new())),
+            StdIterator::PathAncestors => Some(Runtime::PathAncestors.ty(Vec::new())),
             StdIterator::Copied => one(Runtime::CopiedIter),
             // Generic at the reader it holds.
             StdIterator::IoBytes => Some(Runtime::Reading(Reading::IoBytes).ty(vec![source()?])),

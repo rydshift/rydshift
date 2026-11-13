@@ -2,6 +2,7 @@
 //! items, or one that takes them in. Each method is generic over what it takes, so a record's is handed that, its
 //! record and its glue, as a method of the crate's is.
 
+mod paths;
 pub(super) mod records;
 mod types;
 

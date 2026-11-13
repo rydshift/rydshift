@@ -73,6 +73,10 @@ export const CloneBytes: Clone<OsBytes> = {
 
 export const DefaultBytes: Default<OsBytes> = { default: () => newOsString() };
 
+/** `Index<RangeFull>` and `IndexMut<RangeFull>` of an `OsString`: the text it owns, in place. */
+export const IndexOsString = { index: (bytes: OsBytes): OsBytes => bytes };
+export const IndexMutOsString = { indexMut: (bytes: OsBytes): OsBytes => bytes };
+
 export const FromStrBytes: FromStr<OsBytes, never> = { fromStr: (text) => ok(fromText(text)) };
 
 /** `fmt::Write for OsString`: each piece of text pushed; its `write_char` and `write_fmt` are the defaults. */
@@ -149,6 +153,7 @@ export const DebugPrefix: Debug<Prefix> = {
 		}
 	},
 };
+export const ClonePrefix: Clone<Prefix> = { clone: (prefix) => prefix };
 export const EqPrefix: PartialEq<Prefix> = { isEq: true, eq: (left, right) => comparePrefixes(left, right) === "Equal" };
 export const OrdPrefix: PartialOrd<Prefix> & Ord<Prefix> = { partialCmp: comparePrefixes, cmp: comparePrefixes };
 const PREFIX_DISCRIMINANTS: Readonly<Record<Prefix["tag"], number>> = { Verbatim: 0, VerbatimUNC: 1, VerbatimDisk: 2, DeviceNS: 3, UNC: 4, Disk: 5 };
@@ -175,6 +180,7 @@ export const DebugPrefixComponent: Debug<PrefixComponent> = {
 	fmt: (prefix, formatter) =>
 		finishDebugStruct(fieldDebugStruct(fieldDebugStruct(debugStruct(formatter, "PrefixComponent"), "raw", prefix.raw, DebugBytes), "parsed", prefix.parsed, DebugPrefix)),
 };
+export const ClonePrefixComponent: Clone<PrefixComponent> = { clone: (prefix) => prefix };
 export const EqPrefixComponent: PartialEq<PrefixComponent> = { isEq: true, eq: (left, right) => EqPrefix.eq(left.parsed, right.parsed) };
 export const OrdPrefixComponent: PartialOrd<PrefixComponent> & Ord<PrefixComponent> = {
 	partialCmp: (left, right) => comparePrefixes(left.parsed, right.parsed),

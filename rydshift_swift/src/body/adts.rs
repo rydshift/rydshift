@@ -1,7 +1,9 @@
 //! Values of structs and enums, of the crate's and of the standard library's (`standard.rs`):
 //! building them, reading their fields, and the patterns that take them apart.
 
+mod path_patterns;
 pub(super) mod standard;
+mod standard_names;
 
 use std::borrow::Cow;
 

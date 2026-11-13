@@ -64,6 +64,7 @@ export {
   tryReserveError,
   utf8Error,
 } from "../values.ts";
+export { normalizeError, osBuffer, osBytes, pathComponent, pathPrefix, prefixComponent, stripPrefixError } from "../paths.ts";
 export {
   bool,
   char,

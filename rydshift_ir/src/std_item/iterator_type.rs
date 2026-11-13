@@ -76,6 +76,10 @@ pub enum StdIterator {
     ChunkByMut,
     OnceWith,
     RepeatWith,
+    /// A path's `Components`, its `Iter` of each component's text, and its `Ancestors`.
+    PathComponents,
+    PathIter,
+    PathAncestors,
 }
 
 /// What a `drain` takes its elements out of.
@@ -262,6 +266,9 @@ impl StdIterator {
             "core::char::decode::DecodeUtf16" => Self::DecodeUtf16,
             "core::slice::ascii::EscapeAscii" => Self::EscapeAscii,
             "core::str::lossy::Utf8Chunks" => Self::Utf8Chunks,
+            "std::path::Components" => Self::PathComponents,
+            "std::path::Iter" => Self::PathIter,
+            "std::path::Ancestors" => Self::PathAncestors,
             "core::slice::iter::ChunkBy" => Self::ChunkBy,
             "core::slice::iter::ChunkByMut" => Self::ChunkByMut,
             "core::iter::sources::once_with::OnceWith" => Self::OnceWith,
@@ -326,7 +333,10 @@ impl StdIterator {
             | Self::ChunkBy
             | Self::ChunkByMut
             | Self::OnceWith
-            | Self::RepeatWith => NamedTypes::Item,
+            | Self::RepeatWith
+            | Self::PathComponents
+            | Self::PathIter
+            | Self::PathAncestors => NamedTypes::Item,
             Self::IoBytes | Self::IoLines | Self::IoSplit => NamedTypes::Held,
         }
     }
@@ -382,7 +392,10 @@ impl StdIterator {
             | Self::StrEscapeUnicode
             | Self::EscapeAscii
             | Self::Utf8Chunks
-            | Self::ChunkByMut => &[],
+            | Self::ChunkByMut
+            | Self::PathComponents
+            | Self::PathIter
+            | Self::PathAncestors => &[],
         }
     }
 }

@@ -128,6 +128,7 @@ impl Untranslated {
             | StdItem::Layout(_)
             | StdItem::Mem(_)
             | StdItem::Net(_)
+            | StdItem::Path(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
             | StdItem::Ops(_)
@@ -213,6 +214,7 @@ impl Untranslated {
             | StdType::Ipv4Addr
             | StdType::Ipv6Addr
             | StdType::Ipv6MulticastScope
+            | StdType::Path(_)
             | StdType::SocketAddr
             | StdType::SocketAddrV4
             | StdType::SocketAddrV6

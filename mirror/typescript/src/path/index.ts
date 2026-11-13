@@ -1,4 +1,11 @@
-import type { Ancestors as AncestorsObject, Component as ComponentValue, Components as ComponentsObject, PathIter as PathIterObject } from "./components.ts";
+import type {
+	Ancestors as AncestorsObject,
+	Component as ComponentValue,
+	Components as ComponentsObject,
+	PathIter as PathIterObject,
+	Prefix,
+	PrefixComponent,
+} from "./components.ts";
 import type { OsBytes } from "./os-str.ts";
 import type { NormalizeError as NormalizeErrorObject, StripPrefixError as StripPrefixErrorObject } from "./path.ts";
 export * as OsStr from "./namespaces/os-str.ts";
@@ -17,3 +24,7 @@ export * as StripPrefixError from "./namespaces/strip-prefix-error.ts";
 export type StripPrefixError = StripPrefixErrorObject;
 export * as NormalizeError from "./namespaces/normalize-error.ts";
 export type NormalizeError = NormalizeErrorObject;
+export * as PathPrefix from "./namespaces/path-prefix.ts";
+export type PathPrefix = Prefix;
+export * as PathPrefixComponent from "./namespaces/path-prefix-component.ts";
+export type PathPrefixComponent = PrefixComponent;

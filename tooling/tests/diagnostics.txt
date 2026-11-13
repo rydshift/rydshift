@@ -235,7 +235,13 @@ internal: rydshift: a scope's drops were lost while it was lowered
 internal: rydshift: an operand owned before it was held
 internal: rydshift: a source of iterators that yields nothing
 internal: rydshift: a struct with no variant
-internal: rydshift: a tagged variant without its value
+internal: rydshift: a tagged variant without its values
+internal: rydshift: a path function without what it views
+internal: rydshift: a path function without the `AsRef` it views its operand by
+internal: rydshift: a path function without its text
+internal: rydshift: is_separator without a `char`
+internal: rydshift: a buffer of text made of a borrow without the `AsRef` it views it by
+internal: rydshift: a path's `Extend` without the `AsRef` it views each item by
 internal: rydshift: RangeFrom without a start value
 internal: rydshift: RangeFrom without an argument type
 internal: rydshift: Result without both payload types

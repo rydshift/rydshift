@@ -235,7 +235,8 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::TryReserveError
                     | StdType::AccessError
                     | StdType::PanicHookInfo
-                    | StdType::PanicLocation => 0,
+                    | StdType::PanicLocation
+                    | StdType::Path(_) => 0,
                 };
                 let mut arguments: Vec<_> = args
                     .types()

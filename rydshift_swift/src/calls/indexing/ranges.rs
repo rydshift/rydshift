@@ -65,7 +65,18 @@ impl<'ir> End<'ir> {
                 | TaggedVariant::SocketV6
                 | TaggedVariant::SeekStart
                 | TaggedVariant::SeekEnd
-                | TaggedVariant::SeekCurrent,
+                | TaggedVariant::SeekCurrent
+                | TaggedVariant::ComponentPrefix
+                | TaggedVariant::ComponentRootDir
+                | TaggedVariant::ComponentCurDir
+                | TaggedVariant::ComponentParentDir
+                | TaggedVariant::ComponentNormal
+                | TaggedVariant::PrefixVerbatim
+                | TaggedVariant::PrefixVerbatimUnc
+                | TaggedVariant::PrefixVerbatimDisk
+                | TaggedVariant::PrefixDeviceNs
+                | TaggedVariant::PrefixUnc
+                | TaggedVariant::PrefixDisk,
                 _,
             ) => None,
         }

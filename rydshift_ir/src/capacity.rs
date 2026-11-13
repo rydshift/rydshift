@@ -1,5 +1,5 @@
 //! Whether a program can read a `String`'s capacity: through `String::capacity`, or through the
-//! capacity of the byte vector a string hands its buffer to. A back end that cannot carry a
+//! capacity of the byte vector, or the `OsString` or `PathBuf`, a string hands its buffer to. A back end that cannot carry a
 //! string's capacity at no cost carries it only for a program that can.
 
 use crate::Module;
@@ -8,6 +8,7 @@ use crate::expression::{Expression, ExpressionKind};
 use crate::std_item::collection::CollectionKind;
 use crate::std_item::collection_method::CollectionOperation;
 use crate::std_item::library::LibraryFunction;
+use crate::std_item::path::PathFunction;
 use crate::std_item::string::StringFunction;
 use crate::std_item::vec::VecFunction;
 use crate::std_item::{StdItem, StdTrait, StdType};
@@ -81,6 +82,9 @@ impl CapacityReads {
             CallItem::Std(StdItem::Library(LibraryFunction::StringIntoBytes)) => {
                 self.string_buffer = true;
             }
+            CallItem::Std(StdItem::Path(
+                PathFunction::OsStringCapacity | PathFunction::PathBufCapacity,
+            )) => self.buffers = true,
             CallItem::Std(StdItem::Vec(VecFunction::Capacity)) => {
                 self.buffers |= arguments.first().is_some_and(|buffer| of_bytes(&buffer.ty));
             }
@@ -102,7 +106,7 @@ impl CapacityReads {
             ) && arguments
                 .first()
                 .is_some_and(|argument| owned_string(&argument.ty))
-                && matches!(expression.ty, Type::Std(StdType::Vec, _)) =>
+                && takes_buffer(&expression.ty) =>
             {
                 self.string_buffer = true;
             }
@@ -130,17 +134,22 @@ fn owned_string(ty: &Type) -> bool {
     matches!(ty, Type::Std(StdType::String, _))
 }
 
-/// Whether `proof`, or a proof it holds, converts a `String` into a vector, which keeps its
-/// buffer.
+/// Whether `ty` takes a string's buffer as its own: a vector, an `OsString` or a `PathBuf`.
+fn takes_buffer(ty: &Type) -> bool {
+    matches!(ty, Type::Std(StdType::Vec, _))
+        || matches!(ty, Type::Std(StdType::Path(path), _) if path.owns())
+}
+
+/// Whether `proof`, or a proof it holds, converts a `String` into a vector, an `OsString` or a
+/// `PathBuf`, which keeps its buffer.
 fn hands_string_buffer(proof: &Proof) -> bool {
     let trait_ref = &proof.trait_ref;
-    let vector = |ty: &Type| matches!(ty, Type::Std(StdType::Vec, _));
     let converts = (trait_ref.trait_id == TraitId::Std(StdTrait::From)
-        && vector(&trait_ref.self_ty)
+        && takes_buffer(&trait_ref.self_ty)
         && trait_ref.arguments.first().is_some_and(owned_string))
         || (trait_ref.trait_id == TraitId::Std(StdTrait::Into)
             && owned_string(&trait_ref.self_ty)
-            && trait_ref.arguments.first().is_some_and(vector));
+            && trait_ref.arguments.first().is_some_and(takes_buffer));
     converts
         || proof.nested.iter().any(hands_string_buffer)
         || proof.supertraits.iter().any(hands_string_buffer)

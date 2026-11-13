@@ -293,15 +293,3 @@ export function normalizeLexically(path: readonly number[]): Result<OsBytes, Nor
 	}
 	return ok(lexical);
 }
-
-/** `PathBuf::from_iter` and `extend`: each pushed in turn. */
-export function extendPaths(buffer: OsBytes, paths: Iterable<readonly number[]>): undefined {
-	for (const path of paths) pushPath(buffer, path);
-	return undefined;
-}
-
-export function fromPaths(paths: Iterable<readonly number[]>): OsBytes {
-	const buffer = newOsString();
-	extendPaths(buffer, paths);
-	return buffer;
-}

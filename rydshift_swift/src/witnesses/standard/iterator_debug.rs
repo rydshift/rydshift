@@ -320,6 +320,9 @@ impl SwiftCodegen<'_> {
             | StdIterator::ChunkByMut
             | StdIterator::OnceWith
             | StdIterator::RepeatWith
+            | StdIterator::PathComponents
+            | StdIterator::PathIter
+            | StdIterator::PathAncestors
             | StdIterator::HashDrain
             | StdIterator::BTreeSetRange
             | StdIterator::StrPieces

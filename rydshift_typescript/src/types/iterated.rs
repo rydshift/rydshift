@@ -112,6 +112,9 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::EncodeUtf16 => (RuntimeType::EncodeUtf16, Vec::new()),
             StdIterator::DecodeUtf16 => (RuntimeType::DecodeUtf16, Vec::new()),
             StdIterator::Utf8Chunks => (RuntimeType::Utf8Chunks, Vec::new()),
+            StdIterator::PathComponents => (RuntimeType::PathComponents, Vec::new()),
+            StdIterator::PathIter => (RuntimeType::PathIter, Vec::new()),
+            StdIterator::PathAncestors => (RuntimeType::PathAncestors, Vec::new()),
             StdIterator::OnceWith => (RuntimeType::OnceWith, vec![item]),
             StdIterator::RepeatWith => (RuntimeType::RepeatWith, vec![item]),
             StdIterator::StrPieces
