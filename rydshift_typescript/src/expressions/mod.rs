@@ -16,6 +16,7 @@ pub(super) mod numeric;
 mod operands;
 mod path_conversions;
 mod places;
+mod program_callables;
 pub(crate) mod properties;
 mod ranges;
 mod trait_calls;

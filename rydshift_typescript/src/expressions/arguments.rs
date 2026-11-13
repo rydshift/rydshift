@@ -43,6 +43,9 @@ impl<'a> TsCodegen<'_, 'a> {
             } if callable && self.reference_is_boxed(pointee) => {
                 self.js.member(value, ReferenceField::Value.as_str())
             }
+            // A value of a type of the program's that implements a function trait is the
+            // function generic code takes.
+            ty if callable => self.program_callable(value, ty, call, span),
             _ => value,
         };
         if !matches!(

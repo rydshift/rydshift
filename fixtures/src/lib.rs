@@ -20,7 +20,9 @@
     stmt_expr_attributes,
     binary_heap_peek_mut_refresh,
     try_trait_v2,
-    transmutability
+    transmutability,
+    fn_traits,
+    unboxed_closures
 )]
 #![expect(
     internal_features,
@@ -35,6 +37,7 @@
 pub mod console_test;
 pub mod constructor_fix_test;
 pub mod mathematical_operations;
+pub mod program_callables;
 pub mod simple_examples;
 pub mod static_vs_instance_methods;
 
