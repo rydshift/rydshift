@@ -1,0 +1,20 @@
+// The `Env` namespace: the functions of `std::env` generated code calls.
+export {
+	args,
+	argsOs,
+	currentDir,
+	currentExe,
+	homeDir,
+	joinPaths,
+	PLAIN_STRINGS,
+	removeVariable,
+	setCurrentDir,
+	setVariable,
+	splitPaths,
+	STRING_OBJECTS,
+	tempDir,
+	variable,
+	variableOs,
+	vars,
+	varsOs,
+} from "../env.ts";

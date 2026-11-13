@@ -65,6 +65,7 @@ export {
   utf8Error,
 } from "../values.ts";
 export { normalizeError, osBuffer, osBytes, pathComponent, pathPrefix, prefixComponent, stripPrefixError } from "../paths.ts";
+export { joinPathsError, varError } from "../env.ts";
 export {
   bool,
   char,

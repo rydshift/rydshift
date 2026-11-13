@@ -286,6 +286,9 @@ export {
 	NormalizeError, OsStr, Path, PathAncestors, PathComponent, PathComponents, PathIter, PathPrefix, PathPrefixComponent,
 	StripPrefixError,
 } from "./path/index.ts";
+export {
+	Env, EnvArgs, EnvArgsOs, EnvVars, EnvVarsOs, JoinPathsError, SplitPaths, VarError,
+} from "./env/index.ts";
 export { Island } from "./island/index.ts";
 export type { Handle } from "./island/index.ts";
 export { Layouts, TryFromSliceError } from "./slice/index.ts";
