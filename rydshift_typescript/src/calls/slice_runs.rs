@@ -1,6 +1,6 @@
 //! The functions of a slice that cut it into runs (`SliceRunsFunction`), each a function of the
 //! runtime's `Vec` namespace handed the slice and what the call hands, and a chunk as an array
-//! the length of the array the call's result holds.
+//! of the length the IR names for it.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::expression::Expression;
@@ -32,8 +32,11 @@ impl<'a> TsCodegen<'_, 'a> {
             | RunsShape::SizedMut
             | RunsShape::Predicate
             | RunsShape::PredicateMut => {}
-            RunsShape::Chunk => {
-                let Some(length) = output.held_array_length() else {
+            RunsShape::Chunk | RunsShape::ChunkMut => {
+                let receiver = arguments.first().map(|receiver| &receiver.ty);
+                let Some(length) =
+                    receiver.and_then(|receiver| function.array_length(output, receiver))
+                else {
                     return self.rejected(
                         span,
                         "rydshift: a chunk of a slice as an array, of a result that holds no array",

@@ -339,6 +339,12 @@ A mutable slice is a view of its source; a mutable reference to that reference i
 not the slice view itself. `chunks_mut` and `chunks_exact_mut` return disjoint views that write
 through it, with the exact form omitting the trailing short window. A shared reborrow of a
 mutable slice and an unsized slice used as a generic argument preserve that view representation.
+A `&mut [T; N]` that part of a slice lends is an array whose element reads and writes reach the
+slice (`vec/array-view.ts`'s `arrayProxy`). This covers `first_chunk_mut` and its kin,
+`as_mut_array` and `TryFrom<&mut [T]>`. A `&mut [T; N]` of a whole array is that array itself.
+`as_chunks_mut` lends a slice of such arrays, and writing an array into it writes its elements.
+`as_flattened_mut` lends the arrays' elements through the same view (`vec/array-chunks.ts`).
+`TryFrom<Rc<[T]>>` of `Rc<[T; N]>` hands back the same `Rc`.
 A `&mut` of a shared reference, of a mutable one to a slice or an array, or of a function is a
 reference object (`boxed_mutable_reference`): writing through it makes the reference view another
 place, and leaves what it viewed as it was. Calling the function reads it from that reference.

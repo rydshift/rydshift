@@ -37,7 +37,12 @@ object (and a type may hold itself through a box, which a Swift value cannot) an
 a one-field tuple is `Tuple1`, whose standard witnesses include its field's `Default`;
 a `&mut` of one is the object; `Memory.functionAddress` exposes the stable address word used by
 a function-pointer-to-integer cast; `MutSlice` keeps a vector, array place, or boxed slice as its
-storage, writing mutations of boxed elements back to that box; a vector's `IndexMutObject`
+storage, writing mutations of boxed elements back to that box. Its windows lend a `&mut [T; N]`
+as a `MutRef` of their elements (`first_chunk_mut` and its kin, `as_mut_array`), and lend
+`as_chunks_mut`'s arrays and `as_flattened_mut`'s elements as a `MutSlice` read and written
+through the window (`slice/SliceArrays.swift`). `Rc<[T; N]>` made by `TryFrom<Rc<[T]>>` is a new
+allocation of the array that shares the slice's counts, so either pointer type upgrades, counts
+and drops the other's (`convert/ArrayConversions.swift`); a vector's `IndexMutObject`
 witness returns a runtime-object element itself after checking the index, while
 `IndexMutPosition` returns a mutable scalar place (`ops/Index.swift`); a box's `ContentsMut`
 witness lends its scalar contents as a mutable place and `ContentsMutHeld` lends runtime-object

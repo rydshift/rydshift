@@ -56,6 +56,7 @@ pub(crate) enum Conversion {
     ArrayOfVec,
     BoxArrayOfVec,
     BoxArrayOfBoxSlice,
+    RcArrayOfRcSlice,
 }
 
 impl Conversion {
@@ -112,6 +113,7 @@ impl Conversion {
             Conversion::ArrayOfVec => "ArrayOfVec",
             Conversion::BoxArrayOfVec => "BoxArrayOfVec",
             Conversion::BoxArrayOfBoxSlice => "BoxArrayOfBoxSlice",
+            Conversion::RcArrayOfRcSlice => "RcArrayOfRcSlice",
         }
     }
 }

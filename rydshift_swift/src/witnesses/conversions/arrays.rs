@@ -1,5 +1,6 @@
-//! The witnesses of the standard library's `TryFrom` impls that make an array, a borrow of one or
-//! a boxed one of a slice, a vector or a boxed slice, each handed the array's length as a const.
+//! The witnesses of the standard library's `TryFrom` impls that make an array, a borrow of one, a
+//! boxed one or an `Rc` of one of a slice, a vector, a boxed slice or an `Rc` of a slice, each
+//! handed the array's length as a const.
 
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::expression::Literal;
@@ -95,6 +96,20 @@ impl SwiftCodegen<'_> {
             return witness(
                 Conversion::ArrayOfSlice,
                 vec![reader(false, element), self.length_kind(length, span)],
+            );
+        }
+        // An `Rc` of an array, of an `Rc` of a slice: the same allocation's counts.
+        if let Type::Std(StdType::Rc, held) = target
+            && let Some(Type::Array { element, length }) = held.first()
+            && matches!(source, Type::Std(StdType::Rc, shared) if matches!(shared.first(), Some(Type::Slice(part)) if **part == **element))
+        {
+            return witness(
+                Conversion::RcArrayOfRcSlice,
+                vec![
+                    swift(element),
+                    self.length_kind(length, span),
+                    self.drop_glue_type(source, span),
+                ],
             );
         }
         // A boxed array, of a vector or a boxed slice.

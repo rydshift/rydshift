@@ -1,5 +1,6 @@
-//! The standard library's `TryFrom` impls that make an array, a borrow of one or a boxed one of
-//! a slice, a vector or a boxed slice, each of exactly the array's length.
+//! The standard library's `TryFrom` impls that make an array, a borrow of one, a boxed one or an
+//! `Rc` of one of a slice, a vector, a boxed slice or an `Rc` of a slice, each of exactly the
+//! array's length.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::std_item::StdType;
@@ -49,15 +50,25 @@ fn array_conversion<'ty>(from: &Type, to: &'ty Type) -> Option<(VecMethod, &'ty 
             return Some((VecMethod::ArrayOfOwned, length));
         }
     }
-    if let Type::Reference {
-        mutable: false,
-        pointee,
-    } = to
+    // A borrow of an array is of a borrow of a slice that is mutable where it is.
+    if let Type::Reference { mutable, pointee } = to
         && let Type::Array { element, length } = pointee.as_ref()
         && slice_of(element)
-        && matches!(from, Type::Reference { mutable: false, .. })
+        && matches!(from, Type::Reference { mutable: lent, .. } if lent == mutable)
     {
-        return Some((VecMethod::ArrayRefOfSlice, length));
+        let method = if *mutable {
+            VecMethod::ArrayMutOfSlice
+        } else {
+            VecMethod::ArrayRefOfSlice
+        };
+        return Some((method, length));
+    }
+    // An `Rc` of an array is the `Rc` of the slice, the same allocation.
+    if let Type::Std(StdType::Rc, held) = to
+        && let Some(Type::Array { element, length }) = held.first()
+        && matches!(from, Type::Std(StdType::Rc, shared) if matches!(shared.first(), Some(Type::Slice(part)) if **part == **element))
+    {
+        return Some((VecMethod::RcArrayOfSlice, length));
     }
     // A box is the value it holds.
     if let Type::Std(StdType::Box, held) = to

@@ -120,6 +120,10 @@ pub enum VecMethod {
     ArrayRefOfSlice,
     /// `TryFrom` of an array, or a boxed one, of a vector or a boxed slice.
     ArrayOfOwned,
+    /// `TryFrom<&mut [T]>` of a mutable borrow of an array.
+    ArrayMutOfSlice,
+    /// `TryFrom<Rc<[T]>>` of an `Rc` of an array, the same allocation.
+    RcArrayOfSlice,
 }
 
 impl VecMethod {
@@ -233,6 +237,8 @@ impl VecMethod {
             Self::FromStringBytes => "fromStringBytes",
             Self::ArrayOfSlice => "arrayOfSlice",
             Self::ArrayRefOfSlice => "arrayRefOfSlice",
+            Self::ArrayMutOfSlice => "arrayMutOfSlice",
+            Self::RcArrayOfSlice => "rcArrayOfSlice",
             Self::ArrayOfOwned => "arrayOfOwned",
         }
     }

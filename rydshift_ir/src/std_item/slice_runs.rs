@@ -1,6 +1,10 @@
 //! The functions of a slice that cut it into runs: of a size counted from its end, between the
-//! elements a predicate matches, where a predicate joins neighbours, and its first or last elements as an array of the length the
-//! call's result names. Each run is a window of the slice, shared or changed in place.
+//! elements a predicate matches, where a predicate joins neighbours, its first or last elements
+//! as an array of the length the call's result names, all of it as arrays of that length, and a
+//! slice of arrays as the elements they hold. Each run is a window of the slice, shared or
+//! changed in place.
+
+use crate::types::{ArrayLength, Type};
 
 parsed_items! {
     #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
@@ -33,6 +37,21 @@ parsed_items! {
         SplitFirstChunk = "core::slice::slice::split_first_chunk",
         SplitLastChunk = "core::slice::slice::split_last_chunk",
         AsArray = "core::slice::slice::as_array",
+        /// The same of a mutable slice, each array lent as a window of it.
+        FirstChunkMut = "core::slice::slice::first_chunk_mut",
+        LastChunkMut = "core::slice::slice::last_chunk_mut",
+        SplitFirstChunkMut = "core::slice::slice::split_first_chunk_mut",
+        SplitLastChunkMut = "core::slice::slice::split_last_chunk_mut",
+        AsMutArray = "core::slice::slice::as_mut_array",
+        /// The slice as arrays of `N`, counted from its start or its end, and what is left over;
+        /// an `N` of zero panics at the caller.
+        AsChunks = "core::slice::slice::as_chunks",
+        AsRchunks = "core::slice::slice::as_rchunks",
+        AsChunksMut = "core::slice::slice::as_chunks_mut",
+        AsRchunksMut = "core::slice::slice::as_rchunks_mut",
+        /// A slice of arrays as the elements they hold, in order.
+        AsFlattened = "core::slice::slice::as_flattened",
+        AsFlattenedMut = "core::slice::slice::as_flattened_mut",
     }
 }
 
@@ -61,6 +80,17 @@ impl SliceRunsFunction {
             Self::SplitFirstChunk => "splitFirstChunk",
             Self::SplitLastChunk => "splitLastChunk",
             Self::AsArray => "asArray",
+            Self::FirstChunkMut => "firstChunkMut",
+            Self::LastChunkMut => "lastChunkMut",
+            Self::SplitFirstChunkMut => "splitFirstChunkMut",
+            Self::SplitLastChunkMut => "splitLastChunkMut",
+            Self::AsMutArray => "asMutArray",
+            Self::AsChunks => "asChunks",
+            Self::AsRchunks => "asRchunks",
+            Self::AsChunksMut => "asChunksMut",
+            Self::AsRchunksMut => "asRchunksMut",
+            Self::AsFlattened => "asFlattened",
+            Self::AsFlattenedMut => "asFlattenedMut",
         }
     }
 
@@ -85,7 +115,85 @@ impl SliceRunsFunction {
             | Self::LastChunk
             | Self::SplitFirstChunk
             | Self::SplitLastChunk
-            | Self::AsArray => RunsShape::Chunk,
+            | Self::AsArray
+            | Self::AsChunks
+            | Self::AsRchunks
+            | Self::AsFlattened => RunsShape::Chunk,
+            Self::FirstChunkMut
+            | Self::LastChunkMut
+            | Self::SplitFirstChunkMut
+            | Self::SplitLastChunkMut
+            | Self::AsMutArray
+            | Self::AsChunksMut
+            | Self::AsRchunksMut
+            | Self::AsFlattenedMut => RunsShape::ChunkMut,
+        }
+    }
+
+    /// Whether it checks the length of the arrays it cuts the slice into, which panics where it is
+    /// zero.
+    pub const fn checks_length(self) -> bool {
+        matches!(
+            self,
+            Self::AsChunks | Self::AsRchunks | Self::AsChunksMut | Self::AsRchunksMut
+        )
+    }
+
+    /// The length of the arrays a call of a `Chunk` or `ChunkMut` shape makes or reads, of its
+    /// result `output` and the slice `receiver` it is called on: the array its result holds,
+    /// each array of the slice of them it gives, or each array of the slice of them it reads.
+    pub fn array_length<'ty>(
+        self,
+        output: &'ty Type,
+        receiver: &'ty Type,
+    ) -> Option<&'ty ArrayLength> {
+        // The arrays of a slice of them, which a result's tuple holds at `part`.
+        let arrays_of = |ty: &'ty Type| {
+            if let Type::Slice(element) = ty.peel_references()
+                && let Type::Array { length, .. } = element.as_ref()
+            {
+                Some(length)
+            } else {
+                None
+            }
+        };
+        let part = |position: usize| {
+            if let Type::Tuple(parts) = output {
+                parts.get(position).and_then(arrays_of)
+            } else {
+                None
+            }
+        };
+        match self {
+            Self::AsChunks | Self::AsChunksMut => part(0),
+            Self::AsRchunks | Self::AsRchunksMut => part(1),
+            Self::AsFlattened | Self::AsFlattenedMut => arrays_of(receiver),
+            Self::FirstChunk
+            | Self::LastChunk
+            | Self::SplitFirstChunk
+            | Self::SplitLastChunk
+            | Self::AsArray
+            | Self::FirstChunkMut
+            | Self::LastChunkMut
+            | Self::SplitFirstChunkMut
+            | Self::SplitLastChunkMut
+            | Self::AsMutArray => output.held_array_length(),
+            Self::Rchunks
+            | Self::RchunksExact
+            | Self::RchunksMut
+            | Self::RchunksExactMut
+            | Self::Split
+            | Self::SplitMut
+            | Self::Rsplit
+            | Self::RsplitMut
+            | Self::Splitn
+            | Self::SplitnMut
+            | Self::Rsplitn
+            | Self::RsplitnMut
+            | Self::SplitInclusive
+            | Self::SplitInclusiveMut
+            | Self::ChunkBy
+            | Self::ChunkByMut => None,
         }
     }
 }
@@ -101,6 +209,8 @@ pub enum RunsShape {
     Predicate,
     /// A predicate, of a mutable slice.
     PredicateMut,
-    /// The length of the array its result holds.
+    /// The length of the arrays it makes or reads, of a shared slice.
     Chunk,
+    /// The length of the arrays it lends, of a mutable slice.
+    ChunkMut,
 }

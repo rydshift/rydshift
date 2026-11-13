@@ -1,6 +1,6 @@
 //! The library's functions that cut a slice into runs: by a size counted from its end, between
-//! the elements a predicate matches, and its first or last elements as an array of the length
-//! the call's result names. A shared slice's are statics of `Slices`; a mutable one's, methods of
+//! the elements a predicate matches, its first or last elements as an array of the length the
+//! call's result names, all of it as such arrays, and a slice of arrays as what they hold. A shared slice's are statics of `Slices`; a mutable one's, methods of
 //! the runtime's `MutSlice`.
 
 use rydshift_ir::expression::Expression;
@@ -77,8 +77,11 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 Some(receiver.member(name).call(values.collect()))
             }
-            RunsShape::Chunk => {
-                let Some(length) = output.held_array_length() else {
+            RunsShape::Chunk | RunsShape::ChunkMut => {
+                let receiver = arguments.first().map(|receiver| &receiver.ty);
+                let Some(length) =
+                    receiver.and_then(|receiver| function.array_length(output, receiver))
+                else {
                     self.module.error(
                         span,
                         "rydshift: a chunk of a slice as an array, of a result that holds no array",
@@ -86,7 +89,23 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 values.push(self.array_length_value(length, span, out)?);
-                Some(slices(self)?.member(name).call(values))
+                let called = if function.shape() == RunsShape::Chunk {
+                    slices(self)?.member(name).call(values)
+                } else {
+                    let mut values = values.into_iter();
+                    let Some(receiver) = values.next() else {
+                        self.module
+                            .error(span, "rydshift: a chunk of a slice without the slice");
+                        return None;
+                    };
+                    receiver.member(name).call(values.collect())
+                };
+                // Arrays of a length of zero panic at the caller.
+                Some(if function.checks_length() {
+                    called.tried()
+                } else {
+                    called
+                })
             }
         }
     }
