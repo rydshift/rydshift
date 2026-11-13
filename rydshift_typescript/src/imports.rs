@@ -18,10 +18,21 @@ use super::runtime::process::ProcessMethod;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue};
 use super::std_locations::has_std_locations;
 
+/// The entry of the runtime's package a worker's module imports before anything else, which
+/// holds the messages that reach the worker before the program listens for them.
+const HELD_ENTRY: &str = "held";
+
 impl<'a> TsCodegen<'_, 'a> {
     /// What the module imports the runtime by.
     fn runtime_module(&self) -> &str {
         self.program.runtime.as_deref().unwrap_or(RUNTIME_MODULE)
+    }
+
+    /// A worker's module's first import: the runtime's entry that holds the messages a later
+    /// import's await would otherwise let reach no listener.
+    pub(super) fn held_import(&self) -> Statement<'a> {
+        self.js
+            .import_for_effect(&format!("{}/{HELD_ENTRY}", self.runtime_module()))
     }
 
     /// The module's imports: the runtime's values and types, other modules, then the crate's

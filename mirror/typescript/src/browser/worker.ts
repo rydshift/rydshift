@@ -5,6 +5,7 @@ import { panic } from "../lang/panic.ts";
 import { finish, Reader, type Wire, Writer, written } from "../island/wire.ts";
 import { entry } from "./boundary.ts";
 import { isInstance } from "./exceptions.ts";
+import { releaseHeld } from "./held.ts";
 import type { DedicatedWorkerGlobalScope, MessageEvent, Worker } from "./globals.ts";
 import { host } from "./host.js";
 
@@ -86,12 +87,13 @@ export function spawnWorker<In, Out>(run: object, sending: Wire<In>, receiving: 
 
 /**
  * What a worker's module runs: `run` handed the worker's side, as an entry into the program,
- * in a dedicated worker's global scope.
+ * in a dedicated worker's global scope, then the messages that came before it listened.
  */
 export function serveWorker<In, Out>(run: (scope: WorkerScope<In, Out>) => undefined, receiving: Wire<In>, sending: Wire<Out>): undefined {
 	if (!isInstance(host, "DedicatedWorkerGlobalScope")) return panic("a worker's module runs in a dedicated worker");
 	const global = host;
 	entry(() => run(new WorkerScope(global, sending, receiving)));
+	releaseHeld();
 }
 
 /** Posts a copy of `message`, as its bytes, from one side to the other. */

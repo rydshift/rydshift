@@ -66,7 +66,10 @@ function value of the type a worker is spawned with, however it got there: each 
 becomes one, in any crate of the program, writes the function's worker module beside its module
 (`<module>.worker.<function>.ts`, `host/worker.rs`) and registers a literal `new Worker(new
 URL(..), { type: "module" })` for the value, which bundlers find workers by, and a spawn makes
-the worker the value was registered with.
+the worker the value was registered with. A worker module's first import is the runtime's
+`held` entry: a message dispatched while a later import awaits, as an island loads, would reach
+no listener, so the worker holds each until its function has run and added its own, then
+dispatches them again in order.
 Both sides are runtime handles, so identity, construction and port access pass those handles
 directly and require no generated declaration for their Rust marker types.
 A message is a copy of its value, read back on the other side as the value it was written from,

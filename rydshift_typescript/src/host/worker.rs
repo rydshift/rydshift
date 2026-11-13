@@ -371,7 +371,8 @@ impl<'a> TsCodegen<'_, 'a> {
             ],
         );
         // Imports are known only once what the module runs has named everything it uses.
-        let mut statements: Vec<Statement<'a>> = self.import_statements();
+        let mut statements: Vec<Statement<'a>> = vec![self.held_import()];
+        statements.extend(self.import_statements());
         statements.extend(made);
         statements.push(js.expr_stmt(serve));
         Some((

@@ -5,7 +5,8 @@
 	"license": "ISC",
 	"type": "module",
 	"sideEffects": [
-		"./dist/io/io.js"
+		"./dist/io/io.js",
+		"./dist/browser/held.js"
 	],
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
@@ -17,6 +18,10 @@
 		"./kernels": {
 			"types": "./dist/kernels/index.d.ts",
 			"import": "./dist/kernels/index.js"
+		},
+		"./held": {
+			"types": "./dist/browser/held.d.ts",
+			"import": "./dist/browser/held.js"
 		}
 	},
 	"files": [
