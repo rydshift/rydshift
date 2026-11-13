@@ -163,6 +163,17 @@ impl SwiftCodegen<'_> {
         output: &Type,
         span: SpanId,
     ) -> Option<SwiftType> {
+        Some(Runtime::Owning.ty(self.located_parts(params, output, span)?))
+    }
+
+    /// What the runtime's `Owning` of such a function, and its glue, are generic at: `params`,
+    /// the two locations, then `output`.
+    pub(super) fn located_parts(
+        &self,
+        params: &[Type],
+        output: &Type,
+        span: SpanId,
+    ) -> Option<Vec<SwiftType>> {
         let mut parts = Vec::new();
         for param in params {
             parts.push(self.swift_type(param, Some(span))?);
@@ -170,7 +181,7 @@ impl SwiftCodegen<'_> {
         parts.push(Runtime::Location.ty(Vec::new()));
         parts.push(Runtime::Location.ty(Vec::new()));
         parts.push(self.swift_type(output, Some(span))?);
-        Some(Runtime::Owning.ty(parts))
+        Some(parts)
     }
 }
 

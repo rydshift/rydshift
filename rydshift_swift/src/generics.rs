@@ -17,7 +17,7 @@ use rydshift_ir::host::HostProtocol;
 use rydshift_ir::host::swift::SwiftPath;
 use rydshift_ir::host::swift::conformance::{BuilderTypes, ConformanceKind};
 use rydshift_ir::item::Trait;
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
@@ -449,9 +449,49 @@ impl SwiftCodegen<'_> {
                 }
                 continue;
             }
-            glues.push(Expression::Metatype(self.drop_glue_type(argument, span)?));
+            let glue = match self.asserted_glue(param, bounds.clone(), argument, span) {
+                Some(asserted) => asserted?,
+                None => self.drop_glue_type(argument, span)?,
+            };
+            glues.push(Expression::Metatype(glue));
         }
         Some(glues)
+    }
+
+    /// The glue of `argument` handed to `param`, where `param` is bound by `Deref` or `DerefMut`
+    /// and `argument` is an `AssertUnwindSafe` of a callable that tracks no caller: generic code
+    /// holds it as the `Owning` it calls with the locations a call reports (`crossed`), which
+    /// drops what it owns itself. `None` for any other.
+    fn asserted_glue<'bound>(
+        &self,
+        param: &GenericParam,
+        mut bounds: impl Iterator<Item = &'bound TraitRef>,
+        argument: &Type,
+        span: SpanId,
+    ) -> Option<Option<SwiftType>> {
+        let Type::Std(StdType::AssertUnwindSafe, held) = argument else {
+            return None;
+        };
+        let function = held
+            .first()
+            .filter(|function| matches!(function, Type::Function { .. }) && !crossed::tracks(function))?;
+        let asserted = bounds.any(|bound| {
+            bound.self_ty == Type::Parameter(param.id.clone())
+                && matches!(
+                    bound.trait_id,
+                    TraitId::Std(StdTrait::Deref | StdTrait::DerefMut)
+                )
+        });
+        if !asserted {
+            return None;
+        }
+        let (params, output) = self.called_signature(function)?;
+        let parts = self.located_parts(&params, &output, span);
+        Some(if self.glue(argument) == Glue::Nothing {
+            parts.map(|parts| Runtime::NoGlue.ty(vec![Runtime::Owning.ty(parts)]))
+        } else {
+            parts.map(|parts| Runtime::OwningGlue.ty(parts))
+        })
     }
 
     /// Reports generic code handed, for a type parameter of `params` that may need to drop its

@@ -127,6 +127,13 @@ impl<'ir> Lowering<'ir, '_> {
         // A box of a function is its `Owning`, called as Rust's `impl Fn for Box<F>` calls it,
         // and so is a closure that owns a value with glue, and a parameter taken as one.
         if !self.module.is_owning(called.ty.peel_references()) {
+            // A function read out of a place is called as a local: Swift calls no closure stored
+            // in a property of a type generic at a parameter pack, as an `Owning`'s is.
+            let function = if self.settled(&function) {
+                function
+            } else {
+                self.spill(function, out)
+            };
             return Some(function.call(arguments).tried());
         }
         if receiver == CallReceiver::Borrowed {

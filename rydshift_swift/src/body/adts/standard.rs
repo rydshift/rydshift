@@ -50,7 +50,19 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let place = self.place(base, out)?;
-        if *field == StdField::AssertUnwindSafeValue {
+        // An erased assertion's place is the `Owning` it is, whose `function` a write replaces
+        // in place, or which is the owning callable itself.
+        if *field == StdField::AssertUnwindSafeValue
+            && crate::types::erased_assertion(base.ty.peel_references())
+            && let Type::Std(StdType::AssertUnwindSafe, held) = base.ty.peel_references()
+            && let Some(held) = held.first()
+        {
+            Some(if self.module.is_owning(held) {
+                place
+            } else {
+                place.member("function")
+            })
+        } else if *field == StdField::AssertUnwindSafeValue {
             self.module
                 .asserted_field_place(place, &base.ty, expression.span)
         } else {
