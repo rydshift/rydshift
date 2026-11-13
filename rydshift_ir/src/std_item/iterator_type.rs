@@ -80,6 +80,13 @@ pub enum StdIterator {
     PathComponents,
     PathIter,
     PathAncestors,
+    /// The process's arguments and environment, as `String`s or as operating-system text, and
+    /// the paths a variable lists.
+    Args,
+    ArgsOs,
+    Vars,
+    VarsOs,
+    SplitPaths,
 }
 
 /// What a `drain` takes its elements out of.
@@ -269,6 +276,11 @@ impl StdIterator {
             "std::path::Components" => Self::PathComponents,
             "std::path::Iter" => Self::PathIter,
             "std::path::Ancestors" => Self::PathAncestors,
+            "std::env::Args" => Self::Args,
+            "std::env::ArgsOs" => Self::ArgsOs,
+            "std::env::Vars" => Self::Vars,
+            "std::env::VarsOs" => Self::VarsOs,
+            "std::env::SplitPaths" => Self::SplitPaths,
             "core::slice::iter::ChunkBy" => Self::ChunkBy,
             "core::slice::iter::ChunkByMut" => Self::ChunkByMut,
             "core::iter::sources::once_with::OnceWith" => Self::OnceWith,
@@ -336,7 +348,12 @@ impl StdIterator {
             | Self::RepeatWith
             | Self::PathComponents
             | Self::PathIter
-            | Self::PathAncestors => NamedTypes::Item,
+            | Self::PathAncestors
+            | Self::Args
+            | Self::ArgsOs
+            | Self::Vars
+            | Self::VarsOs
+            | Self::SplitPaths => NamedTypes::Item,
             Self::IoBytes | Self::IoLines | Self::IoSplit => NamedTypes::Held,
         }
     }
@@ -395,7 +412,12 @@ impl StdIterator {
             | Self::ChunkByMut
             | Self::PathComponents
             | Self::PathIter
-            | Self::PathAncestors => &[],
+            | Self::PathAncestors
+            | Self::Args
+            | Self::ArgsOs
+            | Self::Vars
+            | Self::VarsOs
+            | Self::SplitPaths => &[],
         }
     }
 }

@@ -2,6 +2,7 @@
 
 use oxc_ast::ast::TSType;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::types::{IntType, Type};
 
@@ -37,6 +38,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 PathType::PrefixComponent => self.runtime_type(RuntimeType::PathPrefixComponent),
                 PathType::StripPrefixError => self.runtime_type(RuntimeType::StripPrefixError),
                 PathType::NormalizeError => self.runtime_type(RuntimeType::NormalizeError),
+            },
+            Type::Std(StdType::Env(env), _) => match env {
+                EnvType::VarError => self.runtime_type(RuntimeType::VarError),
+                EnvType::JoinPathsError => self.runtime_type(RuntimeType::JoinPathsError),
             },
             // An `Ipv6MulticastScope` is its discriminant.
             Type::Std(StdType::Ipv6MulticastScope, _) => js.ty_number(),

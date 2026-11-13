@@ -295,7 +295,8 @@ impl Type {
             | StdType::StderrLock
             | StdType::Stdin
             | StdType::StdinLock
-            | StdType::Path(_) => 0,
+            | StdType::Path(_)
+            | StdType::Env(_) => 0,
         };
         arguments.get(named.saturating_add(1)..).unwrap_or_default()
     }
@@ -330,6 +331,17 @@ impl Type {
     pub fn peel_references(&self) -> &Type {
         match self {
             Type::Reference { pointee, .. } => pointee.peel_references(),
+            other => other,
+        }
+    }
+
+    /// What its shared references refer to, a mutable one kept.
+    pub fn peel_shared_references(&self) -> &Type {
+        match self {
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } => pointee.peel_shared_references(),
             other => other,
         }
     }

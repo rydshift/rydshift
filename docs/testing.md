@@ -302,7 +302,9 @@ of the standard library's that is not `#[track_caller]` (overflow in `Sum` and `
 overflow, a sort's order violation, a panic in cleanup, a failed spawn) and writes where Rust
 reports it, which depends on the machine that builds (`rust-src` installed or not). Native,
 since what a sort does follows the layout of the host the program stands in for, and a panic
-must unwind to show what it leaves (`docs/panic-locations.md`). Its binary `btree_oracle` runs sequences of operations on
+must unwind to show what it leaves (`docs/panic-locations.md`). Its binary `errno_oracle`
+writes each of the platform's error codes with the `ErrorKind` and the text Rust gives it, which
+`pixi run generate:errors` writes into the TypeScript runtime's table for that platform. Its binary `btree_oracle` runs sequences of operations on
 `BTreeMap` and `BTreeSet`, with the same comparisons, and writes what each gave, which keys
 each comparison compared and which values each drop dropped; `btrees.ts` replays them through
 the runtime's B-tree (`collections/btree-map/tree/`). What both oracles share is in

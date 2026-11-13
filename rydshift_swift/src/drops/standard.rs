@@ -171,6 +171,7 @@ impl Held {
             | StdType::AddrParseError
             | StdType::TryReserveError
             | StdType::Path(_)
+            | StdType::Env(_)
             | StdType::WriterPanicked
             | StdType::IoSlice
             | StdType::IoSliceMut

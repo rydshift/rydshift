@@ -23,6 +23,7 @@ use super::once::OnceFunction;
 use super::ops::OpsFunction;
 use super::option_result::OptionResultFunction;
 use super::panic::PanicFunction;
+use super::env::EnvFunction;
 use super::path::PathFunction;
 use super::range::RangeFunction;
 use super::slice::SliceFunction;
@@ -62,6 +63,7 @@ impl StdItem {
                     .or_else(|| OpsFunction::parse(path).map(Self::Ops))
                     .or_else(|| PanicFunction::parse(path).map(Self::Panic))
                     .or_else(|| PathFunction::parse(path).map(Self::Path))
+                    .or_else(|| EnvFunction::parse(path).map(Self::Env))
                     .or_else(|| RangeFunction::parse(path).map(Self::Range))
                     .or_else(|| OnceFunction::parse(path).map(Self::Once))
                     .or_else(|| SliceFunction::parse(path).map(Self::Slice))

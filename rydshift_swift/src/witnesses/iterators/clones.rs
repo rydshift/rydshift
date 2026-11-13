@@ -303,6 +303,18 @@ impl SwiftCodegen<'_> {
                 );
                 None
             }
+            // Rust gives the environment's iterators no `Clone`.
+            StdIterator::Args
+            | StdIterator::ArgsOs
+            | StdIterator::Vars
+            | StdIterator::VarsOs
+            | StdIterator::SplitPaths => {
+                self.error(
+                    span,
+                    "rydshift: a clone of an iterator of the environment, which has none",
+                );
+                None
+            }
             // Match indices are their class's; the other pieces the IR names alike are each
             // cloned by the runtime's class it is.
             StdIterator::StrPieces if matches!(arguments.first(), Some(Type::Tuple(_))) => {

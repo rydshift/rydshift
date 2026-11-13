@@ -323,6 +323,11 @@ impl SwiftCodegen<'_> {
             | StdIterator::PathComponents
             | StdIterator::PathIter
             | StdIterator::PathAncestors
+            | StdIterator::Args
+            | StdIterator::ArgsOs
+            | StdIterator::Vars
+            | StdIterator::VarsOs
+            | StdIterator::SplitPaths
             | StdIterator::HashDrain
             | StdIterator::BTreeSetRange
             | StdIterator::StrPieces

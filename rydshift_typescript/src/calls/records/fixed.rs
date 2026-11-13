@@ -238,7 +238,9 @@ impl<'a> TsCodegen<'_, 'a> {
 /// The runtime namespace that holds the records of a type that takes none from its parts: a
 /// primitive, text, or a standard type the runtime models as a class of its own.
 pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeValue> {
-    if let Some(namespace) = super::paths::path_namespace(ty) {
+    if let Some(namespace) =
+        super::paths::path_namespace(ty).or_else(|| super::env::env_namespace(ty))
+    {
         return Some(namespace);
     }
     let holding = program.integers;

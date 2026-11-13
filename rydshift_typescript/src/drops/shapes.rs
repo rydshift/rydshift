@@ -186,6 +186,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::AtomicOrdering
         | StdType::Ipv6MulticastScope
         | StdType::Path(_)
+        | StdType::Env(_)
         | StdType::IoError
         | StdType::WriterPanicked
         | StdType::IoSlice

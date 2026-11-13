@@ -248,6 +248,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::AddrParseError
         | StdType::TryReserveError
         | StdType::Path(_)
+        | StdType::Env(_)
         | StdType::IntoInnerError
         | StdType::WriterPanicked
         | StdType::IoSlice

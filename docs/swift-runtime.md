@@ -100,7 +100,9 @@ drop drops what it still holds until one panics, leaving the table no buckets, a
 back; a `LinkedList` is nodes linked both ways, which drops front to back and clones into the
 nodes it has (`collections/linked-list/`). `OsStr`, `OsString`, `Path` and `PathBuf` are the
 runtime's `Vec<UInt8>` of their bytes, a box of one a `Box` of it, and a path's `Components` a
-port of Rust's state machine, as the TypeScript runtime's is (`path/`). Its `make_contiguous` rewrites the ring front to back and lends that storage as a
+port of Rust's state machine, as the TypeScript runtime's is (`path/`). `std::env` reads the
+process through libc as Rust's Unix library does: `environ` in its order, `getenv`, `setenv` and
+`unsetenv`, `getcwd`, `chdir`, `_NSGetExecutablePath` and `confstr` (`env/`). Its `make_contiguous` rewrites the ring front to back and lends that storage as a
 `MutSlice`, so writes through the result remain writes to the deque; its
 sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
 and slice binary search and partition point preserve Rust's probe sequence; slice `fill`

@@ -92,6 +92,7 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdItem::Mem(_)
             | StdItem::Net(_)
             | StdItem::Path(_)
+            | StdItem::Env(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
             | StdItem::Panic(_)

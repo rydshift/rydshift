@@ -73,6 +73,7 @@ internal: rydshift: `Location::caller` reached ordinary unwind lowering
 internal: rydshift: `Location::caller` without its caller location
 internal: rydshift: `Ord::clamp` without its caller location
 internal: rydshift: `deref` of a `Cow` without the `ToOwned` it borrows by
+internal: rydshift: `join_paths` without the iterator or the view of its items
 internal: rydshift: a `#[track_caller]` function as a value without its caller location
 internal: rydshift: a `NonZero` operator the standard library does not have
 internal: rydshift: a `NonZero` without the integer it holds
@@ -82,6 +83,7 @@ internal: rydshift: a `SliceIndex` without what it indexes
 internal: rydshift: a `Zip` iterator's `Debug` without its pair of item types
 internal: rydshift: a `Zip` iterator's `Debug` without both item types
 internal: rydshift: a chunk of a slice without the slice
+internal: rydshift: a clone of an iterator of the environment, which has none
 internal: rydshift: a method of `Cow` called on no `Cow`
 internal: rydshift: a slice's `SliceIndex` of no element
 internal: rydshift: a supertrait of a trait object leaves a type open
@@ -109,6 +111,7 @@ internal: rydshift: a resolved `MaybeUninit` has no value type
 internal: rydshift: a splice of other than a vector
 internal: rydshift: a standard type resolved without the type arguments it is written of
 internal: rydshift: a vector made without the layout it grows by
+internal: rydshift: an environment function without the `AsRef` it views its operand by
 internal: rydshift: an index generic code is handed, of what is no slice or text
 internal: rydshift: an index generic code is handed, of what is no slice, vector or text
 internal: rydshift: an index generic code is handed, without its `SliceIndex`

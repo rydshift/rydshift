@@ -117,7 +117,9 @@ impl<'ir> Lowering<'ir, '_> {
                 | TaggedVariant::PrefixVerbatimDisk
                 | TaggedVariant::PrefixDeviceNs
                 | TaggedVariant::PrefixUnc
-                | TaggedVariant::PrefixDisk),
+                | TaggedVariant::PrefixDisk
+                | TaggedVariant::VarErrorNotPresent
+                | TaggedVariant::VarErrorNotUnicode),
             ) => case(variant.tag(), values, self),
             StdConstructor::PhantomData => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(Vec::new()))
@@ -253,7 +255,9 @@ impl<'ir> Lowering<'ir, '_> {
                     | TaggedVariant::PrefixVerbatimDisk
                     | TaggedVariant::PrefixDeviceNs
                     | TaggedVariant::PrefixUnc
-                    | TaggedVariant::PrefixDisk => None,
+                    | TaggedVariant::PrefixDisk
+                    | TaggedVariant::VarErrorNotPresent
+                    | TaggedVariant::VarErrorNotUnicode => None,
                 };
                 (
                     Some(place.clone().member(case)),

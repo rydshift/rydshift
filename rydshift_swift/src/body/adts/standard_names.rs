@@ -34,7 +34,9 @@ pub(super) fn tagged_members(variant: TaggedVariant) -> Option<(&'static str, Op
         | TaggedVariant::PrefixVerbatimDisk
         | TaggedVariant::PrefixDeviceNs
         | TaggedVariant::PrefixUnc
-        | TaggedVariant::PrefixDisk => return None,
+        | TaggedVariant::PrefixDisk
+        | TaggedVariant::VarErrorNotPresent
+        | TaggedVariant::VarErrorNotUnicode => return None,
     })
 }
 

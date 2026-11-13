@@ -1,5 +1,6 @@
 //! Each type of the standard library by the definition path that names it.
 
+use super::env::EnvType;
 use super::path::PathType;
 use super::{EntryVariant, StdType};
 
@@ -206,7 +207,11 @@ impl StdType {
             "core::ops::range::RangeTo" => Self::RangeTo,
             "core::ops::range::RangeToInclusive" => Self::RangeToInclusive,
             "core::iter::adapters::peekable::Peekable" => Self::Peekable,
-            _ => return PathType::parse(path).map(Self::Path),
+            _ => {
+                return PathType::parse(path)
+                    .map(Self::Path)
+                    .or_else(|| EnvType::parse(path).map(Self::Env));
+            }
         })
     }
 }

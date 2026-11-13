@@ -11,6 +11,7 @@ mod io_writes;
 mod net;
 pub(crate) mod members;
 mod operators;
+pub(crate) mod env;
 pub(crate) mod paths;
 mod references;
 pub(crate) mod slice_index;

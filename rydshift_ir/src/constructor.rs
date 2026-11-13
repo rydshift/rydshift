@@ -2,6 +2,7 @@
 
 use super::format::Align;
 use super::std_item::collection::CollectionKind;
+use super::std_item::env::EnvType;
 use super::std_item::path::PathType;
 use super::std_item::{EntryVariant, StdType};
 
@@ -476,6 +477,13 @@ impl StdConstructor {
                 _ => None,
             };
         }
+        if ty == StdType::Env(EnvType::VarError) {
+            return match variant {
+                "NotPresent" => Some(Self::Tagged(TaggedVariant::VarErrorNotPresent)),
+                "NotUnicode" => Some(Self::Tagged(TaggedVariant::VarErrorNotUnicode)),
+                _ => None,
+            };
+        }
         if ty == StdType::SeekFrom {
             return match variant {
                 "Start" => Some(Self::Tagged(TaggedVariant::SeekStart)),
@@ -521,6 +529,9 @@ pub enum TaggedVariant {
     PrefixDeviceNs,
     PrefixUnc,
     PrefixDisk,
+    /// A variant of `env::VarError`: no such variable, or the value that is not UTF-8.
+    VarErrorNotPresent,
+    VarErrorNotUnicode,
 }
 
 impl TaggedVariant {
@@ -554,6 +565,8 @@ impl TaggedVariant {
             Self::PrefixDeviceNs => "DeviceNS",
             Self::PrefixUnc => "UNC",
             Self::PrefixDisk => "Disk",
+            Self::VarErrorNotPresent => "NotPresent",
+            Self::VarErrorNotUnicode => "NotUnicode",
         }
     }
 
@@ -583,14 +596,16 @@ impl TaggedVariant {
             | Self::PrefixVerbatim
             | Self::PrefixVerbatimDisk
             | Self::PrefixDeviceNs
-            | Self::PrefixDisk => 1,
+            | Self::PrefixDisk
+            | Self::VarErrorNotUnicode => 1,
             Self::PrefixVerbatimUnc | Self::PrefixUnc => 2,
             Self::PollPending
             | Self::BoundUnbounded
             | Self::TryLockWouldBlock
             | Self::ComponentRootDir
             | Self::ComponentCurDir
-            | Self::ComponentParentDir => 0,
+            | Self::ComponentParentDir
+            | Self::VarErrorNotPresent => 0,
         }
     }
 

@@ -285,6 +285,12 @@ impl SwiftCodegen<'_> {
             StdIterator::PathComponents => Some(runtime_type(Runtime::PathComponents, Vec::new()).member("Debug", Vec::new())),
             StdIterator::PathIter => Some(runtime_type(Runtime::PathIter, Vec::new()).member("Debug", Vec::new())),
             StdIterator::PathAncestors => Some(runtime_type(Runtime::PathAncestors, Vec::new()).member("Debug", Vec::new())),
+            // The environment's iterators are classes of their own, which write what is left.
+            StdIterator::Args => Some(runtime_type(Runtime::EnvArgs, Vec::new()).member("Debug", Vec::new())),
+            StdIterator::ArgsOs => Some(runtime_type(Runtime::EnvArgsOs, Vec::new()).member("Debug", Vec::new())),
+            StdIterator::Vars => Some(runtime_type(Runtime::EnvVars, Vec::new()).member("Debug", Vec::new())),
+            StdIterator::VarsOs => Some(runtime_type(Runtime::EnvVarsOs, Vec::new()).member("Debug", Vec::new())),
+            StdIterator::SplitPaths => Some(runtime_type(Runtime::SplitPaths, Vec::new()).member("Debug", Vec::new())),
             // What lends mutably writes what each place it lends holds.
             StdIterator::Borrowing(Lender::OptionMut) => lent_elements("OptionIterMutDebug"),
             StdIterator::Borrowing(Lender::ResultMut) => lent_elements("ResultIterMutDebug"),

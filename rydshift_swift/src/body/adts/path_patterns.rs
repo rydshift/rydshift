@@ -1,5 +1,6 @@
-//! The patterns of `path::Component` and `path::Prefix`: the runtime's enums, whose `variant` is
-//! their variant's place in Rust's declaration and whose members give what a variant holds.
+//! The patterns of `path::Component`, `path::Prefix` and `env::VarError`: the runtime's enums,
+//! whose `variant` is their variant's place in Rust's declaration and whose members give what a
+//! variant holds.
 
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::pattern::Pattern;
@@ -15,8 +16,12 @@ use crate::swift::{Expression as SwiftExpression, Literal};
 /// The place of a variant of `Component` or `Prefix` in Rust's declaration of its enum.
 pub(super) const fn path_variant(variant: TaggedVariant) -> Option<u128> {
     Some(match variant {
-        TaggedVariant::ComponentPrefix | TaggedVariant::PrefixVerbatim => 0,
-        TaggedVariant::ComponentRootDir | TaggedVariant::PrefixVerbatimUnc => 1,
+        TaggedVariant::ComponentPrefix
+        | TaggedVariant::PrefixVerbatim
+        | TaggedVariant::VarErrorNotPresent => 0,
+        TaggedVariant::ComponentRootDir
+        | TaggedVariant::PrefixVerbatimUnc
+        | TaggedVariant::VarErrorNotUnicode => 1,
         TaggedVariant::ComponentCurDir | TaggedVariant::PrefixVerbatimDisk => 2,
         TaggedVariant::ComponentParentDir | TaggedVariant::PrefixDeviceNs => 3,
         TaggedVariant::ComponentNormal | TaggedVariant::PrefixUnc => 4,
@@ -46,6 +51,8 @@ enum Held {
     Text,
     Disk,
     Prefix,
+    /// The `OsString` a `VarError` holds.
+    Buffer,
 }
 
 impl Held {
@@ -57,6 +64,7 @@ impl Held {
             },
             Self::Disk => Type::Int(IntType::U8),
             Self::Prefix => Type::Std(StdType::Path(PathType::PrefixComponent), Vec::new()),
+            Self::Buffer => Type::Std(StdType::Path(PathType::OsString), Vec::new()),
         }
     }
 }
@@ -71,9 +79,11 @@ const fn variant_fields(variant: TaggedVariant) -> &'static [(&'static str, Held
             &[("text", Held::Text), ("share", Held::Text)]
         }
         TaggedVariant::PrefixVerbatimDisk | TaggedVariant::PrefixDisk => &[("disk", Held::Disk)],
+        TaggedVariant::VarErrorNotUnicode => &[("notUnicodeValue", Held::Buffer)],
         TaggedVariant::ComponentRootDir
         | TaggedVariant::ComponentCurDir
         | TaggedVariant::ComponentParentDir
+        | TaggedVariant::VarErrorNotPresent
         | TaggedVariant::PollReady
         | TaggedVariant::PollPending
         | TaggedVariant::BoundIncluded

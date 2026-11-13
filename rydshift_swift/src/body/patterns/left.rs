@@ -114,7 +114,9 @@ impl Lowering<'_, '_> {
                         | TaggedVariant::PrefixVerbatimDisk
                         | TaggedVariant::PrefixDeviceNs
                         | TaggedVariant::PrefixUnc
-                        | TaggedVariant::PrefixDisk,
+                        | TaggedVariant::PrefixDisk
+                        | TaggedVariant::VarErrorNotPresent
+                        | TaggedVariant::VarErrorNotUnicode,
                     )
                     | StdConstructor::OrderingLess
                     | StdConstructor::OrderingEqual

@@ -304,6 +304,14 @@ viewed as one by its UTF-8 (`path/`). A path is read by a port of Rust's `Compon
 two-ended state machine of a Unix path, so its comparisons, its hash, `parent`, `file_name` and the
 rest are Rust's; its `Debug` and `display` write as `Utf8Chunks::debug` and `ByteStr` do, call by
 call. `Component` and `Prefix` are tagged objects, `Prefix`'s server variants holding two values.
+`std::env` reads the host process under Deno and Node: its arguments past the runtime's own, its
+environment in the host's order, and its working directory (`env/`). The environment is held as
+Rust's process holds it, as bytes in its order. What the program sets is set on the host too, and
+reads back as it was set. In a browser it is a Unix process with no arguments, an empty
+environment and no filesystem. `current_dir`, `set_current_dir` and `current_exe` there give
+Rust's `Unsupported` error. An `io::Error` of an operating system's code (`Os`) takes its kind
+and text from a table of the platform's codes, written by `pixi run generate:errors` from
+Rust's own `decode_error_kind` and `strerror_r` on that platform (`io/os-errors.ts`).
 A vector, a deque and a heap keep `RawVec`'s cap beside the array that holds their elements,
 grown as Rust's grows it by the layout of the elements, which the call that makes one hands
 (`vec/capacity.ts`): a push that fills it doubles it, `reserve`, `extend` and `collect` reserve

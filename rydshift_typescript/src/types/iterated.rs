@@ -115,6 +115,12 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::PathComponents => (RuntimeType::PathComponents, Vec::new()),
             StdIterator::PathIter => (RuntimeType::PathIter, Vec::new()),
             StdIterator::PathAncestors => (RuntimeType::PathAncestors, Vec::new()),
+            // The environment's are of the program's strings, or of operating-system text.
+            StdIterator::Args => (RuntimeType::EnvArgs, vec![item]),
+            StdIterator::ArgsOs => (RuntimeType::EnvArgsOs, Vec::new()),
+            StdIterator::Vars => (RuntimeType::EnvVars, vec![pair(0)]),
+            StdIterator::VarsOs => (RuntimeType::EnvVarsOs, Vec::new()),
+            StdIterator::SplitPaths => (RuntimeType::SplitPaths, Vec::new()),
             StdIterator::OnceWith => (RuntimeType::OnceWith, vec![item]),
             StdIterator::RepeatWith => (RuntimeType::RepeatWith, vec![item]),
             StdIterator::StrPieces

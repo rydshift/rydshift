@@ -103,6 +103,12 @@ impl SwiftCodegen<'_> {
             StdIterator::PathComponents => Some(Runtime::PathComponents.ty(Vec::new())),
             StdIterator::PathIter => Some(Runtime::PathIter.ty(Vec::new())),
             StdIterator::PathAncestors => Some(Runtime::PathAncestors.ty(Vec::new())),
+            // The environment's are the runtime's classes, which say what they have left.
+            StdIterator::Args => Some(Runtime::EnvArgs.ty(Vec::new())),
+            StdIterator::ArgsOs => Some(Runtime::EnvArgsOs.ty(Vec::new())),
+            StdIterator::Vars => Some(Runtime::EnvVars.ty(Vec::new())),
+            StdIterator::VarsOs => Some(Runtime::EnvVarsOs.ty(Vec::new())),
+            StdIterator::SplitPaths => Some(Runtime::SplitPaths.ty(Vec::new())),
             StdIterator::Copied => one(Runtime::CopiedIter),
             // Generic at the reader it holds.
             StdIterator::IoBytes => Some(Runtime::Reading(Reading::IoBytes).ty(vec![source()?])),

@@ -76,6 +76,7 @@ impl Discarding {
             | StdItem::Mem(_)
             | StdItem::Net(_)
             | StdItem::Path(_)
+            | StdItem::Env(_)
             | StdItem::Num(_)
             | StdItem::Ops(_)
             | StdItem::Panic(_)

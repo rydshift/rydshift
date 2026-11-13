@@ -113,6 +113,8 @@ impl<'a> TsCodegen<'_, 'a> {
             Value::PathPrefix => constant(IslandMember::PathPrefix),
             Value::PrefixComponent => constant(IslandMember::PrefixComponent),
             Value::StripPrefixError => constant(IslandMember::StripPrefixError),
+            Value::VarError => constant(IslandMember::VarError),
+            Value::JoinPathsError => constant(IslandMember::JoinPathsError),
             Value::NormalizeError => constant(IslandMember::NormalizeError),
             Value::Utf8Error => constant(IslandMember::Utf8Error),
             Value::FromUtf8Error => constant(IslandMember::FromUtf8Error),

@@ -2,6 +2,7 @@
 //! and a worker's message share, or by one only a message has.
 
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::path::PathType;
 
 /// How a standard type crosses: as the values it holds, by a codec of the runtime's that is the
@@ -91,6 +92,8 @@ pub(super) enum Value {
     PathPrefix,
     PrefixComponent,
     StripPrefixError,
+    VarError,
+    JoinPathsError,
     NormalizeError,
     Utf8Error,
     FromUtf8Error,
@@ -206,6 +209,10 @@ pub(super) fn carried(standard: StdType) -> Carried {
             PathType::PrefixComponent => Value::PrefixComponent,
             PathType::StripPrefixError => Value::StripPrefixError,
             PathType::NormalizeError => Value::NormalizeError,
+        }),
+        StdType::Env(env) => Carried::Value(match env {
+            EnvType::VarError => Value::VarError,
+            EnvType::JoinPathsError => Value::JoinPathsError,
         }),
         StdType::Utf8Error => Carried::Value(Value::Utf8Error),
         StdType::FromUtf8Error => Carried::Value(Value::FromUtf8Error),

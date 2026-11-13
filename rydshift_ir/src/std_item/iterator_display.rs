@@ -85,7 +85,12 @@ impl StdIterator {
             | Self::RepeatWith
             | Self::PathComponents
             | Self::PathIter
-            | Self::PathAncestors => None,
+            | Self::PathAncestors
+            | Self::Args
+            | Self::ArgsOs
+            | Self::Vars
+            | Self::VarsOs
+            | Self::SplitPaths => None,
         }
     }
 }

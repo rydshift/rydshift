@@ -80,20 +80,24 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             };
-            let held = if function.takes_viewed_value() && self.module.has_glue(&argument.ty, span)? {
-                let held = self.spill(value.clone(), out);
-                dropped = self.module.drop_value(&argument.ty, held.clone(), span)?;
-                held
-            } else {
-                value.clone()
-            };
+            let held =
+                if function.takes_viewed_value() && self.module.has_glue(&argument.ty, span)? {
+                    let held = self.spill(value.clone(), out);
+                    dropped = self.module.drop_value(&argument.ty, held.clone(), span)?;
+                    held
+                } else {
+                    value.clone()
+                };
             *value = SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
                 .member("asRef")
                 .call(vec![held])
                 .tried();
         }
         // A slice of bytes is a view of them, which the vector of the text is not.
-        if matches!(function, PathFunction::OsStrAsEncodedBytes | PathFunction::OsStrAsBytes) {
+        if matches!(
+            function,
+            PathFunction::OsStrAsEncodedBytes | PathFunction::OsStrAsBytes
+        ) {
             return self.runtime_call_values(
                 Called::Made(Runtime::OsStrs, "asEncodedBytes"),
                 Panics::Never,
@@ -156,6 +160,18 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             }
         };
+        self.dropping_after(made, dropped, output, span)
+    }
+
+    /// `made`, of `output`, then `dropped`, the drops of what the call took by value to view,
+    /// which run as a panic of the call unwinds too.
+    pub(super) fn dropping_after(
+        &mut self,
+        made: SwiftExpression,
+        dropped: Vec<Statement>,
+        output: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
         if dropped.is_empty() {
             return Some(made);
         }

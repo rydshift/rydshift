@@ -12,6 +12,7 @@ mod operators;
 mod option_deref;
 mod option_result;
 mod paired;
+mod env;
 mod paths;
 mod ranges;
 mod records;
@@ -268,6 +269,9 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             StdItem::Path(function) => {
                 self.path_call(function, impls, arguments, output, values.collect(), span)
+            }
+            StdItem::Env(function) => {
+                self.env_call(function, impls, arguments, output, values.collect(), span)
             }
             StdItem::Net(function) => self.js.call(
                 self.runtime_member(net_namespace(function.of()), function.runtime_name()),

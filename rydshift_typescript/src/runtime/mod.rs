@@ -212,6 +212,14 @@ runtime_names! {
         PathAncestors => "PathAncestors",
         StripPrefixError => "StripPrefixError",
         NormalizeError => "NormalizeError",
+        Env => "Env",
+        EnvArgs => "EnvArgs",
+        EnvArgsOs => "EnvArgsOs",
+        EnvVars => "EnvVars",
+        EnvVarsOs => "EnvVarsOs",
+        SplitPaths => "SplitPaths",
+        VarError => "VarError",
+        JoinPathsError => "JoinPathsError",
     }
 }
 
@@ -245,6 +253,13 @@ runtime_names! {
         PathAncestors => "PathAncestors",
         StripPrefixError => "StripPrefixError",
         NormalizeError => "NormalizeError",
+        EnvArgs => "EnvArgs",
+        EnvArgsOs => "EnvArgsOs",
+        EnvVars => "EnvVars",
+        EnvVarsOs => "EnvVarsOs",
+        SplitPaths => "SplitPaths",
+        VarError => "VarError",
+        JoinPathsError => "JoinPathsError",
         Option => "Option",
         Result => "Result",
         Arguments => "Arguments",

@@ -311,6 +311,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::AtomicOrdering
                 | StdType::Ipv6MulticastScope
                 | StdType::Path(_)
+                | StdType::Env(_)
                 | StdType::IoError
                 | StdType::IoErrorKind
                 | StdType::Cursor
@@ -458,10 +459,15 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::PathComponents => (CloneFunction::PathComponents, Vec::new()),
             StdIterator::PathIter => (CloneFunction::PathIter, Vec::new()),
             StdIterator::PathAncestors => (CloneFunction::PathAncestors, Vec::new()),
-            // Rust gives the mutable pieces and runs, a reader's iterators, the drains and what a
-            // set gives up by value no `Clone`, so rustc never asks for theirs.
+            // Rust gives the mutable pieces and runs, the environment's and a reader's iterators,
+            // the drains and what a set gives up by value no `Clone`, so rustc never asks for theirs.
             StdIterator::SlicePiecesMut
             | StdIterator::ChunkByMut
+            | StdIterator::Args
+            | StdIterator::ArgsOs
+            | StdIterator::Vars
+            | StdIterator::VarsOs
+            | StdIterator::SplitPaths
             | StdIterator::IoBytes
             | StdIterator::IoLines
             | StdIterator::IoSplit

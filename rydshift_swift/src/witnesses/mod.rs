@@ -10,6 +10,7 @@ mod collections;
 mod conversion_members;
 mod conversions;
 mod defaults;
+mod env;
 mod fmt_writes;
 mod forwarded;
 mod identity;
@@ -133,9 +134,11 @@ impl SwiftCodegen<'_> {
         {
             return self.witness_type(&viewed_bytes(proof.trait_ref.trait_id), span);
         }
-        // Text and paths are the runtime's vector of their bytes, whose witnesses are its own.
+        // Text and paths are the runtime's vector of their bytes, whose witnesses are its own, as
+        // the environment's errors' are.
         let path_witness = if matches!(proof.source, ProofSource::Standard) {
             self.path_witness(proof, span)
+                .or_else(|| self.env_witness(proof).map(Some))
         } else {
             None
         };

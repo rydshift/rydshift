@@ -354,6 +354,12 @@ fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
             StdIterator::PathComponents | StdIterator::PathIter | StdIterator::PathAncestors => {
                 return None;
             }
+            // The environment's write what they have left: their namespace's own records.
+            StdIterator::Args
+            | StdIterator::ArgsOs
+            | StdIterator::Vars
+            | StdIterator::VarsOs
+            | StdIterator::SplitPaths => return None,
         },
         Type::Unit
         | Type::Never
