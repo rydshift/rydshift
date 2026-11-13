@@ -98,7 +98,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     Some(Taken::Iterable) if self.program_iterable(ty.peel_refs()) => {
                         let proof = self.prove(StdTrait::IntoIterator, ty, &[], span);
                         let extensions = self
-                            .into_iter_type(ty)
+                            .iterator_made_by(ty)
                             .map(|made| self.iterator_extensions(made, span))
                             .unwrap_or_default();
                         Expression {

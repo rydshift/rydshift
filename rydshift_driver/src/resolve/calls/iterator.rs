@@ -367,7 +367,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// What `ty`'s `into_iter` makes, `<ty as IntoIterator>::IntoIter`, where it names one.
-    pub(super) fn into_iter_type(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
+    pub(super) fn iterator_made_by(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
         let tcx = self.resolver.tcx;
         let trait_id = tcx.get_diagnostic_item(sym::IntoIterator)?;
         let made = tcx
