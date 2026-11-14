@@ -48,3 +48,8 @@ pub fn handed_to_generic_code() {
     println!("{}", applied_twice(Adder { step: 2, calls: 0 }, 1));
     println!("{}", applied_counting(Adder { step: 10, calls: 0 }, 1));
 }
+
+pub fn main() {
+    called_directly();
+    handed_to_generic_code();
+}
