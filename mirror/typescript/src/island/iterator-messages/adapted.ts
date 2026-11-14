@@ -1,0 +1,136 @@
+// The codecs of the adapters whose sources yield items of other types than their own, in a worker's
+// message: `Zip`, `Enumerate` by how the crate holds `usize`, `Cloned` and `Copied`. Each is handed
+// what crosses of its sources' items, and is one of the adapters its own items may be made by.
+import { copied, enumerate, enumerateWide } from "../../iter/adapters.ts";
+import { cloneCopied, cloneCrossedEnumerate, cloneEnumerate, cloneZip } from "../../iter/clone.ts";
+import { ClonedIter, CopiedIter, CrossedIter, EnumerateIter, type Iter, ZipIter } from "../../iter/iter.ts";
+import { panic } from "../../lang/panic.ts";
+import type { Clone } from "../../lang/traits.ts";
+import { steppedClone } from "./clone.ts";
+import { type Adapted, type Items, readCount, writeCount } from "./items.ts";
+import { steppedIter } from "./stepped.ts";
+
+function unheld(kind: string): never {
+	return panic(`rydshift: a worker's message holds as ${kind} an iterator of another kind`);
+}
+
+/** `Zip<A, B>`: how far it has read by position and how far it reads, then each side. */
+export function zipped<A, B>(left: Items<A>, right: Items<B>): Adapted<[A, B]> {
+	const leftWire = steppedIter(left);
+	const rightWire = steppedIter(right);
+	return {
+		holds: (value) => value instanceof ZipIter,
+		write(writer, value) {
+			if (!(value instanceof ZipIter)) return unheld("a zip");
+			writeCount(writer, value.index);
+			writeCount(writer, value.length);
+			leftWire.encode(writer, value.left);
+			rightWire.encode(writer, value.right);
+		},
+		read(reader) {
+			const index = readCount(reader);
+			const length = readCount(reader);
+			const leftSource = leftWire.decode(reader);
+			const made = new ZipIter(leftSource, rightWire.decode(reader), left.drop);
+			made.index = index;
+			made.length = length;
+			return made;
+		},
+		clone: (value, at) => (value instanceof ZipIter ? cloneZip(steppedClone(left), steppedClone(right)).clone(value, at) : undefined),
+	};
+}
+
+/** `Enumerate<I>` of a crate that holds `usize` as a number: the count of its next item, then its source. */
+export function enumerated<T>(source: Items<T>): Adapted<[number, T]> {
+	const wire = steppedIter(source);
+	return {
+		holds: (value) => value instanceof EnumerateIter,
+		write(writer, value) {
+			if (!(value instanceof EnumerateIter)) return unheld("an enumeration");
+			writeCount(writer, value.index);
+			wire.encode(writer, value.source);
+		},
+		read(reader) {
+			const index = readCount(reader);
+			const made = enumerate(wire.decode(reader));
+			made.index = index;
+			return made;
+		},
+		clone: (value, at) => (value instanceof EnumerateIter ? cloneEnumerate(steppedClone(source)).clone(value, at) : undefined),
+	};
+}
+
+/** `Enumerate<I>` of a crate that holds `usize` as a bigint. */
+export function enumeratedWide<T>(source: Items<T>): Adapted<[bigint, T]> {
+	const wire = steppedIter(source);
+	return {
+		holds: (value) => value instanceof EnumerateIter,
+		write(writer, value) {
+			if (!(value instanceof EnumerateIter)) return unheld("an enumeration");
+			writeCount(writer, value.index);
+			wire.encode(writer, value.source);
+		},
+		read(reader) {
+			const index = readCount(reader);
+			const made = enumerateWide(wire.decode(reader));
+			made.index = index;
+			return made;
+		},
+		clone: (value, at) =>
+			value instanceof EnumerateIter ? cloneEnumerate<T, bigint>(steppedClone(source)).clone(value, at) : undefined,
+	};
+}
+
+/**
+ * `Enumerate<I>` of a crate that holds `usize` exactly: the runtime's enumeration, whose items
+ * cross into the crate as `convert` makes them.
+ */
+export function enumeratedCrossed<T, U>(source: Items<T>, convert: (item: [number, T]) => U): Adapted<U> {
+	const wire = steppedIter(source);
+	return {
+		holds: (value) => value instanceof CrossedIter && value.source instanceof EnumerateIter,
+		write(writer, value) {
+			if (!(value instanceof CrossedIter) || !(value.source instanceof EnumerateIter)) return unheld("an enumeration");
+			writeCount(writer, value.source.index);
+			wire.encode(writer, value.source.source);
+		},
+		read(reader) {
+			const index = readCount(reader);
+			const made = enumerate(wire.decode(reader));
+			made.index = index;
+			return new CrossedIter(made, convert);
+		},
+		clone: (value, at) =>
+			value instanceof CrossedIter && value.source instanceof EnumerateIter
+				? cloneCrossedEnumerate<T, U>(steppedClone(source)).clone(value, at)
+				: undefined,
+	};
+}
+
+/** `Cloned<I>`: its source, whose items are what `clone` clones. */
+export function clonedItems<T>(source: Items<T>, clone: Clone<T>): Adapted<T> {
+	const wire = steppedIter(source);
+	return {
+		holds: (value) => value instanceof ClonedIter,
+		write(writer, value) {
+			if (!(value instanceof ClonedIter)) return unheld("a clone of items");
+			wire.encode(writer, value.source);
+		},
+		read: (reader) => new ClonedIter(wire.decode(reader), clone),
+		clone: (value, at) => (value instanceof ClonedIter ? cloneCopied(steppedClone(source)).clone(value, at) : undefined),
+	};
+}
+
+/** `Copied<I>`: its source, whose items `copy` copies where a copy is not the value itself. */
+export function copiedItems<T>(source: Items<T>, copy: ((value: T) => T) | undefined): Adapted<T> {
+	const wire = steppedIter(source);
+	return {
+		holds: (value) => value instanceof CopiedIter,
+		write(writer, value) {
+			if (!(value instanceof CopiedIter)) return unheld("a copy of items");
+			wire.encode(writer, value.source);
+		},
+		read: (reader): Iter<T> => copied(wire.decode(reader), copy),
+		clone: (value, at) => (value instanceof CopiedIter ? cloneCopied(steppedClone(source)).clone(value, at) : undefined),
+	};
+}

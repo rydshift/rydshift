@@ -31,8 +31,21 @@ pub(super) fn is_adapter(standard: StdType) -> bool {
                 | StdIterator::StepBy
                 | StdIterator::Rev
                 | StdIterator::Chain
-                | StdIterator::Enumerate,
+                | StdIterator::Enumerate
+                | StdIterator::Fuse
+                | StdIterator::Zip
+                | StdIterator::Cycle
+                | StdIterator::Cloned
+                | StdIterator::Copied,
         ) | StdType::Peekable
+    )
+}
+
+/// Whether `standard` is a source that repeats the value it holds.
+pub(super) fn is_repeating(standard: StdType) -> bool {
+    matches!(
+        standard,
+        StdType::Iterated(StdIterator::Repeat | StdIterator::RepeatN)
     )
 }
 
@@ -145,14 +158,21 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::IoError
         | StdType::WriterPanicked
         | StdType::Fs(FsType::TryLockError) => Parts::Own,
-        // An adapter that yields what its sources do holds them.
+        // An adapter holds its sources, and a source that repeats a value holds the value.
         StdType::Iterated(
             StdIterator::Take
             | StdIterator::Skip
             | StdIterator::StepBy
             | StdIterator::Rev
             | StdIterator::Chain
-            | StdIterator::Enumerate,
+            | StdIterator::Enumerate
+            | StdIterator::Fuse
+            | StdIterator::Zip
+            | StdIterator::Cycle
+            | StdIterator::Cloned
+            | StdIterator::Copied
+            | StdIterator::Repeat
+            | StdIterator::RepeatN,
         )
         | StdType::Peekable => Parts::Held(Held::All),
         // What gives up a collection's elements holds those it has left.

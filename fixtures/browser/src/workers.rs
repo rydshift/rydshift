@@ -365,3 +365,98 @@ pub fn count_left_through(
     worker.post(&counted);
     Ok(worker)
 }
+
+static NUMBERS: [u32; 3] = [7, 8, 9];
+
+/// What `mix_through` sends: a cycle of a list beside a fused copy of borrowed numbers and then
+/// a repetition, taken a few at a time.
+type Mixed = std::iter::Take<
+    std::iter::Zip<
+        std::iter::Cycle<std::collections::linked_list::IntoIter<u32>>,
+        std::iter::Chain<
+            std::iter::Fuse<std::iter::Copied<std::vec::IntoIter<&'static u32>>>,
+            std::iter::RepeatN<u32>,
+        >,
+    >,
+>;
+
+/// Runs in the worker: answers each mixed iterator with each pair folded into one number.
+fn sum_mixed(scope: WorkerScope<Mixed, u32>) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |mixed| {
+            let sum = mixed.fold(0_u32, |sum, (left, right)| {
+                sum.wrapping_mul(31)
+                    .wrapping_add(left.wrapping_mul(100))
+                    .wrapping_add(right)
+            });
+            replying.post(&sum);
+        })
+        .forget();
+}
+
+/// Sends a worker a cycle that has started again, zipped with a chain whose first half ran out.
+pub fn mix_through(scope: &Global) -> Result<Worker<Mixed, u32>, Error> {
+    let worker = Worker::spawn(scope, sum_mixed)?;
+    let list: std::collections::LinkedList<u32> = [1, 2].into_iter().collect();
+    let borrowed: Vec<&'static u32> = NUMBERS.iter().collect();
+    let mut mixed = list
+        .into_iter()
+        .cycle()
+        .zip(
+            borrowed
+                .into_iter()
+                .copied()
+                .fuse()
+                .chain(std::iter::repeat_n(5, 4)),
+        )
+        .take(6);
+    let _ = mixed.next();
+    let _ = mixed.next();
+    let _ = mixed.next();
+    worker.post(&mixed);
+    Ok(worker)
+}
+
+static LABELS: [&str; 2] = ["one", "three"];
+
+/// What `label_through` sends: borrowed labels cloned, then one repeated, each counted.
+type Labelled = std::iter::Take<
+    std::iter::Enumerate<
+        std::iter::Chain<
+            std::iter::Cloned<std::vec::IntoIter<&'static String>>,
+            std::iter::Repeat<String>,
+        >,
+    >,
+>;
+
+/// Runs in the worker: answers each labelled iterator with each count times its label's length.
+fn measure_labels(scope: WorkerScope<Labelled, u32>) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |labelled| {
+            let sum = labelled.fold(0_u32, |sum, (count, label)| {
+                let weight = u32::try_from(count.wrapping_add(1)).unwrap_or(u32::MAX);
+                let length = u32::try_from(label.len()).unwrap_or(u32::MAX);
+                sum.wrapping_add(weight.wrapping_mul(length))
+            });
+            replying.post(&sum);
+        })
+        .forget();
+}
+
+/// Sends a worker labels that clone as it steps them and a repetition that clones its value.
+pub fn label_through(scope: &Global) -> Result<Worker<Labelled, u32>, Error> {
+    let worker = Worker::spawn(scope, measure_labels)?;
+    let owned: &'static [String] = LABELS.map(String::from).to_vec().leak();
+    let borrowed: Vec<&'static String> = owned.iter().collect();
+    let mut labelled = borrowed
+        .into_iter()
+        .cloned()
+        .chain(std::iter::repeat("eleven".to_string()))
+        .enumerate()
+        .take(5);
+    let _ = labelled.next();
+    worker.post(&labelled);
+    Ok(worker)
+}

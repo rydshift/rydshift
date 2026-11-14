@@ -6,6 +6,7 @@ mod carried;
 pub(crate) mod check;
 mod codec_parameters;
 mod standard_wire;
+mod stepped_items;
 mod value_wire;
 pub(crate) mod wasm;
 mod wire;

@@ -294,7 +294,7 @@ impl<'tcx> Resolver<'tcx> {
     /// adapter a type holds at a parameter it does not bound by `Iterator`, as itertools'
     /// `Interleave<I, J>` holds `Fuse<I>`, yields what that parameter would as an iterator: no
     /// value of it is made but of one.
-    fn iterator_item(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
+    pub(in crate::resolve) fn iterator_item(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
         let tcx = self.tcx;
         let typing_env = self.typing_env();
         let iterator = tcx.get_diagnostic_item(sym::Iterator)?;

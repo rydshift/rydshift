@@ -416,6 +416,11 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
   dequeBuffer: Buffer | undefined = undefined;
   /** Where that deque began in its buffer, which a deque collected from it keeps. */
   dequeHead = 0n;
+  /**
+   * Where a clone of it clones its elements, and whether it clones them, where a clone made it:
+   * what the copy of a cycle in a worker's message remakes its source by.
+   */
+  cloned: { readonly site: Location | undefined; readonly elements: boolean } | undefined = undefined;
   readonly values: readonly { readonly value: T }[];
   constructor(
     values: readonly T[],
@@ -999,6 +1004,10 @@ export class MapIter<T, U> extends Iter<U> {
   private mapped(value: T, at: () => Location): U {
     return this.trackedMapper === undefined ? this.mapper(value) : this.trackedMapper(value, at());
   }
+  /** A map of `source` by `mapper`, made as this one is: a clone keeps what its kind does. */
+  remapped(source: Iter<T>, mapper: (value: T) => U): MapIter<T, U> {
+    return new MapIter(source, mapper, this.trackedMapper);
+  }
   next(): Option<U> {
     const value = this.source.next();
     return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdLocations().iterators.mapClosureCall)) : null;
@@ -1054,6 +1063,9 @@ export class MapIter<T, U> extends Iter<U> {
  * as its own is its own, of the items it gives converted: it counts, takes the last and the `n`th, and skips as itself.
  */
 export class CrossedIter<T, U> extends MapIter<T, U> {
+  override remapped(source: Iter<T>, mapper: (value: T) => U): MapIter<T, U> {
+    return new CrossedIter(source, mapper);
+  }
   private dropping(dropItem?: (value: U) => void): ((value: T) => void) | undefined {
     return dropItem === undefined ? undefined : (value) => dropItem(this.mapper(value));
   }
@@ -1085,6 +1097,9 @@ export class CrossedIter<T, U> extends MapIter<T, U> {
  * it copies as the iterator it copies does, as Rust's `Copied` hands each on.
  */
 export class CopiedIter<T> extends MapIter<T, T> {
+  override remapped(source: Iter<T>, mapper: (value: T) => T): MapIter<T, T> {
+    return new CopiedIter(source, mapper);
+  }
   override count(dropItem?: (value: T) => void): number {
     return this.source.count(dropItem, stdLocations().iterators.copiedCountSource);
   }
@@ -1095,6 +1110,23 @@ export class CopiedIter<T> extends MapIter<T, T> {
   override nth(index: number, dropItem?: (value: T) => void): Option<T> {
     const value = this.source.nth(index, dropItem);
     return isPresent(value) ? some(this.mapper(unwrapSome(value))) : null;
+  }
+}
+
+/** Rust's `Cloned`: each item cloned by the record of `Clone` of its type. */
+export class ClonedIter<T> extends MapIter<T, T> {
+  constructor(
+    source: Iter<T>,
+    readonly cloneRecord: Clone<T>,
+  ) {
+    super(
+      source,
+      (value) => cloneRecord.clone(value, stdLocations().iterators.clonedOptionClone),
+      (value, at) => cloneRecord.clone(value, at),
+    );
+  }
+  override remapped(source: Iter<T>): MapIter<T, T> {
+    return new ClonedIter(source, this.cloneRecord);
   }
 }
 
@@ -2799,11 +2831,13 @@ export class FuseIter<T> extends Iter<T> {
   constructor(
     public source: Iter<T> | null,
     readonly end: FuseEnd,
+    /** What it knows of its source's type, which a clone or a copy of one that ended still knows. */
+    known?: { readonly trusted: boolean; readonly reading: Access; readonly effects: boolean },
   ) {
     super();
-    this.trusted = source?.trustedLen ?? true;
-    this.reading = source?.access ?? "sequential";
-    this.effects = source?.sideEffects ?? false;
+    this.trusted = known?.trusted ?? source?.trustedLen ?? true;
+    this.reading = known?.reading ?? source?.access ?? "sequential";
+    this.effects = known?.effects ?? source?.sideEffects ?? false;
   }
   /** Lets go of the source, which has ended, unless Rust knows it to be fused. */
   private ended(): void {

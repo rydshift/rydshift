@@ -106,11 +106,18 @@ pub enum IslandMember {
     FsTryLockError,
     /// The codec of an iterator that gives up a collection's elements, in a message.
     ArrayIter,
-    /// The codec of an adapter of those, by its kind as the program runs.
+    /// The codec of a stepped iterator, by its kind as the program runs, and what it is handed
+    /// of the items it yields.
     SteppedIter,
-    /// The codecs of `Enumerate`, by how the crate holds `usize`.
-    EnumerateIter,
-    EnumerateWideIter,
+    Items,
+    /// The codecs of the adapters whose sources yield other items: `Zip`, `Enumerate` by how
+    /// the crate holds `usize`, `Cloned` and `Copied`.
+    Zipped,
+    Enumerated,
+    EnumeratedWide,
+    EnumeratedCrossed,
+    ClonedItems,
+    CopiedItems,
     Mutex,
     RwLock,
     PoisonError,
@@ -245,8 +252,13 @@ impl IslandMember {
             Self::FsTryLockError => "fsTryLockError",
             Self::ArrayIter => "arrayIter",
             Self::SteppedIter => "steppedIter",
-            Self::EnumerateIter => "enumerateIter",
-            Self::EnumerateWideIter => "enumerateWideIter",
+            Self::Items => "items",
+            Self::Zipped => "zipped",
+            Self::Enumerated => "enumerated",
+            Self::EnumeratedWide => "enumeratedWide",
+            Self::EnumeratedCrossed => "enumeratedCrossed",
+            Self::ClonedItems => "clonedItems",
+            Self::CopiedItems => "copiedItems",
             Self::Mutex => "mutex",
             Self::RwLock => "rwLock",
             Self::PoisonError => "poisonError",

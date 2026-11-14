@@ -60,7 +60,7 @@ function cloneMapped<T, V>(record: Clone<MapIter<T, V>>, mapped: MapIter<T, V> |
 }
 
 /** What is left of what a collection gives. What it owns `element` clones in order, as `to_vec` does; what it borrows is shared. */
-function cloneArrayAt<T>(element: Clone<T> | undefined, site: Location | undefined): Clone<ArrayIter<T>> {
+export function cloneArrayAt<T>(element: Clone<T> | undefined, site: Location | undefined): Clone<ArrayIter<T>> {
   return {
     clone: (iterator) => {
       const left = iterator.values.slice(iterator.front, iterator.back).map((entry) => entry.value);
@@ -71,6 +71,7 @@ function cloneArrayAt<T>(element: Clone<T> | undefined, site: Location | undefin
       // no vector's own `IntoIter`.
       const made = iterator.remade(values);
       made.buffer = iterator.buffer;
+      made.cloned = { site, elements: element !== undefined };
       return made;
     },
   };
@@ -139,10 +140,9 @@ export function cloneRecord<I, T>(inner: Clone<I>): Clone<RecordIter<I, T>> {
 /** `Map<I, F>`: `I: Clone, F: Clone`. */
 export function cloneMap<T, U>(source: Clone<Iter<T>>, mapper: Clone<(value: T) => U>): Clone<MapIter<T, U>> {
   return {
-    clone: (iterator) => new MapIter(
+    clone: (iterator) => iterator.remapped(
       source.clone(iterator.source, stdLocations().iterators.mapClone),
       mapper.clone(iterator.mapper, stdLocations().iterators.mapClone),
-      iterator.trackedMapper,
     ),
   };
 }
@@ -331,7 +331,7 @@ export function cloneInspect<T>(source: Clone<Iter<T>>, inspector: Clone<(value:
 
 /** `Fuse<I>`: `I: Clone`. One that ended holds nothing. */
 export function cloneFuse<T>(source: Clone<Iter<T>>): Clone<FuseIter<T>> {
-  return { clone: (iterator) => new FuseIter(cloneInner(source, iterator.source), iterator.end) };
+  return { clone: (iterator) => new FuseIter(cloneInner(source, iterator.source), iterator.end, iterator) };
 }
 
 /** `Cycle<I>`: `I: Clone`, the original first, then the one running. */

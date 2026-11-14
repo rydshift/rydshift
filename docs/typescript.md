@@ -276,7 +276,12 @@ crate, spawns the worker it was registered with and every module stays visible t
 Worker codecs instantiate the fields of generic structs and enums at the message type's concrete
 arguments before composing their field codecs (`island/wire.rs`, a `Crossing::Message`); the
 standard library's types only a message carries are `island/standard_wire.rs`'s, written by the
-runtime's `island/messages.ts`, a hash map's table by `collections/hash-map/store/copy.ts`. A decoded crate value keeps its ordinary runtime
+runtime's `island/messages.ts`, a hash map's table by `collections/hash-map/store/copy.ts`. An
+iterator crosses as what it has left and each adapter's state around it, made again as the runtime
+class it was (`island/iterator-messages/`): each stepped codec is handed what crosses of its items
+and of the adapters whose sources yield other items (`Zip`, `Enumerate`, `Cloned`, `Copied`), and
+a `Cycle` starts again by a clone composed from its decoded source, each collection's iterator in it
+cloning its elements at the site the clone that made it did. A decoded crate value keeps its ordinary runtime
 shape, so its generated drop glue runs a destructor just as it does for a value made locally.
 A panic is a thrown `RustPanic` (`lang/panic.ts`). A program's main thread reports each one as
 it begins, as Rust's default hook does, so a panic `catch_unwind` stops is reported too, and

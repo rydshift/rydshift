@@ -8,6 +8,7 @@ use rustc_middle::ty::{self, Ty, TyKind, TypingEnv, Unnormalized};
 use rustc_span::{Span, sym};
 use rydshift_ir::call::Proof;
 use rydshift_ir::need::Need;
+use rydshift_ir::std_item::iterator_type::StdIterator;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
@@ -15,7 +16,7 @@ mod parts;
 
 use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;
-use parts::{Held, Parts, is_adapter, is_owning, parts};
+use parts::{Held, Parts, is_adapter, is_owning, is_repeating, parts};
 
 /// Where a message's type is read: by the item `owner`, in its typing environment. Its type
 /// parameters cross by the codecs it is handed of them where `handed` says so.
@@ -248,23 +249,65 @@ impl<'tcx> MessageCx<'_, 'tcx> {
         if let (StdType::BufWriter | StdType::LineWriter, [inner]) = (standard, held) {
             self.keep(StdTrait::IoWrite, *inner, messages, span);
         }
+        // What repeats or clones its items is made again cloning them, and what copies them
+        // copying them; a cycle starts again by a clone of its source, each item of which clones.
+        if let StdType::Iterated(StdIterator::Repeat | StdIterator::RepeatN | StdIterator::Cloned) =
+            standard
+        {
+            self.keep_item(StdTrait::Clone, ty, messages, span);
+        }
+        if standard == StdType::Iterated(StdIterator::Copied) {
+            self.keep_item(StdTrait::Copy, ty, messages, span);
+        }
+        if standard == StdType::Iterated(StdIterator::Cycle) {
+            for source in held {
+                self.keep_clones(*source, messages, span);
+            }
+        }
         held.iter()
             .find_map(|part| self.uncopied(*part, messages, span))
     }
 
     /// Whether `ty` is an iterator the runtime copies stepped: one that gives up a collection's
-    /// elements, or an adapter of those.
+    /// elements or repeats a value, or an adapter of those.
     fn stepped_source(&self, ty: Ty<'tcx>) -> bool {
         let TyKind::Adt(adt, args) = ty.kind() else {
             return false;
         };
         match StdType::parse(&std_path(self.resolver.tcx, adt.did())) {
-            Some(standard) if is_owning(standard) => true,
+            Some(standard) if is_owning(standard) || is_repeating(standard) => true,
             Some(StdType::HashMapIntoIter) => true,
             Some(standard) if is_adapter(standard) => {
                 args.types().all(|source| self.stepped_source(source))
             }
             Some(_) | None => false,
+        }
+    }
+
+    /// Keeps the proof that what the iterator `ty` yields implements `trait_id`.
+    fn keep_item(
+        &self,
+        trait_id: StdTrait,
+        ty: Ty<'tcx>,
+        messages: &mut Messages<'tcx>,
+        span: Span,
+    ) {
+        if let Some(item) = self.resolver.iterator_item(ty) {
+            self.keep(trait_id, item, messages, span);
+        }
+    }
+
+    /// Keeps the proofs of `Clone` of what the stepped iterator `ty` yields, and of what each
+    /// iterator it holds does: a clone of it clones each.
+    fn keep_clones(&self, ty: Ty<'tcx>, messages: &mut Messages<'tcx>, span: Span) {
+        self.keep_item(StdTrait::Clone, ty, messages, span);
+        let TyKind::Adt(adt, args) = ty.kind() else {
+            return;
+        };
+        if StdType::parse(&std_path(self.resolver.tcx, adt.did())).is_some_and(is_adapter) {
+            for source in args.types() {
+                self.keep_clones(source, messages, span);
+            }
         }
     }
 

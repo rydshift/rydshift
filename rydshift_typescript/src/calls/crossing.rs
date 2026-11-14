@@ -174,7 +174,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// `(value) => body(value)`, a function of a fresh name.
-    fn crossing_function(
+    pub(crate) fn crossing_function(
         &self,
         body: impl FnOnce(JsExpression<'a>) -> JsExpression<'a>,
     ) -> JsExpression<'a> {

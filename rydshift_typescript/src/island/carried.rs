@@ -74,10 +74,9 @@ pub(super) enum Message {
     OwningIter,
     /// What gives up a map's entries, the runtime's iterator of them as pairs.
     MapIntoIter,
-    /// An adapter that yields what its sources do, as its own state and theirs.
+    /// A source that repeats a value, or an adapter of stepped iterators, as its own state and
+    /// its sources'.
     SteppedIter,
-    /// `Enumerate`, as the count of its next item and its source.
-    EnumerateIter,
 }
 
 /// A value of the standard library only a worker's message carries, beside its collections.
@@ -233,10 +232,17 @@ pub(super) fn carried(standard: StdType) -> Carried {
             | StdIterator::Skip
             | StdIterator::StepBy
             | StdIterator::Rev
-            | StdIterator::Chain,
+            | StdIterator::Chain
+            | StdIterator::Enumerate
+            | StdIterator::Fuse
+            | StdIterator::Zip
+            | StdIterator::Cycle
+            | StdIterator::Cloned
+            | StdIterator::Copied
+            | StdIterator::Repeat
+            | StdIterator::RepeatN,
         )
         | StdType::Peekable => Carried::Message(Message::SteppedIter),
-        StdType::Iterated(StdIterator::Enumerate) => Carried::Message(Message::EnumerateIter),
         StdType::HashMapIntoIter => Carried::Message(Message::MapIntoIter),
         StdType::Mutex => Carried::Value(Value::Mutex),
         StdType::RwLock => Carried::Value(Value::RwLock),

@@ -110,5 +110,8 @@ export {
 } from "../wire.ts";
 export { cursor, fsTryLockError, ioChain, ioEmpty, ioError, ioRepeat, ioSink, ioTake, seekFrom } from "../io-messages.ts";
 export { bufReader, bufWriter, intoInnerError, lineWriter, writerPanicked } from "../buffered-messages.ts";
-export { arrayIter, enumerateIter, enumerateWideIter, steppedIter } from "../iterator-messages.ts";
+export { arrayIter } from "../iterator-messages/array.ts";
+export { items } from "../iterator-messages/items.ts";
+export { steppedIter } from "../iterator-messages/stepped.ts";
+export { clonedItems, copiedItems, enumerated, enumeratedCrossed, enumeratedWide, zipped } from "../iterator-messages/adapted.ts";
 export { addrParseError, ipAddr, ipv4Addr, ipv6Addr, socketAddr, socketAddrV4, socketAddrV6 } from "../net-messages.ts";
