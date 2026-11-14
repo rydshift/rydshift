@@ -281,6 +281,14 @@ impl<'tcx> MessageCx<'_, 'tcx> {
                 true
             }
             Some(StdType::HashMapIntoIter) => true,
+            // A split by a function crosses with that function's codec, which only a split a
+            // message holds as itself is handed.
+            Some(StdType::StrSplit) => args.types().all(|pattern| {
+                !matches!(
+                    pattern.kind(),
+                    TyKind::FnDef(..) | TyKind::FnPtr(..) | TyKind::Closure(..)
+                )
+            }),
             Some(standard) if is_adapter(standard) => {
                 args.types().all(|source| self.stepped_source(source))
             }

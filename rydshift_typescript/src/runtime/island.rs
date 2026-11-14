@@ -122,6 +122,9 @@ pub enum IslandMember {
     /// The codecs of a map's keys and values by value.
     MapKeys,
     MapValues,
+    /// The codec of a split of text by a function, and of the splits a stepped one may be.
+    StrSplit,
+    TextSplits,
     Mutex,
     RwLock,
     PoisonError,
@@ -266,6 +269,8 @@ impl IslandMember {
             Self::CharIndicesCrossed => "charIndicesCrossed",
             Self::MapKeys => "mapKeys",
             Self::MapValues => "mapValues",
+            Self::StrSplit => "strSplit",
+            Self::TextSplits => "textSplits",
             Self::Mutex => "mutex",
             Self::RwLock => "rwLock",
             Self::PoisonError => "poisonError",

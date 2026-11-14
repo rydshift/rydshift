@@ -64,6 +64,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
         }
+        // Pieces of text are what a split of it yields.
+        if let Type::Reference {
+            mutable: false,
+            pointee,
+        } = item
+            && **pointee == Type::Str
+        {
+            adapted.push(member(IslandMember::TextSplits, Vec::new()));
+        }
         // What clones or copies its source's items is kept the record of the item's `Clone` or
         // `Copy`, and yields what that source yields a reference to.
         let referenced = Type::Reference {

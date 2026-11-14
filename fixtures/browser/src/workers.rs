@@ -567,3 +567,52 @@ pub fn map_through(scope: &Global) -> Result<Worker<Mapped, u32>, Error> {
     worker.post(&(values, ranged, elements));
     Ok(worker)
 }
+
+/// Whether `character` ends a field, which a split of text calls as it searches.
+fn ends_field(character: char) -> bool {
+    character == ';' || character == '|'
+}
+
+/// What `split_through` sends: words, the lines after the first, a split by a needle of text,
+/// and a split by a function of the crate's, each part way through.
+type Splits = (
+    std::str::SplitWhitespace<'static>,
+    std::iter::Skip<std::str::Lines<'static>>,
+    std::str::Split<'static, &'static str>,
+    std::str::Split<'static, fn(char) -> bool>,
+);
+
+/// Runs in the worker: answers each with the lengths of the pieces it has left folded in order.
+fn measure_splits(scope: WorkerScope<Splits, u32>) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |(words, lines, needled, fielded)| {
+            let measured =
+                words
+                    .chain(lines)
+                    .chain(needled)
+                    .chain(fielded)
+                    .fold(0_u32, |sum, piece| {
+                        sum.wrapping_mul(13)
+                            .wrapping_add(u32::try_from(piece.len()).unwrap_or(u32::MAX))
+                    });
+            replying.post(&measured);
+        })
+        .forget();
+}
+
+/// Sends a worker splits of text whose searchers have each stepped.
+pub fn split_through(scope: &Global) -> Result<Worker<Splits, u32>, Error> {
+    let worker = Worker::spawn(scope, measure_splits)?;
+    let mut words = "  one two\tthree  four ".split_whitespace();
+    let _ = words.next();
+    let mut lines = "first\nsecond\r\nthird\n\nfifth".lines().skip(1);
+    let _ = lines.next();
+    let mut needled = "a--bb--ccc----d".split("--");
+    let _ = needled.next();
+    let field: fn(char) -> bool = ends_field;
+    let mut fielded = "x;yy|zzz;;w".split(field);
+    let _ = fielded.next();
+    worker.post(&(words, lines, needled, fielded));
+    Ok(worker)
+}

@@ -57,6 +57,8 @@ pub(super) fn is_lent(standard: StdType) -> bool {
             | StdType::BTreeMapRange
             | StdType::Windows
             | StdType::Chunks
+            | StdType::SplitWhitespace
+            | StdType::Lines
             | StdType::Iterated(
                 StdIterator::BTreeSetRange
                     | StdIterator::Borrowing(
@@ -190,6 +192,8 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::Chars
         | StdType::CharIndices
         | StdType::Bytes
+        | StdType::SplitWhitespace
+        | StdType::Lines
         // A thread-local's key names the same static on the other side, and an error of io's
         // custom error is a trait object that may be sent to another thread.
         | StdType::LocalKey
@@ -301,6 +305,8 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::OptionIter
         | StdType::Windows
         | StdType::Chunks
+        // A split of text holds its pattern beside the text.
+        | StdType::StrSplit
         // A buffered reader or writer holds what it wraps beside its buffer.
         | StdType::BufReader
         | StdType::BufWriter
@@ -350,9 +356,6 @@ pub(super) fn parts(standard: StdType) -> Parts {
         // side's holds and no copy can be made of.
         | StdType::Future => Parts::Place,
         StdType::RangeView
-        | StdType::StrSplit
-        | StdType::SplitWhitespace
-        | StdType::Lines
         | StdType::Iterated(_)
         | StdType::Iterator => Parts::Unwritten,
     }
