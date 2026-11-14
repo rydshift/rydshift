@@ -7,4 +7,6 @@ export {
 	cloneRemade,
 	cloneShared,
 	callablesOf,
+	callable,
+	heldBy,
 } from "../closure.ts";

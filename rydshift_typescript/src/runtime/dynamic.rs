@@ -69,6 +69,10 @@ pub enum ClosureMethod {
     Remade,
     /// A vector moved into generic code that takes its elements as functions, each made one.
     CallablesOf,
+    /// The function made of a value of the program's, which carries the value, and the value it
+    /// carries, which what generic code gives back is again.
+    Callable,
+    HeldBy,
 }
 
 impl ClosureMethod {
@@ -79,6 +83,8 @@ impl ClosureMethod {
             Self::Drop => "drop",
             Self::Remade => "remade",
             Self::CallablesOf => "callablesOf",
+            Self::Callable => "callable",
+            Self::HeldBy => "heldBy",
         }
     }
 }

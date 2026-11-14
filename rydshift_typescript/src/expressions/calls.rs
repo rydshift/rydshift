@@ -128,6 +128,19 @@ impl<'a> TsCodegen<'_, 'a> {
                     Some(adapter) => self.js.call(self.runtime(adapter), [called]),
                     None => called,
                 };
+                // What generic code gives back of a value of the program's it took as a function
+                // is that value again.
+                let called = match &callee {
+                    Some(callee) => self.program_values_in(
+                        called,
+                        &callee.function.output,
+                        output,
+                        call,
+                        (callee.parent_generics, &callee.function.generics),
+                        span,
+                    ),
+                    None => called,
+                };
                 self.hasher_result(called, call, callee.as_ref(), output)
             }
             CallItem::Host(host) => match host.as_ref() {

@@ -86,3 +86,20 @@ export function callablesOf<T, U>(values: T[], callable: (value: T) => U): U[] {
   const mapped = values.map(callable);
   return buffer === undefined ? mapped : madeIn(mapped, buffer.layout, buffer.cap);
 }
+
+/** The value of the program's each function made of one holds, by the function. */
+const callables = new WeakMap<object, unknown>();
+
+/**
+ * `made`, the function generic code takes for `held`, a value of the program's that implements a
+ * function trait: what generic code gives back of it is `held` again.
+ */
+export function callable<F extends object>(made: F, held: unknown): F {
+  callables.set(made, held);
+  return made;
+}
+
+/** What `value`, which generic code gives back, is: the value of the program's a function made of one holds, or itself. */
+export function heldBy(value: unknown): unknown {
+  return typeof value === "function" && callables.has(value) ? callables.get(value) : value;
+}

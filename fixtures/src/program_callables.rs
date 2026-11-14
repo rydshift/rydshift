@@ -93,8 +93,28 @@ pub fn handed_inside() {
     println!("{} {}", applied_borrowed(&lent, 0), lent.step);
 }
 
+fn held<F: Fn(u32) -> u32>(step: F) -> F {
+    step
+}
+
+fn held_inside<F: Fn(u32) -> u32>(first: F, second: F) -> (Option<F>, Vec<F>) {
+    (Some(first), vec![second])
+}
+
+/// Each given back by generic code that took it as a function: the value again, whose fields read
+/// and whose impl runs as before.
+pub fn given_back() {
+    let kept = held(Adder { step: 4, calls: 0 });
+    println!("{} {}", kept.step, kept(1));
+    println!("calls {}", kept.calls);
+    let (first, rest) = held_inside(Adder { step: 1, calls: 0 }, Adder { step: 2, calls: 0 });
+    let first_step = first.map_or(0, |adder| adder.step);
+    println!("{} {}", first_step, rest.iter().map(|adder| adder.step).sum::<u32>());
+}
+
 pub fn main() {
     called_directly();
     handed_to_generic_code();
     handed_inside();
+    given_back();
 }
