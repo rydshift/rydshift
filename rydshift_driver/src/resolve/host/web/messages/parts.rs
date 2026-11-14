@@ -3,7 +3,7 @@
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fs::FsType;
-use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
+use rydshift_ir::std_item::iterator_type::{Lender, Owner, StdIterator};
 
 /// What of a standard type a message is made of: nothing beyond its own bytes, the values of
 /// its type arguments, or what does not cross.
@@ -51,6 +51,26 @@ pub(super) fn is_lent(standard: StdType) -> bool {
             | StdType::Chars
             | StdType::CharIndices
             | StdType::Bytes
+            | StdType::HashMapIter
+            | StdType::MapKeys
+            | StdType::MapValues
+            | StdType::BTreeMapRange
+            | StdType::Windows
+            | StdType::Chunks
+            | StdType::Iterated(
+                StdIterator::BTreeSetRange
+                    | StdIterator::Borrowing(
+                        Lender::Result
+                            | Lender::VecDeque
+                            | Lender::BinaryHeap
+                            | Lender::BTreeSet
+                            | Lender::HashSet
+                            | Lender::ChunksExact
+                            | Lender::RChunks
+                            | Lender::RChunksExact
+                            | Lender::LinkedList,
+                    ),
+            )
     )
 }
 
@@ -73,6 +93,7 @@ pub(super) fn is_owning(standard: StdType) -> bool {
                 | Owner::Result
                 | Owner::VecDeque
                 | Owner::BinaryHeap
+                | Owner::BTreeSet
                 | Owner::HashSet
                 | Owner::LinkedList,
         ))
@@ -175,6 +196,32 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::IoError
         | StdType::WriterPanicked
         | StdType::Fs(FsType::TryLockError) => Parts::Own,
+        // What lends a collection's elements holds those it has left, which a copy lends.
+        StdType::Iterated(
+            StdIterator::BTreeSetRange
+            | StdIterator::Borrowing(
+                Lender::Result
+                | Lender::VecDeque
+                | Lender::BinaryHeap
+                | Lender::BTreeSet
+                | Lender::HashSet
+                | Lender::ChunksExact
+                | Lender::RChunks
+                | Lender::RChunksExact
+                | Lender::LinkedList,
+            ),
+        ) => Parts::Held(Held::All),
+        // What lends them mutably is a borrow that changes them in place.
+        StdType::Iterated(StdIterator::Borrowing(
+            Lender::ChunksMut
+            | Lender::OptionMut
+            | Lender::ResultMut
+            | Lender::VecDequeMut
+            | Lender::MapMut
+            | Lender::MapValuesMut
+            | Lender::BTreeMapRangeMut
+            | Lender::LinkedListMut,
+        )) => Parts::Place,
         // An adapter holds its sources, and a source that repeats a value holds the value.
         StdType::Iterated(
             StdIterator::Take
@@ -200,10 +247,17 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::LinkedList
         | StdType::BinaryHeap
         | StdType::BTreeSet => Parts::Held(Held::First(1)),
-        // A map's entries by value, which its iterator holds those it has left of.
-        StdType::BTreeMap | StdType::HashSet | StdType::HashMapIntoIter => {
-            Parts::Held(Held::First(2))
-        }
+        // A map's entries by value, which its iterators hold those they have left of, by value
+        // or lent.
+        StdType::BTreeMap
+        | StdType::HashSet
+        | StdType::HashMapIntoIter
+        | StdType::MapIntoKeys
+        | StdType::MapIntoValues
+        | StdType::HashMapIter
+        | StdType::MapKeys
+        | StdType::MapValues
+        | StdType::BTreeMapRange => Parts::Held(Held::First(2)),
         StdType::HashMap => Parts::Held(Held::First(3)),
         StdType::Option
         | StdType::Result
@@ -241,9 +295,12 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::Cursor
         | StdType::IoTake
         | StdType::IoChain
-        // What lends a slice's or an option's elements holds those it has left.
+        // What lends a slice's or an option's elements, or windows or chunks of them, holds those
+        // it has left.
         | StdType::SliceIter
         | StdType::OptionIter
+        | StdType::Windows
+        | StdType::Chunks
         // A buffered reader or writer holds what it wraps beside its buffer.
         | StdType::BufReader
         | StdType::BufWriter
@@ -293,17 +350,9 @@ pub(super) fn parts(standard: StdType) -> Parts {
         // side's holds and no copy can be made of.
         | StdType::Future => Parts::Place,
         StdType::RangeView
-        | StdType::Windows
-        | StdType::Chunks
         | StdType::StrSplit
         | StdType::SplitWhitespace
         | StdType::Lines
-        | StdType::HashMapIter
-        | StdType::MapValues
-        | StdType::MapKeys
-        | StdType::MapIntoValues
-        | StdType::MapIntoKeys
-        | StdType::BTreeMapRange
         | StdType::Iterated(_)
         | StdType::Iterator => Parts::Unwritten,
     }

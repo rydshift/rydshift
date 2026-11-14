@@ -500,3 +500,70 @@ pub fn lend_through(scope: &Global) -> Result<Worker<Lending, u32>, Error> {
     worker.post(&lending);
     Ok(worker)
 }
+
+/// What `map_through` sends: a map's values by value, a map's range beside windows and then
+/// chunks of a slice, and a set's elements by value and then copies of a deque's lent.
+type Mapped = (
+    std::collections::btree_map::IntoValues<u32, String>,
+    std::iter::Zip<
+        std::collections::btree_map::Range<'static, u32, u32>,
+        std::iter::Chain<std::slice::Windows<'static, u32>, std::slice::Chunks<'static, u32>>,
+    >,
+    std::iter::Chain<
+        std::collections::btree_set::IntoIter<u32>,
+        std::iter::Copied<std::collections::vec_deque::Iter<'static, u32>>,
+    >,
+);
+
+/// Runs in the worker: answers each with its parts folded into one number.
+fn fold_mapped(scope: WorkerScope<Mapped, u32>) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |(values, ranged, elements)| {
+            let lengths = values.fold(0_u32, |sum, value| {
+                sum.wrapping_add(u32::try_from(value.len()).unwrap_or(u32::MAX))
+            });
+            let ranged = ranged.fold(0_u32, |sum, ((key, value), piece)| {
+                let piece = piece
+                    .iter()
+                    .fold(0_u32, |total, part| total.wrapping_add(*part));
+                sum.wrapping_mul(11)
+                    .wrapping_add(key.wrapping_mul(*value))
+                    .wrapping_add(piece)
+            });
+            let elements = elements.fold(0_u32, |sum, element| {
+                sum.wrapping_mul(3).wrapping_add(element)
+            });
+            replying.post(&lengths.wrapping_add(ranged).wrapping_add(elements));
+        })
+        .forget();
+}
+
+/// Sends a worker a map's, a slice's, a set's and a deque's iterators, each part way along.
+pub fn map_through(scope: &Global) -> Result<Worker<Mapped, u32>, Error> {
+    let worker = Worker::spawn(scope, fold_mapped)?;
+    let named: std::collections::BTreeMap<u32, String> = [
+        (1, "a".to_string()),
+        (2, "bb".to_string()),
+        (3, "ccc".to_string()),
+    ]
+    .into_iter()
+    .collect();
+    let mut values = named.into_values();
+    let _ = values.next();
+    let pairs: &'static std::collections::BTreeMap<u32, u32> = Box::leak(Box::new(
+        [(1, 10), (2, 20), (3, 30), (4, 40)].into_iter().collect(),
+    ));
+    let slice: &'static [u32] = Box::leak(Box::new([1_u32, 2, 3, 4, 5]));
+    let mut ranged = pairs
+        .range(2..)
+        .zip(slice.windows(2).chain(slice.chunks(2)));
+    let _ = ranged.next();
+    let set: std::collections::BTreeSet<u32> = [9, 4, 6].into_iter().collect();
+    let deque: &'static std::collections::VecDeque<u32> =
+        Box::leak(Box::new([7_u32, 8].into_iter().collect()));
+    let mut elements = set.into_iter().chain(deque.iter().copied());
+    let _ = elements.next();
+    worker.post(&(values, ranged, elements));
+    Ok(worker)
+}

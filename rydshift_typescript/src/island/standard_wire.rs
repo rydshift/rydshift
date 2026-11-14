@@ -11,7 +11,7 @@ use rydshift_ir::types::{IntType, Type};
 use super::super::TsCodegen;
 use super::super::runtime::island::IslandMember;
 use super::super::runtime::trait_records::TraitRecordMember;
-use super::carried::{Carried, Lent, Message, Shared, carried};
+use super::carried::{Carried, Half, Lent, Message, Shared, carried};
 use super::wire::{Crossing, untyped};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -241,16 +241,27 @@ impl<'a> TsCodegen<'_, 'a> {
             // What lends elements yields references to them, and text's iterators its characters,
             // its bytes, or each character beside the byte it starts at.
             Message::LentIter(lent) => {
+                let lent_type = |element: &Type| Type::Reference {
+                    mutable: false,
+                    pointee: Box::new(element.clone()),
+                };
                 let item = match lent {
                     Lent::Chars => Some(Type::Char),
                     Lent::Bytes => Some(Type::Int(IntType::U8)),
                     Lent::CharIndices => {
                         Some(Type::Tuple(vec![Type::Int(IntType::Usize), Type::Char]))
                     }
-                    Lent::Elements => element.map(|element| Type::Reference {
-                        mutable: false,
-                        pointee: Box::new(element.clone()),
-                    }),
+                    Lent::Elements | Lent::Keys => element.map(lent_type),
+                    Lent::Values => arguments.get(1).map(lent_type),
+                    Lent::Entries => match arguments {
+                        [key, value, ..] => {
+                            Some(Type::Tuple(vec![lent_type(key), lent_type(value)]))
+                        }
+                        [] | [_] => None,
+                    },
+                    Lent::Pieces => {
+                        element.map(|element| lent_type(&Type::Slice(Box::new(element.clone()))))
+                    }
                 };
                 match item {
                     Some(item) => member(
@@ -268,6 +279,29 @@ impl<'a> TsCodegen<'_, 'a> {
                 member(
                     IslandMember::ArrayIter,
                     vec![self.crossing_wire(&entry, crossing, span), glue],
+                )
+            }
+            // A map's keys or values by value hold the entries left, each half dropped by its glue.
+            Message::MapIntoHalf(half) => {
+                let entry = Type::Tuple(arguments.get(..2).unwrap_or_default().to_vec());
+                let glue = |held: Option<&Type>| {
+                    held.and_then(|held| self.drop_function(held))
+                        .unwrap_or_else(|| self.js.undefined())
+                };
+                let entries = member(
+                    IslandMember::ArrayIter,
+                    vec![
+                        self.crossing_wire(&entry, crossing, span),
+                        glue(Some(&entry)),
+                    ],
+                );
+                let made = match half {
+                    Half::Keys => IslandMember::MapKeys,
+                    Half::Values => IslandMember::MapValues,
+                };
+                member(
+                    made,
+                    vec![entries, glue(arguments.first()), glue(arguments.get(1))],
                 )
             }
             Message::OwningIter => {

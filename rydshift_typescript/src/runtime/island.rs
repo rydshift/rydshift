@@ -119,6 +119,9 @@ pub enum IslandMember {
     ClonedItems,
     CopiedItems,
     CharIndicesCrossed,
+    /// The codecs of a map's keys and values by value.
+    MapKeys,
+    MapValues,
     Mutex,
     RwLock,
     PoisonError,
@@ -261,6 +264,8 @@ impl IslandMember {
             Self::ClonedItems => "clonedItems",
             Self::CopiedItems => "copiedItems",
             Self::CharIndicesCrossed => "charIndicesCrossed",
+            Self::MapKeys => "mapKeys",
+            Self::MapValues => "mapValues",
             Self::Mutex => "mutex",
             Self::RwLock => "rwLock",
             Self::PoisonError => "poisonError",

@@ -112,6 +112,7 @@ export { cursor, fsTryLockError, ioChain, ioEmpty, ioError, ioRepeat, ioSink, io
 export { bufReader, bufWriter, intoInnerError, lineWriter, writerPanicked } from "../buffered-messages.ts";
 export { arrayIter } from "../iterator-messages/array.ts";
 export { items } from "../iterator-messages/items.ts";
+export { mapKeys, mapValues } from "../iterator-messages/map-half.ts";
 export { steppedIter } from "../iterator-messages/stepped.ts";
 export { charIndicesCrossed, clonedItems, copiedItems, enumerated, enumeratedCrossed, enumeratedWide, zipped } from "../iterator-messages/adapted.ts";
 export { addrParseError, ipAddr, ipv4Addr, ipv6Addr, socketAddr, socketAddrV4, socketAddrV6 } from "../net-messages.ts";

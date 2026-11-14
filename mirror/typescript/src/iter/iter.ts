@@ -535,6 +535,9 @@ export class UncountedIter<T> extends ArrayIter<T> {
   constructor(values: readonly T[], dropValue?: (value: T) => void) {
     super(values, dropValue);
   }
+  override remade(values: readonly T[]): ArrayIter<T> {
+    return new UncountedIter(values, this.dropValue);
+  }
   override sizeHint(): [number, Option<number>] {
     return [0, null];
   }

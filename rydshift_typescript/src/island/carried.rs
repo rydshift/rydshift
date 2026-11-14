@@ -4,7 +4,7 @@
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::fs::FsType;
-use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
+use rydshift_ir::std_item::iterator_type::{Lender, Owner, StdIterator};
 use rydshift_ir::std_item::path::PathType;
 
 /// How a standard type crosses: as the values it holds, by a codec of the runtime's that is the
@@ -79,6 +79,15 @@ pub(super) enum Message {
     SteppedIter,
     /// What lends a slice's or an option's elements, or steps through text: what it has left.
     LentIter(Lent),
+    /// A map's keys or values by value: the entries it has left.
+    MapIntoHalf(Half),
+}
+
+/// Which half of each entry a map's iterator by value gives up.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(super) enum Half {
+    Keys,
+    Values,
 }
 
 /// What a lending iterator yields.
@@ -86,6 +95,12 @@ pub(super) enum Message {
 pub(super) enum Lent {
     /// A reference to each element it lends.
     Elements,
+    /// A reference to each key of a map, to each value, or to both.
+    Keys,
+    Values,
+    Entries,
+    /// A slice of the elements for each window or chunk.
+    Pieces,
     Chars,
     /// Each character beside the byte it starts at.
     CharIndices,
@@ -237,6 +252,7 @@ pub(super) fn carried(standard: StdType) -> Carried {
             | Owner::Result
             | Owner::VecDeque
             | Owner::BinaryHeap
+            | Owner::BTreeSet
             | Owner::HashSet
             | Owner::LinkedList,
         )) => Carried::Message(Message::OwningIter),
@@ -253,7 +269,19 @@ pub(super) fn carried(standard: StdType) -> Carried {
             | StdIterator::Cloned
             | StdIterator::Copied
             | StdIterator::Repeat
-            | StdIterator::RepeatN,
+            | StdIterator::RepeatN
+            | StdIterator::BTreeSetRange
+            | StdIterator::Borrowing(
+                Lender::Result
+                | Lender::VecDeque
+                | Lender::BinaryHeap
+                | Lender::BTreeSet
+                | Lender::HashSet
+                | Lender::ChunksExact
+                | Lender::RChunks
+                | Lender::RChunksExact
+                | Lender::LinkedList,
+            ),
         )
         | StdType::Peekable => Carried::Message(Message::SteppedIter),
         StdType::HashMapIntoIter => Carried::Message(Message::MapIntoIter),
@@ -331,6 +359,12 @@ pub(super) fn carried(standard: StdType) -> Carried {
         StdType::CharToLowercase => Carried::Value(Value::CaseMapping),
         StdType::CharToUppercase => Carried::Value(Value::CaseMapping),
         StdType::SliceIter | StdType::OptionIter => Carried::Message(Message::LentIter(Lent::Elements)),
+        StdType::MapKeys => Carried::Message(Message::LentIter(Lent::Keys)),
+        StdType::MapValues => Carried::Message(Message::LentIter(Lent::Values)),
+        StdType::HashMapIter | StdType::BTreeMapRange => Carried::Message(Message::LentIter(Lent::Entries)),
+        StdType::Windows | StdType::Chunks => Carried::Message(Message::LentIter(Lent::Pieces)),
+        StdType::MapIntoKeys => Carried::Message(Message::MapIntoHalf(Half::Keys)),
+        StdType::MapIntoValues => Carried::Message(Message::MapIntoHalf(Half::Values)),
         StdType::Chars => Carried::Message(Message::LentIter(Lent::Chars)),
         StdType::CharIndices => Carried::Message(Message::LentIter(Lent::CharIndices)),
         StdType::Bytes => Carried::Message(Message::LentIter(Lent::Bytes)),
@@ -349,8 +383,6 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::Waker
         | StdType::RangeView
         | StdType::VecSplice
-        | StdType::Windows
-        | StdType::Chunks
         | StdType::StrSplit
         | StdType::SplitWhitespace
         | StdType::Lines
@@ -361,12 +393,6 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::DebugSet
         | StdType::DebugMap
         | StdType::PeekMut
-        | StdType::HashMapIter
-        | StdType::MapValues
-        | StdType::MapKeys
-        | StdType::MapIntoValues
-        | StdType::MapIntoKeys
-        | StdType::BTreeMapRange
         | StdType::HashEntry(_)
         | StdType::BTreeEntry(_)
         | StdType::Iterated(_)

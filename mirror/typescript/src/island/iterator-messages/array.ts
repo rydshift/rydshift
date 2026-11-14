@@ -2,15 +2,36 @@
 // has left, with what a collect of it reads of where its elements were, as a move of one hands
 // them on, and where a clone made it, how that clone cloned them.
 import { type Lent, ListIter } from "../../collections/linked-list/records.ts";
-import { type Access, ArrayIter } from "../../iter/iter.ts";
+import { type Access, ArrayIter, UncountedIter } from "../../iter/iter.ts";
 import type { Location } from "../../lang/location.ts";
 import { panic } from "../../lang/panic.ts";
 import type { Buffer } from "../../vec/capacity.ts";
 import { location } from "../values.ts";
 import { of, type Reader, readU32, readU64, readU8, type Wire, type Writer, writeLength, writeU64, writeU8 } from "../wire.ts";
 
-/** How a list's iterator lends its elements, by the byte each crosses as, after none. */
+/** How a list's iterator lends its elements, by the byte each crosses as, after the other kinds. */
 const LENTS: readonly Lent[] = ["Iter", "IterMut", "IntoIter"];
+
+// Which of the runtime's iterators of what it has left one is, by the byte it crosses as: a list's
+// follow, by how they lend.
+const PLAIN = 0;
+const UNCOUNTED = 1;
+const LISTED = 2;
+
+/** The kind of `value`, which a copy of it is made as. */
+function kindOf<T>(value: ArrayIter<T>): number {
+	if (value instanceof ListIter) return LISTED + LENTS.indexOf(value.lent);
+	return value instanceof UncountedIter ? UNCOUNTED : PLAIN;
+}
+
+/** An iterator of the kind `kind` of `values`, which drops what it holds by `dropValue`. */
+function madeOf<T>(kind: number, values: T[], dropValue: ((value: T) => void) | undefined, reading: Access): ArrayIter<T> {
+	if (kind === PLAIN) return new ArrayIter(values, dropValue, reading);
+	if (kind === UNCOUNTED) return new UncountedIter(values, dropValue);
+	const lent = LENTS[kind - LISTED];
+	if (lent === undefined) return panic(`rydshift: a worker's message holds an iterator of no kind there is (${kind})`);
+	return new ListIter(values, lent, dropValue);
+}
 
 /** The ways an iterator reads its elements, by the byte each crosses as. */
 const ACCESSES: readonly Access[] = ["sequential", "positional", "coercible"];
@@ -64,8 +85,7 @@ function readCloned(reader: Reader): Cloned {
 export function arrayIter<T>(element: Wire<T>, dropValue: ((value: T) => void) | undefined): Wire<ArrayIter<T>> {
 	return of<ArrayIter<T>>({
 		encode(writer, value) {
-			// A list's iterator says how it lends its elements.
-			writeU8(writer, value instanceof ListIter ? LENTS.indexOf(value.lent) + 1 : 0);
+			writeU8(writer, kindOf(value));
 			const left = value.values.slice(value.front, value.back);
 			writeLength(writer, left.length);
 			for (const entry of left) element.encode(writer, entry.value);
@@ -77,7 +97,7 @@ export function arrayIter<T>(element: Wire<T>, dropValue: ((value: T) => void) |
 			writeCloned(writer, value.cloned);
 		},
 		decode(reader) {
-			const listed = readU8(reader);
+			const kind = readU8(reader);
 			const count = readU32(reader);
 			const values: T[] = [];
 			for (let index = 0; index < count; index += 1) values.push(element.decode(reader));
@@ -85,8 +105,7 @@ export function arrayIter<T>(element: Wire<T>, dropValue: ((value: T) => void) |
 			const direct = readU8(reader) === 1;
 			const reading = ACCESSES[readU8(reader)];
 			if (reading === undefined) return panic("rydshift: a worker's message holds an iterator that reads its elements in no way there is");
-			const lent = listed === 0 ? undefined : LENTS[listed - 1];
-			const made = lent === undefined ? new ArrayIter(values, dropValue, reading) : new ListIter(values, lent, dropValue);
+			const made = madeOf(kind, values, dropValue, reading);
 			made.buffer = buffer;
 			made.direct = direct;
 			made.dequeBuffer = readBuffer(reader);
