@@ -2,11 +2,13 @@
 // message: `Zip`, `Enumerate` by how the crate holds `usize`, `Cloned` and `Copied`. Each is handed
 // what crosses of its sources' items, and is one of the adapters its own items may be made by.
 import { copied, enumerate, enumerateWide } from "../../iter/adapters.ts";
-import { cloneCopied, cloneCrossedEnumerate, cloneEnumerate, cloneZip } from "../../iter/clone.ts";
-import { ClonedIter, CopiedIter, CrossedIter, EnumerateIter, type Iter, ZipIter } from "../../iter/iter.ts";
+import { cloneCopied, cloneCrossedEnumerate, cloneCrossedText, cloneEnumerate, cloneZip } from "../../iter/clone.ts";
+import { ClonedIter, CopiedIter, CrossedIter, EnumerateIter, type Iter, TextIter, ZipIter } from "../../iter/iter.ts";
 import { panic } from "../../lang/panic.ts";
 import type { Clone } from "../../lang/traits.ts";
 import { steppedClone } from "./clone.ts";
+import { characterLength } from "../../str/utf8.ts";
+import { of, type Reader, readU32, text, type Writer, writeLength } from "../wire.ts";
 import { type Adapted, type Items, readCount, writeCount } from "./items.ts";
 import { steppedIter } from "./stepped.ts";
 
@@ -104,6 +106,44 @@ export function enumeratedCrossed<T, U>(source: Items<T>, convert: (item: [numbe
 			value instanceof CrossedIter && value.source instanceof EnumerateIter
 				? cloneCrossedEnumerate<T, U>(steppedClone(source)).clone(value, at)
 				: undefined,
+	};
+}
+
+/** What a text's iterator of each character beside the byte it starts at has left, as the runtime counts them. */
+const charIndices = of<TextIter<[number, string]>>({
+	encode(writer: Writer, value: TextIter<[number, string]>) {
+		const left = value.items.slice(value.front, value.back);
+		writeLength(writer, left.length);
+		for (const [offset, character] of left) {
+			writeCount(writer, offset);
+			text.encode(writer, character);
+		}
+	},
+	decode(reader: Reader) {
+		const count = readU32(reader);
+		const left: Array<[number, string]> = [];
+		for (let index = 0; index < count; index += 1) {
+			const offset = readCount(reader);
+			left.push([offset, text.decode(reader)]);
+		}
+		return new TextIter(left, left.map(([, character]) => characterLength(character)));
+	},
+});
+
+/**
+ * `CharIndices` of a crate that holds `usize` exactly: the runtime's, whose items cross into the
+ * crate as `convert` makes them.
+ */
+export function charIndicesCrossed<U>(convert: (item: [number, string]) => U): Adapted<U> {
+	return {
+		holds: (value) => value instanceof CrossedIter && value.source instanceof TextIter,
+		write(writer, value) {
+			if (!(value instanceof CrossedIter) || !(value.source instanceof TextIter)) return unheld("a text's iterator");
+			charIndices.encode(writer, value.source);
+		},
+		read: (reader) => new CrossedIter(charIndices.decode(reader), convert),
+		clone: (value, at) =>
+			value instanceof CrossedIter && value.source instanceof TextIter ? cloneCrossedText<[number, string], U>().clone(value, at) : undefined,
 	};
 }
 

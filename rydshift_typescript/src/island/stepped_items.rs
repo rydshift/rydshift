@@ -49,18 +49,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 adapted.push(match self.program.integers {
                     IntegerHolding::Number => member(IslandMember::Enumerated, vec![source]),
                     IntegerHolding::Bigint => member(IslandMember::EnumeratedWide, vec![source]),
-                    // The runtime counts by number, and its items cross into the crate.
-                    IntegerHolding::Exact => {
-                        let site = IntegerSite {
-                            steps: vec![CrossingStep::Field { index: 0, of: 2 }],
-                            int: IntType::Usize,
-                        };
-                        let convert = self.crossing_function(|held| {
-                            self.crossed(held, &[&site], 0, IntegerCrossing::OutOfRuntime, span)
-                        });
-                        member(IslandMember::EnumeratedCrossed, vec![source, convert])
-                    }
+                    // The runtime counts by number, and its items cross into the crate, as those
+                    // of its iterator of text's characters by where each starts do.
+                    IntegerHolding::Exact => member(
+                        IslandMember::EnumeratedCrossed,
+                        vec![source, self.counted_crossing(span)],
+                    ),
                 });
+                if self.program.integers == IntegerHolding::Exact && *second == Type::Char {
+                    adapted.push(member(
+                        IslandMember::CharIndicesCrossed,
+                        vec![self.counted_crossing(span)],
+                    ));
+                }
             }
         }
         // What clones or copies its source's items is kept the record of the item's `Clone` or
@@ -97,5 +98,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.array(adapted),
             ],
         )
+    }
+
+    /// What makes a pair the runtime counts, its count a `usize`, the pair the crate holds.
+    fn counted_crossing(&self, span: SpanId) -> JsExpression<'a> {
+        let site = IntegerSite {
+            steps: vec![CrossingStep::Field { index: 0, of: 2 }],
+            int: IntType::Usize,
+        };
+        self.crossing_function(|held| {
+            self.crossed(held, &[&site], 0, IntegerCrossing::OutOfRuntime, span)
+        })
     }
 }

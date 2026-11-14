@@ -41,6 +41,19 @@ pub(super) fn is_adapter(standard: StdType) -> bool {
     )
 }
 
+/// Whether `standard` lends a slice's or an option's elements, or steps through text: an
+/// iterator of what it has left of what it borrows.
+pub(super) fn is_lent(standard: StdType) -> bool {
+    matches!(
+        standard,
+        StdType::SliceIter
+            | StdType::OptionIter
+            | StdType::Chars
+            | StdType::CharIndices
+            | StdType::Bytes
+    )
+}
+
 /// Whether `standard` is a source that repeats the value it holds.
 pub(super) fn is_repeating(standard: StdType) -> bool {
     matches!(
@@ -152,6 +165,10 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::RecvError
         | StdType::TryRecvError
         | StdType::RecvTimeoutError
+        // What steps through text borrows text alone, which crosses as what it has left.
+        | StdType::Chars
+        | StdType::CharIndices
+        | StdType::Bytes
         // A thread-local's key names the same static on the other side, and an error of io's
         // custom error is a trait object that may be sent to another thread.
         | StdType::LocalKey
@@ -224,6 +241,9 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::Cursor
         | StdType::IoTake
         | StdType::IoChain
+        // What lends a slice's or an option's elements holds those it has left.
+        | StdType::SliceIter
+        | StdType::OptionIter
         // A buffered reader or writer holds what it wraps beside its buffer.
         | StdType::BufReader
         | StdType::BufWriter
@@ -272,14 +292,9 @@ pub(super) fn parts(standard: StdType) -> Parts {
         // A future that has run is the suspended frame of its body, which a generator of this
         // side's holds and no copy can be made of.
         | StdType::Future => Parts::Place,
-        StdType::SliceIter
-        | StdType::OptionIter
-        | StdType::Chars
-        | StdType::RangeView
+        StdType::RangeView
         | StdType::Windows
         | StdType::Chunks
-        | StdType::CharIndices
-        | StdType::Bytes
         | StdType::StrSplit
         | StdType::SplitWhitespace
         | StdType::Lines

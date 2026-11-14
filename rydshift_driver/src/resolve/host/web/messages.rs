@@ -16,7 +16,7 @@ mod parts;
 
 use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;
-use parts::{Held, Parts, is_adapter, is_owning, is_repeating, parts};
+use parts::{Held, Parts, is_adapter, is_lent, is_owning, is_repeating, parts};
 
 /// Where a message's type is read: by the item `owner`, in its typing environment. Its type
 /// parameters cross by the codecs it is handed of them where `handed` says so.
@@ -268,14 +268,18 @@ impl<'tcx> MessageCx<'_, 'tcx> {
             .find_map(|part| self.uncopied(*part, messages, span))
     }
 
-    /// Whether `ty` is an iterator the runtime copies stepped: one that gives up a collection's
-    /// elements or repeats a value, or an adapter of those.
+    /// Whether `ty` is an iterator the runtime copies stepped: one that gives up or lends a
+    /// collection's elements, steps through text or repeats a value, or an adapter of those.
     fn stepped_source(&self, ty: Ty<'tcx>) -> bool {
         let TyKind::Adt(adt, args) = ty.kind() else {
             return false;
         };
         match StdType::parse(&std_path(self.resolver.tcx, adt.did())) {
-            Some(standard) if is_owning(standard) || is_repeating(standard) => true,
+            Some(standard)
+                if is_owning(standard) || is_lent(standard) || is_repeating(standard) =>
+            {
+                true
+            }
             Some(StdType::HashMapIntoIter) => true,
             Some(standard) if is_adapter(standard) => {
                 args.types().all(|source| self.stepped_source(source))

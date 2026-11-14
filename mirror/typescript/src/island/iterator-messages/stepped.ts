@@ -1,5 +1,6 @@
 // The codec of a stepped iterator in a worker's message: whichever of the runtime's it is, what
-// gives up a collection's elements, a source that repeats a value, or an adapter of those, written
+// gives up or lends a collection's elements, what steps through text, a source that repeats a
+// value, or an adapter of those, written
 // as its own state and then its sources', and made again as its clone is (`iter/clone.ts`).
 import {
 	type Access,
@@ -17,9 +18,10 @@ import {
 	SkipIter,
 	StepByIter,
 	TakeIter,
+	TextIter,
 } from "../../iter/iter.ts";
 import { panic } from "../../lang/panic.ts";
-import { of, option, type Reader, readU8, type Wire, type Writer, writeU8 } from "../wire.ts";
+import { of, option, type Reader, readU32, readU8, type Wire, type Writer, writeLength, writeU8 } from "../wire.ts";
 import { arrayIter } from "./array.ts";
 import { steppedClone } from "./clone.ts";
 import { itemClone, type Items, readCount, writeCount } from "./items.ts";
@@ -36,7 +38,8 @@ const FUSE = 7;
 const REPEAT = 8;
 const REPEAT_N = 9;
 const CYCLE = 10;
-const ADAPTED = 11;
+const TEXT = 11;
+const ADAPTED = 12;
 
 const FUSE_ENDS: readonly FuseEnd[] = ["drops", "keeps"];
 
@@ -54,8 +57,8 @@ function readHeld<T>(reader: Reader, wire: Wire<Iter<T>>): Iter<T> | null {
 }
 
 /**
- * A stepped iterator that yields `items`: one that gives up a collection's elements, `repeat` and
- * `repeat_n`, or an adapter of those. `items` says how its items cross, drop and clone, and
+ * A stepped iterator that yields `items`: one that gives up or lends a collection's elements,
+ * one of text, `repeat` and `repeat_n`, or an adapter of those. `items` says how its items cross, drop and clone, and
  * which adapters whose sources yield other items may be among them.
  */
 export function steppedIter<T>(items: Items<T>): Wire<Iter<T>> {
@@ -113,6 +116,17 @@ export function steppedIter<T>(items: Items<T>): Wire<Iter<T>> {
 				writeU8(writer, CYCLE);
 				wire.encode(writer, value.original);
 				wire.encode(writer, value.running);
+			} else if (value instanceof TextIter) {
+				// What it has left of the text: each item, and how many bytes of it each is.
+				writeU8(writer, TEXT);
+				writeLength(writer, value.back - value.front);
+				for (let index = value.front; index < value.back; index += 1) {
+					const item = value.items[index];
+					const width = value.widths[index];
+					if (item === undefined || width === undefined) return panic("rydshift: a text's iterator holds less than it has left");
+					items.wire.encode(writer, item);
+					writeU8(writer, width);
+				}
 			} else {
 				const index = items.adapted.findIndex((adapted) => adapted.holds(value));
 				const adapted = items.adapted[index];
@@ -178,6 +192,16 @@ export function steppedIter<T>(items: Items<T>): Wire<Iter<T>> {
 				case CYCLE: {
 					const original = wire.decode(reader);
 					return new CycleIter(original, wire.decode(reader), steppedClone(items));
+				}
+				case TEXT: {
+					const count = readU32(reader);
+					const left: T[] = [];
+					const widths: number[] = [];
+					for (let index = 0; index < count; index += 1) {
+						left.push(items.wire.decode(reader));
+						widths.push(readU8(reader));
+					}
+					return new TextIter(left, widths);
 				}
 				case ADAPTED: {
 					const adapted = items.adapted[readU8(reader)];

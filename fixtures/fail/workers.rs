@@ -113,13 +113,13 @@ pub fn run_pointing(scope: WorkerScope<Pointing, u8>) {
     let _ = scope;
 }
 
-// A text's iterator holds the text it has left, which no codec is written of yet.
+// A split of text holds its searcher, which no codec is written of yet.
 pub fn iterating(scope: &Global) {
     let _ = Worker::spawn(scope, run_iterating);
-    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `std::str::Chars<'static>` yet
+    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `std::str::Split<'static, char>` yet
 }
 
-pub fn run_iterating(scope: WorkerScope<std::str::Chars<'static>, u8>) {
+pub fn run_iterating(scope: WorkerScope<std::str::Split<'static, char>, u8>) {
     let _ = scope;
 }
 

@@ -6,12 +6,12 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::island::IslandMember;
 use super::super::runtime::trait_records::TraitRecordMember;
-use super::carried::{Carried, Message, Shared, carried};
+use super::carried::{Carried, Lent, Message, Shared, carried};
 use super::wire::{Crossing, untyped};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -238,6 +238,28 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
                 None => self.uncrossed(span, crossing, "an iterator without its item"),
             },
+            // What lends elements yields references to them, and text's iterators its characters,
+            // its bytes, or each character beside the byte it starts at.
+            Message::LentIter(lent) => {
+                let item = match lent {
+                    Lent::Chars => Some(Type::Char),
+                    Lent::Bytes => Some(Type::Int(IntType::U8)),
+                    Lent::CharIndices => {
+                        Some(Type::Tuple(vec![Type::Int(IntType::Usize), Type::Char]))
+                    }
+                    Lent::Elements => element.map(|element| Type::Reference {
+                        mutable: false,
+                        pointee: Box::new(element.clone()),
+                    }),
+                };
+                match item {
+                    Some(item) => member(
+                        IslandMember::SteppedIter,
+                        vec![self.stepped_items(&item, proofs, span)],
+                    ),
+                    None => self.uncrossed(span, crossing, "a lending iterator without its item"),
+                }
+            }
             Message::MapIntoIter => {
                 let entry = Type::Tuple(arguments.get(..2).unwrap_or_default().to_vec());
                 let glue = self

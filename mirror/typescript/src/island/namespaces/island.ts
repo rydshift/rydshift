@@ -113,5 +113,5 @@ export { bufReader, bufWriter, intoInnerError, lineWriter, writerPanicked } from
 export { arrayIter } from "../iterator-messages/array.ts";
 export { items } from "../iterator-messages/items.ts";
 export { steppedIter } from "../iterator-messages/stepped.ts";
-export { clonedItems, copiedItems, enumerated, enumeratedCrossed, enumeratedWide, zipped } from "../iterator-messages/adapted.ts";
+export { charIndicesCrossed, clonedItems, copiedItems, enumerated, enumeratedCrossed, enumeratedWide, zipped } from "../iterator-messages/adapted.ts";
 export { addrParseError, ipAddr, ipv4Addr, ipv6Addr, socketAddr, socketAddrV4, socketAddrV6 } from "../net-messages.ts";

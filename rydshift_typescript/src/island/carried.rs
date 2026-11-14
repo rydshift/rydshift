@@ -77,6 +77,19 @@ pub(super) enum Message {
     /// A source that repeats a value, or an adapter of stepped iterators, as its own state and
     /// its sources'.
     SteppedIter,
+    /// What lends a slice's or an option's elements, or steps through text: what it has left.
+    LentIter(Lent),
+}
+
+/// What a lending iterator yields.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(super) enum Lent {
+    /// A reference to each element it lends.
+    Elements,
+    Chars,
+    /// Each character beside the byte it starts at.
+    CharIndices,
+    Bytes,
 }
 
 /// A value of the standard library only a worker's message carries, beside its collections.
@@ -317,9 +330,11 @@ pub(super) fn carried(standard: StdType) -> Carried {
         StdType::Stdin => Carried::Value(Value::Stream),
         StdType::CharToLowercase => Carried::Value(Value::CaseMapping),
         StdType::CharToUppercase => Carried::Value(Value::CaseMapping),
-        StdType::SliceIter
-        | StdType::SliceIterMut
-        | StdType::OptionIter
+        StdType::SliceIter | StdType::OptionIter => Carried::Message(Message::LentIter(Lent::Elements)),
+        StdType::Chars => Carried::Message(Message::LentIter(Lent::Chars)),
+        StdType::CharIndices => Carried::Message(Message::LentIter(Lent::CharIndices)),
+        StdType::Bytes => Carried::Message(Message::LentIter(Lent::Bytes)),
+        StdType::SliceIterMut
         | StdType::Rc
         | StdType::Weak
         | StdType::MutexGuard
@@ -329,7 +344,6 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::RefMut
         | StdType::FmtArguments
         | StdType::FmtArgument
-        | StdType::Chars
         | StdType::Future
         | StdType::Context
         | StdType::Waker
@@ -337,8 +351,6 @@ pub(super) fn carried(standard: StdType) -> Carried {
         | StdType::VecSplice
         | StdType::Windows
         | StdType::Chunks
-        | StdType::CharIndices
-        | StdType::Bytes
         | StdType::StrSplit
         | StdType::SplitWhitespace
         | StdType::Lines

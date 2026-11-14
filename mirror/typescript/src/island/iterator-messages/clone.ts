@@ -14,6 +14,7 @@ import {
 	cloneSkip,
 	cloneStepBy,
 	cloneTake,
+	cloneText,
 } from "../../iter/clone.ts";
 import {
 	ArrayIter,
@@ -30,6 +31,7 @@ import {
 	SkipIter,
 	StepByIter,
 	TakeIter,
+	TextIter,
 } from "../../iter/iter.ts";
 import { panic } from "../../lang/panic.ts";
 import type { Clone } from "../../lang/traits.ts";
@@ -54,6 +56,7 @@ export function steppedClone<T>(items: Items<T>): Clone<Iter<T>> {
 			if (iterator instanceof CycleIter) return cloneCycle(record).clone(iterator, at);
 			if (iterator instanceof RepeatIter) return cloneRepeat(itemClone(items)).clone(iterator, at);
 			if (iterator instanceof RepeatNIter) return cloneRepeatN(itemClone(items)).clone(iterator, at);
+			if (iterator instanceof TextIter) return cloneText<T>().clone(iterator, at);
 			for (const adapted of items.adapted) {
 				const made = adapted.clone(iterator, at);
 				if (made !== undefined) return made;

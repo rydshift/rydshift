@@ -460,3 +460,43 @@ pub fn label_through(scope: &Global) -> Result<Worker<Labelled, u32>, Error> {
     worker.post(&labelled);
     Ok(worker)
 }
+
+static WEIGHTS: [u32; 3] = [3, 4, 5];
+
+static SPARE: Option<u32> = Some(6);
+
+/// What `lend_through` sends: text's characters by where each starts, beside borrowed numbers
+/// and then a borrowed option's.
+type Lending = std::iter::Zip<
+    std::iter::Skip<std::str::CharIndices<'static>>,
+    std::iter::Chain<std::slice::Iter<'static, u32>, std::option::Iter<'static, u32>>,
+>;
+
+/// Runs in the worker: answers each lending iterator with each start, character and number
+/// folded into one number.
+fn weigh_lent(scope: WorkerScope<Lending, u32>) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |lending| {
+            let sum = lending.fold(0_u32, |sum, ((start, character), weight)| {
+                let start = u32::try_from(start).unwrap_or(u32::MAX);
+                sum.wrapping_mul(7)
+                    .wrapping_add(start.wrapping_mul(u32::from(character)))
+                    .wrapping_add(*weight)
+            });
+            replying.post(&sum);
+        })
+        .forget();
+}
+
+/// Sends a worker iterators that borrow what they step through, each part way along.
+pub fn lend_through(scope: &Global) -> Result<Worker<Lending, u32>, Error> {
+    let worker = Worker::spawn(scope, weigh_lent)?;
+    let mut lending = "añb€cd"
+        .char_indices()
+        .skip(1)
+        .zip(WEIGHTS.iter().chain(SPARE.iter()));
+    let _ = lending.next();
+    worker.post(&lending);
+    Ok(worker)
+}
