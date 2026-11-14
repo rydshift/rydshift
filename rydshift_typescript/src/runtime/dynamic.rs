@@ -67,6 +67,8 @@ pub enum ClosureMethod {
     Drop,
     /// A closure that holds values a clone copies, with how it is made again.
     Remade,
+    /// A vector moved into generic code that takes its elements as functions, each made one.
+    CallablesOf,
 }
 
 impl ClosureMethod {
@@ -76,6 +78,7 @@ impl ClosureMethod {
             Self::Crossed => "crossed",
             Self::Drop => "drop",
             Self::Remade => "remade",
+            Self::CallablesOf => "callablesOf",
         }
     }
 }

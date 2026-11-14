@@ -1,4 +1,5 @@
 import type { Clone } from "./traits.ts";
+import { bufferOf, made as madeIn } from "../vec/capacity.ts";
 
 /** What each closure that owns captured values drops when it is dropped. */
 const owned = new WeakMap<object, () => void>();
@@ -74,4 +75,14 @@ export function cloneRemade<F>(): Clone<Remade<F>> {
 /** The record of `Clone` of what holds nothing a clone copies: a function, a closure that only borrows, or one the runtime made. */
 export function cloneShared<F>(): Clone<F> {
   return { clone: (call) => call };
+}
+
+/**
+ * A vector or an array moved into generic code that takes its elements as functions: each element
+ * as the function `callable` makes of it, in a buffer of the same room.
+ */
+export function callablesOf<T, U>(values: T[], callable: (value: T) => U): U[] {
+  const buffer = bufferOf(values);
+  const mapped = values.map(callable);
+  return buffer === undefined ? mapped : madeIn(mapped, buffer.layout, buffer.cap);
 }

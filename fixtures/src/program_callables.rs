@@ -49,7 +49,52 @@ pub fn handed_to_generic_code() {
     println!("{}", applied_counting(Adder { step: 10, calls: 0 }, 1));
 }
 
+fn applied_each<F: Fn(u32) -> u32>(steps: Vec<F>, value: u32) -> u32 {
+    steps.iter().fold(value, |sum, step| step(sum))
+}
+
+fn applied_maybe<F: Fn(u32) -> u32>(step: Option<F>, value: u32) -> u32 {
+    step.map_or(value, |step| step(value))
+}
+
+fn applied_paired<F: Fn(u32) -> u32>(paired: (F, u32), boxed: Box<F>, both: [F; 2]) -> u32 {
+    let (step, value) = paired;
+    both.iter().fold(boxed(step(value)), |sum, step| step(sum))
+}
+
+fn applied_borrowed<F: Fn(u32) -> u32>(step: &F, value: u32) -> u32 {
+    step(step(value))
+}
+
+/// Each moved inside an option, a tuple, a box, an array or a vector, and one lent.
+pub fn handed_inside() {
+    let steps = vec![Adder { step: 1, calls: 0 }, Adder { step: 2, calls: 0 }];
+    println!("{}", applied_each(steps, 10));
+    println!("{}", applied_maybe(Some(Adder { step: 5, calls: 0 }), 1));
+    println!("{}", applied_maybe(None::<Adder>, 1));
+    println!(
+        "{}",
+        applied_paired(
+            (Adder { step: 1, calls: 0 }, 1),
+            Box::new(Adder { step: 10, calls: 0 }),
+            [
+                Adder {
+                    step: 100,
+                    calls: 0
+                },
+                Adder {
+                    step: 1000,
+                    calls: 0
+                }
+            ],
+        )
+    );
+    let lent = Adder { step: 7, calls: 0 };
+    println!("{} {}", applied_borrowed(&lent, 0), lent.step);
+}
+
 pub fn main() {
     called_directly();
     handed_to_generic_code();
+    handed_inside();
 }

@@ -44,8 +44,24 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.member(value, ReferenceField::Value.as_str())
             }
             // A value of a type of the program's that implements a function trait is the
-            // function generic code takes.
+            // function generic code takes, there or inside what holds it.
             ty if callable => self.program_callable(value, ty, call, span),
+            ty if self.holds_program_callable(
+                &declared,
+                ty,
+                call,
+                (callee.parent_generics, &callee.function.generics),
+            ) =>
+            {
+                self.program_callables_in(
+                    value,
+                    &declared,
+                    ty,
+                    call,
+                    (callee.parent_generics, &callee.function.generics),
+                    span,
+                )
+            }
             _ => value,
         };
         if !matches!(
