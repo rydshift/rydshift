@@ -306,7 +306,7 @@ pub trait Sending<Message: 'static> {
     }
 }
 
-fn run_sending<Message>(scope: WorkerScope<Message, u8>) {
+fn run_sending<Message: 'static>(scope: WorkerScope<Message, u8>) {
     let replying = scope.clone();
     scope.on_message(move |_| replying.post(&1)).forget();
 }
