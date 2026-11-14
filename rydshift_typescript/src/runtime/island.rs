@@ -125,6 +125,10 @@ pub enum IslandMember {
     /// The codec of a split of text by a function, and of the splits a stepped one may be.
     StrSplit,
     TextSplits,
+    /// The codecs of a search's match indices, by how the crate holds `usize`.
+    MatchIndices,
+    MatchIndicesWide,
+    MatchIndicesCrossed,
     Mutex,
     RwLock,
     PoisonError,
@@ -271,6 +275,9 @@ impl IslandMember {
             Self::MapValues => "mapValues",
             Self::StrSplit => "strSplit",
             Self::TextSplits => "textSplits",
+            Self::MatchIndices => "matchIndices",
+            Self::MatchIndicesWide => "matchIndicesWide",
+            Self::MatchIndicesCrossed => "matchIndicesCrossed",
             Self::Mutex => "mutex",
             Self::RwLock => "rwLock",
             Self::PoisonError => "poisonError",

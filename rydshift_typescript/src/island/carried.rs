@@ -275,6 +275,9 @@ pub(super) fn carried(standard: StdType) -> Carried {
             | StdIterator::Repeat
             | StdIterator::RepeatN
             | StdIterator::BTreeSetRange
+            | StdIterator::StrPieces
+            | StdIterator::Once
+            | StdIterator::Empty
             | StdIterator::Borrowing(
                 Lender::Result
                 | Lender::VecDeque

@@ -76,11 +76,13 @@ pub(super) fn is_lent(standard: StdType) -> bool {
     )
 }
 
-/// Whether `standard` is a source that repeats the value it holds.
+/// Whether `standard` is a source that repeats the value it holds, or gives one or none.
 pub(super) fn is_repeating(standard: StdType) -> bool {
     matches!(
         standard,
-        StdType::Iterated(StdIterator::Repeat | StdIterator::RepeatN)
+        StdType::Iterated(
+            StdIterator::Repeat | StdIterator::RepeatN | StdIterator::Once | StdIterator::Empty
+        )
     )
 }
 
@@ -197,6 +199,8 @@ pub(super) fn parts(standard: StdType) -> Parts {
         // A thread-local's key names the same static on the other side, and an error of io's
         // custom error is a trait object that may be sent to another thread.
         | StdType::LocalKey
+        // An empty iterator holds nothing of what it would yield.
+        | StdType::Iterated(StdIterator::Empty)
         | StdType::IoError
         | StdType::WriterPanicked
         | StdType::Fs(FsType::TryLockError) => Parts::Own,
@@ -240,7 +244,8 @@ pub(super) fn parts(standard: StdType) -> Parts {
             | StdIterator::Cloned
             | StdIterator::Copied
             | StdIterator::Repeat
-            | StdIterator::RepeatN,
+            | StdIterator::RepeatN
+            | StdIterator::Once,
         )
         | StdType::Peekable => Parts::Held(Held::All),
         // What gives up a collection's elements holds those it has left.
@@ -305,8 +310,10 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::OptionIter
         | StdType::Windows
         | StdType::Chunks
-        // A split of text holds its pattern beside the text.
+        // A split of text, or a search of what a pattern matches, holds its pattern beside the
+        // text.
         | StdType::StrSplit
+        | StdType::Iterated(StdIterator::StrPieces)
         // A buffered reader or writer holds what it wraps beside its buffer.
         | StdType::BufReader
         | StdType::BufWriter

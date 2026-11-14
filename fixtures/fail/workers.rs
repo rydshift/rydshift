@@ -113,13 +113,13 @@ pub fn run_pointing(scope: WorkerScope<Pointing, u8>) {
     let _ = scope;
 }
 
-// What a search of text matches holds its searcher, which no codec is written of yet.
+// A map holds the function it maps by, which no codec of a map is written beside yet.
 pub fn iterating(scope: &Global) {
     let _ = Worker::spawn(scope, run_iterating);
-    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `std::str::Matches<'static, char>` yet
+    //~^ ERROR rydshift: a worker's messages cross as copies, and the runtime writes no copy of `std::iter::Map<std::vec::IntoIter<u8>, fn(u8) -> u8>` yet
 }
 
-pub fn run_iterating(scope: WorkerScope<std::str::Matches<'static, char>, u8>) {
+pub fn run_iterating(scope: WorkerScope<std::iter::Map<std::vec::IntoIter<u8>, fn(u8) -> u8>, u8>) {
     let _ = scope;
 }
 

@@ -18,6 +18,18 @@ import { Debug as DebugSlice } from "./records.ts";
 type Cut = "split" | "inclusive";
 
 /**
+ * Where a split of a slice stands: what it splits, what it has left between `start` and `end`,
+ * whether it is done, and how many pieces a counted one may still give.
+ */
+export interface PiecesAt<T> {
+  readonly values: Slice<T>;
+  readonly start: number;
+  readonly end: number;
+  readonly finished: boolean;
+  readonly left: number | undefined;
+}
+
+/**
  * `slice::Split` and `slice::SplitInclusive`, and through `Pieces` the reversed and counted ones:
  * the runs of what is left between the elements `matches` says split it, each found as it is
  * asked for, from the front by `next` and from the back by `nextBack`.
@@ -130,6 +142,18 @@ class Runs<T, Piece extends Slice<T>> extends Iter<Piece> {
     const left = this.end - this.start;
     return this.cut === "split" ? [1, some(left + 1)] : [1, some(Math.max(1, left))];
   }
+
+  /** What it splits and where it stands. */
+  get at(): Omit<PiecesAt<T>, "left"> {
+    return { values: this.values, start: this.start, end: this.end, finished: this.finished };
+  }
+
+  /** Goes on from where `at` says one of the same slice stood. */
+  resume(at: Omit<PiecesAt<T>, "left" | "values">): undefined {
+    this.start = at.start;
+    this.end = at.end;
+    this.finished = at.finished;
+  }
 }
 
 /** Which end `Pieces` takes runs from, and how many it gives before the rest. */
@@ -152,6 +176,17 @@ export class Pieces<T, Piece extends Slice<T>> extends Iter<Piece> {
     const copy = new Pieces(this.runs.cloneWith(matches), this.taking);
     copy.left = this.left;
     return copy;
+  }
+
+  /** What it splits and where it stands, which a worker's message copies. */
+  get at(): PiecesAt<T> {
+    return { ...this.runs.at, left: this.left };
+  }
+
+  /** Goes on from where `at` says a split of the same slice, made the same way, stood. */
+  resume(at: PiecesAt<T>): undefined {
+    this.runs.resume(at);
+    this.left = at.left;
   }
 
   /** As Rust's writes it: `Split`, `SplitInclusive` and `RSplit` their runs, and `SplitN` and

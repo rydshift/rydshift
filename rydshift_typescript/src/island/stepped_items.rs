@@ -62,6 +62,24 @@ impl<'a> TsCodegen<'_, 'a> {
                         vec![self.counted_crossing(span)],
                     ));
                 }
+                // What a search of text matches, each beside the byte it starts at.
+                if let Type::Reference {
+                    mutable: false,
+                    pointee,
+                } = second
+                    && **pointee == Type::Str
+                {
+                    adapted.push(match self.program.integers {
+                        IntegerHolding::Number => member(IslandMember::MatchIndices, Vec::new()),
+                        IntegerHolding::Bigint => {
+                            member(IslandMember::MatchIndicesWide, Vec::new())
+                        }
+                        IntegerHolding::Exact => member(
+                            IslandMember::MatchIndicesCrossed,
+                            vec![self.counted_crossing(span)],
+                        ),
+                    });
+                }
             }
         }
         // Pieces of text are what a split of it yields.

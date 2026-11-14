@@ -616,3 +616,47 @@ pub fn split_through(scope: &Global) -> Result<Worker<Splits, u32>, Error> {
     worker.post(&(words, lines, needled, fielded));
     Ok(worker)
 }
+
+/// What `search_through` sends: where a character matches beside a counted split, words at
+/// ASCII whitespace, and a split from the back by either of two characters, ending each piece.
+type Searched = (
+    std::iter::Zip<std::str::MatchIndices<'static, char>, std::str::SplitN<'static, &'static str>>,
+    std::str::SplitAsciiWhitespace<'static>,
+    std::str::RSplitTerminator<'static, [char; 2]>,
+);
+
+/// Runs in the worker: answers each with what it has left folded in order.
+fn measure_searched(scope: WorkerScope<Searched, u32>) {
+    let replying = scope.clone();
+    scope
+        .on_message(move |(matched, words, ended)| {
+            let length = |piece: &str| u32::try_from(piece.len()).unwrap_or(u32::MAX);
+            let matched = matched.fold(0_u32, |sum, ((start, found), piece)| {
+                let start = u32::try_from(start).unwrap_or(u32::MAX);
+                sum.wrapping_mul(17)
+                    .wrapping_add(start)
+                    .wrapping_add(length(found))
+                    .wrapping_add(length(piece))
+            });
+            let rest = words.chain(ended).fold(matched, |sum, piece| {
+                sum.wrapping_mul(5).wrapping_add(length(piece))
+            });
+            replying.post(&rest);
+        })
+        .forget();
+}
+
+/// Sends a worker searches of text whose searchers have each stepped.
+pub fn search_through(scope: &Global) -> Result<Worker<Searched, u32>, Error> {
+    let worker = Worker::spawn(scope, measure_searched)?;
+    let mut matched = "abcabcab"
+        .match_indices('b')
+        .zip("one::two::three::four".splitn(3, "::"));
+    let _ = matched.next();
+    let mut words = " alpha  beta\tgamma ".split_ascii_whitespace();
+    let _ = words.next();
+    let mut ended = "a,b;c,d;".rsplit_terminator([',', ';']);
+    let _ = ended.next();
+    worker.post(&(matched, words, ended));
+    Ok(worker)
+}
