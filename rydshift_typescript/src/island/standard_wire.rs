@@ -282,25 +282,6 @@ impl<'a> TsCodegen<'_, 'a> {
                     vec![self.crossing_wire(&entry, crossing, span), glue],
                 )
             }
-            // A split by a function crosses as the program's function does; any other is a stepped
-            // iterator of pieces of text.
-            Message::TextSplit => {
-                if let Some(pattern @ Type::Function { .. }) = element {
-                    member(
-                        IslandMember::StrSplit,
-                        vec![self.crossing_wire(pattern, crossing, span)],
-                    )
-                } else {
-                    let piece = Type::Reference {
-                        mutable: false,
-                        pointee: Box::new(Type::Str),
-                    };
-                    member(
-                        IslandMember::SteppedIter,
-                        vec![self.stepped_items(&piece, proofs, span)],
-                    )
-                }
-            }
             // A map's keys or values by value hold the entries left, each half dropped by its glue.
             Message::MapIntoHalf(half) => {
                 let entry = Type::Tuple(arguments.get(..2).unwrap_or_default().to_vec());

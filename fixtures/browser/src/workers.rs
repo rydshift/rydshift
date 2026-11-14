@@ -287,6 +287,10 @@ fn read_line(scope: WorkerScope<std::io::BufReader<std::io::Cursor<Vec<u8>>>, St
 }
 
 /// Sends a worker a buffered reader that has read ahead, whose buffer crosses with it.
+#[expect(
+    clippy::type_complexity,
+    reason = "the fixture spawns a worker for a reader of a cursor of bytes, the type a message names"
+)]
 pub fn read_through(
     scope: &Global,
 ) -> Result<Worker<std::io::BufReader<std::io::Cursor<Vec<u8>>>, String>, Error> {
@@ -356,6 +360,10 @@ fn sum_counted(
 }
 
 /// Sends a worker an adapter of an adapter, whose state crosses with its source's.
+#[expect(
+    clippy::type_complexity,
+    reason = "the fixture spawns a worker for an adapter of an adapter, the type a message names"
+)]
 pub fn count_left_through(
     scope: &Global,
 ) -> Result<Worker<std::iter::Enumerate<std::iter::Skip<std::vec::IntoIter<u32>>>, u32>, Error> {
@@ -618,18 +626,20 @@ pub fn split_through(scope: &Global) -> Result<Worker<Splits, u32>, Error> {
 }
 
 /// What `search_through` sends: where a character matches beside a counted split, words at
-/// ASCII whitespace, and a split from the back by either of two characters, ending each piece.
+/// ASCII whitespace, a split from the back by either of two characters, ending each piece, and a
+/// counted split from the back by a function of the crate's.
 type Searched = (
     std::iter::Zip<std::str::MatchIndices<'static, char>, std::str::SplitN<'static, &'static str>>,
     std::str::SplitAsciiWhitespace<'static>,
     std::str::RSplitTerminator<'static, [char; 2]>,
+    std::str::RSplitN<'static, fn(char) -> bool>,
 );
 
 /// Runs in the worker: answers each with what it has left folded in order.
 fn measure_searched(scope: WorkerScope<Searched, u32>) {
     let replying = scope.clone();
     scope
-        .on_message(move |(matched, words, ended)| {
+        .on_message(move |(matched, words, ended, counted)| {
             let length = |piece: &str| u32::try_from(piece.len()).unwrap_or(u32::MAX);
             let matched = matched.fold(0_u32, |sum, ((start, found), piece)| {
                 let start = u32::try_from(start).unwrap_or(u32::MAX);
@@ -638,9 +648,12 @@ fn measure_searched(scope: WorkerScope<Searched, u32>) {
                     .wrapping_add(length(found))
                     .wrapping_add(length(piece))
             });
-            let rest = words.chain(ended).fold(matched, |sum, piece| {
-                sum.wrapping_mul(5).wrapping_add(length(piece))
-            });
+            let rest = words
+                .chain(ended)
+                .chain(counted)
+                .fold(matched, |sum, piece| {
+                    sum.wrapping_mul(5).wrapping_add(length(piece))
+                });
             replying.post(&rest);
         })
         .forget();
@@ -657,6 +670,9 @@ pub fn search_through(scope: &Global) -> Result<Worker<Searched, u32>, Error> {
     let _ = words.next();
     let mut ended = "a,b;c,d;".rsplit_terminator([',', ';']);
     let _ = ended.next();
-    worker.post(&(matched, words, ended));
+    let field: fn(char) -> bool = ends_field;
+    let mut counted = "p;qq|rrr;s".rsplitn(3, field);
+    let _ = counted.next();
+    worker.post(&(matched, words, ended, counted));
     Ok(worker)
 }

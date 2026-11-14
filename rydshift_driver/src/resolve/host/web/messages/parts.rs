@@ -59,8 +59,10 @@ pub(super) fn is_lent(standard: StdType) -> bool {
             | StdType::Chunks
             | StdType::SplitWhitespace
             | StdType::Lines
+            | StdType::StrSplit
             | StdType::Iterated(
-                StdIterator::BTreeSetRange
+                StdIterator::StrPieces
+                    | StdIterator::BTreeSetRange
                     | StdIterator::Borrowing(
                         Lender::Result
                             | Lender::VecDeque

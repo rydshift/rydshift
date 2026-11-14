@@ -224,11 +224,6 @@ impl<'tcx> MessageCx<'_, 'tcx> {
         if is_adapter(standard) && !types.iter().all(|source| self.stepped_source(*source)) {
             return Some(Uncopied::Unwritten(ty));
         }
-        // The IR names no pattern of a search of text but `Split`'s, so one by a function has
-        // no codec of that function to cross with.
-        if standard == StdType::Iterated(StdIterator::StrPieces) && !self.stepped_source(ty) {
-            return Some(Uncopied::Unwritten(ty));
-        }
         let held = match parts(standard) {
             Parts::Own => return None,
             Parts::Place => return Some(Uncopied::Place(ty)),
@@ -286,16 +281,6 @@ impl<'tcx> MessageCx<'_, 'tcx> {
                 true
             }
             Some(StdType::HashMapIntoIter) => true,
-            // A split by a function crosses with that function's codec, which only a split a
-            // message holds as itself is handed.
-            Some(StdType::StrSplit | StdType::Iterated(StdIterator::StrPieces)) => {
-                args.types().all(|pattern| {
-                    !matches!(
-                        pattern.kind(),
-                        TyKind::FnDef(..) | TyKind::FnPtr(..) | TyKind::Closure(..)
-                    )
-                })
-            }
             Some(standard) if is_adapter(standard) => {
                 args.types().all(|source| self.stepped_source(source))
             }

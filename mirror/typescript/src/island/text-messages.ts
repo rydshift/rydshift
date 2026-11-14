@@ -25,6 +25,7 @@ import { CharSearcher, type ManyChars, MultiCharEqSearcher, type Searcher, utf8 
 import { StrSearcher } from "../str/str-searcher.ts";
 import { charIndices } from "../str/iterators.ts";
 import { type Adapted, readCount, writeCount } from "./iterator-messages/items.ts";
+import { functionValue } from "./registered.ts";
 import { of, type Reader, readU32, readU8, text, type Wire, type Writer, writeLength, writeU8 } from "./wire.ts";
 
 /** A predicate a search of many characters calls, which crosses as the program's function does. */
@@ -64,9 +65,9 @@ function readHeldCount(reader: Reader): number | null {
 
 /**
  * A searcher of text: the text, its pattern and where it stands. `predicate` writes the function
- * a search by a predicate calls, or none where no such search crosses.
+ * a search by a predicate calls: the program's crosses by the key it registered it under.
  */
-export function searcher(predicate: Wire<Predicate> | undefined): Wire<Searcher> {
+function searcher(predicate: Wire<Predicate>): Wire<Searcher> {
 	return of<Searcher>({
 		encode(writer, value) {
 			if (value instanceof CharSearcher) {
@@ -111,10 +112,7 @@ export function searcher(predicate: Wire<Predicate> | undefined): Wire<Searcher>
 				writeCount(writer, value.indices.front);
 				writeCount(writer, value.indices.back);
 				writeCount(writer, value.indices.bytesLeft);
-				if (value.kind === "predicate") {
-					if (predicate === undefined) return panic("rydshift: a worker's message holds a search by a predicate no codec was handed of");
-					predicate.encode(writer, value.matches);
-				}
+				if (value.kind === "predicate") predicate.encode(writer, value.matches);
 			} else {
 				return panic("rydshift: a worker's message holds a search of text of no kind there is");
 			}
@@ -167,10 +165,7 @@ export function searcher(predicate: Wire<Predicate> | undefined): Wire<Searcher>
 				indices.back = readCount(reader);
 				indices.bytesLeft = readCount(reader);
 				let matches: Predicate = (character) => needles.includes(character);
-				if (many === "predicate") {
-					if (predicate === undefined) return panic("rydshift: a worker's message holds a search by a predicate no codec was handed of");
-					matches = predicate.decode(reader);
-				}
+				if (many === "predicate") matches = predicate.decode(reader);
 				return new MultiCharEqSearcher(haystack, bytes, matches, many, needles, indices);
 			}
 			return panic(`rydshift: a worker's message holds a search of text of no kind there is (${kind})`);
@@ -179,7 +174,7 @@ export function searcher(predicate: Wire<Predicate> | undefined): Wire<Searcher>
 }
 
 /** A split of text: its searcher, how far it has split from either end, and how it splits. */
-export function strSplit(predicate: Wire<Predicate> | undefined): Wire<StrSplit> {
+function strSplit(predicate: Wire<Predicate>): Wire<StrSplit> {
 	const searching = searcher(predicate);
 	return of<StrSplit>({
 		encode(writer, value) {
@@ -217,16 +212,19 @@ const whitespace: Wire<Predicate> = of<Predicate>({
 
 const whitespaceSplit = strSplit(whitespace);
 
-const linesSplit = strSplit(undefined);
+/** What a search by one of the program's functions calls, which crosses by its key. */
+const programPredicate = functionValue<Predicate>();
+
+const linesSplit = strSplit(programPredicate);
 
 /** `SplitWhitespace`: its split at whitespace. */
-export const splitWhitespace: Wire<SplitWhitespace> = of<SplitWhitespace>({
+const splitWhitespace: Wire<SplitWhitespace> = of<SplitWhitespace>({
 	encode: (writer, value) => whitespaceSplit.encode(writer, value.split),
 	decode: (reader) => new SplitWhitespace(whitespaceSplit.decode(reader)),
 });
 
 /** `Lines`: its split after each line's end. */
-export const lines: Wire<StrLines> = of<StrLines>({
+const lines: Wire<StrLines> = of<StrLines>({
 	encode: (writer, value) => linesSplit.encode(writer, value.split),
 	decode: (reader) => new StrLines(linesSplit.decode(reader)),
 });
@@ -243,7 +241,7 @@ const matchesOf = of<StrMatches>({
 	},
 });
 
-const patternless = searcher(undefined);
+const patternless = searcher(programPredicate);
 
 /** `SplitAsciiWhitespace`: the bytes it splits, and where its split of them stands. */
 const asciiWords = of<SplitAsciiWhitespace>({
@@ -283,11 +281,11 @@ function isTextSearch(value: unknown): value is StrSplit | SplitWhitespace | Str
 }
 
 /**
- * The searches of text a stepped iterator of pieces of text may be: a split by a pattern no
- * predicate is, at whitespace, after each line, what a pattern matches, and at ASCII whitespace.
+ * The searches of text a stepped iterator of pieces of text may be: a split by a pattern, at
+ * whitespace, after each line, what a pattern matches, and at ASCII whitespace.
  */
 export function textSplits(): Adapted<string> {
-	const splitting = strSplit(undefined);
+	const splitting = strSplit(programPredicate);
 	return {
 		holds: isTextSearch,
 		write(writer, value) {

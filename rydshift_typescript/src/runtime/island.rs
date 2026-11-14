@@ -122,8 +122,7 @@ pub enum IslandMember {
     /// The codecs of a map's keys and values by value.
     MapKeys,
     MapValues,
-    /// The codec of a split of text by a function, and of the splits a stepped one may be.
-    StrSplit,
+    /// The codec of the searches of text a stepped iterator of pieces of text may be.
     TextSplits,
     /// The codecs of a search's match indices, by how the crate holds `usize`.
     MatchIndices,
@@ -273,7 +272,6 @@ impl IslandMember {
             Self::CharIndicesCrossed => "charIndicesCrossed",
             Self::MapKeys => "mapKeys",
             Self::MapValues => "mapValues",
-            Self::StrSplit => "strSplit",
             Self::TextSplits => "textSplits",
             Self::MatchIndices => "matchIndices",
             Self::MatchIndicesWide => "matchIndicesWide",

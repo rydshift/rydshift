@@ -81,8 +81,6 @@ pub(super) enum Message {
     LentIter(Lent),
     /// A map's keys or values by value: the entries it has left.
     MapIntoHalf(Half),
-    /// A split of text: its searcher and how far it has split.
-    TextSplit,
 }
 
 /// Which half of each entry a map's iterator by value gives up.
@@ -370,8 +368,9 @@ pub(super) fn carried(standard: StdType) -> Carried {
         StdType::MapValues => Carried::Message(Message::LentIter(Lent::Values)),
         StdType::HashMapIter | StdType::BTreeMapRange => Carried::Message(Message::LentIter(Lent::Entries)),
         StdType::Windows | StdType::Chunks => Carried::Message(Message::LentIter(Lent::Pieces)),
-        StdType::SplitWhitespace | StdType::Lines => Carried::Message(Message::LentIter(Lent::TextPieces)),
-        StdType::StrSplit => Carried::Message(Message::TextSplit),
+        StdType::SplitWhitespace | StdType::Lines | StdType::StrSplit => {
+            Carried::Message(Message::LentIter(Lent::TextPieces))
+        }
         StdType::MapIntoKeys => Carried::Message(Message::MapIntoHalf(Half::Keys)),
         StdType::MapIntoValues => Carried::Message(Message::MapIntoHalf(Half::Values)),
         StdType::Chars => Carried::Message(Message::LentIter(Lent::Chars)),
