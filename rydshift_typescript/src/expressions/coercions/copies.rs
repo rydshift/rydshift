@@ -19,7 +19,7 @@ fn place_key(span: SpanId) -> String {
 impl<'a> TsCodegen<'_, 'a> {
     /// `closure`, made a function pointer at `span` in code of no type parameters, as the
     /// module's constant, registered under its place's key the first time.
-    pub(super) fn hoisted_pointer(
+    pub(crate) fn hoisted_pointer(
         &self,
         closure: JsExpression<'a>,
         span: SpanId,

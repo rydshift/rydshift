@@ -77,7 +77,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             call.caller = self.value_caller(id, def_id, generic_args);
         }
         ExpressionKind::Closure {
-            kind: ClosureKind::Function,
+            kind: ClosureKind::StandardFunction,
             params,
             body: Box::new(body),
             captures: Vec::new(),

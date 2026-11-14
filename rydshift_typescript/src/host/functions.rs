@@ -42,6 +42,12 @@ impl References for FunctionValues<'_, '_> {
         self.registers = true;
     }
 
+    fn standard_function_value(&mut self) {
+        if self.plain_function {
+            self.registers = true;
+        }
+    }
+
     fn function(&mut self, symbol: SymbolId) {
         self.plain_function = plain_function(self.index, symbol);
     }

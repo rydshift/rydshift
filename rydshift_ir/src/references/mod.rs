@@ -7,7 +7,7 @@ use crate::body::{Block, Body, Statement};
 use crate::call::TraitId;
 use crate::call::{Call, CallItem};
 use crate::coercion::CoercionKind;
-use crate::expression::{Expression, ExpressionKind, MatchArm};
+use crate::expression::{ClosureKind, Expression, ExpressionKind, MatchArm};
 use crate::item::{Code, Item};
 use crate::symbol::SymbolId;
 
@@ -31,6 +31,9 @@ pub trait References {
 
     /// A value is made a trait object a worker's message can copy.
     fn object_copied(&mut self) {}
+
+    /// A function of the standard library is made a value.
+    fn standard_function_value(&mut self) {}
 
     /// `operand`, a function or a closure, made the function pointer `pointer`, with the worker
     /// entry of a pointer a worker is spawned with.
@@ -278,12 +281,15 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
             expressions_symbols(arguments, symbols);
         }
         ExpressionKind::Closure {
+            kind,
             params,
             body,
             captures,
             clone,
-            ..
         } => {
+            if *kind == ClosureKind::StandardFunction {
+                symbols.standard_function_value();
+            }
             for capture in captures {
                 expression_symbols(&capture.value, symbols);
             }

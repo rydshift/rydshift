@@ -448,6 +448,9 @@ pub struct Capture {
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ClosureKind {
     Function,
+    /// A function of the standard library made a value: it captures nothing, and is the same
+    /// function wherever a program evaluates it, which a worker's message can name.
+    StandardFunction,
     /// An async body. A `#[track_caller]` one reports, at each step, the location the poll that
     /// resumed it was handed.
     Coroutine {

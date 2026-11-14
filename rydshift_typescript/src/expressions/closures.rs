@@ -9,6 +9,7 @@ use rydshift_ir::symbol::{CallerLocation, LocalId, SpanId, StdPanicSite, SymbolI
 use rydshift_ir::types::Type;
 
 use super::super::body::Dest;
+use super::super::host::functions::plain_function;
 use super::super::js::Param as JsParam;
 use super::super::names::value_case;
 use super::super::runtime::dynamic::ClosureMethod;
@@ -183,7 +184,9 @@ impl<'a> TsCodegen<'_, 'a> {
         // locals. One that is never polled drops it when the future is dropped.
         let tracks = matches!(ty, Type::Function { caller, .. } if caller.tracks());
         let function = match kind {
-            ClosureKind::Function => self.closure_function(kind, params, body, Vec::new(), tracks),
+            ClosureKind::Function | ClosureKind::StandardFunction => {
+                self.closure_function(kind, params, body, Vec::new(), tracks)
+            }
             ClosureKind::Coroutine { .. } => {
                 let generator = self.closure_function(kind, params, body, owned_drops(), false);
                 let mut arguments = vec![generator];
@@ -235,6 +238,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 for flag in flags {
                     self.push(flag);
+                }
+                // A function of the standard library made a value in code of no type parameters
+                // is the module's constant, which it registers, so that a worker's message can
+                // name it.
+                if kind == ClosureKind::StandardFunction
+                    && self
+                        .item
+                        .get()
+                        .is_some_and(|item| plain_function(self.index, item))
+                {
+                    return self.hoisted_pointer(function, span);
                 }
                 function
             }
@@ -444,7 +458,9 @@ impl<'a> TsCodegen<'_, 'a> {
             ty => self.compile_type(ty),
         };
         match kind {
-            ClosureKind::Function => self.js.arrow(emitted, Some(output), statements),
+            ClosureKind::Function | ClosureKind::StandardFunction => {
+                self.js.arrow(emitted, Some(output), statements)
+            }
             ClosureKind::Coroutine { .. } => {
                 let generator_type = self.js.ty_ref(
                     "Generator",
