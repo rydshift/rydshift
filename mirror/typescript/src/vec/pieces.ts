@@ -140,7 +140,7 @@ interface Taking {
 }
 
 /** `RSplit`, `SplitN` and `RSplitN` over the runs `Runs` cuts. */
-class Pieces<T, Piece extends Slice<T>> extends Iter<Piece> {
+export class Pieces<T, Piece extends Slice<T>> extends Iter<Piece> {
   private left: number | undefined;
 
   constructor(private readonly runs: Runs<T, Piece>, private readonly taking: Taking) {

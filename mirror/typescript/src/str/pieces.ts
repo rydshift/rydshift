@@ -13,7 +13,8 @@ import { Debug as DebugU8 } from "../num/integer/namespaces/u8.ts";
 import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
-import { debugSlicePieces, split as splitSlice } from "../vec/pieces.ts";
+import { debugSlicePieces, Pieces, split as splitSlice } from "../vec/pieces.ts";
+import { cloneShared } from "../lang/closure.ts";
 import { arrayOf, length, type Slice } from "../vec/indexing.ts";
 import { between, CharSearcher, MultiCharEqSearcher, type Searcher, utf8 } from "./searchers.ts";
 import { StrSearcher } from "./str-searcher.ts";
@@ -385,6 +386,9 @@ export function cloneStrPieces(): Clone<Iter<string>> {
       if (pieces instanceof SplitWhitespace) return new SplitWhitespace(pieces.split.cloned());
       if (pieces instanceof StrLines) return new StrLines(pieces.split.cloned());
       if (pieces instanceof StrMatches) return pieces.cloned();
+      if (pieces instanceof SplitAsciiWhitespace && pieces.runs instanceof Pieces) {
+        return new SplitAsciiWhitespace(pieces.runs.cloneWith(cloneShared<(byte: number) => boolean>()));
+      }
       throw new Error("rydshift: a clone of the pieces of a search of text no search made");
     },
   };
