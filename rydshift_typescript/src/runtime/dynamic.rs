@@ -73,6 +73,13 @@ pub enum ClosureMethod {
     /// carries, which what generic code gives back is again.
     Callable,
     HeldBy,
+    /// What `FnOnce` takes of the function made of a value of the program's: the value.
+    Taken,
+    /// The glue of a value of the program's, for the functions made of one.
+    HeldGlue,
+    /// Turns each element of a vector, an array or a slice in place.
+    MapInPlace,
+    MapSliceInPlace,
 }
 
 impl ClosureMethod {
@@ -85,6 +92,10 @@ impl ClosureMethod {
             Self::CallablesOf => "callablesOf",
             Self::Callable => "callable",
             Self::HeldBy => "heldBy",
+            Self::Taken => "taken",
+            Self::HeldGlue => "heldGlue",
+            Self::MapInPlace => "mapInPlace",
+            Self::MapSliceInPlace => "mapSliceInPlace",
         }
     }
 }

@@ -9,4 +9,8 @@ export {
 	callablesOf,
 	callable,
 	heldBy,
+	heldGlue,
+	mapInPlace,
+	mapSliceInPlace,
+	takenBy as taken,
 } from "../closure.ts";

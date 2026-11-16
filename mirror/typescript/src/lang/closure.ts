@@ -1,5 +1,6 @@
 import type { Clone } from "./traits.ts";
 import { bufferOf, made as madeIn } from "../vec/capacity.ts";
+import { checked, length, set, type Slice } from "../vec/indexing.ts";
 
 /** What each closure that owns captured values drops when it is dropped. */
 const owned = new WeakMap<object, () => void>();
@@ -94,12 +95,62 @@ const callables = new WeakMap<object, unknown>();
  * `made`, the function generic code takes for `held`, a value of the program's that implements a
  * function trait: what generic code gives back of it is `held` again.
  */
-export function callable<F extends object>(made: F, held: unknown): F {
+export function callable<F extends object>(made: F, held: unknown, drop?: () => void): F {
   callables.set(made, held);
+  if (drop !== undefined) drops.set(made, drop);
   return made;
 }
+
+/** What drops the value of the program's each function made of one holds, where it has glue. */
+const drops = new WeakMap<object, () => void>();
 
 /** What `value`, which generic code gives back, is: the value of the program's a function made of one holds, or itself. */
 export function heldBy(value: unknown): unknown {
   return typeof value === "function" && callables.has(value) ? callables.get(value) : value;
+}
+
+/** The functions made of a value of the program's whose value a call by `FnOnce` took. */
+const taken = new WeakSet<object>();
+
+/** What a call by `FnOnce` of `made`, a function made of a value of the program's, takes: the value, which it holds no more. */
+export function takenBy(made: object): unknown {
+  const held = callables.get(made);
+  callables.delete(made);
+  drops.delete(made);
+  taken.add(made);
+  return held;
+}
+
+/**
+ * The glue of a value of the program's, for generic code that takes it as a function: what a
+ * function made of one holds is dropped as itself, one a call by `FnOnce` took is not dropped
+ * again, and a value generic code made itself is dropped as it is.
+ */
+export function heldGlue<T>(glue: (value: T) => void): (value: T) => void {
+  return (value) => {
+    if (typeof value === "function") {
+      if (taken.has(value)) return;
+      const drop = drops.get(value);
+      if (drop !== undefined) {
+        drops.delete(value);
+        drop();
+        return;
+      }
+      if (callables.has(value)) return;
+    }
+    glue(value);
+  };
+}
+
+/** Turns each element of `values` into what `mapping` makes of it, in place. */
+export function mapInPlace<T>(values: T[], mapping: (value: T) => T): undefined {
+  for (let index = 0; index < values.length; index += 1) {
+    const value = values[index];
+    if (value !== undefined) values[index] = mapping(value);
+  }
+}
+
+/** Turns each element of the slice `values` into what `mapping` makes of it, in place. */
+export function mapSliceInPlace<T>(values: Slice<T>, mapping: (value: T) => T): undefined {
+  for (let index = 0; index < length(values); index += 1) set(values, index, mapping(checked(values, index)));
 }

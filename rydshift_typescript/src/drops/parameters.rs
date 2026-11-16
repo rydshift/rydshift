@@ -339,16 +339,29 @@ impl<'a> TsCodegen<'_, 'a> {
         own: &Generics,
         arguments: &[Type],
     ) -> Vec<JsExpression<'a>> {
+        self.glue_arguments_with(parent, own, arguments, &|_, _, glue| glue)
+    }
+
+    /// The same, each made what `adapted` makes of it given its parameter and argument.
+    pub(crate) fn glue_arguments_with(
+        &self,
+        parent: Option<&Generics>,
+        own: &Generics,
+        arguments: &[Type],
+        adapted: &dyn Fn(&GenericParamId, &Type, JsExpression<'a>) -> JsExpression<'a>,
+    ) -> Vec<JsExpression<'a>> {
         let glue = type_parameters(parent, own)
             .zip(arguments)
             .filter(|((_, handed), _)| *handed)
             .map(|((parameter, _), argument)| {
                 self.drop_function(argument).map(|glue| {
                     let parameter_ty = Type::Parameter(parameter.clone());
-                    if !self.hasher_parameter(&parameter_ty, parent, own) {
-                        return glue;
-                    }
-                    self.hasher_glue(glue, argument)
+                    let glue = if self.hasher_parameter(&parameter_ty, parent, own) {
+                        self.hasher_glue(glue, argument)
+                    } else {
+                        glue
+                    };
+                    adapted(parameter, argument, glue)
                 })
             })
             .collect();

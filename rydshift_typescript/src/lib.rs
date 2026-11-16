@@ -254,6 +254,9 @@ pub struct TsCodegen<'ir, 'a> {
     /// The closure a worker's message may hold being made by its module's function of what it
     /// captured, and what that function hands it (`expressions/closures/crossing.rs`).
     closure_supply: RefCell<Option<expressions::closures::ClosureSupply>>,
+    /// What turns back, as the call being made ends, what its arguments lent turned for generic
+    /// code that takes values of the program's as functions (`expressions/program_callables/`).
+    lent_restores: RefCell<Vec<Statement<'a>>>,
     recursive_types: RefCell<BTreeMap<SymbolId, String>>,
     recursive_to_platform: RefCell<BTreeMap<SymbolId, String>>,
     recursive_from_platform: RefCell<BTreeMap<SymbolId, String>>,
@@ -341,6 +344,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             registered_objects: RefCell::default(),
             hoisted_pointers: RefCell::default(),
             closure_supply: RefCell::default(),
+            lent_restores: RefCell::default(),
             recursive_types: RefCell::default(),
             recursive_to_platform: RefCell::default(),
             recursive_from_platform: RefCell::default(),

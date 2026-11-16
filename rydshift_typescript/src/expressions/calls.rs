@@ -48,8 +48,10 @@ impl<'a> TsCodegen<'_, 'a> {
         match &call.item {
             CallItem::Function(symbol) => {
                 let callee = self.index.function(*symbol);
-                let mut values: Vec<_> = self
-                    .operands(&arguments)
+                let operands = self.operands(&arguments);
+                // What the arguments lend turned for the call is turned back as it ends.
+                let outer = self.lent_restores.take();
+                let mut values: Vec<_> = operands
                     .into_iter()
                     .zip(&arguments)
                     .enumerate()
@@ -60,6 +62,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         None => value,
                     })
                     .collect();
+                let restores = self.lent_restores.replace(outer);
                 values.extend(self.generic_arguments(call, *symbol, span));
                 let type_arguments = self.explicit_type_arguments(
                     call,
@@ -130,6 +133,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 // What generic code gives back of a value of the program's it took as a function
                 // is that value again.
+                let called = self.restored_after(called, restores, output);
                 let called = match &callee {
                     Some(callee) => self.program_values_in(
                         called,
@@ -369,10 +373,16 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         values.extend(self.handed_codecs(call, span));
         if let Some(callee) = callee {
-            values.extend(self.glue_arguments(
+            // What generic code drops of a value of the program's it takes as a function is
+            // the value that function holds.
+            let generics = (callee.parent_generics, &callee.function.generics);
+            values.extend(self.glue_arguments_with(
                 callee.parent_generics,
                 &callee.function.generics,
                 &call.type_arguments,
+                &|parameter, argument, glue| {
+                    self.callable_glue(parameter, argument, glue, call, generics)
+                },
             ));
         }
         values
