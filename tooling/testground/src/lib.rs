@@ -24,7 +24,16 @@
     trusted_len,
     try_trait_v2,
     tuple_trait,
-    unsized_const_params
+    unsized_const_params,
+    fn_traits,
+    unboxed_closures,
+    linked_list_retain,
+    linked_list_remove,
+    can_vector,
+    write_all_vectored,
+    core_io_borrowed_buf,
+    read_buf,
+    borrowed_buf_init
 )]
 #![expect(
     internal_features,
@@ -63,7 +72,9 @@ pub mod drop_bounds;
 pub mod drop_order;
 pub mod drops_library;
 pub mod enums;
+pub mod environment;
 pub mod exchanges;
+pub mod exit_reports;
 pub mod fields_and_names;
 pub mod files;
 pub mod floats;
@@ -81,6 +92,7 @@ pub mod heaps;
 pub mod held_callables;
 pub mod held_objects;
 pub mod impl_choice;
+pub mod index_bounds;
 pub mod integers;
 pub mod io_time;
 pub mod items;
@@ -93,8 +105,10 @@ pub mod keys;
 pub mod kit;
 pub mod layout_generics;
 pub mod layouts;
+pub mod lazy_values;
 pub mod lent_closures;
 pub mod library;
+pub mod lists;
 pub mod matching;
 pub mod modules;
 pub mod moves;
@@ -104,15 +118,18 @@ pub mod nonzero_operators;
 pub mod number_methods;
 pub mod objects;
 pub mod operand_places;
+pub mod operator_objects;
 pub mod options;
 pub mod owned_containers;
 pub mod owned_generics;
 pub mod panic_sites;
+pub mod paths_text;
 pub mod pattern_places;
 pub mod patterns_owned;
 pub mod places;
 pub mod places_written;
 pub mod pointers;
+pub mod program_values;
 pub mod programs_algorithms;
 pub mod programs_console;
 pub mod programs_generics;
@@ -126,7 +143,9 @@ pub mod programs_text;
 pub mod programs_types;
 pub mod projections_owned;
 pub mod ranges;
+pub mod read_buffers;
 pub mod reservations;
+pub mod runs;
 pub mod slices;
 pub mod sorting;
 pub mod std_bounds_extra;
@@ -137,10 +156,12 @@ pub mod std_fallbacks;
 pub mod std_reach;
 pub mod std_sequences;
 pub mod std_witnesses;
+pub mod streams;
 pub mod string_capacities;
 pub mod sync_state;
 pub mod table_growth;
 pub mod temporaries;
+pub mod text_steps;
 pub mod text_tour;
 pub mod thread_exit;
 pub mod trait_corners;
@@ -149,6 +170,8 @@ pub mod trait_values;
 pub mod trees;
 pub mod tries;
 pub mod vector_capacities;
+pub mod vectored;
 pub mod wide_sizes;
+pub mod windows_arrays;
 pub mod wrapped_sums;
 pub mod writers;

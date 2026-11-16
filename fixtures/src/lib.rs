@@ -22,7 +22,14 @@
     try_trait_v2,
     transmutability,
     fn_traits,
-    unboxed_closures
+    unboxed_closures,
+    linked_list_retain,
+    linked_list_remove,
+    can_vector,
+    write_all_vectored,
+    core_io_borrowed_buf,
+    read_buf,
+    borrowed_buf_init
 )]
 #![expect(
     internal_features,
@@ -77,6 +84,7 @@ pub mod shadowing_test;
 pub mod ultra_complex;
 
 // Compiler completion fixtures
+pub mod array_windows;
 pub mod buffered_io;
 pub mod cleanup_temporaries;
 pub mod collection_drops;
@@ -85,6 +93,8 @@ pub mod control_flow;
 pub mod custom_try;
 pub mod default_iterators;
 pub mod drop_wrappers;
+pub mod dyn_operators;
+pub mod env_access;
 pub mod file_system;
 pub mod format_failures;
 pub mod formatting;
@@ -98,10 +108,13 @@ pub mod iterator_steps;
 pub mod iterator_try_fold;
 pub mod iterators;
 pub mod layout_queries;
+pub mod lazy_cells;
+pub mod linked_lists;
 pub mod net_addresses;
 pub mod never_patterns;
 pub mod numerics;
 pub mod option_result;
+pub mod os_paths;
 pub mod ownership_outside_calls;
 pub mod parse_generic;
 pub mod patterns;
@@ -110,16 +123,23 @@ pub mod pointer_integers;
 pub mod process_id;
 pub mod range_bounds;
 pub mod range_values;
+pub mod read_buf_counts;
+pub mod slice_index_bounds;
+pub mod slice_runs;
 pub mod smart_pointers;
 pub mod sort_layout;
+pub mod standard_streams;
 pub mod std_runtime_traits;
 pub mod std_values_rest;
 pub mod string_extend;
 pub mod strings;
+pub mod terminations;
+pub mod text_iterators;
 pub mod traits_generics;
 pub mod try_operator;
 pub mod try_reserve;
 pub mod value_semantics;
+pub mod vectored_io;
 pub mod zip_debug;
 
 // Open-issue regression fixtures

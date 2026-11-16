@@ -168,6 +168,80 @@ fn held(item: Option<&Tick>) -> u8 {
     item.map_or(0, |item| item.0)
 }
 
+/// Counts down from where it starts, writing its own of each consumer generic code calls.
+struct Countdown(u32);
+
+impl Iterator for Countdown {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<u32> {
+        if self.0 == 0 {
+            return None;
+        }
+        self.0 -= 1;
+        Some(self.0)
+    }
+
+    fn any<F: FnMut(u32) -> bool>(&mut self, _predicate: F) -> bool {
+        println!("own any");
+        true
+    }
+
+    fn all<F: FnMut(u32) -> bool>(&mut self, _predicate: F) -> bool {
+        println!("own all");
+        false
+    }
+
+    fn find<P: FnMut(&u32) -> bool>(&mut self, _predicate: P) -> Option<u32> {
+        println!("own find");
+        Some(41)
+    }
+
+    fn position<P: FnMut(u32) -> bool>(&mut self, _predicate: P) -> Option<usize> {
+        println!("own position");
+        Some(9)
+    }
+
+    fn find_map<B, F: FnMut(u32) -> Option<B>>(&mut self, mut mapper: F) -> Option<B> {
+        println!("own find_map");
+        mapper(100)
+    }
+
+    fn for_each<F: FnMut(u32)>(self, mut visitor: F) {
+        println!("own for_each");
+        visitor(7);
+    }
+
+    fn reduce<F: FnMut(u32, u32) -> u32>(self, mut reducer: F) -> Option<u32> {
+        println!("own reduce");
+        Some(reducer(2, 3))
+    }
+
+    fn max_by<F: FnMut(&u32, &u32) -> std::cmp::Ordering>(self, _compare: F) -> Option<u32> {
+        println!("own max_by");
+        Some(77)
+    }
+}
+
+/// Calls each consumer through a bound, which the impl's own stands for.
+fn consumed<I: Iterator<Item = u32>>(make: impl Fn() -> I) {
+    println!("any {}", make().any(|item| item > 100));
+    println!("all {}", make().all(|item| item < 100));
+    println!("find {:?}", make().find(|item| *item == 1));
+    println!("position {:?}", make().position(|item| item == 1));
+    println!("find_map {:?}", make().find_map(|item| item.checked_sub(1)));
+    make().for_each(|item| println!("visited {item}"));
+    println!("reduce {:?}", make().reduce(|left, right| left * right));
+    println!("max_by {:?}", make().max_by(|left, right| left.cmp(right)));
+}
+
+/// The impl's own consumers, called on its iterator and through a bound.
+fn own_consumers() {
+    println!("direct any {}", Countdown(3).any(|item| item > 100));
+    consumed(|| Countdown(3));
+    consumed(|| [5_u32, 6].into_iter());
+}
+
 pub fn main() {
     println!("counted {}", counted(numbers(3)));
     let last = lasted(numbers(3));
@@ -205,6 +279,7 @@ pub fn main() {
     folded(|| Folded { left: 3 });
     ticked(|| numbers(3));
     println!("done");
+    own_consumers();
 }
 
 pub fn panic_case_item_drop_in_generic_count() {

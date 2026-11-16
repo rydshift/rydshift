@@ -16,3 +16,4 @@ pub mod token_codecs;
 pub mod tuples_and_bigints;
 pub mod union_fallback;
 pub mod workers;
+pub mod adapted_workers;

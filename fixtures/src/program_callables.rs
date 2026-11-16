@@ -2,7 +2,17 @@
 //! impl's method, and handed to generic code that calls it as a function, inside what holds it
 //! or lent, and dropped by that code as itself.
 
+use std::cell::RefCell;
+use std::cmp::Reverse;
+use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, LinkedList, VecDeque};
+use std::fmt::Debug;
+use std::hash::Hash;
+use std::mem::ManuallyDrop;
+use std::rc::{Rc, Weak};
+use std::sync::{Arc, Mutex};
+
 /// What adds its step to what it is handed, counting its calls.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Adder {
     pub step: u32,
     pub calls: u32,
@@ -184,6 +194,231 @@ pub fn held_in_fields() {
     println!("{:?}", steps.iter().map(|adder| adder.step).collect::<Vec<_>>());
 }
 
+/// A chain of steps, each holding the rest: a type that holds itself.
+pub struct Chain<F> {
+    pub step: F,
+    pub rest: Option<Box<Chain<F>>>,
+}
+
+/// A list that holds itself and no step, handed beside one.
+pub struct Labels {
+    pub label: &'static str,
+    pub rest: Option<Box<Labels>>,
+}
+
+fn applied_chain<F: Fn(u32) -> u32>(chain: &Chain<F>, value: u32) -> u32 {
+    let applied = (chain.step)(value);
+    match &chain.rest {
+        Some(rest) => applied_chain(rest, applied),
+        None => applied,
+    }
+}
+
+fn chain_given_back<F: Fn(u32) -> u32>(chain: Chain<F>) -> Chain<F> {
+    chain
+}
+
+fn labelled<F: Fn(u32) -> u32>(labels: &Labels, step: F) -> String {
+    let mut written = format!("{}", step(0));
+    let mut next = Some(labels);
+    while let Some(label) = next {
+        written.push(' ');
+        written.push_str(label.label);
+        next = label.rest.as_deref();
+    }
+    written
+}
+
+pub fn held_in_chains() {
+    let chain = Chain {
+        step: Adder { step: 1, calls: 0 },
+        rest: Some(Box::new(Chain {
+            step: Adder { step: 10, calls: 0 },
+            rest: Some(Box::new(Chain {
+                step: Adder { step: 100, calls: 0 },
+                rest: None,
+            })),
+        })),
+    };
+    println!("{}", applied_chain(&chain, 0));
+    let chain = chain_given_back(chain);
+    let mut steps = Vec::new();
+    let mut next = Some(&chain);
+    while let Some(link) = next {
+        steps.push(link.step.step);
+        next = link.rest.as_deref();
+    }
+    println!("{steps:?} {}", applied_chain(&chain, 5));
+    let labels = Labels {
+        label: "first",
+        rest: Some(Box::new(Labels {
+            label: "second",
+            rest: None,
+        })),
+    };
+    println!("{}", labelled(&labels, Adder { step: 7, calls: 0 }));
+}
+
+fn kept<F: Fn(u32) -> u32>(step: F) -> Rc<F> {
+    Rc::new(step)
+}
+
+fn applied_shared<F: Fn(u32) -> u32>(shared: Rc<F>, value: u32) -> u32 {
+    (*shared)(value)
+}
+
+fn applied_atomically<F: Fn(u32) -> u32>(shared: &Arc<F>, value: u32) -> u32 {
+    (**shared)(value)
+}
+
+fn applied_in_cell<F: Fn(u32) -> u32>(cell: &RefCell<F>, value: u32) -> u32 {
+    (*cell.borrow())(value)
+}
+
+fn applied_locked<F: Fn(u32) -> u32>(lock: &Mutex<F>, value: u32) -> u32 {
+    match lock.lock() {
+        Ok(step) => (*step)(value),
+        Err(_) => 0,
+    }
+}
+
+fn applied_queue<F: Fn(u32) -> u32>(steps: VecDeque<F>, value: u32) -> (u32, VecDeque<F>) {
+    (steps.iter().fold(value, |total, step| step(total)), steps)
+}
+
+fn applied_list<F: Fn(u32) -> u32>(steps: &LinkedList<F>, value: u32) -> u32 {
+    steps.iter().fold(value, |total, step| step(total))
+}
+
+fn applied_named<F: Fn(u32) -> u32>(
+    steps: &HashMap<&'static str, F>,
+    name: &str,
+    value: u32,
+) -> Option<u32> {
+    steps.get(name).map(|step| step(value))
+}
+
+fn applied_in_order<F: Fn(u32) -> u32>(
+    steps: BTreeMap<u32, F>,
+    value: u32,
+) -> (u32, BTreeMap<u32, F>) {
+    (steps.values().fold(value, |total, step| step(total)), steps)
+}
+
+fn applied_result<F: Fn(u32) -> u32>(step: Result<F, u32>, value: u32) -> Result<u32, u32> {
+    step.map(|step| step(value))
+}
+
+fn succeeded<F: Fn(u32) -> u32>(step: F) -> Result<F, u32> {
+    Ok(step)
+}
+
+fn applied_with_clone<F: Fn(u32) -> u32 + Clone>(step: &F, value: u32) -> (u32, F) {
+    let copy = step.clone();
+    (copy(value).saturating_add(step(value)), copy)
+}
+
+fn shown<F: Fn(u32) -> u32 + Debug>(step: &F) -> String {
+    format!("{step:?}")
+}
+
+fn unique<F: Fn(u32) -> u32 + Hash + Eq>(steps: Vec<F>) -> HashSet<F> {
+    steps.into_iter().collect()
+}
+
+fn applied_ordered<F: Fn(u32) -> u32 + Ord>(steps: &BTreeSet<F>, value: u32) -> Vec<u32> {
+    steps.iter().map(|step| step(value)).collect()
+}
+
+fn largest<F: Fn(u32) -> u32 + Ord>(steps: BinaryHeap<F>) -> Option<u32> {
+    steps.peek().map(|step| step(0))
+}
+
+fn downgraded<F: Fn(u32) -> u32>(shared: &Rc<F>) -> Weak<F> {
+    Rc::downgrade(shared)
+}
+
+fn reversed<F: Fn(u32) -> u32>(step: F) -> Reverse<F> {
+    Reverse(step)
+}
+
+fn applied_unwrapped<F: Fn(u32) -> u32>(step: ManuallyDrop<F>, value: u32) -> u32 {
+    (*step)(value)
+}
+
+/// Held in the standard library's containers, cells and locks, and bound beside other traits.
+pub fn held_in_std_containers() {
+    let adder = |step: u32| Adder { step, calls: 0 };
+    let shared = kept(adder(1));
+    println!("{} {}", shared.step, applied_shared(Rc::clone(&shared), 10));
+    println!("{} {}", shared.step, Rc::strong_count(&shared));
+    let atomic = Arc::new(adder(2));
+    println!("{} {}", applied_atomically(&atomic, 10), atomic.step);
+    let cell = RefCell::new(adder(3));
+    println!("{} {}", applied_in_cell(&cell, 10), cell.borrow().step);
+    let lock = Mutex::new(adder(4));
+    println!("{}", applied_locked(&lock, 10));
+    let (total, queue) = applied_queue(VecDeque::from([adder(1), adder(10)]), 0);
+    println!("{total} {:?}", queue.iter().map(|step| step.step).collect::<Vec<_>>());
+    let list: LinkedList<Adder> = [adder(5), adder(6)].into_iter().collect();
+    println!("{} {}", applied_list(&list, 0), list.len());
+    let named = HashMap::from([("one", adder(1)), ("two", adder(2))]);
+    println!(
+        "{:?} {:?} {:?}",
+        applied_named(&named, "two", 5),
+        applied_named(&named, "three", 5),
+        named.get("one").map(|step| step.step)
+    );
+    let (total, ordered) = applied_in_order(BTreeMap::from([(2, adder(20)), (1, adder(10))]), 1);
+    println!("{total} {:?}", ordered.keys().collect::<Vec<_>>());
+    println!(
+        "{:?} {:?}",
+        applied_result(Ok::<Adder, u32>(adder(7)), 1),
+        applied_result(Err::<Adder, u32>(9), 1)
+    );
+    match succeeded(adder(8)) {
+        Ok(step) => println!("{}", step.step),
+        Err(code) => println!("{code}"),
+    }
+    let (sum, copy) = applied_with_clone(&adder(3), 1);
+    println!("{sum} {}", copy.step);
+    println!("{}", shown(&adder(4)));
+    let set = unique(vec![adder(1), adder(2), adder(1)]);
+    let mut steps: Vec<u32> = set.iter().map(|step| step.step).collect();
+    steps.sort_unstable();
+    println!("{} {steps:?}", set.len());
+    let tree = BTreeSet::from([adder(30), adder(10), adder(20)]);
+    println!("{:?} {}", applied_ordered(&tree, 1), tree.len());
+    println!("{:?}", largest(BinaryHeap::from([adder(3), adder(9), adder(5)])));
+    let weak = downgraded(&shared);
+    println!("{:?}", weak.upgrade().map(|step| step.step));
+    let Reverse(back) = reversed(adder(11));
+    println!("{}", back.step);
+    println!("{}", applied_unwrapped(ManuallyDrop::new(adder(12)), 1));
+}
+
+fn entered<F: Fn(u32) -> u32>(steps: &mut HashMap<u32, F>) -> std::collections::hash_map::Entry<'_, u32, F> {
+    steps.entry(1)
+}
+
+fn applied_entry<F: Fn(u32) -> u32>(entry: std::collections::hash_map::Entry<'_, u32, F>) -> u32 {
+    match entry {
+        std::collections::hash_map::Entry::Occupied(occupied) => occupied.get()(1),
+        std::collections::hash_map::Entry::Vacant(_) => 0,
+    }
+}
+
+/// Held in a map's entry, handed to generic code and given back by it.
+pub fn held_in_entries() {
+    let mut steps = HashMap::from([(1, Adder { step: 3, calls: 0 })]);
+    println!("{}", applied_entry(steps.entry(1)));
+    match entered(&mut steps) {
+        std::collections::hash_map::Entry::Occupied(occupied) => println!("{}", occupied.get().step),
+        std::collections::hash_map::Entry::Vacant(_) => println!("vacant"),
+    }
+    println!("{}", applied_entry(steps.entry(2)));
+}
+
 /// What says when it is dropped.
 pub struct Loud {
     pub name: &'static str,
@@ -230,5 +465,8 @@ pub fn main() {
     handed_inside();
     given_back();
     held_in_fields();
+    held_in_chains();
+    held_in_std_containers();
+    held_in_entries();
     dropped_by_generic_code();
 }

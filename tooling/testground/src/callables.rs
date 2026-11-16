@@ -1,11 +1,34 @@
 //! Covers: fixtures::closure_crossings.
 //! Closures as values through generic code: closures it returns or holds in an option, a tuple or
-//! an array; copies of a `Copy` closure, each with its own state, through generic code and in
-//! structs and enums; and unsized cells and closures behind `Rc`, `Weak` and `RefCell`.
+//! an array, or beside a name; copies of a `Copy` closure, each with its own state, through
+//! generic code and in structs and enums; unsized cells and closures behind `Rc`, `Weak` and
+//! `RefCell`; futures behind an `Rc`, a cell or a box as `dyn Future`; and closures a `Cow`
+//! borrows or owns.
 
+use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
 use std::cmp::Reverse;
+use std::future::Future;
+use std::pin::Pin;
 use std::rc::{Rc, Weak};
+use std::task::{Context, Poll, Waker};
+
+struct Loud(&'static str);
+
+impl Drop for Loud {
+    fn drop(&mut self) {
+        println!("drop {}", self.0);
+    }
+}
+
+fn named_pair<F: Fn() -> &'static str>(step: F) -> (F, &'static str) {
+    (step, "pair")
+}
+
+fn named() {
+    let (named, label) = named_pair(|| "named");
+    println!("{} {label}", named());
+}
 
 fn twice<F: Fn(i32) -> i32>(step: F) -> impl Fn(i32) -> i32 {
     move |value| step(step(value))
@@ -219,8 +242,93 @@ fn cells() {
     println!("weak function dropped {}", function.upgrade().is_none());
 }
 
+/// Ready once polled as many more times as it holds.
+struct Countdown(u32);
+
+impl Future for Countdown {
+    type Output = &'static str;
+
+    fn poll(mut self: Pin<&mut Self>, context: &mut Context<'_>) -> Poll<&'static str> {
+        if self.0 == 0 {
+            return Poll::Ready("lift off");
+        }
+        self.0 -= 1;
+        *context = Context::from_waker(Waker::noop());
+        context.waker().wake_by_ref();
+        Poll::Pending
+    }
+}
+
+fn polled(mut future: Pin<Box<dyn Future<Output = &'static str>>>) {
+    let mut context = Context::from_waker(Waker::noop());
+    let mut polls = 0;
+    loop {
+        polls += 1;
+        if let Poll::Ready(said) = future.as_mut().poll(&mut context) {
+            println!("{said} after {polls} polls");
+            break;
+        }
+    }
+}
+
+fn futures() {
+    polled(Box::pin(Countdown(2)));
+    let counted: Rc<dyn Future<Output = &'static str>> = Rc::new(Countdown(1));
+    let other = Rc::clone(&counted);
+    println!("crate future counts {}", Rc::strong_count(&other));
+    let concrete = Rc::new(Countdown(0));
+    let weak_concrete = Rc::downgrade(&concrete);
+    let weak: Weak<dyn Future<Output = &'static str>> = weak_concrete;
+    println!("weak future {}", weak.upgrade().is_some());
+    let cell: Rc<RefCell<dyn Future<Output = &'static str> + Unpin>> =
+        Rc::new(RefCell::new(Countdown(0)));
+    let mut context = Context::from_waker(Waker::noop());
+    let polled_cell = Pin::new(&mut *cell.borrow_mut()).poll(&mut context);
+    println!("cell future {polled_cell:?}");
+    let block: Rc<RefCell<dyn Future<Output = u8>>> = Rc::new(RefCell::new(async { 4 }));
+    println!("block cell counts {}", Rc::strong_count(&block));
+
+    let loud = Loud("block");
+    let block: Rc<dyn Future<Output = &'static str>> = Rc::new(async move {
+        let held = loud;
+        held.0
+    });
+    let shared = Rc::clone(&block);
+    println!("block counts {}", Rc::strong_count(&block));
+    drop(block);
+    println!("block dropped once");
+    drop(shared);
+    println!("futures end");
+}
+
+/// Folds `start` through each closure a `Cow` borrows or owns, as generic code that takes each
+/// as a function.
+fn cow_steps<F: Fn(i32) -> i32 + Clone>(steps: Cow<'_, [F]>, start: i32) -> i32 {
+    let owned = matches!(steps, Cow::Owned(_));
+    let folded = steps.iter().fold(start, |value, step| step(value));
+    if owned {
+        folded.saturating_neg()
+    } else {
+        folded
+    }
+}
+
+fn cows() {
+    let doubled = |value: i32| value.saturating_mul(2);
+    let borrowed = [doubled, doubled];
+    println!(
+        "borrowed cow {}",
+        cow_steps(Cow::Borrowed(&borrowed[..]), 3)
+    );
+    let owned = vec![doubled, doubled, doubled];
+    println!("owned cow {}", cow_steps(Cow::Owned(owned), 3));
+}
+
 pub fn main() {
     crossings();
     copies();
     cells();
+    named();
+    futures();
+    cows();
 }
