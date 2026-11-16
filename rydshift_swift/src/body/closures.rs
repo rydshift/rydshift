@@ -49,6 +49,9 @@ pub(super) enum Holder {
 #[derive(Default)]
 pub(super) struct Taken<'ir> {
     pub(super) copies: Vec<(LocalId, String, SwiftType)>,
+    /// The parts of locals it borrows shared, each read into a constant of its own where it is
+    /// made, which its body reads and which own nothing.
+    pub(super) lent: Vec<(LocalId, String, SwiftType)>,
     pub(super) owned: Vec<Owned<'ir>>,
     /// The flag of each part of what it owns that moves out on its own in its body.
     part_flags: Vec<PartFlag>,
@@ -75,6 +78,7 @@ impl<'ir> Lowering<'ir, '_> {
         params: &'ir [Param],
         body: &'ir Expression,
         captures: &'ir [Capture],
+        lent: &'ir [Capture],
         ty: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
@@ -91,6 +95,7 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let mut taken = self.take(captures, Holder::Closure, span, out)?;
+        self.lend(lent, span, out, &mut taken)?;
         out.append(&mut taken.flags);
         let tracked = caller.tracks();
         let lowered = self.inside(&taken, false, |lowering| {
@@ -128,6 +133,33 @@ impl<'ir> Lowering<'ir, '_> {
             self.hold(capture, value, holder, span, out, &mut taken)?;
         }
         Some(taken)
+    }
+
+    /// Reads each part of a local the closure or async block borrows of `lent` into a constant
+    /// of its own where it is made, which its body reads through the part's local.
+    pub(super) fn lend(
+        &mut self,
+        lent: &'ir [Capture],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+        taken: &mut Taken<'ir>,
+    ) -> Option<()> {
+        for capture in lent {
+            let value = self.value(&capture.value, out)?;
+            let ty = self.ty(&capture.value.ty, span)?;
+            let wanted = self
+                .body
+                .local(capture.local)
+                .map_or_else(|| "lent".to_owned(), |declared| declared.name.clone());
+            let name = self.fresh(&wanted);
+            out.push(Statement::Let {
+                name: name.clone(),
+                ty: Some(ty.clone()),
+                value: Some(value),
+            });
+            taken.lent.push((capture.local, name, ty));
+        }
+        Some(())
     }
 
     /// Holds `value`, what `capture` takes, in a variable of its own, which the body reads
@@ -201,6 +233,7 @@ impl<'ir> Lowering<'ir, '_> {
         let previous: Vec<(LocalId, Option<String>)> = taken
             .copies
             .iter()
+            .chain(&taken.lent)
             .map(|(local, name, _)| (*local, self.rename(*local, name.clone())))
             .collect();
         let drops = std::mem::take(&mut self.drops);

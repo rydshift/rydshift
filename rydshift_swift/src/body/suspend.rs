@@ -49,6 +49,7 @@ impl<'ir> Lowering<'ir, '_> {
             params,
             body,
             captures,
+            lent,
             ..
         } = &expression.kind
         else {
@@ -71,6 +72,7 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let mut taken = self.take(captures, Holder::Machine, span, out)?;
+        self.lend(lent, span, out, &mut taken)?;
         // The flags of what the body owns are the machine's, which it is made with.
         let flags = std::mem::take(&mut taken.flags);
         let ended = Runtime::StepEnd.ty(vec![self.ty(output, span)?]);
@@ -109,13 +111,19 @@ impl<'ir> Lowering<'ir, '_> {
             .into_iter()
             .filter(|param| !param.inout)
             .collect();
-        inputs.extend(taken.copies.iter().map(|(_, name, ty)| Param {
-            escaping: true,
-            label: None,
-            name: name.clone(),
-            ty: ty.clone(),
-            inout: false,
-        }));
+        inputs.extend(
+            taken
+                .copies
+                .iter()
+                .chain(&taken.lent)
+                .map(|(_, name, ty)| Param {
+                    escaping: true,
+                    label: None,
+                    name: name.clone(),
+                    ty: ty.clone(),
+                    inout: false,
+                }),
+        );
         let named = self.module.machines_named.get();
         self.module.machines_named.set(named.saturating_add(1));
         let machine_name = self.fresh(&format!("Future_{named}"));

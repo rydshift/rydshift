@@ -1,6 +1,6 @@
-//! The members of the runtime's `Island` namespace that copy an iterator a worker's message holds:
-//! the codecs of the adapters and sources an `Items` may be made by, and the runtime's functions
-//! of its own those codecs are handed.
+//! The members of the runtime's `Island` namespace that copy an iterator or a closure a worker's
+//! message holds: the codecs of the adapters and sources an `Items` may be made by, the runtime's
+//! functions of its own those codecs are handed, and what marks and registers a closure.
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum IslandIterator {
@@ -63,6 +63,10 @@ pub enum IslandIterator {
     EscapeByte,
     /// The record of `Clone` of a function of the runtime's own, which a clone shares.
     CloneShared,
+    /// What marks a closure its module's function made with the key and what it was handed,
+    /// and what registers that function under the key.
+    ClosureMade,
+    RegisterClosure,
 }
 
 impl IslandIterator {
@@ -116,6 +120,8 @@ impl IslandIterator {
             Self::EscapeCharDebug => "escapeCharDebug",
             Self::EscapeByte => "escapeByte",
             Self::CloneShared => "cloneShared",
+            Self::ClosureMade => "closureMade",
+            Self::RegisterClosure => "registerClosure",
         }
     }
 }

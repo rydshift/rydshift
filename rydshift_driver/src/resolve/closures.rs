@@ -3,7 +3,7 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::hir::place::{Place, ProjectionKind};
 use rustc_middle::thir::{ClosureExpr, ExprId, ExprKind, LocalVarId};
-use rustc_middle::ty::{Ty, UpvarArgs, UpvarCapture};
+use rustc_middle::ty::{BorrowKind, Ty, UpvarArgs, UpvarCapture};
 use rustc_span::Span;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Capture, ClosureKind, Expression, ExpressionKind};
@@ -13,6 +13,14 @@ use rydshift_ir::types::{Cloning, Type};
 
 use super::body::{BodyResolver, CaptureStep, CapturedPlace};
 use super::expr::aggregate::FieldFailure;
+
+/// What of a local a closure's capture may reach: a part it takes by value only through the
+/// boxes that own it, one it borrows through references too.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Reach {
+    OwnedParts,
+    ThroughReferences,
+}
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The body of the inline constant `constant`, resolved in place as a closure's is: it
@@ -46,9 +54,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let mut inner = BodyResolver::new(self.resolver, &thir, closure.closure_id.to_def_id());
         inner.captured_places.clone_from(&self.captured_places);
         let mut captures: Vec<Capture> = Vec::new();
+        let mut lent: Vec<Capture> = Vec::new();
+        let mut borrowed: Vec<LocalId> = Vec::new();
         // The type of each value taken, beside it.
         let mut taken_types = Vec::new();
         let closure_span = self.resolver.span(span);
+        self.resolver
+            .record_closure_span(closure.closure_id, closure_span);
         for capture in self.resolver.tcx.closure_captures(closure.closure_id) {
             let variable = LocalVarId(capture.get_root_variable());
             if let Some(local) = self.local(variable) {
@@ -75,9 +87,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     }
                     // A part of it does, and the rest stays with the local.
                     UpvarCapture::ByValue | UpvarCapture::ByUse => {
-                        if let Some((place, value)) =
-                            self.captured_part(variable, local, &capture.place, span)
-                        {
+                        if let Some((place, value)) = self.captured_part(
+                            variable,
+                            local,
+                            &capture.place,
+                            Reach::OwnedParts,
+                            span,
+                        ) {
                             let name = self.locals.get(local.0).map_or_else(
                                 || String::from("captured"),
                                 |declared| declared.name.clone(),
@@ -97,7 +113,39 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             taken_types.push(capture.place.ty());
                         }
                     }
-                    UpvarCapture::ByRef(_) => {}
+                    // A whole local it borrows shared is read where it is.
+                    UpvarCapture::ByRef(BorrowKind::Immutable)
+                        if capture.place.projections.is_empty() =>
+                    {
+                        if !borrowed.contains(&local) {
+                            borrowed.push(local);
+                        }
+                    }
+                    // A part of one is read through a local of its own, which what the closure
+                    // holds of it is.
+                    UpvarCapture::ByRef(BorrowKind::Immutable) => {
+                        if let Some((place, value)) = self.captured_part(
+                            variable,
+                            local,
+                            &capture.place,
+                            Reach::ThroughReferences,
+                            span,
+                        ) {
+                            let name = self.locals.get(local.0).map_or_else(
+                                || String::from("lent"),
+                                |declared| declared.name.clone(),
+                            );
+                            let ty = self.ty(capture.place.ty(), span);
+                            let read = self.declare(None, &name, ty, false, span);
+                            inner.captured_places.push(CapturedPlace {
+                                root: variable,
+                                steps: place,
+                                local: read,
+                            });
+                            lent.push(Capture { local: read, value });
+                        }
+                    }
+                    UpvarCapture::ByRef(BorrowKind::Mutable | BorrowKind::UniqueImmutable) => {}
                 }
                 inner.local_ids.insert(variable, local);
             }
@@ -126,6 +174,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 params,
                 body: Box::new(body),
                 captures,
+                lent,
+                borrowed,
                 clone,
             },
             ty,
@@ -187,6 +237,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         variable: LocalVarId,
         local: LocalId,
         place: &Place<'tcx>,
+        reach: Reach,
         span: Span,
     ) -> Option<(Vec<CaptureStep>, Expression)> {
         let mut steps = Vec::new();
@@ -197,7 +248,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     steps.push(CaptureStep::Field(field.as_usize()));
                     variants.push(variant.as_usize());
                 }
-                ProjectionKind::Deref if place.ty_before_projection(index).is_box() => {
+                ProjectionKind::Deref
+                    if place.ty_before_projection(index).is_box()
+                        || (reach == Reach::ThroughReferences
+                            && place.ty_before_projection(index).is_ref()) =>
+                {
                     steps.push(CaptureStep::Deref);
                     variants.push(0);
                 }

@@ -275,6 +275,11 @@ pub enum ExpressionKind {
         body: Box<Expression>,
         /// What the closure takes by value, in the order it captures it.
         captures: Vec<Capture>,
+        /// The parts of locals it borrows shared, each read through a local of its own that its
+        /// body names: what borrows it is what the closure holds.
+        lent: Vec<Capture>,
+        /// The whole locals it borrows shared, which its body names as they are.
+        borrowed: Vec<LocalId>,
         /// How a clone of the closure copies what it took: the proof of `Clone` of each
         /// capture's value, in order. None where a clone may share it: the closure is not
         /// `Clone`, takes nothing, or takes only `Copy` values it never changes.

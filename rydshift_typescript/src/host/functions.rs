@@ -15,7 +15,7 @@ use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::web::workers::WorkerFunction;
 use rydshift_ir::item::{ConstantKind, Item};
 use rydshift_ir::references::{References, item_symbols};
-use rydshift_ir::symbol::{CallerLocation, SymbolId};
+use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::index::CrateIndex;
@@ -27,6 +27,8 @@ use super::super::{CrateContext, TsCodegen};
 /// itself: one of no type parameters, handed no caller.
 struct FunctionValues<'index, 'ir> {
     index: &'index CrateIndex<'ir>,
+    /// The closures a worker's message may hold, by where each is written.
+    crossing: &'ir [SpanId],
     found: Vec<SymbolId>,
     /// Whether a value is made a trait object a worker's message can copy, or a closure a
     /// function pointer the module hoists and registers.
@@ -52,6 +54,12 @@ impl References for FunctionValues<'_, '_> {
         self.plain_function = plain_function(self.index, symbol);
     }
 
+    fn closure(&mut self, closure: &Expression) {
+        if self.plain_function && self.crossing.contains(&closure.span) {
+            self.registers = true;
+        }
+    }
+
     fn reified(&mut self, operand: &Expression, _pointer: &Type, _worker: Option<&WorkerFunction>) {
         if matches!(operand.kind, ExpressionKind::Closure { .. }) && self.plain_function {
             self.registers = true;
@@ -62,13 +70,23 @@ impl References for FunctionValues<'_, '_> {
         let CallItem::Function(symbol) = call.item else {
             return;
         };
-        if !plain_function(self.index, symbol)
-            || call.caller == Some(CallerLocation::Handed)
-            || self.found.contains(&symbol)
-        {
+        // A function of type parameters, or one handed its caller, is made a function of its
+        // own where code of none makes it a value, which the module hoists and registers.
+        if !plain_function(self.index, symbol) || call.caller == Some(CallerLocation::Handed) {
+            if self.plain_function {
+                self.registers = true;
+            }
             return;
         }
-        self.found.push(symbol);
+        if !self.found.contains(&symbol) {
+            self.found.push(symbol);
+        }
+    }
+
+    fn made_value(&mut self) {
+        if self.plain_function {
+            self.registers = true;
+        }
     }
 }
 
@@ -85,13 +103,15 @@ pub(crate) fn plain_function(index: &CrateIndex<'_>, symbol: SymbolId) -> bool {
 /// The functions `module` makes values of, of the items `items` generates, which it registers,
 /// and whether it makes a trait object a worker's message can copy, or hoists a closure made a
 /// function pointer, which it registers too.
-fn function_values(
-    index: &CrateIndex<'_>,
+fn function_values<'ir>(
+    index: &CrateIndex<'ir>,
+    crossing: &'ir [SpanId],
     items: &Items,
     module: &Module,
 ) -> (Vec<SymbolId>, bool) {
     let mut values = FunctionValues {
         index,
+        crossing,
         found: Vec::new(),
         registers: false,
         plain_function: false,
@@ -142,7 +162,12 @@ pub(crate) fn registering_files(context: &CrateContext<'_>) -> Vec<PathBuf> {
         .modules
         .iter()
         .filter(|module| {
-            let (functions, objects) = function_values(context.index, context.items, module);
+            let (functions, objects) = function_values(
+                context.index,
+                &context.krate.crossing_closures,
+                context.items,
+                module,
+            );
             objects || !functions.is_empty() || !thread_locals(context.items, module).is_empty()
         })
         .map(|module| module_file(context.krate, module))
@@ -159,7 +184,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 [self.js.string(&key(symbol)), value],
             ))
         };
-        let (functions, _) = function_values(self.index, self.items, self.module);
+        let (functions, _) = function_values(
+            self.index,
+            &self.krate.crossing_closures,
+            self.items,
+            self.module,
+        );
         let functions = functions.into_iter().filter_map(|symbol| {
             let span = self.krate.symbols.get(symbol)?.span;
             Some(register(symbol, self.symbol(symbol, span)))

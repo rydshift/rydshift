@@ -143,11 +143,13 @@ impl<'tcx> MessageCx<'_, 'tcx> {
             }
             // A closure is code both sides load, and crosses as what it captured: a capture by
             // a shared borrow as a copy of what it borrows.
-            TyKind::Closure(_, args) => args
-                .as_closure()
-                .upvar_tys()
-                .iter()
-                .find_map(|capture| self.uncopied(capture, messages, span)),
+            TyKind::Closure(closure, args) => {
+                self.resolver.record_crossing_closure(*closure);
+                args.as_closure()
+                    .upvar_tys()
+                    .iter()
+                    .find_map(|capture| self.uncopied(capture, messages, span))
+            }
             TyKind::Foreign(_)
             | TyKind::RawPtr(..)
             | TyKind::Ref(_, _, ty::Mutability::Mut)

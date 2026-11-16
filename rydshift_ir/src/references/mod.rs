@@ -47,6 +47,12 @@ pub trait References {
 
     /// The walk enters the function `symbol`, whose body declares the locals of what follows.
     fn function(&mut self, _symbol: SymbolId) {}
+
+    /// `closure`, a closure expression, is made.
+    fn closure(&mut self, _closure: &Expression) {}
+
+    /// A constructor of a struct or an enum's variant, or a method of a trait, is made a value.
+    fn made_value(&mut self) {}
 }
 
 impl References for BTreeSet<SymbolId> {
@@ -173,6 +179,7 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
     match &expression.kind {
         ExpressionKind::Literal(_) | ExpressionKind::Local(_) => {}
         ExpressionKind::TraitFunction { proof, own, .. } => {
+            symbols.made_value();
             proof_symbols(proof, symbols);
             for own in &own.proofs {
                 proof_symbols(own, symbols);
@@ -194,6 +201,7 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
         ExpressionKind::Constructor {
             symbol, destructor, ..
         } => {
+            symbols.made_value();
             symbols.symbol(*symbol);
             if let Some(destructor) = destructor {
                 proofs_symbols(&destructor.proofs, symbols);
@@ -285,12 +293,15 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
             params,
             body,
             captures,
+            lent,
             clone,
+            ..
         } => {
             if *kind == ClosureKind::StandardFunction {
                 symbols.standard_function_value();
             }
-            for capture in captures {
+            symbols.closure(expression);
+            for capture in captures.iter().chain(lent) {
                 expression_symbols(&capture.value, symbols);
             }
             if let Some(clone) = clone {

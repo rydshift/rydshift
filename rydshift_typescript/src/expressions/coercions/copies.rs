@@ -8,11 +8,12 @@ use rydshift_ir::coercion::ObjectCopy;
 use rydshift_ir::symbol::SpanId;
 
 use super::super::super::TsCodegen;
+use super::super::super::host::functions::plain_function;
 use super::super::super::runtime::island::IslandMember;
 use super::MadeObject;
 
 /// The key of what is made at `span`, the same on every side.
-fn place_key(span: SpanId) -> String {
+pub(crate) fn place_key(span: SpanId) -> String {
     format!("{}:{}", span.krate.0, span.index)
 }
 
@@ -43,6 +44,37 @@ impl<'a> TsCodegen<'_, 'a> {
         )));
         self.hoisted_pointers.borrow_mut().push((key, name.clone()));
         self.js.ident(&name)
+    }
+
+    /// The function value `make` makes at `span`, which in code of no type parameters is the
+    /// module's constant, registered under the place's key: the same function wherever it is
+    /// evaluated, which a worker's message can name.
+    pub(crate) fn hoisted_value(
+        &self,
+        span: SpanId,
+        make: impl FnOnce() -> JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        if !self
+            .item
+            .get()
+            .is_some_and(|item| plain_function(self.index, item))
+        {
+            return make();
+        }
+        let mut made = None;
+        let statements = self.collect(|| made = Some(make()));
+        let Some(made) = made else {
+            return self.js.undefined();
+        };
+        let value = if statements.is_empty() {
+            made
+        } else {
+            let mut body = statements;
+            body.push(self.js.ret(Some(made)));
+            self.js
+                .call(self.js.arrow(Vec::new(), None, body), Vec::new())
+        };
+        self.hoisted_pointer(value, span)
     }
 
     /// The key `made`, an object made at `span`, is copied by, registered the first time.

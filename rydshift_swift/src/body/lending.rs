@@ -24,8 +24,19 @@ pub(super) fn clean_parameters(module: &SwiftCodegen<'_>, body: &Body) -> BTreeS
     // What a closure names, an async body's included, it captures, which no `inout` place can be.
     let mut captured = BTreeSet::<LocalId>::new();
     rydshift_ir::walk::expression_tree(&mut value, &mut |expression| {
-        if let ExpressionKind::Closure { body, captures, .. } = &mut expression.kind {
-            captured.extend(captures.iter().map(|capture| capture.local));
+        if let ExpressionKind::Closure {
+            body,
+            captures,
+            lent,
+            ..
+        } = &mut expression.kind
+        {
+            captured.extend(
+                captures
+                    .iter()
+                    .chain(lent.iter())
+                    .map(|capture| capture.local),
+            );
             rydshift_ir::walk::expression_tree(body, &mut |inner| {
                 if let ExpressionKind::Local(local) = &inner.kind {
                     captured.insert(*local);

@@ -1,11 +1,17 @@
 //! Closure expressions.
 
+mod crossing;
+mod trait_functions;
+
+pub(crate) use crossing::ClosureSupply;
+pub(crate) use trait_functions::TraitFunctionValue;
+
 use oxc_ast::ast::{Expression as JsExpression, Statement};
-use rydshift_ir::call::{MethodArguments, Proof};
+use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{CallReceiver, Capture, ClosureKind, Expression};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_sites::LibrarySite;
-use rydshift_ir::symbol::{CallerLocation, LocalId, SpanId, StdPanicSite, SymbolId};
+use rydshift_ir::symbol::{CallerLocation, LocalId, SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 use super::super::body::Dest;
@@ -19,83 +25,8 @@ use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::trait_records::TraitRecordMember;
 use super::super::runtime::{RuntimeType, RuntimeValue};
 use super::super::{TsCodegen, index_number};
-use super::trait_calls::OwnArguments;
-
-/// A method of a trait as a value, and where it reports a panic where it tracks its caller.
-pub(crate) struct TraitFunctionValue<'value> {
-    pub method: SymbolId,
-    pub proof: &'value Proof,
-    pub own: &'value MethodArguments,
-    pub caller: Option<CallerLocation>,
-}
 
 impl<'a> TsCodegen<'_, 'a> {
-    pub(crate) fn trait_function(
-        &self,
-        value: TraitFunctionValue<'_>,
-        ty: &Type,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let TraitFunctionValue {
-            method,
-            proof,
-            own,
-            caller,
-        } = value;
-        let Type::Function { params, output, .. } = ty else {
-            return self.rejected(
-                span,
-                "rydshift: trait function value without a function type",
-            );
-        };
-        let member = match self.krate.symbols.get(method) {
-            Some(symbol) => value_case(&symbol.name),
-            None => return self.rejected(span, "rydshift: trait method without its name"),
-        };
-        let Some(record) = self.trait_record(proof, span) else {
-            return self.js.undefined();
-        };
-        let mut parameters: Vec<_> = params
-            .iter()
-            .enumerate()
-            .map(|(index, ty)| JsParam {
-                name: format!("argument{index}"),
-                ty: Some(self.compile_type(ty)),
-                optional: false,
-            })
-            .collect();
-        if caller == Some(CallerLocation::Handed) {
-            let mut call_site = self.caller_param();
-            call_site.name = "callSite".to_owned();
-            parameters.push(call_site);
-            parameters.push(self.caller_param());
-        }
-        let mut arguments: Vec<_> = parameters
-            .iter()
-            .take(params.len())
-            .map(|parameter| self.js.ident(&parameter.name))
-            .collect();
-        arguments.extend(self.method_generic_arguments(
-            proof.trait_ref.trait_id,
-            method,
-            OwnArguments {
-                const_arguments: &own.const_arguments,
-                proofs: &own.proofs,
-                layouts: own.layouts,
-                // Where the value's use says a method that tracks its caller reports a panic.
-                caller,
-                type_arguments: &own.type_arguments,
-            },
-            span,
-        ));
-        let value = self.js.call(self.js.member(record, &member), arguments);
-        self.js.arrow(
-            parameters,
-            Some(self.compile_type(output)),
-            vec![self.js.ret(Some(value))],
-        )
-    }
-
     /// A closure. What it takes by value it keeps in a binding of its own, made where it is
     /// made; one with drop glue with the flag that says it still holds it, and the closure
     /// carries the drop its owner runs. One whose clone copies what it took is made by a
@@ -106,12 +37,17 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
+        if self.crosses(&closure, span) {
+            return self.crossing_closure(closure, ty, span);
+        }
         let js = &self.js;
         let Closure {
             kind,
             params,
             body,
             captures,
+            lent,
+            borrowed: _,
             clone,
         } = closure;
         let clone = clone.filter(|proofs| proofs.len() == captures.len());
@@ -132,11 +68,13 @@ impl<'a> TsCodegen<'_, 'a> {
             let outer = self.local_name(capture.local);
             // What has a destructor is the closure's to drop, under a live flag of its own. A
             // whole local is moved in, its own flag cleared; a part is moved out of its local
-            // as any move of a part is.
+            // as any move of a part is. Made by its module's function, it is what that is handed.
             let has_glue = self.needs_drop(&ty);
-            let value = match outer.as_deref().filter(|_| has_glue) {
-                Some(outer) => js.ident(outer),
-                None => self.compile_expr(&capture.value),
+            let supplied = self.supplied(capture.local);
+            let value = match (&supplied, outer.as_deref().filter(|_| has_glue)) {
+                (Some(param), _) => js.ident(param),
+                (None, Some(outer)) => js.ident(outer),
+                (None, None) => self.compile_expr(&capture.value),
             };
             let captured = self.temp(&hint);
             bindings.push(TakenBinding {
@@ -152,7 +90,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             let flag = self.temp("owned");
             flags.push(js.let_decl(&flag, None, Some(js.bool(true)), false));
-            if whole {
+            if whole && supplied.is_none() {
                 self.clear_drop_flag(capture.local, span);
             }
             let outer_flag = self
@@ -166,6 +104,27 @@ impl<'a> TsCodegen<'_, 'a> {
                 captured,
                 flag,
             });
+        }
+        // What it borrows of a part of a local it reads through a binding of its own, which
+        // owns nothing.
+        for capture in lent {
+            let hint = self
+                .body
+                .get()
+                .and_then(|body| body.local(capture.local))
+                .map_or_else(|| "lent".to_string(), |declared| value_case(&declared.name));
+            let value = match self.supplied(capture.local) {
+                Some(param) => js.ident(&param),
+                None => self.compile_expr(&capture.value),
+            };
+            let read = self.temp(&hint);
+            self.push(js.let_decl(
+                &read,
+                Some(self.compile_type(&capture.value.ty)),
+                Some(value),
+                true,
+            ));
+            taken.push((capture.local, self.local_name(capture.local), read));
         }
         for (local, _, captured) in &taken {
             self.locals.borrow_mut().insert(*local, captured.clone());
@@ -297,10 +256,14 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             [js.array(bindings.iter().map(|binding| js.ident(&binding.name)))],
         );
+        // A closure its module's function makes is cloned by that function, which marks the
+        // clone as it does the closure, handed what it shares as they are.
+        let (remake, shared) = self.remaking(span).unwrap_or_else(|| (make.clone(), Vec::new()));
         let again = js.call(
-            js.ident(&make),
+            js.ident(&remake),
             (0..bindings.len())
-                .map(|index| js.index(js.ident(&made), js.number(index_number(index)))),
+                .map(|index| js.index(js.ident(&made), js.number(index_number(index))))
+                .chain(shared.iter().map(|name| js.ident(name))),
         );
         let clone_thunk = js.arrow(
             Vec::new(),
@@ -478,11 +441,14 @@ impl<'a> TsCodegen<'_, 'a> {
 }
 
 /// What `closure` is made of.
+#[derive(Clone, Copy)]
 pub(crate) struct Closure<'ir> {
     pub kind: ClosureKind,
     pub params: &'ir [Param],
     pub body: &'ir Expression,
     pub captures: &'ir [Capture],
+    pub lent: &'ir [Capture],
+    pub borrowed: &'ir [LocalId],
     pub clone: Option<&'ir [Proof]>,
 }
 

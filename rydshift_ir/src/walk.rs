@@ -180,9 +180,10 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
             params,
             body,
             captures,
+            lent,
             ..
         } => {
-            for capture in captures {
+            for capture in captures.iter_mut().chain(lent.iter_mut()) {
                 expression(&mut capture.value, visit);
             }
             for param in params {

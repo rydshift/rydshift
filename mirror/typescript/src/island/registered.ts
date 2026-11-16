@@ -9,7 +9,7 @@ import type { Dyn } from "../lang/index.ts";
 import { panic } from "../lang/panic.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { LocalKey } from "../thread/local.ts";
-import { type Wire, of, text } from "./wire.ts";
+import { type Reader, readU8, type Wire, type Writer, of, text, writeU8 } from "./wire.ts";
 
 /** What a registered value carries of the key it was registered under. */
 const KEY = Symbol("rydshift registered key");
@@ -54,9 +54,83 @@ function registeredValue<T>(named: string, is: (value: unknown) => value is T): 
 	});
 }
 
-/** The codec of a function value of a message. */
+/** What a closure its module's function made carries: how to write what it was handed. */
+const MADE = Symbol("rydshift closure made");
+
+/** How a closure made at one place crosses: what it was handed, and its module's function of that. */
+interface ClosureCopy {
+	write(writer: Writer, captures: unknown): undefined;
+	read(reader: Reader): unknown;
+}
+
+/** Each closure's module's function registered, by its place's key. */
+const closures = new Map<string, ClosureCopy>();
+
+/** Whether `value` is what a closure of a registered copy was handed, which its function was handed. */
+function isCaptures<C extends unknown[]>(value: unknown): value is C {
+	return Array.isArray(value);
+}
+
+/**
+ * Registers how a closure made at one place crosses: `wire`, the codec of what it captured, and
+ * `make`, its module's function that makes it of that.
+ */
+export function registerClosure<C extends unknown[], F>(key: string, wire: Wire<C>, make: (...captures: C) => F): undefined {
+	closures.set(key, {
+		write(writer, captures) {
+			if (!isCaptures<C>(captures)) return panic("rydshift: a closure was marked with what it captured as no list of it");
+			wire.encode(writer, captures);
+		},
+		read: (reader) => make(...wire.decode(reader)),
+	});
+}
+
+/** Marks `made`, the closure the function registered under `key` made of `captures`, so a message can copy it. */
+export function closureMade<F>(key: string, captures: readonly unknown[], made: F): F {
+	if ((typeof made === "function" || (typeof made === "object" && made !== null)) && !Object.hasOwn(made, MADE)) {
+		Object.defineProperty(made, MADE, { value: { key, captures } });
+	}
+	return made;
+}
+
+/** What `value` was made of, where its module's function made it. */
+function madeOf(value: unknown): { readonly key: string; readonly captures: readonly unknown[] } | undefined {
+	if (typeof value !== "function" && (typeof value !== "object" || value === null)) return undefined;
+	const made: unknown = Reflect.get(value, MADE);
+	if (typeof made !== "object" || made === null) return undefined;
+	const key: unknown = Reflect.get(made, "key");
+	const captures: unknown = Reflect.get(made, "captures");
+	return typeof key === "string" && Array.isArray(captures) ? { key, captures } : undefined;
+}
+
+// How a function value crosses, by the byte it starts with: a function the program registered,
+// or a closure its module's function made.
+const REGISTERED = 0;
+const CLOSURE = 1;
+
+/** The codec of a function value of a message: a closure as its place's key and what it captured, any other by its key. */
 export function functionValue<F>(): Wire<F> {
-	return registeredValue("a function", isFunction<F>);
+	const named = registeredValue("a function", isFunction<F>);
+	return of<F>({
+		encode(writer, value) {
+			const made = madeOf(value);
+			if (made === undefined) {
+				writeU8(writer, REGISTERED);
+				return named.encode(writer, value);
+			}
+			const copy = closures.get(made.key) ?? panic(`rydshift: a closure made at \`${made.key}\` was marked where nothing registered its function`);
+			writeU8(writer, CLOSURE);
+			text.encode(writer, made.key);
+			copy.write(writer, made.captures);
+		},
+		decode(reader) {
+			if (readU8(reader) === REGISTERED) return named.decode(reader);
+			const key = text.decode(reader);
+			const copy = closures.get(key) ?? panic(`rydshift: a worker's message holds a closure made at \`${key}\`, which this side of it never loaded`);
+			const made = copy.read(reader);
+			return isFunction<F>(made) ? made : panic("rydshift: a registered closure's function made no function");
+		},
+	});
 }
 
 /** The codec of a thread-local's key in a message, which names the same static on the other side. */

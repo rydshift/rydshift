@@ -280,6 +280,7 @@ impl Resolved<'_> {
             codec_needs: &self.codec_needs,
             identity_templates: &self.identity_templates,
             composed_identities: &self.composed_identities,
+            crossing_closures: &self.krate.crossing_closures,
         }
     }
 

@@ -250,6 +250,9 @@ pub struct TsCodegen<'ir, 'a> {
     /// The closures made function pointers the module hoists, by their place's key, each with
     /// the constant it is.
     hoisted_pointers: RefCell<Vec<(String, String)>>,
+    /// The closure a worker's message may hold being made by its module's function of what it
+    /// captured, and what that function hands it (`expressions/closures/crossing.rs`).
+    closure_supply: RefCell<Option<expressions::closures::ClosureSupply>>,
     recursive_types: RefCell<BTreeMap<SymbolId, String>>,
     recursive_to_platform: RefCell<BTreeMap<SymbolId, String>>,
     recursive_from_platform: RefCell<BTreeMap<SymbolId, String>>,
@@ -336,6 +339,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             object_registrations: RefCell::default(),
             registered_objects: RefCell::default(),
             hoisted_pointers: RefCell::default(),
+            closure_supply: RefCell::default(),
             recursive_types: RefCell::default(),
             recursive_to_platform: RefCell::default(),
             recursive_from_platform: RefCell::default(),

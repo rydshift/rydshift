@@ -181,6 +181,9 @@ pub struct Crate {
     pub symbols: SymbolTable,
     /// The layouts its items need and hand on.
     pub layouts: Layouts,
+    /// The closures a worker's message may hold, by where each is written: each is made by a
+    /// function of what it captured, which the module registers.
+    pub crossing_closures: Vec<symbol::SpanId>,
 }
 
 impl Crate {

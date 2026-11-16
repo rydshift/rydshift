@@ -34,7 +34,9 @@ impl<'ir> Lowering<'ir, '_> {
                 params,
                 body,
                 captures,
+                lent,
                 clone: Some(proofs),
+                ..
             },
             Type::Function {
                 output,
@@ -62,6 +64,8 @@ impl<'ir> Lowering<'ir, '_> {
         let make = self.fresh("make");
         let mut made = Vec::new();
         let mut taken = Taken::default();
+        // What it borrows is read where it is made, and the maker reads it there.
+        self.lend(lent, span, out, &mut taken)?;
         let mut taking = Vec::new();
         for capture in captures {
             let name = self.fresh("taken");

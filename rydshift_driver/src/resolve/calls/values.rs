@@ -81,6 +81,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             params,
             body: Box::new(body),
             captures: Vec::new(),
+            lent: Vec::new(),
+            borrowed: Vec::new(),
             clone: None,
         }
     }

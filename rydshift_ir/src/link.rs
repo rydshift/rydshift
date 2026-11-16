@@ -15,7 +15,7 @@ use crate::crossing::{IntegerSites, StdCallee};
 use crate::decisions::Decisions;
 use crate::island::manifest::IslandBuild;
 use crate::layout::{IdentityEntry, Layouts};
-use crate::symbol::{CrateKey, Location, Symbol, SymbolId};
+use crate::symbol::{CrateKey, Location, SpanId, Symbol, SymbolId};
 use crate::types::{FloatType, IntType};
 use crate::{Linked, Module, Origin, TableGroup, TargetFamily};
 
@@ -295,6 +295,8 @@ pub struct Library {
     pub identity_templates: Vec<PortableTemplate>,
     /// rustc's identity of each instance of a composed type its own code instantiates.
     pub composed_identities: Vec<IdentityEntry>,
+    /// The closures of its own a worker's message may hold, by where each is written.
+    pub crossing_closures: Vec<SpanId>,
 }
 
 impl Library {
@@ -361,6 +363,7 @@ pub struct LibraryRef<'ir> {
     pub codec_needs: &'ir [(SymbolId, Vec<PortableType>)],
     pub identity_templates: &'ir [PortableTemplate],
     pub composed_identities: &'ir [IdentityEntry],
+    pub crossing_closures: &'ir [SpanId],
 }
 
 /// The file the crate `key` is kept in: two crates of one name, of two versions, never share

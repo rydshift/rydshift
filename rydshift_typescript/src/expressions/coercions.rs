@@ -17,7 +17,7 @@ use super::super::runtime::dynamic::{DynDrop, DynField, DynMade};
 use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::vec::VecMethod;
 
-mod copies;
+pub(crate) mod copies;
 
 /// What a value is made a trait object of: the trait, the impl's proof, the value's layout, the
 /// value where the object owns it, and what a worker's message copies it by, where it can.

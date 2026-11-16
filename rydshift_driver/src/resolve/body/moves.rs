@@ -393,11 +393,15 @@ fn visit_value(expression: &Expression, locals: &mut [Local], moves: &mut Moves)
             params,
             body,
             captures,
+            lent,
             ..
         } => {
-            // What it takes is read where it is made.
+            // What it takes is read where it is made, and what it borrows is left in place.
             for capture in captures {
                 visit_value(&capture.value, locals, moves);
+            }
+            for capture in lent {
+                visit_place(&capture.value, locals, moves);
             }
             for param in params {
                 visit_binder(param, locals, moves);

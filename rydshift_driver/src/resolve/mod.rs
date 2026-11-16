@@ -7,6 +7,7 @@ pub mod classify;
 mod clauses;
 mod closures;
 mod crossing;
+mod crossing_closures;
 pub mod deferred;
 mod expr;
 mod for_loops;
@@ -35,7 +36,7 @@ use std::rc::Rc;
 
 use deferred::{Deferred, Errors};
 use layouts::{LayoutDemands, LayoutNeed, Template};
-use rustc_data_structures::fx::FxHashMap;
+use rustc_data_structures::fx::{FxHashMap, FxHashSet};
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::{Ty, TyCtxt, TypingEnv};
@@ -134,6 +135,10 @@ pub struct Resolver<'tcx> {
     /// Whether what cannot be translated goes unreported, while a type's fields are searched
     /// for their projections: resolving the type reports it.
     quiet: Cell<bool>,
+    /// The closures of the crate a worker's message may hold (`host/web/messages.rs`).
+    crossing_closures: RefCell<FxHashSet<LocalDefId>>,
+    /// Where each closure resolved so far is written.
+    closure_spans: RefCell<FxHashMap<LocalDefId, SpanId>>,
 }
 
 /// Restores the item that was being resolved before the one it was made for.
@@ -441,6 +446,8 @@ pub fn declare_crate(
         adt_projections: RefCell::default(),
         recorded_projections: RefCell::default(),
         quiet: Cell::new(false),
+        crossing_closures: RefCell::default(),
+        closure_spans: RefCell::default(),
     };
     for module in &module_defs {
         resolver.current.set(resolver.module_of(*module));

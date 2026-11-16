@@ -41,7 +41,7 @@ fn referenced(item: &Type) -> Type {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    pub(super) fn island_iterator(&self, member: IslandIterator) -> JsExpression<'a> {
+    pub(crate) fn island_iterator(&self, member: IslandIterator) -> JsExpression<'a> {
         self.runtime_member(RuntimeValue::Island, member.as_str())
     }
 
