@@ -274,6 +274,12 @@ impl<'tcx> Resolver<'tcx> {
         if let StdType::Iterated(iterator) = kind {
             arguments.extend(self.named_types(iterator, ty, span)?);
         }
+        // A peekable iterator names the iterator it peeks into.
+        if kind == StdType::Peekable
+            && let TyKind::Adt(_, args) = ty.kind()
+        {
+            arguments.push(self.resolve_type(args.types().next()?, span));
+        }
         let named = arguments.len();
         self.owned_by_iterator(ty, span, &mut arguments);
         // An adapter may hold items it took from what it adapts: a peeked one, the rest of an
@@ -332,7 +338,7 @@ impl<'tcx> Resolver<'tcx> {
             return None;
         };
         let mut types = args.types();
-        let named = match iterator.named_types() {
+        let mut named = match iterator.named_types() {
             NamedTypes::Item => Vec::new(),
             NamedTypes::Source => vec![self.iterator_item(types.next()?)?],
             NamedTypes::Held => vec![types.next()?],
@@ -341,6 +347,21 @@ impl<'tcx> Resolver<'tcx> {
                 vec![source, types.next()?]
             }
         };
+        let held: Vec<Ty<'tcx>> = args.types().take(iterator.held_arguments()).collect();
+        if held.len() != iterator.held_arguments() {
+            return None;
+        }
+        // The iterator each item is made into: of `FlatMap<I, U, F>`'s `U`, and of `Flatten`'s
+        // item.
+        let inner = if !iterator.names_inner() {
+            None
+        } else if iterator == StdIterator::FlatMap {
+            Some(self.made_iterator(*held.get(1)?)?)
+        } else {
+            Some(self.made_iterator(self.iterator_item(*held.first()?)?)?)
+        };
+        named.extend(held);
+        named.extend(inner);
         Some(
             named
                 .into_iter()
@@ -419,7 +440,7 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// `<iterable as IntoIterator>::IntoIter`: the iterator `iterable` is made into.
-    fn made_iterator(&self, iterable: Ty<'tcx>) -> Option<Ty<'tcx>> {
+    pub(in crate::resolve) fn made_iterator(&self, iterable: Ty<'tcx>) -> Option<Ty<'tcx>> {
         let tcx = self.tcx;
         let into_iterator = std_trait_def(tcx, StdTrait::IntoIterator)?;
         let made = tcx

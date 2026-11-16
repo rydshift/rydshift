@@ -121,7 +121,9 @@ impl Type {
             return arguments;
         }
         let named = match std_type {
-            StdType::Iterated(iterator) => iterator.named_types().count(),
+            StdType::Iterated(iterator) => iterator.naming_count(),
+            // A peekable iterator names the iterator it peeks into.
+            StdType::Peekable => 1,
             StdType::Option
             | StdType::Result
             | StdType::String
@@ -236,7 +238,6 @@ impl Type {
             | StdType::BTreeEntry(_)
             | StdType::RangeTo
             | StdType::RangeToInclusive
-            | StdType::Peekable
             | StdType::Iterator
             | StdType::JoinHandle
             | StdType::ScopedJoinHandle
