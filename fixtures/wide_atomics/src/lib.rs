@@ -2,7 +2,8 @@
 //! the functions that start threads aside in an island. Each `pub mod` is a fixture module, as
 //! in `fixtures`.
 
-#![feature(integer_atomics, generic_atomic, atomic_internals)]
+#![feature(generic_atomic, atomic_internals)]
+#![cfg_attr(target_has_atomic = "128", feature(integer_atomics))]
 #![expect(
     internal_features,
     reason = "`AtomicPrimitive`, the bound an atomic of a type parameter needs, is behind `atomic_internals`"

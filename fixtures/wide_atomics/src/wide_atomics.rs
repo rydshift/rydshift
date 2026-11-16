@@ -2,11 +2,12 @@
 //! of a type parameter, which generic code holds and hands its caller's closures.
 
 use std::fmt::Debug;
-use std::sync::atomic::{
-    Atomic, AtomicI64, AtomicI128, AtomicPrimitive, AtomicU32, AtomicU128, Ordering,
-};
+use std::sync::atomic::{Atomic, AtomicI64, AtomicPrimitive, AtomicU32, Ordering};
+#[cfg(target_has_atomic = "128")]
+use std::sync::atomic::{AtomicI128, AtomicU128};
 use std::thread;
 
+#[cfg(target_has_atomic = "128")]
 /// Every operation of an `AtomicU128`, arithmetic wrapping past either end.
 fn unsigned_operations() {
     let atomic = AtomicU128::new(u128::MAX - 1);
@@ -84,6 +85,7 @@ fn unsigned_operations() {
     println!("into_inner {}", owned.into_inner());
 }
 
+#[cfg(target_has_atomic = "128")]
 /// The operations of an `AtomicI128` whose answer follows the sign: the extremes, and wrapping
 /// between `i128::MIN` and `i128::MAX`.
 fn signed_operations() {
@@ -124,6 +126,7 @@ fn signed_operations() {
     println!("held {atomic:?}");
 }
 
+#[cfg(target_has_atomic = "128")]
 /// What `threads` threads leave an `AtomicU128` holding once each added `u64::MAX` to it `rounds`
 /// times: every addition but the first carries into the high half.
 fn shared_total(threads: u32, rounds: u32) -> u128 {
@@ -205,10 +208,17 @@ fn threaded_holder<Holder: HoldsAtomic>(
     );
 }
 
-pub fn main() {
+/// What only a target with atomics of 128 bits has, which Rust offers nowhere else.
+#[cfg(target_has_atomic = "128")]
+fn wide_operations() {
     unsigned_operations();
     signed_operations();
     println!("shared total {}", shared_total(8, 2000));
+}
+
+pub fn main() {
+    #[cfg(target_has_atomic = "128")]
+    wide_operations();
     let counter = AtomicU32::new(7);
     bumped(
         &counter,
