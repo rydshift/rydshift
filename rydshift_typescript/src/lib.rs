@@ -144,6 +144,7 @@ impl Codegen for TypeScript {
         )?);
         files.extend(tabled);
         files.extend(worker_modules(&context));
+        files.extend(host::functions::registrations_module(&context));
         context.kernels.note_ported(diagnostics);
         Ok(GeneratedCrate { files, island_file })
     }

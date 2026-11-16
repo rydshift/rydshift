@@ -23,7 +23,9 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::js::Param as JsParam;
-use super::super::paths::{module_file, relative_specifier, styled_address, worker_file};
+use super::super::paths::{
+    module_file, registrations_file, relative_specifier, styled_address, worker_file,
+};
 use super::super::runtime::vec::SortLayoutField;
 use super::super::{CrateContext, TsCodegen};
 use super::BrowserFunction;
@@ -144,7 +146,8 @@ pub(crate) fn worker_modules(context: &CrateContext<'_>) -> Vec<OutputFile> {
             }
         }
     }
-    let registering = super::functions::registering_files(context);
+    // Every module of every crate that registers something a message can name.
+    let registering = vec![registrations_file(context.krate)];
     let mut written: Vec<PathBuf> = Vec::new();
     let mut files = Vec::new();
     for (module, spawned) in &entries {

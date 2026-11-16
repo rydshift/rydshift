@@ -7,9 +7,11 @@
 
 use std::path::PathBuf;
 
-use oxc_ast::ast::{Expression as JsExpression, Statement};
+use oxc_allocator::Allocator;
+use oxc_ast::ast::{Expression as JsExpression, Program, SourceType, Statement};
+use oxc_span::SPAN;
 use rydshift_ir::Module;
-use rydshift_ir::backend::Items;
+use rydshift_ir::backend::{Items, OutputFile};
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::web::workers::WorkerFunction;
@@ -19,7 +21,10 @@ use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::index::CrateIndex;
-use super::super::paths::module_file;
+use super::super::paths::{
+    linked_registrations_specifier, module_file, registrations_file, relative_specifier,
+    styled_address,
+};
 use super::super::runtime::island::IslandMember;
 use super::super::{CrateContext, TsCodegen};
 
@@ -172,6 +177,41 @@ pub(crate) fn registering_files(context: &CrateContext<'_>) -> Vec<PathBuf> {
         })
         .map(|module| module_file(context.krate, module))
         .collect()
+}
+
+/// The module that loads every module of the crate that registers something and the same module
+/// of each crate it links, which a worker loads (`paths::registrations_file`).
+pub(crate) fn registrations_module(context: &CrateContext<'_>) -> Option<OutputFile> {
+    let krate = context.krate;
+    let module = krate.modules.first()?;
+    let file = registrations_file(krate);
+    let allocator = Allocator::default();
+    let codegen = TsCodegen::new(context, module, &allocator);
+    let js = &codegen.js;
+    let imports = context.program.imports;
+    let mut statements: Vec<Statement<'_>> = registering_files(context)
+        .iter()
+        .map(|registering| {
+            js.import_for_effect(&styled_address(relative_specifier(&file, registering), imports))
+        })
+        .collect();
+    statements.extend(krate.linked.iter().map(|linked| {
+        js.import_for_effect(&linked_registrations_specifier(&file, linked, imports))
+    }));
+    let program = Program::new(
+        SPAN,
+        SourceType::ts(),
+        "",
+        [],
+        None,
+        [],
+        js.vec(statements),
+        js,
+    );
+    Some(OutputFile {
+        path: file,
+        code: oxc_codegen::Codegen::new().build(&program).code,
+    })
 }
 
 impl<'a> TsCodegen<'_, 'a> {

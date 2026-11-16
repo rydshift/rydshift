@@ -271,6 +271,8 @@ pub struct Linked {
     pub spans: Vec<Location>,
     /// The layouts its items need and hand on.
     pub layouts: Layouts,
+    /// The closures of its own a worker's message may hold, by where each is written.
+    pub crossing_closures: Vec<symbol::SpanId>,
 }
 
 /// Where the generated code of a linked crate is.

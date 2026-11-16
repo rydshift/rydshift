@@ -222,7 +222,6 @@ impl Crates<'_> {
         let integer_sites = own.integer_sites.clone();
         let target_family = own.target_family;
         let table_group = own.table_group;
-        let crossing_closures = own.crossing_closures.clone();
         let built = own.island.clone().map(|build| (own.package.clone(), build));
         let parts = own.into_linked();
         symbols.link(key, parts.symbols);
@@ -245,7 +244,7 @@ impl Crates<'_> {
             linked,
             symbols,
             layouts: parts.linked.layouts,
-            crossing_closures,
+            crossing_closures: parts.linked.crossing_closures,
         };
         Ok((krate, parts.linked.spans, built))
     }

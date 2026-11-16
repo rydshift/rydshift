@@ -2,7 +2,7 @@
 
 use std::path::{Component, Path, PathBuf};
 
-use rydshift_ir::{Crate, CrateKind, Module, Origin};
+use rydshift_ir::{Crate, CrateKind, Linked, Module, Origin};
 
 use crate::decisions::Imports;
 
@@ -167,6 +167,30 @@ pub fn std_locations_file(krate: &Crate) -> PathBuf {
 /// the module of panic locations imports first.
 pub fn tabled_layouts_file(krate: &Crate) -> PathBuf {
     island_loader_file(krate).with_file_name(format!("{}.tabled-layouts.ts", krate.name))
+}
+
+/// The module that loads every module of a crate that registers something a worker's message
+/// can name, and the same module of each crate it links: beside the module that loads its
+/// island. A worker loads it, so whatever a message names is registered on its side too.
+pub fn registrations_file(krate: &Crate) -> PathBuf {
+    island_loader_file(krate).with_file_name(format!("{}.registrations.ts", krate.name))
+}
+
+/// The specifier the file `from` imports the registrations module of `linked`, a crate the
+/// crate being generated links, by.
+pub fn linked_registrations_specifier(from: &Path, linked: &Linked, imports: Imports) -> String {
+    let name = format!("{}.registrations", linked.name);
+    match (crate_root(&linked.origin), &linked.origin) {
+        (Some(root), _) => styled(
+            relative_specifier(from, &root.join(format!("{name}.ts"))),
+            imports,
+        ),
+        (None, Origin::Published { specifier }) => format!("{specifier}/{name}"),
+        (None, Origin::Package | Origin::Dependency { .. }) => styled(
+            relative_specifier(from, Path::new(&format!("{name}.ts"))),
+            imports,
+        ),
+    }
 }
 
 /// The island's file, which is beside the module that loads it.

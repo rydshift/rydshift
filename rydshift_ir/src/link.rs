@@ -310,6 +310,7 @@ impl Library {
                 modules: self.modules,
                 spans: self.spans,
                 layouts: self.layouts,
+                crossing_closures: self.crossing_closures,
             },
             symbols: self.symbols,
             keys: self.keys,
